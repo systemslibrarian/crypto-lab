@@ -63,6 +63,7 @@
     <li><a href="#locks-and-keys">Locks and Keys</a></li>
     <li><a href="#log-forge">Log Forge</a></li>
     <li><a href="#lthash">LtHash</a></li>
+    <li><a href="#lwe-hints">LWE Hints</a></li>
     <li><a href="#mac-race">MAC Race</a></li>
     <li><a href="#masked-core">Masked Core</a></li>
     <li><a href="#matsui-line">Matsui Line</a></li>
@@ -409,6 +410,12 @@
   <p><strong>What should happen when a book is removed twice?</strong> Start with a set containing one book. Remove it once and the set is empty. A second removal is refused, so the digest and the update counter stay unchanged. In signed-count arithmetic the second subtraction instead leaves a count of −1. Negative membership falls outside the finite-set security claim.</p>
   <p>The Folly reference example performs four incremental updates, followed in the exhibit by twelve random updates. That makes sixteen item hashes for those updates. The independent checks perform additional hashing. Solana uses the same 1,024 words of 16 bits, or 2,048 bytes, with BLAKE3 for item expansion. The Folly example uses BLAKE2Xb. <a href="https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0215-accounts-lattice-hash.md">Solana SIMD-0215</a> and <a href="https://engineering.fb.com/2019/03/01/security/homomorphic-hashing/">Meta’s description of LtHash</a>.</p>
   <p><a href="https://systemslibrarian.github.io/crypto-lab-lthash/">Open LtHash</a></p>
+</section>
+<section aria-labelledby="lwe-hints">
+  <h2 id="lwe-hints">LWE Hints</h2>
+  <p><strong>What does the gap in the Gaussian plot measure?</strong> At weight 1, a draw has 17 possible integer values, from −8 through 8. With 4,000 draws, ties are inevitable. The panel compares the fraction of observations below each integer-bin boundary with the cumulative probability predicted by a Gaussian curve. A gap of <code>0.06</code> means six percentage points at the boundary where the difference is largest.</p>
+  <p>The model predicts a standard deviation of √24 ≈ 4.90 at weight 1 and √768 ≈ 27.71 at weight 32. The usual continuous-distribution Kolmogorov–Smirnov cutoff cannot supply a 5% rejection rate for this discrete comparison. The chart illustrates the raw-hint sum. The paper’s separate assumptions about score variables and their independence require their own evidence.</p>
+  <p><a href="https://systemslibrarian.github.io/crypto-lab-lwe-hints/#gaa">Open the LWE Hints Gaussian plot</a> · <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35g.htm">NIST on the continuous-distribution assumption</a></p>
 </section>
 <section aria-labelledby="mac-race">
   <h2 id="mac-race">MAC Race</h2>

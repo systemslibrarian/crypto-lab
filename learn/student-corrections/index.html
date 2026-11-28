@@ -53,6 +53,7 @@
     <li><a href="#key-lifecycle">Key Lifecycle</a></li>
     <li><a href="#key-mirror">Key Mirror</a></li>
     <li><a href="#kmac-gate">KMAC Gate</a></li>
+    <li><a href="#kpqc-pair">KpqC Pair</a></li>
     <li><a href="#lattice-fault">Lattice Fault</a></li>
     <li><a href="#lattice-gentle">Lattice Gentle</a></li>
     <li><a href="#lattice-ibe">Lattice IBE</a></li>
@@ -346,6 +347,12 @@
   <p>KMACXOF demonstrates a different property: a longer output extends the shorter one. For the fixed-length KDF-KMAC construction, use the input key as the KMAC key, context as the message, the desired bit length, and the purpose label as customization. <a href="https://doi.org/10.6028/NIST.SP.800-108r1-upd1">SP 800-108 Rev. 1, Figure 4</a>.</p>
   <p><strong>How can SHAKE128 return 336 bytes when its rate is only 168 bytes?</strong> The first 168 bytes come from one state. Another permutation supplies the next 168 bytes from the next state. The 256-bit capacity is never read directly as output. The same block rule applies to KMAC128. Capacity and output length measure different properties. <a href="https://doi.org/10.6028/NIST.FIPS.202">FIPS 202, Algorithm 8</a>.</p>
   <p><a href="https://systemslibrarian.github.io/crypto-lab-kmac-gate/">Open KMAC Gate</a></p>
+</section>
+<section aria-labelledby="kpqc-pair">
+  <h2 id="kpqc-pair">KpqC Pair</h2>
+  <p><strong>Which AIMer binary did your browser actually run?</strong> The WebAssembly file supplied by the lab’s npm package is 127,927 bytes. Its SHA-256 digest begins <code>84891f67</code>. The file stored at the package’s Git tag is 128,195 bytes and its digest begins <code>e66de0d7</code>. The different lengths already establish that the files differ. The full digests identify each artifact.</p>
+  <p>The <a href="https://aimer-signature.org/docs/AIMer_Specification_v260130.pdf">January 2026 specification</a> gives a third digest, for the reference source archive. The vendored C sources, headers and known-answer response files match the archive. Open the source note in the AIMer exhibit to see the full digest of the binary the browser loads.</p>
+  <p><a href="https://systemslibrarian.github.io/crypto-lab-kpqc-pair/">Open KpqC Pair</a></p>
 </section>
 <section aria-labelledby="lattice-fault">
   <h2 id="lattice-fault">Lattice Fault</h2>

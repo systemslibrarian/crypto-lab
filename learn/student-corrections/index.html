@@ -331,6 +331,7 @@
   <h2 id="key-lifecycle">Key Lifecycle</h2>
   <p><strong>Which key can still read an old record?</strong> Encrypt the three library records under Key A, then rotate to Key B. The fourth record uses B. A has finished its originator-usage period for encryption, but its recipient-usage period can continue for decrypting the first three records. Rotation alone leaves their ciphertexts unchanged. <a href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final">NIST key management guidance</a>.</p>
   <p>If encryption fails partway through the initial three records, the exercise returns to its empty state. Retry to create all three together. The table continues to show record IDs, epochs and ciphertext sizes even when a key is retired.</p>
+  <p><strong>What changes in the library’s key register?</strong> Preparing the records generates Key A for AES-GCM. At rotation, Key B becomes the writer and A can still decrypt archived records. Discarding the library’s A reference ends that local access. Open the cryptography details to see the first record’s full 96-bit initialization vector. Its 12 bytes take 24 hexadecimal digits.</p>
   <p><a href="https://systemslibrarian.github.io/crypto-lab-key-lifecycle/">Open Key Lifecycle</a></p>
 </section>
 <section aria-labelledby="key-mirror">

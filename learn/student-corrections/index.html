@@ -59,6 +59,7 @@
     <li><a href="#lightweight-bench">Lightweight Bench</a></li>
     <li><a href="#lms-ledger">LMS Ledger</a></li>
     <li><a href="#lms-xmss">LMS + HSS Vault</a></li>
+    <li><a href="#locks-and-keys">Locks and Keys</a></li>
     <li><a href="#mac-race">MAC Race</a></li>
     <li><a href="#masked-core">Masked Core</a></li>
     <li><a href="#matsui-line">Matsui Line</a></li>
@@ -379,6 +380,12 @@
   <p><strong>Which schemes run in the browser?</strong> The exercises implement LMS and its two-level HSS hierarchy. XMSS appears for comparison. An LMS public key names both the Merkle-tree algorithm and the one-time signature algorithm. Verification requires both identifiers to match supported parameters. The same check applies to the child public key in an HSS signature. <a href="https://datatracker.ietf.org/doc/html/rfc8554#section-6.3">RFC 8554, §6.3</a>.</p>
   <p><strong>Which leaf can sign next?</strong> In the <a href="https://systemslibrarian.github.io/crypto-lab-lms-xmss/">original lesson</a>, generate a fresh LMS tree and sign the same notice twice. The first signature uses leaf 0 and the second uses leaf 1. The message can stay the same. Each signature spends a different one-time key.</p>
   <p>A height-10 tree starts with 1,024 leaves. After two reservations, its next index is 2 and 1,022 leaves remain. Suppose a signer reserves leaf 2 and loses power before it can confirm delivery. Recovering safely means keeping leaf 2 spent. The next signature can use leaf 3. A signer that keeps its private key across restarts must save the advanced index before releasing a signature. <a href="https://www.rfc-editor.org/rfc/rfc8554.html#section-5.4.1">RFC 8554 §5.4.1</a></p>
+</section>
+<section aria-labelledby="locks-and-keys">
+  <h2 id="locks-and-keys">Locks and Keys</h2>
+  <p><strong>What does SAME PAIR establish?</strong> The lesson exports the public key from its encryption and verification handles, then compares the bytes. Matching bytes show that the demo used the same RSA material for both jobs. In a new system, give signing and encryption independent keys. If signing access must be withdrawn, you can revoke the signing key and still decrypt archived records. <a href="https://www.rfc-editor.org/rfc/rfc8017.html#section-6">RFC 8017, §6</a>.</p>
+  <p>A friend can read your public key over an open channel. They still need a trusted way to check that the key belongs to you. A successful encryption round trip and a short on-screen key label answer different questions from that identity check.</p>
+  <p><a href="https://systemslibrarian.github.io/crypto-lab-locks-and-keys/">Open Locks and Keys</a></p>
 </section>
 <section aria-labelledby="mac-race">
   <h2 id="mac-race">MAC Race</h2>

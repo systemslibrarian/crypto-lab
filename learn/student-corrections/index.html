@@ -46,6 +46,8 @@
     <li><a href="#iron-letter">Iron Letter</a></li>
     <li><a href="#lll-break">LLL Break</a></li>
     <li><a href="#jevil">Jevil</a></li>
+    <li><a href="#kdf-arena">KDF Arena</a></li>
+    <li><a href="#kdf-chain">KDF Chain</a></li>
     <li><a href="#kerberos">Kerberos</a></li>
     <li><a href="#key-exchange">Key Exchange</a></li>
     <li><a href="#key-lifecycle">Key Lifecycle</a></li>
@@ -297,6 +299,18 @@
   <p>A cubic has four coefficient slots. Once you choose the coefficient of the cubic term, the three points determine the other three coefficients. The field offers one choice for each of its <var>q</var> elements, including zero. That zero choice gives a polynomial of degree at most two.</p>
   <p>The exact count here is <var>q</var> = 2<sup>64</sup> − 2<sup>32</sup> + 1. A verdict of “Exactly 2^63” rounds down to a power of two. With the tower field selected, the same 3 / 4 meter leaves <var>q</var><sup>4</sup> choices. Signing the same message again with the same key leaves the meter and the count unchanged.</p>
   <p><a href="https://systemslibrarian.github.io/crypto-lab-jevil/">Open Jevil</a> · <a href="https://github.com/systemslibrarian/crypto-lab-jevil/blob/2bb565e9e12c9a2cd6e64c2e407984b97224154f/KNOWN-GAPS.md">Which parts of the scheme the lesson models</a></p>
+</section>
+<section aria-labelledby="kdf-arena">
+  <h2 id="kdf-arena">KDF Arena</h2>
+  <p><strong>How many memory blocks does Argon2id use?</strong> With two lanes, the block count must be a multiple of eight. Requests of 256 KiB and 257 KiB both use 256 blocks of 1 KiB each. The original request also goes into the initial hash, so changing only the request can change the derived key. <a href="https://www.rfc-editor.org/rfc/rfc9106.html#section-3.2">RFC 9106, §3.2</a>.</p>
+  <p>Try a run with three lanes and 8,192 KiB. The largest multiple of twelve that fits is 8,184. That is the size of the block array. The browser also uses memory for its runtime and other data.</p>
+  <p><a href="https://systemslibrarian.github.io/crypto-lab-kdf-arena/">Open KDF Arena</a></p>
+</section>
+<section aria-labelledby="kdf-chain">
+  <h2 id="kdf-chain">KDF Chain</h2>
+  <p><strong>How much memory is in the scrypt ROMix table?</strong> Each of the <var>N</var> entries holds 128 × <var>r</var> bytes. With <var>N</var> = 16,384 and <var>r</var> = 8, the table uses 16,777,216 bytes. That equals 16 MiB, or 16.777216 MB. Temporary buffers and browser overhead are additional. <a href="https://www.rfc-editor.org/rfc/rfc7914.html#section-5">RFC 7914, §5</a>.</p>
+  <p>To check which input produced a key, derive with <var>N</var> = 1,024 and <var>r</var> = 8. The table is 1 MiB. Change <var>N</var> to zero. The previous key clears, and the next attempt reports an invalid input. Retry with <var>N</var> = 2,048 and the same <var>r</var>. The table is now 2 MiB.</p>
+  <p><a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/">Open KDF Chain</a></p>
 </section>
 <section aria-labelledby="kerberos">
   <h2 id="kerberos">Kerberos</h2>

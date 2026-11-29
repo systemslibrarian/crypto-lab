@@ -17403,7 +17403,7 @@ Runs the real SynthID-Text keyed detector over watermarked text, then signs the 
 
 [`crypto-lab-traitor-trace`](https://systemslibrarian.github.io/crypto-lab-traitor-trace/) · Broadcast Encryption · ENCRYPTION, PROTOCOLS
 
-Naor-Naor-Lotspiech subset-cover over a 16-leaf tree — one ciphertext for all subscribers, revoke a member without rekeying anyone, and trace a leaked decoder back to its builder. Real AES-256-GCM.
+Compare two covers on a 16-leaf tree using AES-256-GCM. Revoke a subscriber without replacing the remaining keys, then see when a simulated trace can implicate a credential.
 
 - **Card topics (discovery only):** NNL Subset-Cover, Broadcast Encryption, Traitor Tracing, AES-256-GCM — labels do not establish what any section runs.
 - **Implements:** AES `src/core/primitives.ts:17`, AES-GCM `src/core/primitives.ts:64`, HKDF `src/core/primitives.ts:27`, HMAC `src/core/primitives.ts:43`, SHA-256 `src/core/primitives.ts:27`

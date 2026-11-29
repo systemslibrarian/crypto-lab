@@ -15892,7 +15892,7 @@ Generate and verify real BN254 Groth16 proofs, then compare a deliberately weak 
 
 [`crypto-lab-spake-gate`](https://systemslibrarian.github.io/crypto-lab-spake-gate/) · Password-Authenticated KX · KEY EXCHANGE
 
-SPAKE2 and SPAKE2+ on the same password, side by side — indistinguishable until the server database leaks, then one impersonation costs nothing and the other forces an offline crack.
+Compare honest SPAKE2 and SPAKE2+ exchanges on the same password. Each profile derives its own session key, and the two protocols give the server different registration records.
 
 - **Card topics (discovery only):** SPAKE2, SPAKE2+, P-256, PAKE — labels do not establish what any section runs.
 - **Implements:** HKDF `src/spake/transcript.ts:52`, HMAC `src/spake/transcript.ts:41`, P-256 `src/spake/group.ts:66`, PBKDF2 `src/spake/password.ts:49`, SHA-256 `src/spake/transcript.ts:37`, SPAKE2 `src/spake/spake2.ts:119`

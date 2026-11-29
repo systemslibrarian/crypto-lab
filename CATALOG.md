@@ -8052,7 +8052,7 @@ RFC 9180 with every stage exposed, plus an executable Auth recipient-key KCI for
 
 [`crypto-lab-hqc-timing`](https://systemslibrarian.github.io/crypto-lab-hqc-timing/) · Post-Quantum Side-Channel · POST-QUANTUM, ATTACKS
 
-The 2020 timing attack on HQC's BCH decoder — the parameterization predating today's Reed-Muller/Reed-Solomon — reproduced with a modelled decode time rather than a real decoder, then silenced by constant-time.
+A synthetic model inspired by weight-dependent timing in HQC's historical BCH decoder. Compare timing distributions with and without the weight-dependent term.
 
 - **Card topics (discovery only):** vs. HQC, Wafo-Tapa 2020, Timing Oracle, Modelled Decode Time — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index

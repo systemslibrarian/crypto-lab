@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24T11:13:30.078Z",
+  "generated_at": "2026-11-30T06:38:34.036Z",
   "registry": {
     "source": "index.html cards, via tools/card-reader.js",
     "cards": 269
@@ -256,7 +256,6 @@
       "slug": "crypto-lab-silent-tally",
       "missing": [
         "accent",
-        "spec_citations",
         "mutations",
         "verification"
       ]
@@ -1612,7 +1611,6 @@
     {
       "slug": "crypto-lab-drift-key",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1975,12 +1973,12 @@
   ],
   "missing_field_totals": {
     "verification": 264,
-    "mutations": 165,
+    "mutations": 164,
     "claims": 59,
     "accent": 49,
     "limitations": 15,
     "why_it_matters": 15,
-    "spec_citations": 10,
+    "spec_citations": 9,
     "subtitle": 9,
     "description": 9
   },
@@ -1992,7 +1990,7 @@
     },
     {
       "file": "index.json",
-      "bytes": 35956
+      "bytes": 35908
     },
     {
       "file": "index.md",
@@ -2000,11 +1998,11 @@
     },
     {
       "file": "labs-full.md",
-      "bytes": 3656621
+      "bytes": 3829283
     },
     {
       "file": "labs.jsonl",
-      "bytes": 10960929
+      "bytes": 11369743
     }
   ]
 }

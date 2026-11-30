@@ -7776,7 +7776,7 @@ SHA-256 vs SHA3-256 vs BLAKE3 internals — live avalanche analysis, Merkle-Damg
 
 [`crypto-lab-hawk`](https://systemslibrarian.github.io/crypto-lab-hawk/) · Post-Quantum Signatures · POST-QUANTUM, SIGNATURES
 
-An educational HAWK lab covering integer-only lattice signatures, discrete Gaussian sampling over Z, and the July 2026 key-recovery attack that led to HAWK's withdrawal from NIST's additional-signatures process.
+A HAWK case study covering integer reference signing and verification, discrete Gaussian sampling, and the July 2026 withdrawal from NIST's additional-signatures process.
 
 - **Card topics (discovery only):** HAWK, Lattice Signatures, Gaussian Sampling, Withdrawn July 2026 — labels do not establish what any section runs.
 - **Implements:** Babai rounding `src/main.ts:959`, Falcon `src/gaussian.ts:248`, Gaussian mechanism `src/gaussian.ts:108`, ML-DSA `src/hawk.ts:982`, SHA-256 `src/hawk.ts:139`
@@ -8703,9 +8703,9 @@ Apply an ordered SPD, run a four-message PSK IKEv2 exchange, derive two simplex 
 
 [`crypto-lab-iron-letter`](https://systemslibrarian.github.io/crypto-lab-iron-letter/) · Asymmetric Encryption · ENCRYPTION, PRIVACY
 
-Compare ECIES P-256 and RSA-OAEP for sealed messages. A separate 5G tab generates SUCI Profile A, checks a tampered subscriber identity, and shows which routing fields remain clear.
+Compare Iron Letter’s ECIES-style P-256 profile and RSA-OAEP for sealed messages. A separate 5G tab generates SUCI Profile A, checks a tampered subscriber identity, and shows which routing fields remain clear.
 
-- **Card topics (discovery only):** ECIES P-256, RSA-OAEP, AES-256-GCM, SUCI Profile A — labels do not establish what any section runs.
+- **Card topics (discovery only):** ECIES-style P-256, RSA-OAEP, AES-256-GCM, SUCI Profile A — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/ecies.ts:153`, AES-CTR `src/crypto/suci.ts:104`, AES-GCM `src/crypto/ecies.ts:142`, ECDH `src/crypto/ecies.ts:204`, ECDSA `src/crypto/mitm.ts:16`, HKDF `src/crypto/ecies.ts:134`, HMAC `src/crypto/suci.ts:92`, P-256 `src/crypto/mitm.ts:16`, RSA `src/crypto/selftest.ts:20`, RSA-OAEP `src/crypto/rsa.ts:78`, SHA-256 `src/crypto/ecies.ts:142`, X25519 `src/crypto/suci.ts:117`
 - **References:** Boneh-Franklin IBE, ElGamal, RSA-PSS
 - **Attacks shown:** Brute force `src/main.ts:950`, IV reuse `README.md:29`, Man-in-the-middle `src/main.ts:7`

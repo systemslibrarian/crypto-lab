@@ -12534,7 +12534,7 @@ Information-theoretic private information retrieval applied to catalog privacy. 
 
 [`crypto-lab-phantom-vault`](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) · Stateless Passwords · HASHING & KDFS
 
-Derive any password from a master passphrase using HMAC-DRBG. Nothing stored, nothing synced, nothing left behind to breach.
+Derive classroom passwords with PBKDF2 and HMAC-DRBG. A vault database is unnecessary, but the passphrase and the device still need protection.
 
 - **Card topics (discovery only):** PBKDF2-SHA-256, HMAC-DRBG, Rejection Sampling — labels do not establish what any section runs.
 - **Implements:** HMAC `src/crypto/hmac-drbg.ts:36`, HMAC-DRBG `src/crypto/hmac-drbg.ts:53`, PBKDF2 `src/crypto/pbkdf2.ts:32`, SHA-256 `src/crypto/hmac-drbg.ts:42`

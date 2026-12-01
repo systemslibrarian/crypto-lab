@@ -2344,18 +2344,31 @@ a narrower substitute on one push, which makes a green Pages run mean nothing, a
 substitute is exactly what review needs to see. Publish a correction by pushing it and
 letting the ordinary gate run; if the gate is wrong, fix the gate.
 
-**Why this is a standing rule and not a one-time cleanup.** A sweep removed every such path
-from all 269 labs on 2026-11-30 and **41 labs had a fresh pin within hours**, because the
-pins carry a commit SHA and self-expire: removing one fixes today and not tomorrow. The pins
-are hand-authored per lab, direct to `main`, no PR, under a "Publish the checksum-verified
-lesson correction" subject family — there is no generator file in any repo to delete, so this
-paragraph and the CI step below are the whole of the source-level fix. Each lab's gate job now
-carries a `No reviewed-release bypass in any workflow` step, placed before `npm ci`, that
-greps `.github/workflows` for those spellings and fails the job. It was proved to bite on a
-throwaway branch of `crypto-lab-dp-noise`: re-adding one pin failed the step and skipped all
-nine gates behind it (run 46574791988). Each grep pattern brackets its first character
-(`[R]EVIEWED_FIX`) so the step cannot match its own source — the first version did not, and
-failed against itself.
+**GREP THE CHECKOUT, NOT THE CLONE ON YOUR DISK — this rule's own evidence was wrong for a
+whole pass because of it.** A sweep on 2026-11-30 removed every such path from the labs it
+could see, then a second pass found 41 more and that was reported as "41 labs regained a pin
+within hours", with the self-expiring SHA offered as the mechanism. It was not. Checked
+commit by commit afterwards, all 41 had **no pin in the local tree and a pin upstream** at
+the first pass, and 32 of the 41 pins had been committed on 28–29 November, before either
+pass ran. Pass 1 greped working trees last fetched on 19 November, so it was reading an
+eleven-day-old copy of the thing it was auditing; the fetch between the passes revealed the
+pins rather than the publisher re-adding them. Worse, the error was self-sealing: only labs a
+pass selected were then fetched, so a lab whose pin was invisible was never selected and
+never fetched, and **19 labs were still carrying a live bypass on `main` after the sweep
+reported the fleet clean**. Fetch first, or grep `origin/main` — `git grep <pattern>
+origin/main -- .github/workflows`. No conclusion about a remote repository may rest on an
+unfetched working tree.
+
+**The guard is still worth having, on its own merits rather than that story.** The pins are
+hand-authored per lab, direct to `main`, no PR, under a "Publish the checksum-verified lesson
+correction" subject family; there is no generator file in any repo to delete, so this
+paragraph and the CI step are the whole of the source-level fix. Each lab's gate job carries a
+`No reviewed-release bypass in any workflow` step, placed before `npm ci`, which greps
+`.github/workflows` and fails the job — and it runs against the checkout, so unlike the sweep
+it cannot be fooled by a stale copy. It was proved to bite on a throwaway branch of
+`crypto-lab-dp-noise`: re-adding one pin failed the step and skipped all nine gates behind it
+(run 46574791988). Each grep pattern brackets its first character (`[R]EVIEWED_FIX`) so the
+step cannot match its own source — the first version did not, and failed against itself.
 
 ---
 

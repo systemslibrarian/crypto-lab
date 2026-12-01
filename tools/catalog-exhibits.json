@@ -8817,13 +8817,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — f20f206e7112..b2330cd44dc5. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (23 anchors re-pointed, 0 by unique text match and 23 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-dilithium-seal": {
-      "commit": "b3d9eddf9edc8fbdabeb525650b66266eb582e8f",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "7db92a0842b1b314d31d0470a439733be87bc9ae",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "44b4428b2cc2f6c547d81eb10879e27d8fca200b",
+      "reviewed": "2026-12-01",
       "exhibits": [
         {
           "id": "seal-document",
@@ -8842,12 +8837,12 @@
             "hash versus authenticity"
           ],
           "evidence": [
-            "src/ui/tab1-sign-verify.ts:87",
-            "src/ui/tab1-sign-verify.ts:97",
-            "src/ui/tab1-sign-verify.ts:403",
+            "src/ui/tab1-sign-verify.ts:85",
+            "src/ui/tab1-sign-verify.ts:95",
+            "src/ui/tab1-sign-verify.ts:421",
             "src/crypto/seal.ts:64",
             "src/crypto/seal.ts:95",
-            "src/ui/tab1-sign-verify.ts:439"
+            "src/ui/tab1-sign-verify.ts:457"
           ],
           "limits": "The JSON package signs only content. The signer label and timestamp are unsigned, and its included public key is not bound to a trusted human identity; successful verification alone does not establish signer identity."
         },
@@ -8918,7 +8913,7 @@
             "src/ui/tab3-how-it-works.ts:42",
             "src/ui/tab3-how-it-works.ts:64",
             "src/ui/tab3-how-it-works.ts:104",
-            "src/ui/tab3-how-it-works.ts:193",
+            "src/ui/tab3-how-it-works.ts:195",
             "src/ui/fiat-shamir-viz.ts:1"
           ],
           "section": "How ML-DSA Works",
@@ -9016,7 +9011,7 @@
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 61e998e776bc..b3d9eddf9edc. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (1 anchor re-pointed, 0 by unique text match and 1 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "re-pinned 2026-12-01: b3d9eddf9edc..44b4428b2cc2. Established mechanically by a Claude Code session at the owner's request, not re-read by a person: every anchored line's exact pinned text is present at this commit (5 anchors re-pointed by arithmetic over the diff's own hunks, none changed). The range adds a dated November 2026 research note and scopes the Module-LWE / Module-SIS quantum-hardness wording in How It Works; no exhibit asserts that wording. Prose that paraphrases the page rather than quoting it was not re-read."
     },
     "crypto-lab-dkg-gate": {
       "commit": "fd2160718b4d5f7080f50d79f21b49b8f07d1ef0",
@@ -15846,13 +15841,8 @@
       "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — b7289773147c..614729ea843c. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (0 anchors re-pointed, 0 by unique text match and 0 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
     },
     "crypto-lab-harvest-timeline": {
-      "commit": "c767de025f9f862876c06b5f06c7287e1447af6f",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "3977783d2e9a98bb2134f492fdafa84527c48933",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "38de5ee1e2aba1736ee94f9c1eb6362397bae637",
+      "reviewed": "2026-12-01",
       "exhibits": [
         {
           "id": "personal-risk",
@@ -15874,12 +15864,12 @@
             "AES-128"
           ],
           "evidence": [
-            "src/main.ts:287",
-            "src/main.ts:331",
-            "src/main.ts:415",
-            "src/main.ts:467",
-            "src/main.ts:565",
-            "src/risk-engine.ts:509"
+            "src/main.ts:288",
+            "src/main.ts:332",
+            "src/main.ts:416",
+            "src/main.ts:468",
+            "src/main.ts:568",
+            "src/risk-engine.ts:514"
           ],
           "limits": "Planning model for confidentiality paths, not a CRQC arrival prediction or an observed decryption probability. A vulnerable signature alone cannot decrypt archived ciphertext."
         },
@@ -15900,13 +15890,13 @@
             "Grover scaling"
           ],
           "evidence": [
-            "src/main.ts:1018",
-            "src/main.ts:1031",
-            "src/main.ts:1045",
+            "src/main.ts:1021",
+            "src/main.ts:1034",
+            "src/main.ts:1048",
             "src/main.ts:1265",
             "src/main.ts:1346",
             "src/main.ts:1352",
-            "src/risk-engine.ts:612"
+            "src/risk-engine.ts:617"
           ],
           "limits": "Uses historical 2024 expert-survey anchors and modelled interpolation rather than the newer 2025 survey; exact values are illustrative, and the AES-128 line is a hypothetical scaling exercise, not a measured AES decryption probability."
         },
@@ -15928,12 +15918,12 @@
             "retroactive confidentiality"
           ],
           "evidence": [
-            "src/main.ts:1763",
-            "src/main.ts:1793",
-            "src/main.ts:1946",
-            "src/main.ts:1953",
-            "src/main.ts:1966",
-            "src/main.ts:1984",
+            "src/main.ts:1771",
+            "src/main.ts:1801",
+            "src/main.ts:1954",
+            "src/main.ts:1961",
+            "src/main.ts:1974",
+            "src/main.ts:1992",
             "src/rekey.ts:101",
             "src/rekey.ts:140"
           ],
@@ -15951,11 +15941,11 @@
             "confidentiality lifetime"
           ],
           "evidence": [
-            "src/main.ts:220",
-            "src/main.ts:230",
-            "src/main.ts:240",
-            "src/main.ts:250",
-            "src/main.ts:2080"
+            "src/main.ts:221",
+            "src/main.ts:231",
+            "src/main.ts:241",
+            "src/main.ts:251",
+            "src/main.ts:2088"
           ],
           "section": "How harvest now, decrypt later actually works",
           "execution": "conceptual"
@@ -15972,11 +15962,11 @@
             "Mosca inequality"
           ],
           "evidence": [
-            "src/main.ts:654",
             "src/main.ts:657",
             "src/main.ts:660",
-            "src/main.ts:664",
-            "src/main.ts:669"
+            "src/main.ts:663",
+            "src/main.ts:667",
+            "src/main.ts:672"
           ],
           "section": "Organization Risk Profile — Multi-Asset Mosca Analysis",
           "execution": "simulation",
@@ -16018,8 +16008,8 @@
           "evidence": [
             "src/main.ts:1600",
             "src/main.ts:1603",
-            "src/main.ts:1616",
-            "src/main.ts:1623"
+            "src/main.ts:1624",
+            "src/main.ts:1631"
           ],
           "section": "Personal Application — New Systems & Your Own Projects",
           "execution": "conceptual",
@@ -16034,21 +16024,21 @@
           "concepts": [
             "risk-model provenance",
             "quantum arrival scenario",
-            "smoothstep projection"
+            "survey-horizon curve construction"
           ],
           "evidence": [
-            "src/main.ts:2107",
-            "src/main.ts:2133",
-            "src/main.ts:2135",
-            "src/main.ts:2137",
-            "src/main.ts:2140"
+            "src/main.ts:2115",
+            "src/main.ts:2141",
+            "src/main.ts:2143",
+            "src/main.ts:2145",
+            "src/main.ts:2148"
           ],
           "section": "Methodology Notes",
           "execution": "conceptual"
         }
       ],
       "reviewScope": "complete",
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 4ee0f260d39b..c767de025f9f. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (40 anchors re-pointed, 1 by unique text match and 39 by arithmetic over the diff's hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "re-pinned 2026-12-01: c767de025f9f..38de5ee1e2ab. By a Claude Code session at the owner's request: 31 anchors re-pointed by arithmetic over the diff's own hunks with their exact text unchanged; two Methodology Notes anchors changed in the range and were re-read and re-pointed (the curve note is now the survey-horizon construction at src/main.ts:2145, the as-of-year note is at src/main.ts:2148). The page no longer names the smoothstep interpolation, so that concept was replaced. The range also rewords the Exhibit 5 ML-KEM verdict to 'no known practical quantum attack' with hybrid and crypto-agile advice; no exhibit asserts the old wording."
     },
     "crypto-lab-harvest-vault": {
       "commit": "f7d1088b4653d391f419e3cb9183b2ef3c266a4d",
@@ -21265,13 +21255,8 @@
       "reviewScope": "complete"
     },
     "crypto-lab-key-exchange": {
-      "commit": "8ab49c7d810709eef73291d3eeda70102ea4b00b",
-      "reviewed": "2026-11-15",
-      "anchorsUnchangedAt": {
-        "commit": "66a96bc6ec7a8076f7ae28cc468f8aac83051361",
-        "checked": "2026-11-17",
-        "basis": "anchored-blobs-identical"
-      },
+      "commit": "9c97f92614c5123d928d67f21eea61562a15b32a",
+      "reviewed": "2026-12-01",
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -21334,7 +21319,7 @@
             "AES-GCM"
           ],
           "evidence": [
-            "src/ui.ts:489",
+            "src/ui.ts:490",
             "src/ui.ts:540",
             "src/ui.ts:541",
             "src/engine.ts:204",
@@ -21395,18 +21380,18 @@
           "kind": "interactive",
           "execution": "real-crypto",
           "action": "Combine the toy DH value from the earlier panel with the ML-KEM secret through HKDF.",
-          "outcome": "Displays each input and derived session key, alongside the conditional hybrid-security explanation.",
+          "outcome": "Displays each input and derived session key, alongside an explanation of how this toy combine differs from the TLS X25519MLKEM768 hybrid group.",
           "concepts": [
             "hybrid key exchange",
             "HKDF",
             "classical and post-quantum secrets",
-            "dual-PRF assumption"
+            "TLS transcript-bound key schedule"
           ],
           "evidence": [
-            "src/ui.ts:1185",
             "src/ui.ts:1186",
-            "src/ui.ts:1239",
-            "src/engine.ts:538"
+            "src/ui.ts:1187",
+            "src/ui.ts:1221",
+            "src/engine.ts:536"
           ],
           "limits": "The DH half is a toy integer, not X25519; this panel is not a production authenticated TLS handshake."
         },
@@ -21425,10 +21410,10 @@
             "quantum threat to discrete logarithm"
           ],
           "evidence": [
-            "src/ui.ts:1620",
-            "src/ui.ts:1621",
-            "src/ui.ts:1721",
-            "src/ui.ts:1837"
+            "src/ui.ts:1600",
+            "src/ui.ts:1601",
+            "src/ui.ts:1704",
+            "src/ui.ts:1820"
           ],
           "limits": "The period is found by classical brute force; no quantum Fourier transform or quantum hardware is run."
         },
@@ -21447,10 +21432,10 @@
             "Gaussian elimination"
           ],
           "evidence": [
-            "src/ui.ts:1858",
-            "src/ui.ts:1859",
-            "src/ui.ts:1864",
-            "src/ui.ts:2093"
+            "src/ui.ts:1841",
+            "src/ui.ts:1842",
+            "src/ui.ts:1847",
+            "src/ui.ts:2076"
           ],
           "limits": "q=11 and 3×3 matrices are illustrations; wrong naive elimination does not establish hardness of ML-KEM parameters."
         },
@@ -21469,10 +21454,10 @@
             "authentication limits"
           ],
           "evidence": [
-            "src/ui.ts:1386",
-            "src/ui.ts:1447",
-            "src/ui.ts:1483",
-            "src/ui.ts:1516"
+            "src/ui.ts:1366",
+            "src/ui.ts:1427",
+            "src/ui.ts:1463",
+            "src/ui.ts:1496"
           ],
           "limits": "Static context and estimates are not live protocol interoperability tests."
         },
@@ -21502,7 +21487,7 @@
           "limits": "A three-digit toy code and SHA-256 demonstration, not Bluetooth f4/f5/f6/g2 or its six-digit security probability. The original DH/Ed25519 panel remains separate."
         }
       ],
-      "reviewNote": "re-pinned 2026-11-15: diff did not touch mapped claims — 95121cd49391..8ab49c7d8107. Established mechanically, not re-read by a person: every anchored line's exact pinned text is present at this commit (27 anchors re-pointed, 0 by unique text match and 27 by arithmetic over the diff's own hunks), every verbatim section label and quoted claim the map asserts is still in the lab's source, and no UI heading was added or removed in the panel sources this range touched. Prose that paraphrases the page rather than quoting it was not re-read, so a paraphrase can go stale inside this range."
+      "reviewNote": "re-pinned 2026-12-01: 8ab49c7d8107..9c97f92614c5. By a Claude Code session at the owner's request: 16 anchors re-pointed by arithmetic over the diff's own hunks with their exact text unchanged; one anchor, the hybrid-combine security explanation, changed in the range and was re-read and re-pointed to src/ui.ts:1221. That panel no longer states the dual-PRF formal statement; it now explains how the toy combine differs from the TLS X25519MLKEM768 group (fixed mlkem_secret || x25519_secret order, transcript-bound key schedule, RFC 10024 sections 4.3 and 6), and the exhibit's outcome and concepts were updated to match. The range also scopes the Shor panel's Module-LWE quantum-hardness claim to ML-KEM's parameter sets; no exhibit asserts that wording."
     },
     "crypto-lab-key-lifecycle": {
       "commit": "aed04f6ee00e1a16d2bfba4ff79d1d96eb2beafb",

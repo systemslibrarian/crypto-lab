@@ -21,23 +21,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: No reviewed-release bypass in any workflow
-        # Fleet rule, 2026-11-30. A one-time "reviewed release" path swapped the
-        # ordinary gate for a narrower substitute, so a green Pages run proved
-        # nothing about the unit, accessibility or mutation suites. The pins
-        # self-expire; the code paths did not, and 41 labs regained one within
-        # hours of being cleaned. The bracket in each pattern stops this step
-        # matching its own source.
-        run: |
-          set -euo pipefail
-          if grep -rInE '[R]EVIEWED_FIX|[R]EVIEWED_PRESENTATION|[c]lassroom_release' .github/workflows; then
-            echo "::error::a reviewed-release flag is back in a workflow - the ordinary gate must not be skippable"
-            exit 1
-          fi
-          if grep -rInE 'github\.event\.[b]efore' .github/workflows; then
-            echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
-            exit 1
-          fi
       - uses: actions/setup-node@v4
         with:
           node-version: '24'

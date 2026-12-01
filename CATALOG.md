@@ -71,7 +71,7 @@ text a learner can read, with no interactive implementation implied.
 A `related` term is context only, never proof that a concept is taught or implemented.
 The implementation index farther down answers a different question.
 
-The exhibit map currently records **1846 sections in 250 of 269 labs**
+The exhibit map currently records **1847 sections in 250 of 269 labs**
 (242 complete lab inventories, 8 selected-section reviews).
 **COMPLETE SOURCE REVIEW** means all substantive visible sections were inventoried
 at the pinned revision; it is not a security audit or a claim about future edits.
@@ -4055,63 +4055,70 @@ An ML-KEM side-channel walkthrough — manipulating ciphertexts through the Fuji
 - **Attacks shown:** Chosen-plaintext attack `src/cards/card-rnr-blinding/view.ts:152`, Ciphertext malleability `src/components/DecapPrimer.ts:30`, Fault injection `src/cards/card-rnr-blinding/view.ts:54`, Key recovery `src/cards/card-masked-comparison/reality.ts:15`, Power analysis `src/components/ConceptPrimer.ts:25`, Side-channel (unspecified) `src/cards/card-rnr-blinding/reality.ts:5`, Timing side-channel `README.md:77`
 - **Standards body:** NIST
 - **Implementation:** hand-rolled
-- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [e66812be3d1d](https://github.com/systemslibrarian/crypto-lab-ciphertext-mirror/commit/e66812be3d1da5994c765e97eb36fca5d99917e6) reviewed 2026-10-22; 8 mapped sections.
+- **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [551fbbc54533](https://github.com/systemslibrarian/crypto-lab-ciphertext-mirror/commit/551fbbc545339dc84b7454ac8ac7f077c2f99c7e) reviewed 2026-12-01; 9 mapped sections.
   - **ML-KEM Decapsulation and Implicit Rejection** (`decapsulation-pipeline`; explanation; conceptual)
     - **Visible section:** What is ML-KEM decapsulation? — the normal flow all three cards perturb
     - **Learner action:** Open the normal-flow primer and trace ciphertext decryption, deterministic re-encryption, comparison, and accept-or-reject selection.
     - **Observed result:** Maps each replay to the comparison, failure signal, or arithmetic stage of the Fujisaki–Okamoto flow.
     - **Concepts taught:** ML-KEM decapsulation; Fujisaki-Okamoto transform; implicit rejection; K-PKE malleability
     - **Limits:** Pipeline is a primer; complete end-to-end KEM implementation is delegated to a sibling lab.
-    - **Evidence at pinned commit:** `src/main.ts:110`, `src/components/DecapPrimer.ts:16`, `src/components/DecapPrimer.ts:26`, `src/components/DecapPrimer.ts:32`, `src/components/DecapPrimer.ts:38`, `src/components/DecapPrimer.ts:44`, `src/components/DecapPrimer.ts:82`
+    - **Evidence at pinned commit:** `src/main.ts:112`, `src/components/DecapPrimer.ts:16`, `src/components/DecapPrimer.ts:26`, `src/components/DecapPrimer.ts:32`, `src/components/DecapPrimer.ts:38`, `src/components/DecapPrimer.ts:44`, `src/components/DecapPrimer.ts:87`
+  - **FNvR-style Regression Fixture** (`fnvr-fixture`; explanation; simulation)
+    - **Visible section:** FNvR-style regression fixture
+    - **Learner action:** Read the fixed-versus-random fixture beside the blinding replay: an atomic reference comparison and a deliberately leaky partial comparison, 1,000 paired synthetic samples each.
+    - **Observed result:** Reports a t-statistic for each class, showing that the test method flags the seeded leak in the partial comparison and not in the atomic reference.
+    - **Concepts taught:** fixed-versus-random leakage test; t-test; regression fixture; partial comparison leak
+    - **Limits:** A regression fixture for the test method, not a physical TVLA campaign; a below-threshold result does not prove implementation security.
+    - **Evidence at pinned commit:** `src/cards/card-rnr-blinding/view.ts:20`, `src/cards/card-rnr-blinding/view.ts:21`, `src/cards/card-rnr-blinding/view.ts:22`, `src/cards/card-rnr-blinding/view.ts:28`, `src/cards/card-rnr-blinding/view.ts:312`, `src/lib/leakage/fnvr.ts:32`, `src/lib/leakage/fnvr.ts:71`
   - **FO Re-encryption Mirror and Implementation Leakage** (`fo-side-channel-primer`; explanation; conceptual)
     - **Visible section:** The "mirror" at the center
     - **Learner action:** Open the concept primer and trace why a defensive ciphertext comparison can become a leakage point.
-    - **Observed result:** Connects ML-KEM decapsulation, masked comparison leakage, noisy failure signals, and NTT/CRT blinding as two attacks and one defense.
+    - **Observed result:** Connects ML-KEM decapsulation and the FO re-encryption comparison to the three cited papers, and states for each card how its generic toy differs from the paper it sits beside.
     - **Concepts taught:** ML-KEM; Fujisaki-Okamoto transform; comparison side channel; decryption-failure oracle; NTT blinding
-    - **Limits:** The primer maps research mechanisms; the three replay panels use synthetic traces or modeled faults.
-    - **Evidence at pinned commit:** `src/components/ConceptPrimer.ts:65`, `src/components/ConceptPrimer.ts:73`, `src/components/ConceptPrimer.ts:76`, `src/components/ConceptPrimer.ts:79`, `src/components/ConceptPrimer.ts:81`, `src/components/ConceptPrimer.ts:83`
-  - **Imperfect Decapsulation-Failure Oracle** (`imperfect-df`; interactive; simulation)
-    - **Visible section:** Imperfect DF-Oracle Replay
-    - **Learner action:** Adjust oracle error and availability, then run the adaptive recovery replay.
-    - **Observed result:** Charts recovered fraction, confidence, and queries under a noisy or intermittent simulated oracle.
-    - **Concepts taught:** ML-KEM; decapsulation failure oracle; adaptive recovery; belief propagation
-    - **Limits:** The replay models a reduced inference mechanism, not a measured attack on a device.
-    - **Evidence at pinned commit:** `src/main.ts:31`, `src/cards/card-imperfect-df-oracle/view.ts:74`, `src/cards/card-imperfect-df-oracle/view.ts:113`, `src/cards/card-imperfect-df-oracle/view.ts:200`, `src/cards/card-imperfect-df-oracle/sim.ts:76`
+    - **Limits:** The primer maps research mechanisms; each replay is a generic toy (masking, parity decoding, additive blinding), not the cited paper’s construction.
+    - **Evidence at pinned commit:** `src/components/ConceptPrimer.ts:65`, `src/components/ConceptPrimer.ts:73`, `src/components/ConceptPrimer.ts:76`, `src/components/ConceptPrimer.ts:79`, `src/components/ConceptPrimer.ts:81`, `src/components/ConceptPrimer.ts:82`, `src/components/ConceptPrimer.ts:83`
+  - **Generic Parity-Decoder Toy** (`imperfect-df`; interactive; simulation)
+    - **Visible section:** Generic Parity-Decoder Toy
+    - **Learner action:** Set the seed, the oracle error rate and a lab-only answer-availability control, then run the oracle replay.
+    - **Observed result:** Charts toy bits inferred over query count and per-component confidence as direct-bit probes and random XOR checks over 64 synthetic bits are fused by belief propagation.
+    - **Concepts taught:** decryption-failure oracle context; noisy oracle; parity checks; belief propagation
+    - **Limits:** Synthetic direct-bit and random-XOR observations, not the balanced ML-KEM predicate construction of 2026/070; it does not reproduce the paper’s query count, and the availability control is a lab extension.
+    - **Evidence at pinned commit:** `src/main.ts:31`, `src/cards/card-imperfect-df-oracle/view.ts:73`, `src/cards/card-imperfect-df-oracle/view.ts:105`, `src/cards/card-imperfect-df-oracle/view.ts:116`, `src/cards/card-imperfect-df-oracle/view.ts:192`, `src/cards/card-imperfect-df-oracle/sim.ts:77`
   - **Incomplete FO Comparison Case Studies** (`incomplete-fo-comparison`; explanation; conceptual)
     - **Visible section:** Research update: a comparison that skips the tail
-    - **Learner action:** Read the research update on unchecked ciphertext tails and an unverified v coordinate.
-    - **Observed result:** Contrasts affected implementation comparisons and deliberately faulty simulations with correctly comparing every ciphertext byte.
+    - **Learner action:** Read the research update on comparisons that skip the ciphertext tail or leave one v coordinate unverified.
+    - **Observed result:** Summarises partial recovery of ML-KEM-1024 secret coefficients from affected wolfSSL binaries (2026/1682) and its extension to one unverified v coordinate on deliberately faulty simulations (2026/2239), against comparing every ciphertext byte.
     - **Concepts taught:** FO ciphertext comparison; prefix-only validation; chosen-ciphertext oracle; ML-KEM implementation flaw
     - **Limits:** Neither this primer nor the three replays recovers a key using the reported attack; statements are pinned to cited preprints and stated conditions.
-    - **Evidence at pinned commit:** `src/components/DecapPrimer.ts:158`, `src/components/DecapPrimer.ts:161`, `src/components/DecapPrimer.ts:166`, `src/components/DecapPrimer.ts:175`, `src/components/DecapPrimer.ts:181`
-  - **Masked Comparison Leakage Replay** (`masked-comparison`; interactive; simulation)
-    - **Visible section:** Masked Comparison Leakage Replay
-    - **Learner action:** Select masking order, noise, and a target bit, then run synthetic leakage traces.
-    - **Observed result:** Plots correlation and estimated trace effort, with a resolved bit of a live ML-KEM shared secret.
-    - **Concepts taught:** ML-KEM; FO transform; masked comparison; side-channel correlation
-    - **Limits:** Trace leakage and effort are synthetic; they do not measure a physical implementation.
-    - **Evidence at pinned commit:** `src/main.ts:24`, `src/cards/card-masked-comparison/view.ts:169`, `src/cards/card-masked-comparison/view.ts:209`, `src/cards/card-masked-comparison/sim.ts:185`
+    - **Evidence at pinned commit:** `src/components/DecapPrimer.ts:163`, `src/components/DecapPrimer.ts:166`, `src/components/DecapPrimer.ts:171`, `src/components/DecapPrimer.ts:180`, `src/components/DecapPrimer.ts:186`
+  - **Generic Masking Leakage Toy** (`masked-comparison`; interactive; simulation)
+    - **Visible section:** Generic Masking Leakage Toy
+    - **Learner action:** Set the seed, noise sigma and a target synthetic decision-bit index, optionally a second sigma for Run B, then run the leakage replay.
+    - **Observed result:** Charts traces needed for 95% confidence per masking order d=0..3 for Run A (and Run B), and records which synthetic fixture bits resolve in an accumulating worksheet.
+    - **Concepts taught:** Boolean masking; masking order; side-channel correlation; trace-count estimate; FO comparison context
+    - **Limits:** A generic Boolean-share toy over a synthetic fixture bit; no ML-KEM parameter set or session key participates. The cited 2024/060 attacks shares of the ciphertext-difference vector Δbc, which this replay does not model, and trace counts are synthetic, not device measurements.
+    - **Evidence at pinned commit:** `src/main.ts:24`, `src/cards/card-masked-comparison/view.ts:138`, `src/cards/card-masked-comparison/view.ts:171`, `src/cards/card-masked-comparison/view.ts:181`, `src/cards/card-masked-comparison/view.ts:242`, `src/cards/card-masked-comparison/view.ts:288`, `src/cards/card-masked-comparison/sim.ts:177`
   - **One Masked Comparison Trace** (`masked-share-mechanism`; interactive; simulation)
     - **Visible section:** One trace, up close
-    - **Learner action:** Run masked leakage and inspect a resolved ML-KEM bit split into random shares, each share’s noisy leak, their product, and accumulating correlation.
+    - **Learner action:** Run the masking toy and inspect one synthetic fixture bit split into d+1 random shares, each share’s noisy leak, their product, and accumulating correlation.
     - **Observed result:** Shows how a higher-order distinguisher combines share leakage and why additional shares only raise trace cost in the presence of enough noise.
     - **Concepts taught:** Boolean masking; higher-order CPA; Hamming-weight leakage; Gaussian noise; product distinguisher
-    - **Limits:** The secret bit comes from real ML-KEM; per-share leakage and trace-effort estimates are seeded synthetic models, not device measurements.
-    - **Evidence at pinned commit:** `src/cards/card-masked-comparison/view.ts:374`, `src/cards/card-masked-comparison/view.ts:378`, `src/cards/card-masked-comparison/view.ts:379`, `src/components/MaskingMechanismStrip.ts:8`, `src/components/MaskingMechanismStrip.ts:9`, `src/components/MaskingMechanismStrip.ts:10`, `src/components/MaskingMechanismStrip.ts:83`, `src/components/MaskingMechanismStrip.ts:90`
-  - **NTT and CRT RNR Blinding** (`rnr-blinding`; comparison; simulation)
-    - **Visible section:** NTT + CRT RNR Blinding Replay
-    - **Learner action:** Compare seeded unblinded and blinded runs under matched noise, optionally injecting a fault.
-    - **Observed result:** Shows correlation curves and branch outcomes including integrity abort under the modelled fault.
-    - **Concepts taught:** NTT; CRT; RNR blinding; side-channel defense; fault detection
-    - **Limits:** Synthetic leakage and fault branches demonstrate direction, not device-level efficacy.
-    - **Evidence at pinned commit:** `src/main.ts:37`, `src/cards/card-rnr-blinding/view.ts:75`, `src/cards/card-rnr-blinding/view.ts:125`, `src/cards/card-rnr-blinding/view.ts:191`, `src/cards/card-rnr-blinding/sim.ts:63`
+    - **Limits:** The resolved bit is a synthetic fixture, not an ML-KEM session-key bit; per-share leakage and trace effort are seeded synthetic models, not device measurements.
+    - **Evidence at pinned commit:** `src/cards/card-masked-comparison/view.ts:333`, `src/cards/card-masked-comparison/view.ts:337`, `src/cards/card-masked-comparison/view.ts:338`, `src/components/MaskingMechanismStrip.ts:8`, `src/components/MaskingMechanismStrip.ts:9`, `src/components/MaskingMechanismStrip.ts:10`, `src/components/MaskingMechanismStrip.ts:85`, `src/components/MaskingMechanismStrip.ts:90`
+  - **Additive-Blinding Toy** (`rnr-blinding`; comparison; simulation)
+    - **Visible section:** Additive-Blinding Toy
+    - **Learner action:** Compare seeded unblinded and additively blinded runs under matched noise, optionally injecting one selected bit-flip fault.
+    - **Observed result:** Shows unblinded versus blinded correlation for a matched seed, and whether a generic duplicate-byte check aborts on the injected fault.
+    - **Concepts taught:** additive masking; side-channel defense; duplicate-computation fault check; matched A/B comparison
+    - **Limits:** Generic coefficient masking and byte-array equality, not the mixed-block NTT or redundant-modulus CRT-RNR construction of 2025/181; catching one selected fault does not establish fault coverage, and leakage is synthetic.
+    - **Evidence at pinned commit:** `src/main.ts:38`, `src/cards/card-rnr-blinding/view.ts:90`, `src/cards/card-rnr-blinding/view.ts:121`, `src/cards/card-rnr-blinding/view.ts:127`, `src/cards/card-rnr-blinding/view.ts:198`, `src/cards/card-rnr-blinding/sim.ts:65`, `src/cards/card-rnr-blinding/sim.ts:101`
   - **Tanner Graph Repairs a Noisy Guess** (`tanner-belief-propagation`; interactive; simulation)
     - **Visible section:** How parity checks repair a wrong guess (belief propagation)
     - **Learner action:** Step through six-bit variable and parity-check nodes as two checks correct a wrong channel reading.
-    - **Observed result:** Displays sum-product belief propagation used by the imperfect-oracle replay to fuse unreliable bit evidence with parity constraints.
+    - **Observed result:** Displays the sum-product belief propagation the parity-decoder toy uses to fuse unreliable bit evidence with parity constraints.
     - **Concepts taught:** Tanner graph; LDPC parity checks; sum-product belief propagation; imperfect decryption-failure oracle
     - **Limits:** The six-bit demonstration shares the model decoder; it does not recover a hardware ML-KEM key.
-    - **Evidence at pinned commit:** `src/cards/card-imperfect-df-oracle/view.ts:286`, `src/cards/card-imperfect-df-oracle/view.ts:288`, `src/components/TannerGraph.ts:7`, `src/components/TannerGraph.ts:8`, `src/components/TannerGraph.ts:39`, `src/components/TannerGraph.ts:44`, `src/components/TannerGraph.ts:49`, `src/components/TannerGraph.ts:136`
+    - **Evidence at pinned commit:** `src/cards/card-imperfect-df-oracle/view.ts:278`, `src/cards/card-imperfect-df-oracle/view.ts:280`, `src/components/TannerGraph.ts:7`, `src/components/TannerGraph.ts:8`, `src/components/TannerGraph.ts:43`, `src/components/TannerGraph.ts:44`, `src/components/TannerGraph.ts:49`, `src/components/TannerGraph.ts:136`
 
 ### CKKS Lab
 

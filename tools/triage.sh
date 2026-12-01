@@ -88,12 +88,21 @@ def walk(ss):
         walk(s.get('suites',[]))
 walk(d.get('suites',[]))
 PY
-  grep -q '"unexpected":0' "$tmp" 2>/dev/null || python3 -c "
-import json,sys,io
+  # The verdict comes from the parsed stats, not from grepping the raw JSON for
+  # `"unexpected":0`. That spelling depends on the reporter's whitespace, it
+  # cannot tell a missing report from a passing run, and tools/grep-operands.js
+  # rejects it here for a third reason: a `grep -q` whose exit code is being
+  # read as found-or-not-found. An unreadable report must NOT read as green, so
+  # a failed parse sets `fail` -- the old fallback exited 0 on any exception.
+  python3 - "$tmp" <<'VERDICT' || fail=1
+import io, json, sys
 try:
-  st=json.load(io.open('$tmp',encoding='utf-8')).get('stats',{})
-  sys.exit(1 if st.get('unexpected',0) else 0)
-except Exception: sys.exit(0)" || fail=1
+    stats = json.load(io.open(sys.argv[1], encoding='utf-8')).get('stats', {})
+except Exception as err:
+    print('  !! playwright json report unreadable:', err)
+    sys.exit(1)
+sys.exit(1 if stats.get('unexpected', 0) else 0)
+VERDICT
   rm -f "$tmp"
 fi
 

@@ -2333,6 +2333,30 @@ carry `control-names.ts`, which requires a name from `aria-labelledby`, `aria-la
 When a gate needs to prove it bites, run the negative control and read the log: in the proving
 run, every assertion ahead of the new one — axe's `label` rule included — passed.
 
+**A LAB'S ORDINARY GATE IS NOT SKIPPABLE. Never add a reviewed-release path to a workflow.**
+Set on 2026-11-30. The banned shapes are the flag names `REVIEWED_FIX` and
+`REVIEWED_PRESENTATION`, the reusable-workflow input `classroom_release`, and any condition
+on `github.event.before` — a bare push-range commit pin is the same mechanism without a
+name. Also banned: selecting a scalar by one of those flags (`node-version: ${{ FLAG && '24'
+|| '22' }}`), testing one in shell (`if [ "$REVIEWED_FIX" = "true" ]`), and `[skip ci]` in
+workflow logic. The point of each is to swap the unit, accessibility and mutation suites for
+a narrower substitute on one push, which makes a green Pages run mean nothing, and the
+substitute is exactly what review needs to see. Publish a correction by pushing it and
+letting the ordinary gate run; if the gate is wrong, fix the gate.
+
+**Why this is a standing rule and not a one-time cleanup.** A sweep removed every such path
+from all 269 labs on 2026-11-30 and **41 labs had a fresh pin within hours**, because the
+pins carry a commit SHA and self-expire: removing one fixes today and not tomorrow. The pins
+are hand-authored per lab, direct to `main`, no PR, under a "Publish the checksum-verified
+lesson correction" subject family — there is no generator file in any repo to delete, so this
+paragraph and the CI step below are the whole of the source-level fix. Each lab's gate job now
+carries a `No reviewed-release bypass in any workflow` step, placed before `npm ci`, that
+greps `.github/workflows` for those spellings and fails the job. It was proved to bite on a
+throwaway branch of `crypto-lab-dp-noise`: re-adding one pin failed the step and skipped all
+nine gates behind it (run 46574791988). Each grep pattern brackets its first character
+(`[R]EVIEWED_FIX`) so the step cannot match its own source — the first version did not, and
+failed against itself.
+
 ---
 
 ## Audit closure

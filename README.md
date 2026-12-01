@@ -571,6 +571,7 @@ Running a helper or regression fixture does not establish live-fleet coverage.
 | `node tools/knowledge-map-check.js` | learner-map navigation showing the wrong lab, broken topic search or links, inaccessible keyboard controls and horizontal overflow | every PR and push |
 | `node tools/knowledge-map-sync.js check` | the learner map serving stale cards, missing authored neighbors or invented module requirements | weekly, on demand, every PR and push |
 | `node tools/lab-dates.js check` | a card's displayed dates drifting from the repository they describe, or a package bump reading as a content update | daily, on demand; selftest only: every PR and push, on demand |
+| `bash tools/labtool.sh sync\|gates\|ciruns\|skipaudit\|bytecmp\|waitci\|safepush\|pw <slug>` | a review passing on evidence its commands did not actually produce — failures read as passes, skipped gate steps, a commit on a detached head, a deployed page assumed to match the local build. | manual |
 | `node tools/level-sync.js check` | a card shipping with no audience level, or LEVELS-REVIEW.md disagreeing with the levels the page actually filters on | every PR and push, on demand |
 | `node tools/llms-sync.js check` | llms.txt publishing a catalog size, exhibit count or concept count the catalog no longer has | every PR and push, on demand |
 | `node tools/pin-pr-check.js check` | a pin whose `commit` moves over substantive source while `reviewedCommit` stays put, which publishes anchors derived from code nobody read | every PR and push, on demand |
@@ -593,11 +594,12 @@ Running a helper or regression fixture does not establish live-fleet coverage.
 | `node tools/theme-sync.js check` | a lab drifting off its single pinned theme, or a removed theme toggle coming back | daily, on demand |
 | `node tools/tools-sync.js check` | this list drifting from the tools it describes | weekly, on demand, every PR and push |
 | `node tools/transform.mjs --dry-run <workflow.yml>` | a workflow repair discarding merge status or changing repository-specific dispatch behavior | manual |
+| `bash tools/triage.sh <slug>` | a lab being called reviewed on a subset of its gates, or on a Playwright result misread from the line reporter, which prints failures as a list that reads like passes. | manual |
 | `node tools/unpushed-census.js check` | a finished lab living only on this machine, where no deploy, no backup and no other clone can see it | manual |
 | `node tools/validate-manifest.mjs <manifest.yaml> [lab-dir] [catalog-dir]` | unsupported, inconsistent or stale claim-manifest evidence passing validation | manual |
 | `node tools/work-at-risk.js check` | committed work existing only on this laptop, and a count derived from a stale tracking ref being read as established | manual |
 
-15 of these 54 listed commands run only when someone runs them. The rest run in CI, on the cadence shown. Selftest-only runs exercise fixtures, not the live fleet. A checker nobody runs reports nothing, which is the failure every one of these was written after.
+17 of these 56 listed commands run only when someone runs them. The rest run in CI, on the cadence shown. Selftest-only runs exercise fixtures, not the live fleet. A checker nobody runs reports nothing, which is the failure every one of these was written after.
 
 Not listed above: `card-reader.js`, `card-tag.js`, `catalog-vocab.js`, `clone-source.js`, `depth-audit-export.sh`, `depth-audit-report.js`, `depth-bounded.js`, `depth-classify-worker.js`, `depth-exports.js`, `lab-pages.js`, `markup-only.js`, `moved-substantively.js`, `path-level.js`, `remote-heads.js`, `sibling-labs.js`, `teaching-extract.js`, `three-way.js`, `three-way.sh` — support code, fixtures, and one-off rewriters kept as the precise record of what was done to the fleet rather than as things to run.
 

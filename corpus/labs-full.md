@@ -1,6 +1,6 @@
 # Crypto Lab audit corpus
 
-Generated 2026-11-30T06:38:34.036Z from 269 lab record(s).
+Generated 2026-12-01T18:45:13.410Z from 269 lab record(s).
 
 Every finding must cite **commit_sha + lab slug + field**. A field printed as
 `MISSING` was not found by the generator; it is not a claim that the lab lacks it.
@@ -11,7 +11,7 @@ Every finding must cite **commit_sha + lab slug + field**. A field printed as
 - **slug**: `crypto-lab-quantum-vault-kpqc`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-quantum-vault-kpqc
 - **live**: https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/
-- **commit_sha**: `574ea07d658357549e9e5f7165042393493793db` (the commit these bytes were read from)
+- **commit_sha**: `e5f1d299efd144fc2f10e0e9d7a6c8f5e3d26395` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #003478
 - **MISSING FIELDS**: claims, mutations, verification
@@ -76,7 +76,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quantum-vault-kpqc/b
 - **slug**: `crypto-lab-key-lifecycle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-key-lifecycle
 - **live**: https://systemslibrarian.github.io/crypto-lab-key-lifecycle/
-- **commit_sha**: `f777be9721315113bf3a6ff4523f20ea57a5e5b9` (the commit these bytes were read from)
+- **commit_sha**: `414049f00b04178f860b73ce8221d942e9f2bdb2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #4DD6BF
 - **MISSING FIELDS**: mutations, verification
@@ -172,7 +172,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-key-lifecycle/blob/H
 - **slug**: `crypto-lab-compression-leak`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-compression-leak
 - **live**: https://systemslibrarian.github.io/crypto-lab-compression-leak/
-- **commit_sha**: `8b733e3c6ebb62ac7bc6f735ea3e096a11f5c34b` (the commit these bytes were read from)
+- **commit_sha**: `18937f150796eea97817097e922ba46076c1c7aa` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #F2C078
 - **MISSING FIELDS**: mutations, verification
@@ -264,7 +264,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-compression-leak/blo
 - **slug**: `crypto-lab-subliminal-channels`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-subliminal-channels
 - **live**: https://systemslibrarian.github.io/crypto-lab-subliminal-channels/
-- **commit_sha**: `25f0626928e3d5b45a43cccf47d9d94dbd787ce2` (the commit these bytes were read from)
+- **commit_sha**: `bb46b872adbe3d868ec387b3a6923391ef31569c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | STEGANOGRAPHY  ·  **level**: advanced  ·  **--accent**: #C8A6FB
 - **MISSING FIELDS**: mutations, verification
@@ -351,7 +351,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-subliminal-channels/
 - **slug**: `crypto-lab-phantom-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-phantom-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-phantom-vault/
-- **commit_sha**: `d5d8ee4d46111652849373122edf2170e8914988` (the commit these bytes were read from)
+- **commit_sha**: `582a51f93e8b910dd5db4be3a159c850cc4feb4b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #3d8ef8
 - **MISSING FIELDS**: mutations, verification
@@ -523,7 +523,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-phantom-vault/blob/H
 - **slug**: `crypto-lab-corrupted-oracle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-corrupted-oracle
 - **live**: https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/
-- **commit_sha**: `41280b1d36415d3255b4f8b6ff75f25fa9d9e3c0` (the commit these bytes were read from)
+- **commit_sha**: `d25042ca4cb24a1b42789f07db077e3446eb763a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | RANDOMNESS  ·  **level**: advanced  ·  **--accent**: var(--green-clean)
 - **MISSING FIELDS**: mutations, verification
@@ -746,7 +746,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-corrupted-oracle/blo
 - **slug**: `crypto-lab-air-stream`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-air-stream
 - **live**: https://systemslibrarian.github.io/crypto-lab-air-stream/
-- **commit_sha**: `c83904a1a65395084403e0efcc23b018932f0825` (the commit these bytes were read from)
+- **commit_sha**: `43b0f9d19f5922c59829c5b39d7198d1c146bfc5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: spec_citations, mutations, verification
@@ -862,7 +862,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-corrupted-oracle/blo
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 4642 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 5253 bytes):
 
 ```markdown
 ## What It Is
@@ -879,7 +879,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-air-stream/blob/HEAD
 - **slug**: `crypto-lab-kpqc-pair`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kpqc-pair
 - **live**: https://systemslibrarian.github.io/crypto-lab-kpqc-pair/
-- **commit_sha**: `e5c7627f79d719e04c39f21efc615e13bdaec3cd` (the commit these bytes were read from)
+- **commit_sha**: `1d6f9a31a664d162cf752c7a431f5e7009f36992` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: mutations, verification
@@ -1092,7 +1092,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kpqc-pair/blob/HEAD/
 - **slug**: `crypto-lab-tc26-pair`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-tc26-pair
 - **live**: https://systemslibrarian.github.io/crypto-lab-tc26-pair/
-- **commit_sha**: `576a3efe3499953347b5835b8e50711ca2a5fa33` (the commit these bytes were read from)
+- **commit_sha**: `7b916e8a2ab49c23aa960f994277cd0a6f464731` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: mutations, verification
@@ -1228,7 +1228,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-tc26-pair/blob/HEAD/
 - **slug**: `crypto-lab-sm2-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sm2-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-sm2-forge/
-- **commit_sha**: `89f7bfb1ab3928e82732d13aa7cb3ad791b471ef` (the commit these bytes were read from)
+- **commit_sha**: `bdb87a5319d10ce5917fee2527473b8af60284a5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: mutations, verification
@@ -1356,7 +1356,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sm2-forge/blob/HEAD/
 - **slug**: `crypto-lab-misty-lens`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-misty-lens
 - **live**: https://systemslibrarian.github.io/crypto-lab-misty-lens/
-- **commit_sha**: `1c770605dd87b9aba3e1f3ea245505d6f6c43902` (the commit these bytes were read from)
+- **commit_sha**: `71c017eb8d4ce08cff6632dc188a6968cccc45f1` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: mutations, verification
@@ -1462,7 +1462,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-misty-lens/blob/HEAD
 - **slug**: `crypto-lab-export-grade`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-export-grade
 - **live**: https://systemslibrarian.github.io/crypto-lab-export-grade/
-- **commit_sha**: `5f7c1ee665875306484a140780c29fcdbd416fac` (the commit these bytes were read from)
+- **commit_sha**: `03e3d151310ae8df71977ecb38fcb107ae209cca` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #ff6b7f
 - **MISSING FIELDS**: mutations, verification
@@ -1793,7 +1793,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-export-grade/blob/HE
 - **slug**: `crypto-lab-drbg-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-drbg-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-drbg-arena/
-- **commit_sha**: `f17c618c8eb68e94ea0305e1550d8be2fbc55619` (the commit these bytes were read from)
+- **commit_sha**: `5af10f261ab72857cb8084bcf8a2b79bc1a983d2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -1876,7 +1876,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-drbg-arena/blob/HEAD
 - **slug**: `crypto-lab-bb84`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bb84
 - **live**: https://systemslibrarian.github.io/crypto-lab-bb84/
-- **commit_sha**: `2dbd051f8979ed3fcf9305271b1cf415abc326ee` (the commit these bytes were read from)
+- **commit_sha**: `8bc2f18fd4c7f7efd4a73194d6e7884423db7b14` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -2123,7 +2123,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bb84/blob/HEAD/READM
 - **slug**: `crypto-lab-shor`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-shor
 - **live**: https://systemslibrarian.github.io/crypto-lab-shor/
-- **commit_sha**: `9817de0ddc8b202e729374a271dc4eace7f946f8` (the commit these bytes were read from)
+- **commit_sha**: `1cee1febf9d7f21b641091d386c3487cef659586` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: var(--quantum)
 - **MISSING FIELDS**: mutations, verification
@@ -2433,7 +2433,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-shor/blob/HEAD/READM
 - **slug**: `crypto-lab-grover`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-grover
 - **live**: https://systemslibrarian.github.io/crypto-lab-grover/
-- **commit_sha**: `63c2358c3c80e9de0351b5c703c82bcb5847c7be` (the commit these bytes were read from)
+- **commit_sha**: `05ec7d3ca0cefcd09e7bdad6e9983a4922ca99cc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -2679,7 +2679,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-grover/blob/HEAD/REA
 - **slug**: `crypto-lab-model-breach`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-model-breach
 - **live**: https://systemslibrarian.github.io/crypto-lab-model-breach/
-- **commit_sha**: `0f44759e5996393c47f1cff378cc496506293b83` (the commit these bytes were read from)
+- **commit_sha**: `2e4f242c8f93c0aed7a156fb0cb80fe246eefeb0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -2760,7 +2760,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-model-breach/blob/HE
 - **slug**: `crypto-lab-iron-letter`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-iron-letter
 - **live**: https://systemslibrarian.github.io/crypto-lab-iron-letter/
-- **commit_sha**: `671a882068a079bb41ce79674c640a7438c900ca` (the commit these bytes were read from)
+- **commit_sha**: `bde96a6fe7ce7b6be722a0db1a27509a72a3f97a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PRIVACY  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -2859,7 +2859,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-iron-letter/blob/HEA
 - **slug**: `crypto-lab-shadow-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-shadow-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-shadow-vault/
-- **commit_sha**: `356a1ce3a21831ce2622e1fdc193b21c7c93a5cd` (the commit these bytes were read from)
+- **commit_sha**: `7ae786f60b796033c0c34537c6c3fc33e5073cb9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PRIVACY  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations
@@ -2930,7 +2930,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-shadow-vault/blob/HE
 - **slug**: `crypto-lab-zk-proof-lab`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-zk-proof-lab
 - **live**: https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/
-- **commit_sha**: `3cf32fcbfb2ddfca80986275c53106c676b46bb6` (the commit these bytes were read from)
+- **commit_sha**: `a063aa3a1a94bc5f0f5b09e4e63a4ee91807bd57` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -3553,7 +3553,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-zk-proof-lab/blob/HE
 - **slug**: `crypto-lab-stark-tower`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-stark-tower
 - **live**: https://systemslibrarian.github.io/crypto-lab-stark-tower/
-- **commit_sha**: `be8ed310f4edffa9494e6dc5a23452df747195ca` (the commit these bytes were read from)
+- **commit_sha**: `3cc01e688f89adc67bffd4868e70f0679c133b26` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -3895,7 +3895,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-stark-tower/blob/HEA
 - **slug**: `crypto-lab-snark-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-snark-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-snark-arena/
-- **commit_sha**: `7d720533e82e98de009531569792ec4f9299f28a` (the commit these bytes were read from)
+- **commit_sha**: `2e2bfb894c6bf2adecc8a29b912a89c3796e303e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -4237,7 +4237,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-snark-arena/blob/HEA
 - **slug**: `crypto-lab-blind-oracle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-blind-oracle
 - **live**: https://systemslibrarian.github.io/crypto-lab-blind-oracle/
-- **commit_sha**: `e500debf3b0a128a4bcd7719a46c28e2e1cc7339` (the commit these bytes were read from)
+- **commit_sha**: `2f2e032bdf53c9af19315d462ce7a7a4a3566c5a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HOMOMORPHIC  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -4324,7 +4324,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-oracle/blob/HE
 - **slug**: `crypto-lab-ckks-lab`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ckks-lab
 - **live**: https://systemslibrarian.github.io/crypto-lab-ckks-lab/
-- **commit_sha**: `8206c1b134313f7db3a3adbd4f2d89c4ac9e3c3a` (the commit these bytes were read from)
+- **commit_sha**: `b1e1efc845d032b8e5340802eabf362be0c927fa` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HOMOMORPHIC  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -4589,7 +4589,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ckks-lab/blob/HEAD/R
 - **slug**: `crypto-lab-fhe-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-fhe-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-fhe-arena/
-- **commit_sha**: `6f9606b7dd015338e3ec3f2d8bc35144606eac9f` (the commit these bytes were read from)
+- **commit_sha**: `ff0e56589195103c295a101cefd4ffb44f0d1ba8` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HOMOMORPHIC  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -4895,7 +4895,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-fhe-arena/blob/HEAD/
 - **slug**: `crypto-lab-patron-shield`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-patron-shield
 - **live**: https://systemslibrarian.github.io/crypto-lab-patron-shield/
-- **commit_sha**: `e093a84cfa36be947823753e1980c418093abfbe` (the commit these bytes were read from)
+- **commit_sha**: `6b197e513ab769b8919c7b932caeafce207ecd99` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, spec_citations, verification
@@ -5176,7 +5176,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-patron-shield/blob/H
 - **slug**: `crypto-lab-vss-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-vss-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-vss-gate/
-- **commit_sha**: `0efa289b1c60fa11f576f61c9c8e1d19a9186a23` (the commit these bytes were read from)
+- **commit_sha**: `a9c84353805b43f7a62deef7250b7f7ed44e665c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: hsl(33 98% 62%)
 - **MISSING FIELDS**: mutations, verification
@@ -5391,7 +5391,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-vss-gate/blob/HEAD/R
 - **slug**: `crypto-lab-dkg-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dkg-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-dkg-gate/
-- **commit_sha**: `7be618272990fe3d1accbdf0655bb1dbb9fe5754` (the commit these bytes were read from)
+- **commit_sha**: `1e1bf1f7658e3415db58783949b347a60f18e6c8` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #4a9dd6
 - **MISSING FIELDS**: claims, mutations, verification
@@ -5458,7 +5458,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dkg-gate/blob/HEAD/R
 - **slug**: `crypto-lab-garbled-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-garbled-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-garbled-gate/
-- **commit_sha**: `c41bfdb81046c766983670b92dbcd7095ac1238e` (the commit these bytes were read from)
+- **commit_sha**: `e35ab07bc229c08372e53718b8da2b3b08b50b52` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #7c8aff
 - **MISSING FIELDS**: mutations, verification
@@ -5704,7 +5704,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-garbled-gate/blob/HE
 - **slug**: `crypto-lab-silent-tally`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-silent-tally
 - **live**: https://systemslibrarian.github.io/crypto-lab-silent-tally/
-- **commit_sha**: `36d277da26481a2e01f372f8047a769ff6fd7fe7` (the commit these bytes were read from)
+- **commit_sha**: `ac4e9ff645304d6d36719b3ff1e08df43fc5b3a2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -5952,7 +5952,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-silent-tally/blob/HE
 - **slug**: `crypto-lab-frost-threshold`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-frost-threshold
 - **live**: https://systemslibrarian.github.io/crypto-lab-frost-threshold/
-- **commit_sha**: `1bbbdd2ad676ed99a89c5b594bd3efaebce994d0` (the commit these bytes were read from)
+- **commit_sha**: `178b4f5d0a8c57e283a0f42dc64276ee9ad8b44f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #06b6d4
 - **MISSING FIELDS**: verification
@@ -6114,7 +6114,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-frost-threshold/blob
 - **slug**: `crypto-lab-dilithium-seal`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dilithium-seal
 - **live**: https://systemslibrarian.github.io/crypto-lab-dilithium-seal/
-- **commit_sha**: `303f7f55cc7773c377272d1320e5aba7434f6477` (the commit these bytes were read from)
+- **commit_sha**: `44b4428b2cc2f6c547d81eb10879e27d8fca200b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #9182f3
 - **MISSING FIELDS**: mutations, verification
@@ -6133,7 +6133,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-frost-threshold/blob
 
 **Implements**: Ed25519 `src/bench/runner.ts:111`, ML-DSA `src/crypto/mldsa.ts:47`, SHA-256 `src/crypto/seal.ts:49`
 
-**Attacks shown**: Lattice reduction `src/data/sources.ts:74`, Timing side-channel `src/data/runtime.ts:90`
+**Attacks shown**: Lattice reduction `src/data/sources.ts:125`, Timing side-channel `src/data/runtime.ts:90`
 
 **Comment-only (named in code comments, not executed)**: NTT `src/data/parameters.ts:33`
 
@@ -6145,28 +6145,28 @@ Full README: https://github.com/systemslibrarian/crypto-lab-frost-threshold/blob
 
 **Spec citations, exactly as written**:
 
-- `10.46586/tches.v2026.i4.397-422` — first seen src/data/sources.ts:119 (1×)
-- `10.6028/NIST.FIPS.204` — first seen src/data/sources.ts:130 (1×)
-- `10.6028/NIST.IR.8240` — first seen src/data/sources.ts:221 (1×)
-- `10.6028/NIST.IR.8547` — first seen src/data/sources.ts:205 (1×)
+- `10.46586/tches.v2026.i4.397-422` — first seen src/data/sources.ts:132 (1×)
+- `10.6028/NIST.FIPS.204` — first seen src/data/sources.ts:143 (1×)
+- `10.6028/NIST.IR.8240` — first seen src/data/sources.ts:234 (1×)
+- `10.6028/NIST.IR.8547` — first seen src/data/sources.ts:218 (1×)
 - `CHES 2026` — first seen README.md:79 (2×)
 - `doi.org/10.6028/NIST.FIPS.204` — first seen src/data/sources.ts:98 (1×)
-- `ePrint 2026/2091` — first seen README.md:527 (1×)
+- `ePrint 2026/2091` — first seen README.md:531 (1×)
 - `ePrint 2026/607` — first seen README.md:79 (2×)
-- `eprint.iacr.org/2026/2091` — first seen README.md:527 (1×)
+- `eprint.iacr.org/2026/2091` — first seen README.md:531 (1×)
 - `eprint.iacr.org/2026/607` — first seen README.md:79 (2×)
-- `FIPS 140` — first seen README.md:333 (3×)
+- `FIPS 140` — first seen README.md:337 (3×)
 - `FIPS 180-4` — first seen scripts/fetch-acvp-vectors.mjs:77 (1×)
 - `FIPS 202` — first seen scripts/fetch-acvp-vectors.mjs:77 (1×)
-- `FIPS 203` — first seen README.md:555 (4×)
-- `FIPS 204` — first seen README.md:5 (83×)
-- `FIPS 205` — first seen README.md:554 (4×)
+- `FIPS 203` — first seen README.md:559 (4×)
+- `FIPS 204` — first seen README.md:5 (84×)
+- `FIPS 205` — first seen README.md:558 (4×)
 - `fips140` — first seen src/data/runtime.ts:53 (1×)
-- `fips203` — first seen src/data/sources.ts:145 (1×)
+- `fips203` — first seen src/data/sources.ts:158 (1×)
 - `FIPS204` — first seen scripts/fetch-acvp-vectors.mjs:112 (21×)
-- `fips205` — first seen src/data/sources.ts:155 (1×)
+- `fips205` — first seen src/data/sources.ts:168 (1×)
 - `NIST IR 8240` — first seen README.md:37 (4×)
-- `NIST IR 8547` — first seen README.md:97 (3×)
+- `NIST IR 8547` — first seen README.md:101 (3×)
 - `RFC 4180` — first seen src/bench/export.ts:130 (1×)
 - `RFC 8702` — first seen scripts/fetch-acvp-vectors.mjs:90 (2×)
 
@@ -6414,7 +6414,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-frost-threshold/blob
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 35104 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 36252 bytes):
 
 ```markdown
 ## What It Is
@@ -6433,7 +6433,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dilithium-seal/blob/
 - **slug**: `crypto-lab-ratchet-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ratchet-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-ratchet-wire/
-- **commit_sha**: `900b7b05691b838403e7a2e520d7ad6a24e9f67f` (the commit these bytes were read from)
+- **commit_sha**: `cb7e74989d633f6ebee3a40cb0cc291363a5dfe9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -6511,7 +6511,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ratchet-wire/blob/HE
 - **slug**: `crypto-lab-kyber-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kyber-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-kyber-vault/
-- **commit_sha**: `6c4e9e2156692a75fe3054def22ad5ee92aa89a4` (the commit these bytes were read from)
+- **commit_sha**: `ae6b2c5041568efcfee839f83f354f1ec41780c7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #4de6b2
 - **MISSING FIELDS**: mutations, verification
@@ -6619,7 +6619,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kyber-vault/blob/HEA
 - **slug**: `crypto-lab-iron-serpent`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-iron-serpent
 - **live**: https://systemslibrarian.github.io/crypto-lab-iron-serpent/
-- **commit_sha**: `5efcc25c2f3b05fbfa848e7ba9f3546bca43f900` (the commit these bytes were read from)
+- **commit_sha**: `b4078a30e67e28fa33cd8dc06c87a23b6d2e085b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: var(--gold)
 - **MISSING FIELDS**: claims, mutations, verification
@@ -6683,7 +6683,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-iron-serpent/blob/HE
 - **slug**: `crypto-lab-world-ciphers`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-world-ciphers
 - **live**: https://systemslibrarian.github.io/crypto-lab-world-ciphers/
-- **commit_sha**: `d906d321bf9e4eb646e130a62844c35a1aaceb80` (the commit these bytes were read from)
+- **commit_sha**: `4f6a8d0d3f515927126592b301f077a7a7f2908d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: beginner  ·  **--accent**: #63b3ed
 - **MISSING FIELDS**: mutations, verification
@@ -6952,7 +6952,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-world-ciphers/blob/H
 - **slug**: `crypto-lab-shamir-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-shamir-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-shamir-gate/
-- **commit_sha**: `ff10a395da39284b76935a740b7a72579d468739` (the commit these bytes were read from)
+- **commit_sha**: `d76de5ea6cd86f7ec398de934762b8cc658414d0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -7227,7 +7227,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-shamir-gate/blob/HEA
 - **slug**: `crypto-lab-dead-sea-cipher`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dead-sea-cipher
 - **live**: https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/
-- **commit_sha**: `579af2521994dc0f5e3bab0d3ae49bb523909f5a` (the commit these bytes were read from)
+- **commit_sha**: `445a6792d3cbffb0280de481ada63eddde53c52a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HISTORICAL  ·  **level**: beginner  ·  **--accent**: #c4956a
 - **MISSING FIELDS**: verification
@@ -7685,7 +7685,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dead-sea-cipher/blob
 - **slug**: `crypto-lab-sphincs-ledger`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sphincs-ledger
 - **live**: https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/
-- **commit_sha**: `6296ac9de7350522998645ec8bbb8b6b6c66c943` (the commit these bytes were read from)
+- **commit_sha**: `c7ce9fbfdcdc9d296ba4922f8c502d0f195b2489` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -7844,7 +7844,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sphincs-ledger/blob/
 - **slug**: `crypto-lab-biham-lens`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-biham-lens
 - **live**: https://systemslibrarian.github.io/crypto-lab-biham-lens/
-- **commit_sha**: `8a61afface21826603cbbdf10f1023c761d02917` (the commit these bytes were read from)
+- **commit_sha**: `180847bea6c24ea26927310268e6a6ae5dc864b1` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -8250,7 +8250,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-biham-lens/blob/HEAD
 - **slug**: `crypto-lab-hybrid-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hybrid-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-hybrid-wire/
-- **commit_sha**: `b660818cb02b088c5751d63d4f9545e0be303f9e` (the commit these bytes were read from)
+- **commit_sha**: `d490d1908a8d7fbc8095d48b0e15f9c73e187fee` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -8320,7 +8320,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-wire/blob/HEA
 - **slug**: `crypto-lab-downgrade-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-downgrade-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-downgrade-wire/
-- **commit_sha**: `436302324adc88a20e1f374f5bbc7844ba41f4fa` (the commit these bytes were read from)
+- **commit_sha**: `1a527b59346552e0dd7c76b3013a3508703457f4` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE | ATTACKS  ·  **level**: beginner  ·  **--accent**: #9f1239
 - **MISSING FIELDS**: claims, mutations, verification
@@ -8403,7 +8403,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-downgrade-wire/blob/
 - **slug**: `crypto-lab-babel-hash`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-babel-hash
 - **live**: https://systemslibrarian.github.io/crypto-lab-babel-hash/
-- **commit_sha**: `76b9887e4d75306b8344f84340ffad968e2d0841` (the commit these bytes were read from)
+- **commit_sha**: `02e98c5ae478e254d1ca587d67ca2d293084c395` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #6ecfff
 - **MISSING FIELDS**: mutations, verification
@@ -8452,10 +8452,10 @@ Full README: https://github.com/systemslibrarian/crypto-lab-downgrade-wire/blob/
 - **Wrong tool for passwords:** plain hashes are deliberately fast; password storage needs a slow KDF such as bcrypt, scrypt, or Argon2id.
 - **Timing leaks:** a secret-dependent early-exit comparison can leak information under a repeatable timing oracle. Delegating HMAC verification to WebCrypto avoids a hand-written string comparison, but the WebCrypto specification does not guarantee constant-time behavior.
 - **Over-truncation:** shortening a digest below the needed security level weakens collision and preimage resistance.
-- **Hash is not authentication:** a bare hash only protects integrity when its full input is trusted; authenticating data needs a keyed construction like HMAC.
+- **Hash is not authentication:** compare a fresh digest of the data with an expected digest obtained separately from a trusted or authenticated source. A bare digest does not authenticate the sender. Use a MAC or digital signature when the source must be authenticated.
 ```
 
-**Claims tested** (demos/babel-hash/e2e/claims.spec.ts, 22 test(s)):
+**Claims tested** (demos/babel-hash/e2e/claims.spec.ts, 23 test(s)):
 
 - `(assertions outside a test block)` — demos/babel-hash/e2e/claims.spec.ts:67
     - :67 `toBe` expected `right.length` _(expression)_
@@ -8623,10 +8623,16 @@ Full README: https://github.com/systemslibrarian/crypto-lab-downgrade-wire/blob/
     - :730 `toHaveAttribute` expected `'max', '15'` _(expression)_
     - :732 `toContainText` expected `'16 input bits'` _(literal)_
     - :734 `toHaveCount` expected `0` _(literal)_
+- `digest targets meet the 24px minimum and preserve keyboard focus at ${width}px` — demos/babel-hash/e2e/claims.spec.ts:738
+    - :742 `toHaveCount` expected `512` _(literal)_
+    - :749 `expect` expected _no expected value_ _(none)_
+    - :753 `expect` expected _no expected value_ _(none)_
+    - :754 `toContainText` expected `'flipped because'` _(literal)_
+    - :755 `expect` expected _no expected value_ _(none)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 8863 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 8974 bytes):
 
 ```markdown
 ## What It Is
@@ -8643,7 +8649,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-babel-hash/blob/HEAD
 - **slug**: `crypto-lab-aes-modes`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-aes-modes
 - **live**: https://systemslibrarian.github.io/crypto-lab-aes-modes/
-- **commit_sha**: `83cfc29d78a800ade809dcfbeb4de9ca201a689f` (the commit these bytes were read from)
+- **commit_sha**: `2f385f7c82157fffd6762c8345a41a9520b953c9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #2563eb
 - **MISSING FIELDS**: verification
@@ -8860,7 +8866,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-aes-modes/blob/HEAD/
 - **slug**: `crypto-lab-rsa-educational`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-rsa-educational
 - **live**: https://systemslibrarian.github.io/crypto-lab-rsa-educational/
-- **commit_sha**: `2a09c5679420fedde3ca1aad92b62644744654f9` (the commit these bytes were read from)
+- **commit_sha**: `5a065655882bd47c02210d188bc7285427ca7634` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #f59e0b
 - **MISSING FIELDS**: mutations, verification
@@ -9113,7 +9119,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rsa-educational/blob
 - **slug**: `crypto-lab-rsa-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-rsa-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-rsa-forge/
-- **commit_sha**: `570c26485445d1d576268c07fd52ac2b4665bf51` (the commit these bytes were read from)
+- **commit_sha**: `bbf35a1cfd754fd1a5ea160dbe365da0f6cb344c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -9685,7 +9691,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rsa-forge/blob/HEAD/
 - **slug**: `crypto-lab-curve-lens`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-curve-lens
 - **live**: https://systemslibrarian.github.io/crypto-lab-curve-lens/
-- **commit_sha**: `397db95828184c77ce8fd864b89a9b967ca16aa9` (the commit these bytes were read from)
+- **commit_sha**: `aff746fe4f6d9f15bfee4af1778da59af03957f7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: intermediate  ·  **--accent**: #b04f21
 - **MISSING FIELDS**: mutations, verification
@@ -9716,23 +9722,25 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rsa-forge/blob/HEAD/
 
 **Spec citations, exactly as written**:
 
+- `doi.org/10.6028/NIST.SP.800-56Ar3` — first seen README.md:33 (1×)
 - `ePrint 2026/3020` — first seen README.md:26 (2×)
 - `FIPS 186-4` — first seen README.md:76 (7×)
-- `FIPS 186-5` — first seen README.md:78 (3×)
+- `FIPS 186-5` — first seen README.md:78 (2×)
 - `FIPS 203` — first seen README.md:17 (1×)
-- `NIST SP 800-186` — first seen README.md:76 (1×)
+- `NIST SP 800-186` — first seen README.md:76 (2×)
 - `NIST SP 800-56A` — first seen src/realcurve.ts:63 (1×)
+- `NIST SP 800-56A Rev. 3` — first seen README.md:33 (1×)
 - `RFC 10024` — first seen README.md:13 (2×)
 - `RFC 5639` — first seen README.md:9 (22×)
 - `RFC 5903` — first seen README.md:24 (5×)
 - `RFC 7027` — first seen README.md:9 (14×)
 - `RFC 7748` — first seen README.md:24 (13×)
-- `RFC 9846` — first seen README.md:13 (2×)
+- `RFC 9846` — first seen README.md:13 (3×)
 - `rfc10024` — first seen README.md:13 (2×)
 - `RFC5639` — first seen src/brainpool.ts:32 (13×)
 - `RFC7027` — first seen src/brainpool.ts:50 (13×)
 - `rfc7748` — first seen README.md:32 (16×)
-- `rfc9846` — first seen README.md:13 (1×)
+- `rfc9846` — first seen README.md:13 (2×)
 - `SP 800-186` — first seen README.md:78 (3×)
 - `SP 800-56A` — first seen README.md:24 (4×)
 
@@ -9740,7 +9748,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rsa-forge/blob/HEAD/
 
 ```text
 - **Low-order peer input in X25519.** A small-order public input removes the other party's contribution: the clamped X25519 operation has an all-zero raw output, not a shared value that reveals bits of its private scalar. An implementation may reject this result, as the library used here does. Protocols must not assume contributory behavior; [RFC 7748 §§6.1 and 7](https://www.rfc-editor.org/rfc/rfc7748.html#section-7) permits an all-zero check and explains why a KDF may need to bind both public keys. Panel 5 exchanges self-generated valid public keys and does not accept an attacker-chosen input.
-- **Reuse of ephemeral scalars.** ECDH is designed for one-time use per session. Reusing the same ephemeral private scalar across multiple exchanges eliminates forward secrecy and, if combined with additional oracle access, can expose the scalar entirely.
+- **Reuse of ephemeral scalars.** Generate a fresh private scalar for each ephemeral exchange and erase it when the protocol allows. If a reused scalar is later exposed, recordings of exchanges that used it can expose their shared secrets. The protocol and the types of compromised keys determine which sessions are affected. See [NIST SP 800-56A Rev. 3 §5.6.3.3](https://doi.org/10.6028/NIST.SP.800-56Ar3) and [RFC 9846 Appendix F.1](https://www.rfc-editor.org/rfc/rfc9846#appendix-F.1).
 - **Scalar generation from a weak RNG.** The security of the entire scheme depends on the private scalar being drawn from a cryptographically uniform distribution. A biased or predictable RNG (e.g., a seeded PRNG, `Math.random()`) reduces the effective key space and makes the scalar recoverable.
 - **Timing side-channel in scalar multiplication.** A variable-time double-and-add loop leaks secret scalar bits through execution timing. @noble/curves aims for algorithmic constant-time behavior, but JavaScript BigInt, JIT and GC do not provide an end-to-end timing guarantee. The UI reports algorithm and public parameter size, not measured iterations. See the [noble-curves security documentation](https://github.com/paulmillr/noble-curves#security).
 - **Conflating the shared point with a symmetric key.** The x-coordinate of the ECDH shared point is not uniformly distributed and must be passed through a KDF (e.g., HKDF) before use as an AES or ChaCha20 key. Using the raw coordinate directly is a protocol error present in numerous real-world implementations.
@@ -9786,183 +9794,184 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rsa-forge/blob/HEAD/
     - :210 `toMatch` expected _no expected value_ _(none)_
     - :213 `toBe` expected `'✓'` _(literal)_
     - :217 `expect` expected _no expected value_ _(none)_
-    - :218 `expect` expected _no expected value_ _(none)_
-    - :219 `expect` expected _no expected value_ _(none)_
-    - :220 `expect` expected _no expected value_ _(none)_
-- `Panel 2: the double-and-add trace chains and its final accumulator is the headline k·G` — e2e/claims.spec.ts:223
-    - :228 `toHaveText` expected `'13 · G'` _(literal)_
-    - :240 `expect` expected _no expected value_ _(none)_
-    - :244 `toBe` expected _no expected value_ _(none)_
-    - :248 `toBe` expected `'O'` _(literal)_
-    - :256 `toBe` expected `steps.length` _(expression)_
-    - :257 `toBe` expected `bits.length` _(expression)_
-    - :258 `toBe` expected `[...bits].filter((bit) => bit === '1').length` _(expression)_
-    - :261 `toBe` expected `headline` _(expression)_
-- `Panel 2: each rejected scalar reaches the error card naming its own cause, and a good one clears it` — e2e/claims.spec.ts:264
-    - :269 `toHaveClass` expected `/is-active/` _(regex)_
-    - :276 `toBeVisible` expected _no expected value_ _(none)_
-    - :277 `toContainText` expected `'Scalar must be in [1, n-1] for P-256.'` _(literal)_
-    - :279 `toContainText` expected `'Public point (x, y)'` _(literal)_
-    - :280 `toHaveCount` expected `0` _(literal)_
-    - :286 `toContainText` expected `'Scalar must be in [1, n-1] for P-256.'` _(literal)_
-    - :291 `toContainText` expected `'Curve25519 real mode expects a 32-byte scalar in hex.'` _(literal)_
-    - :295 `toContainText` expected `'Hex input must contain an even number of hexadecimal'` _(literal)_
-    - :299 `toHaveCount` expected `0` _(literal)_
-    - :300 `toContainText` expected `'32-byte u-coordinate'` _(literal)_
-    - :302 `toMatch` expected `/^[0-9a-f]{64}$/` _(regex)_
-- `Panel 3: the recovered scalar reproduces the published challenge point and the step count equals k` — e2e/claims.spec.ts:307
-    - :314 `expect` expected _no expected value_ _(none)_
-    - :318 `toMatch` expected `POINT` _(expression)_
-    - :321 `toContainText` expected `'Press'` _(literal)_
-    - :324 `toContainText` expected `'Solved', { timeout: 30_000 }` _(expression)_
-    - :331 `toBe` expected `k` _(expression)_
-    - :332 `expect` expected _no expected value_ _(none)_
-    - :333 `expect` expected _no expected value_ _(none)_
-    - :338 `expect` expected _no expected value_ _(none)_
-    - :339 `toBe` expected `publishedQ` _(expression)_
-    - :340 `expect` expected _no expected value_ _(none)_
+    - :218 `toContainText` expected _no expected value_ _(none)_
+    - :221 `expect` expected _no expected value_ _(none)_
+    - :222 `expect` expected _no expected value_ _(none)_
+    - :223 `expect` expected _no expected value_ _(none)_
+- `Panel 2: the double-and-add trace chains and its final accumulator is the headline k·G` — e2e/claims.spec.ts:226
+    - :231 `toHaveText` expected `'13 · G'` _(literal)_
+    - :243 `expect` expected _no expected value_ _(none)_
+    - :247 `toBe` expected _no expected value_ _(none)_
+    - :251 `toBe` expected `'O'` _(literal)_
+    - :259 `toBe` expected `steps.length` _(expression)_
+    - :260 `toBe` expected `bits.length` _(expression)_
+    - :261 `toBe` expected `[...bits].filter((bit) => bit === '1').length` _(expression)_
+    - :264 `toBe` expected `headline` _(expression)_
+- `Panel 2: each rejected scalar reaches the error card naming its own cause, and a good one clears it` — e2e/claims.spec.ts:267
+    - :272 `toHaveClass` expected `/is-active/` _(regex)_
+    - :279 `toBeVisible` expected _no expected value_ _(none)_
+    - :280 `toContainText` expected `'Scalar must be in [1, n-1] for P-256.'` _(literal)_
+    - :282 `toContainText` expected `'Public point (x, y)'` _(literal)_
+    - :283 `toHaveCount` expected `0` _(literal)_
+    - :289 `toContainText` expected `'Scalar must be in [1, n-1] for P-256.'` _(literal)_
+    - :294 `toContainText` expected `'Curve25519 real mode expects a 32-byte scalar in hex.'` _(literal)_
+    - :298 `toContainText` expected `'Hex input must contain an even number of hexadecimal'` _(literal)_
+    - :302 `toHaveCount` expected `0` _(literal)_
+    - :303 `toContainText` expected `'32-byte u-coordinate'` _(literal)_
+    - :305 `toMatch` expected `/^[0-9a-f]{64}$/` _(regex)_
+- `Panel 3: the recovered scalar reproduces the published challenge point and the step count equals k` — e2e/claims.spec.ts:310
+    - :317 `expect` expected _no expected value_ _(none)_
+    - :321 `toMatch` expected `POINT` _(expression)_
+    - :324 `toContainText` expected `'Press'` _(literal)_
+    - :327 `toContainText` expected `'Solved', { timeout: 30_000 }` _(expression)_
+    - :334 `toBe` expected `k` _(expression)_
+    - :335 `expect` expected _no expected value_ _(none)_
+    - :336 `expect` expected _no expected value_ _(none)_
     - :341 `expect` expected _no expected value_ _(none)_
-- `Panel 3: "New secret" clears the solved verdict and the search re-arms against the new challenge` — e2e/claims.spec.ts:344
-    - :353 `toContainText` expected `'Solved', { timeout: 30_000 }` _(expression)_
-    - :357 `toContainText` expected `'Solved'` _(literal)_
-    - :358 `toContainText` expected `'Press'` _(literal)_
-    - :366 `toContainText` expected `'Solved', { timeout: 30_000 }` _(expression)_
-    - :368 `toBe` expected `newQ` _(expression)_
-    - :369 `expect` expected _no expected value_ _(none)_
-- `Panel 5 (toy): a·B, b·A and the shared-dot verdict are one and the same point` — e2e/claims.spec.ts:374
-    - :393 `toBe` expected `b` _(expression)_
-    - :394 `toBe` expected `bPublic` _(expression)_
-    - :398 `toBe` expected `aB` _(expression)_
-    - :400 `toBe` expected `'✓ Both reach ${aB}'` _(expression)_
-    - :401 `expect` expected _no expected value_ _(none)_
-    - :408 `toBe` expected `true` _(expression)_
-    - :412 `toContainText` expected `'secret a ='` _(literal)_
-    - :416 `expect` expected _no expected value_ _(none)_
-- `Panel 5 (real): the shared secret equals both parties’ own values on every curve` — e2e/claims.spec.ts:432
-    - :454 `toBe` expected _no expected value_ _(none)_
-    - :457 `toBe` expected `bobPublic` _(expression)_
-    - :459 `toBe` expected `bobShared` _(expression)_
-    - :460 `toBe` expected _no expected value_ _(none)_
-    - :463 `toContainText` expected `'✓ Yes — both parties derived the same secret'` _(literal)_
-    - :464 `toHaveClass` expected `/is-error/` _(regex)_
-    - :467 `toMatch` expected `/^[0-9a-f]{64}$/` _(regex)_
-    - :468 `expect` expected _no expected value_ _(none)_
-    - :474 `toBe` expected `true` _(expression)_
-    - :475 `toBe` expected `130` _(literal)_
-    - :480 `toMatch` expected `/^04[0-9a-f]{128}$/` _(regex)_
-    - :481 `toBe` expected `headline` _(expression)_
-    - :482 `toBe` expected `headline` _(expression)_
-    - :483 `toContainText` expected `'x-coordinate alone'` _(literal)_
-    - :486 `toContainText` expected `'there is no y to discard'` _(literal)_
-    - :490 `toContainText` expected `'In production Z is run through a KDF'` _(literal)_
-    - :494 `toHaveText` expected `headline` _(expression)_
-    - :498 `toBe` expected `nextBob` _(expression)_
-    - :499 `toBe` expected `nextAlice` _(expression)_
-    - :500 `toContainText` expected `'✓ Yes'` _(literal)_
-    - :505 `expect` expected _no expected value_ _(none)_
-    - :511 `toContainText` expected `'Teaching view'` _(literal)_
-    - :512 `toContainText` expected _no expected value_ _(none)_
-- `no element carrying the hidden attribute is actually rendered` — e2e/claims.spec.ts:524
-    - :536 `toEqual` expected `[]` _(expression)_
-- `Panel 1 (reals): the chord really passes through P, Q and the third point, which reflects onto the sum` — e2e/claims.spec.ts:558
-    - :563 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
-    - :564 `toHaveClass` expected `/is-active/` _(regex)_
-    - :565 `toBeVisible` expected _no expected value_ _(none)_
-    - :599 `toContainText` expected `'P+Q'` _(literal)_
-    - :603 `expect` expected _no expected value_ _(none)_
-    - :605 `toHaveLength` expected `4` _(literal)_
-    - :610 `expect` expected _no expected value_ _(none)_
+    - :342 `toBe` expected `publishedQ` _(expression)_
+    - :343 `expect` expected _no expected value_ _(none)_
+    - :344 `expect` expected _no expected value_ _(none)_
+- `Panel 3: "New secret" clears the solved verdict and the search re-arms against the new challenge` — e2e/claims.spec.ts:347
+    - :356 `toContainText` expected `'Solved', { timeout: 30_000 }` _(expression)_
+    - :360 `toContainText` expected `'Solved'` _(literal)_
+    - :361 `toContainText` expected `'Press'` _(literal)_
+    - :369 `toContainText` expected `'Solved', { timeout: 30_000 }` _(expression)_
+    - :371 `toBe` expected `newQ` _(expression)_
+    - :372 `expect` expected _no expected value_ _(none)_
+- `Panel 5 (toy): a·B, b·A and the shared-dot verdict are one and the same point` — e2e/claims.spec.ts:377
+    - :396 `toBe` expected `b` _(expression)_
+    - :397 `toBe` expected `bPublic` _(expression)_
+    - :401 `toBe` expected `aB` _(expression)_
+    - :403 `toBe` expected `'✓ Both reach ${aB}'` _(expression)_
+    - :404 `expect` expected _no expected value_ _(none)_
+    - :411 `toBe` expected `true` _(expression)_
+    - :415 `toContainText` expected `'secret a ='` _(literal)_
+    - :419 `expect` expected _no expected value_ _(none)_
+- `Panel 5 (real): the shared secret equals both parties’ own values on every curve` — e2e/claims.spec.ts:435
+    - :457 `toBe` expected _no expected value_ _(none)_
+    - :460 `toBe` expected `bobPublic` _(expression)_
+    - :462 `toBe` expected `bobShared` _(expression)_
+    - :463 `toBe` expected _no expected value_ _(none)_
+    - :466 `toContainText` expected `'✓ Yes — both parties derived the same secret'` _(literal)_
+    - :467 `toHaveClass` expected `/is-error/` _(regex)_
+    - :470 `toMatch` expected `/^[0-9a-f]{64}$/` _(regex)_
+    - :471 `expect` expected _no expected value_ _(none)_
+    - :477 `toBe` expected `true` _(expression)_
+    - :478 `toBe` expected `130` _(literal)_
+    - :483 `toMatch` expected `/^04[0-9a-f]{128}$/` _(regex)_
+    - :484 `toBe` expected `headline` _(expression)_
+    - :485 `toBe` expected `headline` _(expression)_
+    - :486 `toContainText` expected `'x-coordinate alone'` _(literal)_
+    - :489 `toContainText` expected `'there is no y to discard'` _(literal)_
+    - :493 `toContainText` expected `'In production Z is run through a KDF'` _(literal)_
+    - :497 `toHaveText` expected `headline` _(expression)_
+    - :501 `toBe` expected `nextBob` _(expression)_
+    - :502 `toBe` expected `nextAlice` _(expression)_
+    - :503 `toContainText` expected `'✓ Yes'` _(literal)_
+    - :508 `expect` expected _no expected value_ _(none)_
+    - :514 `toContainText` expected `'Teaching view'` _(literal)_
+    - :515 `toContainText` expected _no expected value_ _(none)_
+- `no element carrying the hidden attribute is actually rendered` — e2e/claims.spec.ts:527
+    - :539 `toEqual` expected `[]` _(expression)_
+- `Panel 1 (reals): the chord really passes through P, Q and the third point, which reflects onto the sum` — e2e/claims.spec.ts:561
+    - :566 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :567 `toHaveClass` expected `/is-active/` _(regex)_
+    - :568 `toBeVisible` expected _no expected value_ _(none)_
+    - :602 `toContainText` expected `'P+Q'` _(literal)_
+    - :606 `expect` expected _no expected value_ _(none)_
+    - :608 `toHaveLength` expected `4` _(literal)_
     - :613 `expect` expected _no expected value_ _(none)_
-    - :617 `expect` expected _no expected value_ _(none)_
-    - :624 `toHaveLength` expected `1` _(literal)_
-    - :625 `expect` expected _no expected value_ _(none)_
-    - :626 `expect` expected _no expected value_ _(none)_
-    - :627 `expect` expected _no expected value_ _(none)_
+    - :616 `expect` expected _no expected value_ _(none)_
+    - :620 `expect` expected _no expected value_ _(none)_
+    - :627 `toHaveLength` expected `1` _(literal)_
     - :628 `expect` expected _no expected value_ _(none)_
+    - :629 `expect` expected _no expected value_ _(none)_
+    - :630 `expect` expected _no expected value_ _(none)_
     - :631 `expect` expected _no expected value_ _(none)_
-    - :639 `expect` expected _no expected value_ _(none)_
-    - :644 `expect` expected _no expected value_ _(none)_
-    - :645 `expect` expected _no expected value_ _(none)_
-- `Panel 3: the security-scale note is consistent with itself AND with arithmetic` — e2e/claims.spec.ts:650
-    - :656 `toBeVisible` expected _no expected value_ _(none)_
-    - :664 `toBe` expected `true` _(expression)_
-    - :666 `toBe` expected `brute / 2` _(expression)_
-    - :668 `toBe` expected `rho` _(expression)_
-    - :669 `toBe` expected `brute` _(expression)_
-    - :681 `toBe` expected _no expected value_ _(none)_
-    - :685 `toBe` expected `true` _(expression)_
-    - :686 `expect` expected _no expected value_ _(none)_
-    - :689 `toMatch` expected _no expected value_ _(none)_
-- `Panel 2: the brainpoolP256r1 shared point recomputed on screen is the RFC 7027 vector` — e2e/claims.spec.ts:709
-    - :715 `toHaveCount` expected `1` _(literal)_
-    - :719 `toBe` expected _no expected value_ _(none)_
-    - :724 `toHaveClass` expected `/is-pass/` _(regex)_
-    - :725 `toHaveClass` expected `/is-fail/` _(regex)_
-    - :726 `toBe` expected `'✓'` _(literal)_
-    - :727 `toHaveAttribute` expected `'aria-label', /: passed$/` _(expression)_
-    - :731 `toHaveCount` expected `1` _(literal)_
-- `Panel 4: the seed provenance note derives brainpool’s seeds and contrasts them with P-256` — e2e/claims.spec.ts:739
-    - :746 `toHaveAttribute` expected `'open', ''` _(expression)_
-    - :751 `toBe` expected `3` _(literal)_
-    - :752 `expect` expected _no expected value_ _(none)_
-    - :757 `toHaveCount` expected `3` _(literal)_
-    - :760 `toBe` expected `2` _(literal)_
-    - :761 `toMatch` expected `/^[0-9A-F]{40}$/` _(regex)_
-    - :762 `toBe` expected _no expected value_ _(none)_
-    - :769 `toBe` expected `second` _(expression)_
-    - :772 `toHaveText` expected _no expected value_ _(none)_
-    - :777 `expect` expected _no expected value_ _(none)_
-    - :778 `expect` expected _no expected value_ _(none)_
-    - :779 `expect` expected _no expected value_ _(none)_
+    - :634 `expect` expected _no expected value_ _(none)_
+    - :642 `expect` expected _no expected value_ _(none)_
+    - :647 `expect` expected _no expected value_ _(none)_
+    - :648 `expect` expected _no expected value_ _(none)_
+- `Panel 3: the security-scale note is consistent with itself AND with arithmetic` — e2e/claims.spec.ts:653
+    - :659 `toBeVisible` expected _no expected value_ _(none)_
+    - :667 `toBe` expected `true` _(expression)_
+    - :669 `toBe` expected `brute / 2` _(expression)_
+    - :671 `toBe` expected `rho` _(expression)_
+    - :672 `toBe` expected `brute` _(expression)_
+    - :684 `toBe` expected _no expected value_ _(none)_
+    - :688 `toBe` expected `true` _(expression)_
+    - :689 `expect` expected _no expected value_ _(none)_
+    - :692 `toMatch` expected _no expected value_ _(none)_
+- `Panel 2: the brainpoolP256r1 shared point recomputed on screen is the RFC 7027 vector` — e2e/claims.spec.ts:712
+    - :718 `toHaveCount` expected `1` _(literal)_
+    - :722 `toBe` expected _no expected value_ _(none)_
+    - :727 `toHaveClass` expected `/is-pass/` _(regex)_
+    - :728 `toHaveClass` expected `/is-fail/` _(regex)_
+    - :729 `toBe` expected `'✓'` _(literal)_
+    - :730 `toHaveAttribute` expected `'aria-label', /: passed$/` _(expression)_
+    - :734 `toHaveCount` expected `1` _(literal)_
+- `Panel 4: the seed provenance note derives brainpool’s seeds and contrasts them with P-256` — e2e/claims.spec.ts:742
+    - :749 `toHaveAttribute` expected `'open', ''` _(expression)_
+    - :754 `toBe` expected `3` _(literal)_
+    - :755 `expect` expected _no expected value_ _(none)_
+    - :760 `toHaveCount` expected `3` _(literal)_
+    - :763 `toBe` expected `2` _(literal)_
+    - :764 `toMatch` expected `/^[0-9A-F]{40}$/` _(regex)_
+    - :765 `toBe` expected _no expected value_ _(none)_
+    - :772 `toBe` expected `second` _(expression)_
+    - :775 `toHaveText` expected _no expected value_ _(none)_
     - :780 `expect` expected _no expected value_ _(none)_
+    - :781 `expect` expected _no expected value_ _(none)_
+    - :782 `expect` expected _no expected value_ _(none)_
     - :783 `expect` expected _no expected value_ _(none)_
-    - :784 `expect` expected _no expected value_ _(none)_
-    - :788 `toHaveCount` expected `1` _(literal)_
-    - :789 `toHaveAttribute` expected _no expected value_ _(none)_
-- `Panel 4: every comparison card is complete and agrees with the glossary` — e2e/claims.spec.ts:797
-    - :814 `toEqual` expected `[...scalarCurves].sort()` _(expression)_
-    - :815 `toEqual` expected `[...ecdhCurves].sort()` _(expression)_
-    - :816 `toHaveLength` expected `4` _(literal)_
-    - :840 `expect` expected _no expected value_ _(none)_
+    - :786 `expect` expected _no expected value_ _(none)_
+    - :787 `expect` expected _no expected value_ _(none)_
+    - :791 `toHaveCount` expected `1` _(literal)_
+    - :792 `toHaveAttribute` expected _no expected value_ _(none)_
+- `Panel 4: every comparison card is complete and agrees with the glossary` — e2e/claims.spec.ts:800
+    - :817 `toEqual` expected `[...scalarCurves].sort()` _(expression)_
+    - :818 `toEqual` expected `[...ecdhCurves].sort()` _(expression)_
+    - :819 `toHaveLength` expected `4` _(literal)_
     - :843 `expect` expected _no expected value_ _(none)_
-    - :848 `expect` expected _no expected value_ _(none)_
+    - :846 `expect` expected _no expected value_ _(none)_
     - :851 `expect` expected _no expected value_ _(none)_
-    - :857 `toHaveAttribute` expected _no expected value_ _(none)_
-    - :861 `expect` expected _no expected value_ _(none)_
-    - :868 `toHaveAttribute` expected `'open', ''` _(expression)_
-    - :870 `expect` expected _no expected value_ _(none)_
-    - :873 `toBe` expected `'1'` _(literal)_
-    - :874 `toBe` expected `'1'` _(literal)_
-    - :875 `toBe` expected `'1'` _(literal)_
-    - :876 `toBe` expected `'8'` _(literal)_
-- `exactly one skip link exists, it is the first tab stop, and its target renders` — e2e/claims.spec.ts:881
-    - :885 `toBeVisible` expected _no expected value_ _(none)_
-    - :889 `toHaveCount` expected `1` _(literal)_
-    - :890 `toHaveAttribute` expected `'href', '#main-content'` _(expression)_
-    - :891 `toHaveCount` expected `1` _(literal)_
-    - :898 `toBe` expected `'#main-content'` _(literal)_
-- `related-demo cross-links open the live labs, not their source repositories` — e2e/claims.spec.ts:901
-    - :905 `toBeVisible` expected _no expected value_ _(none)_
-    - :910 `expect` expected _no expected value_ _(none)_
-    - :912 `toMatch` expected _no expected value_ _(none)_
-    - :918 `expect` expected _no expected value_ _(none)_
-- `real-plane sliders retain focus and draw the doubling tangent at every selectable point` — e2e/claims.spec.ts:923
-    - :932 `expect` expected _no expected value_ _(none)_
-    - :933 `toContainText` expected `'P = Q'` _(literal)_
-    - :937 `expect` expected _no expected value_ _(none)_
-    - :938 `toHaveValue` expected `'1.2'` _(literal)_
-    - :939 `toHaveText` expected `'1.2'` _(literal)_
+    - :854 `expect` expected _no expected value_ _(none)_
+    - :860 `toHaveAttribute` expected _no expected value_ _(none)_
+    - :864 `expect` expected _no expected value_ _(none)_
+    - :871 `toHaveAttribute` expected `'open', ''` _(expression)_
+    - :873 `expect` expected _no expected value_ _(none)_
+    - :876 `toBe` expected `'1'` _(literal)_
+    - :877 `toBe` expected `'1'` _(literal)_
+    - :878 `toBe` expected `'1'` _(literal)_
+    - :879 `toBe` expected `'8'` _(literal)_
+- `exactly one skip link exists, it is the first tab stop, and its target renders` — e2e/claims.spec.ts:884
+    - :888 `toBeVisible` expected _no expected value_ _(none)_
+    - :892 `toHaveCount` expected `1` _(literal)_
+    - :893 `toHaveAttribute` expected `'href', '#main-content'` _(expression)_
+    - :894 `toHaveCount` expected `1` _(literal)_
+    - :901 `toBe` expected `'#main-content'` _(literal)_
+- `related-demo cross-links open the live labs, not their source repositories` — e2e/claims.spec.ts:904
+    - :908 `toBeVisible` expected _no expected value_ _(none)_
+    - :913 `expect` expected _no expected value_ _(none)_
+    - :915 `toMatch` expected _no expected value_ _(none)_
+    - :921 `expect` expected _no expected value_ _(none)_
+- `real-plane sliders retain focus and draw the doubling tangent at every selectable point` — e2e/claims.spec.ts:926
+    - :935 `expect` expected _no expected value_ _(none)_
+    - :936 `toContainText` expected `'P = Q'` _(literal)_
     - :940 `expect` expected _no expected value_ _(none)_
-    - :954 `toHaveValue` expected `String(x)` _(expression)_
-    - :955 `toHaveValue` expected `String(x)` _(expression)_
-    - :961 `toBeCloseTo` expected `sumX, 8` _(expression)_
-    - :962 `toBeCloseTo` expected `sumY, 8` _(expression)_
-    - :966 `toBeCloseTo` expected `m, 8` _(expression)_
-    - :967 `toBeCloseTo` expected `dots.p.cy, 8` _(expression)_
+    - :941 `toHaveValue` expected `'1.2'` _(literal)_
+    - :942 `toHaveText` expected `'1.2'` _(literal)_
+    - :943 `expect` expected _no expected value_ _(none)_
+    - :957 `toHaveValue` expected `String(x)` _(expression)_
+    - :958 `toHaveValue` expected `String(x)` _(expression)_
+    - :964 `toBeCloseTo` expected `sumX, 8` _(expression)_
+    - :965 `toBeCloseTo` expected `sumY, 8` _(expression)_
+    - :969 `toBeCloseTo` expected `m, 8` _(expression)_
+    - :970 `toBeCloseTo` expected `dots.p.cy, 8` _(expression)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 14594 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 15026 bytes):
 
 ```markdown
 ## What It Is
@@ -9983,7 +9992,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-curve-lens/blob/HEAD
 - **slug**: `crypto-lab-ec-point-arithmetic`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ec-point-arithmetic
 - **live**: https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/
-- **commit_sha**: `5c845339fab40909dbec75029846a72062165fc6` (the commit these bytes were read from)
+- **commit_sha**: `ccb3ec4966a7ccf868d8b5f71ab37602a2cd18d4` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: mutations, verification, limitations
@@ -10017,7 +10026,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-curve-lens/blob/HEAD
 - `10.1007/978-3-662-69007-9` — first seen README.md:35 (2×)
 - `FIPS 203` — first seen README.md:49 (1×)
 
-**Claims tested** (e2e/claims.spec.ts, 48 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 50 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:64
     - :64 `expect` expected _no expected value_ _(none)_
@@ -10117,140 +10126,154 @@ Full README: https://github.com/systemslibrarian/crypto-lab-curve-lens/blob/HEAD
     - :379 `toContainText` expected `'Pick points P and Q'` _(literal)_
     - :380 `toHaveText` expected `'P + O = ${chosenP}'` _(expression)_
     - :381 `toContainText` expected _no expected value_ _(none)_
-- `switching curve repopulates the lattice menu and returns to the prompt` — e2e/claims.spec.ts:388
-    - :393 `toContainText` expected `'P + O ='` _(literal)_
-    - :398 `toContainText` expected `'Pick points P and Q on the lattice.'` _(literal)_
-    - :399 `toHaveCount` expected `FP_CURVES[1].points` _(expression)_
-    - :404 `toBe` expected `true` _(expression)_
-    - :411 `toBe` expected `true` _(expression)_
-    - :430 `toBeVisible` expected _no expected value_ _(none)_
-- `panel 2 — secp256k1 in exact 256-bit arithmetic` — e2e/claims.spec.ts:433
-- `shows the real generator, hides the lattice, and its G + 2G is on the curve` — e2e/claims.spec.ts:434
-    - :438 `toBeHidden` expected _no expected value_ _(none)_
-    - :439 `toContainText` expected _no expected value_ _(none)_
-    - :444 `toBe` expected `SECP_GX` _(expression)_
-    - :445 `toBe` expected `SECP_GY` _(expression)_
-    - :448 `toBe` expected `true` _(expression)_
-- `G + G reproduces the page’s own 2G, and G + (−G) = O, and G + O = G` — e2e/claims.spec.ts:452
-    - :461 `toEqual` expected `twoG` _(expression)_
-    - :464 `toHaveText` expected `'P + Q = O (point at infinity)'` _(literal)_
-    - :466 `toBe` expected `BigInt(SECP_GX)` _(expression)_
-    - :467 `toBe` expected `0n` _(expression)_
-    - :470 `expect` expected _no expected value_ _(none)_
-    - :471 `toEqual` expected `{ x: BigInt(SECP_GX), y: BigInt(SECP_GY) }` _(expression)_
-    - :492 `toContainText` expected `/./` _(regex)_
-- `panel 3 — k · P, and the cost gap that makes ECC practical` — e2e/claims.spec.ts:495
-- `the two cost cards are internally consistent with k and with each other` — e2e/claims.spec.ts:496
-    - :505 `toBe` expected `k` _(expression)_
-    - :506 `toBe` expected `bitLen(kk)` _(expression)_
-    - :507 `toBe` expected `popcount(kk)` _(expression)_
-    - :508 `toBe` expected `c.total` _(expression)_
-    - :509 `expect` expected _no expected value_ _(none)_
-- `Show all: the verdict, the live counters, the trace and the bit tape all agree` — e2e/claims.spec.ts:513
-    - :518 `toContainText` expected `'Press Step or Show all'` _(literal)_
-    - :523 `toHaveClass` expected `/done/` _(regex)_
-    - :524 `toHaveText` expected `'9 · G ='` _(literal)_
-    - :528 `toHaveText` expected _no expected value_ _(none)_
-    - :532 `toHaveCount` expected `c.total` _(expression)_
-    - :533 `toHaveText` expected `answer` _(expression)_
-    - :537 `toBe` expected `(9).toString(2)` _(expression)_
-    - :538 `toBe` expected `c.dbl` _(expression)_
-    - :539 `toHaveCount` expected `c.dbl - 1` _(expression)_
-    - :540 `toHaveCount` expected `1` _(literal)_
-    - :547 `toBe` expected `true` _(expression)_
-- `Step advances one operation at a time and reaches the same answer as Show all` — e2e/claims.spec.ts:551
-    - :561 `toHaveCount` expected `0` _(literal)_
-    - :565 `toHaveCount` expected `i` _(expression)_
-    - :566 `toHaveClass` expected _no expected value_ _(none)_
-    - :570 `toBeDisabled` expected _no expected value_ _(none)_
-    - :571 `toHaveText` expected `answer` _(expression)_
-- `repeated addition and double-and-add reach the same point by different costs` — e2e/claims.spec.ts:574
-    - :584 `toHaveClass` expected `/sel/` _(regex)_
-    - :587 `toHaveClass` expected `/sel/` _(regex)_
-    - :588 `toBeHidden` expected _no expected value_ _(none)_
-    - :593 `toBe` expected `fast` _(expression)_
-    - :594 `toBe` expected `9` _(literal)_
-    - :595 `expect` expected _no expected value_ _(none)_
-    - :596 `toHaveText` expected `'${slowOps} done'` _(expression)_
-- `the three worked examples land on the values they promise` — e2e/claims.spec.ts:599
-    - :605 `toHaveCount` expected `0` _(literal)_
-    - :613 `toHaveValue` expected `'0'` _(literal)_
-    - :614 `toHaveClass` expected `/done/` _(regex)_
-    - :615 `toContainText` expected `'0 · G ='` _(literal)_
-    - :616 `toHaveText` expected `'O (∞)'` _(literal)_
-    - :620 `toHaveValue` expected `String(order)` _(expression)_
-    - :622 `toHaveText` expected `'${order} · G ='` _(expression)_
-    - :623 `toHaveText` expected `'O (∞)'` _(literal)_
-    - :626 `toHaveValue` expected `String(order + 1)` _(expression)_
-    - :628 `toHaveText` expected `'${order + 1} · G ='` _(expression)_
-    - :629 `toHaveText` expected `G` _(expression)_
-- `repeated addition refuses a large k, and says how cheap the alternative is` — e2e/claims.spec.ts:632
-    - :641 `toBeVisible` expected _no expected value_ _(none)_
-    - :643 `toContainText` expected `'k = 5000 is too large for repeated addition'` _(literal)_
-    - :644 `toContainText` expected `'it would take 5000 steps'` _(literal)_
-    - :646 `toContainText` expected `'Double-and-add needs only about ${c.total} operations'` _(expression)_
-    - :647 `toBe` expected `bitLen(5000n) + popcount(5000n)` _(expression)_
-    - :650 `toHaveCount` expected `0` _(literal)_
-    - :651 `toBeDisabled` expected _no expected value_ _(none)_
-    - :655 `toBeHidden` expected _no expected value_ _(none)_
-    - :657 `toHaveCount` expected `1000` _(literal)_
-    - :658 `toHaveClass` expected `/done/` _(regex)_
-- `switching to secp256k1 with a lattice frame in flight does not freeze the page` — e2e/claims.spec.ts:665
-    - :680 `toBeHidden` expected `{ timeout: 10_000 }` _(expression)_
-    - :681 `toContainText` expected `'Press Step or Show all', {` _(expression)_
-    - :685 `toHaveClass` expected `/done/` _(regex)_
-- `the larger toy curve and secp256k1 both close the loop at k = order` — e2e/claims.spec.ts:688
-    - :696 `toHaveValue` expected `String(FP_CURVES[1].points)` _(expression)_
-    - :698 `toHaveText` expected `'O (∞)'` _(literal)_
-    - :701 `toBeHidden` expected _no expected value_ _(none)_
-    - :704 `expect` expected _no expected value_ _(none)_
-    - :706 `toHaveText` expected `'O (∞)'` _(literal)_
-    - :708 `toBe` expected `bitLen(n)` _(expression)_
-    - :709 `toBe` expected `'~2^${bitLen(n) - 1}'` _(expression)_
-    - :724 `expect` expected _no expected value_ _(none)_
-- `panel 4 — why you cannot go backwards` — e2e/claims.spec.ts:729
-- `the walk lands on Q, and the step count it reports is the count it took` — e2e/claims.spec.ts:730
-    - :737 `toContainText` expected `'Recovering it is the ECDLP.'` _(literal)_
-    - :738 `toContainText` expected `'Found'` _(literal)_
-    - :741 `expect` expected _no expected value_ _(none)_
-    - :743 `toHaveText` expected _no expected value_ _(none)_
-    - :746 `toBeDisabled` expected _no expected value_ _(none)_
-- `a new secret resets the search and is still found by walking` — e2e/claims.spec.ts:749
-    - :754 `toContainText` expected `'Found after'` _(literal)_
-    - :757 `toContainText` expected `'Found'` _(literal)_
-    - :758 `toContainText` expected `'Tried'` _(literal)_
-    - :759 `toBeEnabled` expected _no expected value_ _(none)_
-    - :762 `expect` expected _no expected value_ _(none)_
-    - :763 `toContainText` expected `'Found after ${clicks} steps: k = ${clicks}.'` _(expression)_
-- `Walk runs the search on a timer and pauses where it left off` — e2e/claims.spec.ts:766
-    - :771 `toHaveText` expected `'Pause ⏸'` _(literal)_
-    - :772 `toContainText` expected `'multiples — no match yet.'` _(literal)_
-    - :776 `toHaveText` expected `'Walk the subgroup ▶'` _(literal)_
-    - :779 `toBe` expected `frozen` _(expression)_
-    - :781 `expect` expected _no expected value_ _(none)_
-    - :782 `expect` expected _no expected value_ _(none)_
-- `the scale table is self-consistent: the generic attack really is about √n` — e2e/claims.spec.ts:785
-    - :791 `toHaveCount` expected `2` _(literal)_
+- `O can be selected first, and O plus O is distinct from an unselected Q` — e2e/claims.spec.ts:386
+    - :391 `toContainText` expected `'Pick points P and Q'` _(literal)_
+    - :393 `toContainText` expected `'O + Q = (5, 1)'` _(literal)_
+    - :395 `toContainText` expected `'O + O = O (∞)'` _(literal)_
+- `switching curve repopulates the lattice menu and returns to the prompt` — e2e/claims.spec.ts:400
+    - :405 `toContainText` expected `'P + O ='` _(literal)_
+    - :410 `toContainText` expected `'Pick points P and Q on the lattice.'` _(literal)_
+    - :411 `toHaveCount` expected `FP_CURVES[1].points` _(expression)_
+    - :416 `toBe` expected `true` _(expression)_
+    - :423 `toBe` expected `true` _(expression)_
+    - :442 `toBeVisible` expected _no expected value_ _(none)_
+- `panel 2 — secp256k1 in exact 256-bit arithmetic` — e2e/claims.spec.ts:445
+- `shows the real generator, hides the lattice, and its G + 2G is on the curve` — e2e/claims.spec.ts:446
+    - :450 `toBeHidden` expected _no expected value_ _(none)_
+    - :451 `toContainText` expected _no expected value_ _(none)_
+    - :456 `toBe` expected `SECP_GX` _(expression)_
+    - :457 `toBe` expected `SECP_GY` _(expression)_
+    - :460 `toBe` expected `true` _(expression)_
+- `G + G reproduces the page’s own 2G, and G + (−G) = O, and G + O = G` — e2e/claims.spec.ts:464
+    - :473 `toEqual` expected `twoG` _(expression)_
+    - :476 `toHaveText` expected `'P + Q = O (point at infinity)'` _(literal)_
+    - :478 `toBe` expected `BigInt(SECP_GX)` _(expression)_
+    - :479 `toBe` expected `0n` _(expression)_
+    - :482 `expect` expected _no expected value_ _(none)_
+    - :483 `toEqual` expected `{ x: BigInt(SECP_GX), y: BigInt(SECP_GY) }` _(expression)_
+    - :504 `toContainText` expected `/./` _(regex)_
+- `panel 3 — k · P, and the cost gap that makes ECC practical` — e2e/claims.spec.ts:507
+- `the two cost cards are internally consistent with k and with each other` — e2e/claims.spec.ts:508
+    - :517 `toBe` expected `k` _(expression)_
+    - :518 `toBe` expected `bitLen(kk)` _(expression)_
+    - :519 `toBe` expected `popcount(kk)` _(expression)_
+    - :520 `toBe` expected `c.total` _(expression)_
+    - :521 `expect` expected _no expected value_ _(none)_
+- `Show all: the verdict, the live counters, the trace and the bit tape all agree` — e2e/claims.spec.ts:525
+    - :530 `toContainText` expected `'Press Step or Show all'` _(literal)_
+    - :535 `toHaveClass` expected `/done/` _(regex)_
+    - :536 `toHaveText` expected `'9 · G ='` _(literal)_
+    - :540 `toHaveText` expected _no expected value_ _(none)_
+    - :544 `toHaveCount` expected `c.total` _(expression)_
+    - :545 `toHaveText` expected `answer` _(expression)_
+    - :549 `toBe` expected `(9).toString(2)` _(expression)_
+    - :550 `toBe` expected `c.dbl` _(expression)_
+    - :551 `toHaveCount` expected `c.dbl - 1` _(expression)_
+    - :552 `toHaveCount` expected `1` _(literal)_
+    - :559 `toBe` expected `true` _(expression)_
+- `Step advances one operation at a time and reaches the same answer as Show all` — e2e/claims.spec.ts:563
+    - :573 `toHaveCount` expected `0` _(literal)_
+    - :577 `toHaveCount` expected `i` _(expression)_
+    - :578 `toHaveClass` expected _no expected value_ _(none)_
+    - :582 `toBeDisabled` expected _no expected value_ _(none)_
+    - :583 `toHaveText` expected `answer` _(expression)_
+- `repeated addition and double-and-add reach the same point by different costs` — e2e/claims.spec.ts:586
+    - :596 `toHaveClass` expected `/sel/` _(regex)_
+    - :599 `toHaveClass` expected `/sel/` _(regex)_
+    - :600 `toBeHidden` expected _no expected value_ _(none)_
+    - :605 `toBe` expected `fast` _(expression)_
+    - :606 `toBe` expected `9` _(literal)_
+    - :607 `expect` expected _no expected value_ _(none)_
+    - :608 `toHaveText` expected `'${slowOps} done'` _(expression)_
+- `the three worked examples land on the values they promise` — e2e/claims.spec.ts:611
+    - :617 `toHaveCount` expected `0` _(literal)_
+    - :625 `toHaveValue` expected `'0'` _(literal)_
+    - :626 `toHaveClass` expected `/done/` _(regex)_
+    - :627 `toContainText` expected `'0 · G ='` _(literal)_
+    - :628 `toHaveText` expected `'O (∞)'` _(literal)_
+    - :632 `toHaveValue` expected `String(order)` _(expression)_
+    - :634 `toHaveText` expected `'${order} · G ='` _(expression)_
+    - :635 `toHaveText` expected `'O (∞)'` _(literal)_
+    - :638 `toHaveValue` expected `String(order + 1)` _(expression)_
+    - :640 `toHaveText` expected `'${order + 1} · G ='` _(expression)_
+    - :641 `toHaveText` expected `G` _(expression)_
+- `repeated addition refuses a large k, and says how cheap the alternative is` — e2e/claims.spec.ts:644
+    - :653 `toBeVisible` expected _no expected value_ _(none)_
+    - :655 `toContainText` expected `'k = 5000 is too large for repeated addition'` _(literal)_
+    - :656 `toContainText` expected `'it would take 5000 steps'` _(literal)_
+    - :658 `toContainText` expected `'Double-and-add needs only about ${c.total} operations'` _(expression)_
+    - :659 `toBe` expected `bitLen(5000n) + popcount(5000n)` _(expression)_
+    - :662 `toHaveCount` expected `0` _(literal)_
+    - :663 `toBeDisabled` expected _no expected value_ _(none)_
+    - :667 `toBeHidden` expected _no expected value_ _(none)_
+    - :669 `toHaveCount` expected `1000` _(literal)_
+    - :670 `toHaveClass` expected `/done/` _(regex)_
+- `switching to secp256k1 with a lattice frame in flight does not freeze the page` — e2e/claims.spec.ts:677
+    - :692 `toBeHidden` expected `{ timeout: 10_000 }` _(expression)_
+    - :693 `toContainText` expected `'Press Step or Show all', {` _(expression)_
+    - :697 `toHaveClass` expected `/done/` _(regex)_
+- `the larger toy curve and secp256k1 both close the loop at k = order` — e2e/claims.spec.ts:700
+    - :708 `toHaveValue` expected `String(FP_CURVES[1].points)` _(expression)_
+    - :710 `toHaveText` expected `'O (∞)'` _(literal)_
+    - :713 `toBeHidden` expected _no expected value_ _(none)_
+    - :716 `expect` expected _no expected value_ _(none)_
+    - :718 `toHaveText` expected `'O (∞)'` _(literal)_
+    - :720 `toBe` expected `bitLen(n)` _(expression)_
+    - :721 `toBe` expected `'~2^${bitLen(n) - 1}'` _(expression)_
+    - :736 `expect` expected _no expected value_ _(none)_
+- `panel 4 — why you cannot go backwards` — e2e/claims.spec.ts:741
+- `the walk lands on Q, and the step count it reports is the count it took` — e2e/claims.spec.ts:742
+    - :749 `toContainText` expected `'Recovering it is the ECDLP.'` _(literal)_
+    - :750 `toContainText` expected `'Found'` _(literal)_
+    - :753 `expect` expected _no expected value_ _(none)_
+    - :755 `toHaveText` expected _no expected value_ _(none)_
+    - :758 `toBeDisabled` expected _no expected value_ _(none)_
+- `a new secret resets the search and is still found by walking` — e2e/claims.spec.ts:761
+    - :766 `toContainText` expected `'Found after'` _(literal)_
+    - :769 `toContainText` expected `'Found'` _(literal)_
+    - :770 `toContainText` expected `'Tried'` _(literal)_
+    - :771 `toBeEnabled` expected _no expected value_ _(none)_
+    - :774 `expect` expected _no expected value_ _(none)_
+    - :775 `toContainText` expected `'Found after ${clicks} steps: k = ${clicks}.'` _(expression)_
+- `Walk runs the search on a timer and pauses where it left off` — e2e/claims.spec.ts:778
+    - :783 `toHaveText` expected `'Pause ⏸'` _(literal)_
+    - :784 `toContainText` expected `'multiples — no match yet.'` _(literal)_
+    - :788 `toHaveText` expected `'Walk the subgroup ▶'` _(literal)_
+    - :791 `toBe` expected `frozen` _(expression)_
+    - :793 `expect` expected _no expected value_ _(none)_
     - :794 `expect` expected _no expected value_ _(none)_
-    - :797 `toBe` expected `Math.round(Math.sqrt(n))` _(expression)_
-    - :799 `toContainText` expected `'Tried'` _(literal)_
-    - :801 `toContainText` expected `'Tried 1 / ${n} multiples'` _(expression)_
-    - :804 `expect` expected _no expected value_ _(none)_
-    - :805 `expect` expected _no expected value_ _(none)_
-- `a mistyped scalar never produces the point for a different number` — e2e/claims.spec.ts:809
-    - :818 `toContainText` expected `'(10, 6)'` _(literal)_
-    - :821 `toHaveAttribute` expected `'aria-invalid', 'true'` _(expression)_
-    - :822 `toHaveText` expected `'Enter a non-negative whole number in decimal.'` _(literal)_
-    - :823 `toBeDisabled` expected _no expected value_ _(none)_
-    - :824 `toHaveCount` expected `0` _(literal)_
-    - :825 `toHaveCount` expected `0` _(literal)_
-    - :829 `toContainText` expected `'(10, 6)'` _(literal)_
-    - :831 `toContainText` expected `'0 · G ='` _(literal)_
-    - :832 `toContainText` expected `'O (∞)'` _(literal)_
+- `the scale table distinguishes the toy square-root reference from the prime-order comparison` — e2e/claims.spec.ts:797
+    - :802 `toContainText` expected `'Square-root reference √n'` _(literal)_
+    - :803 `toContainText` expected `'multiplies √n by √2'` _(literal)_
+    - :805 `toHaveCount` expected `2` _(literal)_
+    - :808 `expect` expected _no expected value_ _(none)_
+    - :811 `toBe` expected `Math.round(Math.sqrt(n))` _(expression)_
+    - :813 `toContainText` expected `'Tried'` _(literal)_
+    - :815 `toContainText` expected `'Tried 1 / ${n} multiples'` _(expression)_
+    - :818 `expect` expected _no expected value_ _(none)_
+    - :819 `expect` expected _no expected value_ _(none)_
+- `a mistyped scalar never produces the point for a different number` — e2e/claims.spec.ts:823
+    - :832 `toContainText` expected `'(10, 6)'` _(literal)_
+    - :835 `toHaveAttribute` expected `'aria-invalid', 'true'` _(expression)_
+    - :836 `toHaveText` expected `'Enter a non-negative whole number in decimal.'` _(literal)_
+    - :837 `toBeDisabled` expected _no expected value_ _(none)_
+    - :838 `toHaveCount` expected `0` _(literal)_
+    - :839 `toHaveCount` expected `0` _(literal)_
+    - :843 `toContainText` expected `'(10, 6)'` _(literal)_
+    - :845 `toContainText` expected `'0 · G ='` _(literal)_
+    - :846 `toContainText` expected `'O (∞)'` _(literal)_
+- `oversized scalars retire the trace without truncating the learner’s input` — e2e/claims.spec.ts:849
+    - :857 `expect` expected _no expected value_ _(none)_
+    - :860 `toContainText` expected `'(10, 6)'` _(literal)_
+    - :863 `toHaveValue` expected `tooLong` _(expression)_
+    - :864 `toHaveAttribute` expected `'aria-invalid', 'true'` _(expression)_
+    - :865 `toContainText` expected `'78 decimal digits'` _(literal)_
+    - :866 `toBeDisabled` expected _no expected value_ _(none)_
+    - :867 `toHaveCount` expected `0` _(literal)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 5364 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 5447 bytes):
 
 ```markdown
 ## What It Is
@@ -10267,7 +10290,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ec-point-arithmetic/
 - **slug**: `crypto-lab-x3dh-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-x3dh-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-x3dh-wire/
-- **commit_sha**: `570aa3a40d29e709ee22ffaa574a466a7e7e2825` (the commit these bytes were read from)
+- **commit_sha**: `bac40d703e68f7f835e12f0b73971a066af984a5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #57d4a7
 - **MISSING FIELDS**: claims, mutations, verification
@@ -10334,7 +10357,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-x3dh-wire/blob/HEAD/
 - **slug**: `crypto-lab-noise-pipe`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-noise-pipe
 - **live**: https://systemslibrarian.github.io/crypto-lab-noise-pipe/
-- **commit_sha**: `0324deaf880b7c77eaee931317070b2d3720ba82` (the commit these bytes were read from)
+- **commit_sha**: `33329331f46b41db10f44a72c1a4efe700ebe3e9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -10563,7 +10586,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-noise-pipe/blob/HEAD
 - **slug**: `crypto-lab-ipsec-ike`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ipsec-ike
 - **live**: https://systemslibrarian.github.io/crypto-lab-ipsec-ike/
-- **commit_sha**: `550fd8756ab5e44ffa574c8c17f690e5251d6d1e` (the commit these bytes were read from)
+- **commit_sha**: `ef9ebabeeca4cb38aa51ac77d350090f92d0b0ba` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: subtitle, description, why_it_matters, accent, verification, limitations
@@ -10703,7 +10726,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ipsec-ike/blob/HEAD/
 - **slug**: `crypto-lab-mac-race`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mac-race
 - **live**: https://systemslibrarian.github.io/crypto-lab-mac-race/
-- **commit_sha**: `fb2008bce42a36ded532cd1b079e082d28f0928b` (the commit these bytes were read from)
+- **commit_sha**: `021b84c1b0b81e1e52ae24b0db709a3d320c8ddc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #19c37d
 - **MISSING FIELDS**: verification
@@ -11062,7 +11085,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mac-race/blob/HEAD/R
 - **slug**: `crypto-lab-kdf-chain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kdf-chain
 - **live**: https://systemslibrarian.github.io/crypto-lab-kdf-chain/
-- **commit_sha**: `ba69e5f1abcf89e9805e7ae12e408502a064965b` (the commit these bytes were read from)
+- **commit_sha**: `4565edd2345ad5cbbd319cbb34fc4e46cd71ed6e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #58a6ff
 - **MISSING FIELDS**: mutations, verification
@@ -11365,7 +11388,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kdf-chain/blob/HEAD/
 - **slug**: `crypto-lab-format-ward`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-format-ward
 - **live**: https://systemslibrarian.github.io/crypto-lab-format-ward/
-- **commit_sha**: `e9dc645299f812e2ba3d95b99b2a8d964bf838d6` (the commit these bytes were read from)
+- **commit_sha**: `0e9ab074e0f2a67e6224bc0dcc9a6a005cdf1555` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #ff9f1c
 - **MISSING FIELDS**: claims, verification
@@ -11443,7 +11466,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-format-ward/blob/HEA
 - **slug**: `crypto-lab-padding-oracle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-padding-oracle
 - **live**: https://systemslibrarian.github.io/crypto-lab-padding-oracle/
-- **commit_sha**: `caf9aa70db8cbd812a891a53231d9aa3f5eb34f9` (the commit these bytes were read from)
+- **commit_sha**: `d5c25e8b126b22fa9cd772427bafe8c1d2d963af` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, verification
@@ -11517,7 +11540,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-padding-oracle/blob/
 - **slug**: `crypto-lab-timing-oracle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-timing-oracle
 - **live**: https://systemslibrarian.github.io/crypto-lab-timing-oracle/
-- **commit_sha**: `9ce8d62fcbcb5374b5e00896d4225d0640e10a9f` (the commit these bytes were read from)
+- **commit_sha**: `b8a7ea72ca0bd84887aee83395392f21d90ac256` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #007a6b
 - **MISSING FIELDS**: spec_citations, mutations, verification
@@ -11757,7 +11780,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-timing-oracle/blob/H
 - **slug**: `crypto-lab-mceliece-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mceliece-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-mceliece-gate/
-- **commit_sha**: `c1fcf65ba1302399a7bb404d8471c65a305bc77e` (the commit these bytes were read from)
+- **commit_sha**: `c95938bec2e5684b515f0449aecd53694334b842` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #00796b
 - **MISSING FIELDS**: mutations, verification
@@ -11874,7 +11897,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mceliece-gate/blob/H
 - **slug**: `crypto-lab-frodo-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-frodo-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-frodo-vault/
-- **commit_sha**: `ba85c6e2628b7b4f101715292595ced0741d0ab8` (the commit these bytes were read from)
+- **commit_sha**: `4c29aadf1ca4fe87da9d83df2359044dafd36b1a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #4de6b2
 - **MISSING FIELDS**: mutations, verification
@@ -12182,7 +12205,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-frodo-vault/blob/HEA
 - **slug**: `crypto-lab-bike-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bike-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-bike-vault/
-- **commit_sha**: `afa478f9489608bc0031c02a1a91c14b97070a74` (the commit these bytes were read from)
+- **commit_sha**: `c4284848a4fd9b13cf7539df10c12dfefee32e61` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #60a5fa
 - **MISSING FIELDS**: claims, mutations, verification
@@ -12259,7 +12282,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bike-vault/blob/HEAD
 - **slug**: `crypto-lab-hqc-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hqc-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-hqc-vault/
-- **commit_sha**: `da0b0cd81933771691c151f67742e1ed30a9eebf` (the commit these bytes were read from)
+- **commit_sha**: `2d721e88e7f5f12d1ed3586360aa79d4007e677a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #0f6a55
 - **MISSING FIELDS**: mutations, verification
@@ -12395,7 +12418,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hqc-vault/blob/HEAD/
 - **slug**: `crypto-lab-falcon-seal`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-falcon-seal
 - **live**: https://systemslibrarian.github.io/crypto-lab-falcon-seal/
-- **commit_sha**: `5beb529c4a77f31e6023d6b7f5834ef5ec3a0be6` (the commit these bytes were read from)
+- **commit_sha**: `d19411f23ed9e09d86f07a2b8ea6c127b4a36c5b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #006a52
 - **MISSING FIELDS**: claims, mutations, verification
@@ -12501,7 +12524,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-falcon-seal/blob/HEA
 - **slug**: `crypto-lab-chacha20-stream`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-chacha20-stream
 - **live**: https://systemslibrarian.github.io/crypto-lab-chacha20-stream/
-- **commit_sha**: `01f41e46e3c373b75b7216c4445e3dbc760c5067` (the commit these bytes were read from)
+- **commit_sha**: `eb0d3e706e165a7ed51edfac5a43245fd5968636` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #58a6ff
 - **MISSING FIELDS**: mutations, verification
@@ -12714,7 +12737,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-chacha20-stream/blob
 - **slug**: `crypto-lab-ed25519-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ed25519-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-ed25519-forge/
-- **commit_sha**: `f713187589c0c30500d4540485c12658ddeae423` (the commit these bytes were read from)
+- **commit_sha**: `3c830ed77abdb22336a0e046874ddb5a80484f87` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES  ·  **level**: beginner  ·  **--accent**: #ae3f22
 - **MISSING FIELDS**: claims, verification
@@ -12791,7 +12814,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ed25519-forge/blob/H
 - **slug**: `crypto-lab-hash-zoo`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hash-zoo
 - **live**: https://systemslibrarian.github.io/crypto-lab-hash-zoo/
-- **commit_sha**: `5610888133b05b729dc27ca15a8c85354fb312ff` (the commit these bytes were read from)
+- **commit_sha**: `807f24c95711c921b203ff63a14456658d01bd1c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -13195,7 +13218,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hash-zoo/blob/HEAD/R
 - **slug**: `crypto-lab-world-hashes`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-world-hashes
 - **live**: https://systemslibrarian.github.io/crypto-lab-world-hashes/
-- **commit_sha**: `a0e6c6dccfb3a7a08209ee4d1bfdd59527c7d39a` (the commit these bytes were read from)
+- **commit_sha**: `3899d49044f0c2d47d156c3ce00edfaaf862b838` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #6ecfff
 - **MISSING FIELDS**: mutations, verification
@@ -13226,14 +13249,14 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hash-zoo/blob/HEAD/R
 
 **Spec citations, exactly as written**:
 
-- `ePrint 2026/2266` — first seen README.md:70 (2×)
-- `eprint.iacr.org/2026/2266` — first seen README.md:70 (2×)
-- `FIPS 180-4` — first seen README.md:36 (17×)
-- `FIPS 186-5` — first seen src/main.ts:1568 (1×)
-- `FIPS 197` — first seen src/main.ts:1558 (1×)
-- `FIPS 202` — first seen README.md:93 (9×)
-- `ISO/IEC 10118-3` — first seen src/main.ts:760 (1×)
-- `RFC 6986` — first seen README.md:122 (6×)
+- `ePrint 2026/2266` — first seen README.md:72 (2×)
+- `eprint.iacr.org/2026/2266` — first seen README.md:72 (2×)
+- `FIPS 180-4` — first seen README.md:38 (17×)
+- `FIPS 186-5` — first seen src/main.ts:1569 (1×)
+- `FIPS 197` — first seen src/main.ts:1559 (1×)
+- `FIPS 202` — first seen README.md:95 (9×)
+- `ISO/IEC 10118-3` — first seen src/main.ts:759 (1×)
+- `RFC 6986` — first seen README.md:124 (6×)
 
 **README — What Can Go Wrong**:
 
@@ -13350,14 +13373,16 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hash-zoo/blob/HEAD/R
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 20825 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 21752 bytes):
 
 ```markdown
 ## What It Is
 
-World Hashes demonstrates five national cryptographic hash standards — SM3 (China, OSCCA, 2010), Streebog (Russia, FSB, 2012), Kupyna (Ukraine, 2014), Bash (Belarus, STB 34.101.77, 2016), and LSH (South Korea, KS X 3262, 2014) — alongside SHA-256 and SHA-3 as reference anchors. Each national hash was developed for cryptographic sovereignty: to reduce dependence on U.S.-designed primitives for government and regulated-industry use. The security model is collision-resistant one-way function: given a hash output, finding the input or a second input with the same hash must be computationally infeasible.
+World Hashes demonstrates five national cryptographic hash standards — SM3 (China, OSCCA, 2010), Streebog (Russia, FSB, 2012), Kupyna (Ukraine, DSTU 7564:2014, effective 2015), Bash (Belarus, STB 34.101.77, 2016), and LSH (South Korea, developed in 2014, KS X 3262 issued in 2018) — alongside SHA-256 and SHA-3 as reference anchors. Each national hash was developed for cryptographic sovereignty: to reduce dependence on U.S.-designed primitives for government and regulated-industry use. The security model is collision-resistant one-way function: given a hash output, finding the input or a second input with the same hash must be computationally infeasible.
 
 The page opens with a **ground-floor "what is a cryptographic hash?" panel** that defines the four properties — deterministic, fixed-length, one-way, collision-resistant — and demonstrates them live (type anything and watch the digest stay 256 bits while a single extra character scrambles it). Every construction term (Merkle–Damgård, sponge, wide-pipe, S-box, Miyaguchi–Preneel, Keccak-f[1600], length-extension) is glossed inline on hover/focus, and a "Constructions 101" note contrasts block-chaining (SM3, SHA-256, and the wide-pipe variants Streebog and Kupyna) against absorb-and-squeeze (SHA-3 and Bash) so a newcomer can follow the rest.
+
+The [DSTU catalog](https://online.budstandart.com/ua/catalog/doc-page?id_doc=66229) records Kupyna's adoption on December 2, 2014 and its effective date of April 1, 2015. The [designers' specification, §3](https://okazymyrov.github.io/assets/attachments/articles/2015/58cb6bac0ab79a40bdf2ca16a5f6f8.pdf) permits byte-aligned outputs from 8 to 512 bits. This lesson implements 256 and 512 bits. [KISA](https://seed.kisa.or.kr/kisa/algorithm/EgovLSHInfo.do) dates LSH's development to 2014. TTA issued TTAK.KO-12.0276 in December 2015, and the [Korean national registry](https://www.kssn.net/search/stddetail.do?itemNo=K001010120989) records KS X 3262 in 2018 and its confirmation in 2023.
 ```
 
 Full README: https://github.com/systemslibrarian/crypto-lab-world-hashes/blob/HEAD/README.md
@@ -13369,7 +13394,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-world-hashes/blob/HE
 - **slug**: `crypto-lab-kdf-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kdf-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-kdf-arena/
-- **commit_sha**: `f892c9cc4d0f751b577a3a010f70c18c7428a224` (the commit these bytes were read from)
+- **commit_sha**: `a03a3631e8f46c4ed35990c6b609a95359edf935` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #aa3bff
 - **MISSING FIELDS**: mutations, verification
@@ -13623,7 +13648,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kdf-arena/blob/HEAD/
 - **slug**: `crypto-lab-poly1305-mac`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-poly1305-mac
 - **live**: https://systemslibrarian.github.io/crypto-lab-poly1305-mac/
-- **commit_sha**: `1d99fbfc7f14e08151a5bad24e91c45afe619483` (the commit these bytes were read from)
+- **commit_sha**: `3e90deda9f9a3b8676100f96337393ec8f6415f9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #097090
 - **MISSING FIELDS**: verification
@@ -13814,7 +13839,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-poly1305-mac/blob/HE
 - **slug**: `crypto-lab-ot-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ot-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-ot-gate/
-- **commit_sha**: `f6a86ff857be8126272860ef5b927c631feaa5e8` (the commit these bytes were read from)
+- **commit_sha**: `c2bd0c22ce339d4543cb4f64c457a6b226233016` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #7c8aff
 - **MISSING FIELDS**: verification
@@ -14179,7 +14204,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ot-gate/blob/HEAD/RE
 - **slug**: `crypto-lab-lms-ledger`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lms-ledger
 - **live**: https://systemslibrarian.github.io/crypto-lab-lms-ledger/
-- **commit_sha**: `7d56b0b5b00b6821a4855240e82a1b66ee7af938` (the commit these bytes were read from)
+- **commit_sha**: `291916c6712611f83e9c51779303168d22f670bb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #3ddc84
 - **MISSING FIELDS**: mutations, verification
@@ -14278,7 +14303,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lms-ledger/blob/HEAD
 - **slug**: `crypto-lab-merkle-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-merkle-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-merkle-vault/
-- **commit_sha**: `addd5d7800202071d60035497a578a59df346340` (the commit these bytes were read from)
+- **commit_sha**: `b5565d88dc4143d3e1c80b820c2f083a95e77c13` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #c99b45
 - **MISSING FIELDS**: claims, mutations, verification
@@ -14347,7 +14372,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-merkle-vault/blob/HE
 - **slug**: `crypto-lab-nonce-guard`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-nonce-guard
 - **live**: https://systemslibrarian.github.io/crypto-lab-nonce-guard/
-- **commit_sha**: `af7d5ad21f9f6530770616047bc9c9802b43ca61` (the commit these bytes were read from)
+- **commit_sha**: `480b9c21e2ee7d96997d5c861e2f5a53538d799e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: #60a5fa
 - **MISSING FIELDS**: mutations, verification
@@ -14516,7 +14541,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-guard/blob/HEA
 - **slug**: `crypto-lab-pairing-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pairing-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-pairing-gate/
-- **commit_sha**: `da1a85ac9dcde3b6c1593d1f8b8e06d8136caac0` (the commit these bytes were read from)
+- **commit_sha**: `fa7bebc130ca53cda92961b2659c7864b9526c76` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES  ·  **level**: advanced  ·  **--accent**: #f59e0b
 - **MISSING FIELDS**: verification
@@ -14618,7 +14643,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pairing-gate/blob/HE
 - **slug**: `crypto-lab-oblivious-shelf`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-oblivious-shelf
 - **live**: https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/
-- **commit_sha**: `ed311d02c2e6c16157ed025e957f47521a1ac477` (the commit these bytes were read from)
+- **commit_sha**: `d0acc076a661d3e1420e23acc22e283336f2ee20` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: #c8a96e
 - **MISSING FIELDS**: verification
@@ -14816,7 +14841,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oblivious-shelf/blob
 - **slug**: `crypto-lab-stego-suite`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-stego-suite
 - **live**: https://systemslibrarian.github.io/crypto-lab-stego-suite/
-- **commit_sha**: `75781d750d94cc7607a980387cec012450b72970` (the commit these bytes were read from)
+- **commit_sha**: `adfcf40b0a2449e35b308ca1c0f17ef1b21693aa` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: STEGANOGRAPHY  ·  **level**: beginner  ·  **--accent**: #ff9f1c
 - **MISSING FIELDS**: spec_citations, verification
@@ -15047,7 +15072,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-stego-suite/blob/HEA
 - **slug**: `crypto-lab-gg20-wallet`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-gg20-wallet
 - **live**: https://systemslibrarian.github.io/crypto-lab-gg20-wallet/
-- **commit_sha**: `f825f54bf3531fcfa261e398d21d6d43e0e72738` (the commit these bytes were read from)
+- **commit_sha**: `95ce386005b602ca5472e2fd3d9ea32976b9ea5f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: hsl(195 89% 54%)
 - **MISSING FIELDS**: mutations, verification
@@ -15319,7 +15344,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-gg20-wallet/blob/HEA
 - **slug**: `crypto-lab-bcrypt-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bcrypt-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/
-- **commit_sha**: `b2a74574d8deb516f08315c45f08b8fa6545adc6` (the commit these bytes were read from)
+- **commit_sha**: `b8e05667d69c00fcaa26c88f3e8117fac9af6a84` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -15541,7 +15566,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bcrypt-forge/blob/HE
 - **slug**: `crypto-lab-blind-sign`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-blind-sign
 - **live**: https://systemslibrarian.github.io/crypto-lab-blind-sign/
-- **commit_sha**: `7b1741d57c97b4571bee203f76ae5a9ab2664c51` (the commit these bytes were read from)
+- **commit_sha**: `f95ae4806e39d4591268a9a97475b558b6f4d55f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PRIVACY  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -15844,7 +15869,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-sign/blob/HEAD
 - **slug**: `crypto-lab-commit-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-commit-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-commit-gate/
-- **commit_sha**: `bd2904ac9ce3243ad5f044b2545330e7db3a6d5f` (the commit these bytes were read from)
+- **commit_sha**: `7d98ea44f18317e44abfcc787c65d0459873965e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -15897,7 +15922,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-sign/blob/HEAD
 - Invalid or inconsistent curve arithmetic in Pedersen implementations can produce incorrect verification outcomes, because commitment equations rely on exact group operations.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 13 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 14 test(s)):
 
 - `Exhibit 1 seals a commitment and renders the same C everywhere it appears` — e2e/claims.spec.ts:62
     - :69 `toHaveClass` expected `/sealed/` _(regex)_
@@ -15932,171 +15957,171 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-sign/blob/HEAD
     - :149 `toBe` expected `'99'` _(literal)_
     - :154 `toHaveAttribute` expected `'data-kind', 'ok'` _(expression)_
     - :155 `toBe` expected `'Bob accepts the opening.'` _(literal)_
-- `Exhibit 2 tallies every batch consistently across headline, row and meter` — e2e/claims.spec.ts:168
-    - :178 `expect` expected _no expected value_ _(none)_
-    - :180 `toHaveCount` expected `0` _(literal)_
-    - :183 `toContainText` expected `'tried so far', { timeout: 90_000 }` _(expression)_
-    - :196 `toBe` expected `batch` _(expression)_
-    - :197 `toBe` expected `first.row` _(expression)_
-    - :198 `toBe` expected `first.row` _(expression)_
-    - :199 `toBe` expected `'0'` _(literal)_
-    - :200 `toHaveAttribute` expected `'data-kind', 'info'` _(expression)_
-    - :204 `toBe` expected `expectedFraction(first.row)` _(expression)_
+- `Exhibit 2 distinguishes the birthday benchmark from fixed-commitment trials` — e2e/claims.spec.ts:160
+    - :165 `toContainText` expected `'both openings can be chosen freely'` _(literal)_
+    - :166 `toContainText` expected `'birthday benchmark of about 2¹²⁸ hashes'` _(literal)_
+    - :167 `toContainText` expected `'A new batch starts with a new commitment.'` _(literal)_
+    - :168 `toContainText` expected `'A batch with no matching opening does not prove binding.'` _(literal)_
+    - :169 `toHaveCount` expected `0` _(literal)_
+- `Exhibit 2 tallies every batch consistently across headline, row and tally` — e2e/claims.spec.ts:172
+    - :182 `expect` expected _no expected value_ _(none)_
+    - :184 `toHaveCount` expected `0` _(literal)_
+    - :187 `toContainText` expected `'tried so far', { timeout: 90_000 }` _(expression)_
+    - :200 `toBe` expected `batch` _(expression)_
+    - :201 `toBe` expected `first.row` _(expression)_
+    - :202 `toBe` expected `first.row` _(expression)_
+    - :203 `toBe` expected `'0'` _(literal)_
+    - :204 `toHaveAttribute` expected `'data-kind', 'info'` _(expression)_
     - :207 `toContainText` expected `'${(batch * 2).toLocaleString()} tried so far', {` _(expression)_
     - :212 `toBe` expected `first.row + batch` _(expression)_
     - :213 `toBe` expected `second.row` _(expression)_
     - :214 `toBe` expected `second.row` _(expression)_
     - :215 `toBe` expected `'0'` _(literal)_
-    - :218 `toBe` expected `expectedFraction(second.row)` _(expression)_
-    - :221 `expect` expected _no expected value_ _(none)_
-    - :223 `expect` expected _no expected value_ _(none)_
-    - :228 `expect` expected _no expected value_ _(none)_
-    - :235 `expect` expected _no expected value_ _(none)_
-    - :236 `expect` expected _no expected value_ _(none)_
-- `Exhibit 3 bias bars, |Δ| row and verdict all describe the same sample` — e2e/claims.spec.ts:241
-    - :247 `toBeVisible` expected `{ timeout: 90_000 }` _(expression)_
-    - :248 `toContainText` expected `'fresh commitments each', { timeout: 90_000 }` _(expression)_
-    - :253 `expect` expected _no expected value_ _(none)_
-    - :263 `toHaveLength` expected `2` _(literal)_
+    - :217 `toContainText` expected `'%'` _(literal)_
+- `Exhibit 3 bias bars, |Δ| row and verdict all describe the same sample` — e2e/claims.spec.ts:222
+    - :228 `toBeVisible` expected `{ timeout: 90_000 }` _(expression)_
+    - :229 `toContainText` expected `'fresh commitments each', { timeout: 90_000 }` _(expression)_
+    - :234 `expect` expected _no expected value_ _(none)_
+    - :244 `toHaveLength` expected `2` _(literal)_
+    - :245 `expect` expected _no expected value_ _(none)_
+    - :246 `expect` expected _no expected value_ _(none)_
+    - :248 `toMatch` expected `/^\d{1,3}\.\d%$/` _(regex)_
+    - :251 `toMatch` expected `/^[\d.]+%$/` _(regex)_
+    - :252 `toBe` expected `Number.parseFloat(bar.value)` _(expression)_
+    - :261 `toBe` expected `bars[0].value` _(expression)_
+    - :262 `toBe` expected `bars[1].value` _(expression)_
+    - :263 `expect` expected _no expected value_ _(none)_
     - :264 `expect` expected _no expected value_ _(none)_
     - :265 `expect` expected _no expected value_ _(none)_
-    - :267 `toMatch` expected `/^\d{1,3}\.\d%$/` _(regex)_
-    - :270 `toMatch` expected `/^[\d.]+%$/` _(regex)_
-    - :271 `toBe` expected `Number.parseFloat(bar.value)` _(expression)_
-    - :280 `toBe` expected `bars[0].value` _(expression)_
-    - :281 `toBe` expected `bars[1].value` _(expression)_
-    - :282 `expect` expected _no expected value_ _(none)_
-    - :283 `expect` expected _no expected value_ _(none)_
-    - :284 `expect` expected _no expected value_ _(none)_
-    - :285 `expect` expected _no expected value_ _(none)_
-    - :290 `toBe` expected `Math.abs(zeroCount - oneCount)` _(expression)_
-    - :291 `expect` expected _no expected value_ _(none)_
-    - :294 `expect` expected _no expected value_ _(none)_
-    - :295 `expect` expected _no expected value_ _(none)_
-    - :303 `toBe` expected `'ok'` _(literal)_
-    - :304 `toBe` expected `'These one-bit samples look similar.'` _(literal)_
-    - :306 `toBe` expected `'info'` _(literal)_
-    - :307 `toBe` expected `'Sampling noise this run; rerun for a tighter result.'` _(literal)_
-    - :311 `expect` expected _no expected value_ _(none)_
-    - :314 `toMatch` expected `/^[0-9a-f]{40}…$/` _(regex)_
-    - :315 `toMatch` expected `/^[0-9a-f]{40}…$/` _(regex)_
-    - :316 `toBe` expected `rows['A sample C(1)']` _(expression)_
-- `Exhibit 3 distinguishes computational hash hiding from perfect Pedersen hiding` — e2e/claims.spec.ts:319
-    - :326 `toHaveCount` expected `0` _(literal)_
-    - :328 `toBeVisible` expected `{ timeout: 90_000 }` _(expression)_
-    - :335 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
-    - :336 `toHaveClass` expected `/is-broken/` _(regex)_
-    - :337 `toHaveClass` expected `/badge-safe/` _(regex)_
-    - :338 `toContainText` expected `'Against a real (bounded) attacker: safe'` _(literal)_
-    - :339 `toContainText` expected `'perfectly hidden'` _(literal)_
-    - :340 `toContainText` expected `'Computational hiding'` _(literal)_
-    - :341 `toContainText` expected `'Information-theoretic hiding'` _(literal)_
-    - :346 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
-    - :347 `toHaveClass` expected `/is-broken/` _(regex)_
-    - :348 `toHaveClass` expected `/badge-broken/` _(regex)_
-    - :349 `toContainText` expected _no expected value_ _(none)_
-    - :353 `toHaveClass` expected `/is-broken/` _(regex)_
-    - :354 `toHaveClass` expected `/badge-safe/` _(regex)_
-    - :355 `toContainText` expected _no expected value_ _(none)_
-    - :358 `toContainText` expected _no expected value_ _(none)_
-    - :363 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
-    - :364 `toHaveClass` expected `/is-broken/` _(regex)_
-- `Exhibit 3 unblinded commitment is really SHA-256(m) and is deterministic` — e2e/claims.spec.ts:367
-    - :376 `toContainText` expected `'Build the unblinded commitment first.'` _(literal)_
+    - :266 `expect` expected _no expected value_ _(none)_
+    - :271 `toBe` expected `Math.abs(zeroCount - oneCount)` _(expression)_
+    - :272 `expect` expected _no expected value_ _(none)_
+    - :275 `expect` expected _no expected value_ _(none)_
+    - :276 `expect` expected _no expected value_ _(none)_
+    - :284 `toBe` expected `'ok'` _(literal)_
+    - :285 `toBe` expected `'These one-bit samples look similar.'` _(literal)_
+    - :287 `toBe` expected `'info'` _(literal)_
+    - :288 `toBe` expected `'Sampling noise this run; rerun for a tighter result.'` _(literal)_
+    - :292 `expect` expected _no expected value_ _(none)_
+    - :295 `toMatch` expected `/^[0-9a-f]{40}…$/` _(regex)_
+    - :296 `toMatch` expected `/^[0-9a-f]{40}…$/` _(regex)_
+    - :297 `toBe` expected `rows['A sample C(1)']` _(expression)_
+- `Exhibit 3 distinguishes computational hash hiding from perfect Pedersen hiding` — e2e/claims.spec.ts:300
+    - :307 `toHaveCount` expected `0` _(literal)_
+    - :309 `toBeVisible` expected `{ timeout: 90_000 }` _(expression)_
+    - :316 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
+    - :317 `toHaveClass` expected `/is-broken/` _(regex)_
+    - :318 `toHaveClass` expected `/badge-safe/` _(regex)_
+    - :319 `toContainText` expected `'Against a real (bounded) attacker: safe'` _(literal)_
+    - :320 `toContainText` expected `'perfectly hidden'` _(literal)_
+    - :321 `toContainText` expected `'Computational hiding'` _(literal)_
+    - :322 `toContainText` expected `'Information-theoretic hiding'` _(literal)_
+    - :327 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :328 `toHaveClass` expected `/is-broken/` _(regex)_
+    - :329 `toHaveClass` expected `/badge-broken/` _(regex)_
+    - :330 `toContainText` expected _no expected value_ _(none)_
+    - :334 `toHaveClass` expected `/is-broken/` _(regex)_
+    - :335 `toHaveClass` expected `/badge-safe/` _(regex)_
+    - :336 `toContainText` expected _no expected value_ _(none)_
+    - :339 `toContainText` expected _no expected value_ _(none)_
+    - :344 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
+    - :345 `toHaveClass` expected `/is-broken/` _(regex)_
+- `Exhibit 3 unblinded commitment is really SHA-256(m) and is deterministic` — e2e/claims.spec.ts:348
+    - :357 `toContainText` expected `'Build the unblinded commitment first.'` _(literal)_
+    - :361 `toContainText` expected `'Unblinded commitment built'` _(literal)_
+    - :365 `toBe` expected `'${sha256Hex(secret).slice(0, 40)}…'` _(expression)_
+    - :369 `toContainText` expected `'Unblinded commitment built'` _(literal)_
+    - :370 `toBe` expected `shown` _(expression)_
+- `Exhibit 3 dictionary attack recovers the secret and counts its guesses` — e2e/claims.spec.ts:373
     - :380 `toContainText` expected `'Unblinded commitment built'` _(literal)_
-    - :384 `toBe` expected `'${sha256Hex(secret).slice(0, 40)}…'` _(expression)_
-    - :388 `toContainText` expected `'Unblinded commitment built'` _(literal)_
-    - :389 `toBe` expected `shown` _(expression)_
-- `Exhibit 3 dictionary attack recovers the secret and counts its guesses` — e2e/claims.spec.ts:392
-    - :399 `toContainText` expected `'Unblinded commitment built'` _(literal)_
-    - :401 `toContainText` expected `'Secret recovered'` _(literal)_
-    - :403 `toBe` expected `'Secret recovered: "${secret}".'` _(expression)_
-    - :404 `toHaveAttribute` expected `'data-kind', 'fail'` _(expression)_
-    - :409 `expect` expected _no expected value_ _(none)_
-    - :411 `expect` expected _no expected value_ _(none)_
-    - :413 `expect` expected _no expected value_ _(none)_
-    - :414 `expect` expected _no expected value_ _(none)_
-    - :419 `toContainText` expected `'Unblinded commitment built'` _(literal)_
-    - :421 `toContainText` expected `'Not in this dictionary'` _(literal)_
-    - :423 `toBe` expected `'Not in this dictionary — but still not hiding.'` _(literal)_
-    - :425 `expect` expected _no expected value_ _(none)_
-    - :426 `expect` expected _no expected value_ _(none)_
-- `Exhibit 4 opens a Pedersen commitment to the message the user typed` — e2e/claims.spec.ts:431
-    - :437 `toContainText` expected `'prime-order curve'` _(literal)_
-    - :438 `toContainText` expected _no expected value_ _(none)_
-    - :444 `toContainText` expected `'point checks out'` _(literal)_
-    - :446 `toBe` expected `'Opened m₁ = 12 and the point checks out.'` _(literal)_
-    - :447 `toHaveAttribute` expected `'data-kind', 'ok'` _(expression)_
-    - :448 `expect` expected _no expected value_ _(none)_
-    - :451 `toBe` expected `'12'` _(literal)_
-    - :452 `toMatch` expected `/^\([0-9a-f]+/);` _(expression)_
-    - :457 `toContainText` expected `'Opened m₁ = 7'` _(literal)_
-    - :459 `toBe` expected `'7'` _(literal)_
-- `Exhibit 4 adds commitments and both computations land on one point` — e2e/claims.spec.ts:462
-    - :472 `toContainText` expected `'= ${expectedSum}.'` _(expression)_
-    - :475 `toHaveAttribute` expected `'data-kind', 'ok'` _(expression)_
+    - :382 `toContainText` expected `'Secret recovered'` _(literal)_
+    - :384 `toBe` expected `'Secret recovered: "${secret}".'` _(expression)_
+    - :385 `toHaveAttribute` expected `'data-kind', 'fail'` _(expression)_
+    - :390 `expect` expected _no expected value_ _(none)_
+    - :392 `expect` expected _no expected value_ _(none)_
+    - :394 `expect` expected _no expected value_ _(none)_
+    - :395 `expect` expected _no expected value_ _(none)_
+    - :400 `toContainText` expected `'Unblinded commitment built'` _(literal)_
+    - :402 `toContainText` expected `'Not in this dictionary'` _(literal)_
+    - :404 `toBe` expected `'Not in this dictionary — but still not hiding.'` _(literal)_
+    - :406 `expect` expected _no expected value_ _(none)_
+    - :407 `expect` expected _no expected value_ _(none)_
+- `Exhibit 4 opens a Pedersen commitment to the message the user typed` — e2e/claims.spec.ts:412
+    - :418 `toContainText` expected `'prime-order curve'` _(literal)_
+    - :419 `toContainText` expected _no expected value_ _(none)_
+    - :425 `toContainText` expected `'point checks out'` _(literal)_
+    - :427 `toBe` expected `'Opened m₁ = 12 and the point checks out.'` _(literal)_
+    - :428 `toHaveAttribute` expected `'data-kind', 'ok'` _(expression)_
+    - :429 `expect` expected _no expected value_ _(none)_
+    - :432 `toBe` expected `'12'` _(literal)_
+    - :433 `toMatch` expected `/^\([0-9a-f]+/);` _(expression)_
+    - :438 `toContainText` expected `'Opened m₁ = 7'` _(literal)_
+    - :440 `toBe` expected `'7'` _(literal)_
+- `Exhibit 4 adds commitments and both computations land on one point` — e2e/claims.spec.ts:443
+    - :453 `toContainText` expected `'= ${expectedSum}.'` _(expression)_
+    - :456 `toHaveAttribute` expected `'data-kind', 'ok'` _(expression)_
+    - :461 `expect` expected _no expected value_ _(none)_
+    - :462 `toBe` expected `m1` _(expression)_
+    - :463 `toBe` expected `m2` _(expression)_
+    - :464 `toBe` expected `Number(parts?.[1]) + Number(parts?.[2])` _(expression)_
+    - :467 `toBe` expected `expectedSum` _(expression)_
+    - :471 `toBe` expected `rows['C(m₁+m₂) point']` _(expression)_
+    - :472 `toMatch` expected `/^\([0-9a-f]+/);` _(expression)_
+    - :477 `toBeVisible` expected _no expected value_ _(none)_
+    - :479 `expect` expected _no expected value_ _(none)_
     - :480 `expect` expected _no expected value_ _(none)_
-    - :481 `toBe` expected `m1` _(expression)_
-    - :482 `toBe` expected `m2` _(expression)_
-    - :483 `toBe` expected `Number(parts?.[1]) + Number(parts?.[2])` _(expression)_
-    - :486 `toBe` expected `expectedSum` _(expression)_
-    - :490 `toBe` expected `rows['C(m₁+m₂) point']` _(expression)_
-    - :491 `toMatch` expected `/^\([0-9a-f]+/);` _(expression)_
-    - :496 `toBeVisible` expected _no expected value_ _(none)_
-    - :498 `expect` expected _no expected value_ _(none)_
-    - :499 `expect` expected _no expected value_ _(none)_
-    - :500 `expect` expected _no expected value_ _(none)_
-    - :501 `expect` expected _no expected value_ _(none)_
-    - :522 `toBe` expected `lines['hv-c1'].x2` _(expression)_
-    - :523 `toBe` expected `lines['hv-c1'].y2` _(expression)_
-    - :524 `toBe` expected `lines['hv-c1'].x1` _(expression)_
-    - :525 `toBe` expected `lines['hv-c1'].y1` _(expression)_
-    - :526 `toBe` expected `lines['hv-c2'].x2` _(expression)_
-    - :527 `toBe` expected `lines['hv-c2'].y2` _(expression)_
-    - :529 `toBe` expected `lines['hv-sum'].x1` _(expression)_
-- `Exhibit 5 seals every bid, then reveals the true winner` — e2e/claims.spec.ts:550
-    - :557 `toContainText` expected `'Publish commitments first.'` _(literal)_
-    - :564 `toContainText` expected `'sealed before reveal'` _(literal)_
-    - :568 `toBe` expected `Object.keys(bids).length` _(expression)_
-    - :570 `toHaveLength` expected `bidderCount` _(expression)_
-    - :573 `toBe` expected `'🔒 sealed'` _(literal)_
-    - :579 `toBe` expected `bidderCount` _(expression)_
-    - :582 `toContainText` expected `'Winner:'` _(literal)_
-    - :587 `toBe` expected `bids[row.bidder.toLowerCase()]` _(expression)_
-    - :593 `toHaveAttribute` expected `'data-kind', 'ok'` _(expression)_
-    - :594 `toBe` expected `'Winner: ${best.bidder} with a bid of ${best.bid}.'` _(expression)_
-    - :595 `toBe` expected `Number(best.bid)` _(expression)_
-    - :596 `expect` expected _no expected value_ _(none)_
-- `Exhibit 5 records selective abort, rejects a changed opening, and verifies both outcomes` — e2e/claims.spec.ts:605
-    - :611 `toContainText` expected `'Abort'` _(literal)_
-    - :613 `toBeDisabled` expected _no expected value_ _(none)_
-    - :616 `toContainText` expected `'aborted round'` _(literal)_
-    - :617 `toContainText` expected `'aborted = 1'` _(literal)_
-    - :618 `toContainText` expected `'result 0 = 0'` _(literal)_
-    - :625 `toContainText` expected `'Verified opening: 1 ⊕ 1 = 0.'` _(literal)_
-    - :626 `toContainText` expected `'result 0 = 1'` _(literal)_
-    - :633 `toContainText` expected `'Changed opening rejected.'` _(literal)_
-    - :634 `toContainText` expected `'rejected openings = 1'` _(literal)_
-    - :641 `toContainText` expected `'Verified opening: 0 ⊕ 1 = 1.'` _(literal)_
-    - :642 `toContainText` expected `'result 1 = 1'` _(literal)_
-    - :643 `toContainText` expected `'RFC 9380'` _(literal)_
-- `auction preserves exact bids and reports all bidders tied for first` — e2e/claims.spec.ts:646
+    - :481 `expect` expected _no expected value_ _(none)_
+    - :482 `expect` expected _no expected value_ _(none)_
+    - :503 `toBe` expected `lines['hv-c1'].x2` _(expression)_
+    - :504 `toBe` expected `lines['hv-c1'].y2` _(expression)_
+    - :505 `toBe` expected `lines['hv-c1'].x1` _(expression)_
+    - :506 `toBe` expected `lines['hv-c1'].y1` _(expression)_
+    - :507 `toBe` expected `lines['hv-c2'].x2` _(expression)_
+    - :508 `toBe` expected `lines['hv-c2'].y2` _(expression)_
+    - :510 `toBe` expected `lines['hv-sum'].x1` _(expression)_
+- `Exhibit 5 seals every bid, then reveals the true winner` — e2e/claims.spec.ts:531
+    - :538 `toContainText` expected `'Publish commitments first.'` _(literal)_
+    - :545 `toContainText` expected `'sealed before reveal'` _(literal)_
+    - :549 `toBe` expected `Object.keys(bids).length` _(expression)_
+    - :551 `toHaveLength` expected `bidderCount` _(expression)_
+    - :554 `toBe` expected `'🔒 sealed'` _(literal)_
+    - :560 `toBe` expected `bidderCount` _(expression)_
+    - :563 `toContainText` expected `'Winner:'` _(literal)_
+    - :568 `toBe` expected `bids[row.bidder.toLowerCase()]` _(expression)_
+    - :574 `toHaveAttribute` expected `'data-kind', 'ok'` _(expression)_
+    - :575 `toBe` expected `'Winner: ${best.bidder} with a bid of ${best.bid}.'` _(expression)_
+    - :576 `toBe` expected `Number(best.bid)` _(expression)_
+    - :577 `expect` expected _no expected value_ _(none)_
+- `Exhibit 5 records selective abort, rejects a changed opening, and verifies both outcomes` — e2e/claims.spec.ts:586
+    - :592 `toContainText` expected `'Abort'` _(literal)_
+    - :594 `toBeDisabled` expected _no expected value_ _(none)_
+    - :597 `toContainText` expected `'aborted round'` _(literal)_
+    - :598 `toContainText` expected `'aborted = 1'` _(literal)_
+    - :599 `toContainText` expected `'result 0 = 0'` _(literal)_
+    - :606 `toContainText` expected `'Verified opening: 1 ⊕ 1 = 0.'` _(literal)_
+    - :607 `toContainText` expected `'result 0 = 1'` _(literal)_
+    - :614 `toContainText` expected `'Changed opening rejected.'` _(literal)_
+    - :615 `toContainText` expected `'rejected openings = 1'` _(literal)_
+    - :622 `toContainText` expected `'Verified opening: 0 ⊕ 1 = 1.'` _(literal)_
+    - :623 `toContainText` expected `'result 1 = 1'` _(literal)_
+    - :624 `toContainText` expected `'RFC 9380'` _(literal)_
+- `auction preserves exact bids and reports all bidders tied for first` — e2e/claims.spec.ts:627
+    - :638 `toContainText` expected `'sealed before reveal'` _(literal)_
+    - :639 `toHaveValue` expected `bids[0]` _(expression)_
+    - :642 `toContainText` expected `'Tie for first place: Alice, Bob with a bid of ' + bids[0]` _(expression)_
+    - :643 `toHaveText` expected `bids` _(expression)_
+    - :644 `toHaveValue` expected `'1'` _(literal)_
+    - :649 `toContainText` expected `'No new bids were published.'` _(literal)_
+    - :650 `toContainText` expected `'Alice'` _(literal)_
+    - :651 `toHaveText` expected `bids` _(expression)_
+    - :653 `toContainText` expected `'Tie for first place: Alice, Bob'` _(literal)_
     - :657 `toContainText` expected `'sealed before reveal'` _(literal)_
-    - :658 `toHaveValue` expected `bids[0]` _(expression)_
-    - :661 `toContainText` expected `'Tie for first place: Alice, Bob with a bid of ' + bids[0]` _(expression)_
-    - :662 `toHaveText` expected `bids` _(expression)_
-    - :663 `toHaveValue` expected `'1'` _(literal)_
-    - :668 `toContainText` expected `'No new bids were published.'` _(literal)_
-    - :669 `toContainText` expected `'Alice'` _(literal)_
-    - :670 `toHaveText` expected `bids` _(expression)_
-    - :672 `toContainText` expected `'Tie for first place: Alice, Bob'` _(literal)_
-    - :676 `toContainText` expected `'sealed before reveal'` _(literal)_
-    - :678 `toContainText` expected `'Tie for first place: Alice, Bob, Carol with a bid of 0 each.'` _(literal)_
-    - :679 `toHaveText` expected `['0', '0', '0']` _(expression)_
+    - :659 `toContainText` expected `'Tie for first place: Alice, Bob, Carol with a bid of 0 each.'` _(literal)_
+    - :660 `toHaveText` expected `['0', '0', '0']` _(expression)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 8109 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 8253 bytes):
 
 ```markdown
 ## What It Is
@@ -16112,7 +16137,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-commit-gate/blob/HEA
 - **slug**: `crypto-lab-pki-chain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pki-chain
 - **live**: https://systemslibrarian.github.io/crypto-lab-pki-chain/
-- **commit_sha**: `1c7b1fa8a7d76e978a3cd2d2322dcb51c2e59691` (the commit these bytes were read from)
+- **commit_sha**: `5e9ac905f62ae2d77cacc8a0d0e8b77539f4a559` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #df8b2f
 - **MISSING FIELDS**: mutations, verification
@@ -16385,7 +16410,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pki-chain/blob/HEAD/
 - **slug**: `crypto-lab-protocol-compose`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-protocol-compose
 - **live**: https://systemslibrarian.github.io/crypto-lab-protocol-compose/
-- **commit_sha**: `564239eaf66799bc4f6a191da90eb916fa250cbb` (the commit these bytes were read from)
+- **commit_sha**: `146be93897d89238571a9483aea02bcd527f5518` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -16697,7 +16722,7 @@ The public-key exhibit assumes trusted bindings between identities and public ke
 
 **Mutation records** (2 file(s)):
 
-- `mutation-evidence.json` (34354 bytes)
+- `mutation-evidence.json` (25112 bytes)
 - `scripts/check-signcrypt-mutations.mjs` (4927 bytes)
 
 **README, first section** (full text in `labs.jsonl`, field `readme`; 8036 bytes):
@@ -16719,7 +16744,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-protocol-compose/blo
 - **slug**: `crypto-lab-ring-sign`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ring-sign
 - **live**: https://systemslibrarian.github.io/crypto-lab-ring-sign/
-- **commit_sha**: `4440be2668ec5103b505b65acf8315acbcbf8cc6` (the commit these bytes were read from)
+- **commit_sha**: `60c8be2462fccad520f3492be7b7485ca0dc8dc1` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PRIVACY  ·  **level**: intermediate  ·  **--accent**: #5ce0b6
 - **MISSING FIELDS**: mutations
@@ -16770,218 +16795,220 @@ Full README: https://github.com/systemslibrarian/crypto-lab-protocol-compose/blo
 - Oversold anonymity set: a large nominal ring does not guarantee strong privacy if decoy selection is poor or the application leaks metadata outside the signature itself.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 22 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 23 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:73
     - :73 `toBeVisible` expected `{ timeout: 20_000 }` _(expression)_
-- `(assertions outside a test block)` — e2e/claims.spec.ts:78
-    - :78 `toHaveCount` expected `size` _(expression)_
-- `(assertions outside a test block)` — e2e/claims.spec.ts:120
-    - :120 `toBeVisible` expected _no expected value_ _(none)_
-- `(assertions outside a test block)` — e2e/claims.spec.ts:121
-    - :121 `toHaveCount` expected `0` _(literal)_
-- `(assertions outside a test block)` — e2e/claims.spec.ts:125
-    - :125 `toEqual` expected `[]` _(expression)_
-- `a fresh signature closes its own chain, and the badge follows the chain` — e2e/claims.spec.ts:128
-    - :129 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
-    - :130 `toHaveCount` expected `0` _(literal)_
-    - :138 `expect` expected _no expected value_ _(none)_
-    - :139 `toMatch` expected `CHAIN_VALUE` _(expression)_
-    - :140 `toBe` expected `chain[0]` _(expression)_
-    - :142 `toHaveText` expected `/chain closed: c.* == c0/` _(regex)_
-    - :143 `toHaveClass` expected `/chain-badge-ok/` _(regex)_
-    - :144 `toHaveText` expected `'Verification: valid ring signature'` _(literal)_
-    - :148 `toHaveCount` expected `1` _(literal)_
-    - :149 `toHaveClass` expected `/ring-edge-closed/` _(regex)_
-    - :150 `toHaveClass` expected `/ring-edge-broken/` _(regex)_
-    - :153 `toMatch` expected `KEY_IMAGE` _(expression)_
-- `every ring-size counter agrees with every other, at three sizes` — e2e/claims.spec.ts:156
-    - :163 `toHaveCount` expected `size` _(expression)_
-    - :164 `toHaveCount` expected `size` _(expression)_
-    - :165 `toHaveCount` expected `size` _(expression)_
-    - :166 `toHaveCount` expected `size` _(expression)_
-    - :167 `toHaveCount` expected `size` _(expression)_
-    - :168 `toHaveLength` expected `size + 1` _(expression)_
-    - :172 `toHaveText` expected `String(size)` _(expression)_
-    - :173 `toHaveAttribute` expected `'aria-valuenow', String(size)` _(expression)_
-    - :174 `expect` expected _no expected value_ _(none)_
-    - :180 `toEqual` expected _no expected value_ _(none)_
-- `the verifier sees a valid signature that names no signer` — e2e/claims.spec.ts:186
-    - :190 `toHaveText` expected `'Verification: valid ring signature'` _(literal)_
-    - :193 `toBe` expected `-1` _(literal)_
-    - :194 `toBe` expected `-1` _(literal)_
-    - :195 `toHaveCount` expected `0` _(literal)_
-    - :196 `toHaveText` expected _no expected value_ _(none)_
-    - :204 `toHaveLength` expected `5` _(literal)_
-    - :206 `toMatch` expected `/^s\d+$/` _(regex)_
-    - :207 `toMatch` expected `RESPONSE_VALUE` _(expression)_
-    - :208 `toBe` expected `false` _(expression)_
-    - :213 `expect` expected _no expected value_ _(none)_
-    - :218 `toEqual` expected `['ring', 'c0Hex', 'responsesHex', 'keyImageHex', 'message']` _(expression)_
-    - :219 `expect` expected _no expected value_ _(none)_
-    - :224 `toBe` expected `3` _(literal)_
-    - :225 `toBe` expected `3` _(literal)_
-    - :226 `toHaveCount` expected `1` _(literal)_
-    - :227 `toHaveCount` expected `1` _(literal)_
-    - :228 `toContainText` expected `'The secret closed s3'` _(literal)_
-- `the verifier's view withholds every disclosure, not just the ring highlight` — e2e/claims.spec.ts:231
-    - :237 `toBe` expected `2` _(literal)_
-    - :240 `toHaveText` expected _no expected value_ _(none)_
-    - :248 `toBe` expected `-1` _(literal)_
-    - :249 `toBe` expected `-1` _(literal)_
-    - :250 `toHaveCount` expected `0` _(literal)_
-    - :251 `toContainText` expected `'s2'` _(literal)_
-    - :252 `expect` expected _no expected value_ _(none)_
-    - :255 `toBeDisabled` expected _no expected value_ _(none)_
-    - :256 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
-    - :257 `toContainText` expected `'A verifier holds no such control'` _(literal)_
-    - :261 `toBeEnabled` expected _no expected value_ _(none)_
-    - :262 `toBe` expected `2` _(literal)_
-    - :263 `toBe` expected `2` _(literal)_
-- `the revealed slot follows the signature on screen, not the signer dropdown` — e2e/claims.spec.ts:266
-    - :272 `toBe` expected `3` _(literal)_
-    - :279 `toBe` expected `3` _(literal)_
-    - :280 `toBe` expected `node` _(expression)_
-    - :281 `toHaveCount` expected `1` _(literal)_
-    - :282 `toHaveCount` expected `1` _(literal)_
-    - :283 `toContainText` expected `'The secret closed s3'` _(literal)_
-- `flipping one response byte breaks the chain and the page names the cause` — e2e/claims.spec.ts:286
-    - :293 `toBeVisible` expected _no expected value_ _(none)_
-    - :296 `toHaveLength` expected `clean.length` _(expression)_
-    - :299 `toBe` expected `clean[0]` _(expression)_
-    - :300 `toBe` expected `false` _(expression)_
-    - :301 `toBe` expected `broken[0]` _(expression)_
-    - :304 `toHaveText` expected `/chain broken: c.* ≠ c0/` _(regex)_
-    - :305 `toHaveClass` expected `/chain-badge-fail/` _(regex)_
-    - :306 `toHaveClass` expected `/ring-edge-broken/` _(regex)_
-    - :307 `toHaveClass` expected `/ring-edge-closed/` _(regex)_
-    - :312 `expect` expected _no expected value_ _(none)_
-    - :313 `expect` expected _no expected value_ _(none)_
-    - :314 `expect` expected _no expected value_ _(none)_
-    - :315 `expect` expected _no expected value_ _(none)_
-- `verifying against a modified message is rejected, and the page names the cause` — e2e/claims.spec.ts:318
-    - :325 `toBeVisible` expected _no expected value_ _(none)_
-    - :330 `toBe` expected `clean[0]` _(expression)_
-    - :331 `toBe` expected `false` _(expression)_
-    - :332 `toBe` expected `broken[0]` _(expression)_
-    - :334 `toHaveText` expected `/chain broken: c.* ≠ c0/` _(regex)_
-    - :335 `toHaveClass` expected `/chain-badge-fail/` _(regex)_
-    - :336 `toHaveClass` expected `/ring-edge-broken/` _(regex)_
-    - :339 `expect` expected _no expected value_ _(none)_
-    - :340 `expect` expected _no expected value_ _(none)_
-    - :341 `expect` expected _no expected value_ _(none)_
-    - :342 `expect` expected _no expected value_ _(none)_
-- `changing the ring retracts the verdict` — e2e/claims.spec.ts:345
-    - :348 `toBeVisible` expected _no expected value_ _(none)_
-    - :353 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
-    - :354 `toHaveCount` expected `0` _(literal)_
-    - :355 `toHaveCount` expected `0` _(literal)_
-    - :356 `toHaveCount` expected `0` _(literal)_
-    - :357 `toHaveCount` expected `0` _(literal)_
-    - :358 `toHaveCount` expected `0` _(literal)_
-    - :359 `expect` expected _no expected value_ _(none)_
-- `editing the message retracts the verdict` — e2e/claims.spec.ts:362
-    - :365 `toHaveCount` expected `1` _(literal)_
-    - :371 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
-    - :372 `toHaveCount` expected `0` _(literal)_
-    - :373 `toHaveCount` expected `0` _(literal)_
-    - :374 `toHaveCount` expected `0` _(literal)_
-    - :375 `toHaveCount` expected `0` _(literal)_
-    - :376 `expect` expected _no expected value_ _(none)_
-    - :381 `toBe` expected `chain[0]` _(expression)_
-    - :382 `toHaveText` expected `'Verification: valid ring signature'` _(literal)_
-- `editing during the challenge walk cancels every late continuation` — e2e/claims.spec.ts:385
-    - :387 `toBeDisabled` expected _no expected value_ _(none)_
-    - :391 `toHaveCount` expected `6` _(literal)_
-    - :394 `toBeEnabled` expected _no expected value_ _(none)_
-    - :395 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
-    - :398 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
-    - :399 `toHaveCount` expected `0` _(literal)_
-    - :400 `toHaveCount` expected `0` _(literal)_
-    - :401 `toHaveCount` expected `0` _(literal)_
-- `the ledger rejects the repeat key image and accepts distinct ones` — e2e/claims.spec.ts:404
-    - :407 `toHaveCount` expected `2` _(literal)_
-    - :410 `toHaveLength` expected `2` _(literal)_
-    - :411 `toMatch` expected `KEY_IMAGE` _(expression)_
-    - :416 `toBe` expected `true` _(expression)_
-    - :417 `expect` expected _no expected value_ _(none)_
-    - :420 `toHaveClass` expected `/ledger-ok/` _(regex)_
-    - :421 `toContainText` expected `'accepted (new key image)'` _(literal)_
-    - :422 `toHaveClass` expected `/ledger-reject/` _(regex)_
-    - :423 `toContainText` expected `'REJECTED double-spend (image already spent)'` _(literal)_
-    - :424 `toContainText` expected `'The rejected line proves'` _(literal)_
-    - :431 `expect` expected _no expected value_ _(none)_
-    - :435 `toHaveCount` expected `0` _(literal)_
-    - :436 `toBeDisabled` expected _no expected value_ _(none)_
-    - :437 `expect` expected _no expected value_ _(none)_
-    - :438 `expect` expected _no expected value_ _(none)_
-    - :445 `toHaveCount` expected `2` _(literal)_
-    - :448 `toBe` expected `distinct[1].trim()` _(expression)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:84
+    - :84 `toBeEnabled` expected `{ timeout: 20_000 }` _(expression)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:89
+    - :89 `toHaveCount` expected `size` _(expression)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:131
+    - :131 `toBeVisible` expected _no expected value_ _(none)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:132
+    - :132 `toHaveCount` expected `0` _(literal)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:136
+    - :136 `toEqual` expected `[]` _(expression)_
+- `a fresh signature closes its own chain, and the badge follows the chain` — e2e/claims.spec.ts:139
+    - :140 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
+    - :141 `toHaveCount` expected `0` _(literal)_
+    - :149 `expect` expected _no expected value_ _(none)_
+    - :150 `toMatch` expected `CHAIN_VALUE` _(expression)_
+    - :151 `toBe` expected `chain[0]` _(expression)_
+    - :153 `toHaveText` expected `/chain closed: c.* == c0/` _(regex)_
+    - :154 `toHaveClass` expected `/chain-badge-ok/` _(regex)_
+    - :155 `toHaveText` expected `'Verification: valid ring signature'` _(literal)_
+    - :159 `toHaveCount` expected `1` _(literal)_
+    - :160 `toHaveClass` expected `/ring-edge-closed/` _(regex)_
+    - :161 `toHaveClass` expected `/ring-edge-broken/` _(regex)_
+    - :164 `toMatch` expected `KEY_IMAGE` _(expression)_
+- `every ring-size counter agrees with every other, at three sizes` — e2e/claims.spec.ts:167
+    - :174 `toHaveCount` expected `size` _(expression)_
+    - :175 `toHaveCount` expected `size` _(expression)_
+    - :176 `toHaveCount` expected `size` _(expression)_
+    - :177 `toHaveCount` expected `size` _(expression)_
+    - :178 `toHaveCount` expected `size` _(expression)_
+    - :179 `toHaveLength` expected `size + 1` _(expression)_
+    - :183 `toHaveText` expected `String(size)` _(expression)_
+    - :184 `toHaveAttribute` expected `'aria-valuenow', String(size)` _(expression)_
+    - :185 `expect` expected _no expected value_ _(none)_
+    - :191 `toEqual` expected _no expected value_ _(none)_
+- `the verifier sees a valid signature that names no signer` — e2e/claims.spec.ts:197
+    - :201 `toHaveText` expected `'Verification: valid ring signature'` _(literal)_
+    - :204 `toBe` expected `-1` _(literal)_
+    - :205 `toBe` expected `-1` _(literal)_
+    - :206 `toHaveCount` expected `0` _(literal)_
+    - :207 `toHaveText` expected _no expected value_ _(none)_
+    - :215 `toHaveLength` expected `5` _(literal)_
+    - :217 `toMatch` expected `/^s\d+$/` _(regex)_
+    - :218 `toMatch` expected `RESPONSE_VALUE` _(expression)_
+    - :219 `toBe` expected `false` _(expression)_
+    - :224 `expect` expected _no expected value_ _(none)_
+    - :229 `toEqual` expected `['ring', 'c0Hex', 'responsesHex', 'keyImageHex', 'message']` _(expression)_
+    - :230 `expect` expected _no expected value_ _(none)_
+    - :235 `toBe` expected `3` _(literal)_
+    - :236 `toBe` expected `3` _(literal)_
+    - :237 `toHaveCount` expected `1` _(literal)_
+    - :238 `toHaveCount` expected `1` _(literal)_
+    - :239 `toContainText` expected `'The secret closed s3'` _(literal)_
+- `the verifier's view withholds every disclosure, not just the ring highlight` — e2e/claims.spec.ts:242
+    - :248 `toBe` expected `2` _(literal)_
+    - :251 `toHaveText` expected _no expected value_ _(none)_
+    - :259 `toBe` expected `-1` _(literal)_
+    - :260 `toBe` expected `-1` _(literal)_
+    - :261 `toHaveCount` expected `0` _(literal)_
+    - :262 `toContainText` expected `'s2'` _(literal)_
+    - :263 `expect` expected _no expected value_ _(none)_
+    - :266 `toBeDisabled` expected _no expected value_ _(none)_
+    - :267 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
+    - :268 `toContainText` expected `'A verifier holds no such control'` _(literal)_
+    - :272 `toBeEnabled` expected _no expected value_ _(none)_
+    - :273 `toBe` expected `2` _(literal)_
+    - :274 `toBe` expected `2` _(literal)_
+- `the revealed slot follows the signature on screen, not the signer dropdown` — e2e/claims.spec.ts:277
+    - :283 `toBe` expected `3` _(literal)_
+    - :290 `toBe` expected `3` _(literal)_
+    - :291 `toBe` expected `node` _(expression)_
+    - :292 `toHaveCount` expected `1` _(literal)_
+    - :293 `toHaveCount` expected `1` _(literal)_
+    - :294 `toContainText` expected `'The secret closed s3'` _(literal)_
+- `flipping one response byte breaks the chain and the page names the cause` — e2e/claims.spec.ts:297
+    - :304 `toBeVisible` expected _no expected value_ _(none)_
+    - :307 `toHaveLength` expected `clean.length` _(expression)_
+    - :310 `toBe` expected `clean[0]` _(expression)_
+    - :311 `toBe` expected `false` _(expression)_
+    - :312 `toBe` expected `broken[0]` _(expression)_
+    - :315 `toHaveText` expected `/chain broken: c.* ≠ c0/` _(regex)_
+    - :316 `toHaveClass` expected `/chain-badge-fail/` _(regex)_
+    - :317 `toHaveClass` expected `/ring-edge-broken/` _(regex)_
+    - :318 `toHaveClass` expected `/ring-edge-closed/` _(regex)_
+    - :323 `expect` expected _no expected value_ _(none)_
+    - :324 `expect` expected _no expected value_ _(none)_
+    - :325 `expect` expected _no expected value_ _(none)_
+    - :326 `expect` expected _no expected value_ _(none)_
+- `verifying against a modified message is rejected, and the page names the cause` — e2e/claims.spec.ts:329
+    - :336 `toBeVisible` expected _no expected value_ _(none)_
+    - :341 `toBe` expected `clean[0]` _(expression)_
+    - :342 `toBe` expected `false` _(expression)_
+    - :343 `toBe` expected `broken[0]` _(expression)_
+    - :345 `toHaveText` expected `/chain broken: c.* ≠ c0/` _(regex)_
+    - :346 `toHaveClass` expected `/chain-badge-fail/` _(regex)_
+    - :347 `toHaveClass` expected `/ring-edge-broken/` _(regex)_
+    - :350 `expect` expected _no expected value_ _(none)_
+    - :351 `expect` expected _no expected value_ _(none)_
+    - :352 `expect` expected _no expected value_ _(none)_
+    - :353 `expect` expected _no expected value_ _(none)_
+- `changing the ring retracts the verdict` — e2e/claims.spec.ts:356
+    - :359 `toBeVisible` expected _no expected value_ _(none)_
+    - :364 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
+    - :365 `toHaveCount` expected `0` _(literal)_
+    - :366 `toHaveCount` expected `0` _(literal)_
+    - :367 `toHaveCount` expected `0` _(literal)_
+    - :368 `toHaveCount` expected `0` _(literal)_
+    - :369 `toHaveCount` expected `0` _(literal)_
+    - :370 `expect` expected _no expected value_ _(none)_
+- `editing the message retracts the verdict` — e2e/claims.spec.ts:373
+    - :376 `toHaveCount` expected `1` _(literal)_
+    - :382 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
+    - :383 `toHaveCount` expected `0` _(literal)_
+    - :384 `toHaveCount` expected `0` _(literal)_
+    - :385 `toHaveCount` expected `0` _(literal)_
+    - :386 `toHaveCount` expected `0` _(literal)_
+    - :387 `expect` expected _no expected value_ _(none)_
+    - :392 `toBe` expected `chain[0]` _(expression)_
+    - :393 `toHaveText` expected `'Verification: valid ring signature'` _(literal)_
+- `editing during the challenge walk cancels every late continuation` — e2e/claims.spec.ts:396
+    - :398 `toBeDisabled` expected _no expected value_ _(none)_
+    - :402 `toHaveCount` expected `6` _(literal)_
+    - :405 `toBeEnabled` expected _no expected value_ _(none)_
+    - :406 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
+    - :409 `toHaveText` expected `'Verification: no signature yet'` _(literal)_
+    - :410 `toHaveCount` expected `0` _(literal)_
+    - :411 `toHaveCount` expected `0` _(literal)_
+    - :412 `toHaveCount` expected `0` _(literal)_
+- `the ledger rejects the repeat key image and accepts distinct ones` — e2e/claims.spec.ts:415
+    - :418 `toHaveCount` expected `2` _(literal)_
+    - :421 `toHaveLength` expected `2` _(literal)_
+    - :422 `toMatch` expected `KEY_IMAGE` _(expression)_
+    - :427 `toBe` expected `true` _(expression)_
+    - :428 `expect` expected _no expected value_ _(none)_
+    - :431 `toHaveClass` expected `/ledger-ok/` _(regex)_
+    - :432 `toContainText` expected `'accepted (new key image)'` _(literal)_
+    - :433 `toHaveClass` expected `/ledger-reject/` _(regex)_
+    - :434 `toContainText` expected `'REJECTED double-spend (image already spent)'` _(literal)_
+    - :435 `toContainText` expected `'The rejected line proves'` _(literal)_
+    - :442 `expect` expected _no expected value_ _(none)_
+    - :446 `toHaveCount` expected `0` _(literal)_
+    - :447 `toBeDisabled` expected _no expected value_ _(none)_
+    - :448 `expect` expected _no expected value_ _(none)_
     - :449 `expect` expected _no expected value_ _(none)_
-    - :450 `toHaveCount` expected `0` _(literal)_
-    - :451 `toHaveCount` expected `2` _(literal)_
-    - :452 `toContainText` expected `'Every submission was accepted'` _(literal)_
-- `ledger messages are inert text, and a new ring retires the old ledger` — e2e/claims.spec.ts:455
-    - :459 `toHaveCount` expected `2` _(literal)_
-    - :461 `toHaveText` expected `payload` _(expression)_
-    - :462 `toHaveCount` expected `0` _(literal)_
-    - :463 `toHaveAttribute` expected `'data-xss', 'executed'` _(expression)_
-    - :466 `toHaveCount` expected `0` _(literal)_
-    - :467 `toBeDisabled` expected _no expected value_ _(none)_
-    - :468 `toHaveText` expected `'Key image A: pending'` _(literal)_
-- `the timing sweep charts exactly the samples it claims to have fitted` — e2e/claims.spec.ts:471
-    - :472 `toHaveCount` expected `0` _(literal)_
-    - :475 `toHaveCount` expected `10, { timeout: 120_000 }` _(expression)_
-    - :476 `toBeEnabled` expected _no expected value_ _(none)_
-    - :477 `toBeVisible` expected _no expected value_ _(none)_
-    - :481 `toBe` expected `10` _(literal)_
-    - :484 `toHaveCount` expected `samples` _(expression)_
-    - :485 `toHaveCount` expected `samples` _(expression)_
-    - :488 `toHaveLength` expected `samples` _(expression)_
-    - :493 `toBe` expected `'2'` _(literal)_
-    - :494 `toBe` expected `'11'` _(literal)_
-    - :506 `toBe` expected `signR2 >= 0.9 && verifyR2 >= 0.9` _(expression)_
-    - :508 `expect` expected _no expected value_ _(none)_
-    - :514 `expect` expected _no expected value_ _(none)_
-    - :515 `expect` expected _no expected value_ _(none)_
-    - :516 `expect` expected _no expected value_ _(none)_
-- `the group readout counts the signatures it was actually given, and only the manager names the signer` — e2e/claims.spec.ts:519
-    - :522 `toBeDisabled` expected _no expected value_ _(none)_
-    - :523 `toHaveText` expected `'Verifier result: no signature yet'` _(literal)_
-    - :524 `toHaveText` expected `'Manager open result: not opened yet'` _(literal)_
-    - :529 `expect` expected _no expected value_ _(none)_
-    - :539 `toHaveText` expected _no expected value_ _(none)_
-    - :542 `toEqual` expected `{ total: 1, distinct: 1, linked: 1 }` _(expression)_
-    - :546 `toEqual` expected `{ total: 2, distinct: 1, linked: 2 }` _(expression)_
-    - :547 `toContainText` expected _no expected value_ _(none)_
-    - :555 `toEqual` expected `{ total: 3, distinct: 2, linked: 1 }` _(expression)_
-    - :558 `expect` expected _no expected value_ _(none)_
-    - :559 `toHaveText` expected `'Manager open result: not opened yet'` _(literal)_
-    - :564 `toHaveText` expected `'Manager open result: ${members[2]}'` _(expression)_
-- `changing a group-signature subject retires the current evidence but preserves history` — e2e/claims.spec.ts:567
-    - :571 `toHaveText` expected _no expected value_ _(none)_
-    - :575 `toHaveText` expected `'Manager open result: not opened yet'` _(literal)_
-    - :578 `toHaveText` expected `'Verifier result: no signature yet'` _(literal)_
-    - :579 `toHaveText` expected `'Signer identity to verifier: no signature yet'` _(literal)_
-    - :580 `toHaveText` expected `'Manager open result: not opened yet'` _(literal)_
-    - :581 `toBeDisabled` expected _no expected value_ _(none)_
-    - :584 `toContainText` expected `'Verified signatures in this session: 2'` _(literal)_
-    - :586 `toHaveText` expected `'Verifier result: no signature yet'` _(literal)_
-    - :587 `toHaveText` expected `'Signer identity to verifier: no signature yet'` _(literal)_
-    - :588 `toBeDisabled` expected _no expected value_ _(none)_
-- `a quoted message cannot break out of the input it is rendered back into` — e2e/claims.spec.ts:591
-    - :609 `toHaveCount` expected `0` _(literal)_
-    - :611 `toHaveCount` expected `0` _(literal)_
-    - :612 `toHaveAttribute` expected `'data-xss', 'executed'` _(expression)_
-    - :615 `toHaveValue` expected `payload` _(expression)_
-- `rejected credential and member checks withhold attribution and leave verified history intact` — e2e/claims.spec.ts:619
-    - :624 `toBeEnabled` expected _no expected value_ _(none)_
-    - :625 `toContainText` expected `'Verified signatures in this session: 1'` _(literal)_
-    - :637 `toContainText` expected `'rejected'` _(literal)_
-    - :638 `toContainText` expected `'attribution withheld'` _(literal)_
-    - :639 `toBeDisabled` expected _no expected value_ _(none)_
-    - :642 `toContainText` expected `'Verified signatures in this session: 2'` _(literal)_
-    - :644 `toContainText` expected `'Member Alpha'` _(literal)_
+    - :456 `toHaveCount` expected `2` _(literal)_
+    - :459 `toBe` expected `distinct[1].trim()` _(expression)_
+    - :460 `expect` expected _no expected value_ _(none)_
+    - :461 `toHaveCount` expected `0` _(literal)_
+    - :462 `toHaveCount` expected `2` _(literal)_
+    - :463 `toContainText` expected `'Every submission was accepted'` _(literal)_
+- `ledger messages are inert text, and a new ring retires the old ledger` — e2e/claims.spec.ts:466
+    - :470 `toHaveCount` expected `2` _(literal)_
+    - :472 `toHaveText` expected `payload` _(expression)_
+    - :473 `toHaveCount` expected `0` _(literal)_
+    - :474 `toHaveAttribute` expected `'data-xss', 'executed'` _(expression)_
+    - :477 `toHaveCount` expected `0` _(literal)_
+    - :478 `toBeDisabled` expected _no expected value_ _(none)_
+    - :479 `toHaveText` expected `'Key image A: pending'` _(literal)_
+- `the timing sweep charts exactly the samples it claims to have fitted` — e2e/claims.spec.ts:482
+    - :483 `toHaveCount` expected `0` _(literal)_
+    - :486 `toHaveCount` expected `10, { timeout: 120_000 }` _(expression)_
+    - :487 `toBeEnabled` expected _no expected value_ _(none)_
+    - :488 `toBeVisible` expected _no expected value_ _(none)_
+    - :492 `toBe` expected `10` _(literal)_
+    - :495 `toHaveCount` expected `samples` _(expression)_
+    - :496 `toHaveCount` expected `samples` _(expression)_
+    - :499 `toHaveLength` expected `samples` _(expression)_
+    - :504 `toBe` expected `'2'` _(literal)_
+    - :505 `toBe` expected `'11'` _(literal)_
+    - :517 `toBe` expected `signR2 >= 0.9 && verifyR2 >= 0.9` _(expression)_
+    - :519 `expect` expected _no expected value_ _(none)_
+    - :525 `expect` expected _no expected value_ _(none)_
+    - :526 `expect` expected _no expected value_ _(none)_
+    - :527 `expect` expected _no expected value_ _(none)_
+- `the group readout counts the signatures it was actually given, and only the manager names the signer` — e2e/claims.spec.ts:530
+    - :533 `toBeDisabled` expected _no expected value_ _(none)_
+    - :534 `toHaveText` expected `'Verifier result: no signature yet'` _(literal)_
+    - :535 `toHaveText` expected `'Manager open result: not opened yet'` _(literal)_
+    - :540 `expect` expected _no expected value_ _(none)_
+    - :550 `toHaveText` expected _no expected value_ _(none)_
+    - :553 `toEqual` expected `{ total: 1, distinct: 1, linked: 1 }` _(expression)_
+    - :557 `toEqual` expected `{ total: 2, distinct: 1, linked: 2 }` _(expression)_
+    - :558 `toContainText` expected _no expected value_ _(none)_
+    - :566 `toEqual` expected `{ total: 3, distinct: 2, linked: 1 }` _(expression)_
+    - :569 `expect` expected _no expected value_ _(none)_
+    - :570 `toHaveText` expected `'Manager open result: not opened yet'` _(literal)_
+    - :575 `toHaveText` expected `'Manager open result: ${members[2]}'` _(expression)_
+- `changing a group-signature subject retires the current evidence but preserves history` — e2e/claims.spec.ts:578
+    - :582 `toHaveText` expected _no expected value_ _(none)_
+    - :586 `toHaveText` expected `'Manager open result: not opened yet'` _(literal)_
+    - :589 `toHaveText` expected `'Verifier result: no signature yet'` _(literal)_
+    - :590 `toHaveText` expected `'Signer identity to verifier: no signature yet'` _(literal)_
+    - :591 `toHaveText` expected `'Manager open result: not opened yet'` _(literal)_
+    - :592 `toBeDisabled` expected _no expected value_ _(none)_
+    - :595 `toContainText` expected `'Verified signatures in this session: 2'` _(literal)_
+    - :597 `toHaveText` expected `'Verifier result: no signature yet'` _(literal)_
+    - :598 `toHaveText` expected `'Signer identity to verifier: no signature yet'` _(literal)_
+    - :599 `toBeDisabled` expected _no expected value_ _(none)_
+- `a quoted message cannot break out of the input it is rendered back into` — e2e/claims.spec.ts:602
+    - :620 `toHaveCount` expected `0` _(literal)_
+    - :622 `toHaveCount` expected `0` _(literal)_
+    - :623 `toHaveAttribute` expected `'data-xss', 'executed'` _(expression)_
+    - :626 `toHaveValue` expected `payload` _(expression)_
+- `rejected credential and member checks withhold attribution and leave verified history intact` — e2e/claims.spec.ts:630
+    - :635 `toBeEnabled` expected _no expected value_ _(none)_
+    - :636 `toContainText` expected `'Verified signatures in this session: 1'` _(literal)_
+    - :648 `toContainText` expected `'rejected'` _(literal)_
+    - :649 `toContainText` expected `'attribution withheld'` _(literal)_
+    - :650 `toBeDisabled` expected _no expected value_ _(none)_
+    - :653 `toContainText` expected `'Verified signatures in this session: 2'` _(literal)_
+    - :655 `toContainText` expected `'Member Alpha'` _(literal)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
@@ -17005,7 +17032,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ring-sign/blob/HEAD/
 - **slug**: `crypto-lab-threshold-decrypt`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-threshold-decrypt
 - **live**: https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/
-- **commit_sha**: `0732968972fb4e734f0d0bfb781db3ce5b53c7d3` (the commit these bytes were read from)
+- **commit_sha**: `b3b7c4c93ce936074a545d06ddc22533e26b0afb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -17272,7 +17299,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-threshold-decrypt/bl
 - **slug**: `crypto-lab-j-uniward`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-j-uniward
 - **live**: https://systemslibrarian.github.io/crypto-lab-j-uniward/
-- **commit_sha**: `c5e5be17367dcdff99afebcf48ba4cdfdd7d44a9` (the commit these bytes were read from)
+- **commit_sha**: `5cda4d55f8a18cd2db91e1c7bf97dd2260415d7e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: STEGANOGRAPHY  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -17568,7 +17595,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-j-uniward/blob/HEAD/
 - **slug**: `crypto-lab-harvest-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-harvest-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-harvest-vault/
-- **commit_sha**: `d7a7c5d84fd1891c8d25b66b60b6ab8127bd8062` (the commit these bytes were read from)
+- **commit_sha**: `7d848b73a145f3ad030834ab300adc2ea65fe944` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | PRIVACY  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -17664,7 +17691,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-harvest-vault/blob/H
 - **slug**: `crypto-lab-isogeny-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-isogeny-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-isogeny-gate/
-- **commit_sha**: `aa782c22343d3cd2706b99033ece842116759b76` (the commit these bytes were read from)
+- **commit_sha**: `f6f1b69bf146743c88aab2d1762009349fe8e3f9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: mutations, verification
@@ -17837,7 +17864,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-isogeny-gate/blob/HE
 - **slug**: `crypto-lab-lattice-fault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lattice-fault
 - **live**: https://systemslibrarian.github.io/crypto-lab-lattice-fault/
-- **commit_sha**: `8cdc2429ce61723cfbdfaa900e976fcbf6ecf528` (the commit these bytes were read from)
+- **commit_sha**: `10db170e1382841d2744a29338038b6aa0beff12` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #00ff66
 - **MISSING FIELDS**: mutations, verification
@@ -18081,7 +18108,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lattice-fault/blob/H
 - **slug**: `crypto-lab-lll-break`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lll-break
 - **live**: https://systemslibrarian.github.io/crypto-lab-lll-break/
-- **commit_sha**: `9aa1b2d5b0ae025e2c7144b9d70808160ba12015` (the commit these bytes were read from)
+- **commit_sha**: `64e86079cd69f85f2dc77a7c88bd40982d9544d1` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, verification
@@ -18158,7 +18185,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lll-break/blob/HEAD/
 - **slug**: `crypto-lab-mpcith-sign`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mpcith-sign
 - **live**: https://systemslibrarian.github.io/crypto-lab-mpcith-sign/
-- **commit_sha**: `88b8074ae18e291d19c20189ca369d5accd102dc` (the commit these bytes were read from)
+- **commit_sha**: `f60c9384101560bf29c25bb4fb30b814458d2d3b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES | ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -18403,7 +18430,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mpcith-sign/blob/HEA
 - **slug**: `crypto-lab-opaque-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-opaque-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-opaque-gate/
-- **commit_sha**: `8b7144ffc2f55350c150b5e4b2c25aa0bef1df11` (the commit these bytes were read from)
+- **commit_sha**: `cd967e0921479079ec28c6f635eebeae2be09f95` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PRIVACY  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -18535,7 +18562,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-opaque-gate/blob/HEA
 - **slug**: `crypto-lab-vrf-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-vrf-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-vrf-gate/
-- **commit_sha**: `c88b13bc17f680c4499f1ae1a55d870781469914` (the commit these bytes were read from)
+- **commit_sha**: `2f96383c6ea8cc09f991201f90700914d63e85db` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: advanced  ·  **--accent**: var(--cyan)
 - **MISSING FIELDS**: mutations, verification
@@ -18851,7 +18878,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-vrf-gate/blob/HEAD/R
 - **slug**: `crypto-lab-aegis-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-aegis-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-aegis-gate/
-- **commit_sha**: `dd61beb94c559fd2578d1c42807710bebb2651e2` (the commit these bytes were read from)
+- **commit_sha**: `8dcac4f930bdcb504946790290f21bcd3a7678a6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: var(--cyan)
 - **MISSING FIELDS**: verification
@@ -19144,7 +19171,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-aegis-gate/blob/HEAD
 - **slug**: `crypto-lab-ascon`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ascon
 - **live**: https://systemslibrarian.github.io/crypto-lab-ascon/
-- **commit_sha**: `b85e4017fa76f021ea2096e74030f1cd6c153669` (the commit these bytes were read from)
+- **commit_sha**: `536fbf7c5ae00caefb88bb8e0a6f7a62d7a23b47` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, verification
@@ -19219,7 +19246,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ascon/blob/HEAD/READ
 - **slug**: `crypto-lab-curve448`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-curve448
 - **live**: https://systemslibrarian.github.io/crypto-lab-curve448/
-- **commit_sha**: `0602aa9b5812a04273a23351529bf92f6bfcdd35` (the commit these bytes were read from)
+- **commit_sha**: `58f6401bd72db9cb3d79893e9b36c591365e1d51` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #9d4edd
 - **MISSING FIELDS**: mutations, verification
@@ -19250,14 +19277,15 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ascon/blob/HEAD/READ
 
 **Spec citations, exactly as written**:
 
-- `eprint.iacr.org/2015/625` — first seen README.md:43 (1×)
-- `RFC 7748` — first seen README.md:5 (21×)
-- `RFC 8032` — first seen README.md:5 (10×)
-- `RFC 8709` — first seen README.md:45 (3×)
-- `RFC 9151` — first seen README.md:46 (2×)
+- `eprint.iacr.org/2015/625` — first seen README.md:45 (1×)
+- `RFC 7748` — first seen README.md:5 (22×)
+- `RFC 8032` — first seen README.md:5 (11×)
+- `RFC 8709` — first seen README.md:47 (3×)
+- `RFC 9151` — first seen README.md:48 (2×)
 - `RFC 9846` — first seen src/main.ts:338 (1×)
-- `rfc7748` — first seen README.md:46 (1×)
-- `rfc9151` — first seen README.md:46 (1×)
+- `rfc7748` — first seen README.md:9 (2×)
+- `rfc8032` — first seen README.md:9 (2×)
+- `rfc9151` — first seen README.md:48 (1×)
 
 **README — What Can Go Wrong**:
 
@@ -19271,215 +19299,221 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ascon/blob/HEAD/READ
 
 **Claims tested** (e2e/claims.spec.ts, 25 test(s)):
 
-- `(assertions outside a test block)` — e2e/claims.spec.ts:28
-    - :28 `expect` expected _no expected value_ _(none)_
-- `(assertions outside a test block)` — e2e/claims.spec.ts:44
-    - :44 `toMatch` expected `/^[0-9a-f]+$/` _(regex)_
-- `(assertions outside a test block)` — e2e/claims.spec.ts:51
-    - :51 `toHaveCount` expected `1` _(literal)_
-- `(assertions outside a test block)` — e2e/claims.spec.ts:53
-    - :53 `toHaveLength` expected `3` _(literal)_
-- `the Goldilocks prime shown is really 2^448 - 2^224 - 1` — e2e/claims.spec.ts:59
-    - :65 `toBe` expected `truth` _(expression)_
-    - :66 `toHaveLength` expected `135` _(literal)_
-- `the printed binary shape of the Goldilocks prime matches its real bit runs` — e2e/claims.spec.ts:69
-    - :83 `toBe` expected `448` _(literal)_
-    - :84 `toEqual` expected `[` _(expression)_
-    - :91 `expect` expected _no expected value_ _(none)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:29
+    - :29 `expect` expected _no expected value_ _(none)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:45
+    - :45 `toMatch` expected `/^[0-9a-f]+$/` _(regex)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:52
+    - :52 `toHaveCount` expected `1` _(literal)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:54
+    - :54 `toHaveLength` expected `3` _(literal)_
+- `the Goldilocks prime shown is really 2^448 - 2^224 - 1` — e2e/claims.spec.ts:60
+    - :66 `toBe` expected `truth` _(expression)_
+    - :67 `toHaveLength` expected `135` _(literal)_
+- `the printed binary shape of the Goldilocks prime matches its real bit runs` — e2e/claims.spec.ts:70
+    - :84 `toBe` expected `448` _(literal)_
+    - :85 `toEqual` expected `[` _(expression)_
     - :92 `expect` expected _no expected value_ _(none)_
-- `the log-scale work-factor bars agree with their own labels` — e2e/claims.spec.ts:95
-    - :98 `toHaveCount` expected `2` _(literal)_
-    - :121 `toBe` expected `weak.decades.toFixed(1)` _(expression)_
-    - :122 `toBe` expected `strong.decades.toFixed(1)` _(expression)_
-    - :128 `expect` expected _no expected value_ _(none)_
+    - :93 `expect` expected _no expected value_ _(none)_
+- `the log-scale work-factor bars agree with their own labels` — e2e/claims.spec.ts:96
+    - :99 `toHaveCount` expected `2` _(literal)_
+    - :122 `toBe` expected `weak.decades.toFixed(1)` _(expression)_
+    - :123 `toBe` expected `strong.decades.toFixed(1)` _(expression)_
     - :129 `expect` expected _no expected value_ _(none)_
-    - :134 `expect` expected _no expected value_ _(none)_
-    - :136 `expect` expected _no expected value_ _(none)_
-    - :137 `toBe` expected `strong.bits - weak.bits` _(expression)_
-    - :138 `toBe` expected `gapMantissa` _(expression)_
-- `the ab.G payoff stays gated until the public points cross the wire` — e2e/claims.spec.ts:143
-    - :146 `toBeHidden` expected _no expected value_ _(none)_
+    - :130 `expect` expected _no expected value_ _(none)_
+    - :135 `expect` expected _no expected value_ _(none)_
+    - :137 `expect` expected _no expected value_ _(none)_
+    - :138 `toBe` expected `strong.bits - weak.bits` _(expression)_
+    - :139 `toBe` expected `gapMantissa` _(expression)_
+- `the ab.G payoff stays gated until the public points cross the wire` — e2e/claims.spec.ts:144
     - :147 `toBeHidden` expected _no expected value_ _(none)_
-    - :148 `toContainText` expected `'Press'` _(literal)_
-    - :152 `toBeVisible` expected _no expected value_ _(none)_
+    - :148 `toBeHidden` expected _no expected value_ _(none)_
+    - :149 `toContainText` expected `'Press'` _(literal)_
     - :153 `toBeVisible` expected _no expected value_ _(none)_
-    - :154 `toContainText` expected `'A crosses to Bob'` _(literal)_
-    - :155 `toContainText` expected `'B crosses to Alice'` _(literal)_
-- `the handshake verdict is backed by the secret the page computed` — e2e/claims.spec.ts:158
-    - :163 `toHaveClass` expected `/\bok\b/` _(regex)_
-    - :165 `expect` expected _no expected value_ _(none)_
-    - :173 `toBe` expected `0` _(literal)_
-    - :174 `toBe` expected `claimedBytes` _(expression)_
-    - :175 `toHaveClass` expected `/\bok\b/` _(regex)_
-    - :180 `toBe` expected `abbreviated` _(expression)_
+    - :154 `toBeVisible` expected _no expected value_ _(none)_
+    - :155 `toContainText` expected `'A crosses to Bob'` _(literal)_
+    - :156 `toContainText` expected `'B crosses to Alice'` _(literal)_
+- `the handshake verdict is backed by the secret the page computed` — e2e/claims.spec.ts:159
+    - :164 `toHaveClass` expected `/\bok\b/` _(regex)_
+    - :166 `expect` expected _no expected value_ _(none)_
+    - :174 `toBe` expected `0` _(literal)_
+    - :175 `toBe` expected `claimedBytes` _(expression)_
+    - :176 `toHaveClass` expected `/\bok\b/` _(regex)_
     - :181 `toBe` expected `abbreviated` _(expression)_
-    - :182 `toHaveClass` expected `/abg-match/` _(regex)_
+    - :182 `toBe` expected `abbreviated` _(expression)_
     - :183 `toHaveClass` expected `/abg-match/` _(regex)_
-- `the wire packet and the toy-curve callout show the same real public key` — e2e/claims.spec.ts:186
-    - :195 `toMatch` expected `/^[0-9a-f]+…[0-9a-f]+$/` _(regex)_
-    - :196 `toBe` expected `onWire` _(expression)_
-    - :201 `toBe` expected `onWire` _(expression)_
-    - :202 `toBe` expected `onWire2` _(expression)_
-- `the clamping bit-grid matches the scalar actually in use` — e2e/claims.spec.ts:205
-    - :207 `toHaveText` expected `/^█+$/` _(regex)_
-    - :208 `toBeHidden` expected _no expected value_ _(none)_
-    - :211 `toBeVisible` expected _no expected value_ _(none)_
-    - :214 `toMatch` expected `/^[0-9a-f]{112}$/` _(regex)_
-    - :220 `toBe` expected `0` _(literal)_
-    - :221 `toBe` expected `0b1000_0000` _(expression)_
-    - :226 `toContainText` expected `'multiple of four'` _(literal)_
-    - :227 `toContainText` expected `'do not establish constant-time execution'` _(literal)_
-    - :229 `expect` expected _no expected value_ _(none)_
+    - :184 `toHaveClass` expected `/abg-match/` _(regex)_
+- `the wire packet and the toy-curve callout show the same real public key` — e2e/claims.spec.ts:187
+    - :196 `toMatch` expected `/^[0-9a-f]+…[0-9a-f]+$/` _(regex)_
+    - :197 `toBe` expected `onWire` _(expression)_
+    - :202 `toBe` expected `onWire` _(expression)_
+    - :203 `toBe` expected `onWire2` _(expression)_
+- `the clamping bit-grid matches the scalar actually in use` — e2e/claims.spec.ts:206
+    - :208 `toHaveText` expected `/^█+$/` _(regex)_
+    - :209 `toBeHidden` expected _no expected value_ _(none)_
+    - :212 `toBeVisible` expected _no expected value_ _(none)_
+    - :215 `toMatch` expected `/^[0-9a-f]{112}$/` _(regex)_
+    - :221 `toBe` expected `0` _(literal)_
+    - :222 `toBe` expected `0b1000_0000` _(expression)_
+    - :227 `toContainText` expected `'multiple of four'` _(literal)_
+    - :228 `toContainText` expected `'do not establish constant-time execution'` _(literal)_
     - :230 `expect` expected _no expected value_ _(none)_
     - :231 `expect` expected _no expected value_ _(none)_
     - :232 `expect` expected _no expected value_ _(none)_
-    - :235 `toHaveCount` expected `2` _(literal)_
-    - :236 `toHaveCount` expected `1` _(literal)_
-    - :241 `toBe` expected `lowByte.toString(2).padStart(8, '0')` _(expression)_
-    - :242 `toBe` expected `highByte.toString(2).padStart(8, '0')` _(expression)_
-    - :246 `toEqual` expected `['0', '0']` _(expression)_
-    - :247 `toEqual` expected `['1']` _(expression)_
-    - :251 `toBeHidden` expected _no expected value_ _(none)_
-    - :252 `toHaveText` expected `/^█+$/` _(regex)_
-- `the toy curve has as many points as the copy claims, all distinct` — e2e/claims.spec.ts:255
-    - :263 `toBe` expected `claimed` _(expression)_
-    - :266 `toBe` expected `String(claimed - 1)` _(expression)_
-    - :277 `toBe` expected `true` _(expression)_
-    - :278 `toBe` expected `String(k)` _(expression)_
-    - :281 `toBe` expected `claimed - 1` _(expression)_
-- `sign and verify report the real message and signature sizes` — e2e/claims.spec.ts:286
-    - :288 `toHaveText` expected `'(no signature yet)'` _(literal)_
-    - :297 `toBe` expected `new TextEncoder().encode(message).length` _(expression)_
-    - :298 `toBe` expected `114` _(literal)_
-    - :302 `toMatch` expected `/^[0-9a-f]{20}…[0-9a-f]{20}$/` _(regex)_
-    - :305 `toContainText` expected `'VALID'` _(literal)_
-    - :306 `toHaveClass` expected `/\bok\b/` _(regex)_
-- `verifying or tampering before signing fails with the reason why` — e2e/claims.spec.ts:309
-    - :313 `toHaveText` expected `'Sign a message first.'` _(literal)_
-    - :314 `toHaveClass` expected `/\bbad\b/` _(regex)_
-- `a verdict is about the message on screen, not the one signed earlier` — e2e/claims.spec.ts:318
-    - :324 `toContainText` expected `'VALID'` _(literal)_
-    - :325 `toHaveClass` expected `/\bok\b/` _(regex)_
-    - :333 `toContainText` expected `'INVALID signature'` _(literal)_
-    - :334 `toHaveClass` expected `/\bbad\b/` _(regex)_
-    - :340 `toContainText` expected `'VALID'` _(literal)_
-    - :341 `toHaveClass` expected `/\bok\b/` _(regex)_
-    - :346 `toContainText` expected `'INVALID signature'` _(literal)_
-    - :351 `toContainText` expected `'VALID'` _(literal)_
-- `a tampered message fails, says why, and sticks until reset` — e2e/claims.spec.ts:354
-    - :359 `toContainText` expected `'VALID'` _(literal)_
-    - :363 `toHaveClass` expected `/\bbad\b/` _(regex)_
-    - :365 `expect` expected _no expected value_ _(none)_
-    - :367 `expect` expected _no expected value_ _(none)_
-    - :371 `toBe` expected `expected` _(expression)_
-    - :372 `toBe` expected `original` _(expression)_
-    - :376 `toContainText` expected `'INVALID signature'` _(literal)_
-    - :377 `toHaveClass` expected `/\bbad\b/` _(regex)_
-    - :382 `toContainText` expected `'VALID'` _(literal)_
-    - :383 `toHaveClass` expected `/\bok\b/` _(regex)_
-- `a tampered signature fails, says why, and sticks until reset` — e2e/claims.spec.ts:386
-    - :394 `toHaveClass` expected `/\bbad\b/` _(regex)_
-    - :396 `expect` expected _no expected value_ _(none)_
+    - :233 `expect` expected _no expected value_ _(none)_
+    - :236 `toHaveCount` expected `2` _(literal)_
+    - :237 `toHaveCount` expected `1` _(literal)_
+    - :242 `toBe` expected `lowByte.toString(2).padStart(8, '0')` _(expression)_
+    - :243 `toBe` expected `highByte.toString(2).padStart(8, '0')` _(expression)_
+    - :247 `toEqual` expected `['0', '0']` _(expression)_
+    - :248 `toEqual` expected `['1']` _(expression)_
+    - :252 `toBeHidden` expected _no expected value_ _(none)_
+    - :253 `toHaveText` expected `/^█+$/` _(regex)_
+- `the toy curve has as many points as the copy claims, all distinct` — e2e/claims.spec.ts:256
+    - :264 `toBe` expected `claimed` _(expression)_
+    - :267 `toBe` expected `String(claimed - 1)` _(expression)_
+    - :278 `toBe` expected `true` _(expression)_
+    - :279 `toBe` expected `String(k)` _(expression)_
+    - :282 `toBe` expected `claimed - 1` _(expression)_
+- `sign and verify report the real message and signature sizes` — e2e/claims.spec.ts:287
+    - :289 `toHaveText` expected `'(no signature yet)'` _(literal)_
+    - :298 `toBe` expected `new TextEncoder().encode(message).length` _(expression)_
+    - :299 `toBe` expected `114` _(literal)_
+    - :303 `toMatch` expected `/^[0-9a-f]{20}…[0-9a-f]{20}$/` _(regex)_
+    - :306 `toContainText` expected `'VALID'` _(literal)_
+    - :307 `toHaveClass` expected `/\bok\b/` _(regex)_
+- `verifying or tampering before signing fails with the reason why` — e2e/claims.spec.ts:310
+    - :314 `toHaveText` expected `'Sign a message first.'` _(literal)_
+    - :315 `toHaveClass` expected `/\bbad\b/` _(regex)_
+- `a verdict is about the message on screen, not the one signed earlier` — e2e/claims.spec.ts:319
+    - :325 `toContainText` expected `'VALID'` _(literal)_
+    - :326 `toHaveClass` expected `/\bok\b/` _(regex)_
+    - :334 `toContainText` expected `'INVALID signature'` _(literal)_
+    - :335 `toHaveClass` expected `/\bbad\b/` _(regex)_
+    - :341 `toContainText` expected `'VALID'` _(literal)_
+    - :342 `toHaveClass` expected `/\bok\b/` _(regex)_
+    - :347 `toContainText` expected `'INVALID signature'` _(literal)_
+    - :352 `toContainText` expected `'VALID'` _(literal)_
+- `a tampered message fails, says why, and sticks until reset` — e2e/claims.spec.ts:355
+    - :360 `toContainText` expected `'VALID'` _(literal)_
+    - :364 `toHaveClass` expected `/\bbad\b/` _(regex)_
+    - :366 `expect` expected _no expected value_ _(none)_
+    - :368 `expect` expected _no expected value_ _(none)_
+    - :372 `toBe` expected `expected` _(expression)_
+    - :373 `toBe` expected `original` _(expression)_
+    - :377 `toContainText` expected `'INVALID signature'` _(literal)_
+    - :378 `toHaveClass` expected `/\bbad\b/` _(regex)_
+    - :383 `toContainText` expected `'VALID'` _(literal)_
+    - :384 `toHaveClass` expected `/\bok\b/` _(regex)_
+- `a tampered signature fails, says why, and sticks until reset` — e2e/claims.spec.ts:387
+    - :395 `toHaveClass` expected `/\bbad\b/` _(regex)_
     - :397 `expect` expected _no expected value_ _(none)_
-    - :401 `toBe` expected `before` _(expression)_
-    - :402 `toBe` expected `before.slice(2)` _(expression)_
-    - :403 `toBe` expected _no expected value_ _(none)_
-    - :407 `toBe` expected `original` _(expression)_
-    - :410 `toContainText` expected `'INVALID signature'` _(literal)_
-    - :414 `toContainText` expected `'Reset'` _(literal)_
-    - :415 `toHaveClass` expected `/\bok\b/` _(regex)_
-    - :416 `toHaveText` expected `'(no signature yet)'` _(literal)_
-    - :417 `toBe` expected `original` _(expression)_
-    - :421 `toHaveText` expected `'Sign a message first.'` _(literal)_
-- `the seed expansion panel is internally consistent and hashes what it shows` — e2e/claims.spec.ts:424
-    - :432 `toHaveCount` expected `2` _(literal)_
-    - :448 `toBe` expected `'SHA-512'` _(literal)_
-    - :449 `toBe` expected `'SHAKE256'` _(literal)_
-    - :452 `toBe` expected `sha.digest` _(expression)_
-    - :453 `toBe` expected `shake.digest` _(expression)_
-    - :455 `toBe` expected `2 * sha.seedLen` _(expression)_
-    - :456 `toBe` expected `2 * shake.seedLen` _(expression)_
-    - :459 `toBe` expected `64` _(literal)_
-    - :460 `expect` expected _no expected value_ _(none)_
-    - :465 `toBe` expected `shake.seedLen` _(expression)_
-    - :466 `toBe` expected `shortHexOf(seed, 8)` _(expression)_
-    - :467 `toBe` expected `shortHexOf(seed.slice(0, sha.seedLen * 2), 8)` _(expression)_
-    - :468 `toBe` expected `shake.seedHex` _(expression)_
-- `domain separation rejects exactly the off-diagonal, for contexts you choose` — e2e/claims.spec.ts:471
-    - :479 `toHaveText` expected _no expected value_ _(none)_
-    - :485 `toHaveText` expected _no expected value_ _(none)_
-    - :495 `toEqual` expected `['signature', 'under "alpha-context"', 'under "beta-context"']` _(expression)_
-    - :498 `toHaveCount` expected `2` _(literal)_
-    - :504 `toEqual` expected `['sig A', '✓ verifies', '✗ rejected']` _(expression)_
-    - :505 `toEqual` expected `['sig B', '✗ rejected', '✓ verifies']` _(expression)_
-    - :509 `toHaveLength` expected `2` _(literal)_
-    - :510 `toBe` expected `sigs[1]` _(expression)_
-    - :512 `toEqual` expected `['context = "alpha-context"', 'context = "beta-context"']` _(expression)_
-- `contexts preserve every UTF-8 byte and enforce the 255-byte limit` — e2e/claims.spec.ts:515
-    - :524 `toHaveText` expected `'✓ VALID signature'` _(literal)_
-    - :526 `toContainText` expected `'Inputs changed'` _(literal)_
-    - :528 `toHaveText` expected `'✗ INVALID signature'` _(literal)_
-    - :531 `toHaveText` expected `'✓ VALID signature'` _(literal)_
-    - :536 `toHaveText` expected `'✓ VALID signature'` _(literal)_
-    - :540 `toContainText` expected `'256 UTF-8 bytes'` _(literal)_
-    - :541 `toContainText` expected `'up to 255'` _(literal)_
-    - :545 `toHaveText` expected `'✓ VALID signature'` _(literal)_
-- `the matrix describes equal contexts and clears when its inputs change` — e2e/claims.spec.ts:548
-    - :556 `toHaveCount` expected `4` _(literal)_
-    - :557 `toContainText` expected `'same signature'` _(literal)_
-    - :559 `toHaveCount` expected `0` _(literal)_
-    - :561 `toHaveCount` expected `2` _(literal)_
-    - :562 `toHaveCount` expected `2` _(literal)_
-    - :565 `toContainText` expected `'255 UTF-8 bytes'` _(literal)_
-    - :566 `toHaveCount` expected `0` _(literal)_
-- `the tamper controls verify the bytes they leave on screen` — e2e/claims.spec.ts:569
-    - :576 `toHaveValue` expected `'!'` _(literal)_
-    - :577 `toContainText` expected `'INVALID'` _(literal)_
-    - :581 `toContainText` expected `'INVALID'` _(literal)_
-    - :583 `toHaveClass` expected `/\bok\b/` _(regex)_
-    - :584 `toContainText` expected `'✓ VALID'` _(literal)_
-- `the comparison table agrees with the live exhibits it summarizes` — e2e/claims.spec.ts:589
-    - :592 `toBeVisible` expected _no expected value_ _(none)_
-    - :596 `toHaveCount` expected `11` _(literal)_
-    - :599 `toHaveLength` expected `3` _(literal)_
-    - :600 `expect` expected _no expected value_ _(none)_
-    - :610 `toBe` expected `scalarHex.length / 2` _(expression)_
-    - :622 `toBe` expected `fullSecret.length / 2` _(expression)_
-    - :628 `toBe` expected `seedHex.length / 2` _(expression)_
-    - :637 `toBe` expected `sigBytes` _(expression)_
-    - :645 `toBe` expected `claimed.toFixed(1)` _(expression)_
-    - :648 `toHaveCount` expected `2` _(literal)_
-    - :653 `expect` expected _no expected value_ _(none)_
-    - :659 `toMatch` expected `new RegExp('${op}: [\\d.]+ ms')` _(expression)_
-    - :660 `toMatch` expected `new RegExp('${op}: [\\d.]+ ms')` _(expression)_
-- `both RFC vectors pass because computed equals expected` — e2e/claims.spec.ts:666
-    - :669 `toBeVisible` expected _no expected value_ _(none)_
-    - :672 `toHaveCount` expected `2` _(literal)_
-    - :677 `expect` expected _no expected value_ _(none)_
-    - :678 `toHaveCount` expected `1` _(literal)_
-    - :679 `toHaveCount` expected `0` _(literal)_
-    - :680 `toMatch` expected `/RFC \d+ §[\d.]+/` _(regex)_
-    - :683 `toHaveLength` expected `2` _(literal)_
-    - :686 `toBe` expected `expected` _(expression)_
-    - :687 `toMatch` expected `/^[0-9a-f]+…[0-9a-f]+$/` _(regex)_
-- `every advanced exhibit stays collapsed until asked for` — e2e/claims.spec.ts:693
-    - :700 `toBeHidden` expected _no expected value_ _(none)_
-    - :701 `toHaveAttribute` expected `'aria-expanded', 'false'` _(expression)_
-    - :703 `toBeVisible` expected _no expected value_ _(none)_
-    - :704 `toHaveAttribute` expected `'aria-expanded', 'true'` _(expression)_
-    - :706 `toBeHidden` expected _no expected value_ _(none)_
-    - :707 `toHaveAttribute` expected `'aria-expanded', 'false'` _(expression)_
+    - :398 `expect` expected _no expected value_ _(none)_
+    - :402 `toBe` expected `before` _(expression)_
+    - :403 `toBe` expected `before.slice(2)` _(expression)_
+    - :404 `toBe` expected _no expected value_ _(none)_
+    - :408 `toBe` expected `original` _(expression)_
+    - :411 `toContainText` expected `'INVALID signature'` _(literal)_
+    - :415 `toContainText` expected `'Reset'` _(literal)_
+    - :416 `toHaveClass` expected `/\bok\b/` _(regex)_
+    - :417 `toHaveText` expected `'(no signature yet)'` _(literal)_
+    - :418 `toBe` expected `original` _(expression)_
+    - :422 `toHaveText` expected `'Sign a message first.'` _(literal)_
+- `the seed expansion panel is internally consistent and hashes what it shows` — e2e/claims.spec.ts:425
+    - :433 `toHaveCount` expected `2` _(literal)_
+    - :449 `toBe` expected `'SHA-512'` _(literal)_
+    - :450 `toBe` expected `'SHAKE256'` _(literal)_
+    - :453 `toBe` expected `sha.digest` _(expression)_
+    - :454 `toBe` expected `shake.digest` _(expression)_
+    - :456 `toBe` expected `2 * sha.seedLen` _(expression)_
+    - :457 `toBe` expected `2 * shake.seedLen` _(expression)_
+    - :460 `toBe` expected `64` _(literal)_
+    - :461 `expect` expected _no expected value_ _(none)_
+    - :466 `toBe` expected `shake.seedLen` _(expression)_
+    - :467 `toBe` expected `shortHexOf(seed, 8)` _(expression)_
+    - :468 `toBe` expected `shortHexOf(seed.slice(0, sha.seedLen * 2), 8)` _(expression)_
+    - :469 `toBe` expected `shake.seedHex` _(expression)_
+    - :479 `toContainText` expected `shortHexOf(digest.subarray(0, midpoint).toString('hex'), 8)` _(expression)_
+    - :480 `toContainText` expected `shortHexOf(digest.subarray(midpoint).toString('hex'), 8)` _(expression)_
+    - :482 `toBeVisible` expected _no expected value_ _(none)_
+    - :484 `toHaveCount` expected `0` _(literal)_
+- `domain separation rejects exactly the off-diagonal, for contexts you choose` — e2e/claims.spec.ts:487
+    - :495 `toHaveText` expected _no expected value_ _(none)_
+    - :501 `toHaveText` expected _no expected value_ _(none)_
+    - :511 `toEqual` expected `['signature', 'under "alpha-context"', 'under "beta-context"']` _(expression)_
+    - :514 `toHaveCount` expected `2` _(literal)_
+    - :520 `toEqual` expected `['sig A', '✓ verifies', '✗ rejected']` _(expression)_
+    - :521 `toEqual` expected `['sig B', '✗ rejected', '✓ verifies']` _(expression)_
+    - :525 `toHaveLength` expected `2` _(literal)_
+    - :526 `toBe` expected `sigs[1]` _(expression)_
+    - :528 `toEqual` expected `['context = "alpha-context"', 'context = "beta-context"']` _(expression)_
+- `contexts preserve every UTF-8 byte and enforce the 255-byte limit` — e2e/claims.spec.ts:531
+    - :540 `toHaveText` expected `'✓ VALID signature'` _(literal)_
+    - :542 `toContainText` expected `'Inputs changed'` _(literal)_
+    - :544 `toHaveText` expected `'✗ INVALID signature'` _(literal)_
+    - :547 `toHaveText` expected `'✓ VALID signature'` _(literal)_
+    - :552 `toHaveText` expected `'✓ VALID signature'` _(literal)_
+    - :556 `toContainText` expected `'256 UTF-8 bytes'` _(literal)_
+    - :557 `toContainText` expected `'up to 255'` _(literal)_
+    - :561 `toHaveText` expected `'✓ VALID signature'` _(literal)_
+- `the matrix describes equal contexts and clears when its inputs change` — e2e/claims.spec.ts:564
+    - :572 `toHaveCount` expected `4` _(literal)_
+    - :573 `toContainText` expected `'same signature'` _(literal)_
+    - :575 `toHaveCount` expected `0` _(literal)_
+    - :577 `toHaveCount` expected `2` _(literal)_
+    - :578 `toHaveCount` expected `2` _(literal)_
+    - :581 `toContainText` expected `'255 UTF-8 bytes'` _(literal)_
+    - :582 `toHaveCount` expected `0` _(literal)_
+- `the tamper controls verify the bytes they leave on screen` — e2e/claims.spec.ts:585
+    - :592 `toHaveValue` expected `'!'` _(literal)_
+    - :593 `toContainText` expected `'INVALID'` _(literal)_
+    - :597 `toContainText` expected `'INVALID'` _(literal)_
+    - :599 `toHaveClass` expected `/\bok\b/` _(regex)_
+    - :600 `toContainText` expected `'✓ VALID'` _(literal)_
+- `the comparison table agrees with the live exhibits it summarizes` — e2e/claims.spec.ts:605
+    - :608 `toBeVisible` expected _no expected value_ _(none)_
+    - :612 `toHaveCount` expected `11` _(literal)_
+    - :615 `toHaveLength` expected `3` _(literal)_
+    - :616 `expect` expected _no expected value_ _(none)_
+    - :626 `toBe` expected `scalarHex.length / 2` _(expression)_
+    - :638 `toBe` expected `fullSecret.length / 2` _(expression)_
+    - :644 `toBe` expected `seedHex.length / 2` _(expression)_
+    - :653 `toBe` expected `sigBytes` _(expression)_
+    - :661 `toBe` expected `claimed.toFixed(1)` _(expression)_
+    - :664 `toHaveCount` expected `2` _(literal)_
+    - :669 `expect` expected _no expected value_ _(none)_
+    - :675 `toMatch` expected `new RegExp('${op}: [\\d.]+ ms')` _(expression)_
+    - :676 `toMatch` expected `new RegExp('${op}: [\\d.]+ ms')` _(expression)_
+- `both RFC vectors pass because computed equals expected` — e2e/claims.spec.ts:682
+    - :685 `toBeVisible` expected _no expected value_ _(none)_
+    - :688 `toHaveCount` expected `2` _(literal)_
+    - :693 `expect` expected _no expected value_ _(none)_
+    - :694 `toHaveCount` expected `1` _(literal)_
+    - :695 `toHaveCount` expected `0` _(literal)_
+    - :696 `toMatch` expected `/RFC \d+ §[\d.]+/` _(regex)_
+    - :699 `toHaveLength` expected `2` _(literal)_
+    - :702 `toBe` expected `expected` _(expression)_
+    - :703 `toMatch` expected `/^[0-9a-f]+…[0-9a-f]+$/` _(regex)_
+- `every advanced exhibit stays collapsed until asked for` — e2e/claims.spec.ts:709
+    - :716 `toBeHidden` expected _no expected value_ _(none)_
+    - :717 `toHaveAttribute` expected `'aria-expanded', 'false'` _(expression)_
+    - :719 `toBeVisible` expected _no expected value_ _(none)_
+    - :720 `toHaveAttribute` expected `'aria-expanded', 'true'` _(expression)_
+    - :722 `toBeHidden` expected _no expected value_ _(none)_
+    - :723 `toHaveAttribute` expected `'aria-expanded', 'false'` _(expression)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 8715 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 9153 bytes):
 
 ```markdown
 ## What It Is
 
 Browser-based demo of Curve448 (X448 key exchange) and Ed448 (digital signatures) per RFC 7748 and RFC 8032. Curve448 targets roughly 224-bit classical security, the paranoid tier for long-lived data and decades-long archive protection. The app uses `@noble/curves` (pinned `^2.4.0`; its latest independent audit is "at version 2.3.0, in Aug 2026, by [Trail of Bits]", so the shipped version is one release past it) for the curve arithmetic and implements protocol flows on top: X448 Diffie-Hellman handshake with matching shared secrets, Ed448 signatures with SHAKE256-based derivation, and side-by-side comparison against Curve25519/Ed25519. Validation includes RFC 7748 Section 5.2 and RFC 8032 Section 7.4 vectors.
 
-Beyond showing *outcomes*, it teaches the *mechanisms*: an interactive toy-curve visualizer plots k·G on a small illustrative curve so "public = scalar · G" becomes a picture of hopping between points before you ever meet the 448-bit hex; on **Run Handshake** the public points visibly travel across the wire and the a·B = b·A = ab·G payoff is gated behind that crossing, so a first-timer plays with the inputs before seeing the answer; a side-by-side "you compute / they compute" derivation then makes the identity visible instead of asking you to take "the two blobs matched" on faith; a live bit-grid shows RFC 7748 clamping flipping the exact bits (two low bits → 0, top bit → 1); a log-scale security-margin visual replaces a misleading linear bar to compare the nominal work factors implied by the rounded tiers; a live "seed → hash → (scalar, nonce)" panel expands the current seed with both SHA-512 and SHAKE256 so you can see why an XOF is required for Ed448's larger field; and a guided domain-separation demo signs one message under two contexts and cross-checks them so the off-diagonal rejection is observable. Advanced exhibits (comparison table, RFC vectors, decision guide) are collapsed behind "Show me the numbers" / "Show the proof" toggles so the core DH story lands first. First-mention jargon (scalar, ECDLP, XOF, domain separation) carries plain-language glosses.
+Beyond showing *outcomes*, it teaches the *mechanisms*: an interactive toy-curve visualizer plots k·G on a small illustrative curve so "public = scalar · G" becomes a picture of hopping between points before you ever meet the 448-bit hex; on **Run Handshake** the public points visibly travel across the wire and the a·B = b·A = ab·G payoff is gated behind that crossing, so a first-timer plays with the inputs before seeing the answer; a side-by-side "you compute / they compute" derivation then makes the identity visible instead of asking you to take "the two blobs matched" on faith; a live bit-grid shows RFC 7748 clamping flipping the exact bits (two low bits → 0, top bit → 1); a log-scale security-margin visual replaces a misleading linear bar to compare the nominal work factors implied by the rounded tiers; a live "seed expansion into unpruned scalar input and a secret prefix" panel expands the current seed with both SHA-512 and SHAKE256 so you can see why an XOF is required for Ed448's larger field; and a guided domain-separation demo signs one message under two contexts and cross-checks them so the off-diagonal rejection is observable. Advanced exhibits (comparison table, RFC vectors, decision guide) are collapsed behind "Show me the numbers" / "Show the proof" toggles so the core DH story lands first. First-mention jargon (scalar, ECDLP, XOF, domain separation) carries plain-language glosses.
+
+The X448 exchange illustrates computational Diffie–Hellman ([RFC 7748 §6.2](https://www.rfc-editor.org/rfc/rfc7748.html#section-6.2)). Ed25519 and Ed448 prune the first hash half to derive a secret scalar. The second half is one input to message-specific nonce derivation ([RFC 8032 §§5.1.5–5.1.6, 5.2.5–5.2.6](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.2.5)).
 ```
 
 Full README: https://github.com/systemslibrarian/crypto-lab-curve448/blob/HEAD/README.md
@@ -19491,7 +19525,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-curve448/blob/HEAD/R
 - **slug**: `crypto-lab-dilithium-reject`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dilithium-reject
 - **live**: https://systemslibrarian.github.io/crypto-lab-dilithium-reject/
-- **commit_sha**: `bc5470b5bb56e3d61ec7434a9b4a0134a138750e` (the commit these bytes were read from)
+- **commit_sha**: `9aee9f4235c0067dec3b1b22321297573403bc4b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -19738,7 +19772,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dilithium-reject/blo
 - **slug**: `crypto-lab-ecdsa-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ecdsa-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/
-- **commit_sha**: `a6671acd545d5bc85f44069521e2acfd6650c918` (the commit these bytes were read from)
+- **commit_sha**: `6603a70a686aa68c24965da63b4ce166ec1cb624` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: var(--pub)
 - **MISSING FIELDS**: mutations, verification
@@ -19985,7 +20019,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ecdsa-forge/blob/HEA
 - **slug**: `crypto-lab-schnorr-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-schnorr-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-schnorr-forge/
-- **commit_sha**: `c1d0227a6fa650e6ac2ab371ab7497250901bbaa` (the commit these bytes were read from)
+- **commit_sha**: `44a584e9f55fe9b8e55c35e7149dfa7164d6c2c5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #e0993b
 - **MISSING FIELDS**: mutations, verification
@@ -20085,7 +20119,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-schnorr-forge/blob/H
 - **slug**: `crypto-lab-elgamal-plain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-elgamal-plain
 - **live**: https://systemslibrarian.github.io/crypto-lab-elgamal-plain/
-- **commit_sha**: `7168b36484fc556da3a316e3185009c41106a482` (the commit these bytes were read from)
+- **commit_sha**: `c662b47c75ac9559a97acadc00776093786cb57f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | HOMOMORPHIC  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -20493,7 +20527,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-elgamal-plain/blob/H
 - **slug**: `crypto-lab-harvest-timeline`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-harvest-timeline
 - **live**: https://systemslibrarian.github.io/crypto-lab-harvest-timeline/
-- **commit_sha**: `ee2928b1f606fc5801d1dbc55822ac9d27e39b6c` (the commit these bytes were read from)
+- **commit_sha**: `38de5ee1e2aba1736ee94f9c1eb6362397bae637` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | PRIVACY  ·  **level**: beginner  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -20512,11 +20546,11 @@ Full README: https://github.com/systemslibrarian/crypto-lab-elgamal-plain/blob/H
 
 **Implements**: AES `src/rekey.ts:197`, AES-GCM `src/rekey.ts:215`, RSA `src/rekey.ts:101`, SHA-256 `src/rekey.ts:198`
 
-**Attacks shown**: Factoring `src/main.ts:1823`
+**Attacks shown**: Factoring `src/main.ts:1833`
 
 **Comment-only (named in code comments, not executed)**: Floyd cycle finding `src/rekey.ts:134`
 
-**References**: Argon2, Diffie-Hellman, Dilithium, ECDH, ECDSA, Ed25519, Grover's algorithm, Kyber, LMS, ML-DSA, ML-KEM, MLS, Miller–Rabin, P-256, P-384, Pairing, SHA-384, SLH-DSA, Shor's algorithm, TLS 1.3, X25519, XMSS
+**References**: Argon2, Diffie-Hellman, Dilithium, Double Ratchet, ECDH, ECDSA, Ed25519, Grover's algorithm, Kyber, LMS, LWE, ML-DSA, ML-KEM, MLS, Miller–Rabin, P-256, P-384, PQXDH, Pairing, SHA-384, SLH-DSA, Shor's algorithm, TLS 1.3, X25519, XMSS
 
 **Standards body**: IETF, NIST
 
@@ -20545,7 +20579,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-elgamal-plain/blob/H
 - **Regulatory changes.** CNSA 2.0, NIS2, and other frameworks may update their timelines. "By 2030" or "by 2035" dates are current as of 2025–2026 but subject to political change.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 3 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 4 test(s)):
 
 - `HNDL choices and profiles show confidentiality risk, not signature decryption` — e2e/claims.spec.ts:3
     - :6 `toContainText` expected `'forge future signatures'` _(literal)_
@@ -20581,6 +20615,12 @@ Full README: https://github.com/systemslibrarian/crypto-lab-elgamal-plain/blob/H
     - :133 `expect` expected _no expected value_ _(none)_
     - :134 `expect` expected _no expected value_ _(none)_
     - :142 `toHaveCount` expected `0` _(literal)_
+- `the ML-KEM verdict says "practical" and does not promise no migration` — e2e/claims.spec.ts:156
+    - :159 `toContainText` expected `'No known practical quantum attack'` _(literal)_
+    - :160 `toContainText` expected `'crypto-agile'` _(literal)_
+    - :161 `toContainText` expected `'No migration needed'` _(literal)_
+    - :164 `expect` expected _no expected value_ _(none)_
+    - :167 `toContainText` expected `'not practical for the parameter sets of ML-KEM and ML-DSA'` _(literal)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
@@ -20602,7 +20642,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-harvest-timeline/blo
 - **slug**: `crypto-lab-hawk`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hawk
 - **live**: https://systemslibrarian.github.io/crypto-lab-hawk/
-- **commit_sha**: `15fa77d3fddb81a40b1b5634961fa630a4f25402` (the commit these bytes were read from)
+- **commit_sha**: `039ff206af7b4471366a769fc1224bdefbe0358a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -20706,7 +20746,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hawk/blob/HEAD/READM
 - **slug**: `crypto-lab-hqc-timing-break`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hqc-timing-break
 - **live**: https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/
-- **commit_sha**: `4b1f4fa23c7a36165c3a057ed5a115a5ab91822b` (the commit these bytes were read from)
+- **commit_sha**: `93c6f9eb768302769d0a0d73c21ce6caf6d12114` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #08607f
 - **MISSING FIELDS**: mutations, verification
@@ -20943,7 +20983,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hqc-timing-break/blo
 - **slug**: `crypto-lab-hybrid-sign`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hybrid-sign
 - **live**: https://systemslibrarian.github.io/crypto-lab-hybrid-sign/
-- **commit_sha**: `d50253c26e5cfd7f5dc99eb1ac8e47e6ce8e5528` (the commit these bytes were read from)
+- **commit_sha**: `96d07cdd7e08af3015eb1308704db41dbc6f06b6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -21034,7 +21074,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-sign/blob/HEA
 - **slug**: `crypto-lab-ibe-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ibe-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-ibe-gate/
-- **commit_sha**: `8661efe8cb12a57ad82e684a3ad967156490817d` (the commit these bytes were read from)
+- **commit_sha**: `31ef2190dcd5f09653bd0d3a262549cae38a02b2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, verification
@@ -21153,7 +21193,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ibe-gate/blob/HEAD/R
 - **slug**: `crypto-lab-kyberslash`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kyberslash
 - **live**: https://systemslibrarian.github.io/crypto-lab-kyberslash/
-- **commit_sha**: `0913395d2afbe2913006653e08b53ad66c153a3d` (the commit these bytes were read from)
+- **commit_sha**: `8e20b637148ef25ceb7c2702bbf98310d1fe4076` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: mutations, verification
@@ -21190,8 +21230,8 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ibe-gate/blob/HEAD/R
 - `ches 4096` — first seen src/timing-model.ts:77 (1×)
 - `ches 8192` — first seen src/timing-model.ts:78 (1×)
 - `ePrint 2024/1049` — first seen README.md:39 (2×)
-- `eprint.iacr.org/2024/1049` — first seen src/main.ts:1058 (3×)
-- `FIPS 203` — first seen src/main.ts:167 (4×)
+- `eprint.iacr.org/2024/1049` — first seen src/main.ts:1059 (3×)
+- `FIPS 203` — first seen src/main.ts:168 (4×)
 
 **README — What Can Go Wrong**:
 
@@ -21205,7 +21245,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ibe-gate/blob/HEAD/R
 - **Release evidence has several parts.** Check functional outputs against vectors. Inspect the binary built for the supported compiler, target, optimization and LTO settings, and record its hash. For physical timing evidence, compare matched classes and include an A/A baseline and a known-leaking positive control. Record run exclusions and correctness checks. An inconclusive result leaves the constant-time claim open.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 11 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 12 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:16
     - :16 `expect` expected _no expected value_ _(none)_
@@ -21258,67 +21298,79 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ibe-gate/blob/HEAD/R
     - :199 `expect` expected _no expected value_ _(none)_
     - :200 `expect` expected _no expected value_ _(none)_
     - :201 `expect` expected _no expected value_ _(none)_
-    - :206 `toBe` expected `Number(bits[2])` _(expression)_
-    - :207 `toBe` expected `2 * total` _(expression)_
-    - :209 `expect` expected _no expected value_ _(none)_
-    - :210 `expect` expected _no expected value_ _(none)_
-    - :213 `toBe` expected `'Signal present in the model'` _(literal)_
-    - :216 `toHaveCount` expected `0` _(literal)_
-    - :217 `toContainText` expected `'key fully recovered'` _(literal)_
-- `exhibit 3 — the patched run is the failure path: nothing leaks, and it says why` — e2e/claims.spec.ts:220
-    - :225 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
-    - :228 `toHaveAttribute` expected `'aria-busy', 'false', { timeout: 120_000 }` _(expression)_
-    - :231 `toHaveClass` expected `/match-pill--neutral/` _(regex)_
-    - :232 `toBe` expected `'Patched model · zero coefficients recovered in this run'` _(literal)_
-    - :233 `toBe` expected `0` _(literal)_
-    - :234 `toHaveCount` expected `768` _(literal)_
-    - :235 `toHaveCount` expected `0` _(literal)_
-    - :236 `toHaveCount` expected `0` _(literal)_
-    - :242 `toBe` expected `0` _(literal)_
-    - :244 `toBe` expected `Number(queries[2])` _(expression)_
-    - :247 `toBe` expected `'No signal detected in this modeled run'` _(literal)_
-    - :248 `toContainText` expected `'no modeled signal detected'` _(literal)_
-    - :249 `toHaveCount` expected `0` _(literal)_
-- `exhibit 3 — a model signal always has samples behind its decision` — e2e/claims.spec.ts:253
-    - :260 `toHaveText` expected `'Signal present in the model', { timeout: 30_000 }` _(expression)_
-    - :262 `toMatch` expected `/Samples in this decision: [1-9]/` _(regex)_
-    - :263 `toMatch` expected `/confidence =|estimated queries needed =/` _(regex)_
-- `teaching scope — model controls separate samples from release assurance` — e2e/claims.spec.ts:266
-    - :268 `toContainText` expected `'reduced 768-coefficient teaching secret'` _(literal)_
-    - :269 `toHaveText` expected `'Waiting for model samples'` _(literal)_
-    - :271 `toHaveText` expected `'Waiting for model samples'` _(literal)_
-    - :272 `toContainText` expected `'no confidence level or query requirement for real hardware'` _(literal)_
-    - :274 `toContainText` expected `'Release review must inspect and test the compiled implementation'` _(literal)_
-    - :275 `toHaveAttribute` expected `'aria-busy', 'false'` _(expression)_
-    - :281 `toEqual` expected `[]` _(expression)_
-- `retargeting — ${target.device} shows its own mechanism, steps and probes` — e2e/claims.spec.ts:323
-    - :326 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
-    - :328 `toBe` expected `'Mechanism · ${target.device}'` _(expression)_
-    - :329 `toContainText` expected `'${target.op} on ${target.device}'` _(expression)_
-    - :332 `toEqual` expected `[...target.steps]` _(expression)_
-    - :336 `toBe` expected `Math.ceil((s.numerator - 1664) / 2)` _(expression)_
-    - :338 `expect` expected _no expected value_ _(none)_
-    - :339 `expect` expected _no expected value_ _(none)_
-    - :345 `toEqual` expected `[...target.probes]` _(expression)_
-    - :346 `toBe` expected `biggest.coefficient` _(expression)_
-    - :347 `toContainText` expected `'+${biggest.jump}-cycle'` _(expression)_
-    - :356 `toBe` expected `slow` _(expression)_
-- `exhibit 1 — the vulnerable line and the upstream fix are both shown, with the real constants` — e2e/claims.spec.ts:363
-    - :369 `toHaveClass` expected `/is-danger/` _(regex)_
-    - :370 `toContainText` expected `'t = (((t << 1) + KYBER_Q/2) / KYBER_Q) & 1;'` _(literal)_
-    - :373 `toHaveCount` expected `1` _(literal)_
-    - :374 `expect` expected _no expected value_ _(none)_
-    - :377 `toHaveClass` expected `/is-safe/` _(regex)_
-    - :379 `toContainText` expected `'80635'` _(literal)_
-    - :380 `toContainText` expected `'/ KYBER_Q'` _(literal)_
-    - :381 `toContainText` expected `'dda29cc'` _(literal)_
-    - :385 `toBe` expected `1290168` _(literal)_
-    - :386 `toContainText` expected _no expected value_ _(none)_
-    - :391 `expect` expected _no expected value_ _(none)_
-    - :392 `toBe` expected `1` _(literal)_
-- `exhibit 5 — the KyberSlash2 figures show the patch removing cycles` — e2e/claims.spec.ts:395
-    - :399 `expect` expected _no expected value_ _(none)_
-    - :400 `expect` expected _no expected value_ _(none)_
+    - :209 `toBe` expected `Number(counts[2])` _(expression)_
+    - :210 `toBe` expected `total` _(expression)_
+    - :211 `expect` expected _no expected value_ _(none)_
+    - :212 `expect` expected _no expected value_ _(none)_
+    - :214 `expect` expected _no expected value_ _(none)_
+    - :215 `expect` expected _no expected value_ _(none)_
+    - :218 `toBe` expected `'Signal present in the model'` _(literal)_
+    - :221 `toHaveCount` expected `0` _(literal)_
+    - :222 `toContainText` expected `'key fully recovered'` _(literal)_
+- `exhibit 3 — the patched run is the failure path: nothing leaks, and it says why` — e2e/claims.spec.ts:225
+    - :230 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :233 `toHaveAttribute` expected `'aria-busy', 'false', { timeout: 120_000 }` _(expression)_
+    - :236 `toHaveClass` expected `/match-pill--neutral/` _(regex)_
+    - :237 `toBe` expected `'Patched model · zero coefficients recovered in this run'` _(literal)_
+    - :238 `toBe` expected `0` _(literal)_
+    - :239 `toHaveCount` expected `768` _(literal)_
+    - :240 `toHaveCount` expected `0` _(literal)_
+    - :241 `toHaveCount` expected `0` _(literal)_
+    - :247 `toBe` expected `0` _(literal)_
+    - :249 `toBe` expected `Number(queries[2])` _(expression)_
+    - :252 `toBe` expected `'No signal detected in this modeled run'` _(literal)_
+    - :253 `toContainText` expected `'no modeled signal detected'` _(literal)_
+    - :254 `toHaveCount` expected `0` _(literal)_
+- `exhibit 3 — a model signal always has samples behind its decision` — e2e/claims.spec.ts:258
+    - :265 `toHaveText` expected `'Signal present in the model', { timeout: 30_000 }` _(expression)_
+    - :267 `toMatch` expected `/Samples in this decision: [1-9]/` _(regex)_
+    - :268 `toMatch` expected `/confidence =|estimated queries needed =/` _(regex)_
+- `teaching scope — model controls separate samples from release assurance` — e2e/claims.spec.ts:271
+    - :273 `toContainText` expected `'reduced 768-coefficient teaching secret'` _(literal)_
+    - :274 `toHaveText` expected `'Waiting for model samples'` _(literal)_
+    - :276 `toHaveText` expected `'Waiting for model samples'` _(literal)_
+    - :277 `toContainText` expected `'no confidence level or query requirement for real hardware'` _(literal)_
+    - :279 `toContainText` expected `'Release review must inspect and test the compiled implementation'` _(literal)_
+    - :280 `toHaveAttribute` expected `'aria-busy', 'false'` _(expression)_
+    - :286 `toEqual` expected `[]` _(expression)_
+- `exhibit 3 — the simulated clock names the rate it assumes, and applies it` — e2e/claims.spec.ts:289
+    - :296 `toContainText` expected `'at an assumed 1,500 decapsulations per minute'` _(literal)_
+    - :297 `toContainText` expected `'6,144 decapsulations in about four minutes'` _(literal)_
+    - :298 `toContainText` expected `'\u00a76.2.1'` _(literal)_
+    - :299 `toContainText` expected `'does not change with the selected target'` _(literal)_
+    - :300 `toContainText` expected `'not a prediction of real attack time'` _(literal)_
+    - :306 `toBeEnabled` expected _no expected value_ _(none)_
+    - :308 `toHaveAttribute` expected `'aria-busy', 'false', { timeout: 120_000 }` _(expression)_
+    - :314 `expect` expected _no expected value_ _(none)_
+    - :318 `toBe` expected `Math.round((queries / 1500) * 10) / 10` _(expression)_
+- `retargeting — ${target.device} shows its own mechanism, steps and probes` — e2e/claims.spec.ts:360
+    - :363 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :365 `toBe` expected `'Mechanism · ${target.device}'` _(expression)_
+    - :366 `toContainText` expected `'${target.op} on ${target.device}'` _(expression)_
+    - :369 `toEqual` expected `[...target.steps]` _(expression)_
+    - :373 `toBe` expected `Math.ceil((s.numerator - 1664) / 2)` _(expression)_
+    - :375 `expect` expected _no expected value_ _(none)_
+    - :376 `expect` expected _no expected value_ _(none)_
+    - :382 `toEqual` expected `[...target.probes]` _(expression)_
+    - :383 `toBe` expected `biggest.coefficient` _(expression)_
+    - :384 `toContainText` expected `'+${biggest.jump}-cycle'` _(expression)_
+    - :393 `toBe` expected `slow` _(expression)_
+- `exhibit 1 — the vulnerable line and the upstream fix are both shown, with the real constants` — e2e/claims.spec.ts:400
+    - :406 `toHaveClass` expected `/is-danger/` _(regex)_
+    - :407 `toContainText` expected `'t = (((t << 1) + KYBER_Q/2) / KYBER_Q) & 1;'` _(literal)_
+    - :410 `toHaveCount` expected `1` _(literal)_
+    - :411 `expect` expected _no expected value_ _(none)_
+    - :414 `toHaveClass` expected `/is-safe/` _(regex)_
+    - :416 `toContainText` expected `'80635'` _(literal)_
+    - :417 `toContainText` expected `'/ KYBER_Q'` _(literal)_
+    - :418 `toContainText` expected `'dda29cc'` _(literal)_
+    - :422 `toBe` expected `1290168` _(literal)_
+    - :423 `toContainText` expected _no expected value_ _(none)_
+    - :428 `expect` expected _no expected value_ _(none)_
+    - :429 `toBe` expected `1` _(literal)_
+- `exhibit 5 — the KyberSlash2 figures show the patch removing cycles` — e2e/claims.spec.ts:432
+    - :436 `expect` expected _no expected value_ _(none)_
+    - :437 `expect` expected _no expected value_ _(none)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
@@ -21343,7 +21395,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kyberslash/blob/HEAD
 - **slug**: `crypto-lab-lms-xmss`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lms-xmss
 - **live**: https://systemslibrarian.github.io/crypto-lab-lms-xmss/
-- **commit_sha**: `154215521043768d1522a484c79f1434f91b1e39` (the commit these bytes were read from)
+- **commit_sha**: `bb28e0919ac86ae8166992b3718091fa7b04f0b7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -21418,12 +21470,12 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kyberslash/blob/HEAD
     - :26 `toContainText` expected _no expected value_ _(none)_
     - :30 `toContainText` expected `'not a sampled message'` _(literal)_
 - `the CNSA 2.0 line names ML-DSA, as the FAQ table does` — e2e/claims.spec.ts:33
-    - :50 `expect` expected _no expected value_ _(none)_
-    - :51 `expect` expected _no expected value_ _(none)_
-    - :52 `expect` expected _no expected value_ _(none)_
     - :53 `expect` expected _no expected value_ _(none)_
     - :54 `expect` expected _no expected value_ _(none)_
+    - :55 `expect` expected _no expected value_ _(none)_
     - :56 `expect` expected _no expected value_ _(none)_
+    - :57 `expect` expected _no expected value_ _(none)_
+    - :59 `expect` expected _no expected value_ _(none)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
@@ -21466,7 +21518,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lms-xmss/blob/HEAD/R
 - **slug**: `crypto-lab-ntru-classic`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ntru-classic
 - **live**: https://systemslibrarian.github.io/crypto-lab-ntru-classic/
-- **commit_sha**: `3637adceccba3d14389a2b9a147e9806aa5e7b4c` (the commit these bytes were read from)
+- **commit_sha**: `b1b918e7bc20a8ec6b63e33c66cdacf2cec7bc66` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #00d4ff
 - **MISSING FIELDS**: mutations, verification
@@ -21747,7 +21799,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ntru-classic/blob/HE
 - **slug**: `crypto-lab-oram-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-oram-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-oram-vault/
-- **commit_sha**: `de29b17f386b80f8f32782ab5b1b3416b4cd17bc` (the commit these bytes were read from)
+- **commit_sha**: `bd433a3e0f77a2e332bdb8b8167e86f16ea8cce9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, verification
@@ -22186,7 +22238,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ntru-classic/blob/HE
 
 - `scripts/mutations.mjs` (11731 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 25582 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 26062 bytes):
 
 ```markdown
 ## What It Is
@@ -22211,7 +22263,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oram-vault/blob/HEAD
 - **slug**: `crypto-lab-paillier-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-paillier-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-paillier-gate/
-- **commit_sha**: `fac2fa1cc30464938dc9fd3674b9c29265e8765b` (the commit these bytes were read from)
+- **commit_sha**: `f4cf7a1372765ee24678689d0b17c2d26881a4eb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HOMOMORPHIC | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #56d5c3
 - **MISSING FIELDS**: claims, verification
@@ -22244,7 +22296,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oram-vault/blob/HEAD
 
 - `RFC 4231` — first seen src/ballots.ts:58 (10×)
 - `rfc4231` — first seen tests/rfc4231-vectors.ts:4 (2×)
-- `SP 800-57` — first seen src/main.ts:1583 (1×)
+- `SP 800-57` — first seen src/main.ts:1592 (1×)
 
 **README — What Can Go Wrong**:
 
@@ -22252,7 +22304,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oram-vault/blob/HEAD
 - The implementation uses small educational key sizes and does not constant-time its modular arithmetic, so its modular exponentiation can leak secrets through timing or other side channels.
 - Reusing or omitting the fresh randomness `r` in `c = gᵐ · rᴺ mod N²` makes encryption deterministic and breaks semantic security.
 - Additive homomorphism is also malleability: anyone holding a ciphertext can add to it or rescale it, so Paillier alone provides no integrity and needs separate authentication.
-- Plaintexts must stay below the modulus `N`; an encrypted sum that overflows `N` wraps around modulo `N` and decrypts to the wrong value.
+- Plaintexts must stay below the modulus `N`; a sum at or above `N` decrypts to the correct residue, which differs from its ordinary integer sum.
 - Weak prime generation for `p` and `q`, or too small a modulus, lets an attacker factor `N` and recover the private key.
 - A MAC over this demo's voter identifier and ciphertext does not establish voter eligibility, prove that a plaintext is 0 or 1, prevent replay across election contexts, distribute decryption trust, or provide availability and public auditability.
 ```
@@ -22264,7 +22316,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-oram-vault/blob/HEAD
 - `mutation-evidence.json` (9676 bytes)
 - `scripts/claim-mutations.mjs` (7250 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 11903 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 11735 bytes):
 
 ```markdown
 ## What It Is
@@ -22281,7 +22333,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-paillier-gate/blob/H
 - **slug**: `crypto-lab-pq-rotation`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pq-rotation
 - **live**: https://systemslibrarian.github.io/crypto-lab-pq-rotation/
-- **commit_sha**: `6ef1911e717709cc5fd174184f40d1c0a33261fe` (the commit these bytes were read from)
+- **commit_sha**: `01eb7f1e1a76b07bafa5ce40934186ad4854c65d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | PRIVACY  ·  **level**: intermediate  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -22641,7 +22693,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pq-rotation/blob/HEA
 - **slug**: `crypto-lab-pq-tls-handshake`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pq-tls-handshake
 - **live**: https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/
-- **commit_sha**: `f03662f08bc2454201b7c8a1bafd00bbb2484643` (the commit these bytes were read from)
+- **commit_sha**: `ac32da08c14de37ad861c0916edd6203dc0f1517` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -22766,7 +22818,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pq-tls-handshake/blo
 - **slug**: `crypto-lab-psi-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-psi-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-psi-gate/
-- **commit_sha**: `d10fa9bd1e0a0e91db58b934dd4f090beb3c1659` (the commit these bytes were read from)
+- **commit_sha**: `0fdc952051d2aa6888d7648463e3d79c206e47ce` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, mutations, verification
@@ -23147,7 +23199,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-psi-gate/blob/HEAD/R
 - **slug**: `crypto-lab-scloud-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-scloud-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-scloud-vault/
-- **commit_sha**: `5b8528f5e6eb929a6b4192094a13567ec0d66ec8` (the commit these bytes were read from)
+- **commit_sha**: `9c3ad1db2d903d0de9ab81e60cfd10b1b0a92034` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #58a6ff
 - **MISSING FIELDS**: mutations, verification
@@ -23251,7 +23303,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-scloud-vault/blob/HE
 - **slug**: `crypto-lab-threshold-mldsa`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-threshold-mldsa
 - **live**: https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/
-- **commit_sha**: `01545d5a65fe8e2b1a73c44a8df439fa42f39dec` (the commit these bytes were read from)
+- **commit_sha**: `30bc96d529acd425a3ffd1dc38181bb9650303bd` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: accent, claims, mutations, verification
@@ -23359,7 +23411,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-threshold-mldsa/blob
 - **slug**: `crypto-lab-envelope-kms`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-envelope-kms
 - **live**: https://systemslibrarian.github.io/crypto-lab-envelope-kms/
-- **commit_sha**: `884406b485cf8d7488337bd2a592d6b2614af4da` (the commit these bytes were read from)
+- **commit_sha**: `541a1bf04a7381c987ef82ab4a8ba53f3dbbc61e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | KEY EXCHANGE | PROTOCOLS  ·  **level**: beginner  ·  **--accent**: var(--teal)
 - **MISSING FIELDS**: verification
@@ -23842,7 +23894,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-envelope-kms/blob/HE
 - **slug**: `crypto-lab-bulletproofs`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bulletproofs
 - **live**: https://systemslibrarian.github.io/crypto-lab-bulletproofs/
-- **commit_sha**: `432e5035fdea02bbd3b939b5dd7e6b483f79051c` (the commit these bytes were read from)
+- **commit_sha**: `48cefc21364dbc6db59b38acad6d9d9d91bf07a1` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: #4a9eff
 - **MISSING FIELDS**: mutations, verification
@@ -24077,7 +24129,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bulletproofs/blob/HE
 - **slug**: `crypto-lab-nonce-lattice`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-nonce-lattice
 - **live**: https://systemslibrarian.github.io/crypto-lab-nonce-lattice/
-- **commit_sha**: `b39f5246b3185008b0461056c81574b11f60d86e` (the commit these bytes were read from)
+- **commit_sha**: `1fa82693a391a7b6e148b8f9361b6b35ee8be236` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #7dd3fc
 - **MISSING FIELDS**: claims, mutations
@@ -24149,7 +24201,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-lattice/blob/H
 - **slug**: `crypto-lab-kerberos`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kerberos
 - **live**: https://systemslibrarian.github.io/crypto-lab-kerberos/
-- **commit_sha**: `6c6e58b90eedc80cf62bad4e2e24a6e73160d02a` (the commit these bytes were read from)
+- **commit_sha**: `6dad1cd8af6221f2cedfa79fbb6769586d672bee` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: var(--teal)
 - **MISSING FIELDS**: mutations, verification
@@ -24414,7 +24466,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kerberos/blob/HEAD/R
 - **slug**: `crypto-lab-mls-group`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mls-group
 - **live**: https://systemslibrarian.github.io/crypto-lab-mls-group/
-- **commit_sha**: `1a49fa4c0ae8ca839022c9ab80f3da9e2acf0ddc` (the commit these bytes were read from)
+- **commit_sha**: `8e4bcc2801a655ae2da5864c566e34140f26b6dc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #4ec6b6
 - **MISSING FIELDS**: mutations, verification
@@ -24637,7 +24689,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mls-group/blob/HEAD/
 - **slug**: `crypto-lab-zk-arena`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-zk-arena
 - **live**: https://systemslibrarian.github.io/crypto-lab-zk-arena/
-- **commit_sha**: `3f0e854e6761e21aa1ec706294cfe305e7f3d8f8` (the commit these bytes were read from)
+- **commit_sha**: `fa7a906744bdcf1b4650a1e116355f9956e4c433` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: #0a6f96
 - **MISSING FIELDS**: claims, mutations, verification
@@ -24724,7 +24776,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-zk-arena/blob/HEAD/R
 - **slug**: `crypto-lab-jevil`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-jevil
 - **live**: https://systemslibrarian.github.io/crypto-lab-jevil/
-- **commit_sha**: `5da79084c6f516b3921eb84d9c6a19ef9104fd1f` (the commit these bytes were read from)
+- **commit_sha**: `42e74e2325def629bbdf5a00370a4599ec616ff0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #e8413a
 - **MISSING FIELDS**: mutations, verification
@@ -24766,7 +24818,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-zk-arena/blob/HEAD/R
 
 **Stated limitations (page)**:
 
-- _(scope-note, src/main.ts)_ &#9432; Scope. &ldquo;Underdetermined&rdquo; is a statement about the evaluation equations. The demo also publishes a coefficient fingerprint and derives coefficients deterministically from a seed. The count is for the equations alone. The full scheme's pre-cliff security analysis also depends on its commitment and hash assumptions.
+- _(scope-note, src/main.ts)_ &#9432; Scope. &ldquo;Underdetermined&rdquo; is a statement about the evaluation equations. The demo also publishes a coefficient fingerprint and derives coefficients deterministically from a seed. The count is for the equations alone: an adversary who also uses that binding fingerprint can enumerate the candidates and test each one against it, so the number above is not a claim about what an unbounded adversary learns from the whole public key. The full scheme's pre-cliff security analysis also depends on its commitment and hash assumptions.
 
 **README — What Can Go Wrong**:
 
@@ -24923,7 +24975,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-jevil/blob/HEAD/READ
 - **slug**: `crypto-lab-ciphertext-mirror`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ciphertext-mirror
 - **live**: https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/
-- **commit_sha**: `d808705fdb2de15784f8bb9d11878dd30ac2f68b` (the commit these bytes were read from)
+- **commit_sha**: `551fbbc545339dc84b7454ac8ac7f077c2f99c7e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #2a9d8f
 - **MISSING FIELDS**: mutations, verification
@@ -24934,7 +24986,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-jevil/blob/HEAD/READ
 
 **Description**: Explore three paper-inspired teaching models of the re-encryption check in ML-KEM decapsulation. The browser simulates the observations. Known-answer vectors check the deterministic internal operations separately.  — _read from src/components/Hero.ts_
 
-**Why it matters**: ML-KEM is the NIST post-quantum standard now shipping in TLS and messaging. Its math is believed quantum-safe (no known quantum attack), but a real device can still leak the private key through power, timing, or fault behavior — so implementations must defend the mirror, not just trust it.  — _read from src/components/Hero.ts_
+**Why it matters**: ML-KEM is the NIST post-quantum standard now shipping in TLS and messaging. Its math is believed quantum-safe at its standardized parameter sets (no known practical  — _read from src/components/Hero.ts_
 
 **Card copy**: An ML-KEM side-channel walkthrough — manipulating ciphertexts through the Fujisaki-Okamoto transform, LDPC decoder behavior, and NTT blinding countermeasures.
 
@@ -24942,9 +24994,9 @@ Full README: https://github.com/systemslibrarian/crypto-lab-jevil/blob/HEAD/READ
 
 **Implements**: Keccak `src/lib/mlkem/sha3.ts:69`, ML-KEM `src/lib/mlkem/fips203.ts:304`, NTT `src/lib/mlkem/fips203.ts:55`, SHA-3 `src/lib/mlkem/sha3.ts:172`, SHAKE `src/lib/mlkem/sha3.ts:180`
 
-**Attacks shown**: Chosen-plaintext attack `src/cards/card-masked-comparison/view.ts:287`, Ciphertext malleability `src/components/DecapPrimer.ts:30`, Fault injection `src/cards/card-rnr-blinding/reality.ts:11`, Key recovery `src/cards/card-imperfect-df-oracle/reality.ts:7`, Power analysis `src/components/ConceptPrimer.ts:25`, Side-channel (unspecified) `src/cards/card-imperfect-df-oracle/reality.ts:15`, Timing side-channel `README.md:73`
+**Attacks shown**: Chosen-plaintext attack `src/cards/card-rnr-blinding/view.ts:152`, Ciphertext malleability `src/components/DecapPrimer.ts:30`, Fault injection `src/cards/card-rnr-blinding/view.ts:54`, Key recovery `src/cards/card-masked-comparison/reality.ts:15`, Power analysis `src/components/ConceptPrimer.ts:25`, Side-channel (unspecified) `src/cards/card-rnr-blinding/reality.ts:5`, Timing side-channel `README.md:77`
 
-**Comment-only (named in code comments, not executed)**: Fujisaki-Okamoto transform `src/components/DecapPrimer.ts:5`, Kyber `src/components/DecapPrimer.ts:9`
+**Comment-only (named in code comments, not executed)**: Fujisaki-Okamoto transform `src/cards/card-rnr-blinding/sim.ts:63`, Kyber `src/components/DecapPrimer.ts:9`
 
 **References**: Fujisaki-Okamoto transform, HPKE, HQC, Kyber, ML-DSA, X25519
 
@@ -25161,7 +25213,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ciphertext-mirror/bl
 - **slug**: `crypto-lab-hqc-timing`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hqc-timing
 - **live**: https://systemslibrarian.github.io/crypto-lab-hqc-timing/
-- **commit_sha**: `b717021fdfec2e6eb9ff0ca7413ca8a587df8c76` (the commit these bytes were read from)
+- **commit_sha**: `d72ccf6a2e5172b315ea5caa9538b784899f9d80` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #08618a
 - **MISSING FIELDS**: claims, mutations, verification
@@ -25231,7 +25283,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hqc-timing/blob/HEAD
 - **slug**: `crypto-lab-pq-families`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pq-families
 - **live**: https://systemslibrarian.github.io/crypto-lab-pq-families/
-- **commit_sha**: `29eacc3ac4eb177e2a55a47057ba1286359c74f3` (the commit these bytes were read from)
+- **commit_sha**: `cdfa8c0794ef8de0529f8d2a8ae79659517b165f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #0b7fab
 - **MISSING FIELDS**: claims, mutations, verification
@@ -25380,7 +25432,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pq-families/blob/HEA
 - **slug**: `crypto-lab-key-exchange`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-key-exchange
 - **live**: https://systemslibrarian.github.io/crypto-lab-key-exchange/
-- **commit_sha**: `023b7c6da5f3d3954b8217673c4eff9ca434c565` (the commit these bytes were read from)
+- **commit_sha**: `9c97f92614c5123d928d67f21eea61562a15b32a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #086a91
 - **MISSING FIELDS**: verification
@@ -25397,11 +25449,11 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pq-families/blob/HEA
 
 **Chips**: Diffie-Hellman · ECDH · X25519 · ML-KEM
 
-**Implements**: AES `src/engine.ts:181`, AES-GCM `src/engine.ts:181`, Diffie-Hellman `src/engine.ts:55`, EC point arithmetic `src/engine.ts:404`, ECDH `src/engine.ts:422`, Ed25519 `src/engine.ts:24`, HKDF `src/engine.ts:164`, LWE `src/ui.ts:1921`, Merkle tree `src/merkle/aes.ts:11`, ML-KEM `src/engine.ts:476`, SHA-256 `src/pairing.ts:52`, Shor's algorithm `src/ui.ts:1552`, X25519 `src/engine.ts:24`
+**Implements**: AES `src/engine.ts:181`, AES-GCM `src/engine.ts:181`, Diffie-Hellman `src/engine.ts:55`, EC point arithmetic `src/engine.ts:404`, ECDH `src/engine.ts:422`, Ed25519 `src/engine.ts:24`, HKDF `src/engine.ts:164`, LWE `src/ui.ts:1917`, Merkle tree `src/merkle/aes.ts:11`, ML-KEM `src/engine.ts:476`, SHA-256 `src/pairing.ts:52`, Shor's algorithm `src/ui.ts:1545`, X25519 `src/engine.ts:24`
 
-**Attacks shown**: Brute force `src/merkle/eve-core.ts:83`, Chosen-ciphertext attack `src/data.ts:330`, Discrete log `src/data.ts:29`, Factoring `src/data.ts:151`, Invalid curve attack `README.md:51`, Key recovery `src/data.ts:292`, Man-in-the-middle `src/engine.ts:99`
+**Attacks shown**: Brute force `src/merkle/eve-core.ts:83`, Chosen-ciphertext attack `src/data.ts:344`, Discrete log `src/data.ts:29`, Factoring `src/data.ts:151`, Invalid curve attack `README.md:51`, Key recovery `src/data.ts:306`, Man-in-the-middle `src/engine.ts:99`
 
-**References**: AES-CBC, AES-ECB, Double Ratchet, Grover's algorithm, Index calculus, Isogeny walk, Kyber, NTT, Noise protocol, P-256, PQXDH, Pairing, RSA, SIKE, TLS 1.3, X3DH
+**References**: AES-CBC, AES-ECB, Double Ratchet, Grover's algorithm, Index calculus, Isogeny walk, Kyber, ML-DSA, NTT, Noise protocol, P-256, PQXDH, Pairing, RSA, SIKE, TLS 1.3, X3DH
 
 **Standards body**: IETF, NIST
 
@@ -25410,13 +25462,13 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pq-families/blob/HEA
 **Spec citations, exactly as written**:
 
 - `10.1007/3-540-39799-X_31` — first seen src/data.ts:259 (1×)
-- `ASIACRYPT 2017` — first seen src/ui.ts:1637 (1×)
+- `ASIACRYPT 2017` — first seen src/ui.ts:1640 (1×)
 - `CRYPTO ’85` — first seen src/data.ts:258 (1×)
 - `crypto2009` — first seen src/merkle/ui.ts:180 (1×)
 - `crypto2011` — first seen src/merkle/ui.ts:181 (1×)
 - `doi.org/10.1145/73007.73012` — first seen src/merkle/ui.ts:180 (1×)
-- `eprint.iacr.org/2022/975` — first seen src/data.ts:301 (1×)
-- `EUROCRYPT 2023` — first seen src/data.ts:300 (1×)
+- `eprint.iacr.org/2022/975` — first seen src/data.ts:308 (1×)
+- `EUROCRYPT 2023` — first seen src/data.ts:307 (1×)
 - `FIPS 197` — first seen README.md:113 (1×)
 - `FIPS 203` — first seen README.md:5 (24×)
 - `NIST SP 800-38A` — first seen README.md:113 (1×)
@@ -25424,10 +25476,10 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pq-families/blob/HEA
 - `RFC 10024` — first seen README.md:17 (9×)
 - `RFC 8446` — first seen src/data.ts:174 (1×)
 - `RFC 9846` — first seen README.md:47 (8×)
-- `RFC 9954` — first seen src/data.ts:286 (1×)
-- `rfc10024` — first seen src/data.ts:294 (3×)
+- `RFC 9954` — first seen src/data.ts:293 (1×)
+- `rfc10024` — first seen src/data.ts:301 (3×)
 - `rfc9846` — first seen README.md:47 (1×)
-- `rfc9954` — first seen src/data.ts:287 (1×)
+- `rfc9954` — first seen src/data.ts:294 (1×)
 - `SP 800-57` — first seen README.md:114 (2×)
 
 **README — What Can Go Wrong**:
@@ -25580,7 +25632,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-key-exchange/blob/HE
 - **slug**: `crypto-lab-web-of-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-web-of-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-web-of-trust/
-- **commit_sha**: `c2a15203c7113cf3137e19db4fec08d016483d45` (the commit these bytes were read from)
+- **commit_sha**: `725e8b3e8a84d37219543d25240260291c558d60` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #0b7fab
 - **MISSING FIELDS**: mutations, verification
@@ -25788,7 +25840,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-web-of-trust/blob/HE
 - **slug**: `crypto-lab-webauthn`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-webauthn
 - **live**: https://systemslibrarian.github.io/crypto-lab-webauthn/
-- **commit_sha**: `3521572df3e4b05ed7e1273c681dcdba1dfba582` (the commit these bytes were read from)
+- **commit_sha**: `b0e5b630c07444c2d76888d6abdad86f49d28a81` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | KEY EXCHANGE  ·  **level**: beginner  ·  **--accent**: #b58cff
 - **MISSING FIELDS**: mutations, verification
@@ -25876,7 +25928,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-webauthn/blob/HEAD/R
 - **slug**: `crypto-lab-ssh-handshake`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ssh-handshake
 - **live**: https://systemslibrarian.github.io/crypto-lab-ssh-handshake/
-- **commit_sha**: `d34a179fbdce6bec9c74928be85729b9e43ba7c8` (the commit these bytes were read from)
+- **commit_sha**: `7f164e65a9ee5d5ad3b171a4396c8693f6def50d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS | SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #0b7fab
 - **MISSING FIELDS**: verification
@@ -26068,7 +26120,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ssh-handshake/blob/H
 - **slug**: `crypto-lab-bitcoin-wallet`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bitcoin-wallet
 - **live**: https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/
-- **commit_sha**: `992a4a9d931408fcb2eb53f5672758eb149aea79` (the commit these bytes were read from)
+- **commit_sha**: `8951007c3c1e645906b475ffad6a7e6e7d605112` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #000000
 - **MISSING FIELDS**: mutations, verification
@@ -26336,7 +26388,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bitcoin-wallet/blob/
 - **slug**: `crypto-lab-enigma-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-enigma-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-enigma-forge/
-- **commit_sha**: `18ac3d685bb783b6696747b6d819d9af727076b2` (the commit these bytes were read from)
+- **commit_sha**: `8a97113e23f0ed63b0d963d9d3e9458c04e60e36` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HISTORICAL | ATTACKS  ·  **level**: beginner  ·  **--accent**: #b5651d
 - **MISSING FIELDS**: spec_citations, mutations, verification
@@ -26591,7 +26643,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-enigma-forge/blob/HE
 - **slug**: `crypto-lab-vigenere-break`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-vigenere-break
 - **live**: https://systemslibrarian.github.io/crypto-lab-vigenere-break/
-- **commit_sha**: `3b1fd9729d926b7ac6b94a0da96909ede7d56593` (the commit these bytes were read from)
+- **commit_sha**: `9fb02fe9f4909559feca3ab32db3dc8ea1cfda66` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HISTORICAL | ATTACKS  ·  **level**: beginner  ·  **--accent**: #7e57c2
 - **MISSING FIELDS**: mutations, verification
@@ -26836,7 +26888,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-vigenere-break/blob/
 - **slug**: `crypto-lab-otp-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-otp-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-otp-vault/
-- **commit_sha**: `29c92f5ac7acf3bc46338cbe77dd9e9165449a01` (the commit these bytes were read from)
+- **commit_sha**: `1bd7c6f29687dc85eee7ff6ec4d259fa1b1814dc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: beginner  ·  **--accent**: #6ea8fe
 - **MISSING FIELDS**: verification
@@ -27152,7 +27204,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-otp-vault/blob/HEAD/
 - **slug**: `crypto-lab-collision-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-collision-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-collision-vault/
-- **commit_sha**: `233c0fabb9c3a494623df533f22bd16ab11989f7` (the commit these bytes were read from)
+- **commit_sha**: `a0857759d3ac322654261884c32352794e0b3dd5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS | ATTACKS  ·  **level**: beginner  ·  **--accent**: #d6455d
 - **MISSING FIELDS**: claims, mutations, verification
@@ -27163,7 +27215,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-otp-vault/blob/HEAD/
 
 **Description**: Verify published MD5 and SHA-1 collision pairs live — two genuinely different files hashing to one digest — and watch SHA-256 / SHA-3 keep them apart, with the Merkle–Damgård chaining values traced as they re-converge.  — _read from demos/collision-vault/src/main.ts_
 
-**Why it matters**: A digest is meant to prove a file is unaltered. Once a hash collides, an attacker can swap a benign file for a malicious one with the same checksum — forging certificates, signatures, or downloads. MD5 and SHA-1 fell here; SHA-256 / SHA-3 hold.  — _read from demos/collision-vault/src/main.ts_
+**Why it matters**: To check file integrity, compare a SHA-256 or SHA3-256 digest with an expected digest obtained from a trusted source, such as a signed release manifest. A collision shows that two different files share a digest. Finding a match for an independently fixed file is the separate second-preimage problem.  — _read from demos/collision-vault/src/main.ts_
 
 **Card copy**: Verify published MD5 and SHA-1 collision pairs, then compare full-round SHA-256 and SHA-3 digests. Separate panels check a published 36-step SHA-256 pair and a 2026 collision in Neulaser, an NGCC round-one hash candidate.
 
@@ -27185,15 +27237,17 @@ Full README: https://github.com/systemslibrarian/crypto-lab-otp-vault/blob/HEAD/
 
 - `10.1007/11426639_2` — first seen demos/collision-vault/src/pairs/manifest.ts:104 (1×)
 - `CRYPTO 2017` — first seen demos/collision-vault/src/pairs/manifest.ts:71 (1×)
-- `ePrint 2026/1120` — first seen README.md:126 (1×)
-- `eprint.iacr.org/2026/1120` — first seen README.md:121 (4×)
-- `eprint.iacr.org/2026/2152` — first seen README.md:140 (1×)
-- `eprint.iacr.org/2026/232` — first seen README.md:121 (2×)
+- `ePrint 2026/1120` — first seen README.md:130 (1×)
+- `eprint.iacr.org/2026/1120` — first seen README.md:125 (4×)
+- `eprint.iacr.org/2026/2152` — first seen README.md:144 (1×)
+- `eprint.iacr.org/2026/232` — first seen README.md:125 (2×)
 - `EUROCRYPT 2005` — first seen README.md:10 (1×)
 - `EUROCRYPT 2026` — first seen demos/collision-vault/src/main.ts:67 (1×)
 - `FIPS 180-4` — first seen README.md:6 (4×)
 - `FIPS 202` — first seen README.md:7 (4×)
 - `RFC 1321` — first seen README.md:6 (6×)
+- `RFC 9530` — first seen README.md:20 (1×)
+- `rfc9530` — first seen README.md:20 (1×)
 
 **README — What Can Go Wrong**:
 
@@ -27209,7 +27263,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-otp-vault/blob/HEAD/
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 14758 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 15125 bytes):
 
 ```markdown
 ## What It Is
@@ -27235,7 +27289,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-collision-vault/blob
 - **slug**: `crypto-lab-jwt-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-jwt-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-jwt-forge/
-- **commit_sha**: `e77628f1dae2ce4163b1018082d3cc8455a6194d` (the commit these bytes were read from)
+- **commit_sha**: `b808c1f46a8672970a26d906b74f07aebb201a87` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | SIGNATURES  ·  **level**: beginner  ·  **--accent**: #e0a23b
 - **MISSING FIELDS**: mutations, verification
@@ -27575,7 +27629,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-jwt-forge/blob/HEAD/
 - **slug**: `crypto-lab-e91`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-e91
 - **live**: https://systemslibrarian.github.io/crypto-lab-e91/
-- **commit_sha**: `7e7d3745da689e2198bd05d1aa9c0a6c59c4821d` (the commit these bytes were read from)
+- **commit_sha**: `018094d66d2469b1fac56d6d7f754afd85c90048` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #086e96
 - **MISSING FIELDS**: mutations, verification
@@ -27975,7 +28029,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-e91/blob/HEAD/README
 - **slug**: `crypto-lab-hybrid-guide`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hybrid-guide
 - **live**: https://systemslibrarian.github.io/crypto-lab-hybrid-guide/
-- **commit_sha**: `7006e149b56d74e81c07672c684ff9b1089898df` (the commit these bytes were read from)
+- **commit_sha**: `c6c4b57055d6d77f8e56555ea9b414bbd3af93cb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE  ·  **level**: intermediate  ·  **--accent**: #0b6f96
 - **MISSING FIELDS**: claims, verification
@@ -28050,7 +28104,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-guide/blob/HE
 - **slug**: `crypto-lab-multivariate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-multivariate
 - **live**: https://systemslibrarian.github.io/crypto-lab-multivariate/
-- **commit_sha**: `7d004410da5d8c5591056626ef6c64534354b3a2` (the commit these bytes were read from)
+- **commit_sha**: `1a58a397762802436d8a2dd254288bcb34a245b3` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #0b6f96
 - **MISSING FIELDS**: mutations, verification
@@ -28189,7 +28243,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-multivariate/blob/HE
 - **slug**: `crypto-lab-mayo-seal`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mayo-seal
 - **live**: https://systemslibrarian.github.io/crypto-lab-mayo-seal/
-- **commit_sha**: `cb0a74b29b660d32e789bdfd4f8f0c98f7d5e147` (the commit these bytes were read from)
+- **commit_sha**: `84bab9f30374c263d6868c40e750c48bf2538530` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #b8c34a
 - **MISSING FIELDS**: claims, mutations, verification
@@ -28277,7 +28331,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mayo-seal/blob/HEAD/
 - **slug**: `crypto-lab-lwe-hints`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lwe-hints
 - **live**: https://systemslibrarian.github.io/crypto-lab-lwe-hints/
-- **commit_sha**: `918c5119ca541d59be821780ed6ece423a19842c` (the commit these bytes were read from)
+- **commit_sha**: `c647c6de8e436f200bcf680c9ed24160ce094e4c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #5cc8ff
 - **MISSING FIELDS**: claims, mutations, verification
@@ -28394,7 +28448,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lwe-hints/blob/HEAD/
 - **slug**: `crypto-lab-syndrome-drain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-syndrome-drain
 - **live**: https://systemslibrarian.github.io/crypto-lab-syndrome-drain/
-- **commit_sha**: `48f6ae1b5179b0eee5c534957838bcc810252f93` (the commit these bytes were read from)
+- **commit_sha**: `136c041596ae37915efa79f48db675e2b09bb7b5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #58a6ff
 - **MISSING FIELDS**: claims, mutations, verification
@@ -28494,7 +28548,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-syndrome-drain/blob/
 - **slug**: `crypto-lab-broken-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-broken-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-broken-trust/
-- **commit_sha**: `536942d807a06f2919ee9c43ad43cbeaef8408d9` (the commit these bytes were read from)
+- **commit_sha**: `f40ad6e726c514912cf8f5c3a51e73743cbc8757` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #5cc8ff
 - **MISSING FIELDS**: mutations, verification
@@ -28825,7 +28879,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-broken-trust/blob/HE
 - **slug**: `crypto-lab-bitcoin-script`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-bitcoin-script
 - **live**: https://systemslibrarian.github.io/crypto-lab-bitcoin-script/
-- **commit_sha**: `67eea2e1c3f960bef770733975ee43636f80cd6e` (the commit these bytes were read from)
+- **commit_sha**: `59a5d13a3fba7a01ea97c9a2aaa545ff779001ed` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES  ·  **level**: intermediate  ·  **--accent**: #f7931a
 - **MISSING FIELDS**: spec_citations, mutations, verification
@@ -29091,7 +29145,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-bitcoin-script/blob/
 - **slug**: `crypto-lab-diffie-hellman-mitm`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-diffie-hellman-mitm
 - **live**: https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/
-- **commit_sha**: `fbaf536be7cf6e8f3a7bc49e0cfc2a92841d2c96` (the commit these bytes were read from)
+- **commit_sha**: `437a980fce03eccba8cc2487e3f233ac566d3525` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #92400e
 - **MISSING FIELDS**: mutations, verification, limitations
@@ -29337,7 +29391,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-diffie-hellman-mitm/
 - **slug**: `crypto-lab-hybrid-pqc`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hybrid-pqc
 - **live**: https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/
-- **commit_sha**: `fb2eb0c06ca4adcc19a6df93a4062081b78ea9e8` (the commit these bytes were read from)
+- **commit_sha**: `5919eca78d22b006ee79fe43a7e5ce3f4d3818f5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #9b7cf0
 - **MISSING FIELDS**: claims, mutations, verification, limitations
@@ -29408,7 +29462,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hybrid-pqc/blob/HEAD
 - **slug**: `crypto-lab-merkle-proofs`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-merkle-proofs
 - **live**: https://systemslibrarian.github.io/crypto-lab-merkle-proofs/
-- **commit_sha**: `21b426a169f04350d41fc63b1bbcbd686e4db7e8` (the commit these bytes were read from)
+- **commit_sha**: `62ca806db3977d7f12b8eba41ef885d2dac2df47` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #10b981
 - **MISSING FIELDS**: mutations, verification
@@ -29625,7 +29679,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-merkle-proofs/blob/H
 - **slug**: `crypto-lab-pake-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pake-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-pake-gate/
-- **commit_sha**: `73b9152c21774408c276ca897d298a879bd6d70f` (the commit these bytes were read from)
+- **commit_sha**: `f76340b29d71e9cc7889e4ff98b8f998fd4c9a74` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #c084fc
 - **MISSING FIELDS**: verification, limitations
@@ -29906,7 +29960,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pake-gate/blob/HEAD/
 - **slug**: `crypto-lab-shamir-vs-frost`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-shamir-vs-frost
 - **live**: https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/
-- **commit_sha**: `5708f2d99a92f666c0bbdefae4e26ad5df623aa0` (the commit these bytes were read from)
+- **commit_sha**: `fb1afa5bc5940b80a2a8241d574b845ddf8d05a6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #7b5ea7
 - **MISSING FIELDS**: claims, mutations, verification, limitations
@@ -29978,7 +30032,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-shamir-vs-frost/blob
 - **slug**: `crypto-lab-time-lock-puzzle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-time-lock-puzzle
 - **live**: https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/
-- **commit_sha**: `c44c4844d7ac1a38325d6b9c0d5e04ed69d8452a` (the commit these bytes were read from)
+- **commit_sha**: `f3909f9e8c550109a5412479357ff08988a4317d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: claims, mutations, verification, limitations
@@ -30030,7 +30084,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-time-lock-puzzle/blo
 - **slug**: `crypto-lab-timing-sidechannel`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-timing-sidechannel
 - **live**: https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/
-- **commit_sha**: `5c82dab19cee2fa6b9cd6235ebf8694c2caec55d` (the commit these bytes were read from)
+- **commit_sha**: `a72d7e76bb7c91cf8a077f2116855e09e1a25add` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #b45309
 - **MISSING FIELDS**: mutations, verification
@@ -30212,7 +30266,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-timing-sidechannel/b
 - **slug**: `crypto-lab-tls-handshake`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-tls-handshake
 - **live**: https://systemslibrarian.github.io/crypto-lab-tls-handshake/
-- **commit_sha**: `c9eeac5c01a531ed33bc6ec02031030b61f32292` (the commit these bytes were read from)
+- **commit_sha**: `eaeae5d24578013f3df8cdfdc43995f3a7e34a0b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #6ea6f7
 - **MISSING FIELDS**: verification
@@ -30519,7 +30573,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-tls-handshake/blob/H
 - **slug**: `crypto-lab-vdf`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-vdf
 - **live**: https://systemslibrarian.github.io/crypto-lab-vdf/
-- **commit_sha**: `9359ebb19897c77156e214c941b66911900bf1e8` (the commit these bytes were read from)
+- **commit_sha**: `1234924dc1de31f65787384dedf94a8a47248fa1` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: advanced  ·  **--accent**: #a78bfa
 - **MISSING FIELDS**: mutations, verification, limitations
@@ -30754,7 +30808,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-vdf/blob/HEAD/README
 - **slug**: `crypto-lab-chain-of-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-chain-of-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-chain-of-trust/
-- **commit_sha**: `2ad4f96a4e3a309e5dc929fff24975960bb8cb80` (the commit these bytes were read from)
+- **commit_sha**: `8039d1f5a2e57c2d111189aac61faf6f22473440` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PROTOCOLS  ·  **level**: beginner  ·  **--accent**: #15803d
 - **MISSING FIELDS**: mutations, verification
@@ -31010,7 +31064,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-chain-of-trust/blob/
 - **slug**: `crypto-lab-kem-trap`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kem-trap
 - **live**: https://systemslibrarian.github.io/crypto-lab-kem-trap/
-- **commit_sha**: `a3222b05f06ea98905b4a72c859aece440767190` (the commit these bytes were read from)
+- **commit_sha**: `cf0926a0b185b340cf031e1d5125380b05700497` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #7c3aed
 - **MISSING FIELDS**: claims, mutations, verification
@@ -31085,7 +31139,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kem-trap/blob/HEAD/R
 - **slug**: `crypto-lab-time-trust`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-time-trust
 - **live**: https://systemslibrarian.github.io/crypto-lab-time-trust/
-- **commit_sha**: `3f423281f88da4bd524e6d82197a934b3e9b4c49` (the commit these bytes were read from)
+- **commit_sha**: `93d905ba2cf9c55dc11826a68026f77aa19da26a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | PROTOCOLS  ·  **level**: beginner  ·  **--accent**: #0891b2
 - **MISSING FIELDS**: mutations, verification
@@ -31331,7 +31385,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-time-trust/blob/HEAD
 - **slug**: `crypto-lab-nonce-collision`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-nonce-collision
 - **live**: https://systemslibrarian.github.io/crypto-lab-nonce-collision/
-- **commit_sha**: `ad54f5dd81c3c78b1455d50c49a5981221c53887` (the commit these bytes were read from)
+- **commit_sha**: `f46c1902af213e8811ef8f2db314997de953fe8e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #b91c1c
 - **MISSING FIELDS**: claims, mutations, verification
@@ -31413,7 +31467,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-nonce-collision/blob
 - **slug**: `crypto-lab-signed-bytes`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-signed-bytes
 - **live**: https://systemslibrarian.github.io/crypto-lab-signed-bytes/
-- **commit_sha**: `cfde7ecc6b757dbe55847ddc3ff0bc7c2b7b7d72` (the commit these bytes were read from)
+- **commit_sha**: `e9b80a4ad1452f44cf69bbc4abbe09b04496c785` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ATTACKS  ·  **level**: beginner  ·  **--accent**: #c2410c
 - **MISSING FIELDS**: claims, mutations, verification
@@ -31485,7 +31539,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-signed-bytes/blob/HE
 - **slug**: `crypto-lab-hpke-envelope`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hpke-envelope
 - **live**: https://systemslibrarian.github.io/crypto-lab-hpke-envelope/
-- **commit_sha**: `a0c00bc64570e7771be321f22d2e977351ce86e6` (the commit these bytes were read from)
+- **commit_sha**: `2f22ac27beaab780d3dd5b5b285e17f56a3708f0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | KEY EXCHANGE | SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #1D4ED8
 - **MISSING FIELDS**: verification
@@ -31834,7 +31888,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hpke-envelope/blob/H
 - **slug**: `crypto-lab-blind-hello`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-blind-hello
 - **live**: https://systemslibrarian.github.io/crypto-lab-blind-hello/
-- **commit_sha**: `22ccfb49f0653899938a6e02cf1c41357d9d0142` (the commit these bytes were read from)
+- **commit_sha**: `5b9a069ebc8a15668fc6bf0edd27a6676fdc6554` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | PRIVACY  ·  **level**: beginner  ·  **--accent**: #4338CA
 - **MISSING FIELDS**: mutations, verification
@@ -31927,7 +31981,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-hello/blob/HEA
 - **slug**: `crypto-lab-blind-relay`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-blind-relay
 - **live**: https://systemslibrarian.github.io/crypto-lab-blind-relay/
-- **commit_sha**: `b923b518d08bc3d192c371171f290f84cb59c800` (the commit these bytes were read from)
+- **commit_sha**: `10a07c30c060ce366e86ebddef1042e73a138d26` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #7e22ce
 - **MISSING FIELDS**: mutations, verification
@@ -32213,7 +32267,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-blind-relay/blob/HEA
 - **slug**: `crypto-lab-key-mirror`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-key-mirror
 - **live**: https://systemslibrarian.github.io/crypto-lab-key-mirror/
-- **commit_sha**: `8a03869369d07810ff4df12bd4f8976c4291bbc5` (the commit these bytes were read from)
+- **commit_sha**: `10f6fb6a99684a4d627ac553d4be3a17dc9183ed` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #0F766E
 - **MISSING FIELDS**: mutations, verification
@@ -32417,7 +32471,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-key-mirror/blob/HEAD
 - **slug**: `crypto-lab-spake-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-spake-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-spake-gate/
-- **commit_sha**: `a5285f5774841119526565d6f883bcfeb2f87bef` (the commit these bytes were read from)
+- **commit_sha**: `26ad3850d5fab8e6d03aeabb7e3a6f30553e0420` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #6d28d9
 - **MISSING FIELDS**: mutations, verification
@@ -32497,7 +32551,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spake-gate/blob/HEAD
 - **slug**: `crypto-lab-reshare-circle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-reshare-circle
 - **live**: https://systemslibrarian.github.io/crypto-lab-reshare-circle/
-- **commit_sha**: `b744ba7128f0cc57068756e912d818abb22602d6` (the commit these bytes were read from)
+- **commit_sha**: `796e12c4fea2fee4ab08916a46e18c4f1389e945` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #C2410C
 - **MISSING FIELDS**: mutations, verification
@@ -32794,7 +32848,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-reshare-circle/blob/
 - **slug**: `crypto-lab-entropy-collapse`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-entropy-collapse
 - **live**: https://systemslibrarian.github.io/crypto-lab-entropy-collapse/
-- **commit_sha**: `1b4ddc2b522cd2d981f47ba1cde50704b67db9fd` (the commit these bytes were read from)
+- **commit_sha**: `b7e4c16aeb6c96acdf06b4d3f88740a4fec4bb67` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #a16207
 - **MISSING FIELDS**: mutations, verification
@@ -33062,7 +33116,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-entropy-collapse/blo
 - **slug**: `crypto-lab-salamander`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-salamander
 - **live**: https://systemslibrarian.github.io/crypto-lab-salamander/
-- **commit_sha**: `1876073e73d4950ecb169bec1c1731ca76648b2b` (the commit these bytes were read from)
+- **commit_sha**: `a0467044a45a09ca676ee56f119ab9ad9467cf4e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: advanced  ·  **--accent**: #059669
 - **MISSING FIELDS**: claims, mutations, verification
@@ -33139,7 +33193,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-salamander/blob/HEAD
 - **slug**: `crypto-lab-frozen-heart`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-frozen-heart
 - **live**: https://systemslibrarian.github.io/crypto-lab-frozen-heart/
-- **commit_sha**: `1f94bdbe9ad391db840aeaa95fd5d17270749ece` (the commit these bytes were read from)
+- **commit_sha**: `6eb2c0f6f48b99162ee5de62f3974a81aa5d43dc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE | ATTACKS  ·  **level**: advanced  ·  **--accent**: #be123c
 - **MISSING FIELDS**: mutations, verification
@@ -33361,7 +33415,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-frozen-heart/blob/HE
 - **slug**: `crypto-lab-credential-veil`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-credential-veil
 - **live**: https://systemslibrarian.github.io/crypto-lab-credential-veil/
-- **commit_sha**: `1e65f904d4f9fed02910eabb3669649429b60d08` (the commit these bytes were read from)
+- **commit_sha**: `f9bfc70a73f75af0064455391f1a02efb70460c6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PRIVACY | ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: #7e22ce
 - **MISSING FIELDS**: mutations, verification
@@ -33600,7 +33654,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-credential-veil/blob
 - **slug**: `crypto-lab-power-trace`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-power-trace
 - **live**: https://systemslibrarian.github.io/crypto-lab-power-trace/
-- **commit_sha**: `9ba3d2b78d8b080ceeeb116f51a71c89b580f266` (the commit these bytes were read from)
+- **commit_sha**: `4bad429b55ad319bd0152036f512b11b70d8c3b9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #ca8a04
 - **MISSING FIELDS**: claims, mutations, verification
@@ -33701,7 +33755,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-power-trace/blob/HEA
 - **slug**: `crypto-lab-protocol-checker`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-protocol-checker
 - **live**: https://systemslibrarian.github.io/crypto-lab-protocol-checker/
-- **commit_sha**: `805cfdaa477364db36a2a03affc2712a570a774c` (the commit these bytes were read from)
+- **commit_sha**: `c7e310101231c03414f93c7701983b73be98c0c3` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #2dd4bf
 - **MISSING FIELDS**: spec_citations, mutations, verification
@@ -33976,7 +34030,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-protocol-checker/blo
 - **slug**: `crypto-lab-quantum-entropy`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-quantum-entropy
 - **live**: https://systemslibrarian.github.io/crypto-lab-quantum-entropy/
-- **commit_sha**: `7db5b6114aea2e794121cd2c73baf66bfb815320` (the commit these bytes were read from)
+- **commit_sha**: `d55ebc2c9ef265e31781f09f4bd8b42c5a44dcec` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: advanced  ·  **--accent**: #6154dc
 - **MISSING FIELDS**: mutations, verification
@@ -34024,7 +34078,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-protocol-checker/blo
 - **Confusing health tests with entropy estimation.** RCT/APT detect death and gross degradation. A manufacturer-keyed PRNG can pass both while remaining predictable to its manufacturer.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 26 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 28 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:148
     - :148 `expect` expected _no expected value_ _(none)_
@@ -34079,187 +34133,204 @@ Full README: https://github.com/systemslibrarian/crypto-lab-protocol-checker/blo
 - `von Neumann conserves pairs: bits kept + discarded pairs = pairs read` — e2e/claims.spec.ts:371
     - :380 `toBe` expected `total / 2` _(expression)_
     - :383 `toBe` expected `pct(kept / total)` _(expression)_
-    - :384 `toBe` expected `'expected ≈ p(1−p) = ${pct(p * (1 - p))}'` _(expression)_
+    - :384 `toBe` expected `'model expected (1−q)p(1−p) = 24.9%'` _(literal)_
     - :385 `expect` expected _no expected value_ _(none)_
     - :386 `expect` expected _no expected value_ _(none)_
     - :391 `expect` expected _no expected value_ _(none)_
-    - :398 `toBe` expected _no expected value_ _(none)_
-    - :401 `expect` expected _no expected value_ _(none)_
-- `the step animation and its running tally describe the same pairs` — e2e/claims.spec.ts:404
-    - :406 `toHaveCount` expected `24` _(literal)_
-    - :407 `expect` expected _no expected value_ _(none)_
-    - :425 `expect` expected _no expected value_ _(none)_
-    - :429 `expect` expected _no expected value_ _(none)_
-    - :430 `toBe` expected `'✕'` _(literal)_
-    - :433 `expect` expected _no expected value_ _(none)_
-    - :434 `toBe` expected `b1 === '0' ? '0' : '1'` _(expression)_
-    - :438 `expect` expected _no expected value_ _(none)_
-    - :439 `expect` expected _no expected value_ _(none)_
-    - :444 `expect` expected _no expected value_ _(none)_
-    - :447 `toBe` expected `STEPS` _(expression)_
-    - :451 `expect` expected _no expected value_ _(none)_
-    - :452 `toHaveCount` expected `0` _(literal)_
-    - :453 `toHaveCount` expected `0` _(literal)_
-- `a streaky source passes the bias check while the dependence verdict rejects` — e2e/claims.spec.ts:456
-    - :464 `toBe` expected `'80'` _(literal)_
-    - :465 `toBe` expected `'80%'` _(literal)_
-    - :479 `toMatch` expected `/^✓ PASS — /` _(regex)_
-    - :480 `expect` expected _no expected value_ _(none)_
-    - :481 `toMatch` expected `/^✕ dependence detected — predictor guesses [\d.]+% of output bits$/` _(regex)_
-    - :482 `expect` expected _no expected value_ _(none)_
-    - :484 `expect` expected _no expected value_ _(none)_
-    - :486 `expect` expected _no expected value_ _(none)_
-    - :492 `expect` expected _no expected value_ _(none)_
-    - :494 `expect` expected _no expected value_ _(none)_
-    - :498 `toBe` expected `'0'` _(literal)_
-    - :499 `toBe` expected `'0%'` _(literal)_
-    - :501 `toMatch` expected `/^✓ no first-order dependence detected/` _(regex)_
-    - :502 `expect` expected _no expected value_ _(none)_
-- `the entropy budget, its bar and the LHL receipt are one consistent ledger` — e2e/claims.spec.ts:509
-    - :517 `toBe` expected `String(m)` _(expression)_
-    - :518 `toBe` expected `String(m)` _(expression)_
-    - :519 `toBe` expected `'${fmt(k, 1)} bits'` _(expression)_
-    - :522 `toBe` expected `'${fmt(k - m, 1)} bits'` _(expression)_
-    - :523 `toBe` expected `sci(lhlEpsilon(k, m))` _(expression)_
-    - :527 `expect` expected _no expected value_ _(none)_
-    - :528 `expect` expected _no expected value_ _(none)_
-    - :529 `expect` expected _no expected value_ _(none)_
-    - :530 `expect` expected _no expected value_ _(none)_
-- `the accept / warn / reject policy lines land on the right side of ε` — e2e/claims.spec.ts:534
-    - :543 `expect` expected _no expected value_ _(none)_
-    - :544 `toBe` expected `'✓ ε ≤ ${sci(eps)} — below this lab’s 2⁻³² accept line'` _(expression)_
-    - :546 `expect` expected _no expected value_ _(none)_
-    - :547 `toBe` expected `'⚠ ε ≤ ${sci(eps)} — thin margin under this lab’s policy'` _(expression)_
-    - :549 `expect` expected _no expected value_ _(none)_
-    - :550 `toBe` expected _no expected value_ _(none)_
-    - :556 `expect` expected _no expected value_ _(none)_
-- `overdrawing the budget is refused, and the overdraft is named` — e2e/claims.spec.ts:561
-    - :567 `expect` expected _no expected value_ _(none)_
-    - :568 `toBe` expected `'≥ 1 (vacuous)'` _(literal)_
-    - :569 `expect` expected _no expected value_ _(none)_
-    - :572 `expect` expected _no expected value_ _(none)_
-    - :577 `toBe` expected `'${m} bits output ✓'` _(expression)_
-    - :578 `expect` expected _no expected value_ _(none)_
-    - :579 `toBe` expected `'✕ REJECT — the bound is vacuous'` _(literal)_
-    - :580 `expect` expected _no expected value_ _(none)_
-- `extraction emits exactly m bits and row 0 reproduces the first of them` — e2e/claims.spec.ts:583
-    - :591 `expect` expected _no expected value_ _(none)_
-    - :592 `toHaveLength` expected `m / 4` _(expression)_
-    - :593 `expect` expected _no expected value_ _(none)_
-    - :602 `expect` expected _no expected value_ _(none)_
-    - :604 `toBe` expected `Number(parity)` _(expression)_
-    - :605 `toBe` expected `bit` _(expression)_
-    - :606 `toBe` expected `Number(bit)` _(expression)_
-    - :607 `expect` expected _no expected value_ _(none)_
-    - :610 `toHaveCount` expected `Math.min(12, m) * 28` _(expression)_
-- `a new stream retracts the previous extraction instead of leaving it standing` — e2e/claims.spec.ts:614
-    - :618 `expect` expected _no expected value_ _(none)_
-    - :619 `toBe` expected `'128 bits output ✓'` _(literal)_
-    - :625 `toBe` expected `'(stream changed — press “Draw fresh seed & extract”)'` _(literal)_
-    - :626 `toBe` expected `''` _(literal)_
-    - :627 `toHaveCount` expected `0` _(literal)_
-    - :629 `toBe` expected `'—'` _(literal)_
-    - :630 `expect` expected _no expected value_ _(none)_
-- `the health cutoffs are the commissioned claim run through the SP 800-90B formulas` — e2e/claims.spec.ts:637
-    - :648 `toBe` expected `Math.floor((k / BLOCK_LEN) * 1000) / 1000` _(expression)_
-    - :649 `toBe` expected `Number(fmt(k / BLOCK_LEN, 3))` _(expression)_
-    - :650 `expect` expected _no expected value_ _(none)_
-    - :651 `expect` expected _no expected value_ _(none)_
-    - :654 `toBe` expected `'C = ${rctCutoff(claimed)}'` _(expression)_
-    - :655 `toBe` expected `'1 + ⌈20 / ${fmt(claimed, 3)}⌉'` _(expression)_
-    - :656 `toBe` expected `'${APT_WINDOW} / ${aptCutoff(claimed)}'` _(expression)_
-    - :660 `toHaveLength` expected `3` _(literal)_
-    - :662 `expect` expected _no expected value_ _(none)_
-    - :663 `expect` expected _no expected value_ _(none)_
-    - :664 `toBe` expected `rctCutoff(claimed)` _(expression)_
-    - :667 `expect` expected _no expected value_ _(none)_
-    - :668 `expect` expected _no expected value_ _(none)_
-    - :669 `toBe` expected `aptCutoff(claimed)` _(expression)_
-    - :672 `toBe` expected `STREAM_LEN` _(expression)_
-    - :673 `toBe` expected `samples / APT_WINDOW` _(expression)_
-    - :675 `expect` expected _no expected value_ _(none)_
-    - :676 `expect` expected _no expected value_ _(none)_
-- `monitor state accumulates across emissions rather than restarting` — e2e/claims.spec.ts:679
-    - :684 `toBe` expected `STREAM_LEN` _(expression)_
-    - :689 `toBe` expected `i * STREAM_LEN` _(expression)_
-    - :690 `toBe` expected `(i * STREAM_LEN) / APT_WINDOW` _(expression)_
-- `a stuck detector fails both tests, latches, and blocks the extractor` — e2e/claims.spec.ts:694
-    - :705 `toBe` expected `0` _(literal)_
-    - :706 `toBe` expected `STREAM_LEN` _(expression)_
-    - :707 `toBe` expected `'100.0%'` _(literal)_
-    - :708 `expect` expected _no expected value_ _(none)_
-    - :709 `toBe` expected `'100% — stuck!'` _(literal)_
-    - :710 `toBe` expected `'0% — silent'` _(literal)_
-    - :713 `expect` expected _no expected value_ _(none)_
-    - :718 `expect` expected _no expected value_ _(none)_
-    - :719 `toBe` expected `rctCutoff(claimed)` _(expression)_
-    - :720 `expect` expected _no expected value_ _(none)_
-    - :721 `expect` expected _no expected value_ _(none)_
-    - :722 `expect` expected _no expected value_ _(none)_
-    - :725 `expect` expected _no expected value_ _(none)_
-    - :726 `toBe` expected `aptCutoff(claimed)` _(expression)_
-    - :727 `expect` expected _no expected value_ _(none)_
-    - :728 `expect` expected _no expected value_ _(none)_
-    - :732 `toBe` expected `'0.000 bit/sample'` _(literal)_
-    - :733 `expect` expected _no expected value_ _(none)_
-    - :736 `toBe` expected `'✕ ALARM LATCHED — extractor input blocked'` _(literal)_
-    - :737 `toBeDisabled` expected _no expected value_ _(none)_
-    - :738 `expect` expected _no expected value_ _(none)_
-- `a dead source is charged zero entropy by every panel that reports on it` — e2e/claims.spec.ts:741
-    - :746 `toBe` expected `'0.0000 bits/bit'` _(literal)_
-    - :747 `toBe` expected `'0.0000 bits/bit'` _(literal)_
-    - :748 `toBe` expected `'100.0%'` _(literal)_
-    - :749 `toBe` expected `'100%'` _(literal)_
+    - :398 `toBe` expected `true` _(expression)_
+    - :399 `toBe` expected `false` _(expression)_
+    - :400 `toBe` expected _no expected value_ _(none)_
+    - :403 `expect` expected _no expected value_ _(none)_
+- `the step animation and its running tally describe the same pairs` — e2e/claims.spec.ts:406
+    - :408 `toHaveCount` expected `24` _(literal)_
+    - :409 `expect` expected _no expected value_ _(none)_
+    - :427 `expect` expected _no expected value_ _(none)_
+    - :431 `expect` expected _no expected value_ _(none)_
+    - :432 `toBe` expected `'✕'` _(literal)_
+    - :435 `expect` expected _no expected value_ _(none)_
+    - :436 `toBe` expected `b1 === '0' ? '0' : '1'` _(expression)_
+    - :440 `expect` expected _no expected value_ _(none)_
+    - :441 `expect` expected _no expected value_ _(none)_
+    - :446 `expect` expected _no expected value_ _(none)_
+    - :449 `toBe` expected `STEPS` _(expression)_
+    - :453 `expect` expected _no expected value_ _(none)_
+    - :454 `toHaveCount` expected `0` _(literal)_
+    - :455 `toHaveCount` expected `0` _(literal)_
+- `a streaky source passes the bias check while the dependence verdict rejects` — e2e/claims.spec.ts:458
+    - :466 `toBe` expected `'80'` _(literal)_
+    - :467 `toBe` expected `'80%'` _(literal)_
+    - :468 `toContainText` expected `'chance to copy the previous bit'` _(literal)_
+    - :482 `toMatch` expected `/^✓ PASS — /` _(regex)_
+    - :483 `expect` expected _no expected value_ _(none)_
+    - :484 `toMatch` expected `/^✕ dependence detected — predictor guesses [\d.]+% of output bits$/` _(regex)_
+    - :485 `expect` expected _no expected value_ _(none)_
+    - :487 `expect` expected _no expected value_ _(none)_
+    - :489 `expect` expected _no expected value_ _(none)_
+    - :495 `expect` expected _no expected value_ _(none)_
+    - :497 `toBe` expected `5.0` _(literal)_
+    - :498 `expect` expected _no expected value_ _(none)_
+    - :502 `toBe` expected `'0'` _(literal)_
+    - :503 `toBe` expected `'0%'` _(literal)_
+    - :505 `toMatch` expected `/^✓ no first-order dependence detected/` _(regex)_
+    - :506 `expect` expected _no expected value_ _(none)_
+- `the entropy budget, its bar and the LHL receipt are one consistent ledger` — e2e/claims.spec.ts:513
+    - :521 `toBe` expected `String(m)` _(expression)_
+    - :522 `toBe` expected `String(m)` _(expression)_
+    - :523 `toBe` expected `'${fmt(k, 1)} bits'` _(expression)_
+    - :526 `toBe` expected `'${fmt(k - m, 1)} bits'` _(expression)_
+    - :527 `toBe` expected `sci(lhlEpsilon(k, m))` _(expression)_
+    - :531 `expect` expected _no expected value_ _(none)_
+    - :532 `expect` expected _no expected value_ _(none)_
+    - :533 `expect` expected _no expected value_ _(none)_
+    - :534 `expect` expected _no expected value_ _(none)_
+- `the accept / warn / reject policy lines land on the right side of ε` — e2e/claims.spec.ts:538
+    - :547 `expect` expected _no expected value_ _(none)_
+    - :548 `toBe` expected `'✓ ε ≤ ${sci(eps)} — at or below this lab’s 2⁻³² accept line'` _(expression)_
+    - :550 `expect` expected _no expected value_ _(none)_
+    - :551 `toBe` expected `'⚠ ε ≤ ${sci(eps)} — thin margin under this lab’s policy'` _(expression)_
+    - :553 `expect` expected _no expected value_ _(none)_
+    - :554 `toBe` expected _no expected value_ _(none)_
+    - :560 `expect` expected _no expected value_ _(none)_
+- `overdrawing the budget is refused, and the overdraft is named` — e2e/claims.spec.ts:565
+    - :571 `expect` expected _no expected value_ _(none)_
+    - :572 `toBe` expected `'Vacuous (bound ≥ 1)'` _(literal)_
+    - :573 `expect` expected _no expected value_ _(none)_
+    - :576 `expect` expected _no expected value_ _(none)_
+    - :581 `toBe` expected `'${m} bits output ✓'` _(expression)_
+    - :582 `expect` expected _no expected value_ _(none)_
+    - :583 `toBe` expected `'✕ REJECT — the bound is vacuous'` _(literal)_
+    - :584 `expect` expected _no expected value_ _(none)_
+- `extraction emits exactly m bits and row 0 reproduces the first of them` — e2e/claims.spec.ts:587
+    - :595 `expect` expected _no expected value_ _(none)_
+    - :596 `toHaveLength` expected `m / 4` _(expression)_
+    - :597 `expect` expected _no expected value_ _(none)_
+    - :606 `expect` expected _no expected value_ _(none)_
+    - :608 `toBe` expected `Number(parity)` _(expression)_
+    - :609 `toBe` expected `bit` _(expression)_
+    - :610 `toBe` expected `Number(bit)` _(expression)_
+    - :611 `expect` expected _no expected value_ _(none)_
+    - :614 `toHaveCount` expected `Math.min(12, m) * 28` _(expression)_
+- `changing extraction length clears the old output, matrix and result` — e2e/claims.spec.ts:618
+    - :620 `toContainText` expected `'128 bits from 256 raw bits'` _(literal)_
+    - :623 `toContainText` expected `'Output length changed'` _(literal)_
+    - :624 `toHaveCount` expected `0` _(literal)_
+    - :625 `expect` expected _no expected value_ _(none)_
+    - :627 `expect` expected _no expected value_ _(none)_
+    - :628 `toBe` expected `'✕ REJECT — the bound is vacuous'` _(literal)_
+    - :631 `toContainText` expected `'256 bits from 256 raw bits'` _(literal)_
+- `no retained bits produces no bias estimate or positive diagnostic` — e2e/claims.spec.ts:634
+    - :641 `toHaveText` expected `'(no pairs survived)'` _(literal)_
+    - :642 `toBe` expected `'—'` _(literal)_
+    - :644 `toBe` expected `'— not enough retained bits to score'` _(literal)_
+    - :645 `expect` expected _no expected value_ _(none)_
+- `a new stream retracts the previous extraction instead of leaving it standing` — e2e/claims.spec.ts:649
+    - :653 `expect` expected _no expected value_ _(none)_
+    - :654 `toBe` expected `'128 bits output ✓'` _(literal)_
+    - :660 `toBe` expected `'(stream changed — press “Draw fresh seed & extract”)'` _(literal)_
+    - :661 `toBe` expected `''` _(literal)_
+    - :662 `toHaveCount` expected `0` _(literal)_
+    - :664 `toBe` expected `'—'` _(literal)_
+    - :665 `expect` expected _no expected value_ _(none)_
+- `the health cutoffs are the commissioned claim run through the SP 800-90B formulas` — e2e/claims.spec.ts:672
+    - :683 `toBe` expected `Math.floor((k / BLOCK_LEN) * 1000) / 1000` _(expression)_
+    - :684 `toBe` expected `Number(fmt(k / BLOCK_LEN, 3))` _(expression)_
+    - :685 `expect` expected _no expected value_ _(none)_
+    - :686 `expect` expected _no expected value_ _(none)_
+    - :689 `toBe` expected `'C = ${rctCutoff(claimed)}'` _(expression)_
+    - :690 `toBe` expected `'1 + ⌈20 / ${fmt(claimed, 3)}⌉'` _(expression)_
+    - :691 `toBe` expected `'${APT_WINDOW} / ${aptCutoff(claimed)}'` _(expression)_
+    - :695 `toHaveLength` expected `3` _(literal)_
+    - :697 `expect` expected _no expected value_ _(none)_
+    - :698 `expect` expected _no expected value_ _(none)_
+    - :699 `toBe` expected `rctCutoff(claimed)` _(expression)_
+    - :702 `expect` expected _no expected value_ _(none)_
+    - :703 `expect` expected _no expected value_ _(none)_
+    - :704 `toBe` expected `aptCutoff(claimed)` _(expression)_
+    - :707 `toBe` expected `STREAM_LEN` _(expression)_
+    - :708 `toBe` expected `samples / APT_WINDOW` _(expression)_
+    - :710 `expect` expected _no expected value_ _(none)_
+    - :711 `expect` expected _no expected value_ _(none)_
+- `monitor state accumulates across emissions rather than restarting` — e2e/claims.spec.ts:714
+    - :719 `toBe` expected `STREAM_LEN` _(expression)_
+    - :724 `toBe` expected `i * STREAM_LEN` _(expression)_
+    - :725 `toBe` expected `(i * STREAM_LEN) / APT_WINDOW` _(expression)_
+- `a stuck detector fails both tests, latches, and blocks the extractor` — e2e/claims.spec.ts:729
+    - :740 `toBe` expected `0` _(literal)_
+    - :741 `toBe` expected `STREAM_LEN` _(expression)_
+    - :742 `toBe` expected `'100.0%'` _(literal)_
+    - :743 `expect` expected _no expected value_ _(none)_
+    - :744 `toBe` expected `'100% — stuck!'` _(literal)_
+    - :745 `toBe` expected `'0% — silent'` _(literal)_
+    - :748 `expect` expected _no expected value_ _(none)_
+    - :753 `expect` expected _no expected value_ _(none)_
+    - :754 `toBe` expected `rctCutoff(claimed)` _(expression)_
+    - :755 `expect` expected _no expected value_ _(none)_
     - :756 `expect` expected _no expected value_ _(none)_
-    - :757 `toBe` expected `'⚠ model rate 0.0000 bits/bit'` _(literal)_
-    - :758 `expect` expected _no expected value_ _(none)_
-    - :762 `toBe` expected `0` _(literal)_
-    - :763 `toBe` expected `STREAM_LEN / 2` _(expression)_
-    - :764 `toBe` expected `'(no pairs survived)'` _(literal)_
-    - :766 `toBe` expected `'✕ no output — equal pairs only'` _(literal)_
-    - :767 `toBe` expected `'✕ REJECT — source is dead'` _(literal)_
+    - :757 `expect` expected _no expected value_ _(none)_
+    - :760 `expect` expected _no expected value_ _(none)_
+    - :761 `toBe` expected `aptCutoff(claimed)` _(expression)_
+    - :762 `expect` expected _no expected value_ _(none)_
+    - :763 `expect` expected _no expected value_ _(none)_
+    - :767 `toBe` expected `'0.000 bit/sample'` _(literal)_
     - :768 `expect` expected _no expected value_ _(none)_
-    - :769 `expect` expected _no expected value_ _(none)_
-    - :773 `toBe` expected `'0.0 bits'` _(literal)_
-    - :774 `toBe` expected `'≥ 1 (vacuous)'` _(literal)_
-    - :775 `toBe` expected `'✕ REJECT — the bound is vacuous'` _(literal)_
-- `recommissioning a dead source is refused, and says why` — e2e/claims.spec.ts:778
-    - :784 `toBe` expected _no expected value_ _(none)_
-    - :789 `toBe` expected `pick(before, 'Claimed H').value` _(expression)_
-    - :790 `toBe` expected `pick(before, 'RCT cutoff').value` _(expression)_
-    - :791 `toBe` expected `pick(before, 'APT window').value` _(expression)_
-    - :792 `toBe` expected _no expected value_ _(none)_
-    - :795 `toBeDisabled` expected _no expected value_ _(none)_
-- `the latch clears only after BOTH repair and recommissioning` — e2e/claims.spec.ts:798
-    - :800 `toBeDisabled` expected _no expected value_ _(none)_
-    - :806 `expect` expected _no expected value_ _(none)_
-    - :807 `toBe` expected _no expected value_ _(none)_
-    - :810 `toBeDisabled` expected _no expected value_ _(none)_
-    - :811 `expect` expected _no expected value_ _(none)_
-    - :818 `toHaveLength` expected `3` _(literal)_
-    - :819 `toMatch` expected `/^✓ PASS/` _(regex)_
-    - :820 `toMatch` expected `/^✓ PASS/` _(regex)_
-    - :821 `toBe` expected `''` _(literal)_
-    - :822 `toBe` expected `''` _(literal)_
-    - :823 `toBeEnabled` expected _no expected value_ _(none)_
-    - :825 `toBe` expected `STREAM_LEN` _(expression)_
-    - :828 `expect` expected _no expected value_ _(none)_
-- `the source panel toggle and the health panel both drive the one stuck flag` — e2e/claims.spec.ts:831
-    - :835 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
-    - :836 `toHaveText` expected `'Stick detector B (failure)'` _(literal)_
-    - :843 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
-    - :844 `toHaveText` expected `'Un-stick detector B'` _(literal)_
-    - :848 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
-    - :849 `toHaveText` expected `'Stick detector B (failure)'` _(literal)_
-    - :851 `expect` expected _no expected value_ _(none)_
-    - :852 `expect` expected _no expected value_ _(none)_
-    - :856 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
-    - :858 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
-    - :859 `toHaveText` expected `'Stick detector B (failure)'` _(literal)_
+    - :771 `toBe` expected `'✕ ALARM LATCHED — extractor input blocked'` _(literal)_
+    - :772 `toBeDisabled` expected _no expected value_ _(none)_
+    - :773 `expect` expected _no expected value_ _(none)_
+- `a dead source is charged zero entropy by every panel that reports on it` — e2e/claims.spec.ts:776
+    - :781 `toBe` expected `'0.0000 bits/bit'` _(literal)_
+    - :782 `toBe` expected `'0.0000 bits/bit'` _(literal)_
+    - :783 `toBe` expected `'100.0%'` _(literal)_
+    - :784 `toBe` expected `'100%'` _(literal)_
+    - :791 `expect` expected _no expected value_ _(none)_
+    - :792 `toBe` expected `'⚠ model rate 0.0000 bits/bit'` _(literal)_
+    - :793 `expect` expected _no expected value_ _(none)_
+    - :797 `toBe` expected `0` _(literal)_
+    - :798 `toBe` expected `STREAM_LEN / 2` _(expression)_
+    - :799 `toBe` expected `'(no pairs survived)'` _(literal)_
+    - :801 `toBe` expected `'✕ no output — equal pairs only'` _(literal)_
+    - :802 `toBe` expected `'✕ REJECT — source is dead'` _(literal)_
+    - :803 `expect` expected _no expected value_ _(none)_
+    - :804 `expect` expected _no expected value_ _(none)_
+    - :808 `toBe` expected `'0.0 bits'` _(literal)_
+    - :809 `toBe` expected `'Vacuous (bound ≥ 1)'` _(literal)_
+    - :810 `toBe` expected `'✕ REJECT — the bound is vacuous'` _(literal)_
+- `recommissioning a dead source is refused, and says why` — e2e/claims.spec.ts:813
+    - :819 `toBe` expected _no expected value_ _(none)_
+    - :824 `toBe` expected `pick(before, 'Claimed H').value` _(expression)_
+    - :825 `toBe` expected `pick(before, 'RCT cutoff').value` _(expression)_
+    - :826 `toBe` expected `pick(before, 'APT window').value` _(expression)_
+    - :827 `toBe` expected _no expected value_ _(none)_
+    - :830 `toBeDisabled` expected _no expected value_ _(none)_
+- `the latch clears only after BOTH repair and recommissioning` — e2e/claims.spec.ts:833
+    - :835 `toBeDisabled` expected _no expected value_ _(none)_
+    - :841 `expect` expected _no expected value_ _(none)_
+    - :842 `toBe` expected _no expected value_ _(none)_
+    - :845 `toBeDisabled` expected _no expected value_ _(none)_
+    - :846 `expect` expected _no expected value_ _(none)_
+    - :853 `toHaveLength` expected `3` _(literal)_
+    - :854 `toMatch` expected `/^✓ PASS/` _(regex)_
+    - :855 `toMatch` expected `/^✓ PASS/` _(regex)_
+    - :856 `toBe` expected `''` _(literal)_
+    - :857 `toBe` expected `''` _(literal)_
+    - :858 `toBeEnabled` expected _no expected value_ _(none)_
+    - :860 `toBe` expected `STREAM_LEN` _(expression)_
+    - :863 `expect` expected _no expected value_ _(none)_
+- `the source panel toggle and the health panel both drive the one stuck flag` — e2e/claims.spec.ts:866
+    - :870 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
+    - :871 `toHaveText` expected `'Stick detector B (failure)'` _(literal)_
+    - :878 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :879 `toHaveText` expected `'Un-stick detector B'` _(literal)_
+    - :883 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
+    - :884 `toHaveText` expected `'Stick detector B (failure)'` _(literal)_
+    - :886 `expect` expected _no expected value_ _(none)_
+    - :887 `expect` expected _no expected value_ _(none)_
+    - :891 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :893 `toHaveAttribute` expected `'aria-pressed', 'false'` _(expression)_
+    - :894 `toHaveText` expected `'Stick detector B (failure)'` _(literal)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 17297 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 17168 bytes):
 
 ```markdown
 **QRNG · min-entropy · randomness extraction.** A *modeled* biased beam-splitter QRNG — the bits come from the browser CSPRNG, not from photons — feeding real entropy accounting and a real extractor that turns a partially predictable stream into fewer bits with an explicit statistical-distance bound.
@@ -34274,7 +34345,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quantum-entropy/blob
 - **slug**: `crypto-lab-spdz-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-spdz-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-spdz-forge/
-- **commit_sha**: `22931d8a0f8eaf7c195dbcb6ba02b9a3b42e134b` (the commit these bytes were read from)
+- **commit_sha**: `33923e1bae97fefcfa4e0fcaace32b4582358114` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #b45309
 - **MISSING FIELDS**: claims, verification
@@ -34348,7 +34419,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-spdz-forge/blob/HEAD
 - **slug**: `crypto-lab-traitor-trace`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-traitor-trace
 - **live**: https://systemslibrarian.github.io/crypto-lab-traitor-trace/
-- **commit_sha**: `d7563cafd0f9a639ed639b160899dd976992d6eb` (the commit these bytes were read from)
+- **commit_sha**: `c1b5cafec45e289604f32fe6eb98b9511ef022c6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #0369a1
 - **MISSING FIELDS**: claims, mutations, verification
@@ -34419,7 +34490,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-traitor-trace/blob/H
 - **slug**: `crypto-lab-isogeny-atlas`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-isogeny-atlas
 - **live**: https://systemslibrarian.github.io/crypto-lab-isogeny-atlas/
-- **commit_sha**: `05abb4ba668c70a69b10422dc7f3b2f0c2a4e1ce` (the commit these bytes were read from)
+- **commit_sha**: `fef01a254b2066b7fedbed59f4aedc030f73e941` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #c65cff
 - **MISSING FIELDS**: claims, mutations, verification
@@ -34526,7 +34597,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-isogeny-atlas/blob/H
 - **slug**: `crypto-lab-syndrome-hints`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-syndrome-hints
 - **live**: https://systemslibrarian.github.io/crypto-lab-syndrome-hints/
-- **commit_sha**: `3a6f893d29846ee635a2038754f177d3bec5be24` (the commit these bytes were read from)
+- **commit_sha**: `dd3e858937a3a1089b08857b6220756891690640` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #d98a2b
 - **MISSING FIELDS**: claims, mutations, verification
@@ -34610,7 +34681,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-syndrome-hints/blob/
 - **slug**: `crypto-lab-lattice-gentle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lattice-gentle
 - **live**: https://systemslibrarian.github.io/crypto-lab-lattice-gentle/
-- **commit_sha**: `1f357037c2156d412235883db495bf9544e36180` (the commit these bytes were read from)
+- **commit_sha**: `1caf82b342f09c20dc497910a3c821a8d0fa5a9b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #35b0d6
 - **MISSING FIELDS**: claims, mutations, verification
@@ -34675,7 +34746,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lattice-gentle/blob/
 - **slug**: `crypto-lab-encrochat`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-encrochat
 - **live**: https://systemslibrarian.github.io/crypto-lab-encrochat/
-- **commit_sha**: `2c124ca8b405c782af123818d23d9a4a6cdf309d` (the commit these bytes were read from)
+- **commit_sha**: `e602b5ec0adf519ea6479331806217a1bbeae696` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #5a8f7b
 - **MISSING FIELDS**: mutations, verification
@@ -34907,7 +34978,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-encrochat/blob/HEAD/
 - **slug**: `crypto-lab-icy-dvrf`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-icy-dvrf
 - **live**: https://systemslibrarian.github.io/crypto-lab-icy-dvrf/
-- **commit_sha**: `a2e7747f594f8fbf5d02d68395f2cb64e92ff603` (the commit these bytes were read from)
+- **commit_sha**: `23afea2b95208364a13c63d50e6b2dd7f13c60ec` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: MPC & THRESHOLD | RANDOMNESS  ·  **level**: advanced  ·  **--accent**: #4fd0e0
 - **MISSING FIELDS**: claims, mutations, verification
@@ -35017,7 +35088,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-icy-dvrf/blob/HEAD/R
 - **slug**: `crypto-lab-musig-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-musig-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-musig-gate/
-- **commit_sha**: `9d488b31003c8586402d875efa089509329eb210` (the commit these bytes were read from)
+- **commit_sha**: `041cdad2635cfa530ed0768afc7243b691fc61cb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PROTOCOLS | MPC & THRESHOLD  ·  **level**: intermediate  ·  **--accent**: #d67a4a
 - **MISSING FIELDS**: claims, mutations, verification
@@ -35082,7 +35153,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-musig-gate/blob/HEAD
 - **slug**: `crypto-lab-ablation-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ablation-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-ablation-wire/
-- **commit_sha**: `e6545dd524ad34af167741dbe5eb23a8124834d1` (the commit these bytes were read from)
+- **commit_sha**: `d957286efd8683d6c01132033f26917cb9f0b862` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ATTACKS | POST-QUANTUM  ·  **level**: intermediate  ·  **--accent**: #4c7bb8
 - **MISSING FIELDS**: subtitle, description, why_it_matters, claims, mutations, verification, limitations
@@ -35111,19 +35182,19 @@ Full README: https://github.com/systemslibrarian/crypto-lab-musig-gate/blob/HEAD
 
 **Spec citations, exactly as written**:
 
-- `FIPS 203` — first seen README.md:258 (2×)
-- `FIPS 204` — first seen README.md:178 (3×)
-- `RFC 5869` — first seen README.md:251 (1×)
-- `RFC 7748` — first seen README.md:252 (1×)
-- `RFC 8032` — first seen README.md:177 (2×)
-- `RFC 8439` — first seen README.md:256 (1×)
-- `RFC 9180` — first seen README.md:177 (1×)
+- `FIPS 203` — first seen README.md:259 (2×)
+- `FIPS 204` — first seen README.md:179 (3×)
+- `RFC 5869` — first seen README.md:252 (1×)
+- `RFC 7748` — first seen README.md:253 (1×)
+- `RFC 8032` — first seen README.md:178 (2×)
+- `RFC 8439` — first seen README.md:257 (1×)
+- `RFC 9180` — first seen README.md:178 (1×)
 
 **Claims tested**: _MISSING — no claims suite found_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 30015 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 30069 bytes):
 
 ```markdown
 The codetalker stack — the 1942 Navajo code-talker stack rebuilt on modern
@@ -35145,7 +35216,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/H
 - **slug**: `crypto-lab-accumulator`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-accumulator
 - **live**: https://systemslibrarian.github.io/crypto-lab-accumulator/
-- **commit_sha**: `e7ddf1e5f23a172ab98fdf1b14510919bd34afbe` (the commit these bytes were read from)
+- **commit_sha**: `0d2f9cc2342b446b0d5be9b2301555d9c1b9a105` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | PRIVACY  ·  **level**: advanced  ·  **--accent**: #0ea5e9
 - **MISSING FIELDS**: claims, mutations, verification
@@ -35177,15 +35248,17 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/H
 **Spec citations, exactly as written**:
 
 - `CRYPTO 2002` — first seen README.md:20 (3×)
-- `CRYPTO 2019` — first seen README.md:146 (2×)
-- `doi.org/10.6028/NIST.FIPS.180-4` — first seen src/ui/dom.ts:335 (1×)
+- `CRYPTO 2019` — first seen README.md:149 (2×)
+- `doi.org/10.6028/NIST.FIPS.180-4` — first seen src/ui/dom.ts:341 (1×)
 - `eprint.iacr.org/2018/1188` — first seen src/ui/dom.ts:323 (1×)
 - `EUROCRYPT 1993` — first seen README.md:15 (3×)
 - `EUROCRYPT 1997` — first seen README.md:17 (2×)
-- `FIPS 180-4` — first seen README.md:187 (2×)
-- `fips180` — first seen src/ui/dom.ts:331 (2×)
-- `RFC 6962` — first seen README.md:69 (8×)
-- `rfc6962` — first seen src/ui/compare.ts:490 (4×)
+- `FIPS 180-4` — first seen README.md:190 (2×)
+- `fips180` — first seen src/ui/dom.ts:337 (2×)
+- `RFC 6962` — first seen README.md:70 (5×)
+- `RFC 9162` — first seen README.md:71 (3×)
+- `rfc6962` — first seen README.md:70 (5×)
+- `rfc9162` — first seen README.md:71 (5×)
 
 **README — What Can Go Wrong**:
 
@@ -35212,7 +35285,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/H
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 15536 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 15817 bytes):
 
 ```markdown
 **RSA accumulator · dynamic membership · non-membership proofs**
@@ -35233,7 +35306,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-accumulator/blob/HEA
 - **slug**: `crypto-lab-beacon-lock`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-beacon-lock
 - **live**: https://systemslibrarian.github.io/crypto-lab-beacon-lock/
-- **commit_sha**: `b0562c90fbc62344b18869a13a28408a2d716970` (the commit these bytes were read from)
+- **commit_sha**: `ba882a814967276f0f7276a4e859fccb49b33520` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | RANDOMNESS  ·  **level**: advanced  ·  **--accent**: #f59e0b
 - **MISSING FIELDS**: mutations, verification
@@ -35508,7 +35581,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-beacon-lock/blob/HEA
 - **slug**: `crypto-lab-card-trick`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-card-trick
 - **live**: https://systemslibrarian.github.io/crypto-lab-card-trick/
-- **commit_sha**: `1fa20325f95c71291f405777aaae3f789e53e1ab` (the commit these bytes were read from)
+- **commit_sha**: `684d98ffd9ce60cf28f92d0b6c5e0458966d4ee0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #ef4444
 - **MISSING FIELDS**: claims, mutations, verification
@@ -35583,7 +35656,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-card-trick/blob/HEAD
 - **slug**: `crypto-lab-dp-noise`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dp-noise
 - **live**: https://systemslibrarian.github.io/crypto-lab-dp-noise/
-- **commit_sha**: `5bcf9288e82916fc79567704a213063ed30a8b8e` (the commit these bytes were read from)
+- **commit_sha**: `2c140d77f12fa3026d3bf25c55c826cef23c624b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: #ec4899
 - **MISSING FIELDS**: verification
@@ -35795,7 +35868,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dp-noise/blob/HEAD/R
 - **slug**: `crypto-lab-matsui-line`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-matsui-line
 - **live**: https://systemslibrarian.github.io/crypto-lab-matsui-line/
-- **commit_sha**: `8e7f641a6155384bd1abef217f314c9174f17c56` (the commit these bytes were read from)
+- **commit_sha**: `c8c2d93c300127bd070256f644d77b5af7b16d2f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #6366f1
 - **MISSING FIELDS**: claims, verification
@@ -35888,7 +35961,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-matsui-line/blob/HEA
 - **slug**: `crypto-lab-search-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-search-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-search-vault/
-- **commit_sha**: `4452cb8feffe7e4783f1a33647b0c44b78b65cde` (the commit these bytes were read from)
+- **commit_sha**: `65a7ce8f835f9f4634c928f53046c5a3a4ebab11` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #14b8a6
 - **MISSING FIELDS**: verification
@@ -36160,7 +36233,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-search-vault/blob/HE
 - **slug**: `crypto-lab-simon-period`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-simon-period
 - **live**: https://systemslibrarian.github.io/crypto-lab-simon-period/
-- **commit_sha**: `fb6be9684d0c13f0f129e21dc88ecf384684be93` (the commit these bytes were read from)
+- **commit_sha**: `0ea108776755a3b1e2455f5b0859cdbf7f93c5a6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #a855f7
 - **MISSING FIELDS**: mutations, verification
@@ -36559,7 +36632,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-simon-period/blob/HE
 - **slug**: `crypto-lab-stream-ward`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-stream-ward
 - **live**: https://systemslibrarian.github.io/crypto-lab-stream-ward/
-- **commit_sha**: `c791d5a7ecab3327e664b43ac5c77234dc83f54b` (the commit these bytes were read from)
+- **commit_sha**: `1407d55b79ae1daf8873bb989e805a2823c33561` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: beginner  ·  **--accent**: #6ea8fe
 - **MISSING FIELDS**: claims, mutations, verification
@@ -36651,7 +36724,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-stream-ward/blob/HEA
 - **slug**: `crypto-lab-kmac-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-kmac-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-kmac-gate/
-- **commit_sha**: `c57c4dba29e1e8867c80ce64a443d36dc380f047` (the commit these bytes were read from)
+- **commit_sha**: `8896f906d71df4b4a28ac65098f35cba4decfb68` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #6e4cb8
 - **MISSING FIELDS**: mutations, verification
@@ -36910,7 +36983,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-kmac-gate/blob/HEAD/
 - **slug**: `crypto-lab-token-tell`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-token-tell
 - **live**: https://systemslibrarian.github.io/crypto-lab-token-tell/
-- **commit_sha**: `07004428ee719b0ec921443e1b9637a1f539a97f` (the commit these bytes were read from)
+- **commit_sha**: `54099844e75c4df7d9b3d1444da156f32296f050` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | STEGANOGRAPHY  ·  **level**: intermediate  ·  **--accent**: #b6a4ff
 - **MISSING FIELDS**: mutations
@@ -37172,7 +37245,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-token-tell/blob/HEAD
 - **slug**: `crypto-lab-context-ward`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-context-ward
 - **live**: https://systemslibrarian.github.io/crypto-lab-context-ward/
-- **commit_sha**: `a377e857d119cfbf0b647a0a8363815be257a4d7` (the commit these bytes were read from)
+- **commit_sha**: `cad3285eb6e0ed8434a1b9999bcaeba9f0cf6372` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #d9a441
 - **MISSING FIELDS**: mutations
@@ -37346,7 +37419,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-context-ward/blob/HE
 - **slug**: `crypto-lab-fte`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-fte
 - **live**: https://systemslibrarian.github.io/crypto-lab-fte/
-- **commit_sha**: `2302d3b3089f302062cf4a00e4fc57f13af96632` (the commit these bytes were read from)
+- **commit_sha**: `71508ef89f358c03c90941a264e699ee61b403ac` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: STEGANOGRAPHY | ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: mutations, verification
@@ -37812,7 +37885,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-fte/blob/HEAD/README
 - **slug**: `crypto-lab-shelf-oracle`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-shelf-oracle
 - **live**: https://systemslibrarian.github.io/crypto-lab-shelf-oracle/
-- **commit_sha**: `eb522d13d01819fbe02074403fc383d8716993ab` (the commit these bytes were read from)
+- **commit_sha**: `b0c85901cf7b1eb76cd643b8ca43249324898dbb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -37885,7 +37958,7 @@ The threat models, failure states and recovery boundaries.
 The stateful path reports its own state-machine failures rather than borrowing BFV's noise codes. `WINDOW_EXHAUSTED` requires a new setup epoch; `STATE_LOST`, `DATABASE_UPDATED` and `ROLLBACK_DETECTED` say why old private state cannot safely answer; and `MALFORMED_RESPONSE` and `REQUEST_ABANDONED` consume the committed request and invalidate the epoch instead of rolling it back. `HINT_UNAVAILABLE`, `NO_COVER_TARGET` and `STATE_INVALID` are defensive fail-closed guards if an internal invariant is ever broken, not naturally exhausted paths in the canonical fixed model: eight one-use targets in a chunk have eight refresh slots, while a 33-commit window cannot consume all 64 cover targets. Preflight failures still send one random index per chunk and accept a 512-byte response before reporting the local error, so a different error-shaped request is
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 47 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 48 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:47
     - :47 `toHaveCount` expected `64` _(literal)_
@@ -38080,71 +38153,78 @@ The stateful path reports its own state-machine failures rather than borrowing B
     - :868 `toBeVisible` expected _no expected value_ _(none)_
     - :870 `toContainText` expected `'Result retired'` _(literal)_
     - :871 `toContainText` expected _no expected value_ _(none)_
-- `a retired fold completion cannot mix old bytes with a newly selected title` — e2e/claims.spec.ts:876
-    - :902 `toBeVisible` expected _no expected value_ _(none)_
-    - :907 `toBe` expected `oldTitle` _(expression)_
-    - :913 `toHaveCount` expected `0` _(literal)_
-    - :914 `toContainText` expected `'selected shelf position changed to 1'` _(literal)_
-- `NO-OP GUARD: re-selecting the same book does NOT retire a fresh measurement` — e2e/claims.spec.ts:917
-    - :924 `toBeVisible` expected _no expected value_ _(none)_
-    - :931 `toHaveAttribute` expected _no expected value_ _(none)_
-    - :937 `toBeVisible` expected _no expected value_ _(none)_
-    - :938 `toContainText` expected _no expected value_ _(none)_
-    - :947 `toContainText` expected _no expected value_ _(none)_
-- `the page is what it says it is` — e2e/claims.spec.ts:953
-- `every hidden panel is genuinely not displayed` — e2e/claims.spec.ts:964
-    - :973 `expect` expected _no expected value_ _(none)_
-    - :975 `toBe` expected `'none'` _(literal)_
-    - :976 `toBe` expected `0` _(literal)_
-- `the honest-scope claims are on the page, not only in the README` — e2e/claims.spec.ts:980
-    - :982 `toContainText` expected `'Not production cryptography'` _(literal)_
-    - :983 `toContainText` expected `'no network is involved'` _(literal)_
-    - :986 `toContainText` expected `'What this page does not prove'` _(literal)_
-    - :987 `toContainText` expected `'Schoolbook'` _(literal)_
-    - :988 `toContainText` expected `'No constant-time discipline'` _(literal)_
-- `pinning a seed warns that the secret key becomes reproducible` — e2e/claims.spec.ts:991
-    - :993 `toContainText` expected _no expected value_ _(none)_
-    - :999 `toContainText` expected `'shelf-oracle'` _(literal)_
-    - :1000 `toContainText` expected `'INCLUDING the secret key'` _(literal)_
-    - :1002 `toContainText` expected _no expected value_ _(none)_
-- `a pinned seed makes the run reproducible, byte for byte` — e2e/claims.spec.ts:1007
-    - :1023 `toEqual` expected `first` _(expression)_
-    - :1026 `toBe` expected `first.length` _(expression)_
-- `the page does not fight the reader` — e2e/claims.spec.ts:1030
-- `the eight-tab roving keyboard order includes Stateful PIR` — e2e/claims.spec.ts:1031
-    - :1044 `expect` expected _no expected value_ _(none)_
-    - :1045 `toHaveAttribute` expected `'aria-selected', 'true'` _(expression)_
-    - :1047 `toBeVisible` expected _no expected value_ _(none)_
-    - :1050 `expect` expected _no expected value_ _(none)_
-    - :1052 `expect` expected _no expected value_ _(none)_
-    - :1054 `expect` expected _no expected value_ _(none)_
-    - :1055 `toBeVisible` expected _no expected value_ _(none)_
-- `activating a control keeps focus on it across the re-render` — e2e/claims.spec.ts:1058
-    - :1067 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
-    - :1068 `expect` expected _no expected value_ _(none)_
-    - :1074 `toContainText` expected `'1 of 64'` _(literal)_
-    - :1075 `expect` expected _no expected value_ _(none)_
-- `the live region is ONE node that survives every render` — e2e/claims.spec.ts:1078
-    - :1084 `toHaveCount` expected `1` _(literal)_
-    - :1092 `toHaveAttribute` expected `'data-witness', 'original'` _(expression)_
-    - :1093 `toBe` expected `before` _(expression)_
-    - :1094 `expect` expected _no expected value_ _(none)_
-    - :1098 `toHaveCount` expected `1` _(literal)_
-    - :1099 `expect` expected _no expected value_ _(none)_
-- `a demonstration failure code does not overwrite a real retrieval verdict` — e2e/claims.spec.ts:1106
-    - :1114 `toContainText` expected _no expected value_ _(none)_
-    - :1119 `toHaveText` expected _no expected value_ _(none)_
-    - :1123 `toContainText` expected _no expected value_ _(none)_
-    - :1126 `toHaveCount` expected `0` _(literal)_
-- `a second parameter change updates the retirement reason, not just the first` — e2e/claims.spec.ts:1129
-    - :1137 `toBeVisible` expected _no expected value_ _(none)_
-    - :1142 `toContainText` expected _no expected value_ _(none)_
-    - :1149 `toContainText` expected _no expected value_ _(none)_
-    - :1152 `toContainText` expected _no expected value_ _(none)_
-- `the fold panel\` — e2e/claims.spec.ts:1157
-    - :1163 `toHaveCount` expected `64` _(literal)_
-    - :1164 `expect` expected _no expected value_ _(none)_
-    - :1178 `expect` expected _no expected value_ _(none)_
+- `a retired retrieval cannot mix old bytes with a newly selected title` — e2e/claims.spec.ts:876
+    - :910 `toContainText` expected `'Encrypting, folding, decoding'` _(literal)_
+    - :920 `toContainText` expected `'Result retired'` _(literal)_
+    - :921 `toContainText` expected `'the selected shelf position changed to 5'` _(literal)_
+    - :923 `toContainText` expected `'the retrieval already running was discarded'` _(literal)_
+    - :926 `toHaveCount` expected `0` _(literal)_
+    - :927 `toHaveCount` expected `0` _(literal)_
+- `a retired fold completion cannot mix old bytes with a newly selected title` — e2e/claims.spec.ts:930
+    - :956 `toBeVisible` expected _no expected value_ _(none)_
+    - :961 `toBe` expected `oldTitle` _(expression)_
+    - :967 `toHaveCount` expected `0` _(literal)_
+    - :968 `toContainText` expected `'selected shelf position changed to 1'` _(literal)_
+- `NO-OP GUARD: re-selecting the same book does NOT retire a fresh measurement` — e2e/claims.spec.ts:971
+    - :978 `toBeVisible` expected _no expected value_ _(none)_
+    - :985 `toHaveAttribute` expected _no expected value_ _(none)_
+    - :991 `toBeVisible` expected _no expected value_ _(none)_
+    - :992 `toContainText` expected _no expected value_ _(none)_
+    - :1001 `toContainText` expected _no expected value_ _(none)_
+- `the page is what it says it is` — e2e/claims.spec.ts:1007
+- `every hidden panel is genuinely not displayed` — e2e/claims.spec.ts:1018
+    - :1027 `expect` expected _no expected value_ _(none)_
+    - :1029 `toBe` expected `'none'` _(literal)_
+    - :1030 `toBe` expected `0` _(literal)_
+- `the honest-scope claims are on the page, not only in the README` — e2e/claims.spec.ts:1034
+    - :1036 `toContainText` expected `'Not production cryptography'` _(literal)_
+    - :1037 `toContainText` expected `'no network is involved'` _(literal)_
+    - :1040 `toContainText` expected `'What this page does not prove'` _(literal)_
+    - :1041 `toContainText` expected `'Schoolbook'` _(literal)_
+    - :1042 `toContainText` expected `'No constant-time discipline'` _(literal)_
+- `pinning a seed warns that the secret key becomes reproducible` — e2e/claims.spec.ts:1045
+    - :1047 `toContainText` expected _no expected value_ _(none)_
+    - :1053 `toContainText` expected `'shelf-oracle'` _(literal)_
+    - :1054 `toContainText` expected `'INCLUDING the secret key'` _(literal)_
+    - :1056 `toContainText` expected _no expected value_ _(none)_
+- `a pinned seed makes the run reproducible, byte for byte` — e2e/claims.spec.ts:1061
+    - :1077 `toEqual` expected `first` _(expression)_
+    - :1080 `toBe` expected `first.length` _(expression)_
+- `the page does not fight the reader` — e2e/claims.spec.ts:1084
+- `the eight-tab roving keyboard order includes Stateful PIR` — e2e/claims.spec.ts:1085
+    - :1098 `expect` expected _no expected value_ _(none)_
+    - :1099 `toHaveAttribute` expected `'aria-selected', 'true'` _(expression)_
+    - :1101 `toBeVisible` expected _no expected value_ _(none)_
+    - :1104 `expect` expected _no expected value_ _(none)_
+    - :1106 `expect` expected _no expected value_ _(none)_
+    - :1108 `expect` expected _no expected value_ _(none)_
+    - :1109 `toBeVisible` expected _no expected value_ _(none)_
+- `activating a control keeps focus on it across the re-render` — e2e/claims.spec.ts:1112
+    - :1121 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+    - :1122 `expect` expected _no expected value_ _(none)_
+    - :1128 `toContainText` expected `'1 of 64'` _(literal)_
+    - :1129 `expect` expected _no expected value_ _(none)_
+- `the live region is ONE node that survives every render` — e2e/claims.spec.ts:1132
+    - :1138 `toHaveCount` expected `1` _(literal)_
+    - :1146 `toHaveAttribute` expected `'data-witness', 'original'` _(expression)_
+    - :1147 `toBe` expected `before` _(expression)_
+    - :1148 `expect` expected _no expected value_ _(none)_
+    - :1152 `toHaveCount` expected `1` _(literal)_
+    - :1153 `expect` expected _no expected value_ _(none)_
+- `a demonstration failure code does not overwrite a real retrieval verdict` — e2e/claims.spec.ts:1160
+    - :1168 `toContainText` expected _no expected value_ _(none)_
+    - :1173 `toHaveText` expected _no expected value_ _(none)_
+    - :1177 `toContainText` expected _no expected value_ _(none)_
+    - :1180 `toHaveCount` expected `0` _(literal)_
+- `a second parameter change updates the retirement reason, not just the first` — e2e/claims.spec.ts:1183
+    - :1191 `toBeVisible` expected _no expected value_ _(none)_
+    - :1196 `toContainText` expected _no expected value_ _(none)_
+    - :1203 `toContainText` expected _no expected value_ _(none)_
+    - :1206 `toContainText` expected _no expected value_ _(none)_
+- `the fold panel\` — e2e/claims.spec.ts:1211
+    - :1217 `toHaveCount` expected `64` _(literal)_
+    - :1218 `expect` expected _no expected value_ _(none)_
+    - :1232 `expect` expected _no expected value_ _(none)_
 
 **Mutation records** (1 file(s)):
 
@@ -38169,7 +38249,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-shelf-oracle/blob/HE
 - **slug**: `crypto-lab-feistel-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-feistel-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-feistel-forge/
-- **commit_sha**: `e3e20ed30e55ee642929cacd42b803592211eef0` (the commit these bytes were read from)
+- **commit_sha**: `db61ddf237485bac594bca6cd900c10fcc3432a2` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: beginner  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: verification
@@ -38210,7 +38290,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-shelf-oracle/blob/HE
 - `SP 800-20` — first seen src/des/vectors.ts:24 (2×)
 - `SP 800-38G` — first seen README.md:259 (2×)
 - `SP 800-38G Rev. 1` — first seen README.md:268 (1×)
-- `SP 800-67` — first seen e2e/gate.ts:966 (1×)
+- `SP 800-67` — first seen e2e/gate.ts:986 (1×)
 - `SP 800-67 Rev. 2` — first seen src/des/modes.ts:13 (5×)
 - `SP 800-67r` — first seen src/des/vectors.ts:34 (1×)
 
@@ -38532,7 +38612,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-feistel-forge/blob/H
 - **slug**: `crypto-lab-rekey-relay`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-rekey-relay
 - **live**: https://systemslibrarian.github.io/crypto-lab-rekey-relay/
-- **commit_sha**: `76b39ffc52bc2fb26e113faf9ee75ab01ba8e39a` (the commit these bytes were read from)
+- **commit_sha**: `6761dac9488a430b165b424c890a2356b1dc9569` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #5ec2ff
 - **MISSING FIELDS**: mutations, verification
@@ -38563,11 +38643,11 @@ Full README: https://github.com/systemslibrarian/crypto-lab-feistel-forge/blob/H
 
 **Spec citations, exactly as written**:
 
-- `draft-irtf-cfrg-pairing-friendly-curves-11` — first seen README.md:169 (3×)
+- `draft-irtf-cfrg-pairing-friendly-curves-11` — first seen README.md:171 (3×)
 - `ePrint 2005/028` — first seen README.md:26 (5×)
-- `eprint.iacr.org/2005/028` — first seen README.md:99 (1×)
+- `eprint.iacr.org/2005/028` — first seen README.md:101 (1×)
 - `EUROCRYPT 1998` — first seen README.md:13 (6×)
-- `RFC 5869` — first seen README.md:169 (5×)
+- `RFC 5869` — first seen README.md:171 (5×)
 
 **README — What Can Go Wrong**:
 
@@ -38589,188 +38669,199 @@ Full README: https://github.com/systemslibrarian/crypto-lab-feistel-forge/blob/H
 
 **Claims tested** (e2e/claims.spec.ts, 30 test(s)):
 
-- `(assertions outside a test block)` — e2e/claims.spec.ts:56
-    - :56 `toBeVisible` expected _no expected value_ _(none)_
-- `(assertions outside a test block)` — e2e/claims.spec.ts:70
-    - :70 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
-- `BBS98 collusion: b ÷ rk really is a, re-derived with a hand-rolled inverse` — e2e/claims.spec.ts:75
-    - :85 `toBeVisible` expected _no expected value_ _(none)_
-    - :94 `toBe` expected `actualHex` _(expression)_
-    - :99 `toBe` expected `recoveredHex` _(expression)_
-    - :105 `toBe` expected `bHex` _(expression)_
-    - :111 `toBe` expected `publishedPk` _(expression)_
-    - :113 `toBe` expected `publishedPk` _(expression)_
-    - :115 `toContainText` expected _no expected value_ _(none)_
-- `AFGH collusion: the weak key is [a1]g2, re-derived from the page’s own rk and b2` — e2e/claims.spec.ts:120
-    - :131 `toBeVisible` expected _no expected value_ _(none)_
-    - :137 `toBe` expected `recomputedHex` _(expression)_
-    - :145 `toBe` expected _no expected value_ _(none)_
-    - :155 `toBe` expected `true` _(expression)_
-    - :160 `toBe` expected `false` _(expression)_
-    - :164 `toContainText` expected `'COLLUSION_KEY_RECOVERED'` _(literal)_
-    - :165 `toContainText` expected _no expected value_ _(none)_
-- `AFGH: the page does not overstate the fix — it shows the residue working` — e2e/claims.spec.ts:170
-    - :182 `toContainText` expected `'Opened'` _(literal)_
-    - :183 `toContainText` expected `'nothing usable'` _(literal)_
-    - :189 `toHaveCount` expected `3` _(literal)_
-    - :191 `toHaveText` expected `'rejected'` _(literal)_
-    - :193 `toContainText` expected _no expected value_ _(none)_
-- `the plaintext never appears in anything the page printed — with a positive control` — e2e/claims.spec.ts:200
-    - :206 `toContainText` expected `'RETIRED'` _(literal)_
-    - :216 `toContainText` expected `'Byte-for-byte identical'` _(literal)_
-    - :224 `expect` expected _no expected value_ _(none)_
-    - :226 `expect` expected _no expected value_ _(none)_
-    - :231 `expect` expected _no expected value_ _(none)_
-    - :232 `expect` expected _no expected value_ _(none)_
-    - :235 `toContainText` expected `'message-byte occurrences: 0'` _(literal)_
-    - :236 `toContainText` expected `'not a general secrecy proof'` _(literal)_
-- `the message half is byte-identical across the hop, and the label is not decorative` — e2e/claims.spec.ts:239
-    - :254 `toBe` expected `before` _(expression)_
-    - :255 `toBe` expected `keyBefore` _(expression)_
-    - :261 `toHaveText` expected `'BYTE-IDENTICAL'` _(literal)_
-    - :265 `toHaveText` expected `'CHANGED'` _(literal)_
-- `AFGH: the key half changes GROUP, and the page says so only when it does` — e2e/claims.spec.ts:268
-    - :276 `toBe` expected `96` _(literal)_
-    - :277 `toContainText` expected `'changed GROUP'` _(literal)_
-    - :284 `toBe` expected `1152` _(literal)_
-    - :285 `toContainText` expected `'changed GROUP'` _(literal)_
-    - :287 `toContainText` expected `'48 bytes in G1'` _(literal)_
-    - :288 `toContainText` expected `'576 bytes in GT'` _(literal)_
-    - :302 `expect` expected _no expected value_ _(none)_
-    - :309 `expect` expected _no expected value_ _(none)_
-    - :310 `toHaveText` expected `'REFUSED'` _(literal)_
-- `MALFORMED_RK names the structural reason, and the proxy journals the same code` — e2e/claims.spec.ts:313
-    - :322 `toBe` expected `'MALFORMED_RK'` _(literal)_
-    - :323 `toContainText` expected `'not a unit mod r'` _(literal)_
-    - :324 `toContainText` expected `'every ciphertext to the same constant'` _(literal)_
-- `RK_MISMATCH names both endpoints, and the names match the delegation graph` — e2e/claims.spec.ts:329
-    - :338 `toBe` expected `'RK_MISMATCH'` _(literal)_
-    - :339 `toContainText` expected `'nobody on earth can open'` _(literal)_
-    - :345 `expect` expected _no expected value_ _(none)_
-    - :347 `toBe` expected `reencryptsFrom` _(expression)_
-    - :350 `expect` expected _no expected value_ _(none)_
-    - :351 `expect` expected _no expected value_ _(none)_
-- `ALREADY_REENCRYPTED names the group, and the byte sizes on the Relay tab agree` — e2e/claims.spec.ts:354
-    - :363 `toBe` expected `'ALREADY_REENCRYPTED'` _(literal)_
-    - :364 `toContainText` expected `'already in GT'` _(literal)_
-    - :365 `toContainText` expected `'nothing maps out of GT'` _(literal)_
-    - :377 `toBe` expected `48` _(literal)_
-    - :378 `toBe` expected `576` _(literal)_
-- `WRONG_LEVEL fires in both directions and names the groups` — e2e/claims.spec.ts:381
-    - :387 `toHaveCount` expected `2` _(literal)_
-    - :390 `expect` expected _no expected value_ _(none)_
-    - :391 `toBe` expected `'WRONG_LEVEL'` _(literal)_
-    - :393 `toContainText` expected `'not even in the same group'` _(literal)_
-    - :397 `expect` expected _no expected value_ _(none)_
-    - :398 `expect` expected _no expected value_ _(none)_
-- `every failure code the source defines is reachable from the page` — e2e/claims.spec.ts:401
-    - :427 `toEqual` expected `[...FAILURE_CODES].sort()` _(expression)_
-- `BBS98 has no level structure, and the page says which scheme owns the code` — e2e/claims.spec.ts:430
-    - :436 `toContainText` expected _no expected value_ _(none)_
-    - :439 `toContainText` expected `'WRONG_LEVEL is an AFGH failure code'` _(literal)_
-- `the One Hop chain verdict agrees with the rows it is counting` — e2e/claims.spec.ts:444
-    - :450 `toHaveCount` expected `3` _(literal)_
-    - :451 `toHaveCount` expected `1` _(literal)_
-    - :452 `toContainText` expected `'stopped at Bob → Carol'` _(literal)_
-    - :457 `toHaveCount` expected `4` _(literal)_
-    - :458 `toHaveCount` expected `0` _(literal)_
-    - :459 `toContainText` expected `'Three transforms'` _(literal)_
-- `the BBS98 composed key equals a genuine one, checked by re-deriving it` — e2e/claims.spec.ts:462
-    - :467 `toHaveLength` expected `2` _(literal)_
-    - :469 `toBe` expected `genuine` _(expression)_
-    - :470 `toContainText` expected `'Identical'` _(literal)_
-- `BBS98: the graph table agrees with the alarm that counts it` — e2e/claims.spec.ts:495
-    - :503 `toBe` expected `2` _(literal)_
-    - :504 `toBe` expected `3` _(literal)_
-    - :505 `toBe` expected `1` _(literal)_
-    - :507 `toBe` expected `issued` _(expression)_
-    - :508 `toContainText` expected _no expected value_ _(none)_
-    - :511 `toContainText` expected `'Alice→Carol'` _(literal)_
-- `AFGH: the same two-step path is attempted and fails` — e2e/claims.spec.ts:514
-    - :523 `toBe` expected `2` _(literal)_
-    - :524 `toBe` expected `3` _(literal)_
-    - :525 `toBe` expected `0` _(literal)_
-    - :526 `toContainText` expected `'not composable'` _(literal)_
-    - :527 `toContainText` expected `'CDH in G2'` _(literal)_
-    - :528 `toContainText` expected _no expected value_ _(none)_
-    - :531 `toContainText` expected _no expected value_ _(none)_
-- `the proxy journal entry count matches the rows it renders` — e2e/claims.spec.ts:536
-    - :545 `toBe` expected `rendered` _(expression)_
-    - :547 `toBe` expected `3` _(literal)_
-- `the vectors summary count matches the rows it is counting` — e2e/claims.spec.ts:550
-    - :553 `toBeVisible` expected _no expected value_ _(none)_
-    - :559 `toHaveLength` expected `3` _(literal)_
-    - :561 `expect` expected _no expected value_ _(none)_
-    - :562 `expect` expected _no expected value_ _(none)_
-    - :563 `expect` expected _no expected value_ _(none)_
-    - :567 `toBe` expected `totalClaimed` _(expression)_
-    - :568 `toBe` expected `totalPassing` _(expression)_
-    - :569 `toBe` expected `0` _(literal)_
-    - :570 `toBe` expected `totalClaimed` _(expression)_
-    - :571 `toContainText` expected `'They do not run the relay wrapper itself'` _(literal)_
-- `editing the message retires the verdict AND says it was retired` — e2e/claims.spec.ts:576
-    - :581 `toBeVisible` expected _no expected value_ _(none)_
-    - :584 `toHaveCount` expected `0` _(literal)_
-    - :585 `toHaveCount` expected `0` _(literal)_
-    - :586 `toContainText` expected `'RETIRED'` _(literal)_
-    - :587 `toBeDisabled` expected _no expected value_ _(none)_
-- `late WebCrypto completions cannot restore evidence retired by edit or reset` — e2e/claims.spec.ts:590
-    - :609 `toContainText` expected `'RETIRED'` _(literal)_
-    - :610 `toHaveCount` expected `0` _(literal)_
-    - :611 `toBeDisabled` expected _no expected value_ _(none)_
-    - :631 `toContainText` expected `'Nothing has been encrypted yet'` _(literal)_
-    - :632 `toHaveCount` expected `0` _(literal)_
-    - :633 `toBeDisabled` expected _no expected value_ _(none)_
-- `NO-OP GUARD: re-entering the same message does not retire a fresh verdict` — e2e/claims.spec.ts:636
-    - :642 `toBeVisible` expected _no expected value_ _(none)_
-    - :647 `toBeVisible` expected _no expected value_ _(none)_
-    - :648 `toContainText` expected `'RETIRED'` _(literal)_
-    - :649 `toBeEnabled` expected _no expected value_ _(none)_
-- `NO-OP GUARD: re-clicking the active scheme does not discard the panel` — e2e/claims.spec.ts:652
-    - :656 `toBeVisible` expected _no expected value_ _(none)_
-    - :659 `toBeVisible` expected _no expected value_ _(none)_
-    - :664 `toHaveCount` expected `0` _(literal)_
-    - :665 `toContainText` expected `'AFGH'` _(literal)_
-- `[hidden] tabpanels are really hidden — no CSS rule outranks the UA rule` — e2e/claims.spec.ts:670
-    - :683 `toEqual` expected `[]` _(expression)_
-    - :687 `expect` expected _no expected value_ _(none)_
-- `the page states what it is not, in-page` — e2e/claims.spec.ts:693
-    - :697 `toContainText` expected `'Not production cryptography'` _(literal)_
-    - :698 `toContainText` expected `'teaching demo'` _(literal)_
-    - :699 `toContainText` expected `'Do not use this code to protect anything'` _(literal)_
-    - :703 `toHaveCount` expected `1` _(literal)_
-    - :704 `toHaveAttribute` expected `'open', ''` _(expression)_
-- `the negative claim about revocation is scoped, and names alternatives` — e2e/claims.spec.ts:707
-    - :711 `toContainText` expected `'not about proxy re-encryption in general'` _(literal)_
-    - :717 `toContainText` expected `'ePrint 2005/028 section 3.2'` _(literal)_
-    - :718 `toContainText` expected `'section 3.6'` _(literal)_
-    - :719 `toContainText` expected `'Weng'` _(literal)_
-    - :720 `toContainText` expected `'Tang'` _(literal)_
-    - :721 `toContainText` expected `'Liu, Wang and Wu'` _(literal)_
-    - :722 `toContainText` expected `'None of these three revokes anything'` _(literal)_
-- `revocation demonstrably fails, then rotation demonstrably works` — e2e/claims.spec.ts:725
-    - :732 `toHaveCount` expected `5` _(literal)_
-    - :733 `toContainText` expected `'the proxy now refuses'` _(literal)_
-    - :734 `toContainText` expected `'the colluders read it anyway'` _(literal)_
-    - :735 `toContainText` expected _no expected value_ _(none)_
-    - :742 `toBe` expected _no expected value_ _(none)_
-    - :747 `toContainText` expected _no expected value_ _(none)_
-- `exactly one h1, and the head metadata matches the lab` — e2e/claims.spec.ts:754
-    - :756 `toHaveCount` expected `1` _(literal)_
-    - :757 `toHaveText` expected `'Rekey Relay'` _(literal)_
-    - :758 `toHaveTitle` expected `'Rekey Relay — crypto-lab'` _(literal)_
-    - :760 `expect` expected _no expected value_ _(none)_
-    - :761 `expect` expected _no expected value_ _(none)_
-    - :762 `toHaveCount` expected `1` _(literal)_
-    - :764 `toHaveCount` expected `1` _(literal)_
-    - :765 `toHaveText` expected _no expected value_ _(none)_
-- `both ordinary relays preserve the entered UTF-8 bytes` — e2e/claims.spec.ts:770
-    - :780 `toBe` expected `message` _(expression)_
-    - :782 `toContainText` expected _no expected value_ _(none)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:57
+    - :57 `toBeVisible` expected _no expected value_ _(none)_
+- `exhibit tabs use manual keyboard activation and one tab stop at ${width}px` — e2e/claims.spec.ts:61
+    - :68 `expect` expected _no expected value_ _(none)_
+    - :69 `toHaveAttribute` expected `'aria-selected', 'true'` _(expression)_
+    - :70 `toHaveCount` expected `1` _(literal)_
+    - :72 `toHaveAttribute` expected `'id', 'panel-relay'` _(expression)_
+    - :73 `expect` expected _no expected value_ _(none)_
+    - :75 `expect` expected _no expected value_ _(none)_
+    - :77 `expect` expected _no expected value_ _(none)_
+    - :80 `toHaveAttribute` expected `'aria-selected', 'true'` _(expression)_
+    - :81 `toContainText` expected `'creates one new ciphertext under a fresh key pair'` _(literal)_
+    - :82 `toBeDisabled` expected _no expected value_ _(none)_
+    - :85 `toEqual` expected `[]` _(expression)_
+    - :100 `toHaveAttribute` expected `'aria-pressed', 'true'` _(expression)_
+- `BBS98 collusion: b ÷ rk really is a, re-derived with a hand-rolled inverse` — e2e/claims.spec.ts:105
+    - :115 `toBeVisible` expected _no expected value_ _(none)_
+    - :124 `toBe` expected `actualHex` _(expression)_
+    - :129 `toBe` expected `recoveredHex` _(expression)_
+    - :135 `toBe` expected `bHex` _(expression)_
+    - :141 `toBe` expected `publishedPk` _(expression)_
+    - :143 `toBe` expected `publishedPk` _(expression)_
+    - :145 `toContainText` expected _no expected value_ _(none)_
+- `AFGH collusion: the weak key is [a1]g2, re-derived from the page’s own rk and b2` — e2e/claims.spec.ts:150
+    - :161 `toBeVisible` expected _no expected value_ _(none)_
+    - :167 `toBe` expected `recomputedHex` _(expression)_
+    - :175 `toBe` expected _no expected value_ _(none)_
+    - :185 `toBe` expected `true` _(expression)_
+    - :190 `toBe` expected `false` _(expression)_
+    - :194 `toContainText` expected `'COLLUSION_KEY_RECOVERED'` _(literal)_
+    - :195 `toContainText` expected _no expected value_ _(none)_
+- `AFGH: the page does not overstate the fix — it shows the residue working` — e2e/claims.spec.ts:200
+    - :212 `toContainText` expected `'Opened'` _(literal)_
+    - :213 `toContainText` expected `'nothing usable'` _(literal)_
+    - :219 `toHaveCount` expected `3` _(literal)_
+    - :221 `toHaveText` expected `'rejected'` _(literal)_
+    - :223 `toContainText` expected _no expected value_ _(none)_
+- `the plaintext never appears in anything the page printed — with a positive control` — e2e/claims.spec.ts:230
+    - :236 `toContainText` expected `'RETIRED'` _(literal)_
+    - :246 `toContainText` expected `'Byte-for-byte identical'` _(literal)_
+    - :254 `expect` expected _no expected value_ _(none)_
+    - :256 `expect` expected _no expected value_ _(none)_
+    - :261 `expect` expected _no expected value_ _(none)_
+    - :262 `expect` expected _no expected value_ _(none)_
+    - :265 `toContainText` expected `'message-byte occurrences: 0'` _(literal)_
+    - :266 `toContainText` expected `'not a general secrecy proof'` _(literal)_
+- `the message half is byte-identical across the hop, and the label is not decorative` — e2e/claims.spec.ts:269
+    - :284 `toBe` expected `before` _(expression)_
+    - :285 `toBe` expected `keyBefore` _(expression)_
+    - :291 `toHaveText` expected `'BYTE-IDENTICAL'` _(literal)_
+    - :295 `toHaveText` expected `'CHANGED'` _(literal)_
+- `AFGH: the key half changes GROUP, and the page says so only when it does` — e2e/claims.spec.ts:298
+    - :306 `toBe` expected `96` _(literal)_
+    - :307 `toContainText` expected `'changed GROUP'` _(literal)_
+    - :314 `toBe` expected `1152` _(literal)_
+    - :315 `toContainText` expected `'changed GROUP'` _(literal)_
+    - :317 `toContainText` expected `'48 bytes in G1'` _(literal)_
+    - :318 `toContainText` expected `'576 bytes in GT'` _(literal)_
+    - :332 `expect` expected _no expected value_ _(none)_
+    - :339 `expect` expected _no expected value_ _(none)_
+    - :340 `toHaveText` expected `'REFUSED'` _(literal)_
+- `MALFORMED_RK names the structural reason, and the proxy journals the same code` — e2e/claims.spec.ts:343
+    - :352 `toBe` expected `'MALFORMED_RK'` _(literal)_
+    - :353 `toContainText` expected `'not a unit mod r'` _(literal)_
+    - :354 `toContainText` expected `'every ciphertext to the same constant'` _(literal)_
+- `RK_MISMATCH names both endpoints, and the names match the delegation graph` — e2e/claims.spec.ts:359
+    - :368 `toBe` expected `'RK_MISMATCH'` _(literal)_
+    - :369 `toContainText` expected `'nobody on earth can open'` _(literal)_
+    - :375 `expect` expected _no expected value_ _(none)_
+    - :377 `toBe` expected `reencryptsFrom` _(expression)_
+    - :380 `expect` expected _no expected value_ _(none)_
+    - :381 `expect` expected _no expected value_ _(none)_
+- `ALREADY_REENCRYPTED names the group, and the byte sizes on the Relay tab agree` — e2e/claims.spec.ts:384
+    - :393 `toBe` expected `'ALREADY_REENCRYPTED'` _(literal)_
+    - :394 `toContainText` expected `'already in GT'` _(literal)_
+    - :395 `toContainText` expected `'nothing maps out of GT'` _(literal)_
+    - :407 `toBe` expected `48` _(literal)_
+    - :408 `toBe` expected `576` _(literal)_
+- `WRONG_LEVEL fires in both directions and names the groups` — e2e/claims.spec.ts:411
+    - :417 `toHaveCount` expected `2` _(literal)_
+    - :420 `expect` expected _no expected value_ _(none)_
+    - :421 `toBe` expected `'WRONG_LEVEL'` _(literal)_
+    - :423 `toContainText` expected `'not even in the same group'` _(literal)_
+    - :427 `expect` expected _no expected value_ _(none)_
+    - :428 `expect` expected _no expected value_ _(none)_
+- `every failure code the source defines is reachable from the page` — e2e/claims.spec.ts:431
+    - :457 `toEqual` expected `[...FAILURE_CODES].sort()` _(expression)_
+- `BBS98 has no level structure, and the page says which scheme owns the code` — e2e/claims.spec.ts:460
+    - :466 `toContainText` expected _no expected value_ _(none)_
+    - :469 `toContainText` expected `'WRONG_LEVEL is an AFGH failure code'` _(literal)_
+- `the One Hop chain verdict agrees with the rows it is counting` — e2e/claims.spec.ts:474
+    - :480 `toHaveCount` expected `3` _(literal)_
+    - :481 `toHaveCount` expected `1` _(literal)_
+    - :482 `toContainText` expected `'stopped at Bob → Carol'` _(literal)_
+    - :487 `toHaveCount` expected `4` _(literal)_
+    - :488 `toHaveCount` expected `0` _(literal)_
+    - :489 `toContainText` expected `'Three transforms'` _(literal)_
+- `the BBS98 composed key equals a genuine one, checked by re-deriving it` — e2e/claims.spec.ts:492
+    - :497 `toHaveLength` expected `2` _(literal)_
+    - :499 `toBe` expected `genuine` _(expression)_
+    - :500 `toContainText` expected `'Identical'` _(literal)_
+- `BBS98: the graph table agrees with the alarm that counts it` — e2e/claims.spec.ts:525
+    - :533 `toBe` expected `2` _(literal)_
+    - :534 `toBe` expected `3` _(literal)_
+    - :535 `toBe` expected `1` _(literal)_
+    - :537 `toBe` expected `issued` _(expression)_
+    - :538 `toContainText` expected _no expected value_ _(none)_
+    - :541 `toContainText` expected `'Alice→Carol'` _(literal)_
+- `AFGH: the same two-step path is attempted and fails` — e2e/claims.spec.ts:544
+    - :553 `toBe` expected `2` _(literal)_
+    - :554 `toBe` expected `3` _(literal)_
+    - :555 `toBe` expected `0` _(literal)_
+    - :556 `toContainText` expected `'not composable'` _(literal)_
+    - :557 `toContainText` expected `'CDH in G2'` _(literal)_
+    - :558 `toContainText` expected _no expected value_ _(none)_
+    - :561 `toContainText` expected _no expected value_ _(none)_
+- `the proxy journal entry count matches the rows it renders` — e2e/claims.spec.ts:566
+    - :575 `toBe` expected `rendered` _(expression)_
+    - :577 `toBe` expected `3` _(literal)_
+- `the vectors summary count matches the rows it is counting` — e2e/claims.spec.ts:580
+    - :583 `toBeVisible` expected _no expected value_ _(none)_
+    - :589 `toHaveLength` expected `3` _(literal)_
+    - :591 `expect` expected _no expected value_ _(none)_
+    - :592 `expect` expected _no expected value_ _(none)_
+    - :593 `expect` expected _no expected value_ _(none)_
+    - :597 `toBe` expected `totalClaimed` _(expression)_
+    - :598 `toBe` expected `totalPassing` _(expression)_
+    - :599 `toBe` expected `0` _(literal)_
+    - :600 `toBe` expected `totalClaimed` _(expression)_
+    - :601 `toContainText` expected `'They do not run the relay wrapper itself'` _(literal)_
+- `editing the message retires the verdict AND says it was retired` — e2e/claims.spec.ts:606
+    - :611 `toBeVisible` expected _no expected value_ _(none)_
+    - :614 `toHaveCount` expected `0` _(literal)_
+    - :615 `toHaveCount` expected `0` _(literal)_
+    - :616 `toContainText` expected `'RETIRED'` _(literal)_
+    - :617 `toBeDisabled` expected _no expected value_ _(none)_
+- `late WebCrypto completions cannot restore evidence retired by edit or reset` — e2e/claims.spec.ts:620
+    - :639 `toContainText` expected `'RETIRED'` _(literal)_
+    - :640 `toHaveCount` expected `0` _(literal)_
+    - :641 `toBeDisabled` expected _no expected value_ _(none)_
+    - :661 `toContainText` expected `'Nothing has been encrypted yet'` _(literal)_
+    - :662 `toHaveCount` expected `0` _(literal)_
+    - :663 `toBeDisabled` expected _no expected value_ _(none)_
+- `NO-OP GUARD: re-entering the same message does not retire a fresh verdict` — e2e/claims.spec.ts:666
+    - :672 `toBeVisible` expected _no expected value_ _(none)_
+    - :677 `toBeVisible` expected _no expected value_ _(none)_
+    - :678 `toContainText` expected `'RETIRED'` _(literal)_
+    - :679 `toBeEnabled` expected _no expected value_ _(none)_
+- `NO-OP GUARD: re-clicking the active scheme does not discard the panel` — e2e/claims.spec.ts:682
+    - :686 `toBeVisible` expected _no expected value_ _(none)_
+    - :689 `toBeVisible` expected _no expected value_ _(none)_
+    - :694 `toHaveCount` expected `0` _(literal)_
+    - :695 `toContainText` expected `'AFGH'` _(literal)_
+- `[hidden] tabpanels are really hidden — no CSS rule outranks the UA rule` — e2e/claims.spec.ts:700
+    - :713 `toEqual` expected `[]` _(expression)_
+    - :717 `expect` expected _no expected value_ _(none)_
+- `the page states what it is not, in-page` — e2e/claims.spec.ts:723
+    - :727 `toContainText` expected `'Not production cryptography'` _(literal)_
+    - :728 `toContainText` expected `'teaching demo'` _(literal)_
+    - :729 `toContainText` expected `'Do not use this code to protect anything'` _(literal)_
+    - :733 `toHaveCount` expected `1` _(literal)_
+    - :734 `toHaveAttribute` expected `'open', ''` _(expression)_
+- `the negative claim about revocation is scoped, and names alternatives` — e2e/claims.spec.ts:737
+    - :741 `toContainText` expected `'not about proxy re-encryption in general'` _(literal)_
+    - :747 `toContainText` expected `'ePrint 2005/028 section 3.2'` _(literal)_
+    - :748 `toContainText` expected `'section 3.6'` _(literal)_
+    - :749 `toContainText` expected `'Weng'` _(literal)_
+    - :750 `toContainText` expected `'Tang'` _(literal)_
+    - :751 `toContainText` expected `'Liu, Wang and Wu'` _(literal)_
+    - :752 `toContainText` expected `'None of these three revokes anything'` _(literal)_
+- `revocation demonstrably fails, then rotation demonstrably works` — e2e/claims.spec.ts:755
+    - :762 `toHaveCount` expected `5` _(literal)_
+    - :763 `toContainText` expected `'the proxy now refuses'` _(literal)_
+    - :764 `toContainText` expected `'the colluders read it anyway'` _(literal)_
+    - :765 `toContainText` expected _no expected value_ _(none)_
+    - :772 `toBe` expected _no expected value_ _(none)_
+    - :777 `toContainText` expected _no expected value_ _(none)_
+- `exactly one h1, and the head metadata matches the lab` — e2e/claims.spec.ts:784
+    - :786 `toHaveCount` expected `1` _(literal)_
+    - :787 `toHaveText` expected `'Rekey Relay'` _(literal)_
+    - :788 `toHaveTitle` expected `'Rekey Relay — crypto-lab'` _(literal)_
+    - :790 `expect` expected _no expected value_ _(none)_
+    - :791 `expect` expected _no expected value_ _(none)_
+    - :792 `toHaveCount` expected `1` _(literal)_
+    - :794 `toHaveCount` expected `1` _(literal)_
+    - :795 `toHaveText` expected _no expected value_ _(none)_
+- `both ordinary relays preserve the entered UTF-8 bytes` — e2e/claims.spec.ts:800
+    - :810 `toBe` expected `message` _(expression)_
+    - :812 `toContainText` expected _no expected value_ _(none)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 27782 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 28117 bytes):
 
 ```markdown
 A browser demo of **proxy re-encryption**: a semi-trusted relay converts Alice's ciphertext into Bob's without ever holding the plaintext — and, in the construction everybody starts with, the relay and Bob together recover Alice's private key in one modular division.
@@ -38789,7 +38880,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rekey-relay/blob/HEA
 - **slug**: `crypto-lab-polynomial-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-polynomial-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-polynomial-forge/
-- **commit_sha**: `a1488139905f797ce2a7ed760cd1f877c437847c` (the commit these bytes were read from)
+- **commit_sha**: `0d03458828ded1c9dc0220100c61e922db47430e` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -39121,7 +39212,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-polynomial-forge/blo
 - **slug**: `crypto-lab-dnssec-chain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dnssec-chain
 - **live**: https://systemslibrarian.github.io/crypto-lab-dnssec-chain/
-- **commit_sha**: `5b80460d6b31662b921c154e1a11c71dad198283` (the commit these bytes were read from)
+- **commit_sha**: `71e9d1548dd72cb252d4eaa3124b83af7ae8d8fc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS  ·  **level**: beginner  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: mutations, verification
@@ -39397,7 +39488,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dnssec-chain/blob/HE
 - **slug**: `crypto-lab-masked-core`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-masked-core
 - **live**: https://systemslibrarian.github.io/crypto-lab-masked-core/
-- **commit_sha**: `19af9d82302001f2510a9a4bfdeb4ee3260e6ab0` (the commit these bytes were read from)
+- **commit_sha**: `9eda96910d2e36f527adbbf442ee017cb7790ea9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #8ab4ff
 - **MISSING FIELDS**: mutations, verification
@@ -39755,7 +39846,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-masked-core/blob/HEA
 - **slug**: `crypto-lab-sector-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sector-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-sector-vault/
-- **commit_sha**: `3c368ac95283c7e10fc64e7cf1e0cf912193bedc` (the commit these bytes were read from)
+- **commit_sha**: `937182bed0bb95d9c94cac8edd3e5ed5f21c2493` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: mutations, verification
@@ -40067,7 +40158,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sector-vault/blob/HE
 - **slug**: `crypto-lab-attribute-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-attribute-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-attribute-gate/
-- **commit_sha**: `e0aade7d73f394e77719a77bb75ae51af33e5373` (the commit these bytes were read from)
+- **commit_sha**: `6d905c595f9a69dea2642d4d54c527567cfd90b0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #38bdf8
 - **MISSING FIELDS**: verification
@@ -40499,7 +40590,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-attribute-gate/blob/
 - **slug**: `crypto-lab-sphinx-mix`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sphinx-mix
 - **live**: https://systemslibrarian.github.io/crypto-lab-sphinx-mix/
-- **commit_sha**: `8488ca31f468b8f9163044b77b0e464dca61d284` (the commit these bytes were read from)
+- **commit_sha**: `95d6029fcbdf5e74feb2212b3c85808739812895` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY  ·  **level**: advanced  ·  **--accent**: #a58cff
 - **MISSING FIELDS**: mutations, verification
@@ -40788,16 +40879,16 @@ packet would be dropped behind it as a repla
 - `research boundary is visible in the rendered lesson` — e2e/claims.spec.ts:691
     - :693 `toContainText` expected `'diffusion/format diagnostics only'` _(literal)_
 - `the exit recognises its role and the length panel identifies what a rebuild changes` — e2e/claims.spec.ts:696
-    - :700 `toContainText` expected `'An exit sees END and the delivery identifier'` _(literal)_
-    - :703 `toContainText` expected `'END — this mix is the exit'` _(literal)_
-    - :704 `toContainText` expected `'Routing completed at the exit'` _(literal)_
-    - :705 `toContainText` expected `'meet at the docks'` _(literal)_
-    - :706 `toHaveText` expected `/^[0-9a-f]{32}$/` _(regex)_
-    - :707 `toContainText` expected `'They do not authenticate the message.'` _(literal)_
-    - :710 `toEqual` expected `[]` _(expression)_
-    - :712 `toContainText` expected `'Recovered message'` _(literal)_
-    - :714 `expect` expected _no expected value_ _(none)_
-    - :715 `toContainText` expected `'keeps the relay keys for this page session'` _(literal)_
+    - :705 `toContainText` expected `'An exit sees END and the delivery identifier'` _(literal)_
+    - :708 `toContainText` expected `'END — this mix is the exit'` _(literal)_
+    - :709 `toContainText` expected `'Routing completed at the exit'` _(literal)_
+    - :710 `toContainText` expected `'meet at the docks'` _(literal)_
+    - :711 `toHaveText` expected `/^[0-9a-f]{32}$/` _(regex)_
+    - :712 `toContainText` expected `'They do not authenticate the message.'` _(literal)_
+    - :715 `toEqual` expected `[]` _(expression)_
+    - :717 `toContainText` expected `'Recovered message'` _(literal)_
+    - :719 `expect` expected _no expected value_ _(none)_
+    - :720 `toContainText` expected `'keeps the relay keys for this page session'` _(literal)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
@@ -40822,7 +40913,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sphinx-mix/blob/HEAD
 - **slug**: `crypto-lab-attestation-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-attestation-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-attestation-gate/
-- **commit_sha**: `01ff0403639c1b0881049be0c6dfb8b8210fc095` (the commit these bytes were read from)
+- **commit_sha**: `068f1203cb28f22508ec3fb05f49915381df2930` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | PRIVACY  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: verification
@@ -41279,7 +41370,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-attestation-gate/blo
 - **slug**: `crypto-lab-distance-bounding`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-distance-bounding
 - **live**: https://systemslibrarian.github.io/crypto-lab-distance-bounding/
-- **commit_sha**: `e4ca8a4a0c93982af8b635507765422e251001e2` (the commit these bytes were read from)
+- **commit_sha**: `43f7f6a5edabd96722fbe82bfd89a9d7171cd82a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ATTACKS  ·  **level**: advanced  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: subtitle, description, why_it_matters, verification, limitations
@@ -41467,7 +41558,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-distance-bounding/bl
 - **slug**: `crypto-lab-ggh-trapdoor`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ggh-trapdoor
 - **live**: https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/
-- **commit_sha**: `c960aa2eb1e6073b43167d72a004730e00ca05ce` (the commit these bytes were read from)
+- **commit_sha**: `ed8b80ae9d34afd0767e4ee07c2b61bc758d61bf` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ATTACKS  ·  **level**: advanced  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: mutations, verification
@@ -41585,209 +41676,212 @@ Full README: https://github.com/systemslibrarian/crypto-lab-distance-bounding/bl
     - :184 `toBe` expected `predictedB` _(expression)_
     - :188 `expect` expected _no expected value_ _(none)_
     - :189 `toMatch` expected `/only the basis changed/i` _(regex)_
-    - :194 `expect` expected _no expected value_ _(none)_
-    - :195 `expect` expected _no expected value_ _(none)_
-    - :196 `toMatch` expected `/yes/i` _(regex)_
-    - :198 `toEqual` expected `[]` _(expression)_
-- `C3: Break 1 recovers the message and the page reports it as an alarm` — e2e/claims.spec.ts:203
-    - :210 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
-    - :215 `toMatch` expected `/congruent/i` _(regex)_
-    - :216 `toMatch` expected `/not because the error is small/i` _(regex)_
-    - :221 `toHaveCount` expected `6` _(literal)_
-    - :222 `toContainText` expected `'Verify by re-encryption'` _(literal)_
-    - :223 `toHaveClass` expected `/step-ok/` _(regex)_
-    - :231 `toBeCloseTo` expected `measured / expectedNorm, 2` _(expression)_
-    - :233 `toBeCloseTo` expected `1, 2` _(expression)_
-    - :238 `toBeCloseTo` expected `Math.sqrt(n + 1), 3` _(expression)_
-    - :240 `toEqual` expected `[]` _(expression)_
-- `C4: a non-congruent error defeats Break 1, and the page names the real cause` — e2e/claims.spec.ts:245
-    - :254 `toHaveAttribute` expected `'data-verdict', 'fail'` _(expression)_
-    - :261 `toMatch` expected `/division by 6 was still exact/i` _(regex)_
-    - :262 `toMatch` expected `/wrong\s+residue/i` _(regex)_
-    - :263 `toMatch` expected _no expected value_ _(none)_
-    - :270 `toContainText` expected `'Divide out the known part'` _(literal)_
-    - :271 `toHaveClass` expected _no expected value_ _(none)_
-    - :280 `expect` expected _no expected value_ _(none)_
-    - :281 `toMatch` expected `/No row matches the \{\+1,-1\} pattern/` _(regex)_
-    - :283 `toEqual` expected `[]` _(expression)_
-- `4.1d: in the fixture where every check reports success, the limitation is on screen` — e2e/claims.spec.ts:286
-    - :293 `toHaveValue` expected `'pm3'` _(literal)_
-    - :301 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
-    - :302 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
-    - :303 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
-    - :304 `toHaveClass` expected `/step-ok/` _(regex)_
-    - :309 `toBeVisible` expected _no expected value_ _(none)_
-    - :311 `toMatch` expected `/not evidence of confidentiality/i` _(regex)_
-    - :312 `toMatch` expected `/public basis and the\s+ciphertext alone/i` _(regex)_
-    - :314 `toMatch` expected `/GGH encryption at these\s+parameters/i` _(regex)_
-    - :316 `toEqual` expected `[]` _(expression)_
-- `4.1d: the limitation is absent when the fixture is not reached` — e2e/claims.spec.ts:319
-    - :324 `expect` expected _no expected value_ _(none)_
-    - :329 `toHaveAttribute` expected `'data-verdict', 'fail'` _(expression)_
+    - :190 `expect` expected _no expected value_ _(none)_
+    - :191 `expect` expected _no expected value_ _(none)_
+    - :196 `expect` expected _no expected value_ _(none)_
+    - :197 `expect` expected _no expected value_ _(none)_
+    - :198 `toMatch` expected `/yes/i` _(regex)_
+    - :202 `toEqual` expected `[]` _(expression)_
+    - :204 `toEqual` expected `[]` _(expression)_
+- `C3: Break 1 recovers the message and the page reports it as an alarm` — e2e/claims.spec.ts:209
+    - :216 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
+    - :221 `toMatch` expected `/congruent/i` _(regex)_
+    - :222 `toMatch` expected `/not because the error is small/i` _(regex)_
+    - :227 `toHaveCount` expected `6` _(literal)_
+    - :228 `toContainText` expected `'Verify by re-encryption'` _(literal)_
+    - :229 `toHaveClass` expected `/step-ok/` _(regex)_
+    - :237 `toBeCloseTo` expected `measured / expectedNorm, 2` _(expression)_
+    - :239 `toBeCloseTo` expected `1, 2` _(expression)_
+    - :244 `toBeCloseTo` expected `Math.sqrt(n + 1), 3` _(expression)_
+    - :246 `toEqual` expected `[]` _(expression)_
+- `C4: a non-congruent error defeats Break 1, and the page names the real cause` — e2e/claims.spec.ts:251
+    - :260 `toHaveAttribute` expected `'data-verdict', 'fail'` _(expression)_
+    - :267 `toMatch` expected `/division by 6 was still exact/i` _(regex)_
+    - :268 `toMatch` expected `/wrong\s+residue/i` _(regex)_
+    - :269 `toMatch` expected _no expected value_ _(none)_
+    - :276 `toContainText` expected `'Divide out the known part'` _(literal)_
+    - :277 `toHaveClass` expected _no expected value_ _(none)_
+    - :286 `expect` expected _no expected value_ _(none)_
+    - :287 `toMatch` expected `/No row matches the \{\+1,-1\} pattern/` _(regex)_
+    - :289 `toEqual` expected `[]` _(expression)_
+- `4.1d: in the fixture where every check reports success, the limitation is on screen` — e2e/claims.spec.ts:292
+    - :299 `toHaveValue` expected `'pm3'` _(literal)_
+    - :307 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
+    - :308 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
+    - :309 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
+    - :310 `toHaveClass` expected `/step-ok/` _(regex)_
+    - :315 `toBeVisible` expected _no expected value_ _(none)_
+    - :317 `toMatch` expected `/not evidence of confidentiality/i` _(regex)_
+    - :318 `toMatch` expected `/public basis and the\s+ciphertext alone/i` _(regex)_
+    - :320 `toMatch` expected `/GGH encryption at these\s+parameters/i` _(regex)_
+    - :322 `toEqual` expected `[]` _(expression)_
+- `4.1d: the limitation is absent when the fixture is not reached` — e2e/claims.spec.ts:325
     - :330 `expect` expected _no expected value_ _(none)_
-- `C5/C5': Break 2 reports a measured signature count and never fakes success` — e2e/claims.spec.ts:338
-    - :346 `toBe` expected `'0'` _(literal)_
-    - :350 `toHaveAttribute` expected `'data-verdict', /^(alarm|fail)$/, { timeout: 8 * 60 * 1000 }` _(expression)_
-    - :359 `expect` expected _no expected value_ _(none)_
-    - :366 `expect` expected _no expected value_ _(none)_
-    - :367 `toMatch` expected `/basis directions found/i` _(regex)_
-    - :376 `toMatch` expected `/up to sign and permutation/i` _(regex)_
-    - :377 `toMatch` expected `/accepted by the real verifier/i` _(regex)_
-    - :378 `toMatch` expected `/recovered R\b/` _(regex)_
-    - :381 `expect` expected _no expected value_ _(none)_
-    - :386 `toMatch` expected `/Forgery check \(attacker-observable\)/` _(regex)_
-    - :387 `toMatch` expected `/Ground-truth recovery \(lab only\)/` _(regex)_
-    - :395 `toBe` expected `training` _(expression)_
-    - :396 `toBe` expected `2 * training` _(expression)_
-    - :398 `expect` expected _no expected value_ _(none)_
-    - :399 `toMatch` expected `/oracle signatures observed/i` _(regex)_
-    - :402 `toMatch` expected `/cap was \d+/i` _(regex)_
-    - :403 `toMatch` expected `/rather than claiming a success it did not verify/i` _(regex)_
-    - :406 `toEqual` expected `[]` _(expression)_
-- `C5': Gaussian signatures defeat the same attack, judged on held-out data` — e2e/claims.spec.ts:409
-    - :417 `toHaveAttribute` expected `'data-verdict', /^(alarm|fail)$/, { timeout: 8 * 60 * 1000 }` _(expression)_
-    - :421 `toHaveAttribute` expected `'data-verdict', 'fail'` _(expression)_
-    - :423 `toMatch` expected `/GAUSSIAN SIGNATURES HOLD/i` _(regex)_
-    - :430 `expect` expected _no expected value_ _(none)_
-    - :431 `expect` expected _no expected value_ _(none)_
-    - :438 `toBeCloseTo` expected `heldOut, 2` _(expression)_
-- `Act 2: exactly one ciphertext caption survives any sequence of encryptions` — e2e/claims.spec.ts:446
-    - :455 `toHaveCount` expected `1` _(literal)_
-    - :457 `toMatch` expected `/Every entry is \+-3/` _(regex)_
-    - :463 `toHaveCount` expected `1` _(literal)_
-    - :465 `toMatch` expected `/coordinates are not \+-3/` _(regex)_
-    - :466 `toMatch` expected `/Every entry is \+-3/` _(regex)_
-    - :471 `toBe` expected `0` _(literal)_
-- `Act 2: both decryptions of the same ciphertext stay visible together` — e2e/claims.spec.ts:474
-    - :478 `toBeVisible` expected _no expected value_ _(none)_
-    - :482 `toBeVisible` expected _no expected value_ _(none)_
-    - :483 `toBeVisible` expected _no expected value_ _(none)_
-    - :484 `toHaveAttribute` expected `'data-outcome', 'pass'` _(expression)_
-    - :485 `toHaveAttribute` expected `'data-outcome', 'fail'` _(expression)_
-    - :490 `toMatch` expected `/private basis R/` _(regex)_
-    - :491 `toMatch` expected `/Deciding number [\d.]+/` _(regex)_
-    - :492 `toMatch` expected `/Re-encryption confirms/` _(regex)_
-    - :493 `toMatch` expected `/as the bound predicted/` _(regex)_
-    - :494 `toMatch` expected `/public basis B/` _(regex)_
-    - :495 `toMatch` expected `/Deciding number [\d.]+/` _(regex)_
-    - :496 `toMatch` expected `/Re-encryption rejects/` _(regex)_
-    - :500 `toMatch` expected `/[Oo]nly the basis changed/` _(regex)_
-    - :502 `expect` expected _no expected value_ _(none)_
-    - :503 `expect` expected _no expected value_ _(none)_
-- `Act 2: alternative noise can decrypt even when the default residual policy rejects it` — e2e/claims.spec.ts:506
-    - :515 `toHaveAttribute` expected `'data-outcome', 'pass'` _(expression)_
-    - :516 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
-    - :518 `toMatch` expected `/DECRYPTED/` _(regex)_
-    - :519 `toMatch` expected `/WRONG MESSAGE/` _(regex)_
-    - :520 `toMatch` expected `/Ground-truth comparison confirms all/` _(regex)_
-    - :521 `toMatch` expected `/default \+\/-3 re-encryption policy rejects/i` _(regex)_
-    - :522 `toMatch` expected `/not a decryption failure/i` _(regex)_
-- `Act 2: the reverse click order also leaves both results visible` — e2e/claims.spec.ts:525
-    - :529 `toHaveAttribute` expected `'data-verdict', 'fail'` _(expression)_
-    - :531 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
-    - :532 `toBeVisible` expected _no expected value_ _(none)_
-    - :533 `toBeVisible` expected _no expected value_ _(none)_
-- `Act 2: a fresh encryption retires both stale decryption results` — e2e/claims.spec.ts:536
-    - :541 `toBeVisible` expected _no expected value_ _(none)_
-    - :546 `toHaveCount` expected `0` _(literal)_
-    - :547 `toHaveCount` expected `0` _(literal)_
-    - :548 `expect` expected _no expected value_ _(none)_
-- `retirement: a new key clears every stale verdict` — e2e/claims.spec.ts:553
-    - :557 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
-    - :558 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
-    - :564 `expect` expected _no expected value_ _(none)_
-    - :565 `expect` expected _no expected value_ _(none)_
-    - :566 `expect` expected _no expected value_ _(none)_
-    - :567 `expect` expected _no expected value_ _(none)_
-    - :568 `expect` expected _no expected value_ _(none)_
-    - :569 `toBeDisabled` expected _no expected value_ _(none)_
-    - :572 `toBe` expected `''` _(literal)_
+    - :335 `toHaveAttribute` expected `'data-verdict', 'fail'` _(expression)_
+    - :336 `expect` expected _no expected value_ _(none)_
+- `C5/C5': Break 2 reports a measured signature count and never fakes success` — e2e/claims.spec.ts:344
+    - :352 `toBe` expected `'0'` _(literal)_
+    - :356 `toHaveAttribute` expected `'data-verdict', /^(alarm|fail)$/, { timeout: 8 * 60 * 1000 }` _(expression)_
+    - :365 `expect` expected _no expected value_ _(none)_
+    - :372 `expect` expected _no expected value_ _(none)_
+    - :373 `toMatch` expected `/basis directions found/i` _(regex)_
+    - :382 `toMatch` expected `/up to sign and permutation/i` _(regex)_
+    - :383 `toMatch` expected `/accepted by the real verifier/i` _(regex)_
+    - :384 `toMatch` expected `/recovered R\b/` _(regex)_
+    - :387 `expect` expected _no expected value_ _(none)_
+    - :392 `toMatch` expected `/Forgery check \(attacker-observable\)/` _(regex)_
+    - :393 `toMatch` expected `/Ground-truth recovery \(lab only\)/` _(regex)_
+    - :401 `toBe` expected `training` _(expression)_
+    - :402 `toBe` expected `2 * training` _(expression)_
+    - :404 `expect` expected _no expected value_ _(none)_
+    - :405 `toMatch` expected `/oracle signatures observed/i` _(regex)_
+    - :408 `toMatch` expected `/cap was \d+/i` _(regex)_
+    - :409 `toMatch` expected `/rather than claiming a success it did not verify/i` _(regex)_
+    - :412 `toEqual` expected `[]` _(expression)_
+- `C5': Gaussian signatures defeat the same attack, judged on held-out data` — e2e/claims.spec.ts:415
+    - :423 `toHaveAttribute` expected `'data-verdict', /^(alarm|fail)$/, { timeout: 8 * 60 * 1000 }` _(expression)_
+    - :427 `toHaveAttribute` expected `'data-verdict', 'fail'` _(expression)_
+    - :429 `toMatch` expected `/GAUSSIAN SIGNATURES HOLD/i` _(regex)_
+    - :436 `expect` expected _no expected value_ _(none)_
+    - :437 `expect` expected _no expected value_ _(none)_
+    - :444 `toBeCloseTo` expected `heldOut, 2` _(expression)_
+- `Act 2: exactly one ciphertext caption survives any sequence of encryptions` — e2e/claims.spec.ts:452
+    - :461 `toHaveCount` expected `1` _(literal)_
+    - :463 `toMatch` expected `/Every entry is \+-3/` _(regex)_
+    - :469 `toHaveCount` expected `1` _(literal)_
+    - :471 `toMatch` expected `/coordinates are not \+-3/` _(regex)_
+    - :472 `toMatch` expected `/Every entry is \+-3/` _(regex)_
+    - :477 `toBe` expected `0` _(literal)_
+- `Act 2: both decryptions of the same ciphertext stay visible together` — e2e/claims.spec.ts:480
+    - :484 `toBeVisible` expected _no expected value_ _(none)_
+    - :488 `toBeVisible` expected _no expected value_ _(none)_
+    - :489 `toBeVisible` expected _no expected value_ _(none)_
+    - :490 `toHaveAttribute` expected `'data-outcome', 'pass'` _(expression)_
+    - :491 `toHaveAttribute` expected `'data-outcome', 'fail'` _(expression)_
+    - :496 `toMatch` expected `/private basis R/` _(regex)_
+    - :497 `toMatch` expected `/Deciding number [\d.]+/` _(regex)_
+    - :498 `toMatch` expected `/Re-encryption confirms/` _(regex)_
+    - :499 `toMatch` expected `/as the bound predicted/` _(regex)_
+    - :500 `toMatch` expected `/public basis B/` _(regex)_
+    - :501 `toMatch` expected `/Deciding number [\d.]+/` _(regex)_
+    - :502 `toMatch` expected `/Re-encryption rejects/` _(regex)_
+    - :506 `toMatch` expected `/[Oo]nly the basis changed/` _(regex)_
+    - :508 `expect` expected _no expected value_ _(none)_
+    - :509 `expect` expected _no expected value_ _(none)_
+- `Act 2: alternative noise can decrypt even when the default residual policy rejects it` — e2e/claims.spec.ts:512
+    - :521 `toHaveAttribute` expected `'data-outcome', 'pass'` _(expression)_
+    - :522 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
+    - :524 `toMatch` expected `/DECRYPTED/` _(regex)_
+    - :525 `toMatch` expected `/WRONG MESSAGE/` _(regex)_
+    - :526 `toMatch` expected `/Ground-truth comparison confirms all/` _(regex)_
+    - :527 `toMatch` expected `/default \+\/-3 re-encryption policy rejects/i` _(regex)_
+    - :528 `toMatch` expected `/not a decryption failure/i` _(regex)_
+- `Act 2: the reverse click order also leaves both results visible` — e2e/claims.spec.ts:531
+    - :535 `toHaveAttribute` expected `'data-verdict', 'fail'` _(expression)_
+    - :537 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
+    - :538 `toBeVisible` expected _no expected value_ _(none)_
+    - :539 `toBeVisible` expected _no expected value_ _(none)_
+- `Act 2: a fresh encryption retires both stale decryption results` — e2e/claims.spec.ts:542
+    - :547 `toBeVisible` expected _no expected value_ _(none)_
+    - :552 `toHaveCount` expected `0` _(literal)_
+    - :553 `toHaveCount` expected `0` _(literal)_
+    - :554 `expect` expected _no expected value_ _(none)_
+- `retirement: a new key clears every stale verdict` — e2e/claims.spec.ts:559
+    - :563 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
+    - :564 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
+    - :570 `expect` expected _no expected value_ _(none)_
+    - :571 `expect` expected _no expected value_ _(none)_
+    - :572 `expect` expected _no expected value_ _(none)_
     - :573 `expect` expected _no expected value_ _(none)_
-- `retirement: changing the error mode clears the verdicts it invalidates` — e2e/claims.spec.ts:576
-    - :580 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
-    - :583 `expect` expected _no expected value_ _(none)_
-    - :584 `expect` expected _no expected value_ _(none)_
-    - :585 `expect` expected _no expected value_ _(none)_
-    - :586 `expect` expected _no expected value_ _(none)_
-- `retirement is SCOPED: the error mode does not retire Act 4` — e2e/claims.spec.ts:589
-    - :597 `toHaveAttribute` expected _no expected value_ _(none)_
-    - :606 `expect` expected _no expected value_ _(none)_
-    - :610 `toBe` expected `before` _(expression)_
-    - :614 `expect` expected _no expected value_ _(none)_
-- `no-op guard: re-selecting the SAME error mode does not retire a fresh verdict` — e2e/claims.spec.ts:617
-    - :622 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
-    - :630 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
-    - :631 `toBe` expected `before` _(expression)_
-- `baseline: LLL on the PUBLIC basis alone is shown, and scoped honestly` — e2e/claims.spec.ts:636
-    - :644 `expect` expected _no expected value_ _(none)_
-    - :646 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
-    - :651 `expect` expected _no expected value_ _(none)_
-    - :652 `toBe` expected `tried` _(expression)_
-    - :656 `expect` expected _no expected value_ _(none)_
-    - :657 `toMatch` expected `/yes/i` _(regex)_
-    - :661 `toMatch` expected `/\d+ \/ \d+/` _(regex)_
-    - :667 `toMatch` expected `/BASIS QUALITY/i` _(regex)_
-    - :668 `toMatch` expected `/not a statement about security/i` _(regex)_
-    - :669 `toMatch` expected `/200 to 400/` _(regex)_
-    - :671 `toEqual` expected `[]` _(expression)_
-- `baseline: the raw public basis is described as a rate, not a law` — e2e/claims.spec.ts:674
-    - :679 `toMatch` expected `/rate, not a law/i` _(regex)_
-    - :680 `toMatch` expected `/never decrypts/i` _(regex)_
-- `HNF: canonicity is demonstrated, not asserted` — e2e/claims.spec.ts:685
-    - :694 `expect` expected _no expected value_ _(none)_
-    - :695 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
-    - :697 `toMatch` expected `/identical/i` _(regex)_
-    - :698 `toMatch` expected `/yes/i` _(regex)_
-    - :699 `toMatch` expected `/both inclusions exact/i` _(regex)_
-    - :700 `toMatch` expected `/exact/i` _(regex)_
-    - :705 `expect` expected _no expected value_ _(none)_
-    - :707 `toMatch` expected `/asymptotic/i` _(regex)_
-    - :708 `toMatch` expected _no expected value_ _(none)_
-    - :713 `expect` expected _no expected value_ _(none)_
-    - :715 `toEqual` expected `[]` _(expression)_
-- `keyboard: the whole core path works with no pointer at all` — e2e/claims.spec.ts:735
-    - :744 `expect` expected _no expected value_ _(none)_
-    - :746 `expect` expected _no expected value_ _(none)_
-    - :751 `expect` expected _no expected value_ _(none)_
-    - :756 `toBeVisible` expected _no expected value_ _(none)_
-    - :759 `toBeVisible` expected _no expected value_ _(none)_
-    - :760 `toBeVisible` expected _no expected value_ _(none)_
-    - :768 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
-    - :770 `toEqual` expected `[]` _(expression)_
-- `keyboard: the error-mode select is operable and retires by keyboard` — e2e/claims.spec.ts:773
-    - :777 `toBeVisible` expected _no expected value_ _(none)_
-    - :787 `expect` expected _no expected value_ _(none)_
-    - :789 `toHaveValue` expected `'uniform'` _(literal)_
-    - :790 `toHaveCount` expected `0` _(literal)_
-- `every disclosure is operable by keyboard and starts closed` — e2e/claims.spec.ts:793
-    - :797 `expect` expected _no expected value_ _(none)_
-    - :799 `toHaveAttribute` expected `'open', ''` _(expression)_
-    - :804 `toHaveAttribute` expected `'open', ''` _(expression)_
-- `mobile: no horizontal scrolling at 320px, in the busiest state` — e2e/claims.spec.ts:815
-    - :835 `expect` expected _no expected value_ _(none)_
-- `mobile: every non-inline target meets the 24px floor` — e2e/claims.spec.ts:838
-    - :864 `expect` expected _no expected value_ _(none)_
-- `mobile: the canvas backing store matches the device pixel ratio` — e2e/claims.spec.ts:870
-    - :881 `expect` expected _no expected value_ _(none)_
-    - :882 `toBe` expected `Math.round(c.cssW * Math.min(c.dpr, 3))` _(expression)_
-    - :884 `toBeVisible` expected _no expected value_ _(none)_
-- `the [hidden] attribute actually hides, in the state the claims run in` — e2e/claims.spec.ts:889
-- `the scope note names what the lab does not do, unprompted` — e2e/claims.spec.ts:898
-    - :901 `toMatch` expected `/not production/i` _(regex)_
-    - :903 `toMatch` expected `/broken at every dimension/i` _(regex)_
-- `sampling fallback and advanced readings state their assumptions` — e2e/claims.spec.ts:906
-    - :911 `toContainText` expected `'sufficiently wide, random hashed messages'` _(literal)_
-    - :912 `toContainText` expected `'approximately uniformly'` _(literal)_
-    - :914 `toHaveAttribute` expected `'open', ''` _(expression)_
-    - :916 `toHaveAttribute` expected `'open', ''` _(expression)_
-    - :917 `toContainText` expected `'probabilities inside that region could still depend on the secret key'` _(literal)_
-    - :918 `toContainText` expected `'specific to the first submitted parameter set'` _(literal)_
-    - :919 `toHaveAttribute` expected `'href', /10\.1007\/978-3-030-03329-3_18$/` _(expression)_
-    - :927 `toHaveAttribute` expected `'open', ''` _(expression)_
-    - :928 `toContainText` expected `'interactive offline precomputation'` _(literal)_
-    - :929 `toContainText` expected `'verifiable secret sharing'` _(literal)_
-    - :930 `toHaveAttribute` expected `'href', /threshtrap.pdf$/` _(expression)_
-    - :934 `toEqual` expected `[]` _(expression)_
+    - :574 `expect` expected _no expected value_ _(none)_
+    - :575 `toBeDisabled` expected _no expected value_ _(none)_
+    - :578 `toBe` expected `''` _(literal)_
+    - :579 `expect` expected _no expected value_ _(none)_
+- `retirement: changing the error mode clears the verdicts it invalidates` — e2e/claims.spec.ts:582
+    - :586 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
+    - :589 `expect` expected _no expected value_ _(none)_
+    - :590 `expect` expected _no expected value_ _(none)_
+    - :591 `expect` expected _no expected value_ _(none)_
+    - :592 `expect` expected _no expected value_ _(none)_
+- `retirement is SCOPED: the error mode does not retire Act 4` — e2e/claims.spec.ts:595
+    - :603 `toHaveAttribute` expected _no expected value_ _(none)_
+    - :612 `expect` expected _no expected value_ _(none)_
+    - :616 `toBe` expected `before` _(expression)_
+    - :620 `expect` expected _no expected value_ _(none)_
+- `no-op guard: re-selecting the SAME error mode does not retire a fresh verdict` — e2e/claims.spec.ts:623
+    - :628 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
+    - :636 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
+    - :637 `toBe` expected `before` _(expression)_
+- `baseline: LLL on the PUBLIC basis alone is shown, and scoped honestly` — e2e/claims.spec.ts:642
+    - :650 `expect` expected _no expected value_ _(none)_
+    - :652 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
+    - :657 `expect` expected _no expected value_ _(none)_
+    - :658 `toBe` expected `tried` _(expression)_
+    - :662 `expect` expected _no expected value_ _(none)_
+    - :663 `toMatch` expected `/yes/i` _(regex)_
+    - :667 `toMatch` expected `/\d+ \/ \d+/` _(regex)_
+    - :673 `toMatch` expected `/BASIS QUALITY/i` _(regex)_
+    - :674 `toMatch` expected `/not a statement about security/i` _(regex)_
+    - :675 `toMatch` expected `/200 to 400/` _(regex)_
+    - :677 `toEqual` expected `[]` _(expression)_
+- `baseline: the raw public basis is described as a rate, not a law` — e2e/claims.spec.ts:680
+    - :685 `toMatch` expected `/rate, not a law/i` _(regex)_
+    - :686 `toMatch` expected `/never decrypts/i` _(regex)_
+- `HNF: canonicity is demonstrated, not asserted` — e2e/claims.spec.ts:691
+    - :700 `expect` expected _no expected value_ _(none)_
+    - :701 `toHaveAttribute` expected `'data-verdict', 'pass'` _(expression)_
+    - :703 `toMatch` expected `/identical/i` _(regex)_
+    - :704 `toMatch` expected `/yes/i` _(regex)_
+    - :705 `toMatch` expected `/both inclusions exact/i` _(regex)_
+    - :706 `toMatch` expected `/exact/i` _(regex)_
+    - :711 `expect` expected _no expected value_ _(none)_
+    - :713 `toMatch` expected `/asymptotic/i` _(regex)_
+    - :714 `toMatch` expected _no expected value_ _(none)_
+    - :719 `expect` expected _no expected value_ _(none)_
+    - :721 `toEqual` expected `[]` _(expression)_
+- `keyboard: the whole core path works with no pointer at all` — e2e/claims.spec.ts:741
+    - :750 `expect` expected _no expected value_ _(none)_
+    - :752 `expect` expected _no expected value_ _(none)_
+    - :757 `expect` expected _no expected value_ _(none)_
+    - :762 `toBeVisible` expected _no expected value_ _(none)_
+    - :765 `toBeVisible` expected _no expected value_ _(none)_
+    - :766 `toBeVisible` expected _no expected value_ _(none)_
+    - :774 `toHaveAttribute` expected `'data-verdict', 'alarm'` _(expression)_
+    - :776 `toEqual` expected `[]` _(expression)_
+- `keyboard: the error-mode select is operable and retires by keyboard` — e2e/claims.spec.ts:779
+    - :783 `toBeVisible` expected _no expected value_ _(none)_
+    - :793 `expect` expected _no expected value_ _(none)_
+    - :795 `toHaveValue` expected `'uniform'` _(literal)_
+    - :796 `toHaveCount` expected `0` _(literal)_
+- `every disclosure is operable by keyboard and starts closed` — e2e/claims.spec.ts:799
+    - :803 `expect` expected _no expected value_ _(none)_
+    - :805 `toHaveAttribute` expected `'open', ''` _(expression)_
+    - :810 `toHaveAttribute` expected `'open', ''` _(expression)_
+- `mobile: no horizontal scrolling at 320px, in the busiest state` — e2e/claims.spec.ts:821
+    - :841 `expect` expected _no expected value_ _(none)_
+- `mobile: every non-inline target meets the 24px floor` — e2e/claims.spec.ts:844
+    - :870 `expect` expected _no expected value_ _(none)_
+- `mobile: the canvas backing store matches the device pixel ratio` — e2e/claims.spec.ts:876
+    - :887 `expect` expected _no expected value_ _(none)_
+    - :888 `toBe` expected `Math.round(c.cssW * Math.min(c.dpr, 3))` _(expression)_
+    - :890 `toBeVisible` expected _no expected value_ _(none)_
+- `the [hidden] attribute actually hides, in the state the claims run in` — e2e/claims.spec.ts:895
+- `the scope note names what the lab does not do, unprompted` — e2e/claims.spec.ts:904
+    - :907 `toMatch` expected `/not production/i` _(regex)_
+    - :909 `toMatch` expected `/broken at every dimension/i` _(regex)_
+- `sampling fallback and advanced readings state their assumptions` — e2e/claims.spec.ts:912
+    - :917 `toContainText` expected `'sufficiently wide, random hashed messages'` _(literal)_
+    - :918 `toContainText` expected `'approximately uniformly'` _(literal)_
+    - :920 `toHaveAttribute` expected `'open', ''` _(expression)_
+    - :922 `toHaveAttribute` expected `'open', ''` _(expression)_
+    - :923 `toContainText` expected `'probabilities inside that region could still depend on the secret key'` _(literal)_
+    - :924 `toContainText` expected `'specific to the first submitted parameter set'` _(literal)_
+    - :925 `toHaveAttribute` expected `'href', /10\.1007\/978-3-030-03329-3_18$/` _(expression)_
+    - :933 `toHaveAttribute` expected `'open', ''` _(expression)_
+    - :934 `toContainText` expected `'interactive offline precomputation'` _(literal)_
+    - :935 `toContainText` expected `'verifiable secret sharing'` _(literal)_
+    - :936 `toHaveAttribute` expected `'href', /threshtrap.pdf$/` _(expression)_
+    - :940 `toEqual` expected `[]` _(expression)_
 
 **Mutation records**: _MISSING — no file matching /mutation/i_
 
@@ -41811,7 +41905,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ggh-trapdoor/blob/HE
 - **slug**: `crypto-lab-factor-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-factor-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-factor-forge/
-- **commit_sha**: `ce645c0725053fe410da38eeb06c11b702a067f0` (the commit these bytes were read from)
+- **commit_sha**: `917f10d4f5cb9decde0ad499c670a787453996ed` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -42203,7 +42297,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-factor-forge/blob/HE
 - **slug**: `crypto-lab-privacy-pass`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-privacy-pass
 - **live**: https://systemslibrarian.github.io/crypto-lab-privacy-pass/
-- **commit_sha**: `a42dbf1cea71d35276c1b81b190a020af0227014` (the commit these bytes were read from)
+- **commit_sha**: `1f824df862f3fada024e068ba671640b7b762f47` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #F2C14E
 - **MISSING FIELDS**: verification
@@ -42322,7 +42416,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-privacy-pass/blob/HE
 - **slug**: `crypto-lab-order-leak`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-order-leak
 - **live**: https://systemslibrarian.github.io/crypto-lab-order-leak/
-- **commit_sha**: `322089a3f4549c98513c4126dc6e2c8d4a109eb7` (the commit these bytes were read from)
+- **commit_sha**: `333bd766016e40e29036dc3c668c6c21a05e7ea6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #A06CD5
 - **MISSING FIELDS**: verification
@@ -42442,7 +42536,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-order-leak/blob/HEAD
 - **slug**: `crypto-lab-split-point`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-split-point
 - **live**: https://systemslibrarian.github.io/crypto-lab-split-point/
-- **commit_sha**: `ae489206b5d0460dfe924c61792e07b238d5f79f` (the commit these bytes were read from)
+- **commit_sha**: `6953d51304158b58f7145ad5099fc60b4fb358cd` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD  ·  **level**: advanced  ·  **--accent**: #4cc9f0
 - **MISSING FIELDS**: verification
@@ -42577,7 +42671,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-split-point/blob/HEA
 - **slug**: `crypto-lab-proof-tally`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-proof-tally
 - **live**: https://systemslibrarian.github.io/crypto-lab-proof-tally/
-- **commit_sha**: `a09a5f6e080af554a038556659f31853076be10d` (the commit these bytes were read from)
+- **commit_sha**: `a96611b845e3b80ec87d4a286931f46611a95918` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: MPC & THRESHOLD | PRIVACY | ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: #7be495
 - **MISSING FIELDS**: verification
@@ -42831,7 +42925,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-proof-tally/blob/HEA
 - **slug**: `crypto-lab-fold-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-fold-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-fold-gate/
-- **commit_sha**: `848efd5ae3b332f8d6518ed9d68dd7763c054607` (the commit these bytes were read from)
+- **commit_sha**: `ab014c99f77eb88550c07b2e15b624b27fb7904b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: #5e7ce2
 - **MISSING FIELDS**: verification
@@ -42929,7 +43023,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-fold-gate/blob/HEAD/
 - **slug**: `crypto-lab-hidden-bit`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hidden-bit
 - **live**: https://systemslibrarian.github.io/crypto-lab-hidden-bit/
-- **commit_sha**: `9ec0ea77f30fed4d7d77ca273e8d8042f7535124` (the commit these bytes were read from)
+- **commit_sha**: `d4d0b5b37ea7f372c31cbc8fe1ac0e599521b057` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #e4572e
 - **MISSING FIELDS**: verification
@@ -43200,7 +43294,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/HEAD
 - **slug**: `crypto-lab-pqxdh-wire`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pqxdh-wire
 - **live**: https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/
-- **commit_sha**: `be732432f6bab095795d253c522c3cbaa12843cb` (the commit these bytes were read from)
+- **commit_sha**: `641b4c87a15955152b1e54540e12875ff885f65a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #ff7eb6
 - **MISSING FIELDS**: verification
@@ -43331,7 +43425,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pqxdh-wire/blob/HEAD
 - **slug**: `crypto-lab-sleeve-check`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sleeve-check
 - **live**: https://systemslibrarian.github.io/crypto-lab-sleeve-check/
-- **commit_sha**: `b8188a7c4c02a9680963b20670c7f0166619249c` (the commit these bytes were read from)
+- **commit_sha**: `23f68357a5ecc8dad54fbb0f194290f0c9afb179` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -43585,7 +43679,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sleeve-check/blob/HE
 - **slug**: `crypto-lab-ghost-commit`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ghost-commit
 - **live**: https://systemslibrarian.github.io/crypto-lab-ghost-commit/
-- **commit_sha**: `4c580c89f5645cf99981e1f54c830110716e2633` (the commit these bytes were read from)
+- **commit_sha**: `2e3ead7895543bbf2798ac1e3ed664c0f12ea112` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | HASHING & KDFS  ·  **level**: beginner  ·  **--accent**: #9085e9
 - **MISSING FIELDS**: spec_citations, claims, mutations, verification
@@ -43646,7 +43740,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ghost-commit/blob/HE
 - **slug**: `crypto-lab-lattice-builder`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lattice-builder
 - **live**: https://systemslibrarian.github.io/crypto-lab-lattice-builder/
-- **commit_sha**: `7002cd3bc0d88365afaf734d5884b79f7d86a363` (the commit these bytes were read from)
+- **commit_sha**: `3a7d7402796d1b153a7158644ff4411f20ac5e8c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: beginner  ·  **--accent**: MISSING
 - **MISSING FIELDS**: subtitle, description, why_it_matters, accent, claims, mutations, verification, limitations
@@ -43701,7 +43795,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lattice-builder/blob
 - **slug**: `crypto-lab-covert-channel-studio`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-covert-channel-studio
 - **live**: https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/
-- **commit_sha**: `cb5dee82618b122e07add3143aa74fefca0640e9` (the commit these bytes were read from)
+- **commit_sha**: `0a79745ba8f37e46570639e02035fdddc08ee1e6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: STEGANOGRAPHY | ATTACKS  ·  **level**: advanced  ·  **--accent**: #2dd4bf
 - **MISSING FIELDS**: subtitle, description, why_it_matters, claims, mutations, verification
@@ -43797,7 +43891,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-covert-channel-studi
 - **slug**: `crypto-lab-point-ledger`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-point-ledger
 - **live**: https://systemslibrarian.github.io/crypto-lab-point-ledger/
-- **commit_sha**: `4816a58514610187c7f88edd9f228cb7843259bd` (the commit these bytes were read from)
+- **commit_sha**: `26aa5ea280ec7cecbdaf51109cb873ee1c047701` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | ZERO-KNOWLEDGE  ·  **level**: advanced  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: subtitle, description, why_it_matters, verification
@@ -43970,7 +44064,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-point-ledger/blob/HE
 - **slug**: `crypto-lab-mgm-mode`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-mgm-mode
 - **live**: https://systemslibrarian.github.io/crypto-lab-mgm-mode/
-- **commit_sha**: `7cb762a4d0d8672b26b3b830d19a0f0d21561126` (the commit these bytes were read from)
+- **commit_sha**: `b05e0893ee3197556995ba6559f8f379b3079090` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -44153,7 +44247,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mgm-mode/blob/HEAD/R
 - **slug**: `crypto-lab-drift-key`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-drift-key
 - **live**: https://systemslibrarian.github.io/crypto-lab-drift-key/
-- **commit_sha**: `a3233290c11cbeff030d3ed62774983eea5165f6` (the commit these bytes were read from)
+- **commit_sha**: `05a791d0514aa8a23f311a2f85c020ef2f832e04` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #a3e635
 - **MISSING FIELDS**: verification
@@ -44219,7 +44313,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mgm-mode/blob/HEAD/R
   demonstrate those attacks**, and the XOR exhibit in panel 5 is not evidence about them either way.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 61 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 62 test(s)):
 
 - `(assertions outside a test block)` — e2e/claims.spec.ts:48
     - :48 `toBeVisible` expected _no expected value_ _(none)_
@@ -44438,36 +44532,45 @@ Full README: https://github.com/systemslibrarian/crypto-lab-mgm-mode/blob/HEAD/R
     - :929 `toContainText` expected `'255, 131'` _(literal)_
     - :931 `toHaveText` expected `'< 0.01%'` _(literal)_
     - :933 `toHaveText` expected `'0%'` _(literal)_
-- `the guided helper step states the syndrome leakage` — e2e/claims.spec.ts:936
-    - :941 `toBeVisible` expected _no expected value_ _(none)_
-    - :944 `toContainText` expected `'reveals its 63-bit syndrome'` _(literal)_
-    - :945 `toContainText` expected `'masks the reading completely'` _(literal)_
-- `the skew setting is distinguished from the actual mean cell bias` — e2e/claims.spec.ts:948
-    - :952 `toContainText` expected `'before per-cell spread and clipping'` _(literal)_
-    - :954 `expect` expected _no expected value_ _(none)_
-    - :955 `expect` expected _no expected value_ _(none)_
-- `late measurement replies cannot relabel old-code results after a code change` — e2e/claims.spec.ts:958
-    - :982 `toContainText` expected `'15, 7'` _(literal)_
-    - :985 `toHaveCount` expected `0` _(literal)_
-    - :986 `toHaveCount` expected `0` _(literal)_
-    - :987 `toBeEnabled` expected _no expected value_ _(none)_
-- `reset clears attack measurements from the previous device even when the code is unchanged` — e2e/claims.spec.ts:990
-    - :994 `toBeVisible` expected `{ timeout: 90_000 }` _(expression)_
-    - :996 `toHaveCount` expected `0` _(literal)_
-    - :997 `toHaveCount` expected `0` _(literal)_
-    - :998 `toBeEnabled` expected _no expected value_ _(none)_
-- `a worker startup failure is reported and a new sweep can be retried` — e2e/claims.spec.ts:1001
-    - :1019 `toContainText` expected `'injected worker startup failure'` _(literal)_
-    - :1020 `toBeEnabled` expected _no expected value_ _(none)_
-    - :1022 `toBeVisible` expected `{ timeout: 90_000 }` _(expression)_
-    - :1023 `toHaveCount` expected `0` _(literal)_
-- `an empty attack sweep cannot support a conclusion about where secrecy ends` — e2e/claims.spec.ts:1026
-    - :1040 `toContainText` expected `'Incomplete or invalid attack measurements'` _(literal)_
-    - :1041 `toHaveCount` expected `0` _(literal)_
-    - :1042 `toBeEnabled` expected _no expected value_ _(none)_
-- `even one observed failure at zero noise fails the model-agreement check` — e2e/claims.spec.ts:1045
-    - :1067 `toHaveAttribute` expected `'data-result', 'warn', { timeout: 90_000 }` _(expression)_
-    - :1068 `toContainText` expected `'impossible under this model, at BER 0%'` _(literal)_
+- `guided keyboard steps preserve focus through redraws` — e2e/claims.spec.ts:936
+    - :940 `expect` expected _no expected value_ _(none)_
+    - :942 `expect` expected _no expected value_ _(none)_
+    - :944 `toBeVisible` expected _no expected value_ _(none)_
+    - :946 `expect` expected _no expected value_ _(none)_
+    - :950 `expect` expected _no expected value_ _(none)_
+    - :951 `toContainText` expected `'1 /'` _(literal)_
+    - :953 `expect` expected _no expected value_ _(none)_
+    - :954 `toBeDisabled` expected _no expected value_ _(none)_
+- `the guided helper step states the syndrome leakage` — e2e/claims.spec.ts:957
+    - :962 `toBeVisible` expected _no expected value_ _(none)_
+    - :965 `toContainText` expected `'reveals its 63-bit syndrome'` _(literal)_
+    - :966 `toContainText` expected `'masks the reading completely'` _(literal)_
+- `the skew setting is distinguished from the actual mean cell bias` — e2e/claims.spec.ts:969
+    - :973 `toContainText` expected `'before per-cell spread and clipping'` _(literal)_
+    - :975 `expect` expected _no expected value_ _(none)_
+    - :976 `expect` expected _no expected value_ _(none)_
+- `late measurement replies cannot relabel old-code results after a code change` — e2e/claims.spec.ts:979
+    - :1003 `toContainText` expected `'15, 7'` _(literal)_
+    - :1006 `toHaveCount` expected `0` _(literal)_
+    - :1007 `toHaveCount` expected `0` _(literal)_
+    - :1008 `toBeEnabled` expected _no expected value_ _(none)_
+- `reset clears attack measurements from the previous device even when the code is unchanged` — e2e/claims.spec.ts:1011
+    - :1015 `toBeVisible` expected `{ timeout: 90_000 }` _(expression)_
+    - :1017 `toHaveCount` expected `0` _(literal)_
+    - :1018 `toHaveCount` expected `0` _(literal)_
+    - :1019 `toBeEnabled` expected _no expected value_ _(none)_
+- `a worker startup failure is reported and a new sweep can be retried` — e2e/claims.spec.ts:1022
+    - :1040 `toContainText` expected `'injected worker startup failure'` _(literal)_
+    - :1041 `toBeEnabled` expected _no expected value_ _(none)_
+    - :1043 `toBeVisible` expected `{ timeout: 90_000 }` _(expression)_
+    - :1044 `toHaveCount` expected `0` _(literal)_
+- `an empty attack sweep cannot support a conclusion about where secrecy ends` — e2e/claims.spec.ts:1047
+    - :1061 `toContainText` expected `'Incomplete or invalid attack measurements'` _(literal)_
+    - :1062 `toHaveCount` expected `0` _(literal)_
+    - :1063 `toBeEnabled` expected _no expected value_ _(none)_
+- `even one observed failure at zero noise fails the model-agreement check` — e2e/claims.spec.ts:1066
+    - :1088 `toHaveAttribute` expected `'data-result', 'warn', { timeout: 90_000 }` _(expression)_
+    - :1089 `toContainText` expected `'impossible under this model, at BER 0%'` _(literal)_
 
 **Mutation records** (1 file(s)):
 
@@ -44495,7 +44598,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-drift-key/blob/HEAD/
 - **slug**: `crypto-lab-noise-to-numbers`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-noise-to-numbers
 - **live**: https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/
-- **commit_sha**: `594bde612188f475610abdc070319bdbe9fd7b29` (the commit these bytes were read from)
+- **commit_sha**: `8a55433b84fe9dff1f279808bc52d7e2e044453a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: advanced  ·  **--accent**: #ff7043
 - **MISSING FIELDS**: verification
@@ -44793,7 +44896,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-noise-to-numbers/blo
 - **slug**: `crypto-lab-pulse-chain`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pulse-chain
 - **live**: https://systemslibrarian.github.io/crypto-lab-pulse-chain/
-- **commit_sha**: `bed1c11f186826fd4d667f2624682192f1ba3a8d` (the commit these bytes were read from)
+- **commit_sha**: `7022a6292f177e8ad8946be7aa560af5b59a6fdf` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #4fb3e8
 - **MISSING FIELDS**: mutations, verification
@@ -45056,7 +45159,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pulse-chain/blob/HEA
 - **slug**: `crypto-lab-glass-box`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-glass-box
 - **live**: https://systemslibrarian.github.io/crypto-lab-glass-box/
-- **commit_sha**: `3b8f0aea3e84bc5b29b5b0088604a347443a4fb1` (the commit these bytes were read from)
+- **commit_sha**: `d027f89e446c7e8e488f0a80b04b3b2dedfff032` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #67e8f9
 - **MISSING FIELDS**: mutations, verification
@@ -45498,7 +45601,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-glass-box/blob/HEAD/
 - **slug**: `crypto-lab-return-path`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-return-path
 - **live**: https://systemslibrarian.github.io/crypto-lab-return-path/
-- **commit_sha**: `edd9e9141624f5a71824624d1d97edac90d00551` (the commit these bytes were read from)
+- **commit_sha**: `35771f56d7e57f1a8c721b2ae8275e454a8c2aee` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -45924,7 +46027,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-return-path/blob/HEA
 - **slug**: `crypto-lab-sat-break`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sat-break
 - **live**: https://systemslibrarian.github.io/crypto-lab-sat-break/
-- **commit_sha**: `1742d6ca881444ed76c38756cfa9119ace16bd99` (the commit these bytes were read from)
+- **commit_sha**: `2a7c462ce274ddf4c8334179c78556eff266e52b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #6ed9e8
 - **MISSING FIELDS**: verification
@@ -46082,7 +46185,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sat-break/blob/HEAD/
 - **slug**: `crypto-lab-sm9-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-sm9-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-sm9-forge/
-- **commit_sha**: `431ad09912e51d6a48a108bf74784f6b8708fd37` (the commit these bytes were read from)
+- **commit_sha**: `228da74a28f69315ff5cfd0a8a6b8bfc8c224db8` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: mutations, verification
@@ -46595,7 +46698,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-sm9-forge/blob/HEAD/
 - **slug**: `crypto-lab-pq-chooser`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pq-chooser
 - **live**: https://systemslibrarian.github.io/crypto-lab-pq-chooser/
-- **commit_sha**: `95806d287fe4f5e06725f406f352c6b53150eb85` (the commit these bytes were read from)
+- **commit_sha**: `3bf35dfbf0257e66367865fb4f58d8b9c6e3e1a9` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE | SIGNATURES  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: mutations, verification
@@ -46971,7 +47074,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-pq-chooser/blob/HEAD
 - **slug**: `crypto-lab-adaptor-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-adaptor-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-adaptor-gate/
-- **commit_sha**: `5d6d1a5f21a07f0306cd3c4e80485cfada776d62` (the commit these bytes were read from)
+- **commit_sha**: `5999c3c06026b64d3de585ed443a774746156333` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #ff6b7f
 - **MISSING FIELDS**: mutations, verification
@@ -47326,7 +47429,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-adaptor-gate/blob/HE
 - **slug**: `crypto-lab-function-key`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-function-key
 - **live**: https://systemslibrarian.github.io/crypto-lab-function-key/
-- **commit_sha**: `f7e79ae596b615bb015c8141308cd1dfe2f4450c` (the commit these bytes were read from)
+- **commit_sha**: `0a6c10cdba1e199a4a13db46a0c5645c0960bdbc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION  ·  **level**: advanced  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: verification
@@ -47708,7 +47811,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-function-key/blob/HE
 - **slug**: `crypto-lab-locks-and-keys`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-locks-and-keys
 - **live**: https://systemslibrarian.github.io/crypto-lab-locks-and-keys/
-- **commit_sha**: `7cbe136159f2904a56b4d3348d7e143167aab884` (the commit these bytes were read from)
+- **commit_sha**: `bee8b4f0b0e84602d780096793a3f33197a1e6dc` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | SIGNATURES  ·  **level**: beginner  ·  **--accent**: #ff6b7f
 - **MISSING FIELDS**: verification
@@ -48024,7 +48127,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-locks-and-keys/blob/
 - **slug**: `crypto-lab-what-is-pqc`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-what-is-pqc
 - **live**: https://systemslibrarian.github.io/crypto-lab-what-is-pqc/
-- **commit_sha**: `0cae48a92bcfc64a0e6f3e73adeec1c4a5682d52` (the commit these bytes were read from)
+- **commit_sha**: `6ac13d6b270f9c805a485d0e548ebefb4d660d8a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM | KEY EXCHANGE  ·  **level**: beginner  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: verification
@@ -48251,7 +48354,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-what-is-pqc/blob/HEA
 - **slug**: `crypto-lab-https-padlock`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-https-padlock
 - **live**: https://systemslibrarian.github.io/crypto-lab-https-padlock/
-- **commit_sha**: `8610816e1ad36b27cc232ab72624270bac256a5a` (the commit these bytes were read from)
+- **commit_sha**: `24d4eb1d65cedd84e2b6bc862d3983bef3a3986c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | SIGNATURES  ·  **level**: beginner  ·  **--accent**: #ffb84d
 - **MISSING FIELDS**: verification
@@ -48485,7 +48588,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-what-is-pqc/blob/HEA
 **Mutation records** (2 file(s)):
 
 - `e2e/mutation-evidence.json` (11423 bytes)
-- `e2e/verdict-mutations.json` (16931 bytes)
+- `e2e/verdict-mutations.json` (16973 bytes)
 
 **README, first section** (full text in `labs.jsonl`, field `readme`; 17328 bytes):
 
@@ -48509,7 +48612,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-https-padlock/blob/H
 - **slug**: `crypto-lab-good-randomness`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-good-randomness
 - **live**: https://systemslibrarian.github.io/crypto-lab-good-randomness/
-- **commit_sha**: `627cd4a01262b6d02b9846c57741eadcb32eab23` (the commit these bytes were read from)
+- **commit_sha**: `cdd64d9fb0eaaaa050781735d0806394475a403c` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS  ·  **level**: beginner  ·  **--accent**: #9f88ff
 - **MISSING FIELDS**: verification
@@ -48934,7 +49037,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-good-randomness/blob
 - **slug**: `crypto-lab-agreeing-in-public`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-agreeing-in-public
 - **live**: https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/
-- **commit_sha**: `7aca6e330d7b11ee56fab8f79474f91251595ab9` (the commit these bytes were read from)
+- **commit_sha**: `2486cfd4c0707551da5a683a16607e1b43b853d5` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE  ·  **level**: beginner  ·  **--accent**: #35d6bb
 - **MISSING FIELDS**: verification
@@ -49116,7 +49219,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-agreeing-in-public/b
 - **slug**: `crypto-lab-vector-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-vector-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-vector-gate/
-- **commit_sha**: `936c126b9afb78fb1c880b849943f2d2c0f0663b` (the commit these bytes were read from)
+- **commit_sha**: `812ba437983b7bb27d0786ed9bfb65710e3e1bb0` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #b5c6ff
 - **MISSING FIELDS**: why_it_matters, verification
@@ -49314,7 +49417,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-vector-gate/blob/HEA
 - **slug**: `crypto-lab-wep-crack`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-wep-crack
 - **live**: https://systemslibrarian.github.io/crypto-lab-wep-crack/
-- **commit_sha**: `d1703ba260de4fced4f6a9a055819d63501555ac` (the commit these bytes were read from)
+- **commit_sha**: `2ba30d76123442fc9f01e69483276cedf7ca4781` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS | HISTORICAL  ·  **level**: intermediate  ·  **--accent**: #a977f0
 - **MISSING FIELDS**: verification
@@ -49694,7 +49797,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-wep-crack/blob/HEAD/
 - **slug**: `crypto-lab-lfsr-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lfsr-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-lfsr-forge/
-- **commit_sha**: `ea195a5e606dab339fd1d3406184e88b893eeb85` (the commit these bytes were read from)
+- **commit_sha**: `8bdc35765583c8ab3ccbac16427a6c1e69d6d990` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | RANDOMNESS | ATTACKS | HISTORICAL  ·  **level**: intermediate  ·  **--accent**: #f6b556
 - **MISSING FIELDS**: why_it_matters, verification
@@ -50090,7 +50193,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lfsr-forge/blob/HEAD
 - **slug**: `crypto-lab-rsa-small-roots`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-rsa-small-roots
 - **live**: https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/
-- **commit_sha**: `6fe28800ed653787a0d878c011a3d6000d5b7e51` (the commit these bytes were read from)
+- **commit_sha**: `bc4082e178ca7eb975d42fee76a0506de87e1284` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: advanced  ·  **--accent**: #c4a3ff
 - **MISSING FIELDS**: why_it_matters, verification
@@ -50269,7 +50372,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rsa-small-roots/blob
 - **slug**: `crypto-lab-confirmer-signatures`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-confirmer-signatures
 - **live**: https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/
-- **commit_sha**: `ad2d1742277ba580d11a0af3df2c323b2fc0a3b9` (the commit these bytes were read from)
+- **commit_sha**: `f527079268fda8522e28f51337d81481e2c6989a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: SIGNATURES | ZERO-KNOWLEDGE | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #83c5f7
 - **MISSING FIELDS**: why_it_matters, claims, verification, limitations
@@ -50341,7 +50444,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-confirmer-signatures
 - **slug**: `crypto-lab-prime-witness`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-prime-witness
 - **live**: https://systemslibrarian.github.io/crypto-lab-prime-witness/
-- **commit_sha**: `b2531cbc0f35b6d6dfe47600b5fcf4d29f3ef2b7` (the commit these bytes were read from)
+- **commit_sha**: `c9577920822bace3f163f9a0061fd2c300e08a45` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #93dbb4
 - **MISSING FIELDS**: verification
@@ -50388,7 +50491,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-confirmer-signatures
 - Workers are terminated on cancellation; changed inputs retire old verdicts. In degraded worker-unavailable mode, bounded computation can occupy the main thread.
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 10 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 12 test(s)):
 
 - `the proof verdict follows the current certificate text` — e2e/claims.spec.ts:3
     - :11 `toHaveCount` expected `0` _(literal)_
@@ -50416,13 +50519,26 @@ Full README: https://github.com/systemslibrarian/crypto-lab-confirmer-signatures
     - :56 `toContainText` expected `'No modular squaring was needed'` _(literal)_
     - :57 `toContainText` expected `'Odd d'` _(literal)_
     - :58 `toHaveCount` expected `0` _(literal)_
+- `preset changes retire proof and square controls keep keyboard focus` — e2e/claims.spec.ts:62
+    - :69 `expect` expected _no expected value_ _(none)_
+    - :72 `expect` expected _no expected value_ _(none)_
+    - :73 `toContainText` expected `'PROVEN PRIME'` _(literal)_
+    - :75 `expect` expected _no expected value_ _(none)_
+    - :76 `toHaveCount` expected `3` _(literal)_
+    - :79 `toHaveCount` expected `0` _(literal)_
+    - :80 `toContainText` expected `'Retired: inputs changed'` _(literal)_
+- `an exact small-number check prevails over the generator’s probable result` — e2e/claims.spec.ts:83
+    - :101 `toHaveClass` expected `/alarm/` _(regex)_
+    - :102 `toContainText` expected `'COMPOSITE — independent trial division'` _(literal)_
+    - :103 `toContainText` expected `'65535'` _(literal)_
+    - :104 `toContainText` expected `'PROBABLY PRIME'` _(literal)_
 
 **Mutation records** (2 file(s)):
 
 - `scripts/mutations.json` (1423 bytes)
 - `scripts/mutations.mjs` (2275 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 7298 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 7417 bytes):
 
 ```markdown
 Fermat · Miller–Rabin · Carmichael numbers
@@ -50437,7 +50553,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-prime-witness/blob/H
 - **slug**: `crypto-lab-residue-gate`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-residue-gate
 - **live**: https://systemslibrarian.github.io/crypto-lab-residue-gate/
-- **commit_sha**: `eef4e9274460d55d04f262e84a0d61b78deed486` (the commit these bytes were read from)
+- **commit_sha**: `b0339bae5814ff510e38183b9589c8c6c834f1cb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS | RANDOMNESS  ·  **level**: intermediate  ·  **--accent**: #d6b4fc
 - **MISSING FIELDS**: verification
@@ -50704,7 +50820,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-residue-gate/blob/HE
 - **slug**: `crypto-lab-hash-hunt`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hash-hunt
 - **live**: https://systemslibrarian.github.io/crypto-lab-hash-hunt/
-- **commit_sha**: `2d51ec5a2c357b5c5120a77fb7e919f109a3de56` (the commit these bytes were read from)
+- **commit_sha**: `64f52e3fc20c75ab448afa5ab312150774689396` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #f3ca72
 - **MISSING FIELDS**: verification
@@ -50852,7 +50968,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hash-hunt/blob/HEAD/
 - **slug**: `crypto-lab-log-forge`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-log-forge
 - **live**: https://systemslibrarian.github.io/crypto-lab-log-forge/
-- **commit_sha**: `f8400408fb58e46c3148e814e2f716028639fff9` (the commit these bytes were read from)
+- **commit_sha**: `2650eff2244a0864e6858dac86e5fefd80e4f234` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #83c9f4
 - **MISSING FIELDS**: verification
@@ -50959,7 +51075,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-log-forge/blob/HEAD/
 - **slug**: `crypto-lab-tesla-broadcast`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-tesla-broadcast
 - **live**: https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/
-- **commit_sha**: `8b8275829701b9d3955831d1ce9da7d3808970a3` (the commit these bytes were read from)
+- **commit_sha**: `a4382a8b2146351747ef17dfb95b9e96fb3727f3` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #69c9ff
 - **MISSING FIELDS**: verification
@@ -51068,7 +51184,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-tesla-broadcast/blob
 - **slug**: `crypto-lab-next-number`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-next-number
 - **live**: https://systemslibrarian.github.io/crypto-lab-next-number/
-- **commit_sha**: `f0d2ee0fd8ffa2c96d33614ff7bf73a0d4546eae` (the commit these bytes were read from)
+- **commit_sha**: `f8dc2e058d2675f0d8dfd088fd0ba422fc649544` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | RANDOMNESS  ·  **level**: advanced  ·  **--accent**: #50e1c5
 - **MISSING FIELDS**: verification
@@ -51158,7 +51274,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-next-number/blob/HEA
 - **slug**: `crypto-lab-dvd-scramble`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dvd-scramble
 - **live**: https://systemslibrarian.github.io/crypto-lab-dvd-scramble/
-- **commit_sha**: `4c870645378e7ce70d545c0b40b343b53f0b6463` (the commit these bytes were read from)
+- **commit_sha**: `1e070933720a222f81b9a0b7d9ecde94c5475983` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #ffce75
 - **MISSING FIELDS**: spec_citations, verification
@@ -51247,7 +51363,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dvd-scramble/blob/HE
 - **slug**: `crypto-lab-twist-trap`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-twist-trap
 - **live**: https://systemslibrarian.github.io/crypto-lab-twist-trap/
-- **commit_sha**: `7c9a8a5cf9b2b015da1d0b6451946af3344bef4a` (the commit these bytes were read from)
+- **commit_sha**: `6b55e8b8010646b19235ccf5c8d9c4567933cccd` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #b69bff
 - **MISSING FIELDS**: verification
@@ -51325,7 +51441,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-twist-trap/blob/HEAD
 - **slug**: `crypto-lab-ake-ladder`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-ake-ladder
 - **live**: https://systemslibrarian.github.io/crypto-lab-ake-ladder/
-- **commit_sha**: `9345ff61a47bd2092d70450881cc53e8f7374010` (the commit these bytes were read from)
+- **commit_sha**: `e8a81822fdb013f09c40de62084aef8680a068a4` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | PROTOCOLS  ·  **level**: advanced  ·  **--accent**: #f5a66f
 - **MISSING FIELDS**: verification
@@ -51377,45 +51493,55 @@ AKE1 authenticates its session but does not provide forward secrecy: a later lea
     - :8 `toBe` expected `1` _(literal)_
 - `(assertions outside a test block)` — e2e/claims.spec.ts:9
     - :9 `toBe` expected `fingerprint(e[side].key)` _(expression)_
-- `honest binding and fingerprints derive from complete wire bytes` — e2e/claims.spec.ts:11
-    - :12 `toBe` expected `'Q'` _(literal)_
-    - :16 `expect` expected _no expected value_ _(none)_
-    - :17 `toBe` expected `e.record.chosenKey` _(expression)_
-    - :18 `toBe` expected `e.qWire.r` _(expression)_
-    - :19 `toBe` expected `'R'` _(literal)_
-    - :20 `toBe` expected `e.q.key` _(expression)_
-    - :21 `toBe` expected `'R'` _(literal)_
-    - :22 `toBe` expected `Buffer.from('Q')[0]^Buffer.from('R')[0]` _(expression)_
-    - :23 `toMatch` expected `/signature verification failed|decrypted identity|decryption failed|CTR ciphertext/` _(regex)_
-- `AKE1 leaked scalar independently decrypts prior application record` — e2e/claims.spec.ts:25
-    - :27 `toBe` expected `key` _(expression)_
-- `AKE2 signing-key disclosure runs real rejected decryption probes` — e2e/claims.spec.ts:29
+- `honest binding fingerprints derive from selected wire fields` — e2e/claims.spec.ts:11
+    - :16 `toBe` expected `'Q'` _(literal)_
+    - :17 `toBe` expected `'P'` _(literal)_
+    - :18 `toBe` expected `first.q.key` _(expression)_
+    - :19 `expect` expected _no expected value_ _(none)_
+    - :21 `toEqual` expected `[` _(expression)_
+    - :25 `toContainText` expected `'selected wire fields'` _(literal)_
     - :31 `toBe` expected `true` _(expression)_
-    - :32 `toHaveLength` expected `3` _(literal)_
-    - :33 `toBe` expected `false` _(expression)_
-    - :34 `toBe` expected `false` _(expression)_
-- `ephemeral leak leads honest Q to accept a fresh adversary record` — e2e/claims.spec.ts:36
-    - :37 `toBe` expected `true` _(expression)_
-- `active fake responder is rejected before c2 is sent` — e2e/claims.spec.ts:39
-    - :40 `expect` expected _no expected value_ _(none)_
-- `AKE4 fabrication rejects a valid signature replayed onto fresh DH values` — e2e/claims.spec.ts:42
-    - :45 `toBe` expected `true` _(expression)_
-- `AKE5 real and Q fabricated confirmations independently recompute` — e2e/claims.spec.ts:47
-    - :49 `toBe` expected `ake5Keys(e)` _(expression)_
-    - :50 `toBe` expected `true` _(expression)_
-- `every altered AKE1 definition yields an observed attack and restored AKE1 rejects it` — e2e/claims.spec.ts:53
-    - :55 `toMatch` expected `/signature verification failed|decrypted identity|decryption failed|CTR ciphertext/` _(regex)_
-    - :56 `toBe` expected `0` _(literal)_
-- `a valid AKE1 handshake is exposed after later key compromise` — e2e/claims.spec.ts:58
-    - :59 `toBe` expected `'private prior session'` _(literal)_
+    - :32 `expect` expected _no expected value_ _(none)_
+    - :35 `toBe` expected `first.pWire.r` _(expression)_
+    - :36 `toBe` expected `firstBinding` _(expression)_
+    - :37 `toContainText` expected `'binding fingerprint '+secondBinding` _(expression)_
+    - :41 `expect` expected _no expected value_ _(none)_
+    - :42 `toBe` expected `e.record.chosenKey` _(expression)_
+    - :43 `toBe` expected `e.qWire.r` _(expression)_
+    - :44 `toBe` expected `'R'` _(literal)_
+    - :45 `toBe` expected `e.q.key` _(expression)_
+    - :46 `toBe` expected `'R'` _(literal)_
+    - :47 `toBe` expected `Buffer.from('Q')[0]^Buffer.from('R')[0]` _(expression)_
+    - :48 `toMatch` expected `/signature verification failed|decrypted identity|decryption failed|CTR ciphertext/` _(regex)_
+- `AKE1 leaked scalar independently decrypts prior application record` — e2e/claims.spec.ts:50
+    - :52 `toBe` expected `key` _(expression)_
+- `AKE2 signing-key disclosure runs real rejected decryption probes` — e2e/claims.spec.ts:54
+    - :56 `toBe` expected `true` _(expression)_
+    - :57 `toHaveLength` expected `3` _(literal)_
+    - :58 `toBe` expected `false` _(expression)_
+    - :59 `toBe` expected `false` _(expression)_
+- `ephemeral leak leads honest Q to accept a fresh adversary record` — e2e/claims.spec.ts:61
+    - :62 `toBe` expected `true` _(expression)_
+- `active fake responder is rejected before c2 is sent` — e2e/claims.spec.ts:64
+    - :65 `expect` expected _no expected value_ _(none)_
+- `AKE4 fabrication rejects a valid signature replayed onto fresh DH values` — e2e/claims.spec.ts:67
+    - :70 `toBe` expected `true` _(expression)_
+- `AKE5 real and Q fabricated confirmations independently recompute` — e2e/claims.spec.ts:72
+    - :74 `toBe` expected `ake5Keys(e)` _(expression)_
+    - :75 `toBe` expected `true` _(expression)_
+- `every altered AKE1 definition yields an observed attack and restored AKE1 rejects it` — e2e/claims.spec.ts:78
+    - :80 `toMatch` expected `/signature verification failed|decrypted identity|decryption failed|CTR ciphertext/` _(regex)_
+    - :81 `toBe` expected `0` _(literal)_
+- `a valid AKE1 handshake is exposed after later key compromise` — e2e/claims.spec.ts:83
+    - :84 `toBe` expected `'private prior session'` _(literal)_
 
 **Mutation records** (3 file(s)):
 
 - `scripts/mutation-report.mjs` (3664 bytes)
-- `scripts/mutations.json` (5029 bytes)
+- `scripts/mutations.json` (5026 bytes)
 - `scripts/mutations.mjs` (3029 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 7691 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 7885 bytes):
 
 ```markdown
 ## What It Is
@@ -51432,7 +51558,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-ake-ladder/blob/HEAD
 - **slug**: `crypto-lab-clock-arithmetic`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-clock-arithmetic
 - **live**: https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/
-- **commit_sha**: `b1d462161e2a79334e22884ff5a69d575ea2c7e6` (the commit these bytes were read from)
+- **commit_sha**: `41a9a0b2c4a85e035fed7cc3c352dfa716ceadcb` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #7bd389
 - **MISSING FIELDS**: why_it_matters, verification
@@ -51716,7 +51842,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-clock-arithmetic/blo
 - **slug**: `crypto-lab-aes-anatomy`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-aes-anatomy
 - **live**: https://systemslibrarian.github.io/crypto-lab-aes-anatomy/
-- **commit_sha**: `acb8c6ab327da59b456fd317ab1a0657846e1842` (the commit these bytes were read from)
+- **commit_sha**: `fe53c1b35dcfe49e0b462ddf48db000f7232ed50` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #4cc9f0
 - **MISSING FIELDS**: why_it_matters, verification
@@ -51945,7 +52071,7 @@ The affine-only fixture has mean avalanche 61.5 bits, complete byte dependency c
 - `mutation-evidence.json` (70185 bytes)
 - `scripts/check-mutations.mjs` (26651 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 13322 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 13681 bytes):
 
 ```markdown
 ## What It Is
@@ -51962,7 +52088,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-aes-anatomy/blob/HEA
 - **slug**: `crypto-lab-dedup-vault`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dedup-vault
 - **live**: https://systemslibrarian.github.io/crypto-lab-dedup-vault/
-- **commit_sha**: `5d0d8e11ee798001e88c5d3c28222c52d0bf0418` (the commit these bytes were read from)
+- **commit_sha**: `4659eb35f7eee407e4b8819b6a2cba9a31c95b1d` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PRIVACY | ATTACKS  ·  **level**: advanced  ·  **--accent**: #53e0b5
 - **MISSING FIELDS**: verification
@@ -52182,7 +52308,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dedup-vault/blob/HEA
 - **slug**: `crypto-lab-dc-net`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-dc-net
 - **live**: https://systemslibrarian.github.io/crypto-lab-dc-net/
-- **commit_sha**: `0e3b3056cc0e5e95ba7e830f72f82868e8821ab6` (the commit these bytes were read from)
+- **commit_sha**: `19c6ecf3c5b22db94cf57684fdccb932164d4324` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PRIVACY | PROTOCOLS  ·  **level**: intermediate  ·  **--accent**: #65d9c5
 - **MISSING FIELDS**: verification
@@ -52478,7 +52604,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-dc-net/blob/HEAD/REA
 - **slug**: `crypto-lab-hostile-paths`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-hostile-paths
 - **live**: https://systemslibrarian.github.io/crypto-lab-hostile-paths/
-- **commit_sha**: `6057b32d196f54f3c11a17864d42d95cabd7b0b2` (the commit these bytes were read from)
+- **commit_sha**: `c479aa45c8d71ae8b4843cec0801abd872ded0b1` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | MPC & THRESHOLD | PRIVACY  ·  **level**: advanced  ·  **--accent**: #63e6d3
 - **MISSING FIELDS**: subtitle, description, why_it_matters, verification, limitations
@@ -52604,7 +52730,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-hostile-paths/blob/H
 - **slug**: `crypto-lab-rank-metric`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-rank-metric
 - **live**: https://systemslibrarian.github.io/crypto-lab-rank-metric/
-- **commit_sha**: `8264765975d6cb73ffe1f874ed0974752d124a7c` (the commit these bytes were read from)
+- **commit_sha**: `92534a629b7628e0a4fd422b0a61d34f500d7cd8` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: MISSING
 - **MISSING FIELDS**: subtitle, description, why_it_matters, accent, verification, limitations
@@ -52738,7 +52864,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-rank-metric/blob/HEA
 - **slug**: `crypto-lab-saml-binding`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-saml-binding
 - **live**: https://systemslibrarian.github.io/crypto-lab-saml-binding/
-- **commit_sha**: `3013253e9fb03e88dc08549cba0b12c42a315dea` (the commit these bytes were read from)
+- **commit_sha**: `2b3a73e8c1069e5d48687edff75539cf4e459966` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | SIGNATURES | ATTACKS  ·  **level**: advanced  ·  **--accent**: #5ad1c8
 - **MISSING FIELDS**: subtitle, description, why_it_matters, verification, limitations
@@ -52890,7 +53016,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-saml-binding/blob/HE
 - **slug**: `crypto-lab-lattice-ibe`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lattice-ibe
 - **live**: https://systemslibrarian.github.io/crypto-lab-lattice-ibe/
-- **commit_sha**: `08e07f33e3575de329efbe2c409f62d2d465b723` (the commit these bytes were read from)
+- **commit_sha**: `c33e330940b601aa5567a1044f65b66ad7a21b36` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | POST-QUANTUM  ·  **level**: advanced  ·  **--accent**: #62e6b4
 - **MISSING FIELDS**: verification
@@ -53036,7 +53162,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lattice-ibe/blob/HEA
 - **slug**: `crypto-lab-anamorphic`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-anamorphic
 - **live**: https://systemslibrarian.github.io/crypto-lab-anamorphic/
-- **commit_sha**: `1df774a63fa52fa4ef06db7d680444ee66f413dd` (the commit these bytes were read from)
+- **commit_sha**: `81db573e26a6449f37478fa2d2b2ba9b97e54298` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | PRIVACY  ·  **level**: advanced  ·  **--accent**: #7bdff2
 - **MISSING FIELDS**: verification
@@ -53207,7 +53333,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-anamorphic/blob/HEAD
 - **slug**: `crypto-lab-weak-curves`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-weak-curves
 - **live**: https://systemslibrarian.github.io/crypto-lab-weak-curves/
-- **commit_sha**: `822f36146e1f67ee6c319e12453c94b0d5a46c93` (the commit these bytes were read from)
+- **commit_sha**: `5a24af4cf47e84e405d70029880590373e42747a` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS | KEY EXCHANGE  ·  **level**: advanced  ·  **--accent**: #5fb49c
 - **MISSING FIELDS**: verification
@@ -53368,7 +53494,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-weak-curves/blob/HEA
 - **slug**: `crypto-lab-honey-encryption`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-honey-encryption
 - **live**: https://systemslibrarian.github.io/crypto-lab-honey-encryption/
-- **commit_sha**: `8fba5354bdd062fd6a506299e1a2b40207d81f5e` (the commit these bytes were read from)
+- **commit_sha**: `d24b106c77b0e6c47765d7054e65d6ef0a840b3b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | HASHING & KDFS  ·  **level**: intermediate  ·  **--accent**: #c8b560
 - **MISSING FIELDS**: verification
@@ -53602,7 +53728,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-honey-encryption/blo
 - **slug**: `crypto-lab-tropical-exchange`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-tropical-exchange
 - **live**: https://systemslibrarian.github.io/crypto-lab-tropical-exchange/
-- **commit_sha**: `572579ee48ec1a7e74b9968dc06ec14fd2beb045` (the commit these bytes were read from)
+- **commit_sha**: `9eb00488178486ecc352e0a07a20bf2db04ab6c7` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: KEY EXCHANGE | ATTACKS  ·  **level**: advanced  ·  **--accent**: #cf8a3c
 - **MISSING FIELDS**: verification
@@ -53749,7 +53875,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-tropical-exchange/bl
 - **slug**: `crypto-lab-subverted-cipher`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-subverted-cipher
 - **live**: https://systemslibrarian.github.io/crypto-lab-subverted-cipher/
-- **commit_sha**: `0d7e4cb0044eb5de326cdd15bbd0ba3307cb6503` (the commit these bytes were read from)
+- **commit_sha**: `83558f6feeacc4f510e49be3b3706eb6d611ea7b` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #a3c4bc
 - **MISSING FIELDS**: verification
@@ -53933,7 +54059,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-subverted-cipher/blo
 - **slug**: `crypto-lab-lthash`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lthash
 - **live**: https://systemslibrarian.github.io/crypto-lab-lthash/
-- **commit_sha**: `97df6d2c5e5480a39a41208550f4d6378e5534ca` (the commit these bytes were read from)
+- **commit_sha**: `88a1951787b99ac5be3f8ad2c589a448a9620f1f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: HASHING & KDFS  ·  **level**: advanced  ·  **--accent**: #b5c24a
 - **MISSING FIELDS**: verification
@@ -54088,7 +54214,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lthash/blob/HEAD/REA
 - **slug**: `crypto-lab-noisy-parity`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-noisy-parity
 - **live**: https://systemslibrarian.github.io/crypto-lab-noisy-parity/
-- **commit_sha**: `bdc3b33f090a994463b1213d7c025aab08b515b3` (the commit these bytes were read from)
+- **commit_sha**: `80a4f467448d2b8922d5f32ac9d3ac17ec16a7be` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ATTACKS  ·  **level**: advanced  ·  **--accent**: #e3b23c
 - **MISSING FIELDS**: verification
@@ -54196,7 +54322,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-noisy-parity/blob/HE
 - **slug**: `crypto-lab-lightweight-bench`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-lightweight-bench
 - **live**: https://systemslibrarian.github.io/crypto-lab-lightweight-bench/
-- **commit_sha**: `5fcf801b26d29cf34e5a1f0238a4cdc9f9b6b682` (the commit these bytes were read from)
+- **commit_sha**: `c627ad2ea5fb4b8604f373b30c087fdd1ccac7ab` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ENCRYPTION | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #7fb7a4
 - **MISSING FIELDS**: verification
@@ -54480,7 +54606,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-lightweight-bench/bl
 - **slug**: `crypto-lab-passport-key`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-passport-key
 - **live**: https://systemslibrarian.github.io/crypto-lab-passport-key/
-- **commit_sha**: `06a15c8910072c68d48391b3087edb1fd518d7d7` (the commit these bytes were read from)
+- **commit_sha**: `5b3422cf765c23d9fd3590400a6ad27c330eebf8` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ATTACKS  ·  **level**: intermediate  ·  **--accent**: #d1a05a
 - **MISSING FIELDS**: verification
@@ -54823,7 +54949,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-passport-key/blob/HE
 - **slug**: `crypto-lab-quic-packet`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-quic-packet
 - **live**: https://systemslibrarian.github.io/crypto-lab-quic-packet/
-- **commit_sha**: `2ee767956b6e70638b1afe01def2621e087b5d3d` (the commit these bytes were read from)
+- **commit_sha**: `0068886c73387f62cb3aab52eb9eb7bc10a5aad4` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | ENCRYPTION  ·  **level**: intermediate  ·  **--accent**: #d08c60
 - **MISSING FIELDS**: verification
@@ -55008,7 +55134,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-quic-packet/blob/HEA
 - **slug**: `crypto-lab-exposure-notification`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-exposure-notification
 - **live**: https://systemslibrarian.github.io/crypto-lab-exposure-notification/
-- **commit_sha**: `40d29f2dc03c9e6c0c3806c9f0f6117d4f838183` (the commit these bytes were read from)
+- **commit_sha**: `57518cdf5d134e68a7afa57b868ac5cba7f8b3b6` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: PROTOCOLS | PRIVACY  ·  **level**: intermediate  ·  **--accent**: #8fb339
 - **MISSING FIELDS**: verification
@@ -55318,7 +55444,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-exposure-notificatio
 - **slug**: `crypto-lab-cold-boot`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-cold-boot
 - **live**: https://systemslibrarian.github.io/crypto-lab-cold-boot/
-- **commit_sha**: `729145ebe00abe0c261cec791669fcecd1b7e18a` (the commit these bytes were read from)
+- **commit_sha**: `98d025d591f73a59fedfa54d33bc4533b85c174f` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: ATTACKS  ·  **level**: intermediate  ·  **--accent**: #e6c229
 - **MISSING FIELDS**: verification
@@ -55505,7 +55631,7 @@ Full README: https://github.com/systemslibrarian/crypto-lab-cold-boot/blob/HEAD/
 - **slug**: `crypto-lab-pseudorandom-code`
 - **repo**: https://github.com/systemslibrarian/crypto-lab-pseudorandom-code
 - **live**: https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/
-- **commit_sha**: `39687a8d04ff57993e5dbd62a2231467fe37d2f3` (the commit these bytes were read from)
+- **commit_sha**: `36bd5cc4c5373f61df74340c180825ebe5cd47df` (the commit these bytes were read from)
 - **read_from**: working tree (clean)
 - **category**: RANDOMNESS | ATTACKS | STEGANOGRAPHY  ·  **level**: advanced  ·  **--accent**: #9ccc65
 - **MISSING FIELDS**: verification
@@ -55578,90 +55704,100 @@ them apart.
 ---
 ```
 
-**Claims tested** (e2e/claims.spec.ts, 16 test(s)):
+**Claims tested** (e2e/claims.spec.ts, 17 test(s)):
 
-- `(assertions outside a test block)` — e2e/claims.spec.ts:43
-    - :43 `expect` expected _no expected value_ _(none)_
-- `displayed claims` — e2e/claims.spec.ts:148
-- `the syndrome weight on screen is the one a dense recomputation gives` — e2e/claims.spec.ts:149
-    - :156 `toBe` expected _no expected value_ _(none)_
-    - :169 `toBe` expected `actual` _(expression)_
-- `"accepted" appears exactly when the weight is below the threshold on screen` — e2e/claims.spec.ts:172
-    - :181 `expect` expected _no expected value_ _(none)_
-    - :194 `toBe` expected `inKeyBar` _(expression)_
+- `(assertions outside a test block)` — e2e/claims.spec.ts:44
+    - :44 `expect` expected _no expected value_ _(none)_
+- `displayed claims` — e2e/claims.spec.ts:149
+- `the syndrome weight on screen is the one a dense recomputation gives` — e2e/claims.spec.ts:150
+    - :157 `toBe` expected _no expected value_ _(none)_
+    - :170 `toBe` expected `actual` _(expression)_
+- `"accepted" appears exactly when the weight is below the threshold on screen` — e2e/claims.spec.ts:173
+    - :182 `expect` expected _no expected value_ _(none)_
     - :195 `toBe` expected `inKeyBar` _(expression)_
-    - :199 `toBeCloseTo` expected `(0.5 - Math.pow(r, -0.25)) * r, 1` _(expression)_
-- `the comparison count shown is the one grouping the rendered G gives` — e2e/claims.spec.ts:202
-    - :207 `toBe` expected `derived.comparisons` _(expression)_
-    - :208 `toBe` expected `derived.groups` _(expression)_
-    - :209 `toBe` expected _no expected value_ _(none)_
-    - :216 `toBe` expected `n` _(expression)_
-- `the agreement fraction shown is the test’s own count, for both strings` — e2e/claims.spec.ts:219
-    - :226 `toBe` expected _no expected value_ _(none)_
-    - :230 `toBeCloseTo` expected `derived.agreement, 4` _(expression)_
-- `the weak-key probability shown is the formula for the n and t on screen` — e2e/claims.spec.ts:234
-    - :246 `toContainText` expected `'Key ready', { timeout: 120_000 }` _(expression)_
-    - :248 `toContainText` expected `'Key ready', { timeout: 120_000 }` _(expression)_
-    - :254 `toBeCloseTo` expected `weakKeyProbabilityDirect(k, r, t), 4` _(expression)_
-    - :255 `toBeCloseTo` expected `expected, 4` _(expression)_
-- `the "Choosing t" table is the same formula, row by row` — e2e/claims.spec.ts:259
-    - :264 `toHaveCount` expected `6` _(literal)_
-    - :269 `toBeCloseTo` expected `weakKeyProbabilityDirect(41, 4055, t), 4` _(expression)_
-    - :272 `toHaveCount` expected `1` _(literal)_
-    - :273 `toHaveText` expected `'3'` _(literal)_
-- `a measured result is retired when the key changes, and the page says so` — e2e/claims.spec.ts:276
-    - :280 `toBeEnabled` expected `{ timeout: 120_000 }` _(expression)_
-    - :281 `toBeVisible` expected _no expected value_ _(none)_
-    - :284 `toContainText` expected `'Key ready', { timeout: 120_000 }` _(expression)_
-    - :285 `toContainText` expected `'retired'` _(literal)_
-    - :286 `toHaveCount` expected `0` _(literal)_
-- `a measured result is retired when η changes, even though the key does not` — e2e/claims.spec.ts:289
-    - :293 `toBeEnabled` expected `{ timeout: 120_000 }` _(expression)_
-    - :297 `toContainText` expected `'unchanged', { timeout: 120_000 }` _(expression)_
-    - :300 `toContainText` expected `'η is an encoder parameter, not key material'` _(literal)_
-    - :301 `toBeVisible` expected _no expected value_ _(none)_
-- `the no-op guard: re-selecting the same value keeps a fresh result` — e2e/claims.spec.ts:304
-    - :308 `toBeEnabled` expected `{ timeout: 120_000 }` _(expression)_
-    - :319 `toHaveCount` expected `0` _(literal)_
-    - :320 `toBeVisible` expected _no expected value_ _(none)_
-    - :321 `toBe` expected `before` _(expression)_
-- `the [hidden] probe: a hidden panel really paints nothing` — e2e/claims.spec.ts:324
-    - :335 `toEqual` expected `[]` _(expression)_
-    - :337 `toHaveCount` expected `5` _(literal)_
-- `the negative claim` — e2e/claims.spec.ts:356
-- `every check reports success and the public key tells the strings apart anyway` — e2e/claims.spec.ts:357
-    - :360 `toHaveValue` expected `'4096'` _(literal)_
-    - :361 `toHaveValue` expected `'3'` _(literal)_
-    - :362 `toHaveValue` expected `'5'` _(literal)_
-    - :366 `toContainText` expected `'UNREMARKABLE'` _(literal)_
-    - :370 `toHaveLength` expected `4` _(literal)_
-    - :371 `toBe` expected `true` _(expression)_
-    - :375 `toContainText` expected `'ACCEPTED'` _(literal)_
-    - :381 `toHaveCount` expected `4` _(literal)_
-    - :382 `toContainText` expected `'unremarkable'` _(literal)_
+    - :196 `toBe` expected `inKeyBar` _(expression)_
+    - :200 `toBeCloseTo` expected `(0.5 - Math.pow(r, -0.25)) * r, 1` _(expression)_
+- `the comparison count shown is the one grouping the rendered G gives` — e2e/claims.spec.ts:203
+    - :208 `toBe` expected `derived.comparisons` _(expression)_
+    - :209 `toBe` expected `derived.groups` _(expression)_
+    - :210 `toBe` expected _no expected value_ _(none)_
+    - :217 `toBe` expected `n` _(expression)_
+- `the agreement fraction shown is the test’s own count, for both strings` — e2e/claims.spec.ts:220
+    - :227 `toBe` expected _no expected value_ _(none)_
+    - :231 `toBeCloseTo` expected `derived.agreement, 4` _(expression)_
+- `the weak-key probability shown is the formula for the n and t on screen` — e2e/claims.spec.ts:235
+    - :247 `toContainText` expected `'Key ready', { timeout: 120_000 }` _(expression)_
+    - :249 `toContainText` expected `'Key ready', { timeout: 120_000 }` _(expression)_
+    - :255 `toBeCloseTo` expected `weakKeyProbabilityDirect(k, r, t), 4` _(expression)_
+    - :256 `toBeCloseTo` expected `expected, 4` _(expression)_
+- `the "Choosing t" table is the same formula, row by row` — e2e/claims.spec.ts:260
+    - :265 `toHaveCount` expected `6` _(literal)_
+    - :270 `toBeCloseTo` expected `weakKeyProbabilityDirect(41, 4055, t), 4` _(expression)_
+    - :273 `toHaveCount` expected `1` _(literal)_
+    - :274 `toHaveText` expected `'3'` _(literal)_
+- `a measured result is retired when the key changes, and the page says so` — e2e/claims.spec.ts:277
+    - :281 `toBeEnabled` expected `{ timeout: 120_000 }` _(expression)_
+    - :282 `toBeVisible` expected _no expected value_ _(none)_
+    - :285 `toContainText` expected `'Key ready', { timeout: 120_000 }` _(expression)_
+    - :286 `toContainText` expected `'retired'` _(literal)_
+    - :287 `toHaveCount` expected `0` _(literal)_
+- `a measured result is retired when η changes, even though the key does not` — e2e/claims.spec.ts:290
+    - :294 `toBeEnabled` expected `{ timeout: 120_000 }` _(expression)_
+    - :298 `toContainText` expected `'unchanged', { timeout: 120_000 }` _(expression)_
+    - :301 `toContainText` expected `'η is an encoder parameter, not key material'` _(literal)_
+    - :302 `toBeVisible` expected _no expected value_ _(none)_
+- `the no-op guard: re-selecting the same value keeps a fresh result` — e2e/claims.spec.ts:305
+    - :309 `toBeEnabled` expected `{ timeout: 120_000 }` _(expression)_
+    - :320 `toHaveCount` expected `0` _(literal)_
+    - :321 `toBeVisible` expected _no expected value_ _(none)_
+    - :322 `toBe` expected `before` _(expression)_
+- `the [hidden] probe: a hidden panel really paints nothing` — e2e/claims.spec.ts:325
+    - :336 `toEqual` expected `[]` _(expression)_
+    - :338 `toHaveCount` expected `5` _(literal)_
+- `the negative claim` — e2e/claims.spec.ts:357
+- `every check reports success and the public key tells the strings apart anyway` — e2e/claims.spec.ts:358
+    - :361 `toHaveValue` expected `'4096'` _(literal)_
+    - :362 `toHaveValue` expected `'3'` _(literal)_
+    - :363 `toHaveValue` expected `'5'` _(literal)_
+    - :367 `toContainText` expected `'UNREMARKABLE'` _(literal)_
+    - :371 `toHaveLength` expected `4` _(literal)_
+    - :372 `toBe` expected `true` _(expression)_
+    - :376 `toContainText` expected `'ACCEPTED'` _(literal)_
+    - :382 `toHaveCount` expected `4` _(literal)_
     - :383 `toContainText` expected `'unremarkable'` _(literal)_
-    - :384 `toContainText` expected `'accepted'` _(literal)_
-    - :388 `toBeVisible` expected _no expected value_ _(none)_
-    - :389 `toContainText` expected `'LOOKS RANDOM TO THE TESTS — AND THE PUBLIC KEY TELLS THEM APART'` _(literal)_
-    - :390 `toContainText` expected `NEGATIVE_CLAIM` _(expression)_
-    - :392 `toContainText` expected `'${comparisons.toLocaleString('en-US')} comparisons'` _(expression)_
-    - :393 `expect` expected _no expected value_ _(none)_
-- `the bite: a uniformly random string on the same key is NOT distinguished` — e2e/claims.spec.ts:396
-    - :406 `expect` expected _no expected value_ _(none)_
+    - :384 `toContainText` expected `'unremarkable'` _(literal)_
+    - :385 `toContainText` expected `'accepted'` _(literal)_
+    - :389 `toBeVisible` expected _no expected value_ _(none)_
+    - :390 `toContainText` expected `'LOOKS RANDOM TO THE TESTS — AND THE PUBLIC KEY TELLS THEM APART'` _(literal)_
+    - :391 `toContainText` expected `NEGATIVE_CLAIM` _(expression)_
+    - :393 `toContainText` expected `'${comparisons.toLocaleString('en-US')} comparisons'` _(expression)_
+    - :394 `expect` expected _no expected value_ _(none)_
+- `the bite: a uniformly random string on the same key is NOT distinguished` — e2e/claims.spec.ts:397
     - :407 `expect` expected _no expected value_ _(none)_
     - :408 `expect` expected _no expected value_ _(none)_
-    - :410 `toContainText` expected _no expected value_ _(none)_
-    - :413 `toHaveText` expected _no expected value_ _(none)_
-- `the scoping notes and the not-built list are on the page, not only in the README` — e2e/claims.spec.ts:418
-    - :421 `toContainText` expected _no expected value_ _(none)_
-    - :427 `toHaveCount` expected `7` _(literal)_
-    - :428 `toContainText` expected `'Attack-I'` _(literal)_
-    - :429 `toContainText` expected `'Attack-III'` _(literal)_
-    - :430 `toContainText` expected `'defences'` _(literal)_
-    - :431 `toContainText` expected `'language model or image model'` _(literal)_
-    - :432 `toContainText` expected `'Multi-bit messages and deletion robustness'` _(literal)_
-    - :433 `toContainText` expected `'avoiding repeated rows makes an instance secure'` _(literal)_
-    - :434 `toContainText` expected `'deployed watermark'` _(literal)_
+    - :409 `expect` expected _no expected value_ _(none)_
+    - :411 `toContainText` expected _no expected value_ _(none)_
+    - :414 `toHaveText` expected _no expected value_ _(none)_
+- `the scoping notes and the not-built list are on the page, not only in the README` — e2e/claims.spec.ts:419
+    - :422 `toContainText` expected _no expected value_ _(none)_
+    - :428 `toHaveCount` expected `7` _(literal)_
+    - :429 `toContainText` expected `'Attack-I'` _(literal)_
+    - :430 `toContainText` expected `'Attack-III'` _(literal)_
+    - :431 `toContainText` expected `'defences'` _(literal)_
+    - :432 `toContainText` expected `'language model or image model'` _(literal)_
+    - :433 `toContainText` expected `'Multi-bit messages and deletion robustness'` _(literal)_
+    - :434 `toContainText` expected `'avoiding repeated rows makes an instance secure'` _(literal)_
+    - :435 `toContainText` expected `'deployed watermark'` _(literal)_
+- `classroom labels distinguish possible supports, strict rejection and mean estimates` — e2e/claims.spec.ts:439
+    - :442 `toContainText` expected `'820 possible supports'` _(literal)_
+    - :443 `toContainText` expected `'The row count exceeds the support count'` _(literal)_
+    - :446 `toContainText` expected `'Key ready'` _(literal)_
+    - :447 `toContainText` expected `'10,660 possible supports'` _(literal)_
+    - :448 `toContainText` expected `'The counts alone do not force a repeated row.'` _(literal)_
+    - :454 `toContainText` expected `'Correct'` _(literal)_
+    - :458 `toContainText` expected `'from weight 1520 — rejected', { timeout: 20_000 }` _(expression)_
+    - :463 `toContainText` expected _no expected value_ _(none)_
+    - :469 `toEqual` expected `[]` _(expression)_
 
 **Mutation records** (3 file(s)):
 
@@ -55669,7 +55805,7 @@ them apart.
 - `scripts/mutation.mjs` (22286 bytes)
 - `scripts/mutations.mjs` (9775 bytes)
 
-**README, first section** (full text in `labs.jsonl`, field `readme`; 19474 bytes):
+**README, first section** (full text in `labs.jsonl`, field `readme`; 19529 bytes):
 
 ```markdown
 **A watermark that should look random · sparse parity checks · weak keys**

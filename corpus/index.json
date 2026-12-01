@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T06:38:34.036Z",
+  "generated_at": "2026-12-01T18:45:13.410Z",
   "registry": {
     "source": "index.html cards, via tools/card-reader.js",
     "cards": 269
@@ -1998,11 +1998,11 @@
     },
     {
       "file": "labs-full.md",
-      "bytes": 3829283
+      "bytes": 3840389
     },
     {
       "file": "labs.jsonl",
-      "bytes": 11369743
+      "bytes": 11384137
     }
   ]
 }

@@ -13235,7 +13235,7 @@ Plan post-quantum migration with separate recorded-traffic confidentiality and s
 
 [`crypto-lab-pq-tls-handshake`](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) · Post-Quantum TLS · POST-QUANTUM, KEY EXCHANGE, PROTOCOLS
 
-TLS 1.3 with the X25519MLKEM768 hybrid handshake, including byte-level framing, full key schedule derivation, and comparison against classical X25519.
+X25519MLKEM768 key exchange with teaching Hello records, TLS 1.3 handshake-secret derivation, and a classical X25519 size comparison.
 
 - **Card topics (discovery only):** TLS 1.3, X25519MLKEM768, Key Schedule, Hybrid PQC — labels do not establish what any section runs.
 - **Implements:** HKDF `src/primitives.ts:116`, HMAC `src/primitives.ts:71`, ML-KEM `src/primitives.ts:92`, SHA-256 `src/primitives.ts:66`, TLS 1.3 `src/handshake.ts:28`, X25519 `src/primitives.ts:77`

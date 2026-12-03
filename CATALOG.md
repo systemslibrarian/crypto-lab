@@ -10111,7 +10111,7 @@ Fit and verify LFSR recurrences, recover tiny Geffe states, inspect real Trivium
 
 [`crypto-lab-lightweight-bench`](https://systemslibrarian.github.io/crypto-lab-lightweight-bench/) · Lightweight Block Ciphers · ENCRYPTION, ATTACKS
 
-Browser-based bench of five lightweight block ciphers — SIMON, SPECK, GIFT, SKINNY and PRINCE against their designers&rsquo; own test vectors, with PRINCE decrypting through its encryption circuit and rotational pairs surviving SPECK only without the key schedule.
+Browser-based bench of five lightweight block ciphers — SIMON, SPECK, GIFT, SKINNY and PRINCE against their designers&rsquo; own test vectors, with PRINCE decrypting through its encryption circuit and a finite SPECK sample comparing rotational survival with and without the real key schedule.
 
 - **Card topics (discovery only):** SIMON, SPECK, GIFT, SKINNY, PRINCE, Rotational Pairs — labels do not establish what any section runs.
 - **Implements:** Simon `src/ciphers/simon.ts:75`, Speck `src/analysis/rotational.ts:255`

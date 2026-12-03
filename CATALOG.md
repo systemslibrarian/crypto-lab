@@ -9115,7 +9115,7 @@ A hash-based few-time signature scheme over the Goldilocks field using Lagrange 
 
 [`crypto-lab-jwt-forge`](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) · Token Forgery · ATTACKS, SIGNATURES
 
-Paste or generate a JWT, tamper with claims, and swap algorithms to watch alg:none and HS/RS key-confusion attacks succeed against a vulnerable verifier and fail against a correct one.
+Compare vulnerable and hardened demo verifiers for JWT signatures and time claims. The lesson leaves issuer, audience, token type, replay, and permissions to application policy.
 
 - **Card topics (discovery only):** JWT, JWS, alg:none, HS/RS Key Confusion — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/jwt/keys.ts:58`, HMAC `src/jwt/sign.ts:66`, P-256 `src/jwt/keys.ts:58`, RSA `src/jwt/keys.ts:46`, SHA-256 `src/jwt/keys.ts:41`

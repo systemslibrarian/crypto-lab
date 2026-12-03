@@ -16921,7 +16921,7 @@ A two-party demo of distributed post-quantum signing that produces real FIPS 204
 
 [`crypto-lab-time-trust`](https://systemslibrarian.github.io/crypto-lab-time-trust/) · Clock-Dependent Security · ATTACKS, PROTOCOLS
 
-Real Ed25519, HMAC, and X.509 verification driven by one movable clock — drag NOW and watch certificates, JWTs, TOTP codes, and replay caches change their verdicts about bytes that never change.
+Move the simulated clock to see certificate and JWT expiry displays and the TOTP window update. New submissions use the current clock, and prior deliveries keep the clock used for their verdict.
 
 - **Card topics (discovery only):** Ed25519, X.509, JWT, TOTP — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/crypto/ed25519.ts:9`, HMAC `src/crypto/hmac.ts:10`, HOTP `src/otp/hotp.ts:28`, TOTP `src/otp/totp.ts:14`

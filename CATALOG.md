@@ -14203,7 +14203,7 @@ Compiles a regex to a minimal DFA, counts its length-n language exactly, and enc
 
 [`crypto-lab-rekey-relay`](https://systemslibrarian.github.io/crypto-lab-rekey-relay/) · Proxy Re-Encryption · ENCRYPTION
 
-A semi-trusted relay turns Alice's ciphertext into Bob's without ever holding the plaintext. In BBS98, the scheme everyone starts with, the relay and Bob recover Alice's private key in one modular division.
+A relay uses a delegation key to change who can open a ciphertext. Compare which encrypted fields change and how BBS98 and AFGH differ if the relay and recipient collude.
 
 - **Card topics (discovery only):** BBS98, AFGH, BLS12-381, Re-Encryption Key — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/kem.ts:76`, AES-GCM `src/crypto/kem.ts:76`, BLS12-381 `src/crypto/group.ts:1`, HKDF `src/ui/vectors.ts:185`, Pairing `src/crypto/group.ts:41`, SHA-256 `src/crypto/kem.ts:46`

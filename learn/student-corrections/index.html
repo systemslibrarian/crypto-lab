@@ -466,8 +466,8 @@
 </section>
 <section aria-labelledby="oram-vault">
   <h2 id="oram-vault">ORAM Vault</h2>
-  <p><strong>Will my text fit in one block?</strong> The custom editor stores up to 32 UTF-8 bytes. Eight 📚 characters take exactly 32 bytes. Nine take 36. A leading U+FEFF followed by A takes four bytes (<code>ef bb bf 41</code>), even if the readout looks identical to the one-byte message A.</p>
-  <p>The text editor pads short blocks with zero bytes. A U+0000 at the end of a message therefore looks exactly like padding on readback. The original field can also truncate a long paste before it checks the byte count. Read back the value you intended to store and compare its UTF-8 bytes. <a href="https://encoding.spec.whatwg.org/#utf-8">Encoding Standard, UTF-8</a></p>
+  <p><strong>Will my text fit in one block?</strong> The <a href="https://systemslibrarian.github.io/crypto-lab-oram-vault/">ORAM Vault</a> editor stores up to 32 UTF-8 bytes. Eight 📚 characters take exactly 32 bytes. Nine take 36. A leading U+FEFF followed by A occupies four bytes (<code>ef bb bf 41</code>). Readback preserves U+FEFF even though it is invisible.</p>
+  <p>The editor pads short blocks with zero bytes and refuses a message ending in U+0000 before writing it, because a final NUL would be indistinguishable from padding. The field can also shorten long pastes before the byte check. Compare your intended text with what the field accepted before writing. <a href="https://encoding.spec.whatwg.org/#utf-8">Encoding Standard, UTF-8</a></p>
   <p><strong>Can the bars reveal the order of the accesses?</strong> Compare two lists of 80 paths. In one, cycle through leaves 0 to 15 five times. In the other, visit each leaf five times in a row before moving to the next. Both give five visits per leaf and a chi-square statistic of zero. Count adjacent repeats, though: the first list has zero and the second has 64. The histogram tests frequencies; it discards the ordering needed to check independence.</p>
 </section>
 <section aria-labelledby="ot-gate">

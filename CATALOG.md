@@ -13550,7 +13550,7 @@ Prio3 lets two aggregators reject a malformed report without reading it. Separat
 
 [`crypto-lab-protocol-checker`](https://systemslibrarian.github.io/crypto-lab-protocol-checker/) · Symbolic Analysis · ATTACKS
 
-A Dolev-Yao symbolic model checker that rediscovers Lowe's attack on Needham-Schroeder live — found by searching, not by being told — then closes the seventeen-year-old flaw in one edit.
+Check a secrecy goal in a finite symbolic model and compare the Needham–Schroeder presets before and after Lowe’s repair. The search may find a witness, exhaust the model, or stop inconclusively at the state cap.
 
 - **Card topics (discovery only):** Dolev-Yao, Symbolic Model, Needham-Schroeder, Unification — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index

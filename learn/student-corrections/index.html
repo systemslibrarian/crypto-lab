@@ -359,6 +359,7 @@
   <h2 id="lattice-fault">Lattice Fault</h2>
   <p><strong>What does the flat histogram measure?</strong> Select the constant-time model in the timing panel. Its cycle-count function returns 3 for every input, so the simulated histogram has a single modeled value. The separate browser stopwatch measures JavaScript execution time. Neither display establishes a processor instruction count or a device-wide performance overhead.</p>
   <p>The lesson supplies no before-and-after benchmark for the 0–5% overhead quoted in the original comparison table. To quote an overhead for a device, you need matching measurements of both builds on that device, with the compiler and test workload identified.</p>
+  <p><strong>What access does the timing result assume?</strong> Measuring power or injecting a physical fault can require access to the device. A timing measurement may be taken from outside the device. The KyberSlash authors measured decapsulation response times over a serial link on the evaluated build. The lab’s histogram uses assigned cycle counts for two planted classes. <a href="https://kyberslash.cr.yp.to/kyberslash-20250115.pdf">KyberSlash, §6.2.2</a>.</p>
   <p><a href="https://systemslibrarian.github.io/crypto-lab-lattice-fault/">Open Lattice Fault</a></p>
 </section>
 <section aria-labelledby="lattice-gentle">

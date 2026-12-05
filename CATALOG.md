@@ -9052,7 +9052,7 @@ A foundational adaptive JPEG steganography benchmark using Universal Wavelet Rel
 
 [`crypto-lab-jevil`](https://systemslibrarian.github.io/crypto-lab-jevil/) · Few-Time Signatures · SIGNATURES, HASHING & KDFS
 
-A hash-based few-time signature scheme over the Goldilocks field using Lagrange interpolation — bounded-use signing with reusable verification keys.
+Explore the polynomial geometry behind the Jevil few-time signature proposal. The paper uses a degree-four extension of Goldilocks, and the demo also offers a base-field mode.
 
 - **Card topics (discovery only):** Jevil, Hash-Based, Goldilocks Field, Lagrange Interpolation — labels do not establish what any section runs.
 - **Implements:** SHAKE `src/hash.ts:34`

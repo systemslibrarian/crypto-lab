@@ -10554,7 +10554,7 @@ Compare real HMAC, CMAC, exact Black–Rogaway PMAC, Poly1305, and GHASH computa
 
 [`crypto-lab-masked-core`](https://systemslibrarian.github.io/crypto-lab-masked-core/) · Second-Order CPA · ATTACKS
 
-First-order Boolean masking flattens the CPA that Power Trace runs — so combine two samples instead of one and the key byte comes back. Masking is a price, not a wall, and this measures it.
+Compare a finite first-order trial with Boolean masking and a separate second-order leakage model. The measured ranks apply to the simulated leakage, seed, and trace budget.
 
 - **Card topics (discovery only):** Boolean Masking, Second-Order CPA, AES-128, Centered Product — labels do not establish what any section runs.
 - **Implements:** AES `src/attack/cpa.ts:23`

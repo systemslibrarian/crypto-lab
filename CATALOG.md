@@ -11792,7 +11792,7 @@ AES-GCM vs AES-GCM-SIV comparison — live nonce reuse attack showing keystream 
 
 [`crypto-lab-nonce-lattice`](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) · Lattice Attack · ATTACKS, SIGNATURES
 
-ECDSA nonce-bias lattice attack on secp256k1 and P-256 — Hidden Number Problem construction, in-browser LLL reduction, and byte-for-byte private-key recovery from biased nonces.
+ECDSA nonce leakage on secp256k1 and P-256. The classroom presets supply exact nonce bits and contrast that model with nonce reuse and deterministic signing.
 
 - **Card topics (discovery only):** ECDSA, Hidden Number Problem, LLL Reduction, secp256k1 — labels do not establish what any section runs.
 - **Implements:** Babai rounding `src/lattice/babai.ts:37`, ECDSA `src/analysis.ts:4`, HMAC `src/crypto/biased-nonce.ts:27`, P-256 `src/analysis.ts:6`, secp256k1 `src/curves/secp256k1.ts:8`, SHA-256 `src/crypto/biased-nonce.ts:27`

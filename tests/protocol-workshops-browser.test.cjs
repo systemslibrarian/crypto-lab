@@ -200,8 +200,30 @@ test('Understanding Cryptography is discoverable from the menu and preserves its
   assert.equal(await noJS.locator('.chapter-toc a').count(),15);assert.ok(await noJS.locator('.chapter-labs a').count()>30);assert.equal(await noJS.locator('#reader-controls').isVisible(),false);assert.equal(await noJS.locator('.chapter input:disabled').count(),15);
  }finally{await noJS.close();}
 });
+for(const [slug,title,stops,appendixQuery,appendixId,key] of [['bellare-rogaway',/Bellare & Rogaway/,17,'appendix a','appendix-a','crypto-lab-bellare-rogaway-progress-v1'],['joy-of-cryptography',/Joy of Cryptography/,22,'section A.3','appendix-math','crypto-lab-joy-of-cryptography-progress-v1']])
+test(`${slug} is reachable from the hub menu and the reading-companion band, and keeps its stops, search and progress`,async()=>{
+ const {page,errors}=await pageAt(slug,390);try{
+  await page.goto(origin+'/');assert.equal(await page.locator(`#path-band-${slug}`).count(),0,'the book companion stays off the home-page learning-path band');
+  assert.equal(await page.locator(`#reading-companions .nav-menu-educators[href="learn/${slug}/"]`).count(),1,'listed in the reading-companion band');
+  assert.equal(await page.locator(`#nav-menu .nav-menu-educators[href="learn/${slug}/"]`).count(),1,'listed in the menu');
+  await page.locator('#menuToggle').click();await page.locator(`#nav-menu .nav-menu-educators[href="learn/${slug}/"]`).click();await page.waitForURL(origin+`/learn/${slug}/`);
+  assert.match(await page.title(),title);assert.equal(await page.locator('.chapter').count(),stops);
+  await page.locator('#search').fill('chapter 1');assert.equal(await page.locator('.chapter:visible').count(),1);assert.equal(await page.locator('#chapter-1').isVisible(),true);
+  await page.locator('#search').fill(appendixQuery);assert.equal(await page.locator(`#${appendixId}`).isVisible(),true);assert.equal(await page.locator('.chapter:visible').count(),1);
+  await page.locator('#clear').click();await page.locator('#chapter-2 input').check();await page.locator(`#${appendixId} input`).check();await contains(page,'progress',`2 of ${stops}`);
+  await page.reload();assert.equal(await page.locator('#chapter-2 input').isChecked(),true);assert.equal(await page.locator(`#${appendixId} input`).isChecked(),true);
+  assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).length,key),2,'progress is stored under this book’s own key');
+  await page.goto(origin+'/learn/understanding-cryptography/');await contains(page,'progress','0 of 15');
+  await page.goto(origin+`/learn/${slug}/`);await page.locator('#clear-progress').click();await contains(page,'progress',`0 of ${stops}`);
+  await audit(page);assert.deepEqual(errors,[]);
+ }finally{await page.context().close();}
+ const noJS=await browser.newPage({javaScriptEnabled:false});try{
+  await noJS.goto(origin+`/learn/${slug}/`);assert.equal(await noJS.locator('.chapter:visible').count(),stops);assert.equal(await noJS.locator('.chapter-toc a').count(),stops);
+  assert.ok(await noJS.locator('.chapter-labs a').count()>40);assert.equal(await noJS.locator('#reader-controls').isVisible(),false);assert.equal(await noJS.locator('.chapter input:disabled').count(),stops);
+ }finally{await noJS.close();}
+});
 test('workshops remain keyboard reachable and fit phone and desktop widths',async()=>{
- for(const slug of ['applied-cryptography','modern-cryptography','boneh-shoup','understanding-cryptography','timestamping','fair-exchange'])for(const width of [390,1280]){
+ for(const slug of ['applied-cryptography','modern-cryptography','boneh-shoup','understanding-cryptography','bellare-rogaway','joy-of-cryptography','timestamping','fair-exchange'])for(const width of [390,1280]){
   const {page,errors}=await pageAt(slug,width);try{await page.keyboard.press('Tab');assert.equal(await page.locator('.skip-link').evaluate(e=>e===document.activeElement),true);await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.equal(await page.locator('h1').count(),1);await audit(page);assert.deepEqual(errors,[]);}finally{await page.context().close();}
  }
 });

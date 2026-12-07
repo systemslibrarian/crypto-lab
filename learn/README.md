@@ -31,8 +31,10 @@ wrong-challenge, wrong-card and replay decisions.
 
 These pages live in the hub and deploy with its existing GitHub Pages site. They
 do not require new repositories or add standalone cards to the catalog count.
-The three primary book companions are Understanding Cryptography,
-Introduction to Modern Cryptography and Boneh–Shoup. They use the main book-menu links and
+The five primary book companions are Understanding Cryptography,
+Introduction to Modern Cryptography (Katz–Lindell), Boneh–Shoup, Bellare and
+Rogaway's Introduction to Modern Cryptography class notes and The Joy of
+Cryptography. They use the main book-menu links and
 their direct URLs. Bruce Schneier's 1996 *Applied Cryptography* companion is
 retained in the lower **Historical reading** menu group and documented after the
 primary companions below.
@@ -529,3 +531,85 @@ chapter links preserved.
 [`secure-message/`](secure-message/) connects Web of Trust / PKI Chain, Key Lifecycle, Blind Relay and Model Breach through an original archive scenario. It separates executed lab results from a declared AND/OR capability model, endpoint assumptions, and a local worksheet. No cryptography or exploit is implemented by the guide. Run `node --test learn/secure-message/model.test.mjs`.
 
 Wayne G. Barker, *Introduction to the Analysis of the Data Encryption Standard* (1991), contents and introduction, is a historical reading connection for the existing Applied Cryptography chapter 12 route to Feistel Forge and Biham Lens. The route teaches selected structures and reduced-round analysis; it does not reproduce the book or establish a break of full DES.
+
+## Bellare–Rogaway reading path
+
+`bellare-rogaway/chapters.mjs` supplies 17 study stops for Mihir Bellare and
+Phillip Rogaway's *Introduction to Modern Cryptography* class notes: Chapters
+1–15 and Appendices A and B. The guide lives at `/learn/bellare-rogaway/`, in the
+hub menu and the reading-companion band, and uses `home: false` like the other
+book paths. It adds no catalog exhibits.
+
+```sh
+node learn/bellare-rogaway/build.mjs
+node learn/bellare-rogaway/build.mjs --check
+node --test tests/bellare-rogaway-joy.test.mjs
+```
+
+The generator resolves every lab slug, title and live URL against `CATALOG.md`
+and refuses an uncatalogued connection. Its storage key is
+`crypto-lab-bellare-rogaway-progress-v1`.
+
+### Source review and scope — 7 December 2026
+
+- The reference text is the complete 283-page PDF dated 11 May 2005 on
+  [Rogaway's UC Davis course page](https://web.cs.ucdavis.edu/~rogaway/classes/227/spring05/book/main.pdf).
+  The [copy on a Georgia Tech course page](https://faculty.cc.gatech.edu/~aboldyre/teaching/LectureNotes.pdf)
+  has the same SHA-256 digest. Printed page numbers equal PDF page numbers, so
+  each stop links `#page=N` to the chapter's first page. No PDF is stored here.
+- [Bellare's CSE 207 page](https://cseweb.ucsd.edu/~mihir/cse207/) now links
+  lecture slides. The per-chapter note files and the `classnotes.html` page it
+  once had were not available when checked (HTTP 404), so the 2005 compilation is
+  the complete text this path follows.
+- Chapter 8 stops after its opening paragraph; Chapters 13 and 14 contain only
+  their titles. Their stops are `supplement` entries with a visible notice, and
+  Chapters 8 and 13 link Bellare's author-hosted `s-ae.pdf` and `s-kd.pdf`
+  slides. The generator fails if any other stop is marked supplementary or if
+  one of these three is not.
+- The notes carry the authors' copyright and no open licence, so the page only
+  links to the author-hosted files.
+
+## Joy of Cryptography reading path
+
+`joy-of-cryptography/chapters.mjs` supplies 22 study stops for Mike Rosulek's
+*The Joy of Cryptography*: Chapters 1–20 in the book's six parts, plus the Math
+Review and Binary Finite Fields appendices. The guide lives at
+`/learn/joy-of-cryptography/`, uses `home: false`, and stores progress under
+`crypto-lab-joy-of-cryptography-progress-v1`.
+
+```sh
+node learn/joy-of-cryptography/build.mjs
+node learn/joy-of-cryptography/build.mjs --check
+```
+
+### Source review and scope — 7 December 2026
+
+- The reference text is the open-access online edition of the MIT Press
+  textbook at [joyofcryptography.com](https://joyofcryptography.com/), licensed
+  [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). Every
+  chapter number, title and section number was read from the chapter's own page.
+  The generator checks each stop's page slug and its part against the book's
+  part boundaries.
+- Because the licence is No-Derivatives, the page links to the book and carries
+  only original activities and section pointers; it does not adapt the book's
+  security games, which it calls libraries, or its exercises.
+- The [January 2021 draft PDF](https://joyofcryptography.com/pdf/book.pdf) still
+  circulates. Its pages now say it is an old edition, no longer maintained as of
+  January 2026. Each stop names the matching part of that draft, found by
+  comparing the two editions' chapter and section headings; the sources section
+  repeats it as a crosswalk table.
+
+### Shared conventions and the student Attack Challenges
+
+Both pages add one field the earlier companions do not have: an optional
+**Security game** line, rendered only where a linked lab actually runs a game
+for that chapter. It names the game in the companion's own words and the lab that
+runs it. The other three companions do not use it yet; adopting the field there is a
+separate decision.
+
+Several stops link the student-written Attack Challenges that ship in Hidden
+Bit, AES Modes, Nonce Collision and MAC Race. Their behavior was read from each
+lab's README on `main` and confirmed in the served bundles on 7 December 2026.
+The pinned commits and the gap lists for both books are in
+`audits/BELLARE-ROGAWAY-GAP-CHECK-2026-12-07.md` and
+`audits/JOY-OF-CRYPTOGRAPHY-GAP-CHECK-2026-12-07.md`.

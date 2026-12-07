@@ -2,7 +2,7 @@
 exhibit: harvest-vault
 module: post-quantum
 minutes: 21
-outcomes: [2, 5]
+outcomes: [2]
 source_commit: 1c8241953291
 checked: 2026-09-22
 anchors:
@@ -37,6 +37,8 @@ anchors:
 ## Predict
 
 This is an extension worksheet: you work it on your own, and nothing here needs an instructor standing over it. Answer these before you open the exhibit. There are no penalties for wrong predictions; the point is to compare them with what you see.
+
+The capture exercise uses small finite-field Diffie–Hellman and a teaching Ring-LWE construction to illustrate what a migration changes for traffic sent before and after an upgrade. Use the [Hybrid Wire worksheet](https://crypto-lab.systemslibrarian.dev/teach/post-quantum/hybrid-wire/) for the module outcome that verifies an X25519 + ML-KEM-768 session.
 
 1. The exhibit keeps a copy of each session you send, as bytes: the panel says the two public keys, the nonce and the ciphertext are copied, that this is what a passive wiretap sees and nothing more, and that your plaintext is never in the copy. After the attack runs, the panel reports for each stored record whether the stored bytes are unchanged since capture. Predict what it will report for a record that was captured *before* you press **Deploy the PQC upgrade**, and say why.
 2. You will send one message before deploying the upgrade and one after it. Predict which of the two the attack recovers. For the one you expect it to miss, predict whether the reason is that the attacker failed at the same hard problem it solved for the other message, or something else — and say what that something else would be.

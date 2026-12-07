@@ -75,7 +75,7 @@ for (const book of books) {
     assert.match(output, new RegExp(`<noscript>[\\s\\S]*All ${n} study stops`));
     assert.match(output, /No author (?:or publisher )?endorsement is implied/);
     assert.match(output, /are reproduced(?:, adapted)? or rehosted/);
-    assert.match(output, new RegExp(`blob/main/audits/${book.report.replace(/\./g, '\\.')}`));
+    assert.ok(output.includes(`blob/main/audits/${book.report}"`), 'links its own gap report');
     assert.match(output, /blob\/main\/CATALOG\.md/);
     assert.match(output, new RegExp(`tree/main/learn/${book.slug}"`));
     assert.match(output, /1 Corinthians 10:31/);

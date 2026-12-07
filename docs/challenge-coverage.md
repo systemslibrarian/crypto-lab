@@ -36,7 +36,22 @@ What kind of Challenge tab, if any, each Crypto Lab lab could carry. Planning do
 
 ## Status (2026-12-07)
 
-Built and live, each on the shared runner at the commit Nonce Collision pins: Hidden Bit, AES Modes, Nonce Collision, MAC Race, Format Ward (small-domain FF3-1 message recovery, from Bellare–Hoang–Tessaro) and Salamander (committing-AE construction, from Bellare–Hoang). The batch below is being built next. Before a row here is treated as open, check whether the lab's `package.json` already depends on `crypto-lab-hidden-bit`: that is the reliable sign that a challenge exists.
+Built and live, each on the shared runner at the commit Nonce Collision pins: Hidden Bit, AES Modes, Nonce Collision, MAC Race, Format Ward (small-domain FF3-1 message recovery, from Bellare–Hoang–Tessaro) and Salamander (committing-AE construction, from Bellare–Hoang).
+
+Also built and live on 2026-12-07:
+
+- **The suggested batch below:** OTP Vault, Vigenère Break, Enclave Breach, ECDSA Forge, Commit Gate and Next Number.
+- **A second batch, chosen from the effort-S game rows:**
+  - Babel Hash: length-extension forgery, with secret length published and hidden, against an HMAC control.
+  - Curve Lens: discrete log in the generic group model, under an addition budget.
+  - ChaCha20 Stream: plaintext recovery under a reused nonce, with a fresh-nonce control.
+  - Bcrypt Forge: dictionary cracking under a work-unit budget: MD5, bcrypt cost 4 and cost 8.
+  - DC-net: sender tracing by an observer, an isolating coalition, and a non-isolating control.
+  - Patron Shield: query privacy for one server, a biased mask, and colluding servers.
+
+Educational RSA's challenge (textbook RSA against an OAEP control) is built but not yet pushed. Another process was committing to that lab at the same time.
+
+Before a row here is treated as open, check whether the lab's `package.json` already depends on `crypto-lab-hidden-bit`: that is the reliable sign that a challenge exists.
 
 ## Suggested next batch
 

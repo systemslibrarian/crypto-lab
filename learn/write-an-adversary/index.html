@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write an adversary in JavaScript — Crypto Lab</title>
+  <meta name="description" content="Just enough JavaScript to write attack programs for the Challenge panels in Hidden Bit, MAC Race, AES Modes and Nonce Collision.">
+  <link rel="canonical" href="https://crypto-lab.systemslibrarian.dev/learn/write-an-adversary/">
+  <link rel="stylesheet" href="../../teach/teach.css">
+  <style>
+    .wa-code { overflow-x: auto; padding: 0.8rem 1rem; border: 1px solid var(--border); background-color: var(--panel); line-height: 1.45; max-width: 80ch; }
+    .wa-code code { background: none; padding: 0; }
+    .wa-warn { border-left: 3px solid var(--amber); padding: 0.2rem 0 0.2rem 0.9rem; }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="t-top"><a class="t-brand" href="../../">Crypto Lab</a>
+  <nav class="t-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../teach/">Teach with Crypto Lab</a></li><li aria-current="page">Write an adversary in JavaScript</li></ol></nav>
+</header>
+<main id="main" class="t-main">
+<header class="t-hero">
+  <h1>Write an adversary in JavaScript</h1>
+  <p class="t-lede">The Challenge panels in Hidden Bit, MAC Race, AES Modes and Nonce Collision run an attack program that you write. This page teaches the JavaScript those programs need. It assumes you have programmed a little in some language, but not in JavaScript.</p>
+</header>
+<nav class="t-toc" aria-label="On this page"><ul>
+  <li><a href="#shape">The shape of a program</a></li>
+  <li><a href="#values">Values and names</a></li>
+  <li><a href="#bytes">Bytes and Uint8Array</a></li>
+  <li><a href="#helpers">The helper functions</a></li>
+  <li><a href="#compare">Comparing bytes</a></li>
+  <li><a href="#loops">Functions and loops</a></li>
+  <li><a href="#oracle">Calling the oracle</a></li>
+  <li><a href="#answer">Returning an answer</a></li>
+  <li><a href="#results">Reading the results</a></li>
+  <li><a href="#examples">Worked examples</a></li>
+  <li><a href="#errors">Common errors</a></li>
+</ul></nav>
+
+<section aria-labelledby="shape">
+  <h2 id="shape">The shape of a program</h2>
+  <p>Every program is one function named <code>attack</code>. The page calls it once per game and passes it an <code>oracle</code> object. Your function asks the oracle questions, thinks, and returns an answer:</p>
+<pre class="wa-code"><code>async function attack(oracle) {
+  const answer = await oracle.f(bytes(16));   // ask one question
+  // ... think ...
+  return 1;                                   // give your answer
+}</code></pre>
+  <p>Each exercise card states the oracle’s methods, the query budget and the answer shape. A fresh secret key starts every game, and your code runs in a separate sandbox for each game. Your code cannot read the key or, in a distinguishing game, the hidden bit. A batch plays many independent games and counts how often your answer wins.</p>
+  <p>These browser games are teaching tools, not tamper-resistant grading: a student who edits the page can make any number appear.</p>
+</section>
+
+<section aria-labelledby="values">
+  <h2 id="values">Values and names</h2>
+  <p>A name declared with <code>const</code> holds one value for the rest of the block. Use <code>let</code> only when you mean to reassign the name:</p>
+<pre class="wa-code"><code>const n = 16;            // a number
+const name = "Alice";    // text (a string)
+const ok = n === 16;     // a boolean: true or false
+let count = 0;           // reassignable
+count = count + 1;       // now 1</code></pre>
+  <p>Comments start with <code>//</code>. A statement may end with a semicolon. <code>===</code> means “equal” and <code>!==</code> means “not equal” for numbers, strings and booleans. Byte arrays are different; see <a href="#compare">comparing bytes</a>.</p>
+  <p>The conditional expression <code>test ? a : b</code> is <code>a</code> when <code>test</code> is true, and <code>b</code> otherwise. Programs often end with <code>return test ? 1 : 0;</code></p>
+</section>
+
+<section aria-labelledby="bytes">
+  <h2 id="bytes">Bytes and Uint8Array</h2>
+  <p>Every message, key-sized block, ciphertext and tag in these games is a <code>Uint8Array</code>: a fixed-length list of bytes, each a whole number from 0 to 255. A 128-bit block is 16 bytes.</p>
+<pre class="wa-code"><code>const z = bytes(16);          // 16 zero bytes
+const ff = bytes(16, 255);    // 16 bytes of 0xff
+z.length                      // 16
+ff[0]                         // 255: the first byte (positions start at 0)
+ff[15]                        // 255: the last byte of a 16-byte array
+const head = ff.slice(0, 8);  // a new array holding bytes 0..7
+const copy = z.slice();       // a separate copy
+copy[0] = 1;                  // changes copy only</code></pre>
+  <p>Reading past the end gives <code>undefined</code>, not an error, so check lengths. <code>slice(start, end)</code> stops just before <code>end</code>.</p>
+</section>
+
+<section aria-labelledby="helpers">
+  <h2 id="helpers">The helper functions</h2>
+  <p>Every lab that runs student programs puts the same seven helpers in scope, with the same names. You do not import them.</p>
+  <div class="t-table"><table>
+    <thead><tr><th scope="col">Helper</th><th scope="col">What it does</th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>bytes(n, fill)</code></td><td><code>n</code> bytes, all equal to <code>fill</code> (default 0). Also accepts a list of numbers or a hex string.</td><td><code>bytes(16, 1)</code>, <code>bytes([1, 2, 3])</code></td></tr>
+      <tr><td><code>hex(x)</code></td><td>Bytes to hex text, or hex text to bytes.</td><td><code>hex(bytes(2, 255))</code> is <code>"ffff"</code>; <code>hex("00ff")</code> is two bytes</td></tr>
+      <tr><td><code>xor(a, b, …)</code></td><td>Bytewise exclusive-or of two or more arrays of the same length.</td><td><code>xor(a, a)</code> is all zeros</td></tr>
+      <tr><td><code>blocks(x, size)</code></td><td>Split into blocks of <code>size</code> bytes (default 16). The last block may be shorter.</td><td><code>const [c0, c1] = blocks(c);</code></td></tr>
+      <tr><td><code>concat(a, b, …)</code></td><td>Join arrays end to end.</td><td><code>concat(m1, m2)</code> has 32 bytes</td></tr>
+      <tr><td><code>equal(a, b)</code></td><td><code>true</code> when the two arrays have the same length and the same bytes.</td><td><code>equal(t1, t2)</code></td></tr>
+      <tr><td><code>complement(x)</code></td><td>Flip every bit (each byte <var>b</var> becomes 255 − <var>b</var>).</td><td><code>complement(bytes(16))</code> is 16 bytes of 0xff</td></tr>
+    </tbody>
+  </table></div>
+  <p><code>const [c0, c1] = blocks(c);</code> unpacks the first two blocks into two names. <code>blocks(c)[2]</code> is the third block.</p>
+</section>
+
+<section aria-labelledby="compare">
+  <h2 id="compare">Comparing bytes: the <code>===</code> trap</h2>
+  <p class="wa-warn"><strong><code>a === b</code> on two arrays asks whether they are the same object in memory, not whether they hold the same bytes.</strong> Two oracle answers are always two different objects, so <code>===</code> between them is always <code>false</code>, even when every byte matches.</p>
+<pre class="wa-code"><code>const a = bytes(16);
+const b = bytes(16);
+a === b        // false: two different arrays
+equal(a, b)    // true: same length, same bytes
+a[0] === b[0]  // true: single bytes are numbers, so === is fine</code></pre>
+  <p>The workspace warns you before running if it sees <code>===</code> between two byte values.</p>
+</section>
+
+<section aria-labelledby="loops">
+  <h2 id="loops">Functions and loops</h2>
+  <p>A loop repeats a block. This one counts the zero bytes of <code>x</code>:</p>
+<pre class="wa-code"><code>let zeros = 0;
+for (let i = 0; i &lt; x.length; i++) {
+  if (x[i] === 0) zeros++;
+}</code></pre>
+  <p><code>for (const block of blocks(c)) { … }</code> visits each block in turn. You can write small functions of your own, inside or outside <code>attack</code>:</p>
+<pre class="wa-code"><code>function lastByte(x) {
+  return x[x.length - 1];
+}</code></pre>
+</section>
+
+<section aria-labelledby="oracle">
+  <h2 id="oracle">Calling the oracle with <code>await</code></h2>
+  <p>The oracle runs outside your sandbox, so each call takes a moment. Put <code>await</code> in front of every oracle call to wait for its answer. Without it you hold a Promise, a placeholder for an answer that has not arrived, and the next line fails.</p>
+<pre class="wa-code"><code>const y = await oracle.f(bytes(16));        // right: y is a Uint8Array
+const p = oracle.f(bytes(16));              // wrong: p is a Promise
+const c = await oracle.lr(m0, m1);          // some oracles take two arguments</code></pre>
+  <p>Each counted call uses one unit of the game’s budget. Going over the budget ends the game as an error, never a win. Some cards list free public tools, such as a public permutation or the SHA-256 padding function. They do not count against the budget.</p>
+  <p>Arguments must have the lengths the card states. A 15-byte message where a 16-byte block is required stops the game with a “Wrong length” message that names both numbers.</p>
+</section>
+
+<section aria-labelledby="answer">
+  <h2 id="answer">Returning an answer</h2>
+  <p>The exercise card states the answer shape. There are four:</p>
+  <ul>
+    <li>Distinguishing games (real or random, left or right): return <code>1</code> or <code>0</code>, as the card defines them.</li>
+    <li>Message forgery: return <code>{ message, tag }</code>. You win only if the message was never sent to <code>oracle.tag</code> and the tag verifies.</li>
+    <li>Ciphertext forgery: return <code>{ ciphertext }</code>. You win only if decryption accepts it and the encryption oracle never returned that exact ciphertext.</li>
+    <li>Collision: return <code>{ x1, x2 }</code>. You win only if <code>x1</code> and <code>x2</code> differ and hash to the same value.</li>
+  </ul>
+  <p><code>{ message, tag }</code> is shorthand for <code>{ message: message, tag: tag }</code>: an object with two named fields. If your function ends without <code>return</code>, the game stops with a message saying so.</p>
+</section>
+
+<section aria-labelledby="results">
+  <h2 id="results">Reading the success rate, the advantage and the interval</h2>
+  <p>A batch plays many independent games, for example 200. The <strong>success rate</strong> is wins ÷ completed games.</p>
+  <p>In a distinguishing game, a coin flip already wins half the time. The page therefore also reports the <strong>advantage</strong>, 2 × success − 1. A guesser scores near 0, a perfect distinguisher scores 1, and a program that is always wrong scores −1. Forgery and collision games report success directly, because guessing a tag or a collision almost never wins.</p>
+  <p>The <strong>95% interval</strong> (a Wilson score interval) is the range of true values consistent with what you measured. After 200 games, a guesser’s advantage typically lands within about ±0.14 of 0. A measured 0.08 is therefore no evidence of an attack. A program that wins all 200 games has a success interval from about 0.981 to 1, or about 0.962 to 1 in advantage. Compare the interval with the value you predicted from your analysis: if the prediction lies outside it, recheck the analysis or the code.</p>
+  <p>A finite run never proves security. A score near 0 means this program did not find an attack, not that no attack exists.</p>
+  <p>Code that throws, returns the wrong shape, goes over budget or runs past the time limit ends the batch as an error. Errors are counted separately and never as wins, and the page does not report a success rate for that batch.</p>
+</section>
+
+<section aria-labelledby="examples">
+  <h2 id="examples">Worked examples</h2>
+  <p>These three constructions are deliberately not in any lab’s exercise list. Read each attack, then predict its result before reading ours. In each, <var>E</var> is AES-128 under a secret key <var>K</var>.</p>
+
+  <h3 id="ex-prf">1. A PRF that zeroes its last byte</h3>
+  <p><strong>Construction.</strong> F<sub>K</sub>(M) is E<sub>K</sub>(M) with its last byte set to 0. <strong>Game.</strong> The oracle <code>f</code> is either F<sub>K</sub> (real, answer 1) or a random function with 16-byte outputs (random, answer 0). <strong>Budget.</strong> 1 query.</p>
+<pre class="wa-code"><code>async function attack(oracle) {
+  const y = await oracle.f(bytes(16));
+  return y[15] === 0 ? 1 : 0;   // a single byte is a number, so === is right here
+}</code></pre>
+  <p><strong>Analysis.</strong> In the real world the last byte is always 0, so the program always answers 1. In the random world the last byte is 0 with probability 1/256, so it wrongly answers 1 that often. Advantage = 1 − 1/256 = 1 − 2<sup>−8</sup>.</p>
+
+  <h3 id="ex-ctr">2. CTR mode that restarts its counter</h3>
+  <p><strong>Construction.</strong> Enc<sub>K</sub>(M) = M ⊕ (E<sub>K</sub>(0) ‖ E<sub>K</sub>(1) ‖ …), with no nonce: every message uses the same keystream. <strong>Game.</strong> The oracle <code>encrypt</code> returns either the real ciphertext (answer 1) or a fresh random string of the same length (answer 0). <strong>Budget.</strong> 2 queries.</p>
+<pre class="wa-code"><code>async function attack(oracle) {
+  const m = bytes(16, 7);
+  const c1 = await oracle.encrypt(m);
+  const c2 = await oracle.encrypt(m);
+  return equal(c1, c2) ? 1 : 0;   // equal, not ===
+}</code></pre>
+  <p><strong>Analysis.</strong> Encryption is deterministic, so in the real world the two ciphertexts match. Two random strings match with probability 2<sup>−128</sup>. Advantage = 1 − 2<sup>−128</sup>. Written as <code>c1 === c2</code>, the same program would always answer 0 and measure an advantage near 0.</p>
+
+  <h3 id="ex-mac">3. A MAC that XORs the blocks before encrypting</h3>
+  <p><strong>Construction.</strong> For a two-block message M = M<sub>1</sub> ‖ M<sub>2</sub>, the tag is T = E<sub>K</sub>(M<sub>1</sub> ⊕ M<sub>2</sub>). <strong>Game.</strong> Message forgery: query <code>oracle.tag</code>, then return a new message and its tag. <strong>Budget.</strong> 1 query.</p>
+<pre class="wa-code"><code>async function attack(oracle) {
+  const a = bytes(16, 1);
+  const b = bytes(16, 2);
+  const t = await oracle.tag(concat(a, b));
+  return { message: concat(b, a), tag: t };   // swapped blocks, same XOR
+}</code></pre>
+  <p><strong>Analysis.</strong> b ⊕ a = a ⊕ b, so the swapped message has the same tag. Because a ≠ b, it is a new message. Success = 1. Choosing a = b would make the swapped message the one already queried, a replay, which never wins.</p>
+</section>
+
+<section aria-labelledby="errors">
+  <h2 id="errors">Common errors and what the page says</h2>
+  <div class="t-table"><table>
+    <thead><tr><th scope="col">Mistake</th><th scope="col">What you see</th><th scope="col">Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Wrong length</td><td>“Wrong length: … must be exactly 16 bytes (1 block), but you sent 15.”</td><td>Check <code>.length</code>; use <code>bytes(16)</code>, <code>slice</code> or <code>blocks</code>.</td></tr>
+      <tr><td>Arrays compared with <code>===</code></td><td>A warning before running: “Use equal(a, b)”.</td><td>Write <code>equal(a, b)</code>.</td></tr>
+      <tr><td>Forgot <code>return</code></td><td>“attack(oracle) finished without returning anything.”</td><td>End with <code>return</code> and the shape on the card.</td></tr>
+      <tr><td>Forgot <code>await</code></td><td>A warning before running, then an error that mentions a Promise.</td><td>Write <code>await oracle.f(…)</code>.</td></tr>
+      <tr><td>Over budget</td><td>“Over budget: this game allows N oracle call(s) …”</td><td>Count your calls, including those inside loops.</td></tr>
+      <tr><td>Infinite loop</td><td>The game stops at the time limit and the batch ends as an error.</td><td>Check the loop’s condition.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every lecture-note exercise opens with a starter that has the right shape but no attack logic. Start from it, step through one game, then run a batch.</p>
+</section>
+<p><a href="#main">Back to the top</a></p>
+</main>
+</body>
+</html>

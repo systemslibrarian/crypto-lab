@@ -2,6 +2,10 @@
 
 [Classroom corrections by lesson](https://crypto-lab.systemslibrarian.dev/learn/student-corrections/) gives students corrected worked examples and explanations for 15 exhibits.
 
+## Write an adversary in JavaScript
+
+[`write-an-adversary/`](write-an-adversary/) teaches the JavaScript a student needs for the Challenge panels in Hidden Bit, MAC Race, AES Modes and Nonce Collision. It covers values, functions and loops, `Uint8Array` and hex, `xor` and blocks, why `===` on byte arrays is a trap, `await` on the oracle, returning an answer, and how to read the success rate, the advantage and the 95% interval. It documents the seven helpers that all four labs put in scope (`hex`, `bytes`, `xor`, `blocks`, `concat`, `equal`, `complement`) and works three examples on constructions that are in no lab's exercise list. Every Challenge panel links to it. It is a static page with no script.
+
 ## Misty Lens block-cipher exercise
 
 [Open the corrected block exercise](https://crypto-lab.systemslibrarian.dev/learn/misty-lens-blocks/) to compare MISTY1 and KASUMI on the same key and block. Deleting a key digit clears the results. Restoring it recomputes both round trips. Save the page as HTML to use it offline.

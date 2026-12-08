@@ -49,7 +49,7 @@ Also built and live on 2026-12-07:
   - DC-net: sender tracing by an observer, an isolating coalition, and a non-isolating control.
   - Patron Shield: query privacy for one server, a biased mask, and colluding servers.
 
-Educational RSA's challenge (textbook RSA against an OAEP control) is built but not yet pushed. Another process was committing to that lab at the same time.
+Educational RSA followed the same evening: textbook RSA against a 2048-bit RSA-OAEP control.
 
 Before a row here is treated as open, check whether the lab's `package.json` already depends on `crypto-lab-hidden-bit`: that is the reliable sign that a challenge exists.
 

@@ -33,6 +33,24 @@
 </ul>
 </section>
 
+<section aria-labelledby="hoang-exercises">
+<h2 id="hoang-exercises">Exercise set: security games from CIS 5371</h2>
+<p>Hidden Bit and MAC Race carry a set of pencil-and-paper security games adapted from V. T. Hoang’s CIS 5371 lecture notes at Florida State University: distinguishing games (PRFs, encryption, collisions) in Hidden Bit, and MAC and ciphertext forgeries in MAC Race, including the NSA’s Dual Counter Mode and the attacks Donescu, Gligor and Wagner published against it in 2001. The lecture notes build on <a href="https://cseweb.ucsd.edu/~mihir/teaching.html">Mihir Bellare’s public lecture notes and videos</a>.</p>
+<p>They are designed to run in three steps:</p>
+<ol>
+<li><strong>In class, on paper.</strong> Print the student worksheet. Students find the property only the real scheme has, or the forgery it allows, and predict the advantage or success probability before writing any code.</li>
+<li><strong>At home, in code.</strong> Students write the attack in Python (the default; it runs in the browser) or JavaScript in the lab’s challenge panel, or with the take-home Python kit on their own computer, and compare the measured value with their prediction.</li>
+<li><strong>Back in class, a demo.</strong> Each program has a “Share my solution” link that carries the code in the part of the address after <code>#</code>, which is never sent to a server. Opening it on the classroom computer loads the program without running it.</li>
+</ol>
+<p>The worked solutions are public, behind “Show solution” in each lab and in the instructor worksheets: the exercises are practice and participation, not graded assessment.</p>
+<ul>
+<li>Hidden Bit: <a href="https://systemslibrarian.github.io/crypto-lab-hidden-bit/#student-adversary">the lab</a> · <a href="https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/">student worksheet</a> · <a href="https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html">instructor worksheet with solutions</a> · <a href="https://systemslibrarian.github.io/crypto-lab-hidden-bit/hidden-bit-python-kit.zip">take-home Python kit</a></li>
+<li>MAC Race: <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/#attack-challenge">the lab</a> · <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/">student worksheet</a> · <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/instructor.html">instructor worksheet with solutions</a> · <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/mac-race-python-kit.zip">take-home Python kit</a></li>
+<li>Dual Counter Mode: P. Donescu, V. D. Gligor and D. Wagner, <a href="https://people.eecs.berkeley.edu/~daw/papers/dcm-prelim.pdf">“A Note on NSA’s Dual Counter Mode of Encryption”</a> (2001). The mode was designed by M. Boyle and C. Salter (NSA).</li>
+</ul>
+<p class="t-credit">Adapted from V. T. Hoang, CIS 5371 lecture notes (FSU).</p>
+</section>
+
 <section aria-labelledby="paths">
 <h2 id="paths">Learning paths</h2>
 <p>The catalog carries <a href="../#learning-paths-band">ordered learning paths</a> of its own, on the hub rather than here: Start Here for someone who has met no cryptography, and four subject journeys. They are a different shape from a module — a sequence of whole exhibits to work through alone, with no discussion questions and no instructor notes — and they are assignable as they stand, by linking the path and naming where to stop.</p>

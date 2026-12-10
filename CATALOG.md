@@ -2230,7 +2230,7 @@ One fixed-size digest commits to a growing set. Prove a certificate is in it —
 
 [`crypto-lab-adaptor-gate`](https://systemslibrarian.github.io/crypto-lab-adaptor-gate/) · Scriptless Scripts · SIGNATURES, PROTOCOLS
 
-One click turns a pre-signature the real BIP-340 verifier rejects into a valid signature, then subtracts the two to read the secret back out — the fact that atomic swaps and PTLC routing are both built on.
+One click turns a pre-signature the real BIP-340 verifier rejects into a valid signature; subtracting the two reads the secret back out. Atomic swaps and PTLC routing are both built on that fact.
 
 - **Card topics (discovery only):** BIP-340, secp256k1, Atomic Swap, PTLC — labels do not establish what any section runs.
 - **Implements:** Schnorr `src/crypto/attacks.ts:8`, secp256k1 `src/crypto/adaptor.ts:156`, SHA-256 `src/crypto/vectors.ts:23`
@@ -2285,7 +2285,7 @@ One click turns a pre-signature the real BIP-340 verifier rejects into a valid s
 
 [`crypto-lab-aegis-gate`](https://systemslibrarian.github.io/crypto-lab-aegis-gate/) · Authenticated Encryption · ENCRYPTION
 
-Trace AEGIS-256 state updates and authentication, then replay a published ciphertext accepted under two different key/associated-data contexts. Compare tag lengths and negative controls.
+Trace the AEGIS-256 cipher's state and authentication, then replay a published ciphertext that is accepted under two different key and associated-data contexts. Compare tag lengths and negative controls.
 
 - **Card topics (discovery only):** AEGIS-256, AES Round Function, 6-State Sponge, Test Vectors — labels do not establish what any section runs.
 - **Implements:** AEGIS-256 `src/aegis.ts:239`, AES `src/aes-round-vis.ts:32`, AES-GCM `src/benchmark.ts:116`
@@ -2452,7 +2452,7 @@ Build AES from field arithmetic through encryption and decryption, break weakene
 
 [`crypto-lab-aes-modes`](https://systemslibrarian.github.io/crypto-lab-aes-modes/) · Block Cipher Modes · ENCRYPTION
 
-ECB, CBC, CTR, GCM, and CCM with live padding oracle attack. Real WebCrypto operations, ECB penguin visualization, and authenticated encryption comparison.
+Encrypt the same data in five AES modes (ECB, CBC, CTR, GCM and CCM), see the ECB penguin leak, run a live padding-oracle attack, and see why authenticated encryption matters. Real WebCrypto.
 
 - **Card topics (discovery only):** AES, AES-GCM, AES-CBC, Authenticated Encryption — labels do not establish what any section runs.
 - **Implements:** AES `src/ccm.ts:32`, AES-CBC `src/cbc.ts:30`, AES-CCM `src/ccm.ts:174`, AES-CTR `src/compare.ts:116`, AES-GCM `src/compare.ts:126`, GHASH `src/forbidden.ts:99`
@@ -2591,7 +2591,7 @@ The paint-mixing picture, then one real X25519 exchange with both sides&rsquo; s
 
 [`crypto-lab-air-stream`](https://systemslibrarian.github.io/crypto-lab-air-stream/) · Mobile Air Interface · ENCRYPTION
 
-Generate 128-EEA1, 128-EEA2 and 128-EEA3 keystream from one key, COUNT, bearer and direction, and check each against the test vectors in its own specification.
+Generate the keystreams that encrypt 4G and 5G radio traffic (128-EEA1, EEA2 and EEA3) from one key and its settings, and check each against the test vectors in its own specification.
 
 - **Card topics (discovery only):** SNOW 3G, ZUC, AES-CTR, 3GPP — labels do not establish what any section runs.
 - **Implements:** AES `src/aes/eea2.ts:18`, SNOW 3G `src/snow/snow3g.ts:120`, ZUC `src/zuc/zuc.ts:69`
@@ -2679,7 +2679,7 @@ Walk Boneh-Shoup's authenticated key exchange: remove one protection at a time a
 
 [`crypto-lab-anamorphic`](https://systemslibrarian.github.io/crypto-lab-anamorphic/) · Receiver-Anamorphic Encryption · ENCRYPTION, PRIVACY
 
-Run one two-point Ristretto ElGamal ciphertext through a surrendered ordinary key and a separate PRF double key, then expose counter reuse, wrong-key and wrong-counter failures, and exactly what the construction does not prove.
+Hide a second message in ElGamal: one Ristretto ciphertext opens under the ordinary key you surrender and under a separate PRF double key. See counter reuse, wrong-key and wrong-counter failures, and exactly what the construction does not prove.
 
 - **Card topics (discovery only):** Anamorphic Encryption, ElGamal, Ristretto255, HMAC-SHA-512 — labels do not establish what any section runs.
 - **Implements:** Anamorphic encryption `src/anamorphic.ts:260`, ElGamal `src/anamorphic.ts:230`, HMAC `src/anamorphic.ts:178`, ristretto255 `src/anamorphic.ts:1`, SHA-256 `src/anamorphic.ts:309`, SHA-512 `src/anamorphic.ts:3`
@@ -2694,7 +2694,7 @@ Run one two-point Ristretto ElGamal ciphertext through a surrendered ordinary ke
 
 [`crypto-lab-ascon`](https://systemslibrarian.github.io/crypto-lab-ascon/) · Lightweight Cryptography · ENCRYPTION, HASHING & KDFS
 
-Explore Ascon-AEAD128, Ascon-Hash256, and avalanche behavior. Reuse a nonce to observe leakage, verify both honest packets, and test ciphertext or tag tampering.
+Encrypt and hash with Ascon's lightweight AEAD and hash, watch the avalanche, reuse a nonce to see what leaks, check two honest packets, and tamper with ciphertext or tags.
 
 - **Card topics (discovery only):** Ascon-AEAD128, Ascon-Hash256, Lightweight Crypto, IoT — labels do not establish what any section runs.
 - **Implements:** AES `src/ui/benchmark.ts:105`, AES-GCM `src/ui/benchmark.ts:103`, Ascon `src/aead.ts:137`, SHA-256 `src/ui/benchmark.ts:111`
@@ -2779,7 +2779,7 @@ Explore Ascon-AEAD128, Ascon-Hash256, and avalanche behavior. Reuse a nonce to o
 
 [`crypto-lab-attestation-gate`](https://systemslibrarian.github.io/crypto-lab-attestation-gate/) · Remote Attestation · PROTOCOLS, PRIVACY
 
-Build and appraise measured-boot quotes, replace the stable key name with computed DAA membership, then execute PCR-bound sealing, authorized recovery, tamper refusal, fixedTPM seed compromise, and post-release exposure.
+Prove what software a machine booted: build and appraise measured-boot quotes, use computed DAA membership in place of a stable key name, then seal to PCRs, recover, refuse tampering, and see fixedTPM seed compromise and post-release exposure.
 
 - **Card topics (discovery only):** TPM 2.0, RATS, Direct Anonymous Attestation, Controlled Linkability, TPM Sealed Storage — labels do not establish what any section runs.
 - **Implements:** AES `src/acts/sealing.ts:94`, AES-CFB `src/tpm/credential.ts:121`, BBS+ `src/daa/protocol.ts:271`, BLS12-381 `src/daa/groups.ts:14`, Direct Anonymous Attestation `src/daa/protocol.ts:384`, ECDH `src/tpm/credential.ts:87`, ECDSA `src/tpm/key.ts:511`, Fiat-Shamir `src/daa/protocol.ts:214`, Hash-to-curve `src/daa/groups.ts:39`, HMAC `src/core/hmac.ts:15`, P-256 `src/acts/sealing.ts:62`, Pairing `src/daa/groups.ts:177`, Schnorr identification `src/daa/protocol.ts:259`, SHA-256 `src/core/hmac.ts:15`
@@ -2855,7 +2855,7 @@ Build and appraise measured-boot quotes, replace the stable key name with comput
 
 [`crypto-lab-attribute-gate`](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) · Attribute-Based Encryption · ENCRYPTION
 
-Run four separate ABE lessons: FAME policy encryption and collusion, bounded FABESA hidden values, RW15 independent issuers bound to one GID, and application-layer epoch gating with owner-assisted header rewrap and rollback checks.
+Encrypt so only people with the right attributes can read: four separate lessons on FAME policy encryption and collusion, bounded FABESA hidden values, RW15 independent issuers bound to one GID, and epoch gating with rewrap and rollback checks.
 
 - **Card topics (discovery only):** FAME CP-ABE, FABESA CP-A2BE, RW15 Multi-Authority ABE, BLS12-381, Collusion Resistance, Partial Policy Hiding, Epoch Gating & DEK Rewrap — labels do not establish what any section runs.
 - **Implements:** AES `src/fabesa/kem.ts:119`, AES-GCM `src/fame/kem.ts:107`, BLS12-381 `src/fabesa/fabesa.ts:29`, Hash-to-curve `src/fabesa/fabesa.ts:200`, HKDF `src/fame/kem.ts:56`, Pairing `src/fame/bls.ts:191`, SHA-256 `src/fame/kem.ts:56`
@@ -2946,7 +2946,7 @@ Run four separate ABE lessons: FAME policy encryption and collusion, bounded FAB
 
 [`crypto-lab-babel-hash`](https://systemslibrarian.github.io/crypto-lab-babel-hash/) · Hash Functions · HASHING & KDFS
 
-SHA-256, SHA3-256, and BLAKE3 side by side with live avalanche visualization, length extension attack demo, and HMAC defense.
+SHA-256, SHA3-256 and BLAKE3 side by side: watch one changed bit scramble each output, run a length-extension attack, and see how HMAC stops it.
 
 - **Card topics (discovery only):** SHA-256, SHA3-256, BLAKE3, HMAC — labels do not establish what any section runs.
 - **Implements:** BLAKE3 `demos/babel-hash/src/crypto/hash.ts:127`, HMAC `demos/babel-hash/src/crypto/hmac.ts:9`, SHA-256 `demos/babel-hash/src/crypto/length-extension.ts:61`, SHA-3 `demos/babel-hash/src/crypto/hash.ts:123`
@@ -2997,7 +2997,7 @@ SHA-256, SHA3-256, and BLAKE3 side by side with live avalanche visualization, le
 
 [`crypto-lab-bb84`](https://systemslibrarian.github.io/crypto-lab-bb84/) · Quantum Key Distribution · POST-QUANTUM, KEY EXCHANGE
 
-A classical BB84 teaching simulation with basis sifting, QBER, and illustrative SHA-256 key derivation for AES-GCM. An optional reconciliation and Toeplitz extraction exercise shows public leakage and an assumed entropy budget; it does not prove finite-key QKD security.
+A classical teaching simulation of BB84 quantum key distribution: compare bases, measure the error rate, and derive an illustrative AES-GCM key. An optional extraction exercise shows public leakage under an assumed entropy budget; it does not prove QKD security.
 
 - **Card topics (discovery only):** Photon Polarization, Basis Sifting, QBER, SHA-256 Key Derivation — labels do not establish what any section runs.
 - **Implements:** AES `src/encrypt.ts:37`, AES-GCM `src/encrypt.ts:37`, BB84 `src/bb84.ts:186`, SHA-256 `src/bb84.ts:175`, Toeplitz extractor `src/teaching.ts:76`
@@ -3053,7 +3053,7 @@ A classical BB84 teaching simulation with basis sifting, QBER, and illustrative 
 
 [`crypto-lab-bcrypt-forge`](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) · Password Hashing · HASHING & KDFS
 
-Bcrypt anatomy, cost factor benchmarking, timing-safe verification, and a real-world breach simulation. The workhorse password hash, dissected.
+Take bcrypt, the workhorse password hash, apart: see its parts, benchmark cost factors, check passwords without timing leaks, and walk through a simulated real-world breach.
 
 - **Card topics (discovery only):** bcrypt, Blowfish, Cost Factor, Timing-Safe — labels do not establish what any section runs.
 - **Implements:** bcrypt `src/lib.ts:20`, MD5 `src/lib.ts:116`, PBKDF2 `src/crypto-client.ts:108`, SHA-256 `src/crypto-worker.ts:75`
@@ -3114,7 +3114,7 @@ Bcrypt anatomy, cost factor benchmarking, timing-safe verification, and a real-w
 
 [`crypto-lab-beacon-lock`](https://systemslibrarian.github.io/crypto-lab-beacon-lock/) · Timelock Encryption · ENCRYPTION, RANDOMNESS
 
-Lock a ciphertext to a future drand round and let the beacon's BLS signature be the decryption key — identity-based encryption whose trusted authority is spread across a threshold of drand beacon operators.
+Lock a message to a future drand round: when the round is published, its BLS signature is the decryption key. Identity-based encryption whose trusted authority is spread across a threshold of drand beacon operators.
 
 - **Card topics (discovery only):** drand quicknet, Boneh-Franklin IBE, BLS12-381, AES-256-GCM — labels do not establish what any section runs.
 - **Implements:** AES `src/core/envelope.ts:46`, AES-GCM `src/core/envelope.ts:46`, BLS signatures `src/core/beacon.ts:37`, BLS12-381 `src/core/bls.ts:24`, Hash-to-curve `src/core/bls.ts:63`, Kyber `src/core/bls.ts:90`, Pairing `src/core/bls.ts:66`, SHA-256 `src/core/beacon.ts:92`
@@ -3170,7 +3170,7 @@ Lock a ciphertext to a future drand round and let the beacon's BLS signature be 
 
 [`crypto-lab-biham-lens`](https://systemslibrarian.github.io/crypto-lab-biham-lens/) · Differential Cryptanalysis · ATTACKS
 
-Compare public differential estimates with instructor-only trails on a toy SPN, track distinct pairs, and recover a last-round subkey. Then verify equivalent FEAL-4 round keys against fresh blocks without recovering its master key.
+Learn differential cryptanalysis on a toy cipher: compare public estimates with instructor-only trails, collect pairs, and recover the last round key. Then verify equivalent FEAL-4 round keys on fresh blocks without recovering its master key.
 
 - **Card topics (discovery only):** Differential Cryptanalysis, SPN, DDT, Chosen-Plaintext — labels do not establish what any section runs.
 - **Implements:** PRESENT `src/crypto/present/present.ts:21`, Toy SPN `src/crypto/spn.ts:95`
@@ -3236,7 +3236,7 @@ Compare public differential estimates with instructor-only trails on a toy SPN, 
 
 [`crypto-lab-bike-vault`](https://systemslibrarian.github.io/crypto-lab-bike-vault/) · Code-Based KEM · POST-QUANTUM
 
-Code-based post-quantum KEM using QC-MDPC codes, Black-Gray-Flip decoding, and side-by-side comparison against ML-KEM. NIST Round 4 candidate, not selected for standardization (NIST IR 8545, March 2025).
+BIKE, a code-based post-quantum key exchange, with its bit-flipping decoder and a comparison with ML-KEM. It reached NIST's fourth round but was not selected (NIST IR 8545, March 2025).
 
 - **Card topics (discovery only):** BIKE, QC-MDPC, Post-Quantum, KEM — labels do not establish what any section runs.
 - **Implements:** AES `src/bike.ts:779`, AES-GCM `src/bike.ts:795`, BIKE `src/bike.ts:252`, SHA-256 `src/bike.ts:244`
@@ -3314,7 +3314,7 @@ Code-based post-quantum KEM using QC-MDPC codes, Black-Gray-Flip decoding, and s
 
 [`crypto-lab-bitcoin-script`](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/) · Bitcoin Script · SIGNATURES
 
-Step a real P2PKH spend through the Script stack machine — valid, wrong-key, forged-signature, and tampered scenarios, with real secp256k1 and HASH160. No backend.
+Step a real Bitcoin P2PKH payment through the Script stack machine: valid, wrong-key, forged-signature and tampered cases, with real secp256k1 and HASH160. No backend.
 
 - **Card topics (discovery only):** secp256k1, P2PKH, ECDSA, Stack Machine — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/engine.ts:301`, HMAC `src/engine.ts:21`, secp256k1 `src/engine.ts:301`, SHA-256 `src/engine.ts:59`
@@ -3343,7 +3343,7 @@ Step a real P2PKH spend through the Script stack machine — valid, wrong-key, f
 
 [`crypto-lab-bitcoin-wallet`](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/) · HD Wallet Mechanics · HASHING & KDFS
 
-Bitcoin wallet pipeline in the browser — secp256k1 keys to P2PKH and P2WPKH addresses via HASH160, plus BIP-39 mnemonics, PBKDF2 seed stretching, and BIP-32 hardened child derivation.
+How a Bitcoin wallet works in your browser: secp256k1 keys become P2PKH and P2WPKH addresses through HASH160, a BIP-39 recovery phrase becomes a seed through PBKDF2, and BIP-32 derives hardened child keys.
 
 - **Card topics (discovery only):** secp256k1, BIP-32, BIP-39, Bech32 — labels do not establish what any section runs.
 - **Implements:** HMAC `src/engine.ts:251`, PBKDF2 `src/engine.ts:187`, secp256k1 `src/engine.ts:10`, SHA-256 `src/engine.ts:41`, SHA-512 `src/engine.ts:192`
@@ -3420,7 +3420,7 @@ Bitcoin wallet pipeline in the browser — secp256k1 keys to P2PKH and P2WPKH ad
 
 [`crypto-lab-blind-hello`](https://systemslibrarian.github.io/crypto-lab-blind-hello/) · TLS Privacy · PROTOCOLS, PRIVACY
 
-TLS 1.3 encrypts everything except the hostname it announces first — seal the ClientHello with real HPKE and see exactly what ECH hides, what it can't, and why it needs encrypted DNS.
+TLS 1.3 encrypts everything except the website name it sends first. Seal that first message with real HPKE and see what Encrypted Client Hello hides, what it can't, and why it needs encrypted DNS.
 
 - **Card topics (discovery only):** TLS 1.3, ECH, HPKE, SNI — labels do not establish what any section runs.
 - **Implements:** DHKEM `src/ech/hub.ts:22`, Encrypted Client Hello `src/ech/ech.ts:44`, HPKE `src/ech/ech.ts:196`
@@ -3485,7 +3485,7 @@ TLS 1.3 encrypts everything except the hostname it announces first — seal the 
 
 [`crypto-lab-blind-oracle`](https://systemslibrarian.github.io/crypto-lab-blind-oracle/) · Homomorphic Encryption · HOMOMORPHIC
 
-A server adds encrypted values with TFHE-rs while the decryption key stays in your browser. See why a client must keep decryption-error feedback private.
+A server adds numbers while they stay encrypted with TFHE-rs, and the decryption key never leaves your browser. See why the client must keep decryption-error feedback private.
 
 - **Card topics (discovery only):** FHE, TFHE-rs, Rust, Encrypted Compute — labels do not establish what any section runs.
 - **Implements:** TFHE `src/clientFhe.ts:51`
@@ -3528,7 +3528,7 @@ A server adds encrypted values with TFHE-rs while the decryption key stays in yo
 
 [`crypto-lab-blind-relay`](https://systemslibrarian.github.io/crypto-lab-blind-relay/) · Metadata Privacy · PRIVACY, PROTOCOLS
 
-Oblivious HTTP splits knowledge between a relay that sees your address and a gateway that sees your request — flip the collusion toggle and watch the guarantee evaporate.
+Oblivious HTTP splits what is known: a relay sees your address and a gateway sees your request. Turn on collusion and watch the privacy guarantee disappear.
 
 - **Card topics (discovery only):** OHTTP, HPKE, Binary HTTP, RFC 9458 — labels do not establish what any section runs.
 - **Implements:** ChaCha20 `src/main.ts:3`, ChaCha20-Poly1305 `src/main.ts:3`, DHKEM `src/main.ts:2`, HKDF `src/ohttp/response.ts:22`, HPKE `vite.config.ts:15`, Poly1305 `src/main.ts:3`, SHA-256 `src/ohttp/response.ts:23`
@@ -3592,7 +3592,7 @@ Oblivious HTTP splits knowledge between a relay that sees your address and a gat
 
 [`crypto-lab-blind-sign`](https://systemslibrarian.github.io/crypto-lab-blind-sign/) · Blind Signatures · SIGNATURES, PRIVACY
 
-Chaum RSA blind signatures and Schnorr EC blind signatures — anonymous e-cash, private voting, and unlinkability proofs. The signer signs without seeing the message.
+Get a message signed without the signer seeing it: Chaum's RSA blind signatures and Schnorr blind signatures, with anonymous e-cash, private voting and proofs of unlinkability.
 
 - **Card topics (discovery only):** Chaum RSA, Schnorr EC, e-Cash, Unlinkability — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/ecblind.ts:1`, RSA `src/blind.ts:39`, RSA-PSS `src/rfc9474.ts:83`, Schnorr `src/main.ts:1170`, SHA-256 `src/blind.ts:265`, SHA-384 `src/rfc9474.ts:53`, SHA-512 `src/ecblind.ts:117`
@@ -3695,7 +3695,7 @@ Compare the AES S-box with small Boolean functions. Read a Walsh spectrum, inspe
 
 [`crypto-lab-broken-trust`](https://systemslibrarian.github.io/crypto-lab-broken-trust/) · Leakage Cryptanalysis · ATTACKS, POST-QUANTUM
 
-Leak one bit of ML-DSA's per-signature masking randomness and the secret subkey becomes the bottom of a hill you can roll down — no lattice reduction. Watch a toy version descend beside real-scale numbers from ePrint 2026/472.
+Leak one bit of ML-DSA's per-signature masking randomness and finding the secret subkey becomes a hill to roll down, with no lattice reduction. Watch a toy version descend beside real-scale numbers from ePrint 2026/472.
 
 - **Card topics (discovery only):** vs. ML-DSA, Bit Leakage, Hill-Climbing, Toy-Scale Only — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index
@@ -3780,7 +3780,7 @@ Leak one bit of ML-DSA's per-signature masking randomness and the secret subkey 
 
 [`crypto-lab-bulletproofs`](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) · Zero-Knowledge Range Proofs · ZERO-KNOWLEDGE
 
-ZK range proofs using Bulletproofs on ristretto255 — 64-bit Pedersen commitments, aggregate proofs over multiple ranges, the inner-product argument, and a tamper-rejection demo.
+Prove a hidden number lies in a range without revealing it: Bulletproofs on ristretto255 with 64-bit Pedersen commitments, combined proofs for several values, the inner-product argument, and a tampered proof rejected.
 
 - **Card topics (discovery only):** Bulletproofs, ristretto255, Range Proofs, Inner-Product Argument — labels do not establish what any section runs.
 - **Implements:** Bulletproofs `src/app.ts:760`, EC point arithmetic `src/crypto/ristretto.ts:66`, Fiat-Shamir `src/crypto/transcript.ts:26`, Pedersen commitment `src/app.ts:16`, ristretto255 `src/crypto/ristretto.ts:53`, Schnorr `src/app.ts:764`, SHA-512 `src/crypto/ristretto.ts:55`
@@ -3893,7 +3893,7 @@ ZK range proofs using Bulletproofs on ristretto255 — 64-bit Pedersen commitmen
 
 [`crypto-lab-card-trick`](https://systemslibrarian.github.io/crypto-lab-card-trick/) · Card-Based MPC · PROTOCOLS, MPC &amp; THRESHOLD
 
-Compute the AND of two private bits with five cards. A secret, uniform cut reveals only the answer under honest play. Change the cut probabilities to measure how much extra information the revealed row provides.
+Compute the AND of two private bits with five playing cards. A secret, uniform cut reveals only the answer under honest play; change the cut probabilities to measure how much extra the revealed row gives away.
 
 - **Card topics (discovery only):** den Boer 1989, Five-Card Trick, Information-Theoretic, Two-Party AND — labels do not establish what any section runs.
 - **Implements:** Five-card trick `src/cards/protocol.ts:2`
@@ -3941,7 +3941,7 @@ Compute the AND of two private bits with five cards. A secret, uniform cut revea
 
 [`crypto-lab-chacha20-stream`](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) · Stream Cipher · ENCRYPTION
 
-Quarter-round stepper, keystream visualizer, nonce reuse attack demo, and encrypt/decrypt playground. ARX design, no AES-NI required.
+Step through ChaCha20's quarter-round, watch its keystream, break it by reusing a nonce, and encrypt your own text. Built from add, rotate and XOR, so it needs no AES hardware.
 
 - **Card topics (discovery only):** ChaCha20, ARX, Nonce Reuse, Keystream — labels do not establish what any section runs.
 - **Implements:** ChaCha20 `src/cipher.ts:14`
@@ -3997,7 +3997,7 @@ Quarter-round stepper, keystream visualizer, nonce reuse attack demo, and encryp
 
 [`crypto-lab-chain-of-trust`](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) · PKI & Certificates · SIGNATURES, PROTOCOLS
 
-X.509 path building vs RFC 5280 validation on a real cross-signed ECDSA hierarchy — build chains yourself, watch a naive builder fail a valid leaf, and see valid signatures rejected.
+Building a certificate chain is not the same as validating it. Build chains yourself on a real cross-signed ECDSA hierarchy, watch a naive builder fail a valid leaf, and see valid signatures rejected under RFC 5280.
 
 - **Card topics (discovery only):** X.509, RFC 5280, ECDSA P-256, nameConstraints — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/pki/certgen.ts:77`, P-256 `src/pki/certgen.ts:20`, SHA-256 `src/pki/certgen.ts:77`
@@ -4046,7 +4046,7 @@ X.509 path building vs RFC 5280 validation on a real cross-signed ECDSA hierarch
 
 [`crypto-lab-ciphertext-mirror`](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) · Post-Quantum Side-Channel · POST-QUANTUM, ATTACKS
 
-An ML-KEM side-channel walkthrough — manipulating ciphertexts through the Fujisaki-Okamoto transform, LDPC decoder behavior, and NTT blinding countermeasures.
+An ML-KEM side-channel walkthrough: manipulate ciphertexts through the Fujisaki-Okamoto transform, see LDPC decoder behavior, and how NTT blinding defends against it.
 
 - **Card topics (discovery only):** ML-KEM, FO Transform, LDPC Decoder, NTT Blinding — labels do not establish what any section runs.
 - **Implements:** Keccak `src/lib/mlkem/sha3.ts:69`, ML-KEM `src/lib/mlkem/fips203.ts:304`, NTT `src/lib/mlkem/fips203.ts:55`, SHA-3 `src/lib/mlkem/sha3.ts:172`, SHAKE `src/lib/mlkem/sha3.ts:180`
@@ -4124,7 +4124,7 @@ An ML-KEM side-channel walkthrough — manipulating ciphertexts through the Fuji
 
 [`crypto-lab-ckks-lab`](https://systemslibrarian.github.io/crypto-lab-ckks-lab/) · Homomorphic Encryption · HOMOMORPHIC
 
-Run bounded CKKS teaching operations for approximate arithmetic, inference, and rescaling; compare FHE schemes and explore a conceptual client-feedback privacy boundary.
+Do approximate arithmetic on encrypted numbers with bounded CKKS teaching operations, including a small inference and rescaling, then compare homomorphic schemes and explore a conceptual client-feedback privacy boundary.
 
 - **Card topics (discovery only):** CKKS, RLWE, Approximate FHE, Encrypted Inference — labels do not establish what any section runs.
 - **Implements:** CKKS `src/toyCkks.ts:209`
@@ -4251,7 +4251,7 @@ Step through exact BigInt arithmetic under RSA and finite-field Diffie–Hellman
 
 [`crypto-lab-cold-boot`](https://systemslibrarian.github.io/crypto-lab-cold-boot/) · DRAM Key Remanence · ATTACKS
 
-Browser-based cold-boot key recovery — a real AES-128 key schedule decayed the way DRAM fades after power loss, then rebuilt from the damaged image alone at 15% and 30% decay, with no plaintext and no ciphertext.
+Recover a key after power loss: a real AES-128 key schedule decayed the way DRAM fades, then rebuilt from the damaged image alone at 15% and 30% decay, with no plaintext and no ciphertext.
 
 - **Card topics (discovery only):** AES-128 Key Expansion, One-Way Decay Model, Key-Schedule Reconstruction — labels do not establish what any section runs.
 - **Implements:** AES `src/cold/decay.ts:20`, SHA-256 `src/cold/sha256.ts:28`
@@ -4265,7 +4265,7 @@ Browser-based cold-boot key recovery — a real AES-128 key schedule decayed the
 
 [`crypto-lab-collision-vault`](https://systemslibrarian.github.io/crypto-lab-collision-vault/) · Hash Collisions · HASHING & KDFS, ATTACKS
 
-Verify published MD5 and SHA-1 collision pairs, then compare full-round SHA-256 and SHA-3 digests. Separate panels check a published 36-step SHA-256 pair and a 2026 collision in Neulaser, an NGCC round-one hash candidate.
+Check real published MD5 and SHA-1 collisions, then compare full-round SHA-256 and SHA-3. Separate panels check a published 36-step SHA-256 pair and a 2026 collision in Neulaser, an NGCC round-one hash candidate.
 
 - **Card topics (discovery only):** MD5, SHA-1, SHAttered, Chosen-Prefix Collision — labels do not establish what any section runs.
 - **Implements:** MD5 `demos/collision-vault/src/hashing/md5.ts:18`, SHA-1 `demos/collision-vault/src/hashing/trace.ts:111`, SHA-256 `demos/collision-vault/src/hashing/index.ts:79`, SHA-3 `demos/collision-vault/src/hashing/sha3.ts:9`, SHA-512 `demos/collision-vault/src/hashing/index.ts:81`
@@ -4345,7 +4345,7 @@ Verify published MD5 and SHA-1 collision pairs, then compare full-round SHA-256 
 
 [`crypto-lab-commit-gate`](https://systemslibrarian.github.io/crypto-lab-commit-gate/) · Commitment Schemes · PROTOCOLS, ZERO-KNOWLEDGE
 
-Compare hash and Pedersen commitments, verify openings and homomorphic addition, then test a sealed-bid auction and a coin flip where a participant selectively withholds an opening.
+Lock in a value now and reveal it later: compare hash and Pedersen commitments, check openings, add commitments together, then play a sealed-bid auction and a coin flip where one player selectively withholds their opening.
 
 - **Card topics (discovery only):** Hash Commitment, Pedersen, Binding & Hiding, Homomorphic — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/pedersen.ts:52`, P-256 `src/pedersen.ts:138`, Pedersen commitment `src/pedersen.ts:219`, SHA-256 `src/hashcommit.ts:46`
@@ -4408,7 +4408,7 @@ Compare hash and Pedersen commitments, verify openings and homomorphic addition,
 
 [`crypto-lab-compression-leak`](https://systemslibrarian.github.io/crypto-lab-compression-leak/) · Length Oracle · ATTACKS, ENCRYPTION
 
-Compress a secret beside an attacker-controlled guess, then encrypt with AES-GCM. Measure real ciphertext lengths and test why separating compression contexts changes the leak.
+Compress a secret next to a guess the attacker controls, then encrypt it with AES-GCM. Watch real ciphertext lengths leak the secret, and see how compressing them separately changes the leak.
 
 - **Card topics (discovery only):** AES-256-GCM, gzip, BREACH Pattern, Length Oracle — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/oracle.ts:20`, AES-GCM `src/crypto/oracle.ts:20`
@@ -4457,7 +4457,7 @@ Mine a low-difficulty block, compare simulated double-spend races with their pre
 
 [`crypto-lab-context-ward`](https://systemslibrarian.github.io/crypto-lab-context-ward/) · Context Injection · ATTACKS, PROTOCOLS
 
-Seals an agent's context window into a SHA-256 hash chain with role-separated HMAC seals and Ed25519 tool attestations, then shows injected content passing every check while the agent is compromised anyway.
+Seal an AI agent's context window into a SHA-256 hash chain with role-separated HMAC seals and Ed25519 tool attestations, then watch injected content pass every check while the agent is compromised anyway.
 
 - **Card topics (discovery only):** SHA-256 Chain, HMAC-SHA-256, HKDF, Ed25519 — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/primitives.ts:43`, HKDF `src/primitives.ts:28`, HMAC `src/primitives.ts:16`, SHA-256 `src/primitives.ts:12`
@@ -4540,7 +4540,7 @@ Seals an agent's context window into a SHA-256 hash chain with role-separated HM
 
 [`crypto-lab-corrupted-oracle`](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) · Backdoored RNG · ATTACKS, RANDOMNESS
 
-Compare four sample statistics across HMAC-DRBG, a ChaCha20-based generator and a simplified Dual_EC model. A predictable sample can pass all four tests, and a random sample can fail one.
+Run four randomness tests on three generators, including a simplified model of the backdoored Dual_EC. A predictable sample can pass all four tests, and a random sample can fail one.
 
 - **Card topics (discovery only):** Dual_EC_DRBG, HMAC-DRBG, ChaCha20-DRBG, P-256 — labels do not establish what any section runs.
 - **Implements:** ChaCha20 `src/algorithms/chacha20-drbg.ts:58`, EC point arithmetic `src/algorithms/dual-ec-drbg.ts:106`, HMAC `src/algorithms/hmac-drbg.ts:18`, HMAC-DRBG `src/algorithms/hmac-drbg.ts:54`, P-256 `src/algorithms/dual-ec-drbg.ts:29`, SHA-256 `src/algorithms/chacha20-drbg.ts:151`
@@ -4582,7 +4582,7 @@ Compare four sample statistics across HMAC-DRBG, a ChaCha20-based generator and 
 
 [`crypto-lab-covert-channel-studio`](https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/) · Covert Channels · STEGANOGRAPHY, ATTACKS
 
-The same bits moved eleven ways — DNS labels, ICMP echoes, inter-arrival gaps, packet order, cache lines — each scored by a cited detector. Then a warden closes several channels while their anomaly score falls, leaving no record.
+The same bits sent eleven hidden ways, from DNS labels and ICMP echoes to timing gaps, packet order and cache lines, each scored by a cited detector. A warden then closes several while their anomaly score falls, leaving no record.
 
 - **Card topics (discovery only):** Storage & Timing, Protocol Hopping, Flush+Reload, Active Warden — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index
@@ -4838,7 +4838,7 @@ BBS selective disclosure over BLS12-381, checked against draft-14 vectors. Revea
 
 [`crypto-lab-curve-lens`](https://systemslibrarian.github.io/crypto-lab-curve-lens/) · Elliptic Curves · KEY EXCHANGE
 
-Point addition, scalar multiplication, and live ECDH across P-256, Curve25519, secp256k1, and brainpoolP256r1, whose RFC 5639 seeds it recomputes from π and e. Reconstruct P-256's seed from the timestamp-based recipe disclosed in October 2026, with the remaining provenance questions explained.
+Add and multiply points and run live ECDH on four widely used curves. Recompute brainpool's seeds from π and e, and rebuild P-256's seed from the recipe disclosed in October 2026, with the open questions explained.
 
 - **Card topics (discovery only):** brainpoolP256r1, Curve25519, ECDH, P-256 — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/curve.ts:105`, ECDH `src/realcurve.ts:313`, P-256 `src/realcurve.ts:1`, secp256k1 `src/realcurve.ts:90`, X25519 `src/realcurve.ts:257`
@@ -4887,7 +4887,7 @@ Point addition, scalar multiplication, and live ECDH across P-256, Curve25519, s
 
 [`crypto-lab-curve448`](https://systemslibrarian.github.io/crypto-lab-curve448/) · High-Security Curves · KEY EXCHANGE, SIGNATURES
 
-X448 key exchange and Ed448 signatures side by side with Curve25519 and Ed25519, covering the 224-bit security tier for long-lived keys.
+X448 key exchange and Ed448 signatures beside Curve25519 and Ed25519: the 224-bit security level for keys that must last a long time.
 
 - **Card topics (discovery only):** X448, Ed448, RFC 7748, RFC 8032 — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/main.ts:846`, Ed448 `src/main.ts:1035`, SHA-512 `src/hashdemo.ts:34`, SHAKE `src/hashdemo.ts:52`, X25519 `src/main.ts:928`, X448 `src/main.ts:1012`
@@ -4956,7 +4956,7 @@ X448 key exchange and Ed448 signatures side by side with Curve25519 and Ed25519,
 
 [`crypto-lab-dc-net`](https://systemslibrarian.github.io/crypto-lab-dc-net/) · Anonymous Broadcast · PRIVACY, PROTOCOLS
 
-Cancel five participants’ pairwise XOR masks to reveal one anonymous public message, compare observer and coalition views, then execute collisions, jamming, dropout, commitment, reuse and later-disclosure failures.
+Five participants' pairwise XOR masks cancel to reveal one anonymous public message. Compare what an observer and a coalition see, then run collisions, jamming, dropout, commitment, reuse and later-disclosure failures.
 
 - **Card topics (discovery only):** DC-net, Pairwise XOR, Coalition Views, Disruption — labels do not establish what any section runs.
 - **Implements:** DC-net `src/dcnet/round.ts:171`, SHA-256 `src/dcnet/commitment.ts:148`
@@ -5014,7 +5014,7 @@ Cancel five participants’ pairwise XOR masks to reveal one anonymous public me
 
 [`crypto-lab-dead-sea-cipher`](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) · Historical Cipher · HISTORICAL
 
-Explore substitution, affine, and polyalphabetic ciphers from Atbash through Vigenère, then compare modern AES-256-GCM. Encrypt, decrypt, rank all affine keys, and recover keys from known letter pairs.
+Try classic ciphers from Atbash to Vigenère, then compare modern AES-256-GCM. Encrypt, decrypt, rank every affine key, and recover keys from a few known letter pairs.
 
 - **Card topics (discovery only):** Substitution, Affine Cipher, Vigenère, Atbash — labels do not establish what any section runs.
 - **Implements:** AES `demos/dead-sea-cipher/src/ciphers/aes.ts:74`, AES-CTR `demos/dead-sea-cipher/src/ciphers/ghash.ts:118`, AES-GCM `demos/dead-sea-cipher/src/ciphers/aes.ts:80`, Affine cipher `demos/dead-sea-cipher/src/ciphers/affine.ts:16`, Caesar cipher `demos/dead-sea-cipher/src/analysis/caesar-crack.ts:15`, GHASH `demos/dead-sea-cipher/src/ciphers/ghash.ts:82`, One-time pad `demos/dead-sea-cipher/src/ciphers/otp.ts:8`, PBKDF2 `demos/dead-sea-cipher/src/ciphers/aes.ts:49`, Vigenere cipher `demos/dead-sea-cipher/src/ciphers/vigenere.ts:11`
@@ -5066,7 +5066,7 @@ Explore substitution, affine, and polyalphabetic ciphers from Atbash through Vig
 
 [`crypto-lab-dedup-vault`](https://systemslibrarian.github.io/crypto-lab-dedup-vault/) · Encrypted Deduplication · ENCRYPTION, PRIVACY, ATTACKS
 
-Compare fresh-key, local message-locked and server-aided encryption for equal files; measure deduplication and dictionary pressure, then separate possession, authorization, deletion, revocation and rotation.
+Store identical encrypted files once: compare fresh-key, message-locked and server-aided encryption, measure deduplication and dictionary pressure, then separate possession, authorization, deletion, revocation and rotation.
 
 - **Card topics (discovery only):** Message-Locked Encryption, AES-CTR, AES-SIV, VOPRF — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aes.ts:74`, AES-CTR `src/crypto/aes.ts:74`, AES-SIV `src/crypto/aes.ts:115`, Message-Locked Encryption `src/crypto/aes.ts:57`, OPRF `src/crypto/voprf.ts:208`, P-256 `src/crypto/voprf.ts:85`, SHA-256 `src/crypto/bytes.ts:72`
@@ -5165,7 +5165,7 @@ Interactive Diffie-Hellman key exchange, then a live man-in-the-middle attack on
 
 [`crypto-lab-dilithium-reject`](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) · ML-DSA Internals · POST-QUANTUM, SIGNATURES
 
-An ML-DSA rejection-sampling lab with live acceptance histograms, rejection-reason breakdowns, and the signing-time tradeoff that keeps lattice signatures secure.
+Watch ML-DSA throw away and retry signatures that would leak information about the key: live acceptance histograms, why each attempt was rejected, and the signing-time cost that keeps lattice signatures secure.
 
 - **Card topics (discovery only):** ML-DSA, Rejection Sampling, FIPS 204, Timing Tradeoffs — labels do not establish what any section runs.
 - **Implements:** ML-DSA `src/mldsa-primitives.ts:6`, NTT `src/real-sign.ts:164`, SHA-256 `src/mldsa-primitives.ts:74`, SHAKE `src/real-sign.ts:25`
@@ -5228,7 +5228,7 @@ An ML-DSA rejection-sampling lab with live acceptance histograms, rejection-reas
 
 [`crypto-lab-dilithium-seal`](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) · Post-Quantum Signatures · POST-QUANTUM, SIGNATURES
 
-CRYSTALS-Dilithium (ML-DSA) digital signatures in the browser. Generate lattice-based key pairs, sign documents, and verify — all post-quantum safe.
+Make post-quantum key pairs, sign documents and verify signatures with ML-DSA (formerly CRYSTALS-Dilithium), NIST's lattice-based signature standard.
 
 - **Card topics (discovery only):** ML-DSA, FIPS 204, CRYSTALS-Dilithium, Lattice — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/bench/runner.ts:111`, ML-DSA `src/crypto/mldsa.ts:47`, SHA-256 `src/crypto/seal.ts:49`
@@ -5296,7 +5296,7 @@ CRYSTALS-Dilithium (ML-DSA) digital signatures in the browser. Generate lattice-
 
 [`crypto-lab-distance-bounding`](https://systemslibrarian.github.io/crypto-lab-distance-bounding/) · Proximity Authentication · PROTOCOLS, ATTACKS
 
-Run the verifier-nonce Hancke–Kuhn rapid-bit protocol with exact timing and probability arithmetic, then contrast ordinary relays, mafia pre-asking, distance fraud, channel noise, and broken assumptions.
+Prove you are physically close by answering challenge bits fast (Hancke–Kuhn), with exact timing and probability arithmetic, then contrast ordinary relays, mafia pre-asking, distance fraud, channel noise and broken assumptions.
 
 - **Card topics (discovery only):** Hancke–Kuhn, Distance Bounding, Mafia Fraud, Exact Probabilities — labels do not establish what any section runs.
 - **Implements:** HMAC `src/db/sha256.ts:113`, SHA-256 `src/db/sha256.ts:40`
@@ -5358,7 +5358,7 @@ Run the verifier-nonce Hancke–Kuhn rapid-bit protocol with exact timing and pr
 
 [`crypto-lab-dkg-gate`](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) · Distributed Key Generation · PROTOCOLS, MPC & THRESHOLD
 
-Pedersen/GJKR dealerless key generation — n parties Feldman-deal to each other, public complaints disqualify cheating dealers, and the sharings sum into one t-of-n key nobody ever held. Includes the rushing-adversary bias attack and its fix.
+Several parties create one shared t-of-n key with no trusted dealer, and nobody ever holds the whole key. Public complaints remove cheating parties, and a bias attack by a last-moving party is shown with its fix.
 
 - **Card topics (discovery only):** Pedersen DKG, GJKR 1999, Feldman VSS, ristretto255 — labels do not establish what any section runs.
 - **Implements:** Feldman VSS `src/dkg/dkg.ts:32`, Hash-to-curve `src/dkg/group.ts:29`, Pedersen commitment `src/dkg/pedersen.ts:29`, ristretto255 `src/dkg/group.ts:13`, SHA-512 `src/dkg/testutil.ts:12`
@@ -5393,7 +5393,7 @@ Pedersen/GJKR dealerless key generation — n parties Feldman-deal to each other
 
 [`crypto-lab-dnssec-chain`](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/) · Authenticated Denial · PROTOCOLS
 
-The PKI that has to sign statements about names which do not exist. Validate a real captured chain from the IANA anchor, then walk an NSEC3 zone the denial proofs gave away.
+DNSSEC has to sign statements about names that do not exist. Validate a real captured chain from the IANA root anchor, then list a zone's names from the NSEC3 proofs meant to deny them.
 
 - **Card topics (discovery only):** DNSSEC, NSEC3, RRSIG, Zone Walking — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/dnssec/crypto.ts:221`, Ed25519 `src/dnssec/crypto.ts:244`, Ed448 `src/vectors/rfc.ts:88`, P-256 `src/dnssec/crypto.ts:160`, RSA `src/dnssec/crypto.ts:78`, SHA-1 `src/dnssec/crypto.ts:51`, SHA-256 `src/dnssec/crypto.ts:53`, SHA-384 `src/dnssec/crypto.ts:55`
@@ -5452,7 +5452,7 @@ The PKI that has to sign statements about names which do not exist. Validate a r
 
 [`crypto-lab-downgrade-wire`](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/) · Downgrade Attacks · POST-QUANTUM, KEY EXCHANGE, ATTACKS
 
-Strip X25519MLKEM768 from a TLS 1.3 ClientHello and watch two PQ-capable endpoints agree on classical X25519 — then turn on the Finished MAC and watch transcript binding abort the same strip.
+Remove the post-quantum option from a TLS 1.3 hello and watch two post-quantum-capable sides fall back to classical X25519. Then turn on the Finished check and watch the handshake catch the same trick.
 
 - **Card topics (discovery only):** TLS 1.3, Transcript Binding, X25519MLKEM768, Downgrade — labels do not establish what any section runs.
 - **Implements:** HKDF `src/negotiation/transcript.ts:18`, HMAC `src/negotiation/transcript.ts:19`, ML-KEM `src/kex/mlkem768.ts:21`, SHA-256 `src/negotiation/transcript.ts:60`, TLS 1.3 `src/negotiation/handshake.ts:62`, X25519 `src/kex/x25519.ts:27`
@@ -5586,7 +5586,7 @@ Real payroll differential privacy keeps distinguishing advantage bounded; an exp
 
 [`crypto-lab-drbg-arena`](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) · CSPRNG · RANDOMNESS
 
-Explore HMAC_DRBG, CTR_DRBG, and Hash_DRBG state and reseeding. Compare statistical tests, including a signed monobit exercise, and distinguish plausible output from seed freshness and credited entropy.
+Look inside NIST's three random-bit generators (HMAC, CTR and Hash DRBG): their state and reseeding. Statistical tests can show output looks random; they cannot show the seed was fresh or carried the entropy claimed.
 
 - **Card topics (discovery only):** HMAC_DRBG, CTR_DRBG, Hash_DRBG, NIST SP 800-90A — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/utils.ts:56`, AES-CBC `src/crypto/utils.ts:62`, CTR-DRBG `src/crypto/ctr-drbg.ts:25`, HMAC `src/crypto/hmac-drbg.ts:20`, HMAC-DRBG `src/crypto/hmac-drbg.ts:20`, SHA-256 `src/crypto/utils.ts:38`, SHA-512 `src/crypto/utils.ts:43`
@@ -5682,7 +5682,7 @@ Explore HMAC_DRBG, CTR_DRBG, and Hash_DRBG state and reseeding. Compare statisti
 
 [`crypto-lab-drift-key`](https://systemslibrarian.github.io/crypto-lab-drift-key/) · Fuzzy Extractor · HASHING &amp; KDFS
 
-Recover the same key from readings within the correction radius: a code-offset secure sketch over hand-built BCH codes, HKDF-SHA-256, and a bound on the secrecy public helper data can cost.
+Get the same key back from noisy readings, as long as they stay within the correction radius: a code-offset secure sketch over hand-built BCH codes, HKDF-SHA-256, and a bound on the secrecy the public helper data can cost.
 
 - **Card topics (discovery only):** Fuzzy Extractor, Code-Offset Sketch, BCH, HKDF-SHA-256 — labels do not establish what any section runs.
 - **Implements:** BCH `src/crypto/bch.ts:62`, Fuzzy extractor `src/crypto/sketch.ts:53`, HKDF `src/crypto/kdf.ts:34`, SHA-256 `src/crypto/kdf.ts:34`
@@ -5738,7 +5738,7 @@ Recover the same key from readings within the correction radius: a code-offset s
 
 [`crypto-lab-dvd-scramble`](https://systemslibrarian.github.io/crypto-lab-dvd-scramble/) · CSS Stream Cipher · ATTACKS, ENCRYPTION
 
-Break the two-LFSR Content Scrambling System: guess the smaller register, let algebra fix the rest, enumerate 65,536 seeds against known bytes, then verify the key on 32 unseen ones.
+Break the DVD Content Scrambling System built from two LFSRs: guess the smaller register, let algebra fix the rest, try all 65,536 seeds against known bytes, then confirm the key on 32 unseen ones.
 
 - **Card topics (discovery only):** CSS, LFSR, Known-Plaintext, Key Recovery — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index
@@ -5774,7 +5774,7 @@ Break the two-LFSR Content Scrambling System: guess the smaller register, let al
 
 [`crypto-lab-e91`](https://systemslibrarian.github.io/crypto-lab-e91/) · Entanglement-Based QKD · KEY EXCHANGE
 
-Simulate E91, estimate a CHSH Bell statistic, and test how biased coincidence selection can mislead a Bell check. The model does not prove finite-key or device-independent security.
+Simulate E91 entanglement-based key distribution, estimate a CHSH Bell statistic, and see how biased selection of coincidences can mislead a Bell check. The model does not prove finite-key or device-independent security.
 
 - **Card topics (discovery only):** E91, Entanglement, CHSH Bell Test, QKD — labels do not establish what any section runs.
 - **Implements:** E91 `src/engine.ts:375`
@@ -5833,7 +5833,7 @@ Simulate E91, estimate a CHSH Bell statistic, and test how biased coincidence se
 
 [`crypto-lab-ecdsa-forge`](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) · Digital Signatures · SIGNATURES, ATTACKS
 
-ECDSA on secp256k1 and P-256 with sign/verify workflows, RFC 6979 deterministic nonces, and the classic nonce-reuse private-key recovery attack.
+Sign and verify ECDSA on secp256k1 and P-256, see deterministic nonces (RFC 6979), and recover a private key from signatures that reused a nonce.
 
 - **Card topics (discovery only):** ECDSA, secp256k1, RFC 6979, Nonce Reuse — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/ecdsa.ts:218`, ECDSA `src/attack.ts:13`, HMAC `src/rfc6979.ts:72`, P-256 `src/ecdsa.ts:2`, secp256k1 `src/ecdsa.ts:1`, SHA-256 `src/rfc6979.ts:67`
@@ -5881,7 +5881,7 @@ ECDSA on secp256k1 and P-256 with sign/verify workflows, RFC 6979 deterministic 
 
 [`crypto-lab-ed25519-forge`](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) · Digital Signatures · SIGNATURES
 
-Keypair generation, signing, and signature verification — deterministic nonces, tamper detection, the ZIP215 cofactor pitfall, and 64-byte compact signatures.
+Make an Ed25519 key, then sign and verify. See why its nonces are deterministic, how tampering is caught, the ZIP215 verification pitfall, and why signatures are only 64 bytes.
 
 - **Card topics (discovery only):** Ed25519, EdDSA, Deterministic Nonces, ZIP215, Cofactor — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/forge.ts:63`, ECDSA `src/ecdsa-ui.ts:53`, Ed25519 `src/ecdsa.ts:192`, P-256 `src/ecdsa.ts:25`, SHA-256 `src/ecdsa.ts:52`
@@ -5937,7 +5937,7 @@ Keypair generation, signing, and signature verification — deterministic nonces
 
 [`crypto-lab-rsa-educational`](https://systemslibrarian.github.io/crypto-lab-rsa-educational/) · Public-Key Cryptography · ENCRYPTION, SIGNATURES
 
-Textbook RSA on real small numbers — key generation, encryption, decryption, and signatures — with live weak-key factoring, a projected 2048-bit factoring cost, and a separate WebCrypto RSA-OAEP comparison. Real BigInt math, no backend.
+RSA on small real numbers: make keys, encrypt, decrypt and sign. Factor a weak key live, see the projected 2048-bit factoring cost, and compare real RSA-OAEP. All the math runs in your browser.
 
 - **Card topics (discovery only):** RSA, Key Generation, Modular Exponentiation, OAEP — labels do not establish what any section runs.
 - **Implements:** RSA `src/rsa/textbook.ts:21`, RSA-OAEP `src/rsa/oaep.ts:18`
@@ -5999,7 +5999,7 @@ Textbook RSA on real small numbers — key generation, encryption, decryption, a
 
 [`crypto-lab-elgamal-plain`](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) · Public-Key Encryption · ENCRYPTION, HOMOMORPHIC
 
-Taher ElGamal's 1985 scheme with fresh ephemeral randomness, multiplicative homomorphism, and ciphertext rerandomization across toy and RFC 3526 groups.
+Taher ElGamal's 1985 encryption: fresh randomness every time, multiplying ciphertexts multiplies messages, and re-randomizing a ciphertext without changing its message, in toy and RFC 3526 groups.
 
 - **Card topics (discovery only):** ElGamal, RFC 3526 Group 14, Homomorphism, Re-randomization — labels do not establish what any section runs.
 - **Implements:** Baby-step giant-step `src/attacks.ts:35`, ElGamal `src/attacks.ts:1`, HMAC `src/authenticated.ts:83`, SHA-256 `src/authenticated.ts:62`
@@ -6163,7 +6163,7 @@ A real Double Ratchet exchange with a genuinely opaque wire, then a modelled end
 
 [`crypto-lab-enigma-forge`](https://systemslibrarian.github.io/crypto-lab-enigma-forge/) · Rotor Machine · HISTORICAL, ATTACKS
 
-Full mechanical Enigma — rotors with double-stepping, plugboard, and reflector — plus the crib-based Bombe break that exploits the flaw that no letter ever maps to itself.
+A full mechanical Enigma with double-stepping rotors, plugboard and reflector, plus the Bombe's crib-based break, which exploits the flaw that no letter ever encrypts to itself.
 
 - **Card topics (discovery only):** Enigma, Rotors, Plugboard, Bombe — labels do not establish what any section runs.
 - **Implements:** Enigma `src/break/bombe.ts:19`
@@ -6212,7 +6212,7 @@ Full mechanical Enigma — rotors with double-stepping, plugboard, and reflector
 
 [`crypto-lab-entropy-collapse`](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) · Randomness Failures · RANDOMNESS, ATTACKS
 
-Restore two copies of a VM snapshot and watch an honest, standards-conformant HMAC_DRBG emit identical session keys from both — the seed, not the generator, is the whole game.
+Restore two copies of a VM snapshot and watch an honest, standards-conformant random generator (HMAC_DRBG) produce identical session keys in both. The seed, not the generator, decides everything.
 
 - **Card topics (discovery only):** HMAC_DRBG, Seed Provenance, VM Cloning, Nonce Reuse — labels do not establish what any section runs.
 - **Implements:** HMAC `src/crypto/hmac.ts:6`, HMAC-DRBG `src/crypto/hmac_drbg.ts:27`, SHA-256 `src/crypto/hmac.ts:6`
@@ -6261,7 +6261,7 @@ Restore two copies of a VM snapshot and watch an honest, standards-conformant HM
 
 [`crypto-lab-envelope-kms`](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) · Envelope Encryption · ENCRYPTION, KEY EXCHANGE, PROTOCOLS
 
-Explore RFC 3394/5649 AES key wrap, DEK/KEK rotation, AES-GCM context binding, and caller authorization before unwrap. Search a bounded key-handle model for disclosure witnesses, then replay found traces with real AES-KW and verify recovered material with AES-GCM. Compare static and key-evolving HMAC audit logs under logger compromise, suffix forgery, truncation, checkpoints, and external freshness evidence.
+Wrap data keys under a master key with AES key wrap, rotate them, bind context with AES-GCM, and check who may unwrap. Search a bounded model for leaks, replay them with real AES-KW, and compare audit logs when the logger is compromised.
 
 - **Card topics (discovery only):** RFC 3394, AES Key Wrap, DEK/KEK, Key Rotation, HMAC-SHA-256 — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aead.ts:9`, AES-CTR `src/security/properties.ts:90`, AES-GCM `src/crypto/aead.ts:9`, AES-KW `src/crypto/aes-kw.ts:78`, HKDF `src/crypto/kdf.ts:1`, HMAC `src/kms/forward-secure-log.ts:220`, SHA-256 `src/crypto/kdf.ts:1`
@@ -6352,7 +6352,7 @@ Explore RFC 3394/5649 AES key wrap, DEK/KEK rotation, AES-GCM context binding, a
 
 [`crypto-lab-export-grade`](https://systemslibrarian.github.io/crypto-lab-export-grade/) · Export-Controlled Cipher · ATTACKS, ENCRYPTION
 
-Run real TETRA TEA1, trace its 80-bit key into a 32-bit working register, recover that register in a browser-sized window, then extrapolate the rate your own browser measured out to 2^80 and 2^128 and set it beside the published attacks on full-round AES.
+Run real TETRA TEA1 radio encryption, watch its 80-bit key get cut to a 32-bit register, and recover that register in a browser-sized search. Then scale your browser's speed to 80- and 128-bit keys beside published attacks on full AES.
 
 - **Card topics (discovery only):** TEA1, TETRA, Key Reduction, Brute Force, Cost Extrapolation, vs. AES — labels do not establish what any section runs.
 - **Implements:** TEA1 `src/tea1/core.ts:93`
@@ -6407,7 +6407,7 @@ Run real TETRA TEA1, trace its 80-bit key into a 32-bit working register, recove
 
 [`crypto-lab-exposure-notification`](https://systemslibrarian.github.io/crypto-lab-exposure-notification/) · Contact Tracing · PROTOCOLS, PRIVACY
 
-Browser-based exposure notification as deployed in 2020 — the Apple/Google key schedule beside the DP-3T designs on real HKDF, HMAC-SHA-256 and AES, matching done on the phone, and the two things the cryptography cannot stop: a relayed identifier and a linkable day.
+Exposure notification as deployed in 2020: the Apple/Google key schedule beside the DP-3T designs on real HKDF, HMAC-SHA-256 and AES, matching on the phone, and what the cryptography cannot stop: a relayed identifier and a linkable day.
 
 - **Card topics (discovery only):** HKDF-SHA-256, HMAC-SHA-256, AES-128, Apple/Google Schedule, DP-3T, On-Device Matching — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/primitives.ts:38`, AES-CTR `src/crypto/primitives.ts:38`, HKDF `src/crypto/hkdf.ts:16`, HMAC `src/crypto/primitives.ts:22`, SHA-256 `src/crypto/primitives.ts:18`
@@ -6485,7 +6485,7 @@ Seven classical factoring methods run on the same integer. Some benefit from spe
 
 [`crypto-lab-falcon-seal`](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) · Post-Quantum Signatures · POST-QUANTUM, SIGNATURES
 
-Compact NTRU lattice signatures with Fast Fourier Sampling, side-by-side comparison against ML-DSA and SLH-DSA, and implementation security warnings.
+Falcon's compact lattice signatures, built on NTRU and fast Fourier sampling, compared with ML-DSA and SLH-DSA, with warnings about how implementations go wrong.
 
 - **Card topics (discovery only):** Falcon, FN-DSA, NTRU, FFT Sampling, Post-Quantum — labels do not establish what any section runs.
 - **Implements:** Babai rounding `src/babai.ts:32`, Falcon `src/falcon.ts:187`, NTRU `src/trapdoor.ts:303`, NTT `src/ntt.ts:45`, SHA-256 `src/falcon.ts:141`
@@ -6561,7 +6561,7 @@ Compact NTRU lattice signatures with Fast Fourier Sampling, side-by-side compari
 
 [`crypto-lab-feistel-forge`](https://systemslibrarian.github.io/crypto-lab-feistel-forge/) · Feistel Networks · ENCRYPTION
 
-Real DES stepped round by round, where the round function need not be invertible — and DES's is not. Then double DES falls to meet-in-the-middle, and a 64-bit block collides at the birthday bound.
+Step through real DES round by round and see why its round function need not be invertible (DES's is not). Then break double DES with meet-in-the-middle and watch a 64-bit block collide at the birthday bound.
 
 - **Card topics (discovery only):** DES, Feistel Network, Meet-in-the-Middle, Sweet32 — labels do not establish what any section runs.
 - **Implements:** DES `src/attacks/lubyRackoff.ts:46`
@@ -6621,7 +6621,7 @@ Real DES stepped round by round, where the round function need not be invertible
 
 [`crypto-lab-fhe-arena`](https://systemslibrarian.github.io/crypto-lab-fhe-arena/) · Homomorphic Encryption · HOMOMORPHIC
 
-Explore toy BFV integer homomorphic encryption with addition, multiplication, a noise-budget visualizer, relinearization, and polynomial-coefficient packing. BGV and production SIMD batching are discussed, not implemented.
+Add and multiply encrypted integers with a toy BFV scheme and watch the noise budget run down. Covers relinearization and coefficient packing; BGV and production SIMD batching are discussed, not implemented.
 
 - **Card topics (discovery only):** Toy BFV, RLWE, Noise Budget, Coefficient Packing — labels do not establish what any section runs.
 - **Implements:** BFV `src/toyFhe.ts:132`
@@ -6692,7 +6692,7 @@ Explore toy BFV integer homomorphic encryption with addition, multiplication, a 
 
 [`crypto-lab-fold-gate`](https://systemslibrarian.github.io/crypto-lab-fold-gate/) · Folding Schemes · PROTOCOLS, ZERO-KNOWLEDGE
 
-Combining two satisfying R1CS instances leaves a computable cross term; relax the system with a slack scalar and an error vector to absorb it, and one folded instance stands in for all of them.
+Fold two proofs into one: combining two satisfying R1CS instances leaves a computable cross term, and relaxing the system with a slack scalar and an error vector absorbs it, so one folded instance stands in for all of them.
 
 - **Card topics (discovery only):** Nova NIFS, Relaxed R1CS, Pedersen Commitment, ristretto255 — labels do not establish what any section runs.
 - **Implements:** Hash-to-curve `src/commit/pedersen.ts:10`, Pedersen commitment `src/attack/r-first.ts:1`, ristretto255 `src/commit/pedersen.ts:1`, SHA-512 `src/nifs/transcript.ts:26`
@@ -6740,7 +6740,7 @@ Combining two satisfying R1CS instances leaves a computable cross term; relax th
 
 [`crypto-lab-format-ward`](https://systemslibrarian.github.io/crypto-lab-format-ward/) · Format-Preserving Encryption · ENCRYPTION
 
-Run FF1 and FF3-1 format-preserving encryption, a tiny-domain codebook attack, and format-only matching of invented records. Compare retained shapes with padded authenticated encryption.
+Encrypt data so it keeps its format with FF1 and FF3-1, break a tiny domain with a codebook attack, and match invented records by format alone. Compare what is kept with padded authenticated encryption.
 
 - **Card topics (discovery only):** FF1, FF3-1, AES-256, Tokenization — labels do not establish what any section runs.
 - **Implements:** AES `src/ff1.ts:47`, AES-CBC `src/ff1.ts:150`, AES-GCM `src/reidentification.ts:62`, FF1 `src/attack.ts:23`
@@ -6826,7 +6826,7 @@ Run FF1 and FF3-1 format-preserving encryption, a tiny-domain codebook attack, a
 
 [`crypto-lab-frodo-vault`](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) · Post-Quantum KEM · POST-QUANTUM
 
-Conservative post-quantum KEM using plain LWE with no ring structure. LWE from first principles, error distribution, and side-by-side comparison against ML-KEM.
+A cautious post-quantum key exchange built on plain learning-with-errors, without the extra structure ML-KEM uses. Learn LWE from first principles, see the error distribution, and compare it with ML-KEM.
 
 - **Card topics (discovery only):** FrodoKEM, LWE, Lattice, Post-Quantum — labels do not establish what any section runs.
 - **Implements:** FrodoKEM `src/frodo-kem.ts:54`, LWE `src/math.ts:173`, ML-KEM `src/frodo-kem.ts:63`, SHA-256 `src/main.ts:244`
@@ -6895,7 +6895,7 @@ Conservative post-quantum KEM using plain LWE with no ring structure. LWE from f
 
 [`crypto-lab-frost-threshold`](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) · Threshold Signatures · SIGNATURES, PROTOCOLS, MPC & THRESHOLD
 
-A browser-based FROST (RFC 9591) walkthrough where any qualified signer subset can produce one standard Ed25519 signature without key reassembly.
+Any approved group of signers produces one standard Ed25519 signature together, without ever reassembling the private key. A browser walkthrough of FROST (RFC 9591).
 
 - **Card topics (discovery only):** FROST (RFC 9591), Ed25519, Nonce Commitments, VSS Commitments — labels do not establish what any section runs.
 - **Implements:** BLS signatures `src/ats/bls-ats.ts:224`, BLS12-381 `src/ats/bls-ats.ts:20`, Ed25519 `src/exhibits/attacks.ts:31`, FROST `crate/src/round2.rs:54`, Hash-to-curve `src/ats/bls-ats.ts:163`, Pairing `src/ats/bls-ats.ts:205`, SHA-512 `src/exhibits/attacks.ts:75`, Shamir secret sharing `src/exhibits/attacks.ts:105`, Sum-check `src/exhibits/aggregate-flow.ts:157`
@@ -7070,7 +7070,7 @@ Encrypt a vector, issue a key that releases a weighted sum and what that answer 
 
 [`crypto-lab-garbled-gate`](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) · Secure MPC · PROTOCOLS, MPC & THRESHOLD
 
-Yao’s Garbled Circuits — gate-by-gate garbling, oblivious transfer for input wires, and the Millionaire’s Problem solved end-to-end. The foundational two-party MPC protocol.
+Two people learn who is richer without revealing their wealth, using Yao's garbled circuits: garble each gate, and use oblivious transfer for the inputs. The founding two-party computation protocol.
 
 - **Card topics (discovery only):** Garbled Circuits, Oblivious Transfer, Free XOR, Two-Party MPC — labels do not establish what any section runs.
 - **Implements:** AES `src/yao.ts:236`, AES-GCM `src/yao.ts:240`, Ed25519 `src/yao.ts:1`, Garbled circuits `src/main.ts:17`, SHA-256 `src/yao.ts:255`
@@ -7125,7 +7125,7 @@ Yao’s Garbled Circuits — gate-by-gate garbling, oblivious transfer for input
 
 [`crypto-lab-gg20-wallet`](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/) · Threshold ECDSA · PROTOCOLS, MPC & THRESHOLD
 
-GG20 threshold ECDSA — Paillier encryption, distributed key generation, and joint signing without any party holding the full private key. The protocol behind Fireblocks and Coinbase MPC.
+Several parties sign with one ECDSA key that none of them ever holds in full: GG20 threshold signing with Paillier encryption and distributed key generation. The protocol behind Fireblocks and Coinbase MPC.
 
 - **Card topics (discovery only):** GG20, Paillier, secp256k1, Distributed Key Generation — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/gg20.ts:342`, Paillier `src/gg20.ts:219`, secp256k1 `src/gg20.ts:7`, SHA-256 `src/gg20.ts:347`
@@ -7197,7 +7197,7 @@ GG20 threshold ECDSA — Paillier encryption, distributed key generation, and jo
 
 [`crypto-lab-ggh-trapdoor`](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/) · Post-Quantum Cryptanalysis · POST-QUANTUM, ATTACKS
 
-The same lattice has two bases. Rounding with the private basis reliably recovers the message in this experiment. The skewed public basis can also succeed for some errors. Then two attacks read the secret off the shape of GGH's own randomness.
+Two bases for one lattice: rounding with the private basis reliably recovers the message here, and the skewed public basis can also succeed for some errors. Two attacks then read the secret off the shape of GGH's own randomness.
 
 - **Card topics (discovery only):** GGH, Babai Round-Off, LLL, Nguyen-Regev — labels do not establish what any section runs.
 - **Implements:** GGH `src/lattice/keygen.ts:72`
@@ -7300,7 +7300,7 @@ Commit a sample API key and delete it two commits later. Compare a scan of the c
 
 [`crypto-lab-glass-box`](https://systemslibrarian.github.io/crypto-lab-glass-box/) · White-Box Crypto · ATTACKS, ENCRYPTION
 
-Chow-style white-box AES-128 built from your key as 2,032 encoded lookup tables, then attacked twice: differential computation analysis pulls the key from execution traces, and BGE step A1 strips the table encodings.
+Chow-style white-box AES-128 hides your key inside 2,032 encoded lookup tables, then two attacks get it out: differential computation analysis reads the key from execution traces, and BGE step A1 strips the encodings.
 
 - **Card topics (discovery only):** White-Box AES, Chow 2002, DCA, BGE Attack — labels do not establish what any section runs.
 - **Implements:** AES `src/aes/aes-ref.ts:162`, White-box AES `src/lab.worker.ts:64`
@@ -7432,7 +7432,7 @@ Compare two 32-byte keys using four checks on their bytes. A browser-generated k
 
 [`crypto-lab-grover`](https://systemslibrarian.github.io/crypto-lab-grover/) · Post-Quantum Cryptanalysis · POST-QUANTUM, ATTACKS
 
-Amplitude amplification and oracle phase kickback for symmetric-key search, with live probability oscillation and concrete key-size impact (AES-128 to AES-256).
+See how Grover's quantum search speeds up guessing a secret key: watch the chance of the right answer rise and fall, and why that moves AES-128 users to AES-256.
 
 - **Card topics (discovery only):** Grover's Algorithm, Amplitude Amplification, Phase Kickback, AES Key Search — labels do not establish what any section runs.
 - **Implements:** AES `src/aes-impact.ts:71`, Grover's algorithm `src/grover.ts:73`
@@ -7474,7 +7474,7 @@ Amplitude amplification and oracle phase kickback for symmetric-key search, with
 
 [`crypto-lab-harvest-timeline`](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) · Migration Planning · POST-QUANTUM, PRIVACY
 
-The planning half of harvest-now-decrypt-later: which assets in a fleet cross a CRQC, what each year of delay costs, and what a migration actually reaches when you execute one.
+The planning side of harvest-now-decrypt-later: which systems would be exposed once a quantum computer can break their keys, what each year of delay costs, and how far a real migration actually gets.
 
 - **Card topics (discovery only):** Mosca Inequality, CRQC Scenarios, Cost of Delay, PQC Migration — labels do not establish what any section runs.
 - **Implements:** AES `src/rekey.ts:197`, AES-GCM `src/rekey.ts:215`, RSA `src/rekey.ts:101`, SHA-256 `src/rekey.ts:198`
@@ -7542,7 +7542,7 @@ The planning half of harvest-now-decrypt-later: which assets in a fleet cross a 
 
 [`crypto-lab-harvest-vault`](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) · Quantum Threat · POST-QUANTUM, PRIVACY
 
-Could a session recorded today still be sensitive when a quantum computer can decrypt it? Compare its shelf life with the time needed to migrate. A later upgrade protects future sessions while an existing recording keeps its original protection.
+Could a session recorded today still matter when a quantum computer can decrypt it? Compare how long it stays sensitive with how long migration takes. A later upgrade protects future sessions, not recordings already made.
 
 - **Card topics (discovery only):** HNDL, Mosca's Theorem, Q-Day Timeline, PQC Migration — labels do not establish what any section runs.
 - **Implements:** AES `src/transcript.ts:230`, AES-GCM `src/transcript.ts:230`, Diffie-Hellman `src/transcript.ts:64`, HKDF `src/transcript.ts:112`, Ring-LWE `src/lattice.ts:28`, SHA-256 `src/transcript.ts:98`
@@ -7719,7 +7719,7 @@ Find shortened-hash collisions, test an insecure hash-then-MAC composition, and 
 
 [`crypto-lab-hash-zoo`](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) · Hash Construction · HASHING & KDFS
 
-SHA-256 vs SHA3-256 vs BLAKE3 internals — live avalanche analysis, Merkle-Damgård/sponge/tree construction diagrams, and timing benchmarks.
+Look inside SHA-256, SHA3-256 and BLAKE3: watch one changed bit scramble each output, compare how each is built, and time them.
 
 - **Card topics (discovery only):** SHA-256, SHA3-256, BLAKE3, Merkle-Damgård — labels do not establish what any section runs.
 - **Implements:** AES `src/blockcipher/dm.ts:21`, BLAKE3 `src/hasher.ts:175`, Davies-Meyer `src/blockcipher/dm.ts:22`, Keccak `src/hasher.ts:172`, MD5 `src/hasher.ts:145`, SHA-1 `src/hasher.ts:146`, SHA-256 `src/hasher.ts:265`, SHA-3 `src/hasher.ts:169`
@@ -7783,7 +7783,7 @@ SHA-256 vs SHA3-256 vs BLAKE3 internals — live avalanche analysis, Merkle-Damg
 
 [`crypto-lab-hawk`](https://systemslibrarian.github.io/crypto-lab-hawk/) · Post-Quantum Signatures · POST-QUANTUM, SIGNATURES
 
-A HAWK case study covering integer reference signing and verification, discrete Gaussian sampling, and the July 2026 withdrawal from NIST's additional-signatures process.
+A case study of the HAWK signature: integer reference signing and verification, discrete Gaussian sampling, and its July 2026 withdrawal from NIST's additional-signatures process.
 
 - **Card topics (discovery only):** HAWK, Lattice Signatures, Gaussian Sampling, Withdrawn July 2026 — labels do not establish what any section runs.
 - **Implements:** Babai rounding `src/main.ts:959`, Falcon `src/gaussian.ts:248`, Gaussian mechanism `src/gaussian.ts:108`, ML-DSA `src/hawk.ts:982`, SHA-256 `src/hawk.ts:139`
@@ -7949,7 +7949,7 @@ Encrypt a card number under a weak password, then decrypt it under every wrong p
 
 [`crypto-lab-hostile-paths`](https://systemslibrarian.github.io/crypto-lab-hostile-paths/) · Perfectly Secure Message Transmission · PROTOCOLS, MPC &amp; THRESHOLD, PRIVACY
 
-Send one field symbol over independently modeled hostile paths: compare naive Shamir interpolation with Welch–Berlekamp correction, vary observation, modification and loss, and compute exact one-round and interactive topology boundaries.
+Send one symbol over independently modeled hostile paths: compare naive Shamir interpolation with Welch–Berlekamp error correction, vary observation, modification and loss, and compute exact one-round and interactive limits.
 
 - **Card topics (discovery only):** Shamir Sharing, Reed-Solomon, Welch–Berlekamp, PSMT — labels do not establish what any section runs.
 - **Implements:** Reed-Solomon `src/psmt/decoder.ts:37`, Shamir secret sharing `src/psmt/protocol.ts:131`
@@ -7998,7 +7998,7 @@ Send one field symbol over independently modeled hostile paths: compare naive Sh
 
 [`crypto-lab-hpke-envelope`](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/) · Hybrid Encryption · ENCRYPTION, KEY EXCHANGE, SIGNATURES, ATTACKS
 
-RFC 9180 with every stage exposed, plus an executable Auth recipient-key KCI forgery beside a bounded identity- and context-bound Base-HPKE + Ed25519 Sign-then-Encrypt comparison with explicit evidence limits.
+HPKE (RFC 9180) with every stage shown. Run a real key-compromise impersonation forgery against Auth mode, and compare a bounded Base-mode HPKE plus Ed25519 sign-then-encrypt design, with its evidence limits stated.
 
 - **Card topics (discovery only):** DHKEM X25519, HKDF-SHA256, AES-GCM, RFC 9180, Auth KCI, Sign-then-Encrypt — labels do not establish what any section runs.
 - **Implements:** AES `src/hpke/aead.ts:35`, AES-GCM `src/hpke/aead.ts:54`, ChaCha20 `src/hpke/aead.ts:51`, ChaCha20-Poly1305 `src/hpke/aead.ts:51`, DHKEM `src/hpke/hpke.ts:14`, Diffie-Hellman `src/hpke/dhkem.ts:22`, Ed25519 `src/signcryption/ste.ts:325`, HKDF `src/hpke/kdf.ts:7`, HPKE `src/hpke/consts.ts:62`, Poly1305 `src/hpke/aead.ts:51`, SHA-256 `src/hpke/kdf.ts:8`, Sign-then-Encrypt `src/signcryption/ste.ts:311`, X25519 `src/hpke/dhkem.ts:10`
@@ -8059,7 +8059,7 @@ RFC 9180 with every stage exposed, plus an executable Auth recipient-key KCI for
 
 [`crypto-lab-hqc-timing`](https://systemslibrarian.github.io/crypto-lab-hqc-timing/) · Post-Quantum Side-Channel · POST-QUANTUM, ATTACKS
 
-A synthetic model inspired by weight-dependent timing in HQC's historical BCH decoder. Compare timing distributions with and without the weight-dependent term.
+A synthetic timing model inspired by HQC's historical BCH decoder, whose run time depended on the error weight. Compare timing distributions with and without that weight-dependent term.
 
 - **Card topics (discovery only):** vs. HQC, Wafo-Tapa 2020, Timing Oracle, Modelled Decode Time — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index
@@ -8145,7 +8145,7 @@ A cache-channel simulation inspired by HQC decryption-oracle attacks, using a re
 
 [`crypto-lab-hqc-vault`](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) · Code-Based KEM · POST-QUANTUM
 
-Explore an illustrative HQC-style KEM with quasi-cyclic arithmetic, Reed-Muller/Reed-Solomon decoding, and AES-GCM messaging. Compare published 2026 HQC sizes with BIKE and ML-KEM; the small browser model retains an older FO tag and is not current-spec HQC.
+Explore an illustrative HQC-style key exchange, its error-correcting codes and AES-GCM messaging, and compare published 2026 HQC sizes with BIKE and ML-KEM. The small browser model keeps an older FO tag and is not current-spec HQC.
 
 - **Card topics (discovery only):** HQC, Reed-Muller, Reed-Solomon, Post-Quantum — labels do not establish what any section runs.
 - **Implements:** AES `src/main.ts:735`, AES-GCM `src/hqc.ts:409`, HQC `src/budget.ts:8`, SHA-256 `src/hqc.ts:261`
@@ -8249,7 +8249,7 @@ Explore an illustrative HQC-style KEM with quasi-cyclic arithmetic, Reed-Muller/
 
 [`crypto-lab-https-padlock`](https://systemslibrarian.github.io/crypto-lab-https-padlock/) · What the Padlock Means · PROTOCOLS, SIGNATURES
 
-Takes apart a certificate a real site presented, lets you break each of its four checks in turn, then shows a flawless certificate for a lookalike domain that passes every one. Reads captured certificates; it never connects to a site.
+Take apart a certificate a real site presented, break each of its four checks in turn, then watch a flawless certificate for a lookalike domain pass every one. Reads captured certificates; it never connects to a site.
 
 - **Card topics (discovery only):** X.509, ECDSA P-256, RFC 5280 Subset, ClientHello Bytes Only — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/pki/path.ts:86`, SHA-256 `src/pki/parse.ts:114`, X25519 `src/tls/clienthello.ts:282`
@@ -8295,7 +8295,7 @@ Takes apart a certificate a real site presented, lets you break each of its four
 
 [`crypto-lab-hybrid-guide`](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) · Hybrid PQC · POST-QUANTUM, KEY EXCHANGE
 
-Explore simulated hybrid component compromise, then run a real X25519 public-input collision and compare secret-only with context-bound key derivation. ML-KEM remains a model.
+Simulate one half of a hybrid key exchange being broken, then run a real X25519 public-input collision and compare deriving keys from secrets only versus binding the context. ML-KEM remains a model.
 
 - **Card topics (discovery only):** KEM Combiner, X25519, Modelled ML-KEM, Public Context Binding — labels do not establish what any section runs.
 - **Implements:** AES `src/engine.ts:99`, AES-GCM `src/engine.ts:115`, Diffie-Hellman `src/context.ts:23`, HKDF `src/context.ts:34`, SHA-256 `src/engine.ts:50`, X25519 `src/context.ts:25`
@@ -8359,7 +8359,7 @@ Explore simulated hybrid component compromise, then run a real X25519 public-inp
 
 [`crypto-lab-hybrid-pqc`](https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/) · Hybrid Key Exchange & Signatures · POST-QUANTUM, KEY EXCHANGE
 
-Compare classical, post-quantum, and hybrid key exchange and signatures. Break one component to test session-key recovery and new-message forgery; same-message strong unforgeability is a separate limitation. Real X25519, ML-KEM-768, Ed25519, ML-DSA-65. No backend.
+Compare classical, post-quantum and hybrid key exchange and signatures. Break one half to test whether session keys or new forged messages fall; same-message strong unforgeability is a separate limitation. Real X25519, ML-KEM-768, Ed25519 and ML-DSA-65. No backend.
 
 - **Card topics (discovery only):** X25519, ML-KEM-768, Ed25519, ML-DSA-65 — labels do not establish what any section runs.
 - **Implements:** Diffie-Hellman `src/crypto/kem.ts:76`, Ed25519 `src/crypto/sign.ts:13`, HKDF `src/crypto/kem.ts:79`, ML-DSA `src/crypto/attack.ts:118`, ML-KEM `src/crypto/attack.ts:64`, SHA-256 `src/crypto/kem.ts:19`, X25519 `src/crypto/kem.ts:57`
@@ -8419,7 +8419,7 @@ Compare classical, post-quantum, and hybrid key exchange and signatures. Break o
 
 [`crypto-lab-hybrid-sign`](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) · Composite Signatures · POST-QUANTUM, SIGNATURES
 
-Run Ed25519 + ML-DSA-65 with an older draft-16 combiner. RFC 10073 is now published; this demo does not claim RFC conformance.
+Sign with Ed25519 and ML-DSA-65 together using an older draft-16 combiner. RFC 10073 is now published; this demo does not claim to conform to it.
 
 - **Card topics (discovery only):** Ed25519, ML-DSA-65, Composite Signatures, IETF LAMPS — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/composite.ts:182`, ML-DSA `src/composite.ts:172`, SHA-512 `src/primitives.ts:6`
@@ -8480,7 +8480,7 @@ Run Ed25519 + ML-DSA-65 with an older draft-16 combiner. RFC 10073 is now publis
 
 [`crypto-lab-hybrid-wire`](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) · Hybrid Key Exchange · KEY EXCHANGE
 
-Combine real X25519 and ML-KEM-768 in a custom teaching handshake, then step through an encrypted chat. Compare its key combiner with the standardized TLS 1.3 hybrid group; this demo is not wire-compatible with TLS.
+Combine classical X25519 and post-quantum ML-KEM-768 in a teaching handshake, then chat over it. Compare its key combiner with TLS 1.3's standard hybrid; this demo does not interoperate with real TLS.
 
 - **Card topics (discovery only):** X25519, ML-KEM-768, HKDF-SHA256, AES-256-GCM — labels do not establish what any section runs.
 - **Implements:** AES `demos/hybrid-wire/src/crypto/security.ts:50`, AES-GCM `demos/hybrid-wire/src/crypto/security.ts:52`, HKDF `demos/hybrid-wire/src/crypto/hybrid.ts:59`, ML-KEM `demos/hybrid-wire/src/crypto/mlkem768.ts:12`, X25519 `demos/hybrid-wire/src/crypto/x25519.ts:17`
@@ -8534,7 +8534,7 @@ Combine real X25519 and ML-KEM-768 in a custom teaching handshake, then step thr
 
 [`crypto-lab-ibe-gate`](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) · Identity-Based Encryption · ENCRYPTION
 
-Run Boneh-Franklin IBE and bounded Type-3 HIBE, then compare PKI, IBE, and Huang–Wong-style certificateless key ownership across Type-I and Type-II compromise cases.
+Use an identity as a public key with Boneh-Franklin IBE and a bounded hierarchical version, then compare who controls keys under PKI, IBE and Huang–Wong-style certificateless designs across Type-I and Type-II compromise.
 
 - **Card topics (discovery only):** Boneh-Franklin, HIBE, Certificateless, Key Escrow — labels do not establish what any section runs.
 - **Implements:** BLS12-381 `src/pairing.ts:11`, Boneh-Franklin IBE `src/main.ts:1610`, ECDSA `src/certificateless.ts:405`, Hash-to-curve `src/pairing.ts:58`, HIBE `src/hibe.ts:177`, HMAC `src/certificateless.ts:142`, P-256 `src/certificateless.ts:405`, Pairing `src/ibe.ts:176`, RSA `src/certificateless.ts:252`, RSA-OAEP `src/certificateless.ts:252`, SHA-256 `src/certificateless.ts:128`
@@ -8597,7 +8597,7 @@ Run Boneh-Franklin IBE and bounded Type-3 HIBE, then compare PKI, IBE, and Huang
 
 [`crypto-lab-icy-dvrf`](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/) · Distributed VRF · MPC & THRESHOLD, RANDOMNESS
 
-A t-of-n distributed VRF: partial evaluations proven with Chaum-Pedersen DLEQ under one shared challenge, aggregating to a constant-size 128-byte proof whether three parties contribute or three hundred.
+A t-of-n distributed random function anyone can verify: each partial result is proven with Chaum-Pedersen DLEQ, and they combine into one 128-byte proof whether three parties take part or three hundred.
 
 - **Card topics (discovery only):** DVRF, Chaum-Pedersen DLEQ, ristretto255, FROST Nonces — labels do not establish what any section runs.
 - **Implements:** Hash-to-curve `src/dvrf/group.ts:60`, ristretto255 `src/dvrf/group.ts:13`, SHA-512 `src/dvrf/group.ts:77`, Shamir secret sharing `src/dvrf/protocol.ts:50`
@@ -8646,7 +8646,7 @@ A t-of-n distributed VRF: partial evaluations proven with Chaum-Pedersen DLEQ un
 
 [`crypto-lab-ipsec-ike`](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/) · IKEv2 / ESP Packet Flow · KEY EXCHANGE, PROTOCOLS
 
-Apply an ordered SPD, run a four-message PSK IKEv2 exchange, derive two simplex Child SAs, then protect real IPv4 bytes with ESP AES-GCM while exercising mode negotiation, replay handling, deletion, and rekey.
+Build an IPsec VPN tunnel step by step: apply the security policy, run an IKEv2 handshake with a shared key, derive one-way keys for each direction, then encrypt real IP packets, with replay protection and rekeying.
 
 - **Card topics (discovery only):** IKEv2, ESP, AES-GCM-16, Anti-Replay — labels do not establish what any section runs.
 - **Implements:** AES `src/protocol/primitives.ts:45`, AES-GCM `src/protocol/primitives.ts:45`, Diffie-Hellman `src/protocol/ike.ts:573`, HMAC `src/protocol/primitives.ts:19`, IKEv2 `src/protocol/ike-wire.ts:91`, IPsec ESP `src/protocol/esp.ts:149`, SHA-256 `src/protocol/primitives.ts:19`, X25519 `src/protocol/x25519.ts:17`
@@ -8710,7 +8710,7 @@ Apply an ordered SPD, run a four-message PSK IKEv2 exchange, derive two simplex 
 
 [`crypto-lab-iron-letter`](https://systemslibrarian.github.io/crypto-lab-iron-letter/) · Asymmetric Encryption · ENCRYPTION, PRIVACY
 
-Compare Iron Letter’s ECIES-style P-256 profile and RSA-OAEP for sealed messages. A separate 5G tab generates SUCI Profile A, checks a tampered subscriber identity, and shows which routing fields remain clear.
+Seal a message to a public key two ways, an ECIES-style P-256 scheme and RSA-OAEP, and compare. A 5G tab conceals a phone's subscriber identity (SUCI), catches a tampered one, and shows which routing fields stay visible.
 
 - **Card topics (discovery only):** ECIES-style P-256, RSA-OAEP, AES-256-GCM, SUCI Profile A — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/ecies.ts:153`, AES-CTR `src/crypto/suci.ts:104`, AES-GCM `src/crypto/ecies.ts:142`, ECDH `src/crypto/ecies.ts:204`, ECDSA `src/crypto/mitm.ts:16`, HKDF `src/crypto/ecies.ts:134`, HMAC `src/crypto/suci.ts:92`, P-256 `src/crypto/mitm.ts:16`, RSA `src/crypto/selftest.ts:20`, RSA-OAEP `src/crypto/rsa.ts:78`, SHA-256 `src/crypto/ecies.ts:142`, X25519 `src/crypto/suci.ts:117`
@@ -8776,7 +8776,7 @@ Compare Iron Letter’s ECIES-style P-256 profile and RSA-OAEP for sealed messag
 
 [`crypto-lab-iron-serpent`](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) · Block Cipher · ENCRYPTION
 
-The Serpent block cipher — AES finalist with a deeper security margin. Avalanche analysis, a security-margin (round-count) view, and side-by-side AES comparison.
+Serpent, the AES finalist built with a wider safety margin. Watch the avalanche effect, see how many rounds stand between it and known attacks, and compare it with AES.
 
 - **Card topics (discovery only):** Serpent, AES-256, SPN — labels do not establish what any section runs.
 - **Implements:** AES `demos/iron-serpent/src/benchmark.ts:86`, AES-GCM `demos/iron-serpent/src/benchmark.ts:82`, Argon2 `demos/iron-serpent/src/kdf.ts:48`, HKDF `demos/iron-serpent/src/mac.ts:17`, HMAC `demos/iron-serpent/src/mac.ts:42`, Serpent `demos/iron-serpent/src/serpent-ctr.ts:13`, SHA-256 `demos/iron-serpent/src/mac.ts:25`
@@ -8841,7 +8841,7 @@ The Serpent block cipher — AES finalist with a deeper security margin. Avalanc
 
 [`crypto-lab-isogeny-atlas`](https://systemslibrarian.github.io/crypto-lab-isogeny-atlas/) · Supersingular Isogeny Graph · POST-QUANTUM
 
-A real supersingular isogeny graph over GF(431²), computed live from the modular polynomials, with the seven open problems of isogeny crypto drawn as paths, cycles, and endomorphisms.
+A real supersingular isogeny graph over GF(431²), computed live from the modular polynomials, with the seven open problems of isogeny cryptography drawn as paths, cycles and endomorphisms.
 
 - **Card topics (discovery only):** Isogeny Graphs, Modular Polynomials, Endomorphism Rings, Toy CGL-inspired Walk — labels do not establish what any section runs.
 - **Implements:** Isogeny walk `src/math/walk.ts:203`
@@ -8947,7 +8947,7 @@ A real supersingular isogeny graph over GF(431²), computed live from the modula
 
 [`crypto-lab-isogeny-gate`](https://systemslibrarian.github.io/crypto-lab-isogeny-gate/) · Post-Quantum Isogeny · POST-QUANTUM
 
-Elliptic-curve isogenies with a toy CSIDH over GF(419), supersingular graph walks, the Castryck-Decru break of SIDH, and ongoing SQIsign research, with mathematical assumptions distinguished from implementation leakage.
+Walk graphs of related elliptic curves with a toy CSIDH, see the Castryck-Decru break of SIDH, and follow ongoing SQIsign research, keeping mathematical assumptions apart from implementation leakage.
 
 - **Card topics (discovery only):** SIDH, CSIDH, SQIsign, Castryck-Decru — labels do not establish what any section runs.
 - **Implements:** CSIDH `src/graph.ts:22`, EC point arithmetic `src/ec.ts:106`, Isogeny walk `src/csidh.ts:92`
@@ -9003,7 +9003,7 @@ Elliptic-curve isogenies with a toy CSIDH over GF(419), supersingular graph walk
 
 [`crypto-lab-j-uniward`](https://systemslibrarian.github.io/crypto-lab-j-uniward/) · Steganography · STEGANOGRAPHY
 
-A foundational adaptive JPEG steganography benchmark using Universal Wavelet Relative Distortion. Its placement-cost model guides DCT embedding; it does not measure detector success or prove undetectability.
+A foundational benchmark for hiding data in JPEG images: J-UNIWARD scores where a change is least noticeable and embeds there. It does not measure detector success or prove the hiding is undetectable.
 
 - **Card topics (discovery only):** J-UNIWARD, DCT, Wavelet Distortion, Adaptive Embedding — labels do not establish what any section runs.
 - **Implements:** AES `src/stc-keys.ts:37`, AES-CTR `src/stc-keys.ts:37`, HKDF `src/kdf.ts:14`, HMAC `src/steg/Embedder.ts:168`, PBKDF2 `src/kdf.ts:45`, SHA-256 `src/kdf.ts:23`
@@ -9052,7 +9052,7 @@ A foundational adaptive JPEG steganography benchmark using Universal Wavelet Rel
 
 [`crypto-lab-jevil`](https://systemslibrarian.github.io/crypto-lab-jevil/) · Few-Time Signatures · SIGNATURES, HASHING & KDFS
 
-Explore the polynomial geometry behind the Jevil few-time signature proposal. The paper uses a degree-four extension of Goldilocks, and the demo also offers a base-field mode.
+Explore the polynomial geometry behind Jevil, a proposed few-time signature. The paper works over a degree-four extension of the Goldilocks field; the demo also offers a base-field mode.
 
 - **Card topics (discovery only):** Jevil, Hash-Based, Goldilocks Field, Lagrange Interpolation — labels do not establish what any section runs.
 - **Implements:** SHAKE `src/hash.ts:34`
@@ -9115,7 +9115,7 @@ Explore the polynomial geometry behind the Jevil few-time signature proposal. Th
 
 [`crypto-lab-jwt-forge`](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) · Token Forgery · ATTACKS, SIGNATURES
 
-Compare vulnerable and hardened demo verifiers for JWT signatures and time claims. The lesson leaves issuer, audience, token type, replay, and permissions to application policy.
+Compare a vulnerable and a hardened demo JWT verifier on signatures and time claims. Issuer, audience, token type, replay and permissions are left to the application's own policy.
 
 - **Card topics (discovery only):** JWT, JWS, alg:none, HS/RS Key Confusion — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/jwt/keys.ts:58`, HMAC `src/jwt/sign.ts:66`, P-256 `src/jwt/keys.ts:58`, RSA `src/jwt/keys.ts:46`, SHA-256 `src/jwt/keys.ts:41`
@@ -9167,7 +9167,7 @@ Compare vulnerable and hardened demo verifiers for JWT signatures and time claim
 
 [`crypto-lab-kdf-arena`](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) · KDF Benchmarks · HASHING & KDFS
 
-Compare HKDF, PBKDF2, scrypt, and Argon2id timing and nominal memory. Run a synthetic password-record exercise to see how plaintext or a cheap hash can bypass an expensive derivation.
+Compare how long HKDF, PBKDF2, scrypt and Argon2id take and how much memory they claim. A practice password-record exercise shows how a stored plaintext or cheap hash skips the expensive step.
 
 - **Card topics (discovery only):** HKDF, PBKDF2, scrypt, Argon2id — labels do not establish what any section runs.
 - **Implements:** Argon2 `src/bench.ts:132`, HKDF `src/bench.ts:86`, PBKDF2 `src/bench.ts:101`, scrypt `src/bench.ts:114`, SHA-256 `src/record-design.ts:73`
@@ -9209,7 +9209,7 @@ Compare HKDF, PBKDF2, scrypt, and Argon2id timing and nominal memory. Run a synt
 
 [`crypto-lab-kdf-chain`](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) · Key Derivation · HASHING & KDFS
 
-HKDF, PBKDF2, scrypt, and Argon2id compared side by side with live parameter tuning, real timing measurements, and a KDF decision tree.
+Turn passwords and secrets into keys with HKDF, PBKDF2, scrypt and Argon2id side by side. Tune the settings, time them for real, and use a decision tree to choose one.
 
 - **Card topics (discovery only):** HKDF, PBKDF2, scrypt, Argon2id — labels do not establish what any section runs.
 - **Implements:** Argon2 `src/argon2.ts:26`, HKDF `src/hkdf.ts:14`, HMAC `src/pbkdf2.ts:105`, PBKDF2 `src/pbkdf2.ts:20`, scrypt `src/scrypt.ts:43`, SHA-256 `src/pbkdf2.ts:41`, SHA-512 `src/pbkdf2.ts:48`
@@ -9291,7 +9291,7 @@ HKDF, PBKDF2, scrypt, and Argon2id compared side by side with live parameter tun
 
 [`crypto-lab-kem-trap`](https://systemslibrarian.github.io/crypto-lab-kem-trap/) · KEM Misuse · POST-QUANTUM, ATTACKS
 
-Real ML-KEM-768 decapsulation never fails loudly — flip a ciphertext bit and watch a caller that drops the return code or skips key confirmation turn implicit rejection into an oracle.
+Real ML-KEM-768 decapsulation never fails loudly. Flip one ciphertext bit and watch a program that ignores the return code or skips key confirmation turn implicit rejection into an oracle.
 
 - **Card topics (discovery only):** ML-KEM-768, FIPS 203, FO Transform, Implicit Rejection — labels do not establish what any section runs.
 - **Implements:** HKDF `src/kem/callers.ts:33`, HMAC `src/kem/callers.ts:38`, ML-KEM `src/kem/acvp-vectors.ts:27`, NTT `src/kem/fo-transform.ts:82`, SHA-256 `src/kem/callers.ts:22`, SHA-3 `src/kem/kpke-encrypt.ts:46`, SHAKE `src/kem/fo-transform.ts:99`
@@ -9346,7 +9346,7 @@ Real ML-KEM-768 decapsulation never fails loudly — flip a ciphertext bit and w
 
 [`crypto-lab-kerberos`](https://systemslibrarian.github.io/crypto-lab-kerberos/) · Authentication Protocol · PROTOCOLS, ATTACKS
 
-RFC 4120 Kerberos v5 — Needham-Schroeder origins, Lowe attack, full AS/TGS/AP exchange flow, AES-256-CTS-HMAC-SHA1-96 ticket encryption, and clock-skew replay defense.
+How Kerberos v5 (RFC 4120) issues tickets: its Needham-Schroeder roots and the Lowe attack, the full AS, TGS and AP exchange, ticket encryption, and the clock-skew defense against replay.
 
 - **Card topics (discovery only):** RFC 4120, Needham-Schroeder, Lowe Attack, AES-256-CTS — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/cts.ts:21`, AES-CBC `src/crypto/simplified-profile.ts:80`, HMAC `src/crypto/etype-aes256.ts:49`, Kerberos `src/app.ts:140`, PBKDF2 `src/crypto/pbkdf2-string2key.ts:10`, RSA `src/attacks/lowe-attack.ts:26`, RSA-OAEP `src/attacks/lowe-attack.ts:26`, SHA-1 `src/crypto/pbkdf2-string2key.ts:10`, SHA-256 `src/protocols/needham-schroeder.ts:34`
@@ -9413,7 +9413,7 @@ RFC 4120 Kerberos v5 — Needham-Schroeder origins, Lowe attack, full AS/TGS/AP 
 
 [`crypto-lab-key-exchange`](https://systemslibrarian.github.io/crypto-lab-key-exchange/) · Key Exchange Overview · KEY EXCHANGE
 
-Walk from Diffie-Hellman to hybrid post-quantum exchange, then test a short-code pairing relay to see why commitment order and identity checks matter.
+Walk from Diffie-Hellman to hybrid post-quantum key exchange, then test a short-code pairing relay to see why the order of commitments and identity checks matters.
 
 - **Card topics (discovery only):** Diffie-Hellman, ECDH, X25519, ML-KEM — labels do not establish what any section runs.
 - **Implements:** AES `src/engine.ts:181`, AES-GCM `src/engine.ts:181`, Diffie-Hellman `src/engine.ts:55`, EC point arithmetic `src/engine.ts:404`, ECDH `src/engine.ts:422`, Ed25519 `src/engine.ts:24`, HKDF `src/engine.ts:164`, LWE `src/ui.ts:1917`, Merkle tree `src/merkle/aes.ts:11`, ML-KEM `src/engine.ts:476`, SHA-256 `src/pairing.ts:52`, Shor's algorithm `src/ui.ts:1545`, X25519 `src/engine.ts:24`
@@ -9498,7 +9498,7 @@ Walk from Diffie-Hellman to hybrid post-quantum exchange, then test a short-code
 
 [`crypto-lab-key-lifecycle`](https://systemslibrarian.github.io/crypto-lab-key-lifecycle/) · Operational Key Management · ENCRYPTION, PROTOCOLS
 
-Follow ten key-management decisions, then rotate real AES-GCM keys and test why a copied old key still decrypts an attacker’s archived ciphertext.
+Make ten key-management decisions, then rotate real AES-GCM keys and see why a copied old key can still decrypt ciphertext an attacker saved earlier.
 
 - **Card topics (discovery only):** AES-256-GCM, Key Rotation, Key Compromise, AES-GCM AAD — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aead.ts:14`, AES-GCM `src/crypto/aead.ts:14`
@@ -9547,7 +9547,7 @@ Follow ten key-management decisions, then rotate real AES-GCM keys and test why 
 
 [`crypto-lab-key-mirror`](https://systemslibrarian.github.io/crypto-lab-key-mirror/) · Key Transparency · PROTOCOLS, HASHING & KDFS
 
-A key directory that lies to one user and tells the truth to another — then the append-only Merkle log, consistency proofs, and gossip that make the lie detectable.
+A key directory that lies to one user and tells another the truth, and the append-only Merkle log, consistency proofs and gossip that make the lie detectable.
 
 - **Card topics (discovery only):** Merkle Tree, VRF, Ed25519, KEYTRANS — labels do not establish what any section runs.
 - **Implements:** AES `src/e2ee/box.ts:63`, AES-GCM `src/e2ee/box.ts:63`, Diffie-Hellman `src/e2ee/box.ts:30`, Ed25519 `src/directory/client.ts:35`, HKDF `src/e2ee/box.ts:40`, Merkle tree `src/merkle/tree.ts:38`, SHA-256 `src/core/sha256.ts:3`, SHA-512 `src/vrf/ecvrf.ts:27`, X25519 `src/e2ee/box.ts:31`
@@ -9646,7 +9646,7 @@ Step through the Keccak permutation shared by SHA3-256, SHAKE, cSHAKE and KMAC. 
 
 [`crypto-lab-kpqc-pair`](https://systemslibrarian.github.io/crypto-lab-kpqc-pair/) · Korean PQC · POST-QUANTUM, SIGNATURES
 
-Historical AIM2-based AIMer signing, with a reported public-key-only forgery vulnerability (ePrint 2026/2235, September 28, 2026), beside NTRU+ from the older NTRU line. Honest round trips do not establish signature security.
+Korean post-quantum pair: historical AIMer signing, with a reported forgery that needs only the public key (ePrint 2026/2235, September 28, 2026), beside NTRU+ from the older NTRU family. A signature that verifies does not show the scheme is secure.
 
 - **Card topics (discovery only):** AIMer, NTRU+, KpqC, Lattice — labels do not establish what any section runs.
 - **Implements:** AIMer `src/aimer/reference.ts:12`, NTRU+ `src/ntruplus/reference.ts:22`, SHAKE `src/aimer/aim.ts:127`
@@ -9688,7 +9688,7 @@ Historical AIM2-based AIMer signing, with a reported public-key-only forgery vul
 
 [`crypto-lab-kyber-vault`](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) · Post-Quantum KEM · POST-QUANTUM, KEY EXCHANGE
 
-CRYSTALS-Kyber (ML-KEM) key encapsulation in the browser. Encapsulate, decapsulate, and compare lattice-based key exchange against classical ECDH.
+Agree on a shared key the post-quantum way with ML-KEM (formerly CRYSTALS-Kyber): encapsulate, decapsulate, and compare it with classical ECDH.
 
 - **Card topics (discovery only):** ML-KEM, FIPS 203, CRYSTALS-Kyber, Lattice, AES-256-GCM — labels do not establish what any section runs.
 - **Implements:** AES `demos/kyber-vault/src/crypto/hybrid.ts:47`, AES-GCM `demos/kyber-vault/src/crypto/hybrid.ts:63`, HKDF `demos/kyber-vault/src/crypto/hybrid.ts:55`, Kyber `demos/kyber-vault/src/benchmark.ts:49`, LWE `demos/kyber-vault/src/crypto/lwe.ts:141`, ML-KEM `demos/kyber-vault/src/crypto/hybrid.ts:101`, NTT `demos/kyber-vault/src/crypto/ntt.ts:53`, SHA-256 `demos/kyber-vault/src/crypto/hybrid.ts:43`, X25519 `demos/kyber-vault/src/benchmark.ts:103`
@@ -9770,7 +9770,7 @@ CRYSTALS-Kyber (ML-KEM) key encapsulation in the browser. Encapsulate, decapsula
 
 [`crypto-lab-kyberslash`](https://systemslibrarian.github.io/crypto-lab-kyberslash/) · Post-Quantum Side-Channel · POST-QUANTUM, ATTACKS
 
-A KyberSlash timing-attack lab for ML-KEM, covering secret-dependent division, vulnerable compression paths, the Barrett-reduction fix, and live attack simulation.
+KyberSlash timing attacks on ML-KEM: secret-dependent division, the vulnerable compression code, the Barrett-reduction fix, and a live attack simulation.
 
 - **Card topics (discovery only):** ML-KEM, KyberSlash, Timing Attack, Barrett Reduction — labels do not establish what any section runs.
 - **Implements:** Kyber `src/timing-model.ts:200`
@@ -9912,7 +9912,7 @@ Straighten a scrambled grid and find its shortest vector. Build geometric intuit
 
 [`crypto-lab-lattice-fault`](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) · Post-Quantum Side-Channel · POST-QUANTUM, ATTACKS
 
-Simulated implementation attacks on lattice PQC: NTT power leakage, rejection-sampling fault bypass, KyberSlash timing, and a loop-abort fault that recovers one secret polynomial in a signing model. Selected arithmetic is real; the exhibits do not implement complete ML-KEM or ML-DSA.
+Simulated attacks on lattice post-quantum code: power leakage, a fault that skips rejection sampling, KyberSlash timing, and a loop-abort fault recovering one secret polynomial in a signing model. Some arithmetic is real; full ML-KEM and ML-DSA are not.
 
 - **Card topics (discovery only):** Modelled ML-KEM decode, Modelled ML-DSA components, KyberSlash, Fault Injection — labels do not establish what any section runs.
 - **Implements:** Keccak `src/shake256.ts:41`, NTT `src/loopabort.ts:116`, SHAKE `src/shake256.ts:88`
@@ -10019,7 +10019,7 @@ The lattice picture underneath ML-KEM and ML-DSA: drag basis vectors through SVP
 
 [`crypto-lab-lattice-ibe`](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/) · Post-Quantum Identity Extraction · ENCRYPTION, POST-QUANTUM
 
-Map identity bytes to a lattice syndrome, sample a trapdoor preimage, and run GPV dual-LWE bit encryption—then break the deliberately tiny profile with a public bounded search.
+Lattice identity-based encryption: map identity bytes to a lattice syndrome, sample a trapdoor preimage, encrypt bits with GPV dual-LWE, then break the deliberately tiny profile with a public bounded search.
 
 - **Card topics (discovery only):** GPV IBE, SampleISIS, Dual-LWE, Toy Parameters — labels do not establish what any section runs.
 - **Implements:** LWE `src/ibe.ts:41`, SHA-256 `src/hash.ts:21`
@@ -10111,7 +10111,7 @@ Fit and verify LFSR recurrences, recover tiny Geffe states, inspect real Trivium
 
 [`crypto-lab-lightweight-bench`](https://systemslibrarian.github.io/crypto-lab-lightweight-bench/) · Lightweight Block Ciphers · ENCRYPTION, ATTACKS
 
-Browser-based bench of five lightweight block ciphers — SIMON, SPECK, GIFT, SKINNY and PRINCE against their designers&rsquo; own test vectors, with PRINCE decrypting through its encryption circuit and a finite SPECK sample comparing rotational survival with and without the real key schedule.
+Five lightweight block ciphers (SIMON, SPECK, GIFT, SKINNY and PRINCE) checked against their designers' own test vectors, PRINCE decrypting through its encryption circuit, and a finite SPECK sample on rotational survival with and without the real key schedule.
 
 - **Card topics (discovery only):** SIMON, SPECK, GIFT, SKINNY, PRINCE, Rotational Pairs — labels do not establish what any section runs.
 - **Implements:** Simon `src/ciphers/simon.ts:75`, Speck `src/analysis/rotational.ts:255`
@@ -10124,7 +10124,7 @@ Browser-based bench of five lightweight block ciphers — SIMON, SPECK, GIFT, SK
 
 [`crypto-lab-lll-break`](https://systemslibrarian.github.io/crypto-lab-lll-break/) · Post-Quantum Cryptanalysis · POST-QUANTUM, ATTACKS
 
-Step through LLL and toy BKZ/LWE reduction, then build, decrypt, and attack a toy Merkle–Hellman knapsack with the original Lagarias–Odlyzko Algorithm SV lattice.
+Watch lattice reduction (LLL and a toy BKZ) at work, then build, decrypt and break a toy Merkle–Hellman knapsack with Lagarias and Odlyzko's original lattice attack.
 
 - **Card topics (discovery only):** LLL, BKZ, Merkle–Hellman, Algorithm SV — labels do not establish what any section runs.
 - **Implements:** Algorithm SV `src/knapsack.ts:689`, LWE `src/bkz.ts:222`, Merkle–Hellman `src/knapsack.ts:271`
@@ -10188,7 +10188,7 @@ Step through LLL and toy BKZ/LWE reduction, then build, decrypt, and attack a to
 
 [`crypto-lab-lms-ledger`](https://systemslibrarian.github.io/crypto-lab-lms-ledger/) · Stateful Hash-Based Signatures · SIGNATURES, HASHING & KDFS
 
-LMS/HSS stateful hash-based signatures (NIST SP 800-208) — LM-OTS key state grid, one-time key reuse attack with real forgery demo, and CNSA 2.0 firmware signing context.
+Stateful hash-based signatures (LMS/HSS, NIST SP 800-208): watch one-time keys get used up, forge a real signature when one is reused, and see why CNSA 2.0 uses them for firmware.
 
 - **Card topics (discovery only):** LMS, HSS, LM-OTS, NIST SP 800-208 — labels do not establish what any section runs.
 - **Implements:** LMS `src/lms.ts:275`, SHA-256 `src/lms.ts:72`, Winternitz `src/lms.ts:236`
@@ -10230,7 +10230,7 @@ LMS/HSS stateful hash-based signatures (NIST SP 800-208) — LM-OTS key state gr
 
 [`crypto-lab-lms-xmss`](https://systemslibrarian.github.io/crypto-lab-lms-xmss/) · Hash-Based Signatures · SIGNATURES, HASHING & KDFS
 
-State-managed hash-based signatures with LM-OTS, Merkle trees, and hierarchical composition, showing where LMS, HSS, and XMSS fit in practice.
+Hash-based signatures that must keep track of state: one-time keys, Merkle trees and layered trees, showing where LMS, HSS and XMSS fit in practice.
 
 - **Card topics (discovery only):** LMS, LM-OTS, HSS, NIST SP 800-208 — labels do not establish what any section runs.
 - **Implements:** LMS `src/forge.ts:51`, SHA-256 `src/lmots.ts:22`
@@ -10335,7 +10335,7 @@ Generate a public key and a separate, mathematically related private key. Encryp
 
 [`crypto-lab-log-forge`](https://systemslibrarian.github.io/crypto-lab-log-forge/) · Discrete Logarithms · KEY EXCHANGE, ATTACKS
 
-Recover exponents with generic, smooth-order, index-calculus, and Cheon q-1 methods across finite fields and a toy curve, including a validated static-DH oracle.
+Recover discrete logarithms with generic, smooth-order, index-calculus and Cheon q-1 methods across finite fields and a toy curve, including a validated static Diffie-Hellman oracle.
 
 - **Card topics (discovery only):** BSGS, Pollard Rho / Kangaroo, Pohlig–Hellman, Index Calculus, Cheon q-1 — labels do not establish what any section runs.
 - **Implements:** Baby-step giant-step `src/dlog/aux/cheon.ts:10`, Cheon attack `src/dlog/aux/cheon.ts:19`, EC point arithmetic `src/group/ec.ts:4`, Index calculus `src/dlog/index/calculus.ts:4`, Miller–Rabin `src/data/orders.ts:17`, Pohlig–Hellman `src/dlog/pohlig.ts:3`, Pollard kangaroo `src/dlog/generic/kangaroo.ts:3`, Pollard rho (discrete log) `src/dlog/generic/rho.ts:3`
@@ -10400,7 +10400,7 @@ Recover exponents with generic, smooth-order, index-calculus, and Cheon q-1 meth
 
 [`crypto-lab-lthash`](https://systemslibrarian.github.io/crypto-lab-lthash/) · Homomorphic Set Hashing · HASHING &amp; KDFS
 
-Add and remove items and watch the 2,048-byte digest follow word by word against Folly's own vector, then cancel the modulus a bit at a time until a set hashes to all zeros.
+LtHash, a set hash you can add to and remove from: watch the 2,048-byte digest follow word by word against Folly's own vector, then cancel the modulus bit by bit until a set hashes to all zeros.
 
 - **Card topics (discovery only):** LtHash, BLAKE2b, BLAKE2Xb, Ternary SIS, Homomorphic Hashing — labels do not establish what any section runs.
 - **Implements:** BLAKE2 `src/hash/blake2b.ts:162`, SHA-256 `src/ui/deployedPanel.ts:41`
@@ -10414,7 +10414,7 @@ Add and remove items and watch the 2,048-byte digest follow word by word against
 
 [`crypto-lab-lwe-hints`](https://systemslibrarian.github.io/crypto-lab-lwe-hints/) · Lattice Cryptanalysis · ATTACKS, POST-QUANTUM
 
-Counts how many leakage hints collapse an LWE lattice problem on sparse ternary secrets, then recovers a toy secret from real hints and tests the Gaussian assumption against sampled data. ePrint 2026/1081.
+Count how many leaked hints it takes to break an LWE lattice problem with sparse ternary secrets, recover a toy secret from real hints, and test the Gaussian assumption against sampled data (ePrint 2026/1081).
 
 - **Card topics (discovery only):** LWE, Sparse Ternary Secrets, Approximate Hints, Lattice — labels do not establish what any section runs.
 - **Implements:** LWE `src/attack.ts:103`
@@ -10476,7 +10476,7 @@ Counts how many leakage hints collapse an LWE lattice problem on sparse ternary 
 
 [`crypto-lab-mac-race`](https://systemslibrarian.github.io/crypto-lab-mac-race/) · Message Authentication · HASHING & KDFS
 
-Compare real HMAC, CMAC, exact Black–Rogaway PMAC, Poly1305, and GHASH computations with bounded length-extension, raw CBC-MAC forgery, timing-oracle, and one-time-key-reuse lessons.
+Compute real message authentication codes (HMAC, CMAC, PMAC, Poly1305 and GHASH), then work through short lessons on how they fail: length extension, raw CBC-MAC forgery, timing leaks and one-time-key reuse.
 
 - **Card topics (discovery only):** HMAC, CMAC, PMAC, Poly1305 — labels do not establish what any section runs.
 - **Implements:** AES `src/cmac.ts:39`, AES-CBC `src/cmac.ts:74`, CMAC `src/cmac.ts:114`, CRC-32 `src/crc/crc32.ts:14`, GHASH `src/ghash.ts:97`, HMAC `src/crc/hmac-receiver.ts:2`, PMAC `src/pmac/pmac.ts:178`, Poly1305 `src/poly1305.ts:110`, SHA-256 `src/lengthext.ts:39`
@@ -10615,7 +10615,7 @@ Compare a finite first-order trial with Boolean masking and a separate second-or
 
 [`crypto-lab-matsui-line`](https://systemslibrarian.github.io/crypto-lab-matsui-line/) · Linear Cryptanalysis · ATTACKS
 
-Run linear and differential–linear attacks on a toy SPN: compare trails with key-dependent hulls, join a chosen-difference prefix to a parity suffix, rank a last-round whitening byte, and test a cancelling control.
+Run linear and differential–linear attacks on a toy cipher: compare trails with key-dependent hulls, join a chosen-difference prefix to a parity suffix, rank a last-round whitening byte, and test a cancelling control.
 
 - **Card topics (discovery only):** Linear Cryptanalysis, LAT, Piling-Up Lemma, Known-Plaintext, Multiple Masks, Differential Cryptanalysis — labels do not establish what any section runs.
 - **Implements:** Toy SPN `src/crypto/spn.ts:66`
@@ -10706,7 +10706,7 @@ Run linear and differential–linear attacks on a toy SPN: compare trails with k
 
 [`crypto-lab-mayo-seal`](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) · Multivariate Signatures · POST-QUANTUM, SIGNATURES
 
-Runs real MAYO keygen, signing, and verification over GF(16), stepping through the moment an oil space too small to invert becomes solvable once k copies of the map are whipped together.
+Run real MAYO key generation, signing and verification over GF(16), and step through how an oil space too small to invert becomes solvable once several copies of the map are combined.
 
 - **Card topics (discovery only):** MAYO, GF(16), Whipping, NIST On-Ramp — labels do not establish what any section runs.
 - **Implements:** AES `src/mayo/prf.ts:27`, CTR-DRBG `src/mayo/nist-drbg.ts:11`, SHAKE `src/mayo/prf.ts:18`, UOV `src/mayo/uov.ts:167`
@@ -10780,7 +10780,7 @@ Runs real MAYO keygen, signing, and verification over GF(16), stepping through t
 
 [`crypto-lab-mceliece-gate`](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) · Post-Quantum KEM · POST-QUANTUM
 
-Run a toy binary Goppa code and Patterson decoder, then visualize Classic McEliece’s 261,120-byte public key using simulated bytes. McEliece began as public-key encryption in 1978; the later KEM was not selected when NIST chose HQC in 2025.
+Run a toy McEliece code and decoder, then picture Classic McEliece's 261,120-byte public key with simulated bytes. Proposed for encryption in 1978; its later KEM was not selected when NIST chose HQC in 2025.
 
 - **Card topics (discovery only):** Toy Goppa Code, Simulated Key Sizes, Post-Quantum — labels do not establish what any section runs.
 - **Implements:** AES `src/mceliece.ts:173`, AES-GCM `src/mceliece.ts:182`, SHA-256 `src/mceliece.ts:81`
@@ -10829,7 +10829,7 @@ Run a toy binary Goppa code and Patterson decoder, then visualize Classic McElie
 
 [`crypto-lab-merkle-proofs`](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/) · Merkle Inclusion Proofs · HASHING & KDFS, ATTACKS
 
-The proof-semantics view: what an inclusion proof does and does not establish — RFC 9162 index verification, a pinned real Certificate Transparency entry, and the RFC 6962 and CVE-2012-2459 attacks.
+What a Merkle inclusion proof does and does not establish: RFC 9162 index checks, a pinned real Certificate Transparency entry, and the RFC 6962 and CVE-2012-2459 attacks.
 
 - **Card topics (discovery only):** SHA-256, Merkle Proof, RFC 6962, CVE-2012-2459 — labels do not establish what any section runs.
 - **Implements:** Merkle tree `src/main.ts:10`, SHA-256 `src/merkle/hash.ts:65`
@@ -10898,7 +10898,7 @@ The proof-semantics view: what an inclusion proof does and does not establish �
 
 [`crypto-lab-merkle-vault`](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) · Merkle Trees · HASHING & KDFS
 
-The structural view: draw a tree up to 16 leaves with real SHA-256, walk one proof climb level by level, then mount a second-preimage attack and an append-only consistency check on the tree you built.
+Build a Merkle tree of up to 16 leaves with real SHA-256, climb one proof level by level, then try a second-preimage attack and an append-only consistency check on your own tree.
 
 - **Card topics (discovery only):** SHA-256, Merkle Tree, Inclusion Proofs, Certificate Transparency — labels do not establish what any section runs.
 - **Implements:** Merkle tree `src/consistency.ts:48`, SHA-256 `src/merkle.ts:113`
@@ -10975,7 +10975,7 @@ The structural view: draw a tree up to 16 leaves with real SHA-256, walk one pro
 
 [`crypto-lab-mgm-mode`](https://systemslibrarian.github.io/crypto-lab-mgm-mode/) · AEAD Mode · ENCRYPTION
 
-MGM, the GOST AEAD mode (RFC 9058), over Magma and Kuznyechik: a distinct authentication coefficient per block against GCM's single H, every RFC test value checked, nonce reuse, and why 64-bit blocks re-key sooner.
+MGM, the GOST authenticated-encryption mode (RFC 9058), over Magma and Kuznyechik: a separate authentication coefficient per block instead of GCM's single H, every RFC test value checked, nonce reuse, and why 64-bit blocks re-key sooner.
 
 - **Card topics (discovery only):** MGM, Magma, Kuznyechik, RFC 9058 — labels do not establish what any section runs.
 - **Implements:** Kuznyechik `src/cipher/kuznyechik.ts:140`, Magma `src/cipher/magma.ts:33`, MGM `src/mgm/mgm.ts:53`
@@ -11031,7 +11031,7 @@ MGM, the GOST AEAD mode (RFC 9058), over Magma and Kuznyechik: a distinct authen
 
 [`crypto-lab-misty-lens`](https://systemslibrarian.github.io/crypto-lab-misty-lens/) · Related-Key Attack · ATTACKS
 
-Run MISTY1 and KASUMI side by side, map the design changes between them, and execute the seven-round related-key sandwich distinguisher in the page.
+Run the MISTY1 cipher and KASUMI, the mobile-network cipher built from it, side by side. See what changed between them, then run the seven-round related-key sandwich distinguisher in the page.
 
 - **Card topics (discovery only):** MISTY1, KASUMI, Related-Key, Feistel — labels do not establish what any section runs.
 - **Implements:** KASUMI `src/kasumi/fi.ts:3`, MISTY1 `src/misty1/fi.ts:3`
@@ -11073,7 +11073,7 @@ Run MISTY1 and KASUMI side by side, map the design changes between them, and exe
 
 [`crypto-lab-mls-group`](https://systemslibrarian.github.io/crypto-lab-mls-group/) · Group Messaging Security · PROTOCOLS, KEY EXCHANGE
 
-An RFC 9420-inspired teaching subset for TreeKEM, epoch keys, member changes, and group messages, plus a conceptual comparison of proposed PQ MLS suites. The live flow remains classical and omits signatures, authenticated framing, and confirmation tags; it does not provide full MLS security guarantees.
+A teaching subset inspired by MLS (RFC 9420) group chat: TreeKEM, epoch keys, joining and leaving, and messages, plus a conceptual look at post-quantum MLS. The live flow is classical, omits signatures, authenticated framing and confirmation tags, and lacks full MLS security.
 
 - **Card topics (discovery only):** MLS Teaching Subset, TreeKEM, Epoch Key Schedule, Group Epochs — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/hpke.ts:32`, AES-GCM `src/crypto/hpke.ts:32`, Diffie-Hellman `src/crypto/hpke.ts:48`, ECDSA `src/group/application-consistency.ts:42`, HKDF `src/crypto/hkdf.ts:11`, HPKE `src/crypto/hpke.ts:65`, MLS `src/app.ts:473`, P-256 `src/group/application-consistency.ts:42`, SHA-256 `src/crypto/ciphersuite.ts:36`, X25519 `src/crypto/hpke.ts:1`, X3DH `src/app.ts:471`
@@ -11160,7 +11160,7 @@ An RFC 9420-inspired teaching subset for TreeKEM, epoch keys, member changes, an
 
 [`crypto-lab-model-breach`](https://systemslibrarian.github.io/crypto-lab-model-breach/) · Cryptanalysis · ATTACKS
 
-A HiAE threat-model case study showing candidate enumeration, MITM state recovery, and guess-and-determine attacks when assumptions drift from deployment reality.
+A case study on the HiAE cipher: see how candidate enumeration, meet-in-the-middle and guess-and-determine attacks recover its internal state when the assumed threat model drifts from how it is deployed.
 
 - **Card topics (discovery only):** Threat Modeling, Candidate Enumeration, MITM Recovery, Guess-and-Determine — labels do not establish what any section runs.
 - **Implements:** Toy HiAE `src/hiae.ts:50`
@@ -11216,7 +11216,7 @@ A HiAE threat-model case study showing candidate enumeration, MITM state recover
 
 [`crypto-lab-mpcith-sign`](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/) · Post-Quantum Signatures · POST-QUANTUM, SIGNATURES, ZERO-KNOWLEDGE
 
-Post-quantum signatures from MPC-in-the-Head with additive secret sharing, SHA-256 commitments, Merkle proofs, Fiat-Shamir, and hidden-view challenges over a toy PERK-style witness.
+Build post-quantum signatures by running a secure computation 'in the head': secret shares, SHA-256 commitments, Merkle proofs and Fiat-Shamir challenges, over a toy PERK-style problem.
 
 - **Card topics (discovery only):** MPC-in-the-Head, Fiat-Shamir, SHA-256 Commitments, Merkle Proofs — labels do not establish what any section runs.
 - **Implements:** Fiat-Shamir `src/main.ts:447`, Merkle tree `src/sharing.ts:155`, SHA-256 `src/mpcith.ts:160`
@@ -11272,7 +11272,7 @@ Post-quantum signatures from MPC-in-the-Head with additive secret sharing, SHA-2
 
 [`crypto-lab-multivariate`](https://systemslibrarian.github.io/crypto-lab-multivariate/) · Multivariate Signatures · POST-QUANTUM, SIGNATURES
 
-A real Unbalanced Oil-and-Vinegar scheme over GF(256) signs and verifies in the browser, showing how fixing the vinegar variables turns the MQ trapdoor into a linear solve — plus the 2022 Beullens attack that broke Rainbow.
+A real Unbalanced Oil-and-Vinegar signature over GF(256) signs and verifies in your browser: fixing the vinegar variables turns the hard equations into a linear solve. Plus the 2022 Beullens attack that broke Rainbow.
 
 - **Card topics (discovery only):** UOV, GF(256), MQ Problem, Beullens Attack — labels do not establish what any section runs.
 - **Implements:** UOV `src/attack.ts:46`
@@ -11342,7 +11342,7 @@ A real Unbalanced Oil-and-Vinegar scheme over GF(256) signs and verifies in the 
 
 [`crypto-lab-musig-gate`](https://systemslibrarian.github.io/crypto-lab-musig-gate/) · n-of-n Aggregation · SIGNATURES, PROTOCOLS, MPC & THRESHOLD
 
-n signers aggregate their public keys into one key and their nonces into one nonce, yielding a single Schnorr signature indistinguishable from a lone signer's — plus three live forgeries BIP-327 defeats.
+Several signers merge their public keys and nonces into one, producing a single Schnorr signature that looks like a lone signer's, plus three live forgeries that BIP-327 defeats.
 
 - **Card topics (discovery only):** MuSig2, BIP-327, secp256k1, Wagner & ROS — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/musig/toycurve.ts:53`, Schnorr `src/musig/bip340.ts:14`, secp256k1 `src/musig/field.ts:18`, SHA-256 `src/musig/field.ts:178`
@@ -11439,7 +11439,7 @@ Predict a generator's next output: read a toy LCG off its own recurrence, recove
 
 [`crypto-lab-noise-pipe`](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) · Noise Protocol Framework · KEY EXCHANGE, PROTOCOLS
 
-NN, XX, IK, and IKpsk2 handshake patterns with real X25519 arithmetic, live transport encryption, and a WireGuard deep dive.
+Run four Noise handshake patterns (NN, XX, IK and IKpsk2) with real X25519, send encrypted traffic, and see how WireGuard uses Noise.
 
 - **Card topics (discovery only):** X25519, HKDF, WireGuard, Handshake Patterns — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto.ts:103`, AES-GCM `src/crypto.ts:103`, Diffie-Hellman `src/crypto.ts:26`, HKDF `src/crypto.ts:59`, HMAC `src/crypto.ts:46`, Noise protocol `src/noise.ts:181`, SHA-256 `src/crypto.ts:46`, X25519 `src/crypto.ts:8`
@@ -11492,7 +11492,7 @@ NN, XX, IK, and IKpsk2 handshake patterns with real X25519 arithmetic, live tran
 
 [`crypto-lab-noise-to-numbers`](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) · Entropy Assessment · RANDOMNESS
 
-Compare pinned entropy assessments and source-model limits, then compute exact XOR bias for correlated binary Markov chains. See why balanced individual bits need not give unbiased parity.
+Compare pinned entropy assessments and the limits of their source models, then compute exact XOR bias for correlated binary Markov chains. See why individually balanced bits need not give an unbiased parity.
 
 - **Card topics (discovery only):** SP 800-90B, Min-Entropy, Keccak-f[1600], Modelled Noise Source — labels do not establish what any section runs.
 - **Implements:** Keccak `src/entropy/keccak.ts:52`, SHA-256 `src/entropy/counter-hash.ts:85`, SHA-3 `src/entropy/keccak.ts:230`
@@ -11622,7 +11622,7 @@ Run HB and HB+ over Learning Parity with Noise, break HB as a malicious reader, 
 
 [`crypto-lab-nonce-collision`](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) · Nonce Reuse · ATTACKS, ENCRYPTION
 
-Compare nonce reuse in AES-CTR, AES-GCM and ChaCha20-Poly1305 with a separate AES-CBC predictable-IV chosen-plaintext exercise. Observe keystream reuse and authenticated-mode forgery under each stated condition.
+Reuse a nonce in AES-CTR, AES-GCM and ChaCha20-Poly1305 and see keystream reuse and authenticated-mode forgery, each under its stated condition. A separate exercise attacks AES-CBC with predictable IVs.
 
 - **Card topics (discovery only):** AES-GCM, ChaCha20-Poly1305, Forbidden Attack, Crib Dragging — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aes.ts:78`, AES-CBC `src/crypto/aes.ts:94`, AES-CTR `src/crypto/aes.ts:78`, AES-GCM `src/crypto/aes.ts:157`, ChaCha20 `src/crypto/chacha20.ts:44`, ChaCha20-Poly1305 `src/crypto/aead.ts:70`, GHASH `src/crypto/aes.ts:204`, Poly1305 `src/crypto/aead.ts:48`
@@ -11704,7 +11704,7 @@ Compare nonce reuse in AES-CTR, AES-GCM and ChaCha20-Poly1305 with a separate AE
 
 [`crypto-lab-nonce-guard`](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) · Nonce Misuse Resistance · ATTACKS
 
-AES-GCM vs AES-GCM-SIV comparison — live nonce reuse attack showing keystream XOR recovery and GHASH key extraction, synthetic IV construction, and misuse-resistance comparison. RFC 8452.
+Reuse a nonce in AES-GCM and watch an attacker recover the keystream and the GHASH authentication key. Then see how AES-GCM-SIV (RFC 8452) builds a synthetic IV that limits the damage from the same mistake.
 
 - **Card topics (discovery only):** AES-GCM, AES-GCM-SIV, RFC 8452, Synthetic IV — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto.ts:28`, AES-GCM `src/crypto.ts:28`, AES-SIV `src/crypto.ts:48`, Diffie-Hellman `src/gf128poly.ts:177`, GHASH `src/crypto.ts:302`
@@ -11792,7 +11792,7 @@ AES-GCM vs AES-GCM-SIV comparison — live nonce reuse attack showing keystream 
 
 [`crypto-lab-nonce-lattice`](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) · Lattice Attack · ATTACKS, SIGNATURES
 
-ECDSA nonce leakage on secp256k1 and P-256. The classroom presets supply exact nonce bits and contrast that model with nonce reuse and deterministic signing.
+What leaking part of an ECDSA nonce means, on secp256k1 and P-256. Classroom presets supply exact nonce bits and contrast that model with nonce reuse and deterministic signing.
 
 - **Card topics (discovery only):** ECDSA, Hidden Number Problem, LLL Reduction, secp256k1 — labels do not establish what any section runs.
 - **Implements:** Babai rounding `src/lattice/babai.ts:37`, ECDSA `src/analysis.ts:4`, HMAC `src/crypto/biased-nonce.ts:27`, P-256 `src/analysis.ts:6`, secp256k1 `src/curves/secp256k1.ts:8`, SHA-256 `src/crypto/biased-nonce.ts:27`
@@ -11842,7 +11842,7 @@ ECDSA nonce leakage on secp256k1 and P-256. The classroom presets supply exact n
 
 [`crypto-lab-ntru-classic`](https://systemslibrarian.github.io/crypto-lab-ntru-classic/) · Lattice Cryptography · POST-QUANTUM, ENCRYPTION
 
-The original 1996 NTRU lattice cryptosystem with polynomial-ring arithmetic from scratch and the historical path from classic NTRU to modern post-quantum design.
+The original 1996 NTRU lattice cryptosystem, with its polynomial arithmetic built from scratch, and the historical path from classic NTRU to today's post-quantum designs.
 
 - **Card topics (discovery only):** NTRU, Polynomial Rings, Lattice, EESS#1 — labels do not establish what any section runs.
 - **Implements:** NTRU `src/main.ts:14`
@@ -11939,7 +11939,7 @@ Retrieve one catalog bit with two-server XOR PIR, then run a bounded 2-out-of-5 
 
 [`crypto-lab-opaque-gate`](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) · Password-Authenticated Key Exchange · KEY EXCHANGE, PRIVACY
 
-RFC 9807 OPAQUE aPAKE with live OPRF blind/evaluate/unblind flow, credential-envelope handling, 3DH mutual authentication, and server-breach simulation showing the password never reaches the server.
+Log in with a password the server never sees: OPAQUE (RFC 9807) with its blind-evaluate-unblind step, encrypted credential envelope and mutual authentication. A simulated server breach shows the password never reached the server.
 
 - **Card topics (discovery only):** OPAQUE, OPRF, 3DH, HKDF — labels do not establish what any section runs.
 - **Implements:** AES `src/kdf.ts:320`, AES-GCM `src/kdf.ts:320`, Diffie-Hellman `src/kdf.ts:268`, Hash-to-curve `src/oprf.ts:62`, HKDF `src/kdf.ts:123`, HMAC `src/kdf.ts:102`, OPRF `src/envelope.ts:112`, P-256 `src/ake.ts:35`, scrypt `src/kdf.ts:193`, SHA-256 `src/kdf.ts:97`
@@ -12002,7 +12002,7 @@ RFC 9807 OPAQUE aPAKE with live OPRF blind/evaluate/unblind flow, credential-env
 
 [`crypto-lab-oram-vault`](https://systemslibrarian.github.io/crypto-lab-oram-vault/) · Access-Pattern Privacy · PRIVACY
 
-Compare executable Path and bounded hierarchical ORAM, then test three distrustful clients with distinct rights, signed updates, rollback limits, state divergence, and the access-pattern failure under client–server collusion.
+Hide which records you read, not just their contents: compare executable Path ORAM and a bounded hierarchical ORAM, then test distrustful clients, signed updates, rollback limits, and what leaks when client and server collude.
 
 - **Card topics (discovery only):** Path ORAM, Hierarchical ORAM, Multi-Client ORAM, Access Patterns — labels do not establish what any section runs.
 - **Implements:** AES `src/multiclient/envelope.ts:176`, AES-GCM `src/client/encryption.ts:103`, ECDSA `src/multiclient/protocol.ts:236`, HMAC `src/hierarchical/client.ts:185`, P-256 `src/multiclient/protocol.ts:236`, SHA-256 `src/multiclient/protocol.ts:219`
@@ -12110,7 +12110,7 @@ A column you can still sort or match on has already published the shape of its a
 
 [`crypto-lab-ot-gate`](https://systemslibrarian.github.io/crypto-lab-ot-gate/) · Oblivious Transfer · PROTOCOLS, MPC & THRESHOLD
 
-Explore 1-of-2 private choice with real Edwards25519 arithmetic and AES-GCM, then connect it to all-or-nothing disclosure. A teaching version of Chou–Orlandi with explicit KDF and validation limits.
+Pick one of two secrets without the sender learning which, using real Edwards25519 math and AES-GCM, then link it to all-or-nothing disclosure. A teaching version of Chou–Orlandi with its KDF and validation limits stated.
 
 - **Card topics (discovery only):** Simplest OT, Chou-Orlandi 2015, Edwards25519, AES-256-GCM — labels do not establish what any section runs.
 - **Implements:** AES `src/ext/prf.ts:9`, AES-CTR `src/ext/prf.ts:27`, AES-GCM `src/ot.ts:133`, Ed25519 `src/ext/base.ts:10`, Oblivious transfer `src/andos.ts:2`, SHA-256 `src/ext/base.ts:78`
@@ -12167,7 +12167,7 @@ Explore 1-of-2 private choice with real Edwards25519 arithmetic and AES-GCM, the
 
 [`crypto-lab-otp-vault`](https://systemslibrarian.github.io/crypto-lab-otp-vault/) · Perfect Secrecy · ENCRYPTION, ATTACKS
 
-Explore one-time-pad XOR and its precise uniform, secret, one-use key condition; compare message priors and biased pads, then try a two-time-pad reuse attack with crib dragging.
+The one-time pad: XOR with a key that must be uniform, secret and used only once. Compare biased pads and what an attacker already expects of the message, then break a reused pad by crib dragging.
 
 - **Card topics (discovery only):** One-Time Pad, Perfect Secrecy, Two-Time Pad, Crib Dragging — labels do not establish what any section runs.
 - **Implements:** One-time pad `src/otp/challenges.ts:22`, Vigenere cipher `src/otp/limits.ts:45`
@@ -12237,7 +12237,7 @@ Explore one-time-pad XOR and its precise uniform, secret, one-use key condition;
 
 [`crypto-lab-padding-oracle`](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) · CBC Padding Oracle · ATTACKS
 
-Full Vaudenay 2002 chosen-ciphertext attack with real AES-CBC, byte-by-byte plaintext recovery, and coverage of ASP.NET, Lucky Thirteen, and POODLE.
+Recover a secret message byte by byte just by asking whether its padding was valid: Vaudenay's 2002 attack on real AES-CBC, with the related ASP.NET, Lucky Thirteen and POODLE attacks.
 
 - **Card topics (discovery only):** AES-CBC, PKCS#7, Vaudenay 2002, POODLE — labels do not establish what any section runs.
 - **Implements:** AES `src/oracle.ts:96`, AES-CBC `src/oracle.ts:96`, AES-GCM `src/ui.ts:982`, HMAC `src/oracle.ts:82`, SHA-256 `src/oracle.ts:116`
@@ -12307,7 +12307,7 @@ Full Vaudenay 2002 chosen-ciphertext attack with real AES-CBC, byte-by-byte plai
 
 [`crypto-lab-paillier-gate`](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) · Additive Homomorphic Encryption · HOMOMORPHIC, MPC & THRESHOLD
 
-Paillier's additive homomorphic cryptosystem with encrypt/decrypt, tallying without decryption, and direct links to voting systems and GG20 threshold ECDSA.
+Add numbers while they stay encrypted with Paillier's cryptosystem, tally without decrypting anything, and see its links to voting systems and GG20 threshold ECDSA.
 
 - **Card topics (discovery only):** Paillier, Additive HE, Private Voting, Aggregation — labels do not establish what any section runs.
 - **Implements:** HMAC `src/ballots.ts:67`, Paillier `src/aggregation.ts:1`, SHA-256 `src/ballots.ts:67`
@@ -12363,7 +12363,7 @@ Paillier's additive homomorphic cryptosystem with encrypt/decrypt, tallying with
 
 [`crypto-lab-pairing-gate`](https://systemslibrarian.github.io/crypto-lab-pairing-gate/) · Pairing Cryptography · SIGNATURES
 
-BLS12-381 bilinear pairing — BLS signature sign/verify with real @noble/curves arithmetic, signature aggregation visualizer (up to 100 signers → 1 proof), and rogue key attack demo. Powers Ethereum 2.0 and Zcash.
+Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash.
 
 - **Card topics (discovery only):** BLS12-381, BLS Signatures, Signature Aggregation, Rogue Key Attack — labels do not establish what any section runs.
 - **Implements:** BLS signatures `src/main.ts:23`, BLS12-381 `src/main.ts:23`, Pairing `src/main.ts:127`
@@ -12416,7 +12416,7 @@ BLS12-381 bilinear pairing — BLS signature sign/verify with real @noble/curves
 
 [`crypto-lab-pake-gate`](https://systemslibrarian.github.io/crypto-lab-pake-gate/) · PAKE Family · KEY EXCHANGE, PROTOCOLS
 
-Compare four runnable classical PAKEs, server-storage tradeoffs, and the Dragonblood timing lesson. A sourced conceptual table contrasts three post-quantum PAKE research approaches; none is implemented here.
+Log in with a password without sending it: compare four runnable classical PAKEs, what the server stores, and the Dragonblood timing lesson. A sourced conceptual table contrasts three post-quantum PAKE research approaches; none is implemented here.
 
 - **Card topics (discovery only):** SRP-6a, J-PAKE, CPace, Dragonfly — labels do not establish what any section runs.
 - **Implements:** CPace `src/pake/factories.ts:156`, Dragonfly `src/pake/dragonfly.ts:276`, HKDF `src/pake/hashes.ts:22`, HMAC `src/pake/hashes.ts:17`, J-PAKE `src/pake/factories.ts:100`, P-256 `src/pake/groups.ts:146`, ristretto255 `src/pake/factories.ts:131`, Schnorr `src/pake/schnorr-nizk.ts:27`, Schnorr identification `src/pake/schnorr-nizk.ts:57`, SHA-1 `src/pake/hashes.ts:12`, SHA-256 `src/pake/hashes.ts:22`, SHA-512 `src/pake/hashes.ts:14`, SRP `src/pake/factories.ts:75`
@@ -12487,7 +12487,7 @@ Compare four runnable classical PAKEs, server-storage tradeoffs, and the Dragonb
 
 [`crypto-lab-passport-key`](https://systemslibrarian.github.io/crypto-lab-passport-key/) · E-Passport Access Control · PROTOCOLS, ATTACKS
 
-Browser-based e-passport Basic Access Control — the chip&rsquo;s keys derived from the printed machine-readable zone exactly as ICAO Doc 9303 specifies, with SHA-1, two-key Triple-DES and the retail MAC hand-rolled, and one recorded session opened by an offline search.
+How an e-passport chip's Basic Access Control keys come from the printed machine-readable zone (ICAO Doc 9303), with SHA-1, two-key Triple-DES and the retail MAC built by hand, and one recorded session opened by an offline search.
 
 - **Card topics (discovery only):** SHA-1, DES, Triple-DES CBC, Retail MAC, ICAO Doc 9303, Offline Search — labels do not establish what any section runs.
 - **Implements:** 3DES `src/bac/des.ts:264`, DES `src/bac/des.ts:222`, KMAC `src/bac/search.ts:271`, SHA-1 `src/bac/sha1.ts:41`
@@ -12500,7 +12500,7 @@ Browser-based e-passport Basic Access Control — the chip&rsquo;s keys derived 
 
 [`crypto-lab-patron-shield`](https://systemslibrarian.github.io/crypto-lab-patron-shield/) · Library Privacy · PRIVACY
 
-Information-theoretic private information retrieval applied to catalog privacy. A direct bridge from library ethics to concrete mathematical guarantees.
+Look up a library catalog record without any single server learning which one you wanted: information-theoretic private information retrieval, linking library ethics to a mathematical guarantee.
 
 - **Card topics (discovery only):** IT-PIR, XOR Secret Sharing, Chor et al. 1995 — labels do not establish what any section runs.
 - **Implements:** Private information retrieval `src/pir.ts:253`
@@ -12541,7 +12541,7 @@ Information-theoretic private information retrieval applied to catalog privacy. 
 
 [`crypto-lab-phantom-vault`](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) · Stateless Passwords · HASHING & KDFS
 
-Derive classroom passwords with PBKDF2 and HMAC-DRBG. A vault database is unnecessary, but the passphrase and the device still need protection.
+Generate classroom passwords from a passphrase with PBKDF2 and HMAC-DRBG instead of storing them. No vault database is needed, but the passphrase and the device still need protection.
 
 - **Card topics (discovery only):** PBKDF2-SHA-256, HMAC-DRBG, Rejection Sampling — labels do not establish what any section runs.
 - **Implements:** HMAC `src/crypto/hmac-drbg.ts:36`, HMAC-DRBG `src/crypto/hmac-drbg.ts:53`, PBKDF2 `src/crypto/pbkdf2.ts:32`, SHA-256 `src/crypto/hmac-drbg.ts:42`
@@ -12595,7 +12595,7 @@ Derive classroom passwords with PBKDF2 and HMAC-DRBG. A vault database is unnece
 
 [`crypto-lab-pki-chain`](https://systemslibrarian.github.io/crypto-lab-pki-chain/) · PKI & Certificates · SIGNATURES, PROTOCOLS
 
-Model certificate-chain trust, CA compromise, signed revocation evidence and stale OCSP responses under fail-open versus strict policy. Check Certificate Transparency proofs and compare reference ML-DSA sizes.
+Model how certificate chains are trusted, and what happens with a compromised CA, signed revocation evidence or stale OCSP responses under fail-open versus strict policy. Check Certificate Transparency proofs and compare reference ML-DSA sizes.
 
 - **Card topics (discovery only):** X.509, Certificate Transparency, CA Compromise, ML-DSA Sizes Only — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/ct.ts:324`, Merkle tree `src/ct.ts:156`, P-256 `src/ct.ts:359`, SHA-256 `src/ct.ts:110`
@@ -12663,7 +12663,7 @@ Model certificate-chain trust, CA compromise, signed revocation evidence and sta
 
 [`crypto-lab-ec-point-arithmetic`](https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/) · Elliptic Curves · KEY EXCHANGE, SIGNATURES
 
-Drag P and Q to see the geometric group law over real numbers, then switch to distinct finite-field arithmetic. Step double-and-add and explore the small-group ECDLP; real key security needs suitable large subgroups.
+Drag two points to see elliptic-curve addition on a graph, then switch to the finite-field version cryptography uses. Step through double-and-add and try a small discrete-log puzzle; real keys need large subgroups.
 
 - **Card topics (discovery only):** Group Law, Chord-and-Tangent, Scalar Mult, secp256k1 — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/math/curve-fp.ts:23`, secp256k1 `src/math/curves.ts:73`
@@ -12713,7 +12713,7 @@ Drag P and Q to see the geometric group law over real numbers, then switch to di
 
 [`crypto-lab-point-ledger`](https://systemslibrarian.github.io/crypto-lab-point-ledger/) · Quantum Cost Accounting · POST-QUANTUM, ZERO-KNOWLEDGE
 
-Quantum resource estimates for secp256k1, a classical multiplication dialog, and where fuzz-test evidence stops supporting a Fiat-Shamir soundness claim.
+Estimates of the quantum resources needed to attack secp256k1, a classical multiplication dialog, and where fuzz-test evidence stops supporting a Fiat-Shamir soundness claim.
 
 - **Card topics (discovery only):** vs. secp256k1, Shor Estimates, Fiat-Shamir surveyed, Fuzz Evidence — labels do not establish what any section runs.
 - **Implements:** SHA-256 `src/fuzz.ts:125`, SHAKE `src/fuzz.ts:2`
@@ -12812,7 +12812,7 @@ Quantum resource estimates for secp256k1, a classical multiplication dialog, and
 
 [`crypto-lab-poly1305-mac`](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) · MAC Primitive · HASHING & KDFS
 
-Polynomial evaluation over GF(2¹³⁰−5), a comparison of all 16 tag bytes, a key-reuse visualizer, and Polynomial Stepper.
+Compute Poly1305 one-time authentication tags step by step, compare all 16 tag bytes, and see what goes wrong when a key is reused.
 
 - **Card topics (discovery only):** Poly1305, GF(2¹³⁰−5), Key-Reuse Attack, Polynomial Stepper — labels do not establish what any section runs.
 - **Implements:** Poly1305 `src/poly-math.ts:43`
@@ -12854,7 +12854,7 @@ Polynomial evaluation over GF(2¹³⁰−5), a comparison of all 16 tag bytes, a
 
 [`crypto-lab-polynomial-forge`](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/) · Polynomial Commitments · ZERO-KNOWLEDGE
 
-Commit with KZG, IPA and FRI; explore missing degree checks and toxic setup. Construct two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript.
+Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript.
 
 - **Card topics (discovery only):** KZG, IPA, FRI, Degree Bound — labels do not establish what any section runs.
 - **Implements:** BLS12-381 `src/crypto/bls.ts:15`, FRI `src/crypto/fri.ts:83`, Hash-to-curve `src/crypto/bls.ts:171`, KZG commitment `src/crypto/compare.ts:108`, Merkle tree `src/crypto/compare.ts:30`, Pairing `src/crypto/bls.ts:83`, SHA-256 `src/crypto/kzg.ts:115`
@@ -12992,7 +12992,7 @@ Recover an AES-128 key byte from simulated power traces. Correlation and differe
 
 [`crypto-lab-pq-chooser`](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) · Post-Quantum Selection · POST-QUANTUM, KEY EXCHANGE, SIGNATURES
 
-Set constraints for a shortlist from schemes the browser can execute and measure; displayed sizes come from actual runs. A separate HQC note explains why the NIST-selected code-based KEM is outside that measured shortlist.
+Set your constraints and get a shortlist of post-quantum schemes the browser can actually execute and measure; displayed sizes come from real runs. A separate note explains why the NIST-selected code-based KEM, HQC, is outside that measured shortlist.
 
 - **Card topics (discovery only):** Derived Sizes, FIPS 203/204/205, Live Benchmark, Library Buffer Sizes — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/bench/runner.ts:282`, Falcon `src/derive/adapters.ts:30`, ML-DSA `src/derive/adapters.ts:16`, ML-KEM `src/derive/adapters.ts:15`, P-256 `src/bench/runner.ts:287`, RSA `src/bench/runner.ts:326`, SHA-256 `src/bench/runner.ts:288`, SLH-DSA `src/derive/adapters.ts:24`, X25519 `src/bench/runner.ts:232`
@@ -13053,7 +13053,7 @@ Set constraints for a shortlist from schemes the browser can execute and measure
 
 [`crypto-lab-pq-families`](https://systemslibrarian.github.io/crypto-lab-pq-families/) · Post-Quantum Overview · POST-QUANTUM
 
-Compare five post-quantum problem families, their assumptions, representative sizes, and scheme-level status. HQC is selected but not yet standardized; Rainbow and SIKE were broken, while other multivariate and isogeny schemes remain research.
+Five families of post-quantum math compared: their assumptions, representative sizes, and where each scheme stands. HQC is selected but not yet standardized; Rainbow and SIKE were broken, while other multivariate and isogeny schemes remain research.
 
 - **Card topics (discovery only):** Lattice, Code-Based, Hash-Based, Multivariate, Isogeny surveyed — labels do not establish what any section runs.
 - **Implements:** Information-set decoding `src/crypto.ts:240`, Lamport `src/crypto.ts:55`, SHA-256 `src/crypto.ts:35`
@@ -13187,7 +13187,7 @@ Compare five post-quantum problem families, their assumptions, representative si
 
 [`crypto-lab-pq-rotation`](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) · Migration Operations · POST-QUANTUM, PRIVACY
 
-Plan post-quantum migration with separate recorded-traffic confidentiality and signing risks. Test hybrid certificate verification, deadlines, canary rotation, and rollback.
+Plan a post-quantum migration that treats recorded-traffic secrecy and signing risk separately. Test hybrid certificate checks, deadlines, gradual canary rotation and rollback.
 
 - **Card topics (discovery only):** Hybrid X.509, CNSA 2.0, Key Rotation, Migration Planner — labels do not establish what any section runs.
 - **Implements:** ML-DSA `src/hybrid-cert.ts:2`, P-256 `src/hybrid-cert.ts:1`, SHA-256 `src/hybrid-cert.ts:70`
@@ -13235,7 +13235,7 @@ Plan post-quantum migration with separate recorded-traffic confidentiality and s
 
 [`crypto-lab-pq-tls-handshake`](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) · Post-Quantum TLS · POST-QUANTUM, KEY EXCHANGE, PROTOCOLS
 
-X25519MLKEM768 key exchange with teaching Hello records, TLS 1.3 handshake-secret derivation, and a classical X25519 size comparison.
+The hybrid post-quantum TLS key exchange X25519MLKEM768, with teaching Hello messages, TLS 1.3 handshake-secret derivation and a size comparison with classical X25519.
 
 - **Card topics (discovery only):** TLS 1.3, X25519MLKEM768, Key Schedule, Hybrid PQC — labels do not establish what any section runs.
 - **Implements:** HKDF `src/primitives.ts:116`, HMAC `src/primitives.ts:71`, ML-KEM `src/primitives.ts:92`, SHA-256 `src/primitives.ts:66`, TLS 1.3 `src/handshake.ts:28`, X25519 `src/primitives.ts:77`
@@ -13291,7 +13291,7 @@ X25519MLKEM768 key exchange with teaching Hello records, TLS 1.3 handshake-secre
 
 [`crypto-lab-pqxdh-wire`](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) · Post-Quantum Key Agreement · KEY EXCHANGE, POST-QUANTUM
 
-One ML-KEM secret added to the X3DH transcript is what survives a future curve break. The prekey signature and the ratchet after it are untouched, so Bob can still be impersonated with every check green.
+Adding one ML-KEM secret to the X3DH transcript is what survives a future break of the curve. The prekey signature and the ratchet after it are untouched, so Bob can still be impersonated with every check passing.
 
 - **Card topics (discovery only):** X25519, ML-KEM-1024, HKDF-SHA-512, Ed25519 — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aead.ts:20`, AES-GCM `src/crypto/aead.ts:20`, Diffie-Hellman `src/model/ratchet-step.ts:74`, Ed25519 `src/pqxdh/bundle.ts:1`, HKDF `src/model/ratchet-step.ts:11`, ML-KEM `src/pqxdh/alice.ts:2`, PQXDH `src/pqxdh/kdf.ts:6`, SHA-512 `src/model/ratchet-step.ts:3`, X25519 `src/model/quantum.ts:1`, X3DH `src/main.ts:18`
@@ -13413,7 +13413,7 @@ Count Miller–Rabin lying bases, test fixed-base lists, and measure probable-pr
 
 [`crypto-lab-privacy-pass`](https://systemslibrarian.github.io/crypto-lab-privacy-pass/) · Anonymous Tokens · PRIVACY, PROTOCOLS
 
-With a shared issuer key, blinding prevents a direct match between the request point and the redeemed token input. Remove the blind and those points match. The wire format stays the same.
+With a shared issuer key, blinding stops the issuer matching the point it signed to the token you later redeem. Remove the blind and those points match, while the wire format stays the same.
 
 - **Card topics (discovery only):** VOPRF P-384, DLEQ Proof, RFC 9578, Hash-to-Curve — labels do not establish what any section runs.
 - **Implements:** Hash-to-curve `src/oprf/voprf.ts:47`, OPRF `src/main.ts:3`, P-384 `src/oprf/voprf.ts:1`, Privacy Pass `src/main.ts:4`, SHA-256 `src/oprf/voprf.ts:25`, SHA-384 `src/oprf/voprf.ts:64`
@@ -13468,7 +13468,7 @@ With a shared issuer key, blinding prevents a direct match between the request p
 
 [`crypto-lab-proof-tally`](https://systemslibrarian.github.io/crypto-lab-proof-tally/) · Verifiable Aggregation · MPC & THRESHOLD, PRIVACY, ZERO-KNOWLEDGE
 
-Prio3 lets two aggregators reject a malformed report without reading it. Separate lessons compare exact-total differencing with one bounded participant-noised release, then compute exact observable transcripts for selective aborts, conditioned publication, capped retries, and an independent-abort control.
+Prio3 lets two aggregators reject a malformed report without reading it. Further lessons compare exact-total differencing with one bounded participant-noised release, then compute exact observable transcripts for selective aborts, conditioned publication, capped retries and an independent-abort control.
 
 - **Card topics (discovery only):** Prio3, Fully Linear PCP, Field64, Discrete Laplace, Abort / Retry — labels do not establish what any section runs.
 - **Implements:** Laplace mechanism `src/distributed/noise.ts:95`, NTT `src/field/field64.ts:95`, SHA-3 `src/xof/turboshake.ts:1`, SHAKE `src/xof/turboshake.ts:33`
@@ -13550,7 +13550,7 @@ Prio3 lets two aggregators reject a malformed report without reading it. Separat
 
 [`crypto-lab-protocol-checker`](https://systemslibrarian.github.io/crypto-lab-protocol-checker/) · Symbolic Analysis · ATTACKS
 
-Check a secrecy goal in a finite symbolic model and compare the Needham–Schroeder presets before and after Lowe’s repair. The search may find a witness, exhaust the model, or stop inconclusively at the state cap.
+Check whether a protocol keeps a secret, in a finite symbolic model: compare Needham–Schroeder before and after Lowe's repair. The search may find an attack trace, exhaust the model, or stop inconclusively at the state cap.
 
 - **Card topics (discovery only):** Dolev-Yao, Symbolic Model, Needham-Schroeder, Unification — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index
@@ -13593,7 +13593,7 @@ Check a secrecy goal in a finite symbolic model and compare the Needham–Schroe
 
 [`crypto-lab-protocol-compose`](https://systemslibrarian.github.io/crypto-lab-protocol-compose/) · Protocol Composition · ATTACKS
 
-MAC-then-Encrypt vs Encrypt-then-MAC, padding oracle attack, CRIME, and the composition failures that drove TLS 1.3. Safe primitives composed unsafely break everything.
+Safe building blocks put together the wrong way can break everything: MAC-then-encrypt versus encrypt-then-MAC, the padding oracle, CRIME, and the composition failures that shaped TLS 1.3.
 
 - **Card topics (discovery only):** MAC-then-Encrypt, Encrypt-then-MAC, CRIME, TLS 1.3 context — labels do not establish what any section runs.
 - **Implements:** AES `src/compose.ts:47`, AES-CBC `src/compose.ts:47`, AES-GCM `src/compose.ts:57`, ECDH `src/signcrypt.ts:25`, Ed25519 `src/signcrypt.ts:26`, HKDF `src/signcrypt.ts:34`, HMAC `src/compose.ts:95`, P-256 `src/signcrypt.ts:25`, SHA-256 `src/compose.ts:52`, Sign-then-Encrypt `src/signcrypt-panel.ts:3`
@@ -13650,7 +13650,7 @@ MAC-then-Encrypt vs Encrypt-then-MAC, padding oracle attack, CRIME, and the comp
 
 [`crypto-lab-pseudorandom-code`](https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/) · Pseudorandom Codes · RANDOMNESS, ATTACKS, STEGANOGRAPHY
 
-Browser-based pseudorandom error-correcting code — the zero-bit LDPC construction of Christ and Gunn beside its 2025 weak-key distinguisher, where the randomness tests pass and the public key alone still gives the codewords away.
+A pseudorandom error-correcting code: Christ and Gunn's zero-bit LDPC construction beside its 2025 weak-key distinguisher, where the randomness tests pass and the public key alone still gives the codewords away.
 
 - **Card topics (discovery only):** LDPC Pseudorandom Code, Sparse Parity Checks, Zero-Bit Detection, Weak-Key Distinguisher — labels do not establish what any section runs.
 - **Implements:** UNKNOWN — scanner found no named algorithm; source review still needed
@@ -13664,7 +13664,7 @@ Browser-based pseudorandom error-correcting code — the zero-bit LDPC construct
 
 [`crypto-lab-psi-gate`](https://systemslibrarian.github.io/crypto-lab-psi-gate/) · Private Set Intersection · PRIVACY
 
-Classic DH-PSI over ristretto255 with RFC 9380 hash-to-curve, showing how two parties learn their overlap (and each other's set size) and nothing more.
+Two parties find the items they share and learn nothing else beyond each other's set size: classic Diffie-Hellman private set intersection over ristretto255 with RFC 9380 hash-to-curve.
 
 - **Card topics (discovery only):** DH-PSI, ristretto255, Hash-to-Curve, Contact Discovery — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/group.ts:192`, Hash-to-curve `src/group.ts:167`, OPRF `src/attacks.ts:389`, Private set intersection `src/oprf-psi.ts:92`, ristretto255 `src/attacks.ts:353`, SHA-256 `src/oprf-psi.ts:96`
@@ -13739,7 +13739,7 @@ Measure reliability and uniqueness in a simulated arbiter PUF, then compare them
 
 [`crypto-lab-pulse-chain`](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) · Randomness Beacons · RANDOMNESS, SIGNATURES
 
-Recompute real NIST Beacon 2.0 pulses byte by byte, walk their SHA-512 hash chain and skiplist, verify drand rounds with a BLS12-381 pairing, and see what no check proves: whether the operator knew first.
+Recompute real NIST Beacon 2.0 random pulses byte by byte, walk their SHA-512 hash chain and skiplist, verify drand rounds with a BLS12-381 pairing, and see what no check proves: whether the operator knew first.
 
 - **Card topics (discovery only):** NIST Beacon 2.0, drand, BLS12-381, SHA-512 — labels do not establish what any section runs.
 - **Implements:** BLS signatures `src/drand/verify.ts:25`, BLS12-381 `src/drand/verify.ts:25`, Hash-to-curve `src/drand/verify.ts:85`, Pairing `src/drand/verify.ts:86`, RSA `src/core/der.ts:114`, SHA-256 `src/drand/verify.ts:48`, SHA-512 `src/nist/verify.ts:61`
@@ -13815,7 +13815,7 @@ Recompute real NIST Beacon 2.0 pulses byte by byte, walk their SHA-512 hash chai
 
 [`crypto-lab-quantum-entropy`](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/) · Quantum RNG · RANDOMNESS
 
-Model a beam-splitter QRNG, account for min-entropy, extract with Toeplitz hashing, and explore health-test failures. Compare conditional application-specific KDF bounds with explicit assumptions and corrected converse limits.
+Model a beam-splitter quantum random-number generator, account for its min-entropy, extract with Toeplitz hashing and explore failing health tests. Compare conditional key-derivation bounds with explicit assumptions and corrected converse limits.
 
 - **Card topics (discovery only):** QRNG, Min-Entropy, Toeplitz Extractor, SP 800-90B — labels do not establish what any section runs.
 - **Implements:** Toeplitz extractor `src/entropy/toeplitz.ts:21`, von Neumann extractor `src/entropy/vonneumann.ts:15`
@@ -13885,7 +13885,7 @@ Model a beam-splitter QRNG, account for min-entropy, extract with Toeplitz hashi
 
 [`crypto-lab-quantum-vault-kpqc`](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/) · Post-Quantum · POST-QUANTUM
 
-Threshold short-secret encryption using secret sharing and Korean post-quantum cryptography, compiled to WASM for direct browser use.
+Protect a short secret with threshold secret sharing and Korean post-quantum cryptography, running directly in your browser.
 
 - **Card topics (discovery only):** AES-256-GCM, Shamir SSS, SMAUG-T, HAETAE — labels do not establish what any section runs.
 - **Implements:** AES `web-demo/src/crypto/aes.ts:9`, AES-GCM `web-demo/src/crypto/aes.ts:10`, HAETAE `wasm/src/haetae_exports.c:2`, HKDF `crates/qv-core/src/encrypt.rs:20`, PBKDF2 `web-demo/src/crypto/keywrap.ts:49`, SHA-256 `web-demo/src/crypto/keywrap.ts:49`, Shamir secret sharing `web-demo/src/crypto/pipeline.ts:16`, SMAUG-T `wasm/src/smaug_exports.c:2`
@@ -13947,7 +13947,7 @@ Threshold short-secret encryption using secret sharing and Korean post-quantum c
 
 [`crypto-lab-quic-packet`](https://systemslibrarian.github.io/crypto-lab-quic-packet/) · QUIC Initial Keys · PROTOCOLS, ENCRYPTION
 
-Browser-based rebuild of RFC 9001&rsquo;s four worked packets byte for byte — Initial keys from a published salt and the connection ID on the wire, AES-128-GCM beside ChaCha20-Poly1305, header protection applied and stripped, and integrity without secrecy made plain.
+Rebuild RFC 9001's four worked QUIC packets byte for byte: Initial keys from a published salt and the connection ID, AES-128-GCM beside ChaCha20-Poly1305, header protection applied and removed, and integrity without secrecy made plain.
 
 - **Card topics (discovery only):** HKDF-Expand-Label, AES-128-GCM, ChaCha20-Poly1305, Header Protection, RFC 9001 — labels do not establish what any section runs.
 - **Implements:** AES `src/quic/aead.ts:45`, AES-CTR `src/quic/hp.ts:49`, AES-GCM `src/quic/aead.ts:45`, ChaCha20 `src/quic/chacha20.ts:48`, ChaCha20-Poly1305 `src/quic/aead.ts:187`, HKDF `src/quic/hkdf.ts:39`, HMAC `src/quic/hkdf.ts:22`, Poly1305 `src/quic/aead.ts:103`, SHA-256 `src/quic/hkdf.ts:30`
@@ -13961,7 +13961,7 @@ Browser-based rebuild of RFC 9001&rsquo;s four worked packets byte for byte — 
 
 [`crypto-lab-rank-metric`](https://systemslibrarian.github.io/crypto-lab-rank-metric/) · Rank-Metric Codes · POST-QUANTUM
 
-Expand GF(16)⁴ vectors into binary matrices, compare Hamming and rank weight, exhaust a [4,2,3] Gabidulin code, then run radius-one correction, refusal, miscorrection, and every rank-two error.
+Turn GF(16)⁴ vectors into binary matrices, compare Hamming and rank weight, exhaust a [4,2,3] Gabidulin code, then run radius-one correction, refusal, miscorrection and every rank-two error.
 
 - **Card topics (discovery only):** Rank Metric, Gabidulin Code, GF(16), MRD Code — labels do not establish what any section runs.
 - **Implements:** Gabidulin code `src/main.ts:15`
@@ -14004,7 +14004,7 @@ Expand GF(16)⁴ vectors into binary matrices, compare Hamming and rank weight, 
 
 [`crypto-lab-ratchet-wire`](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) · Forward-Secret Messaging · KEY EXCHANGE, PROTOCOLS
 
-Compare classical X3DH and real ML-KEM-1024 hybrid setup, then exchange messages through the Double Ratchet. Explains the continuing post-quantum ratchet used by current Signal.
+Set up a chat key two ways, classical X3DH and a hybrid with real ML-KEM-1024, then send messages through the Double Ratchet. Explains the post-quantum ratchet used by current Signal.
 
 - **Card topics (discovery only):** Double Ratchet, X25519, HKDF, AES-256-GCM — labels do not establish what any section runs.
 - **Implements:** AES `ratchet-wire/src/crypto/double-ratchet.ts:309`, AES-GCM `ratchet-wire/src/crypto/double-ratchet.ts:300`, Diffie-Hellman `ratchet-wire/src/crypto/dh-ratchet.ts:72`, Double Ratchet `ratchet-wire/src/main.ts:8`, Ed25519 `ratchet-wire/src/crypto/ed25519.ts:25`, HKDF `ratchet-wire/src/crypto/hkdf.ts:32`, ML-KEM `ratchet-wire/src/crypto/hybrid-session.ts:11`, PQXDH `ratchet-wire/src/crypto/hybrid-session.ts:92`, SHA-256 `ratchet-wire/src/crypto/hkdf.ts:53`, X25519 `ratchet-wire/src/crypto/dh-ratchet.ts:20`, X3DH `ratchet-wire/src/crypto/session-init.ts:151`
@@ -14086,7 +14086,7 @@ Compare classical X3DH and real ML-KEM-1024 hybrid setup, then exchange messages
 
 [`crypto-lab-fte`](https://systemslibrarian.github.io/crypto-lab-fte/) · Format-Transforming Encryption · STEGANOGRAPHY, ENCRYPTION
 
-Compiles a regex to a minimal DFA, counts its length-n language exactly, and enciphers real AES-CTR bytes into that slice with FF1 — output a DPI rule accepts, plus the substitution attack proving nothing is authenticated.
+Disguise encrypted traffic as text a firewall's DPI rule accepts: compile a regex, count its length-n strings exactly, and encipher real AES-CTR bytes into them with FF1. A substitution attack proves nothing is authenticated.
 
 - **Card topics (discovery only):** FF1, DFA Ranking, Cycle Walking, AES-256-CTR — labels do not establish what any section runs.
 - **Implements:** AES `src/ff1.ts:86`, AES-CBC `src/ff1.ts:90`, AES-CTR `src/keys.ts:106`, ECDH `src/handshake.ts:75`, FF1 `src/aead.ts:54`, Format-transforming encryption `src/aead.ts:45`, HKDF `src/schedule.ts:76`, HMAC `src/schedule.ts:156`, P-256 `src/handshake.ts:75`, PBKDF2 `src/schedule.ts:42`, SHA-256 `src/handshake.ts:143`, X25519 `src/handshake.ts:75`
@@ -14259,7 +14259,7 @@ A relay uses a delegation key to change who can open a ciphertext. Compare which
 
 [`crypto-lab-reshare-circle`](https://systemslibrarian.github.io/crypto-lab-reshare-circle/) · Proactive Secret Sharing · MPC & THRESHOLD
 
-Refresh shares without reconstructing the secret or changing its public key. A retained quorum from any one old epoch can still reconstruct that same secret.
+Refresh secret shares without rebuilding the secret or changing its public key. A quorum kept from any one old epoch can still rebuild that same secret.
 
 - **Card topics (discovery only):** Shamir, Feldman VSS, HJKY 1995, Mobile Adversary — labels do not establish what any section runs.
 - **Implements:** Feldman VSS `src/reuse/vss.ts:228`, Pedersen commitment `src/reuse/vss.ts:261`, Shamir secret sharing `src/reuse/vss.ts:370`
@@ -14315,7 +14315,7 @@ Refresh shares without reconstructing the secret or changing its public key. A r
 
 [`crypto-lab-residue-gate`](https://systemslibrarian.github.io/crypto-lab-residue-gate/) · Quadratic Residuosity · ENCRYPTION, ATTACKS, RANDOMNESS
 
-Compare public Jacobi symbols with private residue classes, factor through a Rabin root oracle, and run BBS bits plus Blum–Goldwasser encryption, rewind, disclosure, reuse, and malleability controls.
+Compare public Jacobi symbols with private residue classes, factor using a Rabin square-root oracle, and run BBS random bits and Blum–Goldwasser encryption with rewind, disclosure, reuse and malleability controls.
 
 - **Card topics (discovery only):** Goldwasser–Micali, Rabin Encryption, BBS Generator, Blum–Goldwasser — labels do not establish what any section runs.
 - **Implements:** Blum–Blum–Shub `src/bbs/bbs.ts:108`, Blum–Goldwasser `src/bbs/bbs.ts:128`, Goldwasser–Micali `src/gm/gm.ts:3`, Jacobi symbol `src/nt/jacobi.ts:2`, Miller–Rabin `src/nt/primes.ts:3`, Rabin encryption `src/rabin/oracle.ts:20`, Tonelli–Shanks `src/nt/sqrt.ts:7`
@@ -14372,7 +14372,7 @@ Compare public Jacobi symbols with private residue classes, factor through a Rab
 
 [`crypto-lab-return-path`](https://systemslibrarian.github.io/crypto-lab-return-path/) · Differential Cryptanalysis · ATTACKS
 
-Impossible differentials and the boomerang attack on the same toy SPN as Biham Lens, with DDT and BCT tables computed live, an adaptive chosen-ciphertext oracle, and a one-way-impossible crossing every round trip closes.
+Impossible-differential and boomerang attacks on the same toy cipher as Biham Lens, with DDT and BCT tables computed live, an adaptive chosen-ciphertext oracle, and a one-way-impossible crossing that every round trip closes.
 
 - **Card topics (discovery only):** Impossible Differential, Boomerang Attack, BCT, Toy SPN — labels do not establish what any section runs.
 - **Implements:** Toy SPN `src/crypto/experiments.ts:23`
@@ -14442,7 +14442,7 @@ Impossible differentials and the boomerang attack on the same toy SPN as Biham L
 
 [`crypto-lab-ring-sign`](https://systemslibrarian.github.io/crypto-lab-ring-sign/) · Ring Signatures · SIGNATURES, PRIVACY
 
-LSAG ring signatures — key image linkability, double-spend detection, group signatures with manager opening, and Monero transaction privacy. Sign as one-of-many without revealing which.
+Sign as one member of a group without revealing which one: LSAG ring signatures with key images that catch double-spends, group signatures a manager can open, and how Monero keeps transactions private.
 
 - **Card topics (discovery only):** LSAG, Key Image, Group Signatures, Monero — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/group.ts:52`, Ed25519 `src/ring.ts:436`, Hash-to-curve `src/ring.ts:170`, P-256 `src/group.ts:89`, SHA-256 `src/group.ts:53`, SHA-512 `src/ring.ts:146`
@@ -14489,7 +14489,7 @@ LSAG ring signatures — key image linkability, double-spend detection, group si
 
 [`crypto-lab-rsa-forge`](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) · Public-Key Cryptography · ENCRYPTION, SIGNATURES, ATTACKS
 
-Textbook RSA, OAEP, PSS signatures, and live attacks including small exponent and Bleichenbacher PKCS#1 v1.5 padding oracle. Real WebCrypto operations.
+RSA from textbook to padded (OAEP and PSS), then break it with a small-exponent attack and Bleichenbacher's PKCS#1 v1.5 padding oracle. Real WebCrypto operations.
 
 - **Card topics (discovery only):** RSA, OAEP, PSS, PKCS#1 — labels do not establish what any section runs.
 - **Implements:** AES `src/hybrid.ts:74`, AES-GCM `src/hybrid.ts:67`, Miller–Rabin `src/textbook.ts:38`, RSA `src/jwk.ts:7`, RSA-OAEP `src/oaep-encode.ts:65`, RSA-PSS `src/pss-encode.ts:51`, SHA-256 `src/oaep-encode.ts:15`
@@ -14567,7 +14567,7 @@ Textbook RSA, OAEP, PSS signatures, and live attacks including small exponent an
 
 [`crypto-lab-rsa-small-roots`](https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/) · Small Unknown · Exact Lattice Attack · ATTACKS
 
-Recover textbook RSA secrets three ways: lattice small roots from a known message prefix, prime recovery from high bits, and Wiener's continued-fraction attack on a small private exponent, with exact public verification.
+Recover textbook RSA secrets three ways: lattice small roots from a known start of the message, rebuilding a prime from its high bits, and Wiener's attack on a small private exponent, each with exact public verification.
 
 - **Card topics (discovery only):** Textbook RSA, Coppersmith, Exact LLL, Wiener Attack — labels do not establish what any section runs.
 - **Implements:** RSA `src/simulator/oracle.ts:23`, Wiener attack `src/wiener/attack.ts:50`
@@ -14604,7 +14604,7 @@ Recover textbook RSA secrets three ways: lattice small roots from a known messag
 
 [`crypto-lab-salamander`](https://systemslibrarian.github.io/crypto-lab-salamander/) · Key Commitment · ENCRYPTION, ATTACKS
 
-Build one AES-GCM ciphertext that decrypts to two different valid plaintexts under two different keys — both tags verify, because AEAD never promised they couldn't.
+Build one AES-GCM ciphertext that decrypts to two different valid messages under two different keys. Both tags verify, because authenticated encryption never promised they couldn't.
 
 - **Card topics (discovery only):** AES-GCM, GHASH, GF(2¹²⁸), Message Franking — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aes.ts:25`, AES-CTR `src/crypto/aes.ts:28`, AES-GCM `src/crypto/aes.ts:83`, GHASH `src/crypto/ghash.ts:35`, HMAC `src/crypto/aes.ts:104`, SHA-256 `src/crypto/aes.ts:104`
@@ -14662,7 +14662,7 @@ Build one AES-GCM ciphertext that decrypts to two different valid plaintexts und
 
 [`crypto-lab-saml-binding`](https://systemslibrarian.github.io/crypto-lab-saml-binding/) · Federated Identity Binding · PROTOCOLS, SIGNATURES, ATTACKS
 
-Sign a synthetic SAML response, then watch a genuine XML signature verify while a vulnerable consumer authorizes from the wrong assertion. Compare bound-element verification, profile checks, replay state, and negative controls.
+Sign a synthetic SAML login response, then watch a genuine XML signature verify while a vulnerable consumer authorizes from the wrong assertion. Compare bound-element verification, profile checks, replay state and negative controls.
 
 - **Card topics (discovery only):** SAML 2.0 Subset, XML Signature, Signature Wrapping, Element Binding — labels do not establish what any section runs.
 - **Implements:** RSA `src/saml/keys.ts:31`, SAML 2.0 `src/saml/build.ts:84`, SHA-256 `src/saml/keys.ts:33`, XML Signature `src/saml/sign.ts:42`
@@ -14777,7 +14777,7 @@ Encode a toy cipher as Boolean clauses, recover consistent keys with a real SAT 
 
 [`crypto-lab-schnorr-forge`](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) · Digital Signatures · SIGNATURES, ATTACKS
 
-Real BIP-340 Schnorr on secp256k1 with sign/verify, the step-by-step signing equation, nonce-reuse private-key recovery, and the linearity behind multisig and threshold signing.
+Real BIP-340 Schnorr signatures on secp256k1: sign, verify, step through the signing equation, recover a key from a reused nonce, and see the linearity that makes multisig and threshold signing possible.
 
 - **Card topics (discovery only):** BIP-340, secp256k1, Nonce Reuse, Aggregation — labels do not establish what any section runs.
 - **Implements:** Schnorr `src/ui/attackPanel.ts:2`, secp256k1 `src/schnorr/field.ts:12`, SHA-256 `src/schnorr/bip340.ts:46`
@@ -14828,7 +14828,7 @@ Real BIP-340 Schnorr on secp256k1 with sign/verify, the step-by-step signing equ
 
 [`crypto-lab-scloud-vault`](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) · Post-Quantum KEM · POST-QUANTUM
 
-China's conservative LWE-based KEM with ternary secrets, BW32 lattice coding, and a faithful but simplified browser model of the ePrint 2024/1306 design.
+China's cautious LWE-based key exchange with small ternary secrets and BW32 lattice coding, in a faithful but simplified browser model of the ePrint 2024/1306 design.
 
 - **Card topics (discovery only):** Scloud+, LWE KEM, BW32 Coding, Ternary Secrets — labels do not establish what any section runs.
 - **Implements:** FrodoKEM `src/crypto/params.ts:198`, Keccak `src/crypto/keccak.ts:45`, LWE `src/crypto/kem.ts:422`, ML-KEM `src/crypto/params.ts:204`, SHA-3 `src/crypto/keccak.ts:152`, SHAKE `src/crypto/keccak.ts:140`
@@ -14915,7 +14915,7 @@ China's conservative LWE-based KEM with ternary secrets, BW32 lattice coding, an
 
 [`crypto-lab-search-vault`](https://systemslibrarian.github.io/crypto-lab-search-vault/) · Searchable Encryption · PRIVACY, ATTACKS
 
-Exact, fuzzy, Boolean, public-key and multi-user encrypted search — execute real pairings and Paillier split trust, then expose similarity, query-pattern, result-integrity and collusion boundaries.
+Search encrypted data: exact, fuzzy, Boolean, public-key and multi-user search with real pairings and Paillier split trust, then see what still leaks through similarity, query patterns, result integrity and collusion.
 
 - **Card topics (discovery only):** SSE, OXT, PEKS, BLS12-381, Fuzzy Search, Edit Distance, Similarity Leakage, MUSE, Paillier, Split Trust, Collusion, Leakage Abuse, Query Integrity — labels do not establish what any section runs.
 - **Implements:** AES `src/core/aead.ts:14`, AES-GCM `src/core/aead.ts:65`, BLS12-381 `src/muse/core.ts:143`, Hash-to-curve `src/muse/core.ts:276`, HMAC `src/core/prf.ts:25`, OXT `src/oxt/core.ts:226`, Paillier `src/muse/math.ts:27`, Pairing `src/muse/core.ts:143`, PEKS `src/peks/core.ts:113`, ristretto255 `src/oxt/core.ts:22`, SHA-256 `src/core/prf.ts:37`, SHA-512 `src/core/prf.ts:46`
@@ -15019,7 +15019,7 @@ Exact, fuzzy, Boolean, public-key and multi-user encrypted search — execute re
 
 [`crypto-lab-sector-vault`](https://systemslibrarian.github.io/crypto-lab-sector-vault/) · Disk Encryption · ENCRYPTION
 
-Compare XTS, historical EME2 and AES-GCM on ciphertext edits and rollback. Measure how changes spread, see which modifications are detected, and learn why freshness needs trusted version state.
+Compare disk-encryption modes XTS and historical EME2 with AES-GCM under ciphertext edits and rollback: measure how changes spread, see which are detected, and learn why freshness needs trusted version state.
 
 - **Card topics (discovery only):** XTS-AES, EME2 (historical), Ciphertext Stealing, AES-GCM — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/eme2.ts:75`, AES-GCM `src/crypto/gcm.ts:78`, AES-XTS `src/crypto/xts.ts:33`, EME2 `src/crypto/eme2.ts:41`
@@ -15076,7 +15076,7 @@ Compare XTS, historical EME2 and AES-GCM on ciphertext edits and rollback. Measu
 
 [`crypto-lab-shadow-vault`](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) · Deniable Encryption · ENCRYPTION, PRIVACY
 
-One container, two passphrases, two messages. A practical demonstration of plausible deniability, forensic ambiguity, and browser-first UX around serious primitives.
+One container, two passphrases, two messages, with each passphrase revealing a different one. A hands-on look at plausible deniability and the ambiguity it leaves a forensic examiner.
 
 - **Card topics (discovery only):** Argon2id, ChaCha20-Poly1305, SHA-256 — labels do not establish what any section runs.
 - **Implements:** Argon2 `public/shadow_vault_crypto.js:12`, ChaCha20-Poly1305 `crate/src/lib.rs:13`, SHA-256 `crate/src/lib.rs:17`
@@ -15132,7 +15132,7 @@ One container, two passphrases, two messages. A practical demonstration of plaus
 
 [`crypto-lab-shamir-gate`](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) · Secret Sharing · PROTOCOLS, MPC & THRESHOLD
 
-Split a secret into shares using Shamir's Secret Sharing and reconstruct with any qualified threshold subset. Polynomial interpolation made tangible.
+Split a secret into shares and rebuild it from any group of the required size. See the polynomial interpolation that makes it work.
 
 - **Card topics (discovery only):** Shamir SSS, Lagrange Interpolation, GF(p) — labels do not establish what any section runs.
 - **Implements:** AES `demos/shamir-gate/src/crypto.ts:55`, AES-GCM `demos/shamir-gate/src/crypto.ts:72`, Shamir secret sharing `demos/shamir-gate/index.html:118`
@@ -15202,7 +15202,7 @@ Split a secret into shares using Shamir's Secret Sharing and reconstruct with an
 
 [`crypto-lab-shamir-vs-frost`](https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/) · Threshold Crypto Compared · MPC & THRESHOLD
 
-Explore GF(256) secret sharing and FROST threshold signatures. A trusted dealer creates the group key at setup. A quorum later signs with Ed25519 without reconstructing the group key.
+Compare secret sharing over GF(256) with FROST threshold signatures. A trusted dealer creates the group key at setup; later a quorum signs with Ed25519 without reconstructing it.
 
 - **Card topics (discovery only):** Shamir SSS, FROST, Ed25519, GF(256) — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/frost/verify.ts:14`, FROST `src/frost/round2.ts:84`, HMAC `src/ui/shamir-panel.ts:542`, SHA-256 `src/ui/shamir-panel.ts:542`, SHA-512 `src/frost/keygen.ts:14`, Shamir secret sharing `src/frost/field.ts:80`
@@ -15267,7 +15267,7 @@ Explore GF(256) secret sharing and FROST threshold signatures. A trusted dealer 
 
 [`crypto-lab-shelf-oracle`](https://systemslibrarian.github.io/crypto-lab-shelf-oracle/) · Single-Server PIR · PRIVACY
 
-Compare direct and compressed full-scan BFV with a separate bounded Piano-style stateful route: client setup streams the database, retains private hints, and reduces online work to eight record probes while exposing refresh, loss and update costs.
+Look up a record privately: compare plain and compressed full-scan BFV with a bounded Piano-style route, where the client streams the database once, keeps private hints, and needs eight probes per lookup, with refresh, loss and update costs shown.
 
 - **Card topics (discovery only):** BFV, RLWE, Query Expansion, Noise Budget, Stateful PIR — labels do not establish what any section runs.
 - **Implements:** BFV `src/pir/bfv.ts:88`, ChaCha20 `src/pir/chacha20.ts:123`, NTT `src/pir/ntt.ts:61`, Private information retrieval `src/pir/pir.ts:191`, Ring-LWE `src/pir/bfv.ts:88`, SHA-256 `src/pir/records.ts:80`
@@ -15358,7 +15358,7 @@ Compare direct and compressed full-scan BFV with a separate bounded Piano-style 
 
 [`crypto-lab-shor`](https://systemslibrarian.github.io/crypto-lab-shor/) · Post-Quantum Cryptanalysis · POST-QUANTUM, ATTACKS
 
-Modular period finding with QFT and continued fractions to recover integer factors, showing why RSA, ECC, and Diffie-Hellman must migrate to post-quantum alternatives.
+See how Shor's algorithm factors numbers: find a period with the quantum Fourier transform, then recover the factors. Shows why RSA, elliptic-curve and Diffie-Hellman keys must move to post-quantum alternatives.
 
 - **Card topics (discovery only):** Shor's Algorithm, Period Finding, QFT, RSA Factorization — labels do not establish what any section runs.
 - **Implements:** Shor's algorithm `src/shor.ts:82`
@@ -15464,7 +15464,7 @@ Challenge real BLS12-381 confirmation proofs, then compare a one-message designa
 
 [`crypto-lab-signed-bytes`](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) · Signature Canonicalization · SIGNATURES, ATTACKS
 
-Real Ed25519 over JSON — a signature binds an exact byte string, never the parsed meaning. Break key order, Unicode, and duplicate keys, then watch JCS canonicalization fix some and refuse others.
+A signature covers exact bytes, never what they mean. Sign JSON with real Ed25519, break it with key order, Unicode and duplicate keys, then watch JCS canonicalization fix some cases and refuse others.
 
 - **Card topics (discovery only):** Ed25519, JCS RFC 8785, Parser Differential, Unicode NFC — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/crypto/ed25519.ts:16`, SHA-256 `src/core/hash.ts:6`, SHA-512 `src/crypto/ed25519.ts:17`
@@ -15581,7 +15581,7 @@ Five hospitals compute a combined enrollment total without revealing any individ
 
 [`crypto-lab-simon-period`](https://systemslibrarian.github.io/crypto-lab-simon-period/) · Post-Quantum Cryptanalysis · POST-QUANTUM, ATTACKS
 
-Exact statevector Simon's algorithm recovering a hidden XOR period in O(n) queries, then using it to predict an Even-Mansour ciphertext and forge a CBC-MAC tag.
+Simon's quantum algorithm, simulated exactly, finds a hidden XOR period in O(n) queries, then uses it to predict an Even-Mansour ciphertext and forge a CBC-MAC tag.
 
 - **Card topics (discovery only):** Simon's Algorithm, Period Finding, Even-Mansour, CBC-MAC Forgery — labels do not establish what any section runs.
 - **Implements:** SHA-256 `src/crypto/prp.ts:36`, Simon `src/quantum/simon.ts:66`
@@ -15690,7 +15690,7 @@ GOST published a 256-byte S-box as a bare table. It falls out of four small cons
 
 [`crypto-lab-sm2-forge`](https://systemslibrarian.github.io/crypto-lab-sm2-forge/) · Chinese Standard · SIGNATURES, ATTACKS
 
-Sign and encrypt under GB/T 32918 SM2, read the identity digest that precedes every signature, compare both deployed ciphertext orders, then recover a key from a reused nonce.
+Sign and encrypt with China's SM2 standard, see the identity hash placed before every signature, compare the two ciphertext layouts in use, then recover a private key from a reused nonce.
 
 - **Card topics (discovery only):** SM2, SM3, Nonce Reuse, RFC 8998 — labels do not establish what any section runs.
 - **Implements:** SM2 `src/sm2/sm2.ts:113`, SM3 `src/sm2/sm2.ts:1`
@@ -15736,7 +15736,7 @@ Sign and encrypt under GB/T 32918 SM2, read the identity digest that precedes ev
 
 [`crypto-lab-sm9-forge`](https://systemslibrarian.github.io/crypto-lab-sm9-forge/) · Identity-Based Cryptography · SIGNATURES, ENCRYPTION
 
-Extract an identity key by inverting in the exponent rather than hashing to a curve, run SM9’s signature, key exchange and encryption against the standard’s own worked examples, and see why two implementations agreeing doesn’t prove either followed the spec.
+China's identity-based SM9: extract a key from an identity, run its signature, key exchange and encryption against the standard's own worked examples, and see why two implementations agreeing doesn't prove either followed the spec.
 
 - **Card topics (discovery only):** SM9, Identity-Based, R-ate Pairing, BN256, Key Escrow, Nonce Reuse — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/attack/nonce-reuse.ts:92`, Pairing `src/sm9/encrypt.ts:223`, SM9 `src/sm9/pairing.ts:57`
@@ -16042,7 +16042,7 @@ Run authenticated sharing, Beaver multiplication, and tamper checks. Explore a b
 
 [`crypto-lab-sphincs-ledger`](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) · Hash-Based Signatures · SIGNATURES, HASHING & KDFS
 
-Stateless hash-based signatures (SLH-DSA) in the browser. Explore hash-based mathematical assumptions and why implementations must also protect against secret leakage.
+Sign with SLH-DSA (SPHINCS+), the stateless post-quantum signature that relies only on hash functions. See its assumptions, and why implementations must still guard against leaking secrets.
 
 - **Card topics (discovery only):** SLH-DSA, FIPS 205, SPHINCS+, SHA-256, WOTS+ — labels do not establish what any section runs.
 - **Implements:** Merkle tree `demos/sphincs-ledger/src/crypto/merkle.ts:15`, SHA-256 `demos/sphincs-ledger/src/crypto/fors.ts:58`, SLH-DSA `demos/sphincs-ledger/src/crypto/params.ts:17`, SPHINCS+ `demos/sphincs-ledger/src/crypto/params.ts:18`, Winternitz `demos/sphincs-ledger/src/crypto/params.ts:65`
@@ -16133,7 +16133,7 @@ Stateless hash-based signatures (SLH-DSA) in the browser. Explore hash-based mat
 
 [`crypto-lab-sphinx-mix`](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) · Mix Networks · PRIVACY
 
-Peel a real Sphinx packet across three mixes — per-hop blinding, a header that never changes length. Then trace one sender end to end on a quiet network with every cryptographic check green.
+Peel a real Sphinx packet across three mix servers, with per-hop blinding and a header that never changes length. Then trace one sender end to end on a quiet network while every cryptographic check passes.
 
 - **Card topics (discovery only):** Sphinx, ristretto255, LIONESS, Traffic Analysis — labels do not establish what any section runs.
 - **Implements:** ChaCha20 `src/sphinx/kat/vectors.ts:57`, HMAC `src/sphinx/kdf.ts:19`, ristretto255 `src/sphinx/kat/vectors.ts:23`, SHA-256 `src/sphinx/kdf.ts:14`, SHA-512 `src/sphinx/kat/vectors.ts:138`
@@ -16198,7 +16198,7 @@ Peel a real Sphinx packet across three mixes — per-hop blinding, a header that
 
 [`crypto-lab-split-point`](https://systemslibrarian.github.io/crypto-lab-split-point/) · Function Secret Sharing · PROTOCOLS, MPC & THRESHOLD
 
-Secret-share a function, not a value: two DPF keys each evaluate to shares of one-at-α, zero everywhere else. Two non-colluding servers fold 65,536 records and neither learns which one you read.
+Secret-share a function, not a value: two DPF keys evaluate to shares of a function that is one at a single point and zero elsewhere. Two non-colluding servers scan 65,536 records and neither learns which one you read.
 
 - **Card topics (discovery only):** DPF, 2-Server PIR, AES-128-CTR, FSS — labels do not establish what any section runs.
 - **Implements:** AES `src/dpf/prg.ts:1`, Private information retrieval `src/ui/app.ts:9`
@@ -16242,7 +16242,7 @@ Secret-share a function, not a value: two DPF keys each evaluate to shares of on
 
 [`crypto-lab-ssh-handshake`](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) · Secure Shell Handshake · KEY EXCHANGE, PROTOCOLS, SIGNATURES
 
-SSH transport-layer handshake and TOFU host-key pinning — ephemeral X25519 / ECDH, Ed25519 signatures over the exchange hash, and known_hosts change detection across StrictHostKeyChecking modes.
+How SSH sets up a connection and remembers servers: X25519 key exchange, Ed25519 signatures over the exchange hash, and catching a changed host key under each StrictHostKeyChecking mode.
 
 - **Card topics (discovery only):** X25519, Ed25519, TOFU, known_hosts — labels do not establish what any section runs.
 - **Implements:** AES `src/bpp/cbc-and-mac.ts:49`, AES-CBC `src/bpp/cbc-and-mac.ts:49`, AES-CTR `src/bpp/ctr.ts:5`, ChaCha20 `src/bpp/chachapoly.ts:40`, ChaCha20-Poly1305 `src/bpp/chachapoly.ts:40`, ECDH `src/engine.ts:45`, ECDSA `src/ca.ts:25`, Ed25519 `src/bpp/kex.ts:95`, HMAC `src/bpp/cbc-and-mac.ts:24`, P-256 `src/ca.ts:25`, Poly1305 `src/bpp/chachapoly.ts:40`, SHA-256 `src/bpp/cbc-and-mac.ts:34`, X25519 `src/bpp/kex.ts:77`
@@ -16313,7 +16313,7 @@ SSH transport-layer handshake and TOFU host-key pinning — ephemeral X25519 / E
 
 [`crypto-lab-stark-tower`](https://systemslibrarian.github.io/crypto-lab-stark-tower/) · Zero-Knowledge Proofs · ZERO-KNOWLEDGE
 
-Run a toy STARK prover and verifier over a fixed field, then use a separate ledger to distinguish exact FRI arithmetic, conditional query terms, heuristics, empirical outcomes, and still-missing end-to-end soundness terms.
+Run a toy STARK prover and verifier, then use a ledger that sorts each security figure into exact, conditional, heuristic or measured, and lists the pieces of a full soundness proof that are still missing.
 
 - **Card topics (discovery only):** zk-STARK, AIR Constraints, FRI, Soundness Ledger — labels do not establish what any section runs.
 - **Implements:** Fiat-Shamir `src/stark.ts:421`, FRI `src/stark.ts:754`, Merkle tree `src/merkle.ts:72`, SHA-256 `src/merkle.ts:55`, STARK `src/stark.ts:189`
@@ -16384,7 +16384,7 @@ Run a toy STARK prover and verifier over a fixed field, then use a separate ledg
 
 [`crypto-lab-stego-suite`](https://systemslibrarian.github.io/crypto-lab-stego-suite/) · Steganography · STEGANOGRAPHY
 
-Compare LSB, DCT, and adaptive image hiding with chi-squared steganalysis. Optional AES-GCM passphrase encryption versions its KDF and warns when opening legacy images.
+Hide a message in an image three ways (LSB, DCT and adaptive) and try to detect it with a chi-squared test. Optional passphrase encryption records its key-derivation version and warns about older images.
 
 - **Card topics (discovery only):** LSB, DCT, Adaptive Embedding, Chi-Squared Steganalysis — labels do not establish what any section runs.
 - **Implements:** AES `src/lib/crypto.ts:12`, AES-GCM `src/lib/crypto.ts:24`, PBKDF2 `src/lib/crypto.ts:15`, SHA-256 `src/lib/crypto.ts:15`
@@ -16444,7 +16444,7 @@ Compare LSB, DCT, and adaptive image hiding with chi-squared steganalysis. Optio
 
 [`crypto-lab-stream-ward`](https://systemslibrarian.github.io/crypto-lab-stream-ward/) · Streaming AEAD · ENCRYPTION
 
-Splitting a large file into individually authenticated segments fixes the memory ceiling and breaks ordering — reorder, drop or truncate the frames and every tag still verifies until a chain state binds them.
+Encrypting a large file in separately authenticated chunks saves memory but loses order: reorder, drop or truncate chunks and every tag still verifies, until a chain state binds them together.
 
 - **Card topics (discovery only):** XChaCha20-Poly1305, secretstream, SHA-256 Chaining, Truncation Attack — labels do not establish what any section runs.
 - **Implements:** ChaCha20 `src/stream/chained.ts:120`, Poly1305 `src/stream/chained.ts:120`, SHA-256 `src/stream/chained.ts:81`, XChaCha20-Poly1305 `src/stream/chained.ts:120`
@@ -16491,7 +16491,7 @@ Splitting a large file into individually authenticated segments fixes the memory
 
 [`crypto-lab-subliminal-channels`](https://systemslibrarian.github.io/crypto-lab-subliminal-channels/) · ECDSA Covert Signaling · SIGNATURES, STEGANOGRAPHY
 
-Encode one extra bit by selecting a valid P-256 ECDSA signature. Independently verify it with WebCrypto, then compare deterministic signatures and message tampering.
+Hide one extra bit in a valid P-256 ECDSA signature by choosing which signature to send. Check it independently with WebCrypto, then compare deterministic signatures and message tampering.
 
 - **Card topics (discovery only):** ECDSA, P-256, RFC 6979, Subliminal Signaling — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/ecdsa/channel.ts:14`, P-256 `src/ecdsa/channel.ts:3`, SHA-256 `src/ecdsa/channel.ts:14`
@@ -16547,7 +16547,7 @@ An AES-CTR encryptor that decrypts correctly and can pass the checks shown in th
 
 [`crypto-lab-syndrome-drain`](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) · Multi-Instance Degradation · ATTACKS, POST-QUANTUM
 
-How code-based KEMs erode below NIST Level 1 when one public key derives many session keys — run a toy decode-one-of-many search and watch the measured work fall as √D, then compute when to rotate keys.
+Code-based key exchanges fall below NIST Level 1 when one public key serves many session keys. Run a toy decode-one-of-many search, watch the measured work fall as √D, and work out when to rotate keys.
 
 - **Card topics (discovery only):** DOOM, Syndrome Decoding, vs. Code-Based KEMs, May & Sá Diogo 2026 — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index
@@ -16616,7 +16616,7 @@ How code-based KEMs erode below NIST Level 1 when one public key derives many se
 
 [`crypto-lab-syndrome-hints`](https://systemslibrarian.github.io/crypto-lab-syndrome-hints/) · Hint-Assisted ISD · ATTACKS, POST-QUANTUM
 
-Run Prange and Stern information-set decoding on toy syndrome instances, add leaked hints, and watch the modeled work factor fall. The cited McEliece and HQC weights have different roles and do not yield a real-scheme security ranking here.
+Run Prange and Stern decoding on toy code-based problems, add leaked hints, and watch the modeled work factor fall. The cited McEliece and HQC weights play different roles, so this is not a security ranking of real schemes.
 
 - **Card topics (discovery only):** Hint-ISD, Prange, Stern, Syndrome Decoding — labels do not establish what any section runs.
 - **Implements:** Information-set decoding `src/sdp/isd.ts:86`, Stern decoding `src/sdp/stern.ts:196`
@@ -16680,7 +16680,7 @@ Run Prange and Stern information-set decoding on toy syndrome instances, add lea
 
 [`crypto-lab-tc26-pair`](https://systemslibrarian.github.io/crypto-lab-tc26-pair/) · Russian PQC · POST-QUANTUM, SIGNATURES
 
-Two TC26 post-quantum signature proposals side by side: code-based Shipovnik and stateless hash-based Hypericum, both built over Streebog.
+Two Russian (TC26) post-quantum signature proposals side by side: code-based Shipovnik and stateless hash-based Hypericum, both built on the Streebog hash.
 
 - **Card topics (discovery only):** Shipovnik, Hypericum, Streebog, Hash-Based — labels do not establish what any section runs.
 - **Implements:** Fiat-Shamir `src/shipovnik/stern.ts:167`, Hypericum `native/hypericum_wrapper.c:41`, SHA-256 `src/fixtures.ts:65`, Shipovnik `native/shipovnik_wrapper.c:68`, Streebog `src/hypericum/streebog.ts:9`
@@ -16737,7 +16737,7 @@ Two TC26 post-quantum signature proposals side by side: code-based Shipovnik and
 
 [`crypto-lab-tesla-broadcast`](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) · Broadcast Authentication · PROTOCOLS, HASHING & KDFS
 
-Authenticate a broadcast with a one-way HMAC key chain and delayed disclosure: forge a shared-key MAC, verify a later key after dropped packets, then spoof past a receiver whose clock bound is wrong.
+Authenticate a broadcast with a one-way chain of HMAC keys disclosed later: forge a shared-key MAC, verify a later key after dropped packets, then spoof past a receiver whose clock bound is wrong.
 
 - **Card topics (discovery only):** HMAC-SHA-256, One-Way Key Chain, Ed25519, RFC 4082 — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/crypto/anchor.ts:1`, HMAC `src/crypto/hmac.ts:4`, SHA-256 `src/crypto/sha256.ts:1`
@@ -16785,7 +16785,7 @@ Authenticate a broadcast with a one-way HMAC key chain and delayed disclosure: f
 
 [`crypto-lab-threshold-decrypt`](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) · Threshold Decryption · PROTOCOLS, MPC & THRESHOLD
 
-ElGamal over P-256 — distributed key generation, verifiable partial decryptions with NIZK proofs, and t-of-n combination without any party holding the full private key.
+Encrypt to a group so only enough members together can decrypt: ElGamal on P-256, distributed key generation, partial decryptions each proved correct, and t-of-n combining with no party holding the full private key.
 
 - **Card topics (discovery only):** ElGamal, P-256, NIZK Proofs, t-of-n — labels do not establish what any section runs.
 - **Implements:** AES `src/elgamal.ts:119`, AES-GCM `src/elgamal.ts:140`, ElGamal `src/election.ts:4`, P-256 `src/election.ts:3`, SHA-256 `src/elgamal.ts:98`, Shamir secret sharing `src/main.ts:324`
@@ -16851,7 +16851,7 @@ ElGamal over P-256 — distributed key generation, verifiable partial decryption
 
 [`crypto-lab-threshold-mldsa`](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) · Threshold Signatures · POST-QUANTUM, SIGNATURES, MPC & THRESHOLD
 
-A two-party demo of distributed post-quantum signing that produces real FIPS 204 ML-DSA signatures; key-non-reconstruction is illustrated, not enforced.
+A two-party demo where two signers together produce a real FIPS 204 ML-DSA signature. That the key is never rebuilt is illustrated, not enforced.
 
 - **Card topics (discovery only):** Threshold ML-DSA, Distributed Signing, Two-Party, Post-Quantum — labels do not establish what any section runs.
 - **Implements:** ML-DSA `src/threshold-sign.ts:114`, SHAKE `src/toy-threshold.ts:58`
@@ -16921,7 +16921,7 @@ A two-party demo of distributed post-quantum signing that produces real FIPS 204
 
 [`crypto-lab-time-trust`](https://systemslibrarian.github.io/crypto-lab-time-trust/) · Clock-Dependent Security · ATTACKS, PROTOCOLS
 
-Move the simulated clock to see certificate and JWT expiry displays and the TOTP window update. New submissions use the current clock, and prior deliveries keep the clock used for their verdict.
+Move a simulated clock and watch certificate expiry, JWT expiry and the TOTP code window change. New submissions use the current clock; earlier results keep the clock used for their verdict.
 
 - **Card topics (discovery only):** Ed25519, X.509, JWT, TOTP — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/crypto/ed25519.ts:9`, HMAC `src/crypto/hmac.ts:10`, HOTP `src/otp/hotp.ts:28`, TOTP `src/otp/totp.ts:14`
@@ -16990,7 +16990,7 @@ Move the simulated clock to see certificate and JWT expiry displays and the TOTP
 
 [`crypto-lab-time-lock-puzzle`](https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/) · RSW Time-Lock · ENCRYPTION
 
-Seal a message, choose a whole number of squarings, and open it in the browser with AES-GCM. Compare the sequential solver with the creator’s shortcut using the factors of the modulus.
+Seal a message, choose a whole number of squarings it takes to open, and open it in the browser with AES-GCM. Compare the slow sequential solver with the creator's shortcut through the modulus's factors.
 
 - **Card topics (discovery only):** RSW, Sequential Squaring, AES-256-GCM, Trapdoor — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aes.ts:48`, AES-GCM `src/crypto/aes.ts:48`
@@ -17038,7 +17038,7 @@ Seal a message, choose a whole number of squarings, and open it in the browser w
 
 [`crypto-lab-timing-oracle`](https://systemslibrarian.github.io/crypto-lab-timing-oracle/) · Timing Side-Channel · ATTACKS
 
-String comparison leakage, HMAC verification timing, RSA private key bit leakage, and cache-timing attacks with real performance.now() measurements.
+Measure real timing leaks in your browser: string comparison, HMAC checking, RSA private-key bits and cache timing.
 
 - **Card topics (discovery only):** Timing Attack, HMAC, RSA, Cache-Timing — labels do not establish what any section runs.
 - **Implements:** HMAC `src/hmac.ts:60`, Montgomery ladder `src/rsa.ts:64`, RSA `src/rsa.ts:156`, RSA-PSS `src/rsa.ts:183`, SHA-256 `src/hmac.ts:70`
@@ -17158,7 +17158,7 @@ Recover a hidden secret one byte at a time from an early-exit comparison, then w
 
 [`crypto-lab-tls-handshake`](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) · TLS 1.3 Walkthrough · KEY EXCHANGE, PROTOCOLS
 
-Step through real X25519, Ed25519, HKDF, and AES-GCM operations in a TLS teaching model. Compare certificate names, SNI, ALPN, and handler selection in a separate service-routing exercise.
+Step through the real X25519, Ed25519, HKDF and AES-GCM operations in a TLS teaching model. A separate exercise shows how certificate names, SNI and ALPN decide which service answers.
 
 - **Card topics (discovery only):** TLS 1.3, X25519, Ed25519, AES-GCM — labels do not establish what any section runs.
 - **Implements:** AES `src/primitives.ts:241`, AES-GCM `src/primitives.ts:241`, Ed25519 `src/primitives.ts:124`, HKDF `src/primitives.ts:152`, HMAC `src/primitives.ts:88`, SHA-256 `src/primitives.ts:83`, TLS 1.3 `src/antireplay.ts:101`, X25519 `src/primitives.ts:105`
@@ -17267,7 +17267,7 @@ Step through real X25519, Ed25519, HKDF, and AES-GCM operations in a TLS teachin
 
 [`crypto-lab-token-tell`](https://systemslibrarian.github.io/crypto-lab-token-tell/) · Content Provenance · SIGNATURES, STEGANOGRAPHY
 
-Runs the real SynthID-Text keyed detector over watermarked text, then signs the same words with ECDSA P-256: change only the key and the statistical evidence vanishes; change one byte and verification fails outright.
+Run the real SynthID-Text keyed watermark detector on watermarked text, then sign the same words with ECDSA P-256. Change only the key and the statistical evidence vanishes; change one byte and the signature fails outright.
 
 - **Card topics (discovery only):** SynthID-Text, Tournament Sampling, ECDSA P-256, C2PA Manifest — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/c2pa/sign.ts:25`, P-256 `src/c2pa/sign.ts:25`, SHA-256 `src/c2pa/manifest.ts:97`
@@ -17410,7 +17410,7 @@ Runs the real SynthID-Text keyed detector over watermarked text, then signs the 
 
 [`crypto-lab-traitor-trace`](https://systemslibrarian.github.io/crypto-lab-traitor-trace/) · Broadcast Encryption · ENCRYPTION, PROTOCOLS
 
-Compare two covers on a 16-leaf tree using AES-256-GCM. Revoke a subscriber without replacing the remaining keys, then see when a simulated trace can implicate a credential.
+Broadcast encryption on a 16-leaf key tree with AES-256-GCM: compare two ways to cover subscribers, revoke one without replacing everyone else's keys, and see when a simulated trace can implicate a credential.
 
 - **Card topics (discovery only):** NNL Subset-Cover, Broadcast Encryption, Traitor Tracing, AES-256-GCM — labels do not establish what any section runs.
 - **Implements:** AES `src/core/primitives.ts:17`, AES-GCM `src/core/primitives.ts:64`, HKDF `src/core/primitives.ts:27`, HMAC `src/core/primitives.ts:43`, SHA-256 `src/core/primitives.ts:27`
@@ -17481,7 +17481,7 @@ Run the Grigoriev-Shpilrain tropical matrix exchange at its designers' parameter
 
 [`crypto-lab-twist-trap`](https://systemslibrarian.github.io/crypto-lab-twist-trap/) · Invalid-Curve Attacks · ATTACKS, KEY EXCHANGE
 
-Send points that are not on the curve: five twist queries and CRT recover a scalar once twist validation is off, and an order-four point leaks a bit until the scalar is clamped.
+Send points that are not on the curve: five twist queries and the Chinese remainder theorem (CRT) recover a scalar when twist validation is off, and an order-four point leaks a bit until the scalar is clamped.
 
 - **Card topics (discovery only):** Montgomery Ladder, X25519, Quadratic Twist, Invalid-Curve Attack, CRT — labels do not establish what any section runs.
 - **Implements:** Baby-step giant-step `src/dlog/bsgs.ts:2`, X25519 `src/real/x25519.ts:7`
@@ -17528,7 +17528,7 @@ Send points that are not on the curve: five twist queries and CRT recover a scal
 
 [`crypto-lab-vdf`](https://systemslibrarian.github.io/crypto-lab-vdf/) · Verifiable Delay Function · RANDOMNESS
 
-Evaluate repeated squaring in an RSA group, simulate two strategies for splitting the work across four workers, and check a Wesolowski proof. Compare the measured costs of evaluation, proof generation, and verification.
+Compute a delay function by repeated squaring in an RSA group, simulate two ways to split the work across four workers, and check a Wesolowski proof. Compare the measured costs of computing, proving and verifying.
 
 - **Card topics (discovery only):** VDF, Wesolowski, Modular Squaring, Randomness Beacon — labels do not establish what any section runs.
 - **Implements:** SHA-256 `src/vdf/wesolowski.ts:53`
@@ -17595,7 +17595,7 @@ Evaluate repeated squaring in an RSA group, simulate two strategies for splittin
 
 [`crypto-lab-vector-gate`](https://systemslibrarian.github.io/crypto-lab-vector-gate/) · A Verifier That Accepts a Forgery · SIGNATURES, ATTACKS
 
-Omit Ed25519’s scalar-range check to accept altered signatures for an already signed message while five named RFC vectors still pass; restore the check and examine what that evidence proves.
+Drop Ed25519's scalar-range check and altered signatures for an already signed message are accepted, while five named RFC test vectors still pass. Restore the check and examine what that evidence actually proves.
 
 - **Card topics (discovery only):** Ed25519, RFC 8032, Wycheproof Case, Evidence Scope — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/crypto/ed25519.ts:81`, SHA-256 `src/bench/primitives.ts:21`, SHA-512 `src/crypto/ed25519.ts:92`
@@ -17688,7 +17688,7 @@ Cast or audit an encrypted ballot, find its tracker on the public board, and ver
 
 [`crypto-lab-vigenere-break`](https://systemslibrarian.github.io/crypto-lab-vigenere-break/) · Polyalphabetic Cipher · HISTORICAL, ATTACKS
 
-Encrypt and decrypt with repeating-key Vigenère, then use Kasiski, coincidence counts and frequency scores to propose candidates. Verify a purported break against the supplied answer; a high English score alone can be wrong.
+Encrypt with repeating-key Vigenère, then use Kasiski, coincidence counts and letter-frequency scores to propose keys. Check a claimed break against the real answer; a high English score alone can be wrong.
 
 - **Card topics (discovery only):** Vigenère, Kasiski Examination, Index of Coincidence, Frequency Analysis — labels do not establish what any section runs.
 - **Implements:** Vigenere cipher `src/samples/index.ts:6`
@@ -17737,7 +17737,7 @@ Encrypt and decrypt with repeating-key Vigenère, then use Kasiski, coincidence 
 
 [`crypto-lab-vrf-gate`](https://systemslibrarian.github.io/crypto-lab-vrf-gate/) · Verifiable Randomness · RANDOMNESS
 
-ECVRF prove/verify, Wesolowski VDF repeated squaring, and a RANDAO-plus-VDF beacon simulation where the final participant can withhold a contribution. The toy VDF enforces no delay.
+Make randomness anyone can verify: an ECVRF proof, a VDF built on repeated squaring, and a simulated beacon where the last participant can hold back. The toy VDF enforces no delay.
 
 - **Card topics (discovery only):** ECVRF P-256, Wesolowski VDF, RANDAO, RFC 9381 — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/utils/p256.ts:63`, ECDH `src/ecvrf.ts:272`, HMAC `src/ecvrf.ts:92`, Miller–Rabin `src/vdf.ts:77`, P-256 `src/ecvrf.ts:272`, SHA-256 `src/beacon.ts:23`
@@ -17793,7 +17793,7 @@ ECVRF prove/verify, Wesolowski VDF repeated squaring, and a RANDAO-plus-VDF beac
 
 [`crypto-lab-vss-gate`](https://systemslibrarian.github.io/crypto-lab-vss-gate/) · Verifiable Secret Sharing · PROTOCOLS, MPC & THRESHOLD
 
-Feldman VSS and Pedersen VSS — verifiable secret sharing with live cheating dealer detection, commitment verification, and the layer beneath FROST and threshold wallets.
+Share a secret so every holder can check their share, and catch a cheating dealer live. Covers Feldman and Pedersen verifiable secret sharing, the layer beneath FROST and threshold wallets.
 
 - **Card topics (discovery only):** Feldman VSS, Pedersen VSS, Commitment Verification, Cheating Detection — labels do not establish what any section runs.
 - **Implements:** Feldman VSS `src/main.ts:1388`, Pedersen commitment `src/main.ts:1410`, Shamir secret sharing `src/main.ts:695`
@@ -17877,7 +17877,7 @@ Two curve choices that collapse the discrete log: an anomalous curve falls to Sm
 
 [`crypto-lab-web-of-trust`](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) · Decentralized Trust · SIGNATURES, KEY EXCHANGE, PROTOCOLS
 
-Verify real certifications, set local owner trust, and deliver a signed revocation separately to two public observers. Reject a forged record and compare stale and updated verdicts.
+Trust without a central authority: verify real certifications, set how far you trust each owner, deliver a signed revocation separately to two observers, reject a forged record, and compare stale and updated verdicts.
 
 - **Card topics (discovery only):** PGP, OpenPGP, GnuPG, Key Signing, Trust Graph — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/engine.ts:33`, Ed25519 `src/engine.ts:24`, P-256 `src/engine.ts:33`, SHA-256 `src/engine.ts:34`
@@ -17933,7 +17933,7 @@ Verify real certifications, set local owner trust, and deliver a signed revocati
 
 [`crypto-lab-webauthn`](https://systemslibrarian.github.io/crypto-lab-webauthn/) · Passkeys & Authentication · PROTOCOLS, KEY EXCHANGE
 
-Passwordless authentication via FIDO2 / WebAuthn — assertion verification, origin binding, signature counters, and the journey from passwords to passkeys.
+Log in without a password using passkeys (FIDO2 and WebAuthn): verify an assertion, see why it is bound to the site's origin, how signature counters work, and the journey from passwords to passkeys.
 
 - **Card topics (discovery only):** WebAuthn, FIDO2, Passkeys, Assertion — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/engine.ts:17`, P-256 `src/engine.ts:17`, SHA-256 `src/engine.ts:46`, WebAuthn `src/live.ts:310`
@@ -18006,7 +18006,7 @@ Passwordless authentication via FIDO2 / WebAuthn — assertion verification, ori
 
 [`crypto-lab-wep-crack`](https://systemslibrarian.github.io/crypto-lab-wep-crack/) · A Cipher Inside a Broken Protocol · ENCRYPTION, ATTACKS, HISTORICAL
 
-Run real RC4 inside WEP protected bodies, observe IV reuse, forge a message by repairing its CRC-32, and attempt bounded PTW key recovery using only traffic generated in the browser.
+Run real RC4 inside WEP, watch IVs repeat, forge a message by repairing its CRC-32 checksum, and attempt bounded PTW key recovery using only traffic generated in the browser.
 
 - **Card topics (discovery only):** RC4, WEP Protected Bodies, CRC-32, PTW — labels do not establish what any section runs.
 - **Implements:** CRC-32 `src/wep/crc32.ts:43`, PTW `src/wep/attack/ptw.ts:471`, RC4 `src/rc4/rc4.ts:131`
@@ -18148,7 +18148,7 @@ Runs a real ML-KEM-768 exchange beside a real X25519 one and measures their key-
 
 [`crypto-lab-world-ciphers`](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) · Block Cipher · ENCRYPTION
 
-Camellia (Japan), ARIA and SEED (South Korea), SM4 (China), Kuznyechik (Russia), Kalyna (Ukraine) and BelT (Belarus) side by side with AES. Encrypt/decrypt playgrounds, S-box analysis, and geopolitical compliance context.
+Camellia, ARIA, SEED, SM4, Kuznyechik, Kalyna and BelT, national ciphers from six countries, side by side with AES. Encrypt with each, compare their S-boxes, and see the compliance politics behind them.
 
 - **Card topics (discovery only):** Camellia, ARIA, SM4, Kuznyechik — labels do not establish what any section runs.
 - **Implements:** AES `src/main.ts:118`, AES-CBC `src/main.ts:180`, ARIA `src/main.ts:198`, Camellia `src/ciphers/camellia.ts:58`, Kuznyechik `src/ciphers/registry.ts:70`, SEED `src/ciphers/registry.ts:44`, SM4 `src/ciphers/sm4-trace.ts:101`
@@ -18246,7 +18246,7 @@ Camellia (Japan), ARIA and SEED (South Korea), SM4 (China), Kuznyechik (Russia),
 
 [`crypto-lab-world-hashes`](https://systemslibrarian.github.io/crypto-lab-world-hashes/) · Hash Functions · HASHING & KDFS
 
-SM3 (China), Streebog (Russia), Kupyna (Ukraine), Bash (Belarus) and LSH (South Korea) alongside SHA-256 and SHA-3. Seven-way simultaneous hashing, avalanche analysis, and cryptographic sovereignty context.
+SM3, Streebog, Kupyna, Bash and LSH, national hash functions from five countries, beside SHA-256 and SHA-3. Hash with all seven at once, compare the avalanche, and see why countries keep their own.
 
 - **Card topics (discovery only):** SM3, Streebog, Kupyna, SHA-256 — labels do not establish what any section runs.
 - **Implements:** HMAC `src/length-extension.ts:514`, Kupyna `src/main.ts:248`, SHA-256 `src/length-extension.ts:77`, SHA-3 `src/main.ts:244`, SHA-512 `src/main.ts:243`, SM3 `src/length-extension.ts:125`, Streebog `src/main.ts:246`
@@ -18334,7 +18334,7 @@ SM3 (China), Streebog (Russia), Kupyna (Ukraine), Bash (Belarus) and LSH (South 
 
 [`crypto-lab-x3dh-wire`](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) · Asynchronous Key Agreement · KEY EXCHANGE, PROTOCOLS
 
-Explore classical X3DH with real X25519, three required DH terms, an optional fourth one-time prekey term, and HKDF. Replace a whole signed bundle to see why Bob’s identity key must be authenticated independently.
+See how X3DH, Signal's original key setup, works with real X25519: three required Diffie-Hellman steps and an optional fourth. Replace Bob's whole signed bundle to see why his identity key must be checked separately.
 
 - **Card topics (discovery only):** X3DH, X25519, HKDF-SHA-256, Signal Protocol — labels do not establish what any section runs.
 - **Implements:** AES `src/x3dh.ts:179`, AES-GCM `src/x3dh.ts:190`, Diffie-Hellman `src/kdf.ts:66`, Ed25519 `src/xeddsa.ts:43`, EdDSA `src/xeddsa.ts:136`, HKDF `src/kdf.ts:37`, HMAC `src/kdf.ts:21`, SHA-256 `src/kdf.ts:31`, SHA-512 `src/xeddsa.ts:145`, X25519 `src/x3dh.ts:59`, X3DH `src/x3dh.ts:165`
@@ -18405,7 +18405,7 @@ Explore classical X3DH with real X25519, three required DH terms, an optional fo
 
 [`crypto-lab-zk-arena`](https://systemslibrarian.github.io/crypto-lab-zk-arena/) · Zero-Knowledge Proofs · ZERO-KNOWLEDGE
 
-A side-by-side comparison playground for zk-SNARK and zk-STARK proof systems — setup phases, proving overhead, verification cost, and the tradeoff space between Groth16, PLONK, and STARKs.
+Compare zk-SNARK and zk-STARK proof systems side by side: setup, proving overhead, verification cost, and the tradeoffs between Groth16, PLONK and STARKs.
 
 - **Card topics (discovery only):** zk-SNARK, zk-STARK compared, Proof Systems, Comparison — labels do not establish what any section runs.
 - **Implements:** Baby-step giant-step `src/pohlig.ts:71`, Fiat-Shamir `src/schnorr.ts:113`, Pohlig–Hellman `src/pohlig.ts:118`, Schnorr `src/ui.ts:1046`, SHA-256 `src/schnorr.ts:121`

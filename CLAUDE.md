@@ -1148,6 +1148,19 @@ If a demo is built but its card is not landing yet, cite it as
 `*Name (built, uncatalogued)*` — `concept-sync` treats that as known backlog rather than a
 dangling citation. Clear the marker when the card ships.
 
+### 8b. Regenerate What's new and the machine-readable copies
+
+```
+node tools/news-build.js       # the catalog's What's new block, news/index.html, news/feed.xml
+node tools/findability.js      # head title/description/JSON-LD, index.md, llms-full.txt, sitemap.xml
+node tools/knowledge-map-sync.js write   # LAST: it pins a hash of index.html, which the two above rewrite
+```
+
+A new card is a new What's new item (from its `data-added-on`, so run 7b first) and moves
+the lab count in the catalog's `<title>` and description. All three have `check` modes in
+`readme-sync.yml`. The shared site header on every hub page is `tools/site-header.js`;
+a new hub page goes in its `PAGES` list, or is written by a generator that calls `blockFor()`.
+
 If nothing in the map fits the demo, say so rather than forcing a placement — that is a real
 signal the taxonomy needs a boundary moved, which is the user's call.
 

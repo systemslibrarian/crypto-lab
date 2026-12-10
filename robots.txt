@@ -1,0 +1,5 @@
+# Crypto Lab — everything here is public teaching material.
+User-agent: *
+Allow: /
+
+Sitemap: https://crypto-lab.systemslibrarian.dev/sitemap.xml

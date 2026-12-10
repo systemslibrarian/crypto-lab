@@ -2,6 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {entries as defaultEntries} from './chapters.mjs';
+import {createRequire} from 'node:module';
+import {crossLinkHtml} from '../shared/cross-links.mjs';
+const siteHeader = createRequire(import.meta.url)('../../tools/site-header.js');
+const HEADER_FILE = 'learn/bellare-rogaway/index.html';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 // One renderer serves the CLI and the test suite, so the tests can feed it a
@@ -89,6 +93,7 @@ ${entry.game ? `<p class="game"><strong>Security game:</strong> ${esc(entry.game
 <p class="exercise"><strong>Experiment:</strong> ${esc(entry.try)}</p>
 <p class="reflect"><strong>Explain the result:</strong> ${esc(entry.reflect)}</p>
 <p class="coverage-boundary"><strong>Coverage boundary:</strong> ${esc(entry.limit)}</p>
+${crossLinkHtml('bellare-rogaway', entry.id)}
 <label class="checkpoint"><input type="checkbox" data-entry="${entry.id}" disabled> I explored this study stop</label>
 </article>`;
 }).join('\n');
@@ -105,11 +110,15 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="../shared/reading-path.css">
 <link rel="stylesheet" href="path.css">
 <script type="module" src="app.mjs"></script>
+${siteHeader.headExtrasFor(HEADER_FILE, 'Bellare & Rogaway reading companion')}
+${siteHeader.assetsFor(HEADER_FILE).css}
+${siteHeader.assetsFor(HEADER_FILE).js}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to reading path</a>
+${siteHeader.blockFor(HEADER_FILE)}
 <div class="shell">
-<nav class="topbar" aria-label="Primary"><a class="brand" href="../../">CRYPTO LAB</a><a href="../understanding-cryptography/">Understanding Cryptography path</a><a href="../modern-cryptography/">Katz–Lindell path</a><a href="../boneh-shoup/">Boneh–Shoup path</a><a href="../joy-of-cryptography/">Joy of Cryptography path</a><a href="../../teach/">For educators</a></nav>
+<nav class="topbar" aria-label="Other reading companions"><span class="topbar-label">Also read with</span><a href="../understanding-cryptography/">Understanding Cryptography path</a><a href="../modern-cryptography/">Katz–Lindell path</a><a href="../boneh-shoup/">Boneh–Shoup path</a><a href="../joy-of-cryptography/">Joy of Cryptography path</a><a href="../../teach/">For educators</a></nav>
 <main id="main" class="reading-path">
 <header class="reading-header">
 <h1>Introduction to Modern Cryptography</h1>

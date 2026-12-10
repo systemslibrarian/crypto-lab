@@ -1,0 +1,11 @@
+/* /news/: the full What's new list, grouped by month. Colours and type come
+   from learn/shared/workshop.css (and through it teach/teach.css). */
+.news-page .news-count { color: var(--text-dim); }
+.news-month { margin: 2.2rem 0; }
+.news-month h2 { margin: 0 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+.news-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.news-entry { display: grid; gap: 0.2rem; padding: 0.7rem 0; border-bottom: 1px solid rgba(99, 128, 146, 0.16); line-height: 1.55; }
+.news-entry-meta { color: var(--text-dim); font-size: 0.82rem; }
+.news-entry[data-kind="site"] .news-entry-meta { color: var(--amber, #ffb84d); }
+.news-entry-title { color: var(--text-hi); font-weight: 600; }
+.news-entry-summary { color: var(--text); font-size: 0.95rem; }

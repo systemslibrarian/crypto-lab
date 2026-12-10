@@ -1,0 +1,308 @@
+/* Crypto Lab shared site header.
+ *
+ * One header for every hub page: the catalog, /learn/, /teach/, /games/,
+ * /evidence/, /knowledge-map/, /news/ and /about/. The markup is written into
+ * each page by tools/site-header.js (and by the two page generators that call
+ * it), so this file is the only place the header's look is defined.
+ *
+ * Everything is namespaced `clh-` and states its own box model, colours and
+ * font, because it sits on pages whose stylesheets were written independently
+ * and some of them style bare `header`, `nav` and `a`. The font is the system
+ * monospace stack on purpose: the hub loads DM Mono and most other pages do
+ * not, and a header that renders in a different face on each page is the
+ * inconsistency this file exists to remove.
+ */
+
+.clh, .clh *, .clh-panel, .clh-panel * { box-sizing: border-box; }
+
+.clh {
+  --clh-bg: #071016;
+  --clh-line: rgba(99, 128, 146, 0.28);
+  --clh-text: #c8d9e5;
+  --clh-dim: #9db3c2;
+  --clh-hi: #f2f8fb;
+  --clh-accent: #35d6bb;
+  --clh-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  position: relative;
+  z-index: 60;
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  background: var(--clh-bg);
+  border: 0;
+  border-bottom: 1px solid var(--clh-line);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--clh-text);
+  font-family: var(--clh-font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-align: left;
+  text-transform: none;
+}
+
+.clh-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(1280px, calc(100% - 32px));
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+
+.clh a { color: inherit; text-decoration: none; }
+.clh a:focus-visible,
+.clh button:focus-visible,
+.clh input:focus-visible,
+.clh-panel a:focus-visible,
+.clh-panel button:focus-visible {
+  outline: 2px solid #ffb84d;
+  outline-offset: 2px;
+}
+
+.clh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  color: var(--clh-hi);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.clh-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(53, 214, 187, 0.55);
+  border-radius: 8px;
+  background: rgba(53, 214, 187, 0.12);
+  color: var(--clh-accent);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.clh-name { font-size: 14px; }
+
+.clh-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.clh-nav a {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: var(--clh-dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.clh-nav a:hover { color: var(--clh-hi); background: rgba(99, 128, 146, 0.14); }
+.clh-nav a[aria-current] { color: var(--clh-hi); box-shadow: inset 0 -2px 0 var(--clh-accent); }
+
+.clh-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 1 300px;
+  min-width: 0;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+}
+.clh-search input {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  margin: 0;
+  padding: 0 40px 0 12px;
+  border: 1px solid var(--clh-line);
+  border-radius: 8px;
+  background: #0b1821;
+  color: var(--clh-hi);
+  font: inherit;
+  font-size: 13px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.clh-search input::placeholder { color: #8aa3b4; opacity: 1; }
+.clh-search input:focus { border-color: var(--clh-accent); outline: none; }
+.clh-search-go {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--clh-dim);
+  cursor: pointer;
+}
+.clh-search-go:hover { color: var(--clh-accent); }
+.clh-search-go svg { width: 18px; height: 18px; display: block; }
+
+.clh-burger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  height: 38px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--clh-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--clh-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.clh-burger:hover { border-color: var(--clh-accent); color: var(--clh-hi); }
+.clh-burger[aria-expanded="true"] { border-color: var(--clh-accent); color: var(--clh-accent); }
+.clh-burger-icon { display: inline-flex; flex-direction: column; justify-content: space-between; width: 18px; height: 13px; }
+.clh-burger-icon span { display: block; height: 2px; border-radius: 1px; background: currentColor; }
+
+.clh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Below 900px the primary links give way to the search field; they are all in
+   the sitemap, which is one tap away. */
+@media (max-width: 900px) {
+  .clh-nav { display: none; }
+}
+
+/* Phones. Without JavaScript the search field takes its own full-width row, so
+   it is always usable. With JavaScript (html.clh-js) it folds to an icon that
+   opens the field across the bar. */
+@media (max-width: 640px) {
+  .clh-bar { flex-wrap: wrap; gap: 10px; width: calc(100% - 24px); min-height: 56px; }
+  .clh-brand { margin-right: auto; }
+  .clh-search { order: 3; flex: 1 1 100%; margin: 0; }
+  .clh-burger { padding: 0 11px; }
+  .clh-burger-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .clh-js .clh-search { order: 0; flex: 0 0 auto; }
+  .clh-js .clh-search input { display: none; }
+  .clh-js .clh-search-go {
+    position: static; transform: none; width: 40px; height: 38px;
+    border: 1px solid var(--clh-line); border-radius: 8px;
+  }
+  .clh-js .clh.clh-search-open .clh-search { order: 3; flex: 1 1 100%; }
+  .clh-js .clh.clh-search-open .clh-search input { display: block; }
+  .clh-js .clh.clh-search-open .clh-search-go {
+    position: absolute; right: 3px; top: 50%; transform: translateY(-50%); width: 34px; height: 32px; border: 0;
+  }
+}
+
+/* ── Sitemap panel (pages other than the catalog, which keeps its own panel
+      and renders the same sitemap list inside it) ───────────────────────── */
+.clh-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: rgba(2, 6, 10, 0.6);
+}
+.clh-backdrop[hidden] { display: none; }
+
+.clh-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  width: min(380px, 100vw);
+  overflow-y: auto;
+  padding: 18px 22px 28px;
+  background: #0b1821;
+  border-left: 1px solid rgba(99, 128, 146, 0.34);
+  color: #c8d9e5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+.clh-panel[hidden] { display: none; }
+.clh-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 14px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(99, 128, 146, 0.28);
+}
+.clh-panel-title {
+  margin: 0;
+  color: #f2f8fb;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.clh-close {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(99, 128, 146, 0.28);
+  border-radius: 8px;
+  background: transparent;
+  color: #c8d9e5;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.clh-close:hover { border-color: #35d6bb; color: #35d6bb; }
+
+/* The sitemap list itself. Used in .clh-panel and inside the catalog's own
+   panel, so it is styled by its own class rather than by its container. */
+.clh-sitemap { margin: 0; padding: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+.clh-sitemap ul { list-style: none; margin: 0; padding: 0; }
+.clh-sitemap > ul > li { margin: 0; padding: 0; border-bottom: 1px solid rgba(99, 128, 146, 0.16); }
+.clh-sitemap a {
+  display: block;
+  padding: 9px 4px;
+  color: #c8d9e5;
+  font-size: 14px;
+  text-decoration: none;
+}
+.clh-sitemap a:hover { color: #35d6bb; }
+.clh-sitemap a[aria-current] { color: #35d6bb; }
+.clh-sitemap ul ul { margin: -4px 0 8px 14px; padding-left: 10px; border-left: 1px solid rgba(99, 128, 146, 0.28); }
+.clh-sitemap ul ul a { padding: 5px 4px; color: #9db3c2; font-size: 13px; }
+.clh-sitemap-note { margin: 16px 0 0; color: #9db3c2; font-size: 12px; }
+.clh-sitemap-note a { display: inline; padding: 0; color: #35d6bb; font-size: 12px; text-decoration: underline; text-underline-offset: 2px; }
+
+body.clh-menu-open { overflow: hidden; }
+
+@media print {
+  .clh, .clh-panel, .clh-backdrop { display: none !important; }
+}

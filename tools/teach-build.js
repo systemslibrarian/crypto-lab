@@ -41,6 +41,7 @@
  */
 'use strict';
 const cardReader = require('./card-reader.js');
+const siteHeader = require('./site-header.js');
 const fs = require('fs');
 const path = require('path');
 
@@ -573,6 +574,20 @@ function page({ depth, title, description, canonical, date, author, crumbs, main
     `<meta name="citation_public_url" content="${esc(canonical)}">`,
   ];
   if (jsonld) meta.push(`<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 2).replace(/</g, '\\u003c')}\n</script>`);
+  /* The shared site header (tools/site-header.js) is the same on every hub
+     page; the breadcrumb stays below it, because it is this page's own place
+     in the teaching layer rather than site navigation. The brand moved into
+     the shared header, so the crumb bar no longer repeats it. */
+  const file = new URL(canonical).pathname.replace(/^\//, '') + 'index.html';
+  const assets = siteHeader.assetsFor(file);
+  if (file === 'teach/index.html') meta.push('<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown (for LLMs)">');
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, k) => ({ '@type': 'ListItem', position: k + 1, name: c.label, item: c.href ? new URL(c.href, canonical).href : canonical })),
+  };
+  meta.push(`<script type="application/ld+json">${JSON.stringify(breadcrumb).replace(/</g, '\\u003c')}</script>`);
+  meta.push(assets.css, assets.js);
   const trail = crumbs.map((c, k) => (k === crumbs.length - 1
     ? `<li><span aria-current="page">${esc(c.label)}</span></li>`
     : `<li><a href="${c.href}">${esc(c.label)}</a></li>`)).join('');
@@ -586,10 +601,10 @@ ${meta.join('\n')}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="t-top">
-  <a class="t-brand" href="${hub}"><span class="t-badge" aria-hidden="true">CL</span><span class="t-brand-text">Crypto Lab</span></a>
+${siteHeader.blockFor(file)}
+<div class="t-top">
   <nav class="t-crumbs" aria-label="Breadcrumb"><ol>${trail}</ol></nav>
-</header>
+</div>
 <main id="main" class="t-main">
 ${main}
 </main>

@@ -96,7 +96,7 @@ test('reading filters, browser-local progress, no-JS links and historical guide 
   await page.locator('#clear-progress').click();await contains(page,'progress','0 of 25');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);await audit(page);assert.deepEqual(errors,[]);
   await page.goto(origin+'/');assert.equal(await page.locator('#path-band-applied-cryptography').count(),0);
-  assert.equal(await page.locator('.nav-menu-educators[href="learn/applied-cryptography/"]').count(),0,'the historical companion is not a prominent recommendation');
+  assert.equal(await page.locator('#nav-menu .clh-sitemap a[href="learn/applied-cryptography/"], #reading-companions a[href="learn/applied-cryptography/"], .doors a[href="learn/applied-cryptography/"]').count(),0,'the historical companion is not a prominent recommendation');
   assert.equal(await page.locator('#learning-paths #path-applied-cryptography').count(),0,'the primary learning-path set excludes the historical companion');
   await page.locator('#menuToggle').click();
   const historical=page.locator('#historical-paths #path-applied-cryptography');await historical.waitFor({state:'visible'});
@@ -127,8 +127,8 @@ test('modern reading path filters exact chapters, restores progress and keeps th
   assert.equal(await page.locator('#path-band-applied-cryptography').count(),0);
   assert.equal(await page.locator('#path-band-start-here').count(),1);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-  assert.equal(await page.locator('#nav-menu .nav-menu-educators[href="learn/modern-cryptography/"]').count(),1,'the book companion remains in the menu');
-  await page.locator('#menuToggle').click();await page.locator('#nav-menu .nav-menu-educators[href="learn/modern-cryptography/"]').click();await page.locator('h1').waitFor();assert.match(await page.title(),/Introduction to Modern Cryptography/);
+  assert.equal(await page.locator('#nav-menu .clh-sitemap a[href="learn/modern-cryptography/"]').count(),1,'the book companion remains in the menu');
+  await page.locator('#menuToggle').click();await page.locator('#nav-menu .clh-sitemap a[href="learn/modern-cryptography/"]').click();await page.locator('h1').waitFor();assert.match(await page.title(),/Introduction to Modern Cryptography/);
  }finally{await page.context().close();}
  const noJS=await browser.newPage({javaScriptEnabled:false});try{await noJS.goto(origin+'/learn/modern-cryptography/');assert.equal(await noJS.locator('.chapter:visible').count(),15);assert.ok(await noJS.locator('.chapter-labs a').count()>40);assert.equal(await noJS.locator('#reader-controls').isVisible(),false);}finally{await noJS.close();}
 });
@@ -161,8 +161,8 @@ test('Boneh–Shoup filters, draft boundaries, part navigation, progress isolati
   await page.goto(origin+'/learn/modern-cryptography/');assert.equal(await page.locator('#chapter-3 input').isChecked(),true);
   await page.goto(origin+'/');
   assert.equal(await page.locator('#path-band-boneh-shoup').count(),0,'the book companion stays off the home-page learning-path band');
-  assert.equal(await page.locator('#nav-menu .nav-menu-educators[href="learn/boneh-shoup/"]').count(),1,'the book companion remains in the menu');
-  await page.locator('#menuToggle').click();await page.locator('#nav-menu .nav-menu-educators[href="learn/boneh-shoup/"]').click();await page.locator('h1').waitFor();assert.match(await page.title(),/Graduate Course/);
+  assert.equal(await page.locator('#nav-menu .clh-sitemap a[href="learn/boneh-shoup/"]').count(),1,'the book companion remains in the menu');
+  await page.locator('#menuToggle').click();await page.locator('#nav-menu .clh-sitemap a[href="learn/boneh-shoup/"]').click();await page.locator('h1').waitFor();assert.match(await page.title(),/Graduate Course/);
   await audit(page);assert.deepEqual(errors,[]);
  }finally{await page.context().close();}
  const noJS=await browser.newPage({javaScriptEnabled:false});try{await noJS.goto(origin+'/learn/boneh-shoup/');assert.equal(await noJS.locator('.chapter:visible').count(),23);assert.ok(await noJS.locator('.chapter-labs a').count()>45);assert.equal(await noJS.locator('#reader-controls').isVisible(),false);}finally{await noJS.close();}
@@ -182,7 +182,7 @@ test('Boneh–Shoup stays usable with blocked or malformed browser storage',asyn
 test('Understanding Cryptography is discoverable from the menu and preserves its chapter and SHA-3 reading stops',async()=>{
  const {page,errors}=await pageAt('understanding-cryptography',390);try{
   await page.goto(origin+'/');assert.equal(await page.locator('#path-band-understanding-cryptography').count(),0,'the guide does not add a home-page band');assert.equal(await page.locator('#path-band-start-here').count(),1,'the hub has initialized its existing paths');
-  await page.locator('#menuToggle').click();await page.locator('#nav-menu .nav-menu-educators[href="learn/understanding-cryptography/"]').click();await page.waitForURL(origin+'/learn/understanding-cryptography/');
+  await page.locator('#menuToggle').click();await page.locator('#nav-menu .clh-sitemap a[href="learn/understanding-cryptography/"]').click();await page.waitForURL(origin+'/learn/understanding-cryptography/');
   assert.match(await page.title(),/Understanding Cryptography/);assert.equal(await page.locator('.chapter').count(),15);assert.equal(await page.locator('.chapter[data-kind="chapter"]').count(),14);assert.equal(await page.locator('.chapter[data-kind="focus"]').count(),1);
   await page.locator('#search').fill('chapter 11');assert.equal(await page.locator('.chapter:visible').count(),2);assert.equal(await page.locator('#chapter-11').isVisible(),true);assert.equal(await page.locator('#sha3-focus').isVisible(),true);
   await page.locator('#search').fill('section11.5');assert.equal(await page.locator('#sha3-focus').isVisible(),true);assert.equal(await page.locator('.chapter:visible:not([data-chapter="11"])').count(),0);
@@ -204,9 +204,9 @@ for(const [slug,title,stops,appendixQuery,appendixId,key] of [['bellare-rogaway'
 test(`${slug} is reachable from the hub menu and the reading-companion band, and keeps its stops, search and progress`,async()=>{
  const {page,errors}=await pageAt(slug,390);try{
   await page.goto(origin+'/');assert.equal(await page.locator(`#path-band-${slug}`).count(),0,'the book companion stays off the home-page learning-path band');
-  assert.equal(await page.locator(`#reading-companions .nav-menu-educators[href="learn/${slug}/"]`).count(),1,'listed in the reading-companion band');
-  assert.equal(await page.locator(`#nav-menu .nav-menu-educators[href="learn/${slug}/"]`).count(),1,'listed in the menu');
-  await page.locator('#menuToggle').click();await page.locator(`#nav-menu .nav-menu-educators[href="learn/${slug}/"]`).click();await page.waitForURL(origin+`/learn/${slug}/`);
+  assert.equal(await page.locator(`#reading-companions a[href="learn/${slug}/"]`).count(),1,'listed in the reading-companion band');
+  assert.equal(await page.locator(`#nav-menu .clh-sitemap a[href="learn/${slug}/"]`).count(),1,'listed in the menu');
+  await page.locator('#menuToggle').click();await page.locator(`#nav-menu .clh-sitemap a[href="learn/${slug}/"]`).click();await page.waitForURL(origin+`/learn/${slug}/`);
   assert.match(await page.title(),title);assert.equal(await page.locator('.chapter').count(),stops);
   await page.locator('#search').fill('chapter 1');assert.equal(await page.locator('.chapter:visible').count(),1);assert.equal(await page.locator('#chapter-1').isVisible(),true);
   await page.locator('#search').fill(appendixQuery);assert.equal(await page.locator(`#${appendixId}`).isVisible(),true);assert.equal(await page.locator('.chapter:visible').count(),1);

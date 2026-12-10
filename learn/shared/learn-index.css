@@ -1,0 +1,33 @@
+/* /learn/ index: the reading companions and workshops as cards. Builds on
+   workshop.css (and through it teach.css) for colours and type. */
+.learn-index section { margin: 2.4rem 0; }
+.learn-index h2 { margin: 0 0 1rem; }
+.learn-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.learn-cards li { margin: 0; padding: 0; }
+.learn-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(13, 29, 39, 0.72);
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.55;
+}
+.learn-card:hover, .learn-card:focus-visible { border-color: var(--teal, #35d6bb); }
+.learn-card-title { color: var(--text-hi); font-size: 1.05rem; font-weight: 650; }
+.learn-card-meta { color: var(--teal, #35d6bb); font-size: 0.82rem; letter-spacing: 0.02em; }
+.learn-card-fit { color: var(--text-dim); font-size: 0.92rem; }
+.learn-note { margin-top: 1rem; color: var(--text-dim); }
+.learn-links { line-height: 1.7; padding-left: 1.2rem; }
+.learn-links li { margin: 0.35rem 0; }

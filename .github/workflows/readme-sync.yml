@@ -235,6 +235,18 @@ jobs:
       - name: theme-sync judges canonical carded labs only
         run: node --test tests/theme-sync-canonical.test.cjs
 
+      # The hub's shared header, What's new and machine-readable copies are all
+      # generated from index.html and the hub pages. Each check compares the
+      # committed bytes with what its generator would write now, so a card added
+      # without rerunning them shows up here rather than as a stale title,
+      # feed or sitemap on the live site.
+      - name: Every hub page carries the one site header
+        run: node tools/site-header.js check
+      - name: What's new, its page and its feed match the cards and news.json
+        run: node tools/news-build.js check
+      - name: Head metadata, Markdown twins, llms-full.txt and sitemap match the catalog
+        run: node tools/findability.js check
+
       - name: Knowledge map matches its authored sources
         run: node tools/knowledge-map-sync.js check
       - name: Knowledge map freshness and missing-source controls

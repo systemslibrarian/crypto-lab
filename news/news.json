@@ -1,0 +1,95 @@
+{
+  "about": "Hand-written news items for things that are not a new lab: companions, games, teaching material and site changes. New labs are added to What's new automatically from each card's data-added-on date (tools/news-build.js); do not list them here. Newest first is not required; the tool sorts.",
+  "items": [
+    {
+      "date": "2026-12-10",
+      "title": "A clearer front page",
+      "summary": "One header on every page with search and a sitemap, four ways in from the front page, search results right under the search field, and the catalog folded into eight sections you open on request.",
+      "href": ""
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Write an adversary in JavaScript",
+      "summary": "A primer with just enough JavaScript to write attack programs for the Challenge panels in Hidden Bit, MAC Race, AES Modes and Nonce Collision.",
+      "href": "learn/write-an-adversary/"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Two new reading companions: Bellare & Rogaway and The Joy of Cryptography",
+      "summary": "Chapter-by-chapter guides to two free texts used in university cryptography courses, each linked to the labs that let you try the ideas.",
+      "href": "learn/"
+    },
+    {
+      "date": "2026-11-25",
+      "title": "Classroom corrections for 15 exhibits",
+      "summary": "Corrected examples and explanations for students, published alongside the instructor guide.",
+      "href": "learn/student-corrections/"
+    },
+    {
+      "date": "2026-11-08",
+      "title": "An audit corpus of every lab",
+      "summary": "One fetch gives an outside reviewer every lab's text, claims and source anchors, each pinned to the commit it was read from.",
+      "href": "corpus/README.md"
+    },
+    {
+      "date": "2026-11-03",
+      "title": "The curator's message: a guided case",
+      "summary": "Key identity, copied secrets, metadata and incident response, followed through one story.",
+      "href": "learn/secure-message/"
+    },
+    {
+      "date": "2026-10-23",
+      "title": "Chip transaction authentication",
+      "summary": "A card, a terminal and an issuer: change the amount or replay a packet and see what the issuer does.",
+      "href": "learn/emv-chip/"
+    },
+    {
+      "date": "2026-10-21",
+      "title": "Understanding Cryptography reading companion",
+      "summary": "A chapter-by-chapter guide to Paar, Pelzl and Güneysu's second edition, with a SHA-3 focus.",
+      "href": "learn/understanding-cryptography/"
+    },
+    {
+      "date": "2026-10-20",
+      "title": "Reading companions for Katz & Lindell and Boneh & Shoup",
+      "summary": "Chapter guides to Introduction to Modern Cryptography and A Graduate Course in Applied Cryptography.",
+      "href": "learn/"
+    },
+    {
+      "date": "2026-10-18",
+      "title": "Protocol workshops: timestamping and fair exchange",
+      "summary": "Two hands-on workshops on long-term evidence and on who has to go first.",
+      "href": "learn/timestamping/"
+    },
+    {
+      "date": "2026-10-16",
+      "title": "Games: learn through play",
+      "summary": "Browser games on secret sharing, commitments, Merkle trees and more, each leading into a lab.",
+      "href": "games/"
+    },
+    {
+      "date": "2026-10-15",
+      "title": "Evidence explorer",
+      "summary": "See what stands behind the labs: algorithms, standards and source-backed connections.",
+      "href": "evidence/"
+    },
+    {
+      "date": "2026-10-07",
+      "title": "Learning map",
+      "summary": "Topics, how they connect, and the labs that teach each one.",
+      "href": "knowledge-map/"
+    },
+    {
+      "date": "2026-10-02",
+      "title": "Search that understands cryptography",
+      "summary": "Ranked catalog search that knows ML-KEM is Kyber and tolerates typos.",
+      "href": ""
+    },
+    {
+      "date": "2026-09-22",
+      "title": "Teach with Crypto Lab",
+      "summary": "Course modules for instructors: learning outcomes, ordered labs, worksheets and instructor notes.",
+      "href": "teach/"
+    }
+  ]
+}

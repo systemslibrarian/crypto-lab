@@ -11,6 +11,15 @@ than production cryptography. The catalog carries machine-checked evidence for
 each lab's claims — every credited algorithm has a `file:line` anchor into that
 lab's own source, and a claim without one fails the catalog's own checks.
 
+## Learn
+
+- [index.md](https://crypto-lab.systemslibrarian.dev/index.md): the catalog page as Markdown — where to start, the learning paths, and every lab by section with its level and one-line description.
+- [llms-full.txt](https://crypto-lab.systemslibrarian.dev/llms-full.txt): every lab in one file, with its level, section, topics, the algorithms its source implements and the standards it cites.
+- [learn/index.md](https://crypto-lab.systemslibrarian.dev/learn/index.md): the reading companions and guided workshops. Each companion has its own Markdown form beside its page, for example [learn/modern-cryptography/index.md](https://crypto-lab.systemslibrarian.dev/learn/modern-cryptography/index.md) for Katz & Lindell.
+- [teach/index.md](https://crypto-lab.systemslibrarian.dev/teach/index.md): course modules for instructors.
+- [news/feed.xml](https://crypto-lab.systemslibrarian.dev/news/feed.xml): what's new, as an Atom feed.
+- [sitemap.xml](https://crypto-lab.systemslibrarian.dev/sitemap.xml): every page on this site. The labs themselves live on systemslibrarian.github.io and are listed in llms-full.txt.
+
 ## Audit corpus
 
 For auditing or analysing every lab from one fetch, use the generated corpus

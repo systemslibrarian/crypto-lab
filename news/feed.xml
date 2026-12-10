@@ -1,0 +1,1991 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Crypto Lab — what's new</title>
+  <subtitle>New interactive cryptography labs, reading companions, games and teaching material.</subtitle>
+  <link href="https://crypto-lab.systemslibrarian.dev/news/feed.xml" rel="self"/>
+  <link href="https://crypto-lab.systemslibrarian.dev/news/"/>
+  <id>https://crypto-lab.systemslibrarian.dev/news/</id>
+  <updated>2026-12-10T00:00:00Z</updated>
+  <author><name>Paul A. Clark</name><uri>https://crypto-lab.systemslibrarian.dev/about/</uri></author>
+  <entry>
+    <title>A clearer front page</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/news/#m-2026-12"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-10-a-clearer-front-page</id>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>One header on every page with search and a sitemap, four ways in from the front page, search results right under the search field, and the catalog folded into eight sections you open on request.</summary>
+  </entry>
+  <entry>
+    <title>Write an adversary in JavaScript</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/learn/write-an-adversary/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-08-write-an-adversary-in-javascript</id>
+    <updated>2026-12-08T00:00:00Z</updated>
+    <summary>A primer with just enough JavaScript to write attack programs for the Challenge panels in Hidden Bit, MAC Race, AES Modes and Nonce Collision.</summary>
+  </entry>
+  <entry>
+    <title>Two new reading companions: Bellare &amp; Rogaway and The Joy of Cryptography</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/learn/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-07-two-new-reading-companions-bellare-rogaway-and-the-joy-of-cryptography</id>
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Chapter-by-chapter guides to two free texts used in university cryptography courses, each linked to the labs that let you try the ideas.</summary>
+  </entry>
+  <entry>
+    <title>Classroom corrections for 15 exhibits</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/learn/student-corrections/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-25-classroom-corrections-for-15-exhibits</id>
+    <updated>2026-11-25T00:00:00Z</updated>
+    <summary>Corrected examples and explanations for students, published alongside the instructor guide.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Boolean Function Bench</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-boolean-bench/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-23-boolean-function-bench</id>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <summary>Compare the AES S-box with small Boolean functions. Read a Walsh spectrum, inspect a difference table, and see which properties of a single S-box a cipher designer can measure.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Consensus Arena</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-consensus-arena/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-23-consensus-arena</id>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <summary>Mine a low-difficulty block, compare simulated double-spend races with their predicted probabilities, and count how many honest nodes two Byzantine quorums must share.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Enclave Breach</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-enclave-breach/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-23-enclave-breach</id>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <summary>Compare page-fault traces from two programs that compute the same result inside a modelled enclave. See which access patterns vary with the secret and which stay fixed.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PUF Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-puf-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-23-puf-gate</id>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <summary>Measure reliability and uniqueness in a simulated arbiter PUF, then compare them with a model’s accuracy on fresh challenges. Explore how noise and XOR composition change those measurements.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Verifiable Ballot</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-23-verifiable-ballot</id>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <summary>Cast or audit an encrypted ballot, find its tracker on the public board, and verify the tally. Compare what each check tells a voter with what an independent observer can verify.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Cold Boot</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-cold-boot/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-17-cold-boot</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <summary>Browser-based cold-boot key recovery — a real AES-128 key schedule decayed the way DRAM fades after power loss, then rebuilt from the damaged image alone at 15% and 30% decay, with no plaintext and no ciphertext.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Exposure Notification</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-exposure-notification/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-17-exposure-notification</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <summary>Browser-based exposure notification as deployed in 2020 — the Apple/Google key schedule beside the DP-3T designs on real HKDF, HMAC-SHA-256 and AES, matching done on the phone, and the two things the cryptography cannot stop: a relayed identifier and a linkable day.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Lightweight Bench</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lightweight-bench/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-17-lightweight-bench</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <summary>Browser-based bench of five lightweight block ciphers — SIMON, SPECK, GIFT, SKINNY and PRINCE against their designers&amp;rsquo; own test vectors, with PRINCE decrypting through its encryption circuit and a finite SPECK sample comparing rotational survival with and without the real key schedule.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Passport Key</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-passport-key/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-17-passport-key</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <summary>Browser-based e-passport Basic Access Control — the chip&amp;rsquo;s keys derived from the printed machine-readable zone exactly as ICAO Doc 9303 specifies, with SHA-1, two-key Triple-DES and the retail MAC hand-rolled, and one recorded session opened by an offline search.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Pseudorandom Code</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-17-pseudorandom-code</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <summary>Browser-based pseudorandom error-correcting code — the zero-bit LDPC construction of Christ and Gunn beside its 2025 weak-key distinguisher, where the randomness tests pass and the public key alone still gives the codewords away.</summary>
+  </entry>
+  <entry>
+    <title>New lab: QUIC Packet</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-quic-packet/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-17-quic-packet</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+    <summary>Browser-based rebuild of RFC 9001&amp;rsquo;s four worked packets byte for byte — Initial keys from a published salt and the connection ID on the wire, AES-128-GCM beside ChaCha20-Poly1305, header protection applied and stripped, and integrity without secrecy made plain.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Honey Encryption</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-honey-encryption/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-15-honey-encryption</id>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>Encrypt a card number under a weak password, then decrypt it under every wrong password you like and watch each one hand back a card that passes its own check digit — then break it three ways.</summary>
+  </entry>
+  <entry>
+    <title>New lab: LtHash</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lthash/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-15-lthash</id>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>Add and remove items and watch the 2,048-byte digest follow word by word against Folly's own vector, then cancel the modulus a bit at a time until a set hashes to all zeros.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Noisy Parity</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-noisy-parity/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-15-noisy-parity</id>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>Run HB and HB+ over Learning Parity with Noise, break HB as a malicious reader, then read the HB+ key one accept-or-reject at a time as the man-in-the-middle its proof never modelled.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Subverted Cipher</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-subverted-cipher/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-15-subverted-cipher</id>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>An AES-CTR encryptor that decrypts correctly and can pass the checks shown in the lab, while handing its key to whoever holds the subversion key — by IV replacement, then one biased bit at a time.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Tropical Exchange</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-tropical-exchange/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-15-tropical-exchange</id>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>Run the Grigoriev-Shpilrain tropical matrix exchange at its designers' parameters, then recover the shared key from the public messages alone — twice, by the one-line heuristic and by cover-and-inequalities.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Weak Curves</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-weak-curves/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-15-weak-curves</id>
+    <updated>2026-11-15T00:00:00Z</updated>
+    <summary>Two curve choices that collapse the discrete log: an anomalous curve falls to Smart's lift, and a supersingular one reduces through the Tate pairing into F_p-squared, where baby-step giant-step finishes it.</summary>
+  </entry>
+  <entry>
+    <title>An audit corpus of every lab</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/corpus/README.md"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-08-an-audit-corpus-of-every-lab</id>
+    <updated>2026-11-08T00:00:00Z</updated>
+    <summary>One fetch gives an outside reviewer every lab's text, claims and source anchors, each pinned to the commit it was read from.</summary>
+  </entry>
+  <entry>
+    <title>The curator's message: a guided case</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/learn/secure-message/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-11-03-the-curator-s-message-a-guided-case</id>
+    <updated>2026-11-03T00:00:00Z</updated>
+    <summary>Key identity, copied secrets, metadata and incident response, followed through one story.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Anamorphic Channel</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-anamorphic/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-27-anamorphic-channel</id>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <summary>Run one two-point Ristretto ElGamal ciphertext through a surrendered ordinary key and a separate PRF double key, then expose counter reuse, wrong-key and wrong-counter failures, and exactly what the construction does not prove.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Lattice IBE</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lattice-ibe/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-27-lattice-ibe</id>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <summary>Map identity bytes to a lattice syndrome, sample a trapdoor preimage, and run GPV dual-LWE bit encryption—then break the deliberately tiny profile with a public bounded search.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Rank Metric</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-rank-metric/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-27-rank-metric</id>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <summary>Expand GF(16)⁴ vectors into binary matrices, compare Hamming and rank weight, exhaust a [4,2,3] Gabidulin code, then run radius-one correction, refusal, miscorrection, and every rank-two error.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SAML Binding</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-saml-binding/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-27-saml-binding</id>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <summary>Sign a synthetic SAML response, then watch a genuine XML signature verify while a vulnerable consumer authorizes from the wrong assertion. Compare bound-element verification, profile checks, replay state, and negative controls.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Distance Bounding</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-distance-bounding/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-26-distance-bounding</id>
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Run the verifier-nonce Hancke–Kuhn rapid-bit protocol with exact timing and probability arithmetic, then contrast ordinary relays, mafia pre-asking, distance fraud, channel noise, and broken assumptions.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Hostile Paths</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hostile-paths/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-26-hostile-paths</id>
+    <updated>2026-10-26T00:00:00Z</updated>
+    <summary>Send one field symbol over independently modeled hostile paths: compare naive Shamir interpolation with Welch–Berlekamp correction, vary observation, modification and loss, and compute exact one-round and interactive topology boundaries.</summary>
+  </entry>
+  <entry>
+    <title>New lab: IPsec / IKE</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ipsec-ike/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-25-ipsec-ike</id>
+    <updated>2026-10-25T00:00:00Z</updated>
+    <summary>Apply an ordered SPD, run a four-message PSK IKEv2 exchange, derive two simplex Child SAs, then protect real IPv4 bytes with ESP AES-GCM while exercising mode negotiation, replay handling, deletion, and rekey.</summary>
+  </entry>
+  <entry>
+    <title>New lab: DC-net</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dc-net/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-24-dc-net</id>
+    <updated>2026-10-24T00:00:00Z</updated>
+    <summary>Cancel five participants’ pairwise XOR masks to reveal one anonymous public message, compare observer and coalition views, then execute collisions, jamming, dropout, commitment, reuse and later-disclosure failures.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Dedup Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dedup-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-24-dedup-vault</id>
+    <updated>2026-10-24T00:00:00Z</updated>
+    <summary>Compare fresh-key, local message-locked and server-aided encryption for equal files; measure deduplication and dictionary pressure, then separate possession, authorization, deletion, revocation and rotation.</summary>
+  </entry>
+  <entry>
+    <title>Chip transaction authentication</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/learn/emv-chip/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-23-chip-transaction-authentication</id>
+    <updated>2026-10-23T00:00:00Z</updated>
+    <summary>A card, a terminal and an issuer: change the amount or replay a packet and see what the issuer does.</summary>
+  </entry>
+  <entry>
+    <title>New lab: AES Anatomy</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-aes-anatomy/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-21-aes-anatomy</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Build AES from field arithmetic through encryption and decryption, break weakened variants, recover a key from structured round-9 DFA, then rank one byte from accepted-output bias in a bounded statistical ineffective fault attack (SIFA) model. Explore four-round trail limits and recover a reduced four-round AES key with complete integral sets and separate verification.</summary>
+  </entry>
+  <entry>
+    <title>New lab: AKE Ladder</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ake-ladder/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-21-ake-ladder</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Walk Boneh-Shoup's authenticated key exchange: remove one protection at a time and watch a scripted attack land on real transcripts, then compare both parties' actual session-key fingerprints.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Clock Arithmetic</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-21-clock-arithmetic</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Step through exact BigInt arithmetic under RSA and finite-field Diffie–Hellman: inverses, Euler φ, orders, generators, subgroups and generalized CRT. Then encode, multiply and square through Montgomery REDC while exposing cancellation, radix shifts, final subtraction and bounded fixed-work timings.</summary>
+  </entry>
+  <entry>
+    <title>New lab: DVD Scramble</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dvd-scramble/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-21-dvd-scramble</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Break the two-LFSR Content Scrambling System: guess the smaller register, let algebra fix the rest, enumerate 65,536 seeds against known bytes, then verify the key on 32 unseen ones.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Next Number</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-next-number/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-21-next-number</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Predict a generator's next output: read a toy LCG off its own recurrence, recover Java's 48-bit state from two ints, then lift a 512-bit truncated LCG with lattice reduction.</summary>
+  </entry>
+  <entry>
+    <title>New lab: TESLA Broadcast</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-21-tesla-broadcast</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Authenticate a broadcast with a one-way HMAC key chain and delayed disclosure: forge a shared-key MAC, verify a later key after dropped packets, then spoof past a receiver whose clock bound is wrong.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Twist Trap</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-twist-trap/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-21-twist-trap</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>Send points that are not on the curve: five twist queries and CRT recover a scalar once twist validation is off, and an order-four point leaks a bit until the scalar is clamped.</summary>
+  </entry>
+  <entry>
+    <title>Understanding Cryptography reading companion</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/learn/understanding-cryptography/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-21-understanding-cryptography-reading-companion</id>
+    <updated>2026-10-21T00:00:00Z</updated>
+    <summary>A chapter-by-chapter guide to Paar, Pelzl and Güneysu's second edition, with a SHA-3 focus.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Hash Hunt</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hash-hunt/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-20-hash-hunt</id>
+    <updated>2026-10-20T00:00:00Z</updated>
+    <summary>Find shortened-hash collisions, test an insecure hash-then-MAC composition, and measure chain and salt tradeoffs. Compare attacker-chosen public hash-table buckets with a secret keyed map.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Log Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-log-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-20-log-forge</id>
+    <updated>2026-10-20T00:00:00Z</updated>
+    <summary>Recover exponents with generic, smooth-order, index-calculus, and Cheon q-1 methods across finite fields and a toy curve, including a validated static-DH oracle.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Prime Witness</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-prime-witness/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-20-prime-witness</id>
+    <updated>2026-10-20T00:00:00Z</updated>
+    <summary>Count Miller–Rabin lying bases, test fixed-base lists, and measure probable-prime generation. Then build and independently check a recursive proof for a small prime.</summary>
+  </entry>
+  <entry>
+    <title>Reading companions for Katz &amp; Lindell and Boneh &amp; Shoup</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/learn/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-20-reading-companions-for-katz-lindell-and-boneh-shoup</id>
+    <updated>2026-10-20T00:00:00Z</updated>
+    <summary>Chapter guides to Introduction to Modern Cryptography and A Graduate Course in Applied Cryptography.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Residue Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-residue-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-20-residue-gate</id>
+    <updated>2026-10-20T00:00:00Z</updated>
+    <summary>Compare public Jacobi symbols with private residue classes, factor through a Rabin root oracle, and run BBS bits plus Blum–Goldwasser encryption, rewind, disclosure, reuse, and malleability controls.</summary>
+  </entry>
+  <entry>
+    <title>Protocol workshops: timestamping and fair exchange</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/learn/timestamping/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-18-protocol-workshops-timestamping-and-fair-exchange</id>
+    <updated>2026-10-18T00:00:00Z</updated>
+    <summary>Two hands-on workshops on long-term evidence and on who has to go first.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Compression Leak</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-compression-leak/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-17-compression-leak</id>
+    <updated>2026-10-17T00:00:00Z</updated>
+    <summary>Compress a secret beside an attacker-controlled guess, then encrypt with AES-GCM. Measure real ciphertext lengths and test why separating compression contexts changes the leak.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Key Lifecycle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-key-lifecycle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-17-key-lifecycle</id>
+    <updated>2026-10-17T00:00:00Z</updated>
+    <summary>Follow ten key-management decisions, then rotate real AES-GCM keys and test why a copied old key still decrypts an attacker’s archived ciphertext.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Signature Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-17-signature-gate</id>
+    <updated>2026-10-17T00:00:00Z</updated>
+    <summary>Challenge real BLS12-381 confirmation proofs, then compare a one-message designated-verifier proof that either the branch witness or its verifier can make with a public equation check. The lesson remains a research preview, not a security proof of the complete confirmer scheme.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Subliminal Channels</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-subliminal-channels/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-17-subliminal-channels</id>
+    <updated>2026-10-17T00:00:00Z</updated>
+    <summary>Encode one extra bit by selecting a valid P-256 ECDSA signature. Independently verify it with WebCrypto, then compare deterministic signatures and message tampering.</summary>
+  </entry>
+  <entry>
+    <title>Games: learn through play</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/games/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-16-games-learn-through-play</id>
+    <updated>2026-10-16T00:00:00Z</updated>
+    <summary>Browser games on secret sharing, commitments, Merkle trees and more, each leading into a lab.</summary>
+  </entry>
+  <entry>
+    <title>Evidence explorer</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/evidence/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-15-evidence-explorer</id>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <summary>See what stands behind the labs: algorithms, standards and source-backed connections.</summary>
+  </entry>
+  <entry>
+    <title>Learning map</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/knowledge-map/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-07-learning-map</id>
+    <updated>2026-10-07T00:00:00Z</updated>
+    <summary>Topics, how they connect, and the labs that teach each one.</summary>
+  </entry>
+  <entry>
+    <title>New lab: LFSR Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lfsr-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-06-lfsr-forge</id>
+    <updated>2026-10-06T00:00:00Z</updated>
+    <summary>Fit and verify LFSR recurrences, recover tiny Geffe states, inspect real Trivium clocking, audit editable Boolean combiners, execute toy-oracle cube sums that recover affine superpolys, and trace reverse-engineered historical A5/1 majority clocking with a bounded leaked-state completion.</summary>
+  </entry>
+  <entry>
+    <title>New lab: RSA Small Roots</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-06-rsa-small-roots</id>
+    <updated>2026-10-06T00:00:00Z</updated>
+    <summary>Recover textbook RSA secrets three ways: lattice small roots from a known message prefix, prime recovery from high bits, and Wiener's continued-fraction attack on a small private exponent, with exact public verification.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SAT Break</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-sat-break/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-06-sat-break</id>
+    <updated>2026-10-06T00:00:00Z</updated>
+    <summary>Encode a toy cipher as Boolean clauses, recover consistent keys with a real SAT solver, and test how observations, withheld pairs, and equivalent keys limit the claim.</summary>
+  </entry>
+  <entry>
+    <title>New lab: WEP Crack</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-wep-crack/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-06-wep-crack</id>
+    <updated>2026-10-06T00:00:00Z</updated>
+    <summary>Run real RC4 inside WEP protected bodies, observe IV reuse, forge a message by repairing its CRC-32, and attempt bounded PTW key recovery using only traffic generated in the browser.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Agreeing in Public</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-05-agreeing-in-public</id>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <summary>The paint-mixing picture, then one real X25519 exchange with both sides&amp;rsquo; secrets compared byte for byte — and a stranger who answers in Bob&amp;rsquo;s place while every check on the page still passes. No modulus, no exponent.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Good Randomness</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-good-randomness/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-05-good-randomness</id>
+    <updated>2026-10-05T00:00:00Z</updated>
+    <summary>Compare two 32-byte keys using four checks on their bytes. A browser-generated key can flag a pattern by chance. A key generated from a four-digit PIN can pass every check and still be guessed.</summary>
+  </entry>
+  <entry>
+    <title>New lab: HTTPS Padlock</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-https-padlock/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-04-https-padlock</id>
+    <updated>2026-10-04T00:00:00Z</updated>
+    <summary>Takes apart a certificate a real site presented, lets you break each of its four checks in turn, then shows a flawless certificate for a lookalike domain that passes every one. Reads captured certificates; it never connects to a site.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Locks and Keys</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-locks-and-keys/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-04-locks-and-keys</id>
+    <updated>2026-10-04T00:00:00Z</updated>
+    <summary>Generate a public key and a separate, mathematically related private key. Encrypt and open a note with RSA-OAEP, then sign and verify with RSA-PSS. Try the wrong key and a changed message. No maths needed.</summary>
+  </entry>
+  <entry>
+    <title>New lab: What Is PQC</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-what-is-pqc/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-04-what-is-pqc</id>
+    <updated>2026-10-04T00:00:00Z</updated>
+    <summary>Runs a real ML-KEM-768 exchange beside a real X25519 one and measures their key-agreement messages: 2,272 bytes for ML-KEM-768 and 64 for X25519. The two exchanges rely on different hard problems.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Vector Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-vector-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-03-vector-gate</id>
+    <updated>2026-10-03T00:00:00Z</updated>
+    <summary>Omit Ed25519’s scalar-range check to accept altered signatures for an already signed message while five named RFC vectors still pass; restore the check and examine what that evidence proves.</summary>
+  </entry>
+  <entry>
+    <title>Search that understands cryptography</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/news/#m-2026-10"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-02-search-that-understands-cryptography</id>
+    <updated>2026-10-02T00:00:00Z</updated>
+    <summary>Ranked catalog search that knows ML-KEM is Kyber and tolerates typos.</summary>
+  </entry>
+  <entry>
+    <title>New lab: MGM Mode</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-mgm-mode/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-01-mgm-mode</id>
+    <updated>2026-10-01T00:00:00Z</updated>
+    <summary>MGM, the GOST AEAD mode (RFC 9058), over Magma and Kuznyechik: a distinct authentication coefficient per block against GCM's single H, every RFC test value checked, nonce reuse, and why 64-bit blocks re-key sooner.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Noise to Numbers</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-01-noise-to-numbers</id>
+    <updated>2026-10-01T00:00:00Z</updated>
+    <summary>Compare pinned entropy assessments and source-model limits, then compute exact XOR bias for correlated binary Markov chains. See why balanced individual bits need not give unbiased parity.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Pulse Chain</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pulse-chain/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-01-pulse-chain</id>
+    <updated>2026-10-01T00:00:00Z</updated>
+    <summary>Recompute real NIST Beacon 2.0 pulses byte by byte, walk their SHA-512 hash chain and skiplist, verify drand rounds with a BLS12-381 pairing, and see what no check proves: whether the operator knew first.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Adaptor Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-adaptor-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-29-adaptor-gate</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <summary>One click turns a pre-signature the real BIP-340 verifier rejects into a valid signature, then subtracts the two to read the secret back out — the fact that atomic swaps and PTLC routing are both built on.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Drift Key</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-drift-key/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-29-drift-key</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <summary>Recover the same key from readings within the correction radius: a code-offset secure sketch over hand-built BCH codes, HKDF-SHA-256, and a bound on the secrecy public helper data can cost.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Function Key</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-function-key/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-29-function-key</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <summary>Encrypt a vector, issue a key that releases a weighted sum and what that answer logically implies, then see how multiple keys can reveal the whole vector and the master secret.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Glass Box</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-glass-box/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-29-glass-box</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <summary>Chow-style white-box AES-128 built from your key as 2,032 encoded lookup tables, then attacked twice: differential computation analysis pulls the key from execution traces, and BGE step A1 strips the table encodings.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PQ Chooser</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pq-chooser/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-29-pq-chooser</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <summary>Set constraints for a shortlist from schemes the browser can execute and measure; displayed sizes come from actual runs. A separate HQC note explains why the NIST-selected code-based KEM is outside that measured shortlist.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Return Path</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-return-path/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-29-return-path</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <summary>Impossible differentials and the boomerang attack on the same toy SPN as Biham Lens, with DDT and BCT tables computed live, an adaptive chosen-ciphertext oracle, and a one-way-impossible crossing every round trip closes.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SM9 Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-sm9-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-29-sm9-forge</id>
+    <updated>2026-09-29T00:00:00Z</updated>
+    <summary>Extract an identity key by inverting in the exponent rather than hashing to a curve, run SM9’s signature, key exchange and encryption against the standard’s own worked examples, and see why two implementations agreeing doesn’t prove either followed the spec.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Point Ledger</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-point-ledger/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-23-point-ledger</id>
+    <updated>2026-09-23T00:00:00Z</updated>
+    <summary>Quantum resource estimates for secp256k1, a classical multiplication dialog, and where fuzz-test evidence stops supporting a Fiat-Shamir soundness claim.</summary>
+  </entry>
+  <entry>
+    <title>Teach with Crypto Lab</title>
+    <link href="https://crypto-lab.systemslibrarian.dev/teach/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-22-teach-with-crypto-lab</id>
+    <updated>2026-09-22T00:00:00Z</updated>
+    <summary>Course modules for instructors: learning outcomes, ordered labs, worksheets and instructor notes.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Air Stream</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-air-stream/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-21-air-stream</id>
+    <updated>2026-09-21T00:00:00Z</updated>
+    <summary>Generate 128-EEA1, 128-EEA2 and 128-EEA3 keystream from one key, COUNT, bearer and direction, and check each against the test vectors in its own specification.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Export Grade</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-export-grade/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-21-export-grade</id>
+    <updated>2026-09-21T00:00:00Z</updated>
+    <summary>Run real TETRA TEA1, trace its 80-bit key into a 32-bit working register, recover that register in a browser-sized window, then extrapolate the rate your own browser measured out to 2^80 and 2^128 and set it beside the published attacks on full-round AES.</summary>
+  </entry>
+  <entry>
+    <title>New lab: KpqC Pair</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kpqc-pair/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-21-kpqc-pair</id>
+    <updated>2026-09-21T00:00:00Z</updated>
+    <summary>Historical AIM2-based AIMer signing, with a reported public-key-only forgery vulnerability (ePrint 2026/2235, September 28, 2026), beside NTRU+ from the older NTRU line. Honest round trips do not establish signature security.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Misty Lens</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-misty-lens/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-21-misty-lens</id>
+    <updated>2026-09-21T00:00:00Z</updated>
+    <summary>Run MISTY1 and KASUMI side by side, map the design changes between them, and execute the seven-round related-key sandwich distinguisher in the page.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SM2 Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-sm2-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-21-sm2-forge</id>
+    <updated>2026-09-21T00:00:00Z</updated>
+    <summary>Sign and encrypt under GB/T 32918 SM2, read the identity digest that precedes every signature, compare both deployed ciphertext orders, then recover a key from a reused nonce.</summary>
+  </entry>
+  <entry>
+    <title>New lab: TC26 Pair</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-tc26-pair/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-21-tc26-pair</id>
+    <updated>2026-09-21T00:00:00Z</updated>
+    <summary>Two TC26 post-quantum signature proposals side by side: code-based Shipovnik and stateless hash-based Hypericum, both built over Streebog.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Sleeve Check</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-sleeve-check/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-20-sleeve-check</id>
+    <updated>2026-09-20T00:00:00Z</updated>
+    <summary>GOST published a 256-byte S-box as a bare table. It falls out of four small constants and field arithmetic — evidence about how it was designed, which is not by itself an attack.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Fold Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-fold-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-11-fold-gate</id>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>Combining two satisfying R1CS instances leaves a computable cross term; relax the system with a slack scalar and an error vector to absorb it, and one folded instance stands in for all of them.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Hidden Bit</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hidden-bit/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-11-hidden-bit</id>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>Test selected security games, trace an AES-based GGM tree, account for adjacent AES hybrids, run a bounded hard-core-predicate reconstruction, and compare target-before-key with key-first collision games. Each result states its attacker, assumptions and scope.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Order Leak</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-order-leak/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-11-order-leak</id>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>A column you can still sort or match on has already published the shape of its answers. Equality, order and a public distribution hand back the plaintext cell by cell — the key is never touched.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PQXDH Wire</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-11-pqxdh-wire</id>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>One ML-KEM secret added to the X3DH transcript is what survives a future curve break. The prekey signature and the ratchet after it are untouched, so Bob can still be impersonated with every check green.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Privacy Pass</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-privacy-pass/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-11-privacy-pass</id>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>With a shared issuer key, blinding prevents a direct match between the request point and the redeemed token input. Remove the blind and those points match. The wire format stays the same.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Proof Tally</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-proof-tally/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-11-proof-tally</id>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>Prio3 lets two aggregators reject a malformed report without reading it. Separate lessons compare exact-total differencing with one bounded participant-noised release, then compute exact observable transcripts for selective aborts, conditioned publication, capped retries, and an independent-abort control.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Split Point</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-split-point/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-11-split-point</id>
+    <updated>2026-09-11T00:00:00Z</updated>
+    <summary>Secret-share a function, not a value: two DPF keys each evaluate to shares of one-at-α, zero everywhere else. Two non-colluding servers fold 65,536 records and neither learns which one you read.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Factor Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-factor-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-08-factor-forge</id>
+    <updated>2026-09-08T00:00:00Z</updated>
+    <summary>Seven classical factoring methods run on the same integer. Some benefit from special prime choices. A successful split on a small example can also occur with independently chosen primes.</summary>
+  </entry>
+  <entry>
+    <title>New lab: GGH Trapdoor</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-08-ggh-trapdoor</id>
+    <updated>2026-09-08T00:00:00Z</updated>
+    <summary>The same lattice has two bases. Rounding with the private basis reliably recovers the message in this experiment. The skewed public basis can also succeed for some errors. Then two attacks read the secret off the shape of GGH's own randomness.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Covert Channel Studio</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-06-covert-channel-studio</id>
+    <updated>2026-09-06T00:00:00Z</updated>
+    <summary>The same bits moved eleven ways — DNS labels, ICMP echoes, inter-arrival gaps, packet order, cache lines — each scored by a cited detector. Then a warden closes several channels while their anomaly score falls, leaving no record.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Attestation Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-attestation-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-attestation-gate</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>Build and appraise measured-boot quotes, replace the stable key name with computed DAA membership, then execute PCR-bound sealing, authorized recovery, tamper refusal, fixedTPM seed compromise, and post-release exposure.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Attribute Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-attribute-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-attribute-gate</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>Run four separate ABE lessons: FAME policy encryption and collusion, bounded FABESA hidden values, RW15 independent issuers bound to one GID, and application-layer epoch gating with owner-assisted header rewrap and rollback checks.</summary>
+  </entry>
+  <entry>
+    <title>New lab: DNSSEC Chain</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dnssec-chain/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-dnssec-chain</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>The PKI that has to sign statements about names which do not exist. Validate a real captured chain from the IANA anchor, then walk an NSEC3 zone the denial proofs gave away.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Feistel Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-feistel-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-feistel-forge</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>Real DES stepped round by round, where the round function need not be invertible — and DES's is not. Then double DES falls to meet-in-the-middle, and a 64-bit block collides at the birthday bound.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Masked Core</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-masked-core/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-masked-core</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>Compare a finite first-order trial with Boolean masking and a separate second-order leakage model. The measured ranks apply to the simulated leakage, seed, and trace budget.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Polynomial Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-polynomial-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-polynomial-forge</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>Commit with KZG, IPA and FRI; explore missing degree checks and toxic setup. Construct two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Rekey Relay</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-rekey-relay/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-rekey-relay</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>A relay uses a delegation key to change who can open a ciphertext. Compare which encrypted fields change and how BBS98 and AFGH differ if the relay and recipient collude.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Sector Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-sector-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-sector-vault</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>Compare XTS, historical EME2 and AES-GCM on ciphertext edits and rollback. Measure how changes spread, see which modifications are detected, and learn why freshness needs trusted version state.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Shelf Oracle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-shelf-oracle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-shelf-oracle</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>Compare direct and compressed full-scan BFV with a separate bounded Piano-style stateful route: client setup streams the database, retains private hints, and reduces online work to eight record probes while exposing refresh, loss and update costs.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Sphinx Mix</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-sphinx-mix/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-sphinx-mix</id>
+    <updated>2026-08-21T00:00:00Z</updated>
+    <summary>Peel a real Sphinx packet across three mixes — per-hop blinding, a header that never changes length. Then trace one sender end to end on a quiet network with every cryptographic check green.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Context Ward</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-context-ward/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-20-context-ward</id>
+    <updated>2026-08-20T00:00:00Z</updated>
+    <summary>Seals an agent's context window into a SHA-256 hash chain with role-separated HMAC seals and Ed25519 tool attestations, then shows injected content passing every check while the agent is compromised anyway.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Regex Veil — FTE</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-fte/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-19-regex-veil-fte</id>
+    <updated>2026-08-19T00:00:00Z</updated>
+    <summary>Compiles a regex to a minimal DFA, counts its length-n language exactly, and enciphers real AES-CTR bytes into that slice with FF1 — output a DPI rule accepts, plus the substitution attack proving nothing is authenticated.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Token Tell</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-token-tell/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-17-token-tell</id>
+    <updated>2026-08-17T00:00:00Z</updated>
+    <summary>Runs the real SynthID-Text keyed detector over watermarked text, then signs the same words with ECDSA P-256: change only the key and the statistical evidence vanishes; change one byte and verification fails outright.</summary>
+  </entry>
+  <entry>
+    <title>New lab: KMAC Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kmac-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-05-kmac-gate</id>
+    <updated>2026-08-05T00:00:00Z</updated>
+    <summary>Step through the Keccak permutation shared by SHA3-256, SHAKE, cSHAKE and KMAC. Compute a shared-key tag, edit the message, and check whether the tag still matches.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Accumulator</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-accumulator/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-01-accumulator</id>
+    <updated>2026-08-01T00:00:00Z</updated>
+    <summary>One fixed-size digest commits to a growing set. Prove a certificate is in it — or, the hard part, that it is not — with a short witness, then forge one with the trapdoor.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Beacon Lock</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-beacon-lock/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-01-beacon-lock</id>
+    <updated>2026-08-01T00:00:00Z</updated>
+    <summary>Lock a ciphertext to a future drand round and let the beacon's BLS signature be the decryption key — identity-based encryption whose trusted authority is spread across a threshold of drand beacon operators.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Card Trick</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-card-trick/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-01-card-trick</id>
+    <updated>2026-08-01T00:00:00Z</updated>
+    <summary>Compute the AND of two private bits with five cards. A secret, uniform cut reveals only the answer under honest play. Change the cut probabilities to measure how much extra information the revealed row provides.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Matsui Line</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-matsui-line/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-01-matsui-line</id>
+    <updated>2026-08-01T00:00:00Z</updated>
+    <summary>Run linear and differential–linear attacks on a toy SPN: compare trails with key-dependent hulls, join a chosen-difference prefix to a parity suffix, rank a last-round whitening byte, and test a cancelling control.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Search Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-search-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-01-search-vault</id>
+    <updated>2026-08-01T00:00:00Z</updated>
+    <summary>Exact, fuzzy, Boolean, public-key and multi-user encrypted search — execute real pairings and Paillier split trust, then expose similarity, query-pattern, result-integrity and collusion boundaries.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Simon's Period</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-simon-period/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-01-simon-s-period</id>
+    <updated>2026-08-01T00:00:00Z</updated>
+    <summary>Exact statevector Simon's algorithm recovering a hidden XOR period in O(n) queries, then using it to predict an Even-Mansour ciphertext and forge a CBC-MAC tag.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Ghost Commit</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ghost-commit/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-31-ghost-commit</id>
+    <updated>2026-07-31T00:00:00Z</updated>
+    <summary>Commit a sample API key and delete it two commits later. Compare a scan of the current files with one that follows the parent commits. Then revoke the sample key and see what changes.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Stream Ward</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-stream-ward/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-31-stream-ward</id>
+    <updated>2026-07-31T00:00:00Z</updated>
+    <summary>Splitting a large file into individually authenticated segments fixes the memory ceiling and breaks ordering — reorder, drop or truncate the frames and every tag still verifies until a chain state binds them.</summary>
+  </entry>
+  <entry>
+    <title>New lab: DP Noise</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dp-noise/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-30-dp-noise</id>
+    <updated>2026-07-30T00:00:00Z</updated>
+    <summary>Real payroll differential privacy keeps distinguishing advantage bounded; an expert card computes distinct ℓ-diversity, ordered t-closeness, utility loss, and linked-release disclosure, while geo-indistinguishability computes its ε-times-distance privacy bound.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Ablation Wire</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ablation-wire/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-28-ablation-wire</id>
+    <updated>2026-07-28T00:00:00Z</updated>
+    <summary>The 1942 Navajo code-talker stack rebuilt on modern primitives, with every layer independently switchable — turn one off and discover which was actually load-bearing.</summary>
+  </entry>
+  <entry>
+    <title>New lab: DKG Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dkg-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-21-dkg-gate</id>
+    <updated>2026-07-21T00:00:00Z</updated>
+    <summary>Pedersen/GJKR dealerless key generation — n parties Feldman-deal to each other, public complaints disqualify cheating dealers, and the sharings sum into one t-of-n key nobody ever held. Includes the rushing-adversary bias attack and its fix.</summary>
+  </entry>
+  <entry>
+    <title>New lab: MAYO Seal</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-mayo-seal/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-21-mayo-seal</id>
+    <updated>2026-07-21T00:00:00Z</updated>
+    <summary>Runs real MAYO keygen, signing, and verification over GF(16), stepping through the moment an oil space too small to invert becomes solvable once k copies of the map are whipped together.</summary>
+  </entry>
+  <entry>
+    <title>New lab: MuSig Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-musig-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-21-musig-gate</id>
+    <updated>2026-07-21T00:00:00Z</updated>
+    <summary>n signers aggregate their public keys into one key and their nonces into one nonce, yielding a single Schnorr signature indistinguishable from a lone signer's — plus three live forgeries BIP-327 defeats.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Schnorr Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-schnorr-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-21-schnorr-forge</id>
+    <updated>2026-07-21T00:00:00Z</updated>
+    <summary>Real BIP-340 Schnorr on secp256k1 with sign/verify, the step-by-step signing equation, nonce-reuse private-key recovery, and the linearity behind multisig and threshold signing.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Encrochat</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-encrochat/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-20-encrochat</id>
+    <updated>2026-07-20T00:00:00Z</updated>
+    <summary>A real Double Ratchet exchange with a genuinely opaque wire, then a modelled endpoint implant reads the plaintext anyway. The cryptography held; it did not matter.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Icy DVRF</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-icy-dvrf/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-20-icy-dvrf</id>
+    <updated>2026-07-20T00:00:00Z</updated>
+    <summary>A t-of-n distributed VRF: partial evaluations proven with Chaum-Pedersen DLEQ under one shared challenge, aggregating to a constant-size 128-byte proof whether three parties contribute or three hundred.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Isogeny Atlas</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-isogeny-atlas/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-20-isogeny-atlas</id>
+    <updated>2026-07-20T00:00:00Z</updated>
+    <summary>A real supersingular isogeny graph over GF(431²), computed live from the modular polynomials, with the seven open problems of isogeny crypto drawn as paths, cycles, and endomorphisms.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Lattice Gentle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lattice-gentle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-20-lattice-gentle</id>
+    <updated>2026-07-20T00:00:00Z</updated>
+    <summary>The lattice picture underneath ML-KEM and ML-DSA: drag basis vectors through SVP and CVP, step Gauss and LLL, then run toy Kyber and Dilithium end to end.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Syndrome Hints</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-syndrome-hints/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-20-syndrome-hints</id>
+    <updated>2026-07-20T00:00:00Z</updated>
+    <summary>Run Prange and Stern information-set decoding on toy syndrome instances, add leaked hints, and watch the modeled work factor fall. The cited McEliece and HQC weights have different roles and do not yield a real-scheme security ranking here.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Credential Veil</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-credential-veil/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-16-credential-veil</id>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>BBS selective disclosure over BLS12-381, checked against draft-14 vectors. Reveal chosen fields, compare presentation linkability, and explore a 15-bit birth-date range proof for the age-18 threshold.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Power Trace</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-power-trace/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-16-power-trace</id>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>Recover an AES-128 key byte from simulated power traces. Correlation and differential power analysis use real statistics on modeled leakage; the JavaScript AES is not constant-time. An idealized AES table cache-line observation leaves 16 candidates without measuring browser hardware leakage.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Protocol Checker</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-protocol-checker/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-16-protocol-checker</id>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>Check a secrecy goal in a finite symbolic model and compare the Needham–Schroeder presets before and after Lowe’s repair. The search may find a witness, exhaust the model, or stop inconclusively at the state cap.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Quantum Entropy</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-quantum-entropy/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-16-quantum-entropy</id>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>Model a beam-splitter QRNG, account for min-entropy, extract with Toeplitz hashing, and explore health-test failures. Compare conditional application-specific KDF bounds with explicit assumptions and corrected converse limits.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SPDZ Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-spdz-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-16-spdz-forge</id>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>Run authenticated sharing, Beaver multiplication, and tamper checks. Explore a bounded Off-Key selective-failure fixture and a separate synthetic Z₁₇ trace showing why a delayed check can expose a dependent hash before abort.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Traitor Trace</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-traitor-trace/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-16-traitor-trace</id>
+    <updated>2026-07-16T00:00:00Z</updated>
+    <summary>Compare two covers on a 16-leaf tree using AES-256-GCM. Revoke a subscriber without replacing the remaining keys, then see when a simulated trace can implicate a credential.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Blind Hello</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-blind-hello/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-blind-hello</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>TLS 1.3 encrypts everything except the hostname it announces first — seal the ClientHello with real HPKE and see exactly what ECH hides, what it can't, and why it needs encrypted DNS.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Blind Relay</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-blind-relay/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-blind-relay</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Oblivious HTTP splits knowledge between a relay that sees your address and a gateway that sees your request — flip the collusion toggle and watch the guarantee evaporate.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Chain of Trust</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-chain-of-trust/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-chain-of-trust</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>X.509 path building vs RFC 5280 validation on a real cross-signed ECDSA hierarchy — build chains yourself, watch a naive builder fail a valid leaf, and see valid signatures rejected.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Downgrade Wire</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-downgrade-wire/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-downgrade-wire</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Strip X25519MLKEM768 from a TLS 1.3 ClientHello and watch two PQ-capable endpoints agree on classical X25519 — then turn on the Finished MAC and watch transcript binding abort the same strip.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Entropy Collapse</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-entropy-collapse</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Restore two copies of a VM snapshot and watch an honest, standards-conformant HMAC_DRBG emit identical session keys from both — the seed, not the generator, is the whole game.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Frozen Heart</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-frozen-heart/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-frozen-heart</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Forge a Schnorr zero-knowledge proof the real verifier accepts — because the Fiat-Shamir challenge hash left one transcript field out of its input.</summary>
+  </entry>
+  <entry>
+    <title>New lab: HPKE Envelope</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hpke-envelope/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-hpke-envelope</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>RFC 9180 with every stage exposed, plus an executable Auth recipient-key KCI forgery beside a bounded identity- and context-bound Base-HPKE + Ed25519 Sign-then-Encrypt comparison with explicit evidence limits.</summary>
+  </entry>
+  <entry>
+    <title>New lab: KEM Trap</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kem-trap/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-kem-trap</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Real ML-KEM-768 decapsulation never fails loudly — flip a ciphertext bit and watch a caller that drops the return code or skips key confirmation turn implicit rejection into an oracle.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Key Mirror</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-key-mirror/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-key-mirror</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>A key directory that lies to one user and tells the truth to another — then the append-only Merkle log, consistency proofs, and gossip that make the lie detectable.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Nonce Collision</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-nonce-collision/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-nonce-collision</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Compare nonce reuse in AES-CTR, AES-GCM and ChaCha20-Poly1305 with a separate AES-CBC predictable-IV chosen-plaintext exercise. Observe keystream reuse and authenticated-mode forgery under each stated condition.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Reshare Circle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-reshare-circle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-reshare-circle</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Refresh shares without reconstructing the secret or changing its public key. A retained quorum from any one old epoch can still reconstruct that same secret.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Salamander</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-salamander/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-salamander</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Build one AES-GCM ciphertext that decrypts to two different valid plaintexts under two different keys — both tags verify, because AEAD never promised they couldn't.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Signed Bytes</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-signed-bytes/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-signed-bytes</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Real Ed25519 over JSON — a signature binds an exact byte string, never the parsed meaning. Break key order, Unicode, and duplicate keys, then watch JCS canonicalization fix some and refuse others.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SPAKE Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-spake-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-spake-gate</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Compare honest SPAKE2 and SPAKE2+ exchanges on the same password. Each profile derives its own session key, and the two protocols give the server different registration records.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Time Trust</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-time-trust/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-time-trust</id>
+    <updated>2026-07-15T00:00:00Z</updated>
+    <summary>Move the simulated clock to see certificate and JWT expiry displays and the TOTP window update. New submissions use the current clock, and prior deliveries keep the clock used for their verdict.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PAKE Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pake-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-10-pake-gate</id>
+    <updated>2026-07-10T00:00:00Z</updated>
+    <summary>Compare four runnable classical PAKEs, server-storage tradeoffs, and the Dragonblood timing lesson. A sourced conceptual table contrasts three post-quantum PAKE research approaches; none is implemented here.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Bitcoin Script</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-bitcoin-script/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-bitcoin-script</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Step a real P2PKH spend through the Script stack machine — valid, wrong-key, forged-signature, and tampered scenarios, with real secp256k1 and HASH160. No backend.</summary>
+  </entry>
+  <entry>
+    <title>New lab: DH MITM</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-dh-mitm</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Interactive Diffie-Hellman key exchange, then a live man-in-the-middle attack on the unauthenticated channel that shows why raw DH needs authentication. Real modular arithmetic. No backend.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Educational RSA</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-rsa-educational/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-educational-rsa</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Textbook RSA on real small numbers — key generation, encryption, decryption, and signatures — with live weak-key factoring, a projected 2048-bit factoring cost, and a separate WebCrypto RSA-OAEP comparison. Real BigInt math, no backend.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Hybrid PQC</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-hybrid-pqc</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Compare classical, post-quantum, and hybrid key exchange and signatures. Break one component to test session-key recovery and new-message forgery; same-message strong unforgeability is a separate limitation. Real X25519, ML-KEM-768, Ed25519, ML-DSA-65. No backend.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Merkle Proofs</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-merkle-proofs/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-merkle-proofs</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>The proof-semantics view: what an inclusion proof does and does not establish — RFC 9162 index verification, a pinned real Certificate Transparency entry, and the RFC 6962 and CVE-2012-2459 attacks.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Point Arithmetic</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-point-arithmetic</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Drag P and Q to see the geometric group law over real numbers, then switch to distinct finite-field arithmetic. Step double-and-add and explore the small-group ECDLP; real key security needs suitable large subgroups.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Shamir vs FROST</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-shamir-vs-frost</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Explore GF(256) secret sharing and FROST threshold signatures. A trusted dealer creates the group key at setup. A quorum later signs with Ed25519 without reconstructing the group key.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Time-Lock Puzzle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-time-lock-puzzle</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Seal a message, choose a whole number of squarings, and open it in the browser with AES-GCM. Compare the sequential solver with the creator’s shortcut using the factors of the modulus.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Timing Side-Channel</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-timing-side-channel</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Recover a hidden secret one byte at a time from an early-exit comparison, then watch a constant-time compare flatten the leak. Real performance.now() measurements. No backend.</summary>
+  </entry>
+  <entry>
+    <title>New lab: TLS Handshake</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-tls-handshake/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-tls-handshake</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Step through real X25519, Ed25519, HKDF, and AES-GCM operations in a TLS teaching model. Compare certificate names, SNI, ALPN, and handler selection in a separate service-routing exercise.</summary>
+  </entry>
+  <entry>
+    <title>New lab: VDF</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-vdf/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-vdf</id>
+    <updated>2026-06-28T00:00:00Z</updated>
+    <summary>Evaluate repeated squaring in an RSA group, simulate two strategies for splitting the work across four workers, and check a Wesolowski proof. Compare the measured costs of evaluation, proof generation, and verification.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Collision Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-collision-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-27-collision-vault</id>
+    <updated>2026-06-27T00:00:00Z</updated>
+    <summary>Verify published MD5 and SHA-1 collision pairs, then compare full-round SHA-256 and SHA-3 digests. Separate panels check a published 36-step SHA-256 pair and a 2026 collision in Neulaser, an NGCC round-one hash candidate.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Enigma Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-27-enigma-forge</id>
+    <updated>2026-06-27T00:00:00Z</updated>
+    <summary>Full mechanical Enigma — rotors with double-stepping, plugboard, and reflector — plus the crib-based Bombe break that exploits the flaw that no letter ever maps to itself.</summary>
+  </entry>
+  <entry>
+    <title>New lab: JWT Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-jwt-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-27-jwt-forge</id>
+    <updated>2026-06-27T00:00:00Z</updated>
+    <summary>Compare vulnerable and hardened demo verifiers for JWT signatures and time claims. The lesson leaves issuer, audience, token type, replay, and permissions to application policy.</summary>
+  </entry>
+  <entry>
+    <title>New lab: OTP Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-otp-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-27-otp-vault</id>
+    <updated>2026-06-27T00:00:00Z</updated>
+    <summary>Explore one-time-pad XOR and its precise uniform, secret, one-use key condition; compare message priors and biased pads, then try a two-time-pad reuse attack with crib dragging.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Vigenère Break</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-27-vigen-re-break</id>
+    <updated>2026-06-27T00:00:00Z</updated>
+    <summary>Encrypt and decrypt with repeating-key Vigenère, then use Kasiski, coincidence counts and frequency scores to propose candidates. Verify a purported break against the supplied answer; a high English score alone can be wrong.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Broken Trust</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-broken-trust/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-14-broken-trust</id>
+    <updated>2026-06-14T00:00:00Z</updated>
+    <summary>Leak one bit of ML-DSA's per-signature masking randomness and the secret subkey becomes the bottom of a hill you can roll down — no lattice reduction. Watch a toy version descend beside real-scale numbers from ePrint 2026/472.</summary>
+  </entry>
+  <entry>
+    <title>New lab: LWE Hints</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lwe-hints/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-14-lwe-hints</id>
+    <updated>2026-06-14T00:00:00Z</updated>
+    <summary>Counts how many leakage hints collapse an LWE lattice problem on sparse ternary secrets, then recovers a toy secret from real hints and tests the Gaussian assumption against sampled data. ePrint 2026/1081.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Syndrome Drain</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-14-syndrome-drain</id>
+    <updated>2026-06-14T00:00:00Z</updated>
+    <summary>How code-based KEMs erode below NIST Level 1 when one public key derives many session keys — run a toy decode-one-of-many search and watch the measured work fall as √D, then compute when to rotate keys.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Bitcoin Wallet</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-09-bitcoin-wallet</id>
+    <updated>2026-06-09T00:00:00Z</updated>
+    <summary>Bitcoin wallet pipeline in the browser — secp256k1 keys to P2PKH and P2WPKH addresses via HASH160, plus BIP-39 mnemonics, PBKDF2 seed stretching, and BIP-32 hardened child derivation.</summary>
+  </entry>
+  <entry>
+    <title>New lab: E91</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-e91/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-09-e91</id>
+    <updated>2026-06-09T00:00:00Z</updated>
+    <summary>Simulate E91, estimate a CHSH Bell statistic, and test how biased coincidence selection can mislead a Bell check. The model does not prove finite-key or device-independent security.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Key Exchange</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-key-exchange/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-09-key-exchange</id>
+    <updated>2026-06-09T00:00:00Z</updated>
+    <summary>Walk from Diffie-Hellman to hybrid post-quantum exchange, then test a short-code pairing relay to see why commitment order and identity checks matter.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SSH Handshake</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-09-ssh-handshake</id>
+    <updated>2026-06-09T00:00:00Z</updated>
+    <summary>SSH transport-layer handshake and TOFU host-key pinning — ephemeral X25519 / ECDH, Ed25519 signatures over the exchange hash, and known_hosts change detection across StrictHostKeyChecking modes.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Web of Trust</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-web-of-trust/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-09-web-of-trust</id>
+    <updated>2026-06-09T00:00:00Z</updated>
+    <summary>Verify real certifications, set local owner trust, and deliver a signed revocation separately to two public observers. Reject a forged record and compare stale and updated verdicts.</summary>
+  </entry>
+  <entry>
+    <title>New lab: WebAuthn</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-webauthn/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-09-webauthn</id>
+    <updated>2026-06-09T00:00:00Z</updated>
+    <summary>Passwordless authentication via FIDO2 / WebAuthn — assertion verification, origin binding, signature counters, and the journey from passwords to passkeys.</summary>
+  </entry>
+  <entry>
+    <title>New lab: HQC Timing</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-06-hqc-timing</id>
+    <updated>2026-06-06T00:00:00Z</updated>
+    <summary>A synthetic model inspired by weight-dependent timing in HQC's historical BCH decoder. Compare timing distributions with and without the weight-dependent term.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Hybrid Guide</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-06-hybrid-guide</id>
+    <updated>2026-06-06T00:00:00Z</updated>
+    <summary>Explore simulated hybrid component compromise, then run a real X25519 public-input collision and compare secret-only with context-bound key derivation. ML-KEM remains a model.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Multivariate UOV</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-multivariate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-06-multivariate-uov</id>
+    <updated>2026-06-06T00:00:00Z</updated>
+    <summary>A real Unbalanced Oil-and-Vinegar scheme over GF(256) signs and verifies in the browser, showing how fixing the vinegar variables turns the MQ trapdoor into a linear solve — plus the 2022 Beullens attack that broke Rainbow.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PQ Families</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pq-families/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-06-pq-families</id>
+    <updated>2026-06-06T00:00:00Z</updated>
+    <summary>Compare five post-quantum problem families, their assumptions, representative sizes, and scheme-level status. HQC is selected but not yet standardized; Rainbow and SIKE were broken, while other multivariate and isogeny schemes remain research.</summary>
+  </entry>
+  <entry>
+    <title>New lab: ZK Arena</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-zk-arena/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-06-zk-arena</id>
+    <updated>2026-06-06T00:00:00Z</updated>
+    <summary>A side-by-side comparison playground for zk-SNARK and zk-STARK proof systems — setup phases, proving overhead, verification cost, and the tradeoff space between Groth16, PLONK, and STARKs.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Jevil</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-jevil/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-05-jevil</id>
+    <updated>2026-06-05T00:00:00Z</updated>
+    <summary>Explore the polynomial geometry behind the Jevil few-time signature proposal. The paper uses a degree-four extension of Goldilocks, and the demo also offers a base-field mode.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Nonce Lattice</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-nonce-lattice/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-23-nonce-lattice</id>
+    <updated>2026-04-23T00:00:00Z</updated>
+    <summary>ECDSA nonce leakage on secp256k1 and P-256. The classroom presets supply exact nonce bits and contrast that model with nonce reuse and deterministic signing.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Bulletproofs</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-bulletproofs/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-22-bulletproofs</id>
+    <updated>2026-04-22T00:00:00Z</updated>
+    <summary>ZK range proofs using Bulletproofs on ristretto255 — 64-bit Pedersen commitments, aggregate proofs over multiple ranges, the inner-product argument, and a tamper-rejection demo.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Envelope KMS</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-envelope-kms/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-22-envelope-kms</id>
+    <updated>2026-04-22T00:00:00Z</updated>
+    <summary>Explore RFC 3394/5649 AES key wrap, DEK/KEK rotation, AES-GCM context binding, and caller authorization before unwrap. Search a bounded key-handle model for disclosure witnesses, then replay found traces with real AES-KW and verify recovered material with AES-GCM. Compare static and key-evolving HMAC audit logs under logger compromise, suffix forgery, truncation, checkpoints, and external freshness evidence.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Kerberos v5</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kerberos/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-22-kerberos-v5</id>
+    <updated>2026-04-22T00:00:00Z</updated>
+    <summary>RFC 4120 Kerberos v5 — Needham-Schroeder origins, Lowe attack, full AS/TGS/AP exchange flow, AES-256-CTS-HMAC-SHA1-96 ticket encryption, and clock-skew replay defense.</summary>
+  </entry>
+  <entry>
+    <title>New lab: MLS Group</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-mls-group/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-22-mls-group</id>
+    <updated>2026-04-22T00:00:00Z</updated>
+    <summary>An RFC 9420-inspired teaching subset for TreeKEM, epoch keys, member changes, and group messages, plus a conceptual comparison of proposed PQ MLS suites. The live flow remains classical and omits signatures, authenticated framing, and confirmation tags; it does not provide full MLS security guarantees.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Ciphertext Mirror</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-21-ciphertext-mirror</id>
+    <updated>2026-04-21T00:00:00Z</updated>
+    <summary>An ML-KEM side-channel walkthrough — manipulating ciphertexts through the Fujisaki-Okamoto transform, LDPC decoder behavior, and NTT blinding countermeasures.</summary>
+  </entry>
+  <entry>
+    <title>New lab: AEGIS Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-aegis-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-aegis-gate</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Trace AEGIS-256 state updates and authentication, then replay a published ciphertext accepted under two different key/associated-data contexts. Compare tag lengths and negative controls.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Ascon</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ascon/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-ascon</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Explore Ascon-AEAD128, Ascon-Hash256, and avalanche behavior. Reuse a nonce to observe leakage, verify both honest packets, and test ciphertext or tag tampering.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Curve448</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-curve448/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-curve448</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>X448 key exchange and Ed448 signatures side by side with Curve25519 and Ed25519, covering the 224-bit security tier for long-lived keys.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Dilithium Reject</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dilithium-reject/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-dilithium-reject</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>An ML-DSA rejection-sampling lab with live acceptance histograms, rejection-reason breakdowns, and the signing-time tradeoff that keeps lattice signatures secure.</summary>
+  </entry>
+  <entry>
+    <title>New lab: ECDSA Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-ecdsa-forge</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>ECDSA on secp256k1 and P-256 with sign/verify workflows, RFC 6979 deterministic nonces, and the classic nonce-reuse private-key recovery attack.</summary>
+  </entry>
+  <entry>
+    <title>New lab: ElGamal Plain</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-elgamal-plain</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Taher ElGamal's 1985 scheme with fresh ephemeral randomness, multiplicative homomorphism, and ciphertext rerandomization across toy and RFC 3526 groups.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Harvest Timeline</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-harvest-timeline/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-harvest-timeline</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>The planning half of harvest-now-decrypt-later: which assets in a fleet cross a CRQC, what each year of delay costs, and what a migration actually reaches when you execute one.</summary>
+  </entry>
+  <entry>
+    <title>New lab: HAWK</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hawk/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-hawk</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>A HAWK case study covering integer reference signing and verification, discrete Gaussian sampling, and the July 2026 withdrawal from NIST's additional-signatures process.</summary>
+  </entry>
+  <entry>
+    <title>New lab: HQC Timing Break</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-hqc-timing-break</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>A cache-channel simulation inspired by HQC decryption-oracle attacks, using a repetition-code stand-in to compare majority and reliability-weighted bit recovery. No full HQC decoder or target-hardware timing measurements.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Hybrid Sign</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-hybrid-sign</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Run Ed25519 + ML-DSA-65 with an older draft-16 combiner. RFC 10073 is now published; this demo does not claim RFC conformance.</summary>
+  </entry>
+  <entry>
+    <title>New lab: IBE Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ibe-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-ibe-gate</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Run Boneh-Franklin IBE and bounded Type-3 HIBE, then compare PKI, IBE, and Huang–Wong-style certificateless key ownership across Type-I and Type-II compromise cases.</summary>
+  </entry>
+  <entry>
+    <title>New lab: KyberSlash</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kyberslash/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-kyberslash</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>A KyberSlash timing-attack lab for ML-KEM, covering secret-dependent division, vulnerable compression paths, the Barrett-reduction fix, and live attack simulation.</summary>
+  </entry>
+  <entry>
+    <title>New lab: LMS/XMSS</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lms-xmss/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-lms-xmss</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>State-managed hash-based signatures with LM-OTS, Merkle trees, and hierarchical composition, showing where LMS, HSS, and XMSS fit in practice.</summary>
+  </entry>
+  <entry>
+    <title>New lab: NTRU Classic</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ntru-classic/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-ntru-classic</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>The original 1996 NTRU lattice cryptosystem with polynomial-ring arithmetic from scratch and the historical path from classic NTRU to modern post-quantum design.</summary>
+  </entry>
+  <entry>
+    <title>New lab: ORAM Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-oram-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-oram-vault</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Compare executable Path and bounded hierarchical ORAM, then test three distrustful clients with distinct rights, signed updates, rollback limits, state divergence, and the access-pattern failure under client–server collusion.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Paillier Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-paillier-gate</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Paillier's additive homomorphic cryptosystem with encrypt/decrypt, tallying without decryption, and direct links to voting systems and GG20 threshold ECDSA.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PQ Rotation</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pq-rotation/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-pq-rotation</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Plan post-quantum migration with separate recorded-traffic confidentiality and signing risks. Test hybrid certificate verification, deadlines, canary rotation, and rollback.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PQ TLS Handshake</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-pq-tls-handshake</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>X25519MLKEM768 key exchange with teaching Hello records, TLS 1.3 handshake-secret derivation, and a classical X25519 size comparison.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PSI Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-psi-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-psi-gate</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>Classic DH-PSI over ristretto255 with RFC 9380 hash-to-curve, showing how two parties learn their overlap (and each other's set size) and nothing more.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Threshold ML-DSA</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-threshold-ml-dsa</id>
+    <updated>2026-04-19T00:00:00Z</updated>
+    <summary>A two-party demo of distributed post-quantum signing that produces real FIPS 204 ML-DSA signatures; key-non-reconstruction is illustrated, not enforced.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Isogeny Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-isogeny-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-18-isogeny-gate</id>
+    <updated>2026-04-18T00:00:00Z</updated>
+    <summary>Elliptic-curve isogenies with a toy CSIDH over GF(419), supersingular graph walks, the Castryck-Decru break of SIDH, and ongoing SQIsign research, with mathematical assumptions distinguished from implementation leakage.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Lattice Fault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lattice-fault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-18-lattice-fault</id>
+    <updated>2026-04-18T00:00:00Z</updated>
+    <summary>Simulated implementation attacks on lattice PQC: NTT power leakage, rejection-sampling fault bypass, KyberSlash timing, and a loop-abort fault that recovers one secret polynomial in a signing model. Selected arithmetic is real; the exhibits do not implement complete ML-KEM or ML-DSA.</summary>
+  </entry>
+  <entry>
+    <title>New lab: LLL Break</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lll-break/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-18-lll-break</id>
+    <updated>2026-04-18T00:00:00Z</updated>
+    <summary>Step through LLL and toy BKZ/LWE reduction, then build, decrypt, and attack a toy Merkle–Hellman knapsack with the original Lagarias–Odlyzko Algorithm SV lattice.</summary>
+  </entry>
+  <entry>
+    <title>New lab: MPCitH Sign</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-mpcith-sign/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-18-mpcith-sign</id>
+    <updated>2026-04-18T00:00:00Z</updated>
+    <summary>Post-quantum signatures from MPC-in-the-Head with additive secret sharing, SHA-256 commitments, Merkle proofs, Fiat-Shamir, and hidden-view challenges over a toy PERK-style witness.</summary>
+  </entry>
+  <entry>
+    <title>New lab: OPAQUE Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-opaque-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-18-opaque-gate</id>
+    <updated>2026-04-18T00:00:00Z</updated>
+    <summary>RFC 9807 OPAQUE aPAKE with live OPRF blind/evaluate/unblind flow, credential-envelope handling, 3DH mutual authentication, and server-breach simulation showing the password never reaches the server.</summary>
+  </entry>
+  <entry>
+    <title>New lab: VRF Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-vrf-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-18-vrf-gate</id>
+    <updated>2026-04-18T00:00:00Z</updated>
+    <summary>ECVRF prove/verify, Wesolowski VDF repeated squaring, and a RANDAO-plus-VDF beacon simulation where the final participant can withhold a contribution. The toy VDF enforces no delay.</summary>
+  </entry>
+  <entry>
+    <title>New lab: BB84</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-bb84/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-17-bb84</id>
+    <updated>2026-04-17T00:00:00Z</updated>
+    <summary>A classical BB84 teaching simulation with basis sifting, QBER, and illustrative SHA-256 key derivation for AES-GCM. An optional reconciliation and Toeplitz extraction exercise shows public leakage and an assumed entropy budget; it does not prove finite-key QKD security.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Grover</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-grover/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-17-grover</id>
+    <updated>2026-04-17T00:00:00Z</updated>
+    <summary>Amplitude amplification and oracle phase kickback for symmetric-key search, with live probability oscillation and concrete key-size impact (AES-128 to AES-256).</summary>
+  </entry>
+  <entry>
+    <title>New lab: Harvest Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-17-harvest-vault</id>
+    <updated>2026-04-17T00:00:00Z</updated>
+    <summary>Could a session recorded today still be sensitive when a quantum computer can decrypt it? Compare its shelf life with the time needed to migrate. A later upgrade protects future sessions while an existing recording keeps its original protection.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Model Breach</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-model-breach/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-17-model-breach</id>
+    <updated>2026-04-17T00:00:00Z</updated>
+    <summary>A HiAE threat-model case study showing candidate enumeration, MITM state recovery, and guess-and-determine attacks when assumptions drift from deployment reality.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Scloud+ Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-scloud-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-17-scloud-vault</id>
+    <updated>2026-04-17T00:00:00Z</updated>
+    <summary>China's conservative LWE-based KEM with ternary secrets, BW32 lattice coding, and a faithful but simplified browser model of the ePrint 2024/1306 design.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Shor</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-shor/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-17-shor</id>
+    <updated>2026-04-17T00:00:00Z</updated>
+    <summary>Modular period finding with QFT and continued fractions to recover integer factors, showing why RSA, ECC, and Diffie-Hellman must migrate to post-quantum alternatives.</summary>
+  </entry>
+  <entry>
+    <title>New lab: J-UNIWARD</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-j-uniward/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-16-j-uniward</id>
+    <updated>2026-04-16T00:00:00Z</updated>
+    <summary>A foundational adaptive JPEG steganography benchmark using Universal Wavelet Relative Distortion. Its placement-cost model guides DCT embedding; it does not measure detector success or prove undetectability.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Blind Sign</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-blind-sign/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-13-blind-sign</id>
+    <updated>2026-04-13T00:00:00Z</updated>
+    <summary>Chaum RSA blind signatures and Schnorr EC blind signatures — anonymous e-cash, private voting, and unlinkability proofs. The signer signs without seeing the message.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Commit Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-commit-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-13-commit-gate</id>
+    <updated>2026-04-13T00:00:00Z</updated>
+    <summary>Compare hash and Pedersen commitments, verify openings and homomorphic addition, then test a sealed-bid auction and a coin flip where a participant selectively withholds an opening.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Protocol Compose</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-protocol-compose/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-13-protocol-compose</id>
+    <updated>2026-04-13T00:00:00Z</updated>
+    <summary>MAC-then-Encrypt vs Encrypt-then-MAC, padding oracle attack, CRIME, and the composition failures that drove TLS 1.3. Safe primitives composed unsafely break everything.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Threshold Decrypt</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-13-threshold-decrypt</id>
+    <updated>2026-04-13T00:00:00Z</updated>
+    <summary>ElGamal over P-256 — distributed key generation, verifiable partial decryptions with NIZK proofs, and t-of-n combination without any party holding the full private key.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Bcrypt Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-bcrypt-forge</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Bcrypt anatomy, cost factor benchmarking, timing-safe verification, and a real-world breach simulation. The workhorse password hash, dissected.</summary>
+  </entry>
+  <entry>
+    <title>New lab: CKKS Lab</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-ckks-lab</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Run bounded CKKS teaching operations for approximate arithmetic, inference, and rescaling; compare FHE schemes and explore a conceptual client-feedback privacy boundary.</summary>
+  </entry>
+  <entry>
+    <title>New lab: DRBG Arena</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-drbg-arena</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Explore HMAC_DRBG, CTR_DRBG, and Hash_DRBG state and reseeding. Compare statistical tests, including a signed monobit exercise, and distinguish plausible output from seed freshness and credited entropy.</summary>
+  </entry>
+  <entry>
+    <title>New lab: FHE Arena</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-fhe-arena</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Explore toy BFV integer homomorphic encryption with addition, multiplication, a noise-budget visualizer, relinearization, and polynomial-coefficient packing. BGV and production SIMD batching are discussed, not implemented.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Frodo Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-frodo-vault</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Conservative post-quantum KEM using plain LWE with no ring structure. LWE from first principles, error distribution, and side-by-side comparison against ML-KEM.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Garbled Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-garbled-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-garbled-gate</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Yao’s Garbled Circuits — gate-by-gate garbling, oblivious transfer for input wires, and the Millionaire’s Problem solved end-to-end. The foundational two-party MPC protocol.</summary>
+  </entry>
+  <entry>
+    <title>New lab: GG20 Wallet</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-gg20-wallet/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-gg20-wallet</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>GG20 threshold ECDSA — Paillier encryption, distributed key generation, and joint signing without any party holding the full private key. The protocol behind Fireblocks and Coinbase MPC.</summary>
+  </entry>
+  <entry>
+    <title>New lab: PKI Chain</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pki-chain/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-pki-chain</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Model certificate-chain trust, CA compromise, signed revocation evidence and stale OCSP responses under fail-open versus strict policy. Check Certificate Transparency proofs and compare reference ML-DSA sizes.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Ring Sign</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ring-sign/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-ring-sign</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>LSAG ring signatures — key image linkability, double-spend detection, group signatures with manager opening, and Monero transaction privacy. Sign as one-of-many without revealing which.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SNARK Arena</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-snark-arena/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-snark-arena</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Generate and verify real BN254 Groth16 proofs, then compare a deliberately weak XOR relation with an in-circuit bit-constrained repair that rejects the same non-binary assignment. Separate toy-field panels demonstrate powers of tau and an accepted KZG opening forged with retained toxic waste; PLONK remains comparison-only.</summary>
+  </entry>
+  <entry>
+    <title>New lab: STARK Tower</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-stark-tower/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-stark-tower</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Run a toy STARK prover and verifier over a fixed field, then use a separate ledger to distinguish exact FRI arithmetic, conditional query terms, heuristics, empirical outcomes, and still-missing end-to-end soundness terms.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Stego Suite</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-stego-suite/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-stego-suite</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Compare LSB, DCT, and adaptive image hiding with chi-squared steganalysis. Optional AES-GCM passphrase encryption versions its KDF and warns when opening legacy images.</summary>
+  </entry>
+  <entry>
+    <title>New lab: VSS Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-vss-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-vss-gate</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Feldman VSS and Pedersen VSS — verifiable secret sharing with live cheating dealer detection, commitment verification, and the layer beneath FROST and threshold wallets.</summary>
+  </entry>
+  <entry>
+    <title>New lab: World Ciphers</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-world-ciphers</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>Camellia (Japan), ARIA and SEED (South Korea), SM4 (China), Kuznyechik (Russia), Kalyna (Ukraine) and BelT (Belarus) side by side with AES. Encrypt/decrypt playgrounds, S-box analysis, and geopolitical compliance context.</summary>
+  </entry>
+  <entry>
+    <title>New lab: World Hashes</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-world-hashes/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-world-hashes</id>
+    <updated>2026-04-12T00:00:00Z</updated>
+    <summary>SM3 (China), Streebog (Russia), Kupyna (Ukraine), Bash (Belarus) and LSH (South Korea) alongside SHA-256 and SHA-3. Seven-way simultaneous hashing, avalanche analysis, and cryptographic sovereignty context.</summary>
+  </entry>
+  <entry>
+    <title>New lab: LMS Ledger</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-lms-ledger/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-09-lms-ledger</id>
+    <updated>2026-04-09T00:00:00Z</updated>
+    <summary>LMS/HSS stateful hash-based signatures (NIST SP 800-208) — LM-OTS key state grid, one-time key reuse attack with real forgery demo, and CNSA 2.0 firmware signing context.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Merkle Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-09-merkle-vault</id>
+    <updated>2026-04-09T00:00:00Z</updated>
+    <summary>The structural view: draw a tree up to 16 leaves with real SHA-256, walk one proof climb level by level, then mount a second-preimage attack and an append-only consistency check on the tree you built.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Nonce Guard</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-09-nonce-guard</id>
+    <updated>2026-04-09T00:00:00Z</updated>
+    <summary>AES-GCM vs AES-GCM-SIV comparison — live nonce reuse attack showing keystream XOR recovery and GHASH key extraction, synthetic IV construction, and misuse-resistance comparison. RFC 8452.</summary>
+  </entry>
+  <entry>
+    <title>New lab: OT Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ot-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-09-ot-gate</id>
+    <updated>2026-04-09T00:00:00Z</updated>
+    <summary>Explore 1-of-2 private choice with real Edwards25519 arithmetic and AES-GCM, then connect it to all-or-nothing disclosure. A teaching version of Chou–Orlandi with explicit KDF and validation limits.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Pairing Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-09-pairing-gate</id>
+    <updated>2026-04-09T00:00:00Z</updated>
+    <summary>BLS12-381 bilinear pairing — BLS signature sign/verify with real @noble/curves arithmetic, signature aggregation visualizer (up to 100 signers → 1 proof), and rogue key attack demo. Powers Ethereum 2.0 and Zcash.</summary>
+  </entry>
+  <entry>
+    <title>New lab: ChaCha20 Stream</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-08-chacha20-stream</id>
+    <updated>2026-04-08T00:00:00Z</updated>
+    <summary>Quarter-round stepper, keystream visualizer, nonce reuse attack demo, and encrypt/decrypt playground. ARX design, no AES-NI required.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Ed25519 Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-08-ed25519-forge</id>
+    <updated>2026-04-08T00:00:00Z</updated>
+    <summary>Keypair generation, signing, and signature verification — deterministic nonces, tamper detection, the ZIP215 cofactor pitfall, and 64-byte compact signatures.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Hash Zoo</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-08-hash-zoo</id>
+    <updated>2026-04-08T00:00:00Z</updated>
+    <summary>SHA-256 vs SHA3-256 vs BLAKE3 internals — live avalanche analysis, Merkle-Damgård/sponge/tree construction diagrams, and timing benchmarks.</summary>
+  </entry>
+  <entry>
+    <title>New lab: KDF Arena</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kdf-arena/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-08-kdf-arena</id>
+    <updated>2026-04-08T00:00:00Z</updated>
+    <summary>Compare HKDF, PBKDF2, scrypt, and Argon2id timing and nominal memory. Run a synthetic password-record exercise to see how plaintext or a cheap hash can bypass an expensive derivation.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Oblivious Shelf</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-08-oblivious-shelf</id>
+    <updated>2026-04-08T00:00:00Z</updated>
+    <summary>Retrieve one catalog bit with two-server XOR PIR, then run a bounded 2-out-of-5 GF(8) robustness lesson with missing, dishonest, stale, colluding and exceeded-bound cases.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Poly1305 MAC</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-poly1305-mac/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-08-poly1305-mac</id>
+    <updated>2026-04-08T00:00:00Z</updated>
+    <summary>Polynomial evaluation over GF(2¹³⁰−5), a comparison of all 16 tag bytes, a key-reuse visualizer, and Polynomial Stepper.</summary>
+  </entry>
+  <entry>
+    <title>New lab: AES Modes</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-aes-modes/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-aes-modes</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>ECB, CBC, CTR, GCM, and CCM with live padding oracle attack. Real WebCrypto operations, ECB penguin visualization, and authenticated encryption comparison.</summary>
+  </entry>
+  <entry>
+    <title>New lab: BIKE Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-bike-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-bike-vault</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Code-based post-quantum KEM using QC-MDPC codes, Black-Gray-Flip decoding, and side-by-side comparison against ML-KEM. NIST Round 4 candidate, not selected for standardization (NIST IR 8545, March 2025).</summary>
+  </entry>
+  <entry>
+    <title>New lab: Curve Lens</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-curve-lens/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-curve-lens</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Point addition, scalar multiplication, and live ECDH across P-256, Curve25519, secp256k1, and brainpoolP256r1, whose RFC 5639 seeds it recomputes from &amp;pi; and e. Reconstruct P-256's seed from the timestamp-based recipe disclosed in October 2026, with the remaining provenance questions explained.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Falcon Seal</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-falcon-seal</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Compact NTRU lattice signatures with Fast Fourier Sampling, side-by-side comparison against ML-DSA and SLH-DSA, and implementation security warnings.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Format Ward</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-format-ward/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-format-ward</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Run FF1 and FF3-1 format-preserving encryption, a tiny-domain codebook attack, and format-only matching of invented records. Compare retained shapes with padded authenticated encryption.</summary>
+  </entry>
+  <entry>
+    <title>New lab: HQC Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-hqc-vault</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Explore an illustrative HQC-style KEM with quasi-cyclic arithmetic, Reed-Muller/Reed-Solomon decoding, and AES-GCM messaging. Compare published 2026 HQC sizes with BIKE and ML-KEM; the small browser model retains an older FO tag and is not current-spec HQC.</summary>
+  </entry>
+  <entry>
+    <title>New lab: KDF Chain</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-kdf-chain</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>HKDF, PBKDF2, scrypt, and Argon2id compared side by side with live parameter tuning, real timing measurements, and a KDF decision tree.</summary>
+  </entry>
+  <entry>
+    <title>New lab: MAC Race</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-mac-race/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-mac-race</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Compare real HMAC, CMAC, exact Black–Rogaway PMAC, Poly1305, and GHASH computations with bounded length-extension, raw CBC-MAC forgery, timing-oracle, and one-time-key-reuse lessons.</summary>
+  </entry>
+  <entry>
+    <title>New lab: McEliece Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-mceliece-gate</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Run a toy binary Goppa code and Patterson decoder, then visualize Classic McEliece’s 261,120-byte public key using simulated bytes. McEliece began as public-key encryption in 1978; the later KEM was not selected when NIST chose HQC in 2025.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Noise Pipe</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-noise-pipe</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>NN, XX, IK, and IKpsk2 handshake patterns with real X25519 arithmetic, live transport encryption, and a WireGuard deep dive.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Padding Oracle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-padding-oracle</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Full Vaudenay 2002 chosen-ciphertext attack with real AES-CBC, byte-by-byte plaintext recovery, and coverage of ASP.NET, Lucky Thirteen, and POODLE.</summary>
+  </entry>
+  <entry>
+    <title>New lab: RSA Forge</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-rsa-forge</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Textbook RSA, OAEP, PSS signatures, and live attacks including small exponent and Bleichenbacher PKCS#1 v1.5 padding oracle. Real WebCrypto operations.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Timing Oracle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-timing-oracle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-timing-oracle</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>String comparison leakage, HMAC verification timing, RSA private key bit leakage, and cache-timing attacks with real performance.now() measurements.</summary>
+  </entry>
+  <entry>
+    <title>New lab: X3DH Wire</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-x3dh-wire</id>
+    <updated>2026-04-07T00:00:00Z</updated>
+    <summary>Explore classical X3DH with real X25519, three required DH terms, an optional fourth one-time prekey term, and HKDF. Replace a whole signed bundle to see why Bob’s identity key must be authenticated independently.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Babel Hash</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-babel-hash/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-babel-hash</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>SHA-256, SHA3-256, and BLAKE3 side by side with live avalanche visualization, length extension attack demo, and HMAC defense.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Biham Lens</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-biham-lens/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-biham-lens</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>Compare public differential estimates with instructor-only trails on a toy SPN, track distinct pairs, and recover a last-round subkey. Then verify equivalent FEAL-4 round keys against fresh blocks without recovering its master key.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Dead Sea Cipher</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-dead-sea-cipher</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>Explore substitution, affine, and polyalphabetic ciphers from Atbash through Vigenère, then compare modern AES-256-GCM. Encrypt, decrypt, rank all affine keys, and recover keys from known letter pairs.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Dilithium Seal</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-dilithium-seal</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>CRYSTALS-Dilithium (ML-DSA) digital signatures in the browser. Generate lattice-based key pairs, sign documents, and verify — all post-quantum safe.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Hybrid Wire</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-hybrid-wire</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>Combine real X25519 and ML-KEM-768 in a custom teaching handshake, then step through an encrypted chat. Compare its key combiner with the standardized TLS 1.3 hybrid group; this demo is not wire-compatible with TLS.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Iron Serpent</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-iron-serpent/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-iron-serpent</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>The Serpent block cipher — AES finalist with a deeper security margin. Avalanche analysis, a security-margin (round-count) view, and side-by-side AES comparison.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Kyber Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-kyber-vault</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>CRYSTALS-Kyber (ML-KEM) key encapsulation in the browser. Encapsulate, decapsulate, and compare lattice-based key exchange against classical ECDH.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Ratchet Wire</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-ratchet-wire</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>Compare classical X3DH and real ML-KEM-1024 hybrid setup, then exchange messages through the Double Ratchet. Explains the continuing post-quantum ratchet used by current Signal.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Shamir Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-shamir-gate</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>Split a secret into shares using Shamir's Secret Sharing and reconstruct with any qualified threshold subset. Polynomial interpolation made tangible.</summary>
+  </entry>
+  <entry>
+    <title>New lab: SPHINCS+ Ledger</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-06-sphincs-ledger</id>
+    <updated>2026-04-06T00:00:00Z</updated>
+    <summary>Stateless hash-based signatures (SLH-DSA) in the browser. Explore hash-based mathematical assumptions and why implementations must also protect against secret leakage.</summary>
+  </entry>
+  <entry>
+    <title>New lab: FROST Threshold</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-05-frost-threshold</id>
+    <updated>2026-04-05T00:00:00Z</updated>
+    <summary>A browser-based FROST (RFC 9591) walkthrough where any qualified signer subset can produce one standard Ed25519 signature without key reassembly.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Silent Tally</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-silent-tally/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-05-silent-tally</id>
+    <updated>2026-04-05T00:00:00Z</updated>
+    <summary>Five hospitals compute a combined enrollment total without revealing any individual counts, demonstrating additive-homomorphic MPC in the browser.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Corrupted Oracle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-04-corrupted-oracle</id>
+    <updated>2026-04-04T00:00:00Z</updated>
+    <summary>Compare four sample statistics across HMAC-DRBG, a ChaCha20-based generator and a simplified Dual_EC model. A predictable sample can pass all four tests, and a random sample can fail one.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Iron Letter</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-iron-letter/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-04-iron-letter</id>
+    <updated>2026-04-04T00:00:00Z</updated>
+    <summary>Compare Iron Letter’s ECIES-style P-256 profile and RSA-OAEP for sealed messages. A separate 5G tab generates SUCI Profile A, checks a tampered subscriber identity, and shows which routing fields remain clear.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Phantom Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-phantom-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-04-phantom-vault</id>
+    <updated>2026-04-04T00:00:00Z</updated>
+    <summary>Derive classroom passwords with PBKDF2 and HMAC-DRBG. A vault database is unnecessary, but the passphrase and the device still need protection.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Shadow Vault</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-04-shadow-vault</id>
+    <updated>2026-04-04T00:00:00Z</updated>
+    <summary>One container, two passphrases, two messages. A practical demonstration of plausible deniability, forensic ambiguity, and browser-first UX around serious primitives.</summary>
+  </entry>
+  <entry>
+    <title>New lab: ZK Proof Lab</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-03-zk-proof-lab</id>
+    <updated>2026-04-03T00:00:00Z</updated>
+    <summary>Eight exhibits from Ali Baba cave to exact interactive proofs: real Schnorr/Okamoto/GQ arithmetic, SHA-256 commitments, replayable transcripts, and an executable sum-check with a bounded two-layer GKR walk. Exhibit 08 is interactive verifiable computation, not zero knowledge or a SNARK.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Blind Oracle</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-02-blind-oracle</id>
+    <updated>2026-04-02T00:00:00Z</updated>
+    <summary>A server adds encrypted values with TFHE-rs while the decryption key stays in your browser. See why a client must keep decryption-error feedback private.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Patron Shield</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-patron-shield/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-02-patron-shield</id>
+    <updated>2026-04-02T00:00:00Z</updated>
+    <summary>Information-theoretic private information retrieval applied to catalog privacy. A direct bridge from library ethics to concrete mathematical guarantees.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Quantum Vault KpqC</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-03-14-quantum-vault-kpqc</id>
+    <updated>2026-03-14T00:00:00Z</updated>
+    <summary>Threshold short-secret encryption using secret sharing and Korean post-quantum cryptography, compiled to WASM for direct browser use.</summary>
+  </entry>
+</feed>

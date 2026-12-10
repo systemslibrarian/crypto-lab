@@ -567,6 +567,7 @@ Running a helper or regression fixture does not establish live-fleet coverage.
 | `node tools/dispatch-proof.js` | the dispatch work’s claims being trusted without re-running the evidence behind them | manual |
 | `node tools/dispatch-sync.js check` | a merged bump whose deploy dispatch can fail, print nothing and exit 0, leaving the live site on the old build | daily, on demand |
 | `node tools/evidence-shape-proof.js` | a variable name, a constant, an import path or a drawing function crediting a lab with an algorithm it does not implement | every PR and push, on demand |
+| `node tools/findability.js check` | the catalog's title, description, structured data or machine-readable copies going stale as labs are added — a page that says 260 labs, a sitemap missing the newest companion, a Markdown twin that no longer says what its page says | every PR and push, on demand |
 | `node tools/fleet-check.js` | a whole-fleet failure sitting unnoticed because the checker that would catch it is only run by hand | daily, on demand |
 | `node tools/fleet-sync.js check` | a lab going live with no card, which every catalog checker then reads as consistent rather than missing | daily, on demand; selftest only: every PR and push, on demand |
 | `node tools/games-sync.js check` | a game publishing a claim no checker can see — a stated limit going missing, copy asserting a network the page's own CSP forbids, a construction named in a title the game does not implement, or a bridge back to the catalog quietly disappearing | every PR and push, on demand; selftest only: every PR and push, on demand |
@@ -578,6 +579,7 @@ Running a helper or regression fixture does not establish live-fleet coverage.
 | `bash tools/labtool.sh sync\|gates\|ciruns\|skipaudit\|bytecmp\|waitci\|safepush\|pw <slug>` | a review passing on evidence its commands did not actually produce — failures read as passes, skipped gate steps, a commit on a detached head, a deployed page assumed to match the local build. | manual |
 | `node tools/level-sync.js check` | a card shipping with no audience level, or LEVELS-REVIEW.md disagreeing with the levels the page actually filters on | every PR and push, on demand |
 | `node tools/llms-sync.js check` | llms.txt publishing a catalog size, exhibit count or concept count the catalog no longer has | every PR and push, on demand |
+| `node tools/news-build.js check` | a returning visitor having no way to see what changed — or a What's new list that misses a lab added since it was last edited by hand | every PR and push, on demand |
 | `node tools/pin-pr-check.js check` | a pin whose `commit` moves over substantive source while `reviewedCommit` stays put, which publishes anchors derived from code nobody read | every PR and push, on demand |
 | `node tools/port-sync.js check` | two labs sharing a Playwright port, where a local run silently tests whatever is already listening | daily, on demand; selftest only: every PR and push, on demand |
 | `node tools/pr-check-set.js expected --paths-from <file>` | a pull request merging on four checks that say nothing about the | selected PRs, weekly, on demand |
@@ -588,6 +590,7 @@ Running a helper or regression fixture does not establish live-fleet coverage.
 | `node tools/render-verification.mjs <manifest.yaml> [lab-dir]` | generated verification documents drifting from their claim-manifest input | manual |
 | `node tools/review-record.js check` | a machine advancing `reviewed` or `reviewedCommit`, which makes the pin table claim a reading nobody performed | every PR, on demand |
 | `node tools/served-assets.js check` | a lab's served bytes changing while its main stands still, which every existing checker reads as current | daily, on demand |
+| `node tools/site-header.js check` | a hub page carrying a different header from the rest — the catalog, a reading companion and a teaching page each looking like a different site, which a visitor reads as having left Crypto Lab | every PR and push, on demand |
 | `node tools/source-root-census.js check` | a lab whose implementation lives where the rule does not look, so a change to it never marks the review pin stale and a recorded judgement keeps applying over changed source | daily, on demand |
 | `node tools/teach-build.js check` | a generated teach page drifting from its source, and a hardcoded catalog count going stale | every PR and push |
 | `node tools/teach-drift.js` | a worksheet naming a control its live exhibit no longer has | selected PRs, on demand, daily |
@@ -603,7 +606,7 @@ Running a helper or regression fixture does not establish live-fleet coverage.
 | `node tools/validate-manifest.mjs <manifest.yaml> [lab-dir] [catalog-dir]` | unsupported, inconsistent or stale claim-manifest evidence passing validation | manual |
 | `node tools/work-at-risk.js check` | committed work existing only on this laptop, and a count derived from a stale tracking ref being read as established | manual |
 
-17 of these 56 listed commands run only when someone runs them. The rest run in CI, on the cadence shown. Selftest-only runs exercise fixtures, not the live fleet. A checker nobody runs reports nothing, which is the failure every one of these was written after.
+17 of these 59 listed commands run only when someone runs them. The rest run in CI, on the cadence shown. Selftest-only runs exercise fixtures, not the live fleet. A checker nobody runs reports nothing, which is the failure every one of these was written after.
 
 Not listed above: `card-reader.js`, `card-tag.js`, `catalog-vocab.js`, `clone-source.js`, `depth-audit-export.sh`, `depth-audit-report.js`, `depth-bounded.js`, `depth-classify-worker.js`, `depth-exports.js`, `lab-pages.js`, `markup-only.js`, `moved-substantively.js`, `path-level.js`, `remote-heads.js`, `sibling-labs.js`, `teaching-extract.js`, `three-way.js`, `three-way.sh` — support code, fixtures, and one-off rewriters kept as the precise record of what was done to the fleet rather than as things to run.
 

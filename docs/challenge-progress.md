@@ -6,7 +6,7 @@
 
 The [full instruction](challenge-rollout-instruction.md) governs this rollout. Commit directly to main, no branches/PRs; one implementing agent makes sequential repository mutations, parallel reviewers are read-only. Do not disable automations. The owner explicitly prioritized Hidden Bit then MAC Race, and additionally requested MAC Race tabs like Hidden Bit to reduce page length. Preserve deep links, keep Challenge last and Further reading visible outside main.
 
-The owner explicitly approved correcting the pinned H15/A8 DCM probability claims and owning tests from an independent derivation: alignment is exactly one quarter; attack success is a lower bound. Preserve cryptographic implementations and published vectors.
+The owner explicitly approved correcting the pinned H15/A8 DCM probability claims and owning tests from an independent derivation: alignment is exactly one quarter; attack success is a lower bound. Preserve cryptographic implementations and published vectors. The owner separately approved replacing stochastic 95%-interval-containment acceptance gates with independently checked interval arithmetic and predefined, statistically justified attack-correctness checks; document the derivation and retain known attacks, negative controls and vectors.
 
 Baseline: 269 unique map rows, catalog entries and card-reader records (268 visible grid cards plus Lattice Builder). Original hub main `d2c02457f7a4507e15823d83ae75c75ce64c9d5b`; original map blob `36685b2ce79bc4cbbf2612a72ee19de314af96b5`. Proposed kinds: 26 distinguish, 118 search, 22 construct, 45 scenario, 58 none. Ownership remains under review: 65 overlap notes do not establish 65 links.
 
@@ -21,9 +21,11 @@ Master Template sections 2.1 and 2.2 were committed before panel migration in `3
 - Baseline/current remote main: `ea0a377450152d970bb4e7237d289b0d699e54c2`.
 - Local path: `/workspace/scratch/a249087fa514/crypto-lab-hidden-bit`.
 - Challenge in-progress; Further reading completed-pending-recheck; Accuracy in-progress.
-- npm ci succeeded. First unit run: 307 passed, 1 failed, 308 total across 27 files. lecture.test.ts random starter for ror-dcm-v2 produced absolute advantage 0.25 against a strict <0.25 gate. Chained build did not run. Investigate sampling without weakening the gate's intent.
-- No lab source edits, new lab commits, deployment, live acceptance or mutations yet. No mutated code exists.
-- Next: repair shared result lifecycle, bounded/lazy Python startup, synchronous oracle bridge, standard panel and shared reading; add independent fixtures and authorized accuracy corrections. Complete tests, clean commit, source mutations/restoration, publication and live verification before MAC Race implementation.
+- npm ci succeeded. Baseline unit run: 307 passed and one stochastic starter check failed. After local implementation: 322/322 unit tests passed across 28 files, with unchanged coverage thresholds; all 10 Python test groups passed, including 12 independently sourced fixture cases. A later reading-sync assertion and runtime refinements still require the final full rerun.
+- Working-tree changes implement the shared standard panel, immutable run identity/snapshot, actual-change retirement, synchronous Python oracle bridge, lazy own-origin runtime, externally enforced startup/trial deadlines, clean retry, and shared reading data/rendering. H15 wording/tests use the authorized lower bound; cryptographic implementations and published parity vectors are unchanged.
+- Real Chromium production smoke confirmed no Pyodide requests before Run; all five runtime files subsequently came from the correct lab base. Python H1 completed, no page errors, and legacy anchor opened Challenge. Seven new browser checks passed across targeted runs: standard/no-op preservation, duplicate/rerun identity, stale-result suppression, student errors, loop timeout/retry, caught-oracle-error termination, and stalled-download deadline/retry. These are diagnostic runs, not full acceptance.
+- Final full browser/accessibility suite, statistical gate migration, local clean commit, source mutations/restoration, publication, deployment and live checks remain pending. No lab changes have been committed or published; no mutated source exists.
+- Next: finish conversion of browser editor tests to Python while retaining direct JavaScript runtime coverage, document independent statistical acceptance, complete all original gates and new lifecycle checks, then clean commit/mutations/publication/live verification before MAC Race implementation.
 
 ## Runtime and source investigation
 
@@ -31,7 +33,7 @@ Existing distribution is Hidden Bit's root npm package, pinned by full immutable
 
 A real-browser prototype proved synchronous Python via ffi.run_sync receives actual asynchronous WebCrypto AES results. NIST SP800-38A F.5.1 four-block ciphertext matched; an infinite loop was terminated externally and a fresh run succeeded. Chromium158.0.8127.0 used ordinary security protections. This is prototype evidence, not production acceptance.
 
-Confirmed defects: unchanged input events retire results; no immutable UI run snapshot/id; unbounded Python asset download before boot timer; post-boot fatal errors can become timeouts. Assets total 13,411,533 raw bytes, 6,372,953 gzip bytes as compression estimate. Initial production transfer delta is not measured yet.
+The four originally confirmed runtime defects have local fixes; independent review additionally found caught-oracle-error worker leakage and host ownership races, also locally corrected. Final regression evidence remains pending. Assets total 13,411,533 raw bytes, 6,372,953 gzip bytes as compression estimate. An intermediate build reduced the initial main bundle and separated a deferred runtime chunk; final asset hashes and transfer deltas still need measurement.
 
 Required catalog tabs, first twenty candidates and prior findings read for both labs. Retain nine distinct existing DOI-pinned papers; Crossref checked December10. See accuracy-findings.md. No full-paper credit or catalog writes made.
 
@@ -43,6 +45,6 @@ Baseline main `4007cb2acdf951bfba677b649f1ef6d48cad4886`; clean local clone at `
 
 Temporary files are under `/workspace/scratch/a249087fa514/investigation/`: reference_runner/review.md and sync-browser-evidence.json; catalog/SOURCE-REPORT.md, verified-citation-data.json and screen-and-search-evidence.json; reference_other_labs census and four-reference review. Scratch evidence may not survive a session boundary. No copyrighted full papers are committed.
 
-No challenge-check, discovery badge/filter, teaching index, corpus update, final ownership or fleet deployment gate is complete. Required build, browser/accessibility, Python fixtures, source mutation, corpus-sync, deploy-sync and live checks remain outstanding. Shell git reads work, shell push lacks credentials; authorized publication uses GitHub connector atomic commits with expected-head checks and no force.
+The checked baseline census is saved in challenge-baseline-inventory.json: 269 main/default-main repositories, 257 root packages, 11 nested package layouts and one without package.json, 18 exact-SHA consumers plus the runner source. These observations are not compliance certificates. No challenge-check, discovery badge/filter, teaching index, corpus update, final ownership or fleet deployment gate is complete. Required build, browser/accessibility, Python fixtures, source mutation, corpus-sync, deploy-sync and live checks remain outstanding. Shell git reads work, shell push lacks credentials; authorized publication uses GitHub connector atomic commits with expected-head checks and no force.
 
 On resume read this instruction/checkpoint/map/findings, inspect actual remote/local/deployment state, and continue the next unfinished step. Do not repeat completed writes or claim automatic continuation after the session ends.

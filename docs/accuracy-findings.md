@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review date 2026-12-10. Both lab passes are **in-progress**. Crossref checked the same day. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned; none of these findings constitutes completed deployment acceptance.
+Review date 2026-12-10. Hidden Bit and MAC Race are **in-progress**. Four later labs have an explicitly **blocked Accuracy pass** while their tested-claim decisions await the owner; their Challenge implementation has not begun. Crossref checked the same day. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned; none of these findings constitutes completed deployment acceptance.
 
 ## Hidden Bit
 
@@ -34,11 +34,36 @@ Baseline `4007cb2acdf951bfba677b649f1ef6d48cad4886`.
 
 ## AES Modes
 
-Source review only; no implementation or final acceptance yet. Baseline `0ac466705f0ddf53e18778da130bb14a2fb80a19`.
+Source review only; Accuracy pass **BLOCKED** on the requested decision, with no implementation or final acceptance yet. Baseline `0ac466705f0ddf53e18778da130bb14a2fb80a19`.
 
 | Claim and location | Source | Evidence / disposition |
 |---|---|---|
 | Identical first-block GCM captures become an all-zero “Recovered H”; src/forbidden.ts caller of recoverH | CL11469, NIST SP800-38D sections6.4 and7.1; independent single-block algebra H²=(T1 xor T2)/(C1 xor C2) | Decision requested from owner: when the ciphertext difference is zero, report insufficient information and require distinct captures; do not manufacture H=0. This changes a rendered outcome, so implementation is awaiting the explicit decision. Keep valid attack and published vectors. |
+
+## Salamander
+
+Source review only; Accuracy pass **BLOCKED** on the requested decision. Baseline `cea6e42a970d310fd24e8a7f2f3b5596f49b862e`. This is a latent helper defect, not an observed failure of the displayed attack.
+
+| Claim and location | Source | Evidence / disposition |
+|---|---|---|
+| The separate gcmTag helper hashes an extra zero ciphertext block when the ciphertext is empty but AAD is nonempty | NIST SP800-38D section6.4, the separately padded AAD/ciphertext inputs and their length block | Decision requested from owner: correct the helper's framing and add an independent regression. The displayed forgery/CAU paths use the correct separate ghashAC helper; retain those paths and the published vectors. |
+
+## Next Number
+
+Source review only; Accuracy pass **BLOCKED** on the requested decision. Baseline `36dd23362a50e5f56f773ce4e9deff4442f983a4`.
+
+| Claim and location | Source | Evidence / disposition |
+|---|---|---|
+| Java two-output search is predicted to fail about once in65,000 games; worked prediction, worksheet and README | Oracle Java SE21 Random specification; independent integer recurrence/offset proof in the source-review packet | Decision requested from owner: state exact success for valid pairs of consecutive full nextInt outputs. For every nonzero hidden-state offset below65,536, the next-state circular separation is at least1,004,285,185, so two candidates cannot share both full outputs. Preserve generator/search/checker and vectors; retain existing20/20 unit and10/10 browser checks, and add the all-offset proof and independent adapter anchors. |
+
+## ECDSA Forge
+
+Source review only; Accuracy pass **BLOCKED** on the requested decision. Baseline `cd008286c9a3ffe84aa93d994dfedb12b5be34ca`.
+
+| Claim and location | Source | Evidence / disposition |
+|---|---|---|
+| Counter-nonce recovery is unconditionally successful and r never repeats; worked prediction, worksheet and README | SEC2v2 section2.4.1; ePrint2025/705 section4; independent ECDSA elimination and fixed actual-adapter fixtures | Decision requested from owner: state exact recovery conditional on two valid signatures and a nonzero recovery denominator. A concrete valid transcript has zero denominator and the unchanged attack loses; opposite nonces can share r; a counter may also reach invalid nonce zero. Preserve all crypto, distributions, attacks, scoring and vectors. |
+| Reuse attack failure is assigned a random s-equality chance, and reuse-on-counter success is described as exactly zero | Same ECDSA equation, fixed SHA-256 hashes of the worked messages, independently derived key/nonce examples | The same requested decision covers the necessary related qualifications. The two fixed hashes differ modulo n, so valid reused-nonce signatures have distinct s and exact recovery. A signer can instead reject an invalid signature. A separate concrete counter transcript lets the reuse program accidentally recover the key, so near-zero measured behavior is not an exact-zero theorem. Retain all seeded positive/negative counts and add independent exceptional cases; do not invent an unconditional probability bound. |
 
 ## Version provenance
 

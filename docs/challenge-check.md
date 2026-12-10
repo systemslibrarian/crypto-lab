@@ -1,0 +1,48 @@
+# Challenge rollout checker
+
+Run `node tools/challenge-check.js` from a full hub checkout. Add `--json path/to/report.json` to retain its machine-readable observations. The checker loads the complete coverage map and manifest and inspects every live site whose Challenge or Further reading is declared complete.
+
+An exit code of zero can accompany **PARTIAL** during the rollout. That means the declared completed subset passed and the outstanding work remains listed. It does not certify the fleet. `node tools/challenge-check.js --final` additionally requires every required track to be complete, every decision to be resolved, and every required deployment to use the approved target release.
+
+## Three independent tracks
+
+The checker reports Challenge, Further reading, and Accuracy pass separately. All 269 mapped labs remain in the denominator, including Lattice Builder. `NONE` exempts only the Challenge track; those labs still require reading and accuracy work. The 19 initially recorded implementations remain identifiable from the immutable baseline inventory and cannot be relabelled as unbuilt work.
+
+The coverage document and `tools/challenge-manifest.json` must agree on every identity, ownership assignment, kind, level, and state. The manifest records the coverage file's exact Git blob ID. It cannot remove rows to make a check pass. Previous committed manifest versions also prevent a completed regression from being relabelled planned and prevent an immutable release from being repointed or deleted.
+
+Use `in-progress` or `blocked` for a regression, with the precise problem recorded. A link-only lab points directly to a completed owning lab, with no chains or cycles. No pending or link-only card may carry an own-Challenge badge.
+
+## Recording a completed deployment
+
+Add an actual shared-package commit to the release registry only after its publication and verification. A release has a stable ID, the full `crypto-lab-hidden-bit` package commit, and an exact Pyodide version. Record each deployed lab's `componentRelease`; reading-only consumers use this field too. A later shared change gets a new release ID and an explicit migration that retains the previous records.
+
+For each completed live track, record the actual navigation selectors and both Demo/Full-lab controls where present. An empty views list is appropriate only after confirming that the page has no such switch. An owning Challenge also records its applicable published legacy anchors and its final tab or exhibit selector.
+
+`verifiedBuild` holds the reviewed lab commit and exact SHA-256 hashes of its served files. Include `index.html`, the emitted `assets/index-<hash>.js` entry for an owner, and the relevant shared/runtime chunks. Paths stay relative to the lab's Pages base. The checker compares the actual served bytes with these pins. A version label alone is not proof of the source package or deployment.
+
+For Further reading, record the ordered Master Catalog Paper IDs and either each verified DOI with its Crossref check date or a stable official URL for a genuine no-DOI source. The shared renderer exposes `data-component-release` on its generated reading list. The checker requires that marker, the visible heading and entries, placement outside `main` before the footer, matching DOI text and destinations, and the exact pinned order in every applicable view.
+
+The initial/navigational Challenge checks require the shared heading, below-hero callout, control order, kind and level, Python default, real textarea, polite result status, exact release markers, fixed exceptions, and working new/legacy anchors. Navigation must not download Pyodide before Run. Link-only callouts are checked on initial load and in each applicable view, followed by their owning live panel.
+
+## Accuracy findings
+
+A completed accuracy pass has one explicitly marked section and one complete disposition table in `docs/accuracy-findings.md`:
+
+```markdown
+<!-- accuracy-lab: stable-lab-id -->
+## Lab title
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| F1 | Checked claim and location | Paper ID; DOI; section/page | fixed | commit: FULL_40_CHARACTER_SHA |
+| F2 | Checked claim and location | Paper ID; DOI; section/page | no-change | reason: Explain why the source supports the claim. |
+| F3 | Unresolved discrepancy | Paper ID; DOI; section/page | blocked | decision: State the exact decision needed. |
+```
+
+The example commit placeholder is not valid evidence. Every actual fixed row needs its full fixing commit. Empty sections, provisional rows, missing reasons, and duplicate or supplementary finding tables cannot support a completed declaration. A final blocked finding remains an outstanding decision and prevents overall fleet completion; retain the map's Accuracy state as blocked while that decision is unresolved.
+
+## Verification and maintenance
+
+Run `node --test tests/challenge-check.test.cjs` after changing the checker. Its fixtures exercise the complete denominator, independent states, ownership, release history, view metadata, build pins, DOI correspondence, and final finding dispositions. Synthetic fixture commits and DOM observations never enter the production manifest.
+
+The checker supplements the required per-lab unit, known-answer, Python, browser, accessibility, source-mutation, deployment, and live-runtime checks. It does not replace them. Run it alongside the rollout's required corpus-sync and deploy-sync gates after each batch. Keep source selection, mathematical derivations, observed tests, and deployment evidence in the lab and rollout records.

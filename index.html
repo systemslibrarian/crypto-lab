@@ -340,6 +340,30 @@
       white-space: nowrap;
     }
 
+    /* The kicker and the level share the card's top line. The level is larger
+       here than it was in the footer, and Beginner and Intermediate take the
+       same colours the path cards give them; the word still carries the
+       meaning, so the colour is never the only signal. */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .card-top .card-kicker { min-width: 0; }
+    .card-top .card-level {
+      margin-left: auto;
+      padding: 3px 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .card-top .card-level[data-level="beginner"] { color: var(--teal); border-color: var(--teal); }
+    .card-top .card-level[data-level="intermediate"] { color: var(--amber); border-color: var(--amber); }
+
     /* ONE style for all three. The border-style variants (solid/dashed/dotted)
        made the three levels look like different KINDS of thing rather than three
        points on one scale, and a dotted 1px border is close to invisible. */
@@ -2058,9 +2082,6 @@
       font-size: 13px;
       line-height: 1.5;
     }
-    .intro-try { margin: 14px 0 0; }
-    .intro-try-btn { gap: 6px; }
-    .intro-try-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
     @media (max-width: 760px) {
       .site-intro { padding-top: 12px; }
     }
@@ -2442,7 +2463,15 @@
     /* Less dense cards: room around the text, and at most three chips with a
        "+N" for the rest (all chips stay searchable, and listed in the +N title). */
     .project-card { padding: 28px 28px 54px; }
-    .project-copy { font-size: 13px; line-height: 1.7; }
+    /* Descriptions are read as sentences, so they are set in the reader's own
+       system sans rather than the monospace the labels use: at 13px, 30 words
+       of monospace was the hardest text on the page to read. No web font is
+       added for it. */
+    .project-copy {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
     .chip-more { border-style: dashed; color: var(--text-dim); cursor: help; }
     .chip[hidden] { display: none; }
 
@@ -2638,18 +2667,17 @@
             </a>
           </div>
           <p class="intro-sub">Hands-on labs that run in your browser and show how cryptography works — and how it breaks — from first principles to post-quantum.</p>
-          <!-- One click from the headline into a working lab, so a first visit can
-               do something before it reads anything. Locks and Keys is the Beginner
-               lab on public and private keys; it is a link, not an embedded widget,
-               so the hub stays a catalog and the lab stays the one place it lives. -->
-          <p class="intro-try"><a class="cl-nav-btn intro-try-btn" href="https://systemslibrarian.github.io/crypto-lab-locks-and-keys/">Try a lab in 60 seconds <span aria-hidden="true">&rarr;</span></a></p>
         </div>
         <!-- Four ways in, for the four reasons people arrive. An HCI review
              (December 2026) found the page read as "an impressive list" with no
              place to start; these are that place. Each is an ordinary link, so
-             they work with no JavaScript. -->
+             they work with no JavaScript. "Start here" opens a Beginner lab
+             directly, so a first visit does something before it reads anything;
+             the ordered Start Here path is the first card in Learning paths.
+             It replaced a separate "Try a lab" button that offered the same
+             start twice. -->
         <nav class="doors" aria-label="Where to start">
-          <a class="door" id="start-here-link" href="#path-band-start-here"><span class="door-eyebrow">New to cryptography?</span><span class="door-title">Start here</span><span class="door-copy">Beginner labs in order, with no maths beyond arithmetic.</span></a>
+          <a class="door" id="start-here-link" href="https://systemslibrarian.github.io/crypto-lab-locks-and-keys/"><span class="door-eyebrow">New to cryptography?</span><span class="door-title">Start here</span><span class="door-copy">Try your first lab in about a minute: Locks and Keys. No maths beyond arithmetic.</span></a>
           <a class="door" href="#catalog"><span class="door-eyebrow">Know what you want?</span><span class="door-title">Browse labs by topic</span><span class="door-copy">Eight sections, from foundations to cryptanalysis. Open one to see its labs.</span></a>
           <a class="door" href="learn/"><span class="door-eyebrow">Reading a textbook?</span><span class="door-title">Reading companions</span><span class="door-copy">Chapter-by-chapter guides that connect five cryptography books to the labs.</span></a>
           <a class="door" href="teach/"><span class="door-eyebrow">Teaching a course?</span><span class="door-title">Course modules</span><span class="door-copy">Learning outcomes, ordered labs, worksheets and instructor notes.</span></a>
@@ -2712,27 +2740,9 @@
         </section>
       </div>
     </section>
-    <!-- The paths also render inside the nav menu, which is translated off-screen
-         until the menu opens. This band is the copy on the page body: same array,
-         compact cards, no disclosure to find. -->
-    <!-- news-build:begin — generated by tools/news-build.js; edit news/news.json or rerun the tool, not this block -->
-    <section class="news-band" id="whats-new" aria-labelledby="whats-new-title">
-      <div class="wrap">
-        <div class="path-band-head">
-          <h2 class="path-band-title" id="whats-new-title">What's new</h2>
-          <p class="path-band-note"><a href="news/">All news</a> · <a href="news/feed.xml">Atom feed</a></p>
-        </div>
-        <ul class="news-list">
-            <li class="news-item"><span class="news-meta"><time datetime="2026-12-10">10 December 2026</time> · Site</span><span class="news-title">A clearer front page</span><span class="news-summary">One header on every page with search and a sitemap, four ways in from the front page, search results right under the search field, and the catalog folded into eight sections you open on request.</span></li>
-            <li class="news-item"><span class="news-meta"><time datetime="2026-12-08">8 December 2026</time> · Site</span><span class="news-title"><a href="learn/write-an-adversary/">Write an adversary in JavaScript</a></span><span class="news-summary">A primer with just enough JavaScript to write attack programs for the Challenge panels in Hidden Bit, MAC Race, AES Modes and Nonce Collision.</span></li>
-            <li class="news-item"><span class="news-meta"><time datetime="2026-12-07">7 December 2026</time> · Site</span><span class="news-title"><a href="learn/">Two new reading companions: Bellare &amp; Rogaway and The Joy of Cryptography</a></span><span class="news-summary">Chapter-by-chapter guides to two free texts used in university cryptography courses, each linked to the labs that let you try the ideas.</span></li>
-            <li class="news-item"><span class="news-meta"><time datetime="2026-11-25">25 November 2026</time> · Site</span><span class="news-title"><a href="learn/student-corrections/">Classroom corrections for 15 exhibits</a></span><span class="news-summary">Corrected examples and explanations for students, published alongside the instructor guide.</span></li>
-            <li class="news-item"><span class="news-meta"><time datetime="2026-11-23">23 November 2026</time> · New lab</span><span class="news-title"><a href="https://systemslibrarian.github.io/crypto-lab-boolean-bench/" target="_blank" rel="noopener">Boolean Function Bench</a></span><span class="news-summary">A new S-box design lab.</span></li>
-            <li class="news-item"><span class="news-meta"><time datetime="2026-11-23">23 November 2026</time> · New lab</span><span class="news-title"><a href="https://systemslibrarian.github.io/crypto-lab-consensus-arena/" target="_blank" rel="noopener">Consensus Arena</a></span><span class="news-summary">A new Blockchain consensus lab.</span></li>
-        </ul>
-      </div>
-    </section>
-    <!-- news-build:end -->
+    <!-- The learning paths follow search directly. What's new used to sit
+         between them; it is for returning visitors, so it now follows the
+         catalog, and a first visit reaches the paths one screen sooner. -->
     <section class="path-band" id="learning-paths-band" aria-labelledby="path-band-title">
       <div class="wrap">
         <div class="path-band-head">
@@ -22346,6 +22356,24 @@
 </div>
       </div>
     </section>
+    <!-- news-build:begin — generated by tools/news-build.js; edit news/news.json or rerun the tool, not this block -->
+    <section class="news-band" id="whats-new" aria-labelledby="whats-new-title">
+      <div class="wrap">
+        <div class="path-band-head">
+          <h2 class="path-band-title" id="whats-new-title">What's new</h2>
+          <p class="path-band-note"><a href="news/">All news</a> · <a href="news/feed.xml">Atom feed</a></p>
+        </div>
+        <ul class="news-list">
+            <li class="news-item"><span class="news-meta"><time datetime="2026-12-10">10 December 2026</time> · Site</span><span class="news-title">A clearer front page</span><span class="news-summary">One header on every page with search and a sitemap, four ways in from the front page, search results right under the search field, and the catalog folded into eight sections you open on request.</span></li>
+            <li class="news-item"><span class="news-meta"><time datetime="2026-12-08">8 December 2026</time> · Site</span><span class="news-title"><a href="learn/write-an-adversary/">Write an adversary in JavaScript</a></span><span class="news-summary">A primer with just enough JavaScript to write attack programs for the Challenge panels in Hidden Bit, MAC Race, AES Modes and Nonce Collision.</span></li>
+            <li class="news-item"><span class="news-meta"><time datetime="2026-12-07">7 December 2026</time> · Site</span><span class="news-title"><a href="learn/">Two new reading companions: Bellare &amp; Rogaway and The Joy of Cryptography</a></span><span class="news-summary">Chapter-by-chapter guides to two free texts used in university cryptography courses, each linked to the labs that let you try the ideas.</span></li>
+            <li class="news-item"><span class="news-meta"><time datetime="2026-11-25">25 November 2026</time> · Site</span><span class="news-title"><a href="learn/student-corrections/">Classroom corrections for 15 exhibits</a></span><span class="news-summary">Corrected examples and explanations for students, published alongside the instructor guide.</span></li>
+            <li class="news-item"><span class="news-meta"><time datetime="2026-11-23">23 November 2026</time> · New lab</span><span class="news-title"><a href="https://systemslibrarian.github.io/crypto-lab-boolean-bench/" target="_blank" rel="noopener">Boolean Function Bench</a></span><span class="news-summary">A new S-box design lab.</span></li>
+            <li class="news-item"><span class="news-meta"><time datetime="2026-11-23">23 November 2026</time> · New lab</span><span class="news-title"><a href="https://systemslibrarian.github.io/crypto-lab-consensus-arena/" target="_blank" rel="noopener">Consensus Arena</a></span><span class="news-summary">A new Blockchain consensus lab.</span></li>
+        </ul>
+      </div>
+    </section>
+    <!-- news-build:end -->
   </main>
 
   <section class="related" style="padding: 0 0 40px;">
@@ -23080,12 +23108,25 @@
       /* The level sits in the same footer row as the dates: both are metadata
          about the lab rather than claims about its cryptography, and one row
          keeps the card from growing a second strip. */
+      /* The level used to sit in this footer row, in 8.5px type in the bottom
+         corner -- the last thing on the card, when it is the first thing a
+         newcomer needs. It now shares the top line with the kicker, above the
+         title. Only the rendered card moves; the card's source is untouched. */
       if (d.level && LEVEL_LABEL[d.level]) {
         var lvl = document.createElement('span');
         lvl.className = 'card-level';
         lvl.setAttribute('data-level', d.level);
         lvl.textContent = LEVEL_LABEL[d.level];
-        row.appendChild(lvl);
+        var kicker = d.el.querySelector('.card-kicker');
+        if (kicker) {
+          var top = document.createElement('div');
+          top.className = 'card-top';
+          kicker.parentNode.insertBefore(top, kicker);
+          top.appendChild(kicker);
+          top.appendChild(lvl);
+        } else {
+          row.appendChild(lvl);
+        }
       }
       if (daysAgo(d.addedOn) <= NEW_WINDOW_DAYS) {
         var badge = document.createElement('span');
@@ -23268,6 +23309,11 @@
       return d.added || '';
     }
 
+    var LEVEL_RANK = { beginner: 0, intermediate: 1, advanced: 2 };
+    function levelRank(d) {
+      return Object.prototype.hasOwnProperty.call(LEVEL_RANK, d.level) ? LEVEL_RANK[d.level] : 3;
+    }
+
     function clearSectionHeaders() {
       Object.keys(sectionHeaderEls).forEach(function (id) {
         var h2 = sectionHeaderEls[id];
@@ -23278,12 +23324,19 @@
     function layout() {
       if (!projectGrid) return;
       if (sortMode === 'curriculum') {
+        /* Within a section, Beginner labs come first, then Intermediate, then
+           Advanced; inside one level the cards keep their curriculum order.
+           Before this, Foundations opened on three Advanced labs, so a newcomer
+           who chose the "start with the basics" section met the hardest first.
+           A card with no level sorts after the three, never guessed into one. */
         SECTIONS.forEach(function (s) {
           var h2 = sectionHeaderEls[s.id];
           if (h2) projectGrid.appendChild(h2);
-          cardData.forEach(function (d) {
-            if (d.section === s.id) projectGrid.appendChild(d.cell || d.el);
-          });
+          cardData
+            .map(function (d, i) { return { d: d, i: i }; })
+            .filter(function (x) { return x.d.section === s.id; })
+            .sort(function (a, b) { return levelRank(a.d) - levelRank(b.d) || a.i - b.i; })
+            .forEach(function (x) { projectGrid.appendChild(x.d.cell || x.d.el); });
         });
         return;
       }
@@ -23601,23 +23654,9 @@
         if (document.fonts) document.fonts.ready.then(sizePathSummaries);
       }
 
-      /* The newcomer link above the catalog scrolls to the band on the page, not
-         to the menu copy. The first version of this link opened the menu copy, because that
-         was the only copy there was: measured at six widths, the card opened and
-         the page did not move, since #learning-paths sits inside .nav-menu at
-         document y = -287 until the menu opens. The band is on the page, so the
-         link is an ordinary in-page jump again and the href alone works with no
-         JS at all. The handler also expands its list and focuses the summary. */
-      var startHereLink = document.getElementById('start-here-link');
-      var startHereCard = document.getElementById('path-band-start-here');
-      if (startHereLink && startHereCard) {
-        startHereLink.addEventListener('click', function (e) {
-          e.preventDefault();
-          startHereCard.querySelector('details').open = true;
-          startHereCard.scrollIntoView({ block: 'start' });
-          startHereCard.querySelector('summary').focus({ preventScroll: true });
-        });
-      }
+      /* The "Start here" door opens a Beginner lab directly, so it needs no
+         handler; links to a path card (#path-band-*) are opened by the shared
+         handler near the end of this script. */
 
       function followPathStep(e) {
         var a = e.target.closest('a[data-step-target]');

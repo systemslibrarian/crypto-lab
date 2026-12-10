@@ -91,7 +91,10 @@ const SITEMAP = [
   { label: 'Home', href: '' },
   { label: 'Browse all labs', href: '#catalog' },
   { label: 'Learning paths', href: '#learning-paths-band' },
-  { label: 'Reading companions', href: 'learn/', children: BOOKS.map((b) => ({ label: b.label, href: `learn/${b.slug}/` })) },
+  /* One link, not one per book: the five book links made the menu mirror the
+     page. On the catalog it jumps to the companions section; elsewhere it goes
+     to learn/, which lists every companion. */
+  { label: 'Reading companions', href: 'learn/', hubHref: '#reading-companions' },
   { label: 'Teach with Crypto Lab', href: 'teach/' },
   { label: 'Games · Learn through play', href: 'games/' },
   { label: 'Learning map', href: 'knowledge-map/' },
@@ -127,8 +130,9 @@ function renderSitemap(file, opts = {}) {
   const root = rootFor(file);
   const here = dirOf(file);
   const item = (it) => {
-    const href = hrefFrom(root, it.href);
-    const current = !it.external && it.href === here && !it.href.startsWith('#') ? ' aria-current="page"' : '';
+    const target = opts.hub && it.hubHref ? it.hubHref : it.href;
+    const href = hrefFrom(root, target);
+    const current = !it.external && target === here && !target.startsWith('#') ? ' aria-current="page"' : '';
     const ext = it.external ? ' rel="noopener"' : '';
     let li = `<li><a href="${esc(href)}"${current}${ext}>${esc(it.label)}</a>`;
     if (it.children) li += `<ul>${it.children.map(item).join('')}</ul>`;

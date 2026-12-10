@@ -12,6 +12,8 @@ These notes build cryptography from concrete security: an adversary with stated 
 
 **Edition and numbering:** Checked against the complete 283-page notes dated 11 May 2005, as hosted on Rogaway’s UC Davis course page; the copy on a Georgia Tech course page is byte-identical. Page numbers are the notes’ printed pages. The notes describe themselves as an evolving document with gaps: Chapter 8 has only an introduction, and Chapters 13 and 14 have only their titles. Those three stops are marked supplementary and point to Bellare’s slides where they exist. [Check the edition sources](https://crypto-lab.systemslibrarian.dev/learn/bellare-rogaway/#sources-title).
 
+Hidden Bit and MAC Race also carry an exercise set adapted from V. T. Hoang’s CIS 5371 lecture notes (FSU), which build on these notes and Bellare’s lectures: [printable worksheets, take-home Python kits and the paper → code → demo plan](https://crypto-lab.systemslibrarian.dev/teach/#hoang-exercises).
+
 [Chapter map and gap report](https://github.com/systemslibrarian/crypto-lab/blob/main/audits/BELLARE-ROGAWAY-GAP-CHECK-2026-12-07.md) · Lab links and titles come from the [catalog](https://github.com/systemslibrarian/crypto-lab/blob/main/CATALOG.md).
 
 1. [1 Introduction](https://crypto-lab.systemslibrarian.dev/learn/bellare-rogaway/#chapter-1)

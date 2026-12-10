@@ -50,6 +50,24 @@ Upper-division undergraduate or graduate courses in computer security, applied c
 
 Fits an undergraduate or graduate LIS course on information ethics, privacy, or library systems and technology, as a two-meeting unit: about 69 minutes of core lab time, which fits two 50-minute meetings with room to discuss, while a single meeting works only in a 75-minute slot and leaves almost none. The shelf-oracle extension suits students who also take a technical or information-security elective. **Audience:** Library and information science students in an iSchool, with no mathematics or cryptography background, who need to reason about who can learn what about a patron from a catalog search, a request log, or a published statistic. **Exhibits:** Patron Shield · Blind Relay · DP Noise · Shelf Oracle extension **Class time:** about 69 minutes for the core sequence **Worksheets:** Blind Relay · DP Noise · Patron Shield · Shelf Oracle
 
+## Exercise set: security games from CIS 5371
+
+Hidden Bit and MAC Race carry a set of pencil-and-paper security games adapted from V. T. Hoang’s CIS 5371 lecture notes at Florida State University: distinguishing games (PRFs, encryption, collisions) in Hidden Bit, and MAC and ciphertext forgeries in MAC Race, including the NSA’s Dual Counter Mode and the attacks Donescu, Gligor and Wagner published against it in 2001. The lecture notes build on [Mihir Bellare’s public lecture notes and videos](https://cseweb.ucsd.edu/~mihir/teaching.html).
+
+They are designed to run in three steps:
+
+1. **In class, on paper.** Print the student worksheet. Students find the property only the real scheme has, or the forgery it allows, and predict the advantage or success probability before writing any code.
+2. **At home, in code.** Students write the attack in Python (the default; it runs in the browser) or JavaScript in the lab’s challenge panel, or with the take-home Python kit on their own computer, and compare the measured value with their prediction.
+3. **Back in class, a demo.** Each program has a “Share my solution” link that carries the code in the part of the address after `#`, which is never sent to a server. Opening it on the classroom computer loads the program without running it.
+
+The worked solutions are public, behind “Show solution” in each lab and in the instructor worksheets: the exercises are practice and participation, not graded assessment.
+
+- Hidden Bit: [the lab](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#student-adversary) · [student worksheet](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/) · [instructor worksheet with solutions](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html) · [take-home Python kit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/hidden-bit-python-kit.zip)
+- MAC Race: [the lab](https://systemslibrarian.github.io/crypto-lab-mac-race/#attack-challenge) · [student worksheet](https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/) · [instructor worksheet with solutions](https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/instructor.html) · [take-home Python kit](https://systemslibrarian.github.io/crypto-lab-mac-race/mac-race-python-kit.zip)
+- Dual Counter Mode: P. Donescu, V. D. Gligor and D. Wagner, [“A Note on NSA’s Dual Counter Mode of Encryption”](https://people.eecs.berkeley.edu/~daw/papers/dcm-prelim.pdf) (2001). The mode was designed by M. Boyle and C. Salter (NSA).
+
+Adapted from V. T. Hoang, CIS 5371 lecture notes (FSU).
+
 ## Learning paths
 
 The catalog carries [ordered learning paths](https://crypto-lab.systemslibrarian.dev/#learning-paths-band) of its own, on the hub rather than here: Start Here for someone who has met no cryptography, and four subject journeys. They are a different shape from a module — a sequence of whole exhibits to work through alone, with no discussion questions and no instructor notes — and they are assignable as they stand, by linking the path and naming where to stop.

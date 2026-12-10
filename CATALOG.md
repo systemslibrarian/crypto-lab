@@ -12812,7 +12812,7 @@ Quantum resource estimates for secp256k1, a classical multiplication dialog, and
 
 [`crypto-lab-poly1305-mac`](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) · MAC Primitive · HASHING & KDFS
 
-Polynomial evaluation over GF(2¹³⁰−5), constant-time tag verification, key-reuse attack visualizer, and Polynomial Stepper.
+Polynomial evaluation over GF(2¹³⁰−5), a comparison of all 16 tag bytes, a key-reuse visualizer, and Polynomial Stepper.
 
 - **Card topics (discovery only):** Poly1305, GF(2¹³⁰−5), Key-Reuse Attack, Polynomial Stepper — labels do not establish what any section runs.
 - **Implements:** Poly1305 `src/poly-math.ts:43`

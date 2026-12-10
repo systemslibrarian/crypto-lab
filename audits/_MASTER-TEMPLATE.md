@@ -146,6 +146,146 @@ The recurring failure across the fleet is **"tell, not show."** Fix it with thes
 
 Audience calibration: **college newcomer at the baseline, professional cryptographer rewarded on demand.** The expert-facing rigor lives in honesty + the shown mechanism; the beginner on-ramp is the intro card + jargon scaffolding.
 
+### 2.1 Challenge panel
+
+**Name and destination.** Use **Challenge** for the heading, tab, navigation and
+links, with `id="challenge"`. Previously published `#student-adversary` and
+`#attack-challenge` destinations redirect to `#challenge`. Both old and new
+destinations activate the right tab and, where applicable, the Full-lab view
+before revealing the panel. Preserve other published tab destinations too.
+
+**Entry and placement.** Directly below the unchanged hero, place the slim
+callout **“🎯 Challenge — write your own attack in Python and measure it →”**,
+linking to `#challenge`. Challenge is last in any in-page navigation and is the
+last tab in a tabbed lab; otherwise it is the final exhibit section. It is
+reachable from both Demo and Full-lab views. Further reading follows it, before
+the existing footer. A link-only lab instead says **“🎯 Challenge — try it in
+<Owning Lab> →”** and links directly to that verified owner's `#challenge`.
+Link-only labs have no local panel and no catalog Challenge badge.
+
+**One shared component.** Labs supply configuration to the component distributed
+from `crypto-lab-hidden-bit`; they do not hand-build panel markup. Pin its exact,
+immutable Git release and exact npm Pyodide version, record both in the rollout
+manifest, and bundle the component and runtime assets with each lab's Vite build.
+Never use a moving `latest` reference or a runtime CDN. Resolve assets against
+the lab's Vite base; keep the entry chunk named `index-<hash>.js`. Load Python
+and its runtime assets only on first Run. Report initial UI/loader transfer
+overhead separately from deferred runtime bytes.
+
+The visible panel order is fixed:
+
+1. Title row: **Challenge**, kind badge, level badge.
+2. One-sentence goal, then a plain-language introduction of two to four sentences.
+3. Collapsible Python quick reference.
+4. Labelled real `textarea` with the starter, keyboard operation and visible focus.
+5. Trials **N** and **Run**.
+6. Result/status region (`role="status"`, `aria-live="polite"`). Scrollable output
+   has `tabindex="0"`, `role="region"` and an accessible name.
+7. Ungated **Show solution** disclosure.
+8. **Share my solution**.
+9. **Download the Python kit**.
+
+The kind badges are exactly **Distinguish**, **Forge**, **Recover**, **Predict**
+and **Build**. Distinguish guesses a hidden bit; Forge produces a fresh valid
+forgery; Recover identifies a key, plaintext or secret; Predict asks students to
+predict, run and explain; Build constructs an input checked against a stated
+condition. There is no “Find” badge. Choose by the actual game and record the kind
+in the coverage map. Goals, oracle details, level, instructions, prediction,
+checker and mathematically appropriate result labels remain configurable. Use
+the lab's own theme variables and `--accent`; shared labels, control order and
+accessibility behavior remain consistent.
+
+**Narrow fixed-position exceptions.** AES Modes, Nonce Collision, Format Ward
+and Salamander retain JavaScript capability through a language toggle immediately
+after the quick reference and before the editor, with Python selected by default.
+Hidden Bit and MAC Race retain worksheet links immediately after the Python-kit
+link. Do not introduce other panel variants. New Challenges are Python-only.
+
+**Experiment contract and lifetime.** Define the objective, exact Python return
+schema, oracle formats and limits, fresh state, success event, chance baseline,
+metric, confidence method and independently derived predictions before coding.
+Student Python executes in a dedicated Worker with its deadline enforced outside
+that Worker. A timeout terminates execution and permits a clean later attempt.
+The bridge must return the actual result of the lab's authoritative JavaScript
+oracle, awaiting asynchronous operations through supported runtime APIs. Never
+rewrite the cryptography to accommodate the bridge or return an unresolved
+Promise as a Python answer.
+
+Each execution is bound to an immutable run identifier and input snapshot.
+An actual code or parameter change retires the old result, explains why it is
+stale and names **Run**. Re-selecting the same value or receiving an unchanged
+input event preserves a fresh result. A deliberate Run with unchanged code and
+N performs a fresh experiment with fresh randomness and a new identifier;
+duplicate submission while that run is active is ignored. Late results from
+cancelled, retired or superseded runs cannot overwrite current state. This is
+the Challenge-specific clarification of §4.1b's no-op guard, not a ban on
+repeating an experiment.
+
+Every displayed number comes from that run and every verdict is scoped to its
+toy construction and stated metric. Communicate outcome with icon, text and
+color. Share links contain student source only, in the URL fragment, with an
+enforced size cap and clear oversize failure; explain what the link contains.
+Never serialize keys, secrets, random state or secret-bearing results. Imported
+code may populate the editor but never runs automatically. Preserve §4's
+ordinary gates, claims and source-mutation discipline; no special publishing
+path may replace them.
+
+### 2.2 Further reading
+
+**Every standalone lab has a visible Further reading section**, including
+link-only labs and labs assigned no Challenge. Place it after the last exhibit
+(and after Challenge when present), **outside `<main>` and before the footer**.
+It is not collapsed and appears on initial load without selecting an exercise,
+in both Demo and Full-lab views. The heading is exactly **Further reading**,
+followed by one sentence explaining the list's purpose. Outside `<main>` matters:
+some labs audit that element for unmarked measurements, and DOI decimal
+fractions are bibliographic identifiers rather than measurements.
+
+Each entry names the exhibit(s) or exercise(s) it supports, then a full citation:
+authors exactly as Crossref records them (initials only when Crossref supplies
+initials), title, venue, year and pages. Show `doi:…` as link text to the matching
+`https://doi.org/…`. A work genuinely without a DOI, such as an ePrint-only paper,
+RFC or NIST publication, uses its stable official URL and states the absence.
+Never guess an identifier. Usually three to ten relevant entries suffice;
+include only sources the lab actually teaches from or answers, ordered by
+exhibit, with no padding to reach a count.
+
+**Read before citing.** Screen the Master Catalog's Review Map candidates,
+consult Unit Needs and existing Review Findings, and search canonical papers
+directly. Confirm each catalog Paper ID and read the relevant sections of its
+saved library copy. Verify each DOI's title, ordered authors, venue, volume,
+issue, pages and year against Crossref and record the check date. Conference,
+journal and preprint versions must be distinguished. Follow `CLAUDE.md`'s exact
+title / ePrint / local-hash absence rule before marking an unavailable reading
+blocked; do not fill an empty list with an unrelated paper.
+
+**One data module per lab is authoritative.** It holds each paper's DOI or
+official URL, full citation, short label, Master Catalog Paper ID, Crossref
+check date, supported exhibit identifiers and a per-exhibit “what to look for”
+sentence grounded in the sections read. The shared package renders the page
+section, card notes/links and worksheet list from that module. Generate the
+README's sources list from the same data; do not hand-copy citations or delete
+previously verified sources. A card note states what to look for and links the
+DOI. Inside an audited result region, put the DOI only in the link, not in the
+note prose. Worksheets print each DOI and end with a Further reading list.
+
+**Accuracy is a separate track.** Check claims addressed by each paper read:
+probabilities, bounds, costs, conditions, parameters, dates, attribution and
+limits. Record findings, source sections and dispositions in
+`docs/accuracy-findings.md`. Fix unpinned wording errors in the same pass and
+record their commits. A proposed change to cryptographic logic, pinned vectors,
+KATs, expected verdicts or tested headline claims is blocked for the owner's
+decision; record it and continue independent work. Record checked no-change
+findings and new-exhibit proposals too. Further reading completion does not
+imply accuracy completion, or vice versa.
+
+Use the lab's theme variables and require zero axe violations in both themes,
+without adding a theme switch or changing §3.2's shipped theme. Pin DOI order in
+unit and browser tests, confirm referenced exhibits exist, assert visible
+initial-load placement and exact DOI text/href agreement, and keep the lab's
+unmarked-verdict audit clean. Keep Challenge, Further reading and Accuracy pass
+states separate in the coverage map and fleet-check output.
+
 ---
 
 ## 3. Look — the visual standard

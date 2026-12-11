@@ -2,6 +2,12 @@
   "about": "Hand-written news items for things that are not a new lab: companions, games, teaching material and site changes. New labs are added to What's new automatically from each card's data-added-on date (tools/news-build.js); do not list them here. Newest first is not required; the tool sorts.",
   "items": [
     {
+      "date": "2026-12-11",
+      "title": "Curve status, December 2026: what is official and what is only reported",
+      "summary": "Official: NSA (2 December) told National Security Systems to move to post-quantum cryptography immediately, and its inventory step flags elliptic curves other than P-384 and P-521, EdDSA and pairing-based cryptography, without saying why. Anthropic and OpenAI (5 December) said unreleased models found weaknesses in some internet cryptography, naming no algorithm. The Ethereum Foundation (6 December) said to treat BN254 as insecure; SNARK Arena now carries that warning, and SM9 Forge notes that its curve is not BN254. Reported, not confirmed: the New York Times (7 December) says the weakness is in elliptic-curve cryptography. No official source has named a curve.",
+      "href": "https://systemslibrarian.github.io/crypto-lab-snark-arena/#bn254-ef-warning"
+    },
+    {
       "date": "2026-12-10",
       "title": "A clearer front page",
       "summary": "One header on every page with search and a sitemap, four ways in from the front page, search results right under the search field, and the catalog folded into eight sections you open on request.",

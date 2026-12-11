@@ -5,8 +5,15 @@
   <link href="https://crypto-lab.systemslibrarian.dev/news/feed.xml" rel="self"/>
   <link href="https://crypto-lab.systemslibrarian.dev/news/"/>
   <id>https://crypto-lab.systemslibrarian.dev/news/</id>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <author><name>Paul A. Clark</name><uri>https://crypto-lab.systemslibrarian.dev/about/</uri></author>
+  <entry>
+    <title>Curve status, December 2026: what is official and what is only reported</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-snark-arena/#bn254-ef-warning"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-11-curve-status-december-2026-what-is-official-and-what-is-only-reported</id>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <summary>Official: NSA (2 December) told National Security Systems to move to post-quantum cryptography immediately, and its inventory step flags elliptic curves other than P-384 and P-521, EdDSA and pairing-based cryptography, without saying why. Anthropic and OpenAI (5 December) said unreleased models found weaknesses in some internet cryptography, naming no algorithm. The Ethereum Foundation (6 December) said to treat BN254 as insecure; SNARK Arena now carries that warning, and SM9 Forge notes that its curve is not BN254. Reported, not confirmed: the New York Times (7 December) says the weakness is in elliptic-curve cryptography. No official source has named a curve.</summary>
+  </entry>
   <entry>
     <title>A clearer front page</title>
     <link href="https://crypto-lab.systemslibrarian.dev/news/#m-2026-12"/>

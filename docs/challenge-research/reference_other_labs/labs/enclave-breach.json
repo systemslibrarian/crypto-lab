@@ -1,0 +1,245 @@
+{
+  "title": "Enclave Breach",
+  "slug": "enclave-breach",
+  "repository": "systemslibrarian/crypto-lab-enclave-breach",
+  "reviewedMain": "52551e14f9a4a692d79e12d049d5a31a2cb00e42",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-enclave-breach/tree/52551e14f9a4a692d79e12d049d5a31a2cb00e42",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 270,
+    "reviewMapRowsScreened": "81089–81108",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 0,
+    "needsAtReview": "All four recorded needs name remote attestation; that routing does not match this page-fault model.",
+    "priorFindingsRowsReadOrSearchResult": "No Enclave-name match in the bounded live prior index; this is not universal historical absence.",
+    "priorFindingsStatus": "A concrete recovery edge issue is consolidated into one semantic decision; supported default traces and game predictions remain unchanged.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CL18476",
+      "identifierKind": "catalog PaperID",
+      "title": "Controlled-Channel Attacks: Deterministic Side Channels for Untrusted Operating Systems",
+      "authors": [
+        "Yuanzhong Xu",
+        "Weidong Cui",
+        "Marcus Peinado"
+      ],
+      "year": 2015,
+      "venueOrPublication": "2015 IEEE Symposium on Security and Privacy",
+      "doi": "10.1109/sp.2015.45",
+      "officialUrl": "https://doi.org/10.1109/SP.2015.45",
+      "sourceVersion": "Saved IEEE Xplore institutional copy, DOI and ordered byline confirmed; published 2015 IEEE Symposium on Security and Privacy, pp. 640–656. The saved copy is not for redistribution. Use the public DOI/author publication page in the UI.",
+      "sectionsRead": "Title/byline and abstract; section II-A attack model; section III opening, III-A/Figures 1–2 and opening III-B; section VII mitigations. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper credit",
+      "claimScope": "The page-fault threat model, known binary layout, login-count example and application-level access-pattern mitigation are grounded here. The lab’s modular-exponentiation schedule and exact counts are its own model, not an implementation evaluated in the paper.",
+      "exhibitNotes": {
+        "panel-intro": "Memory isolation and access-pattern privacy are separate properties in this model.",
+        "panel-program": "This square-and-multiply page layout is the lab’s teaching model; the paper evaluates different applications.",
+        "panel-os": "The observer receives page numbers, not within-page offsets or memory contents.",
+        "panel-recover": "Distinguish the complete page trace from the derived S/M-only projection; dropping page types can discard information.",
+        "panel-oblivious": "A secret-independent page schedule hides this channel only; it does not establish constant-time JavaScript.",
+        "panel-login": "Figure 2 motivates these counters. Sharing a page hides the counter choice in this simplified layout; the paper studies how surrounding page sequences can restore information in real programs.",
+        "attack-challenge": "The distinguishing result concerns only the exact returned trace or count and a fair hidden bit."
+      }
+    },
+    {
+      "paperId": "EP2016-0086",
+      "identifierKind": "catalog PaperID",
+      "title": "Intel SGX Explained",
+      "authors": [
+        "Victor Costan",
+        "Srinivas Devadas"
+      ],
+      "year": 2016,
+      "venueOrPublication": "Cryptology ePrint Archive, Report 2016/086",
+      "officialUrl": "https://eprint.iacr.org/2016/086",
+      "sourceVersion": "Saved report identified by exact title/byline, ePrint 2016/086 catalog identity and provider checksum; institutional author PDF confirms title/byline. Direct ePrint page retrieval was unavailable in this pass. No claim that the saved copy is the current latest ePrint revision. A Crossref title search returned different papers, so no DOI is attached; cite the stable ePrint URL without a guessed DOI.",
+      "sectionsRead": "Title/byline, overview and section 1.1; section 6.6.1 overview; section 6.6.4 memory mapping; section 6.6.7 software side-channel discussion. Relevant sections only; no full-report credit.",
+      "readDepth": "Selected sections only; no full-paper credit",
+      "claimScope": "The lab correctly says it is not real SGX and not a remote-attestation implementation. This report provides architectural context and the need to specify an observer. Its trace discussion retains one instruction page and one data page, unlike the classroom model’s one-last-page simplification.",
+      "exhibitNotes": {
+        "panel-intro": "This browser model illustrates a threat model; it does not supply SGX hardware isolation or remote attestation.",
+        "panel-os": "The exact fault sequence depends on the model’s mapping policy; a real processor may need instruction and data pages mapped together.",
+        "panel-scope": "Read architectural context here, while retaining the lab’s explicit exclusions of cache behavior, transient execution and hardware guarantees."
+      }
+    },
+    {
+      "paperId": "CL14013",
+      "identifierKind": "catalog PaperID",
+      "title": "T-SGX: Eradicating Controlled-Channel Attacks Against Enclave Programs",
+      "authors": [
+        "Ming-Wei Shih",
+        "Sangho Lee",
+        "Taesoo Kim",
+        "Marcus Peinado"
+      ],
+      "year": 2017,
+      "venueOrPublication": "Proceedings 2017 Network and Distributed System Security Symposium",
+      "doi": "10.14722/ndss.2017.23193",
+      "officialUrl": "https://doi.org/10.14722/ndss.2017.23193",
+      "sourceVersion": "NDSS Symposium 2017. Crossref exact title and ordered author fields match the saved byline; publisher page confirms February 27, 2017 and links the paper. Crossref supplies no page range; use saved physical-page count separately if desired, not an invented proceedings range.",
+      "sectionsRead": "Title/byline and abstract; sections II-C2 and II-D exception handling; III-A threat model and III-B attack; IV system model; VII security analysis. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper credit",
+      "claimScope": "The existing short T-SGX description is supported when scoped to synchronous faults inside protected transactions. Asynchronous interrupts are delivered after abort; the full-strength security analysis discusses at most one page access and detection assumptions. This is not a universal no-side-channel theorem.",
+      "exhibitNotes": {
+        "panel-scope": "T-SGX is a compiler/system mitigation for a stated page-fault attacker. It is not implemented here and does not establish constant-time browser execution."
+      }
+    },
+    {
+      "paperId": "CL4518",
+      "identifierKind": "catalog PaperID",
+      "title": "ZeroTrace : Oblivious Memory Primitives from Intel SGX",
+      "authors": [
+        "Sajin Sasy",
+        "Sergey Gorbunov",
+        "Christopher W. Fletcher"
+      ],
+      "year": 2018,
+      "venueOrPublication": "Proceedings 2018 Network and Distributed System Security Symposium",
+      "doi": "10.14722/ndss.2018.23239",
+      "officialUrl": "https://doi.org/10.14722/ndss.2018.23239",
+      "sourceVersion": "Saved text carries the NDSS 2018 publication footer and DOI, although the catalog currently labels it 2017 ePrint research manuscript. ePrint 2017/549 explicitly bridges to NDSS 2018 and the same DOI. Crossref exact ordered author field Christopher W. Fletcher is retained without expanding W.; publication year is 2018, ePrint identifier year 2017. Crossref has no page range.",
+      "sectionsRead": "Title/byline and abstract; section II-B threat model; III-A oblivious-enclave definition; IV-D2 oblivious functions. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper credit",
+      "claimScope": "ZeroTrace supplies oblivious memory primitives on SGX and explicitly excludes hardware power/EM attacks and denial of service. Its assembly-level controller construction and computational trace indistinguishability are different from this lab’s explicit BigInt page touches.",
+      "exhibitNotes": {
+        "panel-oblivious": "The lab’s arithmetic selection is page-oblivious only. ZeroTrace’s separately engineered ORAM/controller design illustrates why stronger guarantees need an explicit machine-level observer.",
+        "panel-scope": "ZeroTrace is a reading extension, not a library used by this browser model. Its threat model excludes power analysis and other hardware attacks."
+      }
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "CL12544",
+      "title": "Foreshadow: Extracting the Keys to the Intel SGX Kingdom with Transient Out-of-Order Execution",
+      "decision": "Not selected: Foreshadow’s transient-execution extraction and attestation-key compromise are explicitly outside this page-fault teaching model."
+    },
+    {
+      "rank": 2,
+      "paperId": "CL12738",
+      "title": "On Bridging the Gap between Control Flow Integrity and Attestation Schemes",
+      "decision": "Not selected: ARM control-flow attestation/prevention is a different mechanism."
+    },
+    {
+      "rank": 3,
+      "paperId": "CL12533",
+      "title": "Towards Memory Safe Enclave Programming with Rust-SGX",
+      "decision": "Not selected: Rust memory-safety and SDK work does not establish this page-access channel."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL12896",
+      "title": "BesFS: A POSIX Filesystem for Enclaves with a Mechanized Safety Proof",
+      "decision": "Not selected: filesystem/Iago integrity proofs address syscall responses, not the demonstrated page pattern."
+    },
+    {
+      "rank": 5,
+      "paperId": "CL12549",
+      "title": "A Formal Approach to Multi-Layered Privileges for Enclaves",
+      "decision": "Not selected: inter-enclave privileges and RISC-V platform design are not implemented."
+    },
+    {
+      "rank": 6,
+      "paperId": "CL12303",
+      "title": "SmashEx: Smashing SGX Enclaves Using Exceptions",
+      "decision": "Not selected: exception/re-entrancy exploitation differs from the memory-sealed page-fault channel."
+    },
+    {
+      "rank": 7,
+      "paperId": "ARX-2301.13760v2",
+      "title": "EC-CFI: Control-Flow Integrity via Code Encryption Counteracting Fault Attacks",
+      "decision": "Not selected: fault-resistant control-flow integrity through encrypted code is a different attack/defense."
+    },
+    {
+      "rank": 8,
+      "paperId": "CL12626",
+      "title": "The Road to Trust: Building Enclaves within Confidential VMs",
+      "decision": "Not selected: confidential-VM nested enclaves and attestation are outside the model."
+    },
+    {
+      "rank": 9,
+      "paperId": "CL12631",
+      "title": "Reusable Enclaves for Confidential Serverless Computing",
+      "decision": "Not selected: reusable serverless enclaves and reset/attestation do not ground the current exhibits."
+    },
+    {
+      "rank": 10,
+      "paperId": "CL12985",
+      "title": "A Hardware-Software Co-design for Efficient Intra-Enclave Isolation Jinyu Gu, Bojun Zhu, Mingyu Li, Wentai Li, Yubin Xia,",
+      "decision": "Not selected: intra-enclave compartmentalization/MPK is a separate platform design."
+    },
+    {
+      "rank": 11,
+      "paperId": "CL12554",
+      "title": "EnclaveFuzz: Finding Vulnerabilities in SGX Applications",
+      "decision": "Not selected: enclave memory-corruption fuzzing is outside this no-memory-read model."
+    },
+    {
+      "rank": 12,
+      "paperId": "CL13383",
+      "title": "SGXLock: Towards Efficiently Establishing Mutual Distrust Between Host Application and Enclave for SGX",
+      "decision": "Not selected: confining an untrusted enclave to protect its host reverses the principal threat direction."
+    },
+    {
+      "rank": 13,
+      "paperId": "CL12504",
+      "title": "Moat: Verifying Confidentiality of Enclave Programs",
+      "decision": "Not selected: formal confidentiality verification is broadly related, but the directly cited architectural/controlled-channel sources more precisely ground the current observer and code."
+    },
+    {
+      "rank": 14,
+      "paperId": "CL12184",
+      "title": "Aion: Enabling Open Systems through Strong Availability Guarantees for Enclaves",
+      "decision": "Not selected: availability and real-time scheduling are explicit non-goals."
+    },
+    {
+      "rank": 15,
+      "paperId": "CL12339",
+      "title": "Towards Formal Verification of State Continuity for Enclave Programs",
+      "decision": "Not selected: state-continuity replay/rollback is not implemented."
+    },
+    {
+      "rank": 16,
+      "paperId": "EP2017-0565",
+      "title": "A Formal Foundation for Secure Remote Execution of Enclaves",
+      "decision": "Not selected: secure remote-execution formal platform is broader than this deterministic access-pattern exhibit; selecting it would not fill the misrouted attestation needs."
+    },
+    {
+      "rank": 17,
+      "paperId": "CL12550",
+      "title": "WAVEN: WebAssembly Memory Virtualization for Enclaves",
+      "decision": "Not selected: WebAssembly cross-module sharing and page access controls are not the current model."
+    },
+    {
+      "rank": 18,
+      "paperId": "EP2016-0086",
+      "title": "Intel SGX Explained",
+      "decision": "Selected: architecture and memory-mapping attack context; retain explicit historical/report and model scopes."
+    },
+    {
+      "rank": 19,
+      "paperId": "ARX-2403.07465v1",
+      "title": "One for All and All for One: GNN-based Control-Flow Attestation for Embedded Devices",
+      "decision": "Not selected: graph-neural-network control-flow attestation is a different observable and goal."
+    },
+    {
+      "rank": 20,
+      "paperId": "CL12644",
+      "title": "ACFA: Secure Runtime Auditing & Guaranteed Device Healing via Active Control Flow Attestation",
+      "decision": "Not selected: active control-flow auditing/healing of embedded devices is not implemented."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "OWNER DECISION AT REVIEW: correct only the recovery decoder and directly affected zero-recovery assertion: distinguish 0 from 1 using their existing full page traces, and report zero known bits after all observations are lost. Keep exponentiation algorithms, page traces, default 0xb5 KAT, width-64/128-operation schedule and Challenge predictions unchanged.",
+    "The full traces for exponent 0 and 1 have 3 and 4 faults respectively. Only their S/M projections coincide. An erased observation cannot justify a certain leading 1.",
+    "Keep this as a page-fault controlled-channel teaching game. Do not replace it with remote attestation, power analysis or a real-SGX exploit based on catalog routing.",
+    "Count is a deterministic model fault count, not measured wall-clock time. Finite oblivious scores need not be exactly half; malformed runs are not scored guesses."
+  ],
+  "challengeAndMigrationContract": "trace-leaky, count-leaky, trace-oblivious; one-call budget, sticky failure, 64-bit exponent strings and pending-query closure must survive Python migration. Preview 4758; JS/CSS compressed-size gate remains relevant.",
+  "independentFixture": "fixtures/enclave-breach/",
+  "savedCopyIdentityEvidence": "Scoped saved-copy identity evidence retained in the detailed investigation; public handoff omits provider identifiers and paper files."
+}

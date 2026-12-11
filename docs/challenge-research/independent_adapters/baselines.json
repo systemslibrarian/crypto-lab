@@ -1,0 +1,246 @@
+[
+  {
+    "lab": "ecdsa-forge",
+    "packet": "batch1",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-ecdsa-forge",
+    "reviewed_main": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "snapshot_files": 38,
+    "original_manifest_sha256": "f80e300a16c13bea07db203e214cf55eb05c643820a66da142c027919e67e6f3",
+    "unit_needs_row": 96,
+    "review_map_top20_rows": [
+      27598,
+      27617
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      297,
+      298,
+      299,
+      300,
+      301
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "commit-gate",
+    "packet": "batch1",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-commit-gate",
+    "reviewed_main": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "snapshot_files": 34,
+    "original_manifest_sha256": "034681c2fd1ef70f6b4b42a2d2a0c2244643dfb942d3f4637cb4624b310f741e",
+    "unit_needs_row": 79,
+    "review_map_top20_rows": [
+      19555,
+      19574
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      178,
+      179,
+      180,
+      181,
+      182,
+      3049
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "next-number",
+    "packet": "batch1",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-next-number",
+    "reviewed_main": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "snapshot_files": 40,
+    "original_manifest_sha256": "6c3a75e982e560d5c695e1852725a08358d8744f3daabd735110279c84636ca0",
+    "unit_needs_row": 241,
+    "review_map_top20_rows": [
+      66202,
+      66221
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      2473,
+      2474
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "packet": "legacy",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-bcrypt-forge",
+    "reviewed_main": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "snapshot_files": 41,
+    "original_manifest_sha256": "8a3c699e234413d15e6ec514b3590be68a7181f26adb479013d329e81011ca35",
+    "unit_needs_row": 77,
+    "review_map_top20_rows": [
+      6954,
+      6973
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      3020,
+      3021,
+      3022,
+      3023
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "dc-net",
+    "packet": "legacy",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-dc-net",
+    "reviewed_main": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "snapshot_files": 58,
+    "original_manifest_sha256": "5a525bc3a297dd587739a8d21b08e64c52200ac7d2448af4a0fc03ca1e615ef7",
+    "unit_needs_row": 248,
+    "review_map_top20_rows": [
+      22607,
+      22626
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      218,
+      219,
+      220,
+      221,
+      222
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "patron-shield",
+    "packet": "legacy",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-patron-shield",
+    "reviewed_main": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "snapshot_files": 44,
+    "original_manifest_sha256": "080027b2b49eaf1c5bc316fbfb8136b698db3494e6d83c1844b5ff4e0b3ab9b9",
+    "unit_needs_row": 27,
+    "review_map_top20_rows": [
+      73561,
+      73580
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      2570,
+      2571,
+      2572
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "rsa-educational",
+    "packet": "legacy",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-rsa-educational",
+    "reviewed_main": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "snapshot_files": 62,
+    "original_manifest_sha256": "68ed88cf47b7edb7d716a31f904b24786ada944869719ef5a92bb0fd644364a2",
+    "unit_needs_row": 46,
+    "review_map_top20_rows": [
+      28675,
+      28694
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      307,
+      308,
+      309,
+      310,
+      311
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "card-trick",
+    "packet": "next_distinguish",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-card-trick",
+    "reviewed_main": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "snapshot_files": 39,
+    "original_manifest_sha256": "f305d9978bd0e0e245aa92476716a89fd0b9aa0265245065c0205d27457fd2c1",
+    "unit_needs_row": 180,
+    "review_map_top20_rows": [
+      14368,
+      14387
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      138,
+      139,
+      140,
+      141,
+      142,
+      3035,
+      3036
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "dilithium-reject",
+    "packet": "next_distinguish",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-dilithium-reject",
+    "reviewed_main": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "snapshot_files": 43,
+    "original_manifest_sha256": "4aed67cc78569446266b7a2128f03a381a8b97eb3c33020afe99898af4307cf3",
+    "unit_needs_row": 95,
+    "review_map_top20_rows": [
+      23990,
+      24009
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      3067,
+      3068
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  },
+  {
+    "lab": "ring-sign",
+    "packet": "next_distinguish",
+    "repo": "https://github.com/systemslibrarian/crypto-lab-ring-sign",
+    "reviewed_main": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "snapshot_files": 28,
+    "original_manifest_sha256": "12e9c11d54bdf9d57aa174d49816125a43c1b595be8bc048b28b62223bcb036e",
+    "unit_needs_row": 82,
+    "review_map_top20_rows": [
+      88690,
+      88709
+    ],
+    "screening_count": 20,
+    "needs_read": true,
+    "prior_findings_read": true,
+    "prior_finding_rows": [
+      2717,
+      2718,
+      2719,
+      2720
+    ],
+    "implementation_status": "research preparation only; no rollout completion assigned"
+  }
+]

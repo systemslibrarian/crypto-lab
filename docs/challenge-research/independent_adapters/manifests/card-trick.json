@@ -1,0 +1,353 @@
+[
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/.github/dependabot.yml",
+    "size": 1473,
+    "gitBlob": "6643479178d8ef49c6b5b3fc40d70e8fcae0a941",
+    "sha256": "c1f36166a3e85ce83c5f5d106dc0ab46fbcef751711d3a44e036781ac904a2dc"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/.github/workflows/deploy.yml",
+    "size": 6503,
+    "gitBlob": "ef654ef3f5886f581fed3dc0fde01a82b26e5581",
+    "sha256": "2e2a89b233348e17a84791c51eb898489f924ea61645939b955266cfce9cac54"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/AGENTS.md",
+    "size": 1527,
+    "gitBlob": "7216f1ac136cdbed559edb639b992478cff7ca78",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/README.md",
+    "size": 17026,
+    "gitBlob": "2ad228eb6a1f9e71d1a830212dcbd6e9d3d72ab1",
+    "sha256": "10177f8e84a7f23c875bb080a3c21e3780008507068a33a2796067882934fbba"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/e2e/a11y.spec.ts",
+    "size": 1884,
+    "gitBlob": "e9c13ccf44a830b86618f62fa45fc95ed54f84c7",
+    "sha256": "a7bc3c18202138fc912bf82487ed4ca7239488efa4a62fa8723b98e6a41a6cec"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/e2e/contrast.ts",
+    "size": 37407,
+    "gitBlob": "2877d9930f19926254c50d724914798a9d7ad102",
+    "sha256": "fc021461687beeba07b0509ca85593620552920af33f0f990e06c77cf6f86fb8"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/e2e/control-names.ts",
+    "size": 6285,
+    "gitBlob": "acce691825dfa4d96a0a0ad49cb7cf82da747458",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "e2e/flows.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/e2e/flows.spec.ts",
+    "size": 21588,
+    "gitBlob": "9f8fac465c4f717c44ed022f64072efcebfdcf90",
+    "sha256": "cc3c76f819810faa5c382fa61ea6c443c9766c93b39a380e4810d9bccacab2a6"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "e2e/gate.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/e2e/gate.ts",
+    "size": 36244,
+    "gitBlob": "6cdf7fafbe9c5199ea8cd6059b692aacc6e7a6f3",
+    "sha256": "e862de63e5199b2b62577f34c002620cec42c65e0a54980b706f4bc3a6d35928"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "e2e/identity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/e2e/identity.ts",
+    "size": 3536,
+    "gitBlob": "62b8670fa09cdc9fb5df15f369569ed56f0a7b1e",
+    "sha256": "1d741503e51c22936ab461c554b201110174df8d2ece56a2218bd23447b17a71"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "e2e/nontext-baseline.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/e2e/nontext-baseline.ts",
+    "size": 1590,
+    "gitBlob": "48bfcc5dbd14c5ebaa444dbe3736d2dc1a54374a",
+    "sha256": "b462a0d35e837a894520c860812a765cf92f59da47c653ee78c949a70d7e00c5"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "e2e/nontext.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/e2e/nontext.ts",
+    "size": 28472,
+    "gitBlob": "fa592cee5ac4d5af9e94599a4e702decac1452c9",
+    "sha256": "bd4dfad48bb1263f1f937877f0dcaec538e3bcaa73439fc80db2893568aa6112"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/index.html",
+    "size": 13276,
+    "gitBlob": "02078a5416f2200b52c889859a215cf3a5d90d0a",
+    "sha256": "28cafa95e4aa5e9e924491b5eea9fedf490dacc515cc775700987bc9b6ce8c2a"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/package-lock.json",
+    "size": 51928,
+    "gitBlob": "f8ef13fbdf994de33e1b48560ac0e5c28a897cbe",
+    "sha256": "18d986dca83f9daefbe622c27898af986924f03b09ac736b5f50e9ff1e436480"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/package.json",
+    "size": 740,
+    "gitBlob": "bf0d69b4102117184d58a52984c9862ae319386d",
+    "sha256": "f2d121385b236ac60ede1c02a9fcdeb60a1da4e36ea4d2ea7d2d85845d453de2"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/playwright.config.ts",
+    "size": 2752,
+    "gitBlob": "8604b7b45ad0d525f5da707c8954b0ff910b9e05",
+    "sha256": "06e9d133f49d3abb6875107dde3c20d712824de735681acbbb452ed1eb18e8e0"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/analysis.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/analysis.test.ts",
+    "size": 13233,
+    "gitBlob": "e62adae765d75454857832209318da542661adeb",
+    "sha256": "d13844dcfbac6044b172e545edb7ac52bfc4c87002a6760263e6d336f754a4f8"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/analysis.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/analysis.ts",
+    "size": 12473,
+    "gitBlob": "e1b7148bedd6eca63946e0afadbe9320abd7c02a",
+    "sha256": "3cc8204f607a8b3052da32b0b1881d7d7d479ce6b041a67c11318197421212d6"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/necklace.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/necklace.test.ts",
+    "size": 2713,
+    "gitBlob": "752a4be73d101245880e993cf7d9dbe84b43a3d5",
+    "sha256": "aeb6a98d490762d6456a78d432da1d3f98ff5cd640be32fd5be6b780a9d70313"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/necklace.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/necklace.ts",
+    "size": 3175,
+    "gitBlob": "99f73dd3d1e57ccbdd84e7d224eff8899b1c3618",
+    "sha256": "98ee9c811be0645097db2c47ddb743a38375581625321d82095d28c28726956f"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/protocol.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/protocol.test.ts",
+    "size": 6531,
+    "gitBlob": "1b6a4a38901d66f5b2b28b0d1b4804a3f8b5268c",
+    "sha256": "b4fe106dd7f5fbccd98f8789d5e16fea63a5d0ca70f09f8e3e09e20be32771ed"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/protocol.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/protocol.ts",
+    "size": 6440,
+    "gitBlob": "070932f2157f480cccce62b70f5e5757889c9f07",
+    "sha256": "4515376c0a7768699ec3e4fc7b70620b835a476cc152d37698a5f1f5d8769791"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/shuffle.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/shuffle.test.ts",
+    "size": 6114,
+    "gitBlob": "eb7a0a6c853987c5c381ca5d2b420d6c515cf5e9",
+    "sha256": "a35b0986aa8b358fb7d23fc5513ea9c6bab7c1d858afecc59a2fcb85f987cc55"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/shuffle.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/shuffle.ts",
+    "size": 6455,
+    "gitBlob": "a775ce162131541092cff2481a08071bbecfd52e",
+    "sha256": "9170623a0fccc79488ac286a012fcb53a4d94f263664856dec49e90b1194029a"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/types.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/types.ts",
+    "size": 2168,
+    "gitBlob": "2049521ca31861116f0d08ff249ec74e9199ba45",
+    "sha256": "af6b3e3f085641555f9006d135de1cb001a70a19ebd4e08dfc8518361583649e"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/vectors.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/vectors.test.ts",
+    "size": 3530,
+    "gitBlob": "ab896f8820222e90fca799cc1206825a0f2af268",
+    "sha256": "401834f404e1c54ecf467c3758bb84afe6b00bea26c6a189b92037be1dc38bf0"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/cards/vectors.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/cards/vectors.ts",
+    "size": 5097,
+    "gitBlob": "1e736eeea17e4b9312c2f1df387530037e8d6dfe",
+    "sha256": "1170679318e7e4798b86a996cd0e7fdd5a7ba307e6725f466c0b5243326bc3f5"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/main.ts",
+    "size": 3652,
+    "gitBlob": "2570597051f8a8c8844e1f8e84797f635f54af7f",
+    "sha256": "4ab92042b6b388790f981db6cc6b62bafc3ee05e17b987964224c3fac58e134d"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/style.css",
+    "size": 43257,
+    "gitBlob": "a5f998be1e138ec68b2655599f59ab731c171230",
+    "sha256": "01d31f1b505e32772815a5af9b9e8307212e0b07a90914de4dd8dcd4e52c5a69"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/ui/breakPanel.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/ui/breakPanel.ts",
+    "size": 24141,
+    "gitBlob": "f49119567514585561de405be640a0975bd4d0d4",
+    "sha256": "48e2aa30778d847311ece28db0ba22e57d8f45897a13fc907bdcfa9cc68bb37b"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/ui/cards.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/ui/cards.ts",
+    "size": 7777,
+    "gitBlob": "d1a949c33497e1fd58aaf163cceb1d30d674ac3c",
+    "sha256": "f0e4e3b6df836d1fceeb0f0e2b3dfdc72bc981a62fdd26c31efe6b7f3b5a1b4b"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/ui/comparePanel.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/ui/comparePanel.ts",
+    "size": 27000,
+    "gitBlob": "7eba6099b8e21fdc33e0560c5a2afc3f8238d29a",
+    "sha256": "897fe0aa322e665583a401470e81939818583b58768a503676e0b5821a7bf575"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/ui/dom.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/ui/dom.ts",
+    "size": 19108,
+    "gitBlob": "0b6d633823ac4116593bb42218cd85f5d98dd5ff",
+    "sha256": "40d65e659eca618a591930d1d504ea510a3df910536792637d02049eec3fc66e"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/ui/leakPanel.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/ui/leakPanel.ts",
+    "size": 19575,
+    "gitBlob": "7c07bed7132b3801fe2c0d5ad5edb4931829923e",
+    "sha256": "518d9dd09f2a189a5db4408966c6f6d2cd7e8f3be5c34c8e3d375a0017b83612"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/ui/protocolPanel.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/ui/protocolPanel.ts",
+    "size": 25347,
+    "gitBlob": "e603c3a228f855123059710cafde2fd896e70b7a",
+    "sha256": "563ebea21c62f09162f75a681ddf73fecdca45e15d3630281f587119c7dd6c40"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/ui/tour.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/ui/tour.ts",
+    "size": 6854,
+    "gitBlob": "73d7a32cff8ffbda518545e7ff82d0bacf4b3630",
+    "sha256": "3a3d7b2e3a8602916be4f66878d3fec228ea13744a10bbdde00f6c6126d83ee2"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "src/ui/whyPanel.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/src/ui/whyPanel.ts",
+    "size": 16982,
+    "gitBlob": "5cbea7bf69756c80996108efba77bc97a4d27f76",
+    "sha256": "5c843adf7f2f5ab64d2d74dc03ac31fc1bfb7bd45575ea1bcce911265b11a667"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/tsconfig.json",
+    "size": 568,
+    "gitBlob": "280dd70a8b5c03b784dba280ce3a3c10f6446da0",
+    "sha256": "0b101b2bd1a3ade8722eae52f3c3adf30af838d08bae2e10bbadc20fba80c2f8"
+  },
+  {
+    "lab": "card-trick",
+    "commit": "c5235bf9daa79788d4e3535514a9a486e7757222",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-card-trick/c5235bf9daa79788d4e3535514a9a486e7757222/vite.config.ts",
+    "size": 422,
+    "gitBlob": "0f4b226ffaec80e6494a01176887b467b6281b73",
+    "sha256": "b4ef5f40b3cc235336b46fd353bd8614e1e7816abc2e7a8b779d93bc42dc3ac9"
+  }
+]

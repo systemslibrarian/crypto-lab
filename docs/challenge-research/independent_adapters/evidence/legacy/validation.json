@@ -1,0 +1,13 @@
+{
+  "command": "node node_modules/vitest/vitest.mjs run --config vitest.config.ts",
+  "exitCode": 0,
+  "testFiles": 1,
+  "passed": 11,
+  "failed": 0,
+  "reportedDurationMs": 469,
+  "scope": "Immutable RSA/DC-net main snapshots. Test-only key/entropy injection; actual production oracles, encryptors and checkers retained.",
+  "rsaCases": 5,
+  "dcnetCases": 6,
+  "fixtureSha256": "17b805427c0997ba857dbb5b8151f29d2ef03384407b63f60f77baf1fff565ee",
+  "limits": "No browser, full-suite, mutation or native Python-kit gate run in this packet. Not a publication authorization."
+}

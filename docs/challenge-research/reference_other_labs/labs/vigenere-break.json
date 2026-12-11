@@ -1,0 +1,293 @@
+{
+  "title": "Vigenère Break",
+  "slug": "vigenere-break",
+  "repository": "systemslibrarian/crypto-lab-vigenere-break",
+  "reviewedMain": "b8d4a1a45b79cdd17ba1afaf425a8fa2f69f3a70",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-vigenere-break/tree/b8d4a1a45b79cdd17ba1afaf425a8fa2f69f3a70",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 130,
+    "reviewMapRowsScreened": "107796–107815",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 33,
+    "needsAtReview": "5 recorded needs",
+    "priorFindingsRowsReadOrSearchResult": "2938–2941",
+    "priorFindingsStatus": "Four prior findings are fixed; finite-control scope and bibliographic precision remain.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CM056",
+      "identifierKind": "catalog PaperID",
+      "title": "Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers",
+      "authors": [
+        "Paolo Bonavoglia"
+      ],
+      "year": 2020,
+      "venueOrPublication": "Linköping Electronic Conference Proceedings; Proceedings of the 3rd International Conference on Historical Cryptology HistoCrypt 2020",
+      "doi": "10.3384/ecp2020171007",
+      "officialUrl": "https://ep.liu.se/en/conference-article.aspx?Article_No=7&issue=171&series=ecp",
+      "sourceVersion": "HistoCrypt 2020 publisher copy; title, ordered byline and exact DOI match Crossref. The saved copy discusses Bellaso’s 1552 antecedent as well as 1553 and Vigenère’s 1586 treatment.",
+      "sectionsRead": "Title/byline, sections 3–5 and conclusion; six-page saved publisher proceedings copy. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper/book reading credit",
+      "claimScope": "The current history correctly credits Bellaso’s 1553 keyed polyalphabetic work and describes the A–Z formula as a modern classroom convention.",
+      "exhibitNotes": {
+        "vigenere-cipher": "This is the modern A–Z convention; the historical authors used different alphabets and tables.",
+        "vigenere-explainer": "Compare Bellaso’s historical keyed tables with Vigenère’s later related material; do not attribute the whole scheme to one inventor."
+      }
+    },
+    {
+      "paperId": "CM349",
+      "identifierKind": "catalog PaperID",
+      "title": "The Index of Coincidence and Its Applications in Cryptanalysis",
+      "authors": [
+        "William F. Friedman"
+      ],
+      "year": 1935,
+      "venueOrPublication": "U.S. Government Printing Office, Washington, 1935 edition",
+      "officialUrl": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf",
+      "sourceVersion": "Catalog year 1922 is not the saved edition date. The visual title page is Washington, U.S. Government Printing Office, 1935. The introduction says prepared in 1923, revising earlier 1922 Riverbank work. NSA’s official inventory identifies folder 233 as the 1935 reproduction. Raw PDF locally matches provider SHA-256. No DOI is attached.",
+      "sectionsRead": "Saved physical PDF pages 1–2 and printed pp. 39 and 60 (physical pp. 40 and 61), inspected both text and page images. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper/book reading credit",
+      "claimScope": "The 1935 report supports historical context for statistical cryptanalysis and a caution that statistical comparison can be inconclusive. Its printed p. 39 normalized difference of coincidences and noncoincidences is not the lab’s modern sum n_i(n_i−1)/N(N−1).",
+      "exhibitNotes": {
+        "vigenere-workbench": "Friedman supplies historical statistical context; use the displayed modern formula for this chart, not a different historical index."
+      }
+    },
+    {
+      "paperId": "CL22171",
+      "identifierKind": "catalog PaperID",
+      "title": "Kasiski's Test: Couldn't the Repetitions be by Accident?",
+      "authors": [
+        "Klaus Pommerening"
+      ],
+      "year": 2006,
+      "venueOrPublication": "Cryptologia",
+      "doi": "10.1080/01611190600803819",
+      "officialUrl": "https://doi.org/10.1080/01611190600803819",
+      "sourceVersion": "Cryptologia 30(4), pp. 346–352 (2006); exact Crossref title and ordered byline.",
+      "sectionsRead": "Title/byline, opening causal-versus-accidental repetitions, repetition-counting model and discussion on printed pp. 350–352. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper/book reading credit",
+      "claimScope": "Kasiski spacings propose divisors and candidate periods; they do not prove a unique key length. The paper’s independent-string approximations and repeated-key exceptions matter.",
+      "exhibitNotes": {
+        "vigenere-workbench": "Treat Kasiski factors as evidence, then compare candidate periods, divisors, multiples and the resulting plaintext. Accidental repeats remain possible.",
+        "attack-challenge": "The current short-key explanation should say candidate periods produce useful columns, rather than only the right split doing so."
+      }
+    },
+    {
+      "paperId": "TP021",
+      "identifierKind": "catalog PaperID",
+      "title": "Communication Theory of Secrecy Systems*",
+      "authors": [
+        "C. E. Shannon"
+      ],
+      "year": 1949,
+      "venueOrPublication": "Bell System Technical Journal",
+      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+      "officialUrl": "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x",
+      "sourceVersion": "Saved main PDF is Jiejun Kong’s retyped 60-page reproduction, identified by provider hash. Exact textual fidelity to the publisher scan was not established. Crossref identifies the 1949 article; its title contains a footnote asterisk and authors are recorded as C. E. Shannon.",
+      "sectionsRead": "Introduction and section 10, printed pp. 679–682 of saved retyped copy, read during OTP pass and reused here. No full-paper read credit.",
+      "readDepth": "Selected sections only; not full-paper/book credit",
+      "claimScope": "With a uniform independent one-use alphabet pad, ciphertext supplies no information beyond the prior. Exact recovery still has the nonzero best-prior-guess probability.",
+      "exhibitNotes": {
+        "attack-challenge": "The one-time control hides the plaintext under the ideal uniform-pad model. Its generated texts are not uniform over all 26^300 strings, and no-information is not zero guessing probability."
+      }
+    },
+    {
+      "paperId": "CL1886",
+      "identifierKind": "catalog PaperID",
+      "title": "Hidden Markov Models for Vigenère Cryptanalysis",
+      "authors": [
+        "Mark Stamp",
+        "Fabio Di Troia",
+        "Miles Stamp",
+        "Jasper Huang"
+      ],
+      "year": 2018,
+      "venueOrPublication": "HistoCrypt 2018, Linköping Electronic Conference Proceedings 149, pp. 39–46",
+      "officialUrl": "https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp",
+      "sourceVersion": "HistoCrypt 2018, Linköping Electronic Conference Proceedings 149:11, pp. 39–46. Publisher title and ordered byline checked. Exact title search returned no matching Crossref DOI among retrieved records; no broad no-DOI or library-absence claim is made. The saved paper has a C-as-shift-3 typo in section 2.1, while its CAT example and section 3 use 2; the lab correctly uses A=0, C=2.",
+      "sectionsRead": "Title/byline, sections 2.1–2.2, first experimental setup in section 3 and section 4 conclusion. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper/book reading credit",
+      "claimScope": "The paper’s Vigenère/IoC background supports the lesson’s statistical assumptions; HMM attack performance is an extension, not an implemented method or verification of this lab’s 300-letter generator rates.",
+      "exhibitNotes": {
+        "vigenere-workbench": "These columns use a simple English-frequency model. More elaborate HMM language models exist, but are not running in this workbench.",
+        "attack-challenge": "The displayed success estimates belong to this exact program and text generator, not to every English text or every Vigenère attack."
+      }
+    },
+    {
+      "paperId": "ARX-2309.15240v1",
+      "identifierKind": "catalog PaperID",
+      "title": "Modifying twist algorithms for determining the key length of a Vigenère cipher",
+      "authors": [
+        "Christian Millichap",
+        "Yeeka Yau",
+        "Alyssa Pate",
+        "Morgan Carns"
+      ],
+      "year": 2024,
+      "venueOrPublication": "Cryptologia",
+      "doi": "10.1080/01611194.2023.2275583",
+      "officialUrl": "https://doi.org/10.1080/01611194.2023.2275583",
+      "sourceVersion": "Saved arXiv v1 is dated September 26, 2023. Exact Crossref journal DOI gives online date December 12, 2023 and print Cryptologia 48(6), November 2024, pp. 558–573; ordered authors match. Author Yeeka Yau’s research page labels the same title/byline as Cryptologia and links a manuscript, bridging preprint/publication identity without asserting byte identity. Do not replace the saved version date with the print date.",
+      "sectionsRead": "Title/byline and introduction; section 2 definitions, domain restrictions and multiples; section 3 definition and experimental setup/results discussion before Example 3.2. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper/book reading credit",
+      "claimScope": "Correct periods and multiples can preserve language-shaped columns. Performance depends on text length, key length and the range searched. The paper does not certify the lab’s first-IoC-above-0.06 heuristic.",
+      "exhibitNotes": {
+        "vigenere-workbench": "The search range is part of a period estimator. Candidate multiples can also score well, especially as columns become short.",
+        "attack-challenge": "The worked program searches periods 1–20 and takes the first average IoC above 0.06. Those are this attack’s fixed choices, not a uniqueness theorem."
+      }
+    },
+    {
+      "paperId": "BOOK-Esslinger",
+      "identifierKind": "bibliographic key; no catalog PaperID asserted",
+      "title": "Learning and Experiencing Cryptography with CrypTool and SageMath",
+      "authors": [
+        "Bernhard Esslinger"
+      ],
+      "year": 2024,
+      "venueOrPublication": "Artech House, 2024",
+      "officialUrl": "https://www.cryptool.org/en/ctbook/",
+      "sourceVersion": "Artech House 2024, ISBN 978-1-68569-017-5; saved front matter and official CrypTool book page agree. Crossref title search returned a review and different German book rather than this exact book; no DOI is attached.",
+      "sectionsRead": "Front matter; section 2.2.4 (printed pp. 53–55); section 2.8.2.5 (SageMath Example 2.13, p. 85); sections 3.5.2–3.5.3 on heuristic search and cost functions. Relevant sections only.",
+      "readDepth": "Selected sections only; no full-paper/book reading credit",
+      "claimScope": "The book supports the repeated-key formula and a bounded discussion of search/language scoring. It does not make the lab’s chi-squared quality a probability or implement its exact breaker.",
+      "exhibitNotes": {
+        "vigenere-cipher": "Read section 2.2.4 for the convention, and section 2.8.2.5 for a separate SageMath example.",
+        "vigenere-workbench": "The language score ranks candidate decryptions; it is not a posterior probability of correctness."
+      }
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "CL1886",
+      "title": "Hidden Markov Models for Vigenère Cryptanalysis",
+      "decision": "Selected: relevant Vigenère language-model study; separate HMM extension from implemented frequency attack."
+    },
+    {
+      "rank": 2,
+      "paperId": "ARX-1912.04519v1",
+      "title": "Analyzing the Kasiski Method Against Vigenere Cipher",
+      "decision": "Not selected: empirical Kasiski modifications overlap the closer original statistical model and its explicit limitations in CL22171."
+    },
+    {
+      "rank": 3,
+      "paperId": "CL10710",
+      "title": "Covert 19th century political intrigues of Tenerife nobility revealed by cryptanalyzing an encrypted letter",
+      "decision": "Not selected: historical Tenerife case does not define this lesson’s modern alphabet or attack contract."
+    },
+    {
+      "rank": 4,
+      "paperId": "ARX-1111.5641v1",
+      "title": "An Improvement of RC4 Cipher Using Vigenere Cipher",
+      "decision": "Not selected: proposed RC4–Vigenère combination is not implemented."
+    },
+    {
+      "rank": 5,
+      "paperId": "ARX-2311.18085v1",
+      "title": "Leveraging a Randomized Key Matrix to Enhance the Security of Symmetric Substitution Ciphers",
+      "decision": "Not selected: random-key matrix variant is not implemented."
+    },
+    {
+      "rank": 6,
+      "paperId": "ARX-1707.01609v1",
+      "title": "Three-Pass Protocol Implementation in Vigenere Cipher Classic Cryptography Algorithm with Keystream Generator Modification",
+      "decision": "Not selected: modified Vigenère three-pass protocol is not implemented."
+    },
+    {
+      "rank": 7,
+      "paperId": "ARX-2404.07240v2",
+      "title": "Interactions Between Brauer Configuration Algebras and Classical Cryptanalysis to Analyze Bach's Canons",
+      "decision": "Not selected: Brauer algebra/Bach connection is outside the lesson."
+    },
+    {
+      "rank": 8,
+      "paperId": "ARX-2309.15240v1",
+      "title": "Modifying twist algorithms for determining the key length of a Vigenère cipher",
+      "decision": "Selected: makes candidate-range and period-multiple limits concrete; twist algorithms remain reading extensions."
+    },
+    {
+      "rank": 9,
+      "paperId": "CL12826",
+      "title": "Analysis of a late 19th century french cipher created by Major Josse",
+      "decision": "Not selected: Major Josse’s 25-letter autokey differs from this repeating 26-letter convention."
+    },
+    {
+      "rank": 10,
+      "paperId": "EP2020-0302",
+      "title": "Slippery hill-climbing technique for ciphertext-only cryptanalysis of periodic polyalphabetic substitution ciphers",
+      "decision": "Not selected: broader periodic polyalphabetic hill climbing is less direct than the selected HMM and twist readings."
+    },
+    {
+      "rank": 11,
+      "paperId": "CL13461",
+      "title": "Solving the Olum 2 cipher: a new approach to cryptanalysis of transposition ciphers",
+      "decision": "Not selected: Olum transposition is not implemented."
+    },
+    {
+      "rank": 12,
+      "paperId": "ARX-1307.7786v1",
+      "title": "A Hybrid Cryptosystem Based On Vigenere Cipher and Columnar Transposition Cipher",
+      "decision": "Not selected: hybrid transposition construction is not implemented."
+    },
+    {
+      "rank": 13,
+      "paperId": "CL13140",
+      "title": "Deciphering papal ciphers from the 16th to the 18th Century",
+      "decision": "Not selected: papal homophonic historical case is outside the demonstrated methods."
+    },
+    {
+      "rank": 14,
+      "paperId": "EP2023-0803",
+      "title": "\"Tesla Cryptography:\"  Powering Up Security with Other Than Mathematical Complexity",
+      "decision": "Not selected: Tesla cryptosystem is a different model."
+    },
+    {
+      "rank": 15,
+      "paperId": "ARX-2005.09258v1",
+      "title": "Cryptanalysis of ITRU",
+      "decision": "Not selected: ITRU public-key frequency attack is a different scheme."
+    },
+    {
+      "rank": 16,
+      "paperId": "ARX-1210.1940v1",
+      "title": "Variable-length Hill Cipher with MDS Key Matrix",
+      "decision": "Not selected: Hill/MDS matrix design is not implemented."
+    },
+    {
+      "rank": 17,
+      "paperId": "EP2020-1492",
+      "title": "Automated ciphertext-only attack on the Wheatstone Cryptograph and related devices",
+      "decision": "Not selected: Wheatstone cipher clock is a different mechanism."
+    },
+    {
+      "rank": 18,
+      "paperId": "CL17776",
+      "title": "THE TWO-MESSAGE PROBLEM IN CIPHER TEXT AUTOKEY. PART II",
+      "decision": "Not selected: ciphertext-autokey two-message attack is explicitly outside the current repeating-key convention."
+    },
+    {
+      "rank": 19,
+      "paperId": "CL18097",
+      "title": "STATISTICAL PROPERTIES OF TWO FOLIOS OF THE VOYNICH MANUSCRIPT",
+      "decision": "Not selected: Voynich linguistic statistics do not establish this known-English cipher’s attack behavior."
+    },
+    {
+      "rank": 20,
+      "paperId": "EP2021-1058",
+      "title": "Cryptanalysis of Caesar using Quantum Support Vector Machine",
+      "decision": "Not selected: quantum SVM small-Caesar classification is not the implemented solver."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "Success 0 is a static worked.prediction string, not a run-derived label. A finite worked-program scope note plus the fact that ideal secrecy preserves the nonuniform prior is sufficient; preserve unit 0/60 and browser 0/10 controls.",
+    "Do not introduce a new generic guessing attack, change pinned predictions, or change the 300-letter / 278-word generator, key lengths, first IoC >0.06 threshold or candidate domain 1–20.",
+    "Replace uniqueness language about the right split: candidate periods and multiples can also produce English-shaped columns.",
+    "Distinguish Friedman’s saved 1935 edition from the method’s 1922 origin. Correct Esslinger pointers to §2.2.4 and §2.8.2.5; chapter 3 is an extension."
+  ],
+  "challengeAndMigrationContract": "Existing owning challenge; preserve finite worked controls and public helper semantics. Preview 4330. Retain RFC 4949 and RFC 8439 references.",
+  "savedCopyIdentityEvidence": "Scoped saved-copy identity evidence retained in the detailed investigation; public handoff omits provider identifiers and paper files."
+}

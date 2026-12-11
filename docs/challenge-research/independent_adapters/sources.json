@@ -1,0 +1,1211 @@
+[
+  {
+    "packet": "batch1",
+    "lab": "ecdsa-forge",
+    "paper_id": "CL11015",
+    "title": "Deterministic ECDSA on secp256k1: the RFC 6979 assumption, a counterexample, and the state of deployed implementations",
+    "public_locator": "https://arxiv.org/abs/2611.18449v1",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "Crossref exact arXiv DOI lookup returned 404; no Crossref bibliographic match verified. This does not establish that the identifier is absent from another registrar.",
+    "version": "arXiv:2611.18449v1, 13 November 2026",
+    "sections_read": [
+      "abstract",
+      "Sections 1–3 (assumptions/reduction and interface distinctions)",
+      "Section 10 conclusion",
+      "Appendix B h >= n vector"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Check the existing RFC6979 mitigation and exceptional hash handling; not a verified attack on deployed HMAC-DRBG or a full proof audit.",
+    "provider_pdf_sha256": "d6fbe34e9085c1a3a6136ff2dd51489d83be8eb9037706956904c63c4828e36f",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "72bbd816a93d646f5892ec1ef691f625b3b1ccafa0e06a4944a436a5eef20a44",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "ecdsa-forge",
+    "paper_id": "CL2833",
+    "title": "Breaking ECDSA with Two Affinely Related Nonces",
+    "public_locator": "https://eprint.iacr.org/2025/705",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "Title/author Crossref query returned no relevant verified match; do not invent a DOI or claim global absence.",
+    "version": "ePrint 2025/705 saved copy",
+    "sections_read": [
+      "Sections 2.2–2.3 equation context",
+      "Section 4, equations 8–15, printed pages 6–7",
+      "Section 4.1 scope"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Affine nonce relations require invertible elimination denominator; separately derive current k2=k1+1 exceptional cases.",
+    "provider_pdf_sha256": "464479b7768145dcebb379a233631d01677e443e2d81a73c57895cd6abf3d966",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "d54bd4e325032712337d57b568fd66601c10fc20489b3445f775f0b34dd0348e",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "commit-gate",
+    "paper_id": "EP2023-1336",
+    "title": "Riggs: Decentralized Sealed-Bid Auctions",
+    "public_locator": "https://eprint.iacr.org/2023/1336",
+    "doi_records": [
+      "10.1145/3576915.3623182;"
+    ],
+    "doi_verification_and_version_limits": "Verified Crossref title/ordered authors: 10.1145/3576915.3623182; saved ePrint version kept distinct.",
+    "version": "ePrint 2023/1336 saved copy; related CCS2023 publication",
+    "sections_read": [
+      "Introduction, printed pages 1–2, non-reveal/timed-commitment motivation",
+      "Section 2 Pedersen definition only"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Context on non-reveal remedies; no new auction/timed-commitment implementation proposed.",
+    "provider_pdf_sha256": "13c70ba99a9485649f52444cb8f6a70cf7311f026e7f0f6fd331b23a0d3ece94",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "0583e84c285f2af3a780df678001b691d425e1b38ba51fa8baac6201a6a5523e",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "commit-gate",
+    "paper_id": "ARX-1705.05897v1",
+    "title": "Automated Cryptographic Analysis of the Pedersen Commitment Scheme",
+    "public_locator": "https://arxiv.org/abs/1705.05897v1",
+    "doi_records": [
+      "10.1007/978-3-319-65127-9_22;"
+    ],
+    "doi_verification_and_version_limits": "Verified Crossref title/ordered authors: 10.1007/978-3-319-65127-9_22; saved arXiv version kept distinct.",
+    "version": "arXiv:1705.05897v1, 16 May 2017; related Springer record 2017",
+    "sections_read": [
+      "Section 3.1 definitions",
+      "Section 4.1 model",
+      "Section 4.2 hiding and binding definitions"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Formal model corroboration for uniform-scalar Pedersen; no claim of reading or rechecking the entire mechanized proof.",
+    "provider_pdf_sha256": "ca05dd5e9f1870491a4302443e4f4ab66b205bd749f17ca1a2cefe43d2cd7128",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "55fe53d59a8ec3a9e10a03186fa87a99d7a280f52be06f1a83b36cd641cf078d",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "next-number",
+    "paper_id": "CL953",
+    "title": "Attacks on Pseudo Random Number Generators Hiding a Linear Structure",
+    "public_locator": "https://doi.org/10.1007/978-3-030-95312-6_7",
+    "doi_records": [
+      "10.1007/978-3-030-95312-6_7"
+    ],
+    "doi_verification_and_version_limits": "Verified exact Crossref record: 10.1007/978-3-030-95312-6_7.",
+    "version": "Saved paper associated with SAC 2021 proceedings, Crossref publication 2022",
+    "sections_read": [
+      "abstract and introduction, printed pages 1–3",
+      "beginning of Section 2 (linear-structure/Coppersmith context)"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Attack background only; not a source for the independently established all-state Java nextInt uniqueness theorem.",
+    "provider_pdf_sha256": "37e716ace3ea3514f80dd65e62f2f13424bdea423226fa7154eda83a32918205",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "d903f5293efdfcb27314f3194b4a0435dabc78a3ed84d9ec49d3f34a8f236e71",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "commit-gate",
+    "paper_id": "CL10115",
+    "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
+    "public_locator": "https://doi.org/10.1007/3-540-46766-1_9",
+    "doi_records": [
+      "10.1007/3-540-46766-1_9"
+    ],
+    "doi_verification_and_version_limits": "Verified exact Crossref title/byline/container: 10.1007/3-540-46766-1_9. Do not infer a publication year from missing date fields.",
+    "version": "CRYPTO '91 proceedings saved chapter; Crossref record lacks publication date",
+    "sections_read": [
+      "visual PDF page 3, printed page 131, Section 3/Theorem 3.1",
+      "visual PDF page 4, boundary with VSS application"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Uniform blinding gives perfect hiding; two openings extract the generator relation. Do not confuse the scheme definition with its VSS application.",
+    "provider_pdf_sha256": "1656a306316f595e864ef5f46636b5b49cd50402e1bd47223f8da71e1b39f4f6",
+    "locally_hashed_pdf_sha256": "1656a306316f595e864ef5f46636b5b49cd50402e1bd47223f8da71e1b39f4f6",
+    "extracted_text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "commit-gate",
+    "paper_id": "CL14734",
+    "title": "Practical and Provably Secure Commitment Schemes from Collision-Free Hashing",
+    "public_locator": "https://doi.org/10.1007/3-540-68697-5_16",
+    "doi_records": [
+      "10.1007/3-540-68697-5_16"
+    ],
+    "doi_verification_and_version_limits": "Verified exact Crossref record: 10.1007/3-540-68697-5_16.",
+    "version": "CRYPTO '96 saved paper",
+    "sections_read": [
+      "Section 1.3 A False Solution, printed pages 205–206 (PDF pages 5–6)",
+      "Section 1.4 construction context"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "A random prefix plus collision-resistant hashing need not hide message bits. Hiding needs a stronger assumption or proved construction.",
+    "provider_pdf_sha256": "d6775306dae7dc5fb2747539c526fea63a336a3f5aa44eaf883e7ef494a213c3",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "4b7a7dbb0aa2e5eefa395fac6109623f5fcb2671c69f7dcef1bc9252ad3bd879",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "commit-gate",
+    "paper_id": "CL16120",
+    "title": "Coin Flipping by Telephone",
+    "public_locator": "https://doi.org/10.1145/1008908.1008911",
+    "doi_records": [
+      "10.1145/1008908.1008911"
+    ],
+    "doi_verification_and_version_limits": "Crossref verifies same-title/byline SIGACT News record 10.1145/1008908.1008911, January 1983, pages 23–27. Its venue/date/pages differ from the saved COMPCON reprint, so it is not verified as the DOI of these PDF bytes. Keep both versions distinct; no catalog edit.",
+    "version": "Saved copy: manuscript dated 10 November 1981, reprinted from COMPCON Spring, February 1982; IEEE copyright 1982, printed pages 133–137",
+    "sections_read": [
+      "visual PDF page 1, printed page 133, saved-version identification",
+      "visual PDF pages 3–4, printed pages 135–136, protocol/judge discussion"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "A primitive cannot compel an opening; a surrounding protocol can impose external enforcement. Do not rewrite the exhibit as a full adjudicated protocol.",
+    "provider_pdf_sha256": "cba9c9607c1ff3fae7b81d66b72c6b6d3ab4540d7b0c983ceb446913b7720103",
+    "locally_hashed_pdf_sha256": "cba9c9607c1ff3fae7b81d66b72c6b6d3ab4540d7b0c983ceb446913b7720103",
+    "extracted_text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "ecdsa-forge",
+    "paper_id": "CL21398",
+    "title": "RFC 6979 - Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+    "public_locator": "https://doi.org/10.17487/rfc6979",
+    "doi_records": [
+      "10.17487/rfc6979"
+    ],
+    "doi_verification_and_version_limits": "Verified exact Crossref record: 10.17487/rfc6979.",
+    "version": "RFC 6979, August 2013",
+    "sections_read": [
+      "Section 3.2 deterministic generation, printed pages 10–12",
+      "Appendix A.2.5 P-256 test vector, printed page 33"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Normative HMAC-DRBG generation and published P-256 fixture; rare r/s zero handling must remain distinct from FIPS186-5.",
+    "provider_pdf_sha256": "25adf14d8eafb5b4e148324b21c6104809565f69b22295320bd9538fc20e3b9e",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "4656ed9b4fdf185d26d5e582494255c506b5853bdeffa823ba9e9fa6212dec7e",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "next-number",
+    "paper_id": "RFC8439",
+    "title": "RFC 8439 - ChaCha20 and Poly1305 for IETF Protocols",
+    "public_locator": "https://doi.org/10.17487/rfc8439",
+    "doi_records": [
+      "10.17487/rfc8439"
+    ],
+    "doi_verification_and_version_limits": "Verified exact Crossref record: 10.17487/rfc8439.",
+    "version": "RFC 8439, June 2018",
+    "sections_read": [
+      "Appendix A.1 Test Vector #1, counter 0, all-zero key and nonce"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Independent standard keystream anchor for actual adapter's signed little-endian first words. Existing block/ciphertext vectors remain untouched.",
+    "provider_pdf_sha256": "dc751c52619c960e404c0dff73d3a7df6aa86f00cb348ecd3d62b8f1bb5f1873",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "ed81f3b2d6af4e6db888573b440db926f7d2e3a10215bc1effae2a197ec16a2e",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "next-number",
+    "paper_id": "CL15629",
+    "title": "SP800-22rev1a",
+    "public_locator": "https://doi.org/10.6028/nist.sp.800-22r1a;",
+    "doi_records": [
+      "10.6028/nist.sp.800-22r1a;"
+    ],
+    "doi_verification_and_version_limits": "Verified exact revision-1a Crossref record: 10.6028/nist.sp.800-22r1a; original 2000 edition not substituted.",
+    "version": "NIST SP800-22 revision 1a, April 2010",
+    "sections_read": [
+      "Abstract limitations on statistical testing",
+      "Section 2.3 Runs test, definition/formula context"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Statistical diagnostics cannot certify cryptographic unpredictability; current reference bands are a separately derived fair-bit calculation.",
+    "provider_pdf_sha256": "f814ea35007cb94f6b1d195c1bf53a32ffd5bfccd402058ee7cb600cb7bf11e6",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "26dad2e8b8f652e4cfe80406a47796bbdf709db499b31287a7a1679f55713a94",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "next-number",
+    "paper_id": "BONEH-SHOUP",
+    "title": "A Graduate Course in Applied Cryptography - Dan Boneh and Victor Shoup",
+    "public_locator": "https://toc.cryptobook.us/",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "No DOI asserted; identify saved book by authors, version, date and provider hash.",
+    "version": "A Graduate Course in Applied Cryptography, version 0.6, January 2023",
+    "sections_read": [
+      "Section 3.7.1 only, printed pages 70–73, from the saved-book text extract"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Lemma 3.7 samples all multipliers; current odd-only subset calculation correctly doubles the worst-case bad fraction. No full-book reading credit.",
+    "provider_pdf_sha256": "67bc4507f7558c99f0ecc331651da224f0a73b2453fdd8ff5e67c8d4e56cc7dd",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "a88737cd14d0e55dd691109dcda10419b7fbbf345dfe963fbb9972c0c1d550a9",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "ecdsa-forge",
+    "paper_id": "CL21029",
+    "title": "SEC 1: Elliptic Curve Cryptography",
+    "public_locator": "https://www.secg.org/SEC1-Ver-1.0.pdf",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "No DOI used; identify by issuer, title, version and date.",
+    "version": "SEC 1 version 1.0, 20 September 2000 (the actual saved copy)",
+    "sections_read": [
+      "Sections 4.1.3–4.1.4, printed pages 37–39, signing and verification"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "ECDSA equation, nonzero r/s, range checks and inverse requirement. This saved copy is version 1.0; do not label it version 2.0.",
+    "provider_pdf_sha256": "abe38d818c470d3e5a57e991e2ae410cbe0608fd0f191ed8788d0401e7d6c616",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "5fa6c147c75e9f30a21696638d7981a32ad2ba876064a86fb9cf3035f64a270d",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "ecdsa-forge",
+    "paper_id": "CL11487",
+    "title": "Digital Signature Standard (DSS)",
+    "public_locator": "https://doi.org/10.6028/nist.fips.186-5",
+    "doi_records": [
+      "10.6028/nist.fips.186-5"
+    ],
+    "doi_verification_and_version_limits": "Verified exact Crossref record: 10.6028/nist.fips.186-5, published 2023-02-03.",
+    "version": "FIPS 186-5, February 2023",
+    "sections_read": [
+      "Section 6.4.1 steps 1–12 and following note, printed pages 24–25"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Deterministically generated r=0/s=0 reports failure under this standard; the current RFC6979 teaching implementation's documented choice must not be relabeled FIPS-compliant.",
+    "provider_pdf_sha256": "fbb9c7c2ba442f03c57b63b43c888311903c9d0f29f89b06efdebd9b619140c5",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "f30e67f0ec8ef653868f2063d14806bc2603bddb372f0266731ce092e7e479d4",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "commit-gate",
+    "paper_id": "CL18903",
+    "title": "Hashing to Elliptic Curves",
+    "public_locator": "https://doi.org/10.17487/rfc9380",
+    "doi_records": [
+      "10.17487/rfc9380"
+    ],
+    "doi_verification_and_version_limits": "Verified exact Crossref record: 10.17487/rfc9380.",
+    "version": "RFC 9380, August 2023",
+    "sections_read": [
+      "Section 1 rejection-sampling warning",
+      "Section 8.2 P-256 suites, printed page 32"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Current try-and-increment teaching H derivation is not RFC9380. Keep its existing caveat; do not change H or its vectors during interface migration.",
+    "provider_pdf_sha256": "13df469614c21fa6c4ca323129a1d0baaa2a55fe854043235487fc4a07af944b",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "c3e015857ecb3e9fc9b21b26b1417c03bdbcbcfb869553c8d16c48c3473d0855",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "next-number",
+    "paper_id": "JAVA-SE21-RANDOM",
+    "title": "Java SE 21 java.util.Random",
+    "public_locator": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html",
+    "doi_records": [],
+    "doi_verification_and_version_limits": null,
+    "version": "Java SE 21 API",
+    "sections_read": [
+      "constructor seed scrambling",
+      "next(int) recurrence",
+      "nextInt() full 32-bit output",
+      "not cryptographically secure warning"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Normative recurrence for the independent uniqueness derivation. This is not a claim that no saved copy exists in the library.",
+    "provider_pdf_sha256": null,
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": null,
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "batch1",
+    "lab": "ecdsa-forge, commit-gate",
+    "paper_id": "SEC2-V2",
+    "title": "SEC 2: Recommended Elliptic Curve Domain Parameters",
+    "public_locator": "https://www.secg.org/sec2-v2.pdf",
+    "doi_records": [],
+    "doi_verification_and_version_limits": null,
+    "version": "Version 2.0, 27 January 2010",
+    "sections_read": [
+      "Section 2.4.1 secp256k1 parameters",
+      "Section 2.4.2 secp256r1/P-256 parameters"
+    ],
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Published parameters for the independent standard-library integer arithmetic. Teaching H and counterexamples are independently derived fixtures, not published vectors.",
+    "provider_pdf_sha256": null,
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": null,
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "bcrypt-forge",
+    "paper_id": "CL18645",
+    "title": "A Future-Adaptable Password Scheme",
+    "public_locator": "https://www.usenix.org/conference/1999-usenix-annual-technical-conference/future-adaptable-password-scheme",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "Exact-title Crossref search returned different works; no DOI assigned.",
+    "version": "USENIX/FREENIX Annual Technical Conference, June 1999; edition confirmed by saved title page.",
+    "sections_read": "Title page; §4 Eksblowfish/Figure 2 setup and §5 bcrypt/Figure 3 plus implementation discussion. Historical 56-byte password pseudocode is not a claim about bcryptjs 3.0.3's 72-byte interface.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Initial salted expansion; two expansions per 2^cost iteration; fixed-state cost mechanism. No current hardware benchmark or policy conclusion.",
+    "provider_pdf_sha256": "648f307f2bf357786cba06fe633081a3d2960c4982369f5acae43a2d2ac8f58b",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "3f097e2652df36a8bd9877258992bb4367436c607a14bbbb183da2da6f94aa52",
+    "scoped_excerpt_sha256": "fa9e8df3cf401c5bd9168d28650ed72d348d509d3ee5cf4a0ef044802ad2f688",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "bcrypt-forge",
+    "paper_id": "CL256",
+    "title": "Open Sesame: The Password Hashing Competition and Argon2",
+    "public_locator": "https://eprint.iacr.org/2016/104",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "Exact-title Crossref query returned different works; no DOI assigned.",
+    "version": "Saved Open Sesame manuscript, ©2015, associated with ePrint 2016/104; not silently relabeled as a newer revision.",
+    "sections_read": "Abstract/opening introduction on memory, hardware advantages and bcrypt context.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Bounded hardware/memory context; does not establish equality between MD5 and bcrypt cost units or a current recommended cost.",
+    "provider_pdf_sha256": "bae013d2986dd788d400d075c58b25842ab92b4d8813206c2c56536e81c45b17",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "03350b20d335384c00f74926205468b92c488b8bd12a30cd9ef5546c0ae16d26",
+    "scoped_excerpt_sha256": "01bde1638539f10e3482cd539e4f2573dc5d02fb7a6222919b45714f7e58ec47",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "dc-net",
+    "paper_id": "CL17461",
+    "title": "The Dining Cryptographers Problem: Unconditional Sender and Recipient Untraceability",
+    "public_locator": "https://doi.org/10.1007/BF00206326",
+    "doi_records": [
+      "10.1007/BF00206326"
+    ],
+    "doi_verification_and_version_limits": "Exact Crossref work matches title, author, journal, year and page range.",
+    "version": "Journal of Cryptology 1:65–75 (1988), saved journal edition.",
+    "sections_read": "Opening and §§1.1–1.4, including graph/matrix joint-view anonymity argument; printed pp.67–69 for main argument.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Mask cancellation; anonymity requires independent uniform one-use masks and the relevant remaining honest connectivity. Individual marginals alone are insufficient proof.",
+    "provider_pdf_sha256": "0731f4b722aa051d87e46cd7fb607ac9697193d52cd67bcc59d904698376b786",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "521dcfe453d4ab08a66feb80fdc6907e249af4693be2074633f34f83e72f4e19",
+    "scoped_excerpt_sha256": "8f849e38ad0219b13aa5ee5a728a4bcc272b503d73eb6b471c37e6415695adcf",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "dc-net",
+    "paper_id": "CL18823",
+    "title": "Detection of Disrupters in the DC Protocol",
+    "public_locator": "https://doi.org/10.1007/3-540-46885-4_33",
+    "doi_records": [
+      "10.1007/3-540-46885-4_33"
+    ],
+    "doi_verification_and_version_limits": "Exact Crossref work matches title, both authors, proceedings and pages.",
+    "version": "EUROCRYPT '89 proceedings chapter, publication 1990, pp.320–327; conference year and publication year distinguished.",
+    "sections_read": "Title/introduction and Disruption and Collisions / Opening discussion, printed pp.322–323.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Disruption/opening requires additional protocol steps; basic commitments do not inherit accountability.",
+    "provider_pdf_sha256": "208ced5f2174e41a0ae988df176173b130d7c9648f3d3d904958342a7f616e60",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "33eae76b684553bb08febfa77b1f0ec3570345d96b46aada7df74199024252d4",
+    "scoped_excerpt_sha256": "49b973922412deb19eb72b19fe8e38b8b39b0c1e9e17b325400baeeb09609adb",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "dc-net",
+    "paper_id": "ARX-1209.4819v3",
+    "title": "Proactively Accountable Anonymous Messaging in Verdict",
+    "public_locator": "https://arxiv.org/abs/1209.4819v3",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "Exact Crossref arXiv DOI request returned 404. This does not prove absence of a DOI elsewhere; no DOI assigned to saved bytes.",
+    "version": "Saved arXiv v3 extended version, 26 June 2013.",
+    "sections_read": "Opening model; early proof/checking passage; §5.4 Lazy Proof Verification and evaluation's eager/lazy/hybrid distinction.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Qualify a blanket 'reject before disruption' comparison by eager/lazy mode. No new Verdict construction or performance claim.",
+    "provider_pdf_sha256": "ef0f00905f285d8179870e70a40fcff44d9a96c56a025205a5a6de4c2187c5c6",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "60fdc64c8737ce9f7478e7c233d33661a7ed64ceae6eebfbcc7054b8a243742c",
+    "scoped_excerpt_sha256": "70ee00df2e687feeb3908932326043f1cf49c5140d0006db7e80fa872222d0fe",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "patron-shield",
+    "paper_id": "CL19763",
+    "title": "Private Information Retrieval",
+    "public_locator": "https://doi.org/10.1109/SFCS.1995.492461",
+    "doi_records": [
+      "10.1109/SFCS.1995.492461"
+    ],
+    "doi_verification_and_version_limits": "Exact FOCS Crossref work matches title, all four authors, venue and pp.41–50. Crossref omits issued year; saved title/copyright supply 1995. JACM DOI is separately recorded as another edition.",
+    "version": "Saved IEEE FOCS 1995 proceedings paper, pp.41–50; not the expanded JACM 1998 edition.",
+    "sections_read": "Title/byline, end of §2 model and §3.1 basic two-server subset construction (printed p.42).",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Uniform subset S and S XOR e_i; two-server noncollusion/query privacy and XOR recovery. No coded-storage, Shamir or Byzantine protocol is inferred.",
+    "provider_pdf_sha256": "68bcbdd29a156d7d23b7f24392ddaa246963f6fc830d00b4d58d97eed7ce5cca",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "64fbe5b1f1b954eae8e56374c5f614a9c6ab73eaa8b26526d292f34508058349",
+    "scoped_excerpt_sha256": "796cf4ce3d1607dd09be54379101995929c3e06a7873b7453b0297e4d5229e2d",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "rsa-educational",
+    "paper_id": "CL10132",
+    "title": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems",
+    "public_locator": "https://doi.org/10.21236/ADA606588",
+    "doi_records": [
+      "10.21236/ADA606588",
+      "10.1145/359340.359342"
+    ],
+    "doi_verification_and_version_limits": "Both exact DOI records exist and match the work: DTIC 10.21236/ADA606588 and CACM 10.1145/359340.359342. Neither is asserted to identify the saved reformatted bytes without edition evidence.",
+    "version": "Saved reformatted RSA author copy with ACM permissions note; exact relation of these bytes to DTIC and CACM editions not established.",
+    "sections_read": "Opening/byline and §§V–VI equations/correctness; printed manuscript pp.6–7.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "RSA public/private equations and distinct-prime correctness. The reference adapter fixtures independently use Python integer arithmetic, not product encryption output.",
+    "provider_pdf_sha256": "f7b1f78d9a7cbeb85e32b8c563a6db60771a5cc4bdc55580645f7cb778a4966b",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "b12a023ab79d555405824ffd76bba65b21f5e07b3134b13b31be224e5e5e3474",
+    "scoped_excerpt_sha256": "87a82aa3db81b98979aaed3d21fb3a446845b59c00f2a2134dae5cef636eca9c",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "rsa-educational",
+    "paper_id": "CL9728",
+    "title": "Factorisation of RSA-704 with CADO-NFS",
+    "public_locator": "https://eprint.iacr.org/2012/369",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "Exact-title Crossref query returned unrelated works; no DOI assigned.",
+    "version": "Saved Factorisation of RSA-704 with CADO-NFS report, 1 July 2012.",
+    "sections_read": "Title/date, §1 polynomial selection and §2 sieving effort.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Historical roughly 12 core-years of polynomial selection and 500 CPU-years of sieving, not a calibrated modern-device/security-level estimator.",
+    "provider_pdf_sha256": "2868291c659a40980ce612d71fd75e160158336280a7af38f19b5ca05df68c33",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "d721e3c8ed4be690fc5b2ad813f411c34df402f839b0e226c374c9e4425147aa",
+    "scoped_excerpt_sha256": "f44aa9fe5f7f3c1cd3433829d4055c5bb475113355c273e1d3be66cb6d289fb8",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "rsa-educational",
+    "paper_id": "CL18904",
+    "title": "PKCS #1: RSA Cryptography Specifications Version 2.2",
+    "public_locator": "https://doi.org/10.17487/RFC8017",
+    "doi_records": [
+      "10.17487/RFC8017"
+    ],
+    "doi_verification_and_version_limits": "Exact Crossref record matches RFC number/title and November 2016. Its author array omits the editor; retain editor from saved header.",
+    "version": "RFC 8017, PKCS #1 v2.2, November 2016, Informational; editor K. Moriarty and authors B. Kaliski, J. Jonsson, A. Rusch.",
+    "sections_read": "Header; §§5.1.1–5.1.2 RSAEP/RSADP; §7.1 security discussion; §7.1.1 OAEP encoding and Appendix B.2.1 MGF1 definitions used by the fixture.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "RSA integer operation; SHA-256 OAEP seeds/masks and conditional random-oracle security. No claim that ciphertext nondeterminism proves security.",
+    "provider_pdf_sha256": "37f82277fcdfe9196d17ee063cc4ccfe8bbe1b62b156753416d5d8bc5bd0bb9c",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "3a27484a594452a967d5b50eccdd6df64e47a84689379f3a41c7e815a36cbf90",
+    "scoped_excerpt_sha256": "9d16d331af37fb05858901072c9f8598c4ea9f0bb9b917ff5522abef2cfef6ec",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "legacy",
+    "lab": "rsa-educational",
+    "paper_id": "CL18641",
+    "title": "Twenty Years of Attacks on the RSA Cryptosystem",
+    "public_locator": "https://cs.stanford.edu/people/dabo/pubs/abstracts/RSAattack-survey.html",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "Exact-title Crossref query returned different works; no DOI assigned.",
+    "version": "Saved Boneh, Twenty Years of Attacks on the RSA Cryptosystem, manuscript copy; no new publication-identity claim.",
+    "sections_read": "Opening/byline and §1.1 factoring versus RSA inversion only; printed pp.2–3.",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Factoring enables RSA inversion; the converse is not established. No full-survey reading credit.",
+    "provider_pdf_sha256": "3ce350e43d2afdaf72f772ec8cb8c5df60e94e1bbc2028b45df4ad7619fc4eff",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "cbff02b0c2b8a6289bf4964a027075f9802bcae9bbbd327ad16caa6d78baa381",
+    "scoped_excerpt_sha256": "9b4835a0b02b1ac5cd552e8f0fda6808f8205fd6cfab92e2038fddcf22d0aa41",
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "card-trick",
+    "paper_id": "CL16053",
+    "title": "The Five-Card Trick Can Be Done with Four Cards",
+    "public_locator": "https://doi.org/10.1007/978-3-642-34961-4_36",
+    "doi_records": [
+      "10.1007/978-3-642-34961-4_36"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": null,
+    "sections_read": "§1.1 five-card procedure; §1.2 and §4 output/encoding scope",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "The four-card result concerns revealed output and fixed two-card input encodings in an honest-but-curious model. Its §1.1 reproduces the five-card procedure used for the independent 20-case derivation.",
+    "provider_pdf_sha256": "aa8c7e58a7289de93ca4abd7544e366419f06e5e6b5491fcc279cd617e5ff0e5",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "e9736970e9c0880cd021d3c3843c00f266dc4d6214c47daa37bee17bb1d1183a",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.1007/978-3-642-34961-4_36",
+        "title": [
+          "The Five-Card Trick Can Be Done with Four Cards"
+        ],
+        "subtitle": null,
+        "authors": [
+          "Takaaki Mizuki",
+          "Michihito Kumamoto",
+          "Hideaki Sone"
+        ],
+        "container": [
+          "Lecture Notes in Computer Science",
+          "Advances in Cryptology – ASIACRYPT 2012"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2012
+            ]
+          ]
+        },
+        "pages": "598-606",
+        "volume": null,
+        "issue": null
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "card-trick",
+    "paper_id": "EP2015-0865",
+    "title": "Card-based Cryptographic Protocols Using a Minimal Number of Cards",
+    "public_locator": "https://eprint.iacr.org/2015/865",
+    "doi_records": [
+      "10.1007/978-3-662-48797-6_32"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": "Saved text explicitly identifies final author version submitted 2015-09-07 and supplies the verified proceedings DOI.",
+    "sections_read": "Abstract and §1, including final-author-version footnote and honest-but-curious model",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Committed-format protocols conceal outputs so they can feed later gates; four-card Las Vegas and five-card finite-runtime results have distinct conditions.",
+    "provider_pdf_sha256": "200ab8c7851481cd4ef4b3c147eb3d9a7aa5c0efc39600ad6e8174e72f8422cb",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "1192d52a643c5774a82a4e1ca43ea1da29af2ea58a0e29c821826a9293a9363f",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.1007/978-3-662-48797-6_32",
+        "title": [
+          "Card-Based Cryptographic Protocols Using a Minimal Number of Cards"
+        ],
+        "subtitle": null,
+        "authors": [
+          "Alexander Koch",
+          "Stefan Walzer",
+          "Kevin Härtel"
+        ],
+        "container": [
+          "Lecture Notes in Computer Science",
+          "Advances in Cryptology -- ASIACRYPT 2015"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2015
+            ]
+          ]
+        },
+        "pages": "783-807",
+        "volume": null,
+        "issue": null
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "card-trick",
+    "paper_id": "ARX-2511.05111v1",
+    "title": "Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles",
+    "public_locator": "https://arxiv.org/abs/2511.05111v1",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "not registered at Crossref",
+    "version": null,
+    "sections_read": "§2–§3.3; §4.1 model/Lemma 4; Theorem 2 and Corollary 1 statements",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Inference conditions on a fair Alice bit and Bob=0. Repeated cuts are a specified Markov model; biased one-shot leakage is gradual, not necessarily total.",
+    "provider_pdf_sha256": "87264258f417686a31e0670e7ff67fa02e3440c88493bc65f0108cb473dad73a",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "c0a94a5d581908561dabf38d08d7efbe6bf361625aba43448969e8f2b5c7a0e3",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included.",
+    "datacite_verification": {
+      "doi": "10.48550/arxiv.2511.05111",
+      "creators": [
+        {
+          "name": "Kim, Do Hyun",
+          "nameType": "Personal",
+          "givenName": "Do Hyun",
+          "familyName": "Kim",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Cetinkaya, Ahmet",
+          "nameType": "Personal",
+          "givenName": "Ahmet",
+          "familyName": "Cetinkaya",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "titles": [
+        {
+          "title": "Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles"
+        }
+      ],
+      "publicationYear": 2025,
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      },
+      "publisher": "arXiv",
+      "dates": [
+        {
+          "date": "2025-11-07T09:50:56Z",
+          "dateType": "Submitted",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2025-11-10T01:30:44Z",
+          "dateType": "Updated",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2025-11",
+          "dateType": "Available",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2025",
+          "dateType": "Issued"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2511.05111"
+    }
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "card-trick",
+    "paper_id": "EP2018-0951",
+    "title": "The Landscape of Optimal Card-based Protocols",
+    "public_locator": "https://eprint.iacr.org/2018/951",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "No DOI in selected catalog record; title query returned no matching candidate. Do not manufacture a DOI.",
+    "version": null,
+    "sections_read": "Abstract/§1 and Table 1",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Runtime, uniformity, and closed-shuffle restrictions determine the committed-format AND/COPY bounds.",
+    "provider_pdf_sha256": "c8dcf99bf22a9efd82865e0ab58daed9eaaa460241b08db481db4b744049a06f",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "ebd510e63461a1df88dec8cdcd5c2b10b0c90aede6d93fca9a536a6c6963b9e2",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "dilithium-reject",
+    "paper_id": "CL11488",
+    "title": "Module-lattice-based digital signature standard",
+    "public_locator": "https://doi.org/10.6028/nist.fips.204",
+    "doi_records": [
+      "10.6028/nist.fips.204"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": null,
+    "sections_read": "§3.3–3.4, §3.6.3, §6.2/Algorithm 7",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Line 23 z/r0 checks remove secret-dependent bias; line 28 addresses hint/correctness constraints. Intermediate signing values can be sensitive. Hedged/deterministic variants differ only in rnd.",
+    "provider_pdf_sha256": "57239b9f84c03227eda3ca0991204dc7764c79af9ce2e6824eda774918d46b6b",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "4786ac6fef7c9efa499f8f72306d47e7a992de0464bd521e8c4c8da1ac205c02",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.6028/nist.fips.204",
+        "title": [
+          "Module-lattice-based digital signature standard"
+        ],
+        "subtitle": null,
+        "authors": [
+          ""
+        ],
+        "container": [],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              8,
+              13
+            ]
+          ]
+        },
+        "pages": null,
+        "volume": null,
+        "issue": null
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "dilithium-reject",
+    "paper_id": "CL15989",
+    "title": "Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures",
+    "public_locator": "https://doi.org/10.1007/978-3-642-10366-7_35",
+    "doi_records": [
+      "10.1007/978-3-642-10366-7_35"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": null,
+    "sections_read": "Header; introductory abort intuition; §2 witness-indistinguishability definition; §3.1 proof outline",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Witness-indistinguishability is a model-specific distribution claim, not a general theorem that every ML-DSA observable or runtime is key-independent.",
+    "provider_pdf_sha256": "ce3647014845d2a404ad2de145151ddaf9141aaf9c9eabd265d4100f80dd217c",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "0b826ecb63bada1cff8ac34cb6c5d9df9ce1fab92f6471d17ad175d7596fe965",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.1007/978-3-642-10366-7_35",
+        "title": [
+          "Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures"
+        ],
+        "subtitle": null,
+        "authors": [
+          "Vadim Lyubashevsky"
+        ],
+        "container": [
+          "Lecture Notes in Computer Science",
+          "Advances in Cryptology – ASIACRYPT 2009"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2009
+            ]
+          ]
+        },
+        "pages": "598-616",
+        "volume": null,
+        "issue": null
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "dilithium-reject",
+    "paper_id": "CL080",
+    "title": "On the Expected Number of Iterations in ML-DSA Signing: A Complete Accounting of the Rejection Conditions",
+    "public_locator": "https://eprint.iacr.org/2026/2456",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "No DOI in selected catalog record; title query returned no matching candidate. Do not manufacture a DOI.",
+    "version": "ePrint 2026/2456 remains a preprint; public metadata confirms received Oct12/approved Oct14 2026. NIST lists potential updates. Direct download of the errata XLSX was inaccessible in this pass; do not claim to have inspected its cells.",
+    "sections_read": "§1–4.3; §7–9 results, loop-bound discussion, limitations and key dependence",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Rounded means 4.36/5.14/3.91 are reference estimates; hint acceptance is key-dependent, and averaged acceptance cannot be substituted into a per-key tail guarantee.",
+    "provider_pdf_sha256": "891d54daf979d2225905e1f34197c2c4dec8661c4e0ae8af0d00a7d8812af4d2",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "037d087f9c0a5754ea3e2c5e182c87db0c240e518e275feb7522075fdc69eac8",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "dilithium-reject",
+    "paper_id": "ARX-2610.10992v1",
+    "title": "The Hint Weight of ML-DSA Signatures Is Key-Dependent: An Empirical Study across the Three FIPS 204 Parameter Sets",
+    "public_locator": "https://arxiv.org/abs/2610.10992v1",
+    "doi_records": [],
+    "doi_verification_and_version_limits": "not registered at Crossref",
+    "version": null,
+    "sections_read": "Abstract/§1–2; §4–5; §8–10 limitations/conclusion",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Accepted public hint weight is weakly key-dependent in measured reference data; not key recovery, not an iteration-count or physical-timing measurement.",
+    "provider_pdf_sha256": "329189adb83fe183cf928b309dff29e05373cff810a4dede485af3b2504bde43",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "c08a981899d4f3b2effea70f89716a3555a1a3e11d32df6829313a4e6da82658",
+    "scoped_excerpt_sha256": null,
+    "metadata": [],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included.",
+    "datacite_verification": {
+      "doi": "10.48550/arxiv.2610.10992",
+      "creators": [
+        {
+          "name": "Blain, Dominik",
+          "nameType": "Personal",
+          "givenName": "Dominik",
+          "familyName": "Blain",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "titles": [
+        {
+          "title": "The Hint Weight of ML-DSA Signatures Is Key-Dependent: An Empirical Study across the Three FIPS 204 Parameter Sets"
+        }
+      ],
+      "publicationYear": 2026,
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      },
+      "publisher": "arXiv",
+      "dates": [
+        {
+          "date": "2026-10-07T23:26:48Z",
+          "dateType": "Submitted",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2026-10-09T00:20:01Z",
+          "dateType": "Updated",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2026-10",
+          "dateType": "Available",
+          "dateInformation": "v1"
+        }
+      ],
+      "url": "https://arxiv.org/abs/2610.10992"
+    }
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "dilithium-reject",
+    "paper_id": "CL1465",
+    "title": "Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks",
+    "public_locator": "https://doi.org/10.46586/tches.v2025.i4.817-847",
+    "doi_records": [
+      "10.46586/tches.v2025.i4.817-847"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": null,
+    "sections_read": "Header/abstract; §1.2; §3 attack setup and Theorem 1 statement",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Attack requires rejected response/challenge leakage and specific side-channel observations; ordinary public signatures/counts are a different interface.",
+    "provider_pdf_sha256": "bcaf59f9493f358d4633b92963e959177d1c67d50b29db9832ba540d599b15b8",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "c8b5bc17421f9e195b61bb89dfec0ebc2e416f8863b62b4d1824bc08a0c34ae8",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.46586/tches.v2025.i4.817-847",
+        "title": [
+          "Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks"
+        ],
+        "subtitle": null,
+        "authors": [
+          "Yuanyuan Zhou",
+          "Weijia Wang",
+          "Yiteng Sun",
+          "Yu Yu"
+        ],
+        "container": [
+          "IACR Transactions on Cryptographic Hardware and Embedded Systems"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              5
+            ]
+          ]
+        },
+        "pages": "817-847",
+        "volume": "2025",
+        "issue": "4"
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "ring-sign",
+    "paper_id": "EP2004-0027",
+    "title": "Linkable Spontaneous Anonymous Group Signature for Ad Hoc Groups",
+    "public_locator": "https://eprint.iacr.org/2004/27",
+    "doi_records": [
+      "10.1007/978-3-540-27800-9_28"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": "Saved author copy dated 30 April 2004, with extended proofs; verified proceedings citation is ACISP 2004 pp325–335. Do not call the local file the publisher layout.",
+    "sections_read": "30 April 2004 author copy; §3 Definitions 2–3; §4.1–4.3; §5.1 theorem statements",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "Original tag is H2(L)^x, linking within a fixed ring; signer ambiguity is computational under DDH/ROM. Linkage is same-signer evidence, not a named identity.",
+    "provider_pdf_sha256": "3b96906b5dcdcb80cc8d17d60fcb2c0ea7c3e00fe727119399539c5edb2151ea",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "ba8c0869564af85227624aba3dc1a46fdbd486dc71af417f1f568e1ccd069cb1",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.1007/978-3-540-27800-9_28",
+        "title": [
+          "Linkable Spontaneous Anonymous Group Signature for Ad Hoc Groups"
+        ],
+        "subtitle": null,
+        "authors": [
+          "Joseph K. Liu",
+          "Victor K. Wei",
+          "Duncan S. Wong"
+        ],
+        "container": [
+          "Lecture Notes in Computer Science",
+          "Information Security and Privacy"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2004
+            ]
+          ]
+        },
+        "pages": "325-335",
+        "volume": null,
+        "issue": null
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "ring-sign",
+    "paper_id": "CL15797",
+    "title": "How to Leak a Secret",
+    "public_locator": "https://doi.org/10.1007/3-540-45682-1_32",
+    "doi_records": [
+      "10.1007/3-540-45682-1_32"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": null,
+    "sections_read": "Abstract, §1, §2.1",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "The original RSA/Rabin construction has unconditional signer ambiguity; ring signatures have no group manager. This is not a proof about the lab's LSAG adaptation.",
+    "provider_pdf_sha256": "29055bbe89927cfd2b885be841937c715ad838f63ecd6a45b5c95099cb23e70c",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "a18416ea284407966ccb800b75524b53837d73311fffdd6bd283d58594fbe667",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.1007/3-540-45682-1_32",
+        "title": [
+          "How to Leak a Secret"
+        ],
+        "subtitle": null,
+        "authors": [
+          "Ronald L. Rivest",
+          "Adi Shamir",
+          "Yael Tauman"
+        ],
+        "container": [
+          "Lecture Notes in Computer Science",
+          "Advances in Cryptology — ASIACRYPT 2001"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2001
+            ]
+          ]
+        },
+        "pages": "552-565",
+        "volume": null,
+        "issue": null
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "ring-sign",
+    "paper_id": "CL18903",
+    "title": "Hashing to Elliptic Curves",
+    "public_locator": "https://doi.org/10.17487/rfc9380",
+    "doi_records": [
+      "10.17487/rfc9380"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": null,
+    "sections_read": "§3 hash_to_curve; §7 cofactor clearing; §8.5 edwards25519 suite",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "The RFC hash_to_curve already clears the cofactor. Lab/noble source adds another multiplication by eight.",
+    "provider_pdf_sha256": "13df469614c21fa6c4ca323129a1d0baaa2a55fe854043235487fc4a07af944b",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "c3e015857ecb3e9fc9b21b26b1417c03bdbcbcfb869553c8d16c48c3473d0855",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.17487/rfc9380",
+        "title": [
+          "Hashing to Elliptic Curves"
+        ],
+        "subtitle": null,
+        "authors": [
+          "A. Faz-Hernandez",
+          "S. Scott",
+          "N. Sullivan",
+          "R. S. Wahby",
+          "C. A. Wood"
+        ],
+        "container": [],
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              8
+            ]
+          ]
+        },
+        "pages": null,
+        "volume": null,
+        "issue": null
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  },
+  {
+    "packet": "next_distinguish",
+    "lab": "ring-sign",
+    "paper_id": "CL7420",
+    "title": "On the Anonymity of Linkable Ring Signatures",
+    "public_locator": "https://doi.org/10.1007/978-981-97-8013-6_10",
+    "doi_records": [
+      "10.1007/978-981-97-8013-6_10"
+    ],
+    "doi_verification_and_version_limits": "verified",
+    "version": "Saved author copy says CANS 2024; Crossref online date 2024-10-02, print year 2025, pp212–235. Preserve the distinction.",
+    "sections_read": "Author-copy header; §1; §2 single-signature model; §3 multi-signature definition",
+    "reading_depth": "scoped sections only; no full-paper or full-book reading credit",
+    "supports": "One-time anonymity alone does not imply multi-signature anonymity; linkability must not be treated as named-member identification.",
+    "provider_pdf_sha256": "b65b632a9f679faad19ad3cb8bd818a9b6bf43f87febb54d733ca5e8f99f34cc",
+    "locally_hashed_pdf_sha256": null,
+    "extracted_text_sha256": "93200dec9c8fe8ca773a374836497e5b54be52c077b2f32018a95b67dea4f168",
+    "scoped_excerpt_sha256": null,
+    "metadata": [
+      {
+        "doi": "10.1007/978-981-97-8013-6_10",
+        "title": [
+          "On the Anonymity of Linkable Ring Signatures"
+        ],
+        "subtitle": null,
+        "authors": [
+          "Xavier Bultel",
+          "Charles Olivier-Anclin"
+        ],
+        "container": [
+          "Lecture Notes in Computer Science",
+          "Cryptology and Network Security"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              10,
+              2
+            ]
+          ]
+        },
+        "pages": "212-235",
+        "volume": null,
+        "issue": null
+      }
+    ],
+    "hash_scope": "Provider PDF checksum is not a local raw-PDF verification unless locally_hashed_pdf_sha256 is present. No paper text included."
+  }
+]

@@ -1,0 +1,280 @@
+{
+  "title": "OTP Vault",
+  "slug": "otp-vault",
+  "repository": "systemslibrarian/crypto-lab-otp-vault",
+  "reviewedMain": "835cd57693330fea077290a7970164b2128b0ba8",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-otp-vault/tree/835cd57693330fea077290a7970164b2128b0ba8",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 131,
+    "reviewMapRowsScreened": "71611–71630",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": null,
+    "needsAtReview": "Exact Unit Needs row read; routing gaps were not silently marked filled.",
+    "priorFindingsRowsReadOrSearchResult": "2541–2543",
+    "priorFindingsStatus": "Three prior findings are fixed. Citation edition and game-definition scope need precise wording.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "TP021",
+      "identifierKind": "catalog PaperID",
+      "title": "Communication Theory of Secrecy Systems*",
+      "authors": [
+        "C. E. Shannon"
+      ],
+      "year": 1949,
+      "venueOrPublication": "Bell System Technical Journal",
+      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+      "officialUrl": "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x",
+      "sourceVersion": "Saved main PDF is Jiejun Kong’s retyped 60-page reproduction, identified by provider hash. Exact textual fidelity to the publisher scan was not established. Crossref identifies the 1949 article; its title contains a footnote asterisk and authors are recorded as C. E. Shannon.",
+      "sectionsRead": "Introduction and section 10, printed pp. 679–682; saved retyped copy. No full-paper read credit.",
+      "readDepth": "Selected sections only; not full-paper/book credit",
+      "claimScope": "The ideal OTP is perfectly secret at a fixed message length; the key-space bound and equal-size Latin-square characterization support Panel 2b. The theorem does not certify browser random bytes.",
+      "exhibitNotes": {
+        "panel-otp": "XOR recovery is exact arithmetic. The secrecy theorem separately assumes a secret, independent, uniform one-use pad.",
+        "panel-secrecy": "For each same-length candidate, one key maps it to this ciphertext. Uniform independent key selection preserves the original message odds.",
+        "panel-limits": "Compare key-space size with message-space size and retain all the theorem’s equal-size assumptions.",
+        "prior-comparison": "A fresh uniform pad leaves a nonuniform prior unchanged; the biased and known-pad cases deliberately alter assumptions.",
+        "attack-challenge": "The exact half-success claim belongs to the ideal one-use game; finite browser batches illustrate it and cannot prove it."
+      }
+    },
+    {
+      "paperId": "CL968",
+      "identifierKind": "catalog PaperID",
+      "title": "Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity",
+      "authors": [
+        "Akinori Kawachi",
+        "Christopher Portmann",
+        "Keisuke Tanaka"
+      ],
+      "year": 2011,
+      "venueOrPublication": "Information Theoretic Security",
+      "doi": "10.1007/978-3-642-20728-0_2",
+      "officialUrl": "https://doi.org/10.1007/978-3-642-20728-0_2",
+      "sourceVersion": "Saved full text is dated August 15, 2012; Crossref is the ICITS 2011 conference chapter, pp. 6–24. Cite the publication and label the saved later full version; section numbers refer to that saved version.",
+      "sectionsRead": "Title/byline, introduction including bit-flip example and Fig. 1, section 3.1 secrecy and distinct-message caveat. Relevant sections only.",
+      "readDepth": "Selected sections only; not full-paper/book credit",
+      "claimScope": "Classical OTP malleability supports the README integrity warning. The paper’s 2-message secrecy criterion excludes equal messages, so it is not the same definition as the lab’s same-versus-different reuse game.",
+      "exhibitNotes": {
+        "panel-otp": "Perfect secrecy alone provides no integrity: XORing a difference into the ciphertext applies that difference to the decrypted bytes.",
+        "attack-challenge": "The reuse exercise exploits equality leakage. Do not attribute this exact game to this paper’s distinct-message-only 2-message secrecy definition."
+      }
+    },
+    {
+      "paperId": "CL967",
+      "identifierKind": "catalog PaperID",
+      "title": "Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited",
+      "authors": [
+        "Junji Shikata"
+      ],
+      "year": 2012,
+      "venueOrPublication": "Cryptology ePrint Archive, Report 2012/383",
+      "officialUrl": "https://eprint.iacr.org/2012/383",
+      "sourceVersion": "Use saved Cryptology ePrint Archive 2012/383, revised 2012-09-04, title as saved. Catalog DOI 10.1109/ISIT.2013.6620721 resolves exactly, but Crossref title is Formalization of information-theoretic security for key agreement, revisited (2013, pp. 2720–2724), not the broader saved title. The ePrint page says publication venue unknown. No authoritative version bridge was established; do not attach that DOI to this entry silently.",
+      "sectionsRead": "Title/byline and sections 3.1–3.4: model, all-message-distributions requirement, one-time bounds and introduction of repeated use. Relevant sections only.",
+      "readDepth": "Selected sections only; not full-paper/book credit",
+      "claimScope": "The lab correctly separates one challenge from two reusing a pad and uses exact finite models. Do not replace the current theorem with a weaker statement about one selected plaintext distribution.",
+      "exhibitNotes": {
+        "panel-limits": "State secrecy over all allowed plaintext distributions and distinguish exact secrecy from approximate variants.",
+        "attack-challenge": "Two uses under one pad require a multi-message security statement; the one-use proof does not cover this exercise."
+      }
+    },
+    {
+      "paperId": "CL964",
+      "identifierKind": "catalog PaperID",
+      "title": "Privacy with Imperfect Randomness",
+      "authors": [
+        "Yevgeniy Dodis",
+        "Yanqing Yao"
+      ],
+      "year": 2015,
+      "venueOrPublication": "Advances in Cryptology -- CRYPTO 2015",
+      "doi": "10.1007/978-3-662-48000-7_23",
+      "officialUrl": "https://doi.org/10.1007/978-3-662-48000-7_23",
+      "sourceVersion": "Saved ePrint 2014/623 full version has the same title and ordered byline as the 2015 CRYPTO chapter. Crossref records publication year 2015, pp. 463–482. Use conference year for the DOI citation and identify the saved ePrint version separately.",
+      "sectionsRead": "Title/byline and introduction through imperfect-source and privacy limitations, plus section 3.1 definitions framing extraction. Relevant sections only.",
+      "readDepth": "Selected sections only; not full-paper/book credit",
+      "claimScope": "A secret fresh pad need not be uniformly distributed. The paper supports careful weak-randomness scope; it does not supply the lab’s 1/4-bit binomial probabilities or prove that every biased source is unusable.",
+      "exhibitNotes": {
+        "prior-comparison": "This exact biased-pad posterior is a lab example, not a general characterization of all imperfect sources.",
+        "attack-challenge": "The 1/4 independent-bit pad is a specific broken generator. The popcount prediction follows its binomial distribution, not a generic weak-source theorem."
+      }
+    },
+    {
+      "paperId": "BOOK-BonehShoup",
+      "identifierKind": "bibliographic key; no catalog PaperID asserted",
+      "title": "A Graduate Course in Applied Cryptography",
+      "authors": [
+        "Dan Boneh",
+        "Victor Shoup"
+      ],
+      "year": 2023,
+      "venueOrPublication": "Author textbook, Version 0.6, January 2023",
+      "officialUrl": "https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf",
+      "sourceVersion": "User’s saved book front page explicitly says Version 0.6, Jan. 2023. Use the existing versioned official PDF URL; the live landing page retrieved here listed older draft links, so it was not used to override the saved version. No DOI assigned in this packet.",
+      "sectionsRead": "Version page; sections 2.1.1–2.1.3 with Definition 2.1, Theorems 2.1–2.2 and variable-length Example 2.5; section 3.3.2 malleability. Relevant sections only.",
+      "readDepth": "Selected sections only; not full-paper/book credit",
+      "claimScope": "Version 0.6 is January 2023. Supports the prior table, length qualification and structural keystream comparison. The lab’s biased and known-pad posterior tables are original exact examples.",
+      "exhibitNotes": {
+        "prior-comparison": "Uniform pad likelihoods cancel in Bayes’ rule, preserving the prior. The biased and reused cases are this lab’s extensions.",
+        "panel-ttp": "When keystream bytes repeat, XOR removes them and exposes the XOR of the overlapping plaintexts.",
+        "panel-keystream": "This panel uses a stand-in keystream, illustrating the structure of stream-cipher reuse rather than implementing ChaCha20 or AES.",
+        "panel-import": "Ciphertext-only crib dragging needs repeated overlapping pad bytes and language guesses; plausible text alone is not proof."
+      }
+    },
+    {
+      "paperId": "BOOK-KatzLindell",
+      "identifierKind": "bibliographic key; no catalog PaperID asserted",
+      "title": "Introduction to Modern Cryptography",
+      "authors": [
+        "Jonathan Katz",
+        "Yehuda Lindell"
+      ],
+      "year": 2025,
+      "venueOrPublication": "Chapman and Hall/CRC, Revised Third Edition, 2025",
+      "doi": "10.1201/9781003398134",
+      "officialUrl": "https://doi.org/10.1201/9781003398134",
+      "sourceVersion": "Crossref exact DOI 10.1201/9781003398134 identifies Introduction to Modern Cryptography by Jonathan Katz and Yehuda Lindell, CRC Press, published 2025-05-14. Saved title page says Revised Third Edition, 2025. Avoid mixing the existing 2021 source label with this edition’s numbering without labeling the edition.",
+      "sectionsRead": "Edition/copyright/DOI page; Chapter 2 definitions 2.3, 2.6, Lemmas 2.5, 2.7, Example 2.8, OTP construction, Theorems 2.11–2.12; Chapter 3 multi-message experiment, Definition 3.18 and Proposition 3.19. Relevant sections only.",
+      "readDepth": "Selected sections only; not full-paper/book credit",
+      "claimScope": "Current saved Revised 3rd Edition is 2025. Chapter 2 bounds and Example 2.8 agree with the lab; eavesdropper definition/equivalence are 2.6/2.7, not 2.5/2.6. The multi-message definition is 3.18, not 2.11.",
+      "exhibitNotes": {
+        "panel-limits": "The key-space lower bound is Theorem 2.11 and the equal-size characterization is Theorem 2.12. The separate Vigenère preset follows Example 2.8.",
+        "attack-challenge": "The lab adapts the eavesdropper experiment into an asynchronous byte oracle. Its reused-pad exercise permits two sequential queries; the worked attack is the same equality argument as Proposition 3.19."
+      }
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "CL2755",
+      "title": "How to reuse a one-time pad and other notes on authentication, encryption and protection of quantum information",
+      "decision": "Exclude from core list: quantum authentication and key recycling change the communication/adversary model; no quantum feature is implemented here."
+    },
+    {
+      "rank": 2,
+      "paperId": "CL968",
+      "title": "Characterization of the relations between information-theoretic non-malleability, secrecy, and authenticity",
+      "decision": "Select: directly explains perfect secrecy without integrity and the definition caveat for two distinct messages."
+    },
+    {
+      "rank": 3,
+      "paperId": "ARX-0709.4420v1",
+      "title": "Confirmation of Shannon's Mistake about Perfect Secrecy of One-time-pad",
+      "decision": "Exclude: abstract disputes OTP perfect secrecy on prior-probability grounds. Canonical Shannon and exact Bayes models directly address this; not an authority for altering the lab theorem."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL967",
+      "title": "Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited",
+      "decision": "Select saved ePrint for definition/model extension; DOI mapping needs a version decision."
+    },
+    {
+      "rank": 5,
+      "paperId": "ARX-2302.07671v1",
+      "title": "Shannon Perfect Secrecy in a Discrete Hilbert Space",
+      "decision": "Exclude: proposed Hilbert-space/permutation extension and pad reuse are outside this classical XOR model."
+    },
+    {
+      "rank": 6,
+      "paperId": "CL952",
+      "title": "Splitting authentication codes with perfect secrecy: new results, constructions and connections with algebraic manipulation detection codes",
+      "decision": "Exclude from focused list: splitting authentication/BIBD/AMD constructions are not implemented; CL968 is the closer integrity distinction."
+    },
+    {
+      "rank": 7,
+      "paperId": "ARX-1608.05613v1",
+      "title": "A short-key one-time pad cipher",
+      "decision": "Exclude: proposed short-key multi-time-pad scheme is outside this lab; the canonical fixed-message-space lower bound is the relevant authority."
+    },
+    {
+      "rank": 8,
+      "paperId": "ARX-0709.3334v1",
+      "title": "Mistake Analyses on Proof about Perfect Secrecy of One-time-pad",
+      "decision": "Exclude: alleged probability-proof mistake is not a source for replacing the verified canonical definition; the lab already distinguishes priors from posteriors."
+    },
+    {
+      "rank": 9,
+      "paperId": "CL966",
+      "title": "On the Joint Security of Signature and Encryption Schemes under Randomness Reuse: Efficiency and Security Amplification",
+      "decision": "Exclude: signcryption randomness reuse under different assumptions does not demonstrate classical OTP key reuse."
+    },
+    {
+      "rank": 10,
+      "paperId": "CL1018",
+      "title": "Non-Malleable Extractors and Symmetric Key Cryptography from Weak Secrets",
+      "decision": "Exclude from focused list: interactive extraction from conditional min-entropy is not part of this app; do not suggest a weak seed becomes a perfect pad."
+    },
+    {
+      "rank": 11,
+      "paperId": "ARX-2408.09088v3",
+      "title": "Quantum encryption design overcomes Shannon's theorem to achieve perfect secrecy with reusable keys",
+      "decision": "Exclude: quantum reusable-key proposal changes the setting and is not implemented."
+    },
+    {
+      "rank": 12,
+      "paperId": "CL986",
+      "title": "Multi-Instance Randomness Extraction and Security against Bounded-Storage Mass Surveillance",
+      "decision": "Exclude: bounded-storage multi-instance model is not the lab’s unrestricted eavesdropper."
+    },
+    {
+      "rank": 13,
+      "paperId": "CL964",
+      "title": "Privacy with Imperfect Randomness",
+      "decision": "Select as bounded extension of the biased-pad example; explicitly distinguish general weak sources from independent 1/4 bits."
+    },
+    {
+      "rank": 14,
+      "paperId": "ARX-2603.17149v1",
+      "title": "Synchronized DNA sources for unconditionally secure cryptography",
+      "decision": "Exclude: experimental molecular entropy distribution is not modeled or validated by browser Web Crypto."
+    },
+    {
+      "rank": 15,
+      "paperId": "CL997",
+      "title": "Privacy Amplification with Tamperable Memory via Non-malleable Two-source Extractors",
+      "decision": "Exclude: tamperable-memory extraction and setup assumptions do not match the app’s fresh/biased/reused pads."
+    },
+    {
+      "rank": 16,
+      "paperId": "EP2019-0538",
+      "title": "On Perfect Endomorphic Ciphers",
+      "decision": "Exclude: abstract asserts uniform messages are necessary. Canonical definition and exact prior table show why prior preservation, not uniform messages, is the condition; no theorem change justified."
+    },
+    {
+      "rank": 17,
+      "paperId": "CL2672",
+      "title": "Quantum Authentication and Encryption with Key Recycling",
+      "decision": "Exclude: quantum ciphertext and accepted-transmission recycling assumptions are outside this app."
+    },
+    {
+      "rank": 18,
+      "paperId": "ARX-2404.07022v1",
+      "title": "Non-Degenerate One-Time Pad and the integrity of perfectly secret messages",
+      "decision": "Exclude from core list: proposed permutation/factoradic OTP integrity construction is not implemented; canonical TP207 would be the bibliographic route if later selected."
+    },
+    {
+      "rank": 19,
+      "paperId": "ARX-quant-ph-0612114v1",
+      "title": "Fake one-time pad cannot be used to improve the efficiency of quantum communication",
+      "decision": "Exclude: quantum-protocol misuse discussion is less direct than classical canonical sources; canonical TP075 would be the route if selected."
+    },
+    {
+      "rank": 20,
+      "paperId": "EP2017-1247",
+      "title": "Block encryption of quantum messages",
+      "decision": "Exclude: quantum block-encryption security and reuse model are not this classical XOR example."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "Preserve exact one-byte success 3807/4096, advantage 1759/2048, the 128-byte finite error approximately 6.948626e-10, and the stated ideal 1/2 controls.",
+    "Preserve the message prior, including the excluded value 240/256 behavior. The sequential two-query left/right adaptation is not literally the textbook list game.",
+    "Use the saved revised third edition of Katz–Lindell (2025): Definition 2.6 / Lemma 2.7 and Definition 3.18 / Proposition 3.19. Do not pair its numbering with a 2021 edition label.",
+    "For CL967 retain the exact ePrint 2012/383 URL; no unverified DOI for a different-title version is transferred."
+  ],
+  "challengeAndMigrationContract": "Existing owning games. Preserve their message distributions and byte arithmetic in Python. Preview 4262 with strict port.",
+  "savedCopyIdentityEvidence": "Scoped saved-copy identity evidence retained in the detailed investigation; public handoff omits provider identifiers and paper files."
+}

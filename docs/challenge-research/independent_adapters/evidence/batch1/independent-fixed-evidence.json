@@ -1,0 +1,338 @@
+{
+  "derivation": "Independent Python integer arithmetic and hashlib.sha256; no product imports",
+  "source_urls": {
+    "secp256k1": "https://www.secg.org/sec2-v2.pdf#page=13",
+    "java": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html",
+    "affine": "https://eprint.iacr.org/2025/705"
+  },
+  "ecdsa": {
+    "order": "fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+    "messageHashesDistinctModuloN": true,
+    "cases": {
+      "reuse-valid": {
+        "policy": "reuse",
+        "d": "0000000000000000000000000000000000000000000000000000000000000007",
+        "firstNonce": "000000000000000000000000000000000000000000000000000000000000000b",
+        "publicKey": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+        "a": {
+          "z": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "r": "774ae7f858a9411e5ef4246b70c65aac5649980be5c17891bbec17895da008cb",
+          "s": "2445f25c82fda5825923ece10ebfed5410baadf119c5818f7f99e3cef20b000f"
+        },
+        "b": {
+          "z": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "r": "774ae7f858a9411e5ef4246b70c65aac5649980be5c17891bbec17895da008cb",
+          "s": "5fe42fb04fc8c9da5ba3ab53710ef43f3a5c808c06697e91f2cf98ab16280219"
+        },
+        "counterDenominator": "204e2c85fc1d63c6626a0921646dd3a025a11cc541f51f28ba35730570b6cc87",
+        "counterNumerator": "32ab5b770b4516a1a52aead30cc740fd5aea224c6882dc8dcf0c136f87c4202e",
+        "sameR": true,
+        "counterRecovered": "4d3285bd73d385856748cf09210779fbc1ecc98894362d3b84897f2599ccf790",
+        "reuseRecovered": "0000000000000000000000000000000000000000000000000000000000000007"
+      },
+      "counter-valid": {
+        "policy": "counter",
+        "d": "0000000000000000000000000000000000000000000000000000000000000007",
+        "firstNonce": "000000000000000000000000000000000000000000000000000000000000000b",
+        "publicKey": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+        "a": {
+          "z": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "r": "774ae7f858a9411e5ef4246b70c65aac5649980be5c17891bbec17895da008cb",
+          "s": "2445f25c82fda5825923ece10ebfed5410baadf119c5818f7f99e3cef20b000f"
+        },
+        "b": {
+          "z": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "r": "d01115d548e7561b15c38f004d734633687cf4419620095bc5b0f47070afe85a",
+          "s": "e104c677d546eff0e94f05e35307e94853ad0a973c85688f8ee1ec528f8004c0"
+        },
+        "counterDenominator": "7b4d345123628d13fb65e98ad94dd7317622b16cc2e8741e8e5e5239f761441b",
+        "counterNumerator": "5f1c6e37f7b1db8bdfc962cbf120e25e0ae6434546814c22a51d23ef530618fa",
+        "sameR": false,
+        "counterRecovered": "0000000000000000000000000000000000000000000000000000000000000007",
+        "reuseRecovered": "1ba604a2814ffce0217bd1c4b0b9ad7e5f3c6fe1fe8d2b18bd0bbe3b4d67b37a"
+      },
+      "counter-zero-determinant": {
+        "policy": "counter",
+        "d": "ef51fba71705766138530ed089f9d3c78d3737857d61ed91bcfbc593e02f72a6",
+        "firstNonce": "0000000000000000000000000000000000000000000000000000000000000001",
+        "publicKey": "023ed979c4916d628bec6975c26ce3bedfc3c02c0c948163efdd152358c8580aaf",
+        "a": {
+          "z": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "r": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "s": "a4f7adda6ce7502854220f1f2abbaf257e90c8b859b2eeb20372487972a2a954"
+        },
+        "b": {
+          "z": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "r": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "s": "82c64eb9bc3e7b8dfc1c4f83a7be851994595228f0c778ac7a1080ce5144f425"
+        },
+        "counterDenominator": "0000000000000000000000000000000000000000000000000000000000000000",
+        "counterNumerator": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sameR": false,
+        "reuseRecovered": "ede1e3a4d03bda7ac3dfb4baee21a3528f40b8721a9521935c7c815294eb4595"
+      },
+      "counter-opposite-points": {
+        "policy": "counter",
+        "d": "0000000000000000000000000000000000000000000000000000000000000007",
+        "firstNonce": "7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a0",
+        "publicKey": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+        "a": {
+          "z": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "r": "00000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+          "s": "6815dba19775567588439f484b11d8bd9121c921265246b6997a5a593df128a3"
+        },
+        "b": {
+          "z": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "r": "00000000000000000000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63",
+          "s": "b783699201ffc91aaeb6be8c27b8bf7d180adc9472a2f6904dd9b65e9bb3ff35"
+        },
+        "counterDenominator": "8a6e420e825c2daf9182fcb3754dfd092671e31ab8f07e5f1c49221a3bce057d",
+        "counterNumerator": "c903ce6590853fccfa94e8e83521eb43dd109f0700b993e68688d31131ff62a8",
+        "sameR": true,
+        "counterRecovered": "0000000000000000000000000000000000000000000000000000000000000007",
+        "reuseRecovered": "8daf2dc1f030a0eedee8052205f0934b1c058be08c6d8009b16b7e032badc3d6"
+      },
+      "counter-wraps-to-zero": {
+        "policy": "counter",
+        "d": "0000000000000000000000000000000000000000000000000000000000000007",
+        "firstNonce": "fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364140",
+        "publicKey": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+        "a": {
+          "z": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "r": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "s": "5fd62057f6b189846cbf1f2bcd7bfae607177ec64abbdd57b1db0e79288b1a42"
+        },
+        "b": {
+          "error": "nonce must be in [1, n-1]"
+        }
+      },
+      "reuse-zero-s": {
+        "policy": "reuse",
+        "d": "9a3e002e6bb7d0f78308a8b49a33be2060c051a4b81eff7eec2a1819ec415709",
+        "firstNonce": "0000000000000000000000000000000000000000000000000000000000000001",
+        "publicKey": "0261a6e0dd7feda7167017171e094f2e9304881f0ea56aafce408bf049a82f3635",
+        "a": {
+          "error": "invalid nonce: s == 0"
+        },
+        "b": {
+          "z": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "r": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "s": "8fcca299ccba8fc81b7d2eea39654c1d549652dacc7a9ea373aa085becd293ec"
+        }
+      },
+      "counter-reuse-algebra-accidental-win": {
+        "policy": "counter",
+        "d": "9483040f8cf2516a60c0d08dfe328a8dd23072f6eb276b3ef3f6e4f40dedec7c",
+        "firstNonce": "0000000000000000000000000000000000000000000000000000000000000001",
+        "publicKey": "032b4808fb21a24d49eca49917e9fbc75bef685242d715444a81d701dd72dfc686",
+        "a": {
+          "z": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "r": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+          "s": "894057c3c64a34fbd94d9e23254070cfc42c16861e0082cff8d0646203728f67"
+        },
+        "b": {
+          "z": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "r": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+          "s": "190cfa5d9304c4c3f4cacd0d5ea5bcee5e138c7a3b328137aca80e31200ee212"
+        },
+        "counterDenominator": "50609de93083e79d2db6385f4701b0a983af502e320db28edb3f963970966b67",
+        "counterNumerator": "d2f61f000acab0655213fbcc9f41e2d2610bd30155d76146b8c5fafe739ee3ea",
+        "sameR": false,
+        "counterRecovered": "9483040f8cf2516a60c0d08dfe328a8dd23072f6eb276b3ef3f6e4f40dedec7c",
+        "reuseRecovered": "9483040f8cf2516a60c0d08dfe328a8dd23072f6eb276b3ef3f6e4f40dedec7c"
+      },
+      "rfc6979-valid": {
+        "policy": "rfc6979",
+        "d": "0000000000000000000000000000000000000000000000000000000000000007",
+        "publicKey": "025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc",
+        "a": {
+          "z": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "r": "1211ee8a5f228b3c3140a0c0c3211233e3761ce9b881187be14fe4d452ac0cfb",
+          "s": "f952e92dd6abfcb6dfca1f2644c3345cfd1b36cbaa7a1014ddeef74ff346dd56"
+        },
+        "b": {
+          "z": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+          "r": "b8602d156f263f4767189510f99ffa931ce620ef128a5f41f280b60bd6370914",
+          "s": "59ef47205ab430dff83196d385b48a3d1be6369de88381040c739e283ee3e5a2"
+        }
+      }
+    }
+  },
+  "java": {
+    "multiplier": "25214903917",
+    "modulus": "281474976710656",
+    "hiddenBits": 16,
+    "minimumCircularSeparation": 1004285185,
+    "minimizingDelta": 11163,
+    "nearestMultipleWitnesses": [
+      {
+        "t": 0,
+        "delta": 1,
+        "distance": 25214903917
+      },
+      {
+        "t": 1,
+        "delta": 11163,
+        "distance": 1004285185
+      },
+      {
+        "t": 1,
+        "delta": 11164,
+        "distance": 24210618732
+      },
+      {
+        "t": 2,
+        "delta": 22326,
+        "distance": 2008570370
+      },
+      {
+        "t": 2,
+        "delta": 22327,
+        "distance": 23206333547
+      },
+      {
+        "t": 3,
+        "delta": 33489,
+        "distance": 3012855555
+      },
+      {
+        "t": 3,
+        "delta": 33490,
+        "distance": 22202048362
+      },
+      {
+        "t": 4,
+        "delta": 44652,
+        "distance": 4017140740
+      },
+      {
+        "t": 4,
+        "delta": 44653,
+        "distance": 21197763177
+      },
+      {
+        "t": 5,
+        "delta": 55815,
+        "distance": 5021425925
+      },
+      {
+        "t": 5,
+        "delta": 55816,
+        "distance": 20193477992
+      }
+    ],
+    "fixtures": [
+      {
+        "seed": "000000000000",
+        "outputs": [
+          -1155484576,
+          -723955400,
+          1033096058
+        ],
+        "states": [
+          "bb20b4600a74",
+          "d4d95138ab6f",
+          "3d93cb7ab84e"
+        ]
+      },
+      {
+        "seed": "00000000002a",
+        "outputs": [
+          -1170105035,
+          234785527,
+          -1360544799
+        ],
+        "states": [
+          "ba419d35d646",
+          "0dfe8af71fd9",
+          "aee7bbe18570"
+        ]
+      },
+      {
+        "seed": "0000075bcd15",
+        "outputs": [
+          -1442945365,
+          -1016548095,
+          1962592967
+        ],
+        "states": [
+          "a9fe66ab5223",
+          "c368b5016af2",
+          "74facac7f515"
+        ]
+      },
+      {
+        "seed": "010203040506",
+        "outputs": [
+          2058889502,
+          1220687285,
+          161835331
+        ],
+        "states": [
+          "7ab8291ef69a",
+          "48c235b55b9d",
+          "09a569430fe4"
+        ]
+      },
+      {
+        "seed": "ffffffffffff",
+        "outputs": [
+          1155099827,
+          1887904451,
+          52699159
+        ],
+        "states": [
+          "44d96cb30f35",
+          "708722c3179c",
+          "032420173577"
+        ]
+      }
+    ],
+    "proof": "If the first full nextInt is equal, two possible states differ by 1..65535. Equal nextInt after stepping requires circular distance of A*delta modulo 2^48 below65536. The exhaustive delta check (also reduced to nearest multiples) rules this out for every possible first state."
+  },
+  "hashCommitment": {
+    "m0": "yes",
+    "m1": "no",
+    "unsalted0": "8a798890fe93817163b10b5f7bd2ca4d25d84c52739a645a889c173eee7d9d3d",
+    "unsalted1": "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59",
+    "oneByteDistinct0": 256,
+    "oneByteDistinct1": 256,
+    "oneByteCrossCollisions": 0,
+    "unsaltedM0MatchesAnyOneByte": false,
+    "fixtures": [
+      {
+        "mode": "short-salt",
+        "salt0": "07",
+        "salt1": "09",
+        "m0": "yes",
+        "m1": "no",
+        "commitment0": "6db5d95f500e22e6fdb7d407553a761b8ed29bcf771aa34b5884288a2f7362e3",
+        "commitment1": "b86c5fa64c23e27f3694f4c6ca63d39846fe45b5c173d100a75186f120b8cca3"
+      },
+      {
+        "mode": "salted",
+        "salt0": "0101010101010101010101010101010101010101010101010101010101010101",
+        "salt1": "0202020202020202020202020202020202020202020202020202020202020202",
+        "m0": "yes",
+        "m1": "no",
+        "commitment0": "d2841d49e36bdbee3c5ea27478eb9ef8c73c46f30a354afc935e34641985ea7e",
+        "commitment1": "c70660b705fe5e70f6d4a7b060030cd2f741e51c85f2f4545d3ef49d67ef3cfc"
+      }
+    ],
+    "limit": "The finite checks establish exact behavior only for the fixed yes/no and one-byte inputs. They do not exhaust 32-byte salts or prove computational hiding."
+  },
+  "pedersen": {
+    "m0": "yes",
+    "m1": "no",
+    "scalar0": "0000000000000000000000000000000000000000000000000000000000000000",
+    "scalar1": "0000000000000000000000000000000000000000000000000000000000000002",
+    "commitment0": "0422a94d62973980dc0f6c6e23ce0f6a31647f27775a0d35074207a44eb473b2212b6e47de957a5f0b8d314f5e8fbeea6bb8f6ef73814c09e4da8a76a3e21d8465",
+    "commitment1": "04999914d007e6ea3d038de3ff7523f9791e33a42dc54ee7758ea2f0800062d93cfe72db598b9f782e9094e5ffcd51ba369e6a3c0e455392b62616251e558e5694",
+    "Hcounter": 0,
+    "H": {
+      "x": "75a1958ece127fc2b2fa81e79192baecc2deade4022271201e7bb89b7782cb69",
+      "y": "4145d13faa478f4fcef593745a39bfd36cccd77e104c35845d1c3a5286890e5e"
+    },
+    "provenance": "P-256 group arithmetic independently computed from SEC2 constants. The public H label and even-y choice are the existing teaching construction, not RFC9380."
+  }
+}

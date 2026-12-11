@@ -1,0 +1,401 @@
+{
+  "title": "Nonce Collision",
+  "slug": "nonce-collision",
+  "repository": "systemslibrarian/crypto-lab-nonce-collision",
+  "reviewedMain": "c1006fd00994ae7344296e4e0d13246e569d3858",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-nonce-collision/tree/c1006fd00994ae7344296e4e0d13246e569d3858",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 154,
+    "reviewMapRowsScreened": "67625–67644",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 6,
+    "needsAtReview": "19 recorded unfilled need/paper pairs",
+    "priorFindingsRowsReadOrSearchResult": "2496–2501",
+    "priorFindingsStatus": "Prior findings and present source reconciled; remaining requested changes are chiefly scope and citation wording.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CL11473",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendation for Block Cipher Modes of Operation: Methods and Techniques",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2001,
+      "venueOrPublication": "NIST Special Publication 800-38A, 2001 Edition",
+      "doi": "10.6028/nist.sp.800-38a",
+      "officialUrl": "https://csrc.nist.gov/pubs/sp/800/38/a/final",
+      "sourceVersion": "Final 2001 standard; a distinct initial public draft of Revision 1 was released December 9, 2026. Do not cite the draft as final.",
+      "sectionsRead": "§5.3; §§6.1–6.5; Appendices B–D; F.1.1 first ECB blocks and F.5.5 AES-256 CTR blocks.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Trace the mode-specific IV and counter requirements, the repeated-block property of ECB, and the known-plaintext condition when a counter repeats.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-ecb": "The ECB definition explains why equal plaintext blocks produce equal ciphertext blocks under one ECB key.",
+          "panel-cbc": "The IV requirements and Appendix C require an unpredictable CBC IV; Appendix D describes the mode’s error propagation.",
+          "panel-ctr": "Appendix B explains the uniqueness requirement on complete counter blocks and the known-plaintext consequence of a repeated block.",
+          "panel-ofb": "The OFB definition traces the output-feedback chain and requires a unique IV under the key.",
+          "panel-cfb": "The CFB definition and Appendix D connect feedback segment size with error propagation.",
+          "panel-compare": "Compare the five confidentiality modes and their IV, counter and error-propagation requirements.",
+          "attack-challenge": "Use the deterministic ECB block relation from the ECB definition inside the Challenge’s explicitly defined random-byte comparison game."
+        },
+        "nonce": {
+          "reveal": "Appendix B explains why a repeated counter block repeats a keystream block and how known plaintext exposes the corresponding other plaintext bytes.",
+          "outcomes": "Compare reused counter blocks with reused CBC IVs: they expose different information.",
+          "cbc-predictable": "The IV requirements and Appendix C distinguish CBC IV unpredictability from merely choosing a distinct value.",
+          "attack-challenge": "Apply the repeated-counter relation to the Challenge’s matching-length byte strings; the game’s random-byte oracle is defined by the lab."
+        }
+      }
+    },
+    {
+      "paperId": "CL11469",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2007,
+      "venueOrPublication": "NIST Special Publication 800-38D",
+      "doi": "10.6028/nist.sp.800-38d",
+      "officialUrl": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "sourceVersion": "Final 2007 GCM standard. June 2026 wGCM page is a pre-draft consultation, explicitly with no actual draft document.",
+      "sectionsRead": "§7.1; §§8–8.3; Appendices A–B, with Appendix C scope checked.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Follow the complete GHASH input and changing tag mask, then compare nonce reuse with the finite authentication assurance and random-IV invocation limits.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-gcm": "Follow the GCM definition’s complete GHASH encoding and Appendix B’s finite authentication assurance.",
+          "forbidden-panel": "Appendix A explains why IV reuse destroys GCM’s authentication assurance; distinguish the key-wide H from each nonce’s tag mask."
+        },
+        "nonce": {
+          "outcomes": "Separate recovery of the GHASH authentication subkey from recovery of the AES encryption key.",
+          "algebra": "The GCM definition includes padded AAD, padded ciphertext and their lengths before combining GHASH with the nonce-dependent mask.",
+          "sources": "The IV-construction requirements state the aggregate invocation limits for the permitted IV-generation constructions."
+        }
+      }
+    },
+    {
+      "paperId": "CL230",
+      "identifierKind": "catalog PaperID",
+      "title": "Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS",
+      "authors": [
+        "Hanno Böck",
+        "Aaron Zauner",
+        "Sean Devlin",
+        "Juraj Somorovsky",
+        "Philipp Jovanovic"
+      ],
+      "year": 2016,
+      "venueOrPublication": "10th USENIX Workshop on Offensive Technologies (WOOT 16)",
+      "officialUrl": "https://www.usenix.org/conference/woot16/workshop-program/presentation/bock",
+      "sourceVersion": "Saved preprint is dated May 17, 2016; USENIX and the authors’ repository explicitly identify the WOOT16 publication. No DOI verified. Historical 2016 scan statistics are not current deployment counts.",
+      "sectionsRead": "Abstract; §2 GCM framing; §3 forbidden attack and candidate-root ambiguity; §3.1 scope.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Section 3 derives the repeated-mask polynomial and explains why general transcripts can leave several authentication-key candidates.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-gcm": "Section 3 derives the repeated-mask polynomial and explains why general GCM captures may leave several candidates for H.",
+          "forbidden-panel": "Compare the general polynomial attack with this equal-length, distinct one-block, full-tag demonstration and its known-plaintext rewrite."
+        },
+        "nonce": {
+          "outcomes": "Section 3 separates authentication-key recovery and tag forgery from recovery of the AES key.",
+          "algebra": "Compare the general polynomial equation and candidate ambiguity with the lab’s constrained single-block solver."
+        }
+      }
+    },
+    {
+      "paperId": "CL18605",
+      "identifierKind": "catalog PaperID",
+      "title": "ChaCha20 and Poly1305 for IETF Protocols",
+      "authors": [
+        "Y. Nir",
+        "A. Langley"
+      ],
+      "year": 2018,
+      "venueOrPublication": "RFC 8439, Informational",
+      "doi": "10.17487/rfc8439",
+      "officialUrl": "https://www.rfc-editor.org/info/rfc8439",
+      "sourceVersion": "Saved official RFC 8439, June 2018. Crossref gives abbreviated authors and no conventional page range; RFC uses its own numbered pages.",
+      "sectionsRead": "§§2.5–2.6; §2.8 framing/decryption; §4 security considerations.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Distinguish raw Poly1305 inputs from the AEAD’s padded associated-data, ciphertext and length encoding; both share a repeated one-time key when a nonce is reused.",
+      "exhibitNotes": {
+        "nonce": {
+          "outcomes": "The MAC, key-derivation and AEAD sections distinguish the raw Poly1305 experiment from the complete ChaCha20-Poly1305 AEAD framing.",
+          "algebra": "The Poly1305 definition uses an inner reduction modulo the Poly1305 prime followed by addition of the secret pad modulo two to the power of 128."
+        }
+      }
+    },
+    {
+      "paperId": "CL2837",
+      "identifierKind": "catalog PaperID",
+      "title": "The Security of ChaCha20-Poly1305 in the Multi-User Setting",
+      "authors": [
+        "Jean Paul Degabriele",
+        "Jérôme Govinden",
+        "Felix Günther",
+        "Kenneth G. Paterson"
+      ],
+      "year": 2021,
+      "venueOrPublication": "Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security",
+      "doi": "10.1145/3460120.3484814",
+      "officialUrl": "https://doi.org/10.1145/3460120.3484814",
+      "sourceVersion": "Saved full ePrint version 2023/085 explicitly identifies CCS 2021 and DOI on its first page; archive repeats that bridge. Cite 2021 conference pages, with separate read-version note.",
+      "sectionsRead": "Title/version bridge; §1 and §1.1; §2 definitions; §4 Theorem 4.1; Appendix A.1 proof correction.",
+      "readDepth": "Selected sections only",
+      "claimScope": "The corrected security statement assumes nonce-respecting encryption queries and gives a finite bound depending on verification attempts and message size.",
+      "exhibitNotes": {
+        "nonce": {
+          "outcomes": "The corrected multi-user analysis assumes nonce-respecting encryption and bounds forgery risk using verification attempts and message size."
+        }
+      }
+    },
+    {
+      "paperId": "CL18215",
+      "identifierKind": "catalog PaperID",
+      "title": "A Concrete Security Treatment of Symmetric Encryption",
+      "authors": [
+        "M. Bellare",
+        "A. Desai",
+        "E. Jokipii",
+        "P. Rogaway"
+      ],
+      "year": 1997,
+      "venueOrPublication": "Proceedings 38th Annual Symposium on Foundations of Computer Science",
+      "doi": "10.1109/sfcs.1997.646128",
+      "officialUrl": "https://doi.org/10.1109/SFCS.1997.646128",
+      "sourceVersion": "Saved IEEE proceedings copy has copyright 1997. Crossref omits publication year but supplies event SFCS-97 and pages. Authors are retained in the verified initialed form. Catalog OCR title/year/byline are wrong; no catalog mutation performed. Paper’s random world encrypts random plaintext, unlike the lab’s fresh uniform ciphertext-string world.",
+      "sectionsRead": "Opening/byline; §2.2 real-or-random definition; §4.3 CBC, especially CBC WITH COUNTERS.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Separate the paper’s concrete CPA definitions from the lab’s explicit random-byte game, and see why a predictable CBC IV permits chosen-plaintext compensation.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-cbc": "The CBC analysis shows why predictable counter IVs can undermine CBC under chosen-plaintext attack.",
+          "attack-challenge": "Compare the paper’s random-plaintext encryption experiment with this Challenge’s separately defined random-ciphertext-byte oracle."
+        },
+        "nonce": {
+          "cbc-predictable": "The CBC-with-counters attack compensates for a known next IV by choosing the first plaintext block.",
+          "attack-challenge": "Keep the paper’s random-plaintext definition separate from this Challenge’s explicit random-byte comparison world."
+        }
+      }
+    },
+    {
+      "paperId": "EP2015-0477",
+      "identifierKind": "catalog PaperID",
+      "title": "Authentication Key Recovery on Galois/Counter Mode (GCM)",
+      "authors": [
+        "John Mattsson",
+        "Magnus Westerlund"
+      ],
+      "year": 2016,
+      "venueOrPublication": "Progress in Cryptology – AFRICACRYPT 2016",
+      "doi": "10.1007/978-3-319-31517-1_7",
+      "officialUrl": "https://doi.org/10.1007/978-3-319-31517-1_7",
+      "sourceVersion": "Saved ePrint 2015/477 manuscript. Archive explicitly links a minor revision to AFRICACRYPT 2016 and this DOI. Cite publication year 2016 with conference pages, while retaining 2015/477 as the archive identifier.",
+      "sectionsRead": "Abstract/§1; §§2.2–2.3; §3.1 opening and associated-data extension.",
+      "readDepth": "Selected sections only",
+      "claimScope": "The short-tag attack uses forgery feedback and full authentication framing; it is a different route to recovering H from the repeated-nonce algebra in this lab.",
+      "exhibitNotes": {
+        "nonce": {
+          "outcomes": "The paper’s short-tag authentication-key recovery uses a different attack model from the repeated-nonce, full-tag demonstration.",
+          "algebra": "Sections 2 and 3 connect short-tag forgery feedback and complete authenticated input to recovery of H."
+        }
+      }
+    },
+    {
+      "paperId": "CL2850",
+      "identifierKind": "catalog PaperID",
+      "title": "Collision-Based Attacks on Block Cipher Modes — Exploiting Collisions and Their Absence",
+      "authors": [
+        "John Preuß Mattsson"
+      ],
+      "year": 2024,
+      "venueOrPublication": "Cryptology ePrint Archive, Paper 2024/1111",
+      "officialUrl": "https://eprint.iacr.org/2024/1111",
+      "sourceVersion": "Saved undated manuscript identified by title/byline and archive link. Archive says preprint, originally received July 8, 2024 and last revised March 6, 2025. No claim that saved bytes equal the latest archive revision. No DOI verified.",
+      "sectionsRead": "Title/abstract; §1; §2 opening; §2.1 collision probability approximations; discussion of NIST invocation/IV limits.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Compare random-IV collision probabilities and attack models, while separating the paper’s recommendations from NIST’s actual requirements.",
+      "exhibitNotes": {
+        "nonce": {
+          "sources": "The collision-probability section discusses collision-probability approximations and random-IV limits; distinguish the author’s recommendations from an adopted standard."
+        }
+      }
+    },
+    {
+      "paperId": "CL18990",
+      "identifierKind": "catalog PaperID",
+      "title": "AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption",
+      "authors": [
+        "S. Gueron",
+        "A. Langley",
+        "Y. Lindell"
+      ],
+      "year": 2019,
+      "venueOrPublication": "RFC 8452, Informational",
+      "doi": "10.17487/rfc8452",
+      "officialUrl": "https://www.rfc-editor.org/info/rfc8452",
+      "sourceVersion": "Saved official RFC 8452, April 2019. SIV is described rather than implemented by Nonce Collision.",
+      "sectionsRead": "§4; §9 security discussion, equality leakage, usage limits and nonce-repetition caveats.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Follow how plaintext and associated data produce the synthetic tag, and why misuse resistance still comes with usage limits and equality leakage.",
+      "exhibitNotes": {
+        "nonce": {
+          "mitigations": "Sections 4 and 9 bind plaintext and AAD into the synthetic tag and explain the equality leakage and usage limits that remain under nonce reuse."
+        }
+      }
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "CL2850",
+      "title": "Collision-Based Attacks on Block Cipher Modes - Exploiting Collisions and Their Absence",
+      "decision": "selected",
+      "reason": "Research on random-IV collision risks; read alongside the normative NIST limits and label recommendations as the author's."
+    },
+    {
+      "rank": 2,
+      "paperId": "CL2865",
+      "title": "A Robust Variant of ChaCha20-Poly1305",
+      "decision": "proposal",
+      "reason": "ChaCha20-Poly1305-PSIV is a different misuse-resistant research construction. A new exhibit would be out of this rollout; RFC8452 anchors the existing described mitigation."
+    },
+    {
+      "rank": 3,
+      "paperId": "CL1664",
+      "title": "All Your Biases Belong to Us: Breaking RC4 in WPA-TKIP and TLS",
+      "decision": "exclude",
+      "reason": "RC4 statistical bias is not the displayed repeated-keystream failure."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL519",
+      "title": "A Security Analysis of the Composition of ChaCha20 and Poly1305",
+      "decision": "background",
+      "reason": "Useful historical composition analysis, but the later selected CL2837 explicitly repairs a proof flaw. Do not reuse the earlier proof as the final authority."
+    },
+    {
+      "rank": 5,
+      "paperId": "CL2837",
+      "title": "The Security of ChaCha20-Poly1305 in the Multi-user Setting",
+      "decision": "selected",
+      "reason": "Corrected single-user and multi-user security analysis supplies conditions and finite forgery assurance."
+    },
+    {
+      "rank": 6,
+      "paperId": "CL18605",
+      "title": "ChaCha20 and Poly1305 for IETF Protocols",
+      "decision": "selected",
+      "reason": "Defines the exact ChaCha20, Poly1305, and AEAD framing used by the lab; directly exposes raw-MAC-versus-AEAD scope."
+    },
+    {
+      "rank": 7,
+      "paperId": "EP2015-0477",
+      "title": "Authentication Key Recovery on Galois Counter Mode (GCM)",
+      "decision": "selected",
+      "reason": "Short-tag targeted forgery and H recovery support the fresh-GCM nonabsolute-assurance boundary, not the nonce-reuse solver itself."
+    },
+    {
+      "rank": 8,
+      "paperId": "CL573",
+      "title": "Optimizing AES-GCM on ARM Cortex-M4: A Fixslicing and FACE-Based Approach",
+      "decision": "exclude",
+      "reason": "Cortex-M4 fixslicing/FACE performance and leakage are not WebCrypto measurements."
+    },
+    {
+      "rank": 9,
+      "paperId": "CL5195",
+      "title": "The OCH Authenticated Encryption Scheme",
+      "decision": "proposal",
+      "reason": "OCH is a different proposed scheme with commitment and wider nonces, not implemented here."
+    },
+    {
+      "rank": 10,
+      "paperId": "CL10586",
+      "title": "Multi-User Security of CCM Authenticated Encryption Mode",
+      "decision": "exclude",
+      "reason": "CCM multi-user security is not an implemented Nonce Collision construction."
+    },
+    {
+      "rank": 11,
+      "paperId": "CL117",
+      "title": "Recovering the CTR_DRBG state in 256 traces",
+      "decision": "exclude",
+      "reason": "CTR_DRBG side-channel traces and state recovery are a different attacker model; not a nonce-reuse AES-key recovery result."
+    },
+    {
+      "rank": 12,
+      "paperId": "ARX-2604.06942v1",
+      "title": "Empirical Ciphertext Distinguishability Testing of KEMs and Hybrid Encryption via Deep Learning",
+      "decision": "exclude",
+      "reason": "Neural empirical KEM distinguishability is not needed to justify an exact algebraic CTR distinguisher."
+    },
+    {
+      "rank": 13,
+      "paperId": "EP2021-1154",
+      "title": "1, 2, 3, Fork: Counter Mode Variants based on a Generalized Forkcipher",
+      "decision": "exclude",
+      "reason": "Generalized forkcipher counter modes are absent constructions."
+    },
+    {
+      "rank": 14,
+      "paperId": "CL10760",
+      "title": "Towards Optimally Secure Deterministic Authenticated Encryption Schemes",
+      "decision": "proposal",
+      "reason": "DENC1/DENC2 deterministic AE could support future comparative work, but no current exhibit implements them."
+    },
+    {
+      "rank": 15,
+      "paperId": "ARX-2402.15824v2",
+      "title": "Secure Scattered Memory: Rethinking Secure Enclave Memory with Secret Sharing",
+      "decision": "exclude",
+      "reason": "Memory-enclave secret-sharing construction and hardware performance are outside the current exhibits."
+    },
+    {
+      "rank": 16,
+      "paperId": "EP2018-0159",
+      "title": "The Missing Difference Problem, and its Applications to Counter Mode Encryption",
+      "decision": "background",
+      "reason": "Counter-mode birthday-bound plaintext recovery is distinct from deliberate counter reuse. Catalog's AES-CBC routing is not an authoritative description of this paper."
+    },
+    {
+      "rank": 17,
+      "paperId": "EP2006-0136",
+      "title": "A Challenging but Feasible Blockwise-Adaptive Chosen-Plaintext Attack on SSL",
+      "decision": "background",
+      "reason": "Historical SSL/TLS blockwise-adaptive CBC attack is relevant context; current controlled predictable-IV equality experiment is anchored more directly in SP800-38A and BDJR."
+    },
+    {
+      "rank": 18,
+      "paperId": "EP2023-0978",
+      "title": "$\\textsf{PAE}$: Towards More Efficient and BBB-secure AE From a Single Public Permutation",
+      "decision": "exclude",
+      "reason": "PAE is a different proposed public-permutation AE construction."
+    },
+    {
+      "rank": 19,
+      "paperId": "CL2860",
+      "title": "Counters and Nonces for Mitigating Ciphertext Side Channels",
+      "decision": "exclude",
+      "reason": "Memory encryption ciphertext side channels and ECC-area freshness storage are not current experiments."
+    },
+    {
+      "rank": 20,
+      "paperId": "CL1618",
+      "title": "We Really Need to Talk About Session Tickets: A Large-Scale Analysis of Cryptographic Dangers with TLS Session Tickets",
+      "decision": "background",
+      "reason": "TLS session-ticket lifecycle and repeated keystreams are relevant history, but this lab does not implement or scan TLS tickets."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "Preserve the chosen-plaintext construction and the raw Poly1305 experiment. A full AEAD attack is a different exhibit and is not proposed.",
+    "State the equal-nonce overlap, message/AAD structure and known/chosen-plaintext requirements separately. Nonce misuse consequences differ across the algorithms shown."
+  ],
+  "challengeAndMigrationContract": "Existing owning challenge. Preserve its exact construction, verifier and randomization while adding language parity.",
+  "savedCopyIdentityEvidence": "Provider-extracted saved text and provider checksums; raw PDF hashes not independently recomputed in this pass."
+}

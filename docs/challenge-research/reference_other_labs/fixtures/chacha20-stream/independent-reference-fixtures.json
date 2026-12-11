@@ -1,0 +1,237 @@
+{
+  "createdAtUtc": "2026-12-11T00:37:39.717052+00:00",
+  "scope": "Independent arithmetic and standard-runtime evidence only; no lab modules imported and no lab tests/build/browser executed.",
+  "quarterRound": {
+    "input": [
+      "11111111",
+      "01020304",
+      "9b8d6f43",
+      "01234567"
+    ],
+    "steps": [
+      [
+        "12131415",
+        "01020304",
+        "9b8d6f43",
+        "51721330"
+      ],
+      [
+        "12131415",
+        "d8177edf",
+        "ecff8273",
+        "51721330"
+      ],
+      [
+        "ea2a92f4",
+        "d8177edf",
+        "ecff8273",
+        "5881c4bb"
+      ],
+      [
+        "ea2a92f4",
+        "cb1cf8ce",
+        "4581472e",
+        "5881c4bb"
+      ]
+    ]
+  },
+  "researchTrace": {
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "nonce": "000000090000004a00000000",
+    "counter": 1,
+    "initialState": [
+      "61707865",
+      "3320646e",
+      "79622d32",
+      "6b206574",
+      "03020100",
+      "07060504",
+      "0b0a0908",
+      "0f0e0d0c",
+      "13121110",
+      "17161514",
+      "1b1a1918",
+      "1f1e1d1c",
+      "00000001",
+      "09000000",
+      "4a000000",
+      "00000000"
+    ],
+    "workingStateAfterWholeRounds": {
+      "6": [
+        "03a14032",
+        "66b15927",
+        "9d6b6b42",
+        "b84c4109",
+        "a7143ae0",
+        "a09b33dd",
+        "a5daaf88",
+        "2fd91a73",
+        "c90c6b18",
+        "5a202413",
+        "c20e01b6",
+        "72cd6b74",
+        "ba35d777",
+        "b360f1bf",
+        "8178315b",
+        "2cd11b1a"
+      ],
+      "7": [
+        "fecd0838",
+        "160ab468",
+        "9a0ddf4e",
+        "bac7154a",
+        "cedf6624",
+        "b11de6c4",
+        "bd7810ef",
+        "d22b5643",
+        "1d8a33ea",
+        "87dc1ca9",
+        "89bd34a5",
+        "5505ef62",
+        "a818b852",
+        "b100446a",
+        "9c1d70b1",
+        "a1d1befa"
+      ],
+      "20": [
+        "837778ab",
+        "e238d763",
+        "a67ae21e",
+        "5950bb2f",
+        "c4f2d0c7",
+        "fc62bb2f",
+        "8fa018fc",
+        "3f5ec7b7",
+        "335271c2",
+        "f29489f3",
+        "eabda8fc",
+        "82e46ebd",
+        "d19c12b4",
+        "b04e16de",
+        "9e83d0cb",
+        "4e3c50a2"
+      ]
+    },
+    "full20RoundOutput": "10f1e7e4d13b5915500fdd1fa32071c4c7d1f4c733c068030422aa9ac3d46c4ed2826446079faa0914c2d705d98b02a2b5129cd1de164eb9cbd083e8a2503c4e",
+    "boundary": "6/7 endpoints are pre-feed-forward states, not keystream and not the cited attack."
+  },
+  "nativeOracle": {
+    "node": "v24.22.3",
+    "openssl": "3.5.9",
+    "fixtures": [
+      {
+        "name": "RFC8439-block",
+        "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "nonce": "000000090000004a00000000",
+        "counter": 1,
+        "length": 64,
+        "keystreamHex": "10f1e7e4d13b5915500fdd1fa32071c4c7d1f4c733c068030422aa9ac3d46c4ed2826446079faa0914c2d705d98b02a2b5129cd1de164eb9cbd083e8a2503c4e",
+        "pythonReferenceMatchesOpenSSL": true
+      },
+      {
+        "name": "zero-key-nonce",
+        "key": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonce": "000000000000000000000000",
+        "counter": 0,
+        "length": 64,
+        "keystreamHex": "76b8e0ada0f13d90405d6ae55386bd28bdd219b8a08ded1aa836efcc8b770dc7da41597c5157488d7724e03fb8d84a376a43b8f41518a11cc387b669b2ee6586",
+        "pythonReferenceMatchesOpenSSL": true
+      },
+      {
+        "name": "cross-block-129",
+        "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "nonce": "000000090000004a00000000",
+        "counter": 0,
+        "length": 129,
+        "keystreamHex": "8adc91fd9ff4f0f51b0fad50ff15d637e40efda206cc52c783a74200503c1582cd9833367d0a54d57d3c9e998f490ee69ca34c1ff9e939a75584c52d690a35d410f1e7e4d13b5915500fdd1fa32071c4c7d1f4c733c068030422aa9ac3d46c4ed2826446079faa0914c2d705d98b02a2b5129cd1de164eb9cbd083e8a2503c4e0a",
+        "pythonReferenceMatchesOpenSSL": true
+      },
+      {
+        "name": "last-counter-single-block",
+        "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "nonce": "000000090000004a00000000",
+        "counter": 4294967295,
+        "length": 64,
+        "keystreamHex": "ff2941b8d740f6cbb50936bf997ebd5218cb108dc53f41c64841d0218167430ca03b770ca74ccb642a28194d1dedd2ed13151e25ec5d7faeb6d060bfb7e6b146",
+        "pythonReferenceMatchesOpenSSL": true
+      },
+      {
+        "name": "challenge-target",
+        "key": "0707070707070707070707070707070707070707070707070707070707070707",
+        "nonce": "090909090909090909090909",
+        "counter": 0,
+        "length": 35,
+        "keystreamHex": "1f9f4d919389efb8374adfa1d051d86339080bf5629bd60b1dd74571527406159136cd",
+        "pythonReferenceMatchesOpenSSL": true
+      },
+      {
+        "name": "challenge-distinct-nonce",
+        "key": "0707070707070707070707070707070707070707070707070707070707070707",
+        "nonce": "424242424242424242424242",
+        "counter": 0,
+        "length": 35,
+        "keystreamHex": "fc868371191de1d4bc9de95b11dd9c9dd31fe4756afd0cfbb4f714449fbeb8c52ec71d",
+        "pythonReferenceMatchesOpenSSL": true
+      }
+    ],
+    "layoutBoundary": "All checks use counter32 LE || nonce96, with no counter32 overflow. OpenSSL layout is compatible for this limited domain; this does not validate wraparound."
+  },
+  "challengeFixture": {
+    "key": "0707070707070707070707070707070707070707070707070707070707070707",
+    "targetNonce": "090909090909090909090909",
+    "wordBytes": [
+      0,
+      1,
+      2,
+      33,
+      31
+    ],
+    "secret": "river lantern copper lantern pocket",
+    "targetCiphertext": "6df63bf4e1a983d9593ebad3be71bb0c49786e8742f7b76569b2371f72046976fa53b9",
+    "zeroQueryCiphertext": "1f9f4d919389efb8374adfa1d051d86339080bf5629bd60b1dd74571527406159136cd",
+    "reusedRecovered": "river lantern copper lantern pocket",
+    "distinctQueryNonce": "424242424242424242424242",
+    "distinctQueryCiphertext": "fc868371191de1d4bc9de95b11dd9c9dd31fe4756afd0cfbb4f714449fbeb8c52ec71d",
+    "freshCandidateBytes": "9170b885f8b4620de5a35388afac27919a678af2280abb9edd45235bedbad1b3d494a4",
+    "freshCandidateLatin1": "\u0091p\u00b8\u0085\u00f8\u00b4b\r\u00e5\u00a3S\u0088\u00af\u00ac'\u0091\u009ag\u008a\u00f2(\n\u00bb\u009e\u00ddE#[\u00ed\u00ba\u00d1\u00b3\u00d4\u0094\u00a4",
+    "freshCandidateMatches": false,
+    "scope": "One fixed positive and one fixed negative fixture, not a proof that fresh mode can never succeed."
+  },
+  "messagePrior": {
+    "wordCount": 32,
+    "wordsPerMessage": 5,
+    "unconditionalSequenceCount": 33554432,
+    "sequencesByVisibleByteLength": {
+      "29": 32,
+      "30": 1920,
+      "31": 46560,
+      "32": 576000,
+      "33": 3735360,
+      "34": 11384064,
+      "35": 11206080,
+      "36": 5184000,
+      "37": 1257120,
+      "38": 155520,
+      "39": 7776
+    },
+    "scope": "Ciphertext length leaks the length bucket; do not describe the finite worked-program control as a general guessing bound."
+  },
+  "nonceCollisionModel": {
+    "workedProgramQueries": 1,
+    "targetQueryCollisionProbability": "2^-96",
+    "conditionalDistinctNonceIdealGuessProbability": "2^(-8L)",
+    "idealModelMixture": "2^-96 + (1-2^-96)*2^(-8L)",
+    "N_random_nonce_collision_approx": "N(N-1)/2^97",
+    "at_N_2pow32": "approximately 2^-33",
+    "scope": "Random-function idealization, not a proved ChaCha20 security theorem. Keep the actual sampler and finite controls unchanged."
+  },
+  "textDecoderBOM": {
+    "input": "\ufeffA caf\u00e9 \ud83e\udd8a",
+    "encodedHex": "efbbbf4120636166c3a920f09fa68a",
+    "defaultDecoded": "A caf\u00e9 \ud83e\udd8a",
+    "defaultPreserved": false,
+    "ignoreBOMDecoded": "\ufeffA caf\u00e9 \ud83e\udd8a",
+    "ignoreBOMPreserved": true
+  }
+}

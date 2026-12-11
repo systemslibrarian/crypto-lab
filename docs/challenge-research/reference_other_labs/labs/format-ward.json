@@ -1,0 +1,360 @@
+{
+  "title": "Format Ward",
+  "slug": "format-ward",
+  "repository": "systemslibrarian/crypto-lab-format-ward",
+  "reviewedMain": "dcfb8a751f264e0d407ab5250e73aa84f34ce938",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-format-ward/tree/dcfb8a751f264e0d407ab5250e73aa84f34ce938",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 55,
+    "reviewMapRowsScreened": "34082–34101",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 10,
+    "needsAtReview": "Label says 7; six need/object pairs are enumerated. Preserve this discrepancy as catalog data.",
+    "priorFindingsRowsReadOrSearchResult": "372–376",
+    "priorFindingsStatus": "Five historical findings are fixed or require no current code change. Narrow consistency/source repairs remain.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CL11475",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption",
+      "authors": [
+        "Morris Dworkin"
+      ],
+      "year": 2016,
+      "venueOrPublication": "NIST Special Publication 800-38G, March 2016, updated August 4, 2016",
+      "doi": "10.6028/nist.sp.800-38g",
+      "officialUrl": "https://doi.org/10.6028/nist.sp.800-38g",
+      "sourceVersion": "Saved PDF explicitly says March 2016 and includes updates as of August 4, 2016. This final text specifies FF1 and original FF3. It does not specify FF3-1. Current 2019 and 2025 drafts are separate official sources.",
+      "sectionsRead": "Cover and version notice; introduction; sections 5.1 and 5.2, FF1 b and FF3 packing/length constraints; Appendix A parameter choices and Appendix B security goal.",
+      "readDepth": "Selected sections only",
+      "claimScope": "FF1 uses ten rounds; FF3 uses eight; format means alphabet and length; FF1 b is the exact integer ceiling; original FF3 packs a half in 96 bits; final 2016 minimum is 100 with one million recommended. Current lab intentionally adopts the later draft floor.",
+      "exhibitNotes": {
+        "format": {
+          "start-heading": "The standard preserves the numeral alphabet and length. The separate Luhn result is not an encryption guarantee.",
+          "panel1-heading": "A payment-card-shaped value can retain its digit count while failing its checksum.",
+          "panel2-heading": "The mask is application formatting around an FF1 numeral string; preserving that mask does not validate an issued identifier.",
+          "panel3-heading": "Compare the specified round counts and tweak mechanisms while keeping the later FF3-1 draft separate.",
+          "panel4-heading": "The declared alphabet determines the numeral domain used by FF1.",
+          "rounds-heading": "Follow the Feistel split, round input and exact integer byte length in the FF1 specification.",
+          "fail-heading": "Keeping a fixed key and tweak preserves equality. Limiting guesses is separate from meeting a minimum domain size.",
+          "mode-scope": "The saved final standard specifies FF1 and original FF3; later draft changes need their own dated source."
+        }
+      }
+    },
+    {
+      "paperId": "CL285",
+      "identifierKind": "catalog PaperID",
+      "title": "Breaking the FF3 Format-Preserving Encryption Standard over Small Domains",
+      "authors": [
+        "F. Betül Durak",
+        "Serge Vaudenay"
+      ],
+      "year": 2017,
+      "venueOrPublication": "Advances in Cryptology – CRYPTO 2017, pp. 679–707",
+      "doi": "10.1007/978-3-319-63715-0_23",
+      "officialUrl": "https://doi.org/10.1007/978-3-319-63715-0_23",
+      "sourceVersion": "Saved full paper and ePrint 2017/521; official ePrint says published at CRYPTO 2017. Exact-title Crossref search found a DOI missing from the catalog row; its exact DOI record was then verified.",
+      "sectionsRead": "Title, abstract and introduction, including the two-tweak slide model, complexity and the distinction from BHT message recovery.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Original FF3 is the target; two chosen tweaks; O(N^(11/6)) data and O(N^5) time for domain N^2; does not itself establish the later FF3-1 attack.",
+      "exhibitNotes": {
+        "format": {
+          "mode-scope": "Durak and Vaudenay attack original FF3. The later FF3-1 design was a response to this work.",
+          "attack-heading": "The live enumeration is a separate generic codebook attack, not this two-tweak slide attack."
+        }
+      }
+    },
+    {
+      "paperId": "CL393",
+      "identifierKind": "catalog PaperID",
+      "title": "The Curse of Small Domains: New Attacks on Format-Preserving Encryption",
+      "authors": [
+        "Viet Tung Hoang",
+        "Stefano Tessaro",
+        "Ni Trieu"
+      ],
+      "year": 2018,
+      "venueOrPublication": "Advances in Cryptology – CRYPTO 2018, pp. 221–251",
+      "doi": "10.1007/978-3-319-96884-1_8",
+      "officialUrl": "https://doi.org/10.1007/978-3-319-96884-1_8",
+      "sourceVersion": "Saved full version; official ePrint 2018/556 identifies a major revision of the CRYPTO 2018 paper, last revised October 15, 2018. Published metadata verified by exact DOI.",
+      "sectionsRead": "Abstract and introduction; multi-target known-plaintext model; section 4 construction/model and Table 3 experimental discussion.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Known plaintexts need not have the BHT target correlation; many known tweaks and tiny-domain parameters are material. No universal safe/unsafe boundary at one million follows.",
+      "exhibitNotes": {
+        "format": {
+          "attack-heading": "This paper studies multi-target known-plaintext recovery under many tweaks. The browser enumerates a fixed-tweak codebook.",
+          "son-heading": "The multi-target attacks listed here are cited extensions, not experiments reproduced by this panel.",
+          "mode-scope": "A minimum parameter floor is distinct from a proved security guarantee or a universal attack threshold."
+        }
+      }
+    },
+    {
+      "paperId": "EP2021-0815",
+      "identifierKind": "catalog PaperID",
+      "title": "Linear Cryptanalysis of FF3-1 and FEA",
+      "authors": [
+        "Tim Beyne"
+      ],
+      "year": 2021,
+      "venueOrPublication": "Advances in Cryptology – CRYPTO 2021, pp. 41–69",
+      "doi": "10.1007/978-3-030-84242-0_3",
+      "officialUrl": "https://doi.org/10.1007/978-3-030-84242-0_3",
+      "sourceVersion": "Saved ePrint 2021/815 full paper, title/author match to the CRYPTO chapter DOI. Historical paper calls FF3-1 a standard; current lesson correctly describes its draft status.",
+      "sectionsRead": "Abstract and introduction, concrete distinguishing/message-recovery costs and alternating half-tweak model.",
+      "readDepth": "Selected sections only",
+      "claimScope": "N=1000 means a full domain of one million; at least one-tenth distinguishing advantage at 2^23 queries; left-half recovery at similar advantage needs 2^24 data. Neither is the small browser enumeration.",
+      "exhibitNotes": {
+        "format": {
+          "mode-scope": "Beyne analyzes the alternating tweak schedule in FF3-1; this is the later attack in the history.",
+          "attack-heading": "The cited query estimate is for a distinguisher in the paper’s model. It is not a measured browser runtime or a message-recovery count."
+        }
+      }
+    },
+    {
+      "paperId": "CL090",
+      "identifierKind": "catalog PaperID",
+      "title": "Format-Preserving Encryption Creates a Privacy Attack Surface for Re-Identification",
+      "authors": [
+        "Martin Staal Boesgaard",
+        "Markus Juhl Larsen"
+      ],
+      "year": 2026,
+      "venueOrPublication": "Cryptology ePrint Archive, Paper 2026/993",
+      "officialUrl": "https://eprint.iacr.org/2026/993",
+      "sourceVersion": "Saved byline spells Markus Juhl Larsen; current official ePrint metadata shortens it to Markus Larsen. No matching DOI verified in the bounded exact-title Crossref search. Use the saved scientific paper byline, not an inferred expansion.",
+      "sectionsRead": "Abstract; section 3.2 format classes, auxiliary-information model and mutual information; section 6 conclusion and mitigation limitations.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Preserved format creates a partition that may reveal information with auxiliary knowledge. The lab’s uniform eight-record calculation is an independent synthetic example, not the paper’s real-data percentages.",
+      "exhibitNotes": {
+        "format": {
+          "shape-leakage": "Match only the declared formats against the complete synthetic roster. Fresh tweaks do not hide a shape the application intentionally keeps."
+        }
+      }
+    },
+    {
+      "paperId": "CL394",
+      "identifierKind": "catalog PaperID",
+      "title": "Message-Recovery Attacks on Feistel-Based Format Preserving Encryption",
+      "authors": [
+        "Mihir Bellare",
+        "Viet Tung Hoang",
+        "Stefano Tessaro"
+      ],
+      "year": 2016,
+      "venueOrPublication": "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, pp. 444–455",
+      "doi": "10.1145/2976749.2978390",
+      "officialUrl": "https://doi.org/10.1145/2976749.2978390",
+      "sourceVersion": "Saved full version is dated August 25, 2016 and says the preliminary version appears at CCS 2016. Official ePrint 2016/794 now advertises a May 24, 2017 revision with a different abstract example. Do not label the saved bytes as that later revision.",
+      "sectionsRead": "Cover and abstract; section 4 message-recovery framework and Proposition 4.1; section 5 Left-Half Recovery, SC1 sampler and Theorem 5.1 including applicability condition and lower bound.",
+      "readDepth": "Selected sections only",
+      "claimScope": "SC1 q distinct tweaks, correlated messages and baseline 1/(M−1); theorem requires N^((r−2)/2) >= 2M. Current warm-up violates that hypothesis and current tiny FF3-1 lower bound is vacuous, as disclosed.",
+      "exhibitNotes": {
+        "format": {
+          "attack-challenge": "The recovery task adapts the paper’s sampler. The worked vote uses the cipher’s group, and the displayed prediction is separate from the theorem bound.",
+          "son-heading": "The source distinguishes a failed strategy from a security reduction; the panel also labels its combined bound as the lab’s derivation."
+        }
+      }
+    },
+    {
+      "paperId": "CL16264",
+      "identifierKind": "catalog PaperID",
+      "title": "An Enciphering Scheme Based on a Card Shuffle",
+      "authors": [
+        "Viet Tung Hoang",
+        "Ben Morris",
+        "Phillip Rogaway"
+      ],
+      "year": 2012,
+      "venueOrPublication": "Advances in Cryptology – CRYPTO 2012, pp. 1–13",
+      "doi": "10.1007/978-3-642-32009-5_1",
+      "officialUrl": "https://doi.org/10.1007/978-3-642-32009-5_1",
+      "sourceVersion": "Saved published paper, title and three-author byline match the DOI record.",
+      "sectionsRead": "Title, abstract, section 1 and construction figures; Theorem 4 and its discussion; section 5 examples.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Theorem 4 for 2r random rounds gives 4*N^(3/2)/(r+2)*((q+N)/(2N))^(r/2+1). With N=16, r=54, q=2 the bound is 4.6076840126700616e−7 per tweak. A hybrid over 8192 independent tweaks adds 0.0037746147431793145 to the 1/3 baseline.",
+      "exhibitNotes": {
+        "format": {
+          "son-heading": "The proven random-round bound and the worked attack’s vote describe different guarantees. Early failure of this attack does not establish enough rounds.",
+          "attack-challenge": "This control uses independent random round keys and functions per tweak. The whole-game ceiling combines this paper’s bound with the recovery baseline."
+        }
+      }
+    },
+    {
+      "paperId": "EP2019-0244",
+      "identifierKind": "catalog PaperID",
+      "title": "Attacks only Get Better: How to Break FF3 on Large Domains",
+      "authors": [
+        "Viet Tung Hoang",
+        "David Miller",
+        "Ni Trieu"
+      ],
+      "year": 2019,
+      "venueOrPublication": "Advances in Cryptology – EUROCRYPT 2019, pp. 85–116",
+      "doi": "10.1007/978-3-030-17656-3_4",
+      "officialUrl": "https://doi.org/10.1007/978-3-030-17656-3_4",
+      "sourceVersion": "Saved full paper; official ePrint 2019/244 says major revision of EUROCRYPT 2019, last revised August 25, 2019. Published title/byline/pages verified by exact DOI.",
+      "sectionsRead": "Title, abstract, introduction and Table 1 comparing the slide attack with Durak–Vaudenay.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Original FF3; improves time from O(N^5) to O(N^(17/6)); around 2^30 operations for six-digit PINs; still a two-tweak slide model, not the FF3-1 browser challenge.",
+      "exhibitNotes": {
+        "format": {
+          "son-heading": "The larger-domain original-FF3 slide result is cited here as outside the browser reproduction."
+        }
+      }
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "CL1267",
+      "title": "Introducing the ALF Family: AES-NI-Based Length- and Format-Preserving Encryption",
+      "decision": "Not selected for this packet",
+      "reason": "New ALF constructions are not implemented or claimed by the current page; useful future comparison, not a current-exhibit source."
+    },
+    {
+      "rank": 2,
+      "paperId": "EP2015-0306",
+      "title": "Analysis of VAES3 (FF2)",
+      "decision": "Not selected for this packet",
+      "reason": "VAES3/FF2 analysis is historical background but the implemented modes are FF1 and FF3-1; selected standards/history sources cover the visible claims."
+    },
+    {
+      "rank": 3,
+      "paperId": "CL393",
+      "title": "The Curse of Small Domains: New Attacks on Format-Preserving Encryption",
+      "decision": "Selected",
+      "reason": "Compare multi-target recovery from known plaintexts under many tweaks with the fixed-tweak exhaustive codebook shown in the browser."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL285",
+      "title": "Breaking the FF3 Format-Preserving Encryption Standard Over Small Domains",
+      "decision": "Selected",
+      "reason": "Trace the attack on original FF3 and the tweak-schedule repair that preceded FF3-1. This is not the browser codebook attack."
+    },
+    {
+      "rank": 5,
+      "paperId": "EP2017-0877",
+      "title": "Identity-Based Format-Preserving Encryption",
+      "decision": "Not selected for this packet",
+      "reason": "Identity-based FPE is not this lab’s key/tweak model."
+    },
+    {
+      "rank": 6,
+      "paperId": "CL2734",
+      "title": "Three Third Generation Attacks on the Format Preserving Encryption Scheme FF3",
+      "decision": "Not selected for this packet",
+      "reason": "Additional original-FF3 cryptanalysis is not reproduced; the selected Durak–Vaudenay and Hoang–Miller–Trieu papers already support the cited slide history."
+    },
+    {
+      "rank": 7,
+      "paperId": "EP2009-0257",
+      "title": "FORMAT CONTROLLING ENCRYPTION USING DATATYPE PRESERVING ENCRYPTION",
+      "decision": "Not selected for this packet",
+      "reason": "Format-controlling/datatype-preserving scheme is not implemented."
+    },
+    {
+      "rank": 8,
+      "paperId": "CL2733",
+      "title": "Cryptanalysis of Feistel-Based Format-Preserving Encryption",
+      "decision": "Not selected for this packet",
+      "reason": "Broader Feistel attacks are not the particular LHR or Beyne experiment/cited claim."
+    },
+    {
+      "rank": 9,
+      "paperId": "EP2019-0244",
+      "title": "Attacks Only Get Better: How to Break FF3 on Large Domains",
+      "decision": "Selected",
+      "reason": "The improved original-FF3 slide attack is a cited example of attacks improving with time; the page does not run it."
+    },
+    {
+      "rank": 10,
+      "paperId": "ARX-1506.04113v1",
+      "title": "Practical Solutions For Format-Preserving Encryption",
+      "decision": "Not selected for this packet",
+      "reason": "Generic practical FPE techniques exceed the current Feistel/AES exhibit; no added current claim needs this source."
+    },
+    {
+      "rank": 11,
+      "paperId": "CL394",
+      "title": "Message-recovery attacks on Feistel-based Format Preserving Encryption",
+      "decision": "Selected",
+      "reason": "The known and target messages share a right half. The guessing baseline and the group operation matter as much as the vote; a theorem bound is different from the lab’s sampled prediction."
+    },
+    {
+      "rank": 12,
+      "paperId": "CL2736",
+      "title": "HCTR2-FP and HCTR3-FP: Format-Preserving Encryption from Wide-Block Ciphers",
+      "decision": "Not selected for this packet",
+      "reason": "HCTR2-FP/HCTR3-FP are not implemented or compared by this page."
+    },
+    {
+      "rank": 13,
+      "paperId": "CL392",
+      "title": "Format-Preserving Encryption",
+      "decision": "Not selected for this packet",
+      "reason": "Foundational FPE framework is relevant background but the selected standard and exact attacks support all current claims without padding the list."
+    },
+    {
+      "rank": 14,
+      "paperId": "ARX-2511.12225v1",
+      "title": "eFPE: Design, Implementation, and Evaluation of a Lightweight Format-Preserving Encryption Algorithm for Embedded Systems",
+      "decision": "Not selected for this packet",
+      "reason": "Embedded eFPE construction is not implemented."
+    },
+    {
+      "rank": 15,
+      "paperId": "EP2017-0137",
+      "title": "Modifying an Enciphering Scheme after Deployment",
+      "decision": "Not selected for this packet",
+      "reason": "Changing an enciphering scheme after deployment is not a current exhibit."
+    },
+    {
+      "rank": 16,
+      "paperId": "EP2021-0815",
+      "title": "Linear Cryptanalysis of FF3-1 and FEA",
+      "decision": "Selected",
+      "reason": "Keep the distinguishing cost separate from message recovery, and remember that the paper uses the half-domain size in its formulas."
+    },
+    {
+      "rank": 17,
+      "paperId": "EP2018-0108",
+      "title": "Generic Round-Function-Recovery Attacks for Feistel Networks over Small Domains",
+      "decision": "Not selected for this packet",
+      "reason": "Generic round-function recovery is different from the implemented target-message recovery."
+    },
+    {
+      "rank": 18,
+      "paperId": "CL2735",
+      "title": "FAST: Secure and High Performance Format-Preserving Encryption and Tokenization",
+      "decision": "Not selected for this packet",
+      "reason": "FAST/tokenization construction is not implemented."
+    },
+    {
+      "rank": 19,
+      "paperId": "EP2023-0990",
+      "title": "Privacy Preserving Records Sharing using Blockchain and Format Preserving Encryption",
+      "decision": "Not selected for this packet",
+      "reason": "Blockchain medical-record application is not implemented."
+    },
+    {
+      "rank": 20,
+      "paperId": "EP2015-0219",
+      "title": "Efficient Format Preserving Encrypted Databases",
+      "decision": "Not selected for this packet",
+      "reason": "Encrypted-database system/application is not implemented."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "Keep existing FF1, re-identification and swap-or-not algorithms, vectors and expected outcomes. Explain small-domain and auxiliary-information assumptions at the relevant exhibit.",
+    "Move the already-existing swap-or-not panel before Challenge so Challenge is last. Keep Further reading visible outside main and preserve legacy anchors."
+  ],
+  "challengeAndMigrationContract": "Existing owning challenge uses the older shared workspace API. Add Python through the shared migration without replacing its games.",
+  "savedCopyIdentityEvidence": "Provider-extracted saved text and provider checksums; raw PDF hashes not independently recomputed in this pass."
+}

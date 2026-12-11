@@ -1,0 +1,376 @@
+{
+  "title": "AES Modes",
+  "slug": "aes-modes",
+  "repository": "systemslibrarian/crypto-lab-aes-modes",
+  "reviewedMain": "0ac466705f0ddf53e18778da130bb14a2fb80a19",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-aes-modes/tree/0ac466705f0ddf53e18778da130bb14a2fb80a19",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 45,
+    "reviewMapRowsScreened": "2108–2127",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 6,
+    "needsAtReview": "13 recorded unfilled need/paper pairs",
+    "priorFindingsRowsReadOrSearchResult": "28–32; 3001–3003",
+    "priorFindingsStatus": "Prior findings and present source reconciled; failed same-first-block H recovery remains an actionable semantic defect.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CL11485",
+      "identifierKind": "catalog PaperID",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2023,
+      "venueOrPublication": "FIPS 197 (updated May 9, 2023)",
+      "doi": "10.6028/nist.fips.197-upd1",
+      "officialUrl": "https://csrc.nist.gov/pubs/fips/197/final",
+      "sourceVersion": "Saved copy is the 2023 update, originally published in 2001. No algorithm change. Its Appendix C refers outward to vectors; it is not the 2001 Appendix C.1 used by the existing KAT.",
+      "sectionsRead": "Title/abstract, algorithm/key/block-size introduction, Appendix C and Appendix D item 23.",
+      "readDepth": "Selected sections only",
+      "claimScope": "The AES key-size names change the key length, while every AES variant still processes the same block size. The update also explains why old example-section references need an edition.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-ecb": "The AES standard defines the block transformation used by the ECB exhibit; retain the edition when following a known-answer example reference.",
+          "panel-compare": "Compare the AES key-size choices with the fixed 128-bit block size shared by every AES variant."
+        }
+      }
+    },
+    {
+      "paperId": "CL11473",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendation for Block Cipher Modes of Operation: Methods and Techniques",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2001,
+      "venueOrPublication": "NIST Special Publication 800-38A, 2001 Edition",
+      "doi": "10.6028/nist.sp.800-38a",
+      "officialUrl": "https://csrc.nist.gov/pubs/sp/800/38/a/final",
+      "sourceVersion": "Final 2001 standard; a distinct initial public draft of Revision 1 was released December 9, 2026. Do not cite the draft as final.",
+      "sectionsRead": "§5.3; §§6.1–6.5; Appendices B–D; F.1.1 first ECB blocks and F.5.5 AES-256 CTR blocks.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Trace the mode-specific IV and counter requirements, the repeated-block property of ECB, and the known-plaintext condition when a counter repeats.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-ecb": "The ECB definition explains why equal plaintext blocks produce equal ciphertext blocks under one ECB key.",
+          "panel-cbc": "The IV requirements and Appendix C require an unpredictable CBC IV; Appendix D describes the mode’s error propagation.",
+          "panel-ctr": "Appendix B explains the uniqueness requirement on complete counter blocks and the known-plaintext consequence of a repeated block.",
+          "panel-ofb": "The OFB definition traces the output-feedback chain and requires a unique IV under the key.",
+          "panel-cfb": "The CFB definition and Appendix D connect feedback segment size with error propagation.",
+          "panel-compare": "Compare the five confidentiality modes and their IV, counter and error-propagation requirements.",
+          "attack-challenge": "Use the deterministic ECB block relation from the ECB definition inside the Challenge’s explicitly defined random-byte comparison game."
+        },
+        "nonce": {
+          "reveal": "Appendix B explains why a repeated counter block repeats a keystream block and how known plaintext exposes the corresponding other plaintext bytes.",
+          "outcomes": "Compare reused counter blocks with reused CBC IVs: they expose different information.",
+          "cbc-predictable": "The IV requirements and Appendix C distinguish CBC IV unpredictability from merely choosing a distinct value.",
+          "attack-challenge": "Apply the repeated-counter relation to the Challenge’s matching-length byte strings; the game’s random-byte oracle is defined by the lab."
+        }
+      }
+    },
+    {
+      "paperId": "CL615",
+      "identifierKind": "catalog PaperID",
+      "title": "Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm",
+      "authors": [
+        "Mihir Bellare",
+        "Chanathip Namprempre"
+      ],
+      "year": 2008,
+      "venueOrPublication": "Journal of Cryptology",
+      "doi": "10.1007/s00145-008-9026-x",
+      "officialUrl": "https://doi.org/10.1007/s00145-008-9026-x",
+      "sourceVersion": "Read the saved full manuscript dated July 14, 2007. It explicitly identifies ASIACRYPT 2000 as preliminary. Journal citation verified separately; journal pages are not the manuscript pagination. Catalog currently lists the conference DOI, also verified, 10.1007/3-540-44448-3_41.",
+      "sectionsRead": "§1.2; §1.4 opening; §4.3 including Theorems 4.3–4.4.",
+      "readDepth": "Selected sections only",
+      "claimScope": "The generic Encrypt-then-MAC guarantee assumes independent keys, a suitable encryption scheme and a strongly unforgeable MAC covering the complete ciphertext.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-cbc": "The Encrypt-then-MAC analysis studies Encrypt-then-MAC with independent keys and precise assumptions on encryption and the MAC.",
+          "panel-oracle": "Trace how authenticating the complete encryption output before decryption removes the unauthenticated input used by the padding oracle."
+        }
+      }
+    },
+    {
+      "paperId": "CL11469",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2007,
+      "venueOrPublication": "NIST Special Publication 800-38D",
+      "doi": "10.6028/nist.sp.800-38d",
+      "officialUrl": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "sourceVersion": "Final 2007 GCM standard. June 2026 wGCM page is a pre-draft consultation, explicitly with no actual draft document.",
+      "sectionsRead": "§7.1; §§8–8.3; Appendices A–B, with Appendix C scope checked.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Follow the complete GHASH input and changing tag mask, then compare nonce reuse with the finite authentication assurance and random-IV invocation limits.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-gcm": "Follow the GCM definition’s complete GHASH encoding and Appendix B’s finite authentication assurance.",
+          "forbidden-panel": "Appendix A explains why IV reuse destroys GCM’s authentication assurance; distinguish the key-wide H from each nonce’s tag mask."
+        },
+        "nonce": {
+          "outcomes": "Separate recovery of the GHASH authentication subkey from recovery of the AES encryption key.",
+          "algebra": "The GCM definition includes padded AAD, padded ciphertext and their lengths before combining GHASH with the nonce-dependent mask.",
+          "sources": "The IV-construction requirements state the aggregate invocation limits for the permitted IV-generation constructions."
+        }
+      }
+    },
+    {
+      "paperId": "CL230",
+      "identifierKind": "catalog PaperID",
+      "title": "Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS",
+      "authors": [
+        "Hanno Böck",
+        "Aaron Zauner",
+        "Sean Devlin",
+        "Juraj Somorovsky",
+        "Philipp Jovanovic"
+      ],
+      "year": 2016,
+      "venueOrPublication": "10th USENIX Workshop on Offensive Technologies (WOOT 16)",
+      "officialUrl": "https://www.usenix.org/conference/woot16/workshop-program/presentation/bock",
+      "sourceVersion": "Saved preprint is dated May 17, 2016; USENIX and the authors’ repository explicitly identify the WOOT16 publication. No DOI verified. Historical 2016 scan statistics are not current deployment counts.",
+      "sectionsRead": "Abstract; §2 GCM framing; §3 forbidden attack and candidate-root ambiguity; §3.1 scope.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Section 3 derives the repeated-mask polynomial and explains why general transcripts can leave several authentication-key candidates.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-gcm": "Section 3 derives the repeated-mask polynomial and explains why general GCM captures may leave several candidates for H.",
+          "forbidden-panel": "Compare the general polynomial attack with this equal-length, distinct one-block, full-tag demonstration and its known-plaintext rewrite."
+        },
+        "nonce": {
+          "outcomes": "Section 3 separates authentication-key recovery and tag forgery from recovery of the AES key.",
+          "algebra": "Compare the general polynomial equation and candidate ambiguity with the lab’s constrained single-block solver."
+        }
+      }
+    },
+    {
+      "paperId": "CL18894",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendation for Block Cipher Modes of Operation: The CCM Mode for Authentication and Confidentiality",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2007,
+      "venueOrPublication": "NIST Special Publication 800-38C (2004; errata update July 20, 2007)",
+      "doi": "10.6028/nist.sp.800-38c",
+      "officialUrl": "https://csrc.nist.gov/pubs/sp/800/38/c/upd1/final",
+      "sourceVersion": "Saved cover says May 2004, errata update July 20, 2007. Crossref year is 2007 for this corrected release; render both dates rather than silently choosing one.",
+      "sectionsRead": "Title/errata; §§5.2–5.4; Appendix A.1–A.2.2.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Appendix A connects nonce length, payload length, tag length and the encoded first block; the construction deliberately combines CBC-MAC and CTR.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-ccm": "Appendix A ties nonce length to the payload limit and defines all three associated-data length encodings."
+        }
+      }
+    },
+    {
+      "paperId": "CL1531",
+      "identifierKind": "catalog PaperID",
+      "title": "Side-Channel Attacks on Symmetric Encryption Schemes: The Case for Authenticated Encryption",
+      "authors": [
+        "John Black",
+        "Hector Urtubia"
+      ],
+      "year": 2002,
+      "venueOrPublication": "11th USENIX Security Symposium (USENIX Security 02)",
+      "officialUrl": "https://www.usenix.org/conference/11th-usenix-security-symposium/side-channel-attacks-symmetric-encryption-schemes-case",
+      "sourceVersion": "Saved USENIX proceedings copy. No DOI verified; bounded Crossref title search returned unrelated works, while USENIX supplies the canonical authors/title/year/venue.",
+      "sectionsRead": "Title/abstract; §1; §3 CBC-PAD attack, query-cost discussion and padding-length improvement; opening §4.",
+      "readDepth": "Selected sections only",
+      "claimScope": "A padding-validity response can become a decryption oracle; compare the basic byte-guess procedure with the paper’s improvement and its integrity requirement.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-cbc": "The paper explains why unauthenticated encryption plus a validity signal can reveal plaintext through chosen-ciphertext queries.",
+          "panel-oracle": "Section 3 reviews the CBC padding-oracle attack and improves its query cost; compare its assumptions with this local Boolean oracle."
+        }
+      }
+    },
+    {
+      "paperId": "CL18215",
+      "identifierKind": "catalog PaperID",
+      "title": "A Concrete Security Treatment of Symmetric Encryption",
+      "authors": [
+        "M. Bellare",
+        "A. Desai",
+        "E. Jokipii",
+        "P. Rogaway"
+      ],
+      "year": 1997,
+      "venueOrPublication": "Proceedings 38th Annual Symposium on Foundations of Computer Science",
+      "doi": "10.1109/sfcs.1997.646128",
+      "officialUrl": "https://doi.org/10.1109/SFCS.1997.646128",
+      "sourceVersion": "Saved IEEE proceedings copy has copyright 1997. Crossref omits publication year but supplies event SFCS-97 and pages. Authors are retained in the verified initialed form. Catalog OCR title/year/byline are wrong; no catalog mutation performed. Paper’s random world encrypts random plaintext, unlike the lab’s fresh uniform ciphertext-string world.",
+      "sectionsRead": "Opening/byline; §2.2 real-or-random definition; §4.3 CBC, especially CBC WITH COUNTERS.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Separate the paper’s concrete CPA definitions from the lab’s explicit random-byte game, and see why a predictable CBC IV permits chosen-plaintext compensation.",
+      "exhibitNotes": {
+        "aes": {
+          "panel-cbc": "The CBC analysis shows why predictable counter IVs can undermine CBC under chosen-plaintext attack.",
+          "attack-challenge": "Compare the paper’s random-plaintext encryption experiment with this Challenge’s separately defined random-ciphertext-byte oracle."
+        },
+        "nonce": {
+          "cbc-predictable": "The CBC-with-counters attack compensates for a known next IV by choosing the first plaintext block.",
+          "attack-challenge": "Keep the paper’s random-plaintext definition separate from this Challenge’s explicit random-byte comparison world."
+        }
+      }
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "ARX-1207.0269v2",
+      "title": "Breaking the Estream Finalists and AES Modes of Operation Faster than Exhaustive Search",
+      "decision": "exclude",
+      "reason": "Time-memory-data tradeoffs and attack-resource models differ from the small repeated-block ECB experiment."
+    },
+    {
+      "rank": 2,
+      "paperId": "EP2006-0271",
+      "title": "Modes of Encryption Secure against Blockwise-Adaptive Chosen-Plaintext Attack",
+      "decision": "background",
+      "reason": "Blockwise-adaptive CPA is related to CBC history; use the defining NIST mode standard and BDJR for current CBC conditions rather than adding an unimplemented game."
+    },
+    {
+      "rank": 3,
+      "paperId": "CL1813",
+      "title": "Pushing to the limits: SNOW-Axn – a fast AEAD stream cipher in aggregated mode",
+      "decision": "exclude",
+      "reason": "SNOW-Axn is a different stream/AEAD construction, absent from this lab."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL2278",
+      "title": "SCMAC and LOL2.0: An AEAD Design Framework and A New Version of LOL Stream Cipher Design Framework",
+      "decision": "exclude",
+      "reason": "SCMAC and LOL2.0 are new constructions absent from this lab."
+    },
+    {
+      "rank": 5,
+      "paperId": "CL1870",
+      "title": "AES-LBBB: AES Mode for Lightweight and BBB-Secure Authenticated Encryption",
+      "decision": "exclude",
+      "reason": "AES-LBBB is a distinct proposed mode; it does not establish current ECB/CBC/CTR/GCM/CCM claims."
+    },
+    {
+      "rank": 6,
+      "paperId": "CL1531",
+      "title": "Side-Channel Attacks on Symmetric Encryption Schemes: The Case for Authenticated Encryption",
+      "decision": "selected",
+      "reason": "Direct source for the padding-validity oracle, its query-cost model, and the need for ciphertext integrity."
+    },
+    {
+      "rank": 7,
+      "paperId": "CL2075",
+      "title": "SAEB: A Lightweight Blockcipher-Based AEAD Mode of Operation",
+      "decision": "exclude",
+      "reason": "SAEB is a different lightweight AEAD, absent from the lab."
+    },
+    {
+      "rank": 8,
+      "paperId": "CL875",
+      "title": "AES-Based Authenticated Encryption Modes in Parallel High-Performance Software",
+      "decision": "background",
+      "reason": "Historical platform-specific parallel software measurements do not justify the lab's browser timing or universal CCM performance statements."
+    },
+    {
+      "rank": 9,
+      "paperId": "EP2014-0912",
+      "title": "Low-Cost Concurrent Error Detection for GCM and CCM",
+      "decision": "exclude",
+      "reason": "Concurrent hardware error detection is not an exhibit or attacker model in this lab."
+    },
+    {
+      "rank": 10,
+      "paperId": "CL1795",
+      "title": "Duel of the Titans: The Romulus and Remus Families of Lightweight AEAD Algorithms",
+      "decision": "exclude",
+      "reason": "Romulus/Remus and their nonce-misuse models are not implemented here."
+    },
+    {
+      "rank": 11,
+      "paperId": "EP2012-0623",
+      "title": "Impossible plaintext cryptanalysis and probable-plaintext collision attacks of 64-bit block cipher modes",
+      "decision": "background",
+      "reason": "Addresses near-birthday attacks especially for 64-bit block ciphers; current AES uses 128-bit blocks and deliberately repeated counters/blocks."
+    },
+    {
+      "rank": 12,
+      "paperId": "CL6060",
+      "title": "Forkcipher-Based Committing Security from Explicit Collision Security Assumptions",
+      "decision": "exclude",
+      "reason": "Forkcipher context commitment is a different construction and property from the displayed modes."
+    },
+    {
+      "rank": 13,
+      "paperId": "CL2516",
+      "title": "Lightweight Authenticated Encryption Mode Suitable for Threshold Implementation",
+      "decision": "exclude",
+      "reason": "Threshold implementation of PFB variants is a different mode/hardware side-channel topic."
+    },
+    {
+      "rank": 14,
+      "paperId": "CL1845",
+      "title": "Lightweight Authenticated Encryption Mode of Operation for Tweakable Block Ciphers",
+      "decision": "exclude",
+      "reason": "PFB for small tweakable block ciphers is not a displayed AES mode."
+    },
+    {
+      "rank": 15,
+      "paperId": "CL1803",
+      "title": "LM-DAE: Low-Memory Deterministic Authenticated Encryption for 128-bit Security",
+      "decision": "exclude",
+      "reason": "LM-DAE is unimplemented; its deterministic AE security cannot be transferred to the displayed GCM/CCM."
+    },
+    {
+      "rank": 16,
+      "paperId": "CL960",
+      "title": "Online Authenticated-Encryption and its Nonce-Reuse Misuse-Resistance",
+      "decision": "background",
+      "reason": "Important limits of online nonce-misuse resistance, but no OAE definition or construction is taught here."
+    },
+    {
+      "rank": 17,
+      "paperId": "CL5911",
+      "title": "Associated-Data Correlations in Eevee: Deterministic Forgeries against Nonce-Misuse Security",
+      "decision": "exclude",
+      "reason": "Eevee/Umbreon/Espeon associated-data attacks target absent constructions."
+    },
+    {
+      "rank": 18,
+      "paperId": "CL6380",
+      "title": "HCTR^{++} : A Beyond Birthday Bound Secure HCTR2 Variant",
+      "decision": "exclude",
+      "reason": "HCTR++ is a separate research mode and assumptions; it is not an update to the executed AES mode implementations."
+    },
+    {
+      "rank": 19,
+      "paperId": "CL1738",
+      "title": "Dumbo, Jumbo, and Delirium: Parallel Authenticated Encryption for the Lightweight Circus",
+      "decision": "exclude",
+      "reason": "Elephant/Dumbo/Jumbo/Delirium are absent modes."
+    },
+    {
+      "rank": 20,
+      "paperId": "CL855",
+      "title": "A High Throughput/Gate AES Hardware Architecture by Compressing Encryption and Decryption Datapaths --- Toward Efficient CBC-Mode Implementation",
+      "decision": "background",
+      "reason": "Hardware datapath speed/area is platform-specific, not evidence for this browser lab's performance claims."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "OWNER DECISION AT REVIEW: identical first-block captures can make H recovery fail; the current catch substitutes zero and displays it as recovered. Report insufficient information rather than claiming a recovered zero key. This changes exhibit recovery behavior; no approval or repair is asserted here.",
+    "Preserve existing AES/mode algorithms, byte conventions, game outcomes and KATs. Keep the mode/security conditions and chosen-message assumptions explicit."
+  ],
+  "challengeAndMigrationContract": "Existing owning challenge; migrate its actual per-game semantics and preserve current test assertions. This packet supplies sources, not the shared adapter.",
+  "savedCopyIdentityEvidence": "Provider-extracted saved text and provider checksums; raw PDF hashes not independently recomputed in this pass."
+}

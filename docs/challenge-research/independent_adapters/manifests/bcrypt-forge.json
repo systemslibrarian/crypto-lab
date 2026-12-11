@@ -1,0 +1,289 @@
+[
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/.github/dependabot.yml",
+    "sha256": "737a284b48e4944c43102233ec970bfa9326b4da79309ab322fe65a64e08f3ad"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": ".github/workflows/deploy-pages.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/.github/workflows/deploy-pages.yml",
+    "sha256": "337ffb840785ba6700799584af03866df1b09976a162300f89dd5e71cd9b64b7"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/AGENTS.md",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/README.md",
+    "sha256": "13f59e48386caad585f060da0107a795d9ad37fb4c82e9d788892521d3ac1d48"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "brief-extension.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/brief-extension.md",
+    "sha256": "e02329e490f0290018bcf736396f6adc16bbe3a064767603d922a8911e675580"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "docs/attack-challenge.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/docs/attack-challenge.md",
+    "sha256": "bf3e996fa46af3e9eaa077efd92c4575cdb07ca40b2382543bd840b5bbaee8b8"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "docs/evidence/student-challenge-mutations.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/docs/evidence/student-challenge-mutations.json",
+    "sha256": "544df28b6b6bda6a7ba5785dfa3ad80e5b7811e251c88a673ac31b09619d3901"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/e2e/a11y.spec.ts",
+    "sha256": "7eaca24a8ee95257c84fad8d980d17eab25061c892e76fc04d83d71ec4d5a7a5"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/e2e/claims.spec.ts",
+    "sha256": "0ca83d5a6fa83769bf90f752e3311b11e01eb40bd6217678281b367d4013052b"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "e2e/comparison-state.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/e2e/comparison-state.spec.ts",
+    "sha256": "6789f2dea6f65be0ceecddf68d856278f7fbf4144978d40f2cb1ded667a165d6"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/e2e/control-names.ts",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "e2e/hidden-attribute.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/e2e/hidden-attribute.spec.ts",
+    "sha256": "212470421aa553aa13c36e00494aaa53d4e3fa0e25de64b4c287fbb34d7a3c4f"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "e2e/research-review.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/e2e/research-review.spec.ts",
+    "sha256": "9e7285047e2a6703385b9cfdff38a1e46bb5bd78c1e9881108a079d605fb3bb9"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "e2e/student-challenge.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/e2e/student-challenge.spec.ts",
+    "sha256": "fe65ba016cbd4adab4f460e6862d78e8bb014cfa035ae2cb457738291c2eec1d"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "e2e/theme.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/e2e/theme.spec.ts",
+    "sha256": "233aae1d11b48e1f4db3fbfe7362e06b8b0503e91bafe2d089740b1ae958470f"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "extension-handoff.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/extension-handoff.md",
+    "sha256": "f82ee4af1ed5cf1619fe6023ee7c59b1341d263c44c90ae389bd70f87f0e4f5c"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/index.html",
+    "sha256": "3c6b1fdd6a23b3ca42b994bbca1a4dbd319693f6eb164641a52f81090d8ac15a"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "mutation-evidence.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/mutation-evidence.json",
+    "sha256": "9f22a1717a0b52354439417e1f0157c7f4694332a00fdf863d26aa3db4c94aaa"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "mutations/check-student-challenge.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/mutations/check-student-challenge.mjs",
+    "sha256": "787c2fe6da27d404133395a1f5af29426112726ca4c5f5f6eafc292a5ab9b2a2"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/package-lock.json",
+    "sha256": "8e89e8600a0498e3cdcb3f8510bff0c4e05cc88f0eca90f38e9bd654b51fa8ef"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/package.json",
+    "sha256": "138be0cb97ccb7759252a9af6371720e9f597837b4438743961e666f38f95b87"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/playwright.config.ts",
+    "sha256": "58c3de84cabfc9b210c27d511d925298148f17e8dee18b48da7db1d8399d8e4a"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "scripts/check-runner-pin.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/scripts/check-runner-pin.mjs",
+    "sha256": "2623f3e7004b62baae1261121ccb1f4c1704ce6d5eb8f34631be9bec7f8106a9"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "shipping-evidence.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/shipping-evidence.json",
+    "sha256": "45d9b666f5ae7eb53d5b44e8cf973ff76e534af8c2cbab2951737bca6a4c74c0"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/bcrypt.integration.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/bcrypt.integration.test.ts",
+    "sha256": "f83b841e537b843e39a2d3bb8e00d4b46e9f57148f44c035134027b3c35e2232"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/crack-challenge.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/crack-challenge.test.ts",
+    "sha256": "c3e1fe97de0e3781337cba644fe02a326ae902783efc771b3958502247466eea"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/crack-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/crack-challenge.ts",
+    "sha256": "e599506a06438d7cfde01a43099427937c20285263291113d4831b87fc544311"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/crypto-client.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/crypto-client.ts",
+    "sha256": "9277ca9378c815239394dc267e00e9c62932b9e2e641a794360a88a0bb18d955"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/crypto-worker.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/crypto-worker.ts",
+    "sha256": "5e8f6c4d201f853fd6da0c27169ecec9abc25f07d8b7eaffffcc2d877865b923"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/exhibits.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/exhibits.ts",
+    "sha256": "051f33de158d468571055a364cfff326531863e2b69cff65c1441b2295ca0247"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/lib.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/lib.test.ts",
+    "sha256": "2d3ee67d18522bf8cdfc9b566724141178f713cc72ea8ee1f4c15a9c47c945a6"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/lib.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/lib.ts",
+    "sha256": "a447e7cc30a770abe99f548428e9a5bcf7c59d9a7cab5b738aa5a6373a1398e8"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/main.ts",
+    "sha256": "e9e22b9f09a0f8ed37ef4d051462e8b469c0dca2d65340a092829e707b595ea5"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/student-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/student-challenge.ts",
+    "sha256": "5c6f4a65993df8a78b80d704e6521859a2b9421d885d398946e61c0ae2ea0553"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "src/vite-env.d.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/src/vite-env.d.ts",
+    "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "styles/main.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/styles/main.css",
+    "sha256": "f64d05aaf664de30ed9104547e2de24307be791ec5e2747ae7f8be01b217cc41"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "tests/publish-request.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/tests/publish-request.node.mjs",
+    "sha256": "fb30c85997636caf8bbd11e1176e0a87fcd6dcc50b9e1c122b23656e851dfd2b"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "tests/runner-pin.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/tests/runner-pin.node.mjs",
+    "sha256": "724517bcf8fb44e0e6c81f52b69509750c13119d9dc87a30beb78f6d5f4140c9"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "tests/teaching-copy.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/tests/teaching-copy.node.mjs",
+    "sha256": "a69abe1d2c7e59177a8dd08d1adf124ae3d7769551791332f2d2af15ddf0318a"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/tsconfig.json",
+    "sha256": "fdac6f48046b83e9141dbe6beae65fe58ccc8296a858e7dfa5d74ce272d9cae8"
+  },
+  {
+    "lab": "bcrypt-forge",
+    "commit": "86d081ef9413ce670b1ca548c719b9bba3604ab1",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-bcrypt-forge/86d081ef9413ce670b1ca548c719b9bba3604ab1/vite.config.ts",
+    "sha256": "8221f2e6caf5643fae98103e480bf5459d2ed6ea517d8428e5fa1560e0b8593f"
+  }
+]

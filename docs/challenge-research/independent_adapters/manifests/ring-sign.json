@@ -1,0 +1,254 @@
+[
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/.github/dependabot.yml",
+    "size": 1411,
+    "gitBlob": "9a31a9e3ab65993a33f1df4985907da624966702",
+    "sha256": "bf2f51c491958521c2d9e24b8483bfd7f6e09f8cc716be765be035f2e1eec32e"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": ".github/scripts/bump-type.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/.github/scripts/bump-type.mjs",
+    "size": 3262,
+    "gitBlob": "b080a8f91821a3620eef45df2c0b257d47952c6c",
+    "sha256": "1a2646ff3093a527bc13383befa532a8b456fc438b17729874cd82f471738772"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": ".github/workflows/pages.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/.github/workflows/pages.yml",
+    "size": 7190,
+    "gitBlob": "0da14f5b6d2893f207ed2f5bb69fa6c380b3536b",
+    "sha256": "b1dfb7d43b6be916477b3d0b3c7bc1e3b6896b4a2abfac0ff9375a711a6651cb"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/AGENTS.md",
+    "size": 1527,
+    "gitBlob": "7216f1ac136cdbed559edb639b992478cff7ca78",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/README.md",
+    "size": 6273,
+    "gitBlob": "b7b96cacbeb180525c7395fc6b8a741b759df303",
+    "sha256": "f997b7e13c2e5ef230818589d6454743f50b385bfd5081d445a57b0647392b00"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/e2e/a11y.spec.ts",
+    "size": 2404,
+    "gitBlob": "4618a008ef466a97f406b1a07f801e22dda600ce",
+    "sha256": "1a7c7e50966332d41dceebdb17b290ece69fa1edb11027b2f0e3d62882dbf655"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/e2e/claims.spec.ts",
+    "size": 32873,
+    "gitBlob": "c6cef186d8eaa7f8fbac2ae24ab8d01d5ea1c9a8",
+    "sha256": "d319f264c2f19df57b40bc5e3a76875be22f41ba1a2d94a455b054085abfa626"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/e2e/contrast.ts",
+    "size": 37496,
+    "gitBlob": "9cb16a319154fe3fe0623fad1e8613852370edc5",
+    "sha256": "fac9fdd385e02c8ae573b5b0c1606b82e509ea2970f8285f443cfad23b806691"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/e2e/control-names.ts",
+    "size": 6285,
+    "gitBlob": "acce691825dfa4d96a0a0ad49cb7cf82da747458",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "e2e/gate.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/e2e/gate.ts",
+    "size": 48439,
+    "gitBlob": "1d8c11a102aea769f6b3ba047b935ce354ebee4d",
+    "sha256": "e4c8d6a5f9f69c979cd144d897f8884e0d31dc1bac9646d5c8bb48a1c0652abb"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "e2e/identity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/e2e/identity.ts",
+    "size": 3536,
+    "gitBlob": "62b8670fa09cdc9fb5df15f369569ed56f0a7b1e",
+    "sha256": "1d741503e51c22936ab461c554b201110174df8d2ece56a2218bd23447b17a71"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "e2e/nontext-baseline.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/e2e/nontext-baseline.ts",
+    "size": 2375,
+    "gitBlob": "3103f3a12677826005c8df80303bce5e75aff429",
+    "sha256": "e4f48a71d75152dd6c0a019414d3d5222faeed803e6d24a067f3ddef75d26df7"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "e2e/nontext.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/e2e/nontext.ts",
+    "size": 28149,
+    "gitBlob": "1916e6be97fc0ea53245460ebebcc1415a918b2c",
+    "sha256": "3043a0c37ea47a4fcf199de016cef2e47e31b89b6ed400fdd4ae0d8b42b44afa"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/index.html",
+    "size": 8868,
+    "gitBlob": "870738796f808e27f864f2ae7c954dd4eea3188d",
+    "sha256": "bf1c97a441278bdc3c43e67b37845efe5ebb400b0d1a3a2bfa0fe31bac04d129"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/package-lock.json",
+    "size": 51972,
+    "gitBlob": "d4c88f7a8a2b9c314f377dee2a890d08cfc6e1f2",
+    "sha256": "2f88bf8b38f642a44a3735b21c3674b77f38600ac1916f66cbfe2bd8642a0ae6"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/package.json",
+    "size": 919,
+    "gitBlob": "cd25b02503d4c1b38a38d78099957e98cfbf71ed",
+    "sha256": "e94e281206c9e2add21953fa71d09fe56ef2e95482e8ce8d7bc77ed88c846693"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/playwright.config.ts",
+    "size": 1065,
+    "gitBlob": "54320096678546394bc02d1246b9e9dd9ef9beae",
+    "sha256": "e635f6014e1831725c4989ed322a7acb7f9c78175862b668e3fed54028a90280"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "src/group.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/src/group.test.ts",
+    "size": 7415,
+    "gitBlob": "797186edb83b62b147086bebe18337a08cc0fb6c",
+    "sha256": "0a4b40746170f26cd1c73617a8f686f7a699a699802d144364d97b813b33d5d3"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "src/group.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/src/group.ts",
+    "size": 9205,
+    "gitBlob": "836a533f029eed3d0d7d77646bef946094fd71a0",
+    "sha256": "90e5bc456cf5335abc92fb4d013c5a366b7457c1022a20b346439ac4e4e0f135"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/src/main.ts",
+    "size": 67118,
+    "gitBlob": "008fab50436010cf1057a53f157d357db7376f57",
+    "sha256": "5373f780636a8b996ecaf6854f0e55334f6da7768e7f443ae58fb74b6642b578"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "src/ring.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/src/ring.test.ts",
+    "size": 19458,
+    "gitBlob": "c6953249ac8a5d1fec0ff8c23eb1bf78bc5d40cf",
+    "sha256": "df49a741f5c8b55cfa0b32b5e9c05a63a683779a4e1b94b1c93c835fab298023"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "src/ring.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/src/ring.ts",
+    "size": 16673,
+    "gitBlob": "87947faa0aa067761fd697540fe5518be8f87d86",
+    "sha256": "0c8a61ed138bae4466d2d5aadb3d5e8a413980fc0283e54b86fce7681835c411"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/src/style.css",
+    "size": 26898,
+    "gitBlob": "6406d1331d30479b9e1c324366a68a38586e4293",
+    "sha256": "f3cc7f46da4073a059263cea8dac7bd16ad9dddb83ad3161bd07acdd92fa1e57"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "tests/maintenance-controls.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/tests/maintenance-controls.node.mjs",
+    "size": 5639,
+    "gitBlob": "462cd7ff527ffc06dde252d18a1e605fe1c59363",
+    "sha256": "77c7e80152792e125b69f42a9ce0e199c07341e27217ffacc665b1298358992d"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "tests/publish-request.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/tests/publish-request.node.mjs",
+    "size": 2326,
+    "gitBlob": "17557e035c90f7de54aa7f546d46e36cf6dbc243",
+    "sha256": "c12ec9dc06aee5ed2a35371cc296dc79bb1a32ce91f2737ef11181e2a1155898"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/tsconfig.json",
+    "size": 538,
+    "gitBlob": "bc7a940954d60c0cf364ad27a97210f970abf431",
+    "sha256": "7e8a5961f37b16a8a5b0be8318977ed1987f6927c604fe7853a31d65d6647992"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "verification/manifest.yaml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/verification/manifest.yaml",
+    "size": 3454,
+    "gitBlob": "d72e3d68aee15997e0358646dc613f9e7df854d9",
+    "sha256": "0a8d7dc6e32d3e9c3a1deadf03c908e6cc7cf0ddaf6d40cb9f47b76d29425cdf"
+  },
+  {
+    "lab": "ring-sign",
+    "commit": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ring-sign/60c8be2462fccad520f3492be7b7485ca0dc8dc1/vite.config.ts",
+    "size": 585,
+    "gitBlob": "e2f2440fa6ca2a49014cc60e90cb3aa8cd575dd7",
+    "sha256": "805c7f587d79578584eb8550568d0c79ae83a295d50edce60ad217b4ed6b49bf"
+  }
+]

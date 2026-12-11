@@ -1,0 +1,408 @@
+[
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/.github/dependabot.yml",
+    "sha256": "ca9cb723ad70868bd28a7d3032713b75cf21cba78b748017d6921df388cc4d52"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": ".github/workflows/codeql.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/.github/workflows/codeql.yml",
+    "sha256": "4fc99c1e41a53b47d8c596095c80e7bf02599dd0709996a4580357841aa27447"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": ".github/workflows/pages.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/.github/workflows/pages.yml",
+    "sha256": "d98f28a5fb7a3233eabbc9a5bc434e95a0a558fe232979084679fead6053d187"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/AGENTS.md",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "CONTRIBUTING.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/CONTRIBUTING.md",
+    "sha256": "21dd05c85b48fe693177e3c8f715c3bc053993379a81673a22079fb624b8feb6"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/README.md",
+    "sha256": "6d4f5ad889e9f25c463ae4a9386ed63cfabcfb4e8776c860cadaceefc93cbe0a"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "SECURITY.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/SECURITY.md",
+    "sha256": "e68a178e49a9c2cfbb2b55c09936b9edba3aa0fbe792156477706cf8ef609625"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "docs/a-d-04-brief.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/docs/a-d-04-brief.md",
+    "sha256": "1b1b959e16501e45368219e8c42fb0ddc41de987d5bd5f11e8517b68939ace86"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "docs/attack-challenge.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/docs/attack-challenge.md",
+    "sha256": "49883a75a68287dd9d34a97a560b6ae0ff5feb7dd4585c5733b7cb51ffe6b936"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "docs/evidence/student-challenge-mutations.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/docs/evidence/student-challenge-mutations.json",
+    "sha256": "18e54bb2a0621b4d8667aebaf1133b1eef00df314edfbc9ff1a7141b8506a1ec"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/e2e/a11y.spec.ts",
+    "sha256": "c5c664f5eee0c0854983e87279f479453f46f056bd8a007e941c22da37546e42"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/e2e/claims.spec.ts",
+    "sha256": "8346a00fc11393fc6a0cb59097d79708c1d9a9d768dc9e9f2de5111eea75fba3"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/e2e/contrast.ts",
+    "sha256": "c3916e521c8da77a75627bbf8d968d8134f2c1be085a93cac24356f8712b565b"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/e2e/control-names.ts",
+    "sha256": "48c1bda954b768b3cce711c338028d4eb21f1df7347a67b5d1036ea3fc6e4a50"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "e2e/gate.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/e2e/gate.ts",
+    "sha256": "31d6c26315c07aea558e1aad88ae5e8faca9bce48cf7a80021e3203d0d9197f9"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "e2e/nontext-baseline.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/e2e/nontext-baseline.ts",
+    "sha256": "39eaec79c5dc9d6656a80c8d896f5fbfdd5b303bd579913ef95626e8f7057c3b"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "e2e/nontext.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/e2e/nontext.ts",
+    "sha256": "26206034a1ad46a07d25772540a9f9ae3159bba7314e3b41740982ca0ec0e978"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "e2e/student-challenge.claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/e2e/student-challenge.claims.spec.ts",
+    "sha256": "e77955df7fdfb59548ac77249c6922da098cddb6bd2d291f1a1d28dda70b8650"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "eslint.config.js",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/eslint.config.js",
+    "sha256": "496dd64d52f2c515ca5c03c39ce4f0d2f26cdc1113d02349e5f1a3959c17bf52"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/index.html",
+    "sha256": "3b7078fc5e5097f6227214b0688207493784d38b5840ee96892b1e4f961d4a67"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "mutations/check-student-challenge.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/mutations/check-student-challenge.mjs",
+    "sha256": "f5ad806eb0b9c80196835c3a410b662d24a869aea8a7a87a2c781a472c19b160"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/package-lock.json",
+    "sha256": "d8bccf1c188dec9700fa0bbf0f1e007df9dcb948730684c4b438af8fe1752878"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/package.json",
+    "sha256": "e1797402b5264f711dcaf5c475592fd8c4eebfea872db995bb5c166c8e994fa9"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/playwright.config.ts",
+    "sha256": "be843ed258bc2baf0c45c5802bab40b1dc5e097509ba19e11bc37fd6a5fd9b55"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "scripts/check-runner-pin.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/scripts/check-runner-pin.mjs",
+    "sha256": "e8bc013914b162d1cb870c3790ced72b36405a57d21945f2746a6995e55ce90b"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "scripts/claim-mutations.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/scripts/claim-mutations.mjs",
+    "sha256": "21cc0123085d95b1386e6470ba58ef692070f75dbfc965cd18551fc9c4b69634"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "scripts/verify-build.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/scripts/verify-build.mjs",
+    "sha256": "1adbe3c51fa313c2f400480375f56e19dfb4e31bcc87cb002990def0f832e1ad"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/bytes-graph.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/bytes-graph.test.ts",
+    "sha256": "f3218bb2ffa0114800f6c62b1a9dcd1021cd69ba3354b1ee1dc31fcb692a2f50"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/bytes.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/bytes.ts",
+    "sha256": "5df94b34527243e4d7e9459f462a9000b28ba7b08cc7743466d10b53bf8bbfc3"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/commitment.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/commitment.test.ts",
+    "sha256": "67471eb2745dfe3754420fead1de1c909a0fa2c01a5a1637389f9f7a4544e964"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/commitment.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/commitment.ts",
+    "sha256": "27b0b5dc99b91f947d0ef2e2b1a905f63267ff5fdbe6e8ded7ba6d1dc654829a"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/failures.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/failures.test.ts",
+    "sha256": "8232b48c3493bfcc4a93397f76fee02c6bbc65bf281e589b2934b0444ddab4dd"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/failures.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/failures.ts",
+    "sha256": "5bc54a4ba6477d77a76fb555b18441462466a573f3d4774e436c040001401120"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/graph.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/graph.ts",
+    "sha256": "101aa5b87682a8d5f16f91b2d7c2aecc0a7c62c4c0f0f1a36ecc28cfae2e57c4"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/index.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/index.ts",
+    "sha256": "cf95530c1fb510a60cb68befa08cfca4cf4faedc5095be95ba832b36e344a839"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/round.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/round.test.ts",
+    "sha256": "2da2035d015066aacc875d20a4491121e9dc224958760abbda053b0a58400b4c"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/round.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/round.ts",
+    "sha256": "c338b3f5ec7e5e8ccfbc6f3f8ce7663bc70f41f66a5987089c1c5471b5f680a5"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/sender-challenge.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/sender-challenge.test.ts",
+    "sha256": "394fa70b839980274c79d8439252954c890e2fcffda3fb0570c6ff013b6a004b"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/sender-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/sender-challenge.ts",
+    "sha256": "848eef35727af990b375b7c9deb19a060e072384a16169baef157ba6ea0e1b59"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/view.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/view.test.ts",
+    "sha256": "7bee18befefa694672e4ecb81422ad521c645c8fcf247730f670e0a6aeac77e1"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/dcnet/view.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/dcnet/view.ts",
+    "sha256": "20bd051970fc1e0cb784e7ccf2e1cd0364d2242011a88f3d009ef56aa85f8785"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/main.ts",
+    "sha256": "b7257c92515faf8c771c74dff7a88b23d803e11f047c22f7ed6880fc5a882be3"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/student-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/student-challenge.ts",
+    "sha256": "79c8b5e67a40464fbe14fce0b8d0e223bd0a2fe1830bac3b9cba842a9c5bd2c6"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/style.css",
+    "sha256": "1beae7e5a24ce4b8e183f8e7b54f55cd6a7bd7f5d7e8b300c3cb39a8a8b8f3ad"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/app.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/app.ts",
+    "sha256": "5d73ff67c91b2a552c607d2b3f00da7c209dc23b1c7d9d5b90184b8a0512265b"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/collisions.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/collisions.ts",
+    "sha256": "0bbffcb588f3957a979d383456549d12b604e4b6555be58ab97947ba4e62e9a7"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/disruption.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/disruption.ts",
+    "sha256": "28e195d36d3e4c1286fe79730e8773303538aba1d2fbcd784373a214e7c89632"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/dom.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/dom.ts",
+    "sha256": "a261b460885e9db75f8f1ea072e5d2f9ff53ec849959d49cd3080606c9e80245"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/model-adapter.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/model-adapter.ts",
+    "sha256": "4c4fbbbae1b4f62907ee5d6cb860b085df887e48ffeff9ba0f1ca5928d4b229b"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/reuse.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/reuse.ts",
+    "sha256": "ac43e7acf0da97c8b2873ae3cd4582121fd30d5e939add1478420922a90bec11"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/round.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/round.ts",
+    "sha256": "90e4e955e04e5908af2742d5db7af1c93af61d66e76a5b5b3891c7ff674da850"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/types.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/types.ts",
+    "sha256": "ebaa7619782b4b3d24bdfec177fef3bd87084fef30879f2cfd14c7116f7a373b"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "src/ui/views.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/src/ui/views.ts",
+    "sha256": "287dfa3208862cdab5a004f7e02e37ae3a488dcc4144216ea9ad32d373442b60"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "tests/runner-pin.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/tests/runner-pin.node.mjs",
+    "sha256": "fc6490ff2f880cac9505b20239d4feb5a0d08304d2e48e19e6a8c616d813960f"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "tsconfig.e2e.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/tsconfig.e2e.json",
+    "sha256": "a82f6a4e4c22d936944909802b5dec8014c37ceab23722ef5a3141c22a17d34b"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/tsconfig.json",
+    "sha256": "1b070f5444a3b4477e1775a26af412b74d67419f542a739d2c038a34b458c6fc"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/vite.config.ts",
+    "sha256": "abf0dea587802f451412c1f49077c03f570cc4f50aee765cb2f5b7e7b4ab3c6f"
+  },
+  {
+    "lab": "dc-net",
+    "commit": "6027e48ea1e3c5527b39c591e0c3140bae4f2de8",
+    "path": "vitest.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dc-net/6027e48ea1e3c5527b39c591e0c3140bae4f2de8/vitest.config.ts",
+    "sha256": "a1895a01868605bcb822305f79843f8970246cef1d2a7dca9fa28c6a0c6c8e06"
+  }
+]

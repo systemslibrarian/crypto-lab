@@ -1,0 +1,162 @@
+{
+  "method": "Independent Python standard-library arithmetic; no repository code imported or executed.",
+  "groups": [
+    {
+      "name": "small",
+      "p": 601,
+      "a": 3,
+      "b": 2,
+      "generator": [
+        0,
+        222
+      ],
+      "order": 599,
+      "fieldPrime": true,
+      "orderPrime": true,
+      "independentPointCount": 599,
+      "multiples": {
+        "1": [
+          0,
+          222
+        ],
+        "2": [
+          527,
+          79
+        ],
+        "598": [
+          0,
+          379
+        ],
+        "599": null
+      },
+      "sampler": {
+        "span": 598,
+        "acceptBelow": 4294966962,
+        "rejectFrom": 4294966962,
+        "firstDrawZeroReturns": 1,
+        "lastAcceptedDrawReturns": 598,
+        "drawFFFFFFFFRejected": true
+      }
+    },
+    {
+      "name": "medium",
+      "p": 65029,
+      "a": 2,
+      "b": 5,
+      "generator": [
+        0,
+        19672
+      ],
+      "order": 64621,
+      "fieldPrime": true,
+      "orderPrime": true,
+      "independentPointCount": 64621,
+      "multiples": {
+        "1": [
+          0,
+          19672
+        ],
+        "2": [
+          13006,
+          26362
+        ],
+        "601": [
+          59168,
+          64357
+        ],
+        "736": [
+          7219,
+          50937
+        ],
+        "737": [
+          61820,
+          35753
+        ],
+        "64620": [
+          0,
+          45357
+        ],
+        "64621": null
+      },
+      "sampler": {
+        "span": 64620,
+        "acceptBelow": 4294903680,
+        "rejectFrom": 4294903680,
+        "firstDrawZeroReturns": 1,
+        "lastAcceptedDrawReturns": 64620,
+        "drawFFFFFFFFRejected": true
+      }
+    }
+  ],
+  "bsgsCoverage": [
+    {
+      "n": 64621,
+      "budget": 600,
+      "m": 255,
+      "babyAdditions": 254,
+      "buildMAdditions": 14,
+      "remainingGiantAdditions": 332,
+      "positiveSecretCoverage": [
+        1,
+        64620
+      ],
+      "coveredSecrets": 64620,
+      "totalSecrets": 64620,
+      "successProbability": 1.0,
+      "worstAdditionCountBeforeCoveredMatch": 521
+    },
+    {
+      "n": 64621,
+      "budget": 64,
+      "m": 16,
+      "babyAdditions": 15,
+      "buildMAdditions": 4,
+      "remainingGiantAdditions": 45,
+      "positiveSecretCoverage": [
+        1,
+        736
+      ],
+      "coveredSecrets": 736,
+      "totalSecrets": 64620,
+      "successProbability": 0.011389662643144538,
+      "worstAdditionCountBeforeCoveredMatch": 64
+    }
+  ],
+  "walkCoverage": {
+    "small": [
+      598,
+      598
+    ],
+    "medium": [
+      601,
+      64620
+    ]
+  },
+  "genericBound": {
+    "model": "Independent union bound derived from Shoup linear-polynomial simulation, specialized to prime order and nonzero uniform secret.",
+    "q": 64,
+    "n": 64621,
+    "initialLabels": 2,
+    "maximumAffineForms": 66,
+    "collisionPairs": 2145,
+    "finalGuessEvents": 1,
+    "numerator": 2146,
+    "denominator": 64620,
+    "upperBound": 0.03320953265242959,
+    "illustrativeQSquaredOverN": 0.06338496773494684,
+    "limitation": "Not a measured browser result and not asserted as the constant in Shoup Theorem 1. Labels are uniformly injective; only already-known labels may be queried."
+  },
+  "p256Seed": {
+    "source": "Anthropic 16 October 2026 public recipe plus NIST SP 800-186 \u00a73.2.1.3 and Appendix C.3.2",
+    "utcTimestamp": "1997-08-16T01:52:34Z",
+    "unixSeconds": 871696354,
+    "oneBasedCandidate": 1842,
+    "derivedSeed": "C49D360886E704936A6678E1139D26B7819F7E90",
+    "previousCandidate": "E5DF50DD797F1C951C06F58FF57146B4D91F9517",
+    "timestampPlusOneSecond": "85C759A46CDB290320FB02DC641E81545F611CEC",
+    "derivedC": "7efba1662985be9403cb055c75d4f7e0ce8d84a9c5114abcaf3177680104fa0d",
+    "bSquaredCTimesPlus27ModP": 0,
+    "scope": "Provenance reproduction and parameter consistency only; not a demonstration of secret-key compromise or every original design choice."
+  },
+  "notBrowserOrGateEvidence": true
+}

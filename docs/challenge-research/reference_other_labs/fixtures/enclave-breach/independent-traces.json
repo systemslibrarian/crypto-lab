@@ -1,0 +1,178 @@
+{
+  "checked_date": "2026-12-10",
+  "head": "52551e14f9a4a692d79e12d049d5a31a2cb00e42",
+  "method": "Independent Python construction from the explicit page schedule; no repository source executed and no tests/browser activated.",
+  "examples": [
+    {
+      "exponent": "0",
+      "binary": "0",
+      "fault_pages_hex": [
+        "0x40f",
+        "0x500",
+        "0x40f"
+      ],
+      "fault_count": 3,
+      "sm_tokens": ""
+    },
+    {
+      "exponent": "1",
+      "binary": "1",
+      "fault_pages_hex": [
+        "0x40f",
+        "0x500",
+        "0x410",
+        "0x40f"
+      ],
+      "fault_count": 4,
+      "sm_tokens": ""
+    },
+    {
+      "exponent": "2",
+      "binary": "10",
+      "fault_pages_hex": [
+        "0x40f",
+        "0x500",
+        "0x410",
+        "0x411",
+        "0x40f"
+      ],
+      "fault_count": 5,
+      "sm_tokens": "S"
+    },
+    {
+      "exponent": "3",
+      "binary": "11",
+      "fault_pages_hex": [
+        "0x40f",
+        "0x500",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x412",
+        "0x40f"
+      ],
+      "fault_count": 7,
+      "sm_tokens": "SM"
+    },
+    {
+      "exponent": "5",
+      "binary": "101",
+      "fault_pages_hex": [
+        "0x40f",
+        "0x500",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x412",
+        "0x40f"
+      ],
+      "fault_count": 9,
+      "sm_tokens": "SSM"
+    },
+    {
+      "exponent": "6",
+      "binary": "110",
+      "fault_pages_hex": [
+        "0x40f",
+        "0x500",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x412",
+        "0x410",
+        "0x411",
+        "0x40f"
+      ],
+      "fault_count": 9,
+      "sm_tokens": "SMS"
+    },
+    {
+      "exponent": "181",
+      "binary": "10110101",
+      "fault_pages_hex": [
+        "0x40f",
+        "0x500",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x412",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x412",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x412",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x411",
+        "0x410",
+        "0x412",
+        "0x40f"
+      ],
+      "fault_count": 25,
+      "sm_tokens": "SSMSMSSMSSM"
+    }
+  ],
+  "oblivious": {
+    "width": 64,
+    "sm_token_count": 128,
+    "fault_count": 259,
+    "same_for_every_accepted_exponent": true
+  },
+  "zero_one_issue": {
+    "source_evidence": [
+      "src/enclave/modexp.ts: e===0 touches caller and returns before touching loop",
+      "src/enclave/modexp.ts: e===1 touches loop and later caller, although the bit loop has zero iterations",
+      "src/os/observer.ts: faults contain all pages; tokens() discards caller, data and loop",
+      "src/attack/recover.ts: t.length===0 && complete returns kind empty and says the trace cannot distinguish 0 and 1"
+    ],
+    "deduction": "The full observation and its fault count distinguish 0 from 1: 3 vs 4 faults, with loop page 0x410 only for 1. Only the S/M projection is identical.",
+    "pinned_expectations": [
+      "src/enclave/enclave.test.ts: recover(leaky.observation).kind is empty for zero",
+      "e2e/claims.spec.ts: exponent zero recovery contains nothing more to recover",
+      "scripts/mutate.mjs: M08 ownership names exponent-zero empty-trace assertion"
+    ],
+    "wording_only_option": "Keep the S/M-only decoder and empty kind, explicitly say it has no arithmetic tokens to decode while the full page trace distinguishes 0 from 1. This does not repair truncated false certainty.",
+    "full_repair_option": "Keep encryption/page schedules unchanged. Teach recovery to use the complete page sequence for zero and one, updating the exact affected zero-recovery verdict expectation only with owner authorization."
+  },
+  "truncation_issue": {
+    "exponent": "0",
+    "faults_before": [
+      "0x40f",
+      "0x500",
+      "0x40f"
+    ],
+    "ui_choices": [
+      {
+        "lose_last_faults": 3,
+        "faults_remaining": [],
+        "current_decoder_bits": "1",
+        "true_bits": "0"
+      },
+      {
+        "lose_last_faults": 12,
+        "faults_remaining": [],
+        "current_decoder_bits": "1",
+        "true_bits": "0"
+      }
+    ],
+    "source_evidence": [
+      "src/ui/recoverPanel.ts: rec-loss has 0,3,12 and calls truncate on the active run",
+      "src/os/observer.ts: slice(0,max(0,length-n)) returns an empty fault list after all faults are removed",
+      "src/attack/recover.ts: no tokens, incomplete => unconditional partial bits 1 and note these leading bits are certain"
+    ],
+    "deduction": "No retained fault rules out exponent zero. A leading 1 is unsupported, and for zero is false. The UI displays 1\u2026 beside the true 0.",
+    "minimum_algorithm_repair": "For a prefix that contains no evidence of the positive-exponent path, emit no known leading bits. Retain existing partial prefixes when loop/square evidence supports them; preserve the positive default truncation fixture."
+  },
+  "recommended_owner_decision": "Approve correcting only Enclave\u2019s recovery decoder and its directly affected zero-recovery verdict/claim assertion: distinguish 0 from 1 using their existing full page traces, and report zero known bits after all observations are lost. Keep every exponentiation algorithm, page trace, default 0xb5 KAT, width-64/128-operation schedule and Challenge prediction unchanged.",
+  "status": "BLOCKED for semantic repair under the rollout Accuracy-pass rule; no repository change made."
+}

@@ -1,0 +1,432 @@
+{
+  "executedAtUtc": "2026-12-11T01:19:34.283942+00:00",
+  "status": "executed; every assertion passed",
+  "method": "independent Python RFC pseudocode plus cryptography/OpenSSL; no lab imports or tests",
+  "cryptographyVersion": "50.0.0",
+  "checkedMain": "049f46aa0ebd7569a9c74a677e1872c5e15b7296",
+  "references": [
+    "RFC 9180 Sections 4.1, 5.1, 5.2, 5.3",
+    "RFC 9458 Sections 4.3, 4.4 and Appendix A",
+    "RFC 9292 Sections 3.1, 3.3, 3.8"
+  ],
+  "checks": [
+    {
+      "name": "published gateway public key",
+      "passed": true,
+      "observed": "31e1f05a740102115220e9af918f738674aec95f54db6e04eb705aae8e798155"
+    },
+    {
+      "name": "published ephemeral public key",
+      "passed": true,
+      "observed": "4b28f881333e7c164ffc499ad9796f877f4e1051ee6d31bad19dec96c208b472"
+    },
+    {
+      "name": "published 45-byte two-suite key configuration",
+      "passed": true,
+      "observed": "01002031e1f05a740102115220e9af918f738674aec95f54db6e04eb705aae8e79815500080001000100010003"
+    },
+    {
+      "name": "published BHTTP request",
+      "passed": true,
+      "observed": "00034745540568747470730b6578616d706c652e636f6d012f"
+    },
+    {
+      "name": "published HPKE request info",
+      "passed": true,
+      "observed": "6d6573736167652f626874747020726571756573740001002000010001"
+    },
+    {
+      "name": "published encapsulated request from independent sender schedule",
+      "passed": true,
+      "observed": "010020000100014b28f881333e7c164ffc499ad9796f877f4e1051ee6d31bad19dec96c208b4726374e469135906992e1268c594d2a10c695d858c40a026e7965e7d86b83dd440b2c0185204b4d63525"
+    },
+    {
+      "name": "independent request opening",
+      "passed": true,
+      "observed": "00034745540568747470730b6578616d706c652e636f6d012f"
+    },
+    {
+      "name": "published minimal BHTTP 200",
+      "passed": true,
+      "observed": "0140c8"
+    },
+    {
+      "name": "published response secret",
+      "passed": true,
+      "observed": "62d87a6ba569ee81014c2641f52bea36"
+    },
+    {
+      "name": "published response salt",
+      "passed": true,
+      "observed": "4b28f881333e7c164ffc499ad9796f877f4e1051ee6d31bad19dec96c208b472c789e7151fcba46158ca84b04464910d"
+    },
+    {
+      "name": "published response prk",
+      "passed": true,
+      "observed": "979aaeae066cf211ab407b31ae49767f344e1501e475c84e8aff547cc5a683db"
+    },
+    {
+      "name": "published response key",
+      "passed": true,
+      "observed": "5d0172a080e428b16d298c4ea0db620d"
+    },
+    {
+      "name": "published response nonce",
+      "passed": true,
+      "observed": "f6bf1aeb88d6df87007fa263"
+    },
+    {
+      "name": "published encapsulated response",
+      "passed": true,
+      "observed": "c789e7151fcba46158ca84b04464910d86f9013e404feea014e7be4a441f234f857fbd"
+    },
+    {
+      "name": "independent response opening",
+      "passed": true,
+      "observed": "0140c8"
+    },
+    {
+      "name": "distinct request/response key and nonce",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "export label binding",
+      "passed": true,
+      "observed": true
+    },
+    {
+      "name": "request and response size formulas for both suites",
+      "passed": true,
+      "observed": 6
+    },
+    {
+      "name": "worked crowd size match count with pad None",
+      "passed": true,
+      "observed": 4
+    },
+    {
+      "name": "worked crowd timing match count with pad None",
+      "passed": true,
+      "observed": 4
+    },
+    {
+      "name": "worked crowd size match count with pad 256",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "name": "worked crowd timing match count with pad 256",
+      "passed": true,
+      "observed": 4
+    },
+    {
+      "name": "padded worked crowd ambiguity",
+      "passed": true,
+      "observed": [
+        {
+          "size": 311,
+          "clients": 4,
+          "requests": 4
+        }
+      ]
+    },
+    {
+      "name": "ambiguous timing refuses a guess",
+      "passed": true,
+      "observed": {
+        "matched": [],
+        "unmatched": [
+          "ambiguous"
+        ]
+      }
+    }
+  ],
+  "assertionCount": 24,
+  "lengthCases": [
+    {
+      "aead": 1,
+      "plaintextBytes": 0,
+      "requestBytes": 55,
+      "requestOverhead": 55,
+      "responseBytes": 32,
+      "responseOverhead": 32
+    },
+    {
+      "aead": 1,
+      "plaintextBytes": 25,
+      "requestBytes": 80,
+      "requestOverhead": 55,
+      "responseBytes": 57,
+      "responseOverhead": 32
+    },
+    {
+      "aead": 1,
+      "plaintextBytes": 256,
+      "requestBytes": 311,
+      "requestOverhead": 55,
+      "responseBytes": 288,
+      "responseOverhead": 32
+    },
+    {
+      "aead": 3,
+      "plaintextBytes": 0,
+      "requestBytes": 55,
+      "requestOverhead": 55,
+      "responseBytes": 48,
+      "responseOverhead": 48
+    },
+    {
+      "aead": 3,
+      "plaintextBytes": 25,
+      "requestBytes": 80,
+      "requestOverhead": 55,
+      "responseBytes": 73,
+      "responseOverhead": 48
+    },
+    {
+      "aead": 3,
+      "plaintextBytes": 256,
+      "requestBytes": 311,
+      "requestOverhead": 55,
+      "responseBytes": 304,
+      "responseOverhead": 48
+    }
+  ],
+  "crowds": [
+    {
+      "padTo": null,
+      "details": [
+        {
+          "clientIp": "203.0.113.7",
+          "query": "flu",
+          "unmodifiedBhttpBytes": 41,
+          "paddedBhttpBytes": 41,
+          "wireBytes": 96
+        },
+        {
+          "clientIp": "203.0.113.21",
+          "query": "chest pain symptoms",
+          "unmodifiedBhttpBytes": 57,
+          "paddedBhttpBytes": 57,
+          "wireBytes": 112
+        },
+        {
+          "clientIp": "203.0.113.42",
+          "query": "bankruptcy lawyer near me",
+          "unmodifiedBhttpBytes": 63,
+          "paddedBhttpBytes": 63,
+          "wireBytes": 118
+        },
+        {
+          "clientIp": "203.0.113.99",
+          "query": "how do I delete my search history forever",
+          "unmodifiedBhttpBytes": 79,
+          "paddedBhttpBytes": 79,
+          "wireBytes": 134
+        }
+      ],
+      "relayLog": [
+        {
+          "at": 0,
+          "clientIp": "203.0.113.7",
+          "size": 96
+        },
+        {
+          "at": 21,
+          "clientIp": "203.0.113.21",
+          "size": 112
+        },
+        {
+          "at": 42,
+          "clientIp": "203.0.113.42",
+          "size": 118
+        },
+        {
+          "at": 54,
+          "clientIp": "203.0.113.99",
+          "size": 134
+        }
+      ],
+      "gatewayLog": [
+        {
+          "at": 2,
+          "requestLine": "GET /search?q=flu",
+          "size": 96
+        },
+        {
+          "at": 23,
+          "requestLine": "GET /search?q=chest+pain+symptoms",
+          "size": 112
+        },
+        {
+          "at": 44,
+          "requestLine": "GET /search?q=bankruptcy+lawyer+near+me",
+          "size": 118
+        },
+        {
+          "at": 56,
+          "requestLine": "GET /search?q=how+do+I+delete+my+search+history+forever",
+          "size": 134
+        }
+      ],
+      "sizeJoin": {
+        "matched": [
+          [
+            "203.0.113.7",
+            "GET /search?q=flu"
+          ],
+          [
+            "203.0.113.21",
+            "GET /search?q=chest+pain+symptoms"
+          ],
+          [
+            "203.0.113.42",
+            "GET /search?q=bankruptcy+lawyer+near+me"
+          ],
+          [
+            "203.0.113.99",
+            "GET /search?q=how+do+I+delete+my+search+history+forever"
+          ]
+        ],
+        "ambiguous": []
+      },
+      "timingJoin": {
+        "matched": [
+          [
+            "203.0.113.7",
+            "GET /search?q=flu"
+          ],
+          [
+            "203.0.113.21",
+            "GET /search?q=chest+pain+symptoms"
+          ],
+          [
+            "203.0.113.42",
+            "GET /search?q=bankruptcy+lawyer+near+me"
+          ],
+          [
+            "203.0.113.99",
+            "GET /search?q=how+do+I+delete+my+search+history+forever"
+          ]
+        ],
+        "unmatched": []
+      }
+    },
+    {
+      "padTo": 256,
+      "details": [
+        {
+          "clientIp": "203.0.113.7",
+          "query": "flu",
+          "unmodifiedBhttpBytes": 41,
+          "paddedBhttpBytes": 256,
+          "wireBytes": 311
+        },
+        {
+          "clientIp": "203.0.113.21",
+          "query": "chest pain symptoms",
+          "unmodifiedBhttpBytes": 57,
+          "paddedBhttpBytes": 256,
+          "wireBytes": 311
+        },
+        {
+          "clientIp": "203.0.113.42",
+          "query": "bankruptcy lawyer near me",
+          "unmodifiedBhttpBytes": 63,
+          "paddedBhttpBytes": 256,
+          "wireBytes": 311
+        },
+        {
+          "clientIp": "203.0.113.99",
+          "query": "how do I delete my search history forever",
+          "unmodifiedBhttpBytes": 79,
+          "paddedBhttpBytes": 256,
+          "wireBytes": 311
+        }
+      ],
+      "relayLog": [
+        {
+          "at": 0,
+          "clientIp": "203.0.113.7",
+          "size": 311
+        },
+        {
+          "at": 21,
+          "clientIp": "203.0.113.21",
+          "size": 311
+        },
+        {
+          "at": 42,
+          "clientIp": "203.0.113.42",
+          "size": 311
+        },
+        {
+          "at": 54,
+          "clientIp": "203.0.113.99",
+          "size": 311
+        }
+      ],
+      "gatewayLog": [
+        {
+          "at": 44,
+          "requestLine": "GET /search?q=bankruptcy+lawyer+near+me",
+          "size": 311
+        },
+        {
+          "at": 23,
+          "requestLine": "GET /search?q=chest+pain+symptoms",
+          "size": 311
+        },
+        {
+          "at": 2,
+          "requestLine": "GET /search?q=flu",
+          "size": 311
+        },
+        {
+          "at": 56,
+          "requestLine": "GET /search?q=how+do+I+delete+my+search+history+forever",
+          "size": 311
+        }
+      ],
+      "sizeJoin": {
+        "matched": [],
+        "ambiguous": [
+          {
+            "size": 311,
+            "clients": 4,
+            "requests": 4
+          }
+        ]
+      },
+      "timingJoin": {
+        "matched": [
+          [
+            "203.0.113.42",
+            "GET /search?q=bankruptcy+lawyer+near+me"
+          ],
+          [
+            "203.0.113.21",
+            "GET /search?q=chest+pain+symptoms"
+          ],
+          [
+            "203.0.113.7",
+            "GET /search?q=flu"
+          ],
+          [
+            "203.0.113.99",
+            "GET /search?q=how+do+I+delete+my+search+history+forever"
+          ]
+        ],
+        "unmatched": []
+      }
+    }
+  ],
+  "publishedAppendixActualWireLengths": {
+    "request": 80,
+    "response": 35,
+    "requestPlaintext": 25,
+    "responsePlaintext": 3
+  },
+  "limit": "Does not execute or validate lab JavaScript. Current main has its own 17 RFC-vector tests, which must still run during implementation. These four-client successes are finite constructed fixtures, not empirical attack rates."
+}

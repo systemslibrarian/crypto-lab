@@ -1,0 +1,268 @@
+[
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/.github/dependabot.yml",
+    "sha256": "737a284b48e4944c43102233ec970bfa9326b4da79309ab322fe65a64e08f3ad"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/.github/workflows/deploy.yml",
+    "sha256": "65c7022d5f10fb7995db6ea2846168a1975a4c0db8dfb58909e384d9c628edec"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/AGENTS.md",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/README.md",
+    "sha256": "2c0a4e1d513379e18645e45ba12c75c8204c0b41bc7b1843f44bc7d6e4a86d83"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "docs/attack-challenge.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/docs/attack-challenge.md",
+    "sha256": "4f5ecbbd33926ea2c91e8df48dd4f6f24ce389d7e696210f4cb2d58d982a4012"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "docs/evidence/student-challenge-mutations.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/docs/evidence/student-challenge-mutations.json",
+    "sha256": "aa0fea8f6cab5f47fd9f83e727809f81907a30d816fe41c25d3a72f33d8fb25a"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/e2e/a11y.spec.ts",
+    "sha256": "a40a44b5e2e75c9e7c1412bdce0136e3e94fabe5bd7a998ce7114cf8251d3944"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/e2e/claims.spec.ts",
+    "sha256": "8236d773d3e035373b47015b05fe08e4336534914f59b8680be0096d8d57d073"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/e2e/control-names.ts",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "e2e/student-challenge.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/e2e/student-challenge.spec.ts",
+    "sha256": "7cad69b5e126a738675cc613a09cd1131595aca09d3c0a94212e9d79c2f9f884"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "e2e/theme.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/e2e/theme.spec.ts",
+    "sha256": "233aae1d11b48e1f4db3fbfe7362e06b8b0503e91bafe2d089740b1ae958470f"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/index.html",
+    "sha256": "380921a807c1b355985f7f732aca93ad471d688a3565831c69e9e2d2732d904e"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "mutations/check-student-challenge.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/mutations/check-student-challenge.mjs",
+    "sha256": "dc1d17dcfc2915881152ca9fd924063495ff4578beeb2614b10cbdef9d4d6faf"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/package-lock.json",
+    "sha256": "1f8f9e7d9bdc534d038ac916443bd30ef180f013aa85a255be260d90e741f7dc"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/package.json",
+    "sha256": "30b8abebeca1217252033b2c96b9e8b10c072da03fb1d29adbb62549e87f3408"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/playwright.config.ts",
+    "sha256": "e12fa2ed4dbec09bf36ede6f779bd96751a2d024777cc09eaea3bf057a2db5c8"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "scripts/check-runner-pin.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/scripts/check-runner-pin.mjs",
+    "sha256": "2623f3e7004b62baae1261121ccb1f4c1704ce6d5eb8f34631be9bec7f8106a9"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/attack.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/attack.ts",
+    "sha256": "8e52a027ba2e15c2711ecae7f155545f3f545e9bc6bf8ca2788b793b2a02a6f4"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/content.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/content.ts",
+    "sha256": "1e4a56f116a587b543076f18a49705ec00805ccc342d6b61d1b1c58ca5a963a3"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/ecdsa.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/ecdsa.ts",
+    "sha256": "c01520e60483a924fd5481b7a5ffd385c72c3187a442e8bd88d49fc45b0f81e8"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/key-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/key-challenge.ts",
+    "sha256": "b1a5cd9c8d8004cfb9cfb41986c36fab29b950d015bf3753039d778eaae8a900"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/main.ts",
+    "sha256": "b1ede7421a6a5138a084753cd5c573168705036cf9ffa8498805bba254803dc4"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/realcurve.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/realcurve.ts",
+    "sha256": "51f70713203ef6b7f70c277ef5d8335733c801c2d1b28c24fed35ce9f2975cfa"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/rfc6979.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/rfc6979.ts",
+    "sha256": "4787a6638242f9c3e425a2ebbefbf9bff3e56c225b81fbb19bf807e98f364747"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/student-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/student-challenge.ts",
+    "sha256": "976c50c52bd9137488f6bbf511eb5ad9ae9c3acb54065defac76fdccffb7f78e"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/style.css",
+    "sha256": "192bc50ff6874d2191f24f35f8503fd6f3b0fd23c61ad6a2f4a94cb0a2b350b7"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "src/toycurve.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/src/toycurve.ts",
+    "sha256": "191cfe9bbdf1389607f291d7e0f3c7fe154f40d05ea34b398ff850174aa59e7c"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "test/attack.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/test/attack.test.ts",
+    "sha256": "052f8e6db246d5b70c57183ee12a0e9ef52be682c6b7fc42668cd92a8ece98e4"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "test/browser-verify.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/test/browser-verify.mjs",
+    "sha256": "210ad09fb80ff03453b0e15935cbd4b24e4d9c767ba60d829a31dc58c3fc4022"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "test/ecdsa.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/test/ecdsa.test.ts",
+    "sha256": "53ebe21b4538e7a90f51e08e6aa803450f9994ac860f7b4fc222269554503ebe"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "test/key-challenge.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/test/key-challenge.test.ts",
+    "sha256": "7ec0a651d606dfcd5cf5190ad260f43b71ebd9d1714d7ed206fec7121f2a48d8"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "test/noble-audit.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/test/noble-audit.test.ts",
+    "sha256": "32b6c55ba210dcd614aaa4dad3986a3901e4b6871b600f24642f059393abb3cd"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "test/rfc6979.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/test/rfc6979.test.ts",
+    "sha256": "1a1a261c70cf3c657da80c0a2a3cbf4c347bf0a9d3efd8b1acbeebc901ebf8d3"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "test/toycurve.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/test/toycurve.test.ts",
+    "sha256": "710f57fb13e7a3966c0f8afc212742765141eb2903f4f5976ce8cf536b4feddb"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "tests/runner-pin.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/tests/runner-pin.node.mjs",
+    "sha256": "724517bcf8fb44e0e6c81f52b69509750c13119d9dc87a30beb78f6d5f4140c9"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/tsconfig.json",
+    "sha256": "733a1eadd3ddf46217a80e6bda8c12d30f031ea30fd5fe68700e08b51253eaa8"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/vite.config.ts",
+    "sha256": "8e5143ec95528fc26cdeea82cbb9b2f16369c198acc828d9f0e32f2aebf69d7a"
+  },
+  {
+    "lab": "ecdsa-forge",
+    "commit": "cd008286c9a3ffe84aa93d994dfedb12b5be34ca",
+    "path": "vitest.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-ecdsa-forge/cd008286c9a3ffe84aa93d994dfedb12b5be34ca/vitest.config.ts",
+    "sha256": "7808b0720607b7c74ce3518b26ce7896e8adb148eb65a123a4840baef747a787"
+  }
+]

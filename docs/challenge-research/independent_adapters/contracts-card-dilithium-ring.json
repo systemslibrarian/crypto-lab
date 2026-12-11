@@ -1,0 +1,416 @@
+{
+  "status": "Read-only proposal. No implementation, rollout status, order, deployment, catalog update, or test-suite completion is assigned by this packet.",
+  "checked_at_utc": "2026-12-11T00:44:42Z",
+  "client_date": "2026-12-10 America/New_York",
+  "shared": {
+    "ui_kind": "GAME-DISTINGUISH",
+    "entrypoint": "def adversary(oracle) -> int",
+    "language": "Python only",
+    "legal_return": {
+      "type": "int",
+      "enum": [
+        0,
+        1
+      ],
+      "reject": [
+        "bool",
+        "float",
+        "bytes",
+        "str",
+        "None",
+        "list",
+        "dict",
+        "JS-coerced values"
+      ]
+    },
+    "implementation_hook": "StudentExercise<0 | 1>; existing createGame/oracles/parseResult/finish/dispose; metric.kind='distinguishing'",
+    "oracle_call_contract": {
+      "argument": "Exactly one explicit None argument, transported as null",
+      "maximum_calls": 1,
+      "zero_calls": "Valid baseline",
+      "unknown_method": "Fatal invalid game",
+      "bad_argument": "Fatal invalid game",
+      "second_call": "Fatal invalid game even if caught",
+      "unawaited_async_call": "Fatal invalid game",
+      "calls_after_finish": "Rejected",
+      "failure_latch": "Failure invalidates entire batch, not a scored loss; preserve shared behavior"
+    },
+    "lifecycle": "Fresh fair bit and independent private state each trial; no production debug entropy. Fixed injection is test-only. Dispose/close stale game, worker, callbacks, and late results under the shared cancellation/ownership protocol.",
+    "public_schema": "Return only an explicit whitelist copied to bridge-supported lists/dicts/bytes; never return source Run/keypair/worker result/prover signature objects.",
+    "metrics": {
+      "mode": "sampled",
+      "N": "Number of independent game trials, not inner observations",
+      "success": "wins/N",
+      "advantage": "2*wins/N - 1, signed, never clamped or absolute-valued",
+      "interval": "Existing Wilson success interval transformed to signed advantage",
+      "interpretation": "Finite program performance; a near-zero estimate or interval crossing zero is not a security proof"
+    },
+    "panel": "Use the shared Python panel as the final Challenge navigation entry, before footer/callout; no new hand-made editor or special metric layout.",
+    "acceptance": "No CI-containment gate. Validate fixed fixtures, both worlds, schema and fatal-error behavior; proposed broad statistical gates are separate from displayed uncertainty.",
+    "native_kit": "python/oracle.py, run_game.py, starters, solutions, README; same schema/bit meaning, callable/source runner semantics, fresh namespace, fail-closed lifecycle, and shared JSON fixed fixtures."
+  },
+  "labs": [
+    {
+      "lab": "Card Trick",
+      "repo": "systemslibrarian/crypto-lab-card-trick",
+      "main_sha": "c5235bf9daa79788d4e3535514a9a486e7757222",
+      "existing_exhibit": "One-cut privacy / Break it; uniform, almost, and lazy are existing presets.",
+      "ownership": "Keep the existing owned Distinguish task; Bob holds 0 so the public AND result reveals no forced value of Alice's bit.",
+      "private_state": {
+        "bit": "Fair Alice bit a",
+        "bob_bit": 0,
+        "cut": "Independent existing-preset cut",
+        "layout": "E(a) || H || E(1), where E(0)=HS and E(1)=SH"
+      },
+      "source_hooks": [
+        "src/cards/protocol.ts:run/cut/toKey",
+        "src/cards/shuffle.ts:presets and source sampler",
+        "src/cards/analysis.ts:TV/Bayes calculation"
+      ],
+      "oracle": {
+        "name": "reveal",
+        "argument": null,
+        "response": {
+          "row": {
+            "type": "str",
+            "length": 5,
+            "alphabet": "HS",
+            "meaning": "Final public left-cut row; 3 H and 2 S"
+          },
+          "cut_weights": {
+            "type": "list[int]",
+            "length": 5,
+            "meaning": "Public relative weights for left cuts 0..4"
+          },
+          "bob_bit": {
+            "type": "int",
+            "const": 0
+          }
+        }
+      },
+      "forbidden_fields": [
+        "inputs",
+        "alice",
+        "beforeCut",
+        "shift",
+        "secret cut word",
+        "source Run object"
+      ],
+      "answer": {
+        "zero": "Alice's bit is 0",
+        "one": "Alice's bit is 1"
+      },
+      "exercises": [
+        {
+          "id": "uniform",
+          "cut_weights": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "theory": {
+            "classification": "exact",
+            "optimal_success": "1/2",
+            "optimal_normalized_advantage": "0"
+          }
+        },
+        {
+          "id": "almost",
+          "cut_weights": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "theory": {
+            "classification": "exact",
+            "optimal_success": "5/8",
+            "optimal_normalized_advantage": "1/4"
+          }
+        },
+        {
+          "id": "lazy",
+          "cut_weights": [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "theory": {
+            "classification": "exact",
+            "optimal_success": "1",
+            "optimal_normalized_advantage": "1"
+          }
+        }
+      ],
+      "solution": "Compare each observed row's sum of public cut weights under independent layouts HSHSH and SHHSH. Return more likely bit; break ties with 0.",
+      "baseline": "Constant 0 or an independent fair guess has exact success 1/2 under the fair hidden bit.",
+      "proposed_trials": {
+        "default": 200,
+        "max": 1000,
+        "step": 1,
+        "minimum_sampled_run": 10
+      },
+      "fixtures": "independent-small-evidence.json: all 20 input/cut cases and exact Bob=0 posterior tables; no product implementation imported.",
+      "native_requirements": "Standard library only; reproduce exact uniform/dyadic distributions without modulo bias. Fatal entropy exhaustion is invalid, not a loss.",
+      "gate_notes": "All finite existing protocol vectors and expected probabilities preserved. Actual browser and Python adapter fixture checks remain to be implemented."
+    },
+    {
+      "lab": "Dilithium Reject",
+      "repo": "systemslibrarian/crypto-lab-dilithium-reject",
+      "main_sha": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+      "existing_exhibit": "Exhibit 6 hypothetical leaky-signer positive control, worker kind ks-leaky; not the real-key KS observable or a new attack.",
+      "ownership": "Keep owned toy Distinguish exercise. Correct Unit Needs inference: real ML-DSA elsewhere, no factoring/DSA/Schnorr attack implementation to wrap.",
+      "private_state": {
+        "bit": "0 means population A is leaky; 1 means B is leaky",
+        "m": 1000,
+        "nominal_reference_p": "1/5.14 = 50/257",
+        "nominal_leaky_p": "max(0.05, reference_p - 0.06) = 1729/12850",
+        "reference_accept_words": 835596751,
+        "leaky_accept_words": 577898713,
+        "random_word_space": 4294967296,
+        "sampling": "Each independent count starts at 1; draw fresh uniform Uint32 words until word/2^32 < nominal p. Produce two independent populations, assign fair label, and keep that label private."
+      },
+      "source_hooks": [
+        "src/worker.ts:simulatedPopulation and ks-leaky handler",
+        "src/instrumented-sign.ts:PRESETS",
+        "src/main.ts:KS_LEAKY_N and LEAK_DELTA"
+      ],
+      "oracle": {
+        "name": "populations",
+        "argument": null,
+        "response": {
+          "a": {
+            "type": "list[int]",
+            "length": 1000,
+            "item_min": 1
+          },
+          "b": {
+            "type": "list[int]",
+            "length": 1000,
+            "item_min": 1
+          },
+          "samples_per_population": {
+            "type": "int",
+            "const": 1000
+          },
+          "reference_acceptance": {
+            "type": "float",
+            "value": "Existing nominal 1/5.14"
+          },
+          "leaky_acceptance": {
+            "type": "float",
+            "value": "Existing nominal 1/5.14 - 0.06"
+          }
+        }
+      },
+      "forbidden_fields": [
+        "leakyIs",
+        "private bit",
+        "worker verdict before answer",
+        "worker request ID",
+        "real secret key",
+        "source worker result object"
+      ],
+      "answer": {
+        "zero": "A is the lower-acceptance population",
+        "one": "B is the lower-acceptance population"
+      },
+      "exercises": [
+        {
+          "id": "leaky-populations",
+          "theory": {
+            "classification": "probabilistic model-qualified lower bound",
+            "classifier": "Compare total iteration counts; larger total is lower-acceptance population. Tie -> 0.",
+            "success_lower_bound": "0.9870207022820464 from Cantelli under effective Uint32 probabilities",
+            "conservative_display_success": ">= 0.98",
+            "conservative_display_normalized_advantage": ">= 0.96",
+            "limits": "Not exact 100%; supports overlap. Not a success probability for attacking real ML-DSA."
+          }
+        }
+      ],
+      "baseline": "Constant 0 or independent fair guess: exactly 1/2. Equal-p control populations provide no label signal by construction.",
+      "proposed_trials": {
+        "default": 20,
+        "max": 200,
+        "step": 1,
+        "minimum_sampled_run": 10
+      },
+      "fixtures": "independent-small-evidence.json: exact effective thresholds, fixed entropy boundary cases, and independent success-bound derivation. No new actual-adapter checks have run.",
+      "native_requirements": "Standard-library independent Uint32 geometric sampler; no need to port real ML-DSA because this exercise wraps the existing simulated positive control.",
+      "production_reuse": "Reuse the existing authoritative sampler through the worker, or minimally export/refactor the unchanged sampler for the adapter. Do not introduce a second browser sampler with different entropy semantics.",
+      "accuracy_decision": "Existing KS distinguishable/indistinguishable labels and implication text are owner-pending. Root already requested approval; see DECISIONS.md.",
+      "gate_notes": "N counts pairs, not 2*m*N raw observations. Preserve current real signing, counts, parameters, threshold, positive control and vectors. New classifier gate proposed N=200, wins>=180, worst failure probability <=9.34e-10 at p>=0.98."
+    },
+    {
+      "lab": "Ring Sign",
+      "repo": "systemslibrarian/crypto-lab-ring-sign",
+      "main_sha": "60c8be2462fccad520f3492be7b7485ca0dc8dc1",
+      "existing_exhibit": "Existing real LSAG-style single signature and two-spend key-image linkability.",
+      "ownership": "Refine one owned Distinguish slot into two precise existing-observation exercises. Identity and same-signer relation are different answer bits; no labeled reference transcript or historical broken mode is introduced.",
+      "source_hooks": [
+        "src/ring.ts:generateRingMembers/getPublicRing/signLsag/toVerifierView/verifyLsag",
+        "src/main.ts:single-signature and two-spend exhibits"
+      ],
+      "common_private_state": "Fresh honest two-member ring for every queried trial; use current key-generation, signing and verifier. Check generated signatures with existing verifier. Generation/verification failure invalidates the trial; no silent replacement or scoring as loss.",
+      "existing_profile": {
+        "curve": "edwards25519",
+        "noble_curves": "2.4.0",
+        "hash_to_point": "8 * RFC 9380 edwards25519_XMD:SHA-512_ELL2_RO_(encoded P, custom DST); RFC call already clears cofactor, source applies clearCofactor again",
+        "hash_to_point_dst": "crypto-lab-ring-sign:LSAG:H2P:v1",
+        "key_image": "I=x*Hp(P), per-key and cross-ring; not original LSAG ring-wide H2(L)^x",
+        "challenge": "SHA-512(UTF8('LSAG_CHALLENGE_V2') || 2-byte-BE ring count || encoded ring points || UTF8(message) || I || L_i || R_i), big-endian integer modulo L",
+        "scalar_sampling": "48 uniform bytes as big-endian integer modulo L; reject zero. Near-uniform, not exact uniform."
+      },
+      "forbidden_fields": [
+        "privateJwk",
+        "secretScalarHex",
+        "private seed",
+        "signerIndex",
+        "selected member UI state",
+        "actual signer IDs",
+        "source RingKeyPair object",
+        "unfiltered LsagSignature"
+      ],
+      "exercises": [
+        {
+          "id": "single-signature",
+          "private_state": {
+            "bit": "Fair member index 0 or 1",
+            "message": "challenge-signature"
+          },
+          "oracle": {
+            "name": "signature",
+            "argument": null,
+            "response": {
+              "ring": {
+                "type": "list",
+                "length": 2,
+                "items": {
+                  "type": "bytes",
+                  "length": 32,
+                  "encoding": "Canonical compressed edwards25519 point"
+                }
+              },
+              "message": {
+                "type": "bytes",
+                "encoding": "UTF-8 of the fixed public ASCII message"
+              },
+              "c0": {
+                "type": "bytes",
+                "length": 32,
+                "encoding": "Big-endian integer, canonical 0 <= scalar < edwards25519 subgroup order"
+              },
+              "responses": {
+                "type": "list",
+                "length": 2,
+                "items": {
+                  "type": "bytes",
+                  "length": 32,
+                  "encoding": "Big-endian integer, canonical 0 <= scalar < edwards25519 subgroup order"
+                }
+              },
+              "key_image": {
+                "type": "bytes",
+                "length": 32,
+                "encoding": "Canonical compressed edwards25519 point"
+              }
+            }
+          },
+          "answer": {
+            "zero": "Ring member at public index 0 signed",
+            "one": "Ring member at public index 1 signed"
+          },
+          "theory": {
+            "classification": "exact baseline; computational expectation for other bounded observers",
+            "baseline_success": "1/2 for constant 0 under fair bit, conditional on valid completed trials",
+            "baseline_normalized_advantage": "0",
+            "limits": "No successful published distinguisher for this precise custom profile established. Finite signatures or opaque response slots do not prove security."
+          },
+          "solution": "Baseline probe: query public signature and return 0. Explain there is no successful worked attack in this exercise."
+        },
+        {
+          "id": "two-spend-linkability",
+          "private_state": {
+            "bit": "Fair relation bit: 0 same signer, 1 different signers",
+            "base_index": "Independent fair ring index",
+            "messages": [
+              "challenge-spend-A",
+              "challenge-spend-B"
+            ],
+            "signers": "First uses base index; second uses base if bit=0, other member if bit=1"
+          },
+          "oracle": {
+            "name": "spends",
+            "argument": null,
+            "response": {
+              "ring": {
+                "type": "list",
+                "length": 2,
+                "items": {
+                  "type": "bytes",
+                  "length": 32,
+                  "encoding": "Canonical compressed edwards25519 point"
+                }
+              },
+              "signatures": {
+                "type": "list",
+                "length": 2,
+                "items": {
+                  "message": {
+                    "type": "bytes",
+                    "encoding": "UTF-8 of the fixed public ASCII message"
+                  },
+                  "c0": {
+                    "type": "bytes",
+                    "length": 32,
+                    "encoding": "Big-endian integer, canonical 0 <= scalar < edwards25519 subgroup order"
+                  },
+                  "responses": {
+                    "type": "list",
+                    "length": 2,
+                    "items": {
+                      "type": "bytes",
+                      "length": 32,
+                      "encoding": "Big-endian integer, canonical 0 <= scalar < edwards25519 subgroup order"
+                    }
+                  },
+                  "key_image": {
+                    "type": "bytes",
+                    "length": 32,
+                    "encoding": "Canonical compressed edwards25519 point"
+                  }
+                }
+              }
+            }
+          },
+          "answer": {
+            "zero": "Same signer",
+            "one": "Different signers"
+          },
+          "theory": {
+            "classification": "exact conditional; scenario-qualified overall",
+            "conditional_success": "1 if the fresh ring's two distinct members have unequal key images",
+            "overall_success": "1 - Pr[I0=I1]/2 over valid completed fresh-ring trials",
+            "limits": "Expected close to one under the hash/group model; no unconditional 100% success claim. Link equality is not a named-member identity."
+          },
+          "solution": "Return 0 if the two key_image byte strings match, otherwise 1."
+        }
+      ],
+      "baseline": "Independent fair guess, or constant bit under fair relation/member selection: 1/2.",
+      "proposed_trials": {
+        "default": 20,
+        "max": 200,
+        "step": 1,
+        "minimum_sampled_run": 10
+      },
+      "native_requirements": "Native kit must implement/verify the existing custom RFC 9380 mapping, extra multiply-by-eight, scalar serialization and LSAG chain. A generic Ed25519 sign API or libsodium from_uniform is not a drop-in equivalent. Dependency/backend choice not validated in this packet.",
+      "fixtures": "Existing tests have finite mutation/round-trip/security-regression checks. Required independent RFC 9380 published J.5.1 vectors and custom-profile fixed key/nonce fixtures are preparation gates, not claimed completed tests.",
+      "gate_notes": "Preserve existing finite different-member key-image expectations and signature vectors. Deterministic fixtures should show both answer worlds and private-field exclusion; generic Monte Carlo cannot replace curve/profile parity."
+    }
+  ]
+}

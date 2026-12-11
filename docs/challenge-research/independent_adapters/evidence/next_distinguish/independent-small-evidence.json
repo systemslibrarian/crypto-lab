@@ -1,0 +1,338 @@
+{
+  "scope": "Independent algebra only; no existing source function, adapter, simulation, browser, or test suite executed.",
+  "card_trick": {
+    "source": "CL16053 section 1.1; H=paper black, S=paper red; left rotation convention stated explicitly",
+    "fixed_20_cases": [
+      {
+        "alice": 0,
+        "bob": 0,
+        "left_cut": 0,
+        "row": "HSHSH",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 0,
+        "left_cut": 1,
+        "row": "SHSHH",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 0,
+        "left_cut": 2,
+        "row": "HSHHS",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 0,
+        "left_cut": 3,
+        "row": "SHHSH",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 0,
+        "left_cut": 4,
+        "row": "HHSHS",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 1,
+        "left_cut": 0,
+        "row": "HSHHS",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 1,
+        "left_cut": 1,
+        "row": "SHHSH",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 1,
+        "left_cut": 2,
+        "row": "HHSHS",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 1,
+        "left_cut": 3,
+        "row": "HSHSH",
+        "and": 0
+      },
+      {
+        "alice": 0,
+        "bob": 1,
+        "left_cut": 4,
+        "row": "SHSHH",
+        "and": 0
+      },
+      {
+        "alice": 1,
+        "bob": 0,
+        "left_cut": 0,
+        "row": "SHHSH",
+        "and": 0
+      },
+      {
+        "alice": 1,
+        "bob": 0,
+        "left_cut": 1,
+        "row": "HHSHS",
+        "and": 0
+      },
+      {
+        "alice": 1,
+        "bob": 0,
+        "left_cut": 2,
+        "row": "HSHSH",
+        "and": 0
+      },
+      {
+        "alice": 1,
+        "bob": 0,
+        "left_cut": 3,
+        "row": "SHSHH",
+        "and": 0
+      },
+      {
+        "alice": 1,
+        "bob": 0,
+        "left_cut": 4,
+        "row": "HSHHS",
+        "and": 0
+      },
+      {
+        "alice": 1,
+        "bob": 1,
+        "left_cut": 0,
+        "row": "SHHHS",
+        "and": 1
+      },
+      {
+        "alice": 1,
+        "bob": 1,
+        "left_cut": 1,
+        "row": "HHHSS",
+        "and": 1
+      },
+      {
+        "alice": 1,
+        "bob": 1,
+        "left_cut": 2,
+        "row": "HHSSH",
+        "and": 1
+      },
+      {
+        "alice": 1,
+        "bob": 1,
+        "left_cut": 3,
+        "row": "HSSHH",
+        "and": 1
+      },
+      {
+        "alice": 1,
+        "bob": 1,
+        "left_cut": 4,
+        "row": "SSHHH",
+        "and": 1
+      }
+    ],
+    "proposed_bob_zero_modes": {
+      "uniform": {
+        "weights": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "success": "1/2",
+        "normalized_advantage": "0",
+        "observations": [
+          {
+            "row": "HHSHS",
+            "p_if_alice_0": "1/5",
+            "p_if_alice_1": "1/5",
+            "guess": 0
+          },
+          {
+            "row": "HSHHS",
+            "p_if_alice_0": "1/5",
+            "p_if_alice_1": "1/5",
+            "guess": 0
+          },
+          {
+            "row": "HSHSH",
+            "p_if_alice_0": "1/5",
+            "p_if_alice_1": "1/5",
+            "guess": 0
+          },
+          {
+            "row": "SHHSH",
+            "p_if_alice_0": "1/5",
+            "p_if_alice_1": "1/5",
+            "guess": 0
+          },
+          {
+            "row": "SHSHH",
+            "p_if_alice_0": "1/5",
+            "p_if_alice_1": "1/5",
+            "guess": 0
+          }
+        ]
+      },
+      "almost": {
+        "weights": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "success": "5/8",
+        "normalized_advantage": "1/4",
+        "observations": [
+          {
+            "row": "HHSHS",
+            "p_if_alice_0": "0",
+            "p_if_alice_1": "1/4",
+            "guess": 1
+          },
+          {
+            "row": "HSHHS",
+            "p_if_alice_0": "1/4",
+            "p_if_alice_1": "0",
+            "guess": 0
+          },
+          {
+            "row": "HSHSH",
+            "p_if_alice_0": "1/4",
+            "p_if_alice_1": "1/4",
+            "guess": 0
+          },
+          {
+            "row": "SHHSH",
+            "p_if_alice_0": "1/4",
+            "p_if_alice_1": "1/4",
+            "guess": 0
+          },
+          {
+            "row": "SHSHH",
+            "p_if_alice_0": "1/4",
+            "p_if_alice_1": "1/4",
+            "guess": 0
+          }
+        ]
+      },
+      "lazy": {
+        "weights": [
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "success": "1",
+        "normalized_advantage": "1",
+        "observations": [
+          {
+            "row": "HHSHS",
+            "p_if_alice_0": "0",
+            "p_if_alice_1": "1/2",
+            "guess": 1
+          },
+          {
+            "row": "HSHHS",
+            "p_if_alice_0": "0",
+            "p_if_alice_1": "0",
+            "guess": 0
+          },
+          {
+            "row": "HSHSH",
+            "p_if_alice_0": "1/2",
+            "p_if_alice_1": "0",
+            "guess": 0
+          },
+          {
+            "row": "SHHSH",
+            "p_if_alice_0": "0",
+            "p_if_alice_1": "1/2",
+            "guess": 1
+          },
+          {
+            "row": "SHSHH",
+            "p_if_alice_0": "1/2",
+            "p_if_alice_1": "0",
+            "guess": 0
+          }
+        ]
+      }
+    }
+  },
+  "dilithium_reject": {
+    "model": "Existing hypothetical independent geometric population model, NOT a probability theorem for real ML-DSA.",
+    "samples_per_population": 1000,
+    "nominal_reference_p": "50/257",
+    "nominal_leaky_p": "1729/12850",
+    "draw_space": 4294967296,
+    "reference_threshold": 835596751,
+    "leaky_threshold": 577898713,
+    "effective_reference_p": "835596751/4294967296",
+    "effective_leaky_p": "577898713/4294967296",
+    "mean_of_sum_difference": 2292.0416402505884,
+    "variance_of_sum_difference": 69082.80118749972,
+    "cantelli_success_lower_bound_fraction": "11884224399275743537790976000/12040501654928574892626895487",
+    "cantelli_success_lower_bound": 0.9870207022820464,
+    "conservative_display_bound": ">=0.98 success and >=0.96 normalized advantage, for this specified classifier and simulated model",
+    "proposed_gate": {
+      "N": 200,
+      "minimum_wins": 180,
+      "failure_probability_at_p_0_98": 9.332396858255512e-10
+    },
+    "sampler_boundary_fixtures": [
+      {
+        "p": "reference",
+        "words": [
+          835596750
+        ],
+        "iterations": 1
+      },
+      {
+        "p": "reference",
+        "words": [
+          835596751,
+          0
+        ],
+        "iterations": 2
+      },
+      {
+        "p": "leaky",
+        "words": [
+          577898712
+        ],
+        "iterations": 1
+      },
+      {
+        "p": "leaky",
+        "words": [
+          577898713,
+          4294967295,
+          0
+        ],
+        "iterations": 3
+      }
+    ]
+  },
+  "proposed_statistical_control_bounds": {
+    "card_N1000_mean_tolerance_0_10_Hoeffding_two_sided": 4.122307244877116e-09,
+    "null_N200_wins_55_through_145_Hoeffding_two_sided": 3.2104561103712233e-09,
+    "these_are_not_CI_containment_gates": true
+  }
+}

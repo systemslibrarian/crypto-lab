@@ -1,0 +1,448 @@
+{
+  "title": "Babel Hash",
+  "slug": "babel-hash",
+  "repository": "systemslibrarian/crypto-lab-babel-hash",
+  "reviewedMain": "3b04cfff6e24870e168ef2f93732d1d2630dbd3a",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-babel-hash/tree/3b04cfff6e24870e168ef2f93732d1d2630dbd3a",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 44,
+    "reviewMapRowsScreened": "5190–5209",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 49,
+    "needsAtReview": "11 recorded needs",
+    "priorFindingsRowsReadOrSearchResult": "Prior source and implementation findings read and reconciled in the detailed packet.",
+    "priorFindingsStatus": "No required crypto/expected-outcome owner decision identified; preserve source-matching historical fixes and gates.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CL18621",
+      "identifierKind": "catalog PaperID",
+      "title": "Secure Hash Standard (SHS)",
+      "authors": [
+        {
+          "name": "National Institute of Standards and Technology (US)",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2015,
+      "venueOrPublication": "FIPS PUB 180-4, August 2015; cover DOI matches Crossref",
+      "doi": "10.6028/nist.fips.180-4",
+      "officialUrl": "https://doi.org/10.6028/NIST.FIPS.180-4",
+      "sourceVersion": "FIPS PUB 180-4, August 2015; cover DOI matches Crossref",
+      "sectionsRead": "Cover; §§5.1.1–5.2.1 and 6.2, printed pp.13–14,21–23 (physical pp.18–19,26–28)",
+      "readDepth": "relevant sections only",
+      "claimScope": "This is SHA-256, not every Merkle–Damgård variant; truncation changes what state is exposed.",
+      "exhibitNotes": "SHA-256 exposes all eight chaining words, and its strengthened padding carries the original bit length. These exact mechanics permit continuation of the prefix MAC. Preserve 64 rounds, 512-bit blocks, big-endian words and the padding-boundary vectors."
+    },
+    {
+      "paperId": "CL18620",
+      "identifierKind": "catalog PaperID",
+      "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "authors": [
+        {
+          "name": "National Institute of Standards and Technology (US)",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2015,
+      "venueOrPublication": "FIPS PUB 202, August 2015; cover DOI matches Crossref",
+      "doi": "10.6028/nist.fips.202",
+      "officialUrl": "https://doi.org/10.6028/NIST.FIPS.202",
+      "sourceVersion": "FIPS PUB 202, August 2015; cover DOI matches Crossref",
+      "sectionsRead": "Cover; Algorithm 8, §§5.1–6.1, Appendix A.1 and byte-aligned padding table B.2; physical pp.27–28,32,36",
+      "readDepth": "relevant sections only",
+      "claimScope": "The comparison concerns fixed SHA3-256 output; SHAKE output-prefix behavior is a different property.",
+      "exhibitNotes": "SHA3-256 uses KECCAK-p[1600,24], capacity512/rate1088, output256 and the SHA-3 domain suffix. The byte-aligned 0x06 suffix must stay distinct from original Keccak."
+    },
+    {
+      "paperId": "EP2006-0043",
+      "identifierKind": "catalog PaperID",
+      "title": "New Proofs for NMAC and HMAC: Security Without Collision-Resistance",
+      "authors": [
+        {
+          "given": "Mihir",
+          "family": "Bellare",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2015,
+      "venueOrPublication": "Journal of Cryptology",
+      "doi": "10.1007/s00145-014-9185-x",
+      "officialUrl": "https://eprint.iacr.org/2006/043",
+      "sourceVersion": "Saved April 2014 full manuscript,31 pages; preliminary CRYPTO 2006. Journal online10 June 2014, print Journal of Cryptology 28(4), October 2015, 844–878. Author publication list explicitly links the versions.",
+      "sectionsRead": "Title/abstract, §1 construction and main result, §5.1 reduction and §§5.2–5.5 single-key assumptions; printed pp.1,3–4,24–27",
+      "readDepth": "relevant sections only",
+      "claimScope": "A finite failed extension experiment neither proves HMAC security nor establishes platform timing behavior.",
+      "exhibitNotes": "The nested keyed construction prevents the visible outer state from serving as the state after the actual longer message. The proof is conditional; single-key HMAC invokes dual/related-key compression assumptions described in §5."
+    },
+    {
+      "paperId": "EP2009-0177",
+      "identifierKind": "catalog PaperID",
+      "title": "Salvaging Merkle-Damgard for Practical Applications",
+      "authors": [
+        {
+          "given": "Yevgeniy",
+          "family": "Dodis",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Thomas",
+          "family": "Ristenpart",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Thomas",
+          "family": "Shrimpton",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2009,
+      "venueOrPublication": "Advances in Cryptology - EUROCRYPT 2009",
+      "doi": "10.1007/978-3-642-01001-9_22",
+      "officialUrl": "https://eprint.iacr.org/2009/177",
+      "sourceVersion": "Saved January 2009 full 37-page manuscript explicitly identifies preliminary EUROCRYPT 2009, 371–388; title/byline match exact DOI.",
+      "sectionsRead": "Title/abstract and §1 introduction/extension-attack statement; printed pp.1,3",
+      "readDepth": "relevant sections only",
+      "claimScope": "The positive RO/PrA results require their stated models and applications; do not turn them into a broad raw-hash MAC guarantee.",
+      "exhibitNotes": "Given the digest of an unknown prefix and its length, strengthened MD lets an attacker hash the prefix followed by its glue padding and an extension. That structural property is distinct from a collision attack."
+    },
+    {
+      "paperId": "EP2022-0283",
+      "identifierKind": "catalog PaperID",
+      "title": "Block-Cipher-Based Tree Hashing",
+      "authors": [
+        {
+          "given": "Aldo",
+          "family": "Gunsing",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2022,
+      "venueOrPublication": "Advances in Cryptology – CRYPTO 2022",
+      "doi": "10.1007/978-3-031-15985-5_8",
+      "officialUrl": "https://eprint.iacr.org/2022/283",
+      "sourceVersion": "Saved 50-page ePrint2022/283 full manuscript; published CRYPTO 2022 chapter 205–233. Distinct pagination retained.",
+      "sectionsRead": "Title/abstract; §5.2 including fixed output, XOF/random-access counter analysis and conclusion; printed pp.1,21–24",
+      "readDepth": "relevant sections only",
+      "claimScope": "No XOF or secret-counter exercise is exposed; do not add one or imply a full-function practical break.",
+      "exhibitNotes": "The mode analysis supports the fixed256-bit BLAKE3 tree-hashing scope used here. Its XOF analysis identifies the random-access counter as public metadata, not hidden entropy."
+    },
+    {
+      "paperId": "CL10135",
+      "identifierKind": "catalog PaperID",
+      "title": "A fast quantum mechanical algorithm for database search",
+      "authors": [
+        {
+          "given": "Lov K.",
+          "family": "Grover",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 1996,
+      "venueOrPublication": "Proceedings of the twenty-eighth annual ACM symposium on Theory of computing  - STOC '96",
+      "doi": "10.1145/237814.237866",
+      "officialUrl": "https://doi.org/10.1145/237814.237866",
+      "sourceVersion": "Saved 8-page updated manuscript explicitly identifies original STOC 1996, 212–219. Crossref keeps Lov K. Grover.",
+      "sectionsRead": "Summary and §1.0–1.1; physical p.1 visually checked because extracted square-root formulas were garbled; beginning §1.2 scanned for model only",
+      "readDepth": "relevant sections only",
+      "claimScope": "This is not a wall-clock estimate, collision bound, hardware resource estimate, or a measured attack on the three browser hash implementations.",
+      "exhibitNotes": "The generic unstructured-search result gives square-root query scaling. Applying it to an ideal256-bit preimage search motivates roughly2^128 quantum oracle calls."
+    },
+    {
+      "paperId": "CL5806",
+      "identifierKind": "catalog PaperID",
+      "title": "Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search",
+      "authors": [
+        {
+          "given": "Zhuolong",
+          "family": "Zhang",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Muzhou",
+          "family": "Li",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Lei",
+          "family": "Gao",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Meiqin",
+          "family": "Wang",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2026,
+      "venueOrPublication": "Advances in Cryptology – EUROCRYPT 2026",
+      "doi": "10.1007/978-3-032-25333-0_4",
+      "officialUrl": "https://eprint.iacr.org/2026/232",
+      "sourceVersion": "Saved 31-page manuscript created 12 February 2026; current source identifies ePrint2026/232. Published EUROCRYPT 2026 chapter 91–120, online 6 May 2026. Saved Table 1 contains 2025 row labels; do not substitute those for publication metadata.",
+      "sectionsRead": "Title/abstract, §1.1 contributions and Table1, printed pp.1–4",
+      "readDepth": "relevant sections only",
+      "claimScope": "Babel does not run the search, reproduce work factors, or verify a supplied collision pair.",
+      "exhibitNotes": "The paper reports a 37-step SHA-256 collision attack with estimated work 2^119.1; its 36-step result has a different estimate. These are reduced constructions, not a full 64-step collision."
+    },
+    {
+      "paperId": "CL5581",
+      "identifierKind": "catalog PaperID",
+      "title": "Pushing Collision Attacks on SHA-2 to 39 Steps",
+      "authors": [
+        "Yingxin Li",
+        "Zhuolong Zhang",
+        "Muzhou Li",
+        "Fukang Liu",
+        "Haifeng Qian",
+        "Jinwei Zhu"
+      ],
+      "year": 2026,
+      "venueOrPublication": "Cryptology ePrint Archive, Report 2026/1120",
+      "officialUrl": "https://eprint.iacr.org/2026/1120",
+      "sourceVersion": "Saved 35-page manuscript has PDF creation/modification 9 September 2026, matching the cited revision. ePrint2026/1120. Exact-title Crossref query returned different works; DOI remains unverified.",
+      "sectionsRead": "Title/abstract; §1 contributions/Table1; §4.2/Table2 and §4.3/conclusion, printed pp.1–4,13–16",
+      "readDepth": "relevant sections only",
+      "claimScope": "Describe this dated paper’s results. Do not label it the latest state of the art; preserve the separate Collision Vault verifier link and its non-reproduction caveat.",
+      "exhibitNotes": "Distinguish the 38-step SHA-256/SHA-512 estimates, the explicit two-block 36-step SHA-256 pair in Table2, and the effective 39-step SHA-512 attack. The same paper says its 39-step SHA-256 attack is worse than the generic birthday bound."
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "EP2009-0274",
+      "title": "A  Collision-resistance Hash Function DIHA2",
+      "decision": "not selected for current packet",
+      "reason": "DIHA2 is a different proposed hash; its claimed avalanche/differential resistance is not evidence about the three implemented hashes."
+    },
+    {
+      "rank": 2,
+      "paperId": "EP2012-0067",
+      "title": "Parallelizing message schedules to accelerate the computations of hash functions",
+      "decision": "not selected for current packet",
+      "reason": "Relevant to the implementation-specific benchmark caveat, but 2012 SIMD cycle counts are not the browser paths measured here. Retain as a screened optional performance lead, not a new claim."
+    },
+    {
+      "rank": 3,
+      "paperId": "ARX-2607.02820v2",
+      "title": "Git Hash Chain Malleability",
+      "decision": "not selected for current packet",
+      "reason": "Git signature-representation malleability is distinct from digest collision or prefix-MAC extension; the lab does not execute this attack."
+    },
+    {
+      "rank": 4,
+      "paperId": "EP2008-0130",
+      "title": "Analysis of Step-Reduced SHA-256",
+      "decision": "not selected for current packet",
+      "reason": "Historical reduced-step SHA-256 cryptanalysis is relevant background, but the exact two papers already cited by the visible 2026 panel are the direct evidence selected."
+    },
+    {
+      "rank": 5,
+      "paperId": "ARX-1308.0219v7",
+      "title": "Instruction sequence expressions for the secure hash algorithm SHA-256",
+      "decision": "not selected for current packet",
+      "reason": "Instruction-sequence formalization is not an algorithm/vector or security result needed for these exhibits."
+    },
+    {
+      "rank": 6,
+      "paperId": "ARX-0909.1392v2",
+      "title": "HF-hash : Hash Functions Using Restricted HFE Challenge-1",
+      "decision": "not selected for current packet",
+      "reason": "HF-hash is a different proposed hash; claims about its security do not validate SHA-256, SHA3-256 or BLAKE3."
+    },
+    {
+      "rank": 7,
+      "paperId": "EP2009-0033",
+      "title": "NESHA-256, NEw 256-bit Secure Hash Algorithm (Extended Abstract)",
+      "decision": "not selected for current packet",
+      "reason": "NESHA-256 is a different proposed hash and is not implemented."
+    },
+    {
+      "rank": 8,
+      "paperId": "ARX-1011.5534v1",
+      "title": "GB-hash : Hash Functions Using Groebner Basis",
+      "decision": "not selected for current packet",
+      "reason": "GB-hash is a different proposed hash and is not implemented."
+    },
+    {
+      "rank": 9,
+      "paperId": "EP2009-0477",
+      "title": "Preimages for Step-Reduced SHA-2",
+      "decision": "not selected for current packet",
+      "reason": "Step-reduced preimage attacks are a distinct game from the displayed collision panel and prefix-MAC forgery."
+    },
+    {
+      "rank": 10,
+      "paperId": "EP2005-0281",
+      "title": "Herding Hash Functions and the Nostradamus Attack",
+      "decision": "not selected for current packet",
+      "reason": "Herding/CTFP is not the demonstrated length-extension attack; do not add a generic duplicate exhibit."
+    },
+    {
+      "rank": 11,
+      "paperId": "ARX-2401.10902v1",
+      "title": "The lower energy consumption in cryptocurrency mining processes by SHA-256 Quantum circuit design used in hybrid computing domains",
+      "decision": "not selected for current packet",
+      "reason": "Quantum mining energy claims are not the generic query-complexity statement shown. Select the original Grover paper instead."
+    },
+    {
+      "rank": 12,
+      "paperId": "EP2021-0774",
+      "title": "On Tight Quantum Security of HMAC and NMAC in the Quantum Random Oracle Model",
+      "decision": "not selected for current packet",
+      "reason": "Quantum-query PRF security is outside the classical HMAC forgery control. Useful future scope, not evidence for a browser proof of security."
+    },
+    {
+      "rank": 13,
+      "paperId": "EP2009-0479",
+      "title": "Preimage Attacks on 41-Step SHA-256 and 46-Step SHA-512",
+      "decision": "not selected for current packet",
+      "reason": "Reduced-step preimage attacks are not the existing collision results or MAC contract."
+    },
+    {
+      "rank": 14,
+      "paperId": "EP2004-0304",
+      "title": "Second Preimages on n-bit Hash Functions for Much Less than 2^n Work",
+      "decision": "not selected for current packet",
+      "reason": "Long-message second preimages have different input-length assumptions and are not the exposed extension game."
+    },
+    {
+      "rank": 15,
+      "paperId": "EP2012-0156",
+      "title": "Fast Embedded Software Hashing",
+      "decision": "not selected for current packet",
+      "reason": "AVR implementation speed results are not evidence for the current native-WebCrypto versus JavaScript browser measurement."
+    },
+    {
+      "rank": 16,
+      "paperId": "ARX-cs-0310033v2",
+      "title": "A Hash of Hash Functions",
+      "decision": "not selected for current packet",
+      "reason": "Broad survey is less direct than the exact standards and HMAC/MD papers selected."
+    },
+    {
+      "rank": 17,
+      "paperId": "EP2015-1085",
+      "title": "Malicious Keccak",
+      "decision": "not selected for current packet",
+      "reason": "Deliberately changed Keccak round constants are outside standardized SHA3-256; avoid implying that the lab runs this malicious variant."
+    },
+    {
+      "rank": 18,
+      "paperId": "EP2016-0131",
+      "title": "New Attacks on the Concatenation and XOR Hash Combiners",
+      "decision": "not selected for current packet",
+      "reason": "Hash-combiner attacks are outside the implemented single-hash comparison."
+    },
+    {
+      "rank": 19,
+      "paperId": "CL17949",
+      "title": "Quantum security of Trojan message attacks on Merkle–Damgård hash construction",
+      "decision": "not selected for current packet",
+      "reason": "Quantum Trojan-message/herding attacks are outside both the displayed preimage-search estimate and classroom extension program."
+    },
+    {
+      "rank": 20,
+      "paperId": "ARX-1609.00616v1",
+      "title": "SHA-1 and the Strict Avalanche Criterion",
+      "decision": "not selected for current packet",
+      "reason": "SHA-1 SAC experiments concern a different primitive; they do not establish a security proof from Babel’s finite avalanche measurements."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "Keep SHA-256 state exposure, strengthened padding and secret-prefix continuation distinct from collision resistance. Do not generalize the exact SHA-256 state behavior to every truncated Merkle–Damgård variant.",
+    "Keep SHA3-256 domain suffix/capacity/rate and fixed 256-bit BLAKE3 scope exact. XOF-prefix and random-access-counter properties belong to different functions.",
+    "Scope HMAC security to the cited conditional theorem and the finite control; no general platform timing or general security proof follows from the toy experiment.",
+    "Describe reduced-step SHA-256/Keccak research as reduced constructions, and Grover scaling as oracle query complexity rather than measured elapsed time."
+  ],
+  "challengeAndMigrationContract": "App directory demos/babel-hash. Existing owning challenge and runner pin 3e8d83cefb86f63d8526b5fd3c25f6b37a2acde6. Preview 4258, default dev 5173. Historical 14/14 mutation receipt matched source hashes; it was not rerun.",
+  "independentFixture": "fixtures/babel-hash/",
+  "savedCopyIdentityEvidence": "Scoped saved-copy identity evidence retained in the detailed investigation; public handoff omits provider identifiers and paper files."
+}

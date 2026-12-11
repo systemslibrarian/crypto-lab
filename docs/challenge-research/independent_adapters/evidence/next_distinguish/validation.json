@@ -1,0 +1,51 @@
+{
+  "scope": "Text/hash/schema/AST validation only; no proposed program or product code executed. No browser/build/test-suite invocation.",
+  "immutable_snapshot_files_validated": 110,
+  "selected_text_hashes_validated": 13,
+  "screened_title_summary_rows": 60,
+  "proposed_labs": 3,
+  "proposed_exercises": 6,
+  "proposed_python_syntax": [
+    {
+      "path": "proposed-python/card_solution.py",
+      "sha256": "0c297fbad7ea893898e22185ea05c889163beaff179b42198ecd59682ed1b27b",
+      "canonical_syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/card_starter.py",
+      "sha256": "cdf85d92ea6d2c04b7ae811ff8eba7da10a3e73a7e542c2d5da9d4ef09b7b66d",
+      "canonical_syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/dilithium_solution.py",
+      "sha256": "ee26dba682eb85abdcd55dbbf842dd471b518dd2c59182dfe3dd9fc40ff80ce2",
+      "canonical_syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/dilithium_starter.py",
+      "sha256": "a6a041571e4810bf4d2943cdb7a78437accc86615a894ec9fa618330375347a8",
+      "canonical_syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/ring_link_solution.py",
+      "sha256": "b5f4ef417ff61ad4520dc3d3b0ca6363485938153b5e29d95eb224a8eda3cb2a",
+      "canonical_syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/ring_link_starter.py",
+      "sha256": "16bb01eecef06d99f203fe237e16c0803e7cce564f901bb841d03aaeae9df7a0",
+      "canonical_syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/ring_single_baseline.py",
+      "sha256": "27de81ed180b923bfa92528d30d41c76c4dd71d87c342a2c18718b3e46d96802",
+      "canonical_syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/ring_single_starter.py",
+      "sha256": "9f847f7f538cf33fa47ba5b0478e83854d92ed75e093ed0ee1278af0c68356f9",
+      "canonical_syntax_parsed": true
+    }
+  ],
+  "prior_findings": 19
+}

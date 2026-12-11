@@ -1,0 +1,319 @@
+{
+  "title": "Split Point",
+  "slug": "split-point",
+  "repository": "systemslibrarian/crypto-lab-split-point",
+  "reviewedMain": "8a023ed0d29878654417cc6f0059dd133e1f63c5",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-split-point/tree/8a023ed0d29878654417cc6f0059dd133e1f63c5",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 205,
+    "reviewMapRowsScreened": "100032–100051",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 1,
+    "needsAtReview": "11 recorded needs, including a misrouted Shamir need",
+    "priorFindingsRowsReadOrSearchResult": "2840–2844",
+    "priorFindingsStatus": "All five prior findings are fixed; no required crypto repair is identified.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "EP2018-0707",
+      "identifierKind": "catalog PaperID",
+      "title": "Function Secret Sharing: Improvements and Extensions",
+      "authors": [
+        "Elette Boyle",
+        "Niv Gilboa",
+        "Yuval Ishai"
+      ],
+      "year": 2016,
+      "venueOrPublication": "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security",
+      "doi": "10.1145/2976749.2978429",
+      "officialUrl": "https://eprint.iacr.org/2018/707",
+      "sectionsRead": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        16,
+        25,
+        26,
+        27,
+        37
+      ],
+      "readDepth": "Scoped sections read; no full-paper completion or reading credit",
+      "claimScope": "Front matter; definitions 2.1–2.3; §3.2 and Figure 1 including fixed root controls; Theorem 3.3 and proof overview; §3.2.3 full-domain evaluation distinction; §4.1 verifiable client-key admissibility; reference 10.",
+      "limits": "Saved 24 July 2018 full version explicitly identifies reference 10 as CCS 2016, pp.1292–1303. PDF p.9 footnote 2 says fixed root controls differ from the conference version. The current lab follows that saved full-version convention. Retain the 2016 publication DOI and explicitly label the saved 2018 full version.",
+      "sourceRole": "Closest construction reference: one seed correction and two control bits per level, computational single-key secrecy, full-domain work, and the distinction between client-key admissibility and server-answer integrity.",
+      "physicalPdfPagesRead": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        16,
+        25,
+        26,
+        27,
+        37
+      ]
+    },
+    {
+      "paperId": "CL16423",
+      "identifierKind": "catalog PaperID",
+      "title": "Distributed Point Functions and Their Applications",
+      "authors": [
+        "Niv Gilboa",
+        "Yuval Ishai"
+      ],
+      "year": 2014,
+      "venueOrPublication": "Advances in Cryptology – EUROCRYPT 2014",
+      "doi": "10.1007/978-3-642-55220-5_35",
+      "officialUrl": "https://doi.org/10.1007/978-3-642-55220-5_35",
+      "sectionsRead": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        14
+      ],
+      "readDepth": "Scoped sections read; no full-paper completion or reading credit",
+      "claimScope": "Abstract; §2 Definition 1; §3.1 baseline and initial compression algorithms; §4.1 Definition 2 and Theorem 2 on DPF-to-two-server computational PIR.",
+      "limits": "Saved 18-page author-format text has matching title and authors. Crossref identifies the 2014 published chapter pp.640–658; saved PDF page numbers are not asserted identical to publisher pagination.",
+      "sourceRole": "Origin of DPF and the computational PIR reduction. Do not attribute the current optimized key encoding to the 2014 construction.",
+      "physicalPdfPagesRead": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        14
+      ]
+    },
+    {
+      "paperId": "CL16425",
+      "identifierKind": "catalog PaperID",
+      "title": "Function Secret Sharing",
+      "authors": [
+        "Elette Boyle",
+        "Niv Gilboa",
+        "Yuval Ishai"
+      ],
+      "year": 2015,
+      "venueOrPublication": "Advances in Cryptology - EUROCRYPT 2015",
+      "doi": "10.1007/978-3-662-46803-6_12",
+      "officialUrl": "https://doi.org/10.1007/978-3-662-46803-6_12",
+      "sectionsRead": [
+        1,
+        6,
+        7,
+        11,
+        12,
+        13
+      ],
+      "readDepth": "Scoped sections read; no full-paper completion or reading credit",
+      "claimScope": "Abstract; §2 output decoder and Definition 2 two-chosen-functions indistinguishability game; §3 two-party tree construction and Algorithms 1–2.",
+      "limits": "Saved 30-page author-format text has matching title and authors. Crossref identifies the 2015 chapter pp.337–367; use saved PDF locators for the actual reading receipt.",
+      "sourceRole": "Definition of FSS and the exact theoretical basis for an independent Split Point hidden-bit game. Earlier tree construction is lineage, not the current optimized algorithm.",
+      "physicalPdfPagesRead": [
+        1,
+        6,
+        7,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "paperId": "CL19763",
+      "identifierKind": "catalog PaperID",
+      "title": "Private information retrieval",
+      "authors": [
+        "Benny Chor",
+        "Oded Goldreich",
+        "Eyal Kushilevitz",
+        "Madhu Sudan"
+      ],
+      "year": 1995,
+      "venueOrPublication": "Proceedings of IEEE 36th Annual Foundations of Computer Science",
+      "doi": "10.1109/sfcs.1995.492461",
+      "officialUrl": "https://doi.org/10.1109/sfcs.1995.492461",
+      "sectionsRead": [
+        1,
+        2,
+        3
+      ],
+      "readDepth": "Scoped sections read; no full-paper completion or reading credit",
+      "claimScope": "Saved FOCS 1995 article front matter; §2 privacy definition; §3.1 basic two-database random-subset XOR protocol; §3.2–3.3 context for better communication bounds. Inspected the final page tails only to distinguish the article from the appended session divider.",
+      "limits": "The saved PDF contains the FOCS article printed pp.41–50 plus an eleventh PDF page containing a session divider. Crossref lacks a publication date; the first-page 1995 IEEE copyright supplies the year. Do not substitute the expanded 1998 journal edition.",
+      "sourceRole": "Full-length XOR-query baseline and the information-theoretic comparison with Patron Shield. One query bit per database bit/record in the basic protocol; two separate server queries.",
+      "physicalPdfPagesRead": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "EP2023-0028",
+      "title": "Information-Theoretic Distributed Point Functions",
+      "decision": "not selected",
+      "reason": "Three-server statistical and four-server perfect information-theoretic DPF results use a different server/security regime. They do not make this two-server PRG construction information-theoretic."
+    },
+    {
+      "rank": 2,
+      "paperId": "EP2023-0625",
+      "title": "Efficient Information-Theoretic Distributed Point Function with General Output Groups",
+      "decision": "not selected",
+      "reason": "Information-theoretic constructions with general output groups and larger server counts do not match this binary two-party lab."
+    },
+    {
+      "rank": 3,
+      "paperId": "ARX-2607.27696v1",
+      "title": "Distributed Point Functions and Function Secret Sharing",
+      "decision": "not selected",
+      "reason": "Survey is relevant background but the three original DPF/FSS papers give the needed construction and security definitions directly."
+    },
+    {
+      "rank": 4,
+      "paperId": "EP2021-0580",
+      "title": "Lightweight, Maliciously Secure Verifiable Function Secret Sharing",
+      "decision": "not selected",
+      "reason": "Later maliciously secure verifiable FSS is outside the implemented construction; the selected full BGI source already suffices for the narrow client-key-validity correction."
+    },
+    {
+      "rank": 5,
+      "paperId": "EP2018-0707",
+      "title": "Function Secret Sharing: Improvements and Extensions",
+      "decision": "selected",
+      "reason": "Closest optimized construction, full-domain evaluation, fixed root controls, and verifiable-FSS scope."
+    },
+    {
+      "rank": 6,
+      "paperId": "EP2021-0163",
+      "title": "CNF-FSS and its Applications",
+      "decision": "not selected",
+      "reason": "CNF-FSS and threshold/multiparty applications are outside a two-party point-only XOR lab."
+    },
+    {
+      "rank": 7,
+      "paperId": "ARX-2604.24385v1",
+      "title": "Information-Theoretic Distributed Point Functions with Shorter Keys",
+      "decision": "not selected",
+      "reason": "Shorter information-theoretic DPF keys in a different server regime; not a browser implementation of that result."
+    },
+    {
+      "rank": 8,
+      "paperId": "ARX-2509.13684v1",
+      "title": "Publicly Verifiable Private Information Retrieval Protocols Based on Function Secret Sharing",
+      "decision": "not selected",
+      "reason": "Publicly verifiable PIR adds protocol guarantees not present in the ordinary unauthenticated answer flow."
+    },
+    {
+      "rank": 9,
+      "paperId": "ARX-2110.04293v1",
+      "title": "Function-private Conditional Disclosure of Secrets and Multi-evaluation Threshold Distributed Point Functions",
+      "decision": "not selected",
+      "reason": "Function-private CDS and multievaluation threshold DPF are different interfaces and trust assumptions."
+    },
+    {
+      "rank": 10,
+      "paperId": "ARX-2610.04818v1",
+      "title": "Trusted Hardware Acceleration for Malicious-Secure Function Secret Sharing",
+      "decision": "not selected",
+      "reason": "Trusted hardware and malicious-secure acceleration are not implemented in this browser model."
+    },
+    {
+      "rank": 11,
+      "paperId": "ARX-2608.16223v1",
+      "title": "Trusted Hardware Acceleration for Function Secret Sharing",
+      "decision": "not selected",
+      "reason": "Trusted-hardware/GPU acceleration is outside the local inspectable TypeScript construction."
+    },
+    {
+      "rank": 12,
+      "paperId": "CL13468",
+      "title": "Compressing Unit-Vector Correlations via Sparse Pseudorandom Generators",
+      "decision": "not selected",
+      "reason": "Sparse-PRG unit-vector correlations and associated multiparty/authenticated use do not identify this concrete BGI tree."
+    },
+    {
+      "rank": 13,
+      "paperId": "EP2022-1060",
+      "title": "Programmable Distributed Point Functions",
+      "decision": "not selected",
+      "reason": "Programmable DPF changes the generation and preprocessing interface; not the current fresh one-point query."
+    },
+    {
+      "rank": 14,
+      "paperId": "CL16423",
+      "title": "Distributed Point Functions and Their Applications",
+      "decision": "selected",
+      "reason": "Original DPF definition and two-server computational PIR reduction."
+    },
+    {
+      "rank": 15,
+      "paperId": "CL3821",
+      "title": "Multi-Party Distributed Point Functions, Revisited",
+      "decision": "not selected",
+      "reason": "Multiparty DPF uses a different key relation; keyword overlap does not authorize a multiparty claim."
+    },
+    {
+      "rank": 16,
+      "paperId": "EP2022-1431",
+      "title": "Half-Tree: Halving the Cost of Tree Expansion in COT and DPF",
+      "decision": "not selected",
+      "reason": "Half-tree optimization is not implemented. Do not apply its key or evaluation savings to this lab."
+    },
+    {
+      "rank": 17,
+      "paperId": "CL16425",
+      "title": "Function Secret Sharing",
+      "decision": "selected",
+      "reason": "Original FSS definition, chosen-functions hidden-bit security game, and earlier tree construction lineage."
+    },
+    {
+      "rank": 18,
+      "paperId": "CL3836",
+      "title": "SLAMP-FSS: Two-Party Multi-Point Function Secret Sharing from Simple Linear Algebra",
+      "decision": "not selected",
+      "reason": "Multipoint FSS is outside the explicitly single-point construction."
+    },
+    {
+      "rank": 19,
+      "paperId": "CL10661",
+      "title": "Non-Interactive Distributed Point Functions",
+      "decision": "not selected",
+      "reason": "Non-interactive/dealerless DPF setup differs from the local trusted Gen that creates both keys."
+    },
+    {
+      "rank": 20,
+      "paperId": "CL9396",
+      "title": "Efficient Two-Party Secure Aggregation via Incremental Distributed Point Function",
+      "decision": "not selected",
+      "reason": "Incremental DPF secure aggregation differs from this full-domain point DPF and is already named as a non-goal."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "OWNERSHIP RECOMMENDATION, NOT APPROVED CLASSIFICATION: retain an owning GAME-DISTINGUISH and cross-link Patron Shield. Patron’s full random masks provide an ideal information-theoretic game; Split’s compressed AES-PRG DPF keys have computational privacy and a different representation.",
+    "Recommended game: choose two distinct valid indices in a fixed common public domain; a fresh fair bit chooses a point function; generate fresh real DPF keys. One-party mode reveals one fixed party’s key; colluding mode reveals both.",
+    "A both-key worked program can reconstruct at one candidate. A constant-zero one-key program has expected success 1/2 for that program; do not assert every raw-key adversary has exactly 1/2 success.",
+    "Keep AES-128 CTR expansion/byte split, correction words, leaf encoding and domain 4–16 exact. Public helper names and quotas are root adapter decisions."
+  ],
+  "challengeAndMigrationContract": "No existing student code challenge or Python adapter. Preview 4698 strict, default dev 5173. Comparison reviewed Patron head 189cdcd1d9a477800d412d68ca267903e72bc1bb.",
+  "independentFixture": "fixtures/split-point/",
+  "savedCopyIdentityEvidence": "Scoped saved-copy identity evidence retained in the detailed investigation; public handoff omits provider identifiers and paper files."
+}

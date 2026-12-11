@@ -1,0 +1,389 @@
+[
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/.github/dependabot.yml",
+    "size": 1473,
+    "gitBlob": "1be10b1f9449ba0fd6996fd0ca790b860d36576e",
+    "sha256": "55273f26e528cea05c9dc48d444f64804f281792b34260873a5f257817e95d14"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/.github/workflows/deploy.yml",
+    "size": 6808,
+    "gitBlob": "064f2b83ccecbfe05043aa12789ba01ee2d76a2c",
+    "sha256": "8bd2ac3b3ca5670ce42ca8b4f19ac30d5c2a7e6489bbd46f260a1ab3b57db41d"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": ".prettierrc.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/.prettierrc.json",
+    "size": 73,
+    "gitBlob": "dc8c7109f70b49ca6384c5d55b6f4d27fe9959f1",
+    "sha256": "f73bcbf669c10408668b5e5bcba8471690bbe7943a012f7bec109a48e9faa835"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/AGENTS.md",
+    "size": 1527,
+    "gitBlob": "7216f1ac136cdbed559edb639b992478cff7ca78",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/README.md",
+    "size": 14753,
+    "gitBlob": "086081d58b1cd564ac08c0deec624b36668a27af",
+    "sha256": "7b997496e72fd8e05a25c23319ee8ae6d589f1b82936dff7b98f06c35e06808b"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/e2e/a11y.spec.ts",
+    "size": 2263,
+    "gitBlob": "57fc0cd0accc218718d9c658b1fcf4da77dd2382",
+    "sha256": "6c40e2e387d37e97533a14458d672f2235b1855b25f5d05289ed92ed90310dc9"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/e2e/claims.spec.ts",
+    "size": 32178,
+    "gitBlob": "b01546c6c16b161b50ee4565c21d6f4e2af6a532",
+    "sha256": "763f1c0008f66aaed106da95c07c2bbf6a242b1a8bf197a37b23fb9f053581d3"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/e2e/contrast.ts",
+    "size": 36134,
+    "gitBlob": "842bbddc703b216131cc5768ae789328b961df28",
+    "sha256": "129f0fcede06e2c357ddcd994dbd03ec2a298450b0fc57881b85426e1c53ce56"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/e2e/control-names.ts",
+    "size": 6280,
+    "gitBlob": "7cdc952330d6e3b7e05577d27660301426a10832",
+    "sha256": "5942bbc225e952fcaacb803b63aa764d7905551ece98f086d6027b615975799b"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "e2e/gate.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/e2e/gate.ts",
+    "size": 39027,
+    "gitBlob": "981fa43549d9815cf5d34f9b15c563f297267bb5",
+    "sha256": "643758bbb393ed0340262e2dd05d7b471a6ca42b7357b531629d4807006e5ddd"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "e2e/identity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/e2e/identity.ts",
+    "size": 3536,
+    "gitBlob": "62b8670fa09cdc9fb5df15f369569ed56f0a7b1e",
+    "sha256": "1d741503e51c22936ab461c554b201110174df8d2ece56a2218bd23447b17a71"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "e2e/nontext-baseline.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/e2e/nontext-baseline.ts",
+    "size": 1097,
+    "gitBlob": "f2fec15a9f0732e38bef551fef6cf2da0a6f57ac",
+    "sha256": "89d392d405b9a0e5d1b4a0ac6e127d2de474fe375f6e3d2716ee086f0f399a7d"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "e2e/nontext.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/e2e/nontext.ts",
+    "size": 28486,
+    "gitBlob": "2a97c5085b367bf97670a6461b14328231fb9bf6",
+    "sha256": "c1e4f503c25fa3016b157ae05b643806c359df14e50cd5e49d66915ca9ce22fb"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "eslint.config.js",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/eslint.config.js",
+    "size": 735,
+    "gitBlob": "7f508361ba59e2c173a5fdb65595eea063f44bdf",
+    "sha256": "7aa93c432fdb88ef4dd57b98ca2df506bf9c49a30dac538cbdfc4353705419ba"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/index.html",
+    "size": 9442,
+    "gitBlob": "6768e36ab77e7875217311546229c3dd826f6b3d",
+    "sha256": "48ced2d141137b615af21f3d0e07a301ca188fb7f450b664b4fe0d27a1e8884b"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/package-lock.json",
+    "size": 106916,
+    "gitBlob": "b8009cd01b63e1e575aaeded1624fa2a7631b0c9",
+    "sha256": "e1850e878f0b5518afecdb4cde991e9578e199fb090f163e902999f32142e3c3"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/package.json",
+    "size": 879,
+    "gitBlob": "9b27623fe42524b8d2b6664ba3c58ea1173211ca",
+    "sha256": "b077e5d0d16a6d3952483e1e2005c9f00cfaf29257d87b030af97abd4ecf8550"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/playwright.config.ts",
+    "size": 1293,
+    "gitBlob": "6a46c00fd21e181b1a2efd259caddc1bb9dda7fb",
+    "sha256": "02e02110af94068f3cae568753ffa8f4e99895f5611fbfc709dfa223bb085e54"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "public/favicon.svg",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/public/favicon.svg",
+    "size": 342,
+    "gitBlob": "e548f3cf9dd2bf88fa0b806912d27fb7d56c15c2",
+    "sha256": "7d3185e7773873eaee35d448a87ed9f07c8c1cee422baa88d3a684469e32c56a"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/app.dom.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/app.dom.test.ts",
+    "size": 6800,
+    "gitBlob": "d4303fa72da5dc17b3281455cb89bd41b77999d5",
+    "sha256": "f5f8aefa3e2683cb547205e11954cecf63d4e5429a176d6a714bc222ba04d6e2"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/chart-export.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/chart-export.test.ts",
+    "size": 1368,
+    "gitBlob": "d18b572cf63914f78d6d01a20a5d0b4365349dff",
+    "sha256": "0d2c646e6ecf68607692cefe6d04cfb79b900acf223b9d755db01c0ec69e6b50"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/chart-export.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/chart-export.ts",
+    "size": 4035,
+    "gitBlob": "290af2717b13f4f3f736f18856f2fad45be8202f",
+    "sha256": "6a805f40efea7900bf0b29b7f746b3370c33a2c37fce883ceedc28dfbb35b515"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/distributions.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/distributions.test.ts",
+    "size": 4635,
+    "gitBlob": "a4e03fb54ad1a66cba56464363b218c4f03f51f7",
+    "sha256": "42ee6d322ecdbdcc36c38d6c7992870f12b8379d573eb0f616e9cf09bfc59de7"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/distributions.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/distributions.ts",
+    "size": 5863,
+    "gitBlob": "bb69b550fb2685cf9fcdc0f15a515c62f420b13e",
+    "sha256": "d61f8f4b7ec80280061ef2b94fc88a266c5c7507d05f391e688da2451c00cd69"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/instrumented-sign.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/instrumented-sign.test.ts",
+    "size": 4774,
+    "gitBlob": "82cced89639a927dc8a319445143207de6126589",
+    "sha256": "94b18f37af6e5374699aeae343a5f005a652933a80a6e68d861e83e6ce11fe35"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/instrumented-sign.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/instrumented-sign.ts",
+    "size": 13545,
+    "gitBlob": "519117fdea4655b12fbc43d29af97d0f0f566941",
+    "sha256": "e94ba09b7ba9df28fbd4cfffdc787dd079e4b2277868aa02614d4d0a220af303"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/main.ts",
+    "size": 80420,
+    "gitBlob": "621c015e92dfad026d69482a084ffa926ad395ea",
+    "sha256": "610e07133c13011862ecd4b3515813715a3ca7f11af738cf8baf6bf127f3890a"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/mldsa-primitives.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/mldsa-primitives.test.ts",
+    "size": 3810,
+    "gitBlob": "163e9f8935b5a02b3f211840d41e639039c1d6ae",
+    "sha256": "cb2f4d022ef561f4c15609ba101efb2a11a0358a5d55f34e057b88b625c53b83"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/mldsa-primitives.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/mldsa-primitives.ts",
+    "size": 5786,
+    "gitBlob": "ebd8cf64428936a37c08ce494276025f43cf1888",
+    "sha256": "db2e569b54af7a6d82d6b6fe67c638530ea1c9ea496da4dc51074b0f1c9d8ce1"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/real-sign.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/real-sign.test.ts",
+    "size": 5491,
+    "gitBlob": "6b6ceacb17aeca39f96580863f80d3e0fa61b211",
+    "sha256": "02e5cea900c096ed07d7ed7a8e2c42b3eec13a6b84b6d1d82361ae7f72174f08"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/real-sign.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/real-sign.ts",
+    "size": 20480,
+    "gitBlob": "f114717c7b93b466707256bf0f6d49a4e36c3693",
+    "sha256": "0a313b510a39f0799b31987571c880f9c9eb32acdf3972172ce29b962efdad3b"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/real-timing.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/real-timing.test.ts",
+    "size": 911,
+    "gitBlob": "3a5860a3370ee1b819b8c094261027b8b45558aa",
+    "sha256": "8330ebfced4899180a6dd66ebbf6dda5d7f6f245700d013fd3b3043c5a5e7206"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/real-timing.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/real-timing.ts",
+    "size": 2121,
+    "gitBlob": "0e6b18ff25fbce8995af70d91e2a844ee4ebdfbf",
+    "sha256": "059727ffa99101ed3634812f768d76ade1d507f6079624479e39e26ae8fec94c"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/style.css",
+    "size": 27229,
+    "gitBlob": "2afddb6171a715b31bb8a483381833d82abfe9b2",
+    "sha256": "ce2d38ace75ad60a493bf7c1144c1be8e2c9cfd81b24937f02ab3eb420a3b42e"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/timing-analysis.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/timing-analysis.test.ts",
+    "size": 3036,
+    "gitBlob": "dbd16f8da896b49431b1b69862714aec071e187f",
+    "sha256": "650f3b934e5bd29c047b5427e406ff47f90dd3cc47e96fbe3caa5933631ea01c"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/timing-analysis.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/timing-analysis.ts",
+    "size": 2597,
+    "gitBlob": "092879aaa11b1c303433dacbad96857d3f2a2019",
+    "sha256": "e552cfb8be7ed9f37b01d0183bb114b0bf4287408328e245a14506e720bf756d"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/tour.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/tour.ts",
+    "size": 5244,
+    "gitBlob": "88239b833270549d9ff5e02af06a1565621cde53",
+    "sha256": "7ebe3d3f37c0e69198c3100d0f3dd8dce2c98cc7dc88772cee0a436f2b1595ce"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/url-state.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/url-state.test.ts",
+    "size": 3372,
+    "gitBlob": "1f26589fa2a70f26472d3db4f8e822ecf2cd4d4f",
+    "sha256": "bde6fb87b1b0c74f8055faebdb1c99d4caa24fc0bceebeef3ccebc51966979b7"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/url-state.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/url-state.ts",
+    "size": 2249,
+    "gitBlob": "77125f2af089ac133ab9665a28235618cf4bbd0f",
+    "sha256": "45417cc91b39701cc4588aac9c2d5c41230573cee9695a975c589916bf67c896"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "src/worker.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/src/worker.ts",
+    "size": 10875,
+    "gitBlob": "05190ec9b6d7c88629b7870da587f805098c191e",
+    "sha256": "2978a6aec11002f7bab4e1be9d35295f8b6a2ce7b7919576219a77ece4fdb28d"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/tsconfig.json",
+    "size": 590,
+    "gitBlob": "39a36258bb0dc52772aa295a0496a4468895a3d8",
+    "sha256": "362db0a221bc911aff5c39ef626b26f8c97bf15527ece00641eeb9979e9d01da"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "tsconfig.node.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/tsconfig.node.json",
+    "size": 213,
+    "gitBlob": "3adda81a1ce0bda41fc82b9e6d70aa2f68069060",
+    "sha256": "f49ef24e097144fecc29f677361cb45b2019e1bcc0dba54bab083760f7df6200"
+  },
+  {
+    "lab": "dilithium-reject",
+    "commit": "65fcab4c0573eef45fd74d54ce781edca68e4f13",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dilithium-reject/65fcab4c0573eef45fd74d54ce781edca68e4f13/vite.config.ts",
+    "size": 248,
+    "gitBlob": "e27341510ac2cd6f15355f1c7d0297a200d38d7d",
+    "sha256": "08e271609ef24f625a758ff19f6fc01191cf74212a1ee002312950a0deb7554e"
+  }
+]

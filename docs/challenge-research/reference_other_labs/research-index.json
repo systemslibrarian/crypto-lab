@@ -1,0 +1,120 @@
+{
+  "assembledAtUtc": "2026-12-11T01:39:25.543224+00:00",
+  "reviewWindow": "2026-12-10 to 2026-12-11 UTC",
+  "completedLabCount": 12,
+  "top20ScreeningDenominator": 240,
+  "selectedSourceUsesAcrossLabs": 84,
+  "distinctSelectedPaperOrBookKeys": 76,
+  "independentFixturePackages": 6,
+  "status": "Read-only research checkpoint, not rollout implementation or acceptance evidence.",
+  "labs": [
+    {
+      "slug": "aes-modes",
+      "title": "AES Modes",
+      "reviewedMain": "0ac466705f0ddf53e18778da130bb14a2fb80a19",
+      "sourceCount": 8,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/aes-modes.json",
+      "independentFixture": null
+    },
+    {
+      "slug": "nonce-collision",
+      "title": "Nonce Collision",
+      "reviewedMain": "c1006fd00994ae7344296e4e0d13246e569d3858",
+      "sourceCount": 9,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/nonce-collision.json",
+      "independentFixture": null
+    },
+    {
+      "slug": "format-ward",
+      "title": "Format Ward",
+      "reviewedMain": "dcfb8a751f264e0d407ab5250e73aa84f34ce938",
+      "sourceCount": 8,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/format-ward.json",
+      "independentFixture": null
+    },
+    {
+      "slug": "salamander",
+      "title": "Salamander",
+      "reviewedMain": "cea6e42a970d310fd24e8a7f2f3b5596f49b862e",
+      "sourceCount": 10,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/salamander.json",
+      "independentFixture": null
+    },
+    {
+      "slug": "otp-vault",
+      "title": "OTP Vault",
+      "reviewedMain": "835cd57693330fea077290a7970164b2128b0ba8",
+      "sourceCount": 6,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/otp-vault.json",
+      "independentFixture": null
+    },
+    {
+      "slug": "vigenere-break",
+      "title": "Vigenère Break",
+      "reviewedMain": "b8d4a1a45b79cdd17ba1afaf425a8fa2f69f3a70",
+      "sourceCount": 7,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/vigenere-break.json",
+      "independentFixture": null
+    },
+    {
+      "slug": "enclave-breach",
+      "title": "Enclave Breach",
+      "reviewedMain": "52551e14f9a4a692d79e12d049d5a31a2cb00e42",
+      "sourceCount": 4,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/enclave-breach.json",
+      "independentFixture": "enclave-breach"
+    },
+    {
+      "slug": "babel-hash",
+      "title": "Babel Hash",
+      "reviewedMain": "3b04cfff6e24870e168ef2f93732d1d2630dbd3a",
+      "sourceCount": 8,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/babel-hash.json",
+      "independentFixture": "babel-hash"
+    },
+    {
+      "slug": "curve-lens",
+      "title": "Curve Lens",
+      "reviewedMain": "7ea480881e752cb7c8e588b5177d48da5e23338b",
+      "sourceCount": 10,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/curve-lens.json",
+      "independentFixture": "curve-lens"
+    },
+    {
+      "slug": "chacha20-stream",
+      "title": "ChaCha20 Stream",
+      "reviewedMain": "afed167cab6775903bbb7e63bc8c9bc31195c9c9",
+      "sourceCount": 5,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/chacha20-stream.json",
+      "independentFixture": "chacha20-stream"
+    },
+    {
+      "slug": "split-point",
+      "title": "Split Point",
+      "reviewedMain": "8a023ed0d29878654417cc6f0059dd133e1f63c5",
+      "sourceCount": 4,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/split-point.json",
+      "independentFixture": "split-point"
+    },
+    {
+      "slug": "blind-relay",
+      "title": "Blind Relay",
+      "reviewedMain": "049f46aa0ebd7569a9c74a677e1872c5e15b7296",
+      "sourceCount": 5,
+      "rankedCandidatesScreened": 20,
+      "packet": "labs/blind-relay.json",
+      "independentFixture": "blind-relay"
+    }
+  ]
+}

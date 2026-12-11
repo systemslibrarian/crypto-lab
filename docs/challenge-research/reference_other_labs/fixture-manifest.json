@@ -1,0 +1,128 @@
+[
+  {
+    "lab": "enclave-breach",
+    "dependencies": "Python standard library",
+    "commandFromThisDirectory": "python3 fixtures/enclave-breach/derive-traces.py",
+    "files": [
+      {
+        "file": "fixtures/enclave-breach/derive-traces.py",
+        "sha256": "8099ce46cbd4dffda64384697ebfb91fd2e71c5535f3b4a4d5ed80c838810a27",
+        "bytes": 4675,
+        "copiedWithoutByteChanges": true
+      },
+      {
+        "file": "fixtures/enclave-breach/independent-traces.json",
+        "sha256": "e8392bb10f73ef69ca012e4c176f3fb8566fa28197950b3f8b18a8f8c35821dc",
+        "bytes": 5554,
+        "copiedWithoutByteChanges": true
+      }
+    ],
+    "result": "Full page schedules independently distinguish exponent 0/1; default trace and width-64/128-operation schedule retained; fully erased observations provide zero known bits.",
+    "status": "Executed independent derivation retained; no fresh execution during handoff assembly; no lab imports/gates claimed."
+  },
+  {
+    "lab": "babel-hash",
+    "dependencies": "Python standard library (hashlib/hmac)",
+    "commandFromThisDirectory": "python3 fixtures/babel-hash/derive-reference-fixtures.py",
+    "files": [
+      {
+        "file": "fixtures/babel-hash/derive-reference-fixtures.py",
+        "sha256": "1783e17d8620ede808a07d2e83638b88e1a8e2570f1c21c857aea81f270d9fc8",
+        "bytes": 1191,
+        "copiedWithoutByteChanges": true
+      },
+      {
+        "file": "fixtures/babel-hash/independent-reference-fixtures.json",
+        "sha256": "c10ea7068d405406797ae5283b0dab0057a95826b964a1850aa390eb884c33af",
+        "bytes": 3946,
+        "copiedWithoutByteChanges": true
+      }
+    ],
+    "result": "Independent SHA-256/SHA3-256/HMAC values and strengthened-padding boundary lengths retained.",
+    "status": "Executed independent derivation retained; no fresh execution during handoff assembly; no lab imports/gates claimed."
+  },
+  {
+    "lab": "curve-lens",
+    "dependencies": "Python standard library",
+    "commandFromThisDirectory": "python3 fixtures/curve-lens/derive-reference-fixtures.py",
+    "files": [
+      {
+        "file": "fixtures/curve-lens/derive-reference-fixtures.py",
+        "sha256": "d844ca377b1332f22e3c62d2e6414a8053a936b484ab36061568170f87d09126",
+        "bytes": 5949,
+        "copiedWithoutByteChanges": true
+      },
+      {
+        "file": "fixtures/curve-lens/independent-reference-fixtures.json",
+        "sha256": "96422c7fbeb2e954d4b0d2458c91d294a53d78d9c8bc96c5ef77c42c7d87842f",
+        "bytes": 3962,
+        "copiedWithoutByteChanges": true
+      }
+    ],
+    "result": "Group sizes 599/64621; BSGS coverage 64620/64620 (worst 521 additions), starved 736/64620; worked walk 598/598 and 601/64620; dated P-256 seed candidate reproduced.",
+    "status": "Executed independent derivation retained; no fresh execution during handoff assembly; no lab imports/gates claimed."
+  },
+  {
+    "lab": "chacha20-stream",
+    "dependencies": "Python standard library plus Node.js crypto/OpenSSL",
+    "commandFromThisDirectory": "python3 fixtures/chacha20-stream/derive-reference-fixtures.py",
+    "files": [
+      {
+        "file": "fixtures/chacha20-stream/derive-reference-fixtures.py",
+        "sha256": "00787b08d19060980499138e87c35e5ace047f4acd50fa14a515649fdce7ea90",
+        "bytes": 9268,
+        "copiedWithoutByteChanges": true
+      },
+      {
+        "file": "fixtures/chacha20-stream/independent-reference-fixtures.json",
+        "sha256": "d151736b7baca7a899d5c551d18136f5c9cb8aef2d21a815b6f21458efbf7d7e",
+        "bytes": 7813,
+        "copiedWithoutByteChanges": true
+      }
+    ],
+    "result": "RFC quarter-round/full-block arithmetic, six independent OpenSSL byte comparisons, 6/7/20-round states, fixed positive/negative examples, message-length buckets and BOM behavior passed.",
+    "status": "Executed independent derivation retained; no fresh execution during handoff assembly; no lab imports/gates claimed."
+  },
+  {
+    "lab": "split-point",
+    "dependencies": "Python plus cryptography/OpenSSL",
+    "commandFromThisDirectory": "python3 fixtures/split-point/derive-reference-fixtures.py",
+    "files": [
+      {
+        "file": "fixtures/split-point/derive-reference-fixtures.py",
+        "sha256": "5413a9d2a46c4fb3145d5ca96ff593fba49cd0e83271c264b367fc445920725a",
+        "bytes": 6274,
+        "copiedWithoutByteChanges": true
+      },
+      {
+        "file": "fixtures/split-point/independent-reference-fixtures.json",
+        "sha256": "bc802730e14fa14522ddd14a65195e4fab928ed6b7d968b9596150b6961a703f",
+        "bytes": 73312,
+        "copiedWithoutByteChanges": true
+      }
+    ],
+    "result": "Twelve fresh reference cases satisfy point identities; domains up to 256 fully scanned, 65536 checked only at selected points. These are independent local fixtures, not published KATs or production comparisons.",
+    "status": "Executed independent derivation retained; no fresh execution during handoff assembly; no lab imports/gates claimed."
+  },
+  {
+    "lab": "blind-relay",
+    "dependencies": "Python plus cryptography/OpenSSL",
+    "commandFromThisDirectory": "python3 fixtures/blind-relay/derive-reference-fixtures.py",
+    "files": [
+      {
+        "file": "fixtures/blind-relay/derive-reference-fixtures.py",
+        "sha256": "43e4ccc15593a89c1f76ca94c6630399f2d7176efa423ca000a880f0d24dac5a",
+        "bytes": 12661,
+        "copiedWithoutByteChanges": true
+      },
+      {
+        "file": "fixtures/blind-relay/independent-reference-fixtures.json",
+        "sha256": "b7b87422932665fc76153c21389a695a4bafff0c18b83b50bbb929dafc0add2b",
+        "bytes": 10920,
+        "copiedWithoutByteChanges": true
+      }
+    ],
+    "result": "All 24 assertions passed: independent HPKE/OHTTP derivation, 17 RFC values, six length cases and four-client joins. Equal 311-byte padded requests remove this size join but preserve this timing join.",
+    "status": "Executed independent derivation retained; no fresh execution during handoff assembly; no lab imports/gates claimed."
+  }
+]

@@ -1,0 +1,240 @@
+[
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/.github/dependabot.yml",
+    "sha256": "737a284b48e4944c43102233ec970bfa9326b4da79309ab322fe65a64e08f3ad"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": ".github/workflows/pages.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/.github/workflows/pages.yml",
+    "sha256": "128bb1e8e2bf54154331f8a959cb9ac71a5d66d08c8dcfd411a6251d80423a49"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/AGENTS.md",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/README.md",
+    "sha256": "fd08977a8f2a4850ddbfb385e928107db7d3fdd653064b9fe2a0bf5a7a8acf0a"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "docs/attack-challenge.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/docs/attack-challenge.md",
+    "sha256": "acae1146acb0bae404061de3a03bfdeac93f78a50fa6b4eecdd53a8be28de588"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "docs/evidence/student-challenge-mutations.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/docs/evidence/student-challenge-mutations.json",
+    "sha256": "e67ff3aa35646d04631da1d94239c4995678d930a6a3f651631ebc4e7fb25a05"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/e2e/a11y.spec.ts",
+    "sha256": "4d323ccde22ecd7ce491f59944ed41144651e8ddba9cd968caa3bb3d971c4e1a"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/e2e/claims.spec.ts",
+    "sha256": "b91ea1ff83140d9c2bfd4275f3b0abae2938cdca6af2478a651214609cb363f6"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/e2e/contrast.ts",
+    "sha256": "c7b48447cf3a13cced58e2542bf78f08ce8a870a324cd6a0b824f5eecff7d9bc"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/e2e/control-names.ts",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "e2e/student-challenge.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/e2e/student-challenge.spec.ts",
+    "sha256": "1e57f2b1e0a2af77e67a17137b921a6f99d35d7b468115f706e92bce81d1585b"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "e2e/theme.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/e2e/theme.spec.ts",
+    "sha256": "233aae1d11b48e1f4db3fbfe7362e06b8b0503e91bafe2d089740b1ae958470f"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/index.html",
+    "sha256": "a983d18b7e180c3db76698772148926e6bb083a4aab139d0188ac9f213f24d59"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "mutations/check-student-challenge.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/mutations/check-student-challenge.mjs",
+    "sha256": "fe33211ed5d8639f1f89ffef880549420c3e2ce705aaaf54943488e9164f9d80"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/package-lock.json",
+    "sha256": "59cb0e81c1a7c77301d009ac0768eeed1f1ca70563cbb0af68c1bd19d9827768"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/package.json",
+    "sha256": "0b1b88aef441757359f812540f183f8fd14dec2f6e23ce143344ad309c2a4da1"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/playwright.config.ts",
+    "sha256": "2026e16a2376366d599aacf953218a60a0047a3e7090f7939145090d5bf5e938"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "scripts/check-runner-pin.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/scripts/check-runner-pin.mjs",
+    "sha256": "2623f3e7004b62baae1261121ccb1f4c1704ce6d5eb8f34631be9bec7f8106a9"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "scripts/control-names.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/scripts/control-names.mjs",
+    "sha256": "468383635268f2dfd84ca0d21867a46662881555fe88bdb7b555199cd91776ca"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "scripts/verify-a11y.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/scripts/verify-a11y.mjs",
+    "sha256": "5def010ec72796f7308db26de3e8ca82de6e87dbe49799e01e3ed195177c0cec"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "scripts/verify-ui.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/scripts/verify-ui.mjs",
+    "sha256": "8375df5f55902a88a69f7c9ed571c9fb4c4e6d5e9e667fae061262123b85616b"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/coinflip.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/coinflip.ts",
+    "sha256": "a12b9eaf0a69ba8f0c169c5e70015c085358c9aed592af8c9ffce31cc04147ff"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/commitments.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/commitments.test.ts",
+    "sha256": "b78a1317554552ea2fa162310a8b5754b84094610f56068821f56962895bad07"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/hashcommit.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/hashcommit.ts",
+    "sha256": "bf3ddd79979653eabf4fd9c6f9be19472056c063d506ed080cac37b3637ead8d"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/hiding-challenge.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/hiding-challenge.test.ts",
+    "sha256": "0432879c1d6155e7799b137e0d5844d94142743cbe0651d3022f25d337f64d68"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/hiding-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/hiding-challenge.ts",
+    "sha256": "2e02647c0f9fd77bdfe1a02f60b3f026435e807890dc31d8a297969fd641ee1b"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/homomorphism-viz.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/homomorphism-viz.ts",
+    "sha256": "67fdaca5a4d1582bded8732d19ed51625bde8c5b36bd01a5e52894c0b8e442a8"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/main.ts",
+    "sha256": "37f05672d5951e7860c0165636a312872c063abff43d7fceaabe09d7e651096e"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/pedersen.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/pedersen.ts",
+    "sha256": "87ad579e6d169cbfa314d636c9e4425577fc0ccbe9b15cd031a7fe551d0b86d5"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/student-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/student-challenge.ts",
+    "sha256": "e69911bd0ecfebfb5bd8d7a569afbbc5c930ab3514528329d9667e516d7cc7fc"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/src/style.css",
+    "sha256": "873711926a3587ce0c2a2c69b4364eb9433195d0682975c692bb227d0d840eb7"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "tests/runner-pin.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/tests/runner-pin.node.mjs",
+    "sha256": "724517bcf8fb44e0e6c81f52b69509750c13119d9dc87a30beb78f6d5f4140c9"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/tsconfig.json",
+    "sha256": "dee1c3ba1d0f161b917b544e97a581174a02d3c563e7f5dbe0b20e0de99ad6e9"
+  },
+  {
+    "lab": "commit-gate",
+    "commit": "fccb9ee91ae7ab775063b17a5c6fc7856f34a005",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-commit-gate/fccb9ee91ae7ab775063b17a5c6fc7856f34a005/vite.config.ts",
+    "sha256": "ae439f2633b60bdcaf50345c9cf4709db61df4b62100fc40cbdff60b97153c7d"
+  }
+]

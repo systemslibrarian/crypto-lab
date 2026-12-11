@@ -1,0 +1,310 @@
+[
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/.github/dependabot.yml",
+    "sha256": "3a6c10247a4c51196b580f4e28e5130f8011acdc9edb943172ed130bbcdc3c6f"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": ".github/workflows/browser-gate.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/.github/workflows/browser-gate.yml",
+    "sha256": "9092785eaddce38366a3ce228af20a7f645c3c18f59f68ab35b2b7191a4522f4"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": ".github/workflows/ci.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/.github/workflows/ci.yml",
+    "sha256": "4e4e3bdd73e9367699c23e31a2bfa451dd037a59a15ef34dc58295ef81bd5c21"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/.github/workflows/deploy.yml",
+    "sha256": "5ead0a5bd40e06b73c5147f72c77f317555725f81e609052bf82cd3fb8d49fe2"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": ".github/workflows/unit-gate.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/.github/workflows/unit-gate.yml",
+    "sha256": "ec349de903cd440d76bc1779291c46138eb958628ad6f6a15564b8b3ebd19ab1"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/AGENTS.md",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/README.md",
+    "sha256": "61170c79cfffe050d58c0e8d58305471d5631df77d96431289c5482379cfd21e"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "docs/attack-challenge.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/docs/attack-challenge.md",
+    "sha256": "4037eb48d32a02ffeaa35f28ee3a2f5271156f2d8b53fc02cfd209d5da510eba"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "docs/evidence/student-challenge-mutations.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/docs/evidence/student-challenge-mutations.json",
+    "sha256": "60b982b797a1b4131728bd89620015d8b0b6f0a0fa4b219b51027931908e8ecb"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/a11y.spec.ts",
+    "sha256": "a0f11d2617cc564a88408c845e0bd482cb5a3b95973c2b122fd2f73674f3b5db"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/claims.spec.ts",
+    "sha256": "973cb301fc17368adf32210e876b339e5102b629308d6e96b88349e3dde0e767"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/contrast.ts",
+    "sha256": "8afbf4a7a42118f6be12962a859f700a4105db7921f72cfc405354ff83f9dd9f"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/control-names.ts",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/gate.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/gate.ts",
+    "sha256": "bf75b5e8e896b1b6373e577b7730bc8db698820ab2c021ad38b7a29fac753dca"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/identity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/identity.ts",
+    "sha256": "1d741503e51c22936ab461c554b201110174df8d2ece56a2218bd23447b17a71"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/nontext-baseline.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/nontext-baseline.ts",
+    "sha256": "7971ca1dcc69c5ba9b086b526bbe7cab8e8084e0cf519c3bc46e9d23c5274616"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/nontext.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/nontext.ts",
+    "sha256": "fb5b7eb22eddf4e5a317a2df34e9c694c1d5f7f60e9645802f5f92d4e8bedaf1"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "e2e/student-challenge.claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/e2e/student-challenge.claims.spec.ts",
+    "sha256": "de3412b62f5d0e060f7be664c069ac6ba24d25bb09dcca4206a317eda437f63b"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/index.html",
+    "sha256": "90487ca26eedf80f96e39e02590cee519f5dd3a3b9757e69e36713edf8d96e0f"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "mutation-evidence.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/mutation-evidence.json",
+    "sha256": "258a6f4246b0868d193e12b32053c567e25728959fed6300e4b9ae5d3b96dee6"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "mutations/check-student-challenge.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/mutations/check-student-challenge.mjs",
+    "sha256": "c1486d6e962809edd6d412038bac0fd44ff01e5b084e4a3f3aae33c4fed5e014"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/package-lock.json",
+    "sha256": "24a70e9fe1970245636f59bce396a5d2cb3c585adab269e857d8ecc63e3d30df"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/package.json",
+    "sha256": "9d9f95c5c6eb7c5b5c2ebaef1335f5be8f55bdb3d26451904c93928d4498c622"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/playwright.config.ts",
+    "sha256": "e7e656f080672ccde28011b1713005bd9093fbf6024eabbb8d317d5782ac217e"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "scripts/check-runner-pin.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/scripts/check-runner-pin.mjs",
+    "sha256": "2623f3e7004b62baae1261121ccb1f4c1704ce6d5eb8f34631be9bec7f8106a9"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "scripts/claim-mutations.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/scripts/claim-mutations.mjs",
+    "sha256": "374078be2aadfe5dea556a7d7525b705f2a0de154bfe471d6105e1de47658c17"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/catalog.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/catalog.ts",
+    "sha256": "94f32c695cffa42fcf673434f4a0e006f50bd0b2944e57ca6caa16e4ae508151"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/main.ts",
+    "sha256": "83a30331a32b9911b3c284df565feb5bcd12fc35400656399c4e364d30c6c4f0"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/pir-challenge.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/pir-challenge.test.ts",
+    "sha256": "bd34f9a2abb21966778db6bef89c22dc7b65886ed8fa69435cb12b5d666f9c02"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/pir-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/pir-challenge.ts",
+    "sha256": "c9a95286bc71c81e6c0ccffa93d45a02b57437f24fdf91e051478a73a02214d8"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/pir.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/pir.test.ts",
+    "sha256": "fb899171f1af7bcdbca2f8df1377c501448d5f375f6078ca161a84cb3321b413"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/pir.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/pir.ts",
+    "sha256": "8d621eac2ad62fe96e435c2eb034904195509252a58589d1612a3827bdd9b10d"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/student-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/student-challenge.ts",
+    "sha256": "fbd9ea8cc63d0ad5645111775eb40b8de281392558230ede7365da8043d0544d"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/types.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/types.ts",
+    "sha256": "8b59964c19f17c922f3f99ef1a29666923e77434dd50a9d4bdd18a298d367e8c"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/verification/pir-reference.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/verification/pir-reference.test.ts",
+    "sha256": "049a91f6b53b2a9fe97d44ffd50ca75aba9ce760fe97400b77962397fe730760"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/visualizer.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/visualizer.ts",
+    "sha256": "58229fc126cbea0980896b61bb02034ea665abb1ca38215bd5a8ce0fdb1e7575"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "src/vite-env.d.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/src/vite-env.d.ts",
+    "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/style.css",
+    "sha256": "3dbf0b0cc016825274ea9018cf09d66732b8c876bb546b4b571a2f6e9e7c514c"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "tests/publish-request.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/tests/publish-request.node.mjs",
+    "sha256": "238002ce1b0c019bea979e316fa3173fa19ce24e5b2f04dd54322ad85ba0643c"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "tests/runner-pin.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/tests/runner-pin.node.mjs",
+    "sha256": "724517bcf8fb44e0e6c81f52b69509750c13119d9dc87a30beb78f6d5f4140c9"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "tests/workflow-controls.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/tests/workflow-controls.node.mjs",
+    "sha256": "ef2608e69643bcc0376b1c02b065797e9406a78cbb91ebd93b9e67d9cda13d89"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/tsconfig.json",
+    "sha256": "5549f9e76b9a5432ac9eeb3e33b110ec96af286bbf44757f065c7ccf4fb05031"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/vite.config.ts",
+    "sha256": "88f2e3d58c9fffd8b316e46b105026b6c2dc57c624278d14b4823394ae343b6c"
+  },
+  {
+    "lab": "patron-shield",
+    "commit": "189cdcd1d9a477800d412d68ca267903e72bc1bb",
+    "path": "vitest.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-patron-shield/189cdcd1d9a477800d412d68ca267903e72bc1bb/vitest.config.ts",
+    "sha256": "446f0eeed3bfd1c5e9ae954bfbf6693be8823d9096ac2d0508e313d547cb8755"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "lab": "dp-noise",
+    "reviewed_main": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "verified_snapshot_files": 85,
+    "status": "research in progress; source reading and screening completed, contract and bounded fixture packet not yet finalized"
+  },
+  {
+    "lab": "elgamal-plain",
+    "reviewed_main": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "verified_snapshot_files": 48,
+    "status": "research in progress; source reading and screening completed, contract and bounded fixture packet not yet finalized"
+  },
+  {
+    "lab": "oram-vault",
+    "reviewed_main": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "verified_snapshot_files": 54,
+    "status": "research in progress; source reading and screening completed, contract and bounded fixture packet not yet finalized"
+  }
+]

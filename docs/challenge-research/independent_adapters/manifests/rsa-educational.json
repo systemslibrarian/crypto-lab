@@ -1,0 +1,436 @@
+[
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/.github/dependabot.yml",
+    "sha256": "3a6c10247a4c51196b580f4e28e5130f8011acdc9edb943172ed130bbcdc3c6f"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": ".github/scripts/bump-type.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/.github/scripts/bump-type.mjs",
+    "sha256": "1a2646ff3093a527bc13383befa532a8b456fc438b17729874cd82f471738772"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/.github/workflows/deploy.yml",
+    "sha256": "31d8e256de629d2c84154711584af0203b52af3064dac821ce01e39f2c45d765"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/AGENTS.md",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/README.md",
+    "sha256": "e80a8c4474da7c0d9ee09287ef4d1cef27c644f92a33e378bbf39a285fc3d6bc"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "docs/BUILD-PROMPT.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/docs/BUILD-PROMPT.md",
+    "sha256": "1c6adc349b032ac5ad18ab9696e00144b9c0ca120e884ef804a5d879b15449f8"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "docs/BUILD-TEMPLATE.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/docs/BUILD-TEMPLATE.md",
+    "sha256": "3dd4ff372172ef0a0c9b501c7bfcf3af4c3070eac856eaae0cf544f5d218ec25"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "docs/DESIGN-PROMPT.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/docs/DESIGN-PROMPT.md",
+    "sha256": "19f4b53ba31a0590f1ad45a7cbb4992977414aa49dc2c515586ef1810925f975"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "docs/STANDARDIZATION-PROMPT.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/docs/STANDARDIZATION-PROMPT.md",
+    "sha256": "0748d1e514b6be2c78a5ae6854c86cba46efabae17b438c6e7750fcc063377e3"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "docs/attack-challenge.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/docs/attack-challenge.md",
+    "sha256": "493c99ab3c4d25ddfb4f76f07d7fe068262d68777d598285a0fc33f702ec85f0"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "docs/evidence/student-challenge-mutations.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/docs/evidence/student-challenge-mutations.json",
+    "sha256": "54d7ca8d1c531931fe15751cd3baa6600c411930ac8dd944038d27523990c9a0"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/a11y.spec.ts",
+    "sha256": "d3769983fc8aeee7ed24dc58cc502b8d04dd1e77d0ca4075090dd87e32946ede"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/claims.spec.ts",
+    "sha256": "db7517a881269f43a2da0ef92b38c91b3b053d068e0bd54e1daa231487bed08a"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/contrast.ts",
+    "sha256": "d65f30665cb22de6592440f097c74b1d213506d3f7e5a69b238c72aeb61cb869"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/control-names.ts",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/gate.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/gate.ts",
+    "sha256": "08305303fde9f1524fa4ac8d3d9dba712b03402434938808b3dfe2e0307795aa"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/identity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/identity.ts",
+    "sha256": "1d741503e51c22936ab461c554b201110174df8d2ece56a2218bd23447b17a71"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/nontext-baseline.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/nontext-baseline.ts",
+    "sha256": "0b102a243fd77b773c5ee1a546f671e98a7dd2f889352e83367e261edbc77e8d"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/nontext.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/nontext.ts",
+    "sha256": "aec149aa591af0c803a13d3a3a192a36be5f78c7ce30dce4a2d66cf9b81788ba"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "e2e/student-challenge.claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/e2e/student-challenge.claims.spec.ts",
+    "sha256": "faa0831b2128c0da3176ee298c44cc287a952d03ee63082048180a0f7487afbd"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/index.html",
+    "sha256": "4d725a0dcc6c1a22bef48eab2487ba1a6530bb727a763802232c987f228ddaae"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "legacy/10000.txt",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/legacy/10000.txt",
+    "sha256": "f59f48993292e4f50072d0029297e02eb7d33cbf6725f958cff95b36a016eff1"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "legacy/README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/legacy/README.md",
+    "sha256": "8783889f56488e30b7cd71ce464742b301046f708381425717d32567a0caf4dd"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "legacy/primes1.txt",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/legacy/primes1.txt",
+    "sha256": "726c79bbc296d6c71ab4d6b5cc57d0d12c358939865b3a49ea8b164c366e6757"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "legacy/rsa_breaker.py",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/legacy/rsa_breaker.py",
+    "sha256": "49695185457675868fd67251b2fd0f2fb94a7076f1f3829f0f49e22e5c6fd41e"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "legacy/rsa_breaker_1milion.py",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/legacy/rsa_breaker_1milion.py",
+    "sha256": "091f40165205750ec10d8bee07816bb002a1d80ed3e01f6f0b083cef382f8f3c"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "legacy/rsa_testing.py",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/legacy/rsa_testing.py",
+    "sha256": "5091b771118ce819a1eb1cac37246df344dbc110f593dd836af66f9a76d8a223"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "mutations/check-student-challenge.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/mutations/check-student-challenge.mjs",
+    "sha256": "22c304f62c701fa096f4e7031e981fe535d5c589318e6ce5a76eff8ea0c16fed"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/package-lock.json",
+    "sha256": "f18d5d6f962502d70f72525986f045ac8aadebd44c3a37ff5971ea3daae2fac6"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/package.json",
+    "sha256": "f9832000bffa81bd81f366b52246f6c8bd2a52da09ef6ceb565e04e48ce44314"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/playwright.config.ts",
+    "sha256": "3a4dc5aadbd2cb4fba60633d8fbe0ff2b03ffd0acd068d5dc9ad3c17f752d54d"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "scripts/check-runner-pin.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/scripts/check-runner-pin.mjs",
+    "sha256": "2623f3e7004b62baae1261121ccb1f4c1704ce6d5eb8f34631be9bec7f8106a9"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/main.ts",
+    "sha256": "766c03452544400deff2628b8821dedae4454578f1a54932ececd674d950aff5"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/bigint-math.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/bigint-math.test.ts",
+    "sha256": "85188a652a022591ddf2826664e60c03efc737be933c4e69f21433466b785a69"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/bigint-math.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/bigint-math.ts",
+    "sha256": "afe65eea1314cc01c8ee772a3aecffdc4c542e1b9349114f17bd9c28548a475c"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/factor.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/factor.ts",
+    "sha256": "b86077c82012ad4060b0bc1016013a5ea2731412b9648c0bf3c74a93e54781c1"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/ind-challenge.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/ind-challenge.test.ts",
+    "sha256": "26363ec2b59d48ad5535b653a4ab3f0ca9dc20ce3ebf98d21955bdab421b0cfe"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/ind-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/ind-challenge.ts",
+    "sha256": "4c8f6168eb4626ba56e76e395277830ddce053da0ea80362d790ac1bd2968e4a"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/keygen.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/keygen.ts",
+    "sha256": "c2909d917c276323e7c9f4266eae7319f0f078b3d61789e93e304f553d466290"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/links.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/links.ts",
+    "sha256": "91ba4d2263ffd8984b4797e353ad3a51fe792eaab2194e2c767eb5d717e82a4e"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/oaep.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/oaep.ts",
+    "sha256": "d430ac2b1afe253153843e10997e5b9c247f72af9206f872026787430f9e72e8"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/rsa.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/rsa.test.ts",
+    "sha256": "640444a152ea5c63657ae458a0cf34d8fbd879ab4e12760df7cf81a61e7336d1"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/textbook.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/textbook.ts",
+    "sha256": "a772279328326bef9d9609ab4c9eea750465629f937bf8636c08adab9f8b108d"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/rsa/types.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/rsa/types.ts",
+    "sha256": "c85179289706ed58a211ba509608409e81dec3e1cb8bed292a1163b85031ea69"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/student-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/student-challenge.ts",
+    "sha256": "7fa1e7d5cab6d519168da4968814c21053dd7eb273887268987c97430cf90b1c"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/style.css",
+    "sha256": "2656ac622a859982d6c82a9d22304bd4e95250f93bec8004fb678c120f10135b"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/dom.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/dom.ts",
+    "sha256": "035931a8fda17c86142987a7b3831f3b964aff41b3836eb12b9d645dd8be6f4c"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/encrypt-decrypt.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/encrypt-decrypt.ts",
+    "sha256": "81d4c516c9abde2b4f73152bdf44af6a50264e6e9565c819d8a81cc83929e1c8"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/keygen.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/keygen.ts",
+    "sha256": "f6fd2e6c68c3ee5132d2cd81f7b230f1e0a981eb2b163aa1bd98221615f94748"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/overview.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/overview.ts",
+    "sha256": "9ee621826eb164d40d5b3e7e8eec8d236591ed363876ae781a8049dc9f6e171e"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/real-world.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/real-world.ts",
+    "sha256": "096e75f815598e24235a3cc5b55c4e7fe94cd87c20c13e5da7704494f992da02"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/related.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/related.ts",
+    "sha256": "7c5ac99d4f52dffd1179be35df5416193ae51f0d1f0a5e84d2159a6568b9377a"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/round-trip.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/round-trip.ts",
+    "sha256": "9970dac52acf80359fa988ed1fc4c765ada4ea248a4799a443f09e787ebc9113"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/sign-verify.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/sign-verify.ts",
+    "sha256": "6e2f24ac9de004a88134dc65cc5c171e3c3a1e98ed114e8b7dfdbc3b9caf760b"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/step-trace.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/step-trace.ts",
+    "sha256": "198991153f1bb0c1d8f9e1155cd6d0ecb5a0e4dc547df0ce214088f9f7294199"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/store.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/store.ts",
+    "sha256": "ac036586e77913b394d4fc3c1b92f0342fe5d42f01795744cd886f8c5c9f45b2"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "src/ui/what-breaks.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/src/ui/what-breaks.ts",
+    "sha256": "23599934984d1fb2cb22665e76975bf0bddce12a81e16ed1fa2d06f975681f46"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "tests/maintenance-controls.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/tests/maintenance-controls.node.mjs",
+    "sha256": "030f852f1703aeab8fe386d3417c376c12a39f744f73f4dad0ef0caeb71168f7"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "tests/publish-request.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/tests/publish-request.node.mjs",
+    "sha256": "6d290ab791b4bd9c5cb222e77960e98b52dcbd79389953f862f49ffc9184f4fb"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "tests/runner-pin.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/tests/runner-pin.node.mjs",
+    "sha256": "724517bcf8fb44e0e6c81f52b69509750c13119d9dc87a30beb78f6d5f4140c9"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/tsconfig.json",
+    "sha256": "9c873e8f913afb0ed50544f7dc6dfe92386036466fce61f61fd134c38150354c"
+  },
+  {
+    "lab": "rsa-educational",
+    "commit": "37b9ded2ea9a7ade96053cf256e08cd5aac31707",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-rsa-educational/37b9ded2ea9a7ade96053cf256e08cd5aac31707/vite.config.ts",
+    "sha256": "6aff872f820abe739c39fe95b331b6db125ce8ef3b0051771f2fc060850e78c5"
+  }
+]

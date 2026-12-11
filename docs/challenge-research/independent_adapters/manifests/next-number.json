@@ -1,0 +1,282 @@
+[
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/.github/dependabot.yml",
+    "sha256": "942b5e20da1195c22a3307dbab992c7e52a211a4bfafad0d21d9ae144cf2b13b"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/.github/workflows/deploy.yml",
+    "sha256": "8ed774afd9f075e343ab9377adc60dcefe7aeb1a7fc4e87771ad70b1e46161cb"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/README.md",
+    "sha256": "3c0ec3a1d1f7033b78530039055c4ea8357fa212d1ce65ef0d93dca700c9d908"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "brief.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/brief.md",
+    "sha256": "b5354022b8672e3fbe4d85d2b579b8aceefe0c228f8cca50fe3f12235c00b149"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "docs/attack-challenge.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/docs/attack-challenge.md",
+    "sha256": "f8e1d7957bd2a5f588b26966f52fc710a57c8c192a862acc444ca9a699b0cf50"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "docs/evidence/student-challenge-mutations.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/docs/evidence/student-challenge-mutations.json",
+    "sha256": "7c9c88fe7b5bb61a894178c13974085cf7eb0cd148d903097fae6e4ff04c2011"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/e2e/a11y.spec.ts",
+    "sha256": "2209f46d2e8926c066b961d642a3ca56cf57d7896a625c0110f4a7ba3baf8727"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/e2e/claims.spec.ts",
+    "sha256": "bde0b8abc79dd574e6f83cdd1ed86c0a596dbe6559d6f7d8dcfc04f7ed4c884d"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/e2e/control-names.ts",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "e2e/student-challenge.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/e2e/student-challenge.spec.ts",
+    "sha256": "077020bbfec3f7bac618c5a9bc5826cddb096e123847d030d137dab62f68914d"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/index.html",
+    "sha256": "f1ea1988be47ed7a22b9514a7af44d1c46110ca136268731f0b8dbf260f56361"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "mutations/check-student-challenge.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/mutations/check-student-challenge.mjs",
+    "sha256": "3c17d0546fdfce05baa7ab7a017e2b8361abf4b157a489a0b08b961d112cda37"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/package-lock.json",
+    "sha256": "6f3cb475b21c68629002e92291bfac4b932f0574e5c33e199e3680703719d030"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/package.json",
+    "sha256": "5ae26d17b14bb5725dd70d1874a5c325abd559c8a6aede50ab1e938f58be46a0"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/playwright.config.ts",
+    "sha256": "86391282bcaba81a82c22333e953c14430b8b7ef7684d3c15ddc1cda4f53e722"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "scripts/check-runner-pin.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/scripts/check-runner-pin.mjs",
+    "sha256": "2623f3e7004b62baae1261121ccb1f4c1704ce6d5eb8f34631be9bec7f8106a9"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "scripts/mutations.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/scripts/mutations.json",
+    "sha256": "e927910195129fedeec5e17c42edc3ef924b529aee85257bb86aa937740f75e1"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "scripts/mutations.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/scripts/mutations.mjs",
+    "sha256": "1c8e13224daf12471a19c290c4f7147e226b6ba6acc8404d130d763d76628f48"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/attack/javaSearch.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/attack/javaSearch.ts",
+    "sha256": "3183597ef4ded347ef65ebfb03145dda401a0ea17e9dc218ee061980ac524856"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/attack/lattice2d.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/attack/lattice2d.ts",
+    "sha256": "fd40bad0882f5b615599655df948d9048c5dd6611b6e23c577cfe0080bda2352"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/challenge/next-output.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/challenge/next-output.test.ts",
+    "sha256": "e80abcb108dc83b0b5783cedc154eaec95a073b71b3c3141ca4cb9366c361d06"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/challenge/next-output.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/challenge/next-output.ts",
+    "sha256": "56c6c100e5655e58c5c4e45cdbee4ef57ba9019b409f59432fc772a5cee5075b"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/game/nextBit.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/game/nextBit.ts",
+    "sha256": "903472663d703fda13fd203150c2acec6ff5bd9bb9e6f87edd8d1907745bd401"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/gen/chacha.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/gen/chacha.ts",
+    "sha256": "e9427521f20fc9886001a9769ca900cec7ea09a178ffd2c0f16c9b7b28105f27"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/gen/javaRandom.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/gen/javaRandom.test.ts",
+    "sha256": "81e46de4572920037a93f0e1ca8b831944abbee9e987f122fc19c2f842d5a034"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/gen/javaRandom.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/gen/javaRandom.ts",
+    "sha256": "bc3bfe5fae0302477f0b471b783df6be9ee87f86d2cd4321b31f22126f605dfe"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/gen/lcg.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/gen/lcg.ts",
+    "sha256": "1a5eb67eac7efe61b23710376bc13dfa2428ed272bcfd40c4176e8a0d85e9009"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/gen/toyDecimal.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/gen/toyDecimal.ts",
+    "sha256": "fd5c4ec3a2f853040dcaf8df2021cee778606fe8ef6c81fee190b75a8d7bdc5f"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/latticeSample.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/latticeSample.test.ts",
+    "sha256": "d7fb188d421943b2ed02d9658adf06941d411d4b5722e73c0dc6074d0c68513b"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/latticeSample.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/latticeSample.ts",
+    "sha256": "083299c89be928937d9ecedb7a7246bfe0d2b5ff27af452970d3129dd50e68ae"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/main.ts",
+    "sha256": "94f4159ae68cc965798b9d0a94a11b5d2e73adea6e7c3d0951b05a7426bb2f78"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/sampleBands.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/sampleBands.test.ts",
+    "sha256": "29f7867311856626b0f676c257c04c3d3b7185eed562049117b64ea1ab33746d"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/sampleBands.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/sampleBands.ts",
+    "sha256": "ef60f82538d5075d69d0ce09a7892354bfe547cdd3badb10c94378fa524e3952"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/student-challenge.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/student-challenge.ts",
+    "sha256": "486cceec3158e6fa71646de3d672a5dff1701270ebe8d24abf4200fe8875fc85"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/styles.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/styles.css",
+    "sha256": "152b54f748beec6115d94be4797a1a9c0c9b2f396d7821a79d1a0e07bf899062"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/verify/verify.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/verify/verify.ts",
+    "sha256": "797a4a35059435a6769c4ee11b4805c9d613d7036abd009f6144e6df2369cbb9"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "src/worker/jobs.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/src/worker/jobs.ts",
+    "sha256": "704c83586fbaece1eebcd28b031857c828dead3002b8a1747cad37eebca636c5"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "tests/runner-pin.node.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/tests/runner-pin.node.mjs",
+    "sha256": "724517bcf8fb44e0e6c81f52b69509750c13119d9dc87a30beb78f6d5f4140c9"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/tsconfig.json",
+    "sha256": "7ff7b751d5b4c01b01a2333b778de0e345fd2c3fb6ef0dd087dc7a5583bb8704"
+  },
+  {
+    "lab": "next-number",
+    "commit": "36dd23362a50e5f56f773ce4e9deff4442f983a4",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-next-number/36dd23362a50e5f56f773ce4e9deff4442f983a4/vite.config.ts",
+    "sha256": "82404d6a852494d11714d6e45428f61386d6f284378f5984b2a2f044c3030d32"
+  }
+]

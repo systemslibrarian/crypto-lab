@@ -1,0 +1,264 @@
+{
+  "title": "ChaCha20 Stream",
+  "slug": "chacha20-stream",
+  "repository": "systemslibrarian/crypto-lab-chacha20-stream",
+  "reviewedMain": "afed167cab6775903bbb7e63bc8c9bc31195c9c9",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-chacha20-stream/tree/afed167cab6775903bbb7e63bc8c9bc31195c9c9",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 63,
+    "reviewMapRowsScreened": "15280–15299",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 36,
+    "needsAtReview": "3 recorded needs; RFC 8439 exists and its prose routing names the lab despite the target-slug omission.",
+    "priorFindingsRowsReadOrSearchResult": "143–147; 3037–3038",
+    "priorFindingsStatus": "Prior fixes retained; later overbroad prose, ordinary-editor scope and leading-BOM loss remain actionable.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CL10203",
+      "identifierKind": "catalog PaperID",
+      "title": "ChaCha, a variant of Salsa20",
+      "authors": [
+        "Daniel J. Bernstein"
+      ],
+      "year": 2008,
+      "venueOrPublication": "Saved author manuscript, 28 January 2008",
+      "officialUrl": "https://cr.yp.to/papers/chacha-20080128.pdf",
+      "sectionsRead": "Abstract; §1.2 Contributions and Table 1.3; §2.2 quarter-round; §3.2 matrix (physical pp. 1–5). Scoped reading, not full-paper credit.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "The original construction has a 64-bit nonce and 64-bit block counter. This lab implements the RFC 8439 96/32 layout. The report does not establish a universal 2–3× speedup on current devices, and its minimum-secure-round discussion is conjectural.",
+      "exhibitNotes": [
+        "Primer",
+        "Quarter-Round Stepper",
+        "ChaCha20 vs AES"
+      ],
+      "doiStatus": "No DOI verified for this exact 2008 report. Crossref title search returned a distinct Salsa20 book chapter and unrelated works; none assigned."
+    },
+    {
+      "paperId": "CL18605",
+      "identifierKind": "catalog PaperID",
+      "title": "ChaCha20 and Poly1305 for IETF Protocols",
+      "authors": [
+        "Y. Nir",
+        "A. Langley"
+      ],
+      "year": 2018,
+      "venueOrPublication": "RFC 8439, Internet Research Task Force (IRTF), Informational",
+      "doi": "10.17487/rfc8439",
+      "officialUrl": "https://doi.org/10.17487/rfc8439",
+      "sectionsRead": "§2.1 and §2.1.1 quarter-round vector; §§2.3–2.4 block definition, block vector and stream construction; §2.6 Poly1305 key generation; §2.8 AEAD construction/limits; §4 security considerations (printed pp. 5–11, 18–22, 26–27). Scoped reading only.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "Unique per-key nonces are the requirement; the RFC does not require random per-message nonces. AEAD reserves block zero for the Poly1305 key. XORing reused-nonce ciphertexts reveals plaintext XOR; complete recovery requires suitable known/chosen plaintext or additional structure.",
+      "exhibitNotes": [
+        "Encrypt / Decrypt",
+        "Keystream Visualizer",
+        "Quarter-Round Stepper",
+        "Nonce Reuse",
+        "Challenge",
+        "Safe Usage Rules"
+      ]
+    },
+    {
+      "paperId": "CL2879",
+      "identifierKind": "catalog PaperID",
+      "title": "Improved Cryptanalysis of ChaCha: Beating PNBs with Bit Puncturing",
+      "authors": [
+        "Antonio Flórez-Gutiérrez",
+        "Yosuke Todo"
+      ],
+      "year": 2025,
+      "venueOrPublication": "Lecture Notes in Computer Science; Advances in Cryptology – EUROCRYPT 2025",
+      "doi": "10.1007/978-3-031-91107-1_15",
+      "officialUrl": "https://doi.org/10.1007/978-3-031-91107-1_15",
+      "sectionsRead": "Saved 50-page manuscript: abstract and introduction/Table 1 (pp. 1–3); §4.2 Remark 2 (p. 17); §5.5 full-key-recovery caveat and §5.6 Experimental Verification (p. 23); Appendix C.1 key-dependent variance conclusion (p. 40). Other proofs not reviewed.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "This does not break full 20-round ChaCha20. The browser displays working-state prefixes, not the paper’s attack, data collection, or fractional-round convention. The 50-page saved revision is not identical pagination to the 31-page proceedings chapter; keep both identities explicit.",
+      "exhibitNotes": [
+        "Research context: reduced-round ChaCha",
+        "6/7/20-round prefix trace"
+      ]
+    },
+    {
+      "paperId": "CL4392",
+      "identifierKind": "catalog PaperID",
+      "title": "Bricklayer Attack: A Side-Channel Analysis on the ChaCha Quarter Round",
+      "authors": [
+        "Alexandre Adomnicai",
+        "Jacques J. A. Fournier",
+        "Laurent Masson"
+      ],
+      "year": 2017,
+      "venueOrPublication": "Lecture Notes in Computer Science; Progress in Cryptology – INDOCRYPT 2017",
+      "doi": "10.1007/978-3-319-71667-1_4",
+      "officialUrl": "https://doi.org/10.1007/978-3-319-71667-1_4",
+      "sectionsRead": "Abstract and §1; §6.1 experimental setup (physical p. 12); §6.2 protocol/attacker assumptions (pp. 15–16); §7 countermeasure discussion (pp. 16–17). Scoped reading only.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "Physical side-channel results on a specific device are not a remote browser attack. Attacking from keystream needs plaintext and ciphertext; attacks from inputs need known nonce/counter information. Avoid treating ARX structure as general side-channel resistance.",
+      "exhibitNotes": [
+        "ChaCha20 vs AES",
+        "Safe Usage Rules",
+        "Accuracy note on ARX and implementation leakage"
+      ]
+    },
+    {
+      "paperId": "CL4391",
+      "identifierKind": "catalog PaperID",
+      "title": "A Practical Fault Attack on ARX-Like Ciphers with a Case Study on ChaCha20",
+      "authors": [
+        "S.V. Dilip Kumar",
+        "Sikhar Patranabis",
+        "Jakub Breier",
+        "Debdeep Mukhopadhyay",
+        "Shivam Bhasin",
+        "Anupam Chattopadhyay",
+        "Anubhab Baksi"
+      ],
+      "year": 2017,
+      "venueOrPublication": "2017 Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC)",
+      "doi": "10.1109/fdtc.2017.14",
+      "officialUrl": "https://doi.org/10.1109/fdtc.2017.14",
+      "sectionsRead": "Abstract and §I; §II attacker model (physical p. 2); §V laser setup (p. 3); §VII experiments and Table V (pp. 7–8). Scoped reading only.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "The reported 5–8 instruction-skip and 32 instruction-replacement fault counts belong to that physical setup and those fault models. They do not show a practical remote attack on this browser, or a mathematical break of the standardized cipher.",
+      "exhibitNotes": [
+        "Accuracy note on implementation and physical fault boundaries"
+      ]
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "CL4392",
+      "title": "Bricklayer Attack: A Side-Channel Analysis on the ChaCha Quarter Round",
+      "decision": "Selected: direct implementation/physical leakage scope for current ARX claims; scoped paper sections read."
+    },
+    {
+      "rank": 2,
+      "paperId": "CL7348",
+      "title": "HiAE: A High-Throughput Authenticated Encryption Algorithm for Cross-Platform Efficiency",
+      "decision": "Not selected: HiAE is a distinct authenticated-encryption design, not the ChaCha stream demonstrated."
+    },
+    {
+      "rank": 3,
+      "paperId": "CL4391",
+      "title": "A Practical Fault Attack on ARX-like Ciphers with a Case Study on ChaCha20",
+      "decision": "Selected: physical fault model shows why nonce uniqueness is not a complete implementation-security claim."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL4378",
+      "title": "Rotational analysis of ChaCha permutation",
+      "decision": "Not selected: rotational analysis of the ChaCha permutation; do not confuse with a full cipher or the cited bit-puncturing result."
+    },
+    {
+      "rank": 5,
+      "paperId": "CL7406",
+      "title": "Cryptanalysis of a nonlinear filter-based stream cipher",
+      "decision": "Not selected: cryptanalysis of different nonlinear-filter stream ciphers, not this ChaCha implementation."
+    },
+    {
+      "rank": 6,
+      "paperId": "CL4381",
+      "title": "Daence: Salsa20 and ChaCha in Deterministic Authenticated Encryption with no noNCEnse",
+      "decision": "Not selected: Daence is a distinct deterministic authenticated-encryption construction absent from this lab."
+    },
+    {
+      "rank": 7,
+      "paperId": "CL4401",
+      "title": "Pseudo-Linear Approximations for ARX Ciphers: With Application to Threefish",
+      "decision": "Not selected: pseudo-linear ARX/Threefish analysis is not an implemented experiment here."
+    },
+    {
+      "rank": 8,
+      "paperId": "CL4379",
+      "title": "Improved Differential-Linear Attacks with Applications to ARX Ciphers",
+      "decision": "Not selected: historical differential-linear ARX analysis; the already cited 2025 saved paper is the direct anchor for this research display."
+    },
+    {
+      "rank": 9,
+      "paperId": "CL4380",
+      "title": "New Multi-bit Differentials to Improve Attacks Against ChaCha",
+      "decision": "Not selected: historical multibit reduced-round analysis; no corresponding attack or numeric estimate is displayed."
+    },
+    {
+      "rank": 10,
+      "paperId": "CL4399",
+      "title": "Towards Finding Optimal Differential Characteristics for ARX: Application to Salsa20",
+      "decision": "Not selected: optimal differential/SAT analysis with a different target; no matching solver or trail experiment is exposed."
+    },
+    {
+      "rank": 11,
+      "paperId": "CL7413",
+      "title": "The Nonlinear Filter Model of Stream Cipher Redivivus",
+      "decision": "Not selected: nonlinear-filter stream-cipher construction, not ChaCha."
+    },
+    {
+      "rank": 12,
+      "paperId": "CL4404",
+      "title": "New Features of Latin Dances: Analysis of Salsa, ChaCha, and Rumba",
+      "decision": "Not selected: early Latin Dances/PNB research is historical context; selected 2025 paper and original design directly support the current visible claims."
+    },
+    {
+      "rank": 13,
+      "paperId": "CL4388",
+      "title": "Examining the Practical Side Channel Resilience of ARX-boxes",
+      "decision": "Not selected: another physical ARX side-channel study. Bricklayer and the fault paper suffice for the bounded implementation note; no blanket immunity claim remains defensible."
+    },
+    {
+      "rank": 14,
+      "paperId": "CL2652",
+      "title": "Vectorization of ChaCha Stream Cipher",
+      "decision": "Not selected: platform-specific vectorized ChaCha performance, not a measured browser benchmark. Do not import historical cycle counts."
+    },
+    {
+      "rank": 15,
+      "paperId": "CL4390",
+      "title": "MILP-aided Cryptanalysis of Round Reduced ChaCha",
+      "decision": "Not selected: MILP reduced-round trail search is not executed by the working-state trace."
+    },
+    {
+      "rank": 16,
+      "paperId": "CL6908",
+      "title": "AES Is Not Enough: the Block Ciphers Zoo Goes Homormorphic (over TFHE)",
+      "decision": "Not selected: homomorphic AES is a different primitive and implementation context."
+    },
+    {
+      "rank": 17,
+      "paperId": "CL4370",
+      "title": "Implicit White-Box Implementations: White-Boxing ARX Ciphers",
+      "decision": "Not selected: white-box ARX setting is not this opaque challenger or ordinary browser cipher view."
+    },
+    {
+      "rank": 18,
+      "paperId": "CL4372",
+      "title": "PNB-focused Differential Cryptanalysis of ChaCha Stream Cipher",
+      "decision": "Not selected: PNB-based reduced-round work is not the exact paper or implementation displayed."
+    },
+    {
+      "rank": 19,
+      "paperId": "CL4398",
+      "title": "Rotational Cryptanalysis of ARX Revisited",
+      "decision": "Not selected: rotational ARX modeling, not the current measured or source-linked experiment."
+    },
+    {
+      "rank": 20,
+      "paperId": "CL4403",
+      "title": "Slid Pairs in Salsa20 and Trivium",
+      "decision": "Not selected: slid-pair work on Salsa/Trivium; no corresponding ChaCha game is implemented."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "Preserve original 64/64 versus IETF 96/32 nonce/counter formats, full 20-round encryption, exact RFC vectors, 6/7/20-round prefix displays and counter-zero editor behavior.",
+    "Keep finite fresh controls 0/30 and 0/10. Explain the five-word nonuniform conditional prior and nonce uniqueness without changing expected outcomes or adding a generic guessing program.",
+    "The ordinary editor deliberately reuses its displayed key and nonce across plaintext edits. Add clear local walkthrough scope; a fresh-nonce lifecycle would be a separate behavior choice affecting existing browser expectations.",
+    "Correct 256 GiB versus GB and broad performance, side-channel, deployment-default and random-nonce safety claims. Keep implementation/audit-version specificity.",
+    "Preserve a leading U+FEFF in decoded plaintext. The Python worked-byte chr convention is Latin-1-style byte identity, not UTF-8 decoding."
+  ],
+  "challengeAndMigrationContract": "chacha-reused and chacha-fresh, 32-byte key / 12-byte nonce, exact 32-word five-word prior and oracle contract. Dev and preview 4614 strict. No required owner choice for wording-only scope.",
+  "independentFixture": "fixtures/chacha20-stream/",
+  "savedCopyIdentityEvidence": "Scoped saved-copy identity evidence retained in the detailed investigation; public handoff omits provider identifiers and paper files."
+}

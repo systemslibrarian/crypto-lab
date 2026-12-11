@@ -1,0 +1,30 @@
+{
+  "proposedOwningUnitTests": {
+    "numPassedTests": 29,
+    "numFailedTests": 0,
+    "numTotalTests": 29,
+    "success": true
+  },
+  "immutableMainAdapterTests": {
+    "numPassedTests": 24,
+    "numFailedTests": 0,
+    "numTotalTests": 24,
+    "success": true
+  },
+  "protectedFilesUnchanged": {
+    "ecdsa-forge/src/key-challenge.ts": "b1a5cd9c8d8004cfb9cfb41986c36fab29b950d015bf3753039d778eaae8a900",
+    "ecdsa-forge/src/ecdsa.ts": "c01520e60483a924fd5481b7a5ffd385c72c3187a442e8bd88d49fc45b0f81e8",
+    "ecdsa-forge/src/rfc6979.ts": "4787a6638242f9c3e425a2ebbefbf9bff3e56c225b81fbb19bf807e98f364747",
+    "ecdsa-forge/src/attack.ts": "8e52a027ba2e15c2711ecae7f155545f3f545e9bc6bf8ca2788b793b2a02a6f4",
+    "ecdsa-forge/test/rfc6979.test.ts": "1a1a261c70cf3c657da80c0a2a3cbf4c347bf0a9d3efd8b1acbeebc901ebf8d3",
+    "ecdsa-forge/mutations/check-student-challenge.mjs": "dc1d17dcfc2915881152ca9fd924063495ff4578beeb2614b10cbdef9d4d6faf",
+    "next-number/src/challenge/next-output.ts": "56c6c100e5655e58c5c4e45cdbee4ef57ba9019b409f59432fc772a5cee5075b",
+    "next-number/src/gen/javaRandom.ts": "bc3bfe5fae0302477f0b471b783df6be9ee87f86d2cd4321b31f22126f605dfe",
+    "next-number/src/gen/chacha.ts": "e9427521f20fc9886001a9769ca900cec7ea09a178ffd2c0f16c9b7b28105f27",
+    "next-number/src/attack/javaSearch.ts": "3183597ef4ded347ef65ebfb03145dda401a0ea17e9dc218ee061980ac524856",
+    "next-number/src/gen/javaRandom.test.ts": "81e46de4572920037a93f0e1ca8b831944abbee9e987f122fc19c2f842d5a034",
+    "next-number/mutations/check-student-challenge.mjs": "3c17d0546fdfce05baa7ab7a017e2b8361abf4b157a489a0b08b961d112cda37"
+  },
+  "browserTestsRun": false,
+  "productionEdits": false
+}

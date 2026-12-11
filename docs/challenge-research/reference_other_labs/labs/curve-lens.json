@@ -1,0 +1,358 @@
+{
+  "title": "Curve Lens",
+  "slug": "curve-lens",
+  "repository": "systemslibrarian/crypto-lab-curve-lens",
+  "reviewedMain": "7ea480881e752cb7c8e588b5177d48da5e23338b",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-curve-lens/tree/7ea480881e752cb7c8e588b5177d48da5e23338b",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 48,
+    "reviewMapRowsScreened": "21154–21173",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 12,
+    "needsAtReview": "Label says 10; six pairs are displayed. Do not silently reconcile or mark filled.",
+    "priorFindingsRowsReadOrSearchResult": "208–212; 3058–3060",
+    "priorFindingsStatus": "No required crypto/expected-outcome owner decision identified; citation edition and theorem/model scope need precision.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CL903",
+      "identifierKind": "catalog PaperID",
+      "title": "Fast and Regular Algorithms for Scalar Multiplication over Elliptic Curves",
+      "authors": [
+        "Matthieu Rivain"
+      ],
+      "year": 2011,
+      "venueOrPublication": "Cryptology ePrint Archive, Report 2011/338 (unpublished manuscript)",
+      "officialUrl": "https://eprint.iacr.org/2011/338",
+      "sectionsRead": "Abstract; §1 point law and §1.2 scalar algorithms; §4 Security against Zero-Value Attacks. Scoped reading only.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "No claim that the JavaScript toy loop or noble runtime is constant-time. Author lists this exact work under unpublished manuscripts; no matching Crossref DOI was found. Do not promote the catalog’s unverified “published elsewhere” note.",
+      "exhibitNotes": [
+        "Curve Explorer",
+        "Scalar Multiplication",
+        "README timing boundary"
+      ],
+      "doiStatus": "No DOI verified for this exact manuscript; stable official report URL retained."
+    },
+    {
+      "paperId": "CL870",
+      "identifierKind": "catalog PaperID",
+      "title": "Fast, uniform, and compact scalar multiplication for elliptic curves and genus 2 Jacobians with applications to signature schemes",
+      "authors": [
+        "Ping Ngai Chung",
+        "Craig Costello",
+        "Benjamin Smith"
+      ],
+      "year": 2015,
+      "venueOrPublication": "Cryptology ePrint Archive, Report 2015/983; Microsoft Research MSR-TR-2015-81",
+      "officialUrl": "https://eprint.iacr.org/2015/983",
+      "sectionsRead": "Abstract and §§1–3, especially quotient/pseudomultiplication, Project–pseudomultiply–Recover, and concrete-subroutine timing requirement.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "The related SAC 2016/2017 paper has a different title and narrower fast-Kummer scope. Its DOI is not assigned to this 29-page saved report.",
+      "exhibitNotes": [
+        "Scalar Multiplication",
+        "ECDH Live Demo"
+      ],
+      "doiStatus": "No DOI verified for this exact manuscript; stable official report URL retained."
+    },
+    {
+      "paperId": "CL16293",
+      "identifierKind": "catalog PaperID",
+      "title": "Lower Bounds for Discrete Logarithms and Related Problems",
+      "authors": [
+        "Victor Shoup"
+      ],
+      "year": 1997,
+      "venueOrPublication": "Lecture Notes in Computer Science; Advances in Cryptology — EUROCRYPT ’97",
+      "doi": "10.1007/3-540-69053-0_18",
+      "officialUrl": "https://doi.org/10.1007/3-540-69053-0_18",
+      "sectionsRead": "§1 generic encoding model and §2 Theorem 1 with its linear-polynomial collision proof, printed pp. 256–260 (physical pp. 1–5).",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "This is a generic classical oracle bound, not a proof about every representation-specific or quantum attack. The theorem does not specify a universal coefficient one for q²/n.",
+      "exhibitNotes": [
+        "Break the Discrete Log",
+        "Challenge: all three group sizes/budgets"
+      ]
+    },
+    {
+      "paperId": "EP2026-3020",
+      "identifierKind": "catalog PaperID",
+      "title": "A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem",
+      "authors": [
+        "Shuchang Liu",
+        "Bingsheng Zhang",
+        "Kui Ren"
+      ],
+      "year": 2026,
+      "venueOrPublication": "Cryptology ePrint Archive, Report 2026/3020; saved manuscript dated 23 November 2026",
+      "officialUrl": "https://opencryptology.org/2026/3020",
+      "sectionsRead": "Saved title/abstract, §1.1 and §1.2 Theorem 1.1 (physical pp. 1–4). The rest of the proof was not reviewed.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "Keep the 23 November saved-version date and conditional/preprint labels. The current archive landing page reports a 3 December update. Neither a download nor a landing-page claim establishes proof verification or a current consensus.",
+      "exhibitNotes": [
+        "Break the Discrete Log: dated research note"
+      ],
+      "doiStatus": "No DOI verified for this exact manuscript; stable official report URL retained."
+    },
+    {
+      "paperId": "CL18993",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+      "authors": [
+        "Lily Chen",
+        "Dustin Moody",
+        "Andrew Regenscheid",
+        "Angela Robinson",
+        "Karen Randall"
+      ],
+      "year": 2023,
+      "venueOrPublication": "NIST Special Publication 800-186",
+      "doi": "10.6028/nist.sp.800-186",
+      "officialUrl": "https://doi.org/10.6028/nist.sp.800-186",
+      "sectionsRead": "Front matter and formal citation; §3.2.1.3 P-256 (printed pp. 10–11); Appendix C.2.1.1 and C.3.1–C.3.2 (printed pp. 35–40).",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "Parameter verification does not explain how the seed or generator was originally selected. Crossref’s author order matches the publication’s formal “How to Cite” entry, even though its cover groups names differently.",
+      "exhibitNotes": [
+        "Scalar Multiplication: P-256 verification",
+        "Curve Comparison: seed provenance"
+      ]
+    },
+    {
+      "paperId": "CL10186",
+      "identifierKind": "catalog PaperID",
+      "title": "Curve25519: New Diffie-Hellman Speed Records",
+      "authors": [
+        "Daniel J. Bernstein"
+      ],
+      "year": 2006,
+      "venueOrPublication": "Lecture Notes in Computer Science; Public Key Cryptography - PKC 2006",
+      "doi": "10.1007/11745853_14",
+      "officialUrl": "https://doi.org/10.1007/11745853_14",
+      "sectionsRead": "Saved author copy dated 9 February 2006; §1 design/interface and §2 Specification (physical pp. 1–5). No full-paper credit.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "The 2006 cycle counts and timing claims describe Bernstein’s historical implementation. RFC 7748 supplies the standardized X25519 decoding and all-zero rules; the browser is not that implementation.",
+      "exhibitNotes": [
+        "Curve Comparison: Curve25519",
+        "ECDH Live Demo: X25519"
+      ]
+    },
+    {
+      "paperId": "CL10131",
+      "identifierKind": "catalog PaperID",
+      "title": "New directions in cryptography",
+      "authors": [
+        "W. Diffie",
+        "M. Hellman"
+      ],
+      "year": 1976,
+      "venueOrPublication": "IEEE Transactions on Information Theory",
+      "doi": "10.1109/tit.1976.1055638",
+      "officialUrl": "https://doi.org/10.1109/tit.1976.1055638",
+      "sectionsRead": "Original IEEE title/byline at printed p. 644; §III public-key distribution and equations (4)–(13), printed pp. 648–649. Scoped reading only.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "The original paper uses finite-field DH, not elliptic curves. Its historical attack estimates must not be applied as current finite-field bounds. The catalog DOI is a 2022 ACM reprint, while the saved 11-page scan is the 1976 IEEE article; use the verified original DOI.",
+      "exhibitNotes": [
+        "ECDH Live Demo: toy agreement explanation"
+      ]
+    },
+    {
+      "paperId": "CL18696",
+      "identifierKind": "catalog PaperID",
+      "title": "Elliptic Curves for Security",
+      "authors": [
+        "A. Langley",
+        "M. Hamburg",
+        "S. Turner"
+      ],
+      "year": 2016,
+      "venueOrPublication": "RFC 7748",
+      "doi": "10.17487/rfc7748",
+      "officialUrl": "https://doi.org/10.17487/rfc7748",
+      "sectionsRead": "§5 encoding/scalar decoding and §5.1 side channels; §6.1 exact Alice/Bob vector, KDF boundary and all-zero behavior; §7 security considerations (printed pp. 8–16).",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "Small-order inputs remove the other party’s contribution; they do not reveal private-scalar bits through a varying raw result. Regular field-operation order alone does not eliminate all side channels.",
+      "exhibitNotes": [
+        "Scalar Multiplication: X25519 verification",
+        "ECDH Live Demo: X25519 output"
+      ]
+    },
+    {
+      "paperId": "CL11483",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendation for pair-wise key-establishment schemes using discrete logarithm cryptography",
+      "authors": [
+        "Elaine Barker",
+        "Lily Chen",
+        "Allen Roginsky",
+        "Apostol Vassilev",
+        "Richard Davis"
+      ],
+      "year": 2018,
+      "venueOrPublication": "NIST Special Publication",
+      "doi": "10.6028/nist.sp.800-56ar3",
+      "officialUrl": "https://doi.org/10.6028/nist.sp.800-56ar3",
+      "sectionsRead": "§5.6.3.3 ephemeral-key requirements (printed pp. 47–48, physical pp. 58–59); §5.7.1.2 ECC CDH primitive (printed p. 49, physical p. 60); scheme taxonomy in contents and §5.7.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "The lab illustrates fresh self-generated keys and displays private scalars for teaching. It does not implement an authenticated session protocol or demonstrate forward secrecy experimentally.",
+      "exhibitNotes": [
+        "ECDH Live Demo: raw Z versus encoded point",
+        "README ephemeral-key warning"
+      ]
+    },
+    {
+      "paperId": "CL1152",
+      "identifierKind": "catalog PaperID",
+      "title": "Dlog is Practically as Hard (or Easy) as DH – Solving Dlogs via DH Oracles on EC Standards",
+      "authors": [
+        "Alexander May",
+        "Carl Richard Theodor Schneider"
+      ],
+      "year": 2023,
+      "venueOrPublication": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+      "doi": "10.46586/tches.v2023.i4.146-166",
+      "officialUrl": "https://doi.org/10.46586/tches.v2023.i4.146-166",
+      "sectionsRead": "Title/abstract and §1 construction (printed pp. 146–148); §4.4 Required Strength of DH-Oracle (printed pp. 158–159, physical pp. 13–14).",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "limits": "The authors simulate the oracle and report no real-world instance providing it. This is not an ordinary ECDH or P-256 break, and the lab does not implement this reduction.",
+      "exhibitNotes": [
+        "ECDH Live Demo: optional advanced source note"
+      ]
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "CL903",
+      "title": "Fast and Regular Algorithms for Scalar Multiplication over Elliptic Curves",
+      "decision": "Selected: concrete regularity and zero-value boundary; exact saved sections read."
+    },
+    {
+      "rank": 2,
+      "paperId": "CL876",
+      "title": "Fast GPGPU-Based Elliptic Curve Scalar Multiplication",
+      "decision": "Not selected: 2014 GPU batched-throughput work; no GPU batch implementation in this browser lab."
+    },
+    {
+      "rank": 3,
+      "paperId": "CL894",
+      "title": "Symmetric Digit Sets for Elliptic Curve Scalar Multiplication without Precomputation",
+      "decision": "Not selected: special tau-adic/Frobenius endomorphism setting is not implemented by these four curve paths."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL915",
+      "title": "Regular Ternary Algorithm for Scalar Multiplication on Elliptic Curves over Finite Fields of Characteristic Three",
+      "decision": "Not selected: ternary/characteristic-three arithmetic, unlike the prime fields shown."
+    },
+    {
+      "rank": 5,
+      "paperId": "CL905",
+      "title": "Faster Scalar Multiplication on Ordinary Weierstrass Elliptic Curves over Fields of Characteristic Three",
+      "decision": "Not selected: characteristic-three formulas are not the prime-field toy or production curve routines."
+    },
+    {
+      "rank": 6,
+      "paperId": "CL1152",
+      "title": "Dlog is Practically as Hard (or Easy) as DH – Solving Dlogs via DH Oracles on EC Standards",
+      "decision": "Selected: optional advanced ECDH-versus-DLP oracle-boundary note; no claim that the reduction is implemented."
+    },
+    {
+      "rank": 7,
+      "paperId": "CL870",
+      "title": "Fast, uniform, and compact scalar multiplication for elliptic curves and genus 2 Jacobians with applications to signature schemes",
+      "decision": "Selected: x-only versus full-point distinction and concrete timing qualifications."
+    },
+    {
+      "rank": 8,
+      "paperId": "CL883",
+      "title": "CM55: special prime-field elliptic curves almost optimizing den Boer's reduction between Diffie-Hellman and discrete logs",
+      "decision": "Not selected: a distinct CM curve and parameter-generation task, not a shown parameter set."
+    },
+    {
+      "rank": 9,
+      "paperId": "CL7082",
+      "title": "Hard Instances of Discrete Logarithm Problem and Cryptographic Applications",
+      "decision": "Not selected: DLP in arbitrary/infinite finitely generated groups; Shoup is the direct finite generic-group anchor."
+    },
+    {
+      "rank": 10,
+      "paperId": "CL6794",
+      "title": "Montgomery Curves: Exact Enumeration and Probabilistic Analysis",
+      "decision": "Not selected: Montgomery-curve enumeration rather than the displayed arithmetic and exchange."
+    },
+    {
+      "rank": 11,
+      "paperId": "CL830",
+      "title": "In search of CurveSwap: Measuring elliptic curve implementations in the wild",
+      "decision": "Not selected: invalid-point/CurveSwap implementation context. Current ECDH input is self-generated; RFC 7748 directly supports the visible boundary."
+    },
+    {
+      "rank": 12,
+      "paperId": "CL6326",
+      "title": "2G2T: Constant-Size, Statistically Sound MSM Outsourcing",
+      "decision": "Not selected: outsourced multi-scalar multiplication is not exposed by the lab."
+    },
+    {
+      "rank": 13,
+      "paperId": "CL843",
+      "title": "Fast Scalar Multiplication for Elliptic Curves over Binary Fields by Efficiently Computable Formulas",
+      "decision": "Not selected: binary-field formulas, unlike these prime-field examples."
+    },
+    {
+      "rank": 14,
+      "paperId": "CL891",
+      "title": "Fast Multiple Point Multiplication on Elliptic Curves over Prime and Binary Fields using the Double-Base Number System",
+      "decision": "Not selected: double-base/multiple-point acceleration is not a shown algorithm."
+    },
+    {
+      "rank": 15,
+      "paperId": "CL6824",
+      "title": "A Note on the Post-Quantum Security of Identity-Based Encryption on Isogenous Pairing Groups",
+      "decision": "Not selected: identity-based/pairing construction is separate from ordinary ECDH."
+    },
+    {
+      "rank": 16,
+      "paperId": "CL5895",
+      "title": "Graphs and cycles in curve-based collision walks",
+      "decision": "Not selected: multi-user collision/isogeny setting rather than one opaque-label scalar search."
+    },
+    {
+      "rank": 17,
+      "paperId": "CL2650",
+      "title": "Fast 4 way vectorized ladder for the complete set of Montgomery curves",
+      "decision": "Not selected: SIMD four-way ladder throughput is not an instrumented browser operation count."
+    },
+    {
+      "rank": 18,
+      "paperId": "CL7293",
+      "title": "That’s AmorE: Amortized Eﬃciency for Pairing Delegation",
+      "decision": "Not selected: pairing delegation is not implemented."
+    },
+    {
+      "rank": 19,
+      "paperId": "CL6734",
+      "title": "On the Existence and Construction of Very Strong Elliptic Curves",
+      "decision": "Not selected: a different curve-design/security proposal, not evidence of all properties of these fixed curves."
+    },
+    {
+      "rank": 20,
+      "paperId": "CL6949",
+      "title": "Computing Isomorphisms between Products of Supersingular Elliptic Curves",
+      "decision": "Not selected: supersingular product-isomorphism setting is not this ordinary prime-curve DLP experiment."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "Preserve both finite prime-order groups, existing BSGS/worked-walk controls, point encodings and all pinned numeric outcomes. Generic bounds are model-dependent O(q²/n), not an unqualified universal exact coefficient.",
+    "Regular schedules do not prove hardware or JavaScript constant-time execution. Keep side-channel and x-only recovery assumptions explicit.",
+    "CL10131 is the original 1976 Diffie–Hellman scan: use 10.1109/TIT.1976.1055638, not the catalog’s 2022 reprint DOI paired with a 1976 year.",
+    "Use CL18696 for RFC 7748. Preserve the exact Crossref citation author forms. Do not attach a related conference DOI to CL870 or invent a publication venue for CL903.",
+    "The dated P-256 seed search is a reproducible public construction, not evidence of NIST’s historical seed provenance."
+  ],
+  "challengeAndMigrationContract": "Existing owning games; preserve full public arithmetic and equal Python semantics. Dev and preview 4621 strict. Independent finite checks are not fresh lab gates.",
+  "independentFixture": "fixtures/curve-lens/",
+  "savedCopyIdentityEvidence": "Scoped saved-copy identity evidence retained in the detailed investigation; public handoff omits provider identifiers and paper files."
+}

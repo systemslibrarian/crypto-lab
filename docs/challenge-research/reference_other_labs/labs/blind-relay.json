@@ -1,0 +1,309 @@
+{
+  "title": "Blind Relay",
+  "slug": "blind-relay",
+  "repository": "systemslibrarian/crypto-lab-blind-relay",
+  "reviewedMain": "049f46aa0ebd7569a9c74a677e1872c5e15b7296",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-blind-relay/tree/049f46aa0ebd7569a9c74a677e1872c5e15b7296",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 158,
+    "reviewMapRowsScreened": "12109–12128",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 0,
+    "needsAtReview": "4 HPKE needs; zero routing is not source absence.",
+    "priorFindingsRowsReadOrSearchResult": "118–122",
+    "priorFindingsStatus": "Prior 001 is only partly fixed; 002 and finite-crowd calculation are fixed. Generic PIR and correlation/collusion wording still overclaim. A source-level async padding race remains untested in browser.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "CL12435",
+      "identifierKind": "catalog PaperID",
+      "title": "Oblivious DNS over HTTPS (ODoH): A Practical Privacy Enhancement to DNS",
+      "authors": [
+        "Sudheesh Singanamalla",
+        "Suphanat Chunhapanya",
+        "Jonathan Hoyland",
+        "Marek Vavruša",
+        "Tanya Verma",
+        "Peter Wu",
+        "Marwan Fayed",
+        "Kurtis Heimerl",
+        "Nick Sullivan",
+        "Christopher Wood"
+      ],
+      "year": 2021,
+      "venueOrPublication": "Proceedings on Privacy Enhancing Technologies",
+      "doi": "10.2478/popets-2021-0085",
+      "officialUrl": "https://doi.org/10.2478/popets-2021-0085",
+      "sourceVersion": "Saved publisher article; front matter and Crossref title, ten authors, venue, year, issue and pages agree.",
+      "sectionsRead": "PDF pp. 5–8, §4 model and non-collusion analysis; p. 15, §6.2 association attacks, public-key linkability and compromised parties.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "claimScope": "Explains why splitting client identity and query contents across independent operators helps, and why combined logs or per-client configurations can undo that separation. ODoH is the related DNS protocol; its measurements and model are not measurements or a proof of this browser OHTTP implementation.",
+      "limits": "Symbolic model abstracts TLS, concrete cryptography and wire details; not a longitudinal website-fingerprinting model. Preserve OHTTP-specific RFC wire sizes rather than importing ODoH draft-era performance numbers."
+    },
+    {
+      "paperId": "CL18597",
+      "identifierKind": "catalog PaperID",
+      "title": "Hybrid Public Key Encryption",
+      "authors": [
+        "R. Barnes",
+        "K. Bhargavan",
+        "B. Lipp",
+        "C. Wood"
+      ],
+      "year": 2022,
+      "venueOrPublication": "RFC 9180 (IRTF, Informational)",
+      "doi": "10.17487/RFC9180",
+      "officialUrl": "https://www.rfc-editor.org/rfc/rfc9180.html",
+      "sourceVersion": "Saved RFC; first-page metadata and Crossref DOI, title, authors and February 2022 agree.",
+      "sectionsRead": "§4.1; §§5.1–5.3; §7.3; §§9.1.2, 9.2, 9.7–9.8 (scoped physical pages in paper-manifest.json).",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "claimScope": "Defines the X25519/HKDF key setup, AEAD context and secret export used by the lab. HPKE does not hide plaintext length, provide application replay protection, or provide forward secrecy against recipient-key compromise.",
+      "limits": "Base mode does not authenticate the sender. An RFC-vector match is interoperability evidence for specified inputs, not formal verification of TypeScript or production security."
+    },
+    {
+      "paperId": "CL9655",
+      "identifierKind": "catalog PaperID",
+      "title": "An Analysis of Hybrid Public Key Encryption",
+      "authors": [
+        "Benjamin Lipp"
+      ],
+      "year": 2020,
+      "venueOrPublication": "IACR Cryptology ePrint Archive, Report 2020/243",
+      "officialUrl": "https://eprint.iacr.org/2020/243",
+      "sourceVersion": "Saved report dated February 23, 2020. Preprint, not reviewed; keep the canonical ePrint permalink.",
+      "sectionsRead": "PDF pp. 12–17, model, one-shot/export variants, compromise cases, secrecy/authentication properties, proof outcomes and limitations.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "claimScope": "Studies one-message HPKE and export secrecy under explicit primitive and compromise assumptions. The Base case helps explain the lab’s protocol boundary; the result does not verify the JavaScript code.",
+      "limits": "Saved version leaves some AuthPSK/export collision-resistant-hash proofs incomplete and initially models prime-order DH; do not claim every variant was proved. RFC 9180 §9.1.2 independently describes the preliminary analysis and its one-message/two-export scope. No new exhibit guarantee rests solely on this P-rated preprint."
+    },
+    {
+      "paperId": "CL12345",
+      "identifierKind": "catalog PaperID",
+      "title": "Encrypted DNS =⇒ Privacy? A Traffic Analysis Perspective",
+      "authors": [
+        "Sandra Siby",
+        "Marc Juarez",
+        "Claudia Diaz",
+        "Narseo Vallina-Rodriguez",
+        "Carmela Troncoso"
+      ],
+      "year": 2020,
+      "venueOrPublication": "Network and Distributed System Security Symposium (NDSS 2020)",
+      "doi": "10.14722/ndss.2020.24301",
+      "officialUrl": "https://doi.org/10.14722/ndss.2020.24301",
+      "sourceVersion": "Saved conference article; title/author order and NDSS front matter agree with Crossref. Crossref renders the implication arrow as --&gt;.",
+      "sectionsRead": "PDF pp. 1, 4, 7, 10–11: traffic traces, open/closed-world assumptions, data pollution and padding defenses.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "claimScope": "Demonstrates that encrypted DNS traffic can reveal information through observable traffic patterns and that ordinary padding is not a general anonymity proof. It provides context for the lab’s real-size, simulated-time example.",
+      "limits": "Data were collected in particular 2018–2019 DoH/DoT configurations. Do not transfer its classifier rates to OHTTP, use four-of-four as a deployment statistic, or infer that Tor always defeats timing correlation."
+    },
+    {
+      "paperId": "CL046",
+      "identifierKind": "catalog PaperID",
+      "title": "Private Information Retrieval: A Tutorial and Survey",
+      "authors": [
+        "Pranav Shriram Arunachalaramanan",
+        "Yue Chen",
+        "Ling Ren"
+      ],
+      "year": 2026,
+      "venueOrPublication": "Proceedings of the IEEE",
+      "doi": "10.1109/JPROC.2026.3716615",
+      "officialUrl": "https://doi.org/10.1109/JPROC.2026.3716615",
+      "sourceVersion": "Saved 25-page manuscript; title/authors read directly. Crossref confirms the published 2026 article, volume 114(6), pp. 809–835. Do not claim the saved PDF itself has published page numbering.",
+      "sectionsRead": "PDF pp. 1, 3–5: index privacy and two-server XOR example; pp. 11–12: preprocessing and the limits of linear-scan claims.",
+      "readDepth": "Scoped sections; no new full-paper completion credit.",
+      "claimScope": "Distinguishes index privacy from client identity and separates multi-server assumptions, computational assumptions and preprocessing. It supports naming the particular two-server XOR baseline in the comparison.",
+      "limits": "A survey classification, not a proof that every multi-server PIR scheme has an all-but-one threshold or always scans the full database. B-rated venue checked against saved content plus publisher-deposited Crossref metadata."
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "CL19071",
+      "title": "Counter-RAPTOR: Safeguarding Tor Against Active Routing Attacks",
+      "decision": "not selected for current Further reading",
+      "reason": "Counter-RAPTOR studies Tor routing/BGP and guard selection, not this OHTTP split or HPKE wrapper."
+    },
+    {
+      "rank": 2,
+      "paperId": "EP2015-0576",
+      "title": "The Carnac protocol -- or how to read the contents of a sealed envelope",
+      "decision": "not selected for current Further reading",
+      "reason": "Carnac is a sealed-envelope cryptographic protocol; lexical envelope relevance does not make it an OHTTP source."
+    },
+    {
+      "rank": 3,
+      "paperId": "CL9248",
+      "title": "Message Latency in Waku Relay with Rate Limiting Nullifiers",
+      "decision": "not selected for current Further reading",
+      "reason": "Waku relay latency with RLN is a different messaging/network protocol and rate-control problem."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL14021",
+      "title": "Address-Oblivious Code Reuse: On the Effectiveness of Leakage-Resilient Diversity",
+      "decision": "not selected for current Further reading",
+      "reason": "Address-oblivious code reuse is exploit mitigation and memory behavior, not network address separation."
+    },
+    {
+      "rank": 5,
+      "paperId": "EP2022-0136",
+      "title": "Twilight: A Differentially Private Payment Channel Network",
+      "decision": "not selected for current Further reading",
+      "reason": "Twilight uses DP/TEE mechanisms for payment-channel balance privacy; none is implemented here."
+    },
+    {
+      "rank": 6,
+      "paperId": "CL12686",
+      "title": "Measuring and Mitigating AS-level Adversaries Against Tor",
+      "decision": "not selected for current Further reading",
+      "reason": "AS-level Tor observation is contextual traffic-analysis work; saved ODoH and encrypted-DNS primary sources are closer to current visible claims."
+    },
+    {
+      "rank": 7,
+      "paperId": "CL10978",
+      "title": "Scalable onion routing with torsk",
+      "decision": "not selected for current Further reading",
+      "reason": "Torsk changes onion-routing directory/scalability design; not the current relay/gateway construction."
+    },
+    {
+      "rank": 8,
+      "paperId": "CL15335",
+      "title": "Cryptanalysis of the Reduced-Round RC6",
+      "decision": "not selected for current Further reading",
+      "reason": "Reduced-round RC6 cryptanalysis is unrelated to the implemented HPKE/OHTTP suites."
+    },
+    {
+      "rank": 9,
+      "paperId": "CL15392",
+      "title": "An Improved Fast Signature Scheme without Online Multiplication",
+      "decision": "not selected for current Further reading",
+      "reason": "Signature online-cost design is unrelated to this unauthenticated-client Base-mode envelope."
+    },
+    {
+      "rank": 10,
+      "paperId": "CL8194",
+      "title": "Nebula: A Privacy-First Platform for Data Backhaul",
+      "decision": "not selected for current Further reading",
+      "reason": "Nebula studies IoT backhaul unlinkability and protocol modifications not implemented in this lab."
+    },
+    {
+      "rank": 11,
+      "paperId": "CL15081",
+      "title": "Privacy-preserving Data Splitting: A Combinatorial Approach",
+      "decision": "not selected for current Further reading",
+      "reason": "Combinatorial data fragmenting concerns distributed stored information, not the OHTTP observation split."
+    },
+    {
+      "rank": 12,
+      "paperId": "CL19280",
+      "title": "CellFlood: Attacking Tor Onion Routers on the Cheap",
+      "decision": "not selected for current Further reading",
+      "reason": "Catalog summary missing, so canonical saved PDF front matter/abstract read. CellFlood is Tor circuit-creation denial of service/resource asymmetry and puzzles; no such attack or defense is implemented. Screened out after reading, not ignored."
+    },
+    {
+      "rank": 13,
+      "paperId": "CL19042",
+      "title": "ShorTor: Improving Tor Network Latency via Multi-hop Overlay Routing",
+      "decision": "not selected for current Further reading",
+      "reason": "ShorTor is a Tor relay-path latency overlay, not the current protocol or ciphertext/log join."
+    },
+    {
+      "rank": 14,
+      "paperId": "CL19024",
+      "title": "Robust Smartphone App Identification Via Encrypted Network Traffic Analysis",
+      "decision": "not selected for current Further reading",
+      "reason": "Smartphone-app encrypted-traffic fingerprinting is a related empirical area, but the selected DNS paper provides closer scoped evidence."
+    },
+    {
+      "rank": 15,
+      "paperId": "CL19270",
+      "title": "AS-awareness in Tor path selection",
+      "decision": "not selected for current Further reading",
+      "reason": "AS-awareness in Tor concerns adversary-path placement, a different deployment model."
+    },
+    {
+      "rank": 16,
+      "paperId": "CL19326",
+      "title": "Anonymity in the Wild: Mixes on unstructured networks",
+      "decision": "not selected for current Further reading",
+      "reason": "Mixes in unstructured networks concern high-latency topology/batching mechanisms not implemented here."
+    },
+    {
+      "rank": 17,
+      "paperId": "CL8849",
+      "title": "The Pre-Shared Key Modes of HPKE",
+      "decision": "not selected for current Further reading",
+      "reason": "PSK HPKE analysis covers PSK/AuthPSK. Blind Relay consumes Base mode; do not add PSK modes for a citation."
+    },
+    {
+      "rank": 18,
+      "paperId": "CL9674",
+      "title": "Analysing the HPKE Standard",
+      "decision": "not selected for current Further reading",
+      "reason": "Analysing HPKE is the distinct EUROCRYPT 2021 Auth single-shot computational analysis; no need to substitute it for the Base-mode scoped report or extend the lab."
+    },
+    {
+      "rank": 19,
+      "paperId": "ARX-2510.02519v1",
+      "title": "TLoRa: Implementing TLS Over LoRa for Secure HTTP Communication in IoT",
+      "decision": "not selected for current Further reading",
+      "reason": "TLoRa is TLS over constrained LoRa links; not an OHTTP application or traffic model."
+    },
+    {
+      "rank": 20,
+      "paperId": "EP2022-0488",
+      "title": "OrgAn: Organizational Anonymity with Low Latency",
+      "decision": "not selected for current Further reading",
+      "reason": "OrgAnPO supplies a different organization-based strong-anonymity construction; it is not the four-party OHTTP simulation."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "Keep OHTTP request-content privacy, client identity, PIR index privacy, transport metadata and collusion assumptions separate. The current two-server XOR baseline does not establish every PIR scheme’s threshold or preprocessing cost.",
+    "Do not imply that Tor/PIR automatically defeat timing correlation or batch mixing. OHTTP permits deliberate delay; identifying state has conditional inner and MUST-NOT outer-message rules.",
+    "Guard the asynchronous correlation result against stale padding changes. This is a reachable source-level WebCrypto-await race, not a claimed browser reproduction.",
+    "OWNERSHIP RECOMMENDATION: an OHTTP observation game is distinct from the HPKE primitive game. Keep fullExchange gateway secrets/internal state on the host, use fresh hidden assignment and order, and expose only the declared operator view.",
+    "A binary challenge has chance 1/2; the current four-client association example has chance 1/4. Zero advantage must not be displayed as zero raw success.",
+    "The RFC 9458 appendix actual encrypted wire sizes are 80-byte request and 35-byte response. Current lab vectors are correct; erratum 7781 is Reported, not Verified. Do not rewrite KATs to match stale illustrative header lengths."
+  ],
+  "challengeAndMigrationContract": "No existing student workspace/Python. Preview 4678 strict; pinned HPKE source 7d7992ba5160f5d6c9f46186b8480dd09a9e6ffa. No required crypto/pin/port/KAT owner change.",
+  "independentFixture": "fixtures/blind-relay/",
+  "retainedNormativeSupplements": [
+    {
+      "title": "Oblivious HTTP",
+      "year": 2024,
+      "venue": "RFC 9458 (IETF, Standards Track)",
+      "doi": "10.17487/RFC9458",
+      "url": "https://www.rfc-editor.org/rfc/rfc9458.html",
+      "readLocator": "§§4.1–4.4, 6.1, 6.2.3, 6.5, 7, Appendix A",
+      "claimNote": "Normative OHTTP header binding, response export schedule, identifying content, traffic analysis, replay and configuration consistency.",
+      "sourceStatus": "Official supplemental standard, not counted as a newly read saved-library paper."
+    },
+    {
+      "title": "Binary Representation of HTTP Messages",
+      "year": 2022,
+      "venue": "RFC 9292 (IETF, Standards Track)",
+      "doi": "10.17487/RFC9292",
+      "url": "https://www.rfc-editor.org/rfc/rfc9292.html",
+      "readLocator": "§§3.1, 3.3, 3.8",
+      "claimNote": "Known-length BHTTP and compatible zero padding/truncation.",
+      "sourceStatus": "Official supplemental standard, not counted as a newly read saved-library paper."
+    },
+    {
+      "title": "The Privacy Pass Architecture",
+      "year": 2024,
+      "venue": "RFC 9576 (IETF, Informational)",
+      "doi": "10.17487/RFC9576",
+      "url": "https://www.rfc-editor.org/rfc/rfc9576.html",
+      "readLocator": "§3.2",
+      "claimNote": "Privacy Pass tokens as authorization for an OHTTP service; not an OHTTP implementation or the expired rate-limit draft.",
+      "sourceStatus": "Official supplemental standard, not counted as a newly read saved-library paper."
+    }
+  ],
+  "savedCopyIdentityEvidence": "Scoped saved-copy identity evidence retained in the detailed investigation; public handoff omits provider identifiers and paper files."
+}

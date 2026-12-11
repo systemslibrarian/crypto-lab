@@ -1,0 +1,413 @@
+{
+  "title": "Salamander",
+  "slug": "salamander",
+  "repository": "systemslibrarian/crypto-lab-salamander",
+  "reviewedMain": "cea6e42a970d310fd24e8a7f2f3b5596f49b862e",
+  "immutableSourceUrl": "https://github.com/systemslibrarian/crypto-lab-salamander/tree/cea6e42a970d310fd24e8a7f2f3b5596f49b862e",
+  "status": "Research preparation only. Review-time recommendations; no later approval or implementation state inferred.",
+  "scopeLimits": "Scoped saved-paper reading; no new full-paper credit. No repository/catalog edit, lab build/test/mutation/browser/deployment performed by this research pass.",
+  "catalog": {
+    "unitNeedsRowRead": 163,
+    "reviewMapRowsScreened": "90821–90840",
+    "rankedCandidatesScreened": 20,
+    "screeningDepth": "Title, catalog abstract/summary and Why review fields. This is not full-paper reading.",
+    "routedPapersAtReview": 0,
+    "needsAtReview": "Label says 8; six need/object pairs are enumerated. Zero routing is not library absence.",
+    "priorFindingsRowsReadOrSearchResult": "2730–2733",
+    "priorFindingsStatus": "Four historical findings are fixed. A latent empty-ciphertext/nonempty-AAD helper discrepancy is distinct from the working main forgery.",
+    "writeStatus": "Read only; no routing/read-credit/needs/findings updates claimed."
+  },
+  "selectedSavedSources": [
+    {
+      "paperId": "EP2019-0016",
+      "identifierKind": "catalog PaperID",
+      "title": "Fast Message Franking: From Invisible Salamanders to Encryptment",
+      "authors": [
+        "Yevgeniy Dodis",
+        "Paul Grubbs",
+        "Thomas Ristenpart",
+        "Joanne Woodage"
+      ],
+      "year": 2018,
+      "venueOrPublication": "Advances in Cryptology – CRYPTO 2018, pp. 155–186",
+      "doi": "10.1007/978-3-319-96884-1_6",
+      "officialUrl": "https://doi.org/10.1007/978-3-319-96884-1_6",
+      "sourceVersion": "Saved full version explicitly says preliminary version at CRYPTO 2018. Official ePrint 2019/016 identifies a major revision of that publication. Cite publication year 2018 while naming the ePrint identifier separately.",
+      "sectionsRead": "Title, abstract and introduction; section 3.1 and Figure 2 Collide-GCM; section 3.2 search and JPEG/BMP construction discussion.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Two keys and a nonce known to the attacker; one free ciphertext or AAD block solves a linear tag equality when the coefficient is invertible. Sender-binding franking failure differs from ordinary AEAD forgery under a secret key.",
+      "exhibitNotes": {
+        "salamander": {
+          "attack-h": "The ciphertext is constructed for two known keys; both tag checks must pass before the separate ambiguity verdict follows.",
+          "img-h": "The original attack engineered self-describing file formats. These images use separate declared regions to demonstrate the same cryptographic cause.",
+          "con-h": "A shared ciphertext fixes the relation between the two plaintexts at any common offset.",
+          "math-h": "The collision block is the variable in a linear tag-equality equation over the GCM field.",
+          "abuse-h": "The protocol failure concerns reporting and deduplication after two valid decryptions, not a broken ordinary authentication guarantee.",
+          "scope-h": "Keep the original file-format attack separate from the region-based teaching construction."
+        }
+      }
+    },
+    {
+      "paperId": "CL2697",
+      "identifierKind": "catalog PaperID",
+      "title": "Efficient Schemes for Committing Authenticated Encryption",
+      "authors": [
+        "Mihir Bellare",
+        "Viet Tung Hoang"
+      ],
+      "year": 2022,
+      "venueOrPublication": "Advances in Cryptology – EUROCRYPT 2022, pp. 845–875",
+      "doi": "10.1007/978-3-031-07085-3_29",
+      "officialUrl": "https://doi.org/10.1007/978-3-031-07085-3_29",
+      "sourceVersion": "Saved full version dated July 23, 2024; official ePrint 2022/268 says major revision of EUROCRYPT 2022 and last revised July 24, 2024. The theorem/figure citations refer to the saved full version.",
+      "sectionsRead": "Cover; section 3 CMT/CMTD games, WiC definitions, HtE and Theorems 3.1–3.2; section 4 Proposition 4.3 truncated Davies-Meyer; section 5, Figure 8 and Theorem 5.1.",
+      "readDepth": "Selected sections only",
+      "claimScope": "CAU-C1 changes the tag to truncated E_K(V) xor V with V=pad(N) xor GHASH and preserves CTR body. CMT-1 reduces to Davies-Meyer collision resistance; ideal-cipher numerical estimates use Proposition 4.3. HtE CMT-4 needs collision resistance of the context hash as well as CMT-1 of the inner scheme.",
+      "exhibitNotes": {
+        "salamander": {
+          "attack-challenge": "The exercises adapt the paper’s commitment games. State which inputs the program chooses, distinguish a finite failed control from a theorem, and retain the assumptions of the hash-then-encrypt reduction.",
+          "property-scope-h": "Key commitment and full context commitment quantify over different tuples and do not themselves establish fault or leakage resilience."
+        }
+      }
+    },
+    {
+      "paperId": "CL518",
+      "identifierKind": "catalog PaperID",
+      "title": "How to Abuse and Fix Authenticated Encryption Without Key Commitment",
+      "authors": [
+        "Ange Albertini",
+        "Thai Duong",
+        "Shay Gueron",
+        "Stefan Kölbl",
+        "Atul Luykx",
+        "Sophie Schmieg"
+      ],
+      "year": 2022,
+      "venueOrPublication": "31st USENIX Security Symposium, pp. 3291–3308",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity22/presentation/albertini",
+      "sourceVersion": "Saved full paper is ePrint 2020/1456; the official USENIX publication is 2022. Exact-title Crossref search did not verify a matching DOI. Official USENIX author order and pages verified.",
+      "sectionsRead": "Title, abstract and introduction; section 3.4 polynomial-MAC and GCM-SIV attacks; section 5 fixes, Theorems 1–2 and assumptions; section 4 file-format constraints used as context.",
+      "readDepth": "Selected sections only",
+      "claimScope": "GCM, ChaCha20-Poly1305 and GCM-SIV lack key commitment in the studied constructions; Poly1305 requires additional restrictions and a different arithmetic treatment. The padding fix has birthday-style commitment bounds in an idealized model; generic fix derives separate keys/commitment components.",
+      "exhibitNotes": {
+        "salamander": {
+          "fix-h": "Only the AAD-hash case is a constructed two-key counterexample. The padding and HMAC rows are ordinary controls, while the paper analyzes stronger adversarial guarantees under assumptions.",
+          "aead-h": "Missing key commitment is construction-specific. The Poly1305 and GCM-SIV attacks require their own derivations rather than a verbatim GCM equation."
+        }
+      }
+    },
+    {
+      "paperId": "CL11469",
+      "identifierKind": "catalog PaperID",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2007,
+      "venueOrPublication": "NIST Special Publication 800-38D",
+      "doi": "10.6028/nist.sp.800-38d",
+      "officialUrl": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "sourceVersion": "Final 2007 GCM standard. June 2026 wGCM page is a pre-draft consultation, explicitly with no actual draft document.",
+      "sectionsRead": "Reuse prior read of standard; additionally read section 5.2.2 and section 7.2 algorithm and padding explanation in this pass.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Authenticated decryption returns plaintext or FAIL after comparing the context’s tag. Padding is minimal, so empty ciphertext contributes no padding block even with nonempty AAD.",
+      "exhibitNotes": {
+        "salamander": {
+          "intro-h": "A verified tag authenticates the supplied context under the model; it does not independently identify the sender or a unique key.",
+          "math-h": "The displayed simple polynomial is the block-aligned, empty-AAD case. General GCM includes AAD and both length encodings."
+        }
+      }
+    },
+    {
+      "paperId": "CL18649",
+      "identifierKind": "catalog PaperID",
+      "title": "The Galois/Counter Mode of Operation (GCM)",
+      "authors": [
+        "David A. McGrew",
+        "John Viega"
+      ],
+      "year": 2004,
+      "venueOrPublication": "Submission to NIST; original work 2004, revised specification posted June 2, 2005",
+      "officialUrl": "https://csrc.nist.gov/projects/block-cipher-techniques/bcm/modes-development",
+      "sourceVersion": "Saved specification has an undated cover and Appendix B numbered vectors. Original 2004 date is historical citation metadata; the current NIST index describes a June 2, 2005 revised specification but its old SP link is no longer active. Exact saved revision date remains unverified. Do not substitute the different-title INDOCRYPT paper’s DOI.",
+      "sectionsRead": "Title and contents; Appendix B, printed pages 27–28, Test Cases 1–3, including complete scoped ciphertext/tag values.",
+      "readDepth": "Selected sections only",
+      "claimScope": "All three existing fixture bytes and case numbering match Appendix B. SP 800-38D Appendix B instead discusses assurance, so source and mode specification must remain distinct.",
+      "exhibitNotes": {
+        "salamander": {
+          "math-h": "The numbered known-answer fixtures come from the original GCM submission’s Appendix B; the later NIST standard specifies the mode separately."
+        }
+      }
+    },
+    {
+      "paperId": "CL18990",
+      "identifierKind": "catalog PaperID",
+      "title": "AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption",
+      "authors": [
+        "S. Gueron",
+        "A. Langley",
+        "Y. Lindell"
+      ],
+      "year": 2019,
+      "venueOrPublication": "RFC 8452, Informational",
+      "doi": "10.17487/rfc8452",
+      "officialUrl": "https://www.rfc-editor.org/info/rfc8452",
+      "sourceVersion": "Saved official RFC 8452, April 2019. SIV is described rather than implemented by Nonce Collision.",
+      "sectionsRead": "Reuse prior read of RFC 8452 section 9 on nonce policy, equality leakage and quantitative limits.",
+      "readDepth": "Selected sections only",
+      "claimScope": "RFC 8452 recommends random nonces and warns against intentional repetition; equality leakage is possible. The separate key-noncommitment claim is supported by CL518, not inferred from the RFC.",
+      "exhibitNotes": {
+        "salamander": {
+          "aead-h": "Misuse resistance does not mean nonce repetition has no consequences, and it does not establish key commitment.",
+          "scope-h": "Nonce reuse under one key is a separate issue from sharing a nonce across two different keys."
+        }
+      }
+    },
+    {
+      "paperId": "CL1268",
+      "identifierKind": "catalog PaperID",
+      "title": "Context-Committing Security of Leveled Leakage-Resilient AEAD",
+      "authors": [
+        "Chandranan Dhar",
+        "Jordan Ethan",
+        "Ravindra Jejurikar",
+        "Mustafa Khairallah",
+        "Eik List",
+        "Sougata Mandal"
+      ],
+      "year": 2024,
+      "venueOrPublication": "IACR Transactions on Symmetric Cryptology 2024(2), pp. 348–370",
+      "doi": "10.46586/tosc.v2024.i2.348-370",
+      "officialUrl": "https://doi.org/10.46586/tosc.v2024.i2.348-370",
+      "sourceVersion": "Saved publisher PDF, published June 18, 2024; full byline and volume/issue/pages match Crossref.",
+      "sectionsRead": "Title, abstract and introduction, including grade assumptions, full context tuple, dependency of encryption/authentication keys and collision-resistant PRF requirements.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Carefully restricted EtM-inspired and single-pass blueprints can commit; results do not contradict negative generic independent-key EtM statements because assumptions differ.",
+      "exhibitNotes": {
+        "salamander": {
+          "property-scope-h": "Commitment results depend on the component assumptions and the relationship between keys. A generic composition label does not establish the result."
+        }
+      }
+    },
+    {
+      "paperId": "CL1271",
+      "identifierKind": "catalog PaperID",
+      "title": "Exploring Integrity of AEADs with Faults: Definitions and Constructions",
+      "authors": [
+        "Sayandeep Saha",
+        "Mustafa Khairallah",
+        "Thomas Peyrin"
+      ],
+      "year": 2022,
+      "venueOrPublication": "IACR Transactions on Symmetric Cryptology 2022(4), pp. 291–324",
+      "doi": "10.46586/tosc.v2022.i4.291-324",
+      "officialUrl": "https://doi.org/10.46586/tosc.v2022.i4.291-324",
+      "sourceVersion": "Saved publisher PDF, published December 7, 2022. Crossref gives authors/pages/date but omits volume and issue; those fields are verified from the PDF masthead.",
+      "sectionsRead": "Title, abstract and introduction; section 5 decoupling example; section 6 frRO assumptions/conjecture; section 7 Theorem 3.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Corrupting only the MAC-side read while leaving emitted C intact gives a decoupling example; MEM theorem addresses differential faults with restrictions. Real-hash frRO instantiation is explicitly conjectural in the paper.",
+      "exhibitNotes": {
+        "salamander": {
+          "property-scope-h": "The differential-fault theorem and its idealized hash assumption must stay attached to their fault type, location, timing and component requirements."
+        }
+      }
+    },
+    {
+      "paperId": "CL1091",
+      "identifierKind": "catalog PaperID",
+      "title": "On Constructing AEs with Leakage and Faults",
+      "authors": [
+        "Thomas Peters",
+        "Sayandeep Saha",
+        "Yaobin Shen",
+        "François-Xavier Standaert"
+      ],
+      "year": 2025,
+      "venueOrPublication": "IACR Transactions on Symmetric Cryptology 2025(4), pp. 199–230",
+      "doi": "10.46586/tosc.v2025.i4.199-230",
+      "officialUrl": "https://doi.org/10.46586/tosc.v2025.i4.199-230",
+      "sourceVersion": "Saved publisher PDF and Crossref give publication December 17, 2025, authors, volume, issue and pages.",
+      "sectionsRead": "Title, abstract and introduction, including single-fault combined model, stuck-at versus differential MEM result, LEAF confidentiality/integrity restrictions and leakage assumptions.",
+      "readDepth": "Selected sections only",
+      "claimScope": "One intermediate-variable fault per allowed query; distinct integrity versus privacy restrictions; no faulty challenge encryption or faulty privacy decryption; stronger assumptions for combined-secure ENC/MAC and leakage. Separate passive/active results do not compose automatically.",
+      "exhibitNotes": {
+        "salamander": {
+          "property-scope-h": "The stronger stuck-at and combined models have their own leakage and challenge/decryption restrictions. They do not invalidate a theorem proved for different fault assumptions."
+        }
+      }
+    },
+    {
+      "paperId": "EP2020-1491",
+      "identifierKind": "catalog PaperID",
+      "title": "Partitioning Oracle Attacks",
+      "authors": [
+        "Julia Len",
+        "Paul Grubbs",
+        "Thomas Ristenpart"
+      ],
+      "year": 2021,
+      "venueOrPublication": "30th USENIX Security Symposium, pp. 195–212",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity21/presentation/len",
+      "sourceVersion": "Saved full version explicitly names USENIX Security 2021; ePrint identifier is 2020/1491. Official conference author order and pages verified; bounded Crossref exact-title query found no matching DOI.",
+      "sectionsRead": "Title, abstract and introduction, key multi-collision cost, candidate-set query model, Shadowsocks study and OPAQUE implementation discussion.",
+      "readDepth": "Selected sections only",
+      "claimScope": "Efficient multi-collisions plus acceptance leakage; candidate dictionary d=m*k; roughly m+log(k) queries with O(k)-length ciphertexts and reported O(k^2) interpolation. Not practical brute force of arbitrary random AES-128 keys. Shadowsocks attack was built; early nonconforming OPAQUE implementations were surveyed as potentially vulnerable.",
+      "exhibitNotes": {
+        "salamander": {
+          "aead-h": "A partitioning oracle needs both a manageable candidate-key set and a useful acceptance signal. The Shadowsocks experiment and the OPAQUE implementation survey are different kinds of evidence."
+        }
+      }
+    }
+  ],
+  "top20Screening": [
+    {
+      "rank": 1,
+      "paperId": "EP2019-0016",
+      "title": "Fast Message Franking: From Invisible Salamanders to Encryptment",
+      "decision": "Selected",
+      "reason": "A two-key GCM ciphertext undermines a protocol assumption about unique content. The original franking attack also needed attachment-format and deduplication behavior beyond the lab’s separate payload regions."
+    },
+    {
+      "rank": 2,
+      "paperId": "CL011",
+      "title": "Key Committing Attacks against AES-based AEAD Schemes",
+      "decision": "Not selected for this packet",
+      "reason": "AES-based AEGIS/Rocca commitment attacks do not match the current GCM/CAU constructions."
+    },
+    {
+      "rank": 3,
+      "paperId": "EP2020-1153",
+      "title": "Key Committing AEADs",
+      "decision": "Not selected for this packet",
+      "reason": "Relevant generic alternative, fetched but not scientifically read this pass; CL518 and CL2697 directly support the implemented fixes and CAU games."
+    },
+    {
+      "rank": 4,
+      "paperId": "CL1486",
+      "title": "Key Committing Security of AEZ and More",
+      "decision": "Not selected for this packet",
+      "reason": "AEZ is not implemented or listed as an affected construction."
+    },
+    {
+      "rank": 5,
+      "paperId": "CL1268",
+      "title": "Context-Committing Security of Leveled Leakage-Resilient AEAD",
+      "decision": "Selected",
+      "reason": "A particular leakage-resilient composition can be committing when its components and key relationships meet the theorem. A generic composition name alone is insufficient."
+    },
+    {
+      "rank": 6,
+      "paperId": "EP2018-0994",
+      "title": "People Who Live in Glass Houses Should not Throw Stones: Targeted Opening Message Franking Schemes",
+      "decision": "Not selected for this packet",
+      "reason": "Targeted-opening franking is not the demonstrated attachment-deduplication game."
+    },
+    {
+      "rank": 7,
+      "paperId": "CL280",
+      "title": "Message Franking via Committing Authenticated Encryption",
+      "decision": "Not selected for this packet",
+      "reason": "Foundational franking work is relevant history, but the actual visible salamander construction is supported directly by the selected later paper."
+    },
+    {
+      "rank": 8,
+      "paperId": "EP2018-0938",
+      "title": "Private Message Franking with After Opening Privacy",
+      "decision": "Not selected for this packet",
+      "reason": "After-opening privacy is not implemented."
+    },
+    {
+      "rank": 9,
+      "paperId": "CL518",
+      "title": "How to Abuse and Fix Authenticated Encryption Without Key Commitment",
+      "decision": "Selected",
+      "reason": "The padding and explicit-key-binding ideas need their stated assumptions and transforms. A random wrong-key rejection is not evidence that an adversarial key collision is infeasible."
+    },
+    {
+      "rank": 10,
+      "paperId": "EP2018-0920",
+      "title": "A Message Franking Channel",
+      "decision": "Not selected for this packet",
+      "reason": "A full franking channel is not implemented."
+    },
+    {
+      "rank": 11,
+      "paperId": "EP2026-2811",
+      "title": "More Keys, Less Commitment: Key-Committing Attacks on BBB Accordions via Encode-then-Encipher and a Key-Committing Transform",
+      "decision": "Not selected for this packet",
+      "reason": "BBB accordions are not implemented or part of the table."
+    },
+    {
+      "rank": 12,
+      "paperId": "EP2023-0332",
+      "title": "Asymmetric Group Message Franking:  Definitions & Constructions",
+      "decision": "Not selected for this packet",
+      "reason": "Group franking is not implemented."
+    },
+    {
+      "rank": 13,
+      "paperId": "EP2021-1686",
+      "title": "Hecate: Abuse Reporting in Secure Messengers with Sealed Sender",
+      "decision": "Not selected for this packet",
+      "reason": "Sealed-sender protocol is not implemented."
+    },
+    {
+      "rank": 14,
+      "paperId": "CL2887",
+      "title": "Blockcipher-Based Key Commitment for Nonce-Derived Schemes",
+      "decision": "Not selected for this packet",
+      "reason": "XAE and nonce-derived commitment transforms are not the implemented CAU/HtE constructions."
+    },
+    {
+      "rank": 15,
+      "paperId": "EP2019-0565",
+      "title": "Asymmetric Message Franking: Content Moderation for Metadata-Private End-to-End Encryption",
+      "decision": "Not selected for this packet",
+      "reason": "Metadata-private asymmetric franking is not implemented."
+    },
+    {
+      "rank": 16,
+      "paperId": "CL628",
+      "title": "Compactly Committing Authenticated Encryption Using Encryptment and Tweakable Block Cipher",
+      "decision": "Not selected for this packet",
+      "reason": "Tweakable-blockcipher encryptment is an alternative construction, not this implementation."
+    },
+    {
+      "rank": 17,
+      "paperId": "EP2023-1144",
+      "title": "Abuse Reporting for Metadata-Hiding Communication Based on Secret Sharing",
+      "decision": "Not selected for this packet",
+      "reason": "Secret-sharing abuse reports are not implemented."
+    },
+    {
+      "rank": 18,
+      "paperId": "CL437",
+      "title": "Automated Analysis of Protocols that use Authenticated Encryption: How Subtle AEAD Differences can impact Protocol Security",
+      "decision": "Not selected for this packet",
+      "reason": "Protocol verification/Tamarin modeling is not implemented; exact source papers support the narrower live claims."
+    },
+    {
+      "rank": 19,
+      "paperId": "CL3736",
+      "title": "Onion Franking: Abuse Reports for Mix-Based Private Messaging",
+      "decision": "Not selected for this packet",
+      "reason": "Mix-based onion franking is not implemented."
+    },
+    {
+      "rank": 20,
+      "paperId": "EP2017-0435",
+      "title": "Analyzing Multi-Key Security Degradation",
+      "decision": "Not selected for this packet",
+      "reason": "Multi-key security degradation is a different goal from adversarial commitment collisions."
+    }
+  ],
+  "accuracyAndOwnershipDecisions": [
+    "OWNER DECISION AT REVIEW: gcmTag includes a spurious zero ciphertext block for empty ciphertext with nonempty AAD. The main forger and CAU games do not exercise it, and the existing empty-AAD KAT does not reveal it. Correcting the helper is a crypto change; no approval or implementation is asserted.",
+    "Scope WebCrypto coverage to actual standard-GCM comparisons; do not claim it validates custom CAU games. A 128-bit hash is not injective.",
+    "Describe the given-key restricted CMTD1 game, ideal-cipher/full-tag/birthday assumptions, finite Success 0 controls, and the partitioning-oracle candidate and signal requirements.",
+    "Keep early OPAQUE analysis distinct from a claim that current OPAQUE is broken. Preserve the GCM-versus-Poly1305 algebra distinction.",
+    "The unpinned 2048-key / 24-bit rounded prediction should be 0.117 rather than 0.118. The 8192-key value 0.865 remains correct."
+  ],
+  "challengeAndMigrationContract": "Existing owning challenge; preserve custom games and their exact assumptions. Challenge is already final.",
+  "savedCopyIdentityEvidence": "Provider-extracted saved text and provider checksums; raw PDF hashes not independently recomputed in this pass."
+}

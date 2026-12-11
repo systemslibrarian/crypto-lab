@@ -1,0 +1,134 @@
+{
+  "scope": "Public test data only. Independent Python derivation; no lab imports or product output.",
+  "references": {
+    "rsa": "RFC 8017 \u00a7\u00a74, 5.1.1\u20135.1.2, 7.1.1 and Appendix B.2.1; saved CL18904",
+    "dcnet": "Chaum, The dining cryptographers problem (1988), \u00a7\u00a71.1\u20131.4; saved CL17461"
+  },
+  "rsa": {
+    "textbook": {
+      "p": "fff1",
+      "q": "ffef",
+      "n": "ffe000ff",
+      "e": "10001",
+      "d": "57edf941",
+      "phi": "ffde0120",
+      "messages": {
+        "YES": {
+          "integer": "5850451",
+          "ciphertext": "c9160f7a"
+        },
+        "NO": {
+          "integer": "20047",
+          "ciphertext": "e4d07815"
+        },
+        "A": {
+          "integer": "65",
+          "ciphertext": "a9ad8f5e"
+        }
+      }
+    },
+    "oaep": {
+      "publicJwk": {
+        "kty": "RSA",
+        "alg": "RSA-OAEP-256",
+        "ext": true,
+        "n": "33mFS7lBpURP_PWiaN4zHxDSy8tt7bJnbq23Y8uDzPlXtYI15-ei_Zr8TeUkwlpSRtYEeYVmKJKW4UnaHAYbGieUEVosS0C2iNHYxE1QKZmmZYMWTO6PWXabN0x9HEVz1CElDu6jW4LTqhWCSAhxlOfYbSb58pYdtDByqHBpEL2ESmAEki1XX7VCtS837qWjeWJrPegZUuMUutbCSGsyeQltWz49MaAo7SQOlQehxfmv09Xa5Xu6aOKFrzt85VrW1u1eb4gJYl6bJRereyj0RgD7D-uNpVWW3gQc8pIoL23A4_UJTnpvIZA7I-U-Y00WH6QAR3iyettgflanJChVrQ",
+        "e": "AQAB"
+      },
+      "privateJwk": {
+        "kty": "RSA",
+        "alg": "RSA-OAEP-256",
+        "ext": true,
+        "n": "33mFS7lBpURP_PWiaN4zHxDSy8tt7bJnbq23Y8uDzPlXtYI15-ei_Zr8TeUkwlpSRtYEeYVmKJKW4UnaHAYbGieUEVosS0C2iNHYxE1QKZmmZYMWTO6PWXabN0x9HEVz1CElDu6jW4LTqhWCSAhxlOfYbSb58pYdtDByqHBpEL2ESmAEki1XX7VCtS837qWjeWJrPegZUuMUutbCSGsyeQltWz49MaAo7SQOlQehxfmv09Xa5Xu6aOKFrzt85VrW1u1eb4gJYl6bJRereyj0RgD7D-uNpVWW3gQc8pIoL23A4_UJTnpvIZA7I-U-Y00WH6QAR3iyettgflanJChVrQ",
+        "e": "AQAB",
+        "d": "OnE6RdJd842I6ZuHbKtnbSFmLzu1NOtqF0zA4A1SG6G9qU8zL8GpI2-LugdJ9LXQPIwtwWX8kHG9mY9Jxfhm0BE3rM4LNWboFaHjcXrSkv6GwJdmlpnwzTGyZ-TN9z3Gi9xbJ6uK9xygpCNZ3eKvaYS0Wd9OkH1nqT7eTWSQZXrdaPenyAqfJR-W2Jc0J3Cf84VpRQ5GdQLHjEL128D99qYcP0gpHiSoSA3Pfc4yKsZ328JGYI9s4cAJDKh6PiWd_YoxYzGD_Asgxix-mN4-5l-fSPiaB_Ogh0Bzi6ZSU6xvCH4TJGeywGBf0RSHJY-b4t1Cn1xna5ie4YdNKcSEAQ",
+        "p": "7PU0eA_4LJC0WjtgzLbi2P6_jguOXmkUYIBQjajgvbWemQQpureAQuWK8nzlGwc9WS3HQrk88zJlL7hYvkkyPE0yCKC6xQPGZ16iB7oSqu_KmRPK6829hzYz-_CB4p9hfGPmQ4CqtwLdciIC34uQ2OOembWjJeNoIZ6RSa1fWK0",
+        "q": "8W7vV8G6OHMaHygG9UDNCBsNBbKxgWNItqmlSXqmQeyYvxRSapLkm8TMwK_8aIdPonqW2Exr_CVX7_OMBgr53VzI1subWJIMvbYKQ2CVWzySwaFu_XSg6VRr92w8TjI4HHS_v4Io0HNfZAdNFvsfvaNdq1Q0eaMOLULyqGKrkQE",
+        "dp": "TbuGsdgzRpNVxr_x2lYohpzTRArAcnIwMBQH2ODMkQ9Sbsnx0oG9_rQEZ9XW5o3ybx3YXygbOYCPtx7XZdznMOb2AeSQQG8jl-dwae59jzvIj3zxtXcxtHhwhzZ3tVsphL_U2tILrquu73D-1kyXgL7y2WO_mH9IOrck3DGWtKU",
+        "dq": "QPOGQkak8ZDNozoifRJc1mRooXLMXDG4myOSiu0LE0syYJ13-qHgDKPqLaBquDhGzUBLmo8cse3d9XjA39NOGyZeBaMq_K317YeuxSeTpsLp_FuQv3ED5SHIFf0xUBwkiktCVqQOlN2k-QUZ0SfoBx2PEouJvnuGUdjj7Tb2TwE",
+        "qi": "q9WwBM8Dx-rkvXmh5JQXHjjsQ6KRDU8UVAN_tptUFZnRMuQg5k2ikSPCVCPE12WRc5YGcEW3K4U8cT6aVx4MlxPFlHtpgL6RBuGDh4nwSbCuo1Ko0YvtNxCkELvRO4D7HVte2AS34olEq3TBhAKavuCkkoj8Z7lCGvOBVLVws5E"
+      },
+      "nHex": "df79854bb941a5444ffcf5a268de331f10d2cbcb6dedb2676eadb763cb83ccf957b58235e7e7a2fd9afc4de524c25a5246d604798566289296e149da1c061b1a2794115a2c4b40b688d1d8c44d502999a66583164cee8f59769b374c7d1c4573d421250eeea35b82d3aa158248087194e7d86d26f9f2961db43072a8706910bd844a6004922d575fb542b52f37eea5a379626b3de81952e314bad6c2486b3279096d5b3e3d31a028ed240e9507a1c5f9afd3d5dae57bba68e285af3b7ce55ad6d6ed5e6f8809625e9b2517ab7b28f44600fb0feb8da55596de041cf292282f6dc0e3f5094e7a6f21903b23e53e634d161fa4004778b27adb607e56a7242855ad",
+      "dHex": "3a713a45d25df38d88e99b876cab676d21662f3bb534eb6a174cc0e00d521ba1bda94f332fc1a9236f8bba0749f4b5d03c8c2dc165fc9071bd998f49c5f866d01137acce0b3566e815a1e3717ad292fe86c097669699f0cd31b267e4cdf73dc68bdc5b27ab8af71ca0a42359dde2af6984b459df4e907d67a93ede4d6490657add68f7a7c80a9f251f96d8973427709ff38569450e467502c78c42f5dbc0fdf6a61c3f48291e24a8480dcf7dce322ac677dbc246608f6ce1c0090ca87a3e259dfd8a31633183fc0b20c62c7e98de3ee65f9f48f89a07f3a08740738ba65253ac6f087e132467b2c0605fd11487258f9be2dd429f5c676b989ee1874d29c48401",
+      "fixedSeedHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "referenceMessage": "YES",
+      "referenceCiphertext": "1f6f12316b01c46fc5d822c6be82d21da43386cf6ba797904b90c0bb7948289775fd9166d36cee950b1c3075ad9e9aef7e0a4b5eaeec9b78343365a6fc84517cbcb39021282b9ce811b731dcfd49a44279006a04433d2c3ec1394d261a26ca76d9d0f947ff12cdc7ea9588f683ac4afae13bf8333159fe6f2d63d106b6a9f9be6f67ef539f90a27f5e7474f67d00dd59cca70ba7569ea65f56b0a598409396a94351b482186c96f9fca1874b3a4180f3d9e8784fae1097fded3512d5c60e4bc82acf9620e9ce07ee170a9becfbcf4515de7d8266dcad0e9878bdb5433676ee0ee83afaad3184b809338718c8fa651fa225c5869cd524d834272e814d5ce9a5b9",
+      "encodedMessage": "002731eaf1bb4fca89ee97214d284201f41dd7aa9ecde32e5c944d95e42337827b9344c47fca4af717407eda5bbc04e0a2927ac9d4fc20ea3f18c681d71e31c2d104a6950a06d3e3308ad7d3606ef810eb124e3943404ca746a12c51c7bf7768390f8d842ac9cb62349779a7537a78327d545aaeb33b2d42c7d1dc3680a4b23628627e9db8ad47bfe76dbe653d03d2c0a35999ed28a5023924150d72508668d2442f95db4b0a7de880458b19966f21918f9644106e8d2eb4aff23845703cd214920c1c9b0bc4358902b823c7675320d59ded234f308b9dfa5f8d844d1978330c669fa873071768cf46b419ad2867bb6312b759007caf966dff1f1e99517bdc33"
+    }
+  },
+  "dcnet": {
+    "payload": "deadbeefcafebabe",
+    "edges": {
+      "A": [
+        "AB",
+        "EA"
+      ],
+      "B": [
+        "AB",
+        "BC"
+      ],
+      "C": [
+        "BC",
+        "CD"
+      ],
+      "D": [
+        "CD",
+        "DE"
+      ],
+      "E": [
+        "DE",
+        "EA"
+      ]
+    },
+    "masks": {
+      "AB": "0001020304050607",
+      "BC": "1020304050607080",
+      "CD": "1122334455667788",
+      "DE": "ffeeddccbbaa9988",
+      "EA": "89abcdef01234567"
+    },
+    "worlds": [
+      {
+        "A": "89aacfec05264360",
+        "B": "1021324354657687",
+        "C": "dfafbdebcff8bdb6",
+        "D": "eeccee88eeccee00",
+        "E": "76451023ba89dcef"
+      },
+      {
+        "A": "89aacfec05264360",
+        "B": "1021324354657687",
+        "C": "0102030405060708",
+        "D": "eeccee88eeccee00",
+        "E": "a8e8aecc70776651"
+      }
+    ],
+    "coalitions": {
+      "observer": [],
+      "isolating": [
+        "B",
+        "D"
+      ],
+      "path": [
+        "B"
+      ]
+    },
+    "knownEdges": {
+      "observer": [],
+      "isolating": [
+        "AB",
+        "BC",
+        "CD",
+        "DE"
+      ],
+      "path": [
+        "AB",
+        "BC"
+      ]
+    }
+  },
+  "bcryptMd5Anchor": {
+    "password": "dragon",
+    "md5": "8621ffdbc5698829397d97767ac13db3"
+  }
+}

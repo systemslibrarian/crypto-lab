@@ -102,7 +102,7 @@ Drag two points to see elliptic-curve addition on a graph, then switch to the fi
 - Standards bodies: IEEE, IETF, NIST
 - Added: 2026-04-07
 
-Compute real message authentication codes (HMAC, CMAC, PMAC, Poly1305 and GHASH), then work through short lessons on how they fail: length extension, raw CBC-MAC forgery, timing leaks and one-time-key reuse.
+Compute HMAC, CMAC, PMAC, Poly1305 and GHASH, then exploit length extension, CBC-MAC splicing, one-time-key reuse and timing leaks. The Python Challenge measures fourteen literature-derived forgery games, including lower-bound—not exact—success for Dual Counter Mode.
 
 ### KDF Chain
 

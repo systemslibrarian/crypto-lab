@@ -1,0 +1,56 @@
+{
+  "lab": "mac-race",
+  "sourceCommit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "initialReferencedAssets": {
+    "baseline": {
+      "rawBytes": 333880,
+      "gzipBytes": 100086
+    },
+    "accepted": {
+      "rawBytes": 329545,
+      "gzipBytes": 99176
+    },
+    "delta": {
+      "rawBytes": -4335,
+      "gzipBytes": -910
+    }
+  },
+  "deferredRuntime": {
+    "rawBytes": 13437831,
+    "gzipBytes": 6325934,
+    "files": [
+      {
+        "path": "assets/runtime-DddybANn.js",
+        "rawBytes": 26298,
+        "gzipBytes": 9352
+      },
+      {
+        "path": "pyodide/pyodide-lock.json",
+        "rawBytes": 111,
+        "gzipBytes": 114
+      },
+      {
+        "path": "pyodide/pyodide.asm.mjs",
+        "rawBytes": 1250259,
+        "gzipBytes": 260094
+      },
+      {
+        "path": "pyodide/pyodide.asm.wasm",
+        "rawBytes": 9597892,
+        "gzipBytes": 3546144
+      },
+      {
+        "path": "pyodide/pyodide.mjs",
+        "rawBytes": 17721,
+        "gzipBytes": 7059
+      },
+      {
+        "path": "pyodide/python_stdlib.zip",
+        "rawBytes": 2545550,
+        "gzipBytes": 2503171
+      }
+    ]
+  }
+}

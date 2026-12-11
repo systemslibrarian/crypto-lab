@@ -1967,8 +1967,10 @@ function checkEk09Lr02Scope(source, manifests = exhibitManifest, reviews = catal
   const macOpening = openingFor(source, mac);
   assert.ok(implementationsFor(source, mac).includes('PMAC'));
   assert.match(macOpening, /PMAC@src\/pmac\/pmac\.ts:178/);
-  assert.deepEqual(attacksFor(source, mac), ['Brute force', 'Length extension', 'Timing side-channel']);
+  assert.deepEqual(attacksFor(source, mac), ['Brute force', 'Key recovery', 'Length extension', 'Timing side-channel']);
   assert.match(macOpening, /Brute force@src\/poly1305\.ts:142/);
+  assert.match(macOpening, /Key recovery@src\/poly1305\.ts:148/,
+    'Key-recovery credit must point at the loop that finds the narrowed Poly1305 key');
   assert.match(macOpening, /Length extension@src\/lengthext\.ts:111/);
   assert.match(macOpening, /Timing side-channel@src\/timing\.ts:127/,
     'Timing credit must point at the executable oracle recovery');
@@ -1978,9 +1980,9 @@ function checkEk09Lr02Scope(source, manifests = exhibitManifest, reviews = catal
     'The raw GHASH field toy explicitly has no nonce');
   assert.ok(!attacksFor(source, mac).includes('Side-channel (unspecified)'),
     'A glossary adjective is not an executed side-channel lesson');
-  assert.equal(reviews[mac].reviewedCommit || reviews[mac].commit, '94deb501bf82bf76295db25a7b14b0d6410a655e');
-  assert.equal(manifests.labs[mac].commit, reviews[mac].reviewedCommit || reviews[mac].commit,
-    'the exhibit map records what a PERSON reviewed, so it tracks the frozen commit');
+  assert.equal(reviews[mac].reviewedCommit || reviews[mac].commit, '8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba');
+  assert.equal(manifests.labs[mac].commit, '94deb501bf82bf76295db25a7b14b0d6410a655e',
+    'the independently reviewed exhibit map can trail a newer complete source review');
   const pmac = manifests.labs[mac].exhibits.find(exhibit => exhibit.id === 'pmac');
   assert.ok(pmac);
   assert.match(pmac.limits, /not a browser speed benchmark/);
@@ -2013,6 +2015,7 @@ test('E-K-09 and L-R-02 scope controls reject scanner-only anchors and lost boun
     html.replace(lllCard, card => card.replace(/Lattice reduction@src\/bkz\.ts:446(?: \| )?/, '')),
     html.replace(macCard, card => card.replace('PMAC@src/pmac/pmac.ts:178', 'PMAC@src/pmac/panel.ts:9')),
     html.replace(macCard, card => card.replace('Brute force@src/poly1305.ts:142', 'Brute force@src/ui.ts:474')),
+    html.replace(macCard, card => card.replace('Key recovery@src/poly1305.ts:148', 'Key recovery@src/ui.ts:474')),
     html.replace(macCard, card => card.replace('Length extension@src/lengthext.ts:111', 'Length extension@src/lengthext.ts:5')),
     html.replace(macCard, card => card.replace(
       'Timing side-channel@src/timing.ts:127',
@@ -2031,6 +2034,11 @@ test('E-K-09 and L-R-02 scope controls reject scanner-only anchors and lost boun
   /* and the frozen commit, because the pin assertion reads reviewedCommit first. */
   stale['crypto-lab-lll-break'].reviewedCommit = 'a7eea56efd93cb05bc578fe18512416698366f0d';
   assert.throws(() => checkEk09Lr02Scope(html, exhibitManifest, stale), assert.AssertionError);
+
+  const staleMac = structuredClone(catalogReviewed);
+  staleMac['crypto-lab-mac-race'].commit = '94deb501bf82bf76295db25a7b14b0d6410a655e';
+  staleMac['crypto-lab-mac-race'].reviewedCommit = '94deb501bf82bf76295db25a7b14b0d6410a655e';
+  assert.throws(() => checkEk09Lr02Scope(html, exhibitManifest, staleMac), assert.AssertionError);
 
   const overclaim = structuredClone(exhibitManifest);
   overclaim.labs['crypto-lab-mac-race'].exhibits.find(exhibit => exhibit.id === 'pmac').limits =

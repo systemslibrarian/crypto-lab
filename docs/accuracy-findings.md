@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review date 2026-12-10. Hidden Bit has completed its reviewed source dispositions and live verification; MAC Race remains **in-progress**. Eight later labs have an explicitly **blocked Accuracy pass** while their tested-claim decisions await the owner; their Challenge implementation has not begun. Crossref checked the same day. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-11. Hidden Bit and MAC Race have completed their reviewed source dispositions and live verification. Eight later labs have an explicitly **blocked Accuracy pass** while their tested-claim decisions await the owner; their Challenge implementation has not begun. Crossref checked the reference-lab citations on 2026-12-10. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
 
 <!-- accuracy-lab: hidden-bit -->
 ## Hidden Bit
@@ -17,21 +17,22 @@ Source reviewed at `b70969fc88ded0ca8c983a9d1874f720072fbbd8`. The table records
 | HB-06 | H6's generic small-domain birthday distinguisher versus the stronger message-recovery results discussed in the reading. | CL394; doi:10.1145/2976749.2978390; §1 and the attack-comparison tables. | no-change | reason: the card's generic distinguishing task is kept separate from the paper's message-recovery and multi-tweak attacks; the lab does not claim that its short classroom program implements the paper's full recovery result. |
 | HB-07 | Missing feed-forward and DES complementation versus ideal-cipher collision claims, including the free-IV compression boundary. | EP2002-0066; doi:10.1007/3-540-45708-9_21; §§2–3. | no-change | reason: the source result assumes an ideal cipher, while H13 deliberately exploits DES's nonideal complementation relation. The exercises distinguish a compression-function collision with a free input chaining value from a collision in fixed-IV iterated hashing. |
 
+<!-- accuracy-lab: mac-race -->
 ## MAC Race
 
-Baseline `4007cb2acdf951bfba677b649f1ef6d48cad4886`.
+Baseline `4007cb2acdf951bfba677b649f1ef6d48cad4886`; reviewed and deployed source `8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba`. The implementation fixes are in `5ea1b5cf3297da92e350858290f0e0611bd38b14`; the second commit records restored mutation evidence without changing the claims below. Ordinary workflow 48716355468 and the final Pages probe passed.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| ECBC note says padded and unpadded messages never share tags | CL16164; doi:10.1007/3-540-44598-6_12; section2 pp.199–201 | Fix pending: removes automatic padding ambiguity; accidental collisions remain possible. |
-| OMAC family equated with CMAC; reading and README | EP2002-0180; doi:10.1007/978-3-540-39887-5_11; section1.2; NIST SP800-38B section3 | Fix pending: CMAC is OMAC1. |
-| IAPM IV overgeneralization | EP2000-0039; same source qualification as Hidden Bit | Fix pending randomized seed variant qualifier. |
-| A8 exactly one-quarter forgery success; solutions/card/README/docs | Donescu–Gligor–Wagner section2.3 pp.5–8 and independent permutation counterexample | Owner approved at-least1/4 bound; exact alignment probability remains1/4. Preserve crypto/KATs. |
-| A4 claims exactly100% complete-game success; card, solution and tests | CL615 composition scope plus independent permutation/freshness derivation | Owner separately approved lower bound1−2^-128. Cryptographic verification is certain; freshness can reject the degenerate replay when E(0)=0 and IV=0. No real AES counterexample was established. Implementation pending with AES, attack and vectors preserved. |
-| Full-size two-tag recovery “NOT tractable” in dynamic Poly1305 attack output | src/ui.ts; contradicts existing full-size reuse disclosure | Fix pending: small key is classroom convenience, not full-size safety claim; test actual attack output. |
-| Abbreviated authors | Five Crossref records | Fix pending full names, unchanged DOIs. |
-| Fixed-length CBC-MAC and one-query forgery | CL21049 doi:10.1006/jcss.1999.1694 section5; CL16164 section1 p.198 | No-change candidate; precise one-query X concatenated with X xor tag source can be improved. |
-| Independent keys and entire ciphertext authentication | CL615 doi:10.1007/s00145-008-9026-x sections1.2 and4.3 | No-change candidate; concrete bad compositions, not blanket ban on all shared-key designs. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| MR-01 | The ECBC note said padded and unpadded messages never share tags; `src/challenge/lecture/exercises.ts`, M5. | CL16164; doi:10.1007/3-540-44598-6_12; §2, pp.199–201. | fixed | commit: 5ea1b5cf3297da92e350858290f0e0611bd38b14 states that domain separation removes the systematic padding ambiguity while accidental tag collisions remain possible. |
+| MR-02 | Reading and README treated the OMAC family as synonymous with CMAC. | EP2002-0180; doi:10.1007/978-3-540-39887-5_11; §1.2; NIST SP 800-38B §3. | fixed | commit: 5ea1b5cf3297da92e350858290f0e0611bd38b14 identifies CMAC specifically as OMAC1 and preserves the broader OMAC family distinction. |
+| MR-03 | The IAPM note generalized a randomized per-message seed requirement to every safe variant; reading data and README. | EP2000-0039; doi:10.1007/3-540-44987-6_32; IAPM construction and nonce/IV discussion. | fixed | commit: 5ea1b5cf3297da92e350858290f0e0611bd38b14 qualifies the randomized-seed variant and records that safe sequential-IV variants also exist. |
+| MR-04 | A8 claimed exactly one-quarter forgery success; solution, card, README and owning tests. | Donescu–Gligor–Wagner, *A Note on NSA's Dual Counter Mode of Encryption*, §2.3, pp.5–8; independent word-addition derivation. | fixed | commit: 5ea1b5cf3297da92e350858290f0e0611bd38b14 keeps the exact 1/4 alignment event and states attack success at least 1/4; the 600-trial gate and independent interval arithmetic own the measured claim. |
+| MR-05 | A4 claimed exactly 100% complete-game success; card, solution and tests. | CL615; doi:10.1007/s00145-008-9026-x; §§1.2, 4.3; independent CBC/CBC-MAC and freshness derivation. | fixed | commit: 5ea1b5cf3297da92e350858290f0e0611bd38b14 states success at least 1 − 2^-128: tag verification is certain, while the degenerate E(0)=0 and IV=0 case can be rejected as a replay. AES, the attack and published vectors are unchanged. |
+| MR-06 | The dynamic Poly1305 result said full-size two-tag recovery was “NOT tractable,” which could imply full-size reuse safety; `src/ui.ts` and README. | RFC 8439 §2.5 and the lab's independently checked one-block polynomial equations. | fixed | commit: 5ea1b5cf3297da92e350858290f0e0611bd38b14 says the 16-bit search is only a classroom convenience, full-size key reuse remains unsafe, and two tags do not universally identify one key; browser tests pin the rendered qualification. |
+| MR-07 | Reading data abbreviated authors where Crossref supplied full names. | All five pinned Crossref records, checked 2026-12-10. | fixed | commit: 5ea1b5cf3297da92e350858290f0e0611bd38b14 records Crossref's supplied names without changing the five DOI pins. |
+| MR-08 | Fixed-length CBC-MAC security and the variable-length one-query splice; CBC-MAC lesson and M2. | CL21049; doi:10.1006/jcss.1999.1694; §5; CL16164; doi:10.1007/3-540-44598-6_12; §1, p.198. | no-change | reason: the lab scopes the theorem to an agreed fixed length and its variable-length game implements the standard fresh message `X ∥ (X xor tag(X))`; the known-good and CMAC control measurements match that boundary. |
+| MR-09 | The composition guidance requires independent keys and authentication of the entire ciphertext, including the IV. | CL615; doi:10.1007/s00145-008-9026-x; §§1.2, 4.3. | no-change | reason: the lab demonstrates the paper's concrete bad compositions and uses independent-key Encrypt-then-MAC controls; it does not claim a blanket impossibility theorem for every shared-key construction. |
 
 ## AES Modes
 

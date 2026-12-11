@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-11T02:35:26.024Z",
-  "proxyConfigured": true,
-  "mapBlob": "c9abc5b8f1b0b363ae25f48f8ee0ee77d4c4ccf2",
-  "manifestSha256": "8a7608ade65bf81c8bb6e0c804f45e7dd1e23cbcc50c86f4f05ff3fda8843242",
+  "recordedAt": "2026-12-11T05:17:59.166Z",
+  "proxyConfigured": false,
+  "mapBlob": "164264b015f6d3578e632c672a8dc03992cdec57",
+  "manifestSha256": "5dfc637b7f62fe023ee6d99f2a83f8c4c56d68bfa57093719e3a8db74423be76",
   "checkerSha256": "d3405868fec4e7bd0e4f7d01755041c8128103fe4d2da75c35ce024ed0526cdc",
   "scope": 269,
   "tracks": {
@@ -10,10 +10,10 @@
       "denominator": 269,
       "states": {
         "planned": 192,
-        "legacy-awaiting-migration": 18,
+        "legacy-awaiting-migration": 17,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 1,
+        "completed": 2,
         "not-applicable": 58
       },
       "outstanding": [
@@ -435,11 +435,6 @@
         {
           "id": "lwe-hints",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "mac-race",
-          "state": "legacy-awaiting-migration",
           "blocker": null
         },
         {
@@ -1073,10 +1068,10 @@
       "denominator": 269,
       "states": {
         "planned": 267,
-        "completed-pending-recheck": 1,
+        "completed-pending-recheck": 0,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 1
+        "completed": 2
       },
       "outstanding": [
         {
@@ -1497,11 +1492,6 @@
         {
           "id": "lwe-hints",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "mac-race",
-          "state": "completed-pending-recheck",
           "blocker": null
         },
         {
@@ -2425,9 +2415,9 @@
       "denominator": 269,
       "states": {
         "planned": 259,
-        "in-progress": 1,
+        "in-progress": 0,
         "blocked": 8,
-        "completed": 1
+        "completed": 2
       },
       "outstanding": [
         {
@@ -2848,11 +2838,6 @@
         {
           "id": "lwe-hints",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "mac-race",
-          "state": "in-progress",
           "blocker": null
         },
         {
@@ -4157,6 +4142,189 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html",
           "sha256": "a796d36794ad5def6b4b81c1d804b19ff4496f33a9ea0d7963ef5f924ad7c9d4",
           "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        }
+      ]
+    },
+    {
+      "id": "mac-race",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "CL21049",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1006/jcss.1999.1694",
+                    "text": "doi:10.1006/jcss.1999.1694"
+                  }
+                ]
+              },
+              {
+                "id": "CL16164",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/3-540-44598-6_12",
+                    "text": "doi:10.1007/3-540-44598-6_12"
+                  }
+                ]
+              },
+              {
+                "id": "EP2002-0180",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-540-39887-5_11",
+                    "text": "doi:10.1007/978-3-540-39887-5_11"
+                  }
+                ]
+              },
+              {
+                "id": "CL615",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/s00145-008-9026-x",
+                    "text": "doi:10.1007/s00145-008-9026-x"
+                  }
+                ]
+              },
+              {
+                "id": "EP2000-0039",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/3-540-44987-6_32",
+                    "text": "doi:10.1007/3-540-44987-6_32"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1006/jcss.1999.1694",
+                "text": "doi:10.1006/jcss.1999.1694"
+              },
+              {
+                "href": "https://doi.org/10.1007/3-540-44598-6_12",
+                "text": "doi:10.1007/3-540-44598-6_12"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-540-39887-5_11",
+                "text": "doi:10.1007/978-3-540-39887-5_11"
+              },
+              {
+                "href": "https://doi.org/10.1007/s00145-008-9026-x",
+                "text": "doi:10.1007/s00145-008-9026-x"
+              },
+              {
+                "href": "https://doi.org/10.1007/3-540-44987-6_32",
+                "text": "doi:10.1007/3-540-44987-6_32"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/assets/exercises-CgYYXJLK.js",
+          "sha256": "3538a97a8c0ad11736a86283d31eaefcec652d21317305b2f50e8c24016ff252",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/assets/index-BMSlRUeb.css",
+          "sha256": "c29ac844b2c52206d31926b458f1d67ac550d2391ee99b1ac0940994db860c44",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/assets/index-kgCLFDSW.js",
+          "sha256": "53fa35575ed95b889a27f5510ae7ea2330672f3511ef263f53f09ac4511e81b2",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/assets/runtime-DddybANn.js",
+          "sha256": "7ca7f35904da8c4c07c8063237affc27bf5247515ec6e9cc5e80bd59cba179ec",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/assets/worksheets-C0n3oNOP.js",
+          "sha256": "d3f5ac2d2718148dc9c67b8ce8448913a806048e12d65792060139cb2300bb26",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/assets/worksheets-C6ofOUkR.css",
+          "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/index.html",
+          "sha256": "812417011e898f2fd67119a3f98edd75701042d6c1e4c0261d8a355fbc059d37",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/mac-race-python-kit.zip",
+          "sha256": "386009ce2638517ccdec43ffd262ac2d712d1cb0d6235ea53fc2427acb8599b9",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/index.html",
+          "sha256": "340243557dd0e9ac5b92823f6863b1b7ea0f54cbc23da49cdc1ff404f26bcdc9",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/instructor.html",
+          "sha256": "db6b4418ee7e56cbeb3d20c09388c9595dfb8d950d498c907d41da429eef0be2",
+          "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
         }
       ]
     }

@@ -361,31 +361,37 @@
     "reviewedCommit": "5ac7cf92c770008e99b318aeabc1ea7b873e33fe"
   },
   "crypto-lab-mac-race": {
-    "commit": "f9408be11b1d1b7b4a8b654ca825f1d112045b4d",
-    "range": "94deb501bf82bf76295db25a7b14b0d6410a655e..f9408be11b1d1b7b4a8b654ca825f1d112045b4d",
-    "reviewed": "2026-11-05",
-    "reason": "Over 5b839f5a40b3..94deb501bf82, 11 file(s) changed, 7 under src/: src/cbcmac/note.test.ts, src/cbcmac/note.ts, src/cbcmac/panel.ts, src/crc/panel.ts, src/ui.ts, src/uniform.test.ts, src/uniform.ts. Outside src/: index.html, package-lock.json, package.json, styles/main.css. Range and file list backfilled 2026-11-06 from git diff --name-only over that range; what the change MEANS stays in note. Pin advanced 94deb501bf82..f9408be11b1d by tools/catalog-evidence.js auto-advance --write, not by a person: 4 file(s) changed and NONE of them is substantive under tools/moved-substantively.js (.github/dependabot.yml, .github/workflows/pages.yml, package-lock.json, package.json), and every anchored line on the card is byte-identical at both commits, 4 of them review-backed and therefore not name-judged, as in verify. The reviewed date is deliberately unchanged: no person re-read this lab.",
+    "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba",
+    "range": "f9408be11b1d1b7b4a8b654ca825f1d112045b4d..8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba",
+    "reviewed": "2026-12-11",
+    "reason": "Re-reviewed every changed hunk from f9408be11b1d1b7b4a8b654ca825f1d112045b4d through 8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba, including README.md; src/challenge/exercises.ts; src/challenge/game-interface.test.ts; src/challenge/game.test.ts; src/challenge/game.ts; src/challenge/lecture/credit.ts; src/challenge/lecture/diagrams.ts; src/challenge/lecture/exercises.ts; src/challenge/lecture/lecture.test.ts; src/challenge/lecture/primitives.ts; src/challenge/lecture/reading.test.ts; src/challenge/lecture/reading.ts; src/challenge/lecture/solutions.ts; src/challenge/panel.ts; src/copy-boundaries.test.ts; src/crc/panel.ts; src/hmac.test.ts; src/hmac.ts; src/main.ts; src/pmac/panel.ts; src/python-kit.test.ts; src/sha256core.test.ts; src/ui.ts; src/worksheets.ts; the Python kit; tests; evidence; build configuration; and workflows. The review covers the Python Challenge, shared Further reading migration and literature-accuracy corrections as well as the pre-existing cryptographic exhibits; deployment and test results remain separate evidence.",
     "add": [
       "PMAC@src/pmac/pmac.ts:178"
     ],
     "addAttacks": [
       "Brute force@src/poly1305.ts:142",
+      "Key recovery@src/poly1305.ts:148",
       "Length extension@src/lengthext.ts:111",
       "Timing side-channel@src/timing.ts:127"
     ],
     "remove": [
       "Nonce reuse",
       "Padding oracle",
+      "Replay attack",
       "Side-channel (unspecified)"
     ],
     "removeReferences": [
       "AES-CCM",
+      "DES",
       "FF1",
       "Format-transforming encryption"
     ],
-    "implementation": "WebCrypto AES / local TypeScript CMAC, PMAC, Poly1305, GHASH, SHA-256, CRC and teaching attack implementations",
-    "note": "Re-read the complete current README, cryptographic source, learner interface, unit/browser/accessibility tests, mutation runner and workflows through exact main. The existing HMAC, CMAC, Poly1305, GHASH, secret-prefix length-extension, timing-oracle simulation and raw variable-length CBC-MAC lessons remain. The new lesson executes the exact byte-aligned Black-Rogaway 2002 PMAC definition with full tags, AES-128/AES-256 official vectors, Gray-code offsets, independent non-final AES lanes, the distinct complete/partial final rules and a full-byte verifier. It computes content, position and wrong-final-rule controls and compares exact AES dependency work/span with CMAC without claiming browser parallelism or measured speed. Its post-quantum discussion is explicitly limited to ordinary classical-query access and cites the separate published Q2 attack; PMAC is not presented as NIST-standardized. The PMAC implementation anchor is the core function, not the UI wiring declaration the scanner first encounters. Reviewed attack additions override scanner prose/type/link anchors with the executable Poly1305 brute-force loop, length-extension forge entry point and timing-oracle recovery entry point. The GHASH panel is an explicit raw field-product toy with no nonce, so nonce-reuse prose is not credited as a demonstrated attack. Padding-oracle, AES-CCM, FF1 and format-transforming-encryption hits come only from the tracked historical CBC-MAC build brief, not the shipped demo. The unspecified-side-channel hit is a Poly1305 glossary adjective, not an executed side-channel attack. Exact-main run 40254779759 passed two publication controls, 106 unit tests, 39 browser/accessibility/cross-browser checks and all 24 clean-baseline mutation cases. Pages artifact 12621759091 deployed, and all four public files matched it byte for byte. Re-pinned 2026-10-27 at 5b839f5a40b3 after reading the audit-fix merge (PR #28): it changes only tests/publish-request.node.mjs, which now resolves npm through npm_execpath. No file under src/ changed, so the review above still describes the current source. Re-reviewed at 94deb501bf82 on 2026-11-05 against the pinned 5b839f5a40b3: a CBC-MAC agreed-length note, aria-label wording, and a rejection-sampling helper for the CRC exhibit; src/pmac/pmac.ts is untouched.",
-    "reviewedCommit": "94deb501bf82bf76295db25a7b14b0d6410a655e"
+    "covered": [
+      "Python"
+    ],
+    "implementation": "WebCrypto AES / local TypeScript and Python CMAC, PMAC, Poly1305, GHASH, SHA-256, CRC and teaching attack implementations",
+    "note": "The original CRC, HMAC, raw CBC-MAC, CMAC, PMAC, Poly1305, GHASH, secret-prefix length-extension and timing lessons remain. The new Python Challenge executes a fresh-forgery game for raw variable-length CBC-MAC beside a CMAC control, and the H1-style lecture runner now covers M1–M6 and A1–A8 with synchronous typed Python entry points and fail-closed controls. It adds no new primitive credit beyond the algorithms already executed by the page, but the Poly1305 loop and A7 genuinely recover key material, so Key recovery is now an executed attack concept. The PMAC anchor remains the Black–Rogaway 2002 core, not UI wiring. Brute-force, length-extension and timing anchors point to executable attack loops. Replay attempts are explicitly rejected by freshness checks and are not credited as an attack; the raw GHASH toy has no nonce, so nonce-reuse prose is still not an executed nonce-reuse attack. Padding-oracle, AES-CCM, FF1 and format-transforming-encryption hits remain build-brief text, while DES and FF1 in the copied shared Python helper are unused by every MAC Race game and starter. Python uses cryptography for AES/CBC/CMAC and local checked implementations for the MAC games; this language census does not claim a separate security audit. The literature pass corrects ECBC collision wording, CMAC/OMAC1 identity, IAPM qualification, A4 and A8 probability bounds and the Poly1305 reuse explanation without changing AES, PMAC, published vectors or the pre-existing tag algorithms. Full CI, mutation, deployment and live observations are recorded outside this source-review entry.",
+    "reviewedCommit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
   },
   "crypto-lab-matsui-line": {
     "commit": "e36df58f6df7167e8e269879a8586b883b9bcd49",

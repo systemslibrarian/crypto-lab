@@ -1804,7 +1804,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-mac-race/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-mac-race</id>
     <updated>2026-04-07T00:00:00Z</updated>
-    <summary>Compute real message authentication codes (HMAC, CMAC, PMAC, Poly1305 and GHASH), then work through short lessons on how they fail: length extension, raw CBC-MAC forgery, timing leaks and one-time-key reuse.</summary>
+    <summary>Compute HMAC, CMAC, PMAC, Poly1305 and GHASH, then exploit length extension, CBC-MAC splicing, one-time-key reuse and timing leaks. The Python Challenge measures fourteen literature-derived forgery games, including lower-bound—not exact—success for Dual Counter Mode.</summary>
   </entry>
   <entry>
     <title>New lab: McEliece Gate</title>

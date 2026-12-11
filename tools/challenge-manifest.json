@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "c9abc5b8f1b0b363ae25f48f8ee0ee77d4c4ccf2",
+    "mapBlob": "164264b015f6d3578e632c672a8dc03992cdec57",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -2812,16 +2812,19 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/",
       "order": 86,
       "mapKind": "GAME-SEARCH",
-      "ownership": "own; contract review pending",
+      "ownership": "own",
       "uiKind": "Forge",
       "level": "Intermediate",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "completed-pending-recheck",
+        "state": "completed",
         "sectionSelector": "#lecture-reading",
         "papers": [
           {
@@ -2858,13 +2861,84 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "mac-race",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba",
+        "assets": [
+          {
+            "path": "assets/exercises-CgYYXJLK.js",
+            "sha256": "3538a97a8c0ad11736a86283d31eaefcec652d21317305b2f50e8c24016ff252"
+          },
+          {
+            "path": "assets/index-BMSlRUeb.css",
+            "sha256": "c29ac844b2c52206d31926b458f1d67ac550d2391ee99b1ac0940994db860c44"
+          },
+          {
+            "path": "assets/index-kgCLFDSW.js",
+            "sha256": "53fa35575ed95b889a27f5510ae7ea2330672f3511ef263f53f09ac4511e81b2"
+          },
+          {
+            "path": "assets/runtime-DddybANn.js",
+            "sha256": "7ca7f35904da8c4c07c8063237affc27bf5247515ec6e9cc5e80bd59cba179ec"
+          },
+          {
+            "path": "assets/worksheets-C0n3oNOP.js",
+            "sha256": "d3f5ac2d2718148dc9c67b8ce8448913a806048e12d65792060139cb2300bb26"
+          },
+          {
+            "path": "assets/worksheets-C6ofOUkR.css",
+            "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd"
+          },
+          {
+            "path": "index.html",
+            "sha256": "812417011e898f2fd67119a3f98edd75701042d6c1e4c0261d8a355fbc059d37"
+          },
+          {
+            "path": "mac-race-python-kit.zip",
+            "sha256": "386009ce2638517ccdec43ffd262ac2d712d1cb0d6235ea53fc2427acb8599b9"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "worksheets/index.html",
+            "sha256": "340243557dd0e9ac5b92823f6863b1b7ea0f54cbc23da49cdc1ff404f26bcdc9"
+          },
+          {
+            "path": "worksheets/instructor.html",
+            "sha256": "db6b4418ee7e56cbeb3d20c09388c9595dfb8d950d498c907d41da429eef0be2"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "masked-core",

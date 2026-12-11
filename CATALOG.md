@@ -185,7 +185,7 @@ A lab in *italics* references the algorithm without implementing it.
 
 #### GHASH
 
-- **Implemented by:** [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/ghash.ts:82`; [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/forbidden.ts:99`; [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/ghash.ts:97`; [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) `src/crypto.ts:302`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aes.ts:204`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/ghash.ts:35`
+- **Implemented by:** [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) `demos/dead-sea-cipher/src/ciphers/ghash.ts:82`; [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) `src/forbidden.ts:99`; [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/) `src/ghash.ts:97`; [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) `src/crypto.ts:302`; [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) `src/crypto/aes.ts:204`; [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/) `src/crypto/cau.ts:31`
 - **Also referenced by:** *Hash Zoo*, *World Hashes*, *Poly1305 MAC*, *Protocol Compose*, *AEGIS Gate*, *Ascon*, *Collision Vault*, *MGM Mode*, *WEP Crack*, *Subverted Cipher*
 
 #### HMAC
@@ -504,7 +504,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### AES-ECB
 
 - **Implemented by:** [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/aes-modes.ts:30`
-- **Also referenced by:** *Quantum Vault KpqC*, *AES Modes*, *Key Exchange*, *QUIC Packet*
+- **Also referenced by:** *Quantum Vault KpqC*, *AES Modes*, *Key Exchange*, *Salamander*, *QUIC Packet*
 
 #### AES-XTS
 
@@ -760,7 +760,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### Davies-Meyer
 
 - **Implemented by:** [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) `src/blockcipher/dm.ts:22`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/game/lecture/exercises.ts:268`
-- **Also referenced by:** —
+- **Also referenced by:** *Salamander*
 
 ### hash precomputation
 
@@ -2100,7 +2100,7 @@ scanner does not read, so there is no finding either way. `could not look` is no
 `nothing there`, and collapsing the two would publish "implements nothing" about source
 nobody opened.
 
-**Partially unread (9)** — some bundled source or binary remains opaque
+**Partially unread (10)** — some bundled source or binary remains opaque
 to this index; the algorithm list is a floor rather than a total.
 
 ### Ablation Wire
@@ -14635,15 +14635,16 @@ Recover textbook RSA secrets three ways: lattice small roots from a known start 
 
 [`crypto-lab-salamander`](https://systemslibrarian.github.io/crypto-lab-salamander/) · Key Commitment · ENCRYPTION, ATTACKS
 
-Build one AES-GCM ciphertext that decrypts to two different valid messages under two different keys. Both tags verify, because authenticated encryption never promised they couldn't.
+Forge one AES-GCM ciphertext valid under two keys, then write Python Build inputs for five commitment games comparing GCM with CAU-C1 and CAU-C4 controls.
 
 - **Card topics (discovery only):** AES-GCM, GHASH, GF(2¹²⁸), Message Franking — labels do not establish what any section runs.
-- **Implements:** AES `src/crypto/aes.ts:25`, AES-CTR `src/crypto/aes.ts:28`, AES-GCM `src/crypto/aes.ts:83`, GHASH `src/crypto/ghash.ts:35`, HMAC `src/crypto/aes.ts:104`, SHA-256 `src/crypto/aes.ts:104`
-- **Source review:** [e8c5de2c4b66](https://github.com/systemslibrarian/crypto-lab-salamander/commit/e8c5de2c4b66f689adbac3bebc081687e64ccabe) — First source review of this lab’s displayed citations, at this commit. The property-scope panel compares AEAD context, leakage and fault evidence against three ToSC articles, and all three page ranges were verified against the journal PDFs on 2026-11-06, read a page at a time with pdftotext. Page numbers in this lab are WITHIN-ARTICLE and 1-based, not journal pagination: the running head of v2022.i4.291-324 prints 292 on PDF p. 2 and 324 on PDF p. 34, so PDF p. N is printed page 290 + N. Check a citation’s convention before reading it. masked-core cites the same publisher by JOURNAL page instead, so the two labs sit 201 pages apart on the same notation. v2024.i2.348-370 at pp. 2-3, 6-9, 14-20: p. 6 defines CMT-4 as a commitment to the complete context (K, N, A, M); p. 8 says Encrypt-then-MAC is not context-committing in general but is CMT-4-secure when KeyGen is right collision-resistant, which precludes independent keys Ke and Km, and MAC is collision-resistant; pp. 9 and 14-20 carry Theorems 1 to 8 and the per-construction condition table. v2025.i4.199-230 at pp. 2, 14-16, 22-25, 31-32: p. 16 carries the claim and its limit in one sentence, that the attack requires a stronger fault model than the differential faults and does not falsify the claimed security of MEM; pp. 31-32 are Appendix A’s stronger CCAmL2f2 notion, left as a scope for further research, which is the LEAF restriction the panel displays. v2022.i4.291-324 at pp. 9-15, 20, 26-34: p. 11 section 6.1 restricts fault type to differential faults only, count to a single fault with nf = 1, and location by faultable variables and fault-free components; p. 15 is Conjecture 1, the real-hash conjectural boundary; p. 20 is Theorem 3, the MEM theorem the displayed sentence names, added to the citation in lab PR #35 under owner ruling 1 because the four restrictions were cited and the theorem itself was not; and p. 33 Appendix D.4 supplies the timing restriction in the paper’s own words, that it does not claim security against decryption faults and that a decryption fault injected during the challenge is the fatal case. No displayed claim was wrong.
-- **References:** AES-SIV, Ascon, ChaCha20, ChaCha20-Poly1305, OPAQUE, Pedersen commitment, Poly1305
-- **Attacks shown:** Fault injection `src/ui/property-scope.ts:10`, Nonce reuse `src/ui/affected.ts:116`
+- **Implements:** AES `src/crypto/aes.ts:25`, AES-CTR `src/crypto/aes.ts:28`, AES-GCM `src/crypto/aes.ts:83`, GHASH `src/crypto/cau.ts:31`, HMAC `src/crypto/aes.ts:104`, SHA-256 `src/crypto/aes.ts:104`
+- **Source review:** [44d00717d103](https://github.com/systemslibrarian/crypto-lab-salamander/commit/44d00717d10362f377720eb43cdb819e3975a92a) — First source review of this lab’s displayed citations, at this commit. The property-scope panel compares AEAD context, leakage and fault evidence against three ToSC articles, and all three page ranges were verified against the journal PDFs on 2026-11-06, read a page at a time with pdftotext. Page numbers in this lab are WITHIN-ARTICLE and 1-based, not journal pagination: the running head of v2022.i4.291-324 prints 292 on PDF p. 2 and 324 on PDF p. 34, so PDF p. N is printed page 290 + N. Check a citation’s convention before reading it. masked-core cites the same publisher by JOURNAL page instead, so the two labs sit 201 pages apart on the same notation. v2024.i2.348-370 at pp. 2-3, 6-9, 14-20: p. 6 defines CMT-4 as a commitment to the complete context (K, N, A, M); p. 8 says Encrypt-then-MAC is not context-committing in general but is CMT-4-secure when KeyGen is right collision-resistant, which precludes independent keys Ke and Km, and MAC is collision-resistant; pp. 9 and 14-20 carry Theorems 1 to 8 and the per-construction condition table. v2025.i4.199-230 at pp. 2, 14-16, 22-25, 31-32: p. 16 carries the claim and its limit in one sentence, that the attack requires a stronger fault model than the differential faults and does not falsify the claimed security of MEM; pp. 31-32 are Appendix A’s stronger CCAmL2f2 notion, left as a scope for further research, which is the LEAF restriction the panel displays. v2022.i4.291-324 at pp. 9-15, 20, 26-34: p. 11 section 6.1 restricts fault type to differential faults only, count to a single fault with nf = 1, and location by faultable variables and fault-free components; p. 15 is Conjecture 1, the real-hash conjectural boundary; p. 20 is Theorem 3, the MEM theorem the displayed sentence names, added to the citation in lab PR #35 under owner ruling 1 because the four restrictions were cited and the theorem itself was not; and p. 33 Appendix D.4 supplies the timing restriction in the paper’s own words, that it does not claim security against decryption faults and that a decryption fault injected during the challenge is the fatal case. Re-reviewed the complete e8c5de2c4b66 to 44d00717d103 range on 2026-12-11. The new five-game Challenge retains real WebCrypto GCM and adds separately tested CAU-C1 and CAU-C4 constructions, with a browser AES oracle cross-checked against independent Python fixtures. The literature pass corrected the 2048-key birthday value and its binomial gate, narrowed Poly1305 and partitioning-oracle wording, and scopes WebCrypto to standard GCM. AES, AES-CTR, AES-GCM, GHASH, HMAC and SHA-256 remain actual implementations at the derived anchors. The latent empty-ciphertext GHASH helper discrepancy remains blocked and is not used by the displayed games.
+- **Partially unread:** Python:10 — source or compiled binary not fully available for review here.
+- **References:** AES-ECB, AES-SIV, Ascon, ChaCha20, ChaCha20-Poly1305, Davies-Meyer, OPAQUE, Pedersen commitment, Poly1305
+- **Attacks shown:** Birthday bound `src/student-challenge.ts:11`, Collision attack `src/student-challenge.ts:7`, Fault injection `src/ui/property-scope.ts:10`, Nonce reuse `src/ui/affected.ts:117`
 - **Standards body:** IETF, NIST
-- **Implementation:** hand-rolled
+- **Implementation:** @noble
 - **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [70d83a114fc9](https://github.com/systemslibrarian/crypto-lab-salamander/commit/70d83a114fc9b8ad70c7495edd8a802d0ab5235c) reviewed 2026-10-22; 7 mapped sections.
   - **AEAD Scope and Limits** (`affected`; comparison; conceptual)
     - **Visible section:** Which AEADs are affected

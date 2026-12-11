@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "8c37cfcd52fa2efd21f5f960b73e834aa15a1e07",
+    "mapBlob": "c7dc35961bdcef235f84a4aec03645ea8b84ae88",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -5392,18 +5392,82 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-salamander/",
       "order": 158,
       "mapKind": "CONSTRUCT",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Build",
       "level": "Advanced",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "EP2019-0016",
+            "doi": "10.1007/978-3-319-96884-1_6",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL2697",
+            "doi": "10.1007/978-3-031-07085-3_29",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL518",
+            "doi": null,
+            "officialUrl": "https://www.usenix.org/conference/usenixsecurity22/presentation/albertini",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL11469",
+            "doi": "10.6028/nist.sp.800-38d",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL18649",
+            "doi": null,
+            "officialUrl": "https://csrc.nist.gov/projects/block-cipher-techniques/bcm/modes-development",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL18990",
+            "doi": "10.17487/rfc8452",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL1268",
+            "doi": "10.46586/tosc.v2024.i2.348-370",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL1271",
+            "doi": "10.46586/tosc.v2022.i4.291-324",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL1091",
+            "doi": "10.46586/tosc.v2025.i4.199-230",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "EP2020-1491",
+            "doi": null,
+            "officialUrl": "https://www.usenix.org/conference/usenixsecurity21/presentation/len",
+            "crossrefCheckedOn": "2026-12-11"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
@@ -5411,9 +5475,60 @@
         "sectionKey": "salamander",
         "blocker": "Owner decision requested: repair the unused GCM helper for empty ciphertext with nonempty AAD; preserve all displayed attacks and vectors."
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "44d00717d10362f377720eb43cdb819e3975a92a",
+        "assets": [
+          {
+            "path": "assets/index-BN4zx2H2.css",
+            "sha256": "517948cdc1982e3c572f9e673f79008041c80d4037d6af9ce9f153d766669b8e"
+          },
+          {
+            "path": "assets/index-CMrU0RtR.js",
+            "sha256": "8f00e81bec192721e8bf1dd78a6204b86c3b912114f34ba04a707b7bde5b078c"
+          },
+          {
+            "path": "assets/runtime-BgAYwezZ.js",
+            "sha256": "db62c58bd77f37a372778ec45d324e52eda80b39612c5ab5c6bb732884de8218"
+          },
+          {
+            "path": "index.html",
+            "sha256": "4187aaf3678e63b00ed9192af2b451306eaa37f172040858f90df9ac85149089"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "salamander-python-kit.zip",
+            "sha256": "5747c4b1e50c9d747e8080f1033c25f9e9865e9daa02464b1a493c47d6619ae7"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#panels > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "saml-binding",

@@ -1,0 +1,17 @@
+# Salamander rollout evidence
+
+Accepted lab source: `44d00717d10362f377720eb43cdb819e3975a92a`; clean implementation commit `240a6a9a20220cda816bff606238b8ceb3cf54ac`; mutation-evidence commit `44d00717d10362f377720eb43cdb819e3975a92a`. Shared Challenge release `2026.12.10.1`; Pyodide `314.0.8`.
+
+GitHub Actions workflow [48750881972](https://github.com/systemslibrarian/crypto-lab-salamander/actions/runs/48750881972) built and deployed the exact final head. Its runner-pin, 60-Vitest, five-native-Python, production-build, 23-browser/accessibility-check and 14-mutation gates passed. Both palettes were exercised at desktop and 380 pixels; axe reported zero violations. CodeQL workflow [48750880600](https://github.com/systemslibrarian/crypto-lab-salamander/actions/runs/48750880600) also passed.
+
+The worked two-key GCM program has predicted success 1 and measured 10/10 twice on the live site under distinct run identifiers. The same program measured 0/10 against the full-tag CAU-C1 control. The truncated 24-bit CAU-C1 search predicts about 0.865 success with 8192 candidate keys and measured 7/10 in the recorded native run; its gate uses 30 trials and the independently checked 19-win lower boundary. The CAU-C1 associated-data collision predicts success 1, while the CAU-C4 context-committing control predicts zero for that unchanged strategy.
+
+All fourteen source mutations changed the production entry bundle, failed a named owning assertion, restored the exact original source and hash, and returned the owner to green. The clean and restored mutation entry is `index-DhFBSgmR.js`, SHA-256 `618d4042270e760bc1e813b16c52e1876f3061d26e344ccacba8f724d87e3c60`. The machine receipt is committed in the lab at `docs/evidence/student-challenge-mutations.json`; temporary mutants were never pushed or deployed.
+
+The live Pages probe verified the exact below-hero callout; Challenge as the final exhibit section; both legacy redirects; runner/Pyodide markers; Python selected by default; two real Python GCM runs completing 10/10 under distinct run identifiers; the same source scoring 0/10 against CAU-C1; no initial runtime request; same-origin base-path loading on first Run; the download kit; and all ten Further reading entries initially visible outside `main`. Seven DOI links had matching visible `doi:` text and three no-DOI entries linked their official sources. The final live HTML has SHA-256 `4187aaf3678e63b00ed9192af2b451306eaa37f172040858f90df9ac85149089`; every manifest-pinned asset matches the reviewed build byte for byte.
+
+Initial referenced HTML, JavaScript and CSS increased by 51,801 raw bytes and 16,631 transferred gzip bytes relative to the immutable baseline. The deferred runner plus Pyodide is 13,437,869 raw bytes and 6,406,591 transferred bytes; it is absent from initial navigation and fetched only on Run. The download-only kit is 25,399 bytes. See [asset-measurements.json](asset-measurements.json).
+
+The literature pass checked all ten selected sources and records 5 fixed, 1 blocked and 6 no-change findings. The Accuracy track remains blocked only on the latent empty-ciphertext/nonempty-AAD GHASH helper decision; the helper is not called by the displayed GCM, CAU-C1 or CAU-C4 games.
+
+The canonical full-scope result is [docs/challenge-verification.json](../../challenge-verification.json). It retains PARTIAL until the remaining fleet tracks are accepted or explicitly blocked.

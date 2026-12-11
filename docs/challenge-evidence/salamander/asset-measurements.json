@@ -1,0 +1,29 @@
+{
+  "lab": "salamander",
+  "sourceCommit": "44d00717d10362f377720eb43cdb819e3975a92a",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "initialReferencedAssets": {
+    "baseline": {
+      "rawBytes": 142481,
+      "gzipBytes": 45319
+    },
+    "accepted": {
+      "rawBytes": 194282,
+      "gzipBytes": 61950
+    },
+    "delta": {
+      "rawBytes": 51801,
+      "gzipBytes": 16631
+    }
+  },
+  "deferredRuntime": {
+    "rawBytes": 13437869,
+    "gzipBytes": 6406591
+  },
+  "downloadOnlyKit": {
+    "path": "salamander-python-kit.zip",
+    "rawBytes": 25399,
+    "sha256": "5747c4b1e50c9d747e8080f1033c25f9e9865e9daa02464b1a493c47d6619ae7"
+  }
+}

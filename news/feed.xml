@@ -1020,7 +1020,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-salamander/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-salamander</id>
     <updated>2026-07-15T00:00:00Z</updated>
-    <summary>Build one AES-GCM ciphertext that decrypts to two different valid messages under two different keys. Both tags verify, because authenticated encryption never promised they couldn't.</summary>
+    <summary>Forge one AES-GCM ciphertext valid under two keys, then write Python Build inputs for five commitment games comparing GCM with CAU-C1 and CAU-C4 controls.</summary>
   </entry>
   <entry>
     <title>New lab: Signed Bytes</title>

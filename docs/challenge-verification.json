@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-11T08:24:16.201Z",
+  "recordedAt": "2026-12-11T09:18:55.588Z",
   "proxyConfigured": false,
-  "mapBlob": "8c37cfcd52fa2efd21f5f960b73e834aa15a1e07",
-  "manifestSha256": "c7fa3fbf13a284c2c385ee7ec6be7a753fad86eabadbff879440dcfd678a0951",
+  "mapBlob": "c7dc35961bdcef235f84a4aec03645ea8b84ae88",
+  "manifestSha256": "cb864f65fe177e596fead804723d8838333eb80578403be63cebc6a4fcc58c18",
   "checkerSha256": "d3405868fec4e7bd0e4f7d01755041c8128103fe4d2da75c35ce024ed0526cdc",
   "scope": 269,
   "tracks": {
@@ -10,10 +10,10 @@
       "denominator": 269,
       "states": {
         "planned": 192,
-        "legacy-awaiting-migration": 14,
+        "legacy-awaiting-migration": 13,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 5,
+        "completed": 6,
         "not-applicable": 58
       },
       "outstanding": [
@@ -778,11 +778,6 @@
           "blocker": null
         },
         {
-          "id": "salamander",
-          "state": "legacy-awaiting-migration",
-          "blocker": null
-        },
-        {
           "id": "saml-binding",
           "state": "planned",
           "blocker": null
@@ -1052,11 +1047,11 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 264,
+        "planned": 263,
         "completed-pending-recheck": 0,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 5
+        "completed": 6
       },
       "outstanding": [
         {
@@ -1816,11 +1811,6 @@
         },
         {
           "id": "protocol-checker",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "salamander",
           "state": "planned",
           "blocker": null
         },
@@ -4854,6 +4844,212 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        }
+      ]
+    },
+    {
+      "id": "salamander",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "EP2019-0016",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-319-96884-1_6",
+                    "text": "doi:10.1007/978-3-319-96884-1_6"
+                  }
+                ]
+              },
+              {
+                "id": "CL2697",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-031-07085-3_29",
+                    "text": "doi:10.1007/978-3-031-07085-3_29"
+                  }
+                ]
+              },
+              {
+                "id": "CL518",
+                "links": [
+                  {
+                    "href": "https://www.usenix.org/conference/usenixsecurity22/presentation/albertini",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL11469",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.6028/nist.sp.800-38d",
+                    "text": "doi:10.6028/nist.sp.800-38d"
+                  }
+                ]
+              },
+              {
+                "id": "CL18649",
+                "links": [
+                  {
+                    "href": "https://csrc.nist.gov/projects/block-cipher-techniques/bcm/modes-development",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL18990",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.17487/rfc8452",
+                    "text": "doi:10.17487/rfc8452"
+                  }
+                ]
+              },
+              {
+                "id": "CL1268",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.46586/tosc.v2024.i2.348-370",
+                    "text": "doi:10.46586/tosc.v2024.i2.348-370"
+                  }
+                ]
+              },
+              {
+                "id": "CL1271",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.46586/tosc.v2022.i4.291-324",
+                    "text": "doi:10.46586/tosc.v2022.i4.291-324"
+                  }
+                ]
+              },
+              {
+                "id": "CL1091",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.46586/tosc.v2025.i4.199-230",
+                    "text": "doi:10.46586/tosc.v2025.i4.199-230"
+                  }
+                ]
+              },
+              {
+                "id": "EP2020-1491",
+                "links": [
+                  {
+                    "href": "https://www.usenix.org/conference/usenixsecurity21/presentation/len",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1007/978-3-319-96884-1_6",
+                "text": "doi:10.1007/978-3-319-96884-1_6"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-031-07085-3_29",
+                "text": "doi:10.1007/978-3-031-07085-3_29"
+              },
+              {
+                "href": "https://doi.org/10.6028/nist.sp.800-38d",
+                "text": "doi:10.6028/nist.sp.800-38d"
+              },
+              {
+                "href": "https://doi.org/10.17487/rfc8452",
+                "text": "doi:10.17487/rfc8452"
+              },
+              {
+                "href": "https://doi.org/10.46586/tosc.v2024.i2.348-370",
+                "text": "doi:10.46586/tosc.v2024.i2.348-370"
+              },
+              {
+                "href": "https://doi.org/10.46586/tosc.v2022.i4.291-324",
+                "text": "doi:10.46586/tosc.v2022.i4.291-324"
+              },
+              {
+                "href": "https://doi.org/10.46586/tosc.v2025.i4.199-230",
+                "text": "doi:10.46586/tosc.v2025.i4.199-230"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-salamander/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/assets/index-BN4zx2H2.css",
+          "sha256": "517948cdc1982e3c572f9e673f79008041c80d4037d6af9ce9f153d766669b8e",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/assets/index-CMrU0RtR.js",
+          "sha256": "8f00e81bec192721e8bf1dd78a6204b86c3b912114f34ba04a707b7bde5b078c",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/assets/runtime-BgAYwezZ.js",
+          "sha256": "db62c58bd77f37a372778ec45d324e52eda80b39612c5ab5c6bb732884de8218",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/index.html",
+          "sha256": "4187aaf3678e63b00ed9192af2b451306eaa37f172040858f90df9ac85149089",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-salamander/salamander-python-kit.zip",
+          "sha256": "5747c4b1e50c9d747e8080f1033c25f9e9865e9daa02464b1a493c47d6619ae7",
+          "commit": "44d00717d10362f377720eb43cdb819e3975a92a"
         }
       ]
     }

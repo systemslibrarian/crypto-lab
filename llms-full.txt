@@ -3190,7 +3190,7 @@ Restore two copies of a VM snapshot and watch an honest, standards-conformant ra
 - Standards bodies: IETF, NIST
 - Added: 2026-07-15
 
-Build one AES-GCM ciphertext that decrypts to two different valid messages under two different keys. Both tags verify, because authenticated encryption never promised they couldn't.
+Forge one AES-GCM ciphertext valid under two keys, then write Python Build inputs for five commitment games comparing GCM with CAU-C1 and CAU-C4 controls.
 
 ### Frozen Heart
 

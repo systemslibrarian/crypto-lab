@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review begun 2026-12-10 and updated 2026-12-11. Hidden Bit and MAC Race have completed their reviewed source dispositions and live verification. Eight later labs have an explicitly **blocked Accuracy pass** while their tested-claim decisions await the owner; their Challenge implementation has not begun. Crossref checked the reference-lab citations on 2026-12-10. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-11. Hidden Bit and MAC Race have completed their reviewed source dispositions and live verification. AES Modes has a live-verified Challenge and Further reading section, while its Accuracy pass remains blocked on one rendered GCM outcome; seven other labs also have explicitly blocked Accuracy passes while tested-claim decisions await the owner. Crossref checked the reference-lab citations on 2026-12-10. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
 
 <!-- accuracy-lab: hidden-bit -->
 ## Hidden Bit
@@ -34,13 +34,22 @@ Baseline `4007cb2acdf951bfba677b649f1ef6d48cad4886`; reviewed and deployed sourc
 | MR-08 | Fixed-length CBC-MAC security and the variable-length one-query splice; CBC-MAC lesson and M2. | CL21049; doi:10.1006/jcss.1999.1694; §5; CL16164; doi:10.1007/3-540-44598-6_12; §1, p.198. | no-change | reason: the lab scopes the theorem to an agreed fixed length and its variable-length game implements the standard fresh message `X ∥ (X xor tag(X))`; the known-good and CMAC control measurements match that boundary. |
 | MR-09 | The composition guidance requires independent keys and authentication of the entire ciphertext, including the IV. | CL615; doi:10.1007/s00145-008-9026-x; §§1.2, 4.3. | no-change | reason: the lab demonstrates the paper's concrete bad compositions and uses independent-key Encrypt-then-MAC controls; it does not claim a blanket impossibility theorem for every shared-key construction. |
 
+<!-- accuracy-lab: aes-modes -->
 ## AES Modes
 
-Source review only; Accuracy pass **BLOCKED** on the requested decision, with no implementation or final acceptance yet. Baseline `0ac466705f0ddf53e18778da130bb14a2fb80a19`.
+Baseline `0ac466705f0ddf53e18778da130bb14a2fb80a19`; reviewed implementation and mutation evidence at `e2b9a0a094e0ff40510f0cd4fcba969b7bfd0156`; final exact-tab-label source `835d4a2c2f5862e11b658c05b045597a417e9846`. Challenge and Further reading are accepted, but the Accuracy pass is **BLOCKED** on AES-01. The other eight findings have final no-change dispositions.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| Identical first-block GCM captures become an all-zero “Recovered H”; src/forbidden.ts caller of recoverH | CL11469, NIST SP800-38D sections6.4 and7.1; independent single-block algebra H²=(T1 xor T2)/(C1 xor C2) | Decision requested from owner: when the ciphertext difference is zero, report insufficient information and require distinct captures; do not manufacture H=0. This changes a rendered outcome, so implementation is awaiting the explicit decision. Keep valid attack and published vectors. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| AES-01 | Identical first-block GCM captures become an all-zero “Recovered H”; `src/forbidden.ts`, caller of `recoverH`. | CL11469; doi:10.6028/nist.sp.800-38d; §§6.4, 7.1; independent single-block algebra `H² = (T1 xor T2)/(C1 xor C2)`. | blocked | decision needed: when the ciphertext difference is zero, report insufficient information and require distinct captures instead of manufacturing `H=0`. This changes a rendered outcome; preserve valid attacks and published vectors. |
+| AES-02 | AES block and key sizes; cipher overview, compare controls and README. | CL11485; doi:10.6028/nist.fips.197-upd1; §§3.4, 5. | no-change | reason: the lab correctly uses AES's 128-bit block and distinguishes AES-128 and AES-256 key sizes from that fixed block width. |
+| AES-03 | ECB repetition and the IV/counter requirements of CBC, CFB, OFB and CTR; mode exhibits and Challenge. | CL11473; doi:10.6028/nist.sp.800-38a; §6 and appendices. | no-change | reason: the repeated-block ECB mechanism and the mode-specific IV/counter statements match the standard and are scoped to the demonstrated misuse. |
+| AES-04 | Encrypt-then-MAC needs independent keys and authentication of the entire ciphertext, including the IV; composition panel and README. | CL615; doi:10.1007/s00145-008-9026-x; §§1.2, 4.3. | no-change | reason: the lab's secure composition uses independent keys and authenticates the IV with the ciphertext; it does not generalize the result beyond the stated construction. |
+| AES-05 | GCM's GHASH framing, nonce requirement and tag assurance; GCM exhibits and forbidden-attack qualifications. | CL11469; doi:10.6028/nist.sp.800-38d; §§6–8 and Apps. A–C. | no-change | reason: the lab counts the complete GHASH input, requires nonce uniqueness and qualifies the effects of tag truncation; AES-01 is the separately blocked identical-capture edge. |
+| AES-06 | Repeated GCM nonces yield polynomial constraints and may leave multiple candidates; forbidden-attack panel. | CL230; official USENIX WOOT 2016 paper; §3. | no-change | reason: the general capture path states the polynomial/multiple-candidate boundary and does not claim every pair identifies a unique authentication key. |
+| AES-07 | CCM's `B0`, associated-data encoding and nonce-dependent payload bound; CCM exhibit and vectors. | CL18894; doi:10.6028/nist.sp.800-38c; §§5–6 and App. A. | no-change | reason: the implementation and independently pinned fixtures match the standard's formatting and length constraints. |
+| AES-08 | CBC padding-validity oracle attack and its scope; CBC exhibit, solution and controls. | CL1531; official USENIX Security 2002 paper; §3, pp.327–338. | no-change | reason: the lab implements the paper's padding-validity mechanism, and its controls distinguish that oracle from a general break of AES. |
+| AES-09 | Concrete real-or-random security and predictable/reused CBC IVs; Challenge goal, result and boundary text. | CL18215; doi:10.1109/SFCS.1997.646128; §§2.2, 4.3, pp.394–403. | no-change | reason: the Challenge measures the stated ECB distinguishing game, reports its own run data and explicitly avoids claiming that AES itself is broken. |
 
 ## Salamander
 

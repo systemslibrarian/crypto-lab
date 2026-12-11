@@ -1755,7 +1755,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-aes-modes/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-aes-modes</id>
     <updated>2026-04-07T00:00:00Z</updated>
-    <summary>Encrypt the same data in five AES modes (ECB, CBC, CTR, GCM and CCM), see the ECB penguin leak, run a live padding-oracle attack, and see why authenticated encryption matters. Real WebCrypto.</summary>
+    <summary>Compare ECB, CBC, CTR, OFB, CFB, GCM and CCM, run padding-oracle and nonce-reuse failures, then write a Python ECB distinguisher in the Challenge. Real WebCrypto.</summary>
   </entry>
   <entry>
     <title>New lab: BIKE Vault</title>

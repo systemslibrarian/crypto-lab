@@ -22,10 +22,10 @@
   "crypto-lab-quantum-vault-kpqc": {
    "added": "2026-03",
    "addedOn": "2026-03-14",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-03-14T01:06:39Z",
-   "updatedFrom": "2026-11-25T09:06:29-05:00",
-   "updatedCommit": "574ea07d658357549e9e5f7165042393493793db"
+   "updatedFrom": "2026-12-03T00:48:17-05:00",
+   "updatedCommit": "47f8aa983f7d3a25ce662203623150e1480bd548"
   },
   "crypto-lab-key-lifecycle": {
    "added": "2026-10",
@@ -54,10 +54,10 @@
   "crypto-lab-phantom-vault": {
    "added": "2026-04",
    "addedOn": "2026-04-04",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-04T03:50:35Z",
-   "updatedFrom": "2026-11-29T21:41:09-05:00",
-   "updatedCommit": "d5d8ee4d46111652849373122edf2170e8914988"
+   "updatedFrom": "2026-12-08T12:31:21-05:00",
+   "updatedCommit": "bb3c5aa4656d501e16277db8046a27e3cd80e8b5"
   },
   "crypto-lab-corrupted-oracle": {
    "added": "2026-04",
@@ -86,18 +86,18 @@
   "crypto-lab-tc26-pair": {
    "added": "2026-09",
    "addedOn": "2026-09-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-21T09:00:18Z",
-   "updatedFrom": "2026-11-24T16:51:26-05:00",
-   "updatedCommit": "576a3efe3499953347b5835b8e50711ca2a5fa33"
+   "updatedFrom": "2026-12-02T08:34:56-05:00",
+   "updatedCommit": "78ee622a5cfad25af5c052e95bcbd6e9a83fe965"
   },
   "crypto-lab-sm2-forge": {
    "added": "2026-09",
    "addedOn": "2026-09-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-21T08:21:21Z",
-   "updatedFrom": "2026-11-29T23:30:41-05:00",
-   "updatedCommit": "89f7bfb1ab3928e82732d13aa7cb3ad791b471ef"
+   "updatedFrom": "2026-12-09T05:42:22-05:00",
+   "updatedCommit": "16bb3037d91c6813be7a3566acf63e48e21d4bc4"
   },
   "crypto-lab-misty-lens": {
    "added": "2026-09",
@@ -126,18 +126,18 @@
   "crypto-lab-bb84": {
    "added": "2026-04",
    "addedOn": "2026-04-17",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-17T07:15:17Z",
-   "updatedFrom": "2026-11-28T02:43:39-05:00",
-   "updatedCommit": "2dbd051f8979ed3fcf9305271b1cf415abc326ee"
+   "updatedFrom": "2026-12-02T00:30:35-05:00",
+   "updatedCommit": "fb501cf4be03f0529444caeb8e3d37e4dcd5f29c"
   },
   "crypto-lab-shor": {
    "added": "2026-04",
    "addedOn": "2026-04-17",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-17T08:15:21Z",
-   "updatedFrom": "2026-11-25T09:34:39-05:00",
-   "updatedCommit": "9817de0ddc8b202e729374a271dc4eace7f946f8"
+   "updatedFrom": "2026-12-08T16:19:47Z",
+   "updatedCommit": "76121e114f045468e6b018244afc03af26a9565a"
   },
   "crypto-lab-grover": {
    "added": "2026-04",
@@ -158,10 +158,10 @@
   "crypto-lab-iron-letter": {
    "added": "2026-04",
    "addedOn": "2026-04-04",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-04T15:29:35Z",
-   "updatedFrom": "2026-11-29T21:36:35-05:00",
-   "updatedCommit": "671a882068a079bb41ce79674c640a7438c900ca"
+   "updatedFrom": "2026-12-10T19:41:30-05:00",
+   "updatedCommit": "6012141ae8ffd1879dd3e6ebc5205970faccc3d1"
   },
   "crypto-lab-shadow-vault": {
    "added": "2026-04",
@@ -182,18 +182,18 @@
   "crypto-lab-stark-tower": {
    "added": "2026-04",
    "addedOn": "2026-04-12",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-12T19:21:08Z",
-   "updatedFrom": "2026-11-25T07:07:18-05:00",
-   "updatedCommit": "be8ed310f4edffa9494e6dc5a23452df747195ca"
+   "updatedFrom": "2026-12-01T18:36:22-05:00",
+   "updatedCommit": "718e0193ee08d7ac6d7127a44aa38e64336c6f0e"
   },
   "crypto-lab-snark-arena": {
    "added": "2026-04",
    "addedOn": "2026-04-12",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-12T18:58:27Z",
-   "updatedFrom": "2026-11-29T23:37:30-05:00",
-   "updatedCommit": "7d720533e82e98de009531569792ec4f9299f28a"
+   "updatedFrom": "2026-12-10T18:33:32-05:00",
+   "updatedCommit": "727e154d6ee18195444859da87a1071302c5c0e4"
   },
   "crypto-lab-blind-oracle": {
    "added": "2026-04",
@@ -222,10 +222,10 @@
   "crypto-lab-patron-shield": {
    "added": "2026-04",
    "addedOn": "2026-04-02",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-02T10:20:11Z",
-   "updatedFrom": "2026-11-29T00:37:04-05:00",
-   "updatedCommit": "e093a84cfa36be947823753e1980c418093abfbe"
+   "updatedFrom": "2026-12-07T18:29:08-05:00",
+   "updatedCommit": "eaed6ba6cf8c8f813c5b8581fb83b1e0c9c699fa"
   },
   "crypto-lab-vss-gate": {
    "added": "2026-04",
@@ -270,18 +270,18 @@
   "crypto-lab-dilithium-seal": {
    "added": "2026-04",
    "addedOn": "2026-04-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-06T12:56:09Z",
-   "updatedFrom": "2026-11-25T15:37:38-05:00",
-   "updatedCommit": "006f61087872c86bdca1d4f4ad19ea02dd77dd4f"
+   "updatedFrom": "2026-12-08T15:58:57Z",
+   "updatedCommit": "81d14c694cd485074f0516b3450897c7a8bbb414"
   },
   "crypto-lab-ratchet-wire": {
    "added": "2026-04",
    "addedOn": "2026-04-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-06T15:43:30Z",
-   "updatedFrom": "2026-11-29T06:59:07-05:00",
-   "updatedCommit": "900b7b05691b838403e7a2e520d7ad6a24e9f67f"
+   "updatedFrom": "2026-12-08T16:12:40Z",
+   "updatedCommit": "8f44abbf9f49f4ead94da1726ed545b3637fe05f"
   },
   "crypto-lab-kyber-vault": {
    "added": "2026-04",
@@ -302,34 +302,34 @@
   "crypto-lab-world-ciphers": {
    "added": "2026-04",
    "addedOn": "2026-04-12",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-12T16:12:30Z",
-   "updatedFrom": "2026-11-24T19:42:12-05:00",
-   "updatedCommit": "7f21609e59256cee5803f534bccde96f3ecb63c5"
+   "updatedFrom": "2026-12-02T01:56:08-05:00",
+   "updatedCommit": "b4ac6b706cd3da1f4abd6d8e5efd88bc9b537b5b"
   },
   "crypto-lab-shamir-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-06T12:59:25Z",
-   "updatedFrom": "2026-11-25T06:49:08-05:00",
-   "updatedCommit": "45e044ec550869a79e75b8ad212631266dbe6279"
+   "updatedFrom": "2026-12-02T23:43:24-05:00",
+   "updatedCommit": "0e4591865f1dd63ba058fc1466d2c39b001860a1"
   },
   "crypto-lab-dead-sea-cipher": {
    "added": "2026-04",
    "addedOn": "2026-04-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-06T11:08:46Z",
-   "updatedFrom": "2026-11-28T08:34:57-05:00",
-   "updatedCommit": "579af2521994dc0f5e3bab0d3ae49bb523909f5a"
+   "updatedFrom": "2026-12-03T01:38:29-05:00",
+   "updatedCommit": "93dfb9900e5ed70eb852de79bb05d4596923e4e7"
   },
   "crypto-lab-sphincs-ledger": {
    "added": "2026-04",
    "addedOn": "2026-04-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-06T10:15:14Z",
-   "updatedFrom": "2026-11-29T20:36:10-05:00",
-   "updatedCommit": "6296ac9de7350522998645ec8bbb8b6b6c66c943"
+   "updatedFrom": "2026-12-10T07:31:40-05:00",
+   "updatedCommit": "0d7d56c68b2b532de56b00eb8c6d303b4bf43dd9"
   },
   "crypto-lab-biham-lens": {
    "added": "2026-04",
@@ -342,10 +342,10 @@
   "crypto-lab-hybrid-wire": {
    "added": "2026-04",
    "addedOn": "2026-04-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-06T17:40:11Z",
-   "updatedFrom": "2026-11-25T19:55:13-05:00",
-   "updatedCommit": "d8d485b6d97b6627a964ab7f68df8595b4466fc3"
+   "updatedFrom": "2026-12-04T17:50:21-05:00",
+   "updatedCommit": "37ba47433f19edda492b304c24a7f8695ff26ff9"
   },
   "crypto-lab-downgrade-wire": {
    "added": "2026-07",
@@ -358,26 +358,26 @@
   "crypto-lab-babel-hash": {
    "added": "2026-04",
    "addedOn": "2026-04-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-06T20:51:13Z",
-   "updatedFrom": "2026-11-30T15:56:44-05:00",
-   "updatedCommit": "b3cc854db277b529c8f63e3d54a0825364a5257c"
+   "updatedFrom": "2026-12-07T15:53:32-05:00",
+   "updatedCommit": "3b04cfff6e24870e168ef2f93732d1d2630dbd3a"
   },
   "crypto-lab-aes-modes": {
    "added": "2026-04",
    "addedOn": "2026-04-07",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-07T16:09:14Z",
-   "updatedFrom": "2026-11-30T18:44:26-05:00",
-   "updatedCommit": "645dcdc525874dae7d0248eb14385b36ab15860d"
+   "updatedFrom": "2026-12-11T01:13:18-05:00",
+   "updatedCommit": "835d4a2c2f5862e11b658c05b045597a417e9846"
   },
   "crypto-lab-rsa-educational": {
    "added": "2026-06",
    "addedOn": "2026-06-28",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-28T17:00:04Z",
-   "updatedFrom": "2026-11-29T13:44:05-05:00",
-   "updatedCommit": "2a09c5679420fedde3ca1aad92b62644744654f9"
+   "updatedFrom": "2026-12-10T22:36:42-05:00",
+   "updatedCommit": "18b122ccf53eb50211c62bb03ce8bdfe932c5195"
   },
   "crypto-lab-rsa-forge": {
    "added": "2026-04",
@@ -390,10 +390,10 @@
   "crypto-lab-curve-lens": {
    "added": "2026-04",
    "addedOn": "2026-04-07",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-07T15:14:07Z",
-   "updatedFrom": "2026-11-30T09:53:04-05:00",
-   "updatedCommit": "e75b38a3884c8711c697ae3242c547adc82a3d1c"
+   "updatedFrom": "2026-12-07T16:17:54-05:00",
+   "updatedCommit": "2293dfa44f12d73927eb170adf8eb1abbcfd7d06"
   },
   "crypto-lab-ec-point-arithmetic": {
    "added": "2026-06",
@@ -406,10 +406,10 @@
   "crypto-lab-x3dh-wire": {
    "added": "2026-04",
    "addedOn": "2026-04-07",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-07T14:13:20Z",
-   "updatedFrom": "2026-11-29T23:50:42-05:00",
-   "updatedCommit": "570aa3a40d29e709ee22ffaa574a466a7e7e2825"
+   "updatedFrom": "2026-12-10T19:35:44-05:00",
+   "updatedCommit": "79fd994c9b1a59f0e6980625cc22e4810461bdf4"
   },
   "crypto-lab-noise-pipe": {
    "added": "2026-04",
@@ -422,10 +422,10 @@
   "crypto-lab-ipsec-ike": {
    "added": "2026-10",
    "addedOn": "2026-10-25",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-25T18:33:46Z",
-   "updatedFrom": "2026-11-28T03:28:59-05:00",
-   "updatedCommit": "550fd8756ab5e44ffa574c8c17f690e5251d6d1e"
+   "updatedFrom": "2026-12-10T12:26:06-05:00",
+   "updatedCommit": "3b1748bbfb24911297648ba75bfd5ecddaca6544"
   },
   "crypto-lab-mac-race": {
    "added": "2026-04",
@@ -446,10 +446,10 @@
   "crypto-lab-format-ward": {
    "added": "2026-04",
    "addedOn": "2026-04-07",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-07T15:19:21Z",
-   "updatedFrom": "2026-11-29T16:12:56-05:00",
-   "updatedCommit": "e9dc645299f812e2ba3d95b99b2a8d964bf838d6"
+   "updatedFrom": "2026-12-10T19:30:19-05:00",
+   "updatedCommit": "023390da32093c7a62aa03fe511e132b62245387"
   },
   "crypto-lab-padding-oracle": {
    "added": "2026-04",
@@ -470,10 +470,10 @@
   "crypto-lab-mceliece-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-07",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-07T19:55:04Z",
-   "updatedFrom": "2026-11-30T18:21:46-05:00",
-   "updatedCommit": "2b4b114149df28e4848316653ace1f02d3a9924f"
+   "updatedFrom": "2026-12-10T13:38:16-05:00",
+   "updatedCommit": "6606e7d3d109ea38454626fa29c75c8d286cd6af"
   },
   "crypto-lab-frodo-vault": {
    "added": "2026-04",
@@ -502,18 +502,18 @@
   "crypto-lab-falcon-seal": {
    "added": "2026-04",
    "addedOn": "2026-04-07",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-07T18:56:04Z",
-   "updatedFrom": "2026-11-29T16:06:02-05:00",
-   "updatedCommit": "5beb529c4a77f31e6023d6b7f5834ef5ec3a0be6"
+   "updatedFrom": "2026-12-10T13:45:12-05:00",
+   "updatedCommit": "1f654dd49b6e142fed5a1c3c6f3f5816e90c1d4d"
   },
   "crypto-lab-chacha20-stream": {
    "added": "2026-04",
    "addedOn": "2026-04-08",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-08T06:47:42Z",
-   "updatedFrom": "2026-11-15T20:22:17-05:00",
-   "updatedCommit": "6a6883c61440196ce7c14a1efb76e770f6cbf724"
+   "updatedFrom": "2026-12-07T18:05:31-05:00",
+   "updatedCommit": "13ba41dd088c20ea0efa787151e1d47f753037b7"
   },
   "crypto-lab-ed25519-forge": {
    "added": "2026-04",
@@ -550,18 +550,18 @@
   "crypto-lab-poly1305-mac": {
    "added": "2026-04",
    "addedOn": "2026-04-08",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-08T07:29:09Z",
-   "updatedFrom": "2026-11-29T20:30:24-05:00",
-   "updatedCommit": "1d99fbfc7f14e08151a5bad24e91c45afe619483"
+   "updatedFrom": "2026-12-10T18:41:14-05:00",
+   "updatedCommit": "16323228bc356022c77a824af25d3acbe8f97486"
   },
   "crypto-lab-ot-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-09",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-09T09:24:58Z",
-   "updatedFrom": "2026-11-29T19:48:58-05:00",
-   "updatedCommit": "f6a86ff857be8126272860ef5b927c631feaa5e8"
+   "updatedFrom": "2026-12-10T18:37:21-05:00",
+   "updatedCommit": "c801a41c8fa4e04b654af4f65acc2c6d3464fd52"
   },
   "crypto-lab-lms-ledger": {
    "added": "2026-04",
@@ -622,10 +622,10 @@
   "crypto-lab-bcrypt-forge": {
    "added": "2026-04",
    "addedOn": "2026-04-12",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-12T16:05:03Z",
-   "updatedFrom": "2026-11-28T17:55:33-05:00",
-   "updatedCommit": "b2a74574d8deb516f08315c45f08b8fa6545adc6"
+   "updatedFrom": "2026-12-07T18:09:56-05:00",
+   "updatedCommit": "2c0fd018ca1f13c1e1863054b49bcdee3b2fcf5a"
   },
   "crypto-lab-blind-sign": {
    "added": "2026-04",
@@ -638,26 +638,26 @@
   "crypto-lab-commit-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-13",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-13T02:42:46Z",
-   "updatedFrom": "2026-11-30T18:21:17-05:00",
-   "updatedCommit": "082de13bca315bfc864be3aa6470e949234d061f"
+   "updatedFrom": "2026-12-07T14:26:53-05:00",
+   "updatedCommit": "f810b45530a42a5578b66f74ee132c807aebff93"
   },
   "crypto-lab-pki-chain": {
    "added": "2026-04",
    "addedOn": "2026-04-12",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-12T23:03:40Z",
-   "updatedFrom": "2026-11-25T20:06:57-05:00",
-   "updatedCommit": "b0e1e6f132076595a201592d0419aca84089a69c"
+   "updatedFrom": "2026-12-01T19:33:48-05:00",
+   "updatedCommit": "965909d6cfe3ab9702c6f3d2a8b733da5afdd9c2"
   },
   "crypto-lab-protocol-compose": {
    "added": "2026-04",
    "addedOn": "2026-04-13",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-13T02:17:54Z",
-   "updatedFrom": "2026-11-30T07:53:49-05:00",
-   "updatedCommit": "55c73059b26e9a321d40ece185641e6298c1ae85"
+   "updatedFrom": "2026-12-10T18:29:42-05:00",
+   "updatedCommit": "d2c441e4452c7dd20330043db7e1a5de73ef237e"
   },
   "crypto-lab-ring-sign": {
    "added": "2026-04",
@@ -670,10 +670,10 @@
   "crypto-lab-threshold-decrypt": {
    "added": "2026-04",
    "addedOn": "2026-04-13",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-13T02:20:25Z",
-   "updatedFrom": "2026-11-25T11:12:09-05:00",
-   "updatedCommit": "0732968972fb4e734f0d0bfb781db3ce5b53c7d3"
+   "updatedFrom": "2026-12-02T03:49:19-05:00",
+   "updatedCommit": "f73940ee02dd472cd07a5d3af06b6859de85c9cb"
   },
   "crypto-lab-j-uniward": {
    "added": "2026-04",
@@ -686,26 +686,26 @@
   "crypto-lab-harvest-vault": {
    "added": "2026-04",
    "addedOn": "2026-04-17",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-17T10:19:49Z",
-   "updatedFrom": "2026-11-29T22:41:23-05:00",
-   "updatedCommit": "d7a7c5d84fd1891c8d25b66b60b6ab8127bd8062"
+   "updatedFrom": "2026-12-10T23:50:42-05:00",
+   "updatedCommit": "20f2fc8d989c5393903454884ceb07a5ff6d943e"
   },
   "crypto-lab-isogeny-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-18",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-18T10:26:46Z",
-   "updatedFrom": "2026-11-29T18:30:11-05:00",
-   "updatedCommit": "aa782c22343d3cd2706b99033ece842116759b76"
+   "updatedFrom": "2026-12-10T23:47:35-05:00",
+   "updatedCommit": "71c87d06f26c23d9fac54f7d577ee7e601532900"
   },
   "crypto-lab-lattice-fault": {
    "added": "2026-04",
    "addedOn": "2026-04-18",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-18T11:29:57Z",
-   "updatedFrom": "2026-11-29T18:34:42-05:00",
-   "updatedCommit": "8cdc2429ce61723cfbdfaa900e976fcbf6ecf528"
+   "updatedFrom": "2026-12-07T16:41:12-05:00",
+   "updatedCommit": "01083f5ca2e2e2859dd7497049db7abeb1cbd921"
   },
   "crypto-lab-lll-break": {
    "added": "2026-04",
@@ -734,10 +734,10 @@
   "crypto-lab-vrf-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-18",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-18T11:16:57Z",
-   "updatedFrom": "2026-11-25T07:41:19-05:00",
-   "updatedCommit": "5c10648385130e1f091902332e5d8ee44589eae7"
+   "updatedFrom": "2026-12-02T16:49:06-05:00",
+   "updatedCommit": "f6e967f5ab2bf5451294b97e5efc39856b84fdb6"
   },
   "crypto-lab-aegis-gate": {
    "added": "2026-04",
@@ -758,26 +758,26 @@
   "crypto-lab-curve448": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T11:32:59Z",
-   "updatedFrom": "2026-11-30T08:54:10-05:00",
-   "updatedCommit": "f0f34c7e8b2006bccd3ef9efccc6572d1a628fad"
+   "updatedFrom": "2026-12-02T08:11:40-05:00",
+   "updatedCommit": "d53c82e484b1d770782a3798e8492dcd7a41788f"
   },
   "crypto-lab-dilithium-reject": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T19:36:45Z",
-   "updatedFrom": "2026-11-24T20:44:14-05:00",
-   "updatedCommit": "77859110b7d96f6303878af89cd1777a55bdb6da"
+   "updatedFrom": "2026-12-02T12:43:59-05:00",
+   "updatedCommit": "f20865e2b2229dbc9b3e96b104c76ca0561889a0"
   },
   "crypto-lab-ecdsa-forge": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T00:09:30Z",
-   "updatedFrom": "2026-11-29T04:42:52-05:00",
-   "updatedCommit": "a6671acd545d5bc85f44069521e2acfd6650c918"
+   "updatedFrom": "2026-12-07T14:17:50-05:00",
+   "updatedCommit": "541e6812decf657da1f7d07392ba7c397ab2c303"
   },
   "crypto-lab-schnorr-forge": {
    "added": "2026-07",
@@ -798,18 +798,18 @@
   "crypto-lab-harvest-timeline": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T20:30:34Z",
-   "updatedFrom": "2026-11-28T19:52:06-05:00",
-   "updatedCommit": "ee2928b1f606fc5801d1dbc55822ac9d27e39b6c"
+   "updatedFrom": "2026-12-08T16:06:52Z",
+   "updatedCommit": "ed70e91be45caab89acce9f7639d16ea37288bbe"
   },
   "crypto-lab-hawk": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T20:37:28Z",
-   "updatedFrom": "2026-11-29T16:30:02-05:00",
-   "updatedCommit": "15fa77d3fddb81a40b1b5634961fa630a4f25402"
+   "updatedFrom": "2026-12-10T11:45:25-05:00",
+   "updatedCommit": "f0ea6a0f01b94d0550a59a386e238ebb8db5834b"
   },
   "crypto-lab-hqc-timing-break": {
    "added": "2026-04",
@@ -838,18 +838,18 @@
   "crypto-lab-kyberslash": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T18:20:37Z",
-   "updatedFrom": "2026-11-30T18:25:15-05:00",
-   "updatedCommit": "b37fd6303c1e0b004785a3f00532937365714c9a"
+   "updatedFrom": "2026-12-10T05:43:35-05:00",
+   "updatedCommit": "c0a4f5157e60e766bfba61d7905c30630ad37519"
   },
   "crypto-lab-lms-xmss": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T17:16:57Z",
-   "updatedFrom": "2026-11-30T11:36:18-05:00",
-   "updatedCommit": "4d3f0c2fab93cdd385d472ce395e4cf0db756e25"
+   "updatedFrom": "2026-12-10T23:38:27-05:00",
+   "updatedCommit": "ee6297a959727b59c23658f21f8632b6f4aa7988"
   },
   "crypto-lab-ntru-classic": {
    "added": "2026-04",
@@ -864,8 +864,8 @@
    "addedOn": "2026-04-19",
    "updated": "2026-12",
    "addedFrom": "2026-04-19T12:28:45Z",
-   "updatedFrom": "2026-12-01T06:32:53-05:00",
-   "updatedCommit": "bd433a3e0f77a2e332bdb8b8167e86f16ea8cce9"
+   "updatedFrom": "2026-12-10T23:42:53-05:00",
+   "updatedCommit": "bae85c11e0b24363c657684c88692dc042e3ed3b"
   },
   "crypto-lab-paillier-gate": {
    "added": "2026-04",
@@ -878,18 +878,18 @@
   "crypto-lab-pq-rotation": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T19:52:51Z",
-   "updatedFrom": "2026-11-25T09:55:31-05:00",
-   "updatedCommit": "f082d2af6c6854fc7875165c929d43f5b3c92f2a"
+   "updatedFrom": "2026-12-08T16:06:55Z",
+   "updatedCommit": "7444592975488ad792dce406b85cf68d962065af"
   },
   "crypto-lab-pq-tls-handshake": {
    "added": "2026-04",
    "addedOn": "2026-04-19",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-19T17:24:18Z",
-   "updatedFrom": "2026-11-25T10:11:05-05:00",
-   "updatedCommit": "f03662f08bc2454201b7c8a1bafd00bbb2484643"
+   "updatedFrom": "2026-12-02T17:35:35-05:00",
+   "updatedCommit": "15f206d910331e196f82613b78ca313e049309d4"
   },
   "crypto-lab-psi-gate": {
    "added": "2026-04",
@@ -902,10 +902,10 @@
   "crypto-lab-scloud-vault": {
    "added": "2026-04",
    "addedOn": "2026-04-17",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-17T13:31:25Z",
-   "updatedFrom": "2026-11-25T09:59:01-05:00",
-   "updatedCommit": "27d7884117f382364626b35cb3252336a3ad047a"
+   "updatedFrom": "2026-12-02T13:41:37-05:00",
+   "updatedCommit": "ec2a35e590c760536b2b8dad4b1323507b9df9ab"
   },
   "crypto-lab-threshold-mldsa": {
    "added": "2026-04",
@@ -934,10 +934,10 @@
   "crypto-lab-nonce-lattice": {
    "added": "2026-04",
    "addedOn": "2026-04-23",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-23T01:05:59Z",
-   "updatedFrom": "2026-11-29T15:49:04-05:00",
-   "updatedCommit": "b39f5246b3185008b0461056c81574b11f60d86e"
+   "updatedFrom": "2026-12-07T23:40:56-05:00",
+   "updatedCommit": "90e11556cb45d933265e11520cda078212d185d8"
   },
   "crypto-lab-kerberos": {
    "added": "2026-04",
@@ -966,42 +966,42 @@
   "crypto-lab-jevil": {
    "added": "2026-06",
    "addedOn": "2026-06-05",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-05T00:04:38Z",
-   "updatedFrom": "2026-11-30T09:30:13-05:00",
-   "updatedCommit": "da3eff010fb75047afec6fc258a36593647bd81d"
+   "updatedFrom": "2026-12-10T11:39:45-05:00",
+   "updatedCommit": "2fb4009265f54a0ec91f9d2291770e11fa5fa2bb"
   },
   "crypto-lab-ciphertext-mirror": {
    "added": "2026-04",
    "addedOn": "2026-04-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-21T11:47:36Z",
-   "updatedFrom": "2026-11-29T03:32:50-05:00",
-   "updatedCommit": "d808705fdb2de15784f8bb9d11878dd30ac2f68b"
+   "updatedFrom": "2026-12-01T18:31:45Z",
+   "updatedCommit": "551fbbc545339dc84b7454ac8ac7f077c2f99c7e"
   },
   "crypto-lab-hqc-timing": {
    "added": "2026-06",
    "addedOn": "2026-06-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-06T16:42:26Z",
-   "updatedFrom": "2026-11-29T14:48:13-05:00",
-   "updatedCommit": "b717021fdfec2e6eb9ff0ca7413ca8a587df8c76"
+   "updatedFrom": "2026-12-10T04:46:42-05:00",
+   "updatedCommit": "97b390d9a9b2341263d2b2e7b7746eb8dfc6523b"
   },
   "crypto-lab-pq-families": {
    "added": "2026-06",
    "addedOn": "2026-06-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-06T16:00:29Z",
-   "updatedFrom": "2026-11-29T14:54:41-05:00",
-   "updatedCommit": "29eacc3ac4eb177e2a55a47057ba1286359c74f3"
+   "updatedFrom": "2026-12-10T22:49:31-05:00",
+   "updatedCommit": "f7960586f9f5a0c5a52cb6f8792f17c0627e285a"
   },
   "crypto-lab-key-exchange": {
    "added": "2026-06",
    "addedOn": "2026-06-09",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-09T07:38:07Z",
-   "updatedFrom": "2026-11-30T19:13:12-05:00",
-   "updatedCommit": "f46fc67b9bb2bc83601996a418d4ddaf53bd09a4"
+   "updatedFrom": "2026-12-10T16:33:23-05:00",
+   "updatedCommit": "128a11f9d08c5acdb3892918f9519589bada8fa5"
   },
   "crypto-lab-web-of-trust": {
    "added": "2026-06",
@@ -1014,10 +1014,10 @@
   "crypto-lab-webauthn": {
    "added": "2026-06",
    "addedOn": "2026-06-09",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-09T08:03:56Z",
-   "updatedFrom": "2026-11-25T19:46:18-05:00",
-   "updatedCommit": "85c68d6b1262c340a9b1276f9b6009363922b400"
+   "updatedFrom": "2026-12-02T16:57:53-05:00",
+   "updatedCommit": "5123c5b576778b0ca557fc781d2b615c702afc43"
   },
   "crypto-lab-ssh-handshake": {
    "added": "2026-06",
@@ -1030,10 +1030,10 @@
   "crypto-lab-bitcoin-wallet": {
    "added": "2026-06",
    "addedOn": "2026-06-09",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-09T09:30:14Z",
-   "updatedFrom": "2026-11-24T20:14:29-05:00",
-   "updatedCommit": "0bccdefafe189d14d3b5cd5125d991f6ed3ea3ad"
+   "updatedFrom": "2026-12-02T00:39:46-05:00",
+   "updatedCommit": "defb4afaae9c500928070cfbc290da2540c1a938"
   },
   "crypto-lab-enigma-forge": {
    "added": "2026-06",
@@ -1046,18 +1046,18 @@
   "crypto-lab-vigenere-break": {
    "added": "2026-06",
    "addedOn": "2026-06-27",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-27T12:53:56Z",
-   "updatedFrom": "2026-11-26T00:35:04-05:00",
-   "updatedCommit": "cb458e31e024297c3178316304ee2f5bf1df19e0"
+   "updatedFrom": "2026-12-07T14:04:16-05:00",
+   "updatedCommit": "0a12c80634c931c054a6c589fd760fbb912043a0"
   },
   "crypto-lab-otp-vault": {
    "added": "2026-06",
    "addedOn": "2026-06-27",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-27T12:47:11Z",
-   "updatedFrom": "2026-11-03T17:40:33-05:00",
-   "updatedCommit": "bee7736266a9cbfd36311ae1c1fa5e049c21d185"
+   "updatedFrom": "2026-12-07T13:52:08-05:00",
+   "updatedCommit": "4eabc803754acd211e1f680dc21a09252f95d216"
   },
   "crypto-lab-collision-vault": {
    "added": "2026-06",
@@ -1070,26 +1070,26 @@
   "crypto-lab-jwt-forge": {
    "added": "2026-06",
    "addedOn": "2026-06-27",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-27T12:37:01Z",
-   "updatedFrom": "2026-11-29T14:37:20-05:00",
-   "updatedCommit": "e77628f1dae2ce4163b1018082d3cc8455a6194d"
+   "updatedFrom": "2026-12-10T22:41:11-05:00",
+   "updatedCommit": "43523b03c266b71942b115cb48b1d18a3ec63549"
   },
   "crypto-lab-e91": {
    "added": "2026-06",
    "addedOn": "2026-06-09",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-09T11:07:24Z",
-   "updatedFrom": "2026-11-28T02:38:26-05:00",
-   "updatedCommit": "7e7d3745da689e2198bd05d1aa9c0a6c59c4821d"
+   "updatedFrom": "2026-12-02T10:50:13-05:00",
+   "updatedCommit": "73daefc380db9ea5b55d3c6f6dbdeb4d13ff98f3"
   },
   "crypto-lab-hybrid-guide": {
    "added": "2026-06",
    "addedOn": "2026-06-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-06T17:52:22Z",
-   "updatedFrom": "2026-11-25T08:16:18-05:00",
-   "updatedCommit": "6faa4f187b8358154f143ebe15a75d939d4ba20c"
+   "updatedFrom": "2026-12-08T15:46:42Z",
+   "updatedCommit": "ca921c0101e824c1bcf2b61bf282b78f5eeb9d41"
   },
   "crypto-lab-multivariate": {
    "added": "2026-06",
@@ -1134,10 +1134,10 @@
   "crypto-lab-bitcoin-script": {
    "added": "2026-06",
    "addedOn": "2026-06-28",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-28T17:02:32Z",
-   "updatedFrom": "2026-11-25T16:44:24-05:00",
-   "updatedCommit": "22d481b9601b0225d2b13cac4129422d21037410"
+   "updatedFrom": "2026-12-02T02:33:13-05:00",
+   "updatedCommit": "5a279af14bcd75f3cd5642e239cc0c62abed105d"
   },
   "crypto-lab-diffie-hellman-mitm": {
    "added": "2026-06",
@@ -1158,18 +1158,18 @@
   "crypto-lab-merkle-proofs": {
    "added": "2026-06",
    "addedOn": "2026-06-28",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-28T17:01:57Z",
-   "updatedFrom": "2026-11-28T15:52:43-05:00",
-   "updatedCommit": "d269b787181eddebf7c6cbc70d7edfd88c39fe9e"
+   "updatedFrom": "2026-12-04T18:49:13-05:00",
+   "updatedCommit": "0962ee02ba50c46d739f0276212d50bb7b995d20"
   },
   "crypto-lab-pake-gate": {
    "added": "2026-07",
    "addedOn": "2026-07-10",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-10T22:49:54Z",
-   "updatedFrom": "2026-11-28T22:37:26-05:00",
-   "updatedCommit": "73b9152c21774408c276ca897d298a879bd6d70f"
+   "updatedFrom": "2026-12-10T21:45:52-05:00",
+   "updatedCommit": "d37e946ac29603867b9b5b914d4f12cc4a1d4b68"
   },
   "crypto-lab-shamir-vs-frost": {
    "added": "2026-06",
@@ -1182,10 +1182,10 @@
   "crypto-lab-time-lock-puzzle": {
    "added": "2026-06",
    "addedOn": "2026-06-28",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-28T17:00:58Z",
-   "updatedFrom": "2026-11-24T19:28:34-05:00",
-   "updatedCommit": "7c77f01ce2524d72c559e1f4c2cee430652bafcf"
+   "updatedFrom": "2026-12-01T23:49:19-05:00",
+   "updatedCommit": "a3dded2a2965cda166d61954a0a817f6560a7ca7"
   },
   "crypto-lab-timing-sidechannel": {
    "added": "2026-06",
@@ -1206,50 +1206,50 @@
   "crypto-lab-vdf": {
    "added": "2026-06",
    "addedOn": "2026-06-28",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-28T17:01:21Z",
-   "updatedFrom": "2026-11-24T19:25:17-05:00",
-   "updatedCommit": "ca64922addaaf5012ce96b982b4b315f27bdc552"
+   "updatedFrom": "2026-12-02T04:41:44-05:00",
+   "updatedCommit": "086ffd504ce8be85f39f657a35d5b7ae958ab1f6"
   },
   "crypto-lab-chain-of-trust": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T11:03:24Z",
-   "updatedFrom": "2026-11-24T20:30:01-05:00",
-   "updatedCommit": "28834af12c5aef4360657e6cf9367664abcf2e44"
+   "updatedFrom": "2026-12-02T00:42:52-05:00",
+   "updatedCommit": "7ef4304439a1d6b53c18226524530524857920f0"
   },
   "crypto-lab-kem-trap": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T11:13:17Z",
-   "updatedFrom": "2026-11-19T22:13:13Z",
-   "updatedCommit": "c1fc7220c1d8fdd78a291c8b9241ecf628b38408"
+   "updatedFrom": "2026-12-08T15:37:24Z",
+   "updatedCommit": "6fb9f0c345582d5437667d494db9c834478585f0"
   },
   "crypto-lab-time-trust": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T11:03:02Z",
-   "updatedFrom": "2026-11-25T15:35:46-05:00",
-   "updatedCommit": "3f423281f88da4bd524e6d82197a934b3e9b4c49"
+   "updatedFrom": "2026-12-03T02:49:48-05:00",
+   "updatedCommit": "b7c1e1f0730582499743bb6cf7723bdaa8f43ebd"
   },
   "crypto-lab-nonce-collision": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T11:02:21Z",
-   "updatedFrom": "2026-11-28T21:33:38-05:00",
-   "updatedCommit": "f58397bbe390aa5bc641b28815a7e9e39c5ddd11"
+   "updatedFrom": "2026-12-07T11:19:44-05:00",
+   "updatedCommit": "a4a2a8f096620ba0fbdf21c6f2598781c2f06f98"
   },
   "crypto-lab-signed-bytes": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T11:01:56Z",
-   "updatedFrom": "2026-11-25T15:50:34-05:00",
-   "updatedCommit": "05592df89d6bfdaf4444962485767858df6abe86"
+   "updatedFrom": "2026-12-03T01:43:37-05:00",
+   "updatedCommit": "0e191e2463b60e54fac795f44a0a762902e842cd"
   },
   "crypto-lab-hpke-envelope": {
    "added": "2026-07",
@@ -1278,18 +1278,18 @@
   "crypto-lab-key-mirror": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T23:04:57Z",
-   "updatedFrom": "2026-11-29T13:36:44-05:00",
-   "updatedCommit": "8a03869369d07810ff4df12bd4f8976c4291bbc5"
+   "updatedFrom": "2026-12-10T21:41:43-05:00",
+   "updatedCommit": "c87203da159b50d6ffd1e4a844649264b674b5b1"
   },
   "crypto-lab-spake-gate": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T23:08:44Z",
-   "updatedFrom": "2026-11-29T12:40:05-05:00",
-   "updatedCommit": "a5285f5774841119526565d6f883bcfeb2f87bef"
+   "updatedFrom": "2026-12-10T21:31:03-05:00",
+   "updatedCommit": "c4a614ec36231d6befd826aac8f456d61725261a"
   },
   "crypto-lab-reshare-circle": {
    "added": "2026-07",
@@ -1310,66 +1310,66 @@
   "crypto-lab-salamander": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T23:07:08Z",
-   "updatedFrom": "2026-11-29T02:01:57-05:00",
-   "updatedCommit": "1876073e73d4950ecb169bec1c1731ca76648b2b"
+   "updatedFrom": "2026-12-07T12:40:04-05:00",
+   "updatedCommit": "de451e2fba87c779ab70833c53e82df29187b1ee"
   },
   "crypto-lab-frozen-heart": {
    "added": "2026-07",
    "addedOn": "2026-07-15",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-15T23:08:17Z",
-   "updatedFrom": "2026-11-29T12:49:05-05:00",
-   "updatedCommit": "1f94bdbe9ad391db840aeaa95fd5d17270749ece"
+   "updatedFrom": "2026-12-10T21:37:59-05:00",
+   "updatedCommit": "b4c01d6ed207305dce8089bd7e45901d7ad476ac"
   },
   "crypto-lab-credential-veil": {
    "added": "2026-07",
    "addedOn": "2026-07-16",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-16T23:10:32Z",
-   "updatedFrom": "2026-11-25T01:23:52-05:00",
-   "updatedCommit": "1e65f904d4f9fed02910eabb3669649429b60d08"
+   "updatedFrom": "2026-12-02T02:44:59-05:00",
+   "updatedCommit": "b9556d47002dce7c3b2968d83ca64533c94852c1"
   },
   "crypto-lab-power-trace": {
    "added": "2026-07",
    "addedOn": "2026-07-16",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-16T23:09:28Z",
-   "updatedFrom": "2026-11-29T23:46:51-05:00",
-   "updatedCommit": "9ba3d2b78d8b080ceeeb116f51a71c89b580f266"
+   "updatedFrom": "2026-12-10T09:50:24-05:00",
+   "updatedCommit": "d8a57ccde9d6bae7f2d6adae138620b2ad28ed9d"
   },
   "crypto-lab-protocol-checker": {
    "added": "2026-07",
    "addedOn": "2026-07-16",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-16T23:11:45Z",
-   "updatedFrom": "2026-11-29T11:38:00-05:00",
-   "updatedCommit": "ba30fea7aa7faf8ab29e4c6d0bbffe51463e91fc"
+   "updatedFrom": "2026-12-07T13:48:47-05:00",
+   "updatedCommit": "2c96141c1001178fc32f96da79a980b0bd5016f1"
   },
   "crypto-lab-quantum-entropy": {
    "added": "2026-07",
    "addedOn": "2026-07-16",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-16T23:11:19Z",
-   "updatedFrom": "2026-11-30T14:37:50-05:00",
-   "updatedCommit": "f4127b28c04778558eac48363afd0a78dd5899d2"
+   "updatedFrom": "2026-12-02T03:54:01-05:00",
+   "updatedCommit": "8268b3ff8f5acac70d4392337d6ce81ab21fe7d9"
   },
   "crypto-lab-spdz-forge": {
    "added": "2026-07",
    "addedOn": "2026-07-16",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-16T23:10:58Z",
-   "updatedFrom": "2026-11-29T11:42:42-05:00",
-   "updatedCommit": "22931d8a0f8eaf7c195dbcb6ba02b9a3b42e134b"
+   "updatedFrom": "2026-12-10T09:42:37-05:00",
+   "updatedCommit": "fc0b79b4819c02cb941282a8a884f4773a44d269"
   },
   "crypto-lab-traitor-trace": {
    "added": "2026-07",
    "addedOn": "2026-07-16",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-16T23:10:03Z",
-   "updatedFrom": "2026-11-30T10:52:21-05:00",
-   "updatedCommit": "2c478de6b1c958c91ee88c8b83fd699acb113b92"
+   "updatedFrom": "2026-12-10T15:30:33-05:00",
+   "updatedCommit": "62c509aab4539a3e124d60b386773618599af2f6"
   },
   "crypto-lab-isogeny-atlas": {
    "added": "2026-07",
@@ -1382,10 +1382,10 @@
   "crypto-lab-syndrome-hints": {
    "added": "2026-07",
    "addedOn": "2026-07-20",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-20T01:37:37Z",
-   "updatedFrom": "2026-11-30T12:04:57-05:00",
-   "updatedCommit": "e68e999e39a65858d536c51c24cbe3d78671a929"
+   "updatedFrom": "2026-12-08T06:46:33-05:00",
+   "updatedCommit": "33f07aeb5905db13b3bae04cdc960308ad98fcc4"
   },
   "crypto-lab-lattice-gentle": {
    "added": "2026-07",
@@ -1438,26 +1438,26 @@
   "crypto-lab-beacon-lock": {
    "added": "2026-08",
    "addedOn": "2026-08-01",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-01T10:44:03Z",
-   "updatedFrom": "2026-11-24T19:44:06-05:00",
-   "updatedCommit": "739d1182138ece5615426602a4c86e5eef2d2056"
+   "updatedFrom": "2026-12-02T01:50:43-05:00",
+   "updatedCommit": "d33fc2675eaad57fe05766fd7077b53d46f3b784"
   },
   "crypto-lab-card-trick": {
    "added": "2026-08",
    "addedOn": "2026-08-01",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-01T00:13:22Z",
-   "updatedFrom": "2026-11-28T08:01:37-05:00",
-   "updatedCommit": "1fa20325f95c71291f405777aaae3f789e53e1ab"
+   "updatedFrom": "2026-12-01T23:56:10-05:00",
+   "updatedCommit": "c59341faa359463fe1a77fb6e3604f18a739ab47"
   },
   "crypto-lab-dp-noise": {
    "added": "2026-07",
    "addedOn": "2026-07-30",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-30T22:14:09Z",
-   "updatedFrom": "2026-11-30T01:34:12-05:00",
-   "updatedCommit": "5bcf9288e82916fc79567704a213063ed30a8b8e"
+   "updatedFrom": "2026-12-02T20:39:59-05:00",
+   "updatedCommit": "b91195cf7eb74abe81efddbc718200866a347ae7"
   },
   "crypto-lab-matsui-line": {
    "added": "2026-08",
@@ -1470,10 +1470,10 @@
   "crypto-lab-search-vault": {
    "added": "2026-08",
    "addedOn": "2026-08-01",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-01T13:11:00Z",
-   "updatedFrom": "2026-11-29T10:40:15-05:00",
-   "updatedCommit": "fa2ea90d92c8d0374bde03ba5f5551a2468f0efb"
+   "updatedFrom": "2026-12-10T20:45:50-05:00",
+   "updatedCommit": "84d1b06e8466892097685d4df265eb6cf12dd612"
   },
   "crypto-lab-simon-period": {
    "added": "2026-08",
@@ -1486,10 +1486,10 @@
   "crypto-lab-stream-ward": {
    "added": "2026-07",
    "addedOn": "2026-07-31",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-31T16:48:01Z",
-   "updatedFrom": "2026-11-25T18:09:22-05:00",
-   "updatedCommit": "0b0de398052fb910e00864988136944a6f658b23"
+   "updatedFrom": "2026-12-03T00:45:12-05:00",
+   "updatedCommit": "5cbc6e9ef25ad9314009a54b493508684064339a"
   },
   "crypto-lab-kmac-gate": {
    "added": "2026-08",
@@ -1526,10 +1526,10 @@
   "crypto-lab-shelf-oracle": {
    "added": "2026-08",
    "addedOn": "2026-08-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-21T21:13:58Z",
-   "updatedFrom": "2026-11-30T10:52:44-05:00",
-   "updatedCommit": "a6c1943bbb4f7d1f56fa96360900703b3f111467"
+   "updatedFrom": "2026-12-09T06:40:49-05:00",
+   "updatedCommit": "23286ca26a20f7691f29db4bafd740c53a904708"
   },
   "crypto-lab-feistel-forge": {
    "added": "2026-08",
@@ -1542,10 +1542,10 @@
   "crypto-lab-rekey-relay": {
    "added": "2026-08",
    "addedOn": "2026-08-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-21T21:13:43Z",
-   "updatedFrom": "2026-11-30T07:44:06-05:00",
-   "updatedCommit": "3963df0fb600c13aff89ffab19df07289e66b609"
+   "updatedFrom": "2026-12-10T20:39:36-05:00",
+   "updatedCommit": "a3d54991f6d8c2f7279b8bba70fac04b8527e63c"
   },
   "crypto-lab-polynomial-forge": {
    "added": "2026-08",
@@ -1574,10 +1574,10 @@
   "crypto-lab-sector-vault": {
    "added": "2026-08",
    "addedOn": "2026-08-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-21T21:12:52Z",
-   "updatedFrom": "2026-11-24T18:56:40-05:00",
-   "updatedCommit": "3c368ac95283c7e10fc64e7cf1e0cf912193bedc"
+   "updatedFrom": "2026-12-03T01:30:49-05:00",
+   "updatedCommit": "b66c146c84dbd34fa5d184ea90bb75d626e75ff9"
   },
   "crypto-lab-attribute-gate": {
    "added": "2026-08",
@@ -1590,34 +1590,34 @@
   "crypto-lab-sphinx-mix": {
    "added": "2026-08",
    "addedOn": "2026-08-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-21T21:13:26Z",
-   "updatedFrom": "2026-11-29T21:46:47-05:00",
-   "updatedCommit": "8488ca31f468b8f9163044b77b0e464dca61d284"
+   "updatedFrom": "2026-12-10T14:47:19-05:00",
+   "updatedCommit": "ef06e8c041db1d870c5b35d0965401f11592ddbf"
   },
   "crypto-lab-attestation-gate": {
    "added": "2026-08",
    "addedOn": "2026-08-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-21T21:13:09Z",
-   "updatedFrom": "2026-11-25T18:32:14-05:00",
-   "updatedCommit": "bc219a8e31baaa31ff2be0c3cc34b7fa0e1aa8bd"
+   "updatedFrom": "2026-12-03T02:43:03-05:00",
+   "updatedCommit": "f86b1591cf714c9aa5e999bff6ed0a1fefe06e5e"
   },
   "crypto-lab-distance-bounding": {
    "added": "2026-10",
    "addedOn": "2026-10-26",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-26T06:42:11Z",
-   "updatedFrom": "2026-11-24T12:17:29-05:00",
-   "updatedCommit": "96c65c8096b9ae4a5beb2f0d40e13094f97c59ee"
+   "updatedFrom": "2026-12-03T02:45:57-05:00",
+   "updatedCommit": "9490103195921ff8a0ae2bc2247d6fcd1b487e92"
   },
   "crypto-lab-ggh-trapdoor": {
    "added": "2026-09",
    "addedOn": "2026-09-08",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-08T22:12:35Z",
-   "updatedFrom": "2026-11-30T08:42:57-05:00",
-   "updatedCommit": "b697064ffb60ce3d1b22bf1e0af1994d4b9abd15"
+   "updatedFrom": "2026-12-09T05:56:22-05:00",
+   "updatedCommit": "ef4fe17ef8348a1d2a47161c861975a950ba5eb0"
   },
   "crypto-lab-factor-forge": {
    "added": "2026-09",
@@ -1646,10 +1646,10 @@
   "crypto-lab-split-point": {
    "added": "2026-09",
    "addedOn": "2026-09-11",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-11T18:11:18Z",
-   "updatedFrom": "2026-11-25T07:30:39-05:00",
-   "updatedCommit": "ae489206b5d0460dfe924c61792e07b238d5f79f"
+   "updatedFrom": "2026-12-03T01:35:06-05:00",
+   "updatedCommit": "0747a0b9657927a8db082a39efd7689c4c1800ab"
   },
   "crypto-lab-proof-tally": {
    "added": "2026-09",
@@ -1678,10 +1678,10 @@
   "crypto-lab-pqxdh-wire": {
    "added": "2026-09",
    "addedOn": "2026-09-11",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-11T18:11:04Z",
-   "updatedFrom": "2026-11-24T17:34:26-05:00",
-   "updatedCommit": "b428ea51728a6ee13f29781e91d0244115d4e8bd"
+   "updatedFrom": "2026-12-02T23:37:59-05:00",
+   "updatedCommit": "dbafcc82f1896ff687c60f20dccfbdc6803c5be3"
   },
   "crypto-lab-sleeve-check": {
    "added": "2026-09",
@@ -1710,18 +1710,18 @@
   "crypto-lab-covert-channel-studio": {
    "added": "2026-09",
    "addedOn": "2026-09-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-06T18:03:56Z",
-   "updatedFrom": "2026-11-25T01:36:08-05:00",
-   "updatedCommit": "cb5dee82618b122e07add3143aa74fefca0640e9"
+   "updatedFrom": "2026-12-10T12:14:46-05:00",
+   "updatedCommit": "2718ce20db844c8e0d4c66867b38538198a5d18f"
   },
   "crypto-lab-point-ledger": {
    "added": "2026-09",
    "addedOn": "2026-09-23",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-23T18:18:56Z",
-   "updatedFrom": "2026-11-24T16:40:25-05:00",
-   "updatedCommit": "1a5803b1682e3e7551c1a79cb1a817fa2b26592e"
+   "updatedFrom": "2026-12-08T16:25:53Z",
+   "updatedCommit": "a66078e4af52a0b3f2defdab2851fd19b87337a0"
   },
   "crypto-lab-mgm-mode": {
    "added": "2026-10",
@@ -1750,10 +1750,10 @@
   "crypto-lab-pulse-chain": {
    "added": "2026-10",
    "addedOn": "2026-10-01",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-01T13:46:58Z",
-   "updatedFrom": "2026-11-24T15:39:49-05:00",
-   "updatedCommit": "8c75bc9f4aac1ef6c9946c2c97aeefe490fe00c2"
+   "updatedFrom": "2026-12-02T07:43:27-05:00",
+   "updatedCommit": "800b07f29d933158979ef182c7b92d420b7eafef"
   },
   "crypto-lab-glass-box": {
    "added": "2026-09",
@@ -1790,10 +1790,10 @@
   "crypto-lab-pq-chooser": {
    "added": "2026-09",
    "addedOn": "2026-09-29",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-29T10:29:34Z",
-   "updatedFrom": "2026-11-24T16:21:26-05:00",
-   "updatedCommit": "95806d287fe4f5e06725f406f352c6b53150eb85"
+   "updatedFrom": "2026-12-01T20:43:00-05:00",
+   "updatedCommit": "d68417a6a148579bded638dc470a53ff4c92129b"
   },
   "crypto-lab-adaptor-gate": {
    "added": "2026-09",
@@ -1822,10 +1822,10 @@
   "crypto-lab-what-is-pqc": {
    "added": "2026-10",
    "addedOn": "2026-10-04",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-04T19:45:50Z",
-   "updatedFrom": "2026-11-24T14:49:09-05:00",
-   "updatedCommit": "7007a8a797e0b4c73990ee754ed0b51fe57f1f28"
+   "updatedFrom": "2026-12-02T00:37:28-05:00",
+   "updatedCommit": "c43b2a2d9b333ef5073043ddfc416c369beec09a"
   },
   "crypto-lab-https-padlock": {
    "added": "2026-10",
@@ -1886,10 +1886,10 @@
   "crypto-lab-confirmer-signatures": {
    "added": "2026-10",
    "addedOn": "2026-10-17",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-17T20:11:12Z",
-   "updatedFrom": "2026-11-24T13:07:43-05:00",
-   "updatedCommit": "ae3805c78cda609da4b454681a56832111561b25"
+   "updatedFrom": "2026-12-03T00:39:45-05:00",
+   "updatedCommit": "33d1e9e900a10eea312a40abb8e3ab0f2cdcd13e"
   },
   "crypto-lab-prime-witness": {
    "added": "2026-10",
@@ -1902,10 +1902,10 @@
   "crypto-lab-residue-gate": {
    "added": "2026-10",
    "addedOn": "2026-10-20",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-20T19:22:29Z",
-   "updatedFrom": "2026-11-24T12:47:19-05:00",
-   "updatedCommit": "eef4e9274460d55d04f262e84a0d61b78deed486"
+   "updatedFrom": "2026-12-03T01:40:52-05:00",
+   "updatedCommit": "c63506becb31e5793b62ab8d5714591faa01cbc6"
   },
   "crypto-lab-hash-hunt": {
    "added": "2026-10",
@@ -1934,10 +1934,10 @@
   "crypto-lab-next-number": {
    "added": "2026-10",
    "addedOn": "2026-10-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-21T00:08:42Z",
-   "updatedFrom": "2026-11-28T17:42:26-05:00",
-   "updatedCommit": "7a392d1b2157bcaae9c61cd3cb28082d86109d48"
+   "updatedFrom": "2026-12-07T14:31:19-05:00",
+   "updatedCommit": "a28391b975d6d6eb1d8c3aacc687b3e2ea70b028"
   },
   "crypto-lab-dvd-scramble": {
    "added": "2026-10",
@@ -1974,10 +1974,10 @@
   "crypto-lab-aes-anatomy": {
    "added": "2026-10",
    "addedOn": "2026-10-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-21T19:20:17Z",
-   "updatedFrom": "2026-11-30T01:47:12-05:00",
-   "updatedCommit": "171a41cf0b3dc003e158af0dd841ab3640063091"
+   "updatedFrom": "2026-12-08T15:40:35Z",
+   "updatedCommit": "b7aa1b79a5ad92596d8e1cf886864e8add46db2b"
   },
   "crypto-lab-dedup-vault": {
    "added": "2026-10",
@@ -1990,10 +1990,10 @@
   "crypto-lab-dc-net": {
    "added": "2026-10",
    "addedOn": "2026-10-24",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-24T21:50:15Z",
-   "updatedFrom": "2026-11-24T12:18:37-05:00",
-   "updatedCommit": "0e3b3056cc0e5e95ba7e830f72f82868e8821ab6"
+   "updatedFrom": "2026-12-07T18:19:02-05:00",
+   "updatedCommit": "94b84f2b5bb13115194842b890d916b418c733fd"
   },
   "crypto-lab-hostile-paths": {
    "added": "2026-10",
@@ -2006,10 +2006,10 @@
   "crypto-lab-rank-metric": {
    "added": "2026-10",
    "addedOn": "2026-10-27",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-10-27T00:09:40Z",
-   "updatedFrom": "2026-11-30T19:51:30-05:00",
-   "updatedCommit": "14dbcf408a48cbac56d39d26ac430c6b112549e2"
+   "updatedFrom": "2026-12-10T12:12:52-05:00",
+   "updatedCommit": "8b02ad9eba55926d825bfd0897da67daa32337b9"
   },
   "crypto-lab-saml-binding": {
    "added": "2026-10",
@@ -2086,10 +2086,10 @@
   "crypto-lab-lightweight-bench": {
    "added": "2026-11",
    "addedOn": "2026-11-17",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-11-17T12:27:22Z",
-   "updatedFrom": "2026-11-28T08:41:07-05:00",
-   "updatedCommit": "5fcf801b26d29cf34e5a1f0238a4cdc9f9b6b682"
+   "updatedFrom": "2026-12-02T19:31:01-05:00",
+   "updatedCommit": "db2fde2e45b3414383d8447b077aa347ed0db471"
   },
   "crypto-lab-passport-key": {
    "added": "2026-11",

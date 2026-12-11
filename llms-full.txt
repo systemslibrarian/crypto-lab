@@ -577,7 +577,7 @@ Camellia, ARIA, SEED, SM4, Kuznyechik, Kalyna and BelT, national ciphers from si
 - Standards bodies: NIST
 - Added: 2026-04-07
 
-Encrypt the same data in five AES modes (ECB, CBC, CTR, GCM and CCM), see the ECB penguin leak, run a live padding-oracle attack, and see why authenticated encryption matters. Real WebCrypto.
+Compare ECB, CBC, CTR, OFB, CFB, GCM and CCM, run padding-oracle and nonce-reuse failures, then write a Python ECB distinguisher in the Challenge. Real WebCrypto.
 
 ### Format Ward
 

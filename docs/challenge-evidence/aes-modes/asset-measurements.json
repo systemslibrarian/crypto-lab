@@ -1,0 +1,29 @@
+{
+  "lab": "aes-modes",
+  "sourceCommit": "835d4a2c2f5862e11b658c05b045597a417e9846",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "initialReferencedAssets": {
+    "baseline": {
+      "rawBytes": 261934,
+      "gzipBytes": 71308
+    },
+    "accepted": {
+      "rawBytes": 292808,
+      "gzipBytes": 81041
+    },
+    "delta": {
+      "rawBytes": 30874,
+      "gzipBytes": 9733
+    }
+  },
+  "deferredRuntime": {
+    "rawBytes": 13437868,
+    "gzipBytes": 6326063
+  },
+  "downloadOnlyKit": {
+    "path": "aes-modes-python-kit.zip",
+    "rawBytes": 14031,
+    "sha256": "5cf162c10c1132c3f9af6a8334cb17427c45a2187714d69f9691bac7e75f7794"
+  }
+}

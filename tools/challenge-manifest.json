@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "164264b015f6d3578e632c672a8dc03992cdec57",
+    "mapBlob": "deed80139fc573fa7e7ff442395659ea9e948269",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -25,18 +25,70 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-aes-modes/",
       "order": 1,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Intermediate",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL11485",
+            "doi": "10.6028/nist.fips.197-upd1",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-10"
+          },
+          {
+            "paperId": "CL11473",
+            "doi": "10.6028/nist.sp.800-38a",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-10"
+          },
+          {
+            "paperId": "CL615",
+            "doi": "10.1007/s00145-008-9026-x",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-10"
+          },
+          {
+            "paperId": "CL11469",
+            "doi": "10.6028/nist.sp.800-38d",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-10"
+          },
+          {
+            "paperId": "CL230",
+            "doi": null,
+            "officialUrl": "https://www.usenix.org/conference/woot16/workshop-program/presentation/bock",
+            "crossrefCheckedOn": "2026-12-10"
+          },
+          {
+            "paperId": "CL18894",
+            "doi": "10.6028/nist.sp.800-38c",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-10"
+          },
+          {
+            "paperId": "CL1531",
+            "doi": null,
+            "officialUrl": "https://www.usenix.org/conference/11th-usenix-security-symposium/side-channel-attacks-symmetric-encryption-schemes-case",
+            "crossrefCheckedOn": "2026-12-10"
+          },
+          {
+            "paperId": "CL18215",
+            "doi": "10.1109/SFCS.1997.646128",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-10"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
@@ -44,9 +96,60 @@
         "sectionKey": "aes-modes",
         "blocker": "Owner decision requested: identical GCM captures must report insufficient information instead of substituting recovered H=0; preserve valid attacks and vectors."
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "835d4a2c2f5862e11b658c05b045597a417e9846",
+        "assets": [
+          {
+            "path": "assets/index-BMtyI2Kb.css",
+            "sha256": "fafdf74d0fab9eb47424672fd30773870f46e945aab5fabf81d3c09d465c7290"
+          },
+          {
+            "path": "assets/index-D3XxxQR_.js",
+            "sha256": "07210307fac7d624f1ded66430d38869e6a8477554de0e262ee8030174a03bd8"
+          },
+          {
+            "path": "assets/runtime-CLSb9T6E.js",
+            "sha256": "5691985a4433ce6c5bb3136fef3e97a5126f94b521c3694d2962a4abae09c8df"
+          },
+          {
+            "path": "aes-modes-python-kit.zip",
+            "sha256": "5cf162c10c1132c3f9af6a8334cb17427c45a2187714d69f9691bac7e75f7794"
+          },
+          {
+            "path": "index.html",
+            "sha256": "5b9235f64c6b072450e24a689b749337f45fb8fb940ef3ffc85f5d30e73a05d2"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "blind-relay",

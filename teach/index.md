@@ -59,6 +59,7 @@ Students write Python for a lab’s stated task and test it in the browser. The 
 
 Guess a hidden bit using the game’s permitted oracle queries.
 
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/#challenge) Intermediate
 - [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) Advanced
 
 ### Forge

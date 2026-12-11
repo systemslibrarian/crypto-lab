@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "deed80139fc573fa7e7ff442395659ea9e948269",
+    "mapBlob": "2fdf6242466f11e0931b177d0e13b85725cc81f1",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -3349,29 +3349,138 @@
       "title": "Nonce Collision",
       "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/",
       "order": 97,
-      "mapKind": "GAME-SEARCH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "mapKind": "GAME-DISTINGUISH",
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Intermediate",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL11473",
+            "doi": "10.6028/nist.sp.800-38a",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL11469",
+            "doi": "10.6028/nist.sp.800-38d",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL230",
+            "doi": null,
+            "officialUrl": "https://www.usenix.org/conference/woot16/workshop-program/presentation/bock",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL18605",
+            "doi": "10.17487/rfc8439",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL2837",
+            "doi": "10.1145/3460120.3484814",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL18215",
+            "doi": "10.1109/SFCS.1997.646128",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "EP2015-0477",
+            "doi": "10.1007/978-3-319-31517-1_7",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL2850",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2024/1111",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL18990",
+            "doi": "10.17487/rfc8452",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "nonce-collision",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc",
+        "assets": [
+          {
+            "path": "assets/index-CarnPzdl.css",
+            "sha256": "d1d7e8e280ec8d4e6d6375497ffc610c02c8f7760e74b22b481a7ed574f54066"
+          },
+          {
+            "path": "assets/index-CbOojfC1.js",
+            "sha256": "d2398d1244a1b7ec398d25628fd8668e57bcf9ff919f70e61d7cb1b78331b51c"
+          },
+          {
+            "path": "assets/runtime-CDHP8hVJ.js",
+            "sha256": "5a71c7f4121bea434e868df1e78ca85740f4360499cfe8b05653c653b5bb6a68"
+          },
+          {
+            "path": "index.html",
+            "sha256": "738187186b668d3c48c4693cdfc0dd91d88dc9ffb858c94abbc1759984e90a73"
+          },
+          {
+            "path": "nonce-collision-python-kit.zip",
+            "sha256": "a31a6980244bf3d3c311e984d37fcd4b44b47e225266ab697338206cd792604f"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "nonce-guard",

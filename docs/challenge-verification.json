@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-11T06:23:37.452Z",
+  "recordedAt": "2026-12-11T07:21:12.832Z",
   "proxyConfigured": false,
-  "mapBlob": "deed80139fc573fa7e7ff442395659ea9e948269",
-  "manifestSha256": "9ce3a6c046a879ec687c4dfcd710b0c9f9c4c5ba9c71341acf2fa0d23aee281e",
+  "mapBlob": "2fdf6242466f11e0931b177d0e13b85725cc81f1",
+  "manifestSha256": "7b4ca806ab8e7d5a4af562505114b57a2e473bdf8aa9e825004a1f6e9126fc0a",
   "checkerSha256": "d3405868fec4e7bd0e4f7d01755041c8128103fe4d2da75c35ce024ed0526cdc",
   "scope": 269,
   "tracks": {
@@ -10,10 +10,10 @@
       "denominator": 269,
       "states": {
         "planned": 192,
-        "legacy-awaiting-migration": 16,
+        "legacy-awaiting-migration": 15,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 3,
+        "completed": 4,
         "not-applicable": 58
       },
       "outstanding": [
@@ -480,11 +480,6 @@
         {
           "id": "noisy-parity",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "nonce-collision",
-          "state": "legacy-awaiting-migration",
           "blocker": null
         },
         {
@@ -1062,11 +1057,11 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 266,
+        "planned": 265,
         "completed-pending-recheck": 0,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 3
+        "completed": 4
       },
       "outstanding": [
         {
@@ -1531,11 +1526,6 @@
         },
         {
           "id": "noisy-parity",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "nonce-collision",
           "state": "planned",
           "blocker": null
         },
@@ -2404,10 +2394,10 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 259,
+        "planned": 258,
         "in-progress": 0,
         "blocked": 8,
-        "completed": 2
+        "completed": 3
       },
       "outstanding": [
         {
@@ -2877,11 +2867,6 @@
         },
         {
           "id": "noisy-parity",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "nonce-collision",
           "state": "planned",
           "blocker": null
         },
@@ -4499,6 +4484,203 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/instructor.html",
           "sha256": "db6b4418ee7e56cbeb3d20c09388c9595dfb8d950d498c907d41da429eef0be2",
           "commit": "8a0a070c7f580d2a9cd61dddff3dab2c9a8a63ba"
+        }
+      ]
+    },
+    {
+      "id": "nonce-collision",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "CL11473",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.6028/nist.sp.800-38a",
+                    "text": "doi:10.6028/nist.sp.800-38a"
+                  }
+                ]
+              },
+              {
+                "id": "CL11469",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.6028/nist.sp.800-38d",
+                    "text": "doi:10.6028/nist.sp.800-38d"
+                  }
+                ]
+              },
+              {
+                "id": "CL230",
+                "links": [
+                  {
+                    "href": "https://www.usenix.org/conference/woot16/workshop-program/presentation/bock",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL18605",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.17487/rfc8439",
+                    "text": "doi:10.17487/rfc8439"
+                  }
+                ]
+              },
+              {
+                "id": "CL2837",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1145/3460120.3484814",
+                    "text": "doi:10.1145/3460120.3484814"
+                  }
+                ]
+              },
+              {
+                "id": "CL18215",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1109/SFCS.1997.646128",
+                    "text": "doi:10.1109/SFCS.1997.646128"
+                  }
+                ]
+              },
+              {
+                "id": "EP2015-0477",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-319-31517-1_7",
+                    "text": "doi:10.1007/978-3-319-31517-1_7"
+                  }
+                ]
+              },
+              {
+                "id": "CL2850",
+                "links": [
+                  {
+                    "href": "https://eprint.iacr.org/2024/1111",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL18990",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.17487/rfc8452",
+                    "text": "doi:10.17487/rfc8452"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.6028/nist.sp.800-38a",
+                "text": "doi:10.6028/nist.sp.800-38a"
+              },
+              {
+                "href": "https://doi.org/10.6028/nist.sp.800-38d",
+                "text": "doi:10.6028/nist.sp.800-38d"
+              },
+              {
+                "href": "https://doi.org/10.17487/rfc8439",
+                "text": "doi:10.17487/rfc8439"
+              },
+              {
+                "href": "https://doi.org/10.1145/3460120.3484814",
+                "text": "doi:10.1145/3460120.3484814"
+              },
+              {
+                "href": "https://doi.org/10.1109/SFCS.1997.646128",
+                "text": "doi:10.1109/SFCS.1997.646128"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-319-31517-1_7",
+                "text": "doi:10.1007/978-3-319-31517-1_7"
+              },
+              {
+                "href": "https://doi.org/10.17487/rfc8452",
+                "text": "doi:10.17487/rfc8452"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/assets/index-CarnPzdl.css",
+          "sha256": "d1d7e8e280ec8d4e6d6375497ffc610c02c8f7760e74b22b481a7ed574f54066",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/assets/index-CbOojfC1.js",
+          "sha256": "d2398d1244a1b7ec398d25628fd8668e57bcf9ff919f70e61d7cb1b78331b51c",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/assets/runtime-CDHP8hVJ.js",
+          "sha256": "5a71c7f4121bea434e868df1e78ca85740f4360499cfe8b05653c653b5bb6a68",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/index.html",
+          "sha256": "738187186b668d3c48c4693cdfc0dd91d88dc9ffb858c94abbc1759984e90a73",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/nonce-collision-python-kit.zip",
+          "sha256": "a31a6980244bf3d3c311e984d37fcd4b44b47e225266ab697338206cd792604f",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
         }
       ]
     }

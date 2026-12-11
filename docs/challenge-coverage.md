@@ -12,7 +12,7 @@ What kind of Challenge tab, if any, each Crypto Lab lab could carry. Planning do
 
 Reconciled 269 map rows, catalog entries and card-reader records at hub commit `d2c02457f7a4507e15823d83ae75c75ce64c9d5b`; original map blob `36685b2ce79bc4cbbf2612a72ee19de314af96b5`. The 268-card visible grid excludes the mapped Lattice Builder learning-game card. Seven distinct advertised hub-owned games and two learning studies are outside this standalone map; the eighth advertised game is Lattice Builder, already counted here.
 
-Historical “built and live” notes below are inventory clues, not current acceptance evidence. All 19 recorded implementations began existing but unverified/unmigrated. Hidden Bit and MAC Race have completed their three rollout tracks at the recorded immutable release and live builds. The rest of the fleet remains outstanding. Overlap notes do not establish ownership; proposed links require contract review.
+Historical “built and live” notes below are inventory clues, not current acceptance evidence. All 19 recorded implementations began existing but unverified/unmigrated. Hidden Bit, MAC Race and Nonce Collision have completed their three rollout tracks at the recorded immutable release and live builds. AES Modes has completed Challenge and Further reading while its Accuracy pass remains blocked on one decision. The rest of the fleet remains outstanding. Overlap notes do not establish ownership; proposed links require contract review.
 
 The three status columns are independent. `completed-pending-recheck` initially recorded the two existing reading sections without claiming migration or current acceptance; both reference labs have now passed that recheck. `not-applicable` applies only to Challenge on the 58 NONE rows; reading and accuracy work remains required. See [the checkpoint](challenge-progress.md) and [accuracy findings](accuracy-findings.md).
 
@@ -30,8 +30,8 @@ The three status columns are independent. `completed-pending-recheck` initially 
 
 | Kind | Beginner | Intermediate | Advanced | Total |
 |---|---|---|---|---|
-| GAME-DISTINGUISH | 2 | 10 | 14 | 26 |
-| GAME-SEARCH | 13 | 40 | 65 | 118 |
+| GAME-DISTINGUISH | 2 | 11 | 14 | 27 |
+| GAME-SEARCH | 13 | 39 | 65 | 117 |
 | CONSTRUCT | 4 | 3 | 15 | 22 |
 | SCENARIO | 5 | 13 | 27 | 45 |
 | NONE | 9 | 10 | 39 | 58 |
@@ -178,7 +178,7 @@ Columns: **Kind**; **Task** (concrete, or why NONE); **Success check** (exact, e
 | [MuSig Gate](https://systemslibrarian.github.io/crypto-lab-musig-gate/) | Intermediate | GAME-SEARCH | Mount a rogue-key cancellation against naive key aggregation and produce a valid aggregate signature without the honest signer; repeat under BIP-327. | The naive aggregate verifies; BIP-327 weighting defeats it. | real | OK | M | pairing-gate (rogue key) | musig-gate | pending-review | pending-review | planned | planned | planned |
 | [Next Number](https://systemslibrarian.github.io/crypto-lab-next-number/) | Advanced | GAME-SEARCH | Predict the generator's next output from observed outputs: toy LCG, then Java's 48-bit state. | Predicted output equals the next output; the ChaCha20 control stays at guessing. | real | OK | S |  | next-number | own; contract review pending | pending-review | legacy-awaiting-migration | planned | blocked |
 | [Noisy Parity](https://systemslibrarian.github.io/crypto-lab-noisy-parity/) † | Advanced | GAME-SEARCH | As a malicious reader, recover the HB key from tag responses; then recover the HB+ key as a man in the middle. | Recovered key equals the tag's key. | real | OK | M |  | noisy-parity | pending-review | pending-review | planned | planned | planned |
-| [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) | Intermediate | GAME-SEARCH | Exploit nonce reuse in AES-CTR, GCM or ChaCha20-Poly1305 to recover plaintext or forge. In the current round. | Recovered plaintext or forged tag checks against the challenger. | misuse | OK | M |  | nonce-collision | own; contract review pending | pending-review | legacy-awaiting-migration | planned | planned |
+| [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) | Intermediate | GAME-DISTINGUISH | Distinguish restarted-counter AES-CTR from independent uniform byte strings; repeat the same strategy against the distinct-nonce control. | Guess equals the hidden bit; success rate, signed advantage and Wilson interval come from the run. | misuse | OK | M |  | nonce-collision | own | Distinguish | completed | completed | completed |
 | [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) | Intermediate | GAME-SEARCH | Given two AES-GCM messages under a reused nonce, recover the GHASH key H and forge a tag on a new ciphertext; then try AES-GCM-SIV. | The forged ciphertext authenticates under GCM; the SIV control produces no forgery. | misuse | OK | M | nonce-collision (in the current round) | nonce-guard | pending-review | pending-review | planned | planned | planned |
 | [Nonce Lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) | Advanced | GAME-SEARCH | Given signatures with leaked nonce MSBs, recover the ECDSA key with a hidden-number lattice; find the fewest signatures that work. | d·G equals the public key; signatures used counted. | real | OK | M |  | nonce-lattice | pending-review | pending-review | planned | planned | planned |
 | [NTRU Classic](https://systemslibrarian.github.io/crypto-lab-ntru-classic/) | Advanced | GAME-SEARCH | Run lattice reduction on a toy NTRU public key and recover a short private key that decrypts. | The recovered key decrypts a fresh ciphertext. | toy | OK | M |  | ntru-classic | pending-review | pending-review | planned | planned | planned |

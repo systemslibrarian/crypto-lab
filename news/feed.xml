@@ -1006,7 +1006,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-nonce-collision/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-nonce-collision</id>
     <updated>2026-07-15T00:00:00Z</updated>
-    <summary>Reuse a nonce in AES-CTR, AES-GCM and ChaCha20-Poly1305 and see keystream reuse and authenticated-mode forgery, each under its stated condition. A separate exercise attacks AES-CBC with predictable IVs.</summary>
+    <summary>Reuse a nonce in AES-CTR, AES-GCM and ChaCha20-Poly1305 and see keystream reuse and authenticated-mode forgery under each construction's stated condition. Then write and measure a Python AES-CTR distinguisher in the Challenge; a distinct-nonce control stays near chance.</summary>
   </entry>
   <entry>
     <title>New lab: Reshare Circle</title>

@@ -3162,7 +3162,7 @@ Move a simulated clock and watch certificate expiry, JWT expiry and the TOTP cod
 - Standards bodies: IETF, NIST
 - Added: 2026-07-15
 
-Reuse a nonce in AES-CTR, AES-GCM and ChaCha20-Poly1305 and see keystream reuse and authenticated-mode forgery, each under its stated condition. A separate exercise attacks AES-CBC with predictable IVs.
+Reuse a nonce in AES-CTR, AES-GCM and ChaCha20-Poly1305 and see keystream reuse and authenticated-mode forgery under each construction's stated condition. Then write and measure a Python AES-CTR distinguisher in the Challenge; a distinct-nonce control stays near chance.
 
 ### Entropy Collapse
 

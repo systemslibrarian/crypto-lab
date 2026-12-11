@@ -11653,7 +11653,7 @@ Run HB and HB+ over Learning Parity with Noise, break HB as a malicious reader, 
 
 [`crypto-lab-nonce-collision`](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) · Nonce Reuse · ATTACKS, ENCRYPTION
 
-Reuse a nonce in AES-CTR, AES-GCM and ChaCha20-Poly1305 and see keystream reuse and authenticated-mode forgery, each under its stated condition. A separate exercise attacks AES-CBC with predictable IVs.
+Reuse a nonce in AES-CTR, AES-GCM and ChaCha20-Poly1305 and see keystream reuse and authenticated-mode forgery under each construction's stated condition. Then write and measure a Python AES-CTR distinguisher in the Challenge; a distinct-nonce control stays near chance.
 
 - **Card topics (discovery only):** AES-GCM, ChaCha20-Poly1305, Forbidden Attack, Crib Dragging — labels do not establish what any section runs.
 - **Implements:** AES `src/crypto/aes.ts:78`, AES-CBC `src/crypto/aes.ts:94`, AES-CTR `src/crypto/aes.ts:78`, AES-GCM `src/crypto/aes.ts:157`, ChaCha20 `src/crypto/chacha20.ts:44`, ChaCha20-Poly1305 `src/crypto/aead.ts:70`, GHASH `src/crypto/aes.ts:204`, Poly1305 `src/crypto/aead.ts:48`

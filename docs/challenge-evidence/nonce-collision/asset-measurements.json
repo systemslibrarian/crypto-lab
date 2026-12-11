@@ -1,0 +1,29 @@
+{
+  "lab": "nonce-collision",
+  "sourceCommit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "initialReferencedAssets": {
+    "baseline": {
+      "rawBytes": 161769,
+      "gzipBytes": 46900
+    },
+    "accepted": {
+      "rawBytes": 194803,
+      "gzipBytes": 57268
+    },
+    "delta": {
+      "rawBytes": 33034,
+      "gzipBytes": 10368
+    }
+  },
+  "deferredRuntime": {
+    "rawBytes": 13437874,
+    "gzipBytes": 6308452
+  },
+  "downloadOnlyKit": {
+    "path": "nonce-collision-python-kit.zip",
+    "rawBytes": 14379,
+    "sha256": "a31a6980244bf3d3c311e984d37fcd4b44b47e225266ab697338206cd792604f"
+  }
+}

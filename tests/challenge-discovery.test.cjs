@@ -10,10 +10,10 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 
 function refresh(input) {
   const row = (items) => '| ' + items.map((value) => String(value).replaceAll('|', '\\|')).join(' | ') + ' |';
-  const headers = ['Lab', 'Level', 'Kind', 'Task', 'Success check', 'Target', 'Browser', 'Effort', 'Overlaps', 'Stable ID', 'Ownership', 'UI kind', 'Challenge status', 'Further reading', 'Accuracy pass'];
+  const headers = ['Lab', 'Level', 'Kind', 'Task', 'Success check', 'Target', 'Browser', 'Effort', 'Overlaps', 'Stable ID', 'Ownership', 'UI kind', 'Tier', 'Tier basis', 'Challenge status', 'Further reading', 'Accuracy pass'];
   input.mapText = row(headers) + '\n' + row(headers.map(() => '---')) + '\n' + input.mapRows.map((lab) => row([
     `[${lab.title}](${lab.url})`, lab.level, lab.mapKind, 'Fixture task', 'Fixture success', 'toy', 'OK', 'S', '',
-    lab.id, lab.ownership, lab.uiKind || (lab.mapKind === 'NONE' ? '—' : 'pending-review'), lab.challenge, lab.reading, lab.accuracy,
+    lab.id, lab.ownership, lab.uiKind || (lab.mapKind === 'NONE' ? '—' : 'pending-review'), lab.tier, lab.tierBasis, lab.challenge, lab.reading, lab.accuracy,
   ])).join('\n') + '\n';
   input.mapRows = c.parseCoverage(input.mapText);
   input.manifest.scope.mapBlob = c.blobId(input.mapText);

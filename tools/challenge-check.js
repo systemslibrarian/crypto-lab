@@ -26,6 +26,8 @@ const STATES = {
   accuracy: ['planned', 'in-progress', 'blocked', 'completed'],
 };
 const KINDS = ['Distinguish', 'Forge', 'Recover', 'Predict', 'Build'];
+const TIERS = ['A', 'B', 'C'];
+const TIER_BASES = ['signature / forgery', 'key / secret recovery', 'probability / bound', 'security-sensitive claim', 'other exact Challenge', 'no Challenge'];
 const PARTS = ['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit'];
 const JS_EXCEPTIONS = new Set(['aes-modes', 'nonce-collision', 'format-ward', 'salamander']);
 const WORKSHEET_EXCEPTIONS = new Set(['hidden-bit', 'mac-race']);
@@ -58,18 +60,18 @@ function parseCoverage(text) {
   const lines = text.split(/\r?\n/);
   const header = lines.findIndex((line) => line.startsWith('| Lab | Level | Kind |'));
   if (header < 0) throw new Error('MAP-SCHEMA: the coverage table is missing.');
-  const expected = ['Lab', 'Level', 'Kind', 'Task', 'Success check', 'Target', 'Browser', 'Effort', 'Overlaps', 'Stable ID', 'Ownership', 'UI kind', 'Challenge status', 'Further reading', 'Accuracy pass'];
+  const expected = ['Lab', 'Level', 'Kind', 'Task', 'Success check', 'Target', 'Browser', 'Effort', 'Overlaps', 'Stable ID', 'Ownership', 'UI kind', 'Tier', 'Tier basis', 'Challenge status', 'Further reading', 'Accuracy pass'];
   if (!same(cells(lines[header]), expected)) throw new Error('MAP-SCHEMA: unexpected coverage columns.');
   const rows = [];
   for (const line of lines.slice(header + 2)) {
     if (!line.startsWith('|')) break;
     const values = cells(line);
-    if (values.length !== expected.length) throw new Error(`MAP-SCHEMA: expected 15 cells, found ${values.length}.`);
+    if (values.length !== expected.length) throw new Error(`MAP-SCHEMA: expected 17 cells, found ${values.length}.`);
     const link = /^\[([^\]]+)\]\((https:\/\/systemslibrarian\.github\.io\/([^/]+)\/)\)(?: †)?$/.exec(values[0]);
     if (!link) throw new Error(`MAP-LINK: invalid lab link ${values[0]}`);
     rows.push({ id: values[9], repo: link[3], title: link[1], url: link[2], order: rows.length + 1,
       level: values[1], mapKind: values[2], ownership: values[10], uiKind: ['—', 'pending-review'].includes(values[11]) ? null : values[11],
-      challenge: values[12], reading: values[13], accuracy: values[14] });
+      tier: values[12], tierBasis: values[13], challenge: values[14], reading: values[15], accuracy: values[16] });
   }
   return rows;
 }
@@ -148,11 +150,17 @@ function validate(input) {
     const expected = map.get(lab.id); const old = base.get(lab.repo); const card = catalog.get(lab.repo);
     need(!!expected && !!old && !!card, 'SCOPE-JOIN', 'Every manifest lab must occur in the map, initial inventory and catalog.', lab.id);
     if (!expected || !old || !card) continue;
-    for (const key of ['repo', 'title', 'url', 'order', 'level', 'mapKind', 'ownership', 'uiKind']) {
+    for (const key of ['repo', 'title', 'url', 'order', 'level', 'mapKind', 'ownership', 'uiKind', 'tier', 'tierBasis']) {
       need(lab[key] === expected[key], 'MAP-DRIFT', `${key} disagrees with the coverage map.`, lab.id);
     }
     need(lab.repo === `crypto-lab-${lab.id}` && card.href === lab.url, 'IDENTITY', 'Stable ID, repository and catalog live URL must agree.', lab.id);
     need(lab.uiKind === null || KINDS.includes(lab.uiKind), 'UI-KIND', 'Use only Distinguish, Forge, Recover, Predict or Build.', lab.id);
+    need(TIERS.includes(lab.tier), 'TIER', 'Use only tier A, B or C.', lab.id);
+    need(TIER_BASES.includes(lab.tierBasis), 'TIER-BASIS', 'Use a declared tier basis.', lab.id);
+    need((lab.tier === 'C') === (lab.mapKind === 'NONE'), 'TIER-C', 'Tier C is exactly the no-Challenge population.', lab.id);
+    need(lab.tier !== 'B' || lab.tierBasis === 'other exact Challenge', 'TIER-B', 'Tier B is reserved for other exact Challenge contracts.', lab.id);
+    need(lab.tier !== 'C' || lab.tierBasis === 'no Challenge', 'TIER-C-BASIS', 'Tier C rows use the no-Challenge basis.', lab.id);
+    need(lab.tier !== 'A' || ['signature / forgery', 'key / secret recovery', 'probability / bound', 'security-sensitive claim'].includes(lab.tierBasis), 'TIER-A-BASIS', 'Tier A needs its high-risk reason.', lab.id);
     const ownership = ownerOf(lab.ownership);
     need(ownership.mode !== 'invalid', 'OWNERSHIP', 'Ownership is own, link: <stable-id>, none or pending-review.', lab.id);
     for (const track of TRACKS) {
@@ -243,6 +251,7 @@ function validate(input) {
 
 function summarise(manifest, validation) {
   const labs = Array.isArray(manifest.labs) ? manifest.labs : [];
+  const tiers = Object.fromEntries(TIERS.map((tier) => [tier, labs.filter((lab) => lab.tier === tier).length]));
   const tracks = Object.fromEntries(TRACKS.map((track) => [track, {
     denominator: DENOMINATOR,
     states: Object.fromEntries(STATES[track].map((state) => [state, labs.filter((lab) => lab[track]?.state === state).length])),
@@ -251,7 +260,7 @@ function summarise(manifest, validation) {
   }]));
   const fleetComplete = validation.errors.length === 0 && validation.decisions.length === 0 && validation.migrations.length === 0
     && TRACKS.every((track) => tracks[track].outstanding.length === 0);
-  return { scope: DENOMINATOR, tracks, decisions: validation.decisions, migrations: validation.migrations,
+  return { scope: DENOMINATOR, tiers, tracks, decisions: validation.decisions, migrations: validation.migrations,
     failures: validation.errors, fleetComplete, status: validation.errors.length ? 'FAILED' : fleetComplete ? 'COMPLETE' : 'PARTIAL' };
 }
 
@@ -490,6 +499,7 @@ async function main(argv) {
   const report = { recordedAt: new Date().toISOString(), proxyConfigured: Boolean(process.env.CRYPTO_LAB_BROWSER_PROXY), mapBlob: blobId(input.mapText),
     manifestSha256: sha256(input.manifestText), checkerSha256: sha256(fs.readFileSync(__filename)),
     ...summarise(input.manifest, validation), live };
+  console.log(`\nTIERS — A ${report.tiers.A}; B ${report.tiers.B}; C ${report.tiers.C}`);
   for (const track of TRACKS) {
     const block = report.tracks[track];
     console.log(`\n${track.toUpperCase()} — denominator ${block.denominator}`);
@@ -504,5 +514,5 @@ async function main(argv) {
   return report.failures.length || (final && !report.fleetComplete) ? 1 : 0;
 }
 
-module.exports = { DENOMINATOR, KINDS, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
+module.exports = { DENOMINATOR, KINDS, TIERS, TIER_BASES, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => { console.error(error.message); process.exitCode = 1; });

@@ -45,7 +45,7 @@ const inventoryText = fs.readFileSync(path.join(hub, 'docs/challenge-baseline-in
 const originalRows = c.parseCoverage(fs.readFileSync(path.join(hub, 'docs/challenge-coverage.md'), 'utf8'));
 const { readCards } = require(path.join(hub, 'tools/card-reader.js'));
 const cards = readCards(fs.readFileSync(path.join(hub, 'index.html'), 'utf8')).cards.map(({ slug, href }) => ({ slug, href, block: '' }));
-const columns = ['Lab', 'Level', 'Kind', 'Task', 'Success check', 'Target', 'Browser', 'Effort', 'Overlaps', 'Stable ID', 'Ownership', 'UI kind', 'Challenge status', 'Further reading', 'Accuracy pass'];
+const columns = ['Lab', 'Level', 'Kind', 'Task', 'Success check', 'Target', 'Browser', 'Effort', 'Overlaps', 'Stable ID', 'Ownership', 'UI kind', 'Tier', 'Tier basis', 'Challenge status', 'Further reading', 'Accuracy pass'];
 const clone = (value) => structuredClone(value);
 
 function refreshMap(input) {
@@ -53,7 +53,7 @@ function refreshMap(input) {
   const row = (values) => `| ${values.map(cell).join(' | ')} |`;
   input.mapText = row(columns) + '\n' + row(columns.map(() => '---')) + '\n' + input.mapRows.map((lab) => row([
     `[${lab.title}](${lab.url})`, lab.level, lab.mapKind, 'Fixture objective', 'Fixture success', 'toy', 'OK', 'S', '',
-    lab.id, lab.ownership, lab.uiKind || (lab.mapKind === 'NONE' ? '—' : 'pending-review'), lab.challenge, lab.reading, lab.accuracy,
+    lab.id, lab.ownership, lab.uiKind || (lab.mapKind === 'NONE' ? '—' : 'pending-review'), lab.tier, lab.tierBasis, lab.challenge, lab.reading, lab.accuracy,
   ])).join('\n') + '\n';
   input.manifest.scope.mapBlob = c.blobId(input.mapText);
 }
@@ -127,9 +127,25 @@ function valid(input) { const result = c.validate(input); assert.deepEqual(resul
 test('the complete initial denominator passes as PARTIAL without certifying the 19 legacy panels', () => {
   const input = fixture(); const result = valid(input); const summary = c.summarise(input.manifest, result);
   assert.equal(summary.scope, 269); assert.equal(summary.status, 'PARTIAL');
+  assert.deepEqual(summary.tiers, { A: 202, B: 9, C: 58 });
   assert.equal(summary.tracks.challenge.states['legacy-awaiting-migration'], 19);
   assert.equal(summary.tracks.challenge.outstanding.length, 211);
   assert.equal(summary.tracks.reading.outstanding.length, 269); assert.equal(summary.tracks.accuracy.outstanding.length, 269);
+});
+
+test('the tier proposal accounts for every row and Tier C is exactly NONE', () => {
+  const input = fixture();
+  assert.equal(input.manifest.labs.length, 269);
+  assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'B').map((lab) => lab.id), [
+    'bitcoin-wallet', 'hash-zoo', 'lattice-ibe', 'lll-break', 'mceliece-gate', 'syndrome-hints', 'lthash', 'shor', 'hostile-paths',
+  ]);
+  assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'C').map((lab) => lab.id), input.manifest.labs.filter((lab) => lab.mapKind === 'NONE').map((lab) => lab.id));
+});
+
+test('unknown tiers and tier/basis substitutions fail closed', () => {
+  const unknown = fixture(); field(unknown, 'hidden-bit', 'tier', 'D'); code(unknown, 'TIER');
+  const wrongC = fixture(); field(wrongC, 'hidden-bit', 'tier', 'C'); field(wrongC, 'hidden-bit', 'tierBasis', 'no Challenge'); code(wrongC, 'TIER-C');
+  const wrongB = fixture(); field(wrongB, 'bitcoin-wallet', 'tierBasis', 'security-sensitive claim'); code(wrongB, 'TIER-B');
 });
 
 for (const source of ['manifest', 'map', 'inventory', 'catalog']) test(`a missing ${source} row cannot shrink the denominator`, () => {

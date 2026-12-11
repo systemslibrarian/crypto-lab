@@ -1,6 +1,19 @@
 # Crypto Lab — complete the Python Challenge rollout, with Further reading and a literature accuracy pass in every lab
 
-**Rollout instruction, revised December 10, 2026**
+**Rollout instruction, revised December 10, 2026; cadence amended December 11, 2026**
+
+## December 11 cadence amendment
+
+This amendment changes execution cadence without lowering the literature, accuracy, runtime-safety, deployment or live-verification standards below. It overrides the earlier per-lab mutation, research, push and bookkeeping cadence where they conflict.
+
+1. Every coverage-map row has an explicit risk tier. Tier A contains signature, forgery and key-recovery labs plus any lab whose probability, bound or security claim could be misused; it retains full treatment and per-condition mutations. Tier B contains the remaining Challenge labs; it requires unit tests, the Python kit, browser tests, one accessibility configuration and one mutation of the oracle's win/lose check. Tier C is exactly the 58 no-Challenge labs and receives Further reading plus the Accuracy pass only.
+2. The Challenge panel, Worker runner, timeout recovery, sharing, accessibility behavior and Further reading renderer are shared modules, tested and mutation-checked once. A lab supplies only its game contract, oracle, fixtures and reading data. A lab-specific regression in shared integration still requires an owning test, but it does not repeat the shared module's complete mutation matrix.
+3. Research and accuracy work proceeds by category in batches of about ten labs. The selected literature, DOI checks, findings and blockers are recorded before implementation. DOI metadata is checked in one batch script against the Crossref API; non-Crossref registrars and genuine no-DOI sources retain their explicit official verification path.
+4. Each lab keeps its own clean commit. Labs are pushed to `main` once per batch, Pages is awaited once per batch and one scripted live pass verifies every batch page and its base-path assets.
+5. Hub map/checker/teaching/progress/findings and crypto-counsel bookkeeping is updated once per batch.
+6. Batch reports list completed labs and tiers, discrepancies fixed/blocked/no-change, tests added and live URLs verified.
+
+The committed tier map is conservative: a Tier B lab is promoted to A if batch research finds a qualifying probability, bound or security-sensitive claim. Demotion from A requires an explicit map review; it is never used to make a failing gate disappear.
 
 ## Goal and execution contract
 

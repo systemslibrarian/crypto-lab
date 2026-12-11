@@ -12,6 +12,8 @@ The checker reports Challenge, Further reading, and Accuracy pass separately. Al
 
 The coverage document and `tools/challenge-manifest.json` must agree on every identity, ownership assignment, kind, level, and state. The manifest records the coverage file's exact Git blob ID. It cannot remove rows to make a check pass. Previous committed manifest versions also prevent a completed regression from being relabelled planned and prevent an immutable release from being repointed or deleted.
 
+They also agree on every risk tier and tier basis. The checker reports the fixed denominator as Tier A, B and C counts; Tier C must equal `NONE`. Tier A records signature/forgery, key/secret-recovery, probability/bound or security-sensitive-claim treatment. Tier B records the remaining exact Challenge contracts. A link-only row keeps the tier of its substantive game while its direct owner supplies the oracle mutation evidence.
+
 Use `in-progress` or `blocked` for a regression, with the precise problem recorded. A link-only lab points directly to a completed owning lab, with no chains or cycles. No pending or link-only card may carry an own-Challenge badge.
 
 ## Recording a completed deployment
@@ -63,4 +65,4 @@ The discovery unit tests exercise evidence binding and exclusion rules. The brow
 
 Run `node --test tests/challenge-check.test.cjs` after changing the checker. Its fixtures exercise the complete denominator, independent states, ownership, release history, view metadata, build pins, DOI correspondence, and final finding dispositions. Synthetic fixture commits and DOM observations never enter the production manifest.
 
-The checker supplements the required per-lab unit, known-answer, Python, browser, accessibility, source-mutation, deployment, and live-runtime checks. It does not replace them. Run it alongside the rollout's required corpus-sync and deploy-sync gates after each batch. Keep source selection, mathematical derivations, observed tests, and deployment evidence in the lab and rollout records.
+The checker supplements the required per-lab unit, known-answer, Python, browser, accessibility, source-mutation, deployment, and live-runtime checks at the row's recorded tier. It does not replace them. Tier A retains per-condition mutations; Tier B mutates the oracle's win/lose check once and uses one accessibility configuration; Tier C has no Challenge gate. Shared panel/Worker/timeout/sharing/accessibility/reading behavior is tested and mutation-checked in the shared package rather than repeated in every consumer. Run the checker alongside the rollout's required corpus-sync and deploy-sync gates after each batch. Keep source selection, mathematical derivations, observed tests, and deployment evidence in the lab and rollout records.

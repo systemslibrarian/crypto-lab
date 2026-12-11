@@ -1,0 +1,877 @@
+{
+  "batch": "legacy-implementations-1",
+  "checkedOn": "2026-12-11",
+  "status": "VERIFIED",
+  "failures": [],
+  "papers": [
+    {
+      "lab": "commit-gate",
+      "paperId": "ARX-1705.05897v1",
+      "doi": "10.1007/978-3-319-65127-9_22",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-319-65127-9_22",
+        "title": "Automated Cryptographic Analysis of the Pedersen Commitment Scheme",
+        "authors": [
+          "Roberto Metere",
+          "Changyu Dong"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "275-287",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "lab": "commit-gate",
+      "paperId": "CL16120",
+      "officialUrl": "https://www.cs.cmu.edu/~mblum/research/pdf/coin/",
+      "status": "OFFICIAL",
+      "note": "The author's CMU publication copy identifies Manuel Blum, the title, and CRYPTO 1981 pages 11-15; the saved catalog copy was read in full."
+    },
+    {
+      "lab": "commit-gate",
+      "paperId": "CL18903",
+      "doi": "10.17487/rfc9380",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc9380",
+        "title": "Hashing to Elliptic Curves",
+        "authors": [
+          "A. Faz-Hernandez",
+          "S. Scott",
+          "N. Sullivan",
+          "R. S. Wahby",
+          "C. A. Wood"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "commit-gate",
+      "paperId": "CL14734",
+      "doi": "10.1007/3-540-68697-5_16",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-68697-5_16",
+        "title": "Practical and Provably-Secure Commitment Schemes from Collision-Free Hashing",
+        "authors": [
+          "Shai Halevi",
+          "Silvio Micali"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "201-215",
+        "years": [
+          1996,
+          2001
+        ]
+      }
+    },
+    {
+      "lab": "commit-gate",
+      "paperId": "EP2023-1336",
+      "doi": "10.1145/3576915.3623182",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/3576915.3623182",
+        "title": "Riggs: Decentralized Sealed-Bid Auctions",
+        "authors": [
+          "Nirvan Tyagi",
+          "Arasu Arun",
+          "Cody Freitag",
+          "Riad Wahby",
+          "Joseph Bonneau",
+          "David Mazières"
+        ],
+        "venue": "Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "1227-1241",
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "dc-net",
+      "paperId": "CL17461",
+      "doi": "10.1007/bf00206326",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/bf00206326",
+        "title": "The dining cryptographers problem: Unconditional sender and recipient untraceability",
+        "authors": [
+          "David Chaum"
+        ],
+        "venue": "Journal of Cryptology",
+        "volume": "1",
+        "issue": "1",
+        "pages": "65-75",
+        "years": [
+          1988
+        ]
+      }
+    },
+    {
+      "lab": "dc-net",
+      "paperId": "CL18823",
+      "doi": "10.1007/3-540-46885-4_33",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-46885-4_33",
+        "title": "Detection of Disrupters in the DC Protocol",
+        "authors": [
+          "Jurjen Bos",
+          "Bert den Boer"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "320-327",
+        "years": [
+          1990,
+          2001
+        ]
+      }
+    },
+    {
+      "lab": "dc-net",
+      "paperId": "CL16358",
+      "doi": "10.1007/978-3-540-24676-3_27",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-540-24676-3_27",
+        "title": "Dining Cryptographers Revisited",
+        "authors": [
+          "Philippe Golle",
+          "Ari Juels"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "456-473",
+        "years": [
+          2004
+        ]
+      }
+    },
+    {
+      "lab": "dc-net",
+      "paperId": "ARX-1209.4819v3",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity13/technical-sessions/presentation/corrigan-gibbs",
+      "status": "OFFICIAL",
+      "note": "The USENIX Security 2013 publication page identifies the title, the three authors, venue, and open-access paper; Crossref has no proceedings record used here."
+    },
+    {
+      "lab": "dc-net",
+      "paperId": "EP2015-1213",
+      "doi": "10.1007/978-3-662-54970-4_23",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-662-54970-4_23",
+        "title": "Footprint Scheduling for Dining-Cryptographer Networks",
+        "authors": [
+          "Anna Krasnova",
+          "Moritz Neikes",
+          "Peter Schwabe"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "385-402",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "lab": "rsa-educational",
+      "paperId": "CL18641",
+      "officialUrl": "https://crypto.stanford.edu/~dabo/papers/RSA-survey.pdf",
+      "status": "OFFICIAL",
+      "note": "The author's Stanford copy identifies Dan Boneh, the Notices of the AMS article, and the 1999 survey version; no DOI is asserted."
+    },
+    {
+      "lab": "rsa-educational",
+      "paperId": "CL9728",
+      "officialUrl": "https://eprint.iacr.org/2012/369",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Bai, Thomé, and Zimmermann and the RSA-704 factorization report; no DOI is asserted."
+    },
+    {
+      "lab": "rsa-educational",
+      "paperId": "ARX-1802.03367v1",
+      "doi": "10.48550/arxiv.1802.03367",
+      "status": "VERIFIED",
+      "registry": "DataCite",
+      "errors": [],
+      "datacite": {
+        "doi": "10.48550/arxiv.1802.03367",
+        "title": "When Textbook RSA is Used to Protect the Privacy of Hundreds of Millions of Users",
+        "authors": [
+          "Jeffrey Knockel",
+          "Thomas Ristenpart",
+          "Jedidiah Crandall"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2018
+        ]
+      }
+    },
+    {
+      "lab": "rsa-educational",
+      "paperId": "CL12005",
+      "doi": "10.1145/3052973.3053040",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/3052973.3053040",
+        "title": "On the Robustness of RSA-OAEP Encryption and RSA-PSS Signatures Against (Malicious) Randomness Failures",
+        "authors": [
+          "Jacob C.N. Schuldt",
+          "Kazumasa Shinagawa"
+        ],
+        "venue": "Proceedings of the 2017 ACM on Asia Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "241-252",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "lab": "rsa-educational",
+      "paperId": "CL13824",
+      "doi": "10.1007/11894063_27",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/11894063_27",
+        "title": "Power Attack on Small RSA Public Exponent",
+        "authors": [
+          "Pierre-Alain Fouque",
+          "Sébastien Kunz-Jacques",
+          "Gwenaëlle Martinet",
+          "Frédéric Muller",
+          "Frédéric Valette"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "339-353",
+        "years": [
+          2006
+        ]
+      }
+    },
+    {
+      "lab": "patron-shield",
+      "paperId": "CL19763",
+      "doi": "10.1109/sfcs.1995.492461",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/sfcs.1995.492461",
+        "title": "Private information retrieval",
+        "authors": [
+          "B. Chor",
+          "O. Goldreich",
+          "E. Kushilevitz",
+          "M. Sudan"
+        ],
+        "venue": "Proceedings of IEEE 36th Annual Foundations of Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "41-50",
+        "years": []
+      }
+    },
+    {
+      "lab": "patron-shield",
+      "paperId": "CL14050",
+      "officialUrl": "https://www.usenix.org/conference/usenix-security-11/pir-tor-scalable-anonymous-communication-using-private-information",
+      "status": "OFFICIAL",
+      "note": "The USENIX Security 2011 page identifies all five authors, venue, year, and the open-access paper; no DOI is asserted."
+    },
+    {
+      "lab": "patron-shield",
+      "paperId": "EP2021-0345",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity21/presentation/kogan",
+      "status": "OFFICIAL",
+      "note": "The USENIX Security 2021 page identifies both authors, venue, year, pages 875-892, and the open-access paper; no DOI is asserted."
+    },
+    {
+      "lab": "bcrypt-forge",
+      "paperId": "CL18645",
+      "officialUrl": "https://www.usenix.org/legacy/events/usenix99/provos/provos.pdf",
+      "status": "OFFICIAL",
+      "note": "The USENIX 1999 paper identifies Niels Provos and David Mazières and the future-adaptable password scheme; no DOI is asserted."
+    },
+    {
+      "lab": "bcrypt-forge",
+      "paperId": "CL471",
+      "officialUrl": "https://eprint.iacr.org/2015/265",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the password-hashing survey and benchmark and its three authors; no DOI is asserted."
+    },
+    {
+      "lab": "bcrypt-forge",
+      "paperId": "CL256",
+      "officialUrl": "https://eprint.iacr.org/2016/104",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Jos Wetzels and the Argon2/password-hashing paper; no DOI is asserted."
+    },
+    {
+      "lab": "bcrypt-forge",
+      "paperId": "ARX-2101.10374v2",
+      "doi": "10.48550/arxiv.2101.10374",
+      "status": "VERIFIED",
+      "registry": "DataCite",
+      "errors": [],
+      "datacite": {
+        "doi": "10.48550/arxiv.2101.10374",
+        "title": "DAHash: Distribution Aware Tuning of Password Hashing Costs",
+        "authors": [
+          "Wenjie Bai",
+          "Jeremiah Blocki"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2021
+        ]
+      }
+    },
+    {
+      "lab": "bcrypt-forge",
+      "paperId": "CL9775",
+      "officialUrl": "https://eprint.iacr.org/2015/139",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the four authors and password-hashing performance analysis; no DOI is asserted."
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "CL18621",
+      "doi": "10.6028/nist.fips.180-4",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.fips.180-4",
+        "title": "Secure hash standard",
+        "authors": [
+          "National Institute of Standards and Technology (US)"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "CL18620",
+      "doi": "10.6028/nist.fips.202",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.fips.202",
+        "title": "SHA-3 standard :",
+        "authors": [
+          "National Institute of Standards and Technology (US)"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "EP2006-0043",
+      "doi": "10.1007/s00145-014-9185-x",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/s00145-014-9185-x",
+        "title": "New Proofs for NMAC and HMAC: Security without Collision Resistance",
+        "authors": [
+          "Mihir Bellare"
+        ],
+        "venue": "Journal of Cryptology",
+        "volume": "28",
+        "issue": "4",
+        "pages": "844-878",
+        "years": [
+          2015,
+          2014
+        ]
+      }
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "EP2009-0177",
+      "doi": "10.1007/978-3-642-01001-9_22",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-642-01001-9_22",
+        "title": "Salvaging Merkle-Damgård for Practical Applications",
+        "authors": [
+          "Yevgeniy Dodis",
+          "Thomas Ristenpart",
+          "Thomas Shrimpton"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "371-388",
+        "years": [
+          2009
+        ]
+      }
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "CL5581",
+      "officialUrl": "https://eprint.iacr.org/2026/1120",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the title, authors, report number, and strongest selected reduced-round SHA-2 collision result; no DOI is asserted."
+    },
+    {
+      "lab": "chacha20-stream",
+      "paperId": "CL10203",
+      "officialUrl": "https://cr.yp.to/chacha/chacha-20080128.pdf",
+      "status": "OFFICIAL",
+      "note": "Daniel J. Bernstein's author-hosted January 2008 manuscript supplies the title, author, version, and construction; no DOI is asserted."
+    },
+    {
+      "lab": "chacha20-stream",
+      "paperId": "CL18605",
+      "doi": "10.17487/rfc8439",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc8439",
+        "title": "ChaCha20 and Poly1305 for IETF Protocols",
+        "authors": [
+          "Y. Nir",
+          "A. Langley"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2018
+        ]
+      }
+    },
+    {
+      "lab": "chacha20-stream",
+      "paperId": "CL2879",
+      "doi": "10.1007/978-3-031-91107-1_15",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-031-91107-1_15",
+        "title": "Improved Cryptanalysis of ChaCha: Beating PNBs with Bit Puncturing",
+        "authors": [
+          "Antonio Flórez-Gutiérrez",
+          "Yosuke Todo"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "427-457",
+        "years": [
+          2025
+        ]
+      }
+    },
+    {
+      "lab": "chacha20-stream",
+      "paperId": "CL4392",
+      "doi": "10.1007/978-3-319-71667-1_4",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-319-71667-1_4",
+        "title": "Bricklayer Attack: A Side-Channel Analysis on the ChaCha Quarter Round",
+        "authors": [
+          "Alexandre Adomnicai",
+          "Jacques J. A. Fournier",
+          "Laurent Masson"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "65-84",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "lab": "chacha20-stream",
+      "paperId": "CL4391",
+      "doi": "10.1109/fdtc.2017.14",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/fdtc.2017.14",
+        "title": "A Practical Fault Attack on ARX-Like Ciphers with a Case Study on ChaCha20",
+        "authors": [
+          "S.V. Dilip Kumar",
+          "Sikhar Patranabis",
+          "Jakub Breier",
+          "Debdeep Mukhopadhyay",
+          "Shivam Bhasin",
+          "Anupam Chattopadhyay",
+          "Anubhab Baksi"
+        ],
+        "venue": "2017 Workshop on Fault Diagnosis and Tolerance in Cryptography (FDTC)",
+        "volume": null,
+        "issue": null,
+        "pages": "33-40",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL16293",
+      "doi": "10.1007/3-540-69053-0_18",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-69053-0_18",
+        "title": "Lower Bounds for Discrete Logarithms and Related Problems",
+        "authors": [
+          "Victor Shoup"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "256-266",
+        "years": [
+          1997,
+          2001
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL18993",
+      "doi": "10.6028/nist.sp.800-186",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-186",
+        "title": "Recommendations for Discrete Logarithm-based Cryptography:",
+        "authors": [
+          "Lily Chen",
+          "Dustin Moody",
+          "Andrew Regenscheid",
+          "Angela Robinson",
+          "Karen Randall"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL10186",
+      "doi": "10.1007/11745853_14",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/11745853_14",
+        "title": "Curve25519: New Diffie-Hellman Speed Records",
+        "authors": [
+          "Daniel J. Bernstein"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "207-228",
+        "years": [
+          2006
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL10131",
+      "doi": "10.1109/tit.1976.1055638",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/tit.1976.1055638",
+        "title": "New directions in cryptography",
+        "authors": [
+          "W. Diffie",
+          "M. Hellman"
+        ],
+        "venue": "IEEE Transactions on Information Theory",
+        "volume": "22",
+        "issue": "6",
+        "pages": "644-654",
+        "years": [
+          1976
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL18696",
+      "doi": "10.17487/rfc7748",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc7748",
+        "title": "Elliptic Curves for Security",
+        "authors": [
+          "A. Langley",
+          "M. Hamburg",
+          "S. Turner"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2016
+        ]
+      }
+    },
+    {
+      "lab": "ecdsa-forge",
+      "paperId": "CL21029",
+      "officialUrl": "https://www.secg.org/SEC1-Ver-1.0.pdf",
+      "status": "OFFICIAL",
+      "note": "The Standards for Efficient Cryptography copy identifies SEC 1 Version 1.0, Certicom Research, 2000, and the ECDSA sections; no DOI is asserted."
+    },
+    {
+      "lab": "ecdsa-forge",
+      "paperId": "CL11487",
+      "doi": "10.6028/nist.fips.186-5",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.fips.186-5",
+        "title": "Digital Signature Standard (DSS)",
+        "authors": [
+          "National Institute of Standards and Technology (US)"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "ecdsa-forge",
+      "paperId": "CL21398",
+      "doi": "10.17487/rfc6979",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc6979",
+        "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+        "authors": [
+          "T. Pornin"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2013
+        ]
+      }
+    },
+    {
+      "lab": "ecdsa-forge",
+      "paperId": "CL2833",
+      "officialUrl": "https://eprint.iacr.org/2025/705",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the three authors, title, report number, and reviewed version; no DOI is asserted."
+    },
+    {
+      "lab": "ecdsa-forge",
+      "paperId": "CL11015",
+      "doi": "10.48550/arxiv.2611.18449",
+      "status": "VERIFIED",
+      "registry": "DataCite",
+      "errors": [],
+      "datacite": {
+        "doi": "10.48550/arxiv.2611.18449",
+        "title": "Deterministic ECDSA on secp256k1: the RFC 6979 assumption, a counterexample, and the state of deployed implementations",
+        "authors": [
+          "Ilia Prosianoi"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2026
+        ]
+      }
+    },
+    {
+      "lab": "next-number",
+      "paperId": "BONEH-SHOUP-0.6",
+      "officialUrl": "https://toc.cryptobook.us/",
+      "status": "OFFICIAL",
+      "note": "The authors' official course-book site supplies version 0.6 and §§3.5-3.7.1; no DOI is asserted for this version."
+    },
+    {
+      "lab": "next-number",
+      "paperId": "CL17464",
+      "doi": "10.1007/bf02252875",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/bf02252875",
+        "title": "Inferring sequences produced by a linear congruential generator missing low-order bits",
+        "authors": [
+          "Joan Boyar"
+        ],
+        "venue": "Journal of Cryptology",
+        "volume": "1",
+        "issue": "3",
+        "pages": "177-184",
+        "years": [
+          1989
+        ]
+      }
+    },
+    {
+      "lab": "next-number",
+      "paperId": "CL18605",
+      "doi": "10.17487/rfc8439",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc8439",
+        "title": "ChaCha20 and Poly1305 for IETF Protocols",
+        "authors": [
+          "Y. Nir",
+          "A. Langley"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2018
+        ]
+      }
+    },
+    {
+      "lab": "next-number",
+      "paperId": "NIST-SP800-22r1a",
+      "doi": "10.6028/nist.sp.800-22r1a",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-22r1a",
+        "title": "A statistical test suite for random and pseudorandom number generators for cryptographic applications",
+        "authors": [
+          "L E Bassham",
+          "A L Rukhin",
+          "J Soto",
+          "J R Nechvatal",
+          "M E Smid",
+          "E B Barker",
+          "S D Leigh",
+          "M Levenson",
+          "M Vangel",
+          "D L Banks",
+          "N A Heckert",
+          "J F Dray",
+          "S Vo"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2010
+        ]
+      }
+    }
+  ]
+}

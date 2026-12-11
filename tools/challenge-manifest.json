@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "28d3f9cb1a819dab74aa5cfbd81c51e134221539",
+    "mapBlob": "da40f7d285b7daf1bab61ed68fba7dc96e4ae939",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -29,7 +29,7 @@
       "uiKind": "Distinguish",
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "completed",
         "legacyAnchors": [
@@ -99,19 +99,19 @@
         "blocker": "Owner decision requested: identical GCM captures must report insufficient information instead of substituting recovered H=0; preserve valid attacks and vectors."
       },
       "verifiedBuild": {
-      "commit": "33b8662be6d3c637c670834fcd98197cfb07cc3b",
+        "commit": "33b8662be6d3c637c670834fcd98197cfb07cc3b",
         "assets": [
           {
             "path": "assets/index-BMtyI2Kb.css",
             "sha256": "fafdf74d0fab9eb47424672fd30773870f46e945aab5fabf81d3c09d465c7290"
           },
           {
-          "path": "assets/index-tzWbTdcB.js",
-          "sha256": "01ee28f2561c4f75f095a6eeb9cb7af8274540cbfe750e187426785de67345f8"
+            "path": "assets/index-tzWbTdcB.js",
+            "sha256": "01ee28f2561c4f75f095a6eeb9cb7af8274540cbfe750e187426785de67345f8"
           },
           {
-          "path": "assets/runtime-WnwWra0L.js",
-          "sha256": "69aacd274cdbe9a6aa09bb576516d3839d3c5d7f028965950f8d6686f114303f"
+            "path": "assets/runtime-WnwWra0L.js",
+            "sha256": "69aacd274cdbe9a6aa09bb576516d3839d3c5d7f028965950f8d6686f114303f"
           },
           {
             "path": "aes-modes-python-kit.zip",
@@ -119,7 +119,7 @@
           },
           {
             "path": "index.html",
-          "sha256": "a16d5b6fa7b31714502e3a9c48bd1ab62f4b9c3432238041362d10d6e62246e6"
+            "sha256": "a16d5b6fa7b31714502e3a9c48bd1ab62f4b9c3432238041362d10d6e62246e6"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -164,7 +164,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -196,7 +196,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -228,7 +228,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -260,7 +260,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -292,7 +292,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -324,7 +324,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -356,7 +356,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -388,7 +388,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -420,7 +420,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -452,7 +452,7 @@
       "uiKind": "Distinguish",
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "completed",
         "legacyAnchors": [
@@ -498,23 +498,23 @@
         "blocker": "Owner decision requested: distinguish exponent 0 from 1 from the existing full page traces and report zero known bits when all observations are lost; preserve schedules, vectors and Challenge predictions."
       },
       "verifiedBuild": {
-      "commit": "bd45307ede2a986167522f5f5d17bdda82cf991d",
+        "commit": "bd45307ede2a986167522f5f5d17bdda82cf991d",
         "assets": [
           {
             "path": "assets/index-DCNhFXxE.css",
             "sha256": "af739ae8bda6422a7ae2455fb0fa815bfc66e5594e4ba29890b4c7dcfa774ef6"
           },
           {
-          "path": "assets/index-CXbpuUuT.js",
-          "sha256": "61cb897c8d33c7601e90b8fcc26cbf3266e9369ce508f01fe4f2e99911307d64"
+            "path": "assets/index-CXbpuUuT.js",
+            "sha256": "61cb897c8d33c7601e90b8fcc26cbf3266e9369ce508f01fe4f2e99911307d64"
           },
           {
-          "path": "assets/runtime-s38SuLAt.js",
-          "sha256": "c3442eba689de586d93d07c1537fb0bfb469f69d63994c2dd69edff0a3101f2f"
+            "path": "assets/runtime-s38SuLAt.js",
+            "sha256": "c3442eba689de586d93d07c1537fb0bfb469f69d63994c2dd69edff0a3101f2f"
           },
           {
-          "path": "assets/student-challenge-DSvG9JpH.js",
-          "sha256": "9c2a9cfdbc3ebcb9d68fdacbce1fe635393ecb263a27b62ec06a9462237de24b"
+            "path": "assets/student-challenge-DSvG9JpH.js",
+            "sha256": "9c2a9cfdbc3ebcb9d68fdacbce1fe635393ecb263a27b62ec06a9462237de24b"
           },
           {
             "path": "assets/student-challenge-CrbdNxsJ.css",
@@ -526,7 +526,7 @@
           },
           {
             "path": "index.html",
-          "sha256": "8d624165ab6ca84584790f6d97eae79ed5098e9c2623b33afddb73c710539aba"
+            "sha256": "8d624165ab6ca84584790f6d97eae79ed5098e9c2623b33afddb73c710539aba"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -571,7 +571,7 @@
       "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "completed",
         "legacyAnchors": [
@@ -840,7 +840,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -872,7 +872,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -904,7 +904,7 @@
       "uiKind": "Distinguish",
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "completed",
         "legacyAnchors": [
@@ -1015,7 +1015,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -1047,7 +1047,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1079,7 +1079,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1111,7 +1111,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "key / secret recovery",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1143,7 +1143,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1175,7 +1175,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1207,7 +1207,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1239,7 +1239,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1271,7 +1271,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1303,7 +1303,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1335,7 +1335,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1399,7 +1399,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1431,7 +1431,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1463,7 +1463,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1495,7 +1495,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -1527,7 +1527,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -1591,7 +1591,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1655,7 +1655,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -1782,8 +1782,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1879,7 +1879,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1942,8 +1942,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -1975,7 +1975,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2006,8 +2006,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2038,8 +2038,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2071,7 +2071,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2135,7 +2135,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -2167,7 +2167,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2263,7 +2263,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2295,7 +2295,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2397,19 +2397,19 @@
         "blocker": null
       },
       "verifiedBuild": {
-      "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba",
+        "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba",
         "assets": [
           {
-          "path": "assets/index-7WYIyMz7.js",
-          "sha256": "be51d7e85782bc05b74c7de6816616ec9e60172e4a93c6d096ab2442fc90193d"
+            "path": "assets/index-7WYIyMz7.js",
+            "sha256": "be51d7e85782bc05b74c7de6816616ec9e60172e4a93c6d096ab2442fc90193d"
           },
           {
-          "path": "assets/index-CfwTuxHj.css",
-          "sha256": "fa758211d76333986b2c78236a3ffd3b31ec0c100902f11f8786d7c0797674a5"
+            "path": "assets/index-CfwTuxHj.css",
+            "sha256": "fa758211d76333986b2c78236a3ffd3b31ec0c100902f11f8786d7c0797674a5"
           },
           {
-          "path": "assets/runtime-DQ6-Ke9L.js",
-          "sha256": "fd6d0f4471bf821cb2fd33bfa8701de986e64ba10ac38d701dcc0b7e4309384b"
+            "path": "assets/runtime-DQ6-Ke9L.js",
+            "sha256": "fd6d0f4471bf821cb2fd33bfa8701de986e64ba10ac38d701dcc0b7e4309384b"
           },
           {
             "path": "format-ward-python-kit.zip",
@@ -2417,7 +2417,7 @@
           },
           {
             "path": "index.html",
-          "sha256": "d4fa7a0e6a34c4b80580c21039028e20b0094c5ed89a7bff216babc3cebc679c"
+            "sha256": "d4fa7a0e6a34c4b80580c21039028e20b0094c5ed89a7bff216babc3cebc679c"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -2462,7 +2462,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2526,7 +2526,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2558,7 +2558,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2590,7 +2590,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2686,7 +2686,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2717,8 +2717,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tier": "A",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2750,7 +2750,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2782,7 +2782,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2910,7 +2910,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -2942,7 +2942,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3038,7 +3038,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3102,7 +3102,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3133,8 +3133,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3165,8 +3165,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3197,8 +3197,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3230,7 +3230,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3262,7 +3262,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3294,7 +3294,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3358,7 +3358,7 @@
       "uiKind": "Forge",
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "completed",
         "legacyAnchors": [
@@ -3558,8 +3558,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3591,7 +3591,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3655,7 +3655,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3687,7 +3687,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3719,7 +3719,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3750,8 +3750,8 @@
       "ownership": "own; contract review pending",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "legacy-awaiting-migration",
         "legacyAnchors": null,
@@ -3815,7 +3815,7 @@
       "uiKind": "Distinguish",
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "completed",
         "legacyAnchors": [
@@ -3956,7 +3956,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -3988,7 +3988,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4084,7 +4084,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4148,7 +4148,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4180,7 +4180,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4212,7 +4212,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4308,7 +4308,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4372,7 +4372,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4404,7 +4404,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4436,7 +4436,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4467,8 +4467,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4500,7 +4500,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4596,7 +4596,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4692,7 +4692,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4788,7 +4788,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4820,7 +4820,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4884,7 +4884,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "distinguishing attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4916,7 +4916,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4948,7 +4948,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -4980,7 +4980,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5011,8 +5011,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5044,7 +5044,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5076,7 +5076,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5139,8 +5139,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5172,7 +5172,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5300,23 +5300,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-      "commit": "130718aeef957db97ef97f98f314abbbdd5154e5",
+        "commit": "130718aeef957db97ef97f98f314abbbdd5154e5",
         "assets": [
           {
             "path": "assets/index-BZCVX2Ln.css",
             "sha256": "16af0f0368dc93cc4e91c8ebdc0df2eabc8e874a511798892aa1f4c82da8cfd5"
           },
           {
-          "path": "assets/index-B41oBgIq.js",
-          "sha256": "34cb7885d4c629db6f424fde113cfd21f4fe101767bd347a626c333a56b4791b"
+            "path": "assets/index-B41oBgIq.js",
+            "sha256": "34cb7885d4c629db6f424fde113cfd21f4fe101767bd347a626c333a56b4791b"
           },
           {
-          "path": "assets/runtime-CN35HUdn.js",
-          "sha256": "af96d8debb576b8c0684cbe5c54e77908a17574ff397612a6b06f12f2c124f1e"
+            "path": "assets/runtime-CN35HUdn.js",
+            "sha256": "af96d8debb576b8c0684cbe5c54e77908a17574ff397612a6b06f12f2c124f1e"
           },
           {
             "path": "index.html",
-          "sha256": "013df99d0574c2a6431355384c53c2a09eb2f364a1aa7702dda0f58a0d694796"
+            "sha256": "013df99d0574c2a6431355384c53c2a09eb2f364a1aa7702dda0f58a0d694796"
           },
           {
             "path": "vigenere-break-python-kit.zip",
@@ -5364,8 +5364,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5397,7 +5397,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5429,7 +5429,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5461,7 +5461,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5493,7 +5493,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5525,7 +5525,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5557,7 +5557,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5589,7 +5589,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5620,8 +5620,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5653,7 +5653,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5685,7 +5685,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5717,7 +5717,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5749,7 +5749,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5780,8 +5780,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tier": "A",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5813,7 +5813,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5845,7 +5845,7 @@
       "uiKind": null,
       "level": "Beginner",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5877,7 +5877,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5909,7 +5909,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5941,7 +5941,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -5973,7 +5973,7 @@
       "uiKind": "Build",
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "probability / bound",
+      "tierBasis": "collision / preimage attack",
       "challenge": {
         "state": "completed",
         "legacyAnchors": [
@@ -6120,7 +6120,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6151,8 +6151,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6183,8 +6183,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tier": "A",
+      "tierBasis": "key / secret recovery",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6215,8 +6215,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6248,7 +6248,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6280,7 +6280,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6312,7 +6312,7 @@
       "uiKind": null,
       "level": "Intermediate",
       "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tierBasis": "forgery / integrity attack",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6343,8 +6343,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6375,8 +6375,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6407,8 +6407,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6439,8 +6439,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6471,8 +6471,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6503,8 +6503,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6535,8 +6535,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6567,8 +6567,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6599,8 +6599,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6631,8 +6631,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6663,8 +6663,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6695,8 +6695,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6727,8 +6727,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6759,8 +6759,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6791,8 +6791,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6823,8 +6823,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6855,8 +6855,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6887,8 +6887,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6919,8 +6919,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6952,7 +6952,7 @@
       "uiKind": null,
       "level": "Advanced",
       "tier": "B",
-      "tierBasis": "other exact Challenge",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -6983,8 +6983,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7015,8 +7015,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7047,8 +7047,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7079,8 +7079,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7111,8 +7111,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7143,8 +7143,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7175,8 +7175,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7207,8 +7207,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7239,8 +7239,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7271,8 +7271,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7303,8 +7303,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7335,8 +7335,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7367,8 +7367,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7399,8 +7399,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7431,8 +7431,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7463,8 +7463,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7495,8 +7495,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7527,8 +7527,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7559,8 +7559,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7591,8 +7591,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7623,8 +7623,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7655,8 +7655,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "probability / bound",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7687,8 +7687,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7719,8 +7719,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Advanced",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7751,8 +7751,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Intermediate",
-      "tier": "A",
-      "tierBasis": "signature / forgery",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,
@@ -7783,8 +7783,8 @@
       "ownership": "pending-review",
       "uiKind": null,
       "level": "Beginner",
-      "tier": "A",
-      "tierBasis": "security-sensitive claim",
+      "tier": "B",
+      "tierBasis": "other Challenge",
       "challenge": {
         "state": "planned",
         "legacyAnchors": null,

@@ -15,6 +15,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
+const { classify: classifyTier } = require('./challenge-tier-policy.js');
 
 const DENOMINATOR = 269;
 const INITIAL_IMPLEMENTATIONS = 19;
@@ -27,7 +28,7 @@ const STATES = {
 };
 const KINDS = ['Distinguish', 'Forge', 'Recover', 'Predict', 'Build'];
 const TIERS = ['A', 'B', 'C'];
-const TIER_BASES = ['signature / forgery', 'key / secret recovery', 'probability / bound', 'security-sensitive claim', 'other exact Challenge', 'no Challenge'];
+const TIER_BASES = ['distinguishing attack', 'forgery / integrity attack', 'key / secret recovery', 'collision / preimage attack', 'other Challenge', 'no Challenge'];
 const PARTS = ['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit'];
 const JS_EXCEPTIONS = new Set(['aes-modes', 'nonce-collision', 'format-ward', 'salamander']);
 const WORKSHEET_EXCEPTIONS = new Set(['hidden-bit', 'mac-race']);
@@ -158,9 +159,11 @@ function validate(input) {
     need(TIERS.includes(lab.tier), 'TIER', 'Use only tier A, B or C.', lab.id);
     need(TIER_BASES.includes(lab.tierBasis), 'TIER-BASIS', 'Use a declared tier basis.', lab.id);
     need((lab.tier === 'C') === (lab.mapKind === 'NONE'), 'TIER-C', 'Tier C is exactly the no-Challenge population.', lab.id);
-    need(lab.tier !== 'B' || lab.tierBasis === 'other exact Challenge', 'TIER-B', 'Tier B is reserved for other exact Challenge contracts.', lab.id);
+    need(lab.tier !== 'B' || lab.tierBasis === 'other Challenge', 'TIER-B', 'Tier B is reserved for Challenges whose win condition is not a Tier A cryptographic attack.', lab.id);
     need(lab.tier !== 'C' || lab.tierBasis === 'no Challenge', 'TIER-C-BASIS', 'Tier C rows use the no-Challenge basis.', lab.id);
-    need(lab.tier !== 'A' || ['signature / forgery', 'key / secret recovery', 'probability / bound', 'security-sensitive claim'].includes(lab.tierBasis), 'TIER-A-BASIS', 'Tier A needs its high-risk reason.', lab.id);
+    need(lab.tier !== 'A' || ['distinguishing attack', 'forgery / integrity attack', 'key / secret recovery', 'collision / preimage attack'].includes(lab.tierBasis), 'TIER-A-BASIS', 'Tier A needs its attack-win-condition reason.', lab.id);
+    const classified = classifyTier({ id: lab.id, mapKind: lab.mapKind });
+    need(lab.tier === classified.tier && lab.tierBasis === classified.tierBasis, 'TIER-POLICY', 'Tier must follow the declared Challenge win-condition policy.', lab.id);
     const ownership = ownerOf(lab.ownership);
     need(ownership.mode !== 'invalid', 'OWNERSHIP', 'Ownership is own, link: <stable-id>, none or pending-review.', lab.id);
     for (const track of TRACKS) {

@@ -212,17 +212,20 @@ rewrite the cryptography to accommodate the bridge or return an unresolved
 Promise as a Python answer.
 
 **Risk-tier acceptance.** The rollout map assigns every lab exactly one tier.
-Tier A includes signature, forgery and key/secret-recovery labs and any lab with
-a probability, bound or security claim a reader could misuse. It retains the
-full unit, kit, browser and accessibility treatment plus a source mutation for
-every condition that owns a rendered result. Tier B contains other Challenge
-labs: it requires the unit suite, Python kit, browser coverage, one applicable
-accessibility configuration and one source mutation of the oracle's win/lose
-check. Tier C is exactly the no-Challenge population and receives Further
-reading plus the Accuracy pass only. A Tier B lab promotes to A when source
-review finds a qualifying claim; never demote or relabel a row to excuse a
-failed gate. A link-only row keeps the substantive game's tier, while its direct
-owner supplies the oracle mutation evidence.
+Tier A is limited to Challenges whose win condition is a cryptographic attack
+succeeding: a forgery or integrity bypass, key/secret recovery, distinguishing,
+or collision/preimage result whose production checker could silently accept a
+wrong attack if one of its conditions broke. It retains the full unit, kit,
+browser and accessibility treatment plus a source mutation for every condition
+that owns the attack verdict. Tier B contains every other Challenge, including
+prediction, scenario and benign construction work: it requires the unit suite,
+Python kit, browser coverage, one applicable accessibility configuration and one
+source mutation of the oracle's win/lose check. A probability, bound or security
+claim in prose does not promote a lab to Tier A; the source review and Accuracy
+pass remain mandatory at every tier. Tier C is exactly the no-Challenge
+population and receives Further reading plus the Accuracy pass only. Never
+relabel a row to excuse a failed gate. A link-only row keeps the substantive
+game's tier, while its direct owner supplies the oracle mutation evidence.
 
 The shared panel, Worker runner, timeout recovery, sharing, accessibility
 behavior and Further reading renderer are tested and mutation-checked at their
@@ -309,9 +312,14 @@ states separate in the coverage map and fleet-check output.
 
 Research and accuracy review proceed by category in batches of about ten labs.
 Record the screened catalog rows, Unit Needs, direct searches, sections read,
-findings and blockers before implementation. Check every DOI for the batch in
-one machine run against the Crossref Works API; preserve explicit official
-verification for non-Crossref and genuine no-DOI sources.
+findings and blockers before implementation. Read at most five primary sources
+per lab, prioritizing the original paper, governing RFC/NIST specification and
+strongest relevant attack paper. A source reused within the same batch counts
+toward each lab's five-source cap but need not be reread. If five sources cannot
+settle a claim, record the missing evidence as an explicit blocker and move on.
+Check every DOI for the batch in one machine run against the Crossref Works API;
+on a Crossref 404, query the DataCite DOI API before recording a blocker.
+Preserve explicit official verification for genuine no-DOI sources.
 
 Keep one clean implementation commit per lab, but push each batch to `main`
 once, wait for Pages once and live-check the entire batch with one script. That

@@ -77,104 +77,24 @@ because the rule is only as good as the scanner's recall — every algorithm the
 scanner misses becomes a card falsely accused of overclaiming.
 
 **That is measured rather than asserted.** `node tools/catalog-recall.js` scores
-the scanner against `tools/fixtures/catalog/recall.json`, twelve labs whose truth
-was established by reading each README's claims and confirming them in that lab's
-own source — never from the scanner's own output, which would measure nothing and
+the scanner against `tools/fixtures/catalog/recall.json`, labs whose truth was
+established by reading each README's claims and confirming them in that lab's own
+source — never from the scanner's own output, which would measure nothing and
 report 100%. Two numbers, never averaged, because they fail for different reasons
-and are fixed by different work:
+and are fixed by different work: **recall**, of what a lab implements AND the
+vocabulary can name, how much the detection shapes find; **coverage**, of
+everything a lab implements, how much the vocabulary can name at all. Coverage's
+numerator IS recall's denominator, so a false fixture expectation moves both and
+can lift recall while the scanner finds nothing new — the shape to be suspicious
+of. Today: **recall 89.1% (57 of 64), 21 labs ok, all five miss classes resolved
+— MET.** The fixture is grown **as the work goes, not when the gate is in reach**
+— one assembled to clear a threshold measures the threshold — and sampled in
+sha1(slug) order so a larger fixture contains the smaller one. It measures
+recall, **not precision**: precision comes from the other direction, sampling
+anchors and reading the lines they point at.
 
-- **recall 89.1%** (57 of 64) — of what a lab implements AND the vocabulary can
-  name, how much the detection shapes find.
-- **coverage 94.1%** (64 of 68) — of everything a lab implements, how much the
-  vocabulary can name at all.
-
-On 2026-11-22 both denominators fell by one, because a fixture entry expected
-Ed25519 of a lab that does not implement it. Recall's numerator did not move
-(57/65 → 57/64). Coverage's numerator fell with its denominator (65/69 → 64/68)
-because coverage's numerator **is** recall's denominator — the count of
-in-vocabulary implementations. So recall rose without the scanner finding anything
-new, which is exactly the shape to be suspicious of — the reason it is not the
-suspicious case is in the Today paragraph, and it is that a source review had
-ruled the credit out two weeks earlier.
-
-The fixture is grown **as the work goes, not when the gate is in reach** — one
-assembled to clear a threshold measures the threshold. It went 12 → 20 labs
-before any of the fixes below, and recall fell 92.6% → 91.1% on the larger
-sample, which is what an honest extension is free to do. Round 2 also changed the
-sampling method to sha1(slug) order, because the original interval sampling is
-not stable under growth: change the count and every pick moves, so a bigger
-fixture would not contain the smaller one.
-
-It measures recall, **not precision**: the fixture is a verified subset, so a find
-it does not name is outside its scope rather than wrong. Precision comes from the
-other direction — sampling anchors and reading the lines they point at.
-
-**The gate criterion is written down instead of re-argued:** the chip rule may
-become a failing check at **recall ≥ 88% over ≥ 20 fixture labs**, with every
-known miss class closed or explicitly exempted — all three conditions, checked by
-the tool, because reporting MET on the two that are easy to compute would be the
-same quiet substitution this whole apparatus exists to catch.
-
-**The bar was 95% and moved to 88% on 2026-09-24, and the reason travels with the
-number.** 95% was set before anyone had looked at what the misses actually were.
-Measuring them showed the residue is labs whose source never writes the
-algorithm's name in executable code — a class no name-based scanner can close
-without reading comments as implementations, which would hand back the very false
-claims four cards were just corrected for. It is a bar changed because the
-measurement taught us something, not because a run would not pass; from outside
-those look identical unless the reason is recorded, so it is recorded in
-`catalog-recall.js` beside the constant. **The floor moved with it to 88%: raised
-when recall improves, never lowered again. Moving it a second time is the
-maintainer's call, not a tool's and not an agent's.**
-
-Today: **recall 89.1% (57 of 64), 21 labs ok, all five miss classes resolved —
-MET,** and `catalog-recall check` exits 0 in the daily fleet job. **The floor was
-NOT moved and the baseline was NOT re-recorded to get there**, which is the part
-that matters, because both were available and both were refused.
-
-This line read 87.7% and NOT MET from 2026-11-20 to 2026-11-22, and what cleared
-it was a correction to the FIXTURE's own expectation rather than anything about
-the scanner. The entry for `crypto-lab-frozen-heart` expected Ed25519 and its own
-`how` note said why — "imports RistrettoPoint and ed25519 from @noble/curves" —
-and both halves of that had become false: `group.ts:22` imports only
-`ristretto255`, `RistrettoPoint` at `:27` is a local alias, and no Ed25519
-signature operation exists in `src/`. A source review had already ruled the credit
-out on 2026-11-09. So the fixture and the review disagreed and the review was
-right; removing the expectation takes the denominator to 64 and recall to 89.1%,
-above the unchanged 0.88. **Note what this does and does not settle: it restores
-the coincidence of the two numbers rather than separating them.**
-
-The red it replaced was itself honest, and the reason is still worth carrying.
-**The lost find was removed BY A PERSON:** kem-trap's Fujisaki-Okamoto transform,
-ruled out on 2026-11-09 — the pin's own note records that the derivation HAD
-anchored it, at `src/ui/lab.ts:16`, and that the credit was removed because no
-executing line names the transform. So recall was charged for a decision the owner
-made, which is the measurement working rather than the scanner losing anything,
-and the run says so in those words instead of asserting "something that used to be
-found is no longer found".
-
-Every one of the seven current misses is classified from the scanner's own output
-and the pin table: **1 reviewed removal, 6 in declared exempted classes, and NONE
-in the only class that might be a detection gap (`not-named`)** — 3 comment-only
-(accumulator RSA, commit-gate P-256, ggh-trapdoor Babai rounding), 2
-reference-only (hqc-timing-break Repetition code, air-stream AES-CTR), 1
-protocol-partial (blind-hello TLS 1.3). The removal is kem-trap's. Frozen-heart's
-Ed25519 was the second removal while the fixture still expected it; it is now no
-miss at all, because nothing expects what the lab does not implement.
-
-**The floor is NOT raised to 89.1%, and that is a reading of the rule above rather
-than an omission.** "Raised when recall improves" is about the scanner improving;
-here the numerator never moved and a false expectation left the denominator. A
-floor lifted on a removal would make the next honest fixture extension fail, which
-is the reverse of what growing the fixture is for. Raising it is the maintainer's
-call, as moving it always is.
-
-**The mechanism defect that red exposed is FIXED as of 2026-11-23, and both gates
-now hold at once.** `check` used to gate on an absolute bar alone, so it could not
-express a DROP: it stayed red for as long as recall sat under the bar, whatever
-moved, including a find a person deliberately ruled out. One constant was doing
-two jobs and its own first line admitted it — *"the floor a regression is measured
-against, and the bar the gate is set at"*.
+**Two gates, and both are printed on every run — passing runs included, because
+the reason they once came apart unnoticed is that only one was ever printed:**
 
 ```
 FLOOR    88%     an absolute bar. Below it fails, whatever the history.
@@ -182,130 +102,89 @@ DROP     57/64   the last recorded measurement. Below it fails, however far
                  above the floor it sits.
 ```
 
-Both are checked, both are printed on every run — passing runs included, because
-the reason they came apart unnoticed is that only one was ever printed. **Keeping
-the floor absolute is what answers #532's own objection:** a baseline that is the
-*sole* gate is a number a re-record can move, and a re-record is cheaper than a
-scanner fix. That is why #519's "make BASELINE the only gate" was closed unmerged
-on 2026-11-22 and this is not it — a re-record can lower what the drop gate
-compares against and still cannot take recall under 88% without failing.
+Keeping the floor absolute is what stops a baseline becoming the sole gate: a
+re-record can move a baseline and is cheaper than a scanner fix. **Re-recording
+the baseline to clear a DROP is the one wrong remedy**, and the failure text names
+it; a legitimate re-record carries `previous`, `why`, `on` and `where`, so it is
+legible as a re-record rather than as a measurement. One test per gate, each being
+the case the other cannot catch (`tests/catalog-recall-two-gates.test.cjs`). The
+floor is **raised when recall improves, never lowered again** — and not raised on
+a correction that merely removed a false expectation, which would make the next
+honest fixture extension fail. Moving it is the maintainer's call, not a tool's
+and not an agent's.
 
-A re-record carries `previous`, `why`, `on` and `where`, so it is legible as a
-re-record rather than as a measurement. The failure text names the one wrong
-remedy — re-recording the baseline to clear a DROP — because it is the cheapest
-one available. One test per gate, each being the case the other gate cannot
-catch: above the floor but dropped must fail, below the floor with no drop must
-fail (`tests/catalog-recall-two-gates.test.cjs`). The older assertion that
-*"nothing may gate on the baseline"* is now wrong and was changed rather than
-deleted, with the reason in place, in `tests/catalog-recall-drop.test.cjs`.
-Moving the 88% bar remains the maintainer's call, not a tool's and not an agent's.
+**The gate criterion is written down instead of re-argued:** the chip rule may
+become a failing check at **recall ≥ 88% over ≥ 20 fixture labs**, with every
+known miss class closed or explicitly exempted — all three conditions, checked by
+the tool, because reporting MET on the two that are easy to compute would be the
+same quiet substitution this apparatus exists to catch. The bar was 95% until
+2026-09-24; it moved because measuring the misses showed the residue is labs whose
+source never writes the algorithm's name in executable code, a class no name-based
+scanner can close without reading comments as implementations.
 
-Met was permission, not obligation, and that still holds for the gate: turning
-the chip rule into a failing check would redden CI on the 23 chips across 19 labs
-it still flags, so dispositioning those comes first and the decision is the
-maintainer's.
+**Met is permission, not obligation.** Switching the gate on would redden CI on
+the 23 chips across 19 labs it still flags. Those 23 are dispositioned in
+`audits/CHIP-DISPOSITION-2026-10-20.md`, by reading each lab's source for the
+OPERATIONS rather than for the name, and **none of them is a demonstrable card
+defect**. Its longest-reaching finding is a limitation of the rule itself: judging
+each chip ALONE overturned on reading the whole chip SET, which is what a visitor
+reads, so **a card's marker is frequently a different chip in the same set** and a
+per-chip rule cannot see it. That applies to every future card, and it is the
+question to settle before the gate rather than after.
 
-**Those 23 have now been dispositioned, in `audits/CHIP-DISPOSITION-2026-10-20.md`,
-by reading each lab's source for the OPERATIONS rather than for the name. The
-result argues against switching the gate on: NONE of the 23 is a demonstrable
-card defect.** Twelve name something the lab really implements where no anchor is
-derivable — `rsBerlekampMassey` does not contain the string "Reed-Solomon", and
-`crypto-lab-accumulator` turned out to carry a real RSA accumulator (`modPow`
-×13, `hashToPrime`) behind a card credited only with a Merkle tree. One is a
-granularity mismatch (`AES-256-GCM` against a credited `AES-GCM`), one a
-primitive executed by a dependency (`bcrypt-forge` runs the real EksBlowfish
-schedule inside `bcryptjs`), and three are honestly qualified in words the marker
-vocabulary does not contain — `Shor Estimates` names a fidelity in plain English
-and `estimates` is not in the list.
+**Do not clear the unanchored-implementation class with reviewed anchors.** It
+looks like the established mechanism and it is the one route that must not be
+taken: an anchor resolves only if the term is named on the line, by the path, or
+by a declared structure, and the only lines that would resolve here are the
+COMMENTS — crediting an implementation to a comment is exactly what this file
+refuses, since it would hand back the very false claims four cards were corrected
+for. The honest options are a declared entailment relation (CKKS and BFV *are*
+RLWE schemes; HQC's decoder *is* concatenated RS + RM; GGH decryption *is* Babai
+round-off) or a named exemption of the kind NOT-SCANNED already has.
 
-**The finding with the longest reach is a limitation of the rule, and it was
-reached by getting it wrong first.** Judging each flagged chip ALONE — which is
-what the tool does — produced six cards that looked like they claimed
-constructions they do not build. Reading the whole chip SET, which is what a
-visitor reads, overturned five: `zk-arena` already chips **Comparison** beside
-`zk-STARK`, `isogeny-gate` chips **Castryck-Decru** beside `SIDH` (the attack
-that broke it, discussed in the same source file that implements CSIDH), and
-`pq-families`' flagged `Isogeny` is one of five sibling FAMILY names. So **a
-card's marker is frequently a different chip in the same set, and a per-chip rule
-cannot see it.** That applies to every future card, not only these three, and it
-is the question to settle before the gate rather than after.
+Five miss classes live in `catalog-recall.js` with what closes each. Three carry
+standing instructions:
 
-**Do not clear class A with reviewed anchors.** It looks like the established
-mechanism and it is the one route that must not be taken: an anchor resolves only
-if the term is named on the line, by the path, or by a declared structure, and
-none of those twelve implementation lines name their algorithm. The only lines
-that would resolve are the COMMENTS — and crediting an implementation to a
-comment is exactly what this file refuses, since closing that class by reading
-comments as implementations "would hand back the very false claims four cards
-were just corrected for". The honest options are a declared entailment relation
-(CKKS and BFV *are* RLWE schemes; HQC's decoder *is* concatenated RS + RM; GGH
-decryption *is* Babai round-off) or a named exemption of the kind NOT-SCANNED
-already has.
+- **vocabulary** — closed by a CHECK rather than a sample. A sampled "CLOSED" was
+  read as more than it said and hid **ZUC's absence from the vocabulary
+  entirely**, on a lab that hand-rolls it, depends on a package of that name and
+  chips it — neither credited with it nor judged by the chip rule, invisible in
+  both directions. `node tools/catalog-sync.js vocab` (folded into `catalog-sync
+  check`) fails any chip no term names whose lab **depends on a package of that
+  name**, across every card, and fails a term whose own NAME does not match its
+  own pattern (SM2, SM3, SM4 and ARIA were all in that state, so the chip rule
+  silently judged none of those cards). Never credit an algorithm on a **package
+  name alone**: `\bsm-?crypto\b` on SM2 published `crypto-lab-world-hashes`, which
+  imports only `sm3`, as implementing SM2. "Every chip must resolve" was measured
+  and rejected; the three non-algorithm survivors are declared in
+  `tools/catalog-chip-exempt.json`.
+- **protocol-identity** — partly closed by the `protocol` shape, which fires when
+  a lab declares **two** of a protocol's own message structures. The residue is
+  EXEMPTED, not chased: a lab naming only one is recorded as `protocol-partial`
+  and treated as no finding, because a shape that declines to claim must decline
+  to accuse. **Do not reopen it by writing a looser shape.** Three were tried and
+  each was measured into nonsense, and keying on the repo slug — the obvious idea
+  — would have `crypto-lab-hqc-timing` claiming HQC, the exact false claim four
+  cards were corrected for. The variants and what each produced are in
+  `catalog-recall.js` under `doNotReopen`, printed on every run.
+- **unnamed-implementation** — IRREDUCIBLE, the real ceiling, named and exempted
+  the way NOT-SCANNED is. A lab that computes an algorithm and never writes its
+  name in executable code is recorded `comment-only` and the chip rule treats it
+  as no finding — `crypto-lab-commit-gate` is the case cited for this exemption:
+  `src/pedersen.ts:132` names P-256 in a block comment beside the arithmetic. **The boundary is narrow on purpose: a name in a README or a UI
+  STRING does not exempt**, because that is a lab talking about an algorithm
+  rather than code annotated with it — including strings took the rule from 28
+  violations to 1.
 
-Five classes, in `catalog-recall.js` with what closes each:
-
-- **vocabulary** — CLOSED ON THE SAMPLE, and **the sample was never the fleet**.
-  This read "CLOSED for the sampled labs by `catalog-evidence.js gaps`" until
-  2026-09-29, which was true and was read as more than it said. `gaps` is a
-  REPORT someone has to open, and the claim rested on 20 labs. An audit of
-  Chinese-standard coverage then found **ZUC absent from the vocabulary
-  entirely**: `crypto-lab-air-stream` hand-rolls it in `src/zuc/zuc.ts`, depends
-  on `@li0ard/zuc` and chips `ZUC`, and because no term could NAME it the card
-  was **neither credited with it nor judged by the chip rule** — invisible in
-  both directions, on a lab the sample never reached. A missing term is not a
-  neutral absence; it is a card whose strongest claim nothing is checking.
-  What closes the class is a CHECK rather than a sample: `node
-  tools/catalog-sync.js vocab` (folded into `catalog-sync check`) fails on any
-  chip no term names whose lab **depends on a package of that name**, across all
-  208 cards. It also fails a term whose own NAME does not match its own pattern
-  — SM2, SM3, SM4 and ARIA were all in that state, so the chip rule silently
-  judged none of those cards — and any alternative that credits an algorithm on
-  a **package name alone**: `\bsm-?crypto\b` on SM2 did exactly that, and
-  `crypto-lab-world-hashes`, which imports only `sm3`, was published as
-  implementing SM2 with the import line as its anchor. On its first run the
-  check found a second real gap, **Kupyna**, by the same evidence. The
-  dependency-backed rule is the one that fails; "every chip must resolve" was
-  measured first and rejected (400 distinct chips match no term across 191
-  labs, almost all concepts like `Lattice` or standards like `FIPS 203`), and
-  the module-backed variant (73 findings) is a report, not a gate. The three
-  non-algorithm survivors are declared in `tools/catalog-chip-exempt.json`.
-- **protocol-identity** — PARTLY closed by the `protocol` shape, which fires when
-  a lab declares **two** of a protocol's own message structures with no dominant
-  non-verb prefix; four labs qualify. **The residue is EXEMPTED, not chased.** A
-  lab naming only one — `blind-hello` builds real TLS ClientHello structures and
-  names no second TLS message — is recorded as `protocol-partial` and treated by
-  the chip rule as no finding: a shape that declines to claim must decline to
-  accuse, or the scanner's caution becomes the card's fault.
-
-  **Do not reopen this by writing a looser shape.** Three were tried and each was
-  measured: substring matching on structure names gave 38 findings that were
-  mostly nonsense (`Envelope` put OPAQUE on an ECIES lab, `LeafNode` put MLS on
-  an LMS hash tree); single-structure matching claimed TLS for an SSH lab and for
-  an SRP file whose author borrowed the name; two structures with a *unanimous*
-  prefix still passed `pake-gate`. And keying on the repo slug — the obvious idea
-  — would have had `crypto-lab-hqc-timing` claiming HQC, which is the exact false
-  claim four cards were just corrected for. A rule that invents an HQC claim is
-  worse than one that misses blind-hello's TLS. The variants and what each
-  produced are in `catalog-recall.js` under `doNotReopen`, printed on every run.
-- **unnamed-implementation** — IRREDUCIBLE, the real ceiling, and now **named
-  and exempted the way NOT-SCANNED is**. Five of the six current misses are labs
-  that compute an algorithm and never write its name in executable code:
-  `commit-gate` does P-256 arithmetic and names the curve only in a comment
-  beside it. `catalog-evidence` records this as `comment-only` — the name is in
-  this lab's own **code files** and never in anything that executes — and the
-  chip rule treats it as no finding, so no accusation. **The boundary is narrow
-  on purpose: a name in a README or a UI STRING does not exempt**, because that
-  is a lab talking about an algorithm rather than code annotated with it.
-  Including strings was tried and took the rule from 28 violations to 1, since
-  these labs build their interfaces out of template literals full of algorithm
-  names. With comments alone it removes four genuine cannot-tell cases and leaves
-  the rule its teeth.
-- **non-typescript** — handled by NOT-SCANNED and exempted by the rule.
-- **vendored** — an anchor into a minified line proves nothing, so these are
-  unjudgeable rather than absent.
+**non-typescript** is handled by NOT-SCANNED and exempted by the rule, and
+**vendored** anchors into minified lines are unjudgeable rather than absent.
 
 `catalog-recall.js check` runs daily and fails on a DROP below the floor, so a
 scanner change that quietly stops finding things turns something red.
+
+The measurement history — every figure, when it moved, what moved it, and the
+reversals that were available and were refused — is `docs/catalog-recall.md`.
+Read it before changing a number here.
 
 Anchors are line numbers and line numbers rot, so
 `node tools/catalog-evidence.js verify` re-opens every one against the clones
@@ -317,7 +196,10 @@ review still covers its source. It runs in the daily fleet job, since
 its answer changes when a LAB changes rather than when this repo does.
 
 Eleven more checkers guard the sibling demo repos, and the fleet itself, rather than
-a file derived from `index.html`:
+a file derived from `index.html`. What follows is what each one guards and what you
+must not undo; the incident or measurement that made each rule necessary is
+`docs/fleet-checkers.md`, and `docs/maintenance-coverage.md` says where each one's
+reach ends.
 
 | Invariant | Checker |
 |---|---|
@@ -363,24 +245,16 @@ absence is never read as a claim that nothing else is there.
 GETs and has no write path, because a census that could edit access control would be a
 worse problem than the one it reports. It exists because
 `/branches/{branch}/protection` is **blind to repository rulesets** and answers 404 for
-a ruleset-protected branch with the same body it uses for an unprotected one. On
-2026-09-21 `crypto-lab-privacy-pass` was recorded as unprotected on the strength of
-that 404 — through three drafts of a lane brief and two corrections to its protection
-table — while in fact carrying an active ruleset requiring `build` and
-`verdict-coverage` with no bypass actors, making it the **strictest** branch in the
-fleet: it binds admins, which the `enforce_admins: false` labs do not. So a 404 from
-one endpoint never produces `none`; only both endpoints answering cleanly, both saying
-no, does. Anything else — an error, a rate limit, a missing repo, an unparseable body —
-is **UNREAD and fails the run**, because "could not look" must never read as "nothing
-there". `classic+ruleset` is reported as its own state rather than folded into either,
-for the same reason. Its denominator is declared, not discovered: the labs pinned in
+a ruleset-protected branch with the same body it uses for an unprotected one — which is
+how `crypto-lab-privacy-pass` was recorded as unprotected through three drafts of a lane
+brief while carrying the strictest branch in the fleet. **So a 404 from one endpoint never
+produces `none`; only both endpoints answering cleanly, both saying no, does.** Anything
+else — an error, a rate limit, a missing repo, an unparseable body — is **UNREAD and
+fails the run**, because "could not look" must never read as "nothing there".
+`classic+ruleset` is its own state rather than folded into either, for the same reason.
+Its denominator is declared, not discovered: the labs pinned in
 `tools/dispatch-census.json`. Surveyed 2026-10-20 across all 234: 3 classic, 1 ruleset,
-230 none, 0 UNREAD, in 23 seconds — the run that verified the scheduling credential
-before it was wired in. The one ruleset is `crypto-lab-privacy-pass`, the lab this
-checker exists for: its classic endpoint answers 404 "Branch not protected" while its
-rules endpoint returns `required_status_checks`, `deletion` and `non_fast_forward`. The
-previous survey (2026-09-22, 204 labs: 3 classic, 1 ruleset, 200 none) named the same
-four labs, so the 30 labs added since all carry `none`.
+230 none, 0 UNREAD.
 
 `deploy-sync`, `fleet-sync` and `protection-census` are the three checkers here that
 need the network and `gh`; each takes 20 to 30 seconds for the whole fleet, so none of
@@ -392,66 +266,42 @@ and `tools/fleet-check.js`: `fleet-sync`, `deploy-sync`, `gate-sync`, `dispatch-
 `theme-sync`, `catalog-evidence verify`, `catalog-recall check`, `lab-dates check` and
 `protection-census`. `catalog-evidence`, `catalog-recall` and `lab-dates` read the
 sibling clones rather than GitHub, and belong to the group for the same reason — their
-answers change when a LAB changes, not when this repo does. This sentence said five
-until 2026-09-27, when a depth audit asked whether the manual-versus-scheduled count was
-stale; it was, and by the additions made in this repository. The generated table in
-`README.md` was right throughout, which is the argument for generating it.
+answers change when a LAB changes, not when this repo does. They are the group whose
+answers change without anyone committing here: a lab can start serving a stale build, be
+published with no card, or have its branch protection altered on a day this repo sees no
+activity. Until 2026-09-23 every one of them ran only when somebody remembered, and five
+labs sat live and uncatalogued because nothing asked.
 
-**`protection-census` was the ninth, and joined on 2026-10-20 when its credential was
-created.** It had been out for a token reason rather than a design one:
-`secrets.GITHUB_TOKEN` is scoped to the repository the workflow runs in, so reading a
-sibling repo's branch protection answers `403 Resource not accessible by integration`,
-and the first scheduled run reported UNREAD for all 204 labs and filed it as a failure.
-It now reads `secrets.FLEET_READ_TOKEN`, a fine-grained PAT covering every
-`crypto-lab-*` repo with one permission — **Administration: Read-only**, which is where
-both branch protection and rulesets live, and which is all a read-only census needs. A
-classic PAT would work but wants `repo`, far broader than reading protection.
+`protection-census` reads `secrets.FLEET_READ_TOKEN`, a fine-grained PAT covering every
+`crypto-lab-*` repo with one permission — **Administration: Read-only**, where both
+branch protection and rulesets live, and all a read-only census needs.
+`secrets.GITHUB_TOKEN` is scoped to the repository the workflow runs in and answers `403
+Resource not accessible by integration`.
 
 **It is wired through `requires`, which is the part worth not undoing.** A checker in
 `CHECKERS` may declare a credential it needs; `fleet-check.js` runs it WITH that
-credential (everything else in the job authenticates as `GITHUB_TOKEN`, which is the
-right token for reading public sibling data and filing the issue, and is exactly the
-token that 403s here), and reports it as **NOT RUN** when the secret is absent — a third
-state, neither passing nor failing. The distinction is which subject the run cannot
-speak about: **no credential means it never asked**, which is a configuration gap in this
-repository, so reporting it as 234 UNREAD labs would restore the original false alarm
-against the wrong subject; **a credential that no longer works means it asked and was
-refused**, which is a real failure about real labs and stays loud. A fine-grained PAT
-EXPIRES, so the second case will come — rotate the secret, do not mute the checker.
-`node tools/fleet-check.js --selftest` asserts both directions of both halves, including
-that a checker declaring nothing keeps the ambient token: a guard that fired in both
-states would be as useless as none. They are the group whose answers change without
-anyone committing here — a lab can start serving a stale build, be published with no
-card, or have its branch protection altered on a day this repo sees no activity — and
-until 2026-09-23 every one of them ran only when somebody remembered. Five labs sat live
-and uncatalogued, and sixteen repositories had no topics, because nothing asked.
+credential — everything else authenticates as `GITHUB_TOKEN`, the right token for reading
+public sibling data and filing the issue — and reports it as **NOT RUN** when the secret
+is absent: a third state, neither passing nor failing. The distinction is which subject
+the run cannot speak about. **No credential means it never asked**, a configuration gap
+in this repository, so reporting it as 234 UNREAD labs would accuse the wrong subject; **a
+credential that no longer works means it asked and was refused**, a real failure about
+real labs, and stays loud. A fine-grained PAT EXPIRES, so the second case will come:
+**rotate the secret, do not mute the checker.** `node tools/fleet-check.js --selftest`
+asserts both directions of both halves.
 
 Four things about that runner are deliberate and worth not undoing. **Every checker runs
 even after one fails**, so a single failure cannot hide the other eight. **One issue per
 run** names every checker that failed, because six issues a week is how people learn to
 close them unread. **An open issue is reused and updated**, so the "failing since" date
-keeps counting instead of resetting each run — a failure that has stood for a month is the
-thing worth seeing. And since 2026-11-23 it **closes its own issue on a green run**, by
-owner instruction.
-
-That last one is a reversal, and the argument it reverses was a good one, so it is recorded
-rather than overwritten. This read *"it closes nothing: a checker passing once is not the
-same as a problem being dealt with, and that judgement is a person's"*, and the cost of
-acting on it got measured: **#235 stood open for 33 days and collected 34 weekly "still
-failing" comments**, and what it was reporting was the refusal queue — a list this file
-itself declares known-open and not a blocker. An issue nobody can close without a
-fleet-wide decision is one everybody scrolls past, which is the *same* failure the
-one-issue-per-run rule above exists to prevent, arriving from the other end.
-
-What the old behaviour was protecting survives in the close comment, which states what a
-green run does and does not establish — a queue someone cleared and a queue that is empty
-this week read identically to this job — and says that the next failure opens a **fresh**
-issue rather than reopening the closed one. So the run-to-run "failing since" continuity is
-given up deliberately, in writing, instead of disappearing for someone to notice later. A
-close that fails leaves the issue open and does **not** redden the run: the subject of this
-job is the fleet, not this repository's issue tracker. `fleet-check.js --selftest` asserts
-both directions, because a version that closed the issue on *every* run would pass the
-green case alone — and would close the issue reporting the failure.
+keeps counting instead of resetting. And since 2026-11-23 it **closes its own issue on a
+green run**, by owner instruction — a deliberate reversal, because the previous behaviour
+left one issue open for 33 days collecting 34 weekly "still failing" comments about the
+refusal queue, which this file declares known-open and not a blocker. The close comment
+carries what the old behaviour protected: what a green run does and does not establish,
+and that the next failure opens a **fresh** issue rather than reopening the closed one. A
+close that fails leaves the issue open and does **not** redden the run — the subject of
+this job is the fleet, not this repository's issue tracker.
 
 Running it by hand is still right after a cross-repo pass. Daily is the floor, not the
 cadence you should rely on — and it is daily rather than weekly because of what weekly
@@ -517,50 +367,27 @@ anything that has already disabled a gate; warnings are shapes that still ship t
 but are one edit from failing (two equal gates in separate files, an unscoped
 `cancel-in-progress` group on a workflow that has no `pull_request` trigger *yet*).
 
-**It finds a lab's deploy job by the publisher action that job uses**, and until
-2026-09-10 the only publisher it knew was the literal `actions/deploy-pages`.
-`crypto-lab-dilithium-reject` and `crypto-lab-elgamal-plain` published with
-`peaceiris/actions-gh-pages@v4` at the time, so they had no deploy job as far as the
-checker was concerned — not exempt from one rule, invisible to all of them, counted in the
-placid-looking *"3 with no Pages deploy"* line. Behind that skip both were already
-broken: each auto-merges with `gh pr merge --squash` and dispatches nothing, so the
-`GITHUB_TOKEN` merge raises no push event and `on: push` never fires, and each still
-carries the `actions: write   # required by the deploy dispatch` comment naming a
-dispatch that was never written. Making them visible moved the fleet from 193 judged
-labs / 15 failing to 195 / 17, with no other lab's output changing by a byte.
+**It finds a lab's deploy job by the publisher action that job uses**, and the publisher
+set is `PAGES_PUBLISHERS` in that file. When it knew only the literal
+`actions/deploy-pages`, the two labs then publishing with `peaceiris/actions-gh-pages`
+had no deploy job as far as the checker was concerned — not exempt from one rule,
+invisible to all of them, counted in a placid-looking *"3 with no Pages deploy"* line
+while both were already broken. The skipped labs are listed by name now: the bare count
+is what hid them.
 
-The publisher set is now `PAGES_PUBLISHERS` in that file. Two of its five entries
-were in use when it was written — `actions/deploy-pages` in 193 workflow files,
-`peaceiris/actions-gh-pages` in two, surveyed across all 248 on 2026-09-10; the other
-three are there so a lab adopting one gets judged rather than skipped.
+**`peaceiris/actions-gh-pages` stays in the set at zero users, and that is the point of
+the set** — it is there so a lab ADOPTING a publisher gets judged by every rule rather
+than skipped by all of them. Deleting an unused entry rebuilds the exact blindness above,
+at the moment the evidence for keeping it looks weakest. A repo with no publisher is read
+as having none (`crypto-lab-blind-oracle-api`, a Rust service with no page); an empty
+repository with no `origin/main` is UNREAD rather than counted as a non-user.
 
-**Both labs have since migrated, and the publisher count is now ONE.** Re-derived
-2026-10-06 from the `uses:` lines on each repo's own `origin/main` rather than from
-this paragraph: `actions/deploy-pages` in **227** repos, `peaceiris/actions-gh-pages`
-in **zero**. `crypto-lab-elgamal-plain` moved in its #17 (`6d5f308`) and
-`crypto-lab-dilithium-reject` in its #18 (`c73dcd1`), both on 2026-10-01, each to
-`actions/upload-pages-artifact` + `actions/deploy-pages`; each lab's `deploy.yml`
-opens with a comment saying what it used to do and why that broke. One repo has no
-publisher and is read as having none — `crypto-lab-blind-oracle-api`, the Rust
-service with no page — and **three are UNREAD rather than counted as non-users**:
-`crypto-lab-lfsr-forge`, `crypto-lab-rsa-small-roots` and `crypto-lab-sat-break`
-are empty repositories with no `origin/main`, so nothing was looked at and nothing
-may be concluded.
-
-**`peaceiris/actions-gh-pages` stays in `PAGES_PUBLISHERS` at zero users, and that
-is the point of the set.** It is there so a lab ADOPTING a publisher gets judged by
-every rule rather than skipped by all of them. Deleting the entry because nobody
-uses it today would rebuild the exact blindness described above, and would do it at
-the moment the evidence for keeping it looks weakest.
- A publisher
-outside that set is still not recognised, so one further rule closes the loop:
-**DEPLOY-UNRECOGNISED** fails a lab that auto-merges, has no publisher the checker
-knows, *and* whose repo slug a card in `index.html` links to as a live github.io page
-— the card being the evidence that a deploy exists to be judged. It is keyed on the
-card because a lab genuinely can publish nothing: `crypto-lab-blind-oracle-api` is a
-Rust service with no page and no card, and remains a fair skip. The rule matches no
-lab today; it exists so the next new publisher cannot arrive unseen. The skipped labs
-are now listed by name too — the bare count is what hid these two.
+A publisher outside that set is still not recognised, so one further rule closes the
+loop: **DEPLOY-UNRECOGNISED** fails a lab that auto-merges, has no publisher the checker
+knows, *and* whose repo slug a card in `index.html` links to as a live github.io page —
+the card being the evidence that a deploy exists to be judged, since a lab genuinely can
+publish nothing. The rule matches no lab today; it exists so the next new publisher
+cannot arrive unseen.
 
 `port-sync` guards the thing every mutation check in this fleet rests on. Playwright's
 `reuseExistingServer: !process.env.CI` means a local run that finds something already
@@ -580,34 +407,30 @@ tools/port-sync.js` reports and re-pins; the template now points at it instead o
 restating a range and a census that rot.
 
 `lab-dates` puts a month on every card — when the lab was added, and when its DEMO last
-changed — so a reader can see what is new without reading commit logs, and the catalog can be
-ordered newest-first. The whole design turns on one measurement, and the obvious field is the
-wrong one: on 2026-10-02 **217 of the 219 lab repositories had been pushed within seven days**,
-almost all of them grouped Dependabot bumps this fleet merges automatically. A card built on
-`pushed_at` would read "Updated Oct 2026" on nearly every card and carry no information while
-looking like it carried the most useful information on the page. `crypto-lab-schnorr-forge` is
-the case to hold: pushed 2026-10-01, last changed anything a visitor can see 2026-08-15.
+changed — so a reader can see what is new without reading commit logs, and the catalog can
+be ordered newest-first. The whole design turns on one measurement, and the obvious field
+is the wrong one: on 2026-10-02 **217 of the 219 lab repositories had been pushed within
+seven days**, almost all of them grouped Dependabot bumps this fleet merges automatically.
+A card built on `pushed_at` would read "Updated Oct 2026" on nearly every card and carry
+no information while looking like it carried the most useful information on the page.
 
 So "updated" is the newest commit that touched the demo, and it is defined by EXCLUSION —
-lockfiles, workflows, tests and **all markdown** are not the demo. Markdown is excluded for two
-reasons, and the weaker one is the usual drift argument: a scheduled task refreshes these
-READMEs on its own. The stronger one is that a card links to the lab's PAGE, so a file the
-built site never serves did not change what a visitor sees. Checked before excluding it: three
-labs keep a `.md` under `src/`, and no lab imports markdown into its source. Inclusion was
-tried first (`README.md` + `src/`, the pair `catalog-evidence` uses) and rejected because it
-misses `demos/<slug>/src`, `web-demo/src`, `crates/`, `native/` and `wasm/` — a lab with an
-unusual layout would have shown its creation date forever, which is this repository's recurring
-shape.
+lockfiles, workflows, tests and **all markdown** are not the demo. Markdown is excluded
+because a card links to the lab's PAGE, so a file the built site never serves did not
+change what a visitor sees (and because a scheduled task refreshes these READMEs on its
+own). Inclusion was tried first and rejected: `README.md` + `src/` misses
+`demos/<slug>/src`, `web-demo/src`, `crates/`, `native/` and `wasm/`, so a lab with an
+unusual layout would have shown its creation date forever.
 
-Three things about it are deliberate. A date that cannot be derived is **absent**, not guessed:
-no attribute is written, the card renders no line, and `check` names the lab — the same rule the
-teaching layer applies to citation years. A **shallow clone is refused by the writer as well as
-the checker**, because `git log` in a `--depth 1` clone answers confidently and wrongly, and a
-wrong date in a card is indistinguishable from a right one downstream; `crypto-lab-webauthn` was
-exactly that case on the first run. And the attributes go **after** the `href` on each card,
-because `readme-sync` and `catalog-sync` both match `data-category="…" href="…"` adjacent — the
-first version inserted before the href and took `catalog-sync` to "0 cards" and `readme-sync` to
-"Featured slug has no card", two generators quietly describing an empty catalog.
+Three things about it are deliberate. A date that cannot be derived is **absent**, not
+guessed: no attribute is written, the card renders no line, and `check` names the lab —
+the same rule the teaching layer applies to citation years. A **shallow clone is refused
+by the writer as well as the checker**, because `git log` in a `--depth 1` clone answers
+confidently and wrongly, and a wrong date in a card is indistinguishable from a right one
+downstream. And the attributes go **after** the `href` on each card, because `readme-sync`
+and `catalog-sync` both match `data-category="…" href="…"` adjacent — inserting before the
+href took `catalog-sync` to "0 cards" and `readme-sync` to "Featured slug has no card",
+two generators quietly describing an empty catalog.
 
 `dispatch-sync` asks the one question `gate-sync` cannot reach: not whether the
 gate is wired right, but whether — once a bump **has** merged itself — the
@@ -628,81 +451,51 @@ It asserts that **shape**, never a literal, because the labs that shipped the id
 first each wrote it differently and all of them are correct. Local-only and fast, so
 it belongs in the fast loop.
 
-`dispatch-comment-sync` owns the one thing `dispatch-sync` deliberately cannot
-judge: the paragraph above that dispatch explaining why the line is there. It is the
-only thing in the file that answers *"why dispatch, when there is an `on: push`
-deploy right above?"* — and the answer is that a `GITHUB_TOKEN` merge raises no push
-event, so that dispatch is the only thing that ships the bump. Deleting the
-paragraph and deleting the line it defends are the same edit six months apart. On
-2026-09-10 the fleet carried **36 wordings** of it; that was not agent drift, it
-pre-dated the auto-merge rewrite and had accumulated over months of one-lab-at-a-time
-edits, with nothing comparing any copy to any other. The generator now writes one
-canonical text into all 195 sites and `check` fails on any that differs, so the next
-variant turns something red instead of waiting to be noticed.
+`dispatch-comment-sync` owns the one thing `dispatch-sync` deliberately cannot judge:
+the paragraph above that dispatch explaining why the line is there. It is the only thing
+in the file that answers *"why dispatch, when there is an `on: push` deploy right
+above?"* — and the answer is that a `GITHUB_TOKEN` merge raises no push event, so that
+dispatch is the only thing that ships the bump. Deleting the paragraph and deleting the
+line it defends are the same edit six months apart. The generator writes one canonical
+text into all 195 sites and `check` fails on any that differs; the fleet carried **36
+wordings** of it before that, with nothing comparing any copy to any other.
 
-It reads **two shapes**, because the fleet has two: 194 labs put the dispatch inside
-the merge step's own run script with the rationale directly above that line, and
-`crypto-lab-attribute-gate` uses the cross-step shape `dispatch-sync` also accepts —
-flag exported to `$GITHUB_ENV`, a separate step guarding on `if: env.merged` with a
-one-line `run:` — where the rationale sits above that step's `- name:`, outside any
-block scalar. Reading only the first shape covered 194 of 195 and said nothing about
-the 195th. It also matches the dispatch **as a command, never as text**: 178 files in
-this fleet carry `actions: write   # … without it gh workflow run 403s`, and a loose
-match finds that line first, in the permissions block, far above the real dispatch.
+Three things it does are the reason it works, and each was a bug first. It reads **two
+shapes**, because the fleet has two — the dispatch inside the merge step's own run script,
+and the cross-step flag shape — and reading only the first covered 194 of 195 while saying
+nothing about the 195th. It matches the dispatch **as a command, never as text**, because
+178 files carry `actions: write   # … without it gh workflow run 403s` and a loose match
+finds that line first. And it normalises **one paragraph** and nothing else: per-repo
+paragraphs are preserved verbatim, a block where zero or two paragraphs make the
+no-push-event argument is **refused, not guessed at**, and an absent block **fails and is
+restored**, because treating absence as clean would make the checker silent about exactly
+the state that precedes the failure.
 
-It normalises **one paragraph** and nothing else. Per-repo comment paragraphs are
-preserved verbatim — the dispatch-filename note (the fleet dispatches `deploy.yml`,
-`pages.yml`, `deploy-pages.yml` *and* `ci.yml`, so that note is true of one repo and
-false of the next) and the flag-mechanism note six labs carry above the rationale. A
-comment block where zero or two paragraphs make the no-push-event argument is
-**refused, not guessed at**, and still fails `check`. So is a block whose closing
-claim is buried mid-line with prose after it, because the split that keeps that prose
-is line-granular and would otherwise drop it. An absent block **fails and is
-restored**: treating absence as clean would make the checker silent about exactly
-the state that precedes the failure. After the first pass 36 distinct blocks became
-**19** — one shared by 171 labs, one by the six that also explain the flag, one by
-two labs, and 16 one-offs. All 19 contain the identical canonical paragraph; the
-residue is entirely per-repo paragraphs kept on purpose. No executable line changed:
-the 13 distinct executable bodies hash identically before and after.
+**One wording fleet-wide is a bigger lever than 36 wrong ones, and it needed a second
+guard.** Nothing bound the wording to the facts it asserts, and inverting its load-bearing
+clause left `dispatch-proof.js` printing "37 passed, 0 failed", exit 0 — while
+`dispatch-sync check` went red only because the repos still held the OLD text, with a
+remedy line saying to run the writer. **Following that instruction writes the false
+sentence into ~195 repos**, after which every gate is green and the fleet documents the
+opposite of how it works.
 
-**One wording fleet-wide is a bigger lever than 36 wrong ones, and it needed a
-second guard.** Normalising that paragraph traded 36 small wrongnesses for one
-wording with a 195-repo blast radius, and nothing bound the wording to the facts it
-asserts. On 2026-09-10 an audit inverted its load-bearing clause — *"a
-workflow_dispatch through the API is not suppressed"* → *"is suppressed too"*, which
-is false and destroys the reasoning the whole mechanism rests on — and watched what
-happened: `dispatch-proof.js` printed **"37 passed, 0 failed", exit 0**.
-`dispatch-sync check` went red, but only because the 195 repos still held the OLD
-text, and its remedy line said `Fix with: node tools/dispatch-comment-sync.js`.
-Following that instruction writes the false sentence into ~195 repos, after which
-every gate is green and the fleet documents the opposite of how it works.
-
-`dispatch-claims.js` closes that. It reads `CANONICAL`, extracts each factual clause
-as a **proposition with a polarity**, re-derives the same proposition from the
-fleet's own YAML, and fails when the two disagree. The distinction that matters: it
-fails on a clause that becomes **false**, not one that changes **wording**. Reword
-*"is not suppressed"* to *"is honoured"* and it stays green; invert it and it fails,
-naming the clause and the evidence against it. A check that pinned the literal would
-be the frozen-prose failure one layer up — it would force the sentence to stay the
-same rather than stay true. It is deliberately honest about its own reach: whether
-GitHub really suppresses the push event of a `GITHUB_TOKEN` merge is platform
-behaviour, is **not** derivable from this fleet, and is printed as UNBOUND on every
-run rather than counted as checked. What *is* derived for that clause is its
-corollary — that no dispatch target has another trigger that would ship the merge
-anyway — and its polarity, by coherence with that derivation.
-
-The gate re-derivation behind *"the same gate-then-deploy pipeline"* **follows
-reusable-workflow calls**. `crypto-lab-pake-gate`'s deploy job needs `build`, and
-`build` is nothing but `uses: ./.github/workflows/browser-gate.yml`; a walk that
-stopped at the calling job would find no commands there, call that lab ungated, and
-report a **true** sentence false — inviting someone to "fix" it. 195/195 targets gate
-before they publish: 186 through `needs:`, 8 by fused step order, 1 through that
-reusable call.
-
-The writer is guarded at the point of use as well: `node tools/dispatch-comment-sync.js`
-now **refuses to write** while any clause is false, and its remedy line in
-`dispatch-sync` says what the writer *does* — propagates `CANONICAL` into ~195 repos —
+`dispatch-claims.js` closes that: it reads `CANONICAL`, extracts each factual clause as a
+**proposition with a polarity**, re-derives the same proposition from the fleet's own
+YAML, and fails when the two disagree. It fails on a clause that becomes **false**, not
+one that changes **wording** — reword *"is not suppressed"* to *"is honoured"* and it
+stays green; invert it and it fails, naming the clause and the evidence. A check that
+pinned the literal would force the sentence to stay the same rather than stay true. It is
+honest about its own reach: whether GitHub really suppresses the push event of a
+`GITHUB_TOKEN` merge is platform behaviour, is **not** derivable from this fleet, and
+prints as UNBOUND rather than counting as checked. The writer is guarded at the point of
+use as well — `dispatch-comment-sync` **refuses to write** while any clause is false, and
+its remedy line says what the writer *does*, propagate `CANONICAL` into ~195 repos,
 because a bare "fix with" is the exact place the false-sentence path is entered.
+
+Its gate re-derivation **follows reusable-workflow calls**: a walk that stopped at the
+calling job would find no commands in `crypto-lab-pake-gate`'s `build`, which is nothing
+but `uses: ./.github/workflows/browser-gate.yml`, call that lab ungated, and report a
+**true** sentence false — inviting someone to "fix" it.
 
 **A lab can also leave in silence, and that is the same defect one layer down.**
 Every count these checkers print is a count of labs they managed to **recognise**.
@@ -726,49 +519,32 @@ removing a lab therefore requires re-pinning: `node tools/dispatch-census.js wri
 then read the diff — that file is the only thing that remembers a lab used to be
 here.
 
-**Depth of assurance is audited, and the audit is generated.** `audits/DEPTH-AUDIT-2026-09-25.md`
-and its follow-up read the fleet by hand and are the reason `tools/depth-audit.js` can be
-narrow. Both stated their own limit: source-scan coverage is not dimension coverage, most
-labs carried `?` on the dimensions that weigh most, and neither would rank from partial
-scores. The generator derives those dimensions from an export of each remote default
-branch in `.scratch/` — never from the local clones, which carry uncommitted work — and
-records the sha so every anchor points at the commit that was read.
-
-It reuses the hand audit's published rubric rather than inventing a second scale:
+**Depth of assurance is audited, and the audit is generated.** `tools/depth-audit.js`
+derives each dimension from an export of each remote default branch in `.scratch/` —
+never from the local clones, which carry uncommitted work — and records the sha so every
+anchor points at the commit that was read. It reuses the hand audit's published rubric
+rather than inventing a second scale — `audits/DEPTH-AUDIT-2026-09-25.md` and its
+follow-up, which read the fleet by hand and are the reason this tool can be narrow:
 **T** ground truth 4, **I** independent check 4, **C** displayed claim 2, **N** negative
 test 2, **G** deploy gate 2, **H** limits 1.
 
-**A dimension that cannot discriminate does not stay in the score.** `C` first credited the
-PRESENCE of a `claims.spec.` file, and measuring it settled the matter: every lab with such
-a file was credited and every lab without one was not, so the column ranked nothing and
-inflated every score it appeared in. It now requires an assertion whose expected side is an
-EXPRESSION rather than a literal — a panel asserted to read `"0 hex digits differ"` is
-checked against a sentence someone typed, while one asserted equal to `digestBefore` is
-checked against the computation. Three false-credit shapes had to be excluded to make that
-test honest: an array of string literals, a trailing `{ timeout: … }` option read as an
-expected value, and argument capture that stops at the first `)` — which in
-`toContainText('… reproduce asconEncrypt() exactly')` sits inside the string and leaves an
-unterminated literal that reads as an expression. A `?` is excluded from BOTH the earned and the
-assessed weight, so an unknown is never averaged into a score. The seventh dimension —
-whether a test step runs and reports zero tests — is credited only on OBSERVED run output,
-which files cannot show; the generator reports the structural hazard instead and leaves the
-observed answer to the evidence that can establish it.
+Three of its rules generalise beyond it. **A dimension that cannot discriminate does not
+stay in the score** — `C` first credited the PRESENCE of a `claims.spec.` file, which
+credited every lab that had one and no lab that did not, so the column ranked nothing
+while inflating every score it appeared in; it now requires an assertion whose expected
+side is an EXPRESSION rather than a literal. **A `?` is excluded from BOTH the earned and
+the assessed weight**, so an unknown is never averaged into a score. And the seventh
+dimension — whether a test step runs and reports zero tests — is credited only on
+OBSERVED run output, which files cannot show, so the generator reports the structural
+hazard and leaves the observed answer to the evidence that can establish it.
 
-**It is calibrated against the hand audit rather than trusted.** Scoring the seven labs
-that audit named as references reproduced three of them on the first pass, and the
-disagreements were definitional, not arithmetic: this tool marks a dimension `0` where a
-careful reader left it `?`, and `0` is the stronger claim. The report carries that
-comparison, because a derivation that quietly disagrees with a careful hand read is worth
-seeing rather than tuning away. Two bugs came out of it — a fixture file named
-`vectors.ts` was never read because the path pattern wanted `vectors` as a whole directory,
-and the shared lexer was called with the view that blanks string contents, which hid every
-import path, test name and hex vector in the fleet.
-
-**What `+` on ground truth does not establish**: that the values were copied from the
-publication rather than reproduced from a validated implementation. `crypto-lab-kem-trap`
-is the case to know — its vectors file cites FIPS 203 and ACVP beside pinned hex and says
-in its own header that the bytes come from `@noble/post-quantum`, "which passes the NIST
-ACVP ML-KEM test suite". A strong provenance chain, and not a published vector.
+It is **calibrated against the hand audit rather than trusted**, and the report carries
+the comparison: it marks a dimension `0` where a careful reader left it `?`, and `0` is
+the stronger claim. **What `+` on ground truth does not establish** is that the values
+were copied from the publication rather than reproduced from a validated implementation —
+`crypto-lab-kem-trap` cites FIPS 203 and ACVP beside pinned hex whose own header says the
+bytes come from `@noble/post-quantum`. A strong provenance chain, and not a published
+vector.
 
 **A runnable tool is not necessarily a routine checker.** The generated README table
 lists commands with declared inputs and purposes; its footnote names support modules
@@ -783,7 +559,7 @@ worth carrying, not because they are the whole set:
 |---|---|
 | `tools/transform.mjs` | the rewriter that moved ~179 labs onto the flag idiom. Kept because it is the only precise statement of what was done to them. It **refuses rather than guesses** on any job that does not match the old construct exactly. |
 | `tools/dispatch-proof.js` | the evidence for both of the above, re-runnable: the validator passes the nine reference labs, fails the old construct, the transform turns one into the other and is idempotent, the injected `gh pr view` fault ships nothing under the old shape and ships under the new, the paragraph's claims are re-derived over all 230 live dispatch sites (A5) and **bound to that derivation clause by clause** (A7), and the permanent mutation set is replayed (M). 71 checks. |
-| `tools/dispatch-mutations.js` | the permanent mutation set, replayed on every proof run. Nine edits that MUST be caught and named: three that make a clause of `CANONICAL` false, three that make a lab vanish from the checkers, **M9, a clause reworded outside the polarity vocabulary, which must fail CLOSED**, **M7, a rewording that stays true and must stay green** — the control that stops the clause binding from degenerating into a wording pin — and **M8, the derivation itself going blind**, because every clause is supported by the *absence* of counter-evidence and a walk that saw nothing would report all three true over nothing. Fixtures live in `tools/fixtures/dispatch/mutations/`. Each mutation also asserts the unmutated baseline is clean, so a mutation that fails on both sides is reported as proving nothing rather than counted. **That control has now fired.** On 2026-10-15 the fleet mutations and R1 were proving nothing at all: `sibling-labs.js`'s canonical-identity rule keeps only a repository SOURCE, the fixtures were bare directory trees, and a fixture that cannot be enumerated is not a smaller fleet but NO fleet — the baseline read `{labs:0, autoMergeJobs:0, dispatchSites:0}` and all four reported "no failures at all — the lab vanished in silence". 14 of 71 checks. `git init` on the fixture is the fix, deliberately through the production discovery rule rather than by loosening it. Without the baseline assertion this would have read as eight green mutations. |
+| `tools/dispatch-mutations.js` | the permanent mutation set, replayed on every proof run. Nine edits that MUST be caught and named: three that make a clause of `CANONICAL` false, three that make a lab vanish from the checkers, **M9, a clause reworded outside the polarity vocabulary, which must fail CLOSED**, **M7, a rewording that stays true and must stay green** — the control that stops the clause binding from degenerating into a wording pin — and **M8, the derivation itself going blind**, because every clause is supported by the *absence* of counter-evidence and a walk that saw nothing would report all three true over nothing. Fixtures live in `tools/fixtures/dispatch/mutations/`. Each mutation also asserts the unmutated baseline is clean, so a mutation that fails on both sides is reported as proving nothing rather than counted — **a control that has already fired**, on fixtures that were bare directory trees and so enumerated as NO fleet rather than a smaller one; without it that would have read as eight green mutations (`docs/fleet-checkers.md`). |
 
 `transform.mjs` and `dispatch-comment-sync.js` had a real conflict, and the split is
 worth knowing: **transform.mjs owns the executable lines and each repo's own
@@ -806,7 +582,12 @@ for current. They remain in git history if a historical read is needed.
 
 ## Adding a new demo
 
-When the user says "add a new demo" or drops a new repo URL, do all of these:
+When the user says "add a new demo" or drops a new repo URL, do all of these.
+**The ordered procedure, with every generator, registry and check in the order
+that matters, is `docs/ADDING-A-LAB.md`** — read it rather than reconstructing
+the order from here. What follows is the hand-authoring reference it points back
+at: the card schema, the maps a card has to be wired into, and the files no
+generator owns.
 
 ### 1. Add a card to `index.html`
 
@@ -893,19 +674,46 @@ mistake rather than a choice, and the 10 are the only genuine drift.
 
 **c.** If the demo is a deployed, named, real-world protocol (TLS, Kerberos, PKI, Signal stack, KMS, WebAuthn, etc.): add the title to `REAL_WORLD_TITLES`. The JS auto-appends `REAL-WORLD SYSTEMS`.
 
-### 3. Regenerate `README.md`'s tables
-
-The All Demos table is **generated from the cards**, with the ` *(WIP)*` suffix
-derived from the card class. It mirrors the live catalog: one table per `SECTIONS` entry, in the page's own order,
-each row carrying the card's description, its live demo, its source repo and its
-chips, between the `readme-sync:all-demos` markers. A card missing from
-`TITLE_TO_SECTION` fails the run. Never hand-edit the rows; after any card change run:
+### 3. Run the generators, and hand-edit none of their output
 
 ```
-node tools/readme-sync.js
+node tools/catalog-evidence.js write   # the evidence attributes, from the lab's own source
+node tools/lab-dates.js                # data-added / data-updated, from created_at + git log
+node tools/level-sync.js               # data-level, from tools/lab-levels.json
+node tools/catalog-sync.js             # CATALOG.md
+node tools/readme-sync.js              # the README tables and the hero count
+node tools/teach-build.js              # teach/** and CITATION.cff
+node tools/news-build.js               # the catalog's What's new block, news/index.html, news/feed.xml
+node tools/findability.js              # head title/description/JSON-LD, index.md, llms-full.txt, sitemap.xml
+node tools/knowledge-map-sync.js write # LAST: it pins a hash of index.html, which the others rewrite
 ```
 
-`node tools/readme-sync.js check` verifies parity without writing; `.github/workflows/readme-sync.yml` runs it in CI.
+A new card is a new What's new item (from its `data-added-on`, which `lab-dates`
+writes, so run that first) and moves the lab count in the catalog's `<title>` and
+description; `news-build`, `findability` and `knowledge-map-sync` all have `check`
+modes in `readme-sync.yml`. The shared site header on every hub page is
+`tools/site-header.js`; a new hub page goes in its `PAGES` list, or is written by a
+generator that calls `blockFor()`.
+
+The All Demos table mirrors the live catalog — one table per `SECTIONS` entry, in
+the page's own order, each row carrying the card's description, its live demo, its
+source repo and its chips, with the ` *(WIP)*` suffix derived from the card class
+— between the `readme-sync:all-demos` markers. A card missing from
+`TITLE_TO_SECTION` fails the run.
+
+Without `lab-dates` the card carries no dates, sorts last under "Newest added" —
+exactly backwards for the newest lab — and `lab-dates check` fails it as carded
+but unpinned. A `--depth 1` clone is refused by the writer as well as the checker.
+
+`teach-build` carries a generated APA citation for **every** catalogued demo, so a
+new card puts `teach/index.html` out of date and `teach-build check` — which runs
+in CI — fails on the missing entry. Nothing under `teach/` mentions the new lab
+and the demo has no worksheet of its own, so this is not obvious from the card
+edit. The new citation carries **no year field**, and specifically not `(n.d.)`;
+see "The teaching layer" below for why that distinction is load-bearing. A demo
+built but not yet carded is cited as `*Name (built, uncatalogued)*`, which
+`concept-sync` treats as known backlog rather than a dangling citation — clear the
+marker when the card ships.
 
 ### 4. (Optional) Add to a Learning Path
 
@@ -917,13 +725,13 @@ If the demo fits the Developer / Cryptanalyst / Post-Quantum / Key Exchange jour
 python -m http.server 8765
 ```
 
-Open `http://localhost:8765/` and confirm:
-- New card appears in the intended section (search by demo name in the filter input).
-- Each `data-category` chip filters the card in.
-- `node tools/readme-sync.js check` reports the README tables in sync.
-- `node tools/theme-sync.js check` reports the new lab pinning one theme with no toggle.
-  It reads **every** page in the lab, not just the root `index.html` — a sub-page that boots
-  from `localStorage` or `prefers-color-scheme` instead of pinning a literal will fail it.
+Open `http://localhost:8765/` and confirm the new card appears in the intended
+section (search by demo name in the filter input) and that each `data-category`
+chip filters it in. `docs/ADDING-A-LAB.md` step 9 lists every check to run;
+`theme-sync check` is the one specific to a newly cloned lab, and it reads
+**every** visitable page in the lab, not just the root `index.html`, because a
+sub-page that boots from `localStorage` or `prefers-color-scheme` instead of
+pinning a literal will fail it.
 
 Then check the demo repo itself carries its dependency automation, because a lab without it
 opens **one pull request per dependency, forever** — ungrouped, this fleet reached 1,461 open
@@ -941,147 +749,73 @@ The last one is not optional bookkeeping: a merge made with `secrets.GITHUB_TOKE
 push event, so without an explicit dispatch the bump lands on `main` and the live site keeps
 serving the old build with nothing going red to say so.
 
-Those greps only prove the pieces are present, not that they are wired to each other, so
-finish with `node tools/gate-sync.js` and confirm the new lab is not named in the report.
-
-A newly cloned lab also has to be **pinned**, or `dispatch-sync check` fails it as
-`UNPINNED-LAB` — deliberately, because the same silence that hides a new lab hides a
-departed one. Run `node tools/dispatch-census.js write` and read the diff: one added row
-is right, a removed row is a lab that stopped being seen.
-Grep says `workflow_dispatch` is somewhere in the repo; `gate-sync` says the auto-merge
-actually dispatches a file that exists, with the permission to do it, after clearing the
-same gate the deploy depends on. **Read the report rather than the exit code while the
-fleet-wide fix is still landing** — `check` exits 1 on any lab, not just yours.
-
-Then `node tools/dispatch-sync.js check`, which judges the auto-merge step from the
-inside: the new lab must set a flag from the merge's own exit status and read it
-before dispatching, never re-query with `gh pr view`. That run also reports whether
-the new lab's dispatch carries the canonical rationale paragraph; if it does not,
-`node tools/dispatch-comment-sync.js` writes it. Copy the merge step from
-`crypto-lab-attestation-gate` and change only the dispatched filename to the one the
-new lab actually has.
+Those greps only prove the pieces are present, not that they are wired to each
+other, so finish with `node tools/gate-sync.js` and `node tools/dispatch-sync.js
+check` and confirm the new lab is named in neither report. `dispatch-sync` judges the
+auto-merge step from the inside: the new lab must set a flag from the merge's own exit
+status and read it before dispatching, never re-query with `gh pr view`. **Read the report
+rather than the exit code** — `check` exits 1 on any lab, not just yours. Copy the
+merge step from `crypto-lab-attestation-gate`, changing only the dispatched
+filename to the one the new lab actually has, and pin the clone with `node
+tools/dispatch-census.js write` or `dispatch-sync check` fails it as
+`UNPINNED-LAB`. Read that diff: one added row is right, a removed row is a lab
+that stopped being seen.
 
 A self-check script lives at the end of this file — copy it into a `node -e "..."` invocation to verify title coverage.
 
 ### 6. Sync the crypto-counsel corpus
 
-The **crypto-counsel** chatbot (sibling repo, `../crypto-counsel`) embeds a snapshot
-of every demo card in its `corpus.json` as `demo_crypto_lab_<slug>` entries. That
-snapshot does **not** update itself — a new demo here is invisible to the chatbot
-until its corpus entry is added. So for each new demo:
+The **crypto-counsel** chatbot (sibling repo, `../crypto-counsel`) embeds a
+snapshot of every demo card in its `corpus.json` as `demo_crypto_lab_<slug>`
+entries, and that snapshot does **not** update itself — a new demo here is
+invisible to the chatbot until its entry is added. `node tools/corpus-sync.js gen
+<slug> "<Demo Name>"` writes a skeleton seeded from the demo's README; the
+procedure around it is `docs/ADDING-A-LAB.md` step 10 and its "Corpus records"
+section. Five things nothing will check for you:
 
-1. Generate a skeleton seeded from the demo's README:
+- **The Live Demo link is the github.io form**, taken from the card's own `href`:
+  `https://systemslibrarian.github.io/crypto-lab-<slug>/`. The dev domain serves
+  this catalog page and per-demo subpaths under it 404. Earlier versions of this
+  file specified the dev-domain form, which is how 242 dead Live Demo links
+  accumulated before being repointed.
+- **`reviewed` is required, and `null` is its own value** — prose never checked
+  back against its lab, not a placeholder waiting for a date. The sibling's
+  `scripts/validate.mjs` fails a demo record without the field.
+- **The catalog OVERVIEW records are generated, never hand-edited**: `node
+  tools/corpus-sync.js overview --write`. `crypto_lab_readme` holds the section
+  index and Related Projects; `crypto_lab_<section>_readme` holds one line per
+  card for that section, in the README's order, carrying the Primitives cell
+  verbatim with its ` · ` separator — a chip can itself contain a comma. Record
+  ids are the page's `SECTIONS` **id**, never the label: a label can be reworded,
+  and the id is a schema the sibling keys on. `check` fails on drift in any
+  record of the family and on any record over 9000 chars, which is under the
+  sibling's `MAX_DOCUMENT = 10000` on purpose, because `MAX_CONTEXT` is shared
+  across up to five documents and the third or later can be handed less.
+- **`Related Projects:` is deliberately not derived**, and is hand-kept against
+  the hub README's facts: the sibling's validator fails any github.io URL in
+  corpus prose that is not the live site of a corpus DEMO, and Crypto Compare is
+  not one, so copying those lines verbatim would turn a green run here into a red
+  one next door.
+- **Write the corpus with `JSON.stringify`, never Python's `json.dumps`** —
+  `ensure_ascii` defaults to TRUE and turns every em dash and `·` into a
+  `\uXXXX` escape, 2,743 of them in one pass. The tool writes it correctly; the
+  hazard is a hand edit in between.
 
-   ```
-   node tools/corpus-sync.js gen <slug> "<Demo Name>"
-   ```
+The finished record is `{ "id": …, "text": …, "reviewed": null }`. House style for the
+prose, grounded in the demo's README: a 4-6 sentence "What It
+Is"; three "Use it to/for …, because …" bullets plus one "Do not use it …,
+because it is a demo app and does not provide hardened operational controls.";
+then the Live Demo paragraph. Appending the finished object also means bumping
+three counts in that repo's `README.md` — total entries, "N crypto-lab demo
+cards", and the `Demo slugs (N)` list, which carries every `demo_*` slug and so
+includes the standalone `snow2` and is one longer than the card count. The file is
+minified, single-line, with no trailing newline: preserve that. Do not append
+`TODO` placeholder text to the live corpus — refine the prose first.
 
-2. Fill in the `TODO` prose (What It Is, When to Use It, the Live Demo paragraph),
-   grounded in the demo's README — match the house style of existing entries
-   (4-6 sentence "What It Is"; three "Use it to/for …, because …" bullets plus one
-   "Do not use it …, because it is a demo app and does not provide hardened
-   operational controls."; Live Demo link pointing at the demo's own Pages site,
-   `https://systemslibrarian.github.io/crypto-lab-<slug>/`).
-
-   Use that github.io form, **not** `https://crypto-lab.systemslibrarian.dev/<slug>/`.
-   The dev domain serves this catalog page; per-demo subpaths under it 404. Earlier
-   versions of this file specified the dev-domain form, which is how 242 dead Live
-   Demo links accumulated across the corpus before being repointed. Every card's slug
-   is under the `crypto-lab-` prefix; the two github.io projects outside it, `snow2`
-   and `crypto-compare`, are linked from Related Projects rather than carded (Snow 2
-   moved there on 2026-09-22). Still take the URL from the card's `href` in
-   `index.html` rather than assembling it.
-
-3. Append the finished `{ "id": …, "text": …, "reviewed": null }` object to the
-   corpus array in `../crypto-counsel/corpus.json` (it is minified, single-line,
-   no trailing newline — preserve that), and bump the counts in that repo's
-   `README.md` (total entries, "N crypto-lab demo cards", and the
-   `Demo slugs (N)` list — that list carries EVERY `demo_*` slug, so it includes
-   the standalone `snow2` and is one longer than the card count).
-
-   **`reviewed` is required and `gen` now emits it.** crypto-counsel's
-   `scripts/validate.mjs` fails a demo record that has no `reviewed` field, and
-   `null` is its own value for prose never checked back against its lab — not a
-   placeholder waiting for a date. Six consecutive cardings shipped without it,
-   because this checklist did not mention it and `corpus-sync.js gen` did not
-   emit it; `corpus-sync check` compared slug SETS and so reported
-   `Missing from corpus (0)` throughout, and the omission surfaced only in the
-   other repository's CI. Both halves are fixed: `gen` emits the field, and
-   `corpus-sync check` now also names any record short a required one.
-
-4. Re-derive the catalog OVERVIEW records, a different subject from the
-   per-demo entries and the one thing here that was still kept by hand:
-
-   ```
-   node tools/corpus-sync.js overview --write
-   ```
-
-   The chatbot's account of what the catalog CONTAINS is a FAMILY of records:
-   `crypto_lab_readme` holds the section index and Related Projects, and
-   `crypto_lab_<section>_readme` holds one line per card for that section, in
-   the README's order, carrying the README's Primitives cell verbatim. Never
-   edit those lines by hand.
-
-   **It is split because one record could not be read.** Hand-kept, it had
-   drifted — on 2026-11-17 **36 of 258 lines named chips their card does not
-   carry** and one named the wrong kicker, with every check above it green,
-   because slug parity cannot see what a line SAYS. Generating it fixed that
-   and exposed the larger defect: at 25,619 chars it was two and a half times
-   `getContext()`'s `MAX_DOCUMENT = 10000` in crypto-counsel's `index.html`, so
-   **154 of its 258 lines never reached the model** — the record whose whole job
-   is saying what the catalog holds was answering about the first third of it,
-   and the `[Incomplete excerpt]` warning was the only sign. Measured before
-   and after on the same three questions: "Which catalog section is Attestation
-   Gate in?" retrieved no catalog record at all and never put that line in the
-   context; it now retrieves `crypto_lab_key_exchange_readme` first, whole.
-
-   `check` fails on drift in any record of the family **and on any record over
-   the cap**, which is 9000 rather than 10000 on purpose: `MAX_DOCUMENT` caps
-   one document while `MAX_CONTEXT = 24000` is shared across up to five, so the
-   third or later document can be handed less. The margin keeps a record whole
-   wherever `MAX_DOCUMENT` binds; it is not a promise about a crowded context,
-   which is a property of the context and not of the record. The sibling's
-   `scripts/validate.mjs` checks the same limit against its own constant, so
-   neither side can drift from the number it describes.
-
-   The chips keep the README's ` · ` separator rather than being re-joined with
-   `, `. `What Is PQC` is why: its chip `Size, Not Strength` contains a comma,
-   so the re-joined line read as five chips where the card carries four.
-
-   Records are named after the page's `SECTIONS` **id**, never the label: a
-   label can be reworded, and a corpus id is a schema the sibling's validator
-   and its `sourceChipHref` link rules both key on.
-
-   **`Related Projects:` is deliberately NOT derived, and that is a constraint
-   rather than an omission.** The hub README writes Crypto Compare as
-   `https://systemslibrarian.github.io/crypto-compare/`, and crypto-counsel's
-   `validate.mjs` fails any github.io URL in corpus prose that is not the live
-   site of a corpus DEMO — which that one is not. Copying those lines verbatim
-   would turn a green run here into a red one next door, so the record keeps the
-   `crypto-compare.systemslibrarian.dev` form and the four lines are hand-kept
-   against the README's facts. Two of them had drifted and were corrected on
-   2026-11-17 (Cipher Museum read "Thirteen halls, 140 exhibits" where the
-   README says "Thirteen halls plus the Foundations Annex, 174 exhibits"; Crypto
-   Compare read "PQ-safe" for "PQ-Safe"). The other two were byte-identical.
-
-   **Write the corpus with `JSON.stringify`, never Python's `json.dumps`.**
-   `ensure_ascii` defaults to TRUE, so a Python rewrite turns every em dash and
-   `·` into a `\uXXXX` escape — 2,743 of them in one pass on 2026-11-17, which
-   is the same defect that broke the byte-faithfulness guard once before. The
-   tool writes it correctly; the hazard is a hand edit in between.
-
-5. Confirm parity:
-
-   ```
-   node tools/corpus-sync.js check
-   ```
-
-   A clean run prints `Missing from corpus (0): []`, `Stale in corpus (0): []`,
-   `Records missing a required field (0): []` and
-   `Catalog overview record drifted (0): []` — the last one covers every record
-   in the family, its order, and its size.
-
-Do not append `TODO` placeholder text to the live corpus — refine the prose first.
+Finish with `node tools/corpus-sync.js check`, which must print `Missing from
+corpus (0): []`, `Stale in corpus (0): []`, `Records missing a required field (0):
+[]` and `Catalog overview record drifted (0): []` — the last covers every record
+in the family, its order and its size.
 
 ### 7. File the demo under its concept in `concept-coverage.md`
 
@@ -1116,50 +850,6 @@ For each new demo:
    ```
 
    A clean run prints `Cited but no card (0)` and `Carded but unmapped (0)`.
-
-### 7b. Date the new card
-
-```
-node tools/lab-dates.js
-```
-
-Reads the new repo's `created_at` and its newest commit that touched the demo, writes both as
-`data-added` / `data-updated` on the card, and re-pins `tools/lab-dates.json`. Without it the
-card carries no dates, sorts last under "Newest added" — which is exactly backwards for the
-newest lab in the catalog — and `lab-dates check` fails it as carded but unpinned.
-
-### 8. Regenerate the teaching layer
-
-`teach/index.html` carries a generated APA citation for **every catalogued demo**, so a new
-card puts that page out of date and `node tools/teach-build.js check` — which runs in CI —
-fails on the missing entry. It is not obvious from the card edit: nothing under `teach/`
-mentions the new lab, and the demo has no worksheet of its own.
-
-```
-node tools/teach-build.js
-```
-
-The new citation carries **no year field**, and specifically not `(n.d.)` — a demo with no
-`source_commit_date` in the record has no date on *this* side, which is a different claim
-from asserting none exists. See "The teaching layer" below for why that distinction is
-load-bearing.
-
-If a demo is built but its card is not landing yet, cite it as
-`*Name (built, uncatalogued)*` — `concept-sync` treats that as known backlog rather than a
-dangling citation. Clear the marker when the card ships.
-
-### 8b. Regenerate What's new and the machine-readable copies
-
-```
-node tools/news-build.js       # the catalog's What's new block, news/index.html, news/feed.xml
-node tools/findability.js      # head title/description/JSON-LD, index.md, llms-full.txt, sitemap.xml
-node tools/knowledge-map-sync.js write   # LAST: it pins a hash of index.html, which the two above rewrite
-```
-
-A new card is a new What's new item (from its `data-added-on`, so run 7b first) and moves
-the lab count in the catalog's `<title>` and description. All three have `check` modes in
-`readme-sync.yml`. The shared site header on every hub page is `tools/site-header.js`;
-a new hub page goes in its `PAGES` list, or is written by a generator that calls `blockFor()`.
 
 If nothing in the map fits the demo, say so rather than forcing a placement — that is a real
 signal the taxonomy needs a boundary moved, which is the user's call.

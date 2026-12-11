@@ -194,9 +194,14 @@ being seen, and is a finding rather than noise.
 ```sh
 node tools/catalog-sync.js
 node tools/readme-sync.js
-node tools/knowledge-map-sync.js write
 node tools/teach-build.js
+node tools/news-build.js
+node tools/findability.js
+node tools/knowledge-map-sync.js write   # last: it pins a hash of index.html
 ```
+
+`knowledge-map-sync` goes last because it pins a hash of `index.html`, which
+`readme-sync`, `teach-build`, `news-build` and `findability` all rewrite.
 
 **8. Hand-author what no generator owns.** Recompute all three counts **after**
 the pull in step 1 — never carry a figure over from before it:
@@ -214,6 +219,8 @@ node tools/readme-sync.js check
 node tools/catalog-sync.js check
 node tools/concept-sync.js check
 node tools/llms-sync.js check
+node tools/news-build.js check
+node tools/findability.js check
 node tools/knowledge-map-sync.js check
 node tools/teach-build.js check
 node tools/level-sync.js check
@@ -243,7 +250,8 @@ git add index.html README.md CATALOG.md concept-coverage.md llms.txt \
         LEVELS-REVIEW.md CITATION.cff knowledge-map/catalog.json \
         tools/catalog-reviewed.json tools/lab-levels.json \
         tools/lab-dates.json tools/playwright-ports.json \
-        tools/dispatch-census.json teach/
+        tools/dispatch-census.json teach/ \
+        news/index.html news/feed.xml index.md llms-full.txt sitemap.xml
 git diff --cached --name-only
 ```
 
@@ -354,6 +362,71 @@ So `index.html` is simultaneously the input every view derives from **and** a
 generated artifact. Editing one of those attributes by hand looks like editing
 the source of truth and is reverted by the next generator run. The pin files are
 the real source for lab metadata; the card is their rendering.
+
+## Corpus records
+
+`../crypto-counsel/corpus.json` holds two different subjects. The **per-demo**
+records (`demo_crypto_lab_<slug>`) are hand-written prose from a `corpus-sync gen`
+skeleton. The **catalog overview** is a FAMILY of generated records —
+`crypto_lab_readme` for the section index and Related Projects, and
+`crypto_lab_<section>_readme` for one line per card in that section, in the
+README's order — written by `node tools/corpus-sync.js overview --write` and never
+by hand. `CLAUDE.md` step 6 carries the rules; this section carries why each one
+is there.
+
+**Why the overview is one record per section.** Hand-kept, it had drifted: on
+2026-11-17, **36 of its 258 lines named chips their card does not carry** and one
+named the wrong kicker, with every check above it green, because slug parity
+cannot see what a line SAYS. Generating it fixed that and exposed the larger
+defect — at 25,619 characters it was two and a half times `getContext()`'s
+`MAX_DOCUMENT = 10000` in crypto-counsel's `index.html`, so **154 of its 258 lines
+never reached the model**. The record whose whole job is saying what the catalog
+holds was answering about the first third of it, and the `[Incomplete excerpt]`
+warning was the only sign. Measured before and after on the same three questions:
+"Which catalog section is Attestation Gate in?" retrieved no catalog record at all
+and never put that line in the context; it now retrieves
+`crypto_lab_key_exchange_readme` first, whole.
+
+**The size cap is 9000, not 10000, on purpose.** `MAX_DOCUMENT` caps one document
+while `MAX_CONTEXT = 24000` is shared across up to five, so the third or later
+document can be handed less. The margin keeps a record whole wherever
+`MAX_DOCUMENT` binds; it is not a promise about a crowded context, which is a
+property of the context and not of the record. The sibling's
+`scripts/validate.mjs` checks the same limit against its own constant, so neither
+side can drift from the number it describes.
+
+**Chips keep the README's ` · ` separator** rather than being re-joined with `, `.
+`What Is PQC` is why: its chip `Size, Not Strength` contains a comma, so the
+re-joined line read as five chips where the card carries four.
+
+**Record ids are the page's `SECTIONS` id, never the label.** A label can be
+reworded; a corpus id is a schema the sibling's validator and its `sourceChipHref`
+link rules both key on.
+
+**`Related Projects:` is hand-kept against the hub README's facts, and cannot be
+derived from it.** crypto-counsel's `validate.mjs` fails any github.io URL in
+corpus prose that is not the live site of a corpus DEMO, and the hub README writes
+Crypto Compare as `https://systemslibrarian.github.io/crypto-compare/` — which is
+not a corpus demo. Copying those lines verbatim would turn a green run here into a
+red one next door, so the record keeps the `crypto-compare.systemslibrarian.dev`
+form. Two of the four lines had drifted and were corrected on 2026-11-17 (Cipher
+Museum read "Thirteen halls, 140 exhibits" where the README says "Thirteen halls
+plus the Foundations Annex, 174 exhibits"; Crypto Compare read "PQ-safe" for
+"PQ-Safe"). The other two were byte-identical.
+
+**`reviewed` is required, and `null` is its own value** — prose never checked back
+against its lab, not a placeholder waiting for a date. Six consecutive cardings
+shipped without the field, because the checklist did not mention it and
+`corpus-sync gen` did not emit it; `corpus-sync check` compared slug SETS and so
+reported `Missing from corpus (0)` throughout, and the omission surfaced only in
+the other repository's CI. Both halves are fixed: `gen` emits the field, and
+`check` names any record short a required one.
+
+**Write the file with `JSON.stringify`, never Python's `json.dumps`.**
+`ensure_ascii` defaults to TRUE, so a Python rewrite turns every em dash and `·`
+into a `\uXXXX` escape — 2,743 of them in one pass on 2026-11-17, the same defect
+that broke the byte-faithfulness guard once before. The tool writes it correctly;
+the hazard is a hand edit in between.
 
 ## Known hazards
 

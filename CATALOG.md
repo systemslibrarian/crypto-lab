@@ -1157,7 +1157,7 @@ A lab in *italics* references the algorithm without implementing it.
 #### RSA
 
 - **Implemented by:** [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) `src/crypto/selftest.ts:20`; [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) `js/sigma.js:334`; [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/) `src/rsa/textbook.ts:21`; [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) `src/jwk.ts:7`; [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/) `src/rsa.ts:156`; [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) `src/blind.ts:39`; [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) `src/rekey.ts:101`; [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) `src/certificateless.ts:252`; [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/) `src/attacks/lowe-attack.ts:26`; [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) `src/jwt/keys.ts:46`; [DNSSEC Chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/) `src/dnssec/crypto.ts:78`; [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/) `src/schemes/rsa-textbook.ts:84`; [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) `src/core/der.ts:114`; [PQ Chooser](https://systemslibrarian.github.io/crypto-lab-pq-chooser/) `src/bench/runner.ts:326`; [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/) `src/crypto/lock.ts:40`; [RSA Small Roots](https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/) `src/simulator/oracle.ts:23`; [SAML Binding](https://systemslibrarian.github.io/crypto-lab-saml-binding/) `src/saml/keys.ts:31`
-- **Also referenced by:** *Quantum Vault KpqC*, *Corrupted Oracle*, *BB84*, *Shor*, *Grover*, *Shadow Vault*, *Dilithium Seal*, *Kyber Vault*, *Iron Serpent*, *Shamir Gate*, *SPHINCS+ Ledger*, *Biham Lens*, *Downgrade Wire*, *Curve Lens*, *Format Ward*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *Ed25519 Forge*, *GG20 Wallet*, *PKI Chain*, *Harvest Vault*, *LLL Break*, *OPAQUE Gate*, *VRF Gate*, *Curve448*, *ECDSA Forge*, *ElGamal Plain*, *Hybrid Sign*, *NTRU Classic*, *PQ Rotation*, *PQ TLS Handshake*, *Scloud+ Vault*, *Envelope KMS*, *Jevil*, *HQC Timing*, *PQ Families*, *Key Exchange*, *SSH Handshake*, *Broken Trust*, *Time-Lock Puzzle*, *Timing Side-Channel*, *TLS Handshake*, *VDF*, *Entropy Collapse*, *Credential Veil*, *Power Trace*, *Lattice Gentle*, *Accumulator*, *Beacon Lock*, *Simon's Period*, *Attestation Gate*, *Factor Forge*, *Privacy Pass*, *Covert Channel Studio*, *Function Key*, *HTTPS Padlock*, *Prime Witness*, *Residue Gate*, *AKE Ladder*, *Clock Arithmetic*, *Dedup Vault*, *Honey Encryption*, *Cold Boot*, *Enclave Breach*
+- **Also referenced by:** *Quantum Vault KpqC*, *Corrupted Oracle*, *BB84*, *Shor*, *Grover*, *Shadow Vault*, *Dilithium Seal*, *Kyber Vault*, *Iron Serpent*, *Shamir Gate*, *SPHINCS+ Ledger*, *Biham Lens*, *Downgrade Wire*, *Curve Lens*, *Format Ward*, *McEliece Gate*, *BIKE Vault*, *HQC Vault*, *Ed25519 Forge*, *GG20 Wallet*, *PKI Chain*, *Harvest Vault*, *LLL Break*, *OPAQUE Gate*, *VRF Gate*, *Curve448*, *ECDSA Forge*, *ElGamal Plain*, *Hybrid Sign*, *NTRU Classic*, *PQ Rotation*, *PQ TLS Handshake*, *Scloud+ Vault*, *Envelope KMS*, *Jevil*, *HQC Timing*, *PQ Families*, *Key Exchange*, *SSH Handshake*, *Broken Trust*, *Time-Lock Puzzle*, *Timing Side-Channel*, *TLS Handshake*, *VDF*, *Entropy Collapse*, *Credential Veil*, *Power Trace*, *Lattice Gentle*, *Accumulator*, *Beacon Lock*, *Simon's Period*, *Attestation Gate*, *Factor Forge*, *Privacy Pass*, *Covert Channel Studio*, *Function Key*, *HTTPS Padlock*, *Prime Witness*, *Residue Gate*, *AKE Ladder*, *Clock Arithmetic*, *Dedup Vault*, *Honey Encryption*, *Cold Boot*
 
 #### SM2
 
@@ -2091,14 +2091,14 @@ that asks for a decision.
 system but implement no named algorithm in this index. N/A is a reviewed
 finding, not the automatic scanner's answer to a miss.
 
-**UNKNOWN (4)** — every file this scanner reads was read and no algorithm was
+**UNKNOWN (3)** — every file this scanner reads was read and no algorithm was
 derivable, with no source review resolving whether that is an intentional model or
 a missed implementation. Do not treat this as N/A.
 
-**NOT-SCANNED (0)** — the lab implements its cryptography in a language this
+**NOT-SCANNED (1)** — the lab implements its cryptography in a language this
 scanner does not read, so there is no finding either way. `could not look` is not
 `nothing there`, and collapsing the two would publish "implements nothing" about source
-nobody opened.
+nobody opened. `crypto-lab-enclave-breach` (Python:9)
 
 **Partially unread (12)** — some bundled source or binary remains opaque
 to this index; the algorithm list is a floor rather than a total.
@@ -6128,10 +6128,9 @@ Taher ElGamal's 1985 encryption: fresh randomness every time, multiplying cipher
 Compare page-fault traces from two programs that compute the same result inside a modelled enclave. See which access patterns vary with the secret and which stay fixed.
 
 - **Card topics (discovery only):** Page-Fault Traces, Access Patterns, Data-Oblivious Code — labels do not establish what any section runs.
-- **Implements:** UNKNOWN — scanner found no named algorithm; source review still needed
-- **Source review:** [0f11319078ce](https://github.com/systemslibrarian/crypto-lab-enclave-breach/commit/0f11319078ce35ba9b12ba25a2a647fca3d1ad08) — AI-assisted source review. README.md:69 links to a different lab on timing. This lab measures page-fault sequences.
-- **References:** RSA
-- **Attacks shown:** Side-channel (unspecified) `src/ui/scopePanel.ts:22`
+- **Implements:** **NOT-SCANNED** — this lab's implementation is in Python:9, which this scanner does not read. No finding either way.
+- **Source review:** [ce37f8591cd1](https://github.com/systemslibrarian/crypto-lab-enclave-breach/commit/ce37f8591cd1eb321812e7f69c07c04d7a9547af) — Read the complete exact-main README, enclave model, leaky and oblivious modular-exponentiation schedules, page observer, recovery engine, Python trace Challenge, tests, worksheets and visible limitations. The lab executes a controlled page-fault side-channel model: its untrusted operating system observes page numbers or a projected count and distinguishes secret exponents without reading enclave memory. Fault injection appears only in a T-SGX reading note, the timing phrase is a link to another lab, RSA is comparison prose and SHA-256 appears only in tooling/reference context; none is executed here. Re-reviewed through ce37f8591cd1eb321812e7f69c07c04d7a9547af on 2026-12-11. The shared Distinguish Challenge preserves the model and independently sampled fair bit, base and modulus while moving student execution into a dedicated Python Worker. The literature pass scopes the T-SGX statement to synchronous transaction aborts under its assumptions. The pre-existing recovery decoder edge remains blocked: complete traces distinguish exponents 0 and 1, and a fully erased observation supports zero known bits. This does not change the valid full-trace, unequal-count, equal-count or oblivious Challenge predictions, and the card does not claim real SGX, constant-time JavaScript or general hardware side-channel resistance.
+- **Attacks shown:** Side-channel (unspecified) `src/attack/trace-challenge.ts:50`
 - **Standards body:** —
 - **Implementation:** UNKNOWN
 - **Exhibit map:** NOT REVIEWED — no source-backed panel inventory yet; inspect the current lab before ruling out a concept.

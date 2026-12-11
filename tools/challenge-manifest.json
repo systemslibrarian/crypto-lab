@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "b70dc397e2070adbd567bd55bd5c68230b006202",
+    "mapBlob": "9e7c794cfaf9e24e080d81bf2bf318b0944faa2c",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -428,18 +428,46 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/",
       "order": 11,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Intermediate",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL18476",
+            "doi": "10.1109/sp.2015.45",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "EP2016-0086",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2016/086",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL14013",
+            "doi": "10.14722/ndss.2017.23193",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL4518",
+            "doi": "10.14722/ndss.2018.23239",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
@@ -447,9 +475,68 @@
         "sectionKey": "enclave-breach",
         "blocker": "Owner decision requested: distinguish exponent 0 from 1 from the existing full page traces and report zero known bits when all observations are lost; preserve schedules, vectors and Challenge predictions."
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af",
+        "assets": [
+          {
+            "path": "assets/index-DCNhFXxE.css",
+            "sha256": "af739ae8bda6422a7ae2455fb0fa815bfc66e5594e4ba29890b4c7dcfa774ef6"
+          },
+          {
+            "path": "assets/index-JzEfs7rH.js",
+            "sha256": "cb440eb1d52e0c540bec688d5b11ed761fd825c367c372bf275ff41f1dde8a4a"
+          },
+          {
+            "path": "assets/runtime-B4UelFS7.js",
+            "sha256": "9ed393aa9ff5603d3dc377a2194af460ed701f7540b26d004a5b11d2abe04866"
+          },
+          {
+            "path": "assets/student-challenge-CVgb8RGr.js",
+            "sha256": "0a72bf08b42acf8739672a1400482d1606a533d2410f583d03623345f935eff2"
+          },
+          {
+            "path": "assets/student-challenge-CrbdNxsJ.css",
+            "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
+          },
+          {
+            "path": "enclave-breach-python-kit.zip",
+            "sha256": "e76abc85745ce8b39b088a39bd5b4d6bd2b5c2c95711d8e323e3982d5366046b"
+          },
+          {
+            "path": "index.html",
+            "sha256": "9518208ddf2a6a3e8f66ba7613a7a4351d0499956a401b3112a164e28941c474"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "hidden-bit",

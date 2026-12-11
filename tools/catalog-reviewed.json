@@ -2457,14 +2457,23 @@
     "note": "AI-assisted source review. src/ui/meaningPanel.ts:22 places side-channel-assisted modeling outside scope. Its fitted models use challenge-response pairs."
   },
   "crypto-lab-enclave-breach": {
-    "commit": "0f11319078ce35ba9b12ba25a2a647fca3d1ad08",
-    "range": "0f11319078ce35ba9b12ba25a2a647fca3d1ad08..0f11319078ce35ba9b12ba25a2a647fca3d1ad08",
-    "reviewed": "2026-11-24",
-    "reason": "Initial scoped review of scanner credits at the first catalog registration.",
+    "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af",
+    "range": "0f11319078ce35ba9b12ba25a2a647fca3d1ad08..ce37f8591cd1eb321812e7f69c07c04d7a9547af",
+    "reviewed": "2026-12-11",
+    "reason": "Re-read every changed hunk from the prior catalog pin through the deployed shared-Python Challenge, Further reading and accuracy migration. Changed source paths read: src/attack/trace-challenge.test.ts, src/attack/trace-challenge.ts, src/main.ts, src/reading.test.ts, src/reading.ts, src/student-challenge.ts, src/style.css, src/ui/loginPanel.ts, src/ui/obliviousPanel.ts and src/ui/scopePanel.ts. The range standardizes the existing trace game instead of adding a second one, adds independent browser/Python fixtures and one reading data source, qualifies the T-SGX scope statement and preserves the original exponentiation, page schedules, observer and recovery engine. The recovery decoder's exponent-zero edge remains an explicit blocked Accuracy decision rather than being silently changed.",
+    "addAttacks": [
+      "Side-channel (unspecified)@src/attack/trace-challenge.ts:50"
+    ],
     "remove": [
+      "Fault injection",
       "Timing side-channel"
     ],
-    "note": "AI-assisted source review. README.md:69 links to a different lab on timing. This lab measures page-fault sequences."
+    "removeReferences": [
+      "RSA",
+      "SHA-256"
+    ],
+    "note": "Read the complete exact-main README, enclave model, leaky and oblivious modular-exponentiation schedules, page observer, recovery engine, Python trace Challenge, tests, worksheets and visible limitations. The lab executes a controlled page-fault side-channel model: its untrusted operating system observes page numbers or a projected count and distinguishes secret exponents without reading enclave memory. Fault injection appears only in a T-SGX reading note, the timing phrase is a link to another lab, RSA is comparison prose and SHA-256 appears only in tooling/reference context; none is executed here. Re-reviewed through ce37f8591cd1eb321812e7f69c07c04d7a9547af on 2026-12-11. The shared Distinguish Challenge preserves the model and independently sampled fair bit, base and modulus while moving student execution into a dedicated Python Worker. The literature pass scopes the T-SGX statement to synchronous transaction aborts under its assumptions. The pre-existing recovery decoder edge remains blocked: complete traces distinguish exponents 0 and 1, and a fully erased observation supports zero known bits. This does not change the valid full-trace, unequal-count, equal-count or oblivious Challenge predictions, and the card does not claim real SGX, constant-time JavaScript or general hardware side-channel resistance.",
+    "reviewedCommit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
   },
   "crypto-lab-verifiable-ballot": {
     "commit": "c5e48a0a65738b756a49d21b0f5b7d8366014774",

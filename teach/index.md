@@ -60,6 +60,7 @@ Students write Python for a lab’s stated task and test it in the browser. The 
 Guess a hidden bit using the game’s permitted oracle queries.
 
 - [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/#challenge) Intermediate
+- [Enclave Breach](https://systemslibrarian.github.io/crypto-lab-enclave-breach/#challenge) Intermediate
 - [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) Advanced
 - [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/#challenge) Beginner
 - [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/#challenge) Intermediate

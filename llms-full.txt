@@ -3621,7 +3621,7 @@ Measure reliability and uniqueness in a simulated arbiter PUF, then compare them
 - Categories: ATTACKS, PRIVACY
 - Topic: Enclave side channels
 - Tags: Page-Fault Traces, Access Patterns, Data-Oblivious Code
-- Implements: UNKNOWN
+- Implements: NOT-SCANNED
 - Added: 2026-11-23
 
 Compare page-fault traces from two programs that compute the same result inside a modelled enclave. See which access patterns vary with the secret and which stay fixed.

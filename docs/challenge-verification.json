@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-11T11:58:11.194Z",
+  "recordedAt": "2026-12-11T12:41:50.509Z",
   "proxyConfigured": false,
-  "mapBlob": "b70dc397e2070adbd567bd55bd5c68230b006202",
-  "manifestSha256": "622b18ff1ecd329a017c3808f0133e1ae2a4173bb9cd8105246548996ba6e0f1",
+  "mapBlob": "9e7c794cfaf9e24e080d81bf2bf318b0944faa2c",
+  "manifestSha256": "e9d4c9cf039b87081666e0c59ff12a7aef7479a2da174fc9e61c9ee4157e673c",
   "checkerSha256": "d3405868fec4e7bd0e4f7d01755041c8128103fe4d2da75c35ce024ed0526cdc",
   "scope": 269,
   "tracks": {
@@ -10,10 +10,10 @@
       "denominator": 269,
       "states": {
         "planned": 192,
-        "legacy-awaiting-migration": 11,
+        "legacy-awaiting-migration": 10,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 8,
+        "completed": 9,
         "not-applicable": 58
       },
       "outstanding": [
@@ -60,11 +60,6 @@
         {
           "id": "elgamal-plain",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "enclave-breach",
-          "state": "legacy-awaiting-migration",
           "blocker": null
         },
         {
@@ -1037,11 +1032,11 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 261,
+        "planned": 260,
         "completed-pending-recheck": 0,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 8
+        "completed": 9
       },
       "outstanding": [
         {
@@ -1086,11 +1081,6 @@
         },
         {
           "id": "elgamal-plain",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "enclave-breach",
           "state": "planned",
           "blocker": null
         },
@@ -3865,6 +3855,154 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-aes-modes/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "835d4a2c2f5862e11b658c05b045597a417e9846"
+        }
+      ]
+    },
+    {
+      "id": "enclave-breach",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "CL18476",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1109/sp.2015.45",
+                    "text": "doi:10.1109/sp.2015.45"
+                  }
+                ]
+              },
+              {
+                "id": "EP2016-0086",
+                "links": [
+                  {
+                    "href": "https://eprint.iacr.org/2016/086",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL14013",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.14722/ndss.2017.23193",
+                    "text": "doi:10.14722/ndss.2017.23193"
+                  }
+                ]
+              },
+              {
+                "id": "CL4518",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.14722/ndss.2018.23239",
+                    "text": "doi:10.14722/ndss.2018.23239"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1109/sp.2015.45",
+                "text": "doi:10.1109/sp.2015.45"
+              },
+              {
+                "href": "https://doi.org/10.14722/ndss.2017.23193",
+                "text": "doi:10.14722/ndss.2017.23193"
+              },
+              {
+                "href": "https://doi.org/10.14722/ndss.2018.23239",
+                "text": "doi:10.14722/ndss.2018.23239"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/assets/index-DCNhFXxE.css",
+          "sha256": "af739ae8bda6422a7ae2455fb0fa815bfc66e5594e4ba29890b4c7dcfa774ef6",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/assets/index-JzEfs7rH.js",
+          "sha256": "cb440eb1d52e0c540bec688d5b11ed761fd825c367c372bf275ff41f1dde8a4a",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/assets/runtime-B4UelFS7.js",
+          "sha256": "9ed393aa9ff5603d3dc377a2194af460ed701f7540b26d004a5b11d2abe04866",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/assets/student-challenge-CVgb8RGr.js",
+          "sha256": "0a72bf08b42acf8739672a1400482d1606a533d2410f583d03623345f935eff2",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/assets/student-challenge-CrbdNxsJ.css",
+          "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/enclave-breach-python-kit.zip",
+          "sha256": "e76abc85745ce8b39b088a39bd5b4d6bd2b5c2c95711d8e323e3982d5366046b",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/index.html",
+          "sha256": "9518208ddf2a6a3e8f66ba7613a7a4351d0499956a401b3112a164e28941c474",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
         }
       ]
     },

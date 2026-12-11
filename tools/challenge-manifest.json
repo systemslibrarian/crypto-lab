@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "c7dc35961bdcef235f84a4aec03645ea8b84ae88",
+    "mapBlob": "7c8ff8621d008709dc043e8eef8835794126a085",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -785,28 +785,107 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/",
       "order": 15,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Beginner",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "attack-challenge",
+          "student-adversary"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "TP021",
+            "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL968",
+            "doi": "10.1007/978-3-642-20728-0_2",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL967",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2012/383",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL964",
+            "doi": "10.1007/978-3-662-48000-7_23",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "otp-vault",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf",
+        "assets": [
+          {
+            "path": "assets/index-BAVRVcHP.css",
+            "sha256": "108fcc457de8356bfbbdffc467f89a3d9b7312c2473128fda35f267c5ffd3cb8"
+          },
+          {
+            "path": "assets/index-BIh7bC5f.js",
+            "sha256": "bbee421a4acb59c53e590f7e3982197d6f55e829f6a2f1945ed5d00fc93b89ef"
+          },
+          {
+            "path": "assets/runtime-laFzbIGj.js",
+            "sha256": "482d4f340d0ba1ef31e7109ab14cb6f08798f5dd801dd59438a3134f62a39ac8"
+          },
+          {
+            "path": "index.html",
+            "sha256": "8ac0399ad196d72c61d623c5e9019560fdc0e40aa83f41502b317c3c70aa4f27"
+          },
+          {
+            "path": "otp-vault-python-kit.zip",
+            "sha256": "de6ac8e25094cb6550f75db4856755d6ecae3b477dab856732c18277aa29876d"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#app > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "patron-shield",

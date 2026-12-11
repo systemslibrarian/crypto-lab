@@ -2303,7 +2303,7 @@ Protect a short secret with threshold secret sharing and Korean post-quantum cry
 - Categories: POST-QUANTUM, SIGNATURES
 - Topic: Korean PQC
 - Tags: AIMer, NTRU+, KpqC, Lattice
-- Implements: AIMer, NTRU+, SHAKE
+- Implements: AIMer, NTRU+, SHA-256, SHAKE
 - Standards bodies: NIST
 - Added: 2026-09-21
 

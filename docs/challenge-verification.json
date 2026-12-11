@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-11T09:18:55.588Z",
+  "recordedAt": "2026-12-11T10:42:50.940Z",
   "proxyConfigured": false,
-  "mapBlob": "c7dc35961bdcef235f84a4aec03645ea8b84ae88",
-  "manifestSha256": "cb864f65fe177e596fead804723d8838333eb80578403be63cebc6a4fcc58c18",
+  "mapBlob": "7c8ff8621d008709dc043e8eef8835794126a085",
+  "manifestSha256": "1849ff4f10fd8551294a6a2ceb522264c0b48f1f5cebe4c076a31de659d831b5",
   "checkerSha256": "d3405868fec4e7bd0e4f7d01755041c8128103fe4d2da75c35ce024ed0526cdc",
   "scope": 269,
   "tracks": {
@@ -10,10 +10,10 @@
       "denominator": 269,
       "states": {
         "planned": 192,
-        "legacy-awaiting-migration": 13,
+        "legacy-awaiting-migration": 12,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 6,
+        "completed": 7,
         "not-applicable": 58
       },
       "outstanding": [
@@ -75,11 +75,6 @@
         {
           "id": "ot-gate",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "otp-vault",
-          "state": "legacy-awaiting-migration",
           "blocker": null
         },
         {
@@ -1047,11 +1042,11 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 263,
+        "planned": 262,
         "completed-pending-recheck": 0,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 6
+        "completed": 7
       },
       "outstanding": [
         {
@@ -1111,11 +1106,6 @@
         },
         {
           "id": "ot-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "otp-vault",
           "state": "planned",
           "blocker": null
         },
@@ -2374,10 +2364,10 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 257,
+        "planned": 256,
         "in-progress": 0,
         "blocked": 8,
-        "completed": 4
+        "completed": 5
       },
       "outstanding": [
         {
@@ -2442,11 +2432,6 @@
         },
         {
           "id": "ot-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "otp-vault",
           "state": "planned",
           "blocker": null
         },
@@ -4276,6 +4261,142 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html",
           "sha256": "a796d36794ad5def6b4b81c1d804b19ff4496f33a9ea0d7963ef5f924ad7c9d4",
           "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        }
+      ]
+    },
+    {
+      "id": "otp-vault",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "TP021",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x",
+                    "text": "doi:10.1002/j.1538-7305.1949.tb00928.x"
+                  }
+                ]
+              },
+              {
+                "id": "CL968",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-642-20728-0_2",
+                    "text": "doi:10.1007/978-3-642-20728-0_2"
+                  }
+                ]
+              },
+              {
+                "id": "CL967",
+                "links": [
+                  {
+                    "href": "https://eprint.iacr.org/2012/383",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL964",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-662-48000-7_23",
+                    "text": "doi:10.1007/978-3-662-48000-7_23"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x",
+                "text": "doi:10.1002/j.1538-7305.1949.tb00928.x"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-642-20728-0_2",
+                "text": "doi:10.1007/978-3-642-20728-0_2"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-662-48000-7_23",
+                "text": "doi:10.1007/978-3-662-48000-7_23"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-otp-vault/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/assets/index-BAVRVcHP.css",
+          "sha256": "108fcc457de8356bfbbdffc467f89a3d9b7312c2473128fda35f267c5ffd3cb8",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/assets/index-BIh7bC5f.js",
+          "sha256": "bbee421a4acb59c53e590f7e3982197d6f55e829f6a2f1945ed5d00fc93b89ef",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/assets/runtime-laFzbIGj.js",
+          "sha256": "482d4f340d0ba1ef31e7109ab14cb6f08798f5dd801dd59438a3134f62a39ac8",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/index.html",
+          "sha256": "8ac0399ad196d72c61d623c5e9019560fdc0e40aa83f41502b317c3c70aa4f27",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/otp-vault-python-kit.zip",
+          "sha256": "de6ac8e25094cb6550f75db4856755d6ecae3b477dab856732c18277aa29876d",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf"
         }
       ]
     },

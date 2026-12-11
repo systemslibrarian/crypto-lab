@@ -1,0 +1,29 @@
+{
+  "lab": "otp-vault",
+  "sourceCommit": "d5f9f094e827e924ba3a8d3f00aba0413d6f3bbf",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "initialReferencedAssets": {
+    "baseline": {
+      "rawBytes": 136107,
+      "gzipBytes": 42870
+    },
+    "accepted": {
+      "rawBytes": 178087,
+      "gzipBytes": 56004
+    },
+    "delta": {
+      "rawBytes": 41980,
+      "gzipBytes": 13134
+    }
+  },
+  "deferredRuntime": {
+    "rawBytes": 13437868,
+    "gzipBytes": 6308449
+  },
+  "downloadOnlyKit": {
+    "path": "otp-vault-python-kit.zip",
+    "rawBytes": 17837,
+    "sha256": "de6ac8e25094cb6550f75db4856755d6ecae3b477dab856732c18277aa29876d"
+  }
+}

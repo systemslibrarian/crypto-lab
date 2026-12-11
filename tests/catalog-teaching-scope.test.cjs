@@ -1514,7 +1514,7 @@ function checkBookReviewScope(source) {
   assert.ok(!implementationsFor(source, 'crypto-lab-pki-chain').includes('ML-DSA'),
     'PKI Chain presents FIPS 204 reference sizes; it does not sign with ML-DSA');
   const pki = source.match(/<a class="project-card"[^>]*href="https:\/\/systemslibrarian\.github\.io\/crypto-lab-pki-chain\/"[^>]*>/)?.[0] ?? '';
-  assert.match(pki, /data-comment-only="[^"]*ML-DSA@src\/main\.ts:180(?:\s|\")/);
+  assert.match(pki, /data-comment-only="[^"]*ML-DSA@src\/main\.ts:181(?:\s|\")/);
 }
 
 test('book-review cards credit executed attacks and primitives, not related reading', () => {
@@ -1528,7 +1528,7 @@ test('book-review scope rejects false credits and losing a real CBC experiment',
     ['crypto-lab-otp-vault', 'attacks', 'Chosen-plaintext attack@src/ui/perfectSecrecyPanel.ts:63'],
     ['crypto-lab-nonce-collision', 'attacks', 'Padding oracle@README.md:73'],
     ['crypto-lab-matsui-line', 'attacks', 'Fault injection@README.md:102'],
-    ['crypto-lab-pki-chain', 'implements', 'ML-DSA@src/main.ts:180'],
+    ['crypto-lab-pki-chain', 'implements', 'ML-DSA@src/main.ts:181'],
   ];
   for (const [slug, field, falseCredit] of alterations) {
     const cardPattern = new RegExp('<a class="project-card"[^>]*href="https://systemslibrarian\\.github\\.io/' + slug + '/"[^>]*>');

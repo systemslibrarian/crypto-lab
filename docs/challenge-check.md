@@ -28,6 +28,26 @@ For Further reading, record the ordered Master Catalog Paper IDs and either each
 
 The initial/navigational Challenge checks require the shared heading, below-hero callout, control order, kind and level, Python default, real textarea, polite result status, exact release markers, fixed exceptions, and working new/legacy anchors. Navigation must not download Pyodide before Run. Link-only callouts are checked on initial load and in each applicable view, followed by their owning live panel.
 
+## Batch research and deployment checks
+
+Each research batch has one JSON source packet listing every selected DOI or official no-DOI source. Run it once with:
+
+```sh
+node tools/crossref-batch-check.js docs/challenge-batches/<batch>-sources.json \
+  --json docs/challenge-batches/<batch>-crossref.json
+```
+
+DOI rows pin the expected Crossref title, ordered authors, venue, volume, issue, pages and year. A genuinely absent Crossref field is explicit in `crossrefMissing`; a non-DOI row uses an HTTPS official URL and records how the official metadata was checked. The command retries transient Crossref failures, fails on metadata drift and writes the API record it actually observed.
+
+After the batch's individual clean commits are pushed and the manifest pins the resulting builds, one deployment file lists each stable ID, tier and exact 40-character lab commit. Wait for and verify all Pages sites in one run:
+
+```sh
+node tools/challenge-batch-check.js docs/challenge-batches/<batch>-deploy.json \
+  --wait-minutes 20 --json docs/challenge-batches/<batch>-live.json
+```
+
+The batch check uses one browser and retry window, exercises the same page/navigation/reading assertions as the fleet checker, and hashes every declared file below the lab's Pages base. It requires final Challenge, Further reading and Accuracy states appropriate to the tier. It does not narrow or replace `challenge-check.js`; rerun the canonical whole-fleet command after batch bookkeeping.
+
 ## Accuracy findings
 
 A completed accuracy pass has one explicitly marked section and one complete disposition table in `docs/accuracy-findings.md`:

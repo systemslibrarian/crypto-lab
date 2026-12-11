@@ -211,6 +211,25 @@ oracle, awaiting asynchronous operations through supported runtime APIs. Never
 rewrite the cryptography to accommodate the bridge or return an unresolved
 Promise as a Python answer.
 
+**Risk-tier acceptance.** The rollout map assigns every lab exactly one tier.
+Tier A includes signature, forgery and key/secret-recovery labs and any lab with
+a probability, bound or security claim a reader could misuse. It retains the
+full unit, kit, browser and accessibility treatment plus a source mutation for
+every condition that owns a rendered result. Tier B contains other Challenge
+labs: it requires the unit suite, Python kit, browser coverage, one applicable
+accessibility configuration and one source mutation of the oracle's win/lose
+check. Tier C is exactly the no-Challenge population and receives Further
+reading plus the Accuracy pass only. A Tier B lab promotes to A when source
+review finds a qualifying claim; never demote or relabel a row to excuse a
+failed gate. A link-only row keeps the substantive game's tier, while its direct
+owner supplies the oracle mutation evidence.
+
+The shared panel, Worker runner, timeout recovery, sharing, accessibility
+behavior and Further reading renderer are tested and mutation-checked at their
+shared source once. Per-lab consumers supply and own only the game contract,
+oracle, fixtures and reading data. They test their integration and tier-specific
+oracle conditions; they do not repeat the shared module's mutation matrix.
+
 Each execution is bound to an immutable run identifier and input snapshot.
 An actual code or parameter change retires the old result, explains why it is
 stale and names **Run**. Re-selecting the same value or receiving an unchanged
@@ -285,6 +304,23 @@ unit and browser tests, confirm referenced exhibits exist, assert visible
 initial-load placement and exact DOI text/href agreement, and keep the lab's
 unmarked-verdict audit clean. Keep Challenge, Further reading and Accuracy pass
 states separate in the coverage map and fleet-check output.
+
+### 2.3 Rollout batch cadence
+
+Research and accuracy review proceed by category in batches of about ten labs.
+Record the screened catalog rows, Unit Needs, direct searches, sections read,
+findings and blockers before implementation. Check every DOI for the batch in
+one machine run against the Crossref Works API; preserve explicit official
+verification for non-Crossref and genuine no-DOI sources.
+
+Keep one clean implementation commit per lab, but push each batch to `main`
+once, wait for Pages once and live-check the entire batch with one script. That
+check must cover the page, the declared deployed commit and every pinned
+base-path asset. Update the hub map, checker, teaching pages, progress and
+accuracy ledgers and the crypto-counsel corpus once per batch. A batch report
+names its labs and tiers, discrepancies fixed/blocked/no-change, tests added and
+live URLs verified. These batching rules change cadence, not any lab's assigned
+acceptance criteria or the final fleet denominator.
 
 ---
 
@@ -707,6 +743,12 @@ is gone *and* that the page says it was retired; the `[hidden]` probe from §4.1
 guard** — re-selecting the same value must NOT retire a fresh verdict.
 
 ### 4.1c Prove the tests bite — mutation discipline (REQUIRED)
+
+Apply this section at the risk tier recorded in §2.1. Tier A runs the full
+per-condition discipline below. Tier B runs it once against the oracle's actual
+win/lose source check. Tier C has no Challenge mutation. Conditions implemented
+by the shared Challenge/Worker/reading modules are mutation-checked in the
+shared package once; consumer labs mutate only their own game/oracle conditions.
 
 A green suite is not evidence until you have watched it fail. Before trusting any test:
 

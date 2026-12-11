@@ -1,0 +1,29 @@
+{
+  "lab": "vigenere-break",
+  "sourceCommit": "a69b31dac043a7c56c0bb90780af4320daf3ea31",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "initialReferencedAssets": {
+    "baseline": {
+      "rawBytes": 134969,
+      "gzipBytes": 44248
+    },
+    "accepted": {
+      "rawBytes": 177525,
+      "gzipBytes": 57520
+    },
+    "delta": {
+      "rawBytes": 42556,
+      "gzipBytes": 13272
+    }
+  },
+  "deferredRuntime": {
+    "rawBytes": 13437873,
+    "gzipBytes": 6308452
+  },
+  "downloadOnlyKit": {
+    "path": "vigenere-break-python-kit.zip",
+    "rawBytes": 20938,
+    "sha256": "50302a5e4dee6bbdec43b668b8f95ec06648a8e725cf0bb65be1baa93b177f4a"
+  }
+}

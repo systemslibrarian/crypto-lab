@@ -75,6 +75,7 @@ Create a fresh forgery accepted by the game.
 Recover the key, plaintext or secret named in the task.
 
 - [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
+- [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
 
 ### Build
 

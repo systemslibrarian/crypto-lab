@@ -1488,7 +1488,7 @@ function checkBookReviewScope(source) {
   // must not become credits for attacks executed by the card's own lab.
   const executed = {
     'crypto-lab-ec-point-arithmetic': ['Brute force', 'Discrete log'],
-    'crypto-lab-vigenere-break': ['Frequency analysis'],
+    'crypto-lab-vigenere-break': ['Frequency analysis', 'Key recovery'],
     'crypto-lab-otp-vault': ['Known-plaintext attack', 'Nonce reuse'],
     'crypto-lab-nonce-collision': [
       'Birthday bound', 'Chosen-plaintext attack', 'IV reuse', 'Key recovery', 'Nonce reuse',

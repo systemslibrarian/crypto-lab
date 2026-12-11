@@ -192,8 +192,8 @@
    "addedOn": "2026-04-12",
    "updated": "2026-12",
    "addedFrom": "2026-04-12T18:58:27Z",
-   "updatedFrom": "2026-12-10T18:33:32-05:00",
-   "updatedCommit": "727e154d6ee18195444859da87a1071302c5c0e4"
+   "updatedFrom": "2026-12-11T04:48:18-05:00",
+   "updatedCommit": "6ee8ecfdae0580c23a5c63d855b59955de16939d"
   },
   "crypto-lab-blind-oracle": {
    "added": "2026-04",
@@ -472,8 +472,8 @@
    "addedOn": "2026-04-07",
    "updated": "2026-12",
    "addedFrom": "2026-04-07T19:55:04Z",
-   "updatedFrom": "2026-12-11T00:36:31-05:00",
-   "updatedCommit": "1cdd7398053822dc04a95dbaa2b15646d5b49df9"
+   "updatedFrom": "2026-12-11T05:42:12-05:00",
+   "updatedCommit": "ec00982587161ccc24064fbb4e02290b2d1d47c3"
   },
   "crypto-lab-frodo-vault": {
    "added": "2026-04",
@@ -560,8 +560,8 @@
    "addedOn": "2026-04-09",
    "updated": "2026-12",
    "addedFrom": "2026-04-09T09:24:58Z",
-   "updatedFrom": "2026-12-10T18:37:21-05:00",
-   "updatedCommit": "c801a41c8fa4e04b654af4f65acc2c6d3464fd52"
+   "updatedFrom": "2026-12-11T05:33:30-05:00",
+   "updatedCommit": "9a1fa639088df8345dfffa7c2495e0d0550c71e6"
   },
   "crypto-lab-lms-ledger": {
    "added": "2026-04",
@@ -656,8 +656,8 @@
    "addedOn": "2026-04-13",
    "updated": "2026-12",
    "addedFrom": "2026-04-13T02:17:54Z",
-   "updatedFrom": "2026-12-10T18:29:42-05:00",
-   "updatedCommit": "d2c441e4452c7dd20330043db7e1a5de73ef237e"
+   "updatedFrom": "2026-12-11T04:43:32-05:00",
+   "updatedCommit": "b6ddd16a1937eb404afc402ca5ee87061eff7e63"
   },
   "crypto-lab-ring-sign": {
    "added": "2026-04",
@@ -688,16 +688,16 @@
    "addedOn": "2026-04-17",
    "updated": "2026-12",
    "addedFrom": "2026-04-17T10:19:49Z",
-   "updatedFrom": "2026-12-10T23:50:42-05:00",
-   "updatedCommit": "20f2fc8d989c5393903454884ceb07a5ff6d943e"
+   "updatedFrom": "2026-12-11T04:40:27-05:00",
+   "updatedCommit": "7c051e9dd31292993b32c1cafdca8231555189a0"
   },
   "crypto-lab-isogeny-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-18",
    "updated": "2026-12",
    "addedFrom": "2026-04-18T10:26:46Z",
-   "updatedFrom": "2026-12-10T23:47:35-05:00",
-   "updatedCommit": "71c87d06f26c23d9fac54f7d577ee7e601532900"
+   "updatedFrom": "2026-12-11T04:36:25-05:00",
+   "updatedCommit": "8181d4f27d10a064847816de1ada58d405c35b96"
   },
   "crypto-lab-lattice-fault": {
    "added": "2026-04",
@@ -864,8 +864,8 @@
    "addedOn": "2026-04-19",
    "updated": "2026-12",
    "addedFrom": "2026-04-19T12:28:45Z",
-   "updatedFrom": "2026-12-10T23:42:53-05:00",
-   "updatedCommit": "bae85c11e0b24363c657684c88692dc042e3ed3b"
+   "updatedFrom": "2026-12-11T04:31:48-05:00",
+   "updatedCommit": "7708c6b36e5ae3e9108131f5a2535d2e8161aaa9"
   },
   "crypto-lab-paillier-gate": {
    "added": "2026-04",
@@ -1048,8 +1048,8 @@
    "addedOn": "2026-06-27",
    "updated": "2026-12",
    "addedFrom": "2026-06-27T12:53:56Z",
-   "updatedFrom": "2026-12-07T14:04:16-05:00",
-   "updatedCommit": "0a12c80634c931c054a6c589fd760fbb912043a0"
+   "updatedFrom": "2026-12-11T06:44:04-05:00",
+   "updatedCommit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
   },
   "crypto-lab-otp-vault": {
    "added": "2026-06",

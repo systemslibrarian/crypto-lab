@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-11T10:42:50.940Z",
+  "recordedAt": "2026-12-11T11:58:11.194Z",
   "proxyConfigured": false,
-  "mapBlob": "7c8ff8621d008709dc043e8eef8835794126a085",
-  "manifestSha256": "1849ff4f10fd8551294a6a2ceb522264c0b48f1f5cebe4c076a31de659d831b5",
+  "mapBlob": "b70dc397e2070adbd567bd55bd5c68230b006202",
+  "manifestSha256": "622b18ff1ecd329a017c3808f0133e1ae2a4173bb9cd8105246548996ba6e0f1",
   "checkerSha256": "d3405868fec4e7bd0e4f7d01755041c8128103fe4d2da75c35ce024ed0526cdc",
   "scope": 269,
   "tracks": {
@@ -10,10 +10,10 @@
       "denominator": 269,
       "states": {
         "planned": 192,
-        "legacy-awaiting-migration": 12,
+        "legacy-awaiting-migration": 11,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 7,
+        "completed": 8,
         "not-applicable": 58
       },
       "outstanding": [
@@ -673,11 +673,6 @@
           "blocker": null
         },
         {
-          "id": "vigenere-break",
-          "state": "legacy-awaiting-migration",
-          "blocker": null
-        },
-        {
           "id": "vrf-gate",
           "state": "planned",
           "blocker": null
@@ -1042,11 +1037,11 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 262,
+        "planned": 261,
         "completed-pending-recheck": 0,
         "in-progress": 0,
         "blocked": 0,
-        "completed": 7
+        "completed": 8
       },
       "outstanding": [
         {
@@ -1705,11 +1700,6 @@
           "blocker": null
         },
         {
-          "id": "vigenere-break",
-          "state": "planned",
-          "blocker": null
-        },
-        {
           "id": "vrf-gate",
           "state": "planned",
           "blocker": null
@@ -2364,10 +2354,10 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 256,
+        "planned": 255,
         "in-progress": 0,
         "blocked": 8,
-        "completed": 5
+        "completed": 6
       },
       "outstanding": [
         {
@@ -3027,11 +3017,6 @@
         },
         {
           "id": "twist-trap",
-          "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "vigenere-break",
           "state": "planned",
           "blocker": null
         },
@@ -4965,6 +4950,173 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "f3c52d45c2c3f6f3dc7d83287ef9072044ccc8dc"
+        }
+      ]
+    },
+    {
+      "id": "vigenere-break",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "CM056",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.3384/ecp2020171007",
+                    "text": "doi:10.3384/ecp2020171007"
+                  }
+                ]
+              },
+              {
+                "id": "CM349",
+                "links": [
+                  {
+                    "href": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL22171",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1080/01611190600803819",
+                    "text": "doi:10.1080/01611190600803819"
+                  }
+                ]
+              },
+              {
+                "id": "TP021",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x",
+                    "text": "doi:10.1002/j.1538-7305.1949.tb00928.x"
+                  }
+                ]
+              },
+              {
+                "id": "CL1886",
+                "links": [
+                  {
+                    "href": "https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "ARX-2309.15240v1",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1080/01611194.2023.2275583",
+                    "text": "doi:10.1080/01611194.2023.2275583"
+                  }
+                ]
+              },
+              {
+                "id": "BOOK-Esslinger",
+                "links": [
+                  {
+                    "href": "https://www.cryptool.org/en/ctbook/",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.3384/ecp2020171007",
+                "text": "doi:10.3384/ecp2020171007"
+              },
+              {
+                "href": "https://doi.org/10.1080/01611190600803819",
+                "text": "doi:10.1080/01611190600803819"
+              },
+              {
+                "href": "https://doi.org/10.1002/j.1538-7305.1949.tb00928.x",
+                "text": "doi:10.1002/j.1538-7305.1949.tb00928.x"
+              },
+              {
+                "href": "https://doi.org/10.1080/01611194.2023.2275583",
+                "text": "doi:10.1080/01611194.2023.2275583"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/assets/index-BZCVX2Ln.css",
+          "sha256": "16af0f0368dc93cc4e91c8ebdc0df2eabc8e874a511798892aa1f4c82da8cfd5",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/assets/index-jVMvF2B9.js",
+          "sha256": "7e4124d1b89e0c946bb82f55d33e3fee907cd2dacaa8589bd21d9bbac03f1873",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/assets/runtime-C1cpzol8.js",
+          "sha256": "439fbdfee16f4577813c5baa91e5f384f990c57458a4e597ce2962d817bd0b39",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/index.html",
+          "sha256": "04014c68a39f88d74c8b44249a22939acaeceeaf477049ae7e3e0db6d5ad005a",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/vigenere-break-python-kit.zip",
+          "sha256": "50302a5e4dee6bbdec43b668b8f95ec06648a8e725cf0bb65be1baa93b177f4a",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
         }
       ]
     },

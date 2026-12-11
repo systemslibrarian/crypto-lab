@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "7c8ff8621d008709dc043e8eef8835794126a085",
+    "mapBlob": "b70dc397e2070adbd567bd55bd5c68230b006202",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -4871,28 +4871,125 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/",
       "order": 138,
       "mapKind": "GAME-SEARCH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Beginner",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "attack-challenge",
+          "student-adversary"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CM056",
+            "doi": "10.3384/ecp2020171007",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CM349",
+            "doi": null,
+            "officialUrl": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL22171",
+            "doi": "10.1080/01611190600803819",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "TP021",
+            "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL1886",
+            "doi": null,
+            "officialUrl": "https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "ARX-2309.15240v1",
+            "doi": "10.1080/01611194.2023.2275583",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "BOOK-Esslinger",
+            "doi": null,
+            "officialUrl": "https://www.cryptool.org/en/ctbook/",
+            "crossrefCheckedOn": "2026-12-11"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "vigenere-break",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "a69b31dac043a7c56c0bb90780af4320daf3ea31",
+        "assets": [
+          {
+            "path": "assets/index-BZCVX2Ln.css",
+            "sha256": "16af0f0368dc93cc4e91c8ebdc0df2eabc8e874a511798892aa1f4c82da8cfd5"
+          },
+          {
+            "path": "assets/index-jVMvF2B9.js",
+            "sha256": "7e4124d1b89e0c946bb82f55d33e3fee907cd2dacaa8589bd21d9bbac03f1873"
+          },
+          {
+            "path": "assets/runtime-C1cpzol8.js",
+            "sha256": "439fbdfee16f4577813c5baa91e5f384f990c57458a4e597ce2962d817bd0b39"
+          },
+          {
+            "path": "index.html",
+            "sha256": "04014c68a39f88d74c8b44249a22939acaeceeaf477049ae7e3e0db6d5ad005a"
+          },
+          {
+            "path": "vigenere-break-python-kit.zip",
+            "sha256": "50302a5e4dee6bbdec43b668b8f95ec06648a8e725cf0bb65be1baa93b177f4a"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#app > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "vrf-gate",

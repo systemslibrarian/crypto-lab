@@ -6762,7 +6762,7 @@ Fold two proofs into one: combining two satisfying R1CS instances leaves a compu
 
 [`crypto-lab-format-ward`](https://systemslibrarian.github.io/crypto-lab-format-ward/) · Format-Preserving Encryption · ENCRYPTION
 
-Encrypt data so it keeps its format with FF1 and FF3-1, break a tiny domain with a codebook attack, and match invented records by format alone. Compare what is kept with padded authenticated encryption.
+Encrypt data so it keeps its format with FF1 and FF3-1, study tiny-domain attacks and format leakage, then write a Python chosen-tweak message-recovery program in the Challenge. Compare swap-or-not and authenticated-encryption controls.
 
 - **Card topics (discovery only):** FF1, FF3-1, AES-256, Tokenization — labels do not establish what any section runs.
 - **Implements:** AES `src/ff1.ts:47`, AES-CBC `src/ff1.ts:150`, AES-GCM `src/reidentification.ts:62`, FF1 `src/attack.ts:23`

@@ -591,7 +591,7 @@ Compare ECB, CBC, CTR, OFB, CFB, GCM and CCM, run padding-oracle and nonce-reuse
 - Standards bodies: NIST
 - Added: 2026-04-07
 
-Encrypt data so it keeps its format with FF1 and FF3-1, break a tiny domain with a codebook attack, and match invented records by format alone. Compare what is kept with padded authenticated encryption.
+Encrypt data so it keeps its format with FF1 and FF3-1, study tiny-domain attacks and format leakage, then write a Python chosen-tweak message-recovery program in the Challenge. Compare swap-or-not and authenticated-encryption controls.
 
 ### ChaCha20 Stream
 

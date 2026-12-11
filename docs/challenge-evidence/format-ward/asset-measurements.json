@@ -1,0 +1,29 @@
+{
+  "lab": "format-ward",
+  "sourceCommit": "60595e32cc966cd274e2f239008a0eb2bca15701",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "initialReferencedAssets": {
+    "baseline": {
+      "rawBytes": 184238,
+      "gzipBytes": 55310
+    },
+    "accepted": {
+      "rawBytes": 228587,
+      "gzipBytes": 68871
+    },
+    "delta": {
+      "rawBytes": 44349,
+      "gzipBytes": 13561
+    }
+  },
+  "deferredRuntime": {
+    "rawBytes": 13437870,
+    "gzipBytes": 6325963
+  },
+  "downloadOnlyKit": {
+    "path": "format-ward-python-kit.zip",
+    "rawBytes": 19817,
+    "sha256": "fb66a17aff9fb3c7bc053444e83d5826a628a3f55ae1427d785379266a159728"
+  }
+}

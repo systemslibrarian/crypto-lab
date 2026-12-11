@@ -1783,7 +1783,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-format-ward/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-format-ward</id>
     <updated>2026-04-07T00:00:00Z</updated>
-    <summary>Encrypt data so it keeps its format with FF1 and FF3-1, break a tiny domain with a codebook attack, and match invented records by format alone. Compare what is kept with padded authenticated encryption.</summary>
+    <summary>Encrypt data so it keeps its format with FF1 and FF3-1, study tiny-domain attacks and format leakage, then write a Python chosen-tweak message-recovery program in the Challenge. Compare swap-or-not and authenticated-encryption controls.</summary>
   </entry>
   <entry>
     <title>New lab: HQC Vault</title>

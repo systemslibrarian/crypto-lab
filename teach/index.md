@@ -69,6 +69,12 @@ Create a fresh forgery accepted by the game.
 
 - [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge) Intermediate
 
+### Recover
+
+Recover the key, plaintext or secret named in the task.
+
+- [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
+
 ## Exercise set: security games from CIS 5371
 
 Hidden Bit and MAC Race carry a set of pencil-and-paper security games adapted from V. T. Hoang’s CIS 5371 lecture notes at Florida State University: distinguishing games (PRFs, encryption, collisions) in Hidden Bit, and MAC and ciphertext forgeries in MAC Race, including the NSA’s Dual Counter Mode and the attacks Donescu, Gligor and Wagner published against it in 2001. The lecture notes build on [Mihir Bellare’s public lecture notes and videos](https://cseweb.ucsd.edu/~mihir/teaching.html).

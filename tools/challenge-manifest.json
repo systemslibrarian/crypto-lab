@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "2fdf6242466f11e0931b177d0e13b85725cc81f1",
+    "mapBlob": "8c37cfcd52fa2efd21f5f960b73e834aa15a1e07",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -2045,28 +2045,131 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/",
       "order": 57,
       "mapKind": "GAME-SEARCH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL11475",
+            "doi": "10.6028/nist.sp.800-38g",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL285",
+            "doi": "10.1007/978-3-319-63715-0_23",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL393",
+            "doi": "10.1007/978-3-319-96884-1_8",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "EP2021-0815",
+            "doi": "10.1007/978-3-030-84242-0_3",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL090",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2026/993",
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL394",
+            "doi": "10.1145/2976749.2978390",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "CL16264",
+            "doi": "10.1007/978-3-642-32009-5_1",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          },
+          {
+            "paperId": "EP2019-0244",
+            "doi": "10.1007/978-3-030-17656-3_4",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-11"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "format-ward",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "60595e32cc966cd274e2f239008a0eb2bca15701",
+        "assets": [
+          {
+            "path": "assets/index-CaDj3I1-.js",
+            "sha256": "e1f086e925e7e76b4b42e262da457d9bc5a0df99f20ad72cbc802f293bcdf069"
+          },
+          {
+            "path": "assets/index-DICiDtxC.css",
+            "sha256": "922339f0d0d7cc08df6cbaaebb499f52ec6396c0b15458bddb78952d23aa2e54"
+          },
+          {
+            "path": "assets/runtime-D8RPk2dR.js",
+            "sha256": "cae765e7fbf2d1b403fa2daa9c5fab3a6507ffb95165dde3d77f98e3f50ddf38"
+          },
+          {
+            "path": "format-ward-python-kit.zip",
+            "sha256": "fb66a17aff9fb3c7bc053444e83d5826a628a3f55ae1427d785379266a159728"
+          },
+          {
+            "path": "index.html",
+            "sha256": "2b9ab6f89513650c42c381bf09f208253aa3b34dfd13617c982d803fa55864ae"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "frost-threshold",

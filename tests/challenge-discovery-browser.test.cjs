@@ -1,0 +1,150 @@
+'use strict';
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const { chromium } = require('../tools/node_modules/playwright');
+const discovery = require('../tools/challenge-discovery.js');
+const { readCards } = require('../tools/card-reader.js');
+const ROOT = path.resolve(__dirname, '..');
+const catalogCount = readCards(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')).cards.filter((card) => card.attr('data-format') !== 'learning-game').length;
+
+// Explicit UI fixtures. They never change the real manifest or imply that any
+// deployed lab has passed its live gate; report binding is tested separately.
+const OWNERS = [
+  { id: 'aes-modes', title: 'AES Modes', url: 'https://systemslibrarian.github.io/crypto-lab-aes-modes/', kind: 'Distinguish', level: 'Intermediate' },
+  { id: 'hidden-bit', title: 'Hidden Bit', url: 'https://systemslibrarian.github.io/crypto-lab-hidden-bit/', kind: 'Distinguish', level: 'Advanced' },
+  { id: 'mac-race', title: 'MAC Race', url: 'https://systemslibrarian.github.io/crypto-lab-mac-race/', kind: 'Forge', level: 'Intermediate' },
+];
+let server, browser, origin;
+const pages = [];
+const errors = [];
+
+function catalogFixture(owners) {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const marker = /    var VERIFIED_CHALLENGES = [^\n]*;/g;
+  assert.equal([...html.matchAll(marker)].length, 1, 'Run the real teach generator before browser tests.');
+  return html.replace(marker, () => `    var VERIFIED_CHALLENGES = ${discovery.catalogScript(owners)};`);
+}
+function teachingFixture() {
+  const html = fs.readFileSync(path.join(ROOT, 'teach/index.html'), 'utf8');
+  const start = html.indexOf('<section aria-labelledby="challenges">');
+  assert.ok(start >= 0);
+  const tags = /<\/?section\b[^>]*>/g; tags.lastIndex = start;
+  let depth = 0, end = -1;
+  for (let match; (match = tags.exec(html));) {
+    depth += match[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) { end = tags.lastIndex; break; }
+  }
+  assert.ok(end > start);
+  const section = '<section aria-labelledby="challenges"><h2 id="challenges">Challenges</h2>' + discovery.groupedMarkup(OWNERS) + '</section>';
+  return html.slice(0, start) + section + html.slice(end);
+}
+
+before(async () => {
+  const empty = catalogFixture([]), populated = catalogFixture(OWNERS), teaching = teachingFixture();
+  server = http.createServer((request, response) => {
+    const pathname = new URL(request.url, 'http://127.0.0.1').pathname;
+    let body, relative;
+    if (pathname === '/fixture-empty/') body = empty;
+    else if (pathname === '/fixture-three/') body = populated;
+    else if (pathname === '/fixture-teach/') body = teaching;
+    else if (pathname.startsWith('/fixture-teach/')) relative = 'teach/' + pathname.slice('/fixture-teach/'.length);
+    else relative = pathname.replace(/^\/fixture-(?:empty|three)\//, '/').replace(/^\//, '');
+    if (body === undefined) {
+      const filename = path.resolve(ROOT, relative || 'index.html');
+      if (!filename.startsWith(ROOT + path.sep) || !/\.(?:js|css|html|svg|png|ico|woff2?)$/.test(filename) || !fs.existsSync(filename)) {
+        response.writeHead(404); response.end('Fixture asset not found'); return;
+      }
+      body = fs.readFileSync(filename);
+    }
+    response.setHeader('Content-Type', pathname.endsWith('.js') ? 'text/javascript; charset=utf-8' : pathname.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/html; charset=utf-8');
+    response.end(body);
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  origin = `http://127.0.0.1:${server.address().port}`;
+  browser = await chromium.launch();
+});
+after(async () => {
+  await Promise.all(pages.map((page) => page.context().close()));
+  if (browser) await browser.close();
+  if (server) await new Promise((resolve) => server.close(resolve));
+  assert.deepEqual(errors, [], 'The catalog/teaching scripts must not throw.');
+});
+async function pageAt(route, width = 1365) {
+  const context = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 900 }, reducedMotion: 'reduce' });
+  const page = await context.newPage(); pages.push(page);
+  page.on('pageerror', (error) => errors.push(error.message));
+  // Do not turn a filter test into a font/network availability test.
+  await page.route('**/*', (route) => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+  await page.goto(origin + route, { waitUntil: 'load' }); return page;
+}
+async function visibleTitles(page) {
+  return (await page.locator('.project-card:visible .project-title').allTextContents()).map((title) => title.trim()).sort();
+}
+async function noHorizontalOverflow(page) {
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+}
+
+test('an empty verified set shows no legacy badge and its filter has an honest empty state', { timeout: 30000 }, async () => {
+  const page = await pageAt('/fixture-empty/');
+  assert.equal(await page.locator('.challenge-badge').count(), 0);
+  assert.equal(await page.locator('#challenge-count').innerText(), '0');
+  await page.getByRole('button', { name: 'Has a Challenge', exact: true }).click();
+  assert.deepEqual(await visibleTitles(page), []);
+  assert.match(await page.locator('#no-results').innerText(), /No verified Challenges have been added yet/);
+  assert.equal(await page.locator('#challenge-filter').getAttribute('aria-pressed'), 'true');
+  await page.locator('#results-clear').click();
+  assert.equal(await page.locator('#challenge-filter').getAttribute('aria-pressed'), 'false');
+  assert.match(await page.locator('.card-count-text').innerText(), new RegExp(`Showing ${catalogCount} of ${catalogCount}`));
+  await noHorizontalOverflow(page);
+});
+test('verified-owner filtering composes with level, category and search and restores its URL state', { timeout: 30000 }, async () => {
+  const page = await pageAt('/fixture-three/#challenge=1');
+  assert.equal(await page.locator('.challenge-badge').count(), 3);
+  assert.equal(await page.locator('#challenge-filter').getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(await visibleTitles(page), ['AES Modes', 'Hidden Bit', 'MAC Race']);
+  await page.locator('.level-btn[data-level="advanced"]').click();
+  assert.deepEqual(await visibleTitles(page), ['Hidden Bit']);
+  await page.locator('.filter-chip[data-category="POST-QUANTUM"]').click();
+  assert.deepEqual(await visibleTitles(page), []);
+  await page.locator('.filter-chip[data-category=""]').click();
+  await page.locator('.level-btn[data-level=""]').click();
+  await page.locator('#demo-search').fill('MAC Race');
+  assert.deepEqual(await visibleTitles(page), ['MAC Race']);
+  assert.match(new URL(page.url()).hash, /challenge=1/);
+  await page.reload({ waitUntil: 'load' });
+  assert.deepEqual(await visibleTitles(page), ['MAC Race']);
+  assert.equal(await page.locator('#challenge-filter').getAttribute('aria-pressed'), 'true');
+  await page.locator('#results-clear').click();
+  assert.doesNotMatch(new URL(page.url()).hash, /challenge=1/);
+  assert.equal(await page.locator('#challenge-filter').getAttribute('aria-pressed'), 'false');
+  await noHorizontalOverflow(page);
+});
+test('the mobile filter is reachable with the keyboard and the badge preserves the card title', { timeout: 30000 }, async () => {
+  const page = await pageAt('/fixture-three/', 390);
+  await page.locator('#filter-toggle').click();
+  const control = page.getByRole('button', { name: 'Has a Challenge', exact: true });
+  await control.focus(); await control.press('Space');
+  assert.equal(await control.getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(await visibleTitles(page), ['AES Modes', 'Hidden Bit', 'MAC Race']);
+  const hidden = page.locator('.project-card[href="https://systemslibrarian.github.io/crypto-lab-hidden-bit/"]');
+  assert.equal((await hidden.locator('.project-title').innerText()).trim(), 'Hidden Bit');
+  assert.equal(await hidden.locator('.challenge-badge [aria-hidden="true"]').innerText(), '🎯');
+  assert.equal((await hidden.locator('.challenge-badge').innerText()).replace('🎯', '').trim(), 'Challenge');
+  await noHorizontalOverflow(page);
+});
+test('teaching discovery groups only the supplied owners and every link goes directly to Challenge', { timeout: 30000 }, async () => {
+  for (const width of [1365, 390]) {
+    const page = await pageAt('/fixture-teach/', width);
+    const section = page.locator('section[aria-labelledby="challenges"]');
+    assert.deepEqual(await section.locator('h3').allTextContents(), ['Distinguish', 'Forge']);
+    assert.deepEqual(await section.locator('a').evaluateAll((links) => links.map((link) => link.href)), [
+      'https://systemslibrarian.github.io/crypto-lab-aes-modes/#challenge',
+      'https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge',
+      'https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge',
+    ]);
+    await noHorizontalOverflow(page);
+  }
+});

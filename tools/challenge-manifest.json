@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "3b01df08835c92ee24d4804aa862afca95e157cd",
+    "mapBlob": "a20c1806344b001b7c1168775a2934ad48057541",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -213,9 +213,9 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "dilithium-reject",
-        "blocker": null
+        "blocker": "Owner decision requested: replace the KS below-threshold indistinguishable label and blanket key-independence inference with finite-test wording; preserve signer, samples, threshold, positive control and vectors."
       },
       "verifiedBuild": null,
       "navigation": null,

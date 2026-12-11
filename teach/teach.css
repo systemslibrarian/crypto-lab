@@ -170,6 +170,11 @@ code { background-color: var(--panel-strong); padding: 0.05em 0.3em; border-radi
 .t-module { border: 1px solid var(--border); background-color: var(--panel); padding: 1rem 1.2rem; }
 .t-module h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
 .t-module p { margin: 0.4rem 0 0; }
+/* Verified Challenge groups remain scannable as the collection grows. */
+.t-challenge-group { margin: 1.5rem 0; }
+.t-challenge-links { columns: 18rem; column-gap: 2rem; padding-left: 1.2rem; }
+.t-challenge-links li { break-inside: avoid; margin: 0 0 .6rem; }
+
 .t-meta { color: var(--text-dim); font-size: 0.95rem; }
 .t-meta strong { color: var(--text); }
 .t-tag {

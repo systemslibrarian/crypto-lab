@@ -229,6 +229,29 @@
       line-height: 1.75;
     }
 
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin: 14px 0 12px;
+    }
+    .card-title-row > .project-title { margin: 0; }
+    .challenge-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex: 0 0 auto;
+      padding: 3px 7px;
+      border: 1px solid var(--accent, #35d6bb);
+      color: var(--accent, #35d6bb);
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
     /* Games are reached through Menu → Learn through play for now. */
     .project-card[data-format="learning-game"] { display: none !important; }
     .project-card[data-format="learning-game"] .card-kicker {
@@ -385,7 +408,8 @@
       margin-right: 2px;
     }
 
-    .level-btn {
+    .level-btn,
+    .challenge-filter {
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.06em;
@@ -398,15 +422,15 @@
       cursor: pointer;
     }
 
-    .level-btn:hover { border-color: var(--accent, #35d6bb); }
+    .level-btn:hover, .challenge-filter:hover { border-color: var(--accent, #35d6bb); }
 
-    .level-btn[aria-pressed="true"] {
+    .level-btn[aria-pressed="true"], .challenge-filter[aria-pressed="true"] {
       border-color: var(--accent, #35d6bb);
       color: var(--accent, #35d6bb);
     }
 
     /* The focus ring must not be clipped by the bar's own edge. */
-    .level-btn:focus-visible {
+    .level-btn:focus-visible, .challenge-filter:focus-visible {
       outline: 2px solid var(--accent, #35d6bb);
       outline-offset: 2px;
     }
@@ -2725,6 +2749,7 @@
                 <button type="button" class="level-btn" data-level="intermediate" aria-pressed="false" title="Comfortable with algebra and basic modular arithmetic">Intermediate</button>
                 <button type="button" class="level-btn" data-level="advanced" aria-pressed="false" title="Expects the underlying maths (groups, fields, lattices)">Advanced</button>
               </div>
+              <button type="button" class="challenge-filter" id="challenge-filter" aria-pressed="false">Has a Challenge <span id="challenge-count" aria-hidden="true"></span></button>
               <div class="card-count" id="card-count">
                 <span class="card-count-text"></span>
                 <button class="filter-clear" id="filter-clear" type="button" hidden>Clear</button>
@@ -2735,7 +2760,7 @@
           </div>
           <div class="results-bar" id="results-bar">
             <p class="results-status" id="results-status" role="status" aria-live="polite"></p>
-            <button type="button" class="results-clear" id="results-clear">Clear search</button>
+            <button type="button" class="results-clear" id="results-clear">Clear filters</button>
           </div>
         </section>
       </div>
@@ -22830,6 +22855,7 @@
       { id: "post-quantum", title: "Post-quantum transition", slugs: ["crypto-lab-shor", "crypto-lab-grover", "crypto-lab-lattice-gentle", "crypto-lab-kyber-vault", "crypto-lab-hybrid-wire", "crypto-lab-harvest-vault"] },
       { id: "library-privacy", title: "Library privacy, for iSchools", slugs: ["crypto-lab-patron-shield", "crypto-lab-blind-relay", "crypto-lab-dp-noise", "crypto-lab-shelf-oracle"] }
     ];
+    var VERIFIED_CHALLENGES = [];
     /* teach-build:end */
 
     var input = document.getElementById('demo-search');
@@ -22845,6 +22871,7 @@
     var resultsBar = document.getElementById('results-bar');
     var resultsStatus = document.getElementById('results-status');
     var resultsClear = document.getElementById('results-clear');
+    var challengeFilter = document.getElementById('challenge-filter');
 
     /* Mobile: the chip panel collapses so the sticky bar stays compact.
        The toggle is display:none on desktop, where chips are always shown. */
@@ -22912,6 +22939,9 @@
     var activeCategory = '';
     var activeSet = null;
     var activeLevel = '';
+    var activeChallenge = false;
+    var verifiedChallengeByUrl = Object.create(null);
+    VERIFIED_CHALLENGES.forEach(function (item) { verifiedChallengeByUrl[item.url] = item; });
 
     var searchEngine = window.CryptoLabSearch;
     if (!searchEngine) throw new Error('catalog-search.js failed to load');
@@ -22985,8 +23015,32 @@
         addedOn: card.getAttribute('data-added-on') || '',
         updated: card.getAttribute('data-updated') || '',
         level: card.getAttribute('data-level') || '',
+        challenge: verifiedChallengeByUrl[card.getAttribute('href')] || null,
         searchScore: 0
       };
+    });
+
+    /* Only the generator's live-verified owning set receives this badge. */
+    var verifiedChallengeCount = cardData.filter(function (d) { return !!d.challenge; }).length;
+    var challengeCount = document.getElementById('challenge-count');
+    if (challengeCount) challengeCount.textContent = String(verifiedChallengeCount);
+    cardData.forEach(function (d) {
+      if (!d.challenge) return;
+      var title = d.el.querySelector('.project-title');
+      if (!title) return;
+      var row = document.createElement('div');
+      row.className = 'card-title-row';
+      title.parentNode.insertBefore(row, title);
+      row.appendChild(title);
+      var badge = document.createElement('span');
+      badge.className = 'challenge-badge';
+      badge.title = d.challenge.kind + ' Challenge';
+      var icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '🎯';
+      badge.appendChild(icon);
+      badge.appendChild(document.createTextNode('Challenge'));
+      row.appendChild(badge);
     });
 
     var conceptMap = new Map();
@@ -23667,17 +23721,7 @@
         if (!card) return;
         var details = a.closest('details');
         if (details) details.removeAttribute('open');
-        if (activeCategory || input.value || activeSet) {
-          activeCategory = '';
-          activeSet = null;
-          clearTreeActive();
-          input.value = '';
-          updateClear();
-          Array.from(chipsEl.querySelectorAll('.filter-chip')).forEach(function (c) {
-            c.classList.toggle('active', c.getAttribute('data-category') === '');
-          });
-          filter();
-        }
+        if (activeCategory || input.value || activeSet || activeLevel || activeChallenge) resetFilters();
         var stepData = cardData.find(function (d) { return d.el === card; });
         if (stepData && expandSection(stepData.section)) filter();
         setMenuOpen(false);
@@ -23739,7 +23783,8 @@
         /* AND, not OR: a level narrows whatever the category and the search have
            already chosen, so "Advanced" inside "PRIVACY" means both. */
         var matchLevel = !activeLevel || d.level === activeLevel;
-        if (matchSet && matchCat && matchText && matchLevel) {
+        var matchChallenge = !activeChallenge || !!d.challenge;
+        if (matchSet && matchCat && matchText && matchLevel && matchChallenge) {
           visible++;
           if (d.section) sectionCounts[d.section] = (sectionCounts[d.section] || 0) + 1;
         }
@@ -23761,7 +23806,7 @@
 
       /* Browsing = nothing narrows the catalog and it is in curriculum order.
          Only then do closed sections hide their cards. */
-      var browsing = !q && !activeCategory && !activeSet && !activeLevel && sortMode === 'curriculum';
+      var browsing = !q && !activeCategory && !activeSet && !activeLevel && !activeChallenge && sortMode === 'curriculum';
       /* Only a typed search clears the way to its results. A category or level
          is chosen from the filter panel, where the visitor is browsing on purpose,
          and the bands below stay where they were. */
@@ -23775,8 +23820,9 @@
         /* AND, not OR: a level narrows whatever the category and the search have
            already chosen, so "Advanced" inside "PRIVACY" means both. */
         var matchLevel = !activeLevel || d.level === activeLevel;
+        var matchChallenge = !activeChallenge || !!d.challenge;
         var open = !browsing || !collapsedSections[d.section];
-        (d.cell || d.el).style.display = (matchSet && matchCat && matchText && matchLevel && open) ? '' : 'none';
+        (d.cell || d.el).style.display = (matchSet && matchCat && matchText && matchLevel && matchChallenge && open) ? '' : 'none';
       });
 
       SECTIONS.forEach(function (s) {
@@ -23800,7 +23846,9 @@
       noResults.textContent = '';
       if (empty) {
         var emptyLine = document.createElement('p');
-        emptyLine.textContent = 'No labs match this search. Try an algorithm, an attack or a standard:';
+        emptyLine.textContent = activeChallenge && !verifiedChallengeCount
+          ? 'No verified Challenges have been added yet. Clear the filter to browse all labs.'
+          : 'No labs match this search. Try an algorithm, an attack or a standard:';
         noResults.appendChild(emptyLine);
         var tryRow = document.createElement('p');
         tryRow.className = 'no-results-try';
@@ -23812,7 +23860,7 @@
           b.textContent = example;
           tryRow.appendChild(b);
         });
-        noResults.appendChild(tryRow);
+        if (!activeChallenge || verifiedChallengeCount) noResults.appendChild(tryRow);
       }
 
       /* The result line beside the search field. A search used to change only
@@ -23833,9 +23881,9 @@
         : sortMode === 'updated-desc' ? ' · last updated first'
         : '';
       cardCountText.textContent = 'Showing ' + visible + ' of ' + total + orderNote;
-      var isFiltered = !!(activeCategory || activeSet || input.value);
+      var isFiltered = !!(activeCategory || activeSet || activeLevel || activeChallenge || input.value);
       cardCount.classList.toggle('filtered', isFiltered);
-      if (filterToggle) filterToggle.classList.toggle('filtered', !!(activeCategory || activeSet));
+      if (filterToggle) filterToggle.classList.toggle('filtered', !!(activeCategory || activeSet || activeLevel || activeChallenge));
       filterClearBtn.hidden = !isFiltered;
       if (sectionNavEl) sectionNavEl.hidden = sortMode !== 'curriculum';
       syncHash();
@@ -23861,6 +23909,8 @@
       activeCategory = '';
       activeSet = null;
       activeLevel = '';
+      activeChallenge = false;
+      if (challengeFilter) challengeFilter.setAttribute('aria-pressed', 'false');
       var lb = document.querySelector('.level-bar');
       if (lb) Array.prototype.forEach.call(lb.querySelectorAll('.level-btn'), function (b) {
         b.setAttribute('aria-pressed', String(!b.getAttribute('data-level')));
@@ -23887,6 +23937,15 @@
           b.setAttribute('aria-pressed', String(b === btn));
         });
         filter();
+      });
+    }
+
+    if (challengeFilter) {
+      challengeFilter.addEventListener('click', function () {
+        activeChallenge = !activeChallenge;
+        challengeFilter.setAttribute('aria-pressed', String(activeChallenge));
+        filter();
+        updateSuggestions();
       });
     }
 
@@ -23979,6 +24038,7 @@
       var labs = searchEngine.rank(cardData, q).filter(function (x) {
         if (activeCategory && !x.item.categories.includes(activeCategory)) return false;
         if (activeSet && activeSet.indexOf(x.item.title) === -1) return false;
+        if (activeChallenge && !x.item.challenge) return false;
         return true;
       }).slice(0, concepts.length ? 5 : 8).map(function (x) {
         return { value: x.item.title, kind: 'Lab' };
@@ -24191,6 +24251,7 @@
       var parts = [];
       if (activeCategory) parts.push('cat=' + encodeURIComponent(activeCategory));
       if (input.value.trim()) parts.push('q=' + encodeURIComponent(input.value.trim()));
+      if (activeChallenge) parts.push('challenge=1');
       var hash = parts.length ? '#' + parts.join('&') : '';
       if (location.hash !== hash) {
         history.replaceState(null, '', hash || location.pathname + location.search);
@@ -24219,6 +24280,8 @@
         if (idx > 0) params[p.slice(0, idx)] = decodeURIComponent(p.slice(idx + 1));
       });
       if (params.q) input.value = params.q;
+      activeChallenge = params.challenge === '1';
+      if (challengeFilter) challengeFilter.setAttribute('aria-pressed', String(activeChallenge));
       if (params.cat) {
         activeCategory = params.cat;
         Array.from(chipsEl.querySelectorAll('.filter-chip')).forEach(function (c) {
@@ -24229,7 +24292,7 @@
       filter();
       /* Arriving with a query -- from the header search on another page, or a
          shared link -- lands on the results, not on the top of the page. */
-      if (params.q || params.cat) {
+      if (params.q || params.cat || activeChallenge) {
         var band = document.getElementById('search');
         if (band) band.scrollIntoView({ block: 'start' });
       }
@@ -24258,17 +24321,7 @@
         var target = a.getAttribute('data-target');
         var h = document.getElementById('section-' + target);
         if (!h) return;
-        if (activeCategory || input.value || activeSet) {
-          activeCategory = '';
-          activeSet = null;
-          clearTreeActive();
-          input.value = '';
-          updateClear();
-          Array.from(chipsEl.querySelectorAll('.filter-chip')).forEach(function (c) {
-            c.classList.toggle('active', c.getAttribute('data-category') === '');
-          });
-          filter();
-        }
+        if (activeCategory || input.value || activeSet || activeLevel || activeChallenge) resetFilters();
         if (expandSection(target)) filter();
         setMenuOpen(false);
         if (filterPanelIsMobile()) setFilterPanel(false);

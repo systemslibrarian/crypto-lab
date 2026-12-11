@@ -63,6 +63,7 @@
   <ul>
     <li><a href="#who">Who this is for</a></li>
     <li><a href="#modules">Modules</a></li>
+    <li><a href="#challenges">Challenges</a></li>
     <li><a href="#syllabus">For your syllabus</a></li>
     <li><a href="#checks">How exhibits are checked</a></li>
     <li><a href="#accessibility">Accessibility</a></li>
@@ -112,13 +113,19 @@
 </ul>
 </section>
 
+<section aria-labelledby="challenges">
+<h2 id="challenges">Challenges</h2>
+<p>Students write Python for a lab’s stated task and test it in the browser. The verified panels below are grouped by the kind of task; each link opens the lab’s Challenge directly.</p>
+<p class="t-pending">The Challenge rollout is in progress. Verified Challenges will appear here as they are added.</p>
+</section>
+
 <section aria-labelledby="hoang-exercises">
 <h2 id="hoang-exercises">Exercise set: security games from CIS 5371</h2>
 <p>Hidden Bit and MAC Race carry a set of pencil-and-paper security games adapted from V. T. Hoang’s CIS 5371 lecture notes at Florida State University: distinguishing games (PRFs, encryption, collisions) in Hidden Bit, and MAC and ciphertext forgeries in MAC Race, including the NSA’s Dual Counter Mode and the attacks Donescu, Gligor and Wagner published against it in 2001. The lecture notes build on <a href="https://cseweb.ucsd.edu/~mihir/teaching.html">Mihir Bellare’s public lecture notes and videos</a>.</p>
 <p>They are designed to run in three steps:</p>
 <ol>
 <li><strong>In class, on paper.</strong> Print the student worksheet. Students find the property only the real scheme has, or the forgery it allows, and predict the advantage or success probability before writing any code.</li>
-<li><strong>At home, in code.</strong> Students write the attack in Python (the default; it runs in the browser) or JavaScript in the lab’s challenge panel, or with the take-home Python kit on their own computer, and compare the measured value with their prediction.</li>
+<li><strong>At home, in code.</strong> Students write the attack in Python in the lab’s Challenge panel, or with the take-home Python kit on their own computer, and compare the measured value with their prediction.</li>
 <li><strong>Back in class, a demo.</strong> Each program has a “Share my solution” link that carries the code in the part of the address after <code>#</code>, which is never sent to a server. Opening it on the classroom computer loads the program without running it.</li>
 </ol>
 <p>The worked solutions are public, behind “Show solution” in each lab and in the instructor worksheets: the exercises are practice and participation, not graded assessment.</p>
@@ -139,7 +146,7 @@
 <section aria-labelledby="syllabus">
 <h2 id="syllabus">For your syllabus</h2>
 <p>When assigning an exhibit, link the relevant <a href="../learn/student-corrections/">classroom correction</a> alongside it. Each lesson has a direct link to its note.</p>
-<p>Four exhibits — Hidden Bit, MAC Race, AES Modes and Nonce Collision — have a Challenge panel where students write their own attack program in JavaScript. For students new to the language, assign <a href="../learn/write-an-adversary/">Write an adversary in JavaScript</a> first; every Challenge panel links to it.</p>
+<p>The verified <a href="#challenges">Challenges listed above</a> start in Python. Each panel includes a quick reference, a starter, a worked solution and a take-home Python kit. Ask students to state their predicted outcome before running their code, then explain what the result does and does not establish.</p>
 <p>A line you can paste into a syllabus or an assignment:</p>
 <div class="t-syllabus">
 <p id="syllabus-line" class="t-syllabus-line">Crypto Lab exhibits are teaching demonstrations, not production libraries. Do not use exhibit code to protect real data. https://crypto-lab.systemslibrarian.dev/teach/</p>

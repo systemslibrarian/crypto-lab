@@ -58,7 +58,7 @@ jobs:
       - name: No page scrolls sideways, overflows its container, or crushes prose
         run: node tools/teach-layout.js
       - name: Hub link names and learning-game discovery
-        run: node --test tests/hub-accessible-name.test.cjs tests/hub-learning-game.test.cjs
+        run: node --test tests/hub-accessible-name.test.cjs tests/hub-learning-game.test.cjs tests/challenge-discovery-browser.test.cjs
       - name: Knowledge map navigation and responsive layout
         run: node tools/knowledge-map-check.js
 

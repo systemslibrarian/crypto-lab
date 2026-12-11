@@ -3,7 +3,7 @@
  * challenge-check.js — check declared rollout states against the complete map and live sites.
  * Run: node tools/challenge-check.js [--final] [--json <path>]
  * Prevents: a checked deployed subset, missing manifest rows, or legacy panels being reported as a completed fleet
- * Reads: docs/challenge-coverage.md, docs/challenge-baseline-inventory.json, tools/challenge-manifest.json, index.html through card-reader.js, docs/accuracy-findings.md, prior committed manifest versions, and only claimed-complete labs' LIVE Pages HTML/assets in Chromium
+ * Reads: docs/challenge-coverage.md, docs/challenge-baseline-inventory.json, tools/challenge-manifest.json, index.html through card-reader.js, docs/accuracy-findings.md, prior committed manifest versions, its own source for the report fingerprint, and only claimed-complete labs' LIVE Pages HTML/assets in Chromium
  *
  * Planned work is reported, not tested as though its panel already existed.
  * No --only, --skip, alternate manifest or alternate production URL option is
@@ -429,15 +429,21 @@ function previousManifests(root) {
   return commits.map((commit) => JSON.parse(execFileSync('git', ['show', `${commit}:${relative}`], { cwd: root, encoding: 'utf8' })));
 }
 
-function readInputs(root) {
+/** Current snapshot shared with deterministic discovery generation. */
+function readCurrentInputs(root) {
   const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
   const mapText = read('docs/challenge-coverage.md'); const inventoryText = read('docs/challenge-baseline-inventory.json');
+  const manifestText = read('tools/challenge-manifest.json');
   const { readCards, hreflessLine } = require(path.join(root, 'tools/card-reader.js'));
   const catalog = readCards(read('index.html'));
   if (catalog.hrefless.length) throw new Error(hreflessLine(catalog.hrefless));
-  return { manifest: JSON.parse(read('tools/challenge-manifest.json')), mapRows: parseCoverage(mapText), mapText,
+  return { manifest: JSON.parse(manifestText), manifestText, mapRows: parseCoverage(mapText), mapText,
     inventory: JSON.parse(inventoryText), inventoryText, cards: catalog.cards,
-    accuracyText: read('docs/accuracy-findings.md'), previousManifests: previousManifests(root) };
+    accuracyText: read('docs/accuracy-findings.md') };
+}
+
+function readInputs(root) {
+  return { ...readCurrentInputs(root), previousManifests: previousManifests(root) };
 }
 
 async function main(argv) {
@@ -464,7 +470,9 @@ async function main(argv) {
       } finally { await browser.close(); }
     }
   }
-  const report = { recordedAt: new Date().toISOString(), mapBlob: blobId(input.mapText), ...summarise(input.manifest, validation), live };
+  const report = { recordedAt: new Date().toISOString(), mapBlob: blobId(input.mapText),
+    manifestSha256: sha256(input.manifestText), checkerSha256: sha256(fs.readFileSync(__filename)),
+    ...summarise(input.manifest, validation), live };
   for (const track of TRACKS) {
     const block = report.tracks[track];
     console.log(`\n${track.toUpperCase()} — denominator ${block.denominator}`);
@@ -479,5 +487,5 @@ async function main(argv) {
   return report.failures.length || (final && !report.fleetComplete) ? 1 : 0;
 }
 
-module.exports = { DENOMINATOR, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readInputs, main };
+module.exports = { DENOMINATOR, KINDS, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, main };
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => { console.error(error.message); process.exitCode = 1; });

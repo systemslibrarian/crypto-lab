@@ -41,6 +41,22 @@ A completed accuracy pass has one explicitly marked section and one complete dis
 
 The example commit placeholder is not valid evidence. Every actual fixed row needs its full fixing commit. Empty sections, provisional rows, missing reasons, and duplicate or supplementary finding tables cannot support a completed declaration. A final blocked finding remains an outstanding decision and prevents overall fleet completion; retain the map's Accuracy state as blocked while that decision is unresolved.
 
+## Verified discovery
+
+The catalog's Challenge badges, **Has a Challenge** filter and `/teach/` groups are generated from the same verified owning set. Completed declarations alone cannot publish a badge. Pending, legacy and link-only entries remain outside that set.
+
+After changing a completion declaration, map, manifest, release/build pin or checker, run the full live command from a full checkout:
+
+```sh
+node tools/challenge-check.js --json docs/challenge-verification.json
+```
+
+The canonical report must contain the actual observation time, all269 map rows, zero required failures, and a successful live observation for every claimed-complete Challenge or reading site. It binds the exact manifest SHA-256, map Git blob, checker SHA-256, owner release, and each reviewed served-file hash and lab commit. The generator rejects an absent, stale or incomplete report when any owning Challenge is declared complete. A successful **PARTIAL** report permits discovery of its verified completed subset while keeping every outstanding lab visible in the rollout report.
+
+Generate the pages only after recording that report: run `node tools/teach-build.js`, `node tools/findability.js`, `node tools/tools-sync.js`, then `node tools/knowledge-map-sync.js write`. The knowledge map runs last because it pins the final catalog bytes. The support module `tools/challenge-discovery.js` shares this selection between the catalog and teaching generator. Its deterministic generation can run in an ordinary shallow CI checkout; the report-producing live command still requires the full history and checks previous manifests.
+
+The discovery unit tests exercise evidence binding and exclusion rules. The browser tests exercise filter composition, keyboard and narrow-screen use, real card-title preservation, empty states, direct Challenge links and teaching groups using explicitly synthetic fixtures. Those fixtures never become production completion evidence.
+
 ## Verification and maintenance
 
 Run `node --test tests/challenge-check.test.cjs` after changing the checker. Its fixtures exercise the complete denominator, independent states, ownership, release history, view metadata, build pins, DOI correspondence, and final finding dispositions. Synthetic fixture commits and DOM observations never enter the production manifest.

@@ -5,7 +5,7 @@
  *
  * Run: node tools/teach-build.js check
  * Prevents: a generated teach page drifting from its source, and a hardcoded catalog count going stale
- * Reads: teach/_src — module JSON, worksheet Markdown, landing.html, site.json, evidence.json — plus index.html's cards, CITATION.cff and teach/LICENSE
+ * Reads: teach/_src — module JSON, worksheet Markdown, landing.html, site.json, evidence.json — plus index.html's cards, CITATION.cff, teach/LICENSE, the Challenge manifest/current coverage snapshot through challenge-discovery.js, and docs/challenge-verification.json for completed own Challenges
  *
  * Sources (hand-edited):
  *   teach/_src/modules/<id>.json            one file per course module
@@ -19,7 +19,7 @@
  *
  * Generated (never hand-edit; rerun this instead):
  *   teach/index.html, teach/<id>/index.html, teach/<id>/<name>/index.html,
- *   teach/<id>/anchors.json, the COURSE_MODULES block and the hero band's module
+ *   teach/<id>/anchors.json, the COURSE_MODULES / VERIFIED_CHALLENGES block and the hero band's module
  *   links in index.html, and the three
  *   issue forms in .github/ISSUE_TEMPLATE/ (so their module dropdowns match the modules).
  *
@@ -41,6 +41,7 @@
  */
 'use strict';
 const cardReader = require('./card-reader.js');
+const challengeDiscovery = require('./challenge-discovery.js');
 const siteHeader = require('./site-header.js');
 const fs = require('fs');
 const path = require('path');
@@ -1140,7 +1141,7 @@ function anchorsManifest(m, worksheets, site) {
 
 /* ---------- /teach/ ---------- */
 
-function landingPage(modules, worksheets, cards, cff, site, evidence) {
+function landingPage(modules, worksheets, cards, cff, site, evidence, discovery) {
   let src = read(path.join(SRC, 'landing.html'));
   const slots = {
     modules: () => modules.map((m) => {
@@ -1153,6 +1154,9 @@ function landingPage(modules, worksheets, cards, cff, site, evidence) {
 <p class="t-meta"><strong>Audience:</strong> ${esc(m.audience)}<br><strong>Exhibits:</strong> ${names}<br><strong>Class time:</strong> about ${core} minutes for the core sequence<br><strong>Worksheets:</strong> ${written.length ? written.join(' · ') : 'in preparation'}</p>
 </li>`;
     }).join('\n'),
+    challenges: () => challengeDiscovery.groupedMarkup(discovery.owners),
+    'hidden-bit-lab-link': () => challengeDiscovery.exerciseLabLink(discovery.owners, 'hidden-bit', 'https://systemslibrarian.github.io/crypto-lab-hidden-bit/#student-adversary'),
+    'mac-race-lab-link': () => challengeDiscovery.exerciseLabLink(discovery.owners, 'mac-race', 'https://systemslibrarian.github.io/crypto-lab-mac-race/#attack-challenge'),
     syllabus: () => syllabusBlock(site, 'syllabus-line', `${site.hub_url}teach/`),
     'hub-observed': () => observedList(evidence.hub),
     'teach-observed': () => observedList(evidence.teach),
@@ -1405,9 +1409,9 @@ ${opts(LEVELS, '        ')}
 
 /* ---------- index.html: the card-to-module map ---------- */
 
-function courseModulesBlock(modules) {
+function courseModulesBlock(modules, owners) {
   const lines = modules.map((m) => `      { id: ${JSON.stringify(m.id)}, title: ${JSON.stringify(m.title)}, slugs: [${m.exhibits.map((x) => JSON.stringify(x.slug)).join(', ')}] }`);
-  return `${BEGIN}\n    var COURSE_MODULES = [\n${lines.join(',\n')}\n    ];\n    ${END}`;
+  return `${BEGIN}\n    var COURSE_MODULES = [\n${lines.join(',\n')}\n    ];\n    var VERIFIED_CHALLENGES = ${challengeDiscovery.catalogScript(owners)};\n    ${END}`;
 }
 
 /* The "Teaching with Crypto Lab" band under the hero: one link per module. */
@@ -1426,14 +1430,14 @@ function withBandModules(html, modules) {
   return html.slice(0, a) + bandModulesBlock(modules) + html.slice(b + LIST_END.length);
 }
 
-function withCourseModules(html, modules) {
+function withCourseModules(html, modules, owners) {
   const a = html.indexOf(BEGIN);
   const b = html.indexOf(END);
   if (a === -1 || b === -1 || b < a) {
     fail('index.html: the teach-build:begin / teach-build:end markers are missing — the card chips cannot be generated.');
     return html;
   }
-  return html.slice(0, a) + courseModulesBlock(modules) + html.slice(b + END.length);
+  return html.slice(0, a) + courseModulesBlock(modules, owners) + html.slice(b + END.length);
 }
 
 /* ---------- lint ---------- */
@@ -1463,6 +1467,9 @@ function lint() {
 
 function build() {
   const cards = readCards();
+  let discovery;
+  try { discovery = challengeDiscovery.readDiscovery(ROOT); }
+  catch (error) { fail(error.message); }
   const cff = readCitation();
   const site = readJson(path.join(SRC, 'site.json')) || {};
   const evidence = readJson(path.join(SRC, 'evidence.json')) || {};
@@ -1470,7 +1477,7 @@ function build() {
   const worksheets = readWorksheets(modules);
   const files = new Map();
   if (errors.length) return { files, modules };
-  files.set(path.join(TEACH, 'index.html'), landingPage(modules, worksheets, cards, cff, site, evidence));
+  files.set(path.join(TEACH, 'index.html'), landingPage(modules, worksheets, cards, cff, site, evidence, discovery));
   for (const m of modules) {
     files.set(path.join(TEACH, m.id, 'index.html'), modulePage(m, cff, site, worksheets));
     files.set(path.join(TEACH, m.id, 'print', 'index.html'), modulePrintPage(m, cff, site, worksheets));
@@ -1478,7 +1485,7 @@ function build() {
   }
   for (const w of worksheets) files.set(path.join(TEACH, w.module.id, w.name, 'index.html'), worksheetPage(w, cff, site, worksheets));
   for (const [p, body] of issueForms(modules)) files.set(p, body);
-  files.set(INDEX, withBandModules(withCourseModules(read(INDEX), modules), modules));
+  files.set(INDEX, withBandModules(withCourseModules(read(INDEX), modules, discovery.owners), modules));
   return { files, modules };
 }
 

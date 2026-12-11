@@ -10,6 +10,7 @@ Course modules, worksheets and citation details for instructors who want to use 
 
 - [Who this is for](https://crypto-lab.systemslibrarian.dev/teach/#who)
 - [Modules](https://crypto-lab.systemslibrarian.dev/teach/#modules)
+- [Challenges](https://crypto-lab.systemslibrarian.dev/teach/#challenges)
 - [For your syllabus](https://crypto-lab.systemslibrarian.dev/teach/#syllabus)
 - [How exhibits are checked](https://crypto-lab.systemslibrarian.dev/teach/#checks)
 - [Accessibility](https://crypto-lab.systemslibrarian.dev/teach/#accessibility)
@@ -50,6 +51,12 @@ Upper-division undergraduate or graduate courses in computer security, applied c
 
 Fits an undergraduate or graduate LIS course on information ethics, privacy, or library systems and technology, as a two-meeting unit: about 69 minutes of core lab time, which fits two 50-minute meetings with room to discuss, while a single meeting works only in a 75-minute slot and leaves almost none. The shelf-oracle extension suits students who also take a technical or information-security elective. **Audience:** Library and information science students in an iSchool, with no mathematics or cryptography background, who need to reason about who can learn what about a patron from a catalog search, a request log, or a published statistic. **Exhibits:** Patron Shield · Blind Relay · DP Noise · Shelf Oracle extension **Class time:** about 69 minutes for the core sequence **Worksheets:** Blind Relay · DP Noise · Patron Shield · Shelf Oracle
 
+## Challenges
+
+Students write Python for a lab’s stated task and test it in the browser. The verified panels below are grouped by the kind of task; each link opens the lab’s Challenge directly.
+
+The Challenge rollout is in progress. Verified Challenges will appear here as they are added.
+
 ## Exercise set: security games from CIS 5371
 
 Hidden Bit and MAC Race carry a set of pencil-and-paper security games adapted from V. T. Hoang’s CIS 5371 lecture notes at Florida State University: distinguishing games (PRFs, encryption, collisions) in Hidden Bit, and MAC and ciphertext forgeries in MAC Race, including the NSA’s Dual Counter Mode and the attacks Donescu, Gligor and Wagner published against it in 2001. The lecture notes build on [Mihir Bellare’s public lecture notes and videos](https://cseweb.ucsd.edu/~mihir/teaching.html).
@@ -57,7 +64,7 @@ Hidden Bit and MAC Race carry a set of pencil-and-paper security games adapted f
 They are designed to run in three steps:
 
 1. **In class, on paper.** Print the student worksheet. Students find the property only the real scheme has, or the forgery it allows, and predict the advantage or success probability before writing any code.
-2. **At home, in code.** Students write the attack in Python (the default; it runs in the browser) or JavaScript in the lab’s challenge panel, or with the take-home Python kit on their own computer, and compare the measured value with their prediction.
+2. **At home, in code.** Students write the attack in Python in the lab’s Challenge panel, or with the take-home Python kit on their own computer, and compare the measured value with their prediction.
 3. **Back in class, a demo.** Each program has a “Share my solution” link that carries the code in the part of the address after `#`, which is never sent to a server. Opening it on the classroom computer loads the program without running it.
 
 The worked solutions are public, behind “Show solution” in each lab and in the instructor worksheets: the exercises are practice and participation, not graded assessment.
@@ -78,7 +85,7 @@ They are not reproduced on this page. A copy would drift from the one the catalo
 
 When assigning an exhibit, link the relevant [classroom correction](https://crypto-lab.systemslibrarian.dev/learn/student-corrections/) alongside it. Each lesson has a direct link to its note.
 
-Four exhibits — Hidden Bit, MAC Race, AES Modes and Nonce Collision — have a Challenge panel where students write their own attack program in JavaScript. For students new to the language, assign [Write an adversary in JavaScript](https://crypto-lab.systemslibrarian.dev/learn/write-an-adversary/) first; every Challenge panel links to it.
+The verified [Challenges listed above](https://crypto-lab.systemslibrarian.dev/teach/#challenges) start in Python. Each panel includes a quick reference, a starter, a worked solution and a take-home Python kit. Ask students to state their predicted outcome before running their code, then explain what the result does and does not establish.
 
 A line you can paste into a syllabus or an assignment:
 

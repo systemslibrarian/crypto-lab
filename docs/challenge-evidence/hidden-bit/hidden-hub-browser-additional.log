@@ -1,0 +1,10 @@
+✔ award link can be addressed by its visible words on desktop and mobile (1102.857809ms)
+✔ games stay out of the main grid and remain reachable through the menu (2598.427902ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2916.141491

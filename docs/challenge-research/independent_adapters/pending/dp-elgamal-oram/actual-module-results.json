@@ -1,0 +1,364 @@
+{
+  "scope": "Existing-module checks only. No new Challenge adapter, production browser, full suite, simulation or release gate.",
+  "fixture_sha256": "489cc4536ae057e9cd0e6e3db67518b34a7c1448856d90bf628fb27bc348827a",
+  "node_version": "v24.22.3",
+  "copy_rules": "Node stripTypeScriptTypes(mode=transform); replace relative import suffixes with .mjs. All original source SHA-256 hashes verified first. No executable statement edits.",
+  "dp": [
+    {
+      "bit": 0,
+      "noise": 0,
+      "value": 5,
+      "threshold_won": true,
+      "pass": true
+    },
+    {
+      "bit": 0,
+      "noise": 1,
+      "value": 6,
+      "threshold_won": false,
+      "pass": true
+    },
+    {
+      "bit": 0,
+      "noise": -1,
+      "value": 4,
+      "threshold_won": true,
+      "pass": true
+    },
+    {
+      "bit": 1,
+      "noise": 0,
+      "value": 6,
+      "threshold_won": true,
+      "pass": true
+    },
+    {
+      "bit": 1,
+      "noise": 1,
+      "value": 7,
+      "threshold_won": true,
+      "pass": true
+    },
+    {
+      "bit": 1,
+      "noise": -1,
+      "value": 5,
+      "threshold_won": false,
+      "pass": true
+    },
+    {
+      "case": "uniformBelow rejects the incomplete top residue",
+      "pass": true
+    }
+  ],
+  "elgamal": [
+    {
+      "setting": "A",
+      "index": 0,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "A",
+      "index": 1,
+      "bit": 1,
+      "guess": 1,
+      "pass": true
+    },
+    {
+      "setting": "A",
+      "index": 2,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "A",
+      "index": 3,
+      "bit": 1,
+      "guess": 1,
+      "pass": true
+    },
+    {
+      "setting": "A",
+      "index": 4,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "A",
+      "index": 5,
+      "bit": 1,
+      "guess": 1,
+      "pass": true
+    },
+    {
+      "setting": "A",
+      "index": 6,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "A",
+      "index": 7,
+      "bit": 1,
+      "guess": 1,
+      "pass": true
+    },
+    {
+      "setting": "B",
+      "index": 0,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "B",
+      "index": 1,
+      "bit": 1,
+      "guess": 1,
+      "pass": true
+    },
+    {
+      "setting": "B",
+      "index": 2,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "B",
+      "index": 3,
+      "bit": 1,
+      "guess": 1,
+      "pass": true
+    },
+    {
+      "setting": "B",
+      "index": 4,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "B",
+      "index": 5,
+      "bit": 1,
+      "guess": 1,
+      "pass": true
+    },
+    {
+      "setting": "B",
+      "index": 6,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "B",
+      "index": 7,
+      "bit": 1,
+      "guess": 1,
+      "pass": true
+    },
+    {
+      "setting": "C",
+      "index": 0,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "C",
+      "index": 1,
+      "bit": 1,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "C",
+      "index": 2,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "C",
+      "index": 3,
+      "bit": 1,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "C",
+      "index": 4,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "C",
+      "index": 5,
+      "bit": 1,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "C",
+      "index": 6,
+      "bit": 0,
+      "guess": 0,
+      "pass": true
+    },
+    {
+      "setting": "C",
+      "index": 7,
+      "bit": 1,
+      "guess": 0,
+      "pass": true
+    }
+  ],
+  "oram": [
+    {
+      "name": "medical-replay",
+      "logical_reads": 6,
+      "events": 12,
+      "buckets_per_event": 5,
+      "real_WebCrypto_AES_GCM": true,
+      "pass": true
+    },
+    {
+      "name": "repeat-zero",
+      "logical_reads": 6,
+      "events": 12,
+      "buckets_per_event": 5,
+      "real_WebCrypto_AES_GCM": true,
+      "pass": true
+    }
+  ],
+  "source_bindings": [
+    {
+      "lab": "dp-noise",
+      "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "path": "src/dp/rng.ts",
+      "source_sha256": "5e73353f295d65c4e429584db4b1e8c78b7c0d265453b135a6a656f7a28c1ca6",
+      "transpiled_sha256": "e568a7a675c4049078af99beedba1c155303bf524d3006a86b5c78fe6ac7c1f3"
+    },
+    {
+      "lab": "dp-noise",
+      "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "path": "src/dp/rational.ts",
+      "source_sha256": "74d1b98cc27e28bd174ab1d22550df2d821d259b6b584911a3d720b5a027fc71",
+      "transpiled_sha256": "82c148d07cfe963c7e15a5a54c4e8aded770361c632d55b715eec04b487ec0ea"
+    },
+    {
+      "lab": "dp-noise",
+      "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "path": "src/dp/discrete.ts",
+      "source_sha256": "eb5afd0f5cce087292717d87179f29b36d777c69581d2d1ebdfc5cd0473e302f",
+      "transpiled_sha256": "d4518a4a6f60dffa46b59ef953c075b4d702ffa8fb8990f5bddb8cae6361d5b1"
+    },
+    {
+      "lab": "dp-noise",
+      "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "path": "src/dp/normal.ts",
+      "source_sha256": "05c098b014d974f7676f7874311fac73b988d217246a40118c855b05e9cae808",
+      "transpiled_sha256": "602b895a2462b1e2383f7506720a47d8d3a62e27f26dbac4982a6a42c7aac77c"
+    },
+    {
+      "lab": "dp-noise",
+      "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "path": "src/dp/gaussian.ts",
+      "source_sha256": "8d97f03701ade6b2bb68378bd33e41d894f316b03cb7ff483225170473c4e1ad",
+      "transpiled_sha256": "d588ae3c16537871cf2b017642e6eb5813b9d23380919d2958fdd5f5f5edd54c"
+    },
+    {
+      "lab": "dp-noise",
+      "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "path": "src/dp/laplace.ts",
+      "source_sha256": "559269ebc25245a1c65627ab87671e6531b805b9fc225b20a104d9e287695bfc",
+      "transpiled_sha256": "5d96a927bcfb4d954e4fe02d39cd4297940c05245fb62c8fc137b52edaec7d2b"
+    },
+    {
+      "lab": "dp-noise",
+      "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "path": "src/dp/mechanism.ts",
+      "source_sha256": "9ccba9ca09697c33846f74c5b5f2305bf7e065a182d69493e012aa92f2a68b42",
+      "transpiled_sha256": "eebcb1279d6e6d13801f55855bfc1df42dbe05042eebab4d4b5333d6d3257423"
+    },
+    {
+      "lab": "elgamal-plain",
+      "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "path": "src/modular.ts",
+      "source_sha256": "0e8df2d249e790a9578bab6335a33ecadd9196739545a5d145aed724f8db4ee5",
+      "transpiled_sha256": "17237823c30ed7c73ab93b1aa5a27a9caa9e4d7f3429195f9571184326468512"
+    },
+    {
+      "lab": "elgamal-plain",
+      "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "path": "src/groups.ts",
+      "source_sha256": "7733721c333624cb4dbc7fb5f57e9da9197992f6f706c21957405914ba026f04",
+      "transpiled_sha256": "67f9c020483f1b2962b33e0181aa536d5a9e7567f1d1abe240bcb90e3869d70c"
+    },
+    {
+      "lab": "elgamal-plain",
+      "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "path": "src/elgamal.ts",
+      "source_sha256": "b72fe49d1c59c6fa165ff8f37585f29cfb83f33d2bd39e28ed0e93ba7a017c1c",
+      "transpiled_sha256": "67e63e9dc8b8d8c8f6b2a7bc5c3da65c5ad936f0fe6390ff6847c45d951809a9"
+    },
+    {
+      "lab": "elgamal-plain",
+      "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "path": "src/signatures.ts",
+      "source_sha256": "773f7e99ac7b4d8150fe22c238e22d35bc927a06284c075c547b73989fc7e0f7",
+      "transpiled_sha256": "4ed9964422ddac3cd5ceaaa7d4ebe0cdfc991b51465d229e0d8c22214a973a77"
+    },
+    {
+      "lab": "elgamal-plain",
+      "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "path": "src/fullGroupBroken.ts",
+      "source_sha256": "971e48de9f21eb89a9f1d9fef959dc86335d4f13f5cd05cf7f91833ef57403fa",
+      "transpiled_sha256": "f74b0f68257f3e65695dc784871c740f3f9dc5a8413f6013bf844a88bf530463"
+    },
+    {
+      "lab": "elgamal-plain",
+      "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "path": "src/residuosity.ts",
+      "source_sha256": "f1df685996101ef0980f18bde9ec6c1af8d7b4af5f336400df01b025760660aa",
+      "transpiled_sha256": "effccdbc3f10ed3b3d8fb1a6833ca05860ff27e2537e31ce53bc3e2f3f27bb10"
+    },
+    {
+      "lab": "elgamal-plain",
+      "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "path": "src/qrGame.ts",
+      "source_sha256": "38672e3da38428f4f6f769aafb951c44a7595f0d65280af9707f042d05e0b4da",
+      "transpiled_sha256": "0b6a14c7da4f695d4559e909cd5d00e9834eb282478405750297249414205740"
+    },
+    {
+      "lab": "oram-vault",
+      "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+      "path": "src/client/encryption.ts",
+      "source_sha256": "6569876e588dcbccc21f1ded3bac7d9a4e4b3e3b5010c546d7531448f830b8b8",
+      "transpiled_sha256": "1b12ec3b766d57c53a3451657dd2965398e74b23ea684328fddd566543266b29"
+    },
+    {
+      "lab": "oram-vault",
+      "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+      "path": "src/server/oram-server.ts",
+      "source_sha256": "b3329eed4e1be1ee4d176dec6f0653e9ec9eb42ddec9263e3803d24ce58a22e3",
+      "transpiled_sha256": "6bd63f8efa636fcf55a2765f8ca93b120a7c7d1c4373a939613a3f3412d3939c"
+    },
+    {
+      "lab": "oram-vault",
+      "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+      "path": "src/client/oram-client.ts",
+      "source_sha256": "de4d3998dbe8e8d083ae19d93a243d9705c7652d74466d2a2f3ff7e837510a9b",
+      "transpiled_sha256": "4c55565fe06ba89a4532bbe4309f0e5658d869864147b9355e5a109cd104c7cb"
+    }
+  ],
+  "all_passed": true
+}

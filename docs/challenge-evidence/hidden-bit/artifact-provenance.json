@@ -1,0 +1,16 @@
+{
+  "repository": "systemslibrarian/crypto-lab-hidden-bit",
+  "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "workflowRun": 48689944738,
+  "buildJob": 149662600772,
+  "artifactId": 16476898180,
+  "artifactName": "github-pages",
+  "githubArtifactUrl": "https://api.github.com/repos/systemslibrarian/crypto-lab-hidden-bit/actions/artifacts/16476898180",
+  "downloadTool": "github_download_workflow_artifact",
+  "archiveBytes": 6945444,
+  "archiveSha256": "dc0f92b9d004985bd4832e7d2797d89890583a9ded1a102d695097660a496caa",
+  "githubDigestMatched": true,
+  "tarSha256": "d50286f595665fa041006f3dddd8e4491c5fd0b9a6a798f0fbb615e2aea1cf85",
+  "extractedFiles": 48,
+  "scope": "Actual final candidate CI build artifact; deployment and live equality verification pending"
+}

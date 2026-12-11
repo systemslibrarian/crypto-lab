@@ -1,0 +1,1240 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11T02:00:44.943Z",
+  "cleanCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "selected": [
+    "inverted-checker",
+    "previous-game-bit",
+    "fixed-world-one",
+    "reused-world-bit",
+    "reused-aes-key",
+    "reused-toy-permutation",
+    "random-world-encrypts",
+    "toy-random-full-bytes",
+    "reused-random-reply",
+    "null-control-leaks-real",
+    "error-batch-reports-estimate",
+    "error-games-dropped",
+    "unchanged-input-retires-result",
+    "active-duplicate-starts-another-run",
+    "superseded-run-can-paint",
+    "oracle-error-leaves-worker-alive",
+    "startup-deadline-doubled",
+    "h15-remove-seed-reuse",
+    "unawaited-python-call-scored",
+    "caught-python-wire-error-scored"
+  ],
+  "allKilled": true,
+  "records": [
+    {
+      "id": "inverted-checker",
+      "description": "Invert the scorer's equality test.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "scores each committed guess against that game hidden bit"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "376e3d950c41ea58737efb9cf7f696ecb6f4c3ab8a2f559faa556dca43402d3f",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "f3aefafc6eb1f6851c2f13ddbeaa7f3132ff3ce2d8e95808b343689a4ed69492",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-lyVj2c2v.js": "877f04abb381dc46cd7ae83fda930fdd5ae403d17878586ffef92f5accde8f3e",
+            "runtime-B9bsdfHW.js": "3c7a83c841fcdf9f90d076c70bd2cfc58824c85f082bfa59a8f79429d00c0127",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "        won: guess === bit,",
+          "replace": "        won: guess !== bit,"
+        }
+      ],
+      "assertionFailure": "AssertionError: the checker truth table uses the current committed bit: expected false to be true // Object.is equality\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:97:84\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64"
+    },
+    {
+      "id": "previous-game-bit",
+      "description": "Score with the preceding game's challenge bit.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "scores each committed guess against that game hidden bit"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "1924b6e77383770edb4485fb1dbcd8ff3205c7c9be1508541d2379fb6f951fce",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "9fc648113731ba13c58abfd2c9a2c46050738025131d04f49ac97c2791e782df",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BjXEnxNW.js": "ac74d3ac0261ebac81136de3d53005b5bceed356a912ec8cc54b09d89e12b750",
+            "runtime-DJgAGqa3.js": "6fbcab98241abe734308e6d724526e335b603edf8cf6b6c7b13fb526d3bf1eb2",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "type EntropySource = (length: number) => Uint8Array;",
+          "replace": "type EntropySource = (length: number) => Uint8Array;\nlet checkerMutationPreviousBit: Bit = 0;"
+        },
+        {
+          "file": "src/game/real-random.ts",
+          "find": "  const bit = (random(1)[0]! & 1) as Bit;",
+          "replace": "  const bit = (random(1)[0]! & 1) as Bit;\n  const previousBit = checkerMutationPreviousBit;\n  checkerMutationPreviousBit = bit;"
+        },
+        {
+          "file": "src/game/real-random.ts",
+          "find": "        won: guess === bit,",
+          "replace": "        won: guess === previousBit,"
+        }
+      ],
+      "assertionFailure": "AssertionError: the checker truth table uses the current committed bit: expected true to be false // Object.is equality\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:97:84\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64"
+    },
+    {
+      "id": "fixed-world-one",
+      "description": "Force every world to one while preserving the entropy draw.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "fresh trials consume the scheduled challenge bits independently"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "3ae49a6960ecb28e2d3c92c669e6db39afa581331e5d4f8a42b98187b5e22d18",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "868cfef38b0fd15365b62df087377f0cdc4d8b3002ad8f4ae3f688f639980bc9",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-DPGR01nG.js": "a37a3e76ebe739f1153028cd9dd65e23c9dda9847077c6ff532763c18505859c",
+            "runtime-DNS7hCe4.js": "b67f9021f5d90c0de1dd70250a62ec97175c24b24452419e9dfe07bf7674f4e3",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "  const bit = (random(1)[0]! & 1) as Bit;",
+          "replace": "  const bit = ((random(1)[0]! & 0) | 1) as Bit;"
+        }
+      ],
+      "assertionFailure": "AssertionError: no challenge bit is fixed or carried into the next game: expected [ 1, 1, 1, 1, 1, 1, 1, 1 ] to deeply equal [ 1, +0, +0, 1, +0, 1, 1, +0 ]\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:106:79\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64"
+    },
+    {
+      "id": "reused-world-bit",
+      "description": "Cache the first challenge bit and reuse it in later games.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "fresh trials consume the scheduled challenge bits independently"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "1668bc8416d448d8f520b9c573b6b5eadcb27430f72727f0fe8429856990c70b",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "b3554e067abb15f883ea5321646a5719814b2d25b8d8403c272410c8c39f0419",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-6iqjs-OT.js": "1dd1934bcda45f3ad025a24231275d446280d994250b6aff135b20e0381d3d80",
+            "runtime-D1FJwV9k.js": "292630f181431151dcdc87db9117a7b86a3cc867405afe7543c3042b5560a74f",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "type EntropySource = (length: number) => Uint8Array;",
+          "replace": "type EntropySource = (length: number) => Uint8Array;\nlet checkerMutationBit: Bit | undefined;"
+        },
+        {
+          "file": "src/game/real-random.ts",
+          "find": "  const bit = (random(1)[0]! & 1) as Bit;",
+          "replace": "  const sampledBit = (random(1)[0]! & 1) as Bit;\n  const bit = checkerMutationBit ??= sampledBit;"
+        }
+      ],
+      "assertionFailure": "AssertionError: no challenge bit is fixed or carried into the next game: expected [ 1, 1, 1, 1, 1, 1, 1, 1 ] to deeply equal [ 1, +0, +0, 1, +0, 1, 1, +0 ]\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:106:79\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\n    at file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64"
+    },
+    {
+      "id": "reused-aes-key",
+      "description": "Cache the first sampled key and reuse it in later games.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "fresh AES keys produce independent standard ciphertexts while each game retains its key"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "566c948cc221726d91aab165050bfdfe31c9f34c1c7cf1f05631a587bd71c3be",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "56610fc31a9c8a9e883793b8b859e28e38dff5b5eda136c14b0707c7bd8c34ac",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index--iaojLEK.js": "b5efda9d54f27e87b5b7d4920a5d1e6f33eb59212c1703323b59beb63b3d80b7",
+            "runtime-CEMnwO1D.js": "e3885f3d63e97a1a396952a177e1cdf6f221c744cefa7654e7abebb3e9d34770",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "type EntropySource = (length: number) => Uint8Array;",
+          "replace": "type EntropySource = (length: number) => Uint8Array;\nlet checkerMutationKey: Uint8Array | undefined;"
+        },
+        {
+          "file": "src/game/real-random.ts",
+          "find": "  const key = random(exercise === 'aes-ecb' ? 16 : 1);",
+          "replace": "  const sampledKey = random(exercise === 'aes-ecb' ? 16 : 1);\n  const key = checkerMutationKey ??= sampledKey;"
+        }
+      ],
+      "assertionFailure": "AssertionError: each game uses its own scheduled AES key, checked with Node/OpenSSL: expected [ …(4) ] to deeply equal [ …(4) ]\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:145:91\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    },
+    {
+      "id": "reused-toy-permutation",
+      "description": "Cache the first toy permutation and reuse it in later games.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "fresh toy permutations retain known independent mappings inside each game"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "cc95b6dca8804108044669fff900562268bc589d01644b18a79609c22fe55dd4",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "8aa25edee705a486527a53f2e3390ffee0b6a57fb2109376c68768be5ed78fe6",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-CUCqB8Q-.js": "65c6d7066bd41aefe62afa39a9582094e331950a23c3c3bab93ee774cc277a69",
+            "runtime-J3fzDgN3.js": "2cb945061d53c8373d293666c5d2e25e6b9708c3207daabfb7b2402ce49d2e12",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "type EntropySource = (length: number) => Uint8Array;",
+          "replace": "type EntropySource = (length: number) => Uint8Array;\nlet checkerMutationPermutation: Uint8Array | undefined;"
+        },
+        {
+          "file": "src/game/real-random.ts",
+          "find": "  const permutation = exercise === 'toy-ecb' ? toyPermutation(random) : undefined;",
+          "replace": "  const sampledPermutation = exercise === 'toy-ecb' ? toyPermutation(random) : undefined;\n  const permutation = sampledPermutation ? (checkerMutationPermutation ??= sampledPermutation) : undefined;"
+        }
+      ],
+      "assertionFailure": "AssertionError: expected [ 1, 1, +0 ] to deeply equal [ +0, +0, 15 ]\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:161:51\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    },
+    {
+      "id": "random-world-encrypts",
+      "description": "Return real encryption in the random world.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "random world returns the scheduled fresh strings on repeated queries"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "4908350dce1689cb1bf48e97561d53ef41b486757f66eb16fd290acd3e021760",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "69beda0d7be75c8c56c997179d845ea50412dc7e895d3aeab1dba8f0b12538f1",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-MxEX998R.js": "6dfc6d5064b62a119d1e12349f51cd68dbea664f82e5ce46746d310dbba9985e",
+            "runtime-ikuvZq4y.js": "cc634cabaf9ddbc03ae7522c01727ec525a8cb381d690b2d7c11f8c4618de877",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "        const output = bit === 1 ? real : fake;",
+          "replace": "        const output = bit === 1 ? real : real;"
+        }
+      ],
+      "assertionFailure": "AssertionError: the random world neither encrypts nor reuses an earlier random answer: expected [ …(3) ] to deeply equal [ …(3) ]\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:173:93\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    },
+    {
+      "id": "toy-random-full-bytes",
+      "description": "Remove the four-bit restriction from random toy replies.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "toy responses preserve four-bit support and exact reference and inverse probabilities"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "898a1abfcd70693e029173424defdd15bbe95dcbd396c9b650e329bb95af7e94",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "d32c5da5b3bd7506e2f9b2d5487558f3445493dc2d9713a025987fcea904b92b",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-cAPAv_Sv.js": "6b9a73e175ac8c8a5f9f0a272dc8f5b9ab21f8363ee707cb9c3e7fbf9ab199e9",
+            "runtime-gAkhw-F0.js": "0442625de384311c8aa20b4856132e4e4a938596f7d3b8728a1b2c87b1b168a7",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "fake[i] = fake[i]! & 15;",
+          "replace": "fake[i] = fake[i]!;"
+        }
+      ],
+      "assertionFailure": "AssertionError: each array element represents exactly one four-bit block: expected [ 128, 224 ] to deeply equal [ +0, +0 ]\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:186:103\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    },
+    {
+      "id": "reused-random-reply",
+      "description": "Cache the first random response inside a game.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "random world returns the scheduled fresh strings on repeated queries"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "f481a999ac4a2b33b40c091e2d84fcd83a3939ff26dbc02b1157322c03e88213",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "b4409d5cae1a9ad949dd11757bafee357fc24ac4207a63d78ead0133fa9cba74",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-D_fkid6H.js": "171413d1556558121c2f7f7af90a6e82ae688457dfac840dfa505ffe4bcb56d1",
+            "runtime-Drjhp_Cq.js": "dabba839254bbf8d77829d156a8ebcde8418feb480d3b28882f32cdc3c0812d3",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "  const queries: RealRandomQuery[] = [];",
+          "replace": "  const queries: RealRandomQuery[] = [];\n  let checkerMutationReply: Uint8Array | undefined;"
+        },
+        {
+          "file": "src/game/real-random.ts",
+          "find": "        const fake = random(input.length);",
+          "replace": "        const fake = checkerMutationReply ??= random(input.length);"
+        }
+      ],
+      "assertionFailure": "AssertionError: the random world neither encrypts nor reuses an earlier random answer: expected [ …(3) ] to deeply equal [ …(3) ]\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:173:93\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    },
+    {
+      "id": "null-control-leaks-real",
+      "description": "Accidentally keep the real construction in the control's real world.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/student-evidence.test.ts",
+        "title": "null control exposes identical values shapes and entropy work in both worlds"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/real-random.ts": {
+          "before": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234",
+          "mutated": "ac5eadda766b8f63a31881bf3dd028c79ff03e30c5c034c9d835a488e31d7df7",
+          "restored": "a336a49497f453d39594de4a6dbaa553a0d93a641910435184ee796ea5b6c234"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "c9f942c8424ed6d24d5d6c6c76badd442386151751977de8631756acdfdb010c",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-i5erELX1.js": "0dd02015d91a3f575c49e1ffb72d9ca48998387b7b06c8a505e1e45c18a47ca7",
+            "runtime-Cco_jVDN.js": "21ec1ef8ef789a1f872c212a7e9402425e0ee60f558a6d8b39f278fe0ce765fd",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/real-random.ts",
+          "find": "        if (uniformReal) {",
+          "replace": "        if (uniformReal && bit === 0) {"
+        }
+      ],
+      "assertionFailure": "AssertionError: aes-ecb null transcript does not disclose the hidden bit: expected { …(11) } to deeply equal { …(11) }\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/student-evidence.test.ts:315:94\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    },
+    {
+      "id": "error-batch-reports-estimate",
+      "description": "Report a selected-sample estimate despite an aborted/error batch.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/student-review.spec.ts",
+        "title": "abstention, invalid queries and timeouts invalidate the whole fixed batch"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/experiments/workspace.ts": {
+          "before": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7",
+          "mutated": "854bafcfab8083520c940ab37b3dbfb23e3814bf800f6aaddd79db782e9e69fb",
+          "restored": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "f2d0203eeb8f5d3cbc06773c0e8aeec8abd392f7e961f852eae715ba6c44f639",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-B1KMEzwM.js": "995633e1cc0a87db426212e54189d585168c7d214e68f94d43f3eeb26aeeaf75",
+            "runtime-m9-POh9j.js": "ecc7221e1796c011ec3dae48743b3c65e1ed9f4f9cd3ed9e12c40cac619fc8ab",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/experiments/workspace.ts",
+          "find": "    const hasEstimate = state === 'complete' && result.completed >= 10 && result.errors === 0 && result.interrupted === 0;",
+          "replace": "    const hasEstimate = result.completed >= 10;"
+        }
+      ],
+      "assertionFailure": "Error: abstention must invalidate the entire requested 1000-game batch\n\nexpect(received).toContain(expected) // indexOf\n\nExpected substring: \"No batch estimate\"\nReceived string:    \"Success rate100.00%Signed advantage1.0000 Wilson 95% interval for advantage: 0.6777 to 1.0000 Compare this estimate and interval with your own calculation. A sample is not a proof.\"\n\n  76 |     await expect(page.locator('#student-attempted')).toHaveText('21');\n  77 |     const estimate = await readClaim(page, 'student-estimate');\n> 78 |     expect(estimate.text, 'abstention must invalidate the entire requested 1000-game batch').toContain('No batch estimate');\n     |                                                                                              ^\n  79 |     await expect(page.locator('#student-success')).toHaveText('—');\n  80 |     await expect(page.locator('#student-advantage')).toHaveText('—');\n  81 |     await expect(page.locator('#student-interval')).not.toHaveAttribute('data-low');\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/student-review.spec.ts:78:94"
+    },
+    {
+      "id": "error-games-dropped",
+      "description": "Drop failed games from the displayed error ledger.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/student-review.spec.ts",
+        "title": "abstention, invalid queries and timeouts invalidate the whole fixed batch"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/experiments/workspace.ts": {
+          "before": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7",
+          "mutated": "fc6fb77336b2e99f5fabf5281bf2601848fd376b4cce9f1914af55b644baab12",
+          "restored": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "fb94c3f882565447626239f6b07f5b375ed017d3e8c5952ad47c4fa330e21af3",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-Bq5CgHjk.js": "3bb4f24f3ae33e003130bb3d541829b4e52bd5c17cec2685a133354d726ce59a",
+            "runtime-0NbMuccr.js": "cca4302577e2be5a6f3a1e07169f9e040de1c8a33e584986569bd91262ab82e6",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/experiments/workspace.ts",
+          "find": "        if (inTrial) result.errors += 1;",
+          "replace": "        if (inTrial) result.errors += 0;"
+        }
+      ],
+      "assertionFailure": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  locator('#student-errors')\nExpected: \"1\"\nReceived: \"0\"\nTimeout:  20000ms\n\nCall log:\n  - Expect \"toHaveText\" locator('#student-errors') with timeout 20000ms\n  - waiting for locator('#student-errors')\n    44 × locator resolved to <strong id=\"student-errors\">0</strong>\n       - unexpected value \"0\"\n\n\n  73 |     await expect(page.locator('#student-completed')).toHaveText('20');\n  74 |     await expect(page.locator('#student-wins')).toHaveText('20');\n> 75 |     await expect(page.locator('#student-errors')).toHaveText('1');\n     |                                                   ^\n  76 |     await expect(page.locator('#student-attempted')).toHaveText('21');\n  77 |     const estimate = await readClaim(page, 'student-estimate');\n  78 |     expect(estimate.text, 'abstention must invalidate the entire requested 1000-game batch').toContain('No batch estimate');\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/student-review.spec.ts:75:51"
+    },
+    {
+      "id": "unchanged-input-retires-result",
+      "description": "Treat unchanged-value events as edits, destroying a still-valid result.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/claims.spec.ts",
+        "title": "Challenge standard, old anchors and unchanged-value events preserve a completed result"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/experiments/workspace.ts": {
+          "before": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7",
+          "mutated": "e60017203918d6fe9203d9e199df853c70a5c9614645ceac9f968e337649b017",
+          "restored": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "39e79c68467d8459b643e65eb4f9f2a0e5df5c85c2df6e4a4717d94c86d8b860",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-DUR6clpz.js": "10f3b3b4506c262aba382a3ab8a5f12d5f69f564d824b89961ee5b82e143c277",
+            "runtime-DGWqVvl0.js": "ef352754a028cfdad631fd1fd7ea4e1b4e54002d1e64b2fafcb1cf9ea8cd080b",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/experiments/workspace.ts",
+          "find": "    if (disposed || inputSnapshot() === observedSnapshot) return;",
+          "replace": "    if (disposed) return;"
+        }
+      ],
+      "assertionFailure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('#student-state')\nExpected: \"complete\"\nReceived: \"retired\"\nTimeout:  20000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('#student-state') with timeout 20000ms\n  - waiting for locator('#student-state')\n    44 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"warning\" data-state=\"retired\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"8bebbcc2-2449-426f-8a61-2838b844e4f0\">…</div>\n       - unexpected value \"retired\"\n\n\n  670 |   for (const id of ['student-code', 'student-trials', 'student-prediction']) await page.locator(`#${id}`).dispatchEvent('input');\n  671 |   await page.locator('#student-exercise').dispatchEvent('change');\n> 672 |   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete');\n      |                                                ^\n  673 |   await expect(page.locator('#student-state')).toHaveAttribute('data-run-id', run!);\n  674 |   await expect(page.locator('#student-estimate')).toHaveText(before, { useInnerText: true });\n  675 |   await expect(page.locator('#student-output')).toHaveText('this run\\n');\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/claims.spec.ts:672:48"
+    },
+    {
+      "id": "active-duplicate-starts-another-run",
+      "description": "Remove the active-run guard so an extra click starts a second experiment.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/claims.spec.ts",
+        "title": "Challenge deliberate reruns get new identifiers while concurrent duplicate submissions are ignored"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/experiments/workspace.ts": {
+          "before": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7",
+          "mutated": "565f1c8802abcdcb19f948e50026d5d6a4a6af402839bdcc3645d7e4640c961a",
+          "restored": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "e7539d210ed971108a7d133cd7754e445f622892c0f14c2f1bb3052195190930",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-JqSSNfUf.js": "fb8b9dc614dd1d7b5bb9faa2a51348a02d9eaf612c6d9c6c705a17308312c6ce",
+            "runtime-Cdzs4NUe.js": "5b4e0d547f8e94e0254b7044b7262241c135791431bc77cf5c48a55e6da8cc92",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/experiments/workspace.ts",
+          "find": "    if (controller || disposed) return;",
+          "replace": "    if (disposed) return;"
+        }
+      ],
+      "assertionFailure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('#student-state')\nExpected: \"1a392b94-45c0-49eb-9956-29570801fefc\"\nReceived: \"cff61adb-c65d-4bb2-b6fe-1d2cf4f0ba6d\"\nTimeout:  20000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('#student-state') with timeout 20000ms\n  - waiting for locator('#student-state')\n    8 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"neutral\" data-state=\"running\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"cff61adb-c65d-4bb2-b6fe-1d2cf4f0ba6d\">…</div>\n      - unexpected value \"cff61adb-c65d-4bb2-b6fe-1d2cf4f0ba6d\"\n    36 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"neutral\" data-state=\"complete\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"cff61adb-c65d-4bb2-b6fe-1d2cf4f0ba6d\">…</div>\n       - unexpected value \"cff61adb-c65d-4bb2-b6fe-1d2cf4f0ba6d\"\n\n\n  707 |   const first = await page.locator('#student-state').getAttribute('data-run-id');\n  708 |   await page.locator('#student-run').dispatchEvent('click');\n> 709 |   await expect(page.locator('#student-state')).toHaveAttribute('data-run-id', first!);\n      |                                                ^\n  710 |   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });\n  711 |   await expect(page.locator('#student-batches-attempted')).toHaveText('1');\n  712 |   expect(await page.evaluate(() => (window as Window & { challengeBitDraws?: number }).challengeBitDraws)).toBe(10);\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/claims.spec.ts:709:48"
+    },
+    {
+      "id": "superseded-run-can-paint",
+      "description": "Remove run identity and immutable-input checks before asynchronous updates.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/claims.spec.ts",
+        "title": "Challenge retired asynchronous work cannot paint over a newer run"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/experiments/workspace.ts": {
+          "before": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7",
+          "mutated": "7befb5ced3e7c463819777060005340464e95942bd73ea30826ab6a0fa6c2f01",
+          "restored": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "88ff2e2ff4718fda02df16d82e9878c2c0b920aba0dfbf7539eac954180f2689",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-Ebo-ydpD.js": "dda6363dbb865ef2fa12ecdb38ac3263a5cbd4f396269a997d42f032e87f953d",
+            "runtime-DfcP_aie.js": "ce88d61d413d40441adc1c3698fcbaf9d53d3d25bf2da79d71b6f96da0620306",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/experiments/workspace.ts",
+          "find": "    const isCurrent = (): boolean => !disposed && activeRunId === runId && inputSnapshot() === snapshot.inputs;",
+          "replace": "    const isCurrent = (): boolean => { void activeRunId; return !disposed; };"
+        }
+      ],
+      "assertionFailure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('#student-state')\nExpected: \"retired\"\nReceived: \"stopped\"\nTimeout:  20000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('#student-state') with timeout 20000ms\n  - waiting for locator('#student-state')\n    44 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"warning\" data-state=\"stopped\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"0f8aad89-174c-4c7e-a874-5d9cdb6d769d\">…</div>\n       - unexpected value \"stopped\"\n\n\n  732 |     node.dispatchEvent(new Event('input', { bubbles: true }));\n  733 |   });\n> 734 |   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'retired');\n      |                                                ^\n  735 |   await page.locator('#student-step').click();\n  736 |   const current = await page.locator('#student-state').getAttribute('data-run-id');\n  737 |   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/claims.spec.ts:734:48"
+    },
+    {
+      "id": "oracle-error-leaves-worker-alive",
+      "description": "Do not terminate the worker on oracle error; caught errors can leave running code.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/claims.spec.ts",
+        "title": "FAIL-CLOSED: caught oracle refusal cannot leave an unbounded Python worker alive"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/student/python/runtime.ts": {
+          "before": "4764fd442552bf56b5872069632182e0adea04617a636f2e774de8fa7a4b41a1",
+          "mutated": "0e47291e6444864f7775c85904080e1a0e10799e98a2cafcd238f4a1aadd0817",
+          "restored": "4764fd442552bf56b5872069632182e0adea04617a636f2e774de8fa7a4b41a1"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "18e8f6337b1c13d50b35ec65bdfe6f7cd06bbd74d1b3edae0e2fb6b8dcf79f7d",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-CvF3AWEl.js": "b65eb60e7c59a3a48ed8c73831a4d618a63f3a060885c0e57b621bf90bee33c8",
+            "runtime-jWvjPKqz.js": "1ea7a680319e8c7478f337927b79f140dd9b3ab508b39ee40702199704e080e3",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/student/python/runtime.ts",
+          "find": "        if (killHost || error) abortAttempt(attempt, error ?? new Error('Python worker terminated.'));",
+          "replace": "        if (killHost) abortAttempt(attempt, error ?? new Error('Python worker terminated.'));"
+        }
+      ],
+      "assertionFailure": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  locator('iframe[title=\"Isolated Python runner\"]')\nExpected: 0\nReceived: 1\nTimeout:  20000ms\n\nCall log:\n  - Expect \"toHaveCount\" locator('iframe[title=\"Isolated Python runner\"]') with timeout 20000ms\n  - waiting for locator('iframe[title=\"Isolated Python runner\"]')\n    44 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  782 |   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });\n  783 |   await expect(page.locator('#student-state')).toContainText('Wrong length');\n> 784 |   await expect(page.locator('iframe[title=\"Isolated Python runner\"]')).toHaveCount(0);\n      |                                                                        ^\n  785 |   await page.locator('#student-code').fill('def adversary(oracle) -> int:\\n    return 0\\n');\n  786 |   await page.locator('#student-step').click();\n  787 |   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/claims.spec.ts:784:72"
+    },
+    {
+      "id": "startup-deadline-doubled",
+      "description": "Let a stalled download outlive the advertised externally enforced90-second deadline.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/claims.spec.ts",
+        "title": "FAIL-CLOSED: a stalled Python download hits the external startup deadline and retries cleanly"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/student/python/runtime.ts": {
+          "before": "4764fd442552bf56b5872069632182e0adea04617a636f2e774de8fa7a4b41a1",
+          "mutated": "94330e42c2f99a8f9f996fd8bd16b5504a1279a1a844ed4cd022b598d0222253",
+          "restored": "4764fd442552bf56b5872069632182e0adea04617a636f2e774de8fa7a4b41a1"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "d67b995477e13f1570a0da61ddeaa403e67f61dee35b4f4254669a2bc8ef5218",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BI9bfww8.js": "25fa1740c8507c7a1f6257dcf6d36a5049caf764db6060cd9502e7a5f2cdc40a",
+            "runtime-BJsTV_pM.js": "52215a48c391fb74c198760f2fdd196db2ed0935991023049713d2ede8484d78",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/student/python/runtime.ts",
+          "find": "const BOOT_TIMEOUT_MS = 90_000;",
+          "replace": "const BOOT_TIMEOUT_MS = 180_000;"
+        }
+      ],
+      "assertionFailure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('#student-state')\nExpected: \"error\"\nReceived: \"running\"\nTimeout:  20000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('#student-state') with timeout 20000ms\n  - waiting for locator('#student-state')\n    44 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"neutral\" data-state=\"running\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"358ecde4-bc14-453d-bebf-e4e8d453db6a\">…</div>\n       - unexpected value \"running\"\n\n\n  801 |   await page.clock.fastForward(90_001);\n  802 |   try {\n> 803 |   await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error');\n      |                                                ^\n  804 |   await expect(page.locator('#student-state')).toContainText('downloading and starting within 90 seconds');\n  805 |   await expect(page.locator('#student-python-fallback a')).toHaveAttribute('href', /python-kit\\.zip$/);\n  806 |   await expect(page.locator('#student-attempted')).toHaveText('0');\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/claims.spec.ts:803:48"
+    },
+    {
+      "id": "h15-remove-seed-reuse",
+      "description": "Remove DCM Variant2 seed reuse between queries so the sufficient alignment attack loses its advantage.",
+      "owner": {
+        "kind": "unit",
+        "file": "src/game/lecture/lecture.test.ts",
+        "title": "the reference attack reaches the stated advantage at least 1/4 − 2^-128"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": false,
+      "sourceHashes": {
+        "src/game/lecture/exercises.ts": {
+          "before": "9308b7b7881641c6c0ed7e297f89b6a8d1e504685f6c77c2cbed48e1f3c38783",
+          "mutated": "58bf6618a0837413197f604b2f8aeb645f98daa8d50cc2f6f26ef49a13cb34d5",
+          "restored": "9308b7b7881641c6c0ed7e297f89b6a8d1e504685f6c77c2cbed48e1f3c38783"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "354eaa674dd7d80368935ed523adf54a5c524a43e1063492d98984235d2e4644",
+          "files": {
+            "exercises-DAg392CE.js": "36fe8c4a775827a2731a5f95fc46eb4c2c8b09613e29a73984d105deb679a728",
+            "index-CPolPHkE.js": "b9c2890a55fda79b268503a05361178f36a9f865deca2a9e00091ee38cd3384c",
+            "runtime-D5j6S1yp.js": "9539172fa95508f94c886c7a11db0889eacb685cab22e7125acdf1364371c577",
+            "worksheets-BGUwSJcU.js": "bb1234720edbf5f7d4f20ea8aea39edc49e8bb0d94dc2d040f625c2d71c2fb9d"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/game/lecture/exercises.ts",
+          "find": "? dcmV2Encrypt({ ...cipher, x0, spi: DCM_SPI }, input.seq, input.m)",
+          "replace": "? dcmV2Encrypt({ ...cipher, x0: xorBytes(x0, randomBytes(N)), spi: DCM_SPI }, input.seq, input.m)"
+        }
+      ],
+      "assertionFailure": "AssertionError: expected -0.005333333333333301 to be greater than 0.15\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/src/game/lecture/lecture.test.ts:269:24\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+    },
+    {
+      "id": "unawaited-python-call-scored",
+      "description": "Reverse the source failure condition so invalid Python execution may be scored.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/python-bridge-lifecycle.spec.ts",
+        "title": "FAIL-CLOSED: a legacy Python oracle call without await is rejected even when its value is unused"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/student/python/runner.py": {
+          "before": "a573dde6c9712fd1c2542863c9b4cd74a1c46f9245b1644d41c1e1635aa82124",
+          "mutated": "0c96f26fafc272d348b92253d1c626b02f09054ad309ba9cc63cf29683192fdf",
+          "restored": "a573dde6c9712fd1c2542863c9b4cd74a1c46f9245b1644d41c1e1635aa82124"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "d6a5cae86f2f9b5110491044befddb8edb75cba2b64b55275b83fc87e0eb7cdc",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BscI7bjr.js": "bbbe30e71dbb6284eb644a5f705f5147107e92a1883a57a12436ec3f4eb2d9e9",
+            "runtime-DfKH7zqk.js": "7650a78d4bd75083b6335511a22d864d3c9dd0fa911a398d8c59e9411be7f5b7",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/student/python/runner.py",
+          "find": "        if pending:\n            raise _StudentError(pending_message)",
+          "replace": "        if not pending:\n            raise _StudentError(pending_message)"
+        }
+      ],
+      "assertionFailure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('#student-state')\nExpected: \"error\"\nReceived: \"complete\"\nTimeout:  120000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('#student-state') with timeout 120000ms\n  - waiting for locator('#student-state')\n    9 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"neutral\" data-state=\"running\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"f9fa10ef-128c-4007-85cf-a3bc7a205d46\">…</div>\n      - unexpected value \"running\"\n    234 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"neutral\" data-state=\"complete\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"f9fa10ef-128c-4007-85cf-a3bc7a205d46\">…</div>\n        - unexpected value \"complete\"\n\n\n  23 |     await page.locator('#student-trials').fill('10');\n  24 |     await page.locator('#student-run').click();\n> 25 |     await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });\n     |                                                  ^\n  26 |     await expect(page.locator('#student-state')).toContainText(failure.message);\n  27 |     await expect(page.locator('#student-completed')).toHaveText('0');\n  28 |     await expect(page.locator('#student-errors')).toHaveText('1');\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/python-bridge-lifecycle.spec.ts:25:50"
+    },
+    {
+      "id": "caught-python-wire-error-scored",
+      "description": "Reverse the source failure condition so invalid Python execution may be scored.",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/python-bridge-lifecycle.spec.ts",
+        "title": "FAIL-CLOSED: a caught local Python wire-encoding error cannot become a scored game"
+      },
+      "baselinePassed": true,
+      "mutantBuilt": true,
+      "killed": true,
+      "restoredPassed": true,
+      "retries": 0,
+      "freshBrowserServer": true,
+      "sourceHashes": {
+        "src/student/python/runner.py": {
+          "before": "a573dde6c9712fd1c2542863c9b4cd74a1c46f9245b1644d41c1e1635aa82124",
+          "mutated": "d6326fe060bb6bc582559305c5746d2338bfefb6500df7251924361500cf78b6",
+          "restored": "a573dde6c9712fd1c2542863c9b4cd74a1c46f9245b1644d41c1e1635aa82124"
+        }
+      },
+      "bundleHashes": {
+        "baseline": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "mutated": {
+          "digest": "f9b70e767f12a09d91338ffeaf369d5637a591242accf1fa13fa451aaa569d61",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-CgIvIwmi.js": "2f35f72cdd409032c62fe88883a1ccc7d0d10005da34dce25105a5904118f9c8",
+            "runtime-CvjlBtfV.js": "11cbe372ceaa47931e842812382f1eb2e312d403b048a77fa47d3b67d720c63d",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        },
+        "restored": {
+          "digest": "41f0ddc207c846c79d3da623f05e12e76fe912c9481b08d73e55600676c8fa8f",
+          "files": {
+            "exercises-Cx9WO7nK.js": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+            "index-BhD04GgI.js": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+            "runtime-C0FVApQx.js": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+            "worksheets-B0iVuNaT.js": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          }
+        }
+      },
+      "patches": [
+        {
+          "file": "src/student/python/runner.py",
+          "find": "        if failures:\n            raise failures[0]",
+          "replace": "        if not failures:\n            raise failures[0]"
+        }
+      ],
+      "assertionFailure": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  locator('#student-state')\nExpected: \"error\"\nReceived: \"complete\"\nTimeout:  120000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" locator('#student-state') with timeout 120000ms\n  - waiting for locator('#student-state')\n    9 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"neutral\" data-state=\"running\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"cdc5ecd0-ab16-48b9-b4c1-8c42aedcf968\">…</div>\n      - unexpected value \"running\"\n    234 × locator resolved to <div role=\"status\" class=\"verdict\" id=\"student-state\" aria-live=\"polite\" data-tone=\"neutral\" data-state=\"complete\" data-verdict=\"student-state\" data-challenge-part=\"results\" data-run-id=\"cdc5ecd0-ab16-48b9-b4c1-8c42aedcf968\">…</div>\n        - unexpected value \"complete\"\n\n\n  23 |     await page.locator('#student-trials').fill('10');\n  24 |     await page.locator('#student-run').click();\n> 25 |     await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });\n     |                                                  ^\n  26 |     await expect(page.locator('#student-state')).toContainText(failure.message);\n  27 |     await expect(page.locator('#student-completed')).toHaveText('0');\n  28 |     await expect(page.locator('#student-errors')).toHaveText('1');\n    at /home/runner/work/crypto-lab-hidden-bit/crypto-lab-hidden-bit/e2e/python-bridge-lifecycle.spec.ts:25:50"
+    }
+  ]
+}

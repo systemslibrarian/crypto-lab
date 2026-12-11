@@ -1,0 +1,207 @@
+{
+  "recordedAt": "2026-12-11T00:00:49.483Z",
+  "baselineCommit": "ea0a377450152d970bb4e7237d289b0d699e54c2",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "methodology": "Same production build toolchain, actual observed initial page requests. Raw artifact bytes and independent gzip level 9, mtime 0 estimates; these estimates exclude HTTP headers and do not assert the server compression or timings. Initial totals below count HTML, JavaScript and CSS; unchanged font requests are reported separately.",
+  "initial": {
+    "baseline": {
+      "files": [
+        {
+          "path": "index.html",
+          "bytes": 16702,
+          "gzipBytes": 5594,
+          "sha256": "94bc1b5f583aaf0370e7192db66b903afc9fcfa1b68dcc81166ae046d0f81809"
+        },
+        {
+          "path": "assets/index-NJVmQ3Ry.js",
+          "bytes": 284726,
+          "gzipBytes": 90241,
+          "sha256": "4b81ac927fd4eb19507b00f0e6ec615a0e59bf98e33eaf2873f32a9a0746b374"
+        },
+        {
+          "path": "assets/exercises-DiZU3v5q.js",
+          "bytes": 89061,
+          "gzipBytes": 29135,
+          "sha256": "e401e3c0a3efe08e3b277a9397b016df23c8fc5ea17d32d05a948bcf360ec2aa"
+        },
+        {
+          "path": "assets/index-Dl56Xo-Z.css",
+          "bytes": 50294,
+          "gzipBytes": 8660,
+          "sha256": "326cc8659a750ddafc6a02591bd5bd55f894c636abfd68c241c8fbeebf627241"
+        }
+      ],
+      "total": {
+        "bytes": 440783,
+        "gzipBytes": 133630
+      },
+      "otherFiles": [
+        {
+          "path": "assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+          "bytes": 14708,
+          "gzipBytes": 14731,
+          "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+        },
+        {
+          "path": "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+          "bytes": 58084,
+          "gzipBytes": 57920,
+          "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+        },
+        {
+          "path": "assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+          "bytes": 15620,
+          "gzipBytes": 15643,
+          "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83"
+        },
+        {
+          "path": "assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2",
+          "bytes": 14888,
+          "gzipBytes": 14911,
+          "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
+        }
+      ],
+      "otherTotal": {
+        "bytes": 103300,
+        "gzipBytes": 103205
+      },
+      "pythonRuntimeRequests": 0
+    },
+    "migrated": {
+      "files": [
+        {
+          "path": "index.html",
+          "bytes": 16815,
+          "gzipBytes": 5644,
+          "sha256": "eba5bdc199226572c19adadca4d325d1b04f37a9ebbcaf96d3e1bdba2b88573e"
+        },
+        {
+          "path": "assets/index-BhD04GgI.js",
+          "bytes": 271914,
+          "gzipBytes": 87029,
+          "sha256": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3"
+        },
+        {
+          "path": "assets/exercises-Cx9WO7nK.js",
+          "bytes": 91021,
+          "gzipBytes": 29943,
+          "sha256": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9"
+        },
+        {
+          "path": "assets/index-DQtn_OGZ.css",
+          "bytes": 51497,
+          "gzipBytes": 8870,
+          "sha256": "bc50f4f772d1e746a05fa4fd3d9cb4db319076ad0baf4e2d4853e1b68ef5e7c5"
+        }
+      ],
+      "total": {
+        "bytes": 431247,
+        "gzipBytes": 131486
+      },
+      "otherFiles": [
+        {
+          "path": "assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+          "bytes": 14708,
+          "gzipBytes": 14731,
+          "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+        },
+        {
+          "path": "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+          "bytes": 58084,
+          "gzipBytes": 57920,
+          "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+        },
+        {
+          "path": "assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+          "bytes": 15620,
+          "gzipBytes": 15643,
+          "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83"
+        },
+        {
+          "path": "assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2",
+          "bytes": 14888,
+          "gzipBytes": 14911,
+          "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
+        }
+      ],
+      "otherTotal": {
+        "bytes": 103300,
+        "gzipBytes": 103205
+      },
+      "pythonRuntimeRequests": 0
+    },
+    "delta": {
+      "bytes": -9536,
+      "gzipBytes": -2144
+    }
+  },
+  "deferred": {
+    "files": [
+      {
+        "path": "assets/runtime-C0FVApQx.js",
+        "bytes": 26291,
+        "gzipBytes": 9331,
+        "sha256": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14"
+      },
+      {
+        "path": "pyodide/pyodide.mjs",
+        "bytes": 17721,
+        "gzipBytes": 7055,
+        "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+      },
+      {
+        "path": "pyodide/pyodide.asm.mjs",
+        "bytes": 1250259,
+        "gzipBytes": 259953,
+        "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+      },
+      {
+        "path": "pyodide/pyodide.asm.wasm",
+        "bytes": 9597892,
+        "gzipBytes": 3528872,
+        "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+      },
+      {
+        "path": "pyodide/python_stdlib.zip",
+        "bytes": 2545550,
+        "gzipBytes": 2503087,
+        "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+      },
+      {
+        "path": "pyodide/pyodide-lock.json",
+        "bytes": 111,
+        "gzipBytes": 114,
+        "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+      }
+    ],
+    "pyodideAssets": {
+      "bytes": 13411533,
+      "gzipBytes": 6299081
+    },
+    "runnerChunk": {
+      "bytes": 26291,
+      "gzipBytes": 9331
+    },
+    "total": {
+      "bytes": 13437824,
+      "gzipBytes": 6308412
+    }
+  },
+  "contrast": {
+    "methodology": "Actual composed foreground and ancestor surfaces; dark/light system preferences, ready, running, met, retired, missed, error. Includes aria-hidden result icons.",
+    "states": 12,
+    "observations": 108,
+    "minimumRatio": 7.164576372187367,
+    "narrowWidths": [
+      {
+        "viewport": 380,
+        "document": 380
+      },
+      {
+        "viewport": 380,
+        "document": 380
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "first-two-source-report-public-derivative/v1",
+  "originalFilename": "SOURCE-REPORT.md",
+  "originalBytes": 12936,
+  "originalSha256": "9d355e309b85818b0e7f3f56bd73f48c8e8621e7fe07b39e58bb96eac33dafbc",
+  "byteIdenticalOriginal": false,
+  "changes": [
+    {
+      "category": "Master Catalog provider locator",
+      "occurrences": 1,
+      "replacement": "`[private provider locator omitted]`"
+    },
+    {
+      "category": "Start Here sheet provider locator",
+      "occurrences": 1,
+      "replacement": "Start Here (sheet locator omitted)"
+    },
+    {
+      "category": "AI Filing Rules sheet provider locator",
+      "occurrences": 1,
+      "replacement": "AI Filing Rules (sheet locator omitted)"
+    },
+    {
+      "category": "Unit Needs sheet provider locator",
+      "occurrences": 1,
+      "replacement": "Unit Needs (sheet locator omitted)"
+    },
+    {
+      "category": "Review Map sheet provider locator",
+      "occurrences": 1,
+      "replacement": "Review Map - Crypto Lab (sheet locator omitted)"
+    },
+    {
+      "category": "Review Findings sheet provider locator",
+      "occurrences": 1,
+      "replacement": "Review Findings (sheet locator omitted)"
+    },
+    {
+      "category": "Nonportable tool retrieval locator",
+      "occurrences": 1,
+      "replacement": "(historical retrieval locator omitted)"
+    }
+  ],
+  "retained": [
+    "Paper IDs",
+    "catalog rows",
+    "scoped sections and pages read",
+    "bibliographic qualifications",
+    "scientific findings",
+    "historical status and limitations"
+  ],
+  "publicDerivativeBytes": 13845,
+  "publicDerivativeSha256": "77396d7248466dc2f2a6bad2e2c855e8594cc12a98b2aba6e34ecb8e8b2e4532"
+}

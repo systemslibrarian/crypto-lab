@@ -1,0 +1,4164 @@
+{
+  "recordedAt": "2026-12-11T02:24:14.478Z",
+  "proxyConfigured": true,
+  "mapBlob": "0b25ceb447a6c2bcbaffac925bcd85b2e375b9fa",
+  "manifestSha256": "de462135d3b55872c5859e2a194523b6c06d2735c4148230b330ecbba679fc07",
+  "checkerSha256": "d3405868fec4e7bd0e4f7d01755041c8128103fe4d2da75c35ce024ed0526cdc",
+  "scope": 269,
+  "tracks": {
+    "challenge": {
+      "denominator": 269,
+      "states": {
+        "planned": 192,
+        "legacy-awaiting-migration": 18,
+        "in-progress": 0,
+        "blocked": 0,
+        "completed": 1,
+        "not-applicable": 58
+      },
+      "outstanding": [
+        {
+          "id": "aes-modes",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "blind-relay",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "card-trick",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "commit-gate",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "covert-channel-studio",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dc-net",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "dilithium-reject",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dp-noise",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-educational",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "elgamal-plain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "enclave-breach",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "oram-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ot-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "otp-vault",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "patron-shield",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "privacy-pass",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pseudorandom-code",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "residue-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ring-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shadow-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "split-point",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stego-suite",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "subliminal-channels",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "subverted-cipher",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "token-tell",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "aes-anatomy",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "air-stream",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ascon",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "attribute-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "babel-hash",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "bcrypt-forge",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "biham-lens",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bitcoin-wallet",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "broken-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "chacha20-stream",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "ciphertext-mirror",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "cold-boot",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "compression-leak",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "corrupted-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "curve-lens",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "dead-sea-cipher",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dedup-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "diffie-hellman-mitm",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dkg-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dnssec-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "downgrade-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "drbg-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "drift-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dvd-scramble",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ecdsa-forge",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "enigma-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "entropy-collapse",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "export-grade",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "factor-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "feistel-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "format-ward",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "frost-threshold",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "function-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "garbled-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ggh-trapdoor",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ghost-commit",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "glass-box",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "good-randomness",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hash-hunt",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hash-zoo",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "honey-encryption",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hpke-envelope",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hqc-timing",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hqc-timing-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "isogeny-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "jevil",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "jwt-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kem-trap",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kerberos",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-exchange",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kyberslash",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-fault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-ibe",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lfsr-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lll-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lms-ledger",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lms-xmss",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "log-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lwe-hints",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mac-race",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "masked-core",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "matsui-line",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mceliece-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mgm-mode",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "model-breach",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mpcith-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "multivariate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "musig-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "next-number",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "noisy-parity",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "nonce-collision",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "nonce-guard",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "nonce-lattice",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ntru-classic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "opaque-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "order-leak",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "padding-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "paillier-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pairing-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pake-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "passport-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "phantom-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "poly1305-mac",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "power-trace",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "proof-tally",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "protocol-compose",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "psi-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "puf-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fte",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rekey-relay",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "return-path",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-small-roots",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sat-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "schnorr-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "search-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "silent-tally",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sm2-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sm9-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "spake-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "spdz-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sphincs-ledger",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stark-tower",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stream-ward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "syndrome-hints",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tesla-broadcast",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "timing-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "timing-sidechannel",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "traitor-trace",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tropical-exchange",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "twist-trap",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vigenere-break",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "vrf-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "weak-curves",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "wep-crack",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "world-hashes",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "x3dh-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "zk-proof-lab",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "adaptor-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "aegis-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "chain-of-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ed25519-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fold-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "frozen-heart",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-gentle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lthash",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "merkle-proofs",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "merkle-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "polynomial-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "prime-witness",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "protocol-checker",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "salamander",
+          "state": "legacy-awaiting-migration",
+          "blocker": null
+        },
+        {
+          "id": "saml-binding",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shamir-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shor",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "signed-bytes",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "simon-period",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "snark-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vector-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vss-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ablation-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "accumulator",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ake-ladder",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "attestation-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bb84",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "beacon-lock",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bike-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "blind-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "consensus-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "context-ward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "distance-bounding",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "e91",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "envelope-kms",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "exposure-notification",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fhe-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "grover",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "harvest-timeline",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "harvest-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hostile-paths",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-guide",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ibe-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ipsec-ike",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kdf-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-lifecycle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-mirror",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mls-group",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "noise-pipe",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pki-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pqxdh-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "quantum-entropy",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ratchet-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "reshare-circle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sector-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sphinx-mix",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ssh-handshake",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "syndrome-drain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "threshold-decrypt",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "time-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "time-lock-puzzle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tls-handshake",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "verifiable-ballot",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "web-of-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "webauthn",
+          "state": "planned",
+          "blocker": null
+        }
+      ]
+    },
+    "reading": {
+      "denominator": 269,
+      "states": {
+        "planned": 267,
+        "completed-pending-recheck": 1,
+        "in-progress": 0,
+        "blocked": 0,
+        "completed": 1
+      },
+      "outstanding": [
+        {
+          "id": "aes-modes",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "blind-relay",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "card-trick",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "commit-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "covert-channel-studio",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dc-net",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dilithium-reject",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dp-noise",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-educational",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "elgamal-plain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "enclave-breach",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "oram-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ot-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "otp-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "patron-shield",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "privacy-pass",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pseudorandom-code",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "residue-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ring-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shadow-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "split-point",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stego-suite",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "subliminal-channels",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "subverted-cipher",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "token-tell",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "aes-anatomy",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "air-stream",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ascon",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "attribute-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "babel-hash",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bcrypt-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "biham-lens",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bitcoin-wallet",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "broken-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "chacha20-stream",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ciphertext-mirror",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "cold-boot",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "compression-leak",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "corrupted-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "curve-lens",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dead-sea-cipher",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dedup-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "diffie-hellman-mitm",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dkg-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dnssec-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "downgrade-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "drbg-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "drift-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dvd-scramble",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ecdsa-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "enigma-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "entropy-collapse",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "export-grade",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "factor-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "feistel-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "format-ward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "frost-threshold",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "function-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "garbled-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ggh-trapdoor",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ghost-commit",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "glass-box",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "good-randomness",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hash-hunt",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hash-zoo",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "honey-encryption",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hpke-envelope",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hqc-timing",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hqc-timing-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "isogeny-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "jevil",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "jwt-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kem-trap",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kerberos",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-exchange",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kyberslash",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-fault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-ibe",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lfsr-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lll-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lms-ledger",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lms-xmss",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "log-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lwe-hints",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mac-race",
+          "state": "completed-pending-recheck",
+          "blocker": null
+        },
+        {
+          "id": "masked-core",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "matsui-line",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mceliece-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mgm-mode",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "model-breach",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mpcith-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "multivariate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "musig-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "next-number",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "noisy-parity",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "nonce-collision",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "nonce-guard",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "nonce-lattice",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ntru-classic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "opaque-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "order-leak",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "padding-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "paillier-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pairing-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pake-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "passport-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "phantom-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "poly1305-mac",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "power-trace",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "proof-tally",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "protocol-compose",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "psi-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "puf-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fte",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rekey-relay",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "return-path",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-small-roots",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sat-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "schnorr-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "search-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "silent-tally",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sm2-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sm9-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "spake-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "spdz-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sphincs-ledger",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stark-tower",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stream-ward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "syndrome-hints",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tesla-broadcast",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "timing-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "timing-sidechannel",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "traitor-trace",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tropical-exchange",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "twist-trap",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vigenere-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vrf-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "weak-curves",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "wep-crack",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "world-hashes",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "x3dh-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "zk-proof-lab",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "adaptor-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "aegis-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "chain-of-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ed25519-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fold-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "frozen-heart",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-gentle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lthash",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "merkle-proofs",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "merkle-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "polynomial-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "prime-witness",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "protocol-checker",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "salamander",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "saml-binding",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shamir-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shor",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "signed-bytes",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "simon-period",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "snark-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vector-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vss-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ablation-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "accumulator",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ake-ladder",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "attestation-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bb84",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "beacon-lock",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bike-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "blind-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "consensus-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "context-ward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "distance-bounding",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "e91",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "envelope-kms",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "exposure-notification",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fhe-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "grover",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "harvest-timeline",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "harvest-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hostile-paths",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-guide",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ibe-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ipsec-ike",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kdf-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-lifecycle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-mirror",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mls-group",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "noise-pipe",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pki-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pqxdh-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "quantum-entropy",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ratchet-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "reshare-circle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sector-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sphinx-mix",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ssh-handshake",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "syndrome-drain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "threshold-decrypt",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "time-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "time-lock-puzzle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tls-handshake",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "verifiable-ballot",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "web-of-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "webauthn",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "agreeing-in-public",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "anamorphic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bitcoin-script",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "blind-hello",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "blind-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "boolean-bench",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bulletproofs",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ckks-lab",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "clock-arithmetic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "collision-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "credential-veil",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "curve448",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dilithium-seal",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "encrochat",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "falcon-seal",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "frodo-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "gg20-wallet",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hawk",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hqc-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "https-padlock",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-pqc",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "icy-dvrf",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "iron-letter",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "iron-serpent",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "isogeny-atlas",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "j-uniward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kdf-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kmac-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kpqc-pair",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kyber-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-builder",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lightweight-bench",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "locks-and-keys",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mayo-seal",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "misty-lens",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "noise-to-numbers",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "oblivious-shelf",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ec-point-arithmetic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "point-ledger",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pq-chooser",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pq-families",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pq-rotation",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pq-tls-handshake",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pulse-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "quantum-vault-kpqc",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "quic-packet",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rank-metric",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "scloud-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shamir-vs-frost",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shelf-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "confirmer-signatures",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sleeve-check",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tc26-pair",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "threshold-mldsa",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vdf",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "what-is-pqc",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "world-ciphers",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "zk-arena",
+          "state": "planned",
+          "blocker": null
+        }
+      ]
+    },
+    "accuracy": {
+      "denominator": 269,
+      "states": {
+        "planned": 260,
+        "in-progress": 1,
+        "blocked": 7,
+        "completed": 1
+      },
+      "outstanding": [
+        {
+          "id": "aes-modes",
+          "state": "blocked",
+          "blocker": "Owner decision requested: identical GCM captures must report insufficient information instead of substituting recovered H=0; preserve valid attacks and vectors."
+        },
+        {
+          "id": "blind-relay",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "card-trick",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "commit-gate",
+          "state": "blocked",
+          "blocker": "Owner decision requested: qualify the salted SHA-256 exact-half claim under a hash-hiding assumption; preserve cryptographic code, worked attacks, exact finite/Pedersen claims and numerical thresholds."
+        },
+        {
+          "id": "covert-channel-studio",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dc-net",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dilithium-reject",
+          "state": "blocked",
+          "blocker": "Owner decision requested: replace the KS below-threshold indistinguishable label and blanket key-independence inference with finite-test wording; preserve signer, samples, threshold, positive control and vectors."
+        },
+        {
+          "id": "dp-noise",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-educational",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "elgamal-plain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "enclave-breach",
+          "state": "blocked",
+          "blocker": "Owner decision requested: distinguish exponent 0 from 1 from the existing full page traces and report zero known bits when all observations are lost; preserve schedules, vectors and Challenge predictions."
+        },
+        {
+          "id": "oram-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ot-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "otp-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "patron-shield",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "privacy-pass",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pseudorandom-code",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "residue-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ring-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shadow-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "split-point",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stego-suite",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "subliminal-channels",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "subverted-cipher",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "token-tell",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "aes-anatomy",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "air-stream",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ascon",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "attribute-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "babel-hash",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bcrypt-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "biham-lens",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bitcoin-wallet",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "broken-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "chacha20-stream",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ciphertext-mirror",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "cold-boot",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "compression-leak",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "corrupted-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "curve-lens",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dead-sea-cipher",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dedup-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "diffie-hellman-mitm",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dkg-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dnssec-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "downgrade-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "drbg-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "drift-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dvd-scramble",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ecdsa-forge",
+          "state": "blocked",
+          "blocker": "Owner decision requested: qualify ECDSA success claims by valid signatures and invertible recovery denominator, with independent exceptional fixtures; preserve signing, nonce policies, attacks, checkers and vectors."
+        },
+        {
+          "id": "enigma-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "entropy-collapse",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "export-grade",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "factor-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "feistel-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "format-ward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "frost-threshold",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "function-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "garbled-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ggh-trapdoor",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ghost-commit",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "glass-box",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "good-randomness",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hash-hunt",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hash-zoo",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "honey-encryption",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hpke-envelope",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hqc-timing",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hqc-timing-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "isogeny-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "jevil",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "jwt-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kem-trap",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kerberos",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-exchange",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kyberslash",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-fault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-ibe",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lfsr-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lll-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lms-ledger",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lms-xmss",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "log-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lwe-hints",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mac-race",
+          "state": "in-progress",
+          "blocker": null
+        },
+        {
+          "id": "masked-core",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "matsui-line",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mceliece-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mgm-mode",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "model-breach",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mpcith-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "multivariate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "musig-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "next-number",
+          "state": "blocked",
+          "blocker": "Owner decision requested: correct Java two-full-output recovery to exact success using the independent all-state uniqueness proof; preserve generator, search, checker and vectors."
+        },
+        {
+          "id": "noisy-parity",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "nonce-collision",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "nonce-guard",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "nonce-lattice",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ntru-classic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "opaque-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "order-leak",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "padding-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "paillier-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pairing-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pake-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "passport-key",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "phantom-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "poly1305-mac",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "power-trace",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "proof-tally",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "protocol-compose",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "psi-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "puf-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fte",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rekey-relay",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "return-path",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rsa-small-roots",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sat-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "schnorr-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "search-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "silent-tally",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sm2-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sm9-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "spake-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "spdz-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sphincs-ledger",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stark-tower",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "stream-ward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "syndrome-hints",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tesla-broadcast",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "timing-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "timing-sidechannel",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "traitor-trace",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tropical-exchange",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "twist-trap",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vigenere-break",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vrf-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "weak-curves",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "wep-crack",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "world-hashes",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "x3dh-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "zk-proof-lab",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "adaptor-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "aegis-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "chain-of-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ed25519-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fold-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "frozen-heart",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-gentle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lthash",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "merkle-proofs",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "merkle-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "polynomial-forge",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "prime-witness",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "protocol-checker",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "salamander",
+          "state": "blocked",
+          "blocker": "Owner decision requested: repair the unused GCM helper for empty ciphertext with nonempty AAD; preserve all displayed attacks and vectors."
+        },
+        {
+          "id": "saml-binding",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shamir-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shor",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "signed-bytes",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "simon-period",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "snark-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vector-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vss-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ablation-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "accumulator",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ake-ladder",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "attestation-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bb84",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "beacon-lock",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bike-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "blind-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "consensus-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "context-ward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "distance-bounding",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "e91",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "envelope-kms",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "exposure-notification",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "fhe-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "grover",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "harvest-timeline",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "harvest-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hostile-paths",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-guide",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-sign",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ibe-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ipsec-ike",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kdf-arena",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-lifecycle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "key-mirror",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mls-group",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "noise-pipe",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pki-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pqxdh-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "quantum-entropy",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ratchet-wire",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "reshare-circle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sector-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sphinx-mix",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ssh-handshake",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "syndrome-drain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "threshold-decrypt",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "time-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "time-lock-puzzle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tls-handshake",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "verifiable-ballot",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "web-of-trust",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "webauthn",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "agreeing-in-public",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "anamorphic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bitcoin-script",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "blind-hello",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "blind-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "boolean-bench",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "bulletproofs",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ckks-lab",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "clock-arithmetic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "collision-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "credential-veil",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "curve448",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "dilithium-seal",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "encrochat",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "falcon-seal",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "frodo-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "gg20-wallet",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hawk",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hqc-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "https-padlock",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "hybrid-pqc",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "icy-dvrf",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "iron-letter",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "iron-serpent",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "isogeny-atlas",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "j-uniward",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kdf-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kmac-gate",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kpqc-pair",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "kyber-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lattice-builder",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "lightweight-bench",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "locks-and-keys",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "mayo-seal",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "misty-lens",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "noise-to-numbers",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "oblivious-shelf",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "ec-point-arithmetic",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "point-ledger",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pq-chooser",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pq-families",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pq-rotation",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pq-tls-handshake",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "pulse-chain",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "quantum-vault-kpqc",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "quic-packet",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "rank-metric",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "scloud-vault",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shamir-vs-frost",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "shelf-oracle",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "confirmer-signatures",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "sleeve-check",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "tc26-pair",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "threshold-mldsa",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "vdf",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "what-is-pqc",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "world-ciphers",
+          "state": "planned",
+          "blocker": null
+        },
+        {
+          "id": "zk-arena",
+          "state": "planned",
+          "blocker": null
+        }
+      ]
+    }
+  },
+  "decisions": [],
+  "migrations": [],
+  "failures": [],
+  "fleetComplete": false,
+  "status": "PARTIAL",
+  "live": [
+    {
+      "id": "hidden-bit",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "CL19015",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1137/0217022",
+                    "text": "doi:10.1137/0217022"
+                  }
+                ]
+              },
+              {
+                "id": "CL394",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1145/2976749.2978390",
+                    "text": "doi:10.1145/2976749.2978390"
+                  }
+                ]
+              },
+              {
+                "id": "CL18215",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1109/SFCS.1997.646128",
+                    "text": "doi:10.1109/SFCS.1997.646128"
+                  }
+                ]
+              },
+              {
+                "id": "EP2002-0066",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/3-540-45708-9_21",
+                    "text": "doi:10.1007/3-540-45708-9_21"
+                  }
+                ]
+              },
+              {
+                "id": "EP2000-0039",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/3-540-44987-6_32",
+                    "text": "doi:10.1007/3-540-44987-6_32"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1137/0217022",
+                "text": "doi:10.1137/0217022"
+              },
+              {
+                "href": "https://doi.org/10.1145/2976749.2978390",
+                "text": "doi:10.1145/2976749.2978390"
+              },
+              {
+                "href": "https://doi.org/10.1109/SFCS.1997.646128",
+                "text": "doi:10.1109/SFCS.1997.646128"
+              },
+              {
+                "href": "https://doi.org/10.1007/3-540-45708-9_21",
+                "text": "doi:10.1007/3-540-45708-9_21"
+              },
+              {
+                "href": "https://doi.org/10.1007/3-540-44987-6_32",
+                "text": "doi:10.1007/3-540-44987-6_32"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/exercises-Cx9WO7nK.js",
+          "sha256": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2",
+          "sha256": "7635422bd10ddbbcb0e0caa1154b928298f5c8319b8c00b30978d4395f4783ce",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff",
+          "sha256": "42da81a28bbcddda6768a25a4b3105ee291e69d5fa6c74747bc51bbc6718c538",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff",
+          "sha256": "55a3af5e5ba0f565b4e66149cfe077ba88ac42cc3f68650a901d58eadbf9cd9b",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2",
+          "sha256": "1d89462e86cb8e87e7e9d6f6635605bd7c3081baca6caaecee84916bf7b60edc",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2",
+          "sha256": "2b05a8695c7f9f4abd7178b279646a3b005a8ce57546bef6fd145f25d131e0aa",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff",
+          "sha256": "877b7b3177c22f6911f36888fb09f003d63c665e2185d3dbadea83130ecbb316",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff",
+          "sha256": "0e4a2393e8ed3185ae300e4a202b6d9149d47d8a0e5bb8f1d1db33e76b86ecd1",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2",
+          "sha256": "f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff",
+          "sha256": "eadb2c427859b185761380143d1f42187fd7cbd94704b543e4c76c6368fbab52",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2",
+          "sha256": "3febe5c7f22e4b07b4552738673c3dbe8bced2dc5f48b866edf7ccd9552d109a",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff",
+          "sha256": "d17413b646f918a8b52316b1bc909068b90687a638fbf7fecc5653b870c7714a",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2",
+          "sha256": "83109cdd4f8665b475dfc11d61bd44da328bf7e6eab3d3953d39c49b1b9f6015",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff",
+          "sha256": "328d50b6ece9ca25c46eea3e885ba497f6237f2fb84ef7b92f88e14a1a25e381",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+          "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff",
+          "sha256": "09f018c58556e5801ecc49d5b5275dcff4c73311c2af6b88e31c51d76d076a9d",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2",
+          "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+          "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff",
+          "sha256": "cb96282f22c6f19112856fd6e0b34e2baefaf4ca6551e851d58c5ab0aabcd2be",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2",
+          "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff",
+          "sha256": "f8ddaa0ab9d3c052c9fe035751c8214b7e0d59e6e7b69b045f8659c2fe4dced2",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2",
+          "sha256": "6bb06407c97584b0867a959e05e8874693bfeb8c317de190811c51598f2d99ea",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff",
+          "sha256": "ff5da89c3ee20d38359943b61a7aae9200d2a0f61cf95ca10a7cccef81da2ff5",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2",
+          "sha256": "32057cf50dd14bdb21a2c93766c4a2c43e4abe688ea3922df3203cac7751a98b",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff",
+          "sha256": "46249f4bc59bb78b3893d3a4ad39226d2f3fb66dfa21ccc21bda044a4a3c78c9",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2",
+          "sha256": "62632b6375305e70ddcafdd895218e6ae41a184fcd280a69c739460604ca00a9",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff",
+          "sha256": "bced561d991e3f81c150c08e71f7fa849fcbff523560f6059245f2edce19b600",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff",
+          "sha256": "755f62b418df17518aa0ea16b4232e546ce949a4ab7acc577071fa9be9e3dc88",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2",
+          "sha256": "781633d95de88040fb77141d1e65d928c87c0144691fbc74da5a64d137a7e910",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2",
+          "sha256": "51b74d53e106ba8a26dd33464b231a562069be2a234b923c115beb622e6f6bc6",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff",
+          "sha256": "e4c71658a1eebc5d2b50d801aa4450c94956da1342c2df261442d674ecb96f0e",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/index-BhD04GgI.js",
+          "sha256": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/index-DQtn_OGZ.css",
+          "sha256": "bc50f4f772d1e746a05fa4fd3d9cb4db319076ad0baf4e2d4853e1b68ef5e7c5",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2",
+          "sha256": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+          "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2",
+          "sha256": "f0dcc9795666850cc4cd8d50d55c44d48d9103cc86f552b4a12f0793eb915840",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/runtime-C0FVApQx.js",
+          "sha256": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/worksheets-B0iVuNaT.js",
+          "sha256": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/worksheets-C6ofOUkR.css",
+          "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/hidden-bit-python-kit.zip",
+          "sha256": "5c7f23725c2586a2934e5446db077f9f48fa496546d65e99ff33266fb9064e51",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/index.html",
+          "sha256": "eba5bdc199226572c19adadca4d325d1b04f37a9ebbcaf96d3e1bdba2b88573e",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/index.html",
+          "sha256": "7b359d1f8e362723132df8f70cd79702bf323a884ee0f2d94691554dee63814f",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html",
+          "sha256": "a796d36794ad5def6b4b81c1d804b19ff4496f33a9ea0d7963ef5f924ad7c9d4",
+          "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+        }
+      ]
+    }
+  ]
+}

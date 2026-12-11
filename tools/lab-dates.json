@@ -1670,10 +1670,10 @@
   "crypto-lab-hidden-bit": {
    "added": "2026-09",
    "addedOn": "2026-09-11",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-11T18:10:48Z",
-   "updatedFrom": "2026-11-17T02:47:32-05:00",
-   "updatedCommit": "cd02d30743b6d2911d9182fba0b517fe49439196"
+   "updatedFrom": "2026-12-10T20:06:41-05:00",
+   "updatedCommit": "6979d50ff116b2f59dd257141706a3fa085d6bd0"
   },
   "crypto-lab-pqxdh-wire": {
    "added": "2026-09",

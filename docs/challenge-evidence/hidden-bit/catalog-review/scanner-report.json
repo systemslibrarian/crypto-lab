@@ -1,0 +1,185 @@
+[
+  {
+    "slug": "crypto-lab-hidden-bit",
+    "title": "Hidden Bit",
+    "cloned": true,
+    "implements": [
+      {
+        "name": "AES",
+        "at": "src/game/lecture/primitives.ts:10",
+        "shape": "decl"
+      },
+      {
+        "name": "AES-CBC",
+        "at": "src/schemes/aes-modes.ts:37",
+        "shape": "call"
+      },
+      {
+        "name": "AES-CTR",
+        "at": "src/schemes/aes-modes.ts:47",
+        "shape": "call"
+      },
+      {
+        "name": "AES-GCM",
+        "at": "src/schemes/aes-modes.ts:59",
+        "shape": "call"
+      },
+      {
+        "name": "CRC-32",
+        "at": "tools/vite-python-kit.mjs:17",
+        "shape": "decl"
+      },
+      {
+        "name": "Davies-Meyer",
+        "at": "src/game/lecture/exercises.ts:268",
+        "shape": "binding"
+      },
+      {
+        "name": "DES",
+        "at": "src/game/lecture/primitives.ts:22",
+        "shape": "decl"
+      },
+      {
+        "name": "Diffie-Hellman",
+        "at": "src/reduction/ddh.ts:87",
+        "shape": "binding"
+      },
+      {
+        "name": "ECDSA",
+        "at": "src/schemes/ecdsa.ts:10",
+        "shape": "decl"
+      },
+      {
+        "name": "Ed25519",
+        "at": "src/schemes/ed25519.ts:3",
+        "shape": "decl"
+      },
+      {
+        "name": "ElGamal",
+        "at": "src/game/cca.ts:34",
+        "shape": "decl"
+      },
+      {
+        "name": "FF1",
+        "at": "src/game/lecture/exercises.ts:185",
+        "shape": "call"
+      },
+      {
+        "name": "Hash-to-curve",
+        "at": "src/schemes/elgamal.ts:29",
+        "shape": "call"
+      },
+      {
+        "name": "HMAC",
+        "at": "src/game/lecture/primitives.ts:30",
+        "shape": "decl"
+      },
+      {
+        "name": "P-256",
+        "at": "src/kats.ts:3",
+        "shape": "import"
+      },
+      {
+        "name": "ristretto255",
+        "at": "src/schemes/elgamal.ts:22",
+        "shape": "decl"
+      },
+      {
+        "name": "RSA",
+        "at": "src/game/cca.ts:84",
+        "shape": "decl"
+      },
+      {
+        "name": "RSA-OAEP",
+        "at": "src/game/cca.ts:84",
+        "shape": "decl"
+      },
+      {
+        "name": "RSA-PSS",
+        "at": "src/schemes/rsa-pss.ts:4",
+        "shape": "decl"
+      },
+      {
+        "name": "secp256k1",
+        "at": "src/schemes/ecdsa.ts:1",
+        "shape": "import"
+      },
+      {
+        "name": "SHA-256",
+        "at": "src/game/lecture/primitives.ts:26",
+        "shape": "decl"
+      }
+    ],
+    "references": [
+      "AES-ECB",
+      "AES-SIV",
+      "AES-XTS",
+      "CMAC",
+      "Goldwasser–Micali",
+      "ML-KEM",
+      "SHA-512",
+      "Simon"
+    ],
+    "attacks": [
+      {
+        "name": "Birthday bound",
+        "at": "src/game/lecture/exercises.ts:483"
+      },
+      {
+        "name": "Chosen-ciphertext attack",
+        "at": "src/game/cca.ts:1"
+      },
+      {
+        "name": "Chosen-plaintext attack",
+        "at": "src/game/challenger.ts:18"
+      },
+      {
+        "name": "Ciphertext malleability",
+        "at": "README.md:51"
+      },
+      {
+        "name": "Nonce reuse",
+        "at": "docs/shared-package.md:44"
+      },
+      {
+        "name": "Signature malleability",
+        "at": "README.md:53"
+      }
+    ],
+    "standards": [
+      "IEEE",
+      "IETF",
+      "NIST",
+      "SECG"
+    ],
+    "implementation": "WebCrypto",
+    "unscanned": [
+      "Python:42"
+    ],
+    "notScanned": false,
+    "reviewed": null,
+    "commentOnly": [
+      {
+        "name": "3DES",
+        "at": "src/game/lecture/des/vectors.ts:20"
+      },
+      {
+        "name": "AES-ECB",
+        "at": "src/ui/student.ts:95"
+      },
+      {
+        "name": "AES-XTS",
+        "at": "src/game/lecture/dcm.ts:24"
+      },
+      {
+        "name": "CMAC",
+        "at": "src/game/lecture/dcm.ts:24"
+      }
+    ],
+    "removeSettledCommentOnly": [],
+    "staleReview": null,
+    "invalidReview": null,
+    "protocolPartial": [],
+    "ruledProtocolPartial": []
+  }
+]

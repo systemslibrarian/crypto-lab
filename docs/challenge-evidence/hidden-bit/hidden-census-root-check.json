@@ -1,0 +1,465 @@
+{
+  "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "anchors": [
+    {
+      "exhibit": "ind-cpa",
+      "anchor": "index.html:146",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-cpa\" aria-selected=\"true\" aria-controls=\"panel-cpa\" data-panel=\"cpa\">"
+    },
+    {
+      "exhibit": "ind-cpa",
+      "anchor": "src/ui/cpa.ts:46",
+      "line": "<h2>A coin the adversary cannot see</h2>"
+    },
+    {
+      "exhibit": "ind-cpa",
+      "anchor": "src/ui/cpa.ts:68",
+      "line": "<button id=\"cpa-run\" class=\"action-btn primary\" type=\"button\"><i data-lucide=\"play\"></i>Run</button>"
+    },
+    {
+      "exhibit": "ind-cpa",
+      "anchor": "src/ui/cpa.ts:333",
+      "line": "const final = await runCpaExperiment({"
+    },
+    {
+      "exhibit": "ind-cpa",
+      "anchor": "src/ui/cpa.ts:360",
+      "line": "runButton.addEventListener('click', () => void execute(Number(trialsInput.value)));"
+    },
+    {
+      "exhibit": "ind-cca",
+      "anchor": "index.html:149",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-cca\" aria-selected=\"false\" aria-controls=\"panel-cca\" data-panel=\"cca\" tabindex=\"-1\">"
+    },
+    {
+      "exhibit": "ind-cca",
+      "anchor": "src/ui/cca.ts:10",
+      "line": "<h2>Change the ciphertext, then ask</h2>"
+    },
+    {
+      "exhibit": "ind-cca",
+      "anchor": "src/ui/cca.ts:19",
+      "line": "<option value=\"rsa-oaep-cca\">RSA-OAEP</option>"
+    },
+    {
+      "exhibit": "ind-cca",
+      "anchor": "src/ui/cca.ts:20",
+      "line": "<option value=\"elgamal-cca\">ElGamal / ristretto255 (BROKEN under CCA2)</option>"
+    },
+    {
+      "exhibit": "ind-cca",
+      "anchor": "src/ui/cca.ts:164",
+      "line": "run.innerHTML = '<i data-lucide=\"loader-circle\"></i>Running';"
+    },
+    {
+      "exhibit": "forgery",
+      "anchor": "index.html:152",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-forgery\" aria-selected=\"false\" aria-controls=\"panel-forgery\" data-panel=\"forgery\" tabindex=\"-1\">"
+    },
+    {
+      "exhibit": "forgery",
+      "anchor": "src/ui/forgery.ts:9",
+      "line": "<p class=\"section-index\">EUF-CMA \u00b7 CHOSEN-MESSAGE SIGNING ORACLE</p>"
+    },
+    {
+      "exhibit": "forgery",
+      "anchor": "src/ui/forgery.ts:19",
+      "line": "<option value=\"rsa-pss\">RSA-PSS \u00b7 alter signature</option>"
+    },
+    {
+      "exhibit": "forgery",
+      "anchor": "src/ui/forgery.ts:40",
+      "line": "<div class=\"result-grid\">"
+    },
+    {
+      "exhibit": "forgery",
+      "anchor": "src/ui/forgery.ts:109",
+      "line": "renderValues(result, panel);"
+    },
+    {
+      "exhibit": "forgery",
+      "anchor": "src/ui/forgery.ts:131",
+      "line": "const lowS = query<HTMLElement>('#low-s-verifier', panel);"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "index.html:155",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-switching\" aria-selected=\"false\" aria-controls=\"panel-switching\" data-panel=\"switching\" tabindex=\"-1\">"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/switching.ts:16",
+      "line": "<h2>Collisions reveal the function</h2>"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/switching.ts:38",
+      "line": "<button id=\"switch-run\" class=\"action-btn primary\" type=\"button\"><i data-lucide=\"gauge\"></i>Measure curve</button>"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/switching.ts:161",
+      "line": "run.addEventListener('click', async () => {"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/switching.ts:193",
+      "line": "points.push(runSwitchingPoint(n, pointQ, count));"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/ggm.ts:26",
+      "line": "<section id=\"ggm-extension\" class=\"ggm-extension\" aria-labelledby=\"ggm-title\">"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/ggm.ts:30",
+      "line": "<h2 id=\"ggm-title\">Follow a bit path through a tree</h2>"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/ggm.ts:36",
+      "line": "<button id=\"ggm-randomize\" class=\"action-btn\" type=\"button\">Draw fresh seed</button>"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/ggm.ts:59",
+      "line": "<p class=\"ggm-limit\">The full GGM function takes 128 input bits; this three-level tree only displays eight paths. Here the output is the first bit of the 128-bit leaf state. The root is shown to the visitor, so this page is not a secret-key PRF test. Different-looking leaves in one run do not prove pseudorandomness; the security claim needs a secure underlying PRG and an appropriate secret seed.</p>"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/ggm.ts:64",
+      "line": "export function initGgm(): void {"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/ggm.ts:76",
+      "line": "query<HTMLElement>(`#ggm-${mode}-result`, exhibit).textContent ="
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/ggm.ts:85",
+      "line": "const node = target.closest<HTMLButtonElement>('.ggm-node');"
+    },
+    {
+      "exhibit": "switching",
+      "anchor": "src/ui/ggm.ts:90",
+      "line": "query<HTMLButtonElement>('#ggm-randomize', exhibit).addEventListener('click', () => {"
+    },
+    {
+      "exhibit": "reduction",
+      "anchor": "index.html:158",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-reduction\" aria-selected=\"false\" aria-controls=\"panel-reduction\" data-panel=\"reduction\" tabindex=\"-1\">"
+    },
+    {
+      "exhibit": "reduction",
+      "anchor": "src/ui/reduction.ts:10",
+      "line": "<h2>Put the adversary inside another algorithm</h2>"
+    },
+    {
+      "exhibit": "reduction",
+      "anchor": "src/ui/reduction.ts:34",
+      "line": "<button id=\"reduction-run\" class=\"action-btn primary\" type=\"button\"><i data-lucide=\"wrap-text\"></i>Wrap A in B</button>"
+    },
+    {
+      "exhibit": "reduction",
+      "anchor": "src/ui/reduction.ts:106",
+      "line": "run.addEventListener('click', async () => {"
+    },
+    {
+      "exhibit": "reduction",
+      "anchor": "src/ui/reduction.ts:118",
+      "line": "const result = await runDdhReduction(count, adversary.value as ReductionAdversary);"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:190",
+      "line": "<section class=\"scope-band\" aria-labelledby=\"scope-title\">"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:193",
+      "line": "<h2 id=\"scope-title\">What this lab is, and is not</h2>"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:199",
+      "line": "<p>AES CBC/CTR/GCM and RSA OAEP/PSS use WebCrypto. AES-ECB, ristretto255 ElGamal, secp256k1 ECDSA, and Ed25519 use Noble packages, pinned at <code>^2.4.0</code>. \u201cAudited\u201d is narrower than it sounds: @noble/curves records its latest independent audit at version 2.3.0 (Trail of Bits, August 2026) and @noble/ciphers at version 1.0.0 (cure53, September 2024), so neither audit covers the version shipped here \u2014 which is why every one of these primitives is pinned to published vectors instead. In the hidden-bit guessing exhibits, the challenger bit always comes from <code>crypto.getRandomValues</code>; the target-collision search game has no challenger bit.</p>"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:203",
+      "line": "<p>The switching game's PRP and PRF are mathematical ideal oracles, sampled lazily. The GGM tree instead uses real AES and a deliberately broken comparison generator, with its seed visible for teaching. Trial counts are capped at 5,000; a sample is not a proof.</p>"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:207",
+      "line": "<p>No proof assistant or symbolic analysis; see <a href=\"https://systemslibrarian.github.io/crypto-lab-protocol-checker/\">Protocol Checker</a>. No CCA1, NM-CPA, TLS or Signal claims, or deployed-system verdicts. Exhibit 09 supports bounded student-written Python against the stated distinguishing and collision games; it is a classroom experiment, not an exam security boundary.</p>"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:211",
+      "line": "<p>KEM notions stay outside this game board; see <a href=\"https://systemslibrarian.github.io/crypto-lab-kem-trap/\">KEM Trap</a> for ML-KEM. No result label uses the word \u201csecure\u201d; it reports an attack or no advantage from named adversaries.</p>"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:215",
+      "line": "<summary>Nearby definitions intentionally left out</summary>"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:220",
+      "line": "<tr><td>CCA1</td><td>Decrypt before, not after, the challenge</td><td>CCA2 makes the sharper oracle boundary visible.</td></tr>"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:221",
+      "line": "<tr><td>NM-CPA</td><td>Forbids useful ciphertext relations</td><td>The ElGamal CCA act shows malleability without claiming the full equivalence story.</td></tr>"
+    },
+    {
+      "exhibit": "definition-boundaries",
+      "anchor": "index.html:222",
+      "line": "<tr><td>KEM security</td><td>Challenges an encapsulated key</td><td>That interface belongs in the linked KEM lab.</td></tr>"
+    },
+    {
+      "exhibit": "multi-key-rare-signal",
+      "anchor": "index.html:161",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-multi-key\" aria-selected=\"false\" aria-controls=\"panel-multi-key\" data-panel=\"multi-key\" tabindex=\"-1\">"
+    },
+    {
+      "exhibit": "multi-key-rare-signal",
+      "anchor": "src/ui/multiKey.ts:8",
+      "line": "<p class=\"section-index\">MULTI-KEY TOY \u00b7 RARE-SIGNAL GAME</p>"
+    },
+    {
+      "exhibit": "multi-key-rare-signal",
+      "anchor": "src/ui/multiKey.ts:13",
+      "line": "<div class=\"field\"><label for=\"multi-users\">Independent user instances</label><input id=\"multi-users\" type=\"number\" min=\"1\" max=\"8\" step=\"1\" value=\"3\"/></div>"
+    },
+    {
+      "exhibit": "multi-key-rare-signal",
+      "anchor": "src/ui/multiKey.ts:22",
+      "line": "<details class=\"guard-rails\"><summary>What does Q\u03b5 mean here?</summary>"
+    },
+    {
+      "exhibit": "multi-key-rare-signal",
+      "anchor": "src/ui/multiKey.ts:41",
+      "line": "budget.innerHTML = `<h3>Exact model and a conservative ceiling</h3>"
+    },
+    {
+      "exhibit": "multi-key-rare-signal",
+      "anchor": "src/game/multiKey.ts:18",
+      "line": "export function multiKeyBudget(config: MultiKeyConfig): MultiKeyBudget {"
+    },
+    {
+      "exhibit": "multi-key-rare-signal",
+      "anchor": "src/game/multiKey.ts:28",
+      "line": "exactAdvantage: 1 - (1 - epsilon) ** totalQueries,"
+    },
+    {
+      "exhibit": "multi-key-rare-signal",
+      "anchor": "src/game/multiKey.ts:45",
+      "line": "export function runMultiKeyGame(config: MultiKeyConfig, fraction: () => number = uniformFraction,"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "index.html:164",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-hybrid-proof\" aria-selected=\"false\" aria-controls=\"panel-hybrid-proof\" data-panel=\"hybrid-proof\" tabindex=\"-1\">"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:43",
+      "line": "<p class=\"section-index\">HYBRIDS \u00b7 HARD-CORE PREDICATES \u00b7 VERIFIED RECONSTRUCTION</p>"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:52",
+      "line": "<div><p class=\"section-index\">ACT A \u00b7 ADJACENT HYBRIDS</p><h3 id=\"hybrid-act-title\">Account for every change</h3></div>"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:90",
+      "line": "<div><p class=\"section-index\">ACT C \u00b7 GOLDREICH\u2013LEVIN</p><h3 id=\"hardcore-act-title\">Turn biased prediction into a verified preimage list</h3></div>"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:253",
+      "line": "const renderLedger = (): void => {"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:317",
+      "line": "oracleButton.addEventListener('click', () => {"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:349",
+      "line": "try {"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:377",
+      "line": "recoveryButton.addEventListener('click', async () => {"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:394",
+      "line": "verifyPreimage: async (candidate: BitVector, y: string) => await boundedSha256(candidate) === y,"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/ui/hybridProof.ts:418",
+      "line": "<div class=\"value-row\"><dt>Independently verified candidates</dt><dd data-field=\"hardcore-verified\">${verified.length ? verified.join(', ') : 'none'}</dd></div>"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/proofs/hybridLedger.ts:121",
+      "line": "/** Return the only accepted adjacent H0-to-H5 path for q distinct inputs. */"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/proofs/hybridLedger.ts:204",
+      "line": "export function validateAesHybridSequence("
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/proofs/goldreichLevin.ts:47",
+      "line": "export function planGoldreichLevin(n: number, epsilon: number): GoldreichLevinPlan {"
+    },
+    {
+      "exhibit": "hybrid-hardcore",
+      "anchor": "src/proofs/goldreichLevin.ts:96",
+      "line": "export async function reconstructGoldreichLevin<Image>("
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "index.html:167",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-tcr\" aria-selected=\"false\" aria-controls=\"panel-tcr\" data-panel=\"tcr\" tabindex=\"-1\">"
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/ui/tcr.ts:61",
+      "line": "export function initTcr(): void {"
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/ui/tcr.ts:138",
+      "line": "<p>The selected-strategy chances enumerate all 256 keys. Family winnability is derived exactly from the bijection u = x \u2295 s after enumerating all 256 inner points; an independent test exhausts every uniform key/challenge pair. The sampler then plays real games with uniform keys and brackets its win rates with Wilson 95% intervals.</p>"
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/ui/tcr.ts:175",
+      "line": "<h3>The signed (key, digest) pair</h3>"
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/ui/tcr.ts:183",
+      "line": "<p data-claim=\"tcr-model-boundary\"><strong>Finite order-game model:</strong> this fixed map has an 8-bit input and an 8-bit output; it is length-preserving, exhaustible and not a UOWHF construction or an asymptotic separation proof. On the planted toy an exhaustive target-first adversary wins for 2 of 256 keys, so the committed target survives for 254 of 256. Those counts say nothing about SHA-256.</p>"
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/game/tcr.ts:128",
+      "line": "export function tcrCommitTarget(state: TcrState, x: number): MoveOutcome {"
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/game/tcr.ts:221",
+      "line": "export function crDrawKey(state: CrState, key: number): CrMoveOutcome {"
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/game/tcr.ts:330",
+      "line": "export function playTcrGame("
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/game/tcr.ts:412",
+      "line": "export function playCrGame("
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/game/tcr.ts:531",
+      "line": "export function exactAnalysis(family: TcrFamilyId, strategy: TcrStrategyId): ExactAnalysis {"
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/game/tcr.ts:577",
+      "line": "export function sampleGames("
+    },
+    {
+      "exhibit": "target-collision-order",
+      "anchor": "src/game/tcr.ts:614",
+      "line": "export function winRateInterval(wins: number, trials: number): WinRateInterval {"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "index.html:124",
+      "line": "<p class=\"challenge-callout\"><a href=\"#challenge\">\ud83c\udfaf Challenge \u2014 write your own attack in Python and measure it \u2192</a></p>"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "index.html:170",
+      "line": "<button class=\"tab-btn\" role=\"tab\" id=\"tab-student\" aria-selected=\"false\" aria-controls=\"challenge\" data-panel=\"student\" tabindex=\"-1\">"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "index.html:185",
+      "line": "<section id=\"challenge\" class=\"experiment-panel\" role=\"tabpanel\" aria-labelledby=\"tab-student\" hidden></section>"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/ui/student.ts:92",
+      "line": "mountStudentWorkspace(query<HTMLElement>('#challenge'), {"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/ui/student.ts:96",
+      "line": "exercises: [...lectureExercises('weak'), ...exercises] as StudentExercise<LectureAnswer>[],"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/ui/student.ts:101",
+      "line": "languages: ['python'],"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/ui/student.ts:110",
+      "line": "rules: `A fresh key and fair hidden bit start each independent distinguishing game: return 1 for real or 0 for random (in the left-or-right game, 1 means M1 was encrypted). A collision game has no secret: return { x1, x2 }. In the three original exercises the oracle accepts at most ${MAX_STUDENT_QUERIES} queries in a real-vs-random-string (IND$-CPA) game; each lecture-note exercise states its own game, query budget and target on its card, and its collision games have no hidden bit. A new game resets the key, bit, query count, and your program's state. Exhibit 01 also uses a left-or-right game: one bit selects between two submitted plaintexts; its ciphertext is real in both worlds. These are different security definitions.`,"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/ui/student.ts:126",
+      "line": "pythonKit: { href: 'hidden-bit-python-kit.zip', label: 'Download the Python kit' },"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/ui/student.ts:127",
+      "line": "worksheets: { student: 'worksheets/', instructor: 'worksheets/instructor.html' },"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/experiments/workspace.ts:137",
+      "line": "<textarea id=\"student-code\" spellcheck=\"false\" autocapitalize=\"off\" autocomplete=\"off\" autocorrect=\"off\" maxlength=\"16000\" aria-describedby=\"student-code-help student-runtime-help\"></textarea>"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/experiments/workspace.ts:147",
+      "line": "<button id=\"student-run\" class=\"action-btn primary\" type=\"button\"><i data-lucide=\"play\"></i>Run experiment</button>"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/experiments/workspace.ts:149",
+      "line": "<button id=\"student-export\" class=\"action-btn\" type=\"button\" disabled>Export experiment JSON</button>"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/experiments/workspace.ts:150",
+      "line": "${options.share === false ? '' : '<button id=\"student-share\" class=\"action-btn\" type=\"button\">Share my solution</button>'}"
+    },
+    {
+      "exhibit": "challenge",
+      "anchor": "src/experiments/workspace.ts:647",
+      "line": "const answer = await runRuntime.runAttack({ oracles: game.oracles, parseResult: game.parseResult }, { signal, resultFormat: exercise.metric.kind === 'distinguishing' ? 'bit' : 'wire' });"
+    }
+  ]
+}

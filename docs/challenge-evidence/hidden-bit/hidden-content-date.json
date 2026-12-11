@@ -1,0 +1,46 @@
+{
+  "scope": "One source-backed content-date update using the existing generator export and exact git path rules; other labs and creation dates retained",
+  "toolSha256": "44e4d5e1f071f4c65e724011e1e68d05670e6f42b9385d09569f03488952252f",
+  "sourceHead": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "shallow": false,
+  "argv": [
+    "log",
+    "-1",
+    "--format=%H%n%cI",
+    "origin/main",
+    "--",
+    ".",
+    ":(glob,exclude)**/package.json",
+    ":(glob,exclude)**/package-lock.json",
+    ":(glob,exclude)**/yarn.lock",
+    ":(glob,exclude)**/pnpm-lock.yaml",
+    ":(glob,exclude)**/.github/**",
+    ":(glob,exclude)**/e2e/**",
+    ":(glob,exclude)**/test/**",
+    ":(glob,exclude)**/tests/**",
+    ":(glob,exclude)**/*.test.*",
+    ":(glob,exclude)**/*.spec.*",
+    ":(glob,exclude)**/.gitignore",
+    ":(glob,exclude)**/LICENSE",
+    ":(glob,exclude)**/playwright.config.ts",
+    ":(glob,exclude)**/Cargo.lock",
+    ":(glob,exclude)**/*.md"
+  ],
+  "prior": {
+    "added": "2026-09",
+    "addedOn": "2026-09-11",
+    "updated": "2026-11",
+    "addedFrom": "2026-09-11T18:10:48Z",
+    "updatedFrom": "2026-11-17T02:47:32-05:00",
+    "updatedCommit": "cd02d30743b6d2911d9182fba0b517fe49439196"
+  },
+  "updated": {
+    "added": "2026-09",
+    "addedOn": "2026-09-11",
+    "updated": "2026-12",
+    "addedFrom": "2026-09-11T18:10:48Z",
+    "updatedFrom": "2026-12-10T20:06:41-05:00",
+    "updatedCommit": "6979d50ff116b2f59dd257141706a3fa085d6bd0"
+  },
+  "note": "The existing exclusion rule skips Markdown, workflows and tests but includes JSON evidence files. Its selected commit is recorded as observed; this is not claimed to be the last application-code edit."
+}

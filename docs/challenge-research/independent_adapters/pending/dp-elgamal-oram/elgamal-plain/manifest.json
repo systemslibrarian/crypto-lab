@@ -1,0 +1,434 @@
+[
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/.github/dependabot.yml",
+    "size": 1473,
+    "gitBlob": "6643479178d8ef49c6b5b3fc40d70e8fcae0a941",
+    "sha256": "c1f36166a3e85ce83c5f5d106dc0ab46fbcef751711d3a44e036781ac904a2dc"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": ".github/workflows/ci.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/.github/workflows/ci.yml",
+    "size": 3080,
+    "gitBlob": "a68eb9955e46c301918d8819b9ca71dde6b67c68",
+    "sha256": "2f73f2ea0eabb7005d1a45dd66f370aad9228732d1732810c06f880dea03b630"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/.github/workflows/deploy.yml",
+    "size": 1812,
+    "gitBlob": "4a038ceaaf70c4f9e1f243b20b4cf2bf3fe2909a",
+    "sha256": "52d2fd33a1628c43bf40cb55136b3bf5d4a911027755d2d56ab69160af01a10e"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": ".github/workflows/gate.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/.github/workflows/gate.yml",
+    "size": 2772,
+    "gitBlob": "41ea548f260825ab182621b7d194ac9249182289",
+    "sha256": "922a381cf0d72f9df15efd9bfae04fc315f21d8bf24d48d03dbca634dc1166ce"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/AGENTS.md",
+    "size": 1527,
+    "gitBlob": "7216f1ac136cdbed559edb639b992478cff7ca78",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "PHASE7-VERIFICATION.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/PHASE7-VERIFICATION.md",
+    "size": 724,
+    "gitBlob": "9b97306a356f4978e841df4fe7818b728683b488",
+    "sha256": "e2b005db6d7cf2315d705cee3737810394efd4799904469ba7836f6aaf776240"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/README.md",
+    "size": 9347,
+    "gitBlob": "96a91b0bdd0e4df865050d4c55876d19f85dc15d",
+    "sha256": "539906c2fb844433b80d5890c868651dd8ef2c499f2b9dfd60034cffc6b28086"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "brief-extension.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/brief-extension.md",
+    "size": 11797,
+    "gitBlob": "3ef30ec030fba4aba6c16e7b721b8c926dbd3887",
+    "sha256": "fb4114e3c61cc071bdfe9fba54473cdecefd43c693d2b7a77129607e9c3fc25b"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/e2e/a11y.spec.ts",
+    "size": 4511,
+    "gitBlob": "50f8f5394d557a0bcc6c96b0e34d5c2ee3f7016c",
+    "sha256": "0eeecbb9132cf14510a731a25b54731003ef34749dbb87d19ce452efd77de50f"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/e2e/claims.spec.ts",
+    "size": 48565,
+    "gitBlob": "6925b5f0398ab7648f46b63c33e95fd842f812b9",
+    "sha256": "5b777bad792c021a1f9c10c980b2b71725eca10cd33a583a0de135d821174852"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/e2e/control-names.ts",
+    "size": 6285,
+    "gitBlob": "acce691825dfa4d96a0a0ad49cb7cf82da747458",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "extension-handoff.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/extension-handoff.md",
+    "size": 4426,
+    "gitBlob": "9ebbf7b081ebf3d10ced4420478195614f89af17",
+    "sha256": "75c8723ebf3ce5933e6e5b0597058e8d0335512d18a8e5839b715abdb779d78a"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/index.html",
+    "size": 7910,
+    "gitBlob": "9d5f5ac19635f43a40b4f7060cdd635a0defd297",
+    "sha256": "3e1df6d18adcf75cd43628321094281c1115791a1f09232329d1e782daa2927b"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "mutation-evidence.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/mutation-evidence.json",
+    "size": 9090,
+    "gitBlob": "be1141bcd0d3f517d8d87c85b2c1767e2487a26e",
+    "sha256": "b23226466572b1fb58b5a327340b42891e9b01d03821a6ba40b49469cc5ae3e1"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/package-lock.json",
+    "size": 65970,
+    "gitBlob": "8c9657457b813b3e6d45c3f78f6b3516f0969159",
+    "sha256": "e58e20ae90c979bdd97102fcc210c1eddeb1dd6a130d0a947ab7e6199c0ccba6"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/package.json",
+    "size": 528,
+    "gitBlob": "8bb2ceee485f1c73a38922c251e83488ee85d311",
+    "sha256": "2700f49ff166625fb6940b046003260fec1ec7274e4c9c6dfb1e4776a74df22f"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/playwright.config.ts",
+    "size": 834,
+    "gitBlob": "c6aeb0d2bd5d45fc85030fe9b031cd91871b2552",
+    "sha256": "8ed1aa5309acd58c9ed1046e8d49a12ddebf31c1dcdde3e577093d8fb9596944"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "public/favicon.svg",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/public/favicon.svg",
+    "size": 9522,
+    "gitBlob": "6893eb13237060adc0c968a690149a49faa2d7d3",
+    "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "public/icons.svg",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/public/icons.svg",
+    "size": 5031,
+    "gitBlob": "e9522193d9f796a9748e9ad8c952a5df73c87db9",
+    "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "scripts/check-qr-mutations.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/scripts/check-qr-mutations.mjs",
+    "size": 4382,
+    "gitBlob": "fe7a07d93cdfe6fcd4bd23ec104f02e59358fcca",
+    "sha256": "c75327b232e352d9c08fb1061366dd2a9edfaa002cc483bc4b2c089e83569aeb"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/assets/typescript.svg",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/assets/typescript.svg",
+    "size": 1303,
+    "gitBlob": "6c9d69ce434daebca8efde5b116b7cd41dc99b0e",
+    "sha256": "e45b2f008f0a40c1011b0fd460081f8bb00df063a41240449159da164724d96c"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/assets/vite.svg",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/assets/vite.svg",
+    "size": 8709,
+    "gitBlob": "5101b674df391399da71c767aa5c976426c9dc7a",
+    "sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/attacks.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/attacks.test.ts",
+    "size": 1011,
+    "gitBlob": "8e6de865934fada6292a358d819cb713796f4695",
+    "sha256": "535b8567b1153b908d6e598c7ce291f4a4243c07a73d6ff41b656d4cb1d9168d"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/attacks.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/attacks.ts",
+    "size": 2231,
+    "gitBlob": "a24fa048504e7dc0d9554d0bc17536ac123d1401",
+    "sha256": "81c17dfc12a20ab2cd7abd374c73bd867086ad7070b265e08c35f6794be2f842"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/authenticated.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/authenticated.test.ts",
+    "size": 3345,
+    "gitBlob": "e3d13870a256c5e9cd0ebe78142cd30e8689fb04",
+    "sha256": "7da22de458f2b3d7622596cf5d14dfe105e839a2e419127968f51d95eda45ba7"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/authenticated.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/authenticated.ts",
+    "size": 4187,
+    "gitBlob": "74604b7b250dfee295feeef185431253dc8cdf95",
+    "sha256": "504b957677531e42821a1d98971e91c6a2c35c49e4831ee12009e8a0d5c057fd"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/cramerShoup.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/cramerShoup.test.ts",
+    "size": 6159,
+    "gitBlob": "87448649762720448b008fb5abad2ecc653368aa",
+    "sha256": "e3356660813ae587c6b595864638965a2a10395cebad93f66f67bb44c5d5aca9"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/cramerShoup.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/cramerShoup.ts",
+    "size": 5732,
+    "gitBlob": "b7c648801294b3aac832bf9e4514ba0581abadaa",
+    "sha256": "baa3384f409c01aa6636ae9bf542d057c71798f457a64a36c7d2e1819e70680f"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/csProof.worker.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/csProof.worker.ts",
+    "size": 1135,
+    "gitBlob": "536db6cecd45481e5733bdd629dd46728cff7f4a",
+    "sha256": "5841968b9c711bb0b29c242c6185c493bbe7c9c918b5f34c61f9fa34c6ed361a"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/csQueries.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/csQueries.ts",
+    "size": 2152,
+    "gitBlob": "e0cc21d75e95db595bfa2ea7ed74e0ac7b05a25c",
+    "sha256": "71fb245dcac383e6b4218eeb828c34e86e855f627a398b3e335bcc7a39de2de9"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/csToyProof.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/csToyProof.ts",
+    "size": 4461,
+    "gitBlob": "5ee21626c94566ce089568fc21f83a35857d7c81",
+    "sha256": "a622a282ae31a950d97d431c9bb267eca5dfc744bf3ea1127a07983774ca6d34"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/elgamal.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/elgamal.test.ts",
+    "size": 3522,
+    "gitBlob": "2f1318bde840d515c67ee2914aeb262ffd078829",
+    "sha256": "59fcf720ea49756352489153595839e0ad5ed3b2ebe8d0f4eebdbb5edb11f687"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/elgamal.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/elgamal.ts",
+    "size": 4398,
+    "gitBlob": "7ac09095b07414c0ff1bed62275f0b6f2f605521",
+    "sha256": "b72fe49d1c59c6fa165ff8f37585f29cfb83f33d2bd39e28ed0e93ba7a017c1c"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/fullGroupBroken.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/fullGroupBroken.ts",
+    "size": 1103,
+    "gitBlob": "71dbc680a8af31bdd46c117d437e95cf3968f548",
+    "sha256": "971e48de9f21eb89a9f1d9fef959dc86335d4f13f5cd05cf7f91833ef57403fa"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/group-element.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/group-element.test.ts",
+    "size": 9570,
+    "gitBlob": "a97d1b8b7990235dec194a01739f91aa51f1d130",
+    "sha256": "093978e93f0d1e66b139eceaeedc3eb9111b12382a5400e24b12279740edde62"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/groups.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/groups.ts",
+    "size": 4724,
+    "gitBlob": "6083ef75543a3bfefdf775e229aa476e8d061c68",
+    "sha256": "7733721c333624cb4dbc7fb5f57e9da9197992f6f706c21957405914ba026f04"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/main.ts",
+    "size": 84615,
+    "gitBlob": "eabe7f7330ece0f37fffcf1d4ec9b9faf3e9c131",
+    "sha256": "10249926154501fdcc4ef203beb674d69786f811046e203c376e03e74c3f8e37"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/modular.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/modular.test.ts",
+    "size": 2538,
+    "gitBlob": "76762c8622ec96043b232339309b28db33d8703a",
+    "sha256": "47e12146a331c87a82b2ab4f0e940f0a04d7f83bca21fb906eaa62fdd0545719"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/modular.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/modular.ts",
+    "size": 4148,
+    "gitBlob": "bbcd91d5cb45de29907dda01199fb98848b4a245",
+    "sha256": "0e8df2d249e790a9578bab6335a33ecadd9196739545a5d145aed724f8db4ee5"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/qrGame.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/qrGame.ts",
+    "size": 3654,
+    "gitBlob": "53a0ec13e52417fde6e18fa4de00485a2dc606c7",
+    "sha256": "38672e3da38428f4f6f769aafb951c44a7595f0d65280af9707f042d05e0b4da"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/qrPanel.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/qrPanel.ts",
+    "size": 10768,
+    "gitBlob": "f27d68e745dafd5048ea0c247bb4eea5f22acd85",
+    "sha256": "0e2807af324f5f96fa0f9f955d08bbdbd0b545c515cb65cb246bf6d908e7218b"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/residuosity.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/residuosity.test.ts",
+    "size": 3783,
+    "gitBlob": "65b2ed2174f81b49995af44d2591750a2f0a91ec",
+    "sha256": "7420b98283f8d343f7e01dc07f7fe3c8935b748b829dd6d5beb0c914de85e056"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/residuosity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/residuosity.ts",
+    "size": 722,
+    "gitBlob": "ba0c075eb753e48554f88b3ef33f3f23226939f0",
+    "sha256": "f1df685996101ef0980f18bde9ec6c1af8d7b4af5f336400df01b025760660aa"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/signatures.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/signatures.test.ts",
+    "size": 15242,
+    "gitBlob": "da560b7b9fd69d450dec7551834e69ac37247b59",
+    "sha256": "a424f739b0db2681f5dc1c26ac3a016f386171975ac4b70929590b528ca7471a"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/signatures.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/signatures.ts",
+    "size": 10134,
+    "gitBlob": "8aa704875129fc233302c430ab8d197c1116cc94",
+    "sha256": "773f7e99ac7b4d8150fe22c238e22d35bc927a06284c075c547b73989fc7e0f7"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/src/style.css",
+    "size": 21083,
+    "gitBlob": "9e90d5f7cfe4c453406844b16313022f994b0d59",
+    "sha256": "8905b64a08f65bd2df3aa72cab9bdba6778168b823aaaa6711fa94ca91b25515"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/tsconfig.json",
+    "size": 558,
+    "gitBlob": "4124162e36df1f7b60e179455b480ea6f4d69287",
+    "sha256": "733a1eadd3ddf46217a80e6bda8c12d30f031ea30fd5fe68700e08b51253eaa8"
+  },
+  {
+    "lab": "elgamal-plain",
+    "commit": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-elgamal-plain/47f623cc378bd9fca7dcc6f35c3bb77d593c4091/vite.config.ts",
+    "size": 245,
+    "gitBlob": "97730adf8e780b67bff8eccdf492d8481d7a37e0",
+    "sha256": "337ee80de7853da9e0273f4be2e16b9ec70dd99c0e75ac2a4f294cc09d598fc8"
+  }
+]

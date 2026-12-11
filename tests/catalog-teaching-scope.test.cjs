@@ -1679,9 +1679,11 @@ function checkHiddenBitS09Scope(source, manifest = exhibitManifest) {
   assert.doesNotMatch(openingFor(source, slug), /UOWHF@/);
 
   const mapped = manifest.labs[slug];
-  assert.equal(mapped.commit, '2f1ea68ada54b88a89ccb0ae2c026eccabd37a83');
+  // Re-read the complete ten-exhibit source at the accepted Challenge release;
+  // the original order-of-play outcomes and all their source owners remain.
+  assert.equal(mapped.commit, 'b70969fc88ded0ca8c983a9d1874f720072fbbd8');
   assert.equal(mapped.reviewScope, 'complete');
-  assert.equal(mapped.exhibits.length, 9);
+  assert.equal(mapped.exhibits.length, 10);
   const tcr = mapped.exhibits.find(exhibit => exhibit.id === 'target-collision-order');
   assert.ok(tcr);
   assert.equal(tcr.execution, 'real-operation');
@@ -1690,7 +1692,7 @@ function checkHiddenBitS09Scope(source, manifest = exhibitManifest) {
   assert.match(tcr.outcome, /2-of-256 target-first and 256-of-256 key-first/);
   assert.match(tcr.outcome, /signed \(key, digest\) application boundary/);
   for (const anchor of [
-    'index.html:164',
+    'index.html:167',
     'src/ui/tcr.ts:61',
     'src/ui/tcr.ts:175',
     'src/game/tcr.ts:128',

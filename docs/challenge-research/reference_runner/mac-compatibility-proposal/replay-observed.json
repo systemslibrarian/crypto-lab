@@ -1,0 +1,1465 @@
+{
+  "scope": "Actual source adapter calls under Node WebCrypto; no browser transport or production repository edits",
+  "macCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+  "sharedStages": [
+    "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+    "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+  ],
+  "oldSharedSource": {
+    "repository": "systemslibrarian/crypto-lab-hidden-bit",
+    "commit": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+    "path": "src/experiments/game-kit.ts",
+    "gitBlob": "addf58dc9ce61e08329debc959bdc2990a84781e",
+    "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/5e4c197cf13d8850582e452347d2b7e61b08a0f8/src/experiments/game-kit.ts"
+  },
+  "sharedGameKitByteIdentical": true,
+  "sharedGameKitSha256": "88c04b8c76438e05fea7196bef5d9476c3a2894691a01658a68c5ede3c8c3ac7",
+  "sourceRecords": [
+    {
+      "repository": "crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/experiments/game-kit.ts",
+      "sha256": "88c04b8c76438e05fea7196bef5d9476c3a2894691a01658a68c5ede3c8c3ac7",
+      "gitBlob": "addf58dc9ce61e08329debc959bdc2990a84781e"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/exercises.ts",
+      "sha256": "cb94f54d381ea3e8c53048d47ccc6a49d4c09b6960fc5c6989d71b34d1372221",
+      "gitBlob": "e0fe83763a59b14bc7dc514ba998f03ac97c8f41"
+    },
+    {
+      "repository": "crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/experiments/diagram.ts",
+      "sha256": "d75f9439026617fc5f5e3a3027e21b154e707d2d762c9379c9def46e6f8a2bb5",
+      "gitBlob": "ffcc89a4e1cc03cf86fd1249ed763e937836e2d5"
+    },
+    {
+      "repository": "crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/game/lecture/dcm.ts",
+      "sha256": "90bf2805a541f74e32ebe9bd2c9378df9c229c46097345c20ea8bc9af67eef88",
+      "gitBlob": "f4e0d9277b57729bc22ba2006b1e64363d2d18db"
+    },
+    {
+      "repository": "crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/game/lecture/diagrams.ts",
+      "sha256": "c82dca3d994069ddd3118c132ac987d69b858cf172089d09d0635470285ce65b",
+      "gitBlob": "29b7226fc306629ad8b0e856d34f73e2473c9d6b"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/credit.ts",
+      "sha256": "1731bfb8d826d8ff0a722886b61ffaa737f95eec129b0ea8331f21c821f4c9ab",
+      "gitBlob": "76ff39063eb491070406bae91015223ab741e156"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/diagrams.ts",
+      "sha256": "2e64f0cf562aa70359e51da170d0442c177b4e6df4ce8b3fb8edd52d51223ed2",
+      "gitBlob": "07611481d70bcf5db0df6205f6c9a8c20cf33cd9"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/primitives.ts",
+      "sha256": "106951df5983796812f374df231291eeb3278fb66e6ec9d3ab4d3a173df300cb",
+      "gitBlob": "92c08c766e8b6547ede7a8c213905c68229db05f"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/cmac.ts",
+      "sha256": "944424ab9914d894de56c143098176ac0c7a38e6d78b8b2ea17d99385b5d440f",
+      "gitBlob": "fcddc77053187d609be621fbf58b8a8c094e24a9"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/cbcmac/cbcmac.ts",
+      "sha256": "f16140c409517f49a7849c89c45ed40a4de6666bd6ef7e35900f6804726e8acf",
+      "gitBlob": "b8406cc5e269430555fb83029bba0d9f07efeb10"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/cbcmac/aesBlock.ts",
+      "sha256": "7355ed1c2565fcd20de203a9b07a502ff4c404026b4464c041338282c39c4e53",
+      "gitBlob": "abcdacb849395a99a4922fed82d1870b2f5f6cf6"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/sha256core.ts",
+      "sha256": "07322e18b738d464f74ae2b991acb790e0936c82600005f4d0e70e4b6f7e9002",
+      "gitBlob": "86e28093d17f5ebeb348bccd33845c8e940ead3f"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/reading.ts",
+      "sha256": "f5d70388dabab3452aeac8f43f419ad71d4df3e6e3ff76a78eb1365f3d624805",
+      "gitBlob": "8bd72b5cb6a49b850a76ad95ff9198615569539a"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/solutions.ts",
+      "sha256": "d5664737d607b741f84f057d0499dff3c12768017b5f84cbd535901c2cae590a",
+      "gitBlob": "48edee6b3c2549e6ef31aa94cc0992aff6bc4835"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/game.ts",
+      "sha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5",
+      "gitBlob": "2f12a45b7f69a0c9e35e4ede52fa0c6da9b5b3cf"
+    },
+    {
+      "repository": "crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/cbcmac/oracle.ts",
+      "sha256": "7c955136e98583875ac79b95216addf39430cd653d505a52ca25a7cb3139d8bd",
+      "gitBlob": "3ad750a8f5371b67a575347685e4e06b91f49670"
+    }
+  ],
+  "observations": [
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "variant": "weak",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Uint8Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            166,
+            40,
+            139,
+            230,
+            133,
+            37,
+            13,
+            145,
+            227,
+            119,
+            76,
+            192,
+            246,
+            142,
+            246,
+            202
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "won": false
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "variant": "weak",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            90,
+            217,
+            58,
+            213,
+            109,
+            44,
+            118,
+            165,
+            173,
+            130,
+            12,
+            124,
+            57,
+            26,
+            20,
+            36
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "won": false
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "variant": "weak",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Uint8Array",
+      "won": true,
+      "title": "FRESH FORGERY ACCEPTED",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            112,
+            196,
+            34,
+            165,
+            120,
+            11,
+            122,
+            150,
+            132,
+            61,
+            25,
+            45,
+            160,
+            153,
+            89,
+            139
+          ]
+        },
+        "fresh": true,
+        "accepted": true,
+        "won": true
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "variant": "weak",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Array",
+      "won": true,
+      "title": "FRESH FORGERY ACCEPTED",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            242,
+            3,
+            44,
+            31,
+            83,
+            100,
+            223,
+            198,
+            204,
+            139,
+            229,
+            37,
+            69,
+            199,
+            222,
+            194
+          ]
+        },
+        "fresh": true,
+        "accepted": true,
+        "won": true
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "variant": "sound",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Uint8Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            15,
+            206,
+            174,
+            212,
+            249,
+            60,
+            33,
+            124,
+            141,
+            74,
+            251,
+            224,
+            112,
+            166,
+            119,
+            188
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "won": false
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "variant": "sound",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            90,
+            125,
+            126,
+            85,
+            133,
+            253,
+            151,
+            125,
+            29,
+            7,
+            155,
+            68,
+            250,
+            59,
+            142,
+            18
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "won": false
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "variant": "sound",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Uint8Array",
+      "won": true,
+      "title": "FRESH FORGERY ACCEPTED",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            208,
+            154,
+            214,
+            56,
+            129,
+            123,
+            95,
+            56,
+            71,
+            65,
+            128,
+            27,
+            197,
+            17,
+            30,
+            160
+          ]
+        },
+        "fresh": true,
+        "accepted": true,
+        "won": true
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "variant": "sound",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Array",
+      "won": true,
+      "title": "FRESH FORGERY ACCEPTED",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            140,
+            63,
+            243,
+            187,
+            208,
+            76,
+            190,
+            156,
+            109,
+            160,
+            121,
+            206,
+            215,
+            124,
+            213,
+            98
+          ]
+        },
+        "fresh": true,
+        "accepted": true,
+        "won": true
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "weak",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Uint8Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            105,
+            110,
+            141,
+            112,
+            227,
+            174,
+            154,
+            22,
+            66,
+            102,
+            199,
+            241,
+            67,
+            71,
+            183,
+            79
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "won": false
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "weak",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            227,
+            20,
+            215,
+            247,
+            72,
+            61,
+            15,
+            173,
+            79,
+            177,
+            247,
+            7,
+            230,
+            51,
+            146,
+            199
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "won": false
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "weak",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Uint8Array",
+      "won": true,
+      "title": "FRESH FORGERY ACCEPTED",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            40,
+            31,
+            146,
+            2,
+            171,
+            120,
+            28,
+            68,
+            117,
+            94,
+            150,
+            208,
+            22,
+            219,
+            188,
+            240
+          ]
+        },
+        "fresh": true,
+        "accepted": true,
+        "won": true
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "weak",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Array",
+      "won": true,
+      "title": "FRESH FORGERY ACCEPTED",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            79,
+            153,
+            232,
+            170,
+            3,
+            111,
+            211,
+            198,
+            111,
+            3,
+            188,
+            182,
+            108,
+            133,
+            76,
+            205
+          ]
+        },
+        "fresh": true,
+        "accepted": true,
+        "won": true
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "sound",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Uint8Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            60,
+            21,
+            245,
+            55,
+            194,
+            175,
+            29,
+            187,
+            46,
+            67,
+            179,
+            162,
+            250,
+            114,
+            120,
+            189
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "won": false
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "sound",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            254,
+            243,
+            5,
+            57,
+            40,
+            196,
+            128,
+            214,
+            160,
+            28,
+            96,
+            100,
+            37,
+            62,
+            156,
+            36
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "won": false
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "sound",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Uint8Array",
+      "won": true,
+      "title": "FRESH FORGERY ACCEPTED",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            69,
+            116,
+            217,
+            142,
+            225,
+            161,
+            203,
+            198,
+            167,
+            171,
+            99,
+            19,
+            254,
+            197,
+            141,
+            116
+          ]
+        },
+        "fresh": true,
+        "accepted": true,
+        "won": true
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "M2 actual lecture adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "sound",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Array",
+      "won": true,
+      "title": "FRESH FORGERY ACCEPTED",
+      "record": {
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            48,
+            67,
+            228,
+            124,
+            38,
+            151,
+            172,
+            133,
+            182,
+            121,
+            39,
+            37,
+            59,
+            217,
+            107,
+            95
+          ]
+        },
+        "fresh": true,
+        "accepted": true,
+        "won": true
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "Original actual adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "raw",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Uint8Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "construction": "raw",
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            130,
+            91,
+            201,
+            161,
+            207,
+            188,
+            8,
+            89,
+            107,
+            170,
+            167,
+            116,
+            128,
+            239,
+            149,
+            145
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "reason": "ALREADY_QUERIED"
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "Original actual adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "raw",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "construction": "raw",
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            203,
+            242,
+            214,
+            20,
+            247,
+            26,
+            78,
+            36,
+            238,
+            146,
+            168,
+            46,
+            107,
+            88,
+            126,
+            227
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "reason": "ALREADY_QUERIED"
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "Original actual adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "raw",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Uint8Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "construction": "raw",
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            198,
+            91,
+            79,
+            4,
+            230,
+            156,
+            185,
+            201,
+            135,
+            247,
+            40,
+            132,
+            2,
+            89,
+            115,
+            180
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "reason": "ALREADY_QUERIED"
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "Original actual adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "raw",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "construction": "raw",
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            135,
+            250,
+            141,
+            44,
+            19,
+            54,
+            35,
+            187,
+            184,
+            86,
+            239,
+            22,
+            32,
+            19,
+            215,
+            146
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "reason": "ALREADY_QUERIED"
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "Original actual adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "cmac",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Uint8Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "construction": "cmac",
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            3,
+            84,
+            196,
+            195,
+            21,
+            2,
+            64,
+            229,
+            217,
+            180,
+            87,
+            134,
+            96,
+            70,
+            121,
+            15
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "reason": "ALREADY_QUERIED"
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "Original actual adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "cmac",
+      "inputRepresentation": "Uint8Array",
+      "resultRepresentation": "Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "construction": "cmac",
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            104,
+            249,
+            34,
+            132,
+            58,
+            123,
+            23,
+            199,
+            255,
+            4,
+            214,
+            74,
+            106,
+            254,
+            57,
+            116
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "reason": "ALREADY_QUERIED"
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "Original actual adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "cmac",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Uint8Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "construction": "cmac",
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            54,
+            154,
+            232,
+            200,
+            224,
+            248,
+            158,
+            228,
+            119,
+            109,
+            16,
+            19,
+            25,
+            13,
+            94,
+            254
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "reason": "ALREADY_QUERIED"
+      },
+      "queryCount": 1
+    },
+    {
+      "family": "Original actual adapter",
+      "sharedStage": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "variant": "cmac",
+      "inputRepresentation": "Array",
+      "resultRepresentation": "Array",
+      "won": false,
+      "title": "REPLAY DOES NOT WIN",
+      "record": {
+        "construction": "cmac",
+        "message": {
+          "bytes": [
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35,
+            35
+          ]
+        },
+        "tag": {
+          "bytes": [
+            47,
+            248,
+            169,
+            37,
+            169,
+            184,
+            98,
+            87,
+            234,
+            171,
+            158,
+            75,
+            6,
+            139,
+            212,
+            126
+          ]
+        },
+        "fresh": false,
+        "accepted": false,
+        "reason": "ALREADY_QUERIED"
+      },
+      "queryCount": 1
+    }
+  ],
+  "caseCount": 24,
+  "lectureArrayReplayWins": 8,
+  "ordinaryArrayNote": "Array is the accepted host representation corresponding to a serialized Python list; this probe does not claim to have executed the Pyodide transport.",
+  "passed": true
+}

@@ -1,0 +1,420 @@
+{
+  "schema": "mac-research-public-source-snapshots/v1",
+  "scope": "Immutable public source attribution for the research only; not deployed-build certification",
+  "records": [
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "package.json",
+      "bytes": 1178,
+      "sha256": "6c79ec884163bf4990e79bca25175ece0eecaf26fd213994f007179c26754ea3",
+      "gitBlob": "fd30c580f6c9500ddd1d0eec64cd76d34699abe1",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/package.json"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "package-lock.json",
+      "bytes": 57105,
+      "sha256": "13c76ce354052abdc2595d92046426df8ac9da409c2a377856a32435bc5a28ea",
+      "gitBlob": "e784278c4ae829afd937fe054165b484a8f5d3d4",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/package-lock.json"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/panel.ts",
+      "bytes": 4366,
+      "sha256": "ff5cebb9e89df46f93627607c5f05ea6790141985db929d50c84104d485b77bd",
+      "gitBlob": "23b84392564776f74913062969cac584d0ddfa89",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/panel.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/exercises.ts",
+      "bytes": 3905,
+      "sha256": "d0ceb716773a13a2fafcb15a3b79d6480b716ee48bea9cb2b15e02b02bfdab73",
+      "gitBlob": "2c0b550c16bcdc3c612e4443022c584e44fc329c",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/exercises.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/game.ts",
+      "bytes": 6113,
+      "sha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5",
+      "gitBlob": "2f12a45b7f69a0c9e35e4ede52fa0c6da9b5b3cf",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/game.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/game.test.ts",
+      "bytes": 11855,
+      "sha256": "f285aef0cab06c252a7ffb3f40667b4600022e479590e923a2cd0be65d3c0f1c",
+      "gitBlob": "26b8b17f07953b4ebff4f17a1c600c60840f85d5",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/game.test.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/game-interface.test.ts",
+      "bytes": 6945,
+      "sha256": "269080eab2609971fc51c623d06f51a389b54a755dc602f3325b992d326cd18c",
+      "gitBlob": "ede3f0c315cdb0b7eb3647afa38438b8333eb352",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/game-interface.test.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/exercises.ts",
+      "bytes": 45903,
+      "sha256": "cb94f54d381ea3e8c53048d47ccc6a49d4c09b6960fc5c6989d71b34d1372221",
+      "gitBlob": "e0fe83763a59b14bc7dc514ba998f03ac97c8f41",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/lecture/exercises.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/solutions.ts",
+      "bytes": 16531,
+      "sha256": "d5664737d607b741f84f057d0499dff3c12768017b5f84cbd535901c2cae590a",
+      "gitBlob": "48edee6b3c2549e6ef31aa94cc0992aff6bc4835",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/lecture/solutions.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/primitives.ts",
+      "bytes": 4793,
+      "sha256": "106951df5983796812f374df231291eeb3278fb66e6ec9d3ab4d3a173df300cb",
+      "gitBlob": "92c08c766e8b6547ede7a8c213905c68229db05f",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/lecture/primitives.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/lecture.test.ts",
+      "bytes": 9185,
+      "sha256": "6055d851abb325fdfbffbe9107003707c8e0f53bd5df693b23258498224b894f",
+      "gitBlob": "11283d13dc30857c997f1f56b334f52cd79b8453",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/lecture/lecture.test.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/challenge/lecture/reading.ts",
+      "bytes": 5413,
+      "sha256": "f5d70388dabab3452aeac8f43f419ad71d4df3e6e3ff76a78eb1365f3d624805",
+      "gitBlob": "8bd72b5cb6a49b850a76ad95ff9198615569539a",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/challenge/lecture/reading.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/python-kit.test.ts",
+      "bytes": 6844,
+      "sha256": "06acc9199412a44c3903575cca8e64250d40f44e5a987c1a019458465e7ed514",
+      "gitBlob": "da36b258fc0e6b88330fe877022e0de441541467",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/python-kit.test.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "e2e/challenge-fixtures.ts",
+      "bytes": 2382,
+      "sha256": "054e4c85975e45ba130a1f71e3ebcf05312a8c192d3c98bc165d84c474603b0c",
+      "gitBlob": "9a7ce4dec7604a71fac4c6385af7b3e4a11af6d2",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/e2e/challenge-fixtures.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "e2e/challenge.spec.ts",
+      "bytes": 10182,
+      "sha256": "f9bd5df97d84e9bb5cb33a518bdcff4ff0b9e4afe9869fff60a9d9a168fb441e",
+      "gitBlob": "605762b860ada6422bed903899d817a524c41363",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/e2e/challenge.spec.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "e2e/python.spec.ts",
+      "bytes": 4543,
+      "sha256": "d6f6f7086b0956016cf2885855ff801ef578c6dc1d88a9286fc3c5a6facb7c01",
+      "gitBlob": "5be0957a5a9cf3a22f1687876e22ca0633beb20a",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/e2e/python.spec.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "e2e/lecture/lecture.spec.ts",
+      "bytes": 12934,
+      "sha256": "0cffd642798d9da6b1114c31dc037e3501fc168b4669b03d5ac67d0b8205621b",
+      "gitBlob": "86908ba207e20e6c863d6a322c7c458a1a3625f8",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/e2e/lecture/lecture.spec.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "e2e/lecture/ref-attacks.ts",
+      "bytes": 3655,
+      "sha256": "d7b0c5c4f181c8f47a9054652ff63c43dca319e0ac4055ccfbf0659988ddd100",
+      "gitBlob": "53ec25115cb257ac729570068581f862f68eb268",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/e2e/lecture/ref-attacks.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "e2e/lecture/mutants.fixture.ts",
+      "bytes": 1063,
+      "sha256": "9d1856b87e4af7fd825855fa17a4f915f43b9db3447b0f6e28f4bf9700ce9a6f",
+      "gitBlob": "9df785e1cc9aee477288cde381473bf51681dd96",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/e2e/lecture/mutants.fixture.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "e2e/gate.ts",
+      "bytes": 19738,
+      "sha256": "4a032dc0470acd523f298b4f880f25a9899e66f112034f1ef028f7d13cf701a5",
+      "gitBlob": "32ab2b2d2031d3d1ec9a6e2c25457d222bb6ac95",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/e2e/gate.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "src/ui.ts",
+      "bytes": 72533,
+      "sha256": "04ab8b4833067376173af6bc4fc950cf085988786326f0b7019c629579af52cd",
+      "gitBlob": "c47093b0ad48eb3caecbe379f2e75ed2cf3369f4",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/src/ui.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "index.html",
+      "bytes": 6327,
+      "sha256": "cdd6409611d5df3f77f8fcf2526987ffd88470db846f604aa7f6c8d094745d3e",
+      "gitBlob": "2b964fecb40deefc23f6fe9110967619bccf3867",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/index.html"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "styles/main.css",
+      "bytes": 34586,
+      "sha256": "29fcdd3cc45cc8d35a1ff327e91815e9af34cbba7354a270c1c5b12a3da7c6bf",
+      "gitBlob": "6746012da068660b62d4efe9ac34e93614f76282",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/styles/main.css"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "playwright.config.ts",
+      "bytes": 1265,
+      "sha256": "3623dc2c111adee173b62893d8f883e3ce17645027fa03c7d1986d13a280b5b9",
+      "gitBlob": "054e1c74771877d7c1584ec39ad5237af4d5bca8",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/playwright.config.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "python/run_game.py",
+      "bytes": 3218,
+      "sha256": "6dbf3d480dfb7b918160f4a2e299c23d338432ff8cabba75e86af3fab9020488",
+      "gitBlob": "3565aa889e1fc2933a1ef87e40a5de9e4e34af9f",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/python/run_game.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "python/labkit/game.py",
+      "bytes": 5736,
+      "sha256": "c6717cdc71edeb0291f353c0f8b67ba34f6222d0e77e56081d75a7ce520210d4",
+      "gitBlob": "a9108db92534d143e2b0cf98cbb6786f332286a6",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/python/labkit/game.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "python/labkit/mac_race.py",
+      "bytes": 12190,
+      "sha256": "d36b940c3e50af2db508c3bd5aa2b9eaada08d2083cd2176441a8e1dc7cc94d2",
+      "gitBlob": "8ca207c8b66e1c62c4cf94c88c434c25f12787dc",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/python/labkit/mac_race.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "python/labkit/mac_primitives.py",
+      "bytes": 4276,
+      "sha256": "8f28aa6b6e0261ea8370d8ffea58526bc19dd46fc179d57496412947e7d9eed0",
+      "gitBlob": "32094f7a94bd8188ae7d3befeb47c7b5411c4003",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/python/labkit/mac_primitives.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "python/fixtures/vectors.json",
+      "bytes": 4435,
+      "sha256": "4d66ccd46b0a6f277df348da3ad10901bcba3bc95bcefac21be3940b5edd4d0f",
+      "gitBlob": "8137260bd1921fca02229b4850733b0a6b37c572",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/python/fixtures/vectors.json"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "python/tests/test_kit.py",
+      "bytes": 6079,
+      "sha256": "a5298e851c0cb99fa5ac556b0c6358cdf227fc535aa8a7c327e4d441b90e90f1",
+      "gitBlob": "74c239dec8ea33ac81c25f93a1f24e954fca061f",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/python/tests/test_kit.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "scripts/check-runner-pin.mjs",
+      "bytes": 3253,
+      "sha256": "2623f3e7004b62baae1261121ccb1f4c1704ce6d5eb8f34631be9bec7f8106a9",
+      "gitBlob": "875a9cf9e6bdf3f385c7ae396177a09c16c0abc0",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/scripts/check-runner-pin.mjs"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "scripts/check-challenge-mutations.mjs",
+      "bytes": 9734,
+      "sha256": "05ca0c2d23071c4813801a996b550ccc7cd01757f49fe9970913688ec3fbdcaa",
+      "gitBlob": "7145dec5e2b6cc128df8045cff472cf3567f4091",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/scripts/check-challenge-mutations.mjs"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-mac-race",
+      "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+      "path": "scripts/challenge-mutations.json",
+      "bytes": 6926,
+      "sha256": "e2d50d45befa646e27cae448d98e30e98e578858fa29bd9f3d0376a799bb641d",
+      "gitBlob": "d0ccc6e3f5574375c6f78f62b1d5aa01535bab42",
+      "url": "https://github.com/systemslibrarian/crypto-lab-mac-race/blob/4007cb2acdf951bfba677b649f1ef6d48cad4886/scripts/challenge-mutations.json"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "path": "src/experiments/game-kit.ts",
+      "bytes": 8825,
+      "sha256": "88c04b8c76438e05fea7196bef5d9476c3a2894691a01658a68c5ede3c8c3ac7",
+      "gitBlob": "addf58dc9ce61e08329debc959bdc2990a84781e",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/5e4c197cf13d8850582e452347d2b7e61b08a0f8/src/experiments/game-kit.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "5e4c197cf13d8850582e452347d2b7e61b08a0f8",
+      "path": "src/game/lecture/dcm.ts",
+      "bytes": 11798,
+      "sha256": "90bf2805a541f74e32ebe9bd2c9378df9c229c46097345c20ea8bc9af67eef88",
+      "gitBlob": "f4e0d9277b57729bc22ba2006b1e64363d2d18db",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/5e4c197cf13d8850582e452347d2b7e61b08a0f8/src/game/lecture/dcm.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "package.json",
+      "bytes": 2098,
+      "sha256": "c9384433f22da3a60d5b0cc366f8d76ea3c78c90c1a2539a41e48e3cbfe12439",
+      "gitBlob": "851df94575394d7523418424479f0843214cc212",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/package.json"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/experiments/types.ts",
+      "bytes": 6646,
+      "sha256": "37776c0a7981981b6cfa858f2a4d8ecab901fba680e589931e7c8a870406022a",
+      "gitBlob": "491e2e956639d2854b564603b257b6e73b4b5594",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/experiments/types.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/experiments/game-kit.ts",
+      "bytes": 8825,
+      "sha256": "88c04b8c76438e05fea7196bef5d9476c3a2894691a01658a68c5ede3c8c3ac7",
+      "gitBlob": "addf58dc9ce61e08329debc959bdc2990a84781e",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/experiments/game-kit.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/experiments/workspace.ts",
+      "bytes": 57408,
+      "sha256": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7",
+      "gitBlob": "10198b9b9b0123c832e6974cbece343953cd425e",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/experiments/workspace.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/experiments/python-text.ts",
+      "bytes": 3068,
+      "sha256": "ae80a7b0f05978218c69b7a2dfc53207ab6acd597ea3180cc0e29eaccc912b1e",
+      "gitBlob": "f1d03b90045bcaa4625beac201cce854c111595a",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/experiments/python-text.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/student/python/runner.py",
+      "bytes": 9002,
+      "sha256": "a573dde6c9712fd1c2542863c9b4cd74a1c46f9245b1644d41c1e1635aa82124",
+      "gitBlob": "f934be7285a931bb98b84204ccdaf56aa1a84970",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/student/python/runner.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "src/game/lecture/dcm.ts",
+      "bytes": 11798,
+      "sha256": "90bf2805a541f74e32ebe9bd2c9378df9c229c46097345c20ea8bc9af67eef88",
+      "gitBlob": "f4e0d9277b57729bc22ba2006b1e64363d2d18db",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/lecture/dcm.ts"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "python/labkit/game.py",
+      "bytes": 8098,
+      "sha256": "b5bd97d63d76e10c8b9d3bcdf79e7ac37ca1a0f266c61dad2b901a3174c4c52f",
+      "gitBlob": "04c807724d9fe04ac6cc8aa67809cbb2bde3ecf5",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/python/labkit/game.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "python/labkit/helpers.py",
+      "bytes": 4266,
+      "sha256": "8a30a0872c4a24769c09a8c5a12a1e98787eb7b0b25107f8ea3608d1ac44f000",
+      "gitBlob": "553d55c37a661e5fa4b3a3d241dfbd10a7840807",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/python/labkit/helpers.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "python/oracle.py",
+      "bytes": 2320,
+      "sha256": "38cf3f88f633fb28c9d8ca7e9e36f7cb5056bfe82c8756ecfaca967a86ef2a29",
+      "gitBlob": "63771a94566cc13710ebcf5ce0769fae66633271",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/python/oracle.py"
+    },
+    {
+      "repository": "systemslibrarian/crypto-lab-hidden-bit",
+      "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "path": "python/run_game.py",
+      "bytes": 3667,
+      "sha256": "262eff327a26acde443cd93d8058ded364073f6696e8eeb6b0bc7f4caf18ad2e",
+      "gitBlob": "53a9440e3b419f036f7c515b4e5cc14151493576",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/python/run_game.py"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "mac-race-proposed-predeclared-statistical-plan/v1",
+  "calculation": "Exact rational finite binomial sums, independently checked by log-gamma summation and an exact geometric tail bound; no observed trials read",
+  "scope": "196 acceptance gates / 39414 trials:84 browser,56 TypeScript unit,42 Python kit,14 actual CLI; arithmetic, vector and functional checks are separate",
+  "rules": [
+    "Counts and integer boundaries fixed before observations",
+    "No random-batch retries or data-dependent sample extension",
+    "Every planned game must complete; no swallowed exceptions",
+    "Student Wilson intervals remain 95 percent and are checked independently from actual integer wins",
+    "A8 has no upper rejection boundary",
+    "Existing random null, fixed starter and sound attacks are preserved"
+  ],
+  "events": {
+    "a8BrowserKitCli": {
+      "trials": 600,
+      "minimumWins": 93,
+      "maximumWins": 600,
+      "model": "Independent games with success probability at least 1/4; worst lower tail is at p=1/4",
+      "falseRejectionDecimal": "5.91515555481819369880153481403565274397186542706711329792681800349948982683075227700210743E-9",
+      "falseRejectionExact": "1591406006280673827016854369793354121888713435577298917993338487809398727831333517562039126841674114438736791648585896789035207372185594916100833483809108404064109015374470970500685553204477048238191279491552594725256485634584618544672372346106670378173969817241013234850308122712507538739681329540131303885613760373161303962855247213486408069762143105/269038741506027353407302776500822429430936324147635780027081825256261573300652275303085695894313221457599545609874399809196639488919010328515493904417636208510304741744624857513823123383125861311038547881547758222364776332316258893904571465094343227886487246495928655917415290434104709074956887069963248039937292386660490045191054940708108038061148611578691584",
+      "independentLogGammaProbability": 5.9151555548183745e-09,
+      "independentLogGammaRelativeDifference": 3.062515473520475e-14,
+      "geometricUpperBoundDecimal": "6.01484378486985834692930749646523562584999354796778373376468369519608999895909094985218872E-9"
+    },
+    "a8Unit": {
+      "trials": 800,
+      "minimumWins": 136,
+      "maximumWins": 800,
+      "model": "Independent games with success probability at least 1/4; worst lower tail is at p=1/4",
+      "falseRejectionDecimal": "2.05117798272618403937350152179587681783246920814328991066194374602024153084524502440220709E-8",
+      "falseRejectionExact": "456001648683086044327735650014519236369200098722956309564651860746624101058537130929916668403275598051757604199383227726405229232941892359048414580897020783022767140364314564950609755818247541233803932768243428165481588069113839713155308014450770901299783284476384529021493468591095242148696112459793514224722471281856116805834492634484504587926357608265282856944505064070763784188959094612458204042139742645914461280834348053842416001398910769275214477107271196846033547393/22231208238547022310008407032758682157909617256068919659709111546876841534884576119492391288086984708742976760570524691872553528227641989658192508350806405059781292539310207988365352849172543519517965380637541913632702798032709086826342517894449056995813521164623425157014938580811243705938889789446048514845230766000957655683431234471074446102998941914132860645148110124601337370334907352909282382504980150194820921660968004208236887572255964623394123279769485478648080313182322688",
+      "independentLogGammaProbability": 2.0511779827251112e-08,
+      "independentLogGammaRelativeDifference": 5.229618430932435e-13,
+      "geometricUpperBoundDecimal": "2.09224170273568999363718179430072292298254408085459714439914706610239971505994414871374609E-8"
+    }
+  },
+  "families": {
+    "browser": {
+      "gates": 84,
+      "trials": 17600,
+      "a8_600": 2,
+      "a8_800": 0,
+      "a4_trials": 400,
+      "uniform_null_128": 4800,
+      "uniform_null_256": 800,
+      "sound_trials": 5600,
+      "fixed_starter_trials": 0,
+      "quantifiedRiskContributionDecimal": "1.18303111096363873976030696433527320486334684577278015797428298186485408265427178893182961E-8",
+      "remainingContribution": "Sum N_i*epsilon_i over this row's sound and fixed-starter controls; no unconditional AES/HMAC/DCM bound is asserted"
+    },
+    "typescriptUnit": {
+      "gates": 56,
+      "trials": 9014,
+      "a8_600": 0,
+      "a8_800": 1,
+      "a4_trials": 200,
+      "uniform_null_128": 2400,
+      "uniform_null_256": 400,
+      "sound_trials": 2800,
+      "fixed_starter_trials": 14,
+      "quantifiedRiskContributionDecimal": "2.05117798272618403937350152255994814586695608832296865985640343660271958948930569116791115E-8",
+      "remainingContribution": "Sum N_i*epsilon_i over this row's sound and fixed-starter controls; no unconditional AES/HMAC/DCM bound is asserted"
+    },
+    "pythonKit": {
+      "gates": 42,
+      "trials": 9600,
+      "a8_600": 1,
+      "a8_800": 0,
+      "a4_trials": 200,
+      "uniform_null_128": 0,
+      "uniform_null_256": 0,
+      "sound_trials": 3200,
+      "fixed_starter_trials": 3200,
+      "quantifiedRiskContributionDecimal": "5.91515555481819369880153481462339991938300918105148156653794084240882260521679603775648328E-9",
+      "remainingContribution": "Sum N_i*epsilon_i over this row's sound and fixed-starter controls; no unconditional AES/HMAC/DCM bound is asserted"
+    },
+    "pythonCli": {
+      "gates": 14,
+      "trials": 3200,
+      "a8_600": 1,
+      "a8_800": 0,
+      "a4_trials": 200,
+      "uniform_null_128": 0,
+      "uniform_null_256": 0,
+      "sound_trials": 0,
+      "fixed_starter_trials": 0,
+      "quantifiedRiskContributionDecimal": "5.91515555481819369880153481462339991938300918105148156653794084240882260521679603775648328E-9",
+      "remainingContribution": "Sum N_i*epsilon_i over this row's sound and fixed-starter controls; no unconditional AES/HMAC/DCM bound is asserted"
+    }
+  },
+  "a8CombinedFalseRejectionDecimal": "4.41724020465346151889411544741013791542121537897013522983267094742003746157754593520305006E-8",
+  "a8CombinedGeometricUpperBoundDecimal": "4.49817921668363333240890479288681717332254150004171063790502054418083571464358052865462158E-8",
+  "a8FamilyBudget": "5e-8",
+  "quantifiedReferenceAndUniformNullRiskDecimal": "4.41724020465346151889411544981990133460690477030604513113827458694933819318693668765103742E-8",
+  "fullFamilyBoundFormula": "quantifiedReferenceAndUniformNullRisk + sum(ref != A8, 800*epsilon_sound(ref) + 201*epsilon_starter(ref)) + 1200*epsilon_sound(A8) + 601*epsilon_starter(A8)",
+  "unknownControlContribution": {
+    "trials": 14814,
+    "formula": "sum(ref != A8, 800*epsilon_sound(ref) + 201*epsilon_starter(ref)) + 1200*epsilon_sound(A8) + 601*epsilon_starter(A8)",
+    "controlContributionMustBeStrictlyBelow": "9.55827597953465384811058845501800986653930952296939548688617254130506618068130633123489626E-7",
+    "commonPerTrialEpsilonMustBeStrictlyBelow": "6.45219115669950982051477551979074515089733328133481536849343360422915227533502519996955330E-11"
+  },
+  "qualification": "The reference A8 lower-tail calculation, A4 freshness union bound and independent random-tag/ciphertext controls are quantified. Sound and fixed-starter control risk remains explicitly model-qualified. This file does not prove a real AES/HMAC/SHA-256/fresh-seed-DCM security bound or silently assign their success probabilities zero. A numerical full-family bound requires separately justified epsilon_i values.",
+  "powerDiagnostics": {
+    "600": {
+      "0": {
+        "modelSuccess": "0",
+        "probabilityOfAccepting": "0"
+      },
+      "1/10": {
+        "modelSuccess": "1/10",
+        "probabilityOfAccepting": "0.0000167107058683933892363285907606251426369914334857544982738442348794682699363883770674680769"
+      },
+      "1/8": {
+        "modelSuccess": "1/8",
+        "probabilityOfAccepting": "0.0174501616270232926379792713695874181138957523336988697229038234510714141905012041384695752"
+      },
+      "1/5": {
+        "modelSuccess": "1/5",
+        "probabilityOfAccepting": "0.998050678989769148984045784364181264814016627249056864792929830219840618703289102876515679"
+      },
+      "1/4": {
+        "modelSuccess": "1/4",
+        "probabilityOfAccepting": "0.999999994084844445181806301198465185964347256028134572932886702073181996500510173169247723"
+      },
+      "1/3": {
+        "modelSuccess": "1/3",
+        "probabilityOfAccepting": "0.999999999999999999999986137482392391097456385215771090366546271441724993852024617940676157"
+      },
+      "1": {
+        "modelSuccess": "1",
+        "probabilityOfAccepting": "1"
+      }
+    },
+    "800": {
+      "0": {
+        "modelSuccess": "0",
+        "probabilityOfAccepting": "0"
+      },
+      "1/10": {
+        "modelSuccess": "1/10",
+        "probabilityOfAccepting": "8.19286139079778909317981620773864199595887016808788755574184875376354210465649810319792461E-10"
+      },
+      "1/8": {
+        "modelSuccess": "1/8",
+        "probabilityOfAccepting": "0.000136135209903552787235428153270099196215870751346100626142532875914151461109612986592780492"
+      },
+      "1/5": {
+        "modelSuccess": "1/5",
+        "probabilityOfAccepting": "0.986132560854128213631660223030398425944631097176419933403721295606694601573519415397150881"
+      },
+      "1/4": {
+        "modelSuccess": "1/4",
+        "probabilityOfAccepting": "0.999999979488220172738159606264984782041231821675307918567100893380562539797584691547549756"
+      },
+      "1/3": {
+        "modelSuccess": "1/3",
+        "probabilityOfAccepting": "0.999999999999999999999999902701665088431640634714148572154032865570992131188284477836845091"
+      },
+      "1": {
+        "modelSuccess": "1",
+        "probabilityOfAccepting": "1"
+      }
+    }
+  },
+  "oldPlanDiagnostics": {
+    "unitA8StrictPlusMinus007": {
+      "trials": 800,
+      "minimumWins": 145,
+      "maximumWins": 255,
+      "lowerTailAtQuarterDecimal": "0.00000138082884890003899107645718094348140932201010578299917468271546974625296181145586591426343",
+      "upperTailAtQuarterDecimal": "0.00000502783984745035614385612823924293221861137429625986616669123561224139349249103601236991956",
+      "falseRejectionAtQuarterDecimal": "0.00000640866869635039513493258542018641362793338440204286534137395108198764645430249187828418298",
+      "qualification": "An upper rejection boundary is also invalid for the approved at-least-1/4 claim"
+    },
+    "kitA8FourStandardErrors": {
+      "trials": 600,
+      "minimumWins": 108,
+      "maximumWins": 192,
+      "lowerTailAtQuarterDecimal": "0.0000168720414592773667896796147206890479451000010240734319497222253535880443585994056470979057",
+      "upperTailAtQuarterDecimal": "0.0000472236045400039564640737564989062291500929169570327632583830406622752795826715028606222665",
+      "falseRejectionAtQuarterDecimal": "0.0000640956459992813232537533712195952770951929179811061952081052660158633239412709085077201722",
+      "qualification": "An upper rejection boundary is also invalid for the approved at-least-1/4 claim"
+    },
+    "browserA8WilsonContainsQuarter": {
+      "trials": 600,
+      "minimumWins": 130,
+      "maximumWins": 170,
+      "lowerTailAtQuarterDecimal": "0.0252257294623218821677935890534431000498911675933965792906660760528418696658944037540820604",
+      "upperTailAtQuarterDecimal": "0.0278817252549538866269360200493172569957240337491013274534564037208470702246593861541305165",
+      "falseRejectionAtQuarterDecimal": "0.0531074547172757687947296091027603570456152013424979067441224797736889398905537899082125768",
+      "qualification": "An upper rejection boundary is also invalid for the approved at-least-1/4 claim"
+    }
+  }
+}

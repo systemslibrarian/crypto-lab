@@ -1,0 +1,23 @@
+$ node tools/teach-build.js
+wrote teach/index.html
+wrote index.html
+2 file(s) written, 42 unchanged.
+exit=0
+$ node tools/news-build.js
+wrote news/index.html
+wrote news/feed.xml
+What's new: 283 items (6 on the catalog page).
+exit=0
+$ node tools/findability.js
+wrote index.html
+wrote index.md
+wrote llms-full.txt
+wrote teach/index.md
+Findability: 13 outputs for 268 labs.
+exit=0
+$ node tools/tools-sync.js
+README.md tools block in step with tools/ (60 tools listed).
+exit=0
+$ node tools/knowledge-map-sync.js write
+Knowledge map write: PASS (269 exhibits, 48 concepts, 13 paths, 5 modules)
+exit=0

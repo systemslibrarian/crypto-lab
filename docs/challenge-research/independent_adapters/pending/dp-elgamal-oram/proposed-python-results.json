@@ -1,0 +1,253 @@
+{
+  "scope": "Check proposed Python spellings against independent public fixtures.\n\nThis is not the shared bridge, a game adapter, or a native cryptographic kit.",
+  "results": [
+    {
+      "program": "dp_solution.py",
+      "bit": 0,
+      "noise": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "dp_solution.py",
+      "bit": 0,
+      "noise": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "dp_solution.py",
+      "bit": 0,
+      "noise": -1,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "dp_solution.py",
+      "bit": 1,
+      "noise": 0,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "dp_solution.py",
+      "bit": 1,
+      "noise": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "dp_solution.py",
+      "bit": 1,
+      "noise": -1,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "A",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "A",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "A",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "A",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "A",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "A",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "A",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "A",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "B",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "B",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "B",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "B",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "B",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "B",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "B",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "B",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "C",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "C",
+      "bit": 1,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "C",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "C",
+      "bit": 1,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "C",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "C",
+      "bit": 1,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "C",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "elgamal_solution.py",
+      "mode": "C",
+      "bit": 1,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "oram_solution.py",
+      "mode": "address-control",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "oram_solution.py",
+      "mode": "address-control",
+      "bit": 1,
+      "answer": 1,
+      "pass": true
+    },
+    {
+      "program": "oram_solution.py",
+      "mode": "path-oram",
+      "bit": 0,
+      "answer": 0,
+      "pass": true
+    },
+    {
+      "program": "oram_solution.py",
+      "mode": "path-oram",
+      "bit": 1,
+      "answer": 0,
+      "pass": true
+    }
+  ],
+  "passed": 34,
+  "all_passed": true,
+  "program_sha256": {
+    "dp_solution.py": "b540f1725bedc142ff3308782390ccca28cedb766c7347bbcc8fdacbddaad36f",
+    "dp_starter.py": "ce55f7bc07339777c7f50b0ee66b44c2f40e5f909e8bf731d14e084e8d874ea4",
+    "elgamal_solution.py": "696844401d7fc7d87ece98bb7de612e88eb7b7653420181c58a4d7a98e8ec8d6",
+    "elgamal_starter.py": "a8eee6f9fbbbafeef6ec85146de010be5f3f0191c05d25a7344e6373dfc43b7f",
+    "oram_solution.py": "ef15117d4b8fbf8e35dba1cdaa8abf1eba250005ec978942036c4f1527c438c7",
+    "oram_starter.py": "0f741d6138acf9b0f5bb19b389d2f9967557d43a6384afb0efdba27f02263d32"
+  }
+}

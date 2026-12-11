@@ -1,0 +1,676 @@
+TAP version 13
+# Subtest: Envelope KMS credits S02 HMAC without inventing attacks or stronger log guarantees
+ok 1 - Envelope KMS credits S02 HMAC without inventing attacks or stronger log guarantees
+  ---
+  duration_ms: 5.923169
+  type: 'test'
+  ...
+# Subtest: Envelope KMS scope controls reject lost, misplaced, or invented S02 credit
+ok 2 - Envelope KMS scope controls reject lost, misplaced, or invented S02 credit
+  ---
+  duration_ms: 27.605961
+  type: 'test'
+  ...
+# Subtest: DC-net credits the executable anonymous broadcast without importing comparison-system guarantees
+ok 3 - DC-net credits the executable anonymous broadcast without importing comparison-system guarantees
+  ---
+  duration_ms: 7.629429
+  type: 'test'
+  ...
+# Subtest: DC-net vocabulary recognizes the construction without matching generic network prose
+ok 4 - DC-net vocabulary recognizes the construction without matching generic network prose
+  ---
+  duration_ms: 0.549511
+  type: 'test'
+  ...
+# Subtest: DC-net scope controls reject lost, moved or invented credit
+ok 5 - DC-net scope controls reject lost, moved or invented credit
+  ---
+  duration_ms: 66.929154
+  type: 'test'
+  ...
+# Subtest: HPKE Envelope credits executable S01 construction and KCI without overstating evidence
+ok 6 - HPKE Envelope credits executable S01 construction and KCI without overstating evidence
+  ---
+  duration_ms: 9.086011
+  type: 'test'
+  ...
+# Subtest: S01 vocabulary names the construction and only executable KCI-forgery spellings
+ok 7 - S01 vocabulary names the construction and only executable KCI-forgery spellings
+  ---
+  duration_ms: 0.522991
+  type: 'test'
+  ...
+# Subtest: HPKE S01 scope controls reject lost or displaced reviewed credit
+ok 8 - HPKE S01 scope controls reject lost or displaced reviewed credit
+  ---
+  duration_ms: 33.922355
+  type: 'test'
+  ...
+# Subtest: LFSR Forge publishes historical A5/1, Trivium and exact Boolean analysis without false credits
+ok 9 - LFSR Forge publishes historical A5/1, Trivium and exact Boolean analysis without false credits
+  ---
+  duration_ms: 15.496767
+  type: 'test'
+  ...
+# Subtest: LFSR Forge scope controls reject lost, moved, hidden or invented credit
+ok 10 - LFSR Forge scope controls reject lost, moved, hidden or invented credit
+  ---
+  duration_ms: 556.590983
+  type: 'test'
+  ...
+# Subtest: historical A5/1 and Montgomery multiplication vocabulary stays narrow
+ok 11 - historical A5/1 and Montgomery multiplication vocabulary stays narrow
+  ---
+  duration_ms: 0.995085
+  type: 'test'
+  ...
+# Subtest: Clock Arithmetic publishes executable Montgomery REDC without inherited false attack credit
+ok 12 - Clock Arithmetic publishes executable Montgomery REDC without inherited false attack credit
+  ---
+  duration_ms: 13.908075
+  type: 'test'
+  ...
+# Subtest: Clock Arithmetic scope controls reject lost, stale, moved or invented credit
+ok 13 - Clock Arithmetic scope controls reject lost, stale, moved or invented credit
+  ---
+  duration_ms: 362.746802
+  type: 'test'
+  ...
+# Subtest: cube-attack vocabulary credits execution but rejects a negated full-Trivium claim
+ok 14 - cube-attack vocabulary credits execution but rejects a negated full-Trivium claim
+  ---
+  duration_ms: 1.047535
+  type: 'test'
+  ...
+# Subtest: dictionary-attack credit follows executable lessons, not a threat-only mention
+ok 15 - dictionary-attack credit follows executable lessons, not a threat-only mention
+  ---
+  duration_ms: 12.762713
+  type: 'test'
+  ...
+# Subtest: dictionary and message-locked vocabulary recognizes the executable symbols
+ok 16 - dictionary and message-locked vocabulary recognizes the executable symbols
+  ---
+  duration_ms: 0.407577
+  type: 'test'
+  ...
+# Subtest: PEKS, OXT and keyword-inference vocabulary name the constructions and attack narrowly
+ok 17 - PEKS, OXT and keyword-inference vocabulary name the constructions and attack narrowly
+  ---
+  duration_ms: 0.484132
+  type: 'test'
+  ...
+# Subtest: Search Vault credits real SSE, OXT, PEKS and MUSE operations without scanner false positives
+ok 18 - Search Vault credits real SSE, OXT, PEKS and MUSE operations without scanner false positives
+  ---
+  duration_ms: 5.887183
+  type: 'test'
+  ...
+# Subtest: dictionary and message-locked scope controls reject lost or invented credit
+ok 19 - dictionary and message-locked scope controls reject lost or invented credit
+  ---
+  duration_ms: 106.247114
+  type: 'test'
+  ...
+# Subtest: Search Vault scope controls reject removed or invented implementation credit
+ok 20 - Search Vault scope controls reject removed or invented implementation credit
+  ---
+  duration_ms: 90.138432
+  type: 'test'
+  ...
+# Subtest: Hybrid Sign retains real signatures without crediting modeled or explanatory attacks
+ok 21 - Hybrid Sign retains real signatures without crediting modeled or explanatory attacks
+  ---
+  duration_ms: 2.907938
+  type: 'test'
+  ...
+# Subtest: Hybrid Sign scope controls reject false attacks, pairing, and loss of real primitives
+ok 22 - Hybrid Sign scope controls reject false attacks, pairing, and loss of real primitives
+  ---
+  duration_ms: 17.789235
+  type: 'test'
+  ...
+# Subtest: Rekey Relay distinguishes proxy encryption and pairing from signatures and cited attacks
+ok 23 - Rekey Relay distinguishes proxy encryption and pairing from signatures and cited attacks
+  ---
+  duration_ms: 5.537014
+  type: 'test'
+  ...
+# Subtest: Rekey scope catches false credits while retaining executed primitives
+ok 24 - Rekey scope catches false credits while retaining executed primitives
+  ---
+  duration_ms: 38.293826
+  type: 'test'
+  ...
+# Subtest: Attribute Gate credits pairing operations without inventing BLS signatures
+ok 25 - Attribute Gate credits pairing operations without inventing BLS signatures
+  ---
+  duration_ms: 5.40149
+  type: 'test'
+  ...
+# Subtest: Attribute Gate scope rejects false signature credit and loss of real primitives
+ok 26 - Attribute Gate scope rejects false signature credit and loss of real primitives
+  ---
+  duration_ms: 36.342915
+  type: 'test'
+  ...
+# Subtest: Ablation Wire separates unmeasured side channels from real exhibits
+ok 27 - Ablation Wire separates unmeasured side channels from real exhibits
+  ---
+  duration_ms: 2.93536
+  type: 'test'
+  ...
+# Subtest: Ablation scope rejects an assurance-limit credit and loss of real attacks
+ok 28 - Ablation scope rejects an assurance-limit credit and loss of real attacks
+  ---
+  duration_ms: 9.54168
+  type: 'test'
+  ...
+# Subtest: Model Breach separates cited nonce misuse from its executed toy oracle model
+ok 29 - Model Breach separates cited nonce misuse from its executed toy oracle model
+  ---
+  duration_ms: 0.568059
+  type: 'test'
+  ...
+# Subtest: Model Breach scope rejects the cited nonce-misuse false credit
+ok 30 - Model Breach scope rejects the cited nonce-misuse false credit
+  ---
+  duration_ms: 1.3755
+  type: 'test'
+  ...
+# Subtest: comparison tables, parameter imports and symbolic terms are not primitive implementations
+ok 31 - comparison tables, parameter imports and symbolic terms are not primitive implementations
+  ---
+  duration_ms: 13.363261
+  type: 'test'
+  ...
+# Subtest: Lattice Fault separates component and cycle models from complete standards
+ok 32 - Lattice Fault separates component and cycle models from complete standards
+  ---
+  duration_ms: 2.131323
+  type: 'test'
+  ...
+# Subtest: Lattice Fault scope rejects false credits and loss of real computations
+ok 33 - Lattice Fault scope rejects false credits and loss of real computations
+  ---
+  duration_ms: 14.643457
+  type: 'test'
+  ...
+# Subtest: DP Noise records E-K-07 and L-R-11 computations without transferring stronger claims
+ok 34 - DP Noise records E-K-07 and L-R-11 computations without transferring stronger claims
+  ---
+  duration_ms: 12.19643
+  type: 'test'
+  ...
+# Subtest: DP Noise E-K-07 and L-R-11 controls reject stale pins, lost credit and weakened limits
+ok 35 - DP Noise E-K-07 and L-R-11 controls reject stale pins, lost credit and weakened limits
+  ---
+  duration_ms: 162.260039
+  type: 'test'
+  ...
+# Subtest: visible catalog summaries distinguish BBS naming and bounded DP advantage
+ok 36 - visible catalog summaries distinguish BBS naming and bounded DP advantage
+  ---
+  duration_ms: 9.175968
+  type: 'test'
+  ...
+# Subtest: book-review cards credit executed attacks and primitives, not related reading
+ok 37 - book-review cards credit executed attacks and primitives, not related reading
+  ---
+  duration_ms: 8.62191
+  type: 'test'
+  ...
+# Subtest: book-review scope rejects false credits and losing a real CBC experiment
+ok 38 - book-review scope rejects false credits and losing a real CBC experiment
+  ---
+  duration_ms: 39.127046
+  type: 'test'
+  ...
+# Subtest: Matsui Line credits the executable A-D-14 composition with bounded claims
+ok 39 - Matsui Line credits the executable A-D-14 composition with bounded claims
+  ---
+  duration_ms: 7.66978
+  type: 'test'
+  ...
+# Subtest: Matsui Line A-D-14 controls reject lost credit, stale pins and weakened limits
+ok 40 - Matsui Line A-D-14 controls reject lost credit, stale pins and weakened limits
+  ---
+  duration_ms: 161.096013
+  type: 'test'
+  ...
+# Subtest: Hidden Bit records S09 order-of-play evidence without claiming a UOWHF construction
+ok 41 - Hidden Bit records S09 order-of-play evidence without claiming a UOWHF construction
+  ---
+  duration_ms: 5.848845
+  type: 'test'
+  ...
+# Subtest: Hidden Bit S09 controls reject lost order credit, stale pins and weakened limits
+ok 42 - Hidden Bit S09 controls reject lost order credit, stale pins and weakened limits
+  ---
+  duration_ms: 282.62824
+  type: 'test'
+  ...
+# Subtest: ZK Proof Lab credits executable Sum-check and bounded GKR with explicit proof boundaries
+ok 43 - ZK Proof Lab credits executable Sum-check and bounded GKR with explicit proof boundaries
+  ---
+  duration_ms: 3.311278
+  type: 'test'
+  ...
+# Subtest: Sum-check and GKR vocabulary selects executable proof code, not its UI retirement helper
+ok 44 - Sum-check and GKR vocabulary selects executable proof code, not its UI retirement helper
+  ---
+  duration_ms: 1.200305
+  type: 'test'
+  ...
+# Subtest: Sum-check/GKR controls reject lost credit, stale pins and theorem overclaims
+ok 45 - Sum-check/GKR controls reject lost credit, stale pins and theorem overclaims
+  ---
+  duration_ms: 53.694488
+  type: 'test'
+  ...
+# Subtest: Signature Gate records A-D-09 as a bounded designated-verifier proof, not a full DCS theorem
+ok 46 - Signature Gate records A-D-09 as a bounded designated-verifier proof, not a full DCS theorem
+  ---
+  duration_ms: 8.469579
+  type: 'test'
+  ...
+# Subtest: Signature Gate A-D-09 controls reject stale evidence and stronger proof claims
+ok 47 - Signature Gate A-D-09 controls reject stale evidence and stronger proof claims
+  ---
+  duration_ms: 79.529982
+  type: 'test'
+  ...
+# Subtest: E-K-09 and L-R-02 catalog evidence points at executable source with bounded claims
+ok 48 - E-K-09 and L-R-02 catalog evidence points at executable source with bounded claims
+  ---
+  duration_ms: 4.120832
+  type: 'test'
+  ...
+# Subtest: Merkle-tree vocabulary excludes every supported Merkle–Hellman separator
+ok 49 - Merkle-tree vocabulary excludes every supported Merkle–Hellman separator
+  ---
+  duration_ms: 0.358603
+  type: 'test'
+  ...
+# Subtest: E-K-09 and L-R-02 scope controls reject scanner-only anchors and lost boundaries
+ok 50 - E-K-09 and L-R-02 scope controls reject scanner-only anchors and lost boundaries
+  ---
+  duration_ms: 46.229648
+  type: 'test'
+  ...
+# Subtest: catalog keeps sibling attacks and negated limits out of attacks shown
+ok 51 - catalog keeps sibling attacks and negated limits out of attacks shown
+  ---
+  duration_ms: 27.64407
+  type: 'test'
+  ...
+# Subtest: scope control detects reintroduced sibling and negated-limit credits
+ok 52 - scope control detects reintroduced sibling and negated-limit credits
+  ---
+  duration_ms: 148.641519
+  type: 'test'
+  ...
+# Subtest: scope control detects loss of Stego Suite encrypt-before-hide cryptography
+ok 53 - scope control detects loss of Stego Suite encrypt-before-hide cryptography
+  ---
+  duration_ms: 17.163261
+  type: 'test'
+  ...
+# Subtest: scope control detects loss of the actual frequency-recovery exhibit
+ok 54 - scope control detects loss of the actual frequency-recovery exhibit
+  ---
+  duration_ms: 26.473203
+  type: 'test'
+  ...
+# Subtest: LWE scope control detects loss of the real instance and assumed leakage context
+ok 55 - LWE scope control detects loss of the real instance and assumed leakage context
+  ---
+  duration_ms: 56.823535
+  type: 'test'
+  ...
+# Subtest: HQC scope control preserves the modeled cache channel, recovery and repetition code
+ok 56 - HQC scope control preserves the modeled cache channel, recovery and repetition code
+  ---
+  duration_ms: 9.672052
+  type: 'test'
+  ...
+# Subtest: HQC visible teaching scope describes a cache simulation, not a working HQC oracle
+ok 57 - HQC visible teaching scope describes a cache simulation, not a working HQC oracle
+  ---
+  duration_ms: 4.285139
+  type: 'test'
+  ...
+# Subtest: scope control preserves Educational RSA arithmetic and executed attacks
+ok 58 - scope control preserves Educational RSA arithmetic and executed attacks
+  ---
+  duration_ms: 17.330044
+  type: 'test'
+  ...
+# Subtest: scanner rejects negated claims, risk warnings and biographies as attack evidence
+ok 59 - scanner rejects negated claims, risk warnings and biographies as attack evidence
+  ---
+  duration_ms: 0.757421
+  type: 'test'
+  ...
+# Subtest: scanner retains computations and positive demonstrations beside bounded limits
+ok 60 - scanner retains computations and positive demonstrations beside bounded limits
+  ---
+  duration_ms: 10.112261
+  type: 'test'
+  ...
+# Subtest: differential fault analysis vocabulary does not claim deterministic finite automata
+ok 61 - differential fault analysis vocabulary does not claim deterministic finite automata
+  ---
+  duration_ms: 0.365566
+  type: 'test'
+  ...
+# Subtest: statistical ineffective fault vocabulary names the executable SIFA lesson narrowly
+ok 62 - statistical ineffective fault vocabulary names the executable SIFA lesson narrowly
+  ---
+  duration_ms: 0.584518
+  type: 'test'
+  ...
+# Subtest: AES Anatomy card separates executed DFA and bounded SIFA from excluded channels
+ok 63 - AES Anatomy card separates executed DFA and bounded SIFA from excluded channels
+  ---
+  duration_ms: 4.927084
+  type: 'test'
+  ...
+# Subtest: AES fault-scope controls reject a bare acronym, IFA-only text and lost attack credits
+ok 64 - AES fault-scope controls reject a bare acronym, IFA-only text and lost attack credits
+  ---
+  duration_ms: 16.379811
+  type: 'test'
+  ...
+# Subtest: an independent recovery clause survives an earlier key-access negation
+ok 65 - an independent recovery clause survives an earlier key-access negation
+  ---
+  duration_ms: 0.690118
+  type: 'test'
+  ...
+# Subtest: coordinated negation lists and risk prose remain excluded
+ok 66 - coordinated negation lists and risk prose remain excluded
+  ---
+  duration_ms: 0.199333
+  type: 'test'
+  ...
+# Subtest: Power Trace distinguishes correlation CPA, the known-plaintext cache model, sibling attacks and simulated leakage
+ok 67 - Power Trace distinguishes correlation CPA, the known-plaintext cache model, sibling attacks and simulated leakage
+  ---
+  duration_ms: 3.491844
+  type: 'test'
+  ...
+# Subtest: Power Trace controls reject false attacks, timing guarantees and loss of actual analysis
+ok 68 - Power Trace controls reject false attacks, timing guarantees and loss of actual analysis
+  ---
+  duration_ms: 25.456669
+  type: 'test'
+  ...
+# Subtest: selective-failure vocabulary does not turn an ordinary abort into an attack
+ok 69 - selective-failure vocabulary does not turn an ordinary abort into an attack
+  ---
+  duration_ms: 0.520831
+  type: 'test'
+  ...
+# Subtest: SPDZ Forge credits the protocol-derived Off-Key privacy oracle without calling its input a key
+ok 70 - SPDZ Forge credits the protocol-derived Off-Key privacy oracle without calling its input a key
+  ---
+  duration_ms: 3.812271
+  type: 'test'
+  ...
+# Subtest: SPDZ Off-Key scope control rejects lost or invented attack credit
+ok 71 - SPDZ Off-Key scope control rejects lost or invented attack credit
+  ---
+  duration_ms: 19.495914
+  type: 'test'
+  ...
+# Subtest: Proof Tally attributes its local Prio3 and exact DP work instead of assigning the whole lab to noble
+ok 72 - Proof Tally attributes its local Prio3 and exact DP work instead of assigning the whole lab to noble
+  ---
+  duration_ms: 2.873605
+  type: 'test'
+  ...
+# Subtest: Proof Tally implementation provenance rejects a stale pin or library-only label
+ok 73 - Proof Tally implementation provenance rejects a stale pin or library-only label
+  ---
+  duration_ms: 6.678224
+  type: 'test'
+  ...
+# Subtest: paper-extension exhibit maps keep their reviewed UI sections, not merely nonblank lines
+ok 74 - paper-extension exhibit maps keep their reviewed UI sections, not merely nonblank lines
+  ---
+  duration_ms: 0.320507
+  type: 'test'
+  ...
+# Subtest: PR-06 ledger attributes CL084 correctly and retains the implemented retry cap
+ok 75 - PR-06 ledger attributes CL084 correctly and retains the implemented retry cap
+  ---
+  duration_ms: 0.158711
+  type: 'test'
+  ...
+# Subtest: SNARK Arena catalogs the real constraint-gap lesson without inventing attack or PLONK credit
+ok 76 - SNARK Arena catalogs the real constraint-gap lesson without inventing attack or PLONK credit
+  ---
+  duration_ms: 1.44166
+  type: 'test'
+  ...
+# Subtest: SNARK Arena constraint-gap controls reject stale pins, moved anchors and weakened scope
+ok 77 - SNARK Arena constraint-gap controls reject stale pins, moved anchors and weakened scope
+  ---
+  duration_ms: 25.777245
+  type: 'test'
+  ...
+# Subtest: STARK Tower card pins executable Fiat-Shamir and current implementation anchors
+ok 78 - STARK Tower card pins executable Fiat-Shamir and current implementation anchors
+  ---
+  duration_ms: 0.744661
+  type: 'test'
+  ...
+# Subtest: new FROST and SHA2 reading panels do not become demonstrated attacks
+ok 79 - new FROST and SHA2 reading panels do not become demonstrated attacks
+  ---
+  duration_ms: 2.180672
+  type: 'test'
+  ...
+# Subtest: research scope controls reject false credits and loss of actual demonstrations
+ok 80 - research scope controls reject false credits and loss of actual demonstrations
+  ---
+  duration_ms: 20.755207
+  type: 'test'
+  ...
+# Subtest: new number-theory vocabulary keeps primality and exponent recovery distinct from factoring
+ok 81 - new number-theory vocabulary keeps primality and exponent recovery distinct from factoring
+  ---
+  duration_ms: 0.290311
+  type: 'test'
+  ...
+# Subtest: new lab cards retain real computations without borrowing neighboring attacks
+ok 82 - new lab cards retain real computations without borrowing neighboring attacks
+  ---
+  duration_ms: 34.471742
+  type: 'test'
+  ...
+# Subtest: IPsec / IKE credits the executable protocols without promoting receiver controls to attacks
+ok 83 - IPsec / IKE credits the executable protocols without promoting receiver controls to attacks
+  ---
+  duration_ms: 2.475651
+  type: 'test'
+  ...
+# Subtest: IKEv2 and IPsec ESP vocabulary requires their protocol identities, not generic prose
+ok 84 - IKEv2 and IPsec ESP vocabulary requires their protocol identities, not generic prose
+  ---
+  duration_ms: 0.140864
+  type: 'test'
+  ...
+# Subtest: IPsec / IKE scope controls reject lost, moved, invented or incomplete evidence
+ok 85 - IPsec / IKE scope controls reject lost, moved, invented or incomplete evidence
+  ---
+  duration_ms: 22.469541
+  type: 'test'
+  ...
+# Subtest: Residue Gate credits A-D-13 BBS/BG computation without inheriting signature or SEED standards
+ok 86 - Residue Gate credits A-D-13 BBS/BG computation without inheriting signature or SEED standards
+  ---
+  duration_ms: 13.925793
+  type: 'test'
+  ...
+# Subtest: BBS and SEED vocabulary keeps overloaded names separated
+ok 87 - BBS and SEED vocabulary keeps overloaded names separated
+  ---
+  duration_ms: 0.485047
+  type: 'test'
+  ...
+# Subtest: Residue Gate A-D-13 scope controls reject missing credit, false standards, stale anchors or an incomplete exhibit map
+ok 88 - Residue Gate A-D-13 scope controls reject missing credit, false standards, stale anchors or an incomplete exhibit map
+  ---
+  duration_ms: 68.376243
+  type: 'test'
+  ...
+# Subtest: Attestation Gate credits A-D-08 and S11 computation without inventing BLS, nonce-reuse or hardware claims
+ok 89 - Attestation Gate credits A-D-08 and S11 computation without inventing BLS, nonce-reuse or hardware claims
+  ---
+  duration_ms: 9.087204
+  type: 'test'
+  ...
+# Subtest: BBS+ and Direct Anonymous Attestation vocabulary remain distinct from CFRG BBS and generic attestation
+ok 90 - BBS+ and Direct Anonymous Attestation vocabulary remain distinct from CFRG BBS and generic attestation
+  ---
+  duration_ms: 0.272634
+  type: 'test'
+  ...
+# Subtest: Attestation Gate A-D-08 and S11 scope controls reject missing credit, false claims, stale pins or an incomplete exhibit map
+ok 91 - Attestation Gate A-D-08 and S11 scope controls reject missing credit, false claims, stale pins or an incomplete exhibit map
+  ---
+  duration_ms: 134.632105
+  type: 'test'
+  ...
+# Subtest: IBE Gate credits A-D-07 computation without promoting BLS imports or security warnings
+ok 92 - IBE Gate credits A-D-07 computation without promoting BLS imports or security warnings
+  ---
+  duration_ms: 2.908107
+  type: 'test'
+  ...
+# Subtest: IBE Gate A-D-07 controls reject false credit, stale pins, stale time prose or an incomplete exhibit map
+ok 93 - IBE Gate A-D-07 controls reject false credit, stale pins, stale time prose or an incomplete exhibit map
+  ---
+  duration_ms: 29.830713
+  type: 'test'
+  ...
+# Subtest: Distance Bounding records S06 computation and modeled actors without a false nonce-reuse attack credit
+ok 94 - Distance Bounding records S06 computation and modeled actors without a false nonce-reuse attack credit
+  ---
+  duration_ms: 6.804526
+  type: 'test'
+  ...
+# Subtest: Distance Bounding S06 controls reject lost credit, a false attack, stale pins or an incomplete exhibit map
+ok 95 - Distance Bounding S06 controls reject lost credit, a false attack, stale pins or an incomplete exhibit map
+  ---
+  duration_ms: 46.212407
+  type: 'test'
+  ...
+# Subtest: Hostile Paths records L-R-10 computation without promoting path scenarios or the interactive theorem
+ok 96 - Hostile Paths records L-R-10 computation without promoting path scenarios or the interactive theorem
+  ---
+  duration_ms: 9.441111
+  type: 'test'
+  ...
+# Subtest: Hostile Paths L-R-10 controls reject lost credit, stale pins, missing ambiguity or stronger protocol claims
+ok 97 - Hostile Paths L-R-10 controls reject lost credit, stale pins, missing ambiguity or stronger protocol claims
+  ---
+  duration_ms: 78.373188
+  type: 'test'
+  ...
+# Subtest: Shamir Gate records S07 visual sharing without a biography-derived attack credit
+ok 98 - Shamir Gate records S07 visual sharing without a biography-derived attack credit
+  ---
+  duration_ms: 1.426366
+  type: 'test'
+  ...
+# Subtest: Shamir Gate S07 controls reject a false attack, stale pins, missing evidence or stronger scope
+ok 99 - Shamir Gate S07 controls reject a false attack, stale pins, missing evidence or stronger scope
+  ---
+  duration_ms: 22.868457
+  type: 'test'
+  ...
+# Subtest: Oblivious Shelf review keeps one-bit XOR PIR and bounded robust-PIR claims separate
+ok 100 - Oblivious Shelf review keeps one-bit XOR PIR and bounded robust-PIR claims separate
+  ---
+  duration_ms: 2.016142
+  type: 'test'
+  ...
+# Subtest: Oblivious Shelf controls reject stale pins, whole-record claims, stronger cost execution and weakened robustness boundaries
+ok 101 - Oblivious Shelf controls reject stale pins, whole-record claims, stronger cost execution and weakened robustness boundaries
+  ---
+  duration_ms: 46.367081
+  type: 'test'
+  ...
+# Subtest: Compression Leak review reports only learner-visible lengths and retains its security boundary
+ok 102 - Compression Leak review reports only learner-visible lengths and retains its security boundary
+  ---
+  duration_ms: 0.235447
+  type: 'test'
+  ...
+# Subtest: Compression Leak controls reject stale pins, hidden byte-count claims and missing boundaries
+ok 103 - Compression Leak controls reject stale pins, hidden byte-count claims and missing boundaries
+  ---
+  duration_ms: 20.569716
+  type: 'test'
+  ...
+# Subtest: ORAM Vault review credits the bounded hierarchy without importing caveats or substrings
+ok 104 - ORAM Vault review credits the bounded hierarchy without importing caveats or substrings
+  ---
+  duration_ms: 3.91051
+  type: 'test'
+  ...
+# Subtest: ORAM Vault controls reject stale pins, false credits and stronger hierarchy claims
+ok 105 - ORAM Vault controls reject stale pins, false credits and stronger hierarchy claims
+  ---
+  duration_ms: 57.702689
+  type: 'test'
+  ...
+# Subtest: Rank Metric credits exact code mathematics without importing paper-title attacks
+ok 106 - Rank Metric credits exact code mathematics without importing paper-title attacks
+  ---
+  duration_ms: 7.391969
+  type: 'test'
+  ...
+# Subtest: Rank Metric controls reject stale pins, false attacks and a stronger decoder claim
+ok 107 - Rank Metric controls reject stale pins, false attacks and a stronger decoder claim
+  ---
+  duration_ms: 44.369868
+  type: 'test'
+  ...
+# Subtest: SAML Binding credits the executed wrapping attack without importing standards prose
+ok 108 - SAML Binding credits the executed wrapping attack without importing standards prose
+  ---
+  duration_ms: 7.795652
+  type: 'test'
+  ...
+# Subtest: SAML Binding controls reject bibliography attacks, stale pins and universal-defense claims
+ok 109 - SAML Binding controls reject bibliography attacks, stale pins and universal-defense claims
+  ---
+  duration_ms: 44.947174
+  type: 'test'
+  ...
+# Subtest: NEGATIVE: a card whose review commit disagrees with the pin file fails
+ok 110 - NEGATIVE: a card whose review commit disagrees with the pin file fails
+  ---
+  duration_ms: 67.644321
+  type: 'test'
+  ...
+# Subtest: NEGATIVE: a machine-advanced pin whose anchored bytes moved fails
+ok 111 - NEGATIVE: a machine-advanced pin whose anchored bytes moved fails
+  ---
+  duration_ms: 50.037697
+  type: 'test'
+  ...
+1..111
+# tests 111
+# suites 0
+# pass 111
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4075.216681

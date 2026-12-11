@@ -1,0 +1,561 @@
+{
+  "scope": "Postvalidation of downloaded final CI mutation receipts; original detailed records retained separately",
+  "workflowRun": 48689944738,
+  "cleanCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "passed": 47,
+  "failures": [
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "index": 10,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 5,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 7,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 8,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 10,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 11,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 12,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 13,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 14,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 15,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 16,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 17,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 18,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 19,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 20,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 21,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 22,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 23,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 24,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 25,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 26,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 27,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 28,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 29,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 30,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 31,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 33,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 34,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 35,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 36,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 42,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 43,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 45,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 47,
+      "error": ""
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "index": 48,
+      "error": ""
+    }
+  ],
+  "checks": [
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "inverted-checker",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "previous-game-bit",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "fixed-world-one",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "reused-world-bit",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "reused-aes-key",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "reused-toy-permutation",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "random-world-encrypts",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "toy-random-full-bytes",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "reused-random-reply",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "null-control-leaks-real",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "error-games-dropped",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "unchanged-input-retires-result",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "active-duplicate-starts-another-run",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "superseded-run-can-paint",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "oracle-error-leaves-worker-alive",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "startup-deadline-doubled",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "h15-remove-seed-reuse",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "unawaited-python-call-scored",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "test-results/challenger-mutations.json",
+      "case": "caught-python-wire-error-scored",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "student-batch-history-erased",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "student-world-guesses-swapped",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "student-extension-wrong-prediction",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "student-contract-wrong-lengths",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "student-reference-wrong-probability",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "student-estimate-zero-rate",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "student-transcript-query-number",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "chart-label-ends-where-it-starts",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "multi-key-ceiling-drops-query-factor",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "hybrid-switching-denominator-halved",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "hybrid-oracle-checks-pinned-false",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "easy-predicate-reads-second-public-bit",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "hardcore-normalized-advantage-misses-factor-two",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "ggm-expansion-repeats-block",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-loss-claims-the-definition-held",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "cr-loss-claims-the-definition-held",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-spray-commit-collapsed",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "cr-transcript-digest-swapped",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-separation-halved",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-direct-strategy-secretly-scans",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-selected-rate-replaced-by-family-winnability",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-uniform-challenge-qualification-dropped",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-model-promoted-to-uowhf-proof",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-win-and-survival-counts-swapped",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-malicious-signer-boundary-dropped",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-naor-yung-doi-points-to-unrelated-paper",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-rompel-doi-points-to-unrelated-paper",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    },
+    {
+      "artifact": "mutation-results/verdict-mutations.json",
+      "case": "tcr-sample-wins-inflated",
+      "sourceChangedAndRestored": true,
+      "bundleChangedAndRestored": true,
+      "baselineAndRestoredOwnersPassed": true,
+      "assertionIdentified": true
+    }
+  ]
+}

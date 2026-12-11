@@ -1,0 +1,189 @@
+{
+  "scope": "Bounded pure arithmetic and branch review; no browser, build, oracle or experimental run",
+  "helper": "/workspace/scratch/a249087fa514/investigation/reference_runner/mac-statistical-proposal/acceptance.ts",
+  "helperSha256": "70cf8b6a0380ec1e6c91b908373d4090755601e890810a055a2182b09bbbe303",
+  "fixtureSha256": "21a4f9f7c5a4fbcf95e6fe60d52ba7615f882100a86687991b1eb3f28b3a8473",
+  "passed": 45,
+  "checks": [
+    {
+      "name": "Wilson(0, 200) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(191, 200) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(194, 200) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(200, 200) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(0, 600) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(92, 600) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(93, 600) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(150, 600) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(600, 600) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(135, 800) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(136, 800) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(200, 800) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "Wilson(800, 800) matches independently computed Python values",
+      "passed": true
+    },
+    {
+      "name": "browser: A8 predeclared one-sided plan",
+      "passed": true
+    },
+    {
+      "name": "browser: M1 preserves its original near-certain integer gate",
+      "passed": true
+    },
+    {
+      "name": "browser: A4 preserves its original near-certain integer gate",
+      "passed": true
+    },
+    {
+      "name": "browser: ordinary zero control keeps N200",
+      "passed": true
+    },
+    {
+      "name": "browser: A8 zero control keeps its surface-specific N",
+      "passed": true
+    },
+    {
+      "name": "unit: A8 predeclared one-sided plan",
+      "passed": true
+    },
+    {
+      "name": "unit: M1 preserves its original near-certain integer gate",
+      "passed": true
+    },
+    {
+      "name": "unit: A4 preserves its original near-certain integer gate",
+      "passed": true
+    },
+    {
+      "name": "unit: ordinary zero control keeps N200",
+      "passed": true
+    },
+    {
+      "name": "unit: A8 zero control keeps its surface-specific N",
+      "passed": true
+    },
+    {
+      "name": "kit: A8 predeclared one-sided plan",
+      "passed": true
+    },
+    {
+      "name": "kit: M1 preserves its original near-certain integer gate",
+      "passed": true
+    },
+    {
+      "name": "kit: A4 preserves its original near-certain integer gate",
+      "passed": true
+    },
+    {
+      "name": "kit: ordinary zero control keeps N200",
+      "passed": true
+    },
+    {
+      "name": "kit: A8 zero control keeps its surface-specific N",
+      "passed": true
+    },
+    {
+      "name": "cli: A8 predeclared one-sided plan",
+      "passed": true
+    },
+    {
+      "name": "cli: M1 preserves its original near-certain integer gate",
+      "passed": true
+    },
+    {
+      "name": "cli: A4 preserves its original near-certain integer gate",
+      "passed": true
+    },
+    {
+      "name": "cli: ordinary zero control keeps N200",
+      "passed": true
+    },
+    {
+      "name": "cli: A8 zero control keeps its surface-specific N",
+      "passed": true
+    },
+    {
+      "name": "N600: accepts the exact integer minimum",
+      "passed": true
+    },
+    {
+      "name": "N600: rejects one fewer win",
+      "passed": true
+    },
+    {
+      "name": "N600: accepts all wins under a lower-bound claim",
+      "passed": true
+    },
+    {
+      "name": "N800: accepts the exact integer minimum",
+      "passed": true
+    },
+    {
+      "name": "N800: rejects one fewer win",
+      "passed": true
+    },
+    {
+      "name": "N800: accepts all wins under a lower-bound claim",
+      "passed": true
+    },
+    {
+      "name": "rejects incomplete trial count",
+      "passed": true
+    },
+    {
+      "name": "rejects actual runtime error",
+      "passed": true
+    },
+    {
+      "name": "rejects fractional wins",
+      "passed": true
+    },
+    {
+      "name": "rejects incorrect success",
+      "passed": true
+    },
+    {
+      "name": "rejects incorrect Wilson lower endpoint",
+      "passed": true
+    },
+    {
+      "name": "rejects incorrect Wilson upper endpoint",
+      "passed": true
+    }
+  ]
+}

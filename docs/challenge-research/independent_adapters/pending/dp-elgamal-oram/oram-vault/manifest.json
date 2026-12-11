@@ -1,0 +1,488 @@
+[
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/.github/dependabot.yml",
+    "size": 1411,
+    "gitBlob": "9a31a9e3ab65993a33f1df4985907da624966702",
+    "sha256": "bf2f51c491958521c2d9e24b8483bfd7f6e09f8cc716be765be035f2e1eec32e"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/.github/workflows/deploy.yml",
+    "size": 7264,
+    "gitBlob": "b62483830acbe1e4c7e52c1643b38c45572a6b3c",
+    "sha256": "d5d2c06624d2cb580e2797ecabe2c9f69fd30009d7edc75fc28916d77210656e"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/AGENTS.md",
+    "size": 1527,
+    "gitBlob": "7216f1ac136cdbed559edb639b992478cff7ca78",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/README.md",
+    "size": 27280,
+    "gitBlob": "84a1446e12fc4a661ed5f90178bc76df425f5e09",
+    "sha256": "5caa8d7e8cf6d81afcc8d97d4bee8d0cded40ddca0fb66c2774f624a0411667a"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "docs/multi-client-design.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/docs/multi-client-design.md",
+    "size": 35314,
+    "gitBlob": "ce4eb88e1b71a593c378ff7877b1fd330348c5f9",
+    "sha256": "ee25fc75247fd4e35b5e808c358a9fbea366e077a425fb3c1e5880e5c237fc2a"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/a11y.spec.ts",
+    "size": 1835,
+    "gitBlob": "6e1632430a0b6599c998f4ce944b3709026bc044",
+    "sha256": "630ec36f3fd5b7c79575052dc584d7855573245eba6a3c7b855504029dea6da2"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/border.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/border.spec.ts",
+    "size": 1052,
+    "gitBlob": "4dac23875a6df25dedd1083276cf69137ce9385c",
+    "sha256": "f3d2f3f7679bde253789ab9dd703012b8e46d8fdb0bc96e2abe87197b0225778"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/claims.spec.ts",
+    "size": 57367,
+    "gitBlob": "dff04afb6f2a3bba634d4a6d491976c555f71c2a",
+    "sha256": "b6039696ffdd95c2c02473ce3baa9d9d3586441433db6e6fa47922551c6baef8"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/contrast.ts",
+    "size": 33157,
+    "gitBlob": "77fdf878728a464c1a631468f20d4a043c16e67d",
+    "sha256": "56ff53e12b51bdef54018daddb0275a3ecaad3213fdf933a431ea64069837b61"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/control-names.ts",
+    "size": 6285,
+    "gitBlob": "acce691825dfa4d96a0a0ad49cb7cf82da747458",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/gate.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/gate.ts",
+    "size": 31264,
+    "gitBlob": "55ab967f82a8637d679616fe7546d4992feac212",
+    "sha256": "93ea636c122cb3cc8a1153be07bb9aa0004e28b9bb2d561925cbaa3adbf49b9e"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/identity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/identity.ts",
+    "size": 3536,
+    "gitBlob": "62b8670fa09cdc9fb5df15f369569ed56f0a7b1e",
+    "sha256": "1d741503e51c22936ab461c554b201110174df8d2ece56a2218bd23447b17a71"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/leaf-histogram.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/leaf-histogram.spec.ts",
+    "size": 1182,
+    "gitBlob": "a414cbb1c45a405f36b1a6ec4c0e5501d2c651cf",
+    "sha256": "4b0da6a513c67685fb3fa039df68825b402cdb94ced7c294a34fd554ac3e5e4f"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/nontext-baseline.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/nontext-baseline.ts",
+    "size": 1715,
+    "gitBlob": "341925a30f82addb5a7d5403ff72c62189be21f2",
+    "sha256": "3573f3880784d6c19b4148c13acf8f5920a2ec8fd368836e34976dbb2e823ad3"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/nontext.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/nontext.ts",
+    "size": 28310,
+    "gitBlob": "44336095efde60b3e3a39c2cc0867946bec47d58",
+    "sha256": "bdfd008a0471b6d127f661f8859b7d1c151d2b5fc88e662283aac4d0fed64e29"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "e2e/student-accuracy.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/e2e/student-accuracy.spec.ts",
+    "size": 19660,
+    "gitBlob": "5794b32991586992a95a8e2222aa4a45735e2296",
+    "sha256": "83ae1c795b76387723057670d2da774a2977000187a5461f6c0abde5f8d499d0"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/index.html",
+    "size": 7490,
+    "gitBlob": "c60275d1d591ac443645ce1a8f749880c048e6c2",
+    "sha256": "ed8e88c4d8f3081a72ce6b44d747a50e498fe1b6637227ea629f0402a7f1ff81"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/package-lock.json",
+    "size": 60819,
+    "gitBlob": "9260684155e14b148f1dfc80e0d0a9e853ebd54b",
+    "sha256": "76f6e975c261b9e170863d85bcfe881cba4fad469aa0274dfd83803cefbc242c"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/package.json",
+    "size": 1137,
+    "gitBlob": "9f43784a37acdde0d294e9d8798c5c6f70c64de0",
+    "sha256": "804e7d7ce3eb26066d953150a50afe7fbc80e29bea736c4103d4acdf5efe8f90"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/playwright.config.ts",
+    "size": 917,
+    "gitBlob": "85b6320cd3798d19ff10a50e26ab4d444bef8e08",
+    "sha256": "7d818a17458ab885b80d3dae28e7f5b0a75c59f3bb01bdfbe217fcb12d282a89"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "scripts/mutations.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/scripts/mutations.mjs",
+    "size": 11731,
+    "gitBlob": "a64aeee902bc0cb4fe6b591895a3d6001d0394de",
+    "sha256": "a224d71fc25cfd52a12502cc0c96c129dcb96c6cb59e003756ca45c50cbfd0c2"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/analysis.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/analysis.ts",
+    "size": 2750,
+    "gitBlob": "4248527321935ac121c7e16b4274874d6cc8fc89",
+    "sha256": "55ef302389dc0ff96c9d068aec7de891726c718dcf99dd6a1911298e9d3e9411"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/client/encryption.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/client/encryption.ts",
+    "size": 6747,
+    "gitBlob": "bbfa3173c192a79b1463f00c0d928f09c5d2d735",
+    "sha256": "6569876e588dcbccc21f1ded3bac7d9a4e4b3e3b5010c546d7531448f830b8b8"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/client/oram-client.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/client/oram-client.ts",
+    "size": 11564,
+    "gitBlob": "5a7d8c9249f52593371efeff36f71946e255c1f8",
+    "sha256": "de4d3998dbe8e8d083ae19d93a243d9705c7652d74466d2a2f3ff7e837510a9b"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/hierarchical/client.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/hierarchical/client.ts",
+    "size": 19695,
+    "gitBlob": "d5df40f59ec4208721c57ffd5856bdb17b0f150d",
+    "sha256": "1e1fe0e4bf7a4137cee8741d88b76ef7de9bb6fc4b33af0eba94bbcfb0abc712"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/hierarchical/comparison.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/hierarchical/comparison.ts",
+    "size": 7983,
+    "gitBlob": "505b6423a1fc964977ecfd67c447d471d966bb8d",
+    "sha256": "9cc0f42895f4389388e293607a83a7d64b562d71074b81e50a5faa8be18ab516"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/hierarchical/server.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/hierarchical/server.ts",
+    "size": 7226,
+    "gitBlob": "9dc9485a617f7eaec03a8e96a00491cbbc560d9b",
+    "sha256": "c1a0f325d8935def798d2386e775b7163bae8d6d8037c6055fe1108c4a71f5f8"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/main.ts",
+    "size": 117162,
+    "gitBlob": "324a7cdd757f4eb127230a0286b258654a0fee20",
+    "sha256": "9d16a0564c2a7865451d22b8bb83613e5b00b15536febb4337d30f914778fec5"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/multiclient/envelope.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/multiclient/envelope.ts",
+    "size": 17784,
+    "gitBlob": "89d06ca80d21cc05832090bcf348eeb5971cc03a",
+    "sha256": "72b233d9c2a04b630e9f1f3a1588065b3d40b990e71c095278ae25e4b79dd866"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/multiclient/naive.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/multiclient/naive.ts",
+    "size": 17195,
+    "gitBlob": "5ec6d48c0569f74e585f93fba973b556eed26fea",
+    "sha256": "8431ac3914facd6a25bcbd5a6addbdd5d9583162216348f4704574055e43945c"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/multiclient/protocol.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/multiclient/protocol.ts",
+    "size": 45435,
+    "gitBlob": "46b9a14e2bdc0df984587379298d2fd32f64add1",
+    "sha256": "01a06f6d733d316cb604366cb8315e35cf9202647548a5ca897da1399edfa358"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/multiclient/scenario.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/multiclient/scenario.ts",
+    "size": 32027,
+    "gitBlob": "1631103f20deb483673daf4b160f448a63c480d6",
+    "sha256": "eea6f7abcc7aace033c4610ee07ee1c6b313e2824ce86acfbac44f7762867e78"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/multiclient/store.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/multiclient/store.ts",
+    "size": 19145,
+    "gitBlob": "8a6a1c92ba761b154d95ca9c265a95e3509756b4",
+    "sha256": "c92e3d7ec25acbac85463bc95fb4219a0f84fc6c0304ff8d04703ec88e34929a"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/server/oram-server.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/server/oram-server.ts",
+    "size": 8099,
+    "gitBlob": "83d3b58a7a0c91c6572d6bcc85bf3018a006235e",
+    "sha256": "b3329eed4e1be1ee4d176dec6f0653e9ec9eb42ddec9263e3803d24ce58a22e3"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/style.css",
+    "size": 20611,
+    "gitBlob": "fb23f76cb2a899aee605b6f0a767b680a8d896fb",
+    "sha256": "dd967efbfc2c4e5e4386d72fbb71606d0d7f234f44aa4253e4608f2414aa332a"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "src/ui/stash.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/src/ui/stash.ts",
+    "size": 742,
+    "gitBlob": "56e802bde21795e68b002273524e388cb5390c79",
+    "sha256": "e331e783601ae9cc1f82bc35ab6c963d5887a16a88d5fccd9af35665e1619ef4"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/analysis.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/analysis.test.ts",
+    "size": 1820,
+    "gitBlob": "fb6048caa04c32f82b6317e0adf085d0b61fe6e4",
+    "sha256": "def8e1e5abe273e6417f9a458c884675f38e781c93dbe6f61ed839f340a13357"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/client-boundaries.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/client-boundaries.test.ts",
+    "size": 5968,
+    "gitBlob": "181687f0d3ed8b0bfa838e65d52b0bc8f76c4072",
+    "sha256": "cc3c7ceb81e835bd3a06c1efe4cc3b35f51f9ceee5e7a8c249711004cd62cf5f"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/encryption.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/encryption.test.ts",
+    "size": 4855,
+    "gitBlob": "bcaad2d1560d119a0848ed65ec23a8146bda3fed",
+    "sha256": "5cb6c8d5db8925a7049b643e8f956015ee098ab2c5d78f9da0e34213cfaa6a69"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/hierarchical-comparison.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/hierarchical-comparison.test.ts",
+    "size": 1904,
+    "gitBlob": "20ca7db91030d7f558aecf9cc03a01b52f205810",
+    "sha256": "aad300006ce2d283e4333d50bd378e991644d10f4185b45391687ee174be36eb"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/hierarchical-oram.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/hierarchical-oram.test.ts",
+    "size": 13823,
+    "gitBlob": "f9da423c944b6ea6bee48cb24d7704759ec0785a",
+    "sha256": "46ef87a8864aca9d4032052a89b2fb49e2b930f5bb3c58b1606094299b265801"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/multiclient-authorization.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/multiclient-authorization.test.ts",
+    "size": 17053,
+    "gitBlob": "5bc5cf1fb15aedbd7603f707de577418163d7ced",
+    "sha256": "fb013b002c4052fb1b01e894bb544243722fc69d3afe9b44fab2c1eb0be3c469"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/multiclient-integrity.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/multiclient-integrity.test.ts",
+    "size": 8157,
+    "gitBlob": "44da022d19ee733630e63b72047f316944db65bf",
+    "sha256": "6ad9efd9250d77d0374d5c63ccc30063fb152de18ed65fbfe3a18736169ff694"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/multiclient-naive.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/multiclient-naive.test.ts",
+    "size": 5843,
+    "gitBlob": "98970b6a221f3a6a238d3bff13ea5a57ec14ed44",
+    "sha256": "f1dc3cdb1d4d80ae9d9e6a2b48fc466848e5ea5dd19dda128cbc4b685c4db277"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/multiclient-trace.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/multiclient-trace.test.ts",
+    "size": 8193,
+    "gitBlob": "02171d4d4428500b22d29089a58783b1f47d0b64",
+    "sha256": "62f1de1a9c27f6eccd441099330879c81494eaa9ad82441aa04a1b0b3fab4733"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/oram.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/oram.test.ts",
+    "size": 8300,
+    "gitBlob": "4a1cbdf2dfa64bcf0e86b1d2e8e0af18fd56002d",
+    "sha256": "c409f8491d6bd1d284e7049864bc2014d0459766e5c9695085196ff27b203b63"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/reconstruct.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/reconstruct.test.ts",
+    "size": 3118,
+    "gitBlob": "b4698a546f1f1c33700358b2aca7212495ad8b8b",
+    "sha256": "b225d222829e606fefc7877b71365676d006787341b4ce64a35d6bc75c03729d"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/server-boundaries.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/server-boundaries.test.ts",
+    "size": 3670,
+    "gitBlob": "6500c28c6415b837059fa89206f0e2b8e1de7744",
+    "sha256": "31fc0bb6c8c859b7ef7e4247c4dc29e063fd29ddf4d732e78b58dc382437ef21"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/ui-safety.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/ui-safety.test.ts",
+    "size": 629,
+    "gitBlob": "09e2ecaa521c68ff16af4372c046440458a9fa75",
+    "sha256": "9990e6ebd6ef9da42b7943726a798034aabfea45e95e4269eba63858a6eae0a9"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/ui-smoke.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/ui-smoke.test.ts",
+    "size": 6094,
+    "gitBlob": "f702d3162c561ed59e983155088737e6d84b55ac",
+    "sha256": "2c92523ae552249a3ac8a913fa48662ca0d215a440ff6ed85c4a2773e97c469a"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tests/workflow-controls.test.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tests/workflow-controls.test.mjs",
+    "size": 4362,
+    "gitBlob": "9427fd41f46bd66aa669f26c3fc4b7ae5d595164",
+    "sha256": "32b32fd348ef992ca358fe67dff41a60bf9857bced9153572b4464d0568fb56f"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/tsconfig.json",
+    "size": 544,
+    "gitBlob": "c4cdac2b950339f8991f6d645f6ba1a2240dcde8",
+    "sha256": "f29458be1b2cc5173db4d03c0a711ae77a9edeed2c2e683977ac957adfdbcef3"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/vite.config.ts",
+    "size": 180,
+    "gitBlob": "be22e0992a7c1e7218e9ea8aa774553387f494cc",
+    "sha256": "debf3623bd6113e0bef88f48e4b655f58642457145087a0d7723f1fee8895077"
+  },
+  {
+    "lab": "oram-vault",
+    "commit": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+    "path": "vitest.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-oram-vault/d9045f696a14a4239bff2da319c4ebf3b2af626c/vitest.config.ts",
+    "size": 603,
+    "gitBlob": "8d9d95c57c9790b039e25ef16848e74978040428",
+    "sha256": "b32b347ba39675036553ee4838f5830e5bc05565eed9a0f0db1bd501596744ca"
+  }
+]

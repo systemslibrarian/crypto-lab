@@ -1,0 +1,12 @@
+✔ an empty verified set shows no legacy badge and its filter has an honest empty state (821.668906ms)
+✔ verified-owner filtering composes with level, category and search and restores its URL state (1651.456514ms)
+✔ the mobile filter is reachable with the keyboard and the badge preserves the card title (709.953337ms)
+✔ teaching discovery groups only the supplied owners and every link goes directly to Challenge (295.544807ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4010.251952

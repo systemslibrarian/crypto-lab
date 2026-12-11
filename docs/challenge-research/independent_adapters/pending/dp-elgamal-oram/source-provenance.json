@@ -1,0 +1,1676 @@
+[
+  {
+    "paper_id": "CL21845",
+    "lab": "dp-noise",
+    "title": "CL21845 - On Significance of the Least Significant Bits for Differential Privacy.pdf",
+    "public_locator": "https://doi.org/10.1145/2382196.2382264",
+    "version": "CCS 2012 saved paper",
+    "sections_read": "Sections 2/2.1 DP and Laplace, 4.1 finite precision, 4.5 attack, 5 defense introduction.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[4836,9910],[13499,15680],[21413,25814],[31810,32999]]; no full-paper reading claim.",
+    "supports": "Finite-precision distributions require analysis; exact rational Bernoulli is a separate primitive, not permission to ignore hard caps.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "0d64792d90a2aced57c2adc88afccab245520f3c6d127dedc80ec025f2956d57",
+    "provider_pdf_size": "310937",
+    "provider_modified_time": "2026-11-26T07:25:02.775Z",
+    "scoped_excerpt_sha256": "6d9e9446540086ef46e297c106ec2a4c25be93b5e4daf9fd9330749f5093aebc",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1145/2382196.2382264",
+        "title": [
+          "On significance of the least significant bits for differential privacy"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "Ilya",
+            "family": "Mironov",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Microsoft Research Silicon Valley, Mountain View, CA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Proceedings of the 2012 ACM conference on Computer and communications security"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2012,
+              10,
+              16
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "650-661",
+        "article-number": null,
+        "type": "proceedings-article"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "ARX-1808.10410v1",
+    "lab": "dp-noise",
+    "title": "ARX-1808.10410v1 - The Bounded Laplace Mechanism in Differential Privacy.pdf",
+    "public_locator": "https://arxiv.org/abs/1808.10410v1",
+    "version": "arXiv v1, 30 August 2018",
+    "sections_read": "Sections 2 through 3.2, including Theorem 3.5 and acceptance normalization.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[4886,10427]]; no full-paper reading claim.",
+    "supports": "Clipping is post-processing; resampling to condition on a bounded interval changes the distribution and calibration.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "19304de2e92433d6bd99c21ae90ea6c9ccb598f6ac17aa4a7efce966b8a77235",
+    "provider_pdf_size": "155616",
+    "provider_modified_time": "2026-11-15T03:02:03.187Z",
+    "scoped_excerpt_sha256": "20a1201dee5f34bd3187378b93482df32d09866cb099bf7a3cb162cc2413b0d1",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "lookup failed; does not establish absence of DOI",
+    "bibliographic_records": [],
+    "datacite_record": {
+      "doi": "10.48550/arxiv.1808.10410",
+      "titles": [
+        {
+          "title": "The Bounded Laplace Mechanism in Differential Privacy"
+        }
+      ],
+      "creators": [
+        {
+          "name": "Holohan, Naoise",
+          "nameType": "Personal",
+          "givenName": "Naoise",
+          "familyName": "Holohan",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Antonatos, Spiros",
+          "nameType": "Personal",
+          "givenName": "Spiros",
+          "familyName": "Antonatos",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Braghin, Stefano",
+          "nameType": "Personal",
+          "givenName": "Stefano",
+          "familyName": "Braghin",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Mac Aonghusa, Pól",
+          "nameType": "Personal",
+          "givenName": "Pól",
+          "familyName": "Mac Aonghusa",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "publisher": "arXiv",
+      "publicationYear": 2018,
+      "dates": [
+        {
+          "date": "2018-08-30T17:29:02Z",
+          "dateType": "Submitted",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2018-08-31T00:14:37Z",
+          "dateType": "Updated",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2018-08",
+          "dateType": "Available",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2018",
+          "dateType": "Issued"
+        }
+      ],
+      "relatedIdentifiers": [],
+      "version": "1",
+      "url": "https://arxiv.org/abs/1808.10410",
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    },
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "ARX-1911.12060v2",
+    "lab": "dp-noise",
+    "title": "ARX-1911.12060v2 - Reviewing and Improving the Gaussian Mechanism for Differential Privacy.pdf",
+    "public_locator": "https://arxiv.org/abs/1911.12060v2",
+    "version": "arXiv v2, 7 December 2019",
+    "sections_read": "Selected Section III-IV context and Theorems 1-2; returned text characters 18400-25424.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[18400,25425]]; no full-paper reading claim.",
+    "supports": "Classic continuous Gaussian formula has epsilon restrictions; this is not the discrete Gaussian guarantee.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "7aba7277549c665993f0b7af7c88631a7704457e0c2234ac8fa963f9e928687c",
+    "provider_pdf_size": "845756",
+    "provider_modified_time": "2026-11-14T22:29:32.483Z",
+    "scoped_excerpt_sha256": "5daee5037d9f56bcd75280ce89df7986df99d02521872e23234b59ed8ebad46a",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "lookup failed; does not establish absence of DOI",
+    "bibliographic_records": [],
+    "datacite_record": {
+      "doi": "10.48550/arxiv.1911.12060",
+      "titles": [
+        {
+          "title": "Reviewing and Improving the Gaussian Mechanism for Differential Privacy"
+        }
+      ],
+      "creators": [
+        {
+          "name": "Zhao, Jun",
+          "nameType": "Personal",
+          "givenName": "Jun",
+          "familyName": "Zhao",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Wang, Teng",
+          "nameType": "Personal",
+          "givenName": "Teng",
+          "familyName": "Wang",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Bai, Tao",
+          "nameType": "Personal",
+          "givenName": "Tao",
+          "familyName": "Bai",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Lam, Kwok-Yan",
+          "nameType": "Personal",
+          "givenName": "Kwok-Yan",
+          "familyName": "Lam",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Xu, Zhiying",
+          "nameType": "Personal",
+          "givenName": "Zhiying",
+          "familyName": "Xu",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Shi, Shuyu",
+          "nameType": "Personal",
+          "givenName": "Shuyu",
+          "familyName": "Shi",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Ren, Xuebin",
+          "nameType": "Personal",
+          "givenName": "Xuebin",
+          "familyName": "Ren",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Yang, Xinyu",
+          "nameType": "Personal",
+          "givenName": "Xinyu",
+          "familyName": "Yang",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Liu, Yang",
+          "nameType": "Personal",
+          "givenName": "Yang",
+          "familyName": "Liu",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Yu, Han",
+          "nameType": "Personal",
+          "givenName": "Han",
+          "familyName": "Yu",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "publisher": "arXiv",
+      "publicationYear": 2019,
+      "dates": [
+        {
+          "date": "2019-11-27T10:26:50Z",
+          "dateType": "Submitted",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2019-12-02T01:08:11Z",
+          "dateType": "Updated",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2019-12-07T04:13:50Z",
+          "dateType": "Submitted",
+          "dateInformation": "v2"
+        },
+        {
+          "date": "2019-12-10T01:04:44Z",
+          "dateType": "Updated",
+          "dateInformation": "v2"
+        },
+        {
+          "date": "2019-11",
+          "dateType": "Available",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2019",
+          "dateType": "Issued"
+        }
+      ],
+      "relatedIdentifiers": [],
+      "version": "2",
+      "url": "https://arxiv.org/abs/1911.12060",
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    },
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "ARX-2309.06982v1",
+    "lab": "dp-noise",
+    "title": "ARX-2309.06982v1 - Communication-Efficient Laplace Mechanism for Differential Privacy via Random Quantization.pdf",
+    "public_locator": "https://arxiv.org/abs/2309.06982v1",
+    "version": "arXiv v1, September 2023",
+    "sections_read": "Remark 1 joint decoder view; Section 2 definitions and beginning of Section 3.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[11400,18100]]; no full-paper reading claim.",
+    "supports": "Privacy applies to all decoder-visible transcript data, including shared randomization information.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "d28dfe36847934180b47520333007a84fd72039f694e832b65a2aaeaf780b49d",
+    "provider_pdf_size": "549990",
+    "provider_modified_time": "2026-11-14T20:02:54.649Z",
+    "scoped_excerpt_sha256": "817d94138b763f635752016afad3b52c8e392b68718b379e363603e361ce28f8",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "lookup failed; does not establish absence of DOI",
+    "bibliographic_records": [],
+    "datacite_record": {
+      "doi": "10.48550/arxiv.2309.06982",
+      "titles": [
+        {
+          "title": "Communication-Efficient Laplace Mechanism for Differential Privacy via Random Quantization"
+        }
+      ],
+      "creators": [
+        {
+          "name": "Shahmiri, Ali Moradi",
+          "nameType": "Personal",
+          "givenName": "Ali Moradi",
+          "familyName": "Shahmiri",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Ling, Chih Wei",
+          "nameType": "Personal",
+          "givenName": "Chih Wei",
+          "familyName": "Ling",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Li, Cheuk Ting",
+          "nameType": "Personal",
+          "givenName": "Cheuk Ting",
+          "familyName": "Li",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "publisher": "arXiv",
+      "publicationYear": 2023,
+      "dates": [
+        {
+          "date": "2023-09-13T14:17:54Z",
+          "dateType": "Submitted",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2023-09-14T00:23:05Z",
+          "dateType": "Updated",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2023-09",
+          "dateType": "Available",
+          "dateInformation": "v1"
+        },
+        {
+          "date": "2023",
+          "dateType": "Issued"
+        }
+      ],
+      "relatedIdentifiers": [],
+      "version": "1",
+      "url": "https://arxiv.org/abs/2309.06982",
+      "types": {
+        "ris": "GEN",
+        "bibtex": "misc",
+        "citeproc": "article",
+        "schemaOrg": "CreativeWork",
+        "resourceType": "Article",
+        "resourceTypeGeneral": "Preprint"
+      }
+    },
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "CL21369",
+    "lab": "elgamal-plain",
+    "title": "CL21369 - A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms.pdf",
+    "public_locator": "https://doi.org/10.1109/tit.1985.1057074",
+    "version": "IEEE Transactions on Information Theory 31(4), July 1985, 469-472",
+    "sections_read": "Sections II-III encryption/signature equations and nonce discussion.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[1623,6916]]; no full-paper reading claim.",
+    "supports": "Original multiplicative encryption and signature rules; key-recovery hardness must not be substituted for message-privacy assumptions.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "85044d954d764ce529589c70732c7c22139dd873ae861ef64e5f75655cc3b120",
+    "provider_pdf_size": "455880",
+    "provider_modified_time": "2026-11-26T04:55:05.059Z",
+    "scoped_excerpt_sha256": "5d432362194173b602c7cf2a7a94cf61c5cd580e90049fcbf102b2dea0358770",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1109/tit.1985.1057074",
+        "title": [
+          "A public key cryptosystem and a signature scheme based on discrete logarithms"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "T.",
+            "family": "Elgamal",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "IEEE Transactions on Information Theory"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1985,
+              7
+            ]
+          ]
+        },
+        "volume": "31",
+        "issue": "4",
+        "page": "469-472",
+        "article-number": null,
+        "type": "journal-article"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "CL17009",
+    "lab": "elgamal-plain",
+    "title": "CL17009 - Why Textbook ElGamal and RSA Encryption Are Insecure.pdf",
+    "public_locator": "https://doi.org/10.1007/3-540-44448-3_3",
+    "version": "ASIACRYPT 2000 saved author paper; related proceedings pages 30-43",
+    "sections_read": "Introduction/Section 1.1 including Legendre observation; Section 4 full-group analysis.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[969,7024],[28648,31724]]; no full-paper reading claim.",
+    "supports": "Raw message domains and multiplicative characters leak information; subgroup generator alone does not repair arbitrary message encoding.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "6ada34f710233f3786d8c8221fc0fd4196763fd652ed606168a78dc94b782d63",
+    "provider_pdf_size": "212469",
+    "provider_modified_time": "2026-11-22T14:16:36.752Z",
+    "scoped_excerpt_sha256": "53f26f7793b3047d41b7513c7ac0ad77608e70c405a8b3c24b7ae8952277b7b7",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1007/3-540-44448-3_3",
+        "title": [
+          "Why Textbook ElGamal and RSA Encryption Are Insecure"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "Dan",
+            "family": "Boneh",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Antoine",
+            "family": "Joux",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Phong Q.",
+            "family": "Nguyen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Lecture Notes in Computer Science",
+          "Advances in Cryptology — ASIACRYPT 2000"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2000
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "30-43",
+        "article-number": null,
+        "type": "book-chapter"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "CL10326",
+    "lab": "elgamal-plain",
+    "title": "CL10326 - Imperfect Forward Secrecy.pdf",
+    "public_locator": "https://doi.org/10.1145/2810103.2813707",
+    "version": "CCS 2015 saved paper; full title includes How Diffie-Hellman Fails in Practice",
+    "sections_read": "Section 2 number-field-sieve and shared-prime precomputation passages.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[7940,12870]]; no full-paper reading claim.",
+    "supports": "The 2^1023 generic BSGS work estimate is not a universal finite-field discrete-log attack bound.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "05d4e00e0a3881d2a546c50b7e60730934879b46b48ad7e694834c70f0c7198b",
+    "provider_pdf_size": "1663512",
+    "provider_modified_time": "2026-11-15T21:49:17.742Z",
+    "scoped_excerpt_sha256": "4ccd685fbb14a607f0e99de17150b9e77fc4fa2c65cf7e6f5056fa58b0ac29c7",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1145/2810103.2813707",
+        "title": [
+          "Imperfect Forward Secrecy"
+        ],
+        "subtitle": [
+          "How Diffie-Hellman Fails in Practice"
+        ],
+        "author": [
+          {
+            "given": "David",
+            "family": "Adrian",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Karthikeyan",
+            "family": "Bhargavan",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "INRIA Paris-Rocquencourt, Paris, France"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Zakir",
+            "family": "Durumeric",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Pierrick",
+            "family": "Gaudry",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "INRIA Nancy-Grand Est, CNRS and Université de Lorraine, Nancy, France"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Matthew",
+            "family": "Green",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Johns Hopkins University, Baltimore, MD, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "J. Alex",
+            "family": "Halderman",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Nadia",
+            "family": "Heninger",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Pennsylvania, Philadelphia, PA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Drew",
+            "family": "Springall",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Emmanuel",
+            "family": "Thomé",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "INRIA Nancy-Grand Est, CNRS and Université de Lorraine, Nancy, France"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Luke",
+            "family": "Valenta",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Pennsylvania, Philadelphia, PA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Benjamin",
+            "family": "VanderSloot",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Eric",
+            "family": "Wustrow",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Michigan, Ann Arbor, MI, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Santiago",
+            "family": "Zanella-Béguelin",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Microsoft Research, Cambridge, United Kingdom"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Paul",
+            "family": "Zimmermann",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "INRIA Nancy-Grand Est, CNRS and Université de Lorraine, Nancy, France"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              10,
+              12
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "5-17",
+        "article-number": null,
+        "type": "proceedings-article"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "EP1998-0006",
+    "lab": "elgamal-plain",
+    "title": "EP1998-0006 - A Practical Public Key Cryptosystem Provably Secure against Adaptive Chosen Ciphertext Attack.pdf",
+    "public_locator": "https://eprint.iacr.org/1998/6",
+    "version": "Saved 16 February 1998 ePrint author version; related CRYPTO 1998 publication kept distinct",
+    "sections_read": "Introduction; Section 2 scheme and Section 3 Theorem 1/security game.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[572,1930],[5942,8650]]; no full-paper reading claim.",
+    "supports": "Read theorem uses DDH and collision-resistant hashing. Later target-collision-resistant variant must be attributed to its own source/version.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "11c66c53c88d25bab67bc06dcad532363f9b8d6045e7f06384fe1f7059bff88f",
+    "provider_pdf_size": "183622",
+    "provider_modified_time": "2026-11-12T04:08:21.425Z",
+    "scoped_excerpt_sha256": "9556cf04de1650c3a91470f2e70d5936cfd09162c79ab4c265767b1745692577",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1007/bfb0055717",
+        "title": [
+          "A practical public key cryptosystem provably secure against adaptive chosen ciphertext attack"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "Ronald",
+            "family": "Cramer",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Victor",
+            "family": "Shoup",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Lecture Notes in Computer Science",
+          "Advances in Cryptology — CRYPTO '98"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1998
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "13-25",
+        "article-number": null,
+        "type": "book-chapter"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "CL15230",
+    "lab": "elgamal-plain",
+    "title": "CL15230 - Generating ElGamal Signatures Without Knowing the Secret Key — 3-540-68339-9 2.pdf",
+    "public_locator": "https://doi.org/10.1007/3-540-68339-9_2",
+    "version": "EUROCRYPT 1996 chapter, pages 10-18; title-page date matches bibliographic work",
+    "sections_read": "Section 2 signature range, Section 3 weak-generator construction; Section 5 countermeasures.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[2294,6228],[10394,12308]]; no full-paper reading claim.",
+    "supports": "Weak generators and r-range validation matter for classic ElGamal signatures. Crossref spells the title EIGamal; saved title uses ElGamal.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "cc7e3cf591913639e874e7fb83a817a3972364195bc41cfc55a8ae84b4e1ae66",
+    "provider_pdf_size": "492090",
+    "provider_modified_time": "2026-11-21T22:23:09.256Z",
+    "scoped_excerpt_sha256": "420ea5b173c436f3919a9f8ba1c433efb07253671491523db4ffced11bcea027",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1007/3-540-68339-9_2",
+        "title": [
+          "Generating EIGamal Signatures Without Knowing the Secret Key"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "Daniel",
+            "family": "Bleichenbacher",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Lecture Notes in Computer Science",
+          "Advances in Cryptology — EUROCRYPT ’96"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1996
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "10-18",
+        "article-number": null,
+        "type": "book-chapter"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "CL266",
+    "lab": "oram-vault",
+    "title": "CL266 - Path ORAM An Extremely Simple Oblivious RAM Protocol.pdf",
+    "public_locator": "https://elaineshi.com/docs/pathoram.pdf",
+    "version": "Saved eight-author Path ORAM manuscript includes T.-H. Hubert Chan. Journal-related byline differs from seven-author CCS 2013; publisher byte identity not asserted.",
+    "sections_read": "Section 2 and Sections 3.1-3.6/Figure 1; Theorem 1 Z=5 statement; Section 6.4 integrity/freshness.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[10923,23704],[29668,30800],[57919,58882]]; no full-paper reading claim.",
+    "supports": "Position-map remapping and path rewrite privacy; do not apply the Z=5 finite-stash theorem to the demo Z=4/no-capacity setting.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "40bbb0136bf1e03af3d833399a11c208aaf8aa84687827e05ee520fd93f6cbb0",
+    "provider_pdf_size": "624246",
+    "provider_modified_time": "2026-10-28T03:20:11.829Z",
+    "scoped_excerpt_sha256": "8036f10597a3985c5d683795f6ad196cb017f927306d849705a3405afaf6ce93",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved; verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1145/3177872",
+        "title": [
+          "Path ORAM"
+        ],
+        "subtitle": [
+          "An Extremely Simple Oblivious RAM Protocol"
+        ],
+        "author": [
+          {
+            "given": "Emil",
+            "family": "Stefanov",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "UC Berkeley, CA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Marten Van",
+            "family": "Dijk",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Connecticut, CT, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Elaine",
+            "family": "Shi",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Cornell University, NY, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "T.-H. Hubert",
+            "family": "Chan",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Hong Kong, Pokfulam Road, Hong Kong"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Christopher",
+            "family": "Fletcher",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Illinois at Urbana-Champaign, IL, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ling",
+            "family": "Ren",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "MIT CSAIL, MA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiangyao",
+            "family": "Yu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "MIT CSAIL, MA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Srinivas",
+            "family": "Devadas",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "MIT CSAIL, MA, USA"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Journal of the ACM"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              4,
+              12
+            ]
+          ]
+        },
+        "volume": "65",
+        "issue": "4",
+        "page": "1-26",
+        "article-number": null,
+        "type": "journal-article"
+      },
+      {
+        "DOI": "10.1145/2508859.2516660",
+        "title": [
+          "Path ORAM"
+        ],
+        "subtitle": [
+          "an extremely simple oblivious RAM protocol"
+        ],
+        "author": [
+          {
+            "given": "Emil",
+            "family": "Stefanov",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Marten",
+            "family": "van Dijk",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Elaine",
+            "family": "Shi",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Christopher",
+            "family": "Fletcher",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ling",
+            "family": "Ren",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiangyao",
+            "family": "Yu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Srinivas",
+            "family": "Devadas",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Proceedings of the 2013 ACM SIGSAC conference on Computer &amp; communications security - CCS '13"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2013
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "299-310",
+        "article-number": null,
+        "type": "proceedings-article"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "CL18631",
+    "lab": "oram-vault",
+    "title": "CL18631 - Software Protection and Simulation on Oblivious RAMs.pdf",
+    "public_locator": "https://doi.org/10.1145/233551.233553",
+    "version": "Saved expanded Software Protection and Simulation on Oblivious RAMs manuscript; related JACM 1996 work, not matching publisher pagination",
+    "sections_read": "Section 2.3 Definitions 16-19; Section 6 balls-in-bins lower-bound model.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[50905,55720],[123221,128521]]; no full-paper reading claim.",
+    "supports": "ORAM definitions and model qualifications; do not infer timing, malicious integrity or general lower bounds from this finite trace.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "dc9e5e8fd3dd5b291c1b78f654a2c3bb952087e6df2f9ab77bb5c689c047262f",
+    "provider_pdf_size": "458635",
+    "provider_modified_time": "2026-11-23T03:29:54.546Z",
+    "scoped_excerpt_sha256": "4c95af57b560af54b5fd2517e7adfb98ecf1a2f1a51d5fd9093c9f29aba2b1f7",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1145/233551.233553",
+        "title": [
+          "Software protection and simulation on oblivious RAMs"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "Oded",
+            "family": "Goldreich",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Department of Computer Science and Applied mathematics. Weizmann Institute of Science, Rehovot, Israel"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Rafail",
+            "family": "Ostrovsky",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Bell Communications Research, 445 South Street, Morristown, New Jercy"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Journal of the ACM"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1996,
+              5
+            ]
+          ]
+        },
+        "volume": "43",
+        "issue": "3",
+        "page": "431-473",
+        "article-number": null,
+        "type": "journal-article"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "paper_id": "CL4503",
+    "lab": "oram-vault",
+    "title": "CL4503 - Yes, There is an Oblivious RAM Lower Bound!.pdf",
+    "public_locator": "https://doi.org/10.1007/978-3-319-96881-0_18",
+    "version": "CRYPTO 2018 saved author paper; related proceedings pages 523-542",
+    "sections_read": "Abstract/introduction/Section 1.1 theorem; Section 2 model opening and Definitions 3-4.",
+    "returned_text_span_record": "Inspection scope: exact returned text spans [[0,10431],[15782,18420],[22097,23250]]; no full-paper reading claim.",
+    "supports": "Online/passive-server and memory/word assumptions are required for the stated lower bound.",
+    "reading_depth": "selected sections only; no full-paper reading credit",
+    "provider_pdf_sha256": "d1d7d89ead4e33884b359c49c5d628963697094c0bc2e986116fc0be4ca79a52",
+    "provider_pdf_size": "355259",
+    "provider_modified_time": "2026-11-08T00:15:27.572Z",
+    "scoped_excerpt_sha256": "ec68621f99c15e74f6a7fb771999468d8a59b4042da50f464d2c1b3b934eb2b2",
+    "local_raw_pdf_verified": false,
+    "metadata_read_before_text": true,
+    "hash_scope": "Provider PDF checksum separately identifies saved source; locally hashed scoped fetched text is not raw-PDF byte verification.",
+    "crossref_status": "verified record retrieved",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1007/978-3-319-96881-0_18",
+        "title": [
+          "Yes, There is an Oblivious RAM Lower Bound!"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "Kasper Green",
+            "family": "Larsen",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Jesper Buus",
+            "family": "Nielsen",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Lecture Notes in Computer Science",
+          "Advances in Cryptology – CRYPTO 2018"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": "523-542",
+        "article-number": null,
+        "type": "book-chapter"
+      }
+    ],
+    "datacite_record": null,
+    "catalog_mutated": false
+  },
+  {
+    "source_key": "CKS-v6",
+    "paper_id": null,
+    "lab": "dp-noise",
+    "title": "The Discrete Gaussian for Differential Privacy",
+    "public_locator": "https://arxiv.org/html/2004.00010v6",
+    "version": "arXiv 2004.00010v6, 18 November 2024; related NeurIPS 2020 and JPC 2022 editions",
+    "sections_read": "NeurIPS 2020 Section 3.1 Definition 10/Lemma 11; v6 Section 2.2 Theorem 7 statement, Section 4 Definition 28/Lemmas 29-30, Section 5.1 Algorithm 1/Proposition 33 proof.",
+    "supports": "Exact mathematical discrete distributions and rational Bernoulli algorithm; code hard caps are extra implementation conditions.",
+    "bibliographic_records": [
+      {
+        "DOI": "10.29012/jpc.784",
+        "title": [
+          "Discrete Gaussian for Differential Privacy"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "Clement",
+            "family": "Canonne",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "ORCID": "https://orcid.org/0000-0003-0048-2559",
+            "authenticated-orcid": false,
+            "given": "Gautam",
+            "family": "Kamath",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Thomas",
+            "family": "Steinke",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Journal of Privacy and Confidentiality"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              7,
+              29
+            ]
+          ]
+        },
+        "volume": "12",
+        "issue": "1",
+        "page": null,
+        "article-number": null,
+        "type": "journal-article"
+      }
+    ],
+    "datacite_record": {
+      "doi": "10.48550/arxiv.2004.00010",
+      "titles": [
+        {
+          "title": "The Discrete Gaussian for Differential Privacy"
+        }
+      ],
+      "creators": [
+        {
+          "name": "Canonne, Clément L.",
+          "nameType": "Personal",
+          "givenName": "Clément L.",
+          "familyName": "Canonne",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Kamath, Gautam",
+          "nameType": "Personal",
+          "givenName": "Gautam",
+          "familyName": "Kamath",
+          "affiliation": [],
+          "nameIdentifiers": []
+        },
+        {
+          "name": "Steinke, Thomas",
+          "nameType": "Personal",
+          "givenName": "Thomas",
+          "familyName": "Steinke",
+          "affiliation": [],
+          "nameIdentifiers": []
+        }
+      ],
+      "publisher": "arXiv",
+      "publicationYear": 2020,
+      "version": "6",
+      "url": "https://arxiv.org/abs/2004.00010"
+    },
+    "doi_status": "Separate journal Crossref and preprint DataCite verified; versions not conflated.",
+    "reading_depth": "selected official source sections only; no full-paper/book reading credit",
+    "library_absence_claim": false,
+    "catalog_mutated": false
+  },
+  {
+    "source_key": "Dwork-Roth",
+    "paper_id": null,
+    "lab": "dp-noise",
+    "title": "The Algorithmic Foundations of Differential Privacy",
+    "public_locator": "https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf",
+    "version": "2014 author-hosted monograph; Crossref journal record pages 211-487, volume 9(3-4)",
+    "sections_read": "Definition 2.4, Proposition 2.1 post-processing, Theorems 3.14-3.16 basic composition (printed pages 17-18 and 42-43).",
+    "supports": "Definition-level privacy/post-processing/composition; not a proof of this implementation's finite-precision sampler.",
+    "bibliographic_records": [
+      {
+        "DOI": "10.1561/0400000042",
+        "title": [
+          "The Algorithmic Foundations of Differential Privacy"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "Cynthia",
+            "family": "Dwork",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Microsoft Research ,",
+                "place": [
+                  "USA"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Aaron",
+            "family": "Roth",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "University of Pennsylvania ,",
+                "place": [
+                  "USA"
+                ]
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [
+          "Foundations and Trends® in Theoretical Computer Science"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2014,
+              8,
+              11
+            ]
+          ]
+        },
+        "volume": "9",
+        "issue": "3-4",
+        "page": "211-487",
+        "article-number": null,
+        "type": "journal-article"
+      }
+    ],
+    "doi_status": "Exact Crossref record verified.",
+    "reading_depth": "selected official source sections only; no full-paper/book reading credit",
+    "library_absence_claim": false,
+    "catalog_mutated": false
+  },
+  {
+    "source_key": "Balle-Wang",
+    "paper_id": null,
+    "lab": "dp-noise",
+    "title": "Improving the Gaussian Mechanism for Differential Privacy: Analytical Calibration and Optimal Denoising",
+    "public_locator": "https://proceedings.mlr.press/v80/balle18a.html",
+    "version": "PMLR 80, ICML 2018, pages 394-403; official proceedings",
+    "sections_read": "Section 3, Theorems 5-9 and Algorithm 1; Theorem 8 continuous Gaussian condition.",
+    "supports": "Analytic continuous Gaussian calibration; the lattice/discrete guarantee must be evaluated separately.",
+    "bibliographic_records": [],
+    "doi_status": "Exact-title Crossref query returned no matching candidate among five results. No global DOI-absence claim; cite official PMLR record.",
+    "reading_depth": "selected official source sections only; no full-paper/book reading credit",
+    "library_absence_claim": false,
+    "catalog_mutated": false
+  },
+  {
+    "source_key": "RFC3526",
+    "paper_id": null,
+    "lab": "elgamal-plain",
+    "title": "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)",
+    "public_locator": "https://www.rfc-editor.org/rfc/rfc3526.html#section-3",
+    "version": "RFC3526, May 2003",
+    "sections_read": "Header and Section 3, 2048-bit group 14 prime and generator 2.",
+    "supports": "Exact fixed group parameters; historical security estimates are not adopted as current calibrated strength.",
+    "bibliographic_records": [
+      {
+        "DOI": "10.17487/rfc3526",
+        "title": [
+          "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)"
+        ],
+        "subtitle": [],
+        "author": [
+          {
+            "given": "T.",
+            "family": "Kivinen",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "M.",
+            "family": "Kojo",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "container-title": [],
+        "published": {
+          "date-parts": [
+            [
+              2003,
+              5
+            ]
+          ]
+        },
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article-number": null,
+        "type": "report"
+      }
+    ],
+    "doi_status": "Exact Crossref RFC record verified.",
+    "reading_depth": "selected official source sections only; no full-paper/book reading credit",
+    "library_absence_claim": false,
+    "catalog_mutated": false
+  }
+]

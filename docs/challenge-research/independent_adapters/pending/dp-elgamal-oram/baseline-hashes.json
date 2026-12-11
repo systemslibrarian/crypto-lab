@@ -1,0 +1,61 @@
+{
+  "checked_at_utc": "2026-12-11T01:50:55.558815+00:00",
+  "hub_head_at_initial_queue_read": "783f4dea4c36ed17292e6c8b7c7a9608134870cc",
+  "catalog_modified_time_at_read": "2026-12-10T23:58:16.127Z",
+  "catalog_columns": "All Papers A:BL (64)",
+  "labs": [
+    {
+      "lab": "dp-noise",
+      "main": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "snapshot_files": 85,
+      "manifest_sha256": "c229aaacdda07ffdd624546ab51c1c41ac0bd701bb113b72c4830866476cee9d",
+      "needs_row": 181,
+      "review_map_range": "'Review Map - Crypto Lab'!A25713:K25732",
+      "prior_finding_rows": [
+        272,
+        273,
+        274,
+        275,
+        276,
+        3074,
+        3075,
+        3076
+      ],
+      "unit_needs_and_prior_findings_read": true,
+      "top20_titles_and_available_summaries_read": true
+    },
+    {
+      "lab": "elgamal-plain",
+      "main": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "snapshot_files": 48,
+      "manifest_sha256": "56faead24adae59d2b68aa3e3564804397683f91459e9d73f8c881b1c449c3df",
+      "needs_row": 98,
+      "review_map_range": "'Review Map - Crypto Lab'!A29239:K29258",
+      "prior_finding_rows": [
+        312,
+        313,
+        314,
+        315,
+        316
+      ],
+      "unit_needs_and_prior_findings_read": true,
+      "top20_titles_and_available_summaries_read": true
+    },
+    {
+      "lab": "oram-vault",
+      "main": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+      "snapshot_files": 54,
+      "manifest_sha256": "dd72ac7251116811ba91f1e4bb9a018fa6b1be092327359e955ba21325b52506",
+      "needs_row": 107,
+      "review_map_range": "'Review Map - Crypto Lab'!A69509:K69528",
+      "prior_finding_rows": [
+        2528,
+        2529,
+        2530,
+        2531
+      ],
+      "unit_needs_and_prior_findings_read": true,
+      "top20_titles_and_available_summaries_read": true
+    }
+  ]
+}

@@ -1,20 +1,21 @@
 # Literature accuracy findings — Challenge rollout
 
-Review date 2026-12-10. Hidden Bit and MAC Race are **in-progress**. Seven later labs have an explicitly **blocked Accuracy pass** while their tested-claim decisions await the owner; their Challenge implementation has not begun. Crossref checked the same day. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned; none of these findings constitutes completed deployment acceptance.
+Review date 2026-12-10. Hidden Bit has completed its reviewed source dispositions and live verification; MAC Race remains **in-progress**. Eight later labs have an explicitly **blocked Accuracy pass** while their tested-claim decisions await the owner; their Challenge implementation has not begun. Crossref checked the same day. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
 
+<!-- accuracy-lab: hidden-bit -->
 ## Hidden Bit
 
-Baseline `ea0a377450152d970bb4e7237d289b0d699e54c2`.
+Source reviewed at `b70969fc88ded0ca8c983a9d1874f720072fbbd8`. The table records published source fixes and retained claims. Ordinary CI48689944738 passed, and the final live check verified48 artifact files and19 observation groups, including the corrected claims.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| H8 reading note equates random ciphertext strings with BDJR's random-plaintext encryption | CL18215; doi:10.1109/SFCS.1997.646128; sections2.2–3 pp.396–399 | Fix pending: distinguish the games; preserve actual oracle. |
-| IAPM reading note implies all variants require fresh random IV | EP2000-0039; doi:10.1007/3-540-44987-6_32; saved journal manuscript section3.2 pp.5–8 | Fix pending: qualify randomized per-message seed variant; source also gives safe sequential IVs. |
-| H15 success exactly equals quarter-probability alignment; solutions, dcm.test.ts, README, docs | Donescu–Gligor–Wagner, A Note on NSA’s Dual Counter Mode of Encryption, September28,2001, section2.3 pp.5–8, https://people.eecs.berkeley.edu/~daw/papers/dcm-prelim.pdf; independent algebra and permutation counterexample. Jutla is the separate IAPM comparison, not the source of this attack theorem. | Owner approved correction: alignment exactly1/4, success at least5/8−2^-129, normalized advantage at least1/4−2^-128. Local prose/tests implemented; exhaustive16-class test, independent identity-permutation counterexample and statistical lower-bound controls pass units. Final commit and deployment pending; crypto/KATs preserved. |
-| Abbreviated authors in reading data | All five Crossref records | Fix pending full names where supplied. BDJR only has initials; its 1997 year comes from original IEEE paper because Crossref lacks year. |
-| Two-round Feistel relation | CL19015; doi:10.1137/0217022; section5 pp.380–381 | No-change candidate; repeated right halves give stated relation; theorem's PRF assumptions remain. Final UI review pending. |
-| Message recovery versus distinguishing | CL394; doi:10.1145/2976749.2978390; section1 and tables | No-change candidate; simple codebook is qualified separately from multi-tweak attack. |
-| Compression collision model | EP2002-0066; doi:10.1007/3-540-45708-9_21; sections2–3 | No-change candidate; ideal cipher assumptions exclude DES complementation; free-IV compression differs from fixed-IV iterated hashing. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| HB-01 | H8 reading note equated random ciphertext strings with encryption of random plaintext; README also needed to distinguish the original three IND$ exercises from the fifteen lecture games. | CL18215; doi:10.1109/SFCS.1997.646128; §§2.2–3, pp.396–399. | fixed | commit: 27988120067721d5e2cdd7e2432b441fb5bc1925 distinguishes the games in the reading note and shared generated citations without changing the oracle. commit: b70969fc88ded0ca8c983a9d1874f720072fbbd8 qualifies the README's game, return-value and displayed-language scope. |
+| HB-02 | IAPM comparison implied that every variant requires a fresh random IV. | EP2000-0039; doi:10.1007/3-540-44987-6_32; saved manuscript §3.2, pp.5–8, including Safe Initial Vectors. | fixed | commit: 27988120067721d5e2cdd7e2432b441fb5bc1925 identifies the randomized per-message seed variant and explicitly acknowledges safe sequential-IV variants; it does not identify a public counter alone as the flaw. |
+| HB-03 | H15 card, solution and tests treated quarter-probability header alignment as an exact AES attack probability. | Donescu, Gligor and Wagner, A Note on NSA's Dual Counter Mode of Encryption, 28 September 2001, §2.3, pp.5–8, https://people.eecs.berkeley.edu/~daw/papers/dcm-prelim.pdf; independent alignment derivation and permutation counterexample. Jutla is the separate IAPM comparison. | fixed | commit: 27988120067721d5e2cdd7e2432b441fb5bc1925 implements the owner-approved lower bounds: success at least 5/8 − 2^-129 and normalized advantage at least 1/4 − 2^-128. Four of sixteen top-bit classes align exactly, and accidental off-alignment success is not excluded. Approved independent arithmetic/statistical checks replace exact-value containment; cryptographic constructions, attack computations and KATs are preserved. |
+| HB-04 | Reading data abbreviated authors where full Crossref names were available. | All five pinned Crossref records, checked 2026-12-10; original IEEE article p.394 supplies BDJR's 1997 year because its Crossref record lacks the year. | fixed | commit: 27988120067721d5e2cdd7e2432b441fb5bc1925 records full supplied author names and the missing-year source. BDJR's Crossref initials remain initials; no author names were invented. |
+| HB-05 | The H4 two-round Feistel distinguisher and its relation to the Luby–Rackoff theorem. | CL19015; doi:10.1137/0217022; §5, pp.380–381. | no-change | reason: equal right input halves cancel the same first-round value, giving the stated relation between left output halves; the three-round theorem retains its pseudorandom-round-function assumptions and is not presented as an unconditional claim about the two-round exercise. |
+| HB-06 | H6's generic small-domain birthday distinguisher versus the stronger message-recovery results discussed in the reading. | CL394; doi:10.1145/2976749.2978390; §1 and the attack-comparison tables. | no-change | reason: the card's generic distinguishing task is kept separate from the paper's message-recovery and multi-tweak attacks; the lab does not claim that its short classroom program implements the paper's full recovery result. |
+| HB-07 | Missing feed-forward and DES complementation versus ideal-cipher collision claims, including the free-IV compression boundary. | EP2002-0066; doi:10.1007/3-540-45708-9_21; §§2–3. | no-change | reason: the source result assumes an ideal cipher, while H13 deliberately exploits DES's nonideal complementation relation. The exercises distinguish a compression-function collision with a free input chaining value from a collision in fixed-IV iterated hashing. |
 
 ## MAC Race
 
@@ -93,3 +94,13 @@ Source review only; Accuracy pass **BLOCKED** on the requested decision. Baselin
 ## Version provenance
 
 EP2000-0039 read in saved expanded journal manuscript, which explicitly identifies the pinned EUROCRYPT2001 paper. CL615 read in July14,2007 author manuscript; pinned DOI verifies the 2008 journal version. Do not claim page-identical layouts or full-paper reading credit. Catalog records were not changed.
+
+
+<!-- accuracy-lab: privacy-pass -->
+## Privacy Pass
+
+Source reviewed at `035a8acc5f74bea76f970d55e53ae80280e35625`; no implementation changes made. This is prior finding CL-PRIVACYPASS-20261129-005, still present at the inspected source. The owner decision was requested during the current rollout.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| PP-01 | `src/main.ts:237` renders “COLLUSION CHECK · NO COMPUTABLE MATCH” after `issuerCanLink` tests direct point equality; `e2e/claims.spec.ts` pins that wording. | CL6703, Security Analysis of Privately Verifiable Privacy Pass; doi:10.1145/3719027.3765172; §6.2.2 Theorem 6.6 and Appendix D.2. | blocked | decision: approve “NO DIRECT POINT MATCH” and the corresponding owning assertion. The paper derives unlinkability from VOPRF obliviousness in its defined game; a single unequal point pair demonstrates only the displayed comparison. Preserve curve/VOPRF/DLEQ code, outcomes and published vectors. |

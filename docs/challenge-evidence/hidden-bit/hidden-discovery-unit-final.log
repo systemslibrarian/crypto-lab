@@ -1,0 +1,514 @@
+TAP version 13
+# Subtest: browser transport stays unchanged unless a proxy is explicitly configured
+ok 1 - browser transport stays unchanged unless a proxy is explicitly configured
+  ---
+  duration_ms: 2.218868
+  type: 'test'
+  ...
+# Subtest: browser proxy preserves host and authentication without disabling certificate checks
+ok 2 - browser proxy preserves host and authentication without disabling certificate checks
+  ---
+  duration_ms: 0.372534
+  type: 'test'
+  ...
+# Subtest: invalid proxy settings fail with an explanation that does not disclose the supplied URL
+ok 3 - invalid proxy settings fail with an explanation that does not disclose the supplied URL
+  ---
+  duration_ms: 0.826711
+  type: 'test'
+  ...
+# Subtest: the complete initial denominator passes as PARTIAL without certifying the 19 legacy panels
+ok 4 - the complete initial denominator passes as PARTIAL without certifying the 19 legacy panels
+  ---
+  duration_ms: 10.384258
+  type: 'test'
+  ...
+# Subtest: a missing manifest row cannot shrink the denominator
+ok 5 - a missing manifest row cannot shrink the denominator
+  ---
+  duration_ms: 5.167922
+  type: 'test'
+  ...
+# Subtest: a missing map row cannot shrink the denominator
+ok 6 - a missing map row cannot shrink the denominator
+  ---
+  duration_ms: 4.973468
+  type: 'test'
+  ...
+# Subtest: a missing inventory row cannot shrink the denominator
+ok 7 - a missing inventory row cannot shrink the denominator
+  ---
+  duration_ms: 2.816393
+  type: 'test'
+  ...
+# Subtest: a missing catalog row cannot shrink the denominator
+ok 8 - a missing catalog row cannot shrink the denominator
+  ---
+  duration_ms: 5.496039
+  type: 'test'
+  ...
+# Subtest: changing the declared denominator does not redefine the gate
+ok 9 - changing the declared denominator does not redefine the gate
+  ---
+  duration_ms: 4.936367
+  type: 'test'
+  ...
+# Subtest: duplicate stable IDs do not substitute for a missing lab
+ok 10 - duplicate stable IDs do not substitute for a missing lab
+  ---
+  duration_ms: 6.542263
+  type: 'test'
+  ...
+# Subtest: the exact map revision is required
+ok 11 - the exact map revision is required
+  ---
+  duration_ms: 13.559765
+  type: 'test'
+  ...
+# Subtest: rewriting the initial inventory and its manifest digest is rejected
+ok 12 - rewriting the initial inventory and its manifest digest is rejected
+  ---
+  duration_ms: 11.490011
+  type: 'test'
+  ...
+# Subtest: an initial implementation cannot be reclassified as planned
+ok 13 - an initial implementation cannot be reclassified as planned
+  ---
+  duration_ms: 6.013783
+  type: 'test'
+  ...
+# Subtest: a previously completed track cannot become planned after intermediate blocked snapshots
+ok 14 - a previously completed track cannot become planned after intermediate blocked snapshots
+  ---
+  duration_ms: 32.927191
+  type: 'test'
+  ...
+# Subtest: a completed regression may be explicitly blocked without erasing it
+ok 15 - a completed regression may be explicitly blocked without erasing it
+  ---
+  duration_ms: 10.135691
+  type: 'test'
+  ...
+# Subtest: blocked states require their actual blocker
+ok 16 - blocked states require their actual blocker
+  ---
+  duration_ms: 5.975094
+  type: 'test'
+  ...
+# Subtest: Find is not a sixth UI kind
+ok 17 - Find is not a sixth UI kind
+  ---
+  duration_ms: 6.319146
+  type: 'test'
+  ...
+# Subtest: NONE exempts only the Challenge track
+ok 18 - NONE exempts only the Challenge track
+  ---
+  duration_ms: 5.771366
+  type: 'test'
+  ...
+# Subtest: completion in reading does not certify the independent Challenge or accuracy track
+ok 19 - completion in reading does not certify the independent Challenge or accuracy track
+  ---
+  duration_ms: 7.141619
+  type: 'test'
+  ...
+# Subtest: reading completion in a NONE lab still requires reviewed page navigation
+ok 20 - reading completion in a NONE lab still requires reviewed page navigation
+  ---
+  duration_ms: 7.318557
+  type: 'test'
+  ...
+# Subtest: reading-only consumers also require the immutable shared-component release
+ok 21 - reading-only consumers also require the immutable shared-component release
+  ---
+  duration_ms: 5.784596
+  type: 'test'
+  ...
+# Subtest: declaring only one of Demo and Full lab is not an adequate view check
+ok 22 - declaring only one of Demo and Full lab is not an adequate view check
+  ---
+  duration_ms: 5.811657
+  type: 'test'
+  ...
+# Subtest: a completed owner needs a reviewed contract, immutable release and build identity
+ok 23 - a completed owner needs a reviewed contract, immutable release and build identity
+  ---
+  duration_ms: 7.331943
+  type: 'test'
+  ...
+# Subtest: a moving package reference is rejected even when the release label looks stable
+ok 24 - a moving package reference is rejected even when the release label looks stable
+  ---
+  duration_ms: 4.511118
+  type: 'test'
+  ...
+# Subtest: a Pyodide range is not an exact runtime pin
+ok 25 - a Pyodide range is not an exact runtime pin
+  ---
+  duration_ms: 5.975945
+  type: 'test'
+  ...
+# Subtest: release metadata cannot be rewritten under an existing identifier
+ok 26 - release metadata cannot be rewritten under an existing identifier
+  ---
+  duration_ms: 5.987894
+  type: 'test'
+  ...
+# Subtest: JSON property order does not change an immutable release pin
+ok 27 - JSON property order does not change an immutable release pin
+  ---
+  duration_ms: 6.926233
+  type: 'test'
+  ...
+# Subtest: recorded release history cannot be deleted
+ok 28 - recorded release history cannot be deleted
+  ---
+  duration_ms: 2.929204
+  type: 'test'
+  ...
+# Subtest: older completed deployments require an explicit migration and remain outstanding migrations
+ok 29 - older completed deployments require an explicit migration and remain outstanding migrations
+  ---
+  duration_ms: 5.903235
+  type: 'test'
+  ...
+# Subtest: the reviewed HTML and shaped entry chunk must both be pinned
+ok 30 - the reviewed HTML and shaped entry chunk must both be pinned
+  ---
+  duration_ms: 5.363228
+  type: 'test'
+  ...
+# Subtest: asset pins cannot escape the lab base by traversal or encoded traversal
+ok 31 - asset pins cannot escape the lab base by traversal or encoded traversal
+  ---
+  duration_ms: 18.833597
+  type: 'test'
+  ...
+# Subtest: link owners must be direct own assignments; chains and cycles both fail
+ok 32 - link owners must be direct own assignments; chains and cycles both fail
+  ---
+  duration_ms: 6.689526
+  type: 'test'
+  ...
+# Subtest: a link-only entry cannot be complete before its owner
+ok 33 - a link-only entry cannot be complete before its owner
+  ---
+  duration_ms: 11.004647
+  type: 'test'
+  ...
+# Subtest: pending and link-only cards cannot carry an own-Challenge badge
+ok 34 - pending and link-only cards cannot carry an own-Challenge badge
+  ---
+  duration_ms: 6.207737
+  type: 'test'
+  ...
+# Subtest: completed reading requires at least one pinned paper and a verified DOI check date
+ok 35 - completed reading requires at least one pinned paper and a verified DOI check date
+  ---
+  duration_ms: 9.98904
+  type: 'test'
+  ...
+# Subtest: a paper must pin exactly one DOI or official no-DOI destination
+ok 36 - a paper must pin exactly one DOI or official no-DOI destination
+  ---
+  duration_ms: 10.049842
+  type: 'test'
+  ...
+# Subtest: reading observations compare exact DOI href, visible text, order and corresponding paper
+ok 37 - reading observations compare exact DOI href, visible text, order and corresponding paper
+  ---
+  duration_ms: 7.760195
+  type: 'test'
+  ...
+# Subtest: a completed reading section needs its own actual shared renderer release marker
+ok 38 - a completed reading section needs its own actual shared renderer release marker
+  ---
+  duration_ms: 7.008739
+  type: 'test'
+  ...
+# Subtest: reading cannot hide in main or a disclosure
+ok 39 - reading cannot hide in main or a disclosure
+  ---
+  duration_ms: 4.649989
+  type: 'test'
+  ...
+# Subtest: a genuine no-DOI paper requires its official link and visible qualification
+ok 40 - a genuine no-DOI paper requires its official link and visible qualification
+  ---
+  duration_ms: 3.79896
+  type: 'test'
+  ...
+# Subtest: accuracy completion cannot use another lab section or an empty table
+ok 41 - accuracy completion cannot use another lab section or an empty table
+  ---
+  duration_ms: 4.568475
+  type: 'test'
+  ...
+# Subtest: every accuracy finding must have a final disposition
+ok 42 - every accuracy finding must have a final disposition
+  ---
+  duration_ms: 5.553225
+  type: 'test'
+  ...
+# Subtest: a fixed finding requires the full fixing commit
+ok 43 - a fixed finding requires the full fixing commit
+  ---
+  duration_ms: 5.398832
+  type: 'test'
+  ...
+# Subtest: no-change needs a recorded reason
+ok 44 - no-change needs a recorded reason
+  ---
+  duration_ms: 4.296884
+  type: 'test'
+  ...
+# Subtest: blocked findings need the decision and prevent overall completion
+ok 45 - blocked findings need the decision and prevent overall completion
+  ---
+  duration_ms: 6.902608
+  type: 'test'
+  ...
+# Subtest: parser handles escaped pipes without changing the declared table width
+ok 46 - parser handles escaped pipes without changing the declared table width
+  ---
+  duration_ms: 0.203759
+  type: 'test'
+  ...
+# Subtest: all initial legacy implementations stay out of discovery, with no report required
+ok 47 - all initial legacy implementations stay out of discovery, with no report required
+  ---
+  duration_ms: 117.455144
+  type: 'test'
+  ...
+# Subtest: a completed flag without its actual live evidence cannot publish a badge
+ok 48 - a completed flag without its actual live evidence cannot publish a badge
+  ---
+  duration_ms: 104.160117
+  type: 'test'
+  ...
+# Subtest: a successful partial-rollout report can verify its one owning Challenge
+ok 49 - a successful partial-rollout report can verify its one owning Challenge
+  ---
+  duration_ms: 80.299304
+  type: 'test'
+  ...
+# Subtest: completed link-only entries never acquire their owner’s badge
+ok 50 - completed link-only entries never acquire their owner’s badge
+  ---
+  duration_ms: 48.766635
+  type: 'test'
+  ...
+# Subtest: a recorded regression removes eligibility while retaining the manifest row
+ok 51 - a recorded regression removes eligibility while retaining the manifest row
+  ---
+  duration_ms: 82.14034
+  type: 'test'
+  ...
+# Subtest: a missing row cannot reduce the discovery denominator
+ok 52 - a missing row cannot reduce the discovery denominator
+  ---
+  duration_ms: 35.924427
+  type: 'test'
+  ...
+# Subtest: a stale manifestSha256 cannot certify the current discovery set
+ok 53 - a stale manifestSha256 cannot certify the current discovery set
+  ---
+  duration_ms: 34.166125
+  type: 'test'
+  ...
+# Subtest: a stale mapBlob cannot certify the current discovery set
+ok 54 - a stale mapBlob cannot certify the current discovery set
+  ---
+  duration_ms: 46.039165
+  type: 'test'
+  ...
+# Subtest: a stale checkerSha256 cannot certify the current discovery set
+ok 55 - a stale checkerSha256 cannot certify the current discovery set
+  ---
+  duration_ms: 31.680083
+  type: 'test'
+  ...
+# Subtest: failed reports and a narrowed scope cannot publish a new owner
+ok 56 - failed reports and a narrowed scope cannot publish a new owner
+  ---
+  duration_ms: 76.131315
+  type: 'test'
+  ...
+# Subtest: missing, duplicate and failed live rows all fail the complete-report check
+ok 57 - missing, duplicate and failed live rows all fail the complete-report check
+  ---
+  duration_ms: 50.33586
+  type: 'test'
+  ...
+# Subtest: an owner needs the matching panel release and canonical live destination
+ok 58 - an owner needs the matching panel release and canonical live destination
+  ---
+  duration_ms: 56.956782
+  type: 'test'
+  ...
+# Subtest: every reviewed asset must be present with its actual hash and commit
+ok 59 - every reviewed asset must be present with its actual hash and commit
+  ---
+  duration_ms: 100.038291
+  type: 'test'
+  ...
+# Subtest: declared migrations preserve verified old owners without pretending the fleet is complete
+ok 60 - declared migrations preserve verified old owners without pretending the fleet is complete
+  ---
+  duration_ms: 34.575415
+  type: 'test'
+  ...
+# Subtest: catalog and teaching use the same verified set, ordered by map then grouped by the five kinds
+ok 61 - catalog and teaching use the same verified set, ordered by map then grouped by the five kinds
+  ---
+  duration_ms: 46.749091
+  type: 'test'
+  ...
+# Subtest: HTML and script data escape text; paper/source strings cannot become markup
+ok 62 - HTML and script data escape text; paper/source strings cannot become markup
+  ---
+  duration_ms: 0.25067
+  type: 'test'
+  ...
+# Subtest: worksheet links retain published legacy destinations until that owner is verified
+ok 63 - worksheet links retain published legacy destinations until that owner is verified
+  ---
+  duration_ms: 32.591412
+  type: 'test'
+  ...
+# Subtest: every test file is run by exactly one of the three routes
+ok 64 - every test file is run by exactly one of the three routes
+  ---
+  duration_ms: 132.430482
+  type: 'test'
+  ...
+# Subtest: every declared clone-required entry carries a non-empty reason
+ok 65 - every declared clone-required entry carries a non-empty reason
+  ---
+  duration_ms: 0.44926
+  type: 'test'
+  ...
+# Subtest: the runner REFUSES a declared entry with no reason, rather than routing it silently
+ok 66 - the runner REFUSES a declared entry with no reason, rather than routing it silently
+  ---
+  duration_ms: 64.46081
+  type: 'test'
+  ...
+# Subtest: the weekly job runs what the declaration holds, resolved rather than text-matched
+ok 67 - the weekly job runs what the declaration holds, resolved rather than text-matched
+  ---
+  duration_ms: 125.983338
+  type: 'test'
+  ...
+# Subtest: a workflow naming no test file at all leaves every file to the runner
+ok 68 - a workflow naming no test file at all leaves every file to the runner
+  ---
+  duration_ms: 69.037863
+  type: 'test'
+  ...
+# Subtest: a workflow that runs the whole directory leaves the runner nothing
+ok 69 - a workflow that runs the whole directory leaves the runner nothing
+  ---
+  duration_ms: 65.895166
+  type: 'test'
+  ...
+# Subtest: a flag between --test and tests/ is still whole-directory coverage
+ok 70 - a flag between --test and tests/ is still whole-directory coverage
+  ---
+  duration_ms: 73.64312
+  type: 'test'
+  ...
+# Subtest: naming one file covers that file and nothing else
+ok 71 - naming one file covers that file and nothing else
+  ---
+  duration_ms: 64.135578
+  type: 'test'
+  ...
+# Subtest: a workflow step runs the unwired runner, or the derivation is dead code
+ok 72 - a workflow step runs the unwired runner, or the derivation is dead code
+  ---
+  duration_ms: 0.58808
+  type: 'test'
+  ...
+# Subtest: npm test and this runner read the same directory with the same filename rule
+ok 73 - npm test and this runner read the same directory with the same filename rule
+  ---
+  duration_ms: 0.3963
+  type: 'test'
+  ...
+# Subtest: the runner discovers test files from the directory, not a written list
+ok 74 - the runner discovers test files from the directory, not a written list
+  ---
+  duration_ms: 1.70465
+  type: 'test'
+  ...
+# Subtest: serial plus parallel is exactly the directory, with no file lost or doubled
+ok 75 - serial plus parallel is exactly the directory, with no file lost or doubled
+  ---
+  duration_ms: 1.905213
+  type: 'test'
+  ...
+# Subtest: every serial entry exists, so a stale name cannot hide a suite
+ok 76 - every serial entry exists, so a stale name cannot hide a suite
+  ---
+  duration_ms: 0.241926
+  type: 'test'
+  ...
+# Subtest: the serial list stays short and is the heavy-build suite only
+ok 77 - the serial list stays short and is the heavy-build suite only
+  ---
+  duration_ms: 0.210819
+  type: 'test'
+  ...
+# Subtest: the parallel escape hatch is kept, and is not what npm test runs
+ok 78 - the parallel escape hatch is kept, and is not what npm test runs
+  ---
+  duration_ms: 0.428598
+  type: 'test'
+  ...
+# Subtest: the runner runs the Python controls CI runs, with the same discover arguments
+ok 79 - the runner runs the Python controls CI runs, with the same discover arguments
+  ---
+  duration_ms: 0.520959
+  type: 'test'
+  ...
+# Subtest: the discover directory exists and holds test files, so the phase cannot be vacuous
+ok 80 - the discover directory exists and holds test files, so the phase cannot be vacuous
+  ---
+  duration_ms: 0.430532
+  type: 'test'
+  ...
+# Subtest: an absent python3 fails the run rather than passing it
+ok 81 - an absent python3 fails the run rather than passing it
+  ---
+  duration_ms: 0.261335
+  type: 'test'
+  ...
+# Subtest: the tools install is conditional, and a failed install is not read as a pass
+ok 82 - the tools install is conditional, and a failed install is not read as a pass
+  ---
+  duration_ms: 0.399545
+  type: 'test'
+  ...
+# Subtest: the tools install happens BEFORE any test phase, not after
+ok 83 - the tools install happens BEFORE any test phase, not after
+  ---
+  duration_ms: 0.441218
+  type: 'test'
+  ...
+# Subtest: a still-absent Playwright is one refusal, not twelve suite failures
+ok 84 - a still-absent Playwright is one refusal, not twelve suite failures
+  ---
+  duration_ms: 0.318682
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1129.918611

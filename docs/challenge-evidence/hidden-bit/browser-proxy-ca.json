@@ -1,0 +1,25 @@
+{
+  "scope": "Local browser trust for the environment-provided network proxy; TLS verification remains enabled",
+  "certificates": [
+    {
+      "name": "Workspace supplied CA chaussette",
+      "file": "/usr/local/share/ca-certificates/chaussette.crt",
+      "sha256": "637ed48a1068087e9c25fa672141020ba2334266866d8f91c960312ed363a501"
+    },
+    {
+      "name": "Workspace supplied CA mitmproxy-ca-cert",
+      "file": "/usr/local/share/ca-certificates/mitmproxy-ca-cert.crt",
+      "sha256": "3b99736326a0f83aedba8a7984ce686a9674d261ff666d1a8db765f32e2ab8da"
+    },
+    {
+      "name": "Workspace supplied CA nebula-dns",
+      "file": "/usr/local/share/ca-certificates/nebula-dns.crt",
+      "sha256": "7fa2d7d439db8bfa7c191457e61af5e3f4eb412314eb148766ac09e93786e4c3"
+    },
+    {
+      "name": "Workspace supplied CA nebula-mitmproxy",
+      "file": "/usr/local/share/ca-certificates/nebula-mitmproxy.crt",
+      "sha256": "7fa2d7d439db8bfa7c191457e61af5e3f4eb412314eb148766ac09e93786e4c3"
+    }
+  ]
+}

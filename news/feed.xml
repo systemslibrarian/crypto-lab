@@ -607,7 +607,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-hidden-bit/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-11-hidden-bit</id>
     <updated>2026-09-11T00:00:00Z</updated>
-    <summary>Test selected security games, trace an AES-based GGM tree, account for adjacent AES hybrids, run a bounded hard-core-predicate reconstruction, and compare target-before-key with key-first collision games. Each result states its attacker, assumptions and scope.</summary>
+    <summary>Test selected security games, trace an AES-based GGM tree, account for adjacent AES hybrids, run a bounded hard-core-predicate reconstruction, and compare target-before-key with key-first collision games. Write bounded Python adversaries and collision programs in the Challenge. Each result states its attacker, assumptions and scope.</summary>
   </entry>
   <entry>
     <title>New lab: Order Leak</title>

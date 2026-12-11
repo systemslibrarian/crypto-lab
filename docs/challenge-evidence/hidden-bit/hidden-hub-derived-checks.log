@@ -1,0 +1,57 @@
+$ node tools/readme-sync.js check
+README tables in sync with index.html cards (269 cards); hero count reads 268, which is what the grid shows — 1 learning-game card(s) are excluded by the page's own JS.
+exit=0
+$ node tools/catalog-sync.js check
+Vocabulary invariants hold over 257 terms and 269 cards:
+  every term matches its own name, no two terms index the same algorithm,
+  no term is credited by a package name alone,
+  and every chip with a dependency behind it resolves to a term (4 declared
+  exemptions in tools/catalog-chip-exempt.json).
+CATALOG.md in step with index.html (269 labs).
+exit=0
+$ node tools/concept-sync.js check
+concept-coverage.md v78 — 48 concepts (DEEP 9 · COVERED 39 · PARTIAL 0 · GAP 0)
+Cards in index.html: 269 | cited in map: 269
+Cited but no card (0): []
+Carded but unmapped (0): []
+Uncatalogued backlog (0): []
+In flight (0): []
+Open gaps (0): []
+Catalogued total line: 269 (matches)
+
+concept-coverage.md in step with index.html.
+exit=0
+$ node tools/llms-sync.js check
+llms.txt: catalog 269 | exhibits 268 | concepts 48
+Every published count matches the catalog.
+exit=0
+$ node tools/news-build.js check
+What's new: 283 items (6 on the catalog page).
+exit=0
+$ node tools/findability.js check
+Findability: 13 outputs for 268 labs.
+exit=0
+$ node tools/knowledge-map-sync.js check
+Knowledge map check: PASS (269 exhibits, 48 concepts, 13 paths, 5 modules)
+exit=0
+$ node tools/teach-build.js check
+Teach pages in sync: 5 module(s), 44 generated file(s); count lint clean.
+exit=0
+$ node tools/level-sync.js check
+Cards levelled: 269 | beginner=33 intermediate=76 advanced=160
+Flagged for review: 11 — listed first in LEVELS-REVIEW.md
+
+Every card carries a level, and the review sheet matches it.
+exit=0
+$ node tools/tools-sync.js check
+README.md tools block in step with tools/ (60 tools listed).
+exit=0
+$ node tools/corpus-sync.js check
+Corpus: /workspace/scratch/a249087fa514/crypto-counsel/corpus.json
+Catalog demos: 269 | Corpus demo entries: 269
+Missing from corpus (0): []
+Stale in corpus (0): []
+Records missing a required field (0): []
+Catalog overview record drifted (0): []
+JSON files not byte-faithful (0):
+exit=0

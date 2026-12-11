@@ -1,0 +1,304 @@
+{
+  "recordedAt": "2026-12-11T02:28:00.947175+00:00",
+  "scope": "Exact preservation of reviewed public research packets; no new application execution or acceptance",
+  "files": [
+    {
+      "path": "reference_runner/README.md",
+      "bytes": 7895,
+      "sha256": "46483eb4db33f0d0e8b07ba3aca62eb6cf5d93cc53f5ed6274ceb7c0e3fbfff8"
+    },
+    {
+      "path": "reference_runner/rerun-math.py",
+      "bytes": 1068,
+      "sha256": "7137f6176c94bfd3480a00f7798ae4578aedea75a34fc1f89f434f15f4cb8bdf"
+    },
+    {
+      "path": "reference_runner/manifest.json",
+      "bytes": 9236,
+      "sha256": "0bb255bc080dae41cd2a2ce57ba2ef7834b2f5f8ed96eeea526192ea9ac89653"
+    },
+    {
+      "path": "reference_runner/verify-manifest.py",
+      "bytes": 2408,
+      "sha256": "b9247649b94994a286149eccb70310149283d9256980593237595dea04545792"
+    },
+    {
+      "path": "reference_runner/tabs-summary.md",
+      "bytes": 2850,
+      "sha256": "e940f2bb5497e28e8051354fccdd82184d3d96dcd1076634b91ce92d4d70e242"
+    },
+    {
+      "path": "reference_runner/source-references.json",
+      "bytes": 22480,
+      "sha256": "3aa9f0965f1aa920bafec0de5736b116efadf92db4de29745c029d246c415203"
+    },
+    {
+      "path": "reference_runner/mac-control-bound-review/README.md",
+      "bytes": 9260,
+      "sha256": "2103128b243acf5b16537f4147fe81cc0ab05d01d0847f9de49e69f2b281fbab"
+    },
+    {
+      "path": "reference_runner/mac-control-bound-review/independent-results.json",
+      "bytes": 1846,
+      "sha256": "d18f4a837133d438ecfb5b600c7ad2bfc2b72e8a5833729720dcd7e69cbb6e0b"
+    },
+    {
+      "path": "reference_runner/mac-control-bound-review/check-independent.py",
+      "bytes": 6021,
+      "sha256": "c2913e4334d6d40a02d124ab933a47dc4fcc85b6e1f506cfd6dea7434e28ee05"
+    },
+    {
+      "path": "reference_runner/mac-control-supplement/README.md",
+      "bytes": 12819,
+      "sha256": "0c8c9803f09b117f5cb91db8295e5f7ec8917aedd196006805f48ccff18466fe"
+    },
+    {
+      "path": "reference_runner/mac-control-supplement/model-results.json",
+      "bytes": 18124,
+      "sha256": "3890cd54121e5bc55dcd0349e75285b74469a72ef5756959c59a7be78a49dbf8"
+    },
+    {
+      "path": "reference_runner/mac-control-supplement/check-model.py",
+      "bytes": 10547,
+      "sha256": "d60e33ef86864d08775f6a0c5dd958ed126b604048b7b11ffb2025bf6e8c00c5"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/README.md",
+      "bytes": 11937,
+      "sha256": "0cfc43912ff6b819a3ec321bdb66776eb12f3b511f10828f179528656f82d271"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/make-arithmetic-fixtures.py",
+      "bytes": 1096,
+      "sha256": "ad3b502a133c6bed14a9ea9da939ef08bab9b77abae4b90cb8b8408b548bfc10"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/review-acceptance-portable.mjs",
+      "bytes": 4963,
+      "sha256": "246091bd0a68329d0289fdd6c36ef72c2c055a9a02b83b6972b13759be90cd6e"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/acceptance-review.json",
+      "bytes": 4922,
+      "sha256": "97d1334c99439734759df918fb97d1ed34e2486fef7002fd854ce9294afb2751"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/statistical-plan.json",
+      "bytes": 11717,
+      "sha256": "32b39f2d9fdf1b20ca1061fab62f37d04930e4b4487c926e116416c4ef2d0919"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/check-statistical-plan.py",
+      "bytes": 9048,
+      "sha256": "8d2a8b43fb4d028f1cd81d2823380b4dfd3738fcd8e75b39558f77b5a0760322"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/arithmetic-fixtures.json",
+      "bytes": 2237,
+      "sha256": "21a4f9f7c5a4fbcf95e6fe60d52ba7615f882100a86687991b1eb3f28b3a8473"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/acceptance.ts",
+      "bytes": 2680,
+      "sha256": "70cf8b6a0380ec1e6c91b908373d4090755601e890810a055a2182b09bbbe303"
+    },
+    {
+      "path": "reference_runner/mac-statistical-proposal/review-acceptance.executed.mjs",
+      "bytes": 4607,
+      "sha256": "589a1a68d09e720f2703a686147435dc1f0dbbf71dbac8710318f7ef511098e8"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/native-replay-portable.py",
+      "bytes": 2653,
+      "sha256": "115eb55fcbbebf8ba79aea56da4ab215cee24d3665ff7e9b045cfaf31bc62c76"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/replay-repro.executed.cjs",
+      "bytes": 7135,
+      "sha256": "82707eaf4a2948c9a16765341550bdb6c16faaba323951dbb843674394c56ccf"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/replay-repair.md",
+      "bytes": 4962,
+      "sha256": "278ad9fdc0eb9fade18261d14a1c1c3e689588ec7c0342cdb2289acb69071119"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/migration-review.md",
+      "bytes": 16416,
+      "sha256": "c0df556e43650e74ca4859f72f2550985e6d19522518d1045b3c3062809515c3"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/native-replay-observed.json",
+      "bytes": 1726,
+      "sha256": "241d0bdea923a99d68d01154b3d23087a1b93369a463928eed8116a56cb5bbd4"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/pinned-game-kit-origin.json",
+      "bytes": 338,
+      "sha256": "90664e3bb87ea3d99f236886255ce8b0a5cf667b1cfd61d5ca0096bb1bd97565"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/replay-normalize.patch",
+      "bytes": 2387,
+      "sha256": "90143243458498ccb51191c781f9c43ce1caabb853d2c702eac604b20484b9d8"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/mutation-anchor-review.json",
+      "bytes": 5928,
+      "sha256": "21fad4438f32805ac560796b16cbed98062c0075e0226ac99611721141807d40"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/replay-observed.json",
+      "bytes": 31645,
+      "sha256": "0aa7202c25f933d1aa7678d9597b5b075e2aaf75c43a68f4768d1b3ce0dc788e"
+    },
+    {
+      "path": "reference_runner/mac-compatibility-proposal/replay-repro-portable.cjs",
+      "bytes": 7524,
+      "sha256": "0e58eac75e1caf834d0a8fa8c1e46f147a60616b4d7dd6cb0f6c758e9dc8ebb8"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/README.md",
+      "bytes": 2496,
+      "sha256": "59f0bab73e00f2b45a9cc22640af56570d6740c8edb0a50b9cd246994499439d"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/proposed-python-results.json",
+      "bytes": 5083,
+      "sha256": "5ddbfe7be781a28883ca6f2dfb94aa1e37320c32b0286500c6fb45787fa1f61c"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/REPORT.md",
+      "bytes": 19660,
+      "sha256": "1d1df097a78461d0b72a2cf46b827cd3f85bccff27e13598090c7c6710c53230"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/DECISIONS.md",
+      "bytes": 3770,
+      "sha256": "3ac461cc6734e2a11a2cf5570a3d52d872337fe5e94b348a2917cc76d8343b68"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/MANIFEST.sha256.json",
+      "bytes": 2437,
+      "sha256": "359ea6f444a74980b08797153f4900a67105998b9660c9da02470f3f024a98c2"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/top20-screening.md",
+      "bytes": 12455,
+      "sha256": "15f11024713ce820346097b4d61e0eb2849d6d8d220c7deda4d719cf3e5b4aae"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/validate-proposed-python.py",
+      "bytes": 2701,
+      "sha256": "95ea4b02c0ee70f32ff43d7d607cf980b71a9b89898b5d3952501da72d11ec83"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/check-actual-modules.mjs",
+      "bytes": 7637,
+      "sha256": "b351061b8f95bf4fe5c03fd5d2f70b16ebb10db3aeeb5a35b227ec89142985fb"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/independent-medium-evidence.json",
+      "bytes": 17381,
+      "sha256": "489cc4536ae057e9cd0e6e3db67518b34a7c1448856d90bf628fb27bc348827a"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/packet-validation.json",
+      "bytes": 1783,
+      "sha256": "d69c420a77078a6e8e8aad81cc94d5eee3fa624b08c34207290d3b0a5a6036da"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/actual-module-results.json",
+      "bytes": 9674,
+      "sha256": "3c2444046bddae90c02196c00fce778fe94e974ca0b0c747baf98e4dff28a9a8"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/source-provenance.json",
+      "bytes": 54584,
+      "sha256": "7697d537057fd0361f33d0ef894ba7ee3fc420c27dea4fa7bdb9e69a9275e13a"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/contracts.json",
+      "bytes": 11070,
+      "sha256": "93ded7b00f796e0805d52c827efe1642ef2cb31f57f9ac60420ffd533da9e87e"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/derive-medium-evidence.py",
+      "bytes": 6402,
+      "sha256": "3c4bf85802bba3eef95d69fa506fa3f1fc3ad7d6072c8d197bd1ccaec0b0997d"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/baseline-hashes.json",
+      "bytes": 1859,
+      "sha256": "b0fba504e3fc17a9c29cba1432191f799a06646be6585f0b4e1ac6b8b23e6808"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/top20-screening.json",
+      "bytes": 30568,
+      "sha256": "d4bb892c8030ee1b8af3be940fb221f2cbe0acb5acd0bdf6831f424c651abbae"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/rehydrate.py",
+      "bytes": 1352,
+      "sha256": "fc139255aeabd905b4d801a1bbda3099a3f2a1c761877ce30c70057157d96052"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/elgamal-plain/manifest.json",
+      "bytes": 21009,
+      "sha256": "0c85e23a19dea792f4015362d219aed16cfa52a7bbb1f8969bb781e46a84d4e8"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/proposed-python/oram_starter.py",
+      "bytes": 523,
+      "sha256": "0f741d6138acf9b0f5bb19b389d2f9967557d43a6384afb0efdba27f02263d32"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/proposed-python/dp_starter.py",
+      "bytes": 314,
+      "sha256": "ce55f7bc07339777c7f50b0ee66b44c2f40e5f909e8bf731d14e084e8d874ea4"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/proposed-python/dp_solution.py",
+      "bytes": 199,
+      "sha256": "b540f1725bedc142ff3308782390ccca28cedb766c7347bbcc8fdacbddaad36f"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/proposed-python/oram_solution.py",
+      "bytes": 398,
+      "sha256": "ef15117d4b8fbf8e35dba1cdaa8abf1eba250005ec978942036c4f1527c438c7"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/proposed-python/elgamal_starter.py",
+      "bytes": 380,
+      "sha256": "a8eee6f9fbbbafeef6ec85146de010be5f3f0191c05d25a7344e6373dfc43b7f"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/proposed-python/elgamal_solution.py",
+      "bytes": 578,
+      "sha256": "696844401d7fc7d87ece98bb7de612e88eb7b7653420181c58a4d7a98e8ec8d6"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/dp-noise/manifest.json",
+      "bytes": 36278,
+      "sha256": "6aa97d8d28702e271e61345e143b2f6f3ff9c8ca1b2b2bb063999036abe307d4"
+    },
+    {
+      "path": "independent_adapters/pending/dp-elgamal-oram/oram-vault/manifest.json",
+      "bytes": 23734,
+      "sha256": "6a163b5f611b71002c8043827f4bcae63609e89e9188764ccfd6f442076c3da2"
+    },
+    {
+      "path": "reference_runner-addendum/first-two-source-review/SOURCE-REPORT.public.md",
+      "bytes": 13845,
+      "sha256": "77396d7248466dc2f2a6bad2e2c855e8594cc12a98b2aba6e34ecb8e8b2e4532"
+    },
+    {
+      "path": "reference_runner-addendum/first-two-source-review/derivation.json",
+      "bytes": 1689,
+      "sha256": "ab13bfd833dcb0118c04bcead54ba172768ecd61ecc6d5bd614212bd74e0d1bc"
+    }
+  ],
+  "filesCopied": 59,
+  "providerLocatorScan": "passed",
+  "exceptions": "Historical nonportable scratch path in the MAC arithmetic receipt and executed script is retained and labeled, not treated as a private provider identifier."
+}

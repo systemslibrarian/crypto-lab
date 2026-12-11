@@ -2,14 +2,21 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "a20c1806344b001b7c1168775a2934ad48057541",
+    "mapBlob": "c9abc5b8f1b0b363ae25f48f8ee0ee77d4c4ccf2",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
-    "approvedTarget": null,
+    "approvedTarget": "2026.12.10.1",
     "migration": null
   },
-  "releases": [],
+  "releases": [
+    {
+      "id": "2026.12.10.1",
+      "packageRepo": "crypto-lab-hidden-bit",
+      "packageCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+      "pyodideVersion": "314.0.8"
+    }
+  ],
   "labs": [
     {
       "id": "aes-modes",
@@ -348,11 +355,11 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/",
       "order": 12,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "own; contract review pending",
+      "ownership": "own",
       "uiKind": "Distinguish",
       "level": "Advanced",
       "challenge": {
-        "state": "in-progress",
+        "state": "completed",
         "legacyAnchors": [
           "student-adversary",
           "attack-challenge"
@@ -360,7 +367,7 @@
         "blocker": null
       },
       "reading": {
-        "state": "completed-pending-recheck",
+        "state": "completed",
         "sectionSelector": "#lecture-reading",
         "papers": [
           {
@@ -397,11 +404,207 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "hidden-bit",
         "blocker": null
       },
-      "verifiedBuild": null,
+      "verifiedBuild": {
+        "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+        "assets": [
+          {
+            "path": "assets/exercises-Cx9WO7nK.js",
+            "sha256": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2",
+            "sha256": "7635422bd10ddbbcb0e0caa1154b928298f5c8319b8c00b30978d4395f4783ce"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff",
+            "sha256": "42da81a28bbcddda6768a25a4b3105ee291e69d5fa6c74747bc51bbc6718c538"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff",
+            "sha256": "55a3af5e5ba0f565b4e66149cfe077ba88ac42cc3f68650a901d58eadbf9cd9b"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2",
+            "sha256": "1d89462e86cb8e87e7e9d6f6635605bd7c3081baca6caaecee84916bf7b60edc"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2",
+            "sha256": "2b05a8695c7f9f4abd7178b279646a3b005a8ce57546bef6fd145f25d131e0aa"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff",
+            "sha256": "877b7b3177c22f6911f36888fb09f003d63c665e2185d3dbadea83130ecbb316"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff",
+            "sha256": "0e4a2393e8ed3185ae300e4a202b6d9149d47d8a0e5bb8f1d1db33e76b86ecd1"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2",
+            "sha256": "f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff",
+            "sha256": "eadb2c427859b185761380143d1f42187fd7cbd94704b543e4c76c6368fbab52"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2",
+            "sha256": "3febe5c7f22e4b07b4552738673c3dbe8bced2dc5f48b866edf7ccd9552d109a"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff",
+            "sha256": "d17413b646f918a8b52316b1bc909068b90687a638fbf7fecc5653b870c7714a"
+          },
+          {
+            "path": "assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2",
+            "sha256": "83109cdd4f8665b475dfc11d61bd44da328bf7e6eab3d3953d39c49b1b9f6015"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff",
+            "sha256": "328d50b6ece9ca25c46eea3e885ba497f6237f2fb84ef7b92f88e14a1a25e381"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+            "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff",
+            "sha256": "09f018c58556e5801ecc49d5b5275dcff4c73311c2af6b88e31c51d76d076a9d"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2",
+            "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+            "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff",
+            "sha256": "cb96282f22c6f19112856fd6e0b34e2baefaf4ca6551e851d58c5ab0aabcd2be"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2",
+            "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff",
+            "sha256": "f8ddaa0ab9d3c052c9fe035751c8214b7e0d59e6e7b69b045f8659c2fe4dced2"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2",
+            "sha256": "6bb06407c97584b0867a959e05e8874693bfeb8c317de190811c51598f2d99ea"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff",
+            "sha256": "ff5da89c3ee20d38359943b61a7aae9200d2a0f61cf95ca10a7cccef81da2ff5"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2",
+            "sha256": "32057cf50dd14bdb21a2c93766c4a2c43e4abe688ea3922df3203cac7751a98b"
+          },
+          {
+            "path": "assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff",
+            "sha256": "46249f4bc59bb78b3893d3a4ad39226d2f3fb66dfa21ccc21bda044a4a3c78c9"
+          },
+          {
+            "path": "assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2",
+            "sha256": "62632b6375305e70ddcafdd895218e6ae41a184fcd280a69c739460604ca00a9"
+          },
+          {
+            "path": "assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff",
+            "sha256": "bced561d991e3f81c150c08e71f7fa849fcbff523560f6059245f2edce19b600"
+          },
+          {
+            "path": "assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff",
+            "sha256": "755f62b418df17518aa0ea16b4232e546ce949a4ab7acc577071fa9be9e3dc88"
+          },
+          {
+            "path": "assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2",
+            "sha256": "781633d95de88040fb77141d1e65d928c87c0144691fbc74da5a64d137a7e910"
+          },
+          {
+            "path": "assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2",
+            "sha256": "51b74d53e106ba8a26dd33464b231a562069be2a234b923c115beb622e6f6bc6"
+          },
+          {
+            "path": "assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff",
+            "sha256": "e4c71658a1eebc5d2b50d801aa4450c94956da1342c2df261442d674ecb96f0e"
+          },
+          {
+            "path": "assets/index-BhD04GgI.js",
+            "sha256": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3"
+          },
+          {
+            "path": "assets/index-DQtn_OGZ.css",
+            "sha256": "bc50f4f772d1e746a05fa4fd3d9cb4db319076ad0baf4e2d4853e1b68ef5e7c5"
+          },
+          {
+            "path": "assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2",
+            "sha256": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2"
+          },
+          {
+            "path": "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+            "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+          },
+          {
+            "path": "assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2",
+            "sha256": "f0dcc9795666850cc4cd8d50d55c44d48d9103cc86f552b4a12f0793eb915840"
+          },
+          {
+            "path": "assets/runtime-C0FVApQx.js",
+            "sha256": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14"
+          },
+          {
+            "path": "assets/worksheets-B0iVuNaT.js",
+            "sha256": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+          },
+          {
+            "path": "assets/worksheets-C6ofOUkR.css",
+            "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd"
+          },
+          {
+            "path": "hidden-bit-python-kit.zip",
+            "sha256": "5c7f23725c2586a2934e5446db077f9f48fa496546d65e99ff33266fb9064e51"
+          },
+          {
+            "path": "index.html",
+            "sha256": "eba5bdc199226572c19adadca4d325d1b04f37a9ebbcaf96d3e1bdba2b88573e"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "worksheets/index.html",
+            "sha256": "7b359d1f8e362723132df8f70cd79702bf323a884ee0f2d94691554dee63814f"
+          },
+          {
+            "path": "worksheets/instructor.html",
+            "sha256": "a796d36794ad5def6b4b81c1d804b19ff4496f33a9ea0d7963ef5f924ad7c9d4"
+          }
+        ]
+      },
       "navigation": {
         "layout": "tabs",
         "heroSelector": ".cl-hero",
@@ -410,7 +613,7 @@
         "fullViewActiveSelector": null,
         "exhibitsSelector": null
       },
-      "componentRelease": null
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "oram-vault",
@@ -554,9 +757,9 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "privacy-pass",
-        "blocker": null
+        "blocker": "Owner decision requested: replace the pinned NO COMPUTABLE MATCH verdict with NO DIRECT POINT MATCH; one failed point-equality comparison is not a proof of VOPRF unlinkability. Preserve code, outcomes and vectors."
       },
       "verifiedBuild": null,
       "navigation": null,

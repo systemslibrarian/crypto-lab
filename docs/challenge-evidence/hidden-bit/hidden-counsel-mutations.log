@@ -1,0 +1,61 @@
+tree:           /workspace/scratch/a249087fa514/crypto-counsel
+crypto-compare: /workspace/scratch/a249087fa514/crypto-compare
+
+baseline: unmutated copy PASSES
+
+✓ M1   CAUGHT         crypto_lab_cryptanalysis_readme loses one demo line
+       - the crypto-lab catalog records list 268 demos across 8 sections and 1 under Related Projects but the corpus carries 270 demo entries — regenerate them with: node tools/corpus-sync.js overview --write
+✓ M2   CAUGHT         crypto_lab_cryptanalysis_readme truncated to 10 listed demos — the shape of the stale doc 2d4a0db replaced
+       - crypto_lab_readme says Cryptanalysis has 59 demos; crypto_lab_cryptanalysis_readme lists 10
+✓ M3   CAUGHT         crypto_lab_cryptanalysis_readme lists one demo name twice
+       - the crypto-lab catalog records list "Compression Leak" twice
+✓ M4   CAUGHT         crypto_lab_cryptanalysis_readme links a demo entry to a retired site (steg-arena), preserving its count and name
+       - corpus.json links to https://systemslibrarian.github.io/crypto-lab-steg-arena/, which is not the live site of any corpus demo
+✓ M5   CAUGHT         corpus.json loses the crypto_compare_readme reference doc
+       - corpus.json is missing required reference doc "crypto_compare_readme"
+✓ M6   CAUGHT         one corpus entry's Live Demo link repointed at the retired steg-arena
+       - corpus.json links to https://systemslibrarian.github.io/crypto-lab-steg-arena/, which is not the live site of any corpus demo
+✓ M7   CAUGHT         buildLinkRules()' corpus filter reverted to demo_crypto_lab_, dropping snow2 from the prompt
+       - generated system prompt "demo slugs" is missing 1: snow2
+✓ M8   CAUGHT         sourceChipHref()'s branch reverted the same way, sending snow2's chip to the crypto-compare homepage
+       - index.html sourceChipHref("demo_snow2") returns https://crypto-compare.systemslibrarian.dev/; that demo's live site is https://systemslibrarian.github.io/snow2/
+✓ M9   CAUGHT         crypto_compare_readme's linked-demo figure drifts from crypto-compare's own source
+       - crypto_compare_readme says 260 unique linked public demos; /workspace/scratch/a249087fa514/crypto-compare/src/data/demoResources.ts links 259
+✓ M10  CAUGHT         a second `const systemPrompt` template appended below the real one, carrying a frozen slug list
+       - could not run index.html's script headlessly: found 2 `const systemPrompt` declarations in file:///tmp/crypto-counsel-mut-M10-C0E60u/index.html, expected exactly 1 — the harness can only render one, so every extra one is a prompt nobody checked. Delete the extras, or make the harness pick deliberately
+✓ M11  CAUGHT         a decoy template ABOVE the real one, with the real one's slug list frozen
+       - could not run index.html's script headlessly: found 2 `const systemPrompt` declarations in file:///tmp/crypto-counsel-mut-M11-grAm0A/index.html, expected exactly 1 — the harness can only render one, so every extra one is a prompt nobody checked. Delete the extras, or make the harness pick deliberately
+✓ M12  CAUGHT         a "LEGACY demo slugs: " line (colon-SPACE) inside the real template, listing steg-arena
+       - generated system prompt carries 2 lines whose label matches /[^:]*demo slugs[^:]*/i (demo slugs | LEGACY demo slugs) — there must be exactly one, generated from the corpus
+✓ M13  CAUGHT         a second `const systemPrompt` template with a trailing `// frozen legacy copy` comment after the `;`
+       - could not run index.html's script headlessly: found 2 `const systemPrompt` declarations in file:///tmp/crypto-counsel-mut-M13-ZXA0oj/index.html, expected exactly 1 — the harness can only render one, so every extra one is a prompt nobody checked. Delete the extras, or make the harness pick deliberately
+✓ M14  CAUGHT         a "LEGACY demo slugs:" line with NO space after the colon inside the real template, listing steg-arena
+       - generated system prompt carries 2 lines whose label matches /[^:]*demo slugs[^:]*/i (demo slugs | LEGACY demo slugs) — there must be exactly one, generated from the corpus
+✓ M15  CAUGHT         a second `const systemPrompt` template written with TWO spaces after `const`
+       - could not run index.html's script headlessly: found 2 `const systemPrompt` declarations in file:///tmp/crypto-counsel-mut-M15-3yAPyq/index.html, expected exactly 1 — the harness can only render one, so every extra one is a prompt nobody checked. Delete the extras, or make the harness pick deliberately
+✓ M16  CAUGHT         a second `const systemPrompt` template with a line break between `=` and the backtick
+       - could not run index.html's script headlessly: found 2 `const systemPrompt` declarations in file:///tmp/crypto-counsel-mut-M16-iVfz63/index.html, expected exactly 1 — the harness can only render one, so every extra one is a prompt nobody checked. Delete the extras, or make the harness pick deliberately
+✓ M17  CAUGHT         a second `const systemPrompt` template with a line break between `const` and the identifier
+       - could not run index.html's script headlessly: found 2 `const systemPrompt` declarations in file:///tmp/crypto-counsel-mut-M17-Ynbd3d/index.html, expected exactly 1 — the harness can only render one, so every extra one is a prompt nobody checked. Delete the extras, or make the harness pick deliberately
+✓ M18  CAUGHT         a second `<script type="module">` block holding its own `const systemPrompt` and a frozen slug list
+       - could not run index.html's script headlessly: expected exactly one inline <script> block in file:///tmp/crypto-counsel-mut-M18-NZzKWw/index.html, found 2 — every <script> is counted whatever attributes it carries, and only blocks with a src= (which have no inline body) are skipped, because a second block executes in the browser and would be a prompt nothing here reads. The harness must run the whole app script, so update app-runtime.mjs deliberately
+✓ M19  CAUGHT         a second `const systemPrompt` whose identifier is spelled with a unicode escape (`\u0073ystemPrompt`)
+       - could not run index.html's script headlessly: found 2 `const systemPrompt` declarations in file:///tmp/crypto-counsel-mut-M19-Bg4Pbn/index.html, expected exactly 1 — the harness can only render one, so every extra one is a prompt nobody checked. Delete the extras, or make the harness pick deliberately
+✓ M20  CAUGHT         a "LEGACY demo slugs：" line (FULLWIDTH colon) inside the real template, listing steg-arena
+       - generated system prompt carries 2 lines whose label matches /[^:]*demo slugs[^:]*/i (demo slugs | LEGACY demo slugs) — there must be exactly one, generated from the corpus
+✓ M21  CAUGHT         a "demo slugs (legacy): " line inside the real template, listing steg-arena
+       - generated system prompt carries 2 lines whose label matches /[^:]*demo slugs[^:]*/i (demo slugs | demo slugs (legacy)) — there must be exactly one, generated from the corpus
+✓ M22  CAUGHT         a "LEGACY category slugs: " line inside the real template
+       - generated system prompt carries 2 lines whose label matches /[^:]*category slugs[^:]*/i (category slugs | LEGACY category slugs) — there must be exactly one, generated from the corpus
+✓ M23  CAUGHT         hub README source chip incorrectly cites crypto-compare
+       - index.html sourceChipHref("crypto_lab_readme") returns https://crypto-compare.systemslibrarian.dev/; README evidence must link to its own repository README
+✓ M24  CAUGHT         retrieval truncates demo teaching limits after 600 characters
+       - WEP Crack retrieval must retain its complete teaching limits, not only the introduction
+✓ M25  CAUGHT         a demo entry is dropped from All Demos and NOT added to Related Projects — what the widened count must still catch
+       - the crypto-lab catalog records list 268 demos across 8 sections and 1 under Related Projects but the corpus carries 270 demo entries — regenerate them with: node tools/corpus-sync.js overview --write
+✓ M26  CAUGHT         Snow 2 is listed under BOTH All Demos and Related Projects — the move done as an addition
+       - the crypto-lab catalog records list 270 demos across 8 sections and 1 under Related Projects but the corpus carries 270 demo entries — regenerate them with: node tools/corpus-sync.js overview --write
+✓ M27  CAUGHT         Snow 2's Related Projects line loses its URL, so the slug matcher sees nothing — must fail CLOSED, not count it anyway
+       - the crypto-lab catalog records list 269 demos across 8 sections and 0 under Related Projects but the corpus carries 270 demo entries — regenerate them with: node tools/corpus-sync.js overview --write
+
+✓ all 27 mutation(s) caught

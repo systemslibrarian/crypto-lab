@@ -1,0 +1,1570 @@
+{
+  "recordedAt": "2026-12-11T00:00:49.483Z",
+  "methodology": "Actual initial local production-page requests; byte/compression comparison is calculated separately from the corresponding files. Contrast uses actual rendered states and composited ancestor surfaces. No timing claim.",
+  "pages": [
+    {
+      "label": "baseline",
+      "sourceDirectory": "/workspace/scratch/a249087fa514/investigation/implementation/hidden-baseline-source",
+      "initialRequests": [
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/index-NJVmQ3Ry.js",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/exercises-DiZU3v5q.js",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/index-Dl56Xo-Z.css",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2"
+      ],
+      "initialLocalFiles": [
+        "index.html",
+        "assets/index-NJVmQ3Ry.js",
+        "assets/exercises-DiZU3v5q.js",
+        "assets/index-Dl56Xo-Z.css",
+        "assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+        "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+        "assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+        "assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2"
+      ],
+      "initialPythonRequests": [],
+      "pageErrors": []
+    },
+    {
+      "label": "migrated",
+      "sourceDirectory": "/workspace/scratch/a249087fa514/crypto-lab-hidden-bit",
+      "initialRequests": [
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/index-BhD04GgI.js",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/exercises-Cx9WO7nK.js",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/index-DQtn_OGZ.css",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2"
+      ],
+      "initialLocalFiles": [
+        "index.html",
+        "assets/index-BhD04GgI.js",
+        "assets/exercises-Cx9WO7nK.js",
+        "assets/index-DQtn_OGZ.css",
+        "assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+        "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+        "assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+        "assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2"
+      ],
+      "initialPythonRequests": [],
+      "pageErrors": []
+    },
+    {
+      "label": "migrated-states",
+      "systemPreference": "dark",
+      "width": {
+        "viewport": 380,
+        "document": 380
+      },
+      "runtimeRequests": [
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/runtime-C0FVApQx.js",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/pyodide.mjs",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/pyodide.asm.mjs",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/pyodide.asm.wasm",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/python_stdlib.zip",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/pyodide-lock.json"
+      ],
+      "readingRelease": "2026.12.10.1"
+    },
+    {
+      "label": "migrated-states",
+      "systemPreference": "light",
+      "width": {
+        "viewport": 380,
+        "document": 380
+      },
+      "runtimeRequests": [
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/assets/runtime-C0FVApQx.js",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/pyodide.mjs",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/pyodide.asm.mjs",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/pyodide.asm.wasm",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/python_stdlib.zip",
+        "http://127.0.0.1:4667/crypto-lab-hidden-bit/pyodide/pyodide-lock.json"
+      ],
+      "readingRelease": "2026.12.10.1"
+    }
+  ],
+  "contrast": [
+    {
+      "state": "ready",
+      "systemPreference": "dark",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "READY TO WRITE",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Start with a prediction, then replace the starter with your own test.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "NO COMPLETED GAME",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "Step one to inspect a query and response.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "running",
+      "systemPreference": "dark",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "…",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "EXPERIMENT RUNNING",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Preparing an isolated code runtime. Private challenger state stays outside your program.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "NO COMPLETED GAME",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "Step one to inspect a query and response.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "met",
+      "systemPreference": "dark",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "✓",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "ONE GAME COMPLETED",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Read the committed answer and oracle transcript below, then run a batch to estimate the attack’s per",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "✓",
+          "foreground": "rgb(98, 217, 160)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 8.595117918159422,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "GUESS MATCHED THE WORLD",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "The program returned 1; the hidden bit was 1 (real construction).",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "retired-after-edit",
+      "systemPreference": "dark",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "↻",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            48,
+            37,
+            16,
+            1
+          ],
+          "ratio": 13.127472820951008,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "RESULT RETIRED",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            48,
+            37,
+            16,
+            1
+          ],
+          "ratio": 13.127472820951008,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "The construction, code, or experiment settings changed. Run again to measure this version.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            48,
+            37,
+            16,
+            1
+          ],
+          "ratio": 13.127472820951008,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "NO COMPLETED GAME",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "Step one to inspect a query and response.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "missed",
+      "systemPreference": "dark",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "✓",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "ONE GAME COMPLETED",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Read the committed answer and oracle transcript below, then run a batch to estimate the attack’s per",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "×",
+          "foreground": "rgb(255, 200, 87)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 9.817098294657436,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "GUESS DID NOT MATCH",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "The program returned 1; the hidden bit was 0 (random function).",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "error",
+      "systemPreference": "dark",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "!",
+          "foreground": "rgb(255, 217, 213)",
+          "surface": [
+            50,
+            24,
+            21,
+            1
+          ],
+          "ratio": 12.636370675366594,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "RUN DID NOT COMPLETE",
+          "foreground": "rgb(255, 217, 213)",
+          "surface": [
+            50,
+            24,
+            21,
+            1
+          ],
+          "ratio": 12.636370675366594,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Line 2: RuntimeError: contrast evidence The failed game is recorded as an error. Correct the code or",
+          "foreground": "rgb(255, 217, 213)",
+          "surface": [
+            50,
+            24,
+            21,
+            1
+          ],
+          "ratio": 12.636370675366594,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "NO COMPLETED GAME",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "Step one to inspect a query and response.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "ready",
+      "systemPreference": "light",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "READY TO WRITE",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Start with a prediction, then replace the starter with your own test.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "NO COMPLETED GAME",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "Step one to inspect a query and response.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "running",
+      "systemPreference": "light",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "…",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "STARTING PYTHON",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Downloading and starting Python in an isolated worker (about 13 MB before transfer compression, firs",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "NO COMPLETED GAME",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "Step one to inspect a query and response.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "met",
+      "systemPreference": "light",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "✓",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "ONE GAME COMPLETED",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Read the committed answer and oracle transcript below, then run a batch to estimate the attack’s per",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "✓",
+          "foreground": "rgb(98, 217, 160)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 8.595117918159422,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "GUESS MATCHED THE WORLD",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "The program returned 1; the hidden bit was 1 (real construction).",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "retired-after-edit",
+      "systemPreference": "light",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "↻",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            48,
+            37,
+            16,
+            1
+          ],
+          "ratio": 13.127472820951008,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "RESULT RETIRED",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            48,
+            37,
+            16,
+            1
+          ],
+          "ratio": 13.127472820951008,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "The construction, code, or experiment settings changed. Run again to measure this version.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            48,
+            37,
+            16,
+            1
+          ],
+          "ratio": 13.127472820951008,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "NO COMPLETED GAME",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "Step one to inspect a query and response.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "missed",
+      "systemPreference": "light",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "✓",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "ONE GAME COMPLETED",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Read the committed answer and oracle transcript below, then run a batch to estimate the attack’s per",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "×",
+          "foreground": "rgb(255, 200, 87)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 9.817098294657436,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "GUESS DID NOT MATCH",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "The program returned 0; the hidden bit was 1 (real construction).",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    },
+    {
+      "state": "error",
+      "systemPreference": "light",
+      "rows": [
+        {
+          "selector": ".challenge-callout a",
+          "text": "🎯 Challenge — write your own attack in Python and measure it →",
+          "foreground": "rgb(255, 118, 80)",
+          "surface": [
+            17,
+            17,
+            15,
+            1
+          ],
+          "ratio": 7.164576372187367,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-kind",
+          "text": "Distinguish",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": ".challenge-level",
+          "text": "Advanced",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            31.11764705882353,
+            30.176470588235293,
+            26.294117647058822,
+            1
+          ],
+          "ratio": 14.547891038317095,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state-icon",
+          "text": "!",
+          "foreground": "rgb(255, 217, 213)",
+          "surface": [
+            50,
+            24,
+            21,
+            1
+          ],
+          "ratio": 12.636370675366594,
+          "required": 3
+        },
+        {
+          "selector": "#student-state strong",
+          "text": "RUN DID NOT COMPLETE",
+          "foreground": "rgb(255, 217, 213)",
+          "surface": [
+            50,
+            24,
+            21,
+            1
+          ],
+          "ratio": 12.636370675366594,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-state p",
+          "text": "Line 2: RuntimeError: contrast evidence The failed game is recorded as an error. Correct the code or",
+          "foreground": "rgb(255, 217, 213)",
+          "surface": [
+            50,
+            24,
+            21,
+            1
+          ],
+          "ratio": 12.636370675366594,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial-icon",
+          "text": "○",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 3
+        },
+        {
+          "selector": "#student-trial strong",
+          "text": "NO COMPLETED GAME",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        },
+        {
+          "selector": "#student-trial p",
+          "text": "Step one to inspect a query and response.",
+          "foreground": "rgb(245, 239, 228)",
+          "surface": [
+            40,
+            38,
+            34,
+            1
+          ],
+          "ratio": 13.195611054508438,
+          "required": 4.5
+        }
+      ]
+    }
+  ]
+}

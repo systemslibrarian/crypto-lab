@@ -4,6 +4,8 @@ Run `node tools/challenge-check.js` from a full hub checkout. Add `--json path/t
 
 An exit code of zero can accompany **PARTIAL** during the rollout. That means the declared completed subset passed and the outstanding work remains listed. It does not certify the fleet. `node tools/challenge-check.js --final` additionally requires every required track to be complete, every decision to be resolved, and every required deployment to use the approved target release.
 
+If the execution environment requires its supplied network proxy, set `CRYPTO_LAB_BROWSER_PROXY` to that proxy origin before running the command. The default launch is unchanged when it is unset. Chromium must trust the environment's supplied CA normally; the checker never disables certificate validation. This option changes transport only, keeps the canonical live URLs and every assertion, and records only whether a proxy was configured. Proxy addresses and credentials do not enter the report.
+
 ## Three independent tracks
 
 The checker reports Challenge, Further reading, and Accuracy pass separately. All 269 mapped labs remain in the denominator, including Lattice Builder. `NONE` exempts only the Challenge track; those labs still require reading and accuracy work. The 19 initially recorded implementations remain identifiable from the immutable baseline inventory and cannot be relabelled as unbuilt work.

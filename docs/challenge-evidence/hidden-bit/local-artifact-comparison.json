@@ -1,0 +1,8 @@
+{
+  "scope": "Local final application build versus downloaded final CI artifact; no live inference",
+  "localFiles": 48,
+  "ciFiles": 48,
+  "differences": [],
+  "matches": true,
+  "ciCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+}

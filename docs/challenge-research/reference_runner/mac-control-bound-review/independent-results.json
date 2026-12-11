@@ -1,0 +1,49 @@
+{
+  "scope": "Independent algebra and exact rational evaluation only; not product tests, not AES measurements, not a general mode-security theorem",
+  "productImports": [],
+  "a6SmallFieldExhaustive": [
+    {
+      "a": 0,
+      "permutations": 24,
+      "originPairs": 16,
+      "cases": 384,
+      "acceptances": 96,
+      "exactAverage": "1/4"
+    },
+    {
+      "a": 1,
+      "permutations": 24,
+      "originPairs": 16,
+      "cases": 384,
+      "acceptances": 96,
+      "exactAverage": "1/4"
+    },
+    {
+      "a": 2,
+      "permutations": 24,
+      "originPairs": 16,
+      "cases": 384,
+      "acceptances": 96,
+      "exactAverage": "1/4"
+    },
+    {
+      "a": 3,
+      "permutations": 24,
+      "originPairs": 16,
+      "cases": 384,
+      "acceptances": 96,
+      "exactAverage": "1/4"
+    }
+  ],
+  "a8BlockIndexingCases": 4096,
+  "a8ExplicitAndIncidentalNonceCoincidenceCases": 63,
+  "a8AcceptanceEquationMatchedEveryCase": true,
+  "q": "340282366920938463463374607431768211456",
+  "a6IndependentIdealPermutations": "2.9387358770557187699218413430556141945466638919302188037718792656960431486368179E-39",
+  "a8IndependentIdealPermutationsUpperBound": "9.1100812188727281867577081634724040031499295437362827372952983755796563180300038E-38",
+  "a8UpperBoundTimesQ": "31.000000000000000000000000000000000000188079096131566001274997845955559308453456",
+  "a8LessThan32OverQ": true,
+  "a6A8CurrentStatisticalPlanContribution": "1.1167196332811731325702997103611333939343648563837956789056108391951271033526950E-34",
+  "modelQualification": "E and R are independent uniform permutations. Real AES needs an explicitly stated two-instance PRP reduction; if using a keyed ideal cipher conditioned on unequal sampled keys, add at most 1/q per game for key equality unless that effect is already included in the PRP gap.",
+  "passed": true
+}

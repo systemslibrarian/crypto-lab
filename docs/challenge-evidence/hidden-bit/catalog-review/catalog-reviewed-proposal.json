@@ -1,0 +1,59 @@
+{
+  "crypto-lab-hidden-bit": {
+    "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "range": "b70969fc88ded0ca8c983a9d1874f720072fbbd8..b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "reviewed": "2026-12-10",
+    "reason": "First catalog source review for Hidden Bit, pinned to the exact b70969fc88ded0ca8c983a9d1874f720072fbbd8 tree. The degenerate range records a first review, not a claimed historical diff. Reviewed executable TS/JS primitive and adversary paths, visible KAT dispatch, reference meanings, and Python primitive/game source plus language inventory. No repository or catalog was changed by the reviewer.",
+    "add": [
+      "AES@src/game/lecture/primitives.ts:12",
+      "AES-CBC@src/schemes/aes-modes.ts:37",
+      "AES-CTR@src/schemes/aes-modes.ts:47",
+      "AES-ECB@src/schemes/aes-modes.ts:30",
+      "AES-GCM@src/schemes/aes-modes.ts:59",
+      "Davies-Meyer@src/game/lecture/exercises.ts:268",
+      "DES@src/game/lecture/des/des.ts:176",
+      "Diffie-Hellman@src/reduction/ddh.ts:74",
+      "ECDSA@src/schemes/ecdsa.ts:12",
+      "Ed25519@src/schemes/ed25519.ts:8",
+      "ElGamal@src/schemes/elgamal.ts:51",
+      "FF1@src/game/lecture/exercises.ts:187",
+      "Hash-to-curve@src/schemes/elgamal.ts:29",
+      "HMAC@src/game/lecture/primitives.ts:32",
+      "P-256@src/kats.ts:22",
+      "ristretto255@src/schemes/elgamal.ts:50",
+      "RSA@src/schemes/rsa-textbook.ts:84",
+      "RSA-OAEP@src/schemes/rsa-oaep.ts:11",
+      "RSA-PSS@src/schemes/rsa-pss.ts:7",
+      "secp256k1@src/schemes/ecdsa.ts:12",
+      "SHA-256@src/game/lecture/primitives.ts:27"
+    ],
+    "addAttacks": [
+      "Birthday bound@src/game/lecture/exercises.ts:138",
+      "Chosen-ciphertext attack@src/adversaries/cca-elgamal.ts:22",
+      "Chosen-plaintext attack@src/adversaries/beast.ts:23",
+      "Ciphertext malleability@src/adversaries/cca-elgamal.ts:18",
+      "Signature malleability@src/adversaries/ecdsa-high-s.ts:26",
+      "Collision attack@src/game/tcr.ts:442",
+      "Brute force@src/game/tcr.ts:449"
+    ],
+    "remove": [
+      "CRC-32",
+      "Nonce reuse"
+    ],
+    "removeReferences": [
+      "CRC-32",
+      "AES-SIV",
+      "Simon"
+    ],
+    "removeCommentOnly": [
+      "3DES",
+      "AES-XTS",
+      "CMAC"
+    ],
+    "covered": [
+      "Python"
+    ],
+    "implementation": "WebCrypto / @noble / TypeScript / Python cryptography",
+    "note": "Preserve all twenty genuine algorithms from the raw scan and promote AES-ECB from a mention to its actual encryption call: twenty-one algorithms. Preserve the five genuine scanned attacks with precise execution anchors and add the executed toy collision and exhaustive-scan attacks: seven attack concepts. CRC-32 is only the Vite Python-kit ZIP checksum, not a teaching exhibit; Nonce reuse is a consumer-lab name in shared-package documentation, not an executed Hidden Bit attack. Predictable/chained CBC IVs and a fixed secret DCM origin are not evidence that a repeated public nonce is used. P-256 is a visible boot-time RFC 6979 KAT and is retained; the malleability game itself uses secp256k1. FF1 is real encryption and the H6 distinguisher is generic PRP/PRF switching, not a cryptanalytic FF1 break. DDH is live group algebra, not a network protocol. Python crypto-bearing source mirrors H1–H15: cryptography supplies AES and single DES through equal TripleDES subkeys; hashlib/hmac supply SHA-256/HMAC; local code supplies FF1, GF arithmetic and DCM. The browser Python runner invokes the parent-side game, and the remaining Python inventory consists of helpers, entry points, starters/solutions, tests and evidence tools. This covers the algorithm census, not a new full Python security audit. Settle 3DES as single-DES provider spelling; settle CMAC and AES-XTS comment-only observations while retaining their genuine doubling/subkey references. Remove AES-SIV because the citation is to the different AES-GCM-SIV construction, and Simon because it is a paper author. Retain Goldwasser–Micali only for the explicitly cited 1984 foundational paper, ML-KEM only for its explicit out-of-scope sibling reference, and SHA-512 only for the disclosed hash-to-group dependency. Current README ciphertext/signature malleability explanations are lines 51/53; execution anchors avoid those shifted prose lines. No tests, builds, mutations, deployment or live checks are claimed by this source-review entry."
+  }
+}

@@ -446,6 +446,23 @@ function readInputs(root) {
   return { ...readCurrentInputs(root), previousManifests: previousManifests(root) };
 }
 
+function browserLaunchOptions(env = process.env) {
+  const setting = env.CRYPTO_LAB_BROWSER_PROXY;
+  if (!setting) return {};
+  // Some execution environments require their supplied egress proxy. This
+  // changes only transport: normal certificate checks and all live assertions
+  // remain enabled. Never echo a proxy URL, which may contain credentials.
+  try {
+    const url = new URL(setting);
+    if (!['http:', 'https:', 'socks5:'].includes(url.protocol)
+        || !url.hostname || !['', '/'].includes(url.pathname) || url.search || url.hash) throw new Error();
+    return { proxy: { server: `${url.protocol}//${url.host}`,
+      ...(url.username || url.password ? { username: decodeURIComponent(url.username), password: decodeURIComponent(url.password) } : {}) } };
+  } catch {
+    throw new Error('CRYPTO_LAB_BROWSER_PROXY must be an HTTP, HTTPS or SOCKS5 proxy origin, without a path, query or fragment.');
+  }
+}
+
 async function main(argv) {
   const root = path.resolve(__dirname, '..');
   let jsonPath = null; let final = false;
@@ -460,7 +477,7 @@ async function main(argv) {
   if (!validation.errors.length) {
     const due = input.manifest.labs.filter((lab) => lab.challenge.state === 'completed' || lab.reading.state === 'completed');
     if (due.length) {
-      const { chromium } = require('playwright'); const browser = await chromium.launch();
+      const { chromium } = require('playwright'); const browser = await chromium.launch(browserLaunchOptions());
       try {
         for (const lab of due) {
           console.log(`READ live: ${lab.url} (${lab.id})`);
@@ -470,7 +487,7 @@ async function main(argv) {
       } finally { await browser.close(); }
     }
   }
-  const report = { recordedAt: new Date().toISOString(), mapBlob: blobId(input.mapText),
+  const report = { recordedAt: new Date().toISOString(), proxyConfigured: Boolean(process.env.CRYPTO_LAB_BROWSER_PROXY), mapBlob: blobId(input.mapText),
     manifestSha256: sha256(input.manifestText), checkerSha256: sha256(fs.readFileSync(__filename)),
     ...summarise(input.manifest, validation), live };
   for (const track of TRACKS) {
@@ -487,5 +504,5 @@ async function main(argv) {
   return report.failures.length || (final && !report.fleetComplete) ? 1 : 0;
 }
 
-module.exports = { DENOMINATOR, KINDS, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, main };
+module.exports = { DENOMINATOR, KINDS, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => { console.error(error.message); process.exitCode = 1; });

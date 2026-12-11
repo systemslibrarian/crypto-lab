@@ -13,6 +13,31 @@ const fs = require('node:fs');
 const path = require('node:path');
 const c = require('../tools/challenge-check.js');
 
+test('browser transport stays unchanged unless a proxy is explicitly configured', () => {
+  assert.deepEqual(c.browserLaunchOptions({}), {});
+  assert.deepEqual(c.browserLaunchOptions({ HTTPS_PROXY: 'http://unselected.invalid:8080' }), {});
+  assert.deepEqual(c.browserLaunchOptions({ CRYPTO_LAB_BROWSER_PROXY: 'http://proxy.example:8080' }), { proxy: { server: 'http://proxy.example:8080' } });
+});
+
+test('browser proxy preserves host and authentication without disabling certificate checks', () => {
+  assert.deepEqual(c.browserLaunchOptions({ CRYPTO_LAB_BROWSER_PROXY: 'https://user%40example:synthetic%3Apassword@proxy.example:8443/' }), {
+    proxy: { server: 'https://proxy.example:8443', username: 'user@example', password: 'synthetic:password' },
+  });
+  assert.deepEqual(c.browserLaunchOptions({ CRYPTO_LAB_BROWSER_PROXY: 'socks5://[::1]:1080' }), { proxy: { server: 'socks5://[::1]:1080' } });
+  assert.deepEqual(c.browserLaunchOptions({ CRYPTO_LAB_BROWSER_PROXY: 'http://:synthetic@proxy.example' }), { proxy: { server: 'http://proxy.example', username: '', password: 'synthetic' } });
+});
+
+test('invalid proxy settings fail with an explanation that does not disclose the supplied URL', () => {
+  for (const setting of ['not-a-url', 'ftp://secret@proxy.example', 'http://proxy.example/path', 'http://proxy.example/?secret=1', 'http://proxy.example/#secret', 'http://user%ZZ:secret@proxy.example']) {
+    assert.throws(() => c.browserLaunchOptions({ CRYPTO_LAB_BROWSER_PROXY: setting }), (error) => {
+      assert.match(error.message, /^CRYPTO_LAB_BROWSER_PROXY must be/);
+      assert.ok(!error.message.includes(setting));
+      assert.ok(!error.message.includes('secret'));
+      return true;
+    });
+  }
+});
+
 // The override permits testing this proposal without copying it into the hub.
 // It exists only in this test harness, never in the production checker CLI.
 const hub = process.env.CHALLENGE_CHECK_TEST_HUB_ROOT || path.resolve(__dirname, '..');

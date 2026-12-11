@@ -1,0 +1,44 @@
+{
+  "scope": "Candidate expected profile only; no completed or deployed state is asserted",
+  "id": "hidden-bit",
+  "repo": "crypto-lab-hidden-bit",
+  "title": "Hidden Bit",
+  "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/",
+  "level": "Advanced",
+  "uiKind": "Distinguish",
+  "componentRelease": "2026.12.10.1",
+  "pyodideVersion": "314.0.8",
+  "legacyAnchors": ["student-adversary", "attack-challenge"],
+  "navigation": {
+    "layout": "tabs",
+    "heroSelector": ".cl-hero",
+    "tabSelector": "#tab-student",
+    "views": [],
+    "fullViewActiveSelector": null,
+    "exhibitsSelector": null
+  },
+  "reading": {
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {"paperId": "CL19015", "doi": "10.1137/0217022", "officialUrl": null, "crossrefCheckedOn": "2026-12-10"},
+      {"paperId": "CL394", "doi": "10.1145/2976749.2978390", "officialUrl": null, "crossrefCheckedOn": "2026-12-10"},
+      {"paperId": "CL18215", "doi": "10.1109/SFCS.1997.646128", "officialUrl": null, "crossrefCheckedOn": "2026-12-10"},
+      {"paperId": "EP2002-0066", "doi": "10.1007/3-540-45708-9_21", "officialUrl": null, "crossrefCheckedOn": "2026-12-10"},
+      {"paperId": "EP2000-0039", "doi": "10.1007/3-540-44987-6_32", "officialUrl": null, "crossrefCheckedOn": "2026-12-10"}
+    ]
+  },
+  "worksheetDoiOrder": [
+    "10.1137/0217022",
+    "10.1145/2976749.2978390",
+    "10.1109/SFCS.1997.646128",
+    "10.1007/3-540-44987-6_32",
+    "10.1007/3-540-45708-9_21"
+  ],
+  "requiredRuntimePaths": [
+    "pyodide/pyodide.mjs",
+    "pyodide/pyodide.asm.mjs",
+    "pyodide/pyodide.asm.wasm",
+    "pyodide/pyodide-lock.json",
+    "pyodide/python_stdlib.zip"
+  ]
+}

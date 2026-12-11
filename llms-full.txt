@@ -390,11 +390,11 @@ Fold two proofs into one: combining two satisfying R1CS instances leaves a compu
 - Categories: ATTACKS
 - Topic: Security Games
 - Tags: IND-CPA, EUF-CMA, PRP/PRF Switching, DDH Reduction, Multi-Key Toy, Adjacent Hybrids, Goldreich–Levin, Target Collision
-- Implements: AES, AES-CBC, AES-CTR, AES-GCM, Diffie-Hellman, ECDSA, Ed25519, ElGamal, Hash-to-curve, P-256, ristretto255, RSA, RSA-OAEP, RSA-PSS, secp256k1, SHA-256
+- Implements: AES, AES-CBC, AES-CTR, AES-ECB, AES-GCM, Davies-Meyer, DES, Diffie-Hellman, ECDSA, Ed25519, ElGamal, FF1, Hash-to-curve, HMAC, P-256, ristretto255, RSA, RSA-OAEP, RSA-PSS, secp256k1, SHA-256
 - Standards bodies: IETF, NIST, SECG
 - Added: 2026-09-11
 
-Test selected security games, trace an AES-based GGM tree, account for adjacent AES hybrids, run a bounded hard-core-predicate reconstruction, and compare target-before-key with key-first collision games. Each result states its attacker, assumptions and scope.
+Test selected security games, trace an AES-based GGM tree, account for adjacent AES hybrids, run a bounded hard-core-predicate reconstruction, and compare target-before-key with key-first collision games. Write bounded Python adversaries and collision programs in the Challenge. Each result states its attacker, assumptions and scope.
 
 ### Drift Key
 

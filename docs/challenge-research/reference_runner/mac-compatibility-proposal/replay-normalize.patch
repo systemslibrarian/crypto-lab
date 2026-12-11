@@ -1,0 +1,42 @@
+--- a/src/challenge/lecture/exercises.ts
++++ b/src/challenge/lecture/exercises.ts
+@@ -61,7 +61,7 @@
+     },
+     judge: async ({ message, tag }, log) => {
+       // Freshness is byte equality with every message the tag oracle saw.
+-      const fresh = !log.some((entry) => entry.method === 'tag' && entry.input instanceof Uint8Array && equalTag(entry.input, message));
++      const fresh = !log.some((entry) => entry.method === 'tag' && equalTag(readBytes(entry.input, 'previous tag query', mac.messageRule), message));
+       const accepted = fresh ? equalTag(await mac.tag(message), tag) : false;
+       const won = fresh && accepted;
+       return {
+--- a/src/challenge/lecture/lecture.test.ts
++++ b/src/challenge/lecture/lecture.test.ts
+@@ -130,6 +130,28 @@
+     expect(result).toEqual({ won: false, title: 'REPLAY DOES NOT WIN' });
+   });
+ 
++  it('message freshness uses the same bytes for typed and ordinary-array queries and answers', async () => {
++    for (const id of ['cbc-mac-variable', 'ecbc-same-key', 'cbc-mac-count-appended', 'ecbc-zero-padding', 'secret-prefix-sha256']) {
++      for (const variant of ['weak', 'sound'] as const) {
++        for (const arrayQuery of [false, true]) {
++          for (const arrayAnswer of [false, true]) {
++            const game = create(id, variant);
++            try {
++              const message = new Uint8Array(16).fill(0x23);
++              const tag = await game.oracles.tag!(arrayQuery ? [...message] : message) as Uint8Array;
++              const answer = arrayAnswer ? { message: [...message], tag: [...tag] } : { message, tag };
++              const result = await game.finish(game.parseResult(answer));
++              const label = `${id}/${variant}/query=${arrayQuery ? 'Array' : 'Uint8Array'}/answer=${arrayAnswer ? 'Array' : 'Uint8Array'}`;
++              expect(result.won, label).toBe(false);
++              expect(result.title, label).toBe('REPLAY DOES NOT WIN');
++              expect(result.queries, label).toHaveLength(1);
++            } finally { game.dispose?.(); }
++          }
++        }
++      }
++    }
++  });
++
+   it('submitting a ciphertext the oracle returned is a replay, not a win', async () => {
+     for (const id of ['cbc-zero-block', 'etm-iv-unauthenticated']) {
+       const result = await play('async function attack(oracle) { return { ciphertext: await oracle.encrypt(bytes(16)) }; }', create(id));

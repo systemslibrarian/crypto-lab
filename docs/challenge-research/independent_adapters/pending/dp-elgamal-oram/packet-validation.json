@@ -1,0 +1,43 @@
+{
+  "scope": "Independent arithmetic, bounded actual existing-module fixtures, source hashes and proposed Python ASTs. No new Challenge adapter or full/browser suite.",
+  "snapshot_files_verified": 187,
+  "screenings": 60,
+  "selected_saved_sources": 12,
+  "official_external_sources": 4,
+  "prior_findings": 17,
+  "python_syntax": [
+    {
+      "path": "proposed-python/dp_solution.py",
+      "sha256": "b540f1725bedc142ff3308782390ccca28cedb766c7347bbcc8fdacbddaad36f",
+      "syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/dp_starter.py",
+      "sha256": "ce55f7bc07339777c7f50b0ee66b44c2f40e5f909e8bf731d14e084e8d874ea4",
+      "syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/elgamal_solution.py",
+      "sha256": "696844401d7fc7d87ece98bb7de612e88eb7b7653420181c58a4d7a98e8ec8d6",
+      "syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/elgamal_starter.py",
+      "sha256": "a8eee6f9fbbbafeef6ec85146de010be5f3f0191c05d25a7344e6373dfc43b7f",
+      "syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/oram_solution.py",
+      "sha256": "ef15117d4b8fbf8e35dba1cdaa8abf1eba250005ec978942036c4f1527c438c7",
+      "syntax_parsed": true
+    },
+    {
+      "path": "proposed-python/oram_starter.py",
+      "sha256": "0f741d6138acf9b0f5bb19b389d2f9967557d43a6384afb0efdba27f02263d32",
+      "syntax_parsed": true
+    }
+  ],
+  "module_result_sha256": "3c2444046bddae90c02196c00fce778fe94e974ca0b0c747baf98e4dff28a9a8",
+  "fixture_sha256": "489cc4536ae057e9cd0e6e3db67518b34a7c1448856d90bf628fb27bc348827a",
+  "harness_note": "Initial Node run had a test-harness CryptoKey export assumption; corrected to the actual global Node constructor. No production defect or algorithm change resulted. Final fixed checks passed."
+}

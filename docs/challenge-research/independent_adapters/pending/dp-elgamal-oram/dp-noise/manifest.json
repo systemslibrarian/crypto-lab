@@ -1,0 +1,767 @@
+[
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": ".github/dependabot.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/.github/dependabot.yml",
+    "size": 1473,
+    "gitBlob": "6643479178d8ef49c6b5b3fc40d70e8fcae0a941",
+    "sha256": "c1f36166a3e85ce83c5f5d106dc0ab46fbcef751711d3a44e036781ac904a2dc"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": ".github/workflows/deploy.yml",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/.github/workflows/deploy.yml",
+    "size": 5581,
+    "gitBlob": "79971344e51a2ddafcdbf4cadd478807d6ad3f48",
+    "sha256": "f095ac97b149ef031dabaf60261211bcabbc9ecf03cecde102fc79d5e5370665"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "AGENTS.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/AGENTS.md",
+    "size": 1527,
+    "gitBlob": "7216f1ac136cdbed559edb639b992478cff7ca78",
+    "sha256": "21866703db129b31439f10effc39fa95ab22c0adf251ee823efc77aabad1cced"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "README.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/README.md",
+    "size": 48685,
+    "gitBlob": "acd20ec0447372fe291d4089c6e26795bafd1d18",
+    "sha256": "848d7b6ab4968d98da118be8d26d818a1f19abefc0d532949190259c2bc965b3"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "TEACHING.md",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/TEACHING.md",
+    "size": 20480,
+    "gitBlob": "c56b6ca25ce59a61fda468c721cd583c52e30b4b",
+    "sha256": "8aa60062d7c4591cd456b2a670337b71e9d0b98d1c33c22b181f0df1b566fde2"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "brief.txt",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/brief.txt",
+    "size": 1740,
+    "gitBlob": "b10b30981059823bff98b33dd2cb38c802bb5d5a",
+    "sha256": "14e09731a609359f6764d9ecddc9d8cdd0a97faf2ed1e29dbdc427de6d7fb02d"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/a11y.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/a11y.spec.ts",
+    "size": 3221,
+    "gitBlob": "87abae7affd3a1943c23710d8d841406accd2914",
+    "sha256": "6a7d654c805be840593da8db8b373713c061419565248187035ed0081bbf340b"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/claims.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/claims.spec.ts",
+    "size": 25368,
+    "gitBlob": "07dd56825f2b7a8ada7bfd7038978a317d19dbf6",
+    "sha256": "0bf37304804a5fde52fbb6da6416ebb9e3f7f19de03f37be4423b69021396827"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/contrast.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/contrast.ts",
+    "size": 40966,
+    "gitBlob": "ee86752b9b514ee7cac9e0c211468209198cbfc8",
+    "sha256": "0d7eec17cf9876dfb41f7a4ebcf2e85e58f099df94b764ed2be478802c6aca5a"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/control-names.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/control-names.ts",
+    "size": 6285,
+    "gitBlob": "acce691825dfa4d96a0a0ad49cb7cf82da747458",
+    "sha256": "36c117fa2b92ed3c05948cd763308a8c7cf60a77bdc822727edb8d0b8685d28f"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/gate.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/gate.ts",
+    "size": 63226,
+    "gitBlob": "151b2c02f04e28e5b96077ed7385d4a06f27fea1",
+    "sha256": "f3ddeb8074fa89acd7c7820e8b49e69a97026927c6384c830fd506071d7cb193"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/identity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/identity.ts",
+    "size": 3536,
+    "gitBlob": "62b8670fa09cdc9fb5df15f369569ed56f0a7b1e",
+    "sha256": "1d741503e51c22936ab461c554b201110174df8d2ece56a2218bd23447b17a71"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/nontext-baseline.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/nontext-baseline.ts",
+    "size": 881,
+    "gitBlob": "4a7d6d03855e11a80964b9820586129ab954745b",
+    "sha256": "843104150f0d26df2dad9c222542b532ec80293772e24d18f4f8677528cd35f6"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/nontext.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/nontext.ts",
+    "size": 28620,
+    "gitBlob": "d344e15730fe8988acace0d096bd825369658743",
+    "sha256": "fc76ce4e7308047866e1084c25170bd18feaa5af917fe93ca8556d4414a4772e"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/student-dial.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/student-dial.spec.ts",
+    "size": 2761,
+    "gitBlob": "20e7668e53c80aa04cb42820a2d26f5f935b72e2",
+    "sha256": "c6f9ab45fe896c396467ab1996af36eca330fdf00c781a2d3ced28ec95165957"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "e2e/task.spec.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/e2e/task.spec.ts",
+    "size": 15262,
+    "gitBlob": "b64910c200d9b4eadf5ea45e5367862df0e698e5",
+    "sha256": "c01692887766b12567219c2473c0bdcf05a3ed7989cb4103512a2179a4785bf4"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "index.html",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/index.html",
+    "size": 50001,
+    "gitBlob": "207e725810e68f11a7941093eca258896aa1c677",
+    "sha256": "bf5ef13acb7dc6dc15e4c381f823570296d0a1076955e507d160c28e24e0bf11"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "package-lock.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/package-lock.json",
+    "size": 51924,
+    "gitBlob": "065df9d0add2b69e2d71ab8e5f37f2f9c7b0f45d",
+    "sha256": "7a18f1229c2bd0fc3b7641256a386b38affdd5dfc172d6265622f2d4bcc8b2b5"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "package.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/package.json",
+    "size": 557,
+    "gitBlob": "f12e364261e83038a234e5a1352f05edb3dd3f6c",
+    "sha256": "358c924e52587b9259607dfec943639521cc054b1dbbe83a82cc428730fa369e"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "playwright.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/playwright.config.ts",
+    "size": 1199,
+    "gitBlob": "9c091002c759debae850865a060625c93305cf1f",
+    "sha256": "ad721b135d48cf85d4c70fc3250cd9d46d0d7e4c3071f554c6081c04bad1c036"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "scripts/mutations.mjs",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/scripts/mutations.mjs",
+    "size": 10258,
+    "gitBlob": "775677a63de39f3e8eec58b115ed2f45a296b94c",
+    "sha256": "0ffc1e0e6dfb9458b32fe4881c8ba38df4e37cd91f6ee6b2449730c9a7cf1d33"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/attack.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/attack.test.ts",
+    "size": 4482,
+    "gitBlob": "8a568cdea068233ec4577568416f4b92431bc94b",
+    "sha256": "e0ba545de1b9b8fa78f3ced041cbf153d250ddbddd6ab56ad3fc59da57c9995e"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/attack.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/attack.ts",
+    "size": 3592,
+    "gitBlob": "8d3789d102d9ce7092e549fc197fe91d18abc97f",
+    "sha256": "c652c10d2d58be1e30f460e01268a09562315b7b6d1b70dab7504ba319127ec2"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/bounds.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/bounds.test.ts",
+    "size": 5786,
+    "gitBlob": "28b1c89dd0d3b58f9a686eaa6fd51b79fba4a781",
+    "sha256": "108d7fc56d557ad10fe5d235aa4b2ca2dcb7ce22370061f6d2dbfca2cd167807"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/bounds.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/bounds.ts",
+    "size": 8150,
+    "gitBlob": "99643abd15f60b1250fafd8a2597326b1eb3b650",
+    "sha256": "34f338de8c51cc6129fa09294d546039bd8b45ab9bcfd1451dbcf10cabae5b5f"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/composition.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/composition.test.ts",
+    "size": 4466,
+    "gitBlob": "4062f651983f3d83d9b1d09e1265f13f87071e3c",
+    "sha256": "c8c5c9610e641c47ebe69ff1597e196d31505d86dc5c576a6e1549deac77ba51"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/composition.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/composition.ts",
+    "size": 4892,
+    "gitBlob": "00a1d9604df828e412fc7b9be9377b925ad0a834",
+    "sha256": "85def3af96398db021d5ccaa0bd30d125f8dc550b4fc7b3dcd3d958bbdbd8a0c"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/database.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/database.test.ts",
+    "size": 3564,
+    "gitBlob": "9a1e1f90e8b8b3ad92500ec536b57a3677bc6d3a",
+    "sha256": "ebd1b9106cd3fcfa09688da62d75c36b64f9a1ab0fbd66246a5e724efc47c8ca"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/database.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/database.ts",
+    "size": 5415,
+    "gitBlob": "1ef1f00e50f87f84371227171d17ba399fed69b0",
+    "sha256": "013df6e201529cb17c69069f8c348f39c241dc197d0b40bed46cf88fb5dc6b8e"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/discrete-gaussian-delta.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/discrete-gaussian-delta.test.ts",
+    "size": 1321,
+    "gitBlob": "1eed1934c363db8e4d15b2ba1abe4e438b2391ba",
+    "sha256": "3efd8d74e3d5333bb898969b1df928d4ad56973208b08ca10759286f2af972ed"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/discrete.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/discrete.test.ts",
+    "size": 4385,
+    "gitBlob": "6f95d9756e8e692e7d22acb973eeb341a1aeb3ae",
+    "sha256": "41efdd6625ac06129e1e9aad9ed92f82897db7971951013d6a86a95f73a4df11"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/discrete.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/discrete.ts",
+    "size": 3774,
+    "gitBlob": "6ab4b8137dc20cdd141c26f868027e6cc5c49d70",
+    "sha256": "eb5afd0f5cce087292717d87179f29b36d777c69581d2d1ebdfc5cd0473e302f"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/diversity.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/diversity.test.ts",
+    "size": 23869,
+    "gitBlob": "e33a11bd1f6bc8cbc210b6f7a36e7c97c52cf4bc",
+    "sha256": "fc4391fc9381e4238fe5ad038ea093178648efee3700af6170f26e5d1f5a88fa"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/diversity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/diversity.ts",
+    "size": 20793,
+    "gitBlob": "ab53fd914d46a2d04fce9b9b243da1ad9056e3b8",
+    "sha256": "7fb75eb1076dbae33eeb3c68fea4d681b0724eda02d262784e39243fb526b9f7"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/gaussian.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/gaussian.test.ts",
+    "size": 3277,
+    "gitBlob": "85480f04bde088cb523a3909924e06f25990c6ea",
+    "sha256": "186f2e42027753d5b61b57e429a87de29879e835c5c11443fcbe22d5718b104f"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/gaussian.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/gaussian.ts",
+    "size": 3049,
+    "gitBlob": "1893d6ff9a881a78024c3d339a39c8bff47e9cdb",
+    "sha256": "8d97f03701ade6b2bb68378bd33e41d894f316b03cb7ff483225170473c4e1ad"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/geo.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/geo.test.ts",
+    "size": 6984,
+    "gitBlob": "2800e02a56220408e8fd2229d86112c9fe55a0c9",
+    "sha256": "4d603c2dfa9806a2572a304de78f3ec8c06b494e854f566b5877a1e79c1ebde3"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/geo.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/geo.ts",
+    "size": 9440,
+    "gitBlob": "3e2454713a4a499c83a535f10281f74bb64c5cb9",
+    "sha256": "98ffba7371c638d86dd53f52b046cd467f3e56f397a105135712e759f9d23dbf"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/guarantee.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/guarantee.test.ts",
+    "size": 6025,
+    "gitBlob": "57965b674d3521bea382dcfedac2dfbecad553a8",
+    "sha256": "e63a181342f2f8d54e4e2370f8e0aeadd7de32c917fcd9fd4070744b90d445b1"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/guarantee.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/guarantee.ts",
+    "size": 5407,
+    "gitBlob": "8c85c25a772215c8db0f5e8d21fc6c303793f9f7",
+    "sha256": "126c2b9f08b9d5d525be33f87274d57e8fb64dd9c78b189c2e7e4172a5d87170"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/kanon.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/kanon.test.ts",
+    "size": 2502,
+    "gitBlob": "8aadc4e1c81c78ef4978987fad3d4ff6b9cd5748",
+    "sha256": "d996259ffa26abdc7df30742ffead8ddfcb763e0db05f4101da7713a940fd43e"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/kanon.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/kanon.ts",
+    "size": 5141,
+    "gitBlob": "acf3b4493ef8d1b0d72a50b86bdc99441b0b58b5",
+    "sha256": "bc66cd97091050e1c4d15758c6eeff4bf2e437a64ab265589494810a8497715d"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/laplace.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/laplace.test.ts",
+    "size": 2855,
+    "gitBlob": "92ec0de3238acd1fc8fa486dd44943debab799fb",
+    "sha256": "a50e1e5ef7e3ed446f0b92339ae383f5163c8ded5485ecf7f9a342f66fb7b430"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/laplace.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/laplace.ts",
+    "size": 2312,
+    "gitBlob": "fec535070c1c85a54b02a4e1cd0d94786254272d",
+    "sha256": "559269ebc25245a1c65627ab87671e6531b805b9fc225b20a104d9e287695bfc"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/mechanism.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/mechanism.test.ts",
+    "size": 7176,
+    "gitBlob": "b6df18ca95d602c0db9351ac90bf6305f9f52f78",
+    "sha256": "68ec3deaee4d27fb0ea1cb92a537ef4ec9fdae8bc60fca9aca90cf49c5a3402d"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/mechanism.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/mechanism.ts",
+    "size": 6667,
+    "gitBlob": "e73c00a8707b337f58c6ca42c8e3928295a2b2a5",
+    "sha256": "9ccba9ca09697c33846f74c5b5f2305bf7e065a182d69493e012aa92f2a68b42"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/normal.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/normal.test.ts",
+    "size": 1985,
+    "gitBlob": "8027ba8b1191d39268d2b3241ac0610da6ac3b14",
+    "sha256": "8c368396433678afcd828a70c778d63789cc10b2f2d6b9f34102752fc35fbf36"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/normal.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/normal.ts",
+    "size": 1682,
+    "gitBlob": "e7b857f01506e14920f4ce51d972226b87c8fe2f",
+    "sha256": "05c098b014d974f7676f7874311fac73b988d217246a40118c855b05e9cae808"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/params.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/params.test.ts",
+    "size": 4160,
+    "gitBlob": "d67194199894cfc902d795de64c15e4fc6f1e19c",
+    "sha256": "bfe4a8264d61882bed83d317ce4a906e8f6e1c2f29181a01ff03ecb174e1e464"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/params.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/params.ts",
+    "size": 6270,
+    "gitBlob": "5c1059595d25e142843531a4171ecaae28a975bd",
+    "sha256": "0f530d0c48e52e4d30263949326a5bd98674973f88566b4ab84ea944ba6e2907"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/rational.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/rational.test.ts",
+    "size": 1655,
+    "gitBlob": "6a0f3756315e7798819a31416f801041c01df6d5",
+    "sha256": "80d33bb71d96ecbc56c673d15ad9bee6ac8803e48137549fe570c5db28a0a23c"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/rational.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/rational.ts",
+    "size": 2175,
+    "gitBlob": "59e1df013a38f4b0c286e5fddd2643f62d760019",
+    "sha256": "74d1b98cc27e28bd174ab1d22550df2d821d259b6b584911a3d720b5a027fc71"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/registry.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/registry.ts",
+    "size": 9772,
+    "gitBlob": "10094c80a55e57845a8549be9069c07ecf670d72",
+    "sha256": "9f5cf6da7d4b37f6de217ffdbff4518aef56739d9ca4c039a9a5b0db86f9b5c5"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/rng.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/rng.test.ts",
+    "size": 3311,
+    "gitBlob": "704ffe8728a0e0d93e4b4157ce1e2f517d19420a",
+    "sha256": "823c74568feed071e3526568af8428a34ac1aafe85fa1d4cc680e54b13f23a7c"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/rng.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/rng.ts",
+    "size": 4996,
+    "gitBlob": "9037dc2524b565ae8fd4c3083bda26c68cb848c1",
+    "sha256": "5e73353f295d65c4e429584db4b1e8c78b7c0d265453b135a6a656f7a28c1ca6"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/zcdp.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/zcdp.test.ts",
+    "size": 3599,
+    "gitBlob": "eaa05d4c90ab53142512f115a98ed6b72b6267c7",
+    "sha256": "03b52d68c5300a83fd5f3838d4f134f762f0a2188258b9d14c7897b86fa8fec8"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/dp/zcdp.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/dp/zcdp.ts",
+    "size": 2053,
+    "gitBlob": "fcf6cbb479e509253d2a3db8925dba8bc63294a8",
+    "sha256": "db12a54db2428b0624d7cccd0c07ab68e93d34f63ef554fe873884283e65752a"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/main.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/main.ts",
+    "size": 1380,
+    "gitBlob": "2204510eadd9759442b4206de2eb9428a31d203e",
+    "sha256": "1be7e766f5703ba2b9cbb76c7d0d3060286e9db268827289047d50e783e452aa"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/style.css",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/style.css",
+    "size": 30293,
+    "gitBlob": "bd7a9b00f104e53f48e5a4ef43667dd135034f07",
+    "sha256": "eb49bd133d61df2928d054717a6a5558cb0c0ff47b5c9037ba68bc51bf5cd453"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/bounds.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/bounds.ts",
+    "size": 13668,
+    "gitBlob": "5af5b0cd439353ee12e3d81e30306f07c22c926c",
+    "sha256": "c6ce841f2f1ce5976547cbe77273d0577f61e3220d7b8038f5a8aa1fb78362b3"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/budget.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/budget.ts",
+    "size": 19732,
+    "gitBlob": "919b8ccd61072aaf44078ba85a2d74b8723196b8",
+    "sha256": "b4c524d7c2dc07eded05ae2fb95d0e4eba8940d131def533df8c761768368cee"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/chart.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/chart.ts",
+    "size": 14329,
+    "gitBlob": "2adbba1d8304f0a6baa89545a07a6992d65fb95f",
+    "sha256": "c8543fd13e74f4bbece4603a316f102c1d847b0fd681b970fed1e2decd5af59e"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/curriculum.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/curriculum.test.ts",
+    "size": 2653,
+    "gitBlob": "0842e9b6dc009bf29348f5676eacb71437cdd21b",
+    "sha256": "3790cb80a23fd36d4172cfb6892de7fd81be3033bb1d9c95c8587178b5cd8cfb"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/curriculum.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/curriculum.ts",
+    "size": 6444,
+    "gitBlob": "a26741f5df312d5fca398c74caeda0efacc104a6",
+    "sha256": "50e6e91f384ef5dcbe82ac521c20842956af6d6a035381a9589439b9f295d69c"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/definition.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/definition.ts",
+    "size": 18539,
+    "gitBlob": "a0a4cf234a7ad92e1fa4e914e303b28e214a25c8",
+    "sha256": "4ea7ceb242529082873bfa21b33346003bc2f22794afca66940dcc65201129f4"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/deployments.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/deployments.ts",
+    "size": 9039,
+    "gitBlob": "eac433d89084618a078d340bfc01185e036cb4f8",
+    "sha256": "11dd926cbdca2aa7439192c8d3369127633f910dc3114b29ddc0d5992c7717b9"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/dial.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/dial.ts",
+    "size": 22730,
+    "gitBlob": "1a172b9ad929fe1238a9317f72efd8d51cfe0108",
+    "sha256": "76d7f4d92df9cad41064197bf7264d3d151797657b99a298b69813f7e9807612"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/diversity.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/diversity.ts",
+    "size": 21441,
+    "gitBlob": "e2f36a2c580285e97fcabb24cb2d63af5b571de0",
+    "sha256": "cea25bd29424b65dec4ec5083e3906f6491dfbb7b048e4c0256ab4d1a26d9351"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/dom.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/dom.ts",
+    "size": 8645,
+    "gitBlob": "5d477b97603e5f127bdae03a06ebf82c605c2091",
+    "sha256": "f8978e88fb10161da189a166eb4d35b47e6d9e1007773b96c2e9e6913168bd9a"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/exit.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/exit.ts",
+    "size": 14229,
+    "gitBlob": "14a9ccf6a86e3b44b1b83a6d5f276f007b616a88",
+    "sha256": "994bb0c5e8848fa959804343fa1363e18e7236883c7908edc65fe50405373d89"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/geo.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/geo.ts",
+    "size": 15344,
+    "gitBlob": "d64edb8c9936a4ca8886d89459e80cc5861dc50e",
+    "sha256": "e54c4b6dbe25bcee91e10a9da435eec8468055b2cd68559f907e872b9954f5ff"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/guess.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/guess.ts",
+    "size": 16034,
+    "gitBlob": "ee326833dd040d44816999b7900c44847698bceb",
+    "sha256": "21694ecaf369d1ae77549df42c01b96cbe6e4a227ce44f80bc2d8bdec0cace45"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/leak.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/leak.ts",
+    "size": 16257,
+    "gitBlob": "57167c4e770c5085128065986b12c8d8232cb29b",
+    "sha256": "223332027608463011b0f356d2ac2a70ecbce028b4abb50a71f3df3ae04f6157"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/ledger.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/ledger.test.ts",
+    "size": 2935,
+    "gitBlob": "08fe36240c75df2559c56ec1959993fce66875e7",
+    "sha256": "fcfbbe3f926f13999a0b6e0583dea2beb7634efa3a9bbba8b5187aa746f1850d"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/ledger.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/ledger.ts",
+    "size": 2568,
+    "gitBlob": "90af946861c5676a867b8cc3edd8a02ece41cdaa",
+    "sha256": "e6eb07d444e879a0b91846e87bf24f2eef5e597eb0f5fe1e5c2e4a0fec4e6a8d"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/link.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/link.ts",
+    "size": 7636,
+    "gitBlob": "38d1c01a73a79fc07c903fc56167ca7339875d04",
+    "sha256": "9a9f516cea1b5fb31836030369c21577c7f9740815ca2c0dbb9928865499c8d6"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/objectives.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/objectives.ts",
+    "size": 1898,
+    "gitBlob": "4981e6ec3adc0cc0a5abf2348678a376b2a262b1",
+    "sha256": "1d3e43a2a57dd1e113e1eb375e60a3e174e1b9982c7222112f1c4d1babe1d6c0"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/path.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/path.ts",
+    "size": 10482,
+    "gitBlob": "e63ef46dfa85a095704fa98b52f3287a35bda17d",
+    "sha256": "ed3567e5a88d23cca114dd9f6a8659a668194e0f3d9be824c7e0aaeb0d154b47"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/predict.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/predict.ts",
+    "size": 7463,
+    "gitBlob": "4e5cf0f6881cb58867e4380e97b3a516b1d003cd",
+    "sha256": "10ffd795848b7959f07dc5d8ad91287390f7f88485af08f3441409be853cb26c"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/random.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/random.ts",
+    "size": 2947,
+    "gitBlob": "1e285a3d2397602a42ffb2a8abdd554a5b89c6a3",
+    "sha256": "cc0ccd0530c405402dd4917d8953a1fbefc15568aa7733799184acd7b6e44a79"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/state.test.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/state.test.ts",
+    "size": 3068,
+    "gitBlob": "729db78fa8ed233ddca910b59e4ca998906f4441",
+    "sha256": "368c938767c629957634686167506750377a406de45a947368bd6e55347cb697"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/state.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/state.ts",
+    "size": 3826,
+    "gitBlob": "d6211016c721ce4dafc40e47c4ba5fb2afbfd49e",
+    "sha256": "8a4b38531a6f5b5c497fbffe8ef8fb066655b146e22f6b924dbf6e35eb88ce46"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "src/ui/teaching.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/src/ui/teaching.ts",
+    "size": 2592,
+    "gitBlob": "fc931a86f109c339cbcf18c6ed08d14b9dcd145f",
+    "sha256": "9d075d7e95fcbaff4b0787b378aae673ea241c82b038a0d06978ddf792b973b0"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "tsconfig.json",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/tsconfig.json",
+    "size": 493,
+    "gitBlob": "c5bd596ec27565717bcd62d4c68b804a5702b0e6",
+    "sha256": "4433c4b464101c3f5eeef0988c516bd0af0b406bf00e413959e9dc724601fd9f"
+  },
+  {
+    "lab": "dp-noise",
+    "commit": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+    "path": "vite.config.ts",
+    "url": "https://raw.githubusercontent.com/systemslibrarian/crypto-lab-dp-noise/45e0224bd22c5c98ab9749eb3be04ea95afb881b/vite.config.ts",
+    "size": 307,
+    "gitBlob": "5de4434a0fa5803ab9f8d335b7589e171685fd9d",
+    "sha256": "4a38f422a021a4004390e0ea47e5d9cc3f434ef852964541d1f7183e3449b2d1"
+  }
+]

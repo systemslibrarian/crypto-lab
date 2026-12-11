@@ -1,0 +1,923 @@
+{
+  "scope": "LIVE observations for one explicit candidate; full rollout remains separately gated",
+  "observedAt": "2026-12-11T02:01:35.069Z",
+  "candidateCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "release": {
+    "id": "2026.12.10.1",
+    "packageRepo": "crypto-lab-hidden-bit",
+    "packageCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "pyodideVersion": "314.0.8"
+  },
+  "base": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/",
+  "checkerSha256": "d3405868fec4e7bd0e4f7d01755041c8128103fe4d2da75c35ce024ed0526cdc",
+  "profileSha256": "56ef175f68926482e7f920915865dcca4caed4d6a6bbdf242dc221acfe27ef3a",
+  "ciRun": {
+    "id": 48689944738,
+    "runAttempt": 1,
+    "headSha": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "conclusion": "success",
+    "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/actions/runs/48689944738"
+  },
+  "artifactDirectory": "/workspace/scratch/a249087fa514/investigation/implementation/hidden-final-ci/site",
+  "artifactProvenanceLimit": "The caller supplies the reviewed extracted build. Retain its actual CI download provenance separately; this probe proves byte equality, not the origin of a local directory.",
+  "observations": [
+    {
+      "type": "reading-initial",
+      "observation": {
+        "outsideMain": true,
+        "inDisclosure": false,
+        "heading": "Further reading",
+        "componentRelease": "2026.12.10.1",
+        "rows": [
+          {
+            "id": "CL19015",
+            "links": [
+              {
+                "href": "https://doi.org/10.1137/0217022",
+                "text": "doi:10.1137/0217022"
+              }
+            ]
+          },
+          {
+            "id": "CL394",
+            "links": [
+              {
+                "href": "https://doi.org/10.1145/2976749.2978390",
+                "text": "doi:10.1145/2976749.2978390"
+              }
+            ]
+          },
+          {
+            "id": "CL18215",
+            "links": [
+              {
+                "href": "https://doi.org/10.1109/SFCS.1997.646128",
+                "text": "doi:10.1109/SFCS.1997.646128"
+              }
+            ]
+          },
+          {
+            "id": "EP2002-0066",
+            "links": [
+              {
+                "href": "https://doi.org/10.1007/3-540-45708-9_21",
+                "text": "doi:10.1007/3-540-45708-9_21"
+              }
+            ]
+          },
+          {
+            "id": "EP2000-0039",
+            "links": [
+              {
+                "href": "https://doi.org/10.1007/3-540-44987-6_32",
+                "text": "doi:10.1007/3-540-44987-6_32"
+              }
+            ]
+          }
+        ],
+        "doiLinks": [
+          {
+            "href": "https://doi.org/10.1137/0217022",
+            "text": "doi:10.1137/0217022"
+          },
+          {
+            "href": "https://doi.org/10.1145/2976749.2978390",
+            "text": "doi:10.1145/2976749.2978390"
+          },
+          {
+            "href": "https://doi.org/10.1109/SFCS.1997.646128",
+            "text": "doi:10.1109/SFCS.1997.646128"
+          },
+          {
+            "href": "https://doi.org/10.1007/3-540-45708-9_21",
+            "text": "doi:10.1007/3-540-45708-9_21"
+          },
+          {
+            "href": "https://doi.org/10.1007/3-540-44987-6_32",
+            "text": "doi:10.1007/3-540-44987-6_32"
+          }
+        ],
+        "afterMain": true,
+        "beforeFooter": true
+      }
+    },
+    {
+      "type": "initial-tabs",
+      "challengeHidden": true,
+      "initialTab": "tab-cpa",
+      "separateDemoFullSwitch": false
+    },
+    {
+      "type": "direct-anchor",
+      "requested": "challenge",
+      "resolved": "#challenge",
+      "hiddenPanels": [
+        {
+          "id": "panel-cpa",
+          "display": "none"
+        },
+        {
+          "id": "panel-cca",
+          "display": "none"
+        },
+        {
+          "id": "panel-forgery",
+          "display": "none"
+        },
+        {
+          "id": "panel-switching",
+          "display": "none"
+        },
+        {
+          "id": "panel-reduction",
+          "display": "none"
+        },
+        {
+          "id": "panel-multi-key",
+          "display": "none"
+        },
+        {
+          "id": "panel-hybrid-proof",
+          "display": "none"
+        },
+        {
+          "id": "panel-tcr",
+          "display": "none"
+        }
+      ]
+    },
+    {
+      "type": "direct-anchor",
+      "requested": "student-adversary",
+      "resolved": "#challenge",
+      "hiddenPanels": [
+        {
+          "id": "panel-cpa",
+          "display": "none"
+        },
+        {
+          "id": "panel-cca",
+          "display": "none"
+        },
+        {
+          "id": "panel-forgery",
+          "display": "none"
+        },
+        {
+          "id": "panel-switching",
+          "display": "none"
+        },
+        {
+          "id": "panel-reduction",
+          "display": "none"
+        },
+        {
+          "id": "panel-multi-key",
+          "display": "none"
+        },
+        {
+          "id": "panel-hybrid-proof",
+          "display": "none"
+        },
+        {
+          "id": "panel-tcr",
+          "display": "none"
+        }
+      ]
+    },
+    {
+      "type": "direct-anchor",
+      "requested": "attack-challenge",
+      "resolved": "#challenge",
+      "hiddenPanels": [
+        {
+          "id": "panel-cpa",
+          "display": "none"
+        },
+        {
+          "id": "panel-cca",
+          "display": "none"
+        },
+        {
+          "id": "panel-forgery",
+          "display": "none"
+        },
+        {
+          "id": "panel-switching",
+          "display": "none"
+        },
+        {
+          "id": "panel-reduction",
+          "display": "none"
+        },
+        {
+          "id": "panel-multi-key",
+          "display": "none"
+        },
+        {
+          "id": "panel-hybrid-proof",
+          "display": "none"
+        },
+        {
+          "id": "panel-tcr",
+          "display": "none"
+        }
+      ]
+    },
+    {
+      "type": "callout-activation",
+      "passed": true
+    },
+    {
+      "type": "same-document-anchor",
+      "requested": "challenge",
+      "resolved": "#challenge"
+    },
+    {
+      "type": "same-document-anchor",
+      "requested": "student-adversary",
+      "resolved": "#challenge"
+    },
+    {
+      "type": "same-document-anchor",
+      "requested": "attack-challenge",
+      "resolved": "#challenge"
+    },
+    {
+      "type": "reading-with-challenge",
+      "colorScheme": "light",
+      "observation": {
+        "outsideMain": true,
+        "inDisclosure": false,
+        "heading": "Further reading",
+        "componentRelease": "2026.12.10.1",
+        "rows": [
+          {
+            "id": "CL19015",
+            "links": [
+              {
+                "href": "https://doi.org/10.1137/0217022",
+                "text": "doi:10.1137/0217022"
+              }
+            ]
+          },
+          {
+            "id": "CL394",
+            "links": [
+              {
+                "href": "https://doi.org/10.1145/2976749.2978390",
+                "text": "doi:10.1145/2976749.2978390"
+              }
+            ]
+          },
+          {
+            "id": "CL18215",
+            "links": [
+              {
+                "href": "https://doi.org/10.1109/SFCS.1997.646128",
+                "text": "doi:10.1109/SFCS.1997.646128"
+              }
+            ]
+          },
+          {
+            "id": "EP2002-0066",
+            "links": [
+              {
+                "href": "https://doi.org/10.1007/3-540-45708-9_21",
+                "text": "doi:10.1007/3-540-45708-9_21"
+              }
+            ]
+          },
+          {
+            "id": "EP2000-0039",
+            "links": [
+              {
+                "href": "https://doi.org/10.1007/3-540-44987-6_32",
+                "text": "doi:10.1007/3-540-44987-6_32"
+              }
+            ]
+          }
+        ],
+        "doiLinks": [
+          {
+            "href": "https://doi.org/10.1137/0217022",
+            "text": "doi:10.1137/0217022"
+          },
+          {
+            "href": "https://doi.org/10.1145/2976749.2978390",
+            "text": "doi:10.1145/2976749.2978390"
+          },
+          {
+            "href": "https://doi.org/10.1109/SFCS.1997.646128",
+            "text": "doi:10.1109/SFCS.1997.646128"
+          },
+          {
+            "href": "https://doi.org/10.1007/3-540-45708-9_21",
+            "text": "doi:10.1007/3-540-45708-9_21"
+          },
+          {
+            "href": "https://doi.org/10.1007/3-540-44987-6_32",
+            "text": "doi:10.1007/3-540-44987-6_32"
+          }
+        ],
+        "afterMain": true,
+        "beforeFooter": true
+      }
+    },
+    {
+      "type": "reading-with-challenge",
+      "colorScheme": "dark",
+      "observation": {
+        "outsideMain": true,
+        "inDisclosure": false,
+        "heading": "Further reading",
+        "componentRelease": "2026.12.10.1",
+        "rows": [
+          {
+            "id": "CL19015",
+            "links": [
+              {
+                "href": "https://doi.org/10.1137/0217022",
+                "text": "doi:10.1137/0217022"
+              }
+            ]
+          },
+          {
+            "id": "CL394",
+            "links": [
+              {
+                "href": "https://doi.org/10.1145/2976749.2978390",
+                "text": "doi:10.1145/2976749.2978390"
+              }
+            ]
+          },
+          {
+            "id": "CL18215",
+            "links": [
+              {
+                "href": "https://doi.org/10.1109/SFCS.1997.646128",
+                "text": "doi:10.1109/SFCS.1997.646128"
+              }
+            ]
+          },
+          {
+            "id": "EP2002-0066",
+            "links": [
+              {
+                "href": "https://doi.org/10.1007/3-540-45708-9_21",
+                "text": "doi:10.1007/3-540-45708-9_21"
+              }
+            ]
+          },
+          {
+            "id": "EP2000-0039",
+            "links": [
+              {
+                "href": "https://doi.org/10.1007/3-540-44987-6_32",
+                "text": "doi:10.1007/3-540-44987-6_32"
+              }
+            ]
+          }
+        ],
+        "doiLinks": [
+          {
+            "href": "https://doi.org/10.1137/0217022",
+            "text": "doi:10.1137/0217022"
+          },
+          {
+            "href": "https://doi.org/10.1145/2976749.2978390",
+            "text": "doi:10.1145/2976749.2978390"
+          },
+          {
+            "href": "https://doi.org/10.1109/SFCS.1997.646128",
+            "text": "doi:10.1109/SFCS.1997.646128"
+          },
+          {
+            "href": "https://doi.org/10.1007/3-540-45708-9_21",
+            "text": "doi:10.1007/3-540-45708-9_21"
+          },
+          {
+            "href": "https://doi.org/10.1007/3-540-44987-6_32",
+            "text": "doi:10.1007/3-540-44987-6_32"
+          }
+        ],
+        "afterMain": true,
+        "beforeFooter": true
+      }
+    },
+    {
+      "type": "lazy-runtime",
+      "requestsBeforeFirstRun": 0
+    },
+    {
+      "type": "corrected-reading-and-lower-bound-claims",
+      "h8": "C0 (random)\nM1\nE_K\nC1\nM2\nE_K\nC2 …\nCONSTRUCTION\nC0 is a fresh random block; C_i = E_K(M_i) ⊕ C_{i−1} for i = 1..m, with E = AES-128. The ciphertext is C0 ‖ C1 ‖ … ‖ Cm.\nGAME\nReal-or-random encryption game. A fresh key and a fair hidden bit start each game. Real (bit 1): the oracle returns the scheme’s ciphertext. Random (bit 0): a fresh uniform string of exactly the real ciphertext’s length, on every call. Return 1 for real, 0 for random.\nQUERY BUDGET\n1 call to oracle.encrypt, with a message of up to 8 blocks. The target below needs one 2-block message.\nPREDICT BEFORE YOU RUN\nTarget for a correct attack within the budget: advantage 1 − 2⁻¹²⁸ (success probability 1 − 2⁻¹²⁹). Derive your own program's value before running; the lab reports advantage = 2 · success − 1.\n\nRead: M. Bellare, A. Desai, E. Jokipii and P. Rogaway, “A concrete security treatment of symmetric encryption,” Proceedings 38th Annual Symposium on Foundations of Computer Science, 1997, pp. 394–403. The paper compares real encryption with encryption of random plaintext. This exercise instead compares real ciphertext with uniform ciphertext strings; the definitions must be kept distinct.\n\nBellare, Desai, Jokipii and Rogaway (FOCS 1997), via its DOI\n\nAdapted from V. T. Hoang, CIS 5371 lecture notes (FSU).",
+      "h15": "P1\ny1\nE_K\ny1\nC1\nP2\ny2\nE_K\ny2\nC2\n…\nΣ = H ⊕ P1 ⊕ … ⊕ Pj\nyj+1\nE_K\ny0\nC_{j+1}\ny0 = x0 + ⟨SEQ, SPI, padding⟩ (four 32-bit adds); y_i = f(y_{i−1})\nCONSTRUCTION\nH = ⟨SEQ, SPI, padding⟩, padding = the complement of the 64-bit ⟨SEQ, SPI⟩. y0 = x0 + H as four 32-bit additions (big-endian words, carries do not cross words). y_i = f(y_{i−1}); C_i = E_K(P_i ⊕ y_i) ⊕ y_i; C_{j+1} = E_K(H ⊕ P1 ⊕ … ⊕ Pj ⊕ y_{j+1}) ⊕ y0. E = AES-128; x0 secret and fixed per key; f as in H14.\nGAME\nReal-or-random encryption game. A fresh key and a fair hidden bit start each game. Real (bit 1): the oracle returns the scheme’s ciphertext. Random (bit 0): a fresh uniform string of exactly the real ciphertext’s length, on every call. Return 1 for real, 0 for random.\nQUERY BUDGET\n2 calls to oracle.encrypt, with two different sequence numbers. oracle.mulT, oracle.gfMul and oracle.gfInv are public and free (up to 64 calls).\nPREDICT BEFORE YOU RUN\nTarget lower bounds for the note’s attack: advantage at least 1/4 − 2⁻¹²⁸ and success probability at least 5/8 − 2⁻¹²⁹. Header alignment occurs with probability exactly 1/4; additional off-alignment successes are not excluded.\n\nUse the note’s sequence numbers SEQ_P = 100…0 and SEQ_Q = 110…0 (0x80000000 and 0xC0000000). The headers then differ, word by word, by c = ⟨010…0, 0…0, 110…0, 0…0⟩.\n\nSource: Donescu, Gligor and Wagner (2001). DCM was designed by M. Boyle and C. Salter (NSA).\n\nRead: Charanjit S. Jutla, “Encryption Modes with Almost Free Message Integrity,” Advances in Cryptology — EUROCRYPT 2001, 2001, pp. 529–544. Compare DCM with the randomized per-message seed variant of IAPM, which encrypts the IV under an independent key. The paper also gives safe sequential-IV variants; a public counter alone is not the flaw.\n\nDonescu, Gligor and Wagner (2001), the note (PDF) · Jutla (EUROCRYPT 2001), via its DOI\n\nAdapted from V. T. Hoang, CIS 5371 lecture notes (FSU)."
+    },
+    {
+      "type": "actual-synchronous-python-oracle-run",
+      "prediction": "H1 succeeds with probability 1 - 2^-129; ten independent smoke trials, not a re-estimate of the theorem",
+      "state": "complete",
+      "runId": "eb583f6b-6234-4449-818e-d37912cc1fe0",
+      "message": "✓\nBATCH COMPLETE\n\n10 independent games completed with this construction and this version of your code.",
+      "completed": 10,
+      "wins": 10,
+      "errors": 0,
+      "success": "1",
+      "advantage": "1",
+      "low": "0.4449344002742215",
+      "high": "0.9999999999999998"
+    },
+    {
+      "type": "actual-runtime-loading",
+      "paths": [
+        "pyodide/pyodide-lock.json",
+        "pyodide/pyodide.asm.mjs",
+        "pyodide/pyodide.asm.wasm",
+        "pyodide/pyodide.mjs",
+        "pyodide/python_stdlib.zip"
+      ],
+      "declaredVersion": "314.0.8"
+    },
+    {
+      "type": "deliberate-student-exception",
+      "state": "error",
+      "runId": "d11c7161-d6fb-4e83-822a-895f0423c05f",
+      "message": "!\nRUN DID NOT COMPLETE\n\nLine 2: RuntimeError: live verification deliberate exception The failed game is recorded as an error. Correct the code or settings and run a fresh experiment.",
+      "completed": 0,
+      "wins": 0,
+      "errors": 1,
+      "success": null,
+      "advantage": null,
+      "low": null,
+      "high": null
+    },
+    {
+      "type": "working-retry-fresh-run-id",
+      "state": "complete",
+      "runId": "b1dbcbec-65f8-4dff-9138-78d79e206f10",
+      "message": "✓\nBATCH COMPLETE\n\n10 independent games completed with this construction and this version of your code.",
+      "completed": 10,
+      "wins": 10,
+      "errors": 0,
+      "success": "1",
+      "advantage": "1",
+      "low": "0.4449344002742215",
+      "high": "0.9999999999999998"
+    },
+    {
+      "type": "worksheet-reading",
+      "path": "worksheets/",
+      "lastSection": true,
+      "release": "2026.12.10.1"
+    },
+    {
+      "type": "worksheet-reading",
+      "path": "worksheets/instructor.html",
+      "lastSection": true,
+      "release": "2026.12.10.1"
+    }
+  ],
+  "assets": [
+    {
+      "path": "assets/exercises-Cx9WO7nK.js",
+      "sha256": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/exercises-Cx9WO7nK.js"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2",
+      "sha256": "7635422bd10ddbbcb0e0caa1154b928298f5c8319b8c00b30978d4395f4783ce",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff",
+      "sha256": "42da81a28bbcddda6768a25a4b3105ee291e69d5fa6c74747bc51bbc6718c538",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff",
+      "sha256": "55a3af5e5ba0f565b4e66149cfe077ba88ac42cc3f68650a901d58eadbf9cd9b",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2",
+      "sha256": "1d89462e86cb8e87e7e9d6f6635605bd7c3081baca6caaecee84916bf7b60edc",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2",
+      "sha256": "2b05a8695c7f9f4abd7178b279646a3b005a8ce57546bef6fd145f25d131e0aa",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff",
+      "sha256": "877b7b3177c22f6911f36888fb09f003d63c665e2185d3dbadea83130ecbb316",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff",
+      "sha256": "0e4a2393e8ed3185ae300e4a202b6d9149d47d8a0e5bb8f1d1db33e76b86ecd1",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2",
+      "sha256": "f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff",
+      "sha256": "eadb2c427859b185761380143d1f42187fd7cbd94704b543e4c76c6368fbab52",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2",
+      "sha256": "3febe5c7f22e4b07b4552738673c3dbe8bced2dc5f48b866edf7ccd9552d109a",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff",
+      "sha256": "d17413b646f918a8b52316b1bc909068b90687a638fbf7fecc5653b870c7714a",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2",
+      "sha256": "83109cdd4f8665b475dfc11d61bd44da328bf7e6eab3d3953d39c49b1b9f6015",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff",
+      "sha256": "328d50b6ece9ca25c46eea3e885ba497f6237f2fb84ef7b92f88e14a1a25e381",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff",
+      "sha256": "09f018c58556e5801ecc49d5b5275dcff4c73311c2af6b88e31c51d76d076a9d",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2",
+      "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+      "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff",
+      "sha256": "cb96282f22c6f19112856fd6e0b34e2baefaf4ca6551e851d58c5ab0aabcd2be",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2",
+      "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff",
+      "sha256": "f8ddaa0ab9d3c052c9fe035751c8214b7e0d59e6e7b69b045f8659c2fe4dced2",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2",
+      "sha256": "6bb06407c97584b0867a959e05e8874693bfeb8c317de190811c51598f2d99ea",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff",
+      "sha256": "ff5da89c3ee20d38359943b61a7aae9200d2a0f61cf95ca10a7cccef81da2ff5",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2",
+      "sha256": "32057cf50dd14bdb21a2c93766c4a2c43e4abe688ea3922df3203cac7751a98b",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff",
+      "sha256": "46249f4bc59bb78b3893d3a4ad39226d2f3fb66dfa21ccc21bda044a4a3c78c9",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2",
+      "sha256": "62632b6375305e70ddcafdd895218e6ae41a184fcd280a69c739460604ca00a9",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff",
+      "sha256": "bced561d991e3f81c150c08e71f7fa849fcbff523560f6059245f2edce19b600",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff",
+      "sha256": "755f62b418df17518aa0ea16b4232e546ce949a4ab7acc577071fa9be9e3dc88",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff"
+    },
+    {
+      "path": "assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2",
+      "sha256": "781633d95de88040fb77141d1e65d928c87c0144691fbc74da5a64d137a7e910",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2",
+      "sha256": "51b74d53e106ba8a26dd33464b231a562069be2a234b923c115beb622e6f6bc6",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2"
+    },
+    {
+      "path": "assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff",
+      "sha256": "e4c71658a1eebc5d2b50d801aa4450c94956da1342c2df261442d674ecb96f0e",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff"
+    },
+    {
+      "path": "assets/index-BhD04GgI.js",
+      "sha256": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/index-BhD04GgI.js"
+    },
+    {
+      "path": "assets/index-DQtn_OGZ.css",
+      "sha256": "bc50f4f772d1e746a05fa4fd3d9cb4db319076ad0baf4e2d4853e1b68ef5e7c5",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/index-DQtn_OGZ.css"
+    },
+    {
+      "path": "assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2",
+      "sha256": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2"
+    },
+    {
+      "path": "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+      "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/newsreader-latin-wght-normal-CCVVNp6i.woff2"
+    },
+    {
+      "path": "assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2",
+      "sha256": "f0dcc9795666850cc4cd8d50d55c44d48d9103cc86f552b4a12f0793eb915840",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2"
+    },
+    {
+      "path": "assets/runtime-C0FVApQx.js",
+      "sha256": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/runtime-C0FVApQx.js"
+    },
+    {
+      "path": "assets/worksheets-B0iVuNaT.js",
+      "sha256": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/worksheets-B0iVuNaT.js"
+    },
+    {
+      "path": "assets/worksheets-C6ofOUkR.css",
+      "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/assets/worksheets-C6ofOUkR.css"
+    },
+    {
+      "path": "hidden-bit-python-kit.zip",
+      "sha256": "5c7f23725c2586a2934e5446db077f9f48fa496546d65e99ff33266fb9064e51",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/hidden-bit-python-kit.zip"
+    },
+    {
+      "path": "index.html",
+      "sha256": "eba5bdc199226572c19adadca4d325d1b04f37a9ebbcaf96d3e1bdba2b88573e",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/index.html"
+    },
+    {
+      "path": "pyodide/pyodide-lock.json",
+      "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/pyodide-lock.json"
+    },
+    {
+      "path": "pyodide/pyodide.asm.mjs",
+      "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/pyodide.asm.mjs"
+    },
+    {
+      "path": "pyodide/pyodide.asm.wasm",
+      "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/pyodide.asm.wasm"
+    },
+    {
+      "path": "pyodide/pyodide.mjs",
+      "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/pyodide.mjs"
+    },
+    {
+      "path": "pyodide/python_stdlib.zip",
+      "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/pyodide/python_stdlib.zip"
+    },
+    {
+      "path": "worksheets/index.html",
+      "sha256": "7b359d1f8e362723132df8f70cd79702bf323a884ee0f2d94691554dee63814f",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/index.html"
+    },
+    {
+      "path": "worksheets/instructor.html",
+      "sha256": "a796d36794ad5def6b4b81c1d804b19ff4496f33a9ea0d7963ef5f924ad7c9d4",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html"
+    }
+  ],
+  "passed": true,
+  "pageErrors": [],
+  "candidateBuild": {
+    "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "assets": [
+      {
+        "path": "assets/exercises-Cx9WO7nK.js",
+        "sha256": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2",
+        "sha256": "7635422bd10ddbbcb0e0caa1154b928298f5c8319b8c00b30978d4395f4783ce"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-400-normal-CEL4l2ZJ.woff",
+        "sha256": "42da81a28bbcddda6768a25a4b3105ee291e69d5fa6c74747bc51bbc6718c538"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-500-normal-Ael50iVv.woff",
+        "sha256": "55a3af5e5ba0f565b4e66149cfe077ba88ac42cc3f68650a901d58eadbf9cd9b"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-500-normal-Bq9vWWag.woff2",
+        "sha256": "1d89462e86cb8e87e7e9d6f6635605bd7c3081baca6caaecee84916bf7b60edc"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-600-normal-CTOM6hUh.woff2",
+        "sha256": "2b05a8695c7f9f4abd7178b279646a3b005a8ce57546bef6fd145f25d131e0aa"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-600-normal-fLZuRloM.woff",
+        "sha256": "877b7b3177c22f6911f36888fb09f003d63c665e2185d3dbadea83130ecbb316"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-ext-400-normal-DMdlQ8Kv.woff",
+        "sha256": "0e4a2393e8ed3185ae300e4a202b6d9149d47d8a0e5bb8f1d1db33e76b86ecd1"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-ext-400-normal-xuaO2J-f.woff2",
+        "sha256": "f8c22ec1804bd6966b70f43ac7c327025645b4c09597117fca2a5a6c750106fe"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-ext-500-normal-BIfNGwUT.woff",
+        "sha256": "eadb2c427859b185761380143d1f42187fd7cbd94704b543e4c76c6368fbab52"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-ext-500-normal-BqneJy0T.woff2",
+        "sha256": "3febe5c7f22e4b07b4552738673c3dbe8bced2dc5f48b866edf7ccd9552d109a"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-ext-600-normal-9HEixskS.woff",
+        "sha256": "d17413b646f918a8b52316b1bc909068b90687a638fbf7fecc5653b870c7714a"
+      },
+      {
+        "path": "assets/ibm-plex-mono-cyrillic-ext-600-normal-V-xxqcpd.woff2",
+        "sha256": "83109cdd4f8665b475dfc11d61bd44da328bf7e6eab3d3953d39c49b1b9f6015"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff",
+        "sha256": "328d50b6ece9ca25c46eea3e885ba497f6237f2fb84ef7b92f88e14a1a25e381"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+        "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-500-normal-CB9ihrfo.woff",
+        "sha256": "09f018c58556e5801ecc49d5b5275dcff4c73311c2af6b88e31c51d76d076a9d"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2",
+        "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-600-normal-BgSNZQsw.woff2",
+        "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-600-normal-DWFSQ4vo.woff",
+        "sha256": "cb96282f22c6f19112856fd6e0b34e2baefaf4ca6551e851d58c5ab0aabcd2be"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-ext-400-normal-BmRBH3aV.woff2",
+        "sha256": "6bc0f226a5b7884a8170e3f62c63d7675609d4631bdc5931b5cdab81821f00eb"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-ext-400-normal-D3D2R8hC.woff",
+        "sha256": "f8ddaa0ab9d3c052c9fe035751c8214b7e0d59e6e7b69b045f8659c2fe4dced2"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-ext-500-normal-CAhNIIs5.woff2",
+        "sha256": "6bb06407c97584b0867a959e05e8874693bfeb8c317de190811c51598f2d99ea"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-ext-500-normal-CZ70TYgx.woff",
+        "sha256": "ff5da89c3ee20d38359943b61a7aae9200d2a0f61cf95ca10a7cccef81da2ff5"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-ext-600-normal-D38SheWl.woff2",
+        "sha256": "32057cf50dd14bdb21a2c93766c4a2c43e4abe688ea3922df3203cac7751a98b"
+      },
+      {
+        "path": "assets/ibm-plex-mono-latin-ext-600-normal-DmB0ttJJ.woff",
+        "sha256": "46249f4bc59bb78b3893d3a4ad39226d2f3fb66dfa21ccc21bda044a4a3c78c9"
+      },
+      {
+        "path": "assets/ibm-plex-mono-vietnamese-400-normal-BulugwFq.woff2",
+        "sha256": "62632b6375305e70ddcafdd895218e6ae41a184fcd280a69c739460604ca00a9"
+      },
+      {
+        "path": "assets/ibm-plex-mono-vietnamese-400-normal-DDuiU_S-.woff",
+        "sha256": "bced561d991e3f81c150c08e71f7fa849fcbff523560f6059245f2edce19b600"
+      },
+      {
+        "path": "assets/ibm-plex-mono-vietnamese-500-normal-C8zxqsMH.woff",
+        "sha256": "755f62b418df17518aa0ea16b4232e546ce949a4ab7acc577071fa9be9e3dc88"
+      },
+      {
+        "path": "assets/ibm-plex-mono-vietnamese-500-normal-DZ4AoWbu.woff2",
+        "sha256": "781633d95de88040fb77141d1e65d928c87c0144691fbc74da5a64d137a7e910"
+      },
+      {
+        "path": "assets/ibm-plex-mono-vietnamese-600-normal-D2EvbN8M.woff2",
+        "sha256": "51b74d53e106ba8a26dd33464b231a562069be2a234b923c115beb622e6f6bc6"
+      },
+      {
+        "path": "assets/ibm-plex-mono-vietnamese-600-normal-iLQfcSjf.woff",
+        "sha256": "e4c71658a1eebc5d2b50d801aa4450c94956da1342c2df261442d674ecb96f0e"
+      },
+      {
+        "path": "assets/index-BhD04GgI.js",
+        "sha256": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3"
+      },
+      {
+        "path": "assets/index-DQtn_OGZ.css",
+        "sha256": "bc50f4f772d1e746a05fa4fd3d9cb4db319076ad0baf4e2d4853e1b68ef5e7c5"
+      },
+      {
+        "path": "assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2",
+        "sha256": "ac6fa9ed533278f4c8fd3ae44a1fc78c7df736040237ab86fc1160d020af0af2"
+      },
+      {
+        "path": "assets/newsreader-latin-wght-normal-CCVVNp6i.woff2",
+        "sha256": "62981321d9a3cc7a61a73792729043703fd6112da86e8ec848bb57f088578757"
+      },
+      {
+        "path": "assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2",
+        "sha256": "f0dcc9795666850cc4cd8d50d55c44d48d9103cc86f552b4a12f0793eb915840"
+      },
+      {
+        "path": "assets/runtime-C0FVApQx.js",
+        "sha256": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14"
+      },
+      {
+        "path": "assets/worksheets-B0iVuNaT.js",
+        "sha256": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
+      },
+      {
+        "path": "assets/worksheets-C6ofOUkR.css",
+        "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd"
+      },
+      {
+        "path": "hidden-bit-python-kit.zip",
+        "sha256": "5c7f23725c2586a2934e5446db077f9f48fa496546d65e99ff33266fb9064e51"
+      },
+      {
+        "path": "index.html",
+        "sha256": "eba5bdc199226572c19adadca4d325d1b04f37a9ebbcaf96d3e1bdba2b88573e"
+      },
+      {
+        "path": "pyodide/pyodide-lock.json",
+        "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+      },
+      {
+        "path": "pyodide/pyodide.asm.mjs",
+        "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+      },
+      {
+        "path": "pyodide/pyodide.asm.wasm",
+        "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+      },
+      {
+        "path": "pyodide/pyodide.mjs",
+        "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+      },
+      {
+        "path": "pyodide/python_stdlib.zip",
+        "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+      },
+      {
+        "path": "worksheets/index.html",
+        "sha256": "7b359d1f8e362723132df8f70cd79702bf323a884ee0f2d94691554dee63814f"
+      },
+      {
+        "path": "worksheets/instructor.html",
+        "sha256": "a796d36794ad5def6b4b81c1d804b19ff4496f33a9ea0d7963ef5f924ad7c9d4"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-11T02:06:42.948Z"
+}

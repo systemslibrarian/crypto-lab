@@ -1,0 +1,9 @@
+{
+  "artifactId": 16478418352,
+  "workflowRun": 48689944738,
+  "headSha": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "archiveBytes": 56292,
+  "archiveSha256": "7c2153609a6afc1b10e9248088d2b97a3a5492fddec24b10e6c615560561b4d6",
+  "githubDigestMatched": true,
+  "downloadTool": "github_download_workflow_artifact"
+}

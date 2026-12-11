@@ -1,0 +1,220 @@
+{
+  "schema": "mac-research-public-handoff-integrity/v1",
+  "scope": "Public proposed research plus bounded historical observations; no migration/CI/browser/live certification",
+  "excludes": [
+    "manifest.json (self-reference)"
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7895,
+      "sha256": "46483eb4db33f0d0e8b07ba3aca62eb6cf5d93cc53f5ed6274ceb7c0e3fbfff8"
+    },
+    {
+      "path": "mac-compatibility-proposal/migration-review.md",
+      "bytes": 16416,
+      "sha256": "c0df556e43650e74ca4859f72f2550985e6d19522518d1045b3c3062809515c3"
+    },
+    {
+      "path": "mac-compatibility-proposal/mutation-anchor-review.json",
+      "bytes": 5928,
+      "sha256": "21fad4438f32805ac560796b16cbed98062c0075e0226ac99611721141807d40"
+    },
+    {
+      "path": "mac-compatibility-proposal/native-replay-observed.json",
+      "bytes": 1726,
+      "sha256": "241d0bdea923a99d68d01154b3d23087a1b93369a463928eed8116a56cb5bbd4"
+    },
+    {
+      "path": "mac-compatibility-proposal/native-replay-portable.py",
+      "bytes": 2653,
+      "sha256": "115eb55fcbbebf8ba79aea56da4ab215cee24d3665ff7e9b045cfaf31bc62c76"
+    },
+    {
+      "path": "mac-compatibility-proposal/pinned-game-kit-origin.json",
+      "bytes": 338,
+      "sha256": "90664e3bb87ea3d99f236886255ce8b0a5cf667b1cfd61d5ca0096bb1bd97565"
+    },
+    {
+      "path": "mac-compatibility-proposal/replay-normalize.patch",
+      "bytes": 2387,
+      "sha256": "90143243458498ccb51191c781f9c43ce1caabb853d2c702eac604b20484b9d8"
+    },
+    {
+      "path": "mac-compatibility-proposal/replay-observed.json",
+      "bytes": 31645,
+      "sha256": "0aa7202c25f933d1aa7678d9597b5b075e2aaf75c43a68f4768d1b3ce0dc788e"
+    },
+    {
+      "path": "mac-compatibility-proposal/replay-repair.md",
+      "bytes": 4962,
+      "sha256": "278ad9fdc0eb9fade18261d14a1c1c3e689588ec7c0342cdb2289acb69071119"
+    },
+    {
+      "path": "mac-compatibility-proposal/replay-repro-portable.cjs",
+      "bytes": 7524,
+      "sha256": "0e58eac75e1caf834d0a8fa8c1e46f147a60616b4d7dd6cb0f6c758e9dc8ebb8"
+    },
+    {
+      "path": "mac-compatibility-proposal/replay-repro.executed.cjs",
+      "bytes": 7135,
+      "sha256": "82707eaf4a2948c9a16765341550bdb6c16faaba323951dbb843674394c56ccf"
+    },
+    {
+      "path": "mac-control-bound-review/README.md",
+      "bytes": 9260,
+      "sha256": "2103128b243acf5b16537f4147fe81cc0ab05d01d0847f9de49e69f2b281fbab"
+    },
+    {
+      "path": "mac-control-bound-review/check-independent.py",
+      "bytes": 6021,
+      "sha256": "c2913e4334d6d40a02d124ab933a47dc4fcc85b6e1f506cfd6dea7434e28ee05"
+    },
+    {
+      "path": "mac-control-bound-review/independent-results.json",
+      "bytes": 1846,
+      "sha256": "d18f4a837133d438ecfb5b600c7ad2bfc2b72e8a5833729720dcd7e69cbb6e0b"
+    },
+    {
+      "path": "mac-control-supplement/README.md",
+      "bytes": 12819,
+      "sha256": "0c8c9803f09b117f5cb91db8295e5f7ec8917aedd196006805f48ccff18466fe"
+    },
+    {
+      "path": "mac-control-supplement/check-model.py",
+      "bytes": 10547,
+      "sha256": "d60e33ef86864d08775f6a0c5dd958ed126b604048b7b11ffb2025bf6e8c00c5"
+    },
+    {
+      "path": "mac-control-supplement/model-results.json",
+      "bytes": 18124,
+      "sha256": "3890cd54121e5bc55dcd0349e75285b74469a72ef5756959c59a7be78a49dbf8"
+    },
+    {
+      "path": "mac-statistical-proposal/README.md",
+      "bytes": 11937,
+      "sha256": "0cfc43912ff6b819a3ec321bdb66776eb12f3b511f10828f179528656f82d271"
+    },
+    {
+      "path": "mac-statistical-proposal/acceptance-review.json",
+      "bytes": 4922,
+      "sha256": "97d1334c99439734759df918fb97d1ed34e2486fef7002fd854ce9294afb2751"
+    },
+    {
+      "path": "mac-statistical-proposal/acceptance.ts",
+      "bytes": 2680,
+      "sha256": "70cf8b6a0380ec1e6c91b908373d4090755601e890810a055a2182b09bbbe303"
+    },
+    {
+      "path": "mac-statistical-proposal/arithmetic-fixtures.json",
+      "bytes": 2237,
+      "sha256": "21a4f9f7c5a4fbcf95e6fe60d52ba7615f882100a86687991b1eb3f28b3a8473"
+    },
+    {
+      "path": "mac-statistical-proposal/check-statistical-plan.py",
+      "bytes": 9048,
+      "sha256": "8d2a8b43fb4d028f1cd81d2823380b4dfd3738fcd8e75b39558f77b5a0760322"
+    },
+    {
+      "path": "mac-statistical-proposal/make-arithmetic-fixtures.py",
+      "bytes": 1096,
+      "sha256": "ad3b502a133c6bed14a9ea9da939ef08bab9b77abae4b90cb8b8408b548bfc10"
+    },
+    {
+      "path": "mac-statistical-proposal/review-acceptance-portable.mjs",
+      "bytes": 4963,
+      "sha256": "246091bd0a68329d0289fdd6c36ef72c2c055a9a02b83b6972b13759be90cd6e"
+    },
+    {
+      "path": "mac-statistical-proposal/review-acceptance.executed.mjs",
+      "bytes": 4607,
+      "sha256": "589a1a68d09e720f2703a686147435dc1f0dbbf71dbac8710318f7ef511098e8"
+    },
+    {
+      "path": "mac-statistical-proposal/statistical-plan.json",
+      "bytes": 11717,
+      "sha256": "32b39f2d9fdf1b20ca1061fab62f37d04930e4b4487c926e116416c4ef2d0919"
+    },
+    {
+      "path": "rerun-math.py",
+      "bytes": 1068,
+      "sha256": "7137f6176c94bfd3480a00f7798ae4578aedea75a34fc1f89f434f15f4cb8bdf"
+    },
+    {
+      "path": "source-references.json",
+      "bytes": 22480,
+      "sha256": "3aa9f0965f1aa920bafec0de5736b116efadf92db4de29745c029d246c415203"
+    },
+    {
+      "path": "tabs-summary.md",
+      "bytes": 2850,
+      "sha256": "e940f2bb5497e28e8051354fccdd82184d3d96dcd1076634b91ce92d4d70e242"
+    },
+    {
+      "path": "verify-manifest.py",
+      "bytes": 2408,
+      "sha256": "b9247649b94994a286149eccb70310149283d9256980593237595dea04545792"
+    }
+  ],
+  "byteIdenticalHistoricalEvidence": [
+    {
+      "packetPath": "mac-statistical-proposal/statistical-plan.json",
+      "originalResearchPath": "mac-statistical-proposal/statistical-plan.json",
+      "originalBytes": 11717,
+      "originalSha256": "32b39f2d9fdf1b20ca1061fab62f37d04930e4b4487c926e116416c4ef2d0919",
+      "qualification": "Byte-identical historical evidence; scope is stated inside the receipt and packet README"
+    },
+    {
+      "packetPath": "mac-statistical-proposal/arithmetic-fixtures.json",
+      "originalResearchPath": "mac-statistical-proposal/arithmetic-fixtures.json",
+      "originalBytes": 2237,
+      "originalSha256": "21a4f9f7c5a4fbcf95e6fe60d52ba7615f882100a86687991b1eb3f28b3a8473",
+      "qualification": "Byte-identical historical evidence; scope is stated inside the receipt and packet README"
+    },
+    {
+      "packetPath": "mac-statistical-proposal/acceptance-review.json",
+      "originalResearchPath": "mac-statistical-proposal/acceptance-review.json",
+      "originalBytes": 4922,
+      "originalSha256": "97d1334c99439734759df918fb97d1ed34e2486fef7002fd854ce9294afb2751",
+      "qualification": "Byte-identical historical evidence; scope is stated inside the receipt and packet README"
+    },
+    {
+      "packetPath": "mac-control-bound-review/independent-results.json",
+      "originalResearchPath": "mac-control-bound-review/independent-results.json",
+      "originalBytes": 1846,
+      "originalSha256": "d18f4a837133d438ecfb5b600c7ad2bfc2b72e8a5833729720dcd7e69cbb6e0b",
+      "qualification": "Byte-identical historical evidence; scope is stated inside the receipt and packet README"
+    },
+    {
+      "packetPath": "mac-control-supplement/model-results.json",
+      "originalResearchPath": "mac-control-supplement/model-results.json",
+      "originalBytes": 18124,
+      "originalSha256": "3890cd54121e5bc55dcd0349e75285b74469a72ef5756959c59a7be78a49dbf8",
+      "qualification": "Byte-identical historical evidence; scope is stated inside the receipt and packet README"
+    },
+    {
+      "packetPath": "mac-compatibility-proposal/replay-observed.json",
+      "originalResearchPath": "mac-compatibility-proposal/replay-observed.json",
+      "originalBytes": 31645,
+      "originalSha256": "0aa7202c25f933d1aa7678d9597b5b075e2aaf75c43a68f4768d1b3ce0dc788e",
+      "qualification": "Byte-identical historical evidence; scope is stated inside the receipt and packet README"
+    },
+    {
+      "packetPath": "mac-compatibility-proposal/native-replay-observed.json",
+      "originalResearchPath": "mac-compatibility-proposal/native-replay-observed.json",
+      "originalBytes": 1726,
+      "originalSha256": "241d0bdea923a99d68d01154b3d23087a1b93369a463928eed8116a56cb5bbd4",
+      "qualification": "Byte-identical historical evidence; scope is stated inside the receipt and packet README"
+    },
+    {
+      "packetPath": "mac-compatibility-proposal/mutation-anchor-review.json",
+      "originalResearchPath": "mac-compatibility-proposal/mutation-anchor-review.json",
+      "originalBytes": 5928,
+      "originalSha256": "21fad4438f32805ac560796b16cbed98062c0075e0226ac99611721141807d40",
+      "qualification": "Byte-identical historical evidence; scope is stated inside the receipt and packet README"
+    }
+  ],
+  "portableScripts": "Prepared after historical executions; only syntax checked during packet assembly. A rerun needs its own new output directory/receipt.",
+  "privateProviderDataIncluded": false,
+  "historicalScratchPathQualification": "The original arithmetic receipt and executed scripts retain their historical local pathname byte for byte; it is nonportable provenance, not a provider/account identifier."
+}

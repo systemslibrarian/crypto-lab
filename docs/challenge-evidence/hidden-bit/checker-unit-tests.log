@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: browser transport stays unchanged unless a proxy is explicitly configured
+ok 1 - browser transport stays unchanged unless a proxy is explicitly configured
+  ---
+  duration_ms: 1.790743
+  type: 'test'
+  ...
+# Subtest: browser proxy preserves host and authentication without disabling certificate checks
+ok 2 - browser proxy preserves host and authentication without disabling certificate checks
+  ---
+  duration_ms: 0.295676
+  type: 'test'
+  ...
+# Subtest: invalid proxy settings fail with an explanation that does not disclose the supplied URL
+ok 3 - invalid proxy settings fail with an explanation that does not disclose the supplied URL
+  ---
+  duration_ms: 0.719415
+  type: 'test'
+  ...
+# Subtest: the complete initial denominator passes as PARTIAL without certifying the 19 legacy panels
+ok 4 - the complete initial denominator passes as PARTIAL without certifying the 19 legacy panels
+  ---
+  duration_ms: 6.229553
+  type: 'test'
+  ...
+# Subtest: a missing manifest row cannot shrink the denominator
+ok 5 - a missing manifest row cannot shrink the denominator
+  ---
+  duration_ms: 4.540373
+  type: 'test'
+  ...
+# Subtest: a missing map row cannot shrink the denominator
+ok 6 - a missing map row cannot shrink the denominator
+  ---
+  duration_ms: 5.132577
+  type: 'test'
+  ...
+# Subtest: a missing inventory row cannot shrink the denominator
+ok 7 - a missing inventory row cannot shrink the denominator
+  ---
+  duration_ms: 2.738433
+  type: 'test'
+  ...
+# Subtest: a missing catalog row cannot shrink the denominator
+ok 8 - a missing catalog row cannot shrink the denominator
+  ---
+  duration_ms: 2.982612
+  type: 'test'
+  ...
+# Subtest: changing the declared denominator does not redefine the gate
+ok 9 - changing the declared denominator does not redefine the gate
+  ---
+  duration_ms: 8.30764
+  type: 'test'
+  ...
+# Subtest: duplicate stable IDs do not substitute for a missing lab
+ok 10 - duplicate stable IDs do not substitute for a missing lab
+  ---
+  duration_ms: 8.607843
+  type: 'test'
+  ...
+# Subtest: the exact map revision is required
+ok 11 - the exact map revision is required
+  ---
+  duration_ms: 4.012676
+  type: 'test'
+  ...
+# Subtest: rewriting the initial inventory and its manifest digest is rejected
+ok 12 - rewriting the initial inventory and its manifest digest is rejected
+  ---
+  duration_ms: 3.784302
+  type: 'test'
+  ...
+# Subtest: an initial implementation cannot be reclassified as planned
+ok 13 - an initial implementation cannot be reclassified as planned
+  ---
+  duration_ms: 9.808546
+  type: 'test'
+  ...
+# Subtest: a previously completed track cannot become planned after intermediate blocked snapshots
+ok 14 - a previously completed track cannot become planned after intermediate blocked snapshots
+  ---
+  duration_ms: 14.272563
+  type: 'test'
+  ...
+# Subtest: a completed regression may be explicitly blocked without erasing it
+ok 15 - a completed regression may be explicitly blocked without erasing it
+  ---
+  duration_ms: 5.592291
+  type: 'test'
+  ...
+# Subtest: blocked states require their actual blocker
+ok 16 - blocked states require their actual blocker
+  ---
+  duration_ms: 3.816741
+  type: 'test'
+  ...
+# Subtest: Find is not a sixth UI kind
+ok 17 - Find is not a sixth UI kind
+  ---
+  duration_ms: 3.329816
+  type: 'test'
+  ...
+# Subtest: NONE exempts only the Challenge track
+ok 18 - NONE exempts only the Challenge track
+  ---
+  duration_ms: 3.288784
+  type: 'test'
+  ...
+# Subtest: completion in reading does not certify the independent Challenge or accuracy track
+ok 19 - completion in reading does not certify the independent Challenge or accuracy track
+  ---
+  duration_ms: 4.725613
+  type: 'test'
+  ...
+# Subtest: reading completion in a NONE lab still requires reviewed page navigation
+ok 20 - reading completion in a NONE lab still requires reviewed page navigation
+  ---
+  duration_ms: 3.673976
+  type: 'test'
+  ...
+# Subtest: reading-only consumers also require the immutable shared-component release
+ok 21 - reading-only consumers also require the immutable shared-component release
+  ---
+  duration_ms: 3.296036
+  type: 'test'
+  ...
+# Subtest: declaring only one of Demo and Full lab is not an adequate view check
+ok 22 - declaring only one of Demo and Full lab is not an adequate view check
+  ---
+  duration_ms: 3.706335
+  type: 'test'
+  ...
+# Subtest: a completed owner needs a reviewed contract, immutable release and build identity
+ok 23 - a completed owner needs a reviewed contract, immutable release and build identity
+  ---
+  duration_ms: 5.696539
+  type: 'test'
+  ...
+# Subtest: a moving package reference is rejected even when the release label looks stable
+ok 24 - a moving package reference is rejected even when the release label looks stable
+  ---
+  duration_ms: 5.952995
+  type: 'test'
+  ...
+# Subtest: a Pyodide range is not an exact runtime pin
+ok 25 - a Pyodide range is not an exact runtime pin
+  ---
+  duration_ms: 4.886817
+  type: 'test'
+  ...
+# Subtest: release metadata cannot be rewritten under an existing identifier
+ok 26 - release metadata cannot be rewritten under an existing identifier
+  ---
+  duration_ms: 10.659299
+  type: 'test'
+  ...
+# Subtest: JSON property order does not change an immutable release pin
+ok 27 - JSON property order does not change an immutable release pin
+  ---
+  duration_ms: 9.853874
+  type: 'test'
+  ...
+# Subtest: recorded release history cannot be deleted
+ok 28 - recorded release history cannot be deleted
+  ---
+  duration_ms: 5.780606
+  type: 'test'
+  ...
+# Subtest: older completed deployments require an explicit migration and remain outstanding migrations
+ok 29 - older completed deployments require an explicit migration and remain outstanding migrations
+  ---
+  duration_ms: 9.479068
+  type: 'test'
+  ...
+# Subtest: the reviewed HTML and shaped entry chunk must both be pinned
+ok 30 - the reviewed HTML and shaped entry chunk must both be pinned
+  ---
+  duration_ms: 7.979134
+  type: 'test'
+  ...
+# Subtest: asset pins cannot escape the lab base by traversal or encoded traversal
+ok 31 - asset pins cannot escape the lab base by traversal or encoded traversal
+  ---
+  duration_ms: 21.517384
+  type: 'test'
+  ...
+# Subtest: link owners must be direct own assignments; chains and cycles both fail
+ok 32 - link owners must be direct own assignments; chains and cycles both fail
+  ---
+  duration_ms: 5.852935
+  type: 'test'
+  ...
+# Subtest: a link-only entry cannot be complete before its owner
+ok 33 - a link-only entry cannot be complete before its owner
+  ---
+  duration_ms: 7.2612
+  type: 'test'
+  ...
+# Subtest: pending and link-only cards cannot carry an own-Challenge badge
+ok 34 - pending and link-only cards cannot carry an own-Challenge badge
+  ---
+  duration_ms: 9.967225
+  type: 'test'
+  ...
+# Subtest: completed reading requires at least one pinned paper and a verified DOI check date
+ok 35 - completed reading requires at least one pinned paper and a verified DOI check date
+  ---
+  duration_ms: 5.264767
+  type: 'test'
+  ...
+# Subtest: a paper must pin exactly one DOI or official no-DOI destination
+ok 36 - a paper must pin exactly one DOI or official no-DOI destination
+  ---
+  duration_ms: 4.272479
+  type: 'test'
+  ...
+# Subtest: reading observations compare exact DOI href, visible text, order and corresponding paper
+ok 37 - reading observations compare exact DOI href, visible text, order and corresponding paper
+  ---
+  duration_ms: 9.522704
+  type: 'test'
+  ...
+# Subtest: a completed reading section needs its own actual shared renderer release marker
+ok 38 - a completed reading section needs its own actual shared renderer release marker
+  ---
+  duration_ms: 9.205846
+  type: 'test'
+  ...
+# Subtest: reading cannot hide in main or a disclosure
+ok 39 - reading cannot hide in main or a disclosure
+  ---
+  duration_ms: 7.879053
+  type: 'test'
+  ...
+# Subtest: a genuine no-DOI paper requires its official link and visible qualification
+ok 40 - a genuine no-DOI paper requires its official link and visible qualification
+  ---
+  duration_ms: 9.420029
+  type: 'test'
+  ...
+# Subtest: accuracy completion cannot use another lab section or an empty table
+ok 41 - accuracy completion cannot use another lab section or an empty table
+  ---
+  duration_ms: 7.569586
+  type: 'test'
+  ...
+# Subtest: every accuracy finding must have a final disposition
+ok 42 - every accuracy finding must have a final disposition
+  ---
+  duration_ms: 3.621206
+  type: 'test'
+  ...
+# Subtest: a fixed finding requires the full fixing commit
+ok 43 - a fixed finding requires the full fixing commit
+  ---
+  duration_ms: 5.833986
+  type: 'test'
+  ...
+# Subtest: no-change needs a recorded reason
+ok 44 - no-change needs a recorded reason
+  ---
+  duration_ms: 11.199225
+  type: 'test'
+  ...
+# Subtest: blocked findings need the decision and prevent overall completion
+ok 45 - blocked findings need the decision and prevent overall completion
+  ---
+  duration_ms: 14.836235
+  type: 'test'
+  ...
+# Subtest: parser handles escaped pipes without changing the declared table width
+ok 46 - parser handles escaped pipes without changing the declared table width
+  ---
+  duration_ms: 0.342056
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 464.246072

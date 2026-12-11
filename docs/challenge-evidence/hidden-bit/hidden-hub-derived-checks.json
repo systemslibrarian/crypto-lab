@@ -1,0 +1,93 @@
+{
+  "recordedAt": "2026-12-11T02:40:07.046192+00:00",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "tools/readme-sync.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/catalog-sync.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/concept-sync.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/llms-sync.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/news-build.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/findability.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/knowledge-map-sync.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/teach-build.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/level-sync.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/tools-sync.js",
+        "check"
+      ],
+      "exitCode": 0
+    },
+    {
+      "command": [
+        "node",
+        "tools/corpus-sync.js",
+        "check"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

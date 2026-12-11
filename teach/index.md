@@ -55,7 +55,11 @@ Fits an undergraduate or graduate LIS course on information ethics, privacy, or 
 
 Students write Python for a lab’s stated task and test it in the browser. The verified panels below are grouped by the kind of task; each link opens the lab’s Challenge directly.
 
-The Challenge rollout is in progress. Verified Challenges will appear here as they are added.
+### Distinguish
+
+Guess a hidden bit using the game’s permitted oracle queries.
+
+- [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) Advanced
 
 ## Exercise set: security games from CIS 5371
 
@@ -69,7 +73,7 @@ They are designed to run in three steps:
 
 The worked solutions are public, behind “Show solution” in each lab and in the instructor worksheets: the exercises are practice and participation, not graded assessment.
 
-- Hidden Bit: [the lab](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#student-adversary) · [student worksheet](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/) · [instructor worksheet with solutions](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html) · [take-home Python kit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/hidden-bit-python-kit.zip)
+- Hidden Bit: [the lab](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) · [student worksheet](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/) · [instructor worksheet with solutions](https://systemslibrarian.github.io/crypto-lab-hidden-bit/worksheets/instructor.html) · [take-home Python kit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/hidden-bit-python-kit.zip)
 - MAC Race: [the lab](https://systemslibrarian.github.io/crypto-lab-mac-race/#attack-challenge) · [student worksheet](https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/) · [instructor worksheet with solutions](https://systemslibrarian.github.io/crypto-lab-mac-race/worksheets/instructor.html) · [take-home Python kit](https://systemslibrarian.github.io/crypto-lab-mac-race/mac-race-python-kit.zip)
 - Dual Counter Mode: P. Donescu, V. D. Gligor and D. Wagner, [“A Note on NSA’s Dual Counter Mode of Encryption”](https://people.eecs.berkeley.edu/~daw/papers/dcm-prelim.pdf) (2001). The mode was designed by M. Boyle and C. Salter (NSA).
 

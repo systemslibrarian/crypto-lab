@@ -1,0 +1,565 @@
+{
+ "findings": [],
+ "results": [
+  {
+   "page": "teach/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 725,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 725,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/diffie-hellman-mitm/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/downgrade-wire/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/print/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/protocol-checker/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/tls-handshake/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 725,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/blind-relay/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/dp-noise/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/patron-shield/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/print/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/shelf-oracle/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 725,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/grover/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/harvest-vault/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/hybrid-wire/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/kyber-vault/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/lattice-gentle/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/print/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/shor/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 725,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/ec-point-arithmetic/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/ecdsa-forge/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/nonce-lattice/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/print/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/rsa-educational/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/rsa-forge/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 725,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/aes-modes/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/hidden-bit/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/nonce-collision/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/otp-vault/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/padding-oracle/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/print/index.html",
+   "width": 1280,
+   "pageScroll": 0,
+   "measure": 659,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 480,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/diffie-hellman-mitm/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/downgrade-wire/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/print/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/protocol-checker/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/key-exchange/tls-handshake/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 480,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/blind-relay/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/dp-noise/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/patron-shield/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/print/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/library-privacy/shelf-oracle/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 480,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/grover/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/harvest-vault/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/hybrid-wire/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/kyber-vault/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/lattice-gentle/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/print/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/post-quantum/shor/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 480,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/ec-point-arithmetic/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/ecdsa-forge/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/nonce-lattice/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/print/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/rsa-educational/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/public-key/rsa-forge/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 480,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/aes-modes/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/hidden-bit/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/nonce-collision/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/otp-vault/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/padding-oracle/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  },
+  {
+   "page": "teach/symmetric/print/index.html",
+   "width": 390,
+   "pageScroll": 0,
+   "measure": 358,
+   "narrow": [],
+   "overflow": []
+  }
+ ]
+}

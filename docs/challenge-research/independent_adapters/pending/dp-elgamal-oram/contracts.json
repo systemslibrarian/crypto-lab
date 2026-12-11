@@ -1,0 +1,236 @@
+{
+  "checked_at_utc": "2026-12-11T01:50:55.558815+00:00",
+  "status": "read-only preparation; no implementation/rollout-order assignment",
+  "shared": {
+    "kind": "Distinguish",
+    "metric_kind": "distinguishing",
+    "mode": "sampled",
+    "canonical_entrypoint": "def adversary(oracle) -> int",
+    "legal_return": {
+      "exact_type": "int",
+      "values": [
+        0,
+        1
+      ],
+      "reject": [
+        "bool",
+        "float",
+        "str",
+        "bytes",
+        "None",
+        "containers"
+      ]
+    },
+    "oracle_limits": "At most one challenge call per game. Zero calls is a valid constant baseline. Explicit argument required. Unknown method, invalid argument or second call is fatal, even if caught.",
+    "lifecycle": "Fresh fair bit/private state each game. Sticky failure; pending async call rejection; finish/dispose close access; interruption and late callbacks retain shared ownership. No silent retry or rejection-as-loss.",
+    "wire": "Only whitelisted copied public fields. Integers <=2^53-1, bytes, strings, finite floats, lists and string-key dicts fit current bridge. Never expose full internal result objects.",
+    "metrics": "N independent games; observed wins/N; signed normalized advantage 2*wins/N-1; transformed Wilson interval. No per-run CI containment acceptance rule.",
+    "python_helpers": "Built-in integer arithmetic, pow, int.from_bytes, list/dict operations suffice. No new shared cryptographic helper required for student programs.",
+    "panel": "Existing shared panel as final Challenge navigation entry. Authored schema/starter/solution and kit link, no bespoke layout.",
+    "implementation_status": "Proposal only; no new game factory, Python kit or actual Pyodide adapter execution in this packet."
+  },
+  "labs": [
+    {
+      "lab": "dp-noise",
+      "reviewed_main": "45e0224bd22c5c98ab9749eb3be04ea95afb881b",
+      "existing_exhibit": "Guess Alice: private choice between count 5 and 6, one discrete-Laplace release, epsilon ladder .01 through 10.",
+      "ownership": "Wrap the existing count game only; no Gaussian/ROC or novel attack exhibit.",
+      "private_state": [
+        "fair selected candidate bit",
+        "sampled noise",
+        "true count/internal Release object"
+      ],
+      "source_hooks": [
+        "src/ui/guess.ts",
+        "src/dp/mechanism.ts:release",
+        "src/dp/rng.ts:uniformBelow/cryptoRng"
+      ],
+      "oracle": {
+        "name": "challenge",
+        "argument": null,
+        "response": {
+          "value": "int",
+          "candidates": [
+            5,
+            6
+          ],
+          "epsilon": {
+            "numerator": "positive int",
+            "denominator": "positive int"
+          }
+        }
+      },
+      "parameters": {
+        "epsilon": "one public preset fixed before game; default 1; retain existing ladder",
+        "sensitivity": 1,
+        "gridSteps": 1,
+        "mechanism": "discrete-laplace"
+      },
+      "answer": "0 means without Alice/count 5; 1 means with Alice/count 6. Exact integer compared only with private bit.",
+      "solution": "Threshold at 6; int(value >= 6).",
+      "baseline": "Always 0, expected success 1/2.",
+      "probability": "For ideal uncapped discrete Laplace and independent uniform entropy, expected optimal success exp(epsilon)/(1+exp(epsilon)), normalized advantage tanh(epsilon/2). Actual code has fail-closed cap; scope theorem explicitly.",
+      "forbidden_fields": [
+        "Release.trueValue",
+        "Release.latticeValue",
+        "Release.noise",
+        "private bit",
+        "raw RNG/state"
+      ],
+      "proposed_N": {
+        "default": 200,
+        "max": 2000,
+        "status": "bounded initial proposal; actual shared-runner runtime not measured"
+      },
+      "native_kit": "Match rational Bernoulli, uniform rejection, difference-of-geometric law and existing hard cap/error. Do not port via floating inverse-CDF sampling.",
+      "acceptance": "Existing math/sampler/parity owners retained; six signed-noise release fixtures cover both worlds including genuine classifier misses. New real adapter must enforce public-field whitelist and failure semantics."
+    },
+    {
+      "lab": "elgamal-plain",
+      "reviewed_main": "47f623cc378bd9fca7dcc6f35c3bb77d593c4091",
+      "existing_exhibit": "Current qrGame A full group/raw messages; B subgroup/raw messages; C subgroup with encodeToSubgroup.",
+      "ownership": "Wrap all three actual settings; C is the encoding control, not a claim that any prime-order generator repairs raw messages.",
+      "private_state": [
+        "fresh fair message bit",
+        "fresh private scalar",
+        "fresh encryption nonce"
+      ],
+      "source_hooks": [
+        "src/qrGame.ts:runIndCpaGame/legendreDistinguisher",
+        "src/fullGroupBroken.ts",
+        "src/elgamal.ts",
+        "src/residuosity.ts"
+      ],
+      "oracle": {
+        "name": "challenge",
+        "argument": null,
+        "response": {
+          "mode": "A|B|C",
+          "group_id": "toy|rfc3526-group14",
+          "p": "bytes",
+          "g": "bytes",
+          "y": "bytes",
+          "c1": "bytes",
+          "c2": "bytes",
+          "m0": "bytes",
+          "m1": "bytes"
+        }
+      },
+      "encoding": "Every group integer is unsigned fixed-width big-endian bytes: 2 for toy, 256 for Group14. Avoid JSON BigInt/unsafe integer transport.",
+      "parameters": {
+        "toy_messages": [
+          2,
+          7
+        ],
+        "Group14_messages": [
+          2,
+          11
+        ],
+        "mode": "public, fixed before game",
+        "fresh_key": "One-trial runIndCpaGame calls generate a fresh key each game; current multirow exhibit reuses key within its own batch."
+      },
+      "answer": "0 means first public message; 1 means second. C returns the encoded message candidates used in the actual ciphertext.",
+      "exercises": [
+        {
+          "mode": "A",
+          "known_probe_success": "1 for valid opposite-character message pair",
+          "normalized_advantage": "1"
+        },
+        {
+          "mode": "B",
+          "known_probe_success": "1 for valid opposite-character message pair",
+          "normalized_advantage": "1"
+        },
+        {
+          "mode": "C",
+          "known_probe_success": "1/2 for this fixed Legendre probe and fair bit",
+          "normalized_advantage": "0 for this probe, not a universal toy-group security theorem"
+        }
+      ],
+      "solution": "Euler-character rule with public key/c1 mask correction; equal message characters tie to 0.",
+      "forbidden_fields": [
+        "Trial.truth",
+        "Trial.guess",
+        "Trial.correct",
+        "private scalar",
+        "encryption nonce",
+        "full Trial/Run object"
+      ],
+      "proposed_N": {
+        "toy_default": 200,
+        "toy_max": 1000,
+        "Group14_default": 10,
+        "Group14_max": 30,
+        "status": "preserve existing construction caps; shared runtime still to measure"
+      },
+      "native_kit": "Python modular pow/inverse with identical nonzero scalar interval and uniform rejection, existing message encoding and strict range/subgroup checks.",
+      "acceptance": "Keep published group/encoding fixtures, existing all-win A/B and finite fair-bit C owners; add actual Python byte-width/schema/fresh-key checks. Independent 24 current-module cases are retained separately."
+    },
+    {
+      "lab": "oram-vault",
+      "reviewed_main": "d9045f696a14a4239bff2da319c4ebf3b2af626c",
+      "existing_exhibit": "Path ORAM access log and medical replay; plain-encryption address illustration is currently static, not a live plain-storage crypto module.",
+      "ownership": "Address-only two-sequence privacy. Model the already-explained plaintext-address observation as a labeled address-log control; do not claim it is a pre-existing live encryption adapter.",
+      "private_state": [
+        "fair sequence bit",
+        "AES key",
+        "leaf position map",
+        "stash",
+        "sampled remap leaves",
+        "chosen logical sequence"
+      ],
+      "source_hooks": [
+        "src/client/oram-client.ts:initializeORAM/read",
+        "src/server/oram-server.ts:getServerView",
+        "src/main.ts:medical replay/address illustration"
+      ],
+      "oracle": {
+        "name": "challenge",
+        "argument": {
+          "left": "list[int]",
+          "right": "list[int]"
+        },
+        "validation": "Each list length 1..6, equal lengths, distinct sequences, IDs 0..15, exact integers (not bool). Both are reads at the same fixed public schedule.",
+        "response": {
+          "mode": "address-control|path-oram",
+          "events": [
+            {
+              "operation": "read|write",
+              "bucket_ids": "list[int]"
+            }
+          ]
+        }
+      },
+      "parameters": {
+        "N_blocks": 16,
+        "bucket_capacity": 4,
+        "tree_height": 4,
+        "block_data_bytes": 32,
+        "reads_only": true
+      },
+      "address_control": "One read event with one physical address per selected logical request. This is an address-observation model of the existing static illustration, not a new cipher.",
+      "path_mode": "Initialize a fresh actual vault, discard setup log, execute selected reads, return only getServerView projections. Each request gives a five-bucket read and five-bucket write event.",
+      "answer": "0 means left; 1 means right. Checker uses private bit only.",
+      "solution": "In address-control compare observed addresses with requested sequences; in Path use explicitly labeled constant-zero baseline.",
+      "probability": "Address-control succeeds 1 for distinct sequences. Address-only ideal Path leaf trace has identical distribution at equal length/schedule; constant baseline has success 1/2. Ciphertext/timing/malicious integrity are not in this oracle.",
+      "forbidden_fields": [
+        "getServerStats timestamps",
+        "positionMap",
+        "stash",
+        "lastWriteBack",
+        "logical IDs or selected sequence",
+        "decrypted block data",
+        "keys",
+        "client object"
+      ],
+      "integration_blocker": "Server is a singleton with generation invalidation. Isolate Challenge module/server realm or implement honest exclusive ownership with the existing replacement-retirement hook. Never silently replace the explainer vault during a run.",
+      "proposed_N": {
+        "default": 10,
+        "max": 100,
+        "status": "bounded runtime proposal only; fresh real AES provisioning is material and must fit total runner budget"
+      },
+      "native_kit": "Actual AES-256-GCM, 12-byte nonce with 8-byte prefix/32-bit counter, 4-byte big-endian block ID, 32-byte data, 128-bit tag; faithful Path remap/stash/eviction and fatal error behavior.",
+      "acceptance": "Two real-module path fixtures cover repeated and varying logical IDs; retain all current lifecycle/authentication/stash owners. New actual game needs whitelist, both-world scoring, native AES vectors, cancellation/instance isolation and deadline tests."
+    }
+  ]
+}

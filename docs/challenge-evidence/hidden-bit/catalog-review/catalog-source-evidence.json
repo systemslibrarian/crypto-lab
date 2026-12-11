@@ -1,0 +1,734 @@
+{
+  "lab": "crypto-lab-hidden-bit",
+  "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "recorded_at_utc": "2026-12-11T02:21:52.849492+00:00",
+  "review_type": "Read-only algorithm/attack/reference source census; no runtime verification claims",
+  "proposed_counts": {
+    "implemented_algorithms": 21,
+    "attack_concepts": 7,
+    "references": 5
+  },
+  "expected_references": [
+    "AES-XTS",
+    "CMAC",
+    "Goldwasser–Micali",
+    "ML-KEM",
+    "SHA-512"
+  ],
+  "algorithms": [
+    {
+      "name": "AES",
+      "anchor": "src/game/lecture/primitives.ts:12",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/lecture/primitives.ts#L12",
+      "line": "  return ecb(key, { disablePadding: true }).encrypt(block);",
+      "file_sha256": "31a3a5a7d62015ad7552953080f541cb73719d0fdb857131afad57fedb478b75",
+      "reason": "Actual AES-128 block evaluation via noble, used by H1–H15 and AES construction lessons."
+    },
+    {
+      "name": "AES-CBC",
+      "anchor": "src/schemes/aes-modes.ts:37",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/aes-modes.ts#L37",
+      "line": "      await crypto.subtle.encrypt({ name: 'AES-CBC', iv: toArrayBuffer(iv) }, cbcKey, toArrayBuffer(message)),",
+      "file_sha256": "c24cdefc2b68864d74a594d6c75a4fc1f649d760ebddaef951b6d4f179c91632",
+      "reason": "WebCrypto encryption in the chained-IV CPA exhibit; fresh-IV controls also execute."
+    },
+    {
+      "name": "AES-CTR",
+      "anchor": "src/schemes/aes-modes.ts:47",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/aes-modes.ts#L47",
+      "line": "      await crypto.subtle.encrypt(",
+      "file_sha256": "c24cdefc2b68864d74a594d6c75a4fc1f649d760ebddaef951b6d4f179c91632",
+      "reason": "WebCrypto encryption with a fresh random counter in the CPA exhibit."
+    },
+    {
+      "name": "AES-ECB",
+      "anchor": "src/schemes/aes-modes.ts:30",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/aes-modes.ts#L30",
+      "line": "    const body = ecb(raw, { disablePadding: true }).encrypt(message);",
+      "file_sha256": "c24cdefc2b68864d74a594d6c75a4fc1f649d760ebddaef951b6d4f179c91632",
+      "reason": "Actual noble ECB encryption; deterministic CPA equality attack and repeated-block H7. Promote from reference/comment-only."
+    },
+    {
+      "name": "AES-GCM",
+      "anchor": "src/schemes/aes-modes.ts:59",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/aes-modes.ts#L59",
+      "line": "      await crypto.subtle.encrypt({ name: 'AES-GCM', iv: toArrayBuffer(iv) }, gcmKey, toArrayBuffer(message)),",
+      "file_sha256": "c24cdefc2b68864d74a594d6c75a4fc1f649d760ebddaef951b6d4f179c91632",
+      "reason": "WebCrypto authenticated encryption in the CPA exhibit, with a fresh nonce."
+    },
+    {
+      "name": "Davies-Meyer",
+      "anchor": "src/game/lecture/exercises.ts:268",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/lecture/exercises.ts#L268",
+      "line": "const daviesMeyer = (x: Uint8Array, v: Uint8Array): Uint8Array => xorBytes(aesEncrypt(x, v), v);",
+      "file_sha256": "9308b7b7881641c6c0ed7e297f89b6a8d1e504685f6c77c2cbed48e1f3c38783",
+      "reason": "E_x(v) XOR v is evaluated; H11 uses its planted-offset derivative and H13 evaluates the DES version."
+    },
+    {
+      "name": "DES",
+      "anchor": "src/game/lecture/des/des.ts:176",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/lecture/des/des.ts#L176",
+      "line": "  return coreBlock(block, keySchedule(key).subkeys);",
+      "file_sha256": "fecf5721e3fc4ff7ec1b04a55e209f1ee64bc57cd1e55a2c668a95892f9399e3",
+      "reason": "Invokes the real 16-round DES core, including key schedule and S-boxes; H13 calls it. Python realizes the identical single-DES operation using equal TripleDES subkeys."
+    },
+    {
+      "name": "Diffie-Hellman",
+      "anchor": "src/reduction/ddh.ts:74",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/reduction/ddh.ts#L74",
+      "line": "        ? ristretto255.Point.BASE.multiply((exponentA * exponentB) % ristretto255.Point.Fn.ORDER)",
+      "file_sha256": "09bd86b29ffab67e6af037b6cdc6940a84040b6f868c5e7a8d6a3796470bacae",
+      "reason": "Executes the DH tuple abG beside a random point in the live DDH reduction. This is not a network key-exchange protocol claim."
+    },
+    {
+      "name": "ECDSA",
+      "anchor": "src/schemes/ecdsa.ts:12",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/ecdsa.ts#L12",
+      "line": "  const signature = secp256k1.sign(message, secretKey, {",
+      "file_sha256": "d08bf07ecb10444a436bae27ab72d144e9e394279b498b9d7e8b77ee2628c8bd",
+      "reason": "Executes secp256k1 signing; permissive and low-S verification drive the malleability comparison."
+    },
+    {
+      "name": "Ed25519",
+      "anchor": "src/schemes/ed25519.ts:8",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/ed25519.ts#L8",
+      "line": "  return { publicKey, signature: ed25519.sign(message, secretKey) };",
+      "file_sha256": "f5f37b0b934329a4b111592daee97a6dc0fe5275641fc53e10c320e9d5bb416c",
+      "reason": "Executes signing for the chosen-message signature exhibit, plus a published KAT."
+    },
+    {
+      "name": "ElGamal",
+      "anchor": "src/schemes/elgamal.ts:51",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/elgamal.ts#L51",
+      "line": "    const c2 = message.add(publicPoint.multiply(ephemeral));",
+      "file_sha256": "fd5e8eee9ac132f8adc86d129a9d0be7cce2e6de5f8007b562b2a9077d8b982f",
+      "reason": "Computes C2 = M + rY over ristretto255; encryption/decryption drive CPA and CCA experiments."
+    },
+    {
+      "name": "FF1",
+      "anchor": "src/game/lecture/exercises.ts:187",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/lecture/exercises.ts#L187",
+      "line": "  const real = (x: number): number => fromDigits(cipher.encrypt(toDigits(x, digits)));",
+      "file_sha256": "9308b7b7881641c6c0ed7e297f89b6a8d1e504685f6c77c2cbed48e1f3c38783",
+      "reason": "Executes decimal FF1-AES encryption in H6. Its generic permutation-versus-function collision distinguisher is not a break of FF1."
+    },
+    {
+      "name": "Hash-to-curve",
+      "anchor": "src/schemes/elgamal.ts:29",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/elgamal.ts#L29",
+      "line": "  return ristretto255_hasher.hashToCurve(message, { DST });",
+      "file_sha256": "fd5e8eee9ac132f8adc86d129a9d0be7cce2e6de5f8007b562b2a9077d8b982f",
+      "reason": "Executes the ristretto255 hasher to map chosen messages to group points for the ElGamal experiment."
+    },
+    {
+      "name": "HMAC",
+      "anchor": "src/game/lecture/primitives.ts:32",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/lecture/primitives.ts#L32",
+      "line": "  return new Uint8Array(await crypto.subtle.sign('HMAC', imported, toArrayBuffer(data)));",
+      "file_sha256": "31a3a5a7d62015ad7552953080f541cb73719d0fdb857131afad57fedb478b75",
+      "reason": "Executes WebCrypto HMAC-SHA-256; H5 uses it even in the weak construction, H3 in its control."
+    },
+    {
+      "name": "P-256",
+      "anchor": "src/kats.ts:22",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/kats.ts#L22",
+      "line": "    p256.sign(textEncoder.encode('sample'), ecdsaPrivate, {",
+      "file_sha256": "99ced8ffb64676e525de7fa21afeaeba00ee388de3f5e379a0fcd4dff36a2997",
+      "reason": "Executes the RFC 6979 signing KAT. main.ts:74 runs it and main.ts:83 renders the visible KAT result; this is a teaching check, not an unused import."
+    },
+    {
+      "name": "ristretto255",
+      "anchor": "src/schemes/elgamal.ts:50",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/elgamal.ts#L50",
+      "line": "    const c1 = ristretto255.Point.BASE.multiply(ephemeral);",
+      "file_sha256": "fd5e8eee9ac132f8adc86d129a9d0be7cce2e6de5f8007b562b2a9077d8b982f",
+      "reason": "Executes base-point scalar multiplication for each ElGamal ephemeral component."
+    },
+    {
+      "name": "RSA",
+      "anchor": "src/schemes/rsa-textbook.ts:84",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/rsa-textbook.ts#L84",
+      "line": "  return modPow(message, material.e, material.n);",
+      "file_sha256": "b0e16c0f275bec71a6d1da91e0f4bcf397d05bd6e35c9bae9a43c2d06fb03389",
+      "reason": "Executes textbook modular exponentiation, with decrypt/sign/verify adjacent; same exported RSA material powers the comparisons."
+    },
+    {
+      "name": "RSA-OAEP",
+      "anchor": "src/schemes/rsa-oaep.ts:11",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/rsa-oaep.ts#L11",
+      "line": "      await crypto.subtle.encrypt(",
+      "file_sha256": "c514355c6b88d25262af517e9d70d43eeef3cc13885681bf20a7fb5dcca27c84",
+      "reason": "Executes WebCrypto OAEP encryption; OAEP decryption also forms the CCA control."
+    },
+    {
+      "name": "RSA-PSS",
+      "anchor": "src/schemes/rsa-pss.ts:7",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/rsa-pss.ts#L7",
+      "line": "    await crypto.subtle.sign(",
+      "file_sha256": "5c250a4c5f07c882c4d75f80ac6aecad9bc58127a4c0f14675262eac2ec01bc2",
+      "reason": "Executes WebCrypto PSS signing, with verification in the same module."
+    },
+    {
+      "name": "secp256k1",
+      "anchor": "src/schemes/ecdsa.ts:12",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/schemes/ecdsa.ts#L12",
+      "line": "  const signature = secp256k1.sign(message, secretKey, {",
+      "file_sha256": "d08bf07ecb10444a436bae27ab72d144e9e394279b498b9d7e8b77ee2628c8bd",
+      "reason": "Curve used by the actual ECDSA malleability game, separate from the P-256 KAT."
+    },
+    {
+      "name": "SHA-256",
+      "anchor": "src/game/lecture/primitives.ts:27",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/lecture/primitives.ts#L27",
+      "line": "  return new Uint8Array(await crypto.subtle.digest('SHA-256', toArrayBuffer(data)));",
+      "file_sha256": "31a3a5a7d62015ad7552953080f541cb73719d0fdb857131afad57fedb478b75",
+      "reason": "Executes WebCrypto digest in the H10–H13 controls, besides the other SHA-256 uses."
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Birthday bound",
+      "anchor": "src/game/lecture/exercises.ts:138",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/lecture/exercises.ts#L138",
+      "line": "  for (let i = 1; i < q; i += 1) none *= 1 - i / n;",
+      "file_sha256": "9308b7b7881641c6c0ed7e297f89b6a8d1e504685f6c77c2cbed48e1f3c38783",
+      "reason": "Executes the exact finite-domain collision probability used by H6; src/adversaries/prp-collision.ts:10 performs the collision test in the switching exhibit. Replaces a weak sibling-link anchor."
+    },
+    {
+      "name": "Chosen-ciphertext attack",
+      "anchor": "src/adversaries/cca-elgamal.ts:22",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/adversaries/cca-elgamal.ts#L22",
+      "line": "    const answer = await oracle.decrypt(modified);",
+      "file_sha256": "5179a5de755f1596b1776d55479931773b34a0817fa5aa511ef0b0e02493fcfc",
+      "reason": "Requests decryption of a modified challenge and recovers the message point; exact-challenge rejection is part of the oracle."
+    },
+    {
+      "name": "Chosen-plaintext attack",
+      "anchor": "src/adversaries/beast.ts:23",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/adversaries/beast.ts#L23",
+      "line": "    const answer = await oracle.encrypt(probe);",
+      "file_sha256": "2e176af292878196dc63b087e3fbc5e1236aa41ca65c1521e9e0e03f3cc5055c",
+      "reason": "Queries the chosen block formed using the predicted next CBC IV and compares the encrypted first block."
+    },
+    {
+      "name": "Ciphertext malleability",
+      "anchor": "src/adversaries/cca-elgamal.ts:18",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/adversaries/cca-elgamal.ts#L18",
+      "line": "    const shifted = second.add(ristretto255.Point.BASE);",
+      "file_sha256": "5179a5de755f1596b1776d55479931773b34a0817fa5aa511ef0b0e02493fcfc",
+      "reason": "Adds a group point to the ElGamal C2 component before the decryption query. The corresponding current README explanation is line 51."
+    },
+    {
+      "name": "Signature malleability",
+      "anchor": "src/adversaries/ecdsa-high-s.ts:26",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/adversaries/ecdsa-high-s.ts#L26",
+      "line": "    const malleatedS = order - s;",
+      "file_sha256": "7f662044f1d44073c0d1965a7086bf019be78e57418c341e055f458164392cd6",
+      "reason": "Computes n-s, then compares permissive with canonical low-S verification. The corresponding current README explanation is line 53."
+    },
+    {
+      "name": "Collision attack",
+      "anchor": "src/game/tcr.ts:442",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/tcr.ts#L442",
+      "line": "      submit((PLANTED_B ^ key) & 0xff);",
+      "file_sha256": "52d05ee4a073bf02b1b6431db1a5376619390273dec865603551e68d805ac44e",
+      "reason": "The key-first strategy submits the shifted second member of the planted colliding pair; H10–H13 provide additional real constructed-collision games. This is a toy-family claim, not a break of SHA-256."
+    },
+    {
+      "name": "Brute force",
+      "anchor": "src/game/tcr.ts:449",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/src/game/tcr.ts#L449",
+      "line": "      for (let x = 0; x < 256 && second === null; x += 1) {",
+      "file_sha256": "52d05ee4a073bf02b1b6431db1a5376619390273dec865603551e68d805ac44e",
+      "reason": "The exposed Scan strategy enumerates the finite 256-element domain and searches for equal outputs. The target-first strategy likewise enumerates partners at lines 307–308. No real-size key-recovery claim."
+    }
+  ],
+  "references": [
+    {
+      "name": "AES-ECB",
+      "decision": "promote to implemented",
+      "anchors": [
+        "src/schemes/aes-modes.ts:30"
+      ],
+      "reason": "Actual operation is present; the scanner missed its generic ecb symbol."
+    },
+    {
+      "name": "AES-SIV",
+      "decision": "remove false reference",
+      "anchors": [
+        "README.md:59",
+        "src/ui/multiKey.ts:24"
+      ],
+      "reason": "The cited title says AES-GCM-SIV. This is not RFC 5297 AES-SIV, the vocabulary term. Keep the citation itself."
+    },
+    {
+      "name": "AES-XTS",
+      "decision": "retain reference only",
+      "anchors": [
+        "docs/lecture-exercises.md:68",
+        "src/game/lecture/dcm.ts:24"
+      ],
+      "reason": "Explicit comparison of finite-field doubling with XTS; no full XTS encryption implemented."
+    },
+    {
+      "name": "CMAC",
+      "decision": "retain reference only",
+      "anchors": [
+        "docs/lecture-exercises.md:68",
+        "docs/lecture-exercises.md:71"
+      ],
+      "reason": "Doubling/subkey comparison and cited CMAC subkey vectors do not implement the full CMAC algorithm."
+    },
+    {
+      "name": "Goldwasser–Micali",
+      "decision": "retain narrowly as foundational reference only",
+      "anchors": [
+        "README.md:280",
+        "index.html:232"
+      ],
+      "reason": "The GGM-tree name at README:22 is not the Goldwasser–Micali encryption algorithm. However, the page also explicitly cites the original 1984 Probabilistic Encryption paper as the source of the security definitions. Retain this real foundational reference, without crediting an implemented GM encryption scheme."
+    },
+    {
+      "name": "ML-KEM",
+      "decision": "retain cross-reference only",
+      "anchors": [
+        "README.md:143",
+        "index.html:211"
+      ],
+      "reason": "Explicit KEM Trap link names ML-KEM and states KEM notions are outside this board. A genuine cross-reference is appropriate; no implementation or attack credit."
+    },
+    {
+      "name": "SHA-512",
+      "decision": "retain reference only",
+      "anchors": [
+        "README.md:13"
+      ],
+      "reason": "Correct dependency note for ristretto255 hash-to-group. No separate SHA-512 exhibit is promoted from dependency internals."
+    },
+    {
+      "name": "Simon",
+      "decision": "remove false reference",
+      "anchors": [
+        "README.md:281",
+        "index.html:232"
+      ],
+      "reason": "Daniel Simon is the CCA paper author, not the Simon block cipher."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "CRC-32",
+      "anchor": "tools/vite-python-kit.mjs:17",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/tools/vite-python-kit.mjs#L17",
+      "line": "export function crc32(bytes) {",
+      "file_sha256": "b969b44e4b1fa0e15b9e469dafca3a648e1e15a949383fe024cdfe7cf6b790fe",
+      "reason": "Packaging checksum called only by zipDirectory at line 41; plugin emits the take-home ZIP at line 69. No user-facing CRC game or computation."
+    },
+    {
+      "name": "Nonce reuse",
+      "anchor": "docs/shared-package.md:44",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/docs/shared-package.md#L44",
+      "line": "The workspace defaults to Python only. The rollout permits an explicit `languages: ['python', 'javascript']` option only in AES Modes, Nonce Collision, Format Ward and Salamander. Hidden Bit and MAC Race use Python only. A consumer that mounts it also needs Pyodide's",
+      "file_sha256": "e52fd282d8f5adb6a92b5d5a86bcbd00bdd4a7ebb7df79f8fe69ffee0e93e757",
+      "reason": "Lists consuming labs including Nonce Collision; no attack execution."
+    },
+    {
+      "name": "3DES",
+      "anchor": "python/labkit/primitives.py:59",
+      "url": "https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/b70969fc88ded0ca8c983a9d1874f720072fbbd8/python/labkit/primitives.py#L59",
+      "line": "    enc = Cipher(TripleDES(bytes(key) * 3), modes.ECB()).encryptor()",
+      "file_sha256": "26ee9d560e13b6911bc7ee775d5daea98a46b913dab704cf3c7f822a705b12cf",
+      "reason": "Equal K1=K2=K3 reduces EDE to single DES, as the surrounding contract states. No standalone 3DES teaching credit."
+    }
+  ],
+  "python_inventory": [
+    {
+      "path": "docs/evidence/compare-solution-asts.py",
+      "lines": 153,
+      "sha256": "9169551d7930f31dc45d0ac11130e293bfea7ed2a1ea4f12b2ad139f58abc07e",
+      "imports": [
+        "ast",
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib",
+        "subprocess",
+        "sys"
+      ]
+    },
+    {
+      "path": "docs/evidence/validate-mutations.py",
+      "lines": 310,
+      "sha256": "02a7b91049808372d3f08dc6db1fa9edcb02ba0e64ddcf844f4a6affbb62772a",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib",
+        "re",
+        "subprocess",
+        "sys"
+      ]
+    },
+    {
+      "path": "python/labkit/__init__.py",
+      "lines": 1,
+      "sha256": "e385f98ef9ab932d90ec4f8cf5e884479698030e4ad4d7f1230389d0800cf687",
+      "imports": []
+    },
+    {
+      "path": "python/labkit/game.py",
+      "lines": 212,
+      "sha256": "b5bd97d63d76e10c8b9d3bcdf79e7ac37ca1a0f266c61dad2b901a3174c4c52f",
+      "imports": [
+        "asyncio",
+        "inspect",
+        "math"
+      ]
+    },
+    {
+      "path": "python/labkit/helpers.py",
+      "lines": 100,
+      "sha256": "8a30a0872c4a24769c09a8c5a12a1e98787eb7b0b25107f8ea3608d1ac44f000",
+      "imports": []
+    },
+    {
+      "path": "python/labkit/hidden_bit.py",
+      "lines": 328,
+      "sha256": "80fbe71ef7cce0b694b221bb84af1c7fdfa1ddc91ec15f60c4c76d1e7af7503b",
+      "imports": [
+        ".game",
+        ".primitives",
+        "secrets"
+      ]
+    },
+    {
+      "path": "python/labkit/primitives.py",
+      "lines": 241,
+      "sha256": "26ee9d560e13b6911bc7ee775d5daea98a46b913dab704cf3c7f822a705b12cf",
+      "imports": [
+        "cryptography.hazmat.decrepit.ciphers.algorithms",
+        "cryptography.hazmat.primitives.ciphers",
+        "hashlib",
+        "hmac",
+        "secrets"
+      ]
+    },
+    {
+      "path": "python/oracle.py",
+      "lines": 52,
+      "sha256": "38cf3f88f633fb28c9d8ca7e9e36f7cb5056bfe82c8756ecfaca967a86ef2a29",
+      "imports": [
+        "labkit",
+        "labkit.hidden_bit"
+      ]
+    },
+    {
+      "path": "python/run_game.py",
+      "lines": 81,
+      "sha256": "262eff327a26acde443cd93d8058ded364073f6696e8eeb6b0bc7f4caf18ad2e",
+      "imports": [
+        "argparse",
+        "labkit",
+        "labkit.game",
+        "labkit.hidden_bit",
+        "pathlib",
+        "sys"
+      ]
+    },
+    {
+      "path": "python/solutions/H1.py",
+      "lines": 16,
+      "sha256": "4a40f1b035523fba842f37c81ac28b3465f521056811978a825eb6f4e790a142",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H10.py",
+      "lines": 16,
+      "sha256": "21979d1221f7aa69aece99880d219a5cad94ffe4d79aa8dc8d2a837590f6856e",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H11.py",
+      "lines": 14,
+      "sha256": "aaaf0097f1b919bc8e3c911e49df05d8d94af8de416ae9daf119dea6fdf89193",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H12.py",
+      "lines": 15,
+      "sha256": "283d633ba4ab4dfb9d2b9eff2a8338f430ca61d54223ca0596517d1c7a64f010",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H13.py",
+      "lines": 15,
+      "sha256": "d91034fb8bd8ab6498cbc90cee02450f70691337cb1e5be158e0bd7f252eab3a",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H14.py",
+      "lines": 18,
+      "sha256": "f15dcc4823259160af9159a7a5bd408c5e0537bd38a2f244b5a68e022274f71f",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H15.py",
+      "lines": 26,
+      "sha256": "281e9c07924ff4480e53af62355f258ccd235c8b4b036e7eba4cb0d5708d4123",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H2.py",
+      "lines": 17,
+      "sha256": "4dd66bf668698b1e3a90bcde82ea1e19ea693199280a059b93fbe78a9afc8c5d",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H3.py",
+      "lines": 17,
+      "sha256": "d0b1abb542905a7b9e4a9e3a388e1042a8336e2b7041c03fa8b096c7d0722023",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H4.py",
+      "lines": 17,
+      "sha256": "538711a6c104b36737d1f3f53240739b45a5168f4bc2288a2dfcd5ffe26377a1",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H5.py",
+      "lines": 15,
+      "sha256": "ba2dfad755f4e8b51decb3818d3b707d680c9f21ec3b83c8b7d2a5b54a640a51",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H6.py",
+      "lines": 16,
+      "sha256": "a381d0f43727b15af37ec44fe28a263fe75988fc9766012a4c499b919dd670dc",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H7.py",
+      "lines": 16,
+      "sha256": "b4a84d6bc52617c243469fd96805a6f912c5b3d800bdd3f0d0737b13c0d7105b",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H8.py",
+      "lines": 14,
+      "sha256": "e061ca478ac7790db2e46c9a9c478f0edcccc7ccee44d805a57c508041ea23c4",
+      "imports": []
+    },
+    {
+      "path": "python/solutions/H9.py",
+      "lines": 18,
+      "sha256": "9b55d8ce68b0e33f45f40ab16693a54a45d014056cbca7a39967973c67971ee8",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H1.py",
+      "lines": 11,
+      "sha256": "a9414043108a43cac21e355e9b88d09a1f402e2b8990b8512bf8222c69e6538f",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H10.py",
+      "lines": 11,
+      "sha256": "444ed79f915f56f89918815e6fe56a5e18305d24a25da9c91878ffc206ddfeb4",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H11.py",
+      "lines": 11,
+      "sha256": "daf9747ce8acaf41126699203df7824ce84f30bdcc9471985518e3b1cfcb6585",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H12.py",
+      "lines": 11,
+      "sha256": "8405edb1907772578dd7caee03e032054f9df47dd6d557176dddfcf1b0e19ae3",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H13.py",
+      "lines": 11,
+      "sha256": "1ad0e8d772446cd81068eafd7345e86b6cadf87ee024a83dbc1d21a8acf8ecb9",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H14.py",
+      "lines": 12,
+      "sha256": "6ae456fbcbd96596c8c9b27c5d548b314f9cc576066a108c150d6b3c20eb614c",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H15.py",
+      "lines": 12,
+      "sha256": "8d2ff13523cae69c3b96b29afd1c024be3674b2d6030b9c382ccd7b110900a6a",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H2.py",
+      "lines": 12,
+      "sha256": "8344c2acc247aa997a6e2db5cdbc87873a9ba1ad88c437ac4cdbdcefd17b4d34",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H3.py",
+      "lines": 11,
+      "sha256": "528519514602bd3f7141a0c2545284acfcfcb357deca74f0c56ebcbe670668ab",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H4.py",
+      "lines": 11,
+      "sha256": "9548e95e4068dbaf437e04d9725d44000bb8d806c9ff590f78407524686b286c",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H5.py",
+      "lines": 11,
+      "sha256": "89f5ecf63e32b0fa5644f31fa2af3c12c08fdc9735039a3bb3d929d6af8541c4",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H6.py",
+      "lines": 12,
+      "sha256": "8b843dc5874aca67c4bdc1798891d4429190a78766544121ad647e06bc3fe2ab",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H7.py",
+      "lines": 12,
+      "sha256": "681ed6ebde73892750e6db50d52bd846f30782e9da62d1adc2cbe6f87b7c9d5c",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H8.py",
+      "lines": 12,
+      "sha256": "052daafb63b5713bb1c83cebcb5d67a7d11bea9722852ddf91f2d42fbae94b78",
+      "imports": []
+    },
+    {
+      "path": "python/starters/H9.py",
+      "lines": 12,
+      "sha256": "0c0cff64ac987b66e72ba00c30e473102bf649c67a560de29bc32a6de06c3249",
+      "imports": []
+    },
+    {
+      "path": "python/tests/test_game_adapters.py",
+      "lines": 75,
+      "sha256": "5ed38694eacced15b3dced4ed73ff610ac7c2f48cc6f08b11dcae878a21d15d0",
+      "imports": [
+        "contextlib",
+        "json",
+        "labkit",
+        "oracle",
+        "pathlib",
+        "sys",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "path": "python/tests/test_game_fail_closed.py",
+      "lines": 82,
+      "sha256": "5dc86aef9e213542f335344d1cafa76074c93c9c0f2bd790caeca034ae902e47",
+      "imports": [
+        "labkit",
+        "labkit.game",
+        "pathlib",
+        "sys",
+        "unittest",
+        "unittest.mock"
+      ]
+    },
+    {
+      "path": "python/tests/test_independent.py",
+      "lines": 18,
+      "sha256": "1b4ec1520f7f9bcf7f3217f5dcb135781ec2127c33ea543423d664bf01de246e",
+      "imports": [
+        "json",
+        "oracle",
+        "pathlib",
+        "unittest"
+      ]
+    },
+    {
+      "path": "python/tests/test_kit.py",
+      "lines": 171,
+      "sha256": "72148ec34f4f0974cf239f181dc0c95918d8140fe95d3348bf227bdfefba11d3",
+      "imports": [
+        "json",
+        "labkit",
+        "labkit.game",
+        "labkit.hidden_bit",
+        "math",
+        "pathlib",
+        "run_game",
+        "sys",
+        "unittest"
+      ]
+    },
+    {
+      "path": "python/tests/test_program_namespace.py",
+      "lines": 87,
+      "sha256": "22de20c3bb029cad6a3b9543f19b07e2ae71e1e7ead29e965b93bcbe1828c6d6",
+      "imports": [
+        "contextlib",
+        "io",
+        "labkit.game",
+        "pathlib",
+        "run_game",
+        "sys",
+        "tempfile",
+        "unittest"
+      ]
+    },
+    {
+      "path": "src/student/python/runner.py",
+      "lines": 212,
+      "sha256": "a573dde6c9712fd1c2542863c9b4cd74a1c46f9245b1644d41c1e1635aa82124",
+      "imports": [
+        "inspect",
+        "io",
+        "json",
+        "pyodide.ffi",
+        "sys",
+        "traceback",
+        "warnings"
+      ]
+    },
+    {
+      "path": "tools/check-python-cli.py",
+      "lines": 83,
+      "sha256": "92341839ca3a0610b1c204ff6b10870e93350e0e858a30b3f69f0bf0f04c0c85",
+      "imports": [
+        "datetime",
+        "json",
+        "math",
+        "pathlib",
+        "re",
+        "subprocess",
+        "sys",
+        "time"
+      ]
+    },
+    {
+      "path": "tools/check-statistical-plan.py",
+      "lines": 161,
+      "sha256": "59669e33c2607c54e71e6ba347aafdf75bc0b3fe03e531b7c72dee00ff263e6b",
+      "imports": [
+        "decimal",
+        "json",
+        "math",
+        "pathlib",
+        "sys"
+      ]
+    }
+  ],
+  "python_review_scope": "Core primitives.py and hidden_bit.py read in full; caller/bridge and imports inventoried. Covers the primitive census, not fresh execution or a full security audit of all Python tests/tools.",
+  "raw_scan_file": "scanner-report.json",
+  "proposal_file": "catalog-reviewed-proposal.json"
+}

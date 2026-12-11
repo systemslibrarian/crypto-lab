@@ -1,0 +1,897 @@
+{
+  "scope": "Independent fixed arithmetic only; no product module, adapter, simulation, browser or suite imported or executed.",
+  "references": {
+    "discrete": "CKS, arXiv:2004.00010v6, section 4 Lemmas 29-30 and section 5.1 Algorithm 1/Proposition 33.",
+    "elgamal": "ElGamal (1985), section II; Boneh-Joux-Nguyen (2000), section 1.1 Legendre-symbol observation.",
+    "oram": "Path ORAM saved eight-author manuscript, sections 3.2-3.5 and Figure 1; breadth-first binary-tree numbering."
+  },
+  "dp": {
+    "release_cases": [
+      {
+        "bit": 0,
+        "true_count": 5,
+        "noise": 0,
+        "uint32_tape": [
+          1,
+          1
+        ],
+        "expected_release": 5,
+        "threshold_guess": 0,
+        "threshold_won": true
+      },
+      {
+        "bit": 0,
+        "true_count": 5,
+        "noise": 1,
+        "uint32_tape": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "expected_release": 6,
+        "threshold_guess": 1,
+        "threshold_won": false
+      },
+      {
+        "bit": 0,
+        "true_count": 5,
+        "noise": -1,
+        "uint32_tape": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "expected_release": 4,
+        "threshold_guess": 0,
+        "threshold_won": true
+      },
+      {
+        "bit": 1,
+        "true_count": 6,
+        "noise": 0,
+        "uint32_tape": [
+          1,
+          1
+        ],
+        "expected_release": 6,
+        "threshold_guess": 1,
+        "threshold_won": true
+      },
+      {
+        "bit": 1,
+        "true_count": 6,
+        "noise": 1,
+        "uint32_tape": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "expected_release": 7,
+        "threshold_guess": 1,
+        "threshold_won": true
+      },
+      {
+        "bit": 1,
+        "true_count": 6,
+        "noise": -1,
+        "uint32_tape": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "expected_release": 5,
+        "threshold_guess": 0,
+        "threshold_won": false
+      }
+    ],
+    "uniform_below_rejection": {
+      "n": 3,
+      "uint32_tape": [
+        4294967295,
+        0
+      ],
+      "expected": 0
+    },
+    "ideal_adjacent_equal_prior": {
+      "success_formula": "exp(epsilon)/(1+exp(epsilon))",
+      "normalized_advantage_formula": "tanh(epsilon/2)",
+      "epsilon_one_success": 0.7310585786300049
+    },
+    "completion_cap_derivation": {
+      "model": "Two independent geometric draws, each stopped with error if G > C. Completed outputs condition on both G <= C.",
+      "conditional_zero_mass": "(1-p)/(1+p) * (1+p^(C+1))/(1-p^(C+1))",
+      "completed_optimal_success": "(1+conditional_zero_mass)/2",
+      "completion_probability": "(1-p^(C+1))^2",
+      "counterexample_p": "1/2",
+      "counterexample_cap": 2,
+      "conditional_noise_mass": {
+        "-2": "4/49",
+        "-1": "10/49",
+        "0": "3/7",
+        "1": "10/49",
+        "2": "4/49"
+      },
+      "counterexample_success": "5/7",
+      "ideal_uncapped_success": "2/3",
+      "support_witness": "At adjacent true counts c and c+1, output c-C is possible only under c after completion.",
+      "production_cap": 4194304,
+      "epsilon_min_count_log2_single_draw_tail": -60511.03023475784,
+      "scope": "No claim that the tiny production-cap event occurred; no production entropy/cap was modified."
+    },
+    "averaging_reference": {
+      "grid": 5000,
+      "gamma": "0.5/51",
+      "actual_discrete_sd_formula": "grid*sqrt(2*p)/(1-p)/sqrt(n), p=exp(-gamma)",
+      "continuous_reference_formula": "(Delta/epsilon)*sqrt(2)/sqrt(n)",
+      "discrete_to_continuous_sd_ratio": 1.0199959150441344
+    }
+  },
+  "elgamal": [
+    {
+      "setting": "A",
+      "key": 17,
+      "nonces": [
+        3,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "bits": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "rows": [
+        {
+          "p": "2039",
+          "g": "7",
+          "y": "1958",
+          "c1": "343",
+          "c2": "1476",
+          "m0": "2",
+          "m1": "7",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 3
+        },
+        {
+          "p": "2039",
+          "g": "7",
+          "y": "1958",
+          "c1": "49",
+          "c2": "1069",
+          "m0": "2",
+          "m1": "7",
+          "truth": 1,
+          "guess": 1,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 2
+        },
+        {
+          "p": "2039",
+          "g": "7",
+          "y": "1958",
+          "c1": "495",
+          "c2": "825",
+          "m0": "2",
+          "m1": "7",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 5
+        },
+        {
+          "p": "2039",
+          "g": "7",
+          "y": "1958",
+          "c1": "1426",
+          "c2": "1617",
+          "m0": "2",
+          "m1": "7",
+          "truth": 1,
+          "guess": 1,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 6
+        },
+        {
+          "p": "2039",
+          "g": "7",
+          "y": "1958",
+          "c1": "1826",
+          "c2": "1319",
+          "m0": "2",
+          "m1": "7",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 7
+        },
+        {
+          "p": "2039",
+          "g": "7",
+          "y": "1958",
+          "c1": "548",
+          "c2": "220",
+          "m0": "2",
+          "m1": "7",
+          "truth": 1,
+          "guess": 1,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 8
+        },
+        {
+          "p": "2039",
+          "g": "7",
+          "y": "1958",
+          "c1": "1797",
+          "c2": "443",
+          "m0": "2",
+          "m1": "7",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 9
+        },
+        {
+          "p": "2039",
+          "g": "7",
+          "y": "1958",
+          "c1": "345",
+          "c2": "1847",
+          "m0": "2",
+          "m1": "7",
+          "truth": 1,
+          "guess": 1,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 10
+        }
+      ],
+      "expected_wins": 8,
+      "public_byte_width": 2
+    },
+    {
+      "setting": "B",
+      "key": 17,
+      "nonces": [
+        3,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "bits": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "rows": [
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "8",
+          "c2": "1519",
+          "m0": "2",
+          "m1": "7",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 3
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "4",
+          "c2": "11",
+          "m0": "2",
+          "m1": "7",
+          "truth": 1,
+          "guess": 1,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 2
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "32",
+          "c2": "348",
+          "m0": "2",
+          "m1": "7",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 5
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "64",
+          "c2": "152",
+          "m0": "2",
+          "m1": "7",
+          "truth": 1,
+          "guess": 1,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 6
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "128",
+          "c2": "1712",
+          "m0": "2",
+          "m1": "7",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 7
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "256",
+          "c2": "1404",
+          "m0": "2",
+          "m1": "7",
+          "truth": 1,
+          "guess": 1,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 8
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "512",
+          "c2": "360",
+          "m0": "2",
+          "m1": "7",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 9
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "1024",
+          "c2": "1915",
+          "m0": "2",
+          "m1": "7",
+          "truth": 1,
+          "guess": 1,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 10
+        }
+      ],
+      "expected_wins": 8,
+      "public_byte_width": 2
+    },
+    {
+      "setting": "C",
+      "key": 17,
+      "nonces": [
+        3,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "bits": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "rows": [
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "8",
+          "c2": "1519",
+          "m0": "2",
+          "m1": "2032",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 3
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "4",
+          "c2": "2028",
+          "m0": "2",
+          "m1": "2032",
+          "truth": 1,
+          "guess": 0,
+          "correct": false,
+          "roundTrip": true,
+          "nonce": 2
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "32",
+          "c2": "348",
+          "m0": "2",
+          "m1": "2032",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 5
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "64",
+          "c2": "1887",
+          "m0": "2",
+          "m1": "2032",
+          "truth": 1,
+          "guess": 0,
+          "correct": false,
+          "roundTrip": true,
+          "nonce": 6
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "128",
+          "c2": "1712",
+          "m0": "2",
+          "m1": "2032",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 7
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "256",
+          "c2": "635",
+          "m0": "2",
+          "m1": "2032",
+          "truth": 1,
+          "guess": 0,
+          "correct": false,
+          "roundTrip": true,
+          "nonce": 8
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "512",
+          "c2": "360",
+          "m0": "2",
+          "m1": "2032",
+          "truth": 0,
+          "guess": 0,
+          "correct": true,
+          "roundTrip": true,
+          "nonce": 9
+        },
+        {
+          "p": "2039",
+          "g": "2",
+          "y": "576",
+          "c1": "1024",
+          "c2": "124",
+          "m0": "2",
+          "m1": "2032",
+          "truth": 1,
+          "guess": 0,
+          "correct": false,
+          "roundTrip": true,
+          "nonce": 10
+        }
+      ],
+      "expected_wins": 4,
+      "public_byte_width": 2
+    }
+  ],
+  "oram": [
+    {
+      "name": "medical-replay",
+      "sequence": [
+        10,
+        10,
+        10,
+        8,
+        15,
+        7
+      ],
+      "initial_leaves": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "remap_leaves": [
+        9,
+        4,
+        12,
+        1,
+        2,
+        3
+      ],
+      "old_leaves": [
+        10,
+        9,
+        4,
+        8,
+        15,
+        7
+      ],
+      "expected_events": [
+        {
+          "bucketIds": [
+            0,
+            2,
+            5,
+            12,
+            25
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            5,
+            12,
+            25
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            5,
+            11,
+            24
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            5,
+            11,
+            24
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            4,
+            9,
+            19
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            4,
+            9,
+            19
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            5,
+            11,
+            23
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            5,
+            11,
+            23
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            6,
+            14,
+            30
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            6,
+            14,
+            30
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            4,
+            10,
+            22
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            4,
+            10,
+            22
+          ],
+          "operation": "write"
+        }
+      ],
+      "expected_read_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_read_bucket_delta": 30,
+      "expected_write_bucket_delta": 30
+    },
+    {
+      "name": "repeat-zero",
+      "sequence": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initial_leaves": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "remap_leaves": [
+        9,
+        4,
+        12,
+        1,
+        2,
+        3
+      ],
+      "old_leaves": [
+        0,
+        9,
+        4,
+        12,
+        1,
+        2
+      ],
+      "expected_events": [
+        {
+          "bucketIds": [
+            0,
+            1,
+            3,
+            7,
+            15
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            3,
+            7,
+            15
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            5,
+            11,
+            24
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            5,
+            11,
+            24
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            4,
+            9,
+            19
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            4,
+            9,
+            19
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            6,
+            13,
+            27
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            2,
+            6,
+            13,
+            27
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            3,
+            7,
+            16
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            3,
+            7,
+            16
+          ],
+          "operation": "write"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            3,
+            8,
+            17
+          ],
+          "operation": "read"
+        },
+        {
+          "bucketIds": [
+            0,
+            1,
+            3,
+            8,
+            17
+          ],
+          "operation": "write"
+        }
+      ],
+      "expected_read_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "expected_read_bucket_delta": 30,
+      "expected_write_bucket_delta": 30
+    }
+  ]
+}

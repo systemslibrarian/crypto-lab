@@ -1,0 +1,79 @@
+{
+  "scope": "Eight bounded actual native Python kit game calls; no Pyodide transport claim and no repository writes",
+  "commit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+  "observations": [
+    {
+      "variant": "weak",
+      "argumentRepresentation": "bytes",
+      "answerRepresentation": "bytes",
+      "result": {
+        "won": false,
+        "fresh": false
+      }
+    },
+    {
+      "variant": "weak",
+      "argumentRepresentation": "bytes",
+      "answerRepresentation": "list",
+      "result": {
+        "won": false,
+        "fresh": false
+      }
+    },
+    {
+      "variant": "weak",
+      "argumentRepresentation": "list",
+      "answerRepresentation": "bytes",
+      "result": {
+        "won": false,
+        "fresh": false
+      }
+    },
+    {
+      "variant": "weak",
+      "argumentRepresentation": "list",
+      "answerRepresentation": "list",
+      "result": {
+        "won": false,
+        "fresh": false
+      }
+    },
+    {
+      "variant": "sound",
+      "argumentRepresentation": "bytes",
+      "answerRepresentation": "bytes",
+      "result": {
+        "won": false,
+        "fresh": false
+      }
+    },
+    {
+      "variant": "sound",
+      "argumentRepresentation": "bytes",
+      "answerRepresentation": "list",
+      "result": {
+        "won": false,
+        "fresh": false
+      }
+    },
+    {
+      "variant": "sound",
+      "argumentRepresentation": "list",
+      "answerRepresentation": "bytes",
+      "result": {
+        "won": false,
+        "fresh": false
+      }
+    },
+    {
+      "variant": "sound",
+      "argumentRepresentation": "list",
+      "answerRepresentation": "list",
+      "result": {
+        "won": false,
+        "fresh": false
+      }
+    }
+  ],
+  "passed": true
+}

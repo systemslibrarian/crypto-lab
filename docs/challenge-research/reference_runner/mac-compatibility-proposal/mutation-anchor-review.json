@@ -1,0 +1,175 @@
+{
+  "scope": "Static literal-anchor review only; no mutant build or owner test executed",
+  "macCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+  "sharedCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+  "caseCount": 10,
+  "allAnchorsExactlyOnce": true,
+  "cases": [
+    {
+      "id": "checker-accepts-all",
+      "owner": {
+        "kind": "unit",
+        "file": "src/challenge/game.test.ts",
+        "title": "known-bad modified tag is rejected by the real checker"
+      },
+      "patches": [
+        {
+          "file": "src/challenge/game.ts",
+          "sourceCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+          "occurrences": 1,
+          "sourceSha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5"
+        }
+      ]
+    },
+    {
+      "id": "checker-ignores-freshness",
+      "owner": {
+        "kind": "unit",
+        "file": "src/challenge/game.test.ts",
+        "title": "known-bad queried message loses despite its valid tag and changed array representation"
+      },
+      "patches": [
+        {
+          "file": "src/challenge/game.ts",
+          "sourceCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+          "occurrences": 1,
+          "sourceSha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5"
+        }
+      ]
+    },
+    {
+      "id": "checker-uses-another-key",
+      "owner": {
+        "kind": "unit",
+        "file": "src/challenge/game.test.ts",
+        "title": "known-good extension is a fresh accepted forgery under the actual main key"
+      },
+      "patches": [
+        {
+          "file": "src/challenge/game.ts",
+          "sourceCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+          "occurrences": 1,
+          "sourceSha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5"
+        }
+      ]
+    },
+    {
+      "id": "query-bytes-not-copied",
+      "owner": {
+        "kind": "unit",
+        "file": "src/challenge/game.test.ts",
+        "title": "canonical query bytes and transcript tags survive caller mutation"
+      },
+      "patches": [
+        {
+          "file": "src/challenge/game.ts",
+          "sourceCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+          "occurrences": 1,
+          "sourceSha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5"
+        }
+      ]
+    },
+    {
+      "id": "key-reused-between-games",
+      "owner": {
+        "kind": "unit",
+        "file": "src/challenge/game.test.ts",
+        "title": "fresh-game keys are independent and a different key cannot verify the candidate"
+      },
+      "patches": [
+        {
+          "file": "src/challenge/game.ts",
+          "sourceCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+          "occurrences": 1,
+          "sourceSha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5"
+        },
+        {
+          "file": "src/challenge/game.ts",
+          "sourceCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+          "occurrences": 1,
+          "sourceSha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5"
+        }
+      ]
+    },
+    {
+      "id": "error-batch-reports-estimate",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/challenge.spec.ts",
+        "title": "MAC challenge errors and timeouts invalidate the complete requested batch"
+      },
+      "patches": [
+        {
+          "file": "node_modules/crypto-lab-hidden-bit/src/experiments/workspace.ts",
+          "sourceCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+          "occurrences": 1,
+          "sourceSha256": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7"
+        }
+      ]
+    },
+    {
+      "id": "failed-games-omitted",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/challenge.spec.ts",
+        "title": "MAC challenge errors and timeouts invalidate the complete requested batch"
+      },
+      "patches": [
+        {
+          "file": "node_modules/crypto-lab-hidden-bit/src/experiments/workspace.ts",
+          "sourceCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+          "occurrences": 1,
+          "sourceSha256": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7"
+        }
+      ]
+    },
+    {
+      "id": "tag-buffer-metadata-differs",
+      "owner": {
+        "kind": "unit",
+        "file": "src/challenge/game-interface.test.ts",
+        "title": "tag replies have the same canonical byte interface for raw, CMAC and uniform-tag controls"
+      },
+      "patches": [
+        {
+          "file": "src/challenge/game.ts",
+          "sourceCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+          "occurrences": 1,
+          "sourceSha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5"
+        }
+      ]
+    },
+    {
+      "id": "tag-validation-error-differs",
+      "owner": {
+        "kind": "unit",
+        "file": "src/challenge/game-interface.test.ts",
+        "title": "tag validation errors are identical across raw, CMAC and uniform-tag controls"
+      },
+      "patches": [
+        {
+          "file": "src/challenge/game.ts",
+          "sourceCommit": "4007cb2acdf951bfba677b649f1ef6d48cad4886",
+          "occurrences": 1,
+          "sourceSha256": "3a7e5bdfed6ca779d91c3837214ddcd8b8577551f240090c278970ba7b6656c5"
+        }
+      ]
+    },
+    {
+      "id": "stopped-batch-reports-estimate",
+      "owner": {
+        "kind": "browser",
+        "file": "e2e/challenge.spec.ts",
+        "title": "MAC challenge stop preserves selected-prefix accounting without an estimate"
+      },
+      "patches": [
+        {
+          "file": "node_modules/crypto-lab-hidden-bit/src/experiments/workspace.ts",
+          "sourceCommit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+          "occurrences": 1,
+          "sourceSha256": "2eb84f566b4832ff046e09a56fb87837e9188476bee365de571a3de93b632aa7"
+        }
+      ]
+    }
+  ]
+}

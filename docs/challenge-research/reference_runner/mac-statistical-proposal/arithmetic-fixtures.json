@@ -1,0 +1,110 @@
+{
+  "scope": "Independent arithmetic fixtures; no experimental observations",
+  "normal975Quantile": 1.9599639845400536,
+  "rows": [
+    {
+      "completed": 200,
+      "errors": 0,
+      "wins": 0,
+      "success": 0.0,
+      "low": 0,
+      "high": 0.018845326377266568
+    },
+    {
+      "completed": 200,
+      "errors": 0,
+      "wins": 191,
+      "success": 0.955,
+      "low": 0.9167032959981803,
+      "high": 0.976147456998507
+    },
+    {
+      "completed": 200,
+      "errors": 0,
+      "wins": 194,
+      "success": 0.97,
+      "low": 0.9361057075454807,
+      "high": 0.9861796856598887
+    },
+    {
+      "completed": 200,
+      "errors": 0,
+      "wins": 200,
+      "success": 1.0,
+      "low": 0.9811546736227335,
+      "high": 1
+    },
+    {
+      "completed": 600,
+      "errors": 0,
+      "wins": 0,
+      "success": 0.0,
+      "low": 0,
+      "high": 0.006361701013700707
+    },
+    {
+      "completed": 600,
+      "errors": 0,
+      "wins": 92,
+      "success": 0.15333333333333332,
+      "low": 0.12671592117000455,
+      "high": 0.18436152486616128
+    },
+    {
+      "completed": 600,
+      "errors": 0,
+      "wins": 93,
+      "success": 0.155,
+      "low": 0.1282458511251585,
+      "high": 0.18614372257429498
+    },
+    {
+      "completed": 600,
+      "errors": 0,
+      "wins": 150,
+      "success": 0.25,
+      "low": 0.2170166144632387,
+      "high": 0.28616423604361163
+    },
+    {
+      "completed": 600,
+      "errors": 0,
+      "wins": 600,
+      "success": 1.0,
+      "low": 0.9936382989862992,
+      "high": 0.9999999999999999
+    },
+    {
+      "completed": 800,
+      "errors": 0,
+      "wins": 135,
+      "success": 0.16875,
+      "low": 0.144393548422696,
+      "high": 0.19627245706356436
+    },
+    {
+      "completed": 800,
+      "errors": 0,
+      "wins": 136,
+      "success": 0.17,
+      "low": 0.14556190943732536,
+      "high": 0.19759214885842083
+    },
+    {
+      "completed": 800,
+      "errors": 0,
+      "wins": 200,
+      "success": 0.25,
+      "low": 0.221236971436218,
+      "high": 0.28115246666661997
+    },
+    {
+      "completed": 800,
+      "errors": 0,
+      "wins": 800,
+      "success": 1.0,
+      "low": 0.9952211237943239,
+      "high": 0.9999999999999999
+    }
+  ]
+}

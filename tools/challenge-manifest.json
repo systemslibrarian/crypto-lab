@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "27129234e10751985d841583b7d0b20209f86340",
+    "mapBlob": "3b01df08835c92ee24d4804aa862afca95e157cd",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -123,9 +123,9 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "commit-gate",
-        "blocker": null
+        "blocker": "Owner decision requested: qualify the salted SHA-256 exact-half claim under a hash-hiding assumption; preserve cryptographic code, worked attacks, exact finite/Pedersen claims and numerical thresholds."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -333,9 +333,9 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "enclave-breach",
-        "blocker": null
+        "blocker": "Owner decision requested: distinguish exponent 0 from 1 from the existing full page traces and report zero known bits when all observations are lost; preserve schedules, vectors and Challenge predictions."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -3506,7 +3506,7 @@
     {
       "id": "fte",
       "repo": "crypto-lab-fte",
-      "title": "Regex Veil — FTE",
+      "title": "Regex Veil \u2014 FTE",
       "url": "https://systemslibrarian.github.io/crypto-lab-fte/",
       "order": 115,
       "mapKind": "GAME-SEARCH",
@@ -4196,7 +4196,7 @@
     {
       "id": "vigenere-break",
       "repo": "crypto-lab-vigenere-break",
-      "title": "Vigenère Break",
+      "title": "Vigen\u00e8re Break",
       "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/",
       "order": 138,
       "mapKind": "GAME-SEARCH",

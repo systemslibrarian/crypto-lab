@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review date 2026-12-10. Hidden Bit and MAC Race are **in-progress**. Four later labs have an explicitly **blocked Accuracy pass** while their tested-claim decisions await the owner; their Challenge implementation has not begun. Crossref checked the same day. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned; none of these findings constitutes completed deployment acceptance.
+Review date 2026-12-10. Hidden Bit and MAC Race are **in-progress**. Six later labs have an explicitly **blocked Accuracy pass** while their tested-claim decisions await the owner; their Challenge implementation has not begun. Crossref checked the same day. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned; none of these findings constitutes completed deployment acceptance.
 
 ## Hidden Bit
 
@@ -64,6 +64,22 @@ Source review only; Accuracy pass **BLOCKED** on the requested decision. Baselin
 |---|---|---|
 | Counter-nonce recovery is unconditionally successful and r never repeats; worked prediction, worksheet and README | SEC2v2 section2.4.1; ePrint2025/705 section4; independent ECDSA elimination and fixed actual-adapter fixtures | Decision requested from owner: state exact recovery conditional on two valid signatures and a nonzero recovery denominator. A concrete valid transcript has zero denominator and the unchanged attack loses; opposite nonces can share r; a counter may also reach invalid nonce zero. Preserve all crypto, distributions, attacks, scoring and vectors. |
 | Reuse attack failure is assigned a random s-equality chance, and reuse-on-counter success is described as exactly zero | Same ECDSA equation, fixed SHA-256 hashes of the worked messages, independently derived key/nonce examples | The same requested decision covers the necessary related qualifications. The two fixed hashes differ modulo n, so valid reused-nonce signatures have distinct s and exact recovery. A signer can instead reject an invalid signature. A separate concrete counter transcript lets the reuse program accidentally recover the key, so near-zero measured behavior is not an exact-zero theorem. Retain all seeded positive/negative counts and add independent exceptional cases; do not invent an unconditional probability bound. |
+
+## Enclave Breach
+
+Source review only; Accuracy pass **BLOCKED** on the requested decision. Baseline `52551e14f9a4a692d79e12d049d5a31a2cb00e42`.
+
+| Claim and location | Source | Evidence / disposition |
+|---|---|---|
+| Recovery claims the trace cannot distinguish exponent0 from1; a fully erased trace reports a known leading1; src/attack/recover.ts and recovery panel | CL18476 doi:10.1109/SP.2015.45 sectionsII-A andIII-A plus independent derivation of the lab's unchanged page schedule | Decision requested from owner: correct only decoder semantics and directly affected zero-recovery assertions. The full traces have3 versus4 faults, although their S/M projections are both empty; a completely absent observation supports zero known bits. Preserve exponentiation, page schedules, default0xb5 vectors, width64/128-operation schedule and all Challenge predictions. |
+
+## Commit Gate
+
+Source review only; Accuracy pass **BLOCKED** on the requested decision. Baseline `fccb9ee91ae7ab775063b17a5c6fc7856f34a005`.
+
+| Claim and location | Source | Evidence / disposition |
+|---|---|---|
+| The32-byte salted-hash worked program succeeds exactly1/2 because its differently sized inputs cannot match one-byte guesses; student-challenge.ts, worksheet and README | CL14734 doi:10.1007/3-540-68697-5_16 section1.3 pp.205–206 and independent probability derivation | Decision requested from owner: qualify approximate half success under the stated hash-hiding assumption and update its exact wording owner. For fixed SHA256 the success is1/2+(p0−p1)/2; different input lengths do not prove equal probabilities or exclude equal digests. Preserve every cryptographic implementation, worked program, numerical acceptance threshold, finite one-byte enumeration and Pedersen's exact-half theorem. |
 
 ## Version provenance
 

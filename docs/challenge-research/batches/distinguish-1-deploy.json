@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "batch": "distinguish-1",
+  "labs": [
+    {
+      "id": "blind-relay",
+      "tier": "A",
+      "commit": "829475eff60877c51bbb920efec426be11e5c90e"
+    },
+    {
+      "id": "card-trick",
+      "tier": "A",
+      "commit": "1d7738f107a0996e2020fd8a5a4c4dad9d733269"
+    },
+    {
+      "id": "covert-channel-studio",
+      "tier": "A",
+      "commit": "303409a51674ab02b163db6533a6ae5ca622dbd8"
+    },
+    {
+      "id": "dp-noise",
+      "tier": "A",
+      "commit": "37c2ac9be41919a449c6f08a99306c32487318d1"
+    },
+    {
+      "id": "oram-vault",
+      "tier": "A",
+      "commit": "9f051a653fe8aa28e73aa2d4a76d6b7f3a0cda61"
+    },
+    {
+      "id": "ot-gate",
+      "tier": "A",
+      "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+    },
+    {
+      "id": "pseudorandom-code",
+      "tier": "A",
+      "commit": "e0e439a6d02e02065ca148a144b3ca5ceb483ce0"
+    }
+  ]
+}

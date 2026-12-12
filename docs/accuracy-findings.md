@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review begun 2026-12-10 and updated 2026-12-11. Hidden Bit, MAC Race, Nonce Collision, Format Ward, OTP Vault and Vigenère Break have completed their reviewed source dispositions and live verification. AES Modes, Salamander and Enclave Breach completed their Accuracy passes on 2026-12-11 after the owner approved the recorded decision for each; seven other labs have explicitly blocked Accuracy passes on tested-claim decisions or the five-source cap. Crossref checked the Hidden Bit, MAC Race and AES Modes citations on 2026-12-10 and the Nonce Collision, Format Ward, OTP Vault and Vigenère Break citations on 2026-12-11. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-12. Nineteen labs have completed reviewed source dispositions and live verification. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks but their Accuracy tracks are blocked after direct upstream commits added primary-source claim families beyond the amended source cap. Eight other labs have explicit tested-claim or five-source-cap blockers. The latest seven completed passes contain 11 fixed and 16 no-change findings; their 32 selected sources were verified through Crossref, with DataCite used after Crossref 404s for the arXiv DOIs. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
 
 <!-- accuracy-lab: hidden-bit -->
 ## Hidden Bit
@@ -37,7 +37,7 @@ Baseline `4007cb2acdf951bfba677b649f1ef6d48cad4886`; reviewed and deployed sourc
 <!-- accuracy-lab: aes-modes -->
 ## AES Modes
 
-Baseline `0ac466705f0ddf53e18778da130bb14a2fb80a19`; reviewed implementation and mutation evidence at `e2b9a0a094e0ff40510f0cd4fcba969b7bfd0156`; final exact-tab-label source `835d4a2c2f5862e11b658c05b045597a417e9846`. Challenge and Further reading are accepted. The owner approved the AES-01 decision on 2026-12-11 and its fix, with the earlier hint and reading-note edits, is deployed at `7b93726fc65d41f5d9f39bb6aa247a7a7b972547`. The pass has **1 fixed, 0 blocked and 8 no-change** findings, so the Accuracy track is complete.
+Baseline `0ac466705f0ddf53e18778da130bb14a2fb80a19`; reviewed implementation and mutation evidence at `e2b9a0a094e0ff40510f0cd4fcba969b7bfd0156`; final exact-tab-label source `835d4a2c2f5862e11b658c05b045597a417e9846`. Challenge and Further reading are accepted. The owner approved the AES-01 decision on 2026-12-11 and its fix is retained at deployed head `126bc73efebe2063a6ddb7f0e88813a206b2d822`. That later direct Paul Clark commit adds a quantum-AES claim tied to an additional source after this pre-amendment pass had already read eight primary sources. Under the five-source cap, Accuracy is now **blocked** pending the AES-10 scope/source decision; the earlier 1 fixed and 8 no-change dispositions remain final.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -50,6 +50,7 @@ Baseline `0ac466705f0ddf53e18778da130bb14a2fb80a19`; reviewed implementation and
 | AES-07 | CCM's `B0`, associated-data encoding and nonce-dependent payload bound; CCM exhibit and vectors. | CL18894; doi:10.6028/nist.sp.800-38c; §§5–6 and App. A. | no-change | reason: the implementation and independently pinned fixtures match the standard's formatting and length constraints. |
 | AES-08 | CBC padding-validity oracle attack and its scope; CBC exhibit, solution and controls. | CL1531; official USENIX Security 2002 paper; §3, pp.327–338. | no-change | reason: the lab implements the paper's padding-validity mechanism, and its controls distinguish that oracle from a general break of AES. |
 | AES-09 | Concrete real-or-random security and predictable/reused CBC IVs; Challenge goal, result and boundary text. | CL18215; doi:10.1109/SFCS.1997.646128; §§2.2, 4.3, pp.394–403. | no-change | reason: the Challenge measures the stated ECB distinguishing game, reports its own run data and explicitly avoids claiming that AES itself is broken. |
+| AES-10 | Post-pass quantum guidance says NIST permits continued AES use and qualifies Grover's practical cost; `index.html`, Why This Matters. | Additional NIST PQC FAQ and secondary article introduced by commit `126bc73`; neither is among this lab's already-over-cap selected sources. | blocked | decision needed: remove this new claim family from the rollout audit scope or authorize a source substitution/cap exception. The direct upstream wording and its successful Pages deployment are preserved; no cryptographic code, Challenge outcome or selected Further reading entry changed. |
 
 <!-- accuracy-lab: nonce-collision -->
 ## Nonce Collision
@@ -186,7 +187,7 @@ The literature and implementation pass is complete at `82164b861f5e3786cf1181278
 <!-- accuracy-lab: rsa-educational -->
 ## Educational RSA
 
-The literature and implementation pass is complete at `64823b0b36454b0527bba38df3d0d08c025470d2`; the shared-package dependency correction is `fd61f8c8544fb1efffd1febeea766b74e6e8b75b`. Five sources were read, within the cap. The pass has **1 fixed, 0 blocked and 3 no-change** findings.
+The original literature and implementation pass is complete at `64823b0b36454b0527bba38df3d0d08c025470d2`; the shared-package dependency correction is `fd61f8c8544fb1efffd1febeea766b74e6e8b75b`. Five sources were read, exactly at the cap. Direct Paul Clark commits through deployed head `a7e729599f10add5dd95844f69ca7ed30238d742` corrected the RFC 8017 editor metadata but also added security-strength and TLS claims sourced to two additional primary records. Accuracy is now **blocked** pending RSA-06; the two fixed and three no-change dispositions below remain final.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -194,6 +195,8 @@ The literature and implementation pass is complete at `64823b0b36454b0527bba38df
 | RSA-02 | Textbook equality wins exactly, while the RSA-OAEP control is approximately half and ciphertext nondeterminism is not itself a security proof; Challenge and README. | CL10132, doi:10.21236/ada606588, §§V–VI; CL18904, doi:10.17487/rfc8017, §§5.1, 7.1 and 7.1.1. | no-change | reason: deterministic public encryption permits exact candidate recomputation, while the page scopes the OAEP result to the finite declared game rather than claiming a theorem from ciphertext variation alone. |
 | RSA-03 | The 2048-bit display is a model estimate and the RSA-704 cost is historical, not a portable benchmark; factor panel and README. | CL9728, official IACR ePrint 2012/369, §§1–2. | no-change | reason: the page labels the projection heuristic, says factoring was not run and excludes implementation, hardware and parallelism. |
 | RSA-04 | Physical power leakage is not assessed by the public browser oracle; limitations. | CL13824, doi:10.1007/11894063_27, attack model. | no-change | reason: the boundary is explicit and no power-attack outcome is inferred from the arithmetic exhibits. |
+| RSA-05 | RFC 8017 citation omitted its named editor; `src/reading.ts` and README Primary Sources. | CL18904, doi:10.17487/rfc8017, document header and DOI metadata already selected within the cap. | fixed | commit: a7e729599f10add5dd95844f69ca7ed30238d742 adds K. Moriarty (ed.) without changing the DOI, paper ID, entry order or Challenge. |
+| RSA-06 | Post-pass prose states the RSA-2048/RSA-3072 classical strength mapping and TLS 1.3 RSA/PSK boundaries; overview and README. | NIST SP 800-57 Part 1 Rev. 5 and TLS 1.3 were added after the five selected primary sources were consumed. | blocked | decision needed: remove these new claim families from the rollout audit scope or substitute sources within the cap. The direct upstream wording and successful Pages deployment are preserved; Challenge logic and selected Further reading entries are unchanged. |
 
 <!-- accuracy-lab: patron-shield -->
 ## Patron Shield
@@ -285,48 +288,48 @@ The amended source-cap result is **0 fixed, 2 blocked and 1 no-change**. The loc
 <!-- accuracy-lab: blind-relay -->
 ## Blind Relay
 
-Research baseline `049f46aa0ebd7569a9c74a677e1872c5e15b7296`. Five sources were selected. Current state: **0 fixed, 0 blocked and 4 no-change**, with two wording/lifecycle repairs planned for the implementation pass.
+Research baseline `049f46aa0ebd7569a9c74a677e1872c5e15b7296`; reviewed implementation `f468e8e2434c3f0353539ff2283c1c73041a64dc`; mutation evidence `829475eff60877c51bbb920efec426be11e5c90e`. Five sources were selected. Final state: **3 fixed, 0 blocked and 1 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| BR-01 | Relay/gateway separation is described as equivalent to every PIR or anonymity construction. | RFC 9458 §§6–7; CL12435 §4/§6.2; CL9655 compromise cases. | planned-fix | Separate OHTTP content privacy, client identity, PIR index privacy, metadata and non-collusion assumptions. No cryptographic change. |
-| BR-02 | Padding or relay separation is capable of defeating timing correlation. | CL12345 traffic model/padding sections; RFC 9458 §6.5. | planned-fix | Say padding hides the declared length join but not arbitrary traffic correlation; keep timing results scoped to the browser fixture. |
-| BR-03 | RFC vector sizes and HPKE schedule. | RFC 9458 Appendix A; RFC 9180 §§5, 7.3. | no-change | The 80-byte request, 35-byte response and HPKE derivation remain correct. Erratum 7781 is reported, not treated as verified. |
-| BR-04 | A late correlation result can overwrite a newer padding selection. | Source lifecycle inspection; not a literature discrepancy. | planned-fix | Bind the asynchronous result to its input snapshot/run id. Preserve crypto and fixtures. |
+| BR-01 | Relay/gateway separation versus OHTTP content privacy, client identity, PIR index privacy and metadata; hero, pipeline and scope prose. | RFC 9458 §§6–7; CL12435 §4 and §6.2; CL9655 compromise cases. | fixed | commit: f468e8e2434c3f0353539ff2283c1c73041a64dc separates the guarantees and states the non-collusion boundary without changing HPKE or BHTTP. |
+| BR-02 | Padding or relay separation could be read as defeating arbitrary timing correlation; correlation panel and README. | CL12345 traffic model and padding sections; RFC 9458 §6.5. | fixed | commit: f468e8e2434c3f0353539ff2283c1c73041a64dc says padding hides the declared length join but not arbitrary traffic correlation and scopes the timing result to the browser fixture. |
+| BR-03 | RFC vector sizes and HPKE schedule; implementation fixtures and source notes. | RFC 9458 Appendix A; RFC 9180 §§5 and 7.3. | no-change | reason: the 80-byte request, 35-byte response and HPKE derivation match the standards; Erratum 7781 is reported rather than treated as verified. |
+| BR-04 | A late correlation result could overwrite a newer padding selection; correlation result lifecycle. | RFC 9458 §6.5 for the declared metadata boundary; source lifecycle inspection and the shared run-snapshot contract. | fixed | commit: f468e8e2434c3f0353539ff2283c1c73041a64dc binds the asynchronous result to its immutable input snapshot and run id while preserving the cryptographic implementation and fixtures. |
 
 <!-- accuracy-lab: card-trick -->
 ## Card Trick
 
-Research baseline `c5235bf9daa79788d4e3535514a9a486e7757222`. Four sources were selected. Current state: **0 fixed, 0 blocked and 3 no-change**.
+Research baseline `c5235bf9daa79788d4e3535514a9a486e7757222`; reviewed implementation `c3ddf518ddb8b553e5ba8fc27fe83b278f71b128`; mutation evidence `1d7738f107a0996e2020fd8a5a4c4dad9d733269`. Four sources were selected. Final state: **0 fixed, 0 blocked and 3 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| CT-01 | Uniform, almost and lazy cut success rates. | CL16053 §1.1; finite posterior derivation. | no-change | Exact rates 1/2, 5/8 and 1 match the stated left-rotation convention. |
-| CT-02 | One biased-cut example characterizes repeated practical shuffles. | ARX-2511.05111v1. | no-change | The page keeps the preset finite and does not transfer the repeated-shuffle result to every shuffle. |
-| CT-03 | Minimal/optimal card counts. | EP2015-0865; EP2018-0951. | no-change | These are reading extensions, not guarantees claimed for the page's exact transcript. |
+| CT-01 | Uniform, almost-uniform and fixed-cut success rates; Challenge predictions and README. | CL16053 §1.1; independent finite posterior derivation. | no-change | reason: exact rates 1/2, 5/8 and 1 match the page's stated left-rotation convention and fixed Bob bit. |
+| CT-02 | Whether one biased-cut example characterizes repeated practical shuffles; leakage panel. | ARX-2511.05111v1, repeated biased-shuffle model. | no-change | reason: the page keeps its preset finite and does not transfer the repeated-shuffle result to every shuffle process. |
+| CT-03 | Minimal and optimal card counts; Further reading notes. | EP2015-0865 and EP2018-0951, construction and lower-bound sections. | no-change | reason: the results are reading extensions, not guarantees claimed for the page's exact five-card transcript. |
 
 <!-- accuracy-lab: covert-channel-studio -->
 ## Covert Channel Studio
 
-Research baseline `2718ce20db844c8e0d4c66867b38538198a5d18f`. Five sources were selected. Current state: **0 fixed, 0 blocked and 3 no-change**, with one wording repair planned.
+Research baseline `2718ce20db844c8e0d4c66867b38538198a5d18f`; reviewed implementation `f20bdaa6b50b2908affe5c2698d30e257f1c73b8`; mutation evidence `03744897ad85dffdfdbec45e9d002db16d73d787`. Five sources were selected. Final state: **1 fixed, 0 blocked and 2 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| CC-01 | Higher throughput *always* creates a larger statistical footprint; README tradeoff prose. | ARX-1406.2901v2 pattern/countermeasure taxonomy; CL11033 detector/noise results. | planned-fix | Scope the tradeoff to a declared carrier, noise model and detector; do not make a universal monotonic claim. |
-| CC-02 | Cabuk and ordering detector rates generalize to deployments. | CL11033; ARX-2103.00499v1 results. | no-change | Keep rates dataset- and threshold-specific. The lab's own AUC/confusion matrix remains synthetic benchmark evidence. |
-| CC-03 | Anomaly score is a probability of covert traffic. | CL11033 detector model; current `VALIDATION.md`. | no-change | The page already says scores are indicators and AUC measures ordering only. |
+| CC-01 | Higher throughput was described as always creating a larger statistical footprint; README tradeoff prose. | ARX-1406.2901v2 pattern and countermeasure taxonomy; CL11033 detector and noise results. | fixed | commit: f20bdaa6b50b2908affe5c2698d30e257f1c73b8 scopes the tradeoff to a declared carrier, noise model and detector rather than asserting a universal monotonic law. |
+| CC-02 | Cabuk and ordering-detector rates could be generalized to deployments; detector panels. | CL11033 and ARX-2103.00499v1 results sections. | no-change | reason: rates remain dataset- and threshold-specific, and the lab labels its AUC and confusion matrix as synthetic benchmark evidence. |
+| CC-03 | Anomaly score could be interpreted as a probability of covert traffic; validation prose. | CL11033 detector model and the lab's `VALIDATION.md`. | no-change | reason: the page says scores are indicators and AUC measures ordering rather than calibrated probability. |
 
 <!-- accuracy-lab: dp-noise -->
 ## DP Noise
 
-Research baseline `45e0224bd22c5c98ab9749eb3be04ea95afb881b`. Five sources were selected. Current state: **0 fixed, 0 blocked and 4 no-change**, with two wording repairs planned.
+Research baseline `45e0224bd22c5c98ab9749eb3be04ea95afb881b`; reviewed implementation `1ef214f4a61409015189f15510efb980e81dacb9`; final evidence `863c967a73646ec72eadb89c09786e934c7d7ee2`. Five sources were selected. Final state: **2 fixed, 0 blocked and 2 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| DP-01 | Every finite measured advantage must remain below the ideal expectation; coverage map. | DWORK-ROTH-2014; independent discrete-Laplace derivation. | planned-fix | Compare estimates and uncertainty to the ideal reference; a finite estimate can exceed its expectation. |
-| DP-02 | Averaging curve is the exact lattice-sampler standard deviation. | CKS-DISCRETE-GAUSSIAN; implementation algebra. | planned-fix | Label it the continuous-Laplace reference; the actual lattice value is about 1.019996 times that line at the shown parameters. |
-| DP-03 | Hard-capped completed discrete sampler is literally the unbounded pure-DP law. | CL21845 finite-precision warning; capped-sampler derivation. | no-change | Keep the ideal formula scoped and identify the fail-closed cap/conditional completed distribution. |
-| DP-04 | Bounded Laplace, clipping and analytic Gaussian calibration are interchangeable. | ARX-1808.10410v1; BALLE-WANG-2018. | no-change | Current prose distinguishes these models; retain the qualifications. |
+| DP-01 | Every finite measured advantage was expected to remain below the ideal expectation; coverage map and Challenge explanation. | DWORK-ROTH-2014 mechanism analysis; independent discrete-Laplace derivation. | fixed | commit: 1ef214f4a61409015189f15510efb980e81dacb9 compares the finite estimate and its interval with the ideal reference and states that sampling can put the estimate on either side. |
+| DP-02 | The averaging curve was described as the exact lattice-sampler standard deviation; composition panel. | CKS-DISCRETE-GAUSSIAN exact discrete sampling primitives; independent implementation algebra. | fixed | commit: 1ef214f4a61409015189f15510efb980e81dacb9 labels the line as the continuous-Laplace reference and records the approximately 1.019996 lattice ratio at the displayed parameters. |
+| DP-03 | A hard-capped completed discrete sampler could be read as literally the unbounded pure-DP law; sampler notes. | CL21845 finite-precision warning; independent capped-sampler derivation. | no-change | reason: the final page scopes the ideal formula and identifies both the fail-closed cap and the conditional completed distribution. |
+| DP-04 | Bounded Laplace, clipping and analytic Gaussian calibration could be treated as interchangeable; comparison panels. | ARX-1808.10410v1 and BALLE-WANG-2018 mechanism sections. | no-change | reason: the page distinguishes these models and retains their separate conditions and guarantees. |
 
 <!-- accuracy-lab: elgamal-plain -->
 ## ElGamal Plain
@@ -343,34 +346,36 @@ Research baseline `47f623cc378bd9fca7dcc6f35c3bb77d593c4091`. The five-source ca
 <!-- accuracy-lab: oram-vault -->
 ## ORAM Vault
 
-Current remote baseline `f0263da`; source packet snapshot `d9045f696a14a4239bff2da319c4ebf3b2af626c` was reconciled with the later focus/reset/repeated-leaf wording commits. Five sources were selected. Current state: **0 fixed, 0 blocked and 4 no-change**.
+Baseline `f0263da788ab831fdcff18a83e97633f4550899b`; reviewed implementation `bc8577070bcf0c3f5ecc9dd5c5663dbf57b4fe83`; final upstream-reconciled evidence `9f051a653fe8aa28e73aa2d4a76d6b7f3a0cda61`. Five sources were selected. Final state: **0 fixed, 0 blocked and 4 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| OR-01 | Path ORAM Z=5 stash theorem applies to the page's Z=4 unbounded demo. | CL266 theorem conditions. | no-change | The page must keep the finite theorem out of the Z=4 high-water-mark display. |
-| OR-02 | ORAM hides every timing/ciphertext/active-server channel. | CL18631 model; CL4503 lower-bound model. | no-change | Scope the Challenge to address traces at a fixed schedule. |
-| OR-03 | Single-client Path implementation inherits multi-client integrity/access control. | CL4519 security properties; CL4533 construction. | no-change | The stronger systems are Further reading, not implemented guarantees. |
-| OR-04 | Upstream focus/reset/repeated-leaf wording changes conflict with the source model. | CL266 §§2–3. | no-change | The changes clarify UI state and do not alter the Path construction or its declared scope. |
+| OR-01 | Whether the Path ORAM Z=5 finite-stash theorem applies to the page's Z=4 unbounded demo; stash panel. | CL266 theorem conditions and §§2–3. | no-change | reason: the page labels the value as transient pre-eviction high-water occupancy, enforces no stash capacity and does not transfer the Z=5 theorem. |
+| OR-02 | Whether ORAM hides timing, ciphertext and active-server channels; scope prose and Challenge. | CL18631 model and CL4503 lower-bound model. | no-change | reason: the Challenge exposes equal-length physical address traces at a fixed schedule and explicitly leaves count, timing and active attacks out of scope. |
+| OR-03 | Whether the single-client Path implementation inherits multi-client integrity and access control; multi-client exhibit. | CL4519 security properties and CL4533 construction. | no-change | reason: the stronger systems are Further reading and the page separates privacy, authorization, tamper resistance and integrity. |
+| OR-04 | Whether upstream focus, reset and repeated-leaf wording changes conflict with the source model; live UI state. | CL266 §§2–3. | no-change | reason: the changes clarify interface state and do not alter the Path construction, access schedule or declared semi-honest scope. |
 
 <!-- accuracy-lab: ot-gate -->
 ## OT Gate
 
-Research baseline `29486f4`. Five sources were selected. Current state: **0 fixed, 0 blocked and 3 no-change**, with three wording repairs planned.
+Research baseline `29486f47f4f46c1ede1af95b8314474f1361e433`; reviewed implementation `3eee5cf433ca22620db64a6a26e713adfc3ec86c`; final evidence `79b3599ecd0729115baa7b193aa88e6b78d18813`. Five sources were selected. Final state: **2 fixed, 0 blocked and 1 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| OT-01 | Simplest OT is presented as proved under CDH alone in the stated model. | EP2015-0267 protocol/correction; EP2017-0370 proof analysis. | planned-fix | State that the revisited analysis finds the original proof gap and points to a stronger gap-style assumption. Preserve protocol code. |
-| OT-02 | IKNP extension wording implies malicious security. | CL14647 definitions/§3. | planned-fix | Keep it semi-honest unless the consistency check is present; the broken receiver is a positive control. |
-| OT-03 | Edwards point interface is interchangeable with X25519, and GCM authentication has no nonce condition. | RFC7748 §§5–7; CL11469 §§5–8. | planned-fix | Keep the interfaces distinct and retain all-zero/small-order, nonce-uniqueness and authentication qualifications. |
+| OT-01 | Simplest OT was presented as proved under CDH alone in the stated model; Privacy Audit, C3 and README. | EP2015-0267 protocol and original claim; EP2017-0370 proof analysis. | fixed | commit: 3eee5cf433ca22620db64a6a26e713adfc3ec86c states that the revisited analysis identifies the proof gap and a stronger gap-style setting while preserving the protocol code. |
+| OT-02 | IKNP extension wording could imply malicious security; extension overview and broken-receiver control. | CL14647 definitions and §3. | no-change | reason: the final README labels the extension semi-honest, requires an added consistency mechanism for malicious security and labels the broken receiver as a positive control. |
+| OT-03 | Edwards validation could be treated as interchangeable with X25519, and GCM authentication as lacking nonce and verification conditions; implementation boundary. | RFC 7748 §§5–7; CL11469 §§5–8. | fixed | commit: 3eee5cf433ca22620db64a6a26e713adfc3ec86c distinguishes the interfaces, retains the Edwards subgroup checks, and states authenticated-decryption and per-key IV-uniqueness conditions. |
 
 <!-- accuracy-lab: pseudorandom-code -->
 ## Pseudorandom Code
 
-Research baseline `add5aa7`. Three sources were selected; no padding source was added. Current state: **0 fixed, 0 blocked and 4 no-change**.
+Research baseline `add5aa796aece1be2890d96e0ba9dac8aa5fe5f2`; reviewed implementation `a96b3e9810c5eeb348eabd0f85b450253e44ae6e`; final evidence `e0e439a6d02e02065ca148a144b3ca5ceb483ce0`. Three sources were selected; no padding source was added. Final state: **3 fixed, 0 blocked and 3 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| PRC-01 | Weak-key repeated-row parity formulas. | CL5114 Attack II; independent Bernoulli parity derivation. | no-change | The equality probability and eta=0.05 values agree. Keep weak-key conditioning explicit. |
-| PRC-02 | Nearly-100% weak-key frequency applies to all keys. | CL5114 parameter evaluation. | no-change | Scope it to the paper's `t=3,4` LLM parameter settings. |
-| PRC-03 | `2^22` attack cost and “all practically feasible regimes” are universal. | CL5114 abstract/introduction/tables. | no-change | Identify the example and the analyzed parameter family; do not generalize beyond it. |
-| PRC-04 | Passing NIST output tests certifies cryptographic pseudorandomness. | REF001 abstract and §2.3. | no-change | The page correctly says the tests are a first screen and not a substitute for cryptanalysis. |
+| PRC-01 | Weak-key repeated-row parity formulas and the Challenge's exact 0.7025 result. | CL5114 Attack II and §4.2; independent Bernoulli parity derivation. | no-change | reason: the equality probability and eta=0.05 calculation agree, and the Challenge derives its value rather than copying a paper measurement. |
+| PRC-02 | “Across all practically feasible parameter regimes” lacked the analyzed-family boundary; weak-key panel and README. | CL5114 abstract and §§3–5. | fixed | commit: a96b3e9810c5eeb348eabd0f85b450253e44ae6e scopes the claim to the analyzed LDPC-PRC family and concrete parameter sets. |
+| PRC-03 | The cited `2^22` attack cost and near-universal weak-key frequency could be generalized to every key distribution; weak-key explanation. | CL5114 introduction, parameter evaluation and tables. | no-change | reason: the final page identifies the example and the paper's `t=3,4` LLM settings rather than transferring them to all keys. |
+| PRC-04 | The randomness-test introduction left implicit that passing frequency and runs tests does not establish cryptographic pseudorandomness. | REF001 abstract and §§2.1 and 2.3. | fixed | commit: a96b3e9810c5eeb348eabd0f85b450253e44ae6e states in the panel introduction that statistical testing is only a first screen and cannot replace cryptanalysis. |
+| PRC-05 | The NIST citation omitted the author suffix supplied by DOI metadata; reading data and README. | REF001, doi:10.6028/NIST.SP.800-22r1a, DataCite/Crossref metadata checked 2026-12-12. | fixed | commit: a96b3e9810c5eeb348eabd0f85b450253e44ae6e records “L E Bassham III” without changing the source pin. |
+| PRC-06 | Zero-bit public-key construction and the asymptotic-versus-concrete boundary; construction and limitations panels. | CL8325 Construction 2 and security definitions. | no-change | reason: the lab limits its verdict to one declared key distribution at toy browser sizes and does not claim a shipped construction is broken. |

@@ -60,12 +60,19 @@ Students write Python for a lab’s stated task and test it in the browser. The 
 Guess a hidden bit using the game’s permitted oracle queries.
 
 - [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/#challenge) Intermediate
+- [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/#challenge) Advanced
+- [Card Trick](https://systemslibrarian.github.io/crypto-lab-card-trick/#challenge) Advanced
+- [Covert Channel Studio](https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/#challenge) Advanced
 - [DC-net](https://systemslibrarian.github.io/crypto-lab-dc-net/#challenge) Intermediate
+- [DP Noise](https://systemslibrarian.github.io/crypto-lab-dp-noise/#challenge) Advanced
 - [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/#challenge) Intermediate
 - [Enclave Breach](https://systemslibrarian.github.io/crypto-lab-enclave-breach/#challenge) Intermediate
 - [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) Advanced
+- [ORAM Vault](https://systemslibrarian.github.io/crypto-lab-oram-vault/#challenge) Advanced
+- [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/#challenge) Advanced
 - [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/#challenge) Beginner
 - [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/#challenge) Advanced
+- [Pseudorandom Code](https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/#challenge) Advanced
 - [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/#challenge) Intermediate
 
 ### Forge

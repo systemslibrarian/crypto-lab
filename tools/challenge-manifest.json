@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "9b09b7152c367136a6bd52c1ba76677b46449147",
+    "mapBlob": "05009e8453c23c98b73fc427adb03ba1c3d08d8b",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -94,12 +94,12 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "completed",
+        "state": "blocked",
         "sectionKey": "aes-modes",
-        "blocker": null
+        "blocker": "Post-pass commit 126bc73 added quantum-AES guidance sourced to the NIST PQC FAQ after this lab had already exceeded the five-primary-source cap. Decision needed: remove that new claim from the rollout audit scope or authorize a source substitution/cap exception; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "7b93726fc65d41f5d9f39bb6aa247a7a7b972547",
+        "commit": "126bc73efebe2063a6ddb7f0e88813a206b2d822",
         "assets": [
           {
             "path": "assets/index-BMtyI2Kb.css",
@@ -119,7 +119,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "5d1d84258570674cc9b9224e84e20e65b3a2b74e0d6bf8be7a886430ca35d93d"
+            "sha256": "bba40fbc54b601ca0e67ebf67a9ec56440bfbe20f5be269f1e1c6c5389227093"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -160,30 +160,115 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-blind-relay/",
       "order": 2,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "RFC9458",
+            "doi": "10.17487/rfc9458",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL18597",
+            "doi": "10.17487/rfc9180",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL12435",
+            "doi": "10.2478/popets-2021-0085",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL12345",
+            "doi": "10.14722/ndss.2020.24301",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL9655",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2020/243",
+            "crossrefCheckedOn": "2026-12-12"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "blind-relay",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "829475eff60877c51bbb920efec426be11e5c90e",
+        "assets": [
+          {
+            "path": "assets/index-DkfCJABk.css",
+            "sha256": "5265e55e2993379b8f2d5ebdc7732474e331257a397836d30657cb2ebc938c02"
+          },
+          {
+            "path": "assets/index-D2HPc8k9.js",
+            "sha256": "619347786e354e31a9badd4c526a86a07cb1101751ebc7509a77881dc77c7f42"
+          },
+          {
+            "path": "assets/runtime-CSItTEFU.js",
+            "sha256": "7b5363f395be6f483c068c2d0076818262a2f71f7ea554515288cde95bb2ea01"
+          },
+          {
+            "path": "blind-relay-python-kit.zip",
+            "sha256": "4c916797d86b46fa4e452a0358653279a7c85e29a1ff5aefff52ebb41afddac4"
+          },
+          {
+            "path": "index.html",
+            "sha256": "121eb15af83fdf9f5431bf9c2992426529844f2e00c90ace78748a2e30fab8e0"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#lab-main > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "card-trick",
@@ -192,30 +277,109 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-card-trick/",
       "order": 3,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL16053",
+            "doi": "10.1007/978-3-642-34961-4_36",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "EP2015-0865",
+            "doi": "10.1007/978-3-662-48797-6_32",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "ARX-2511.05111v1",
+            "doi": "10.48550/arxiv.2511.05111",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "EP2018-0951",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2018/951",
+            "crossrefCheckedOn": "2026-12-12"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "card-trick",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "1d7738f107a0996e2020fd8a5a4c4dad9d733269",
+        "assets": [
+          {
+            "path": "assets/index-9-WdYhOq.js",
+            "sha256": "749cbb986ff5eb2b4fb18f4439eba3b92535c423e7d6a7f27e54b49559894c38"
+          },
+          {
+            "path": "assets/index-CjTBn5i2.css",
+            "sha256": "cea594aab7ec811d89d07fc69dff9309871a2bc9bdb94476b0daf47f6b60dc3e"
+          },
+          {
+            "path": "assets/runtime-Bem0PUUZ.js",
+            "sha256": "02035d3e1f812f15d08d35afddea1f6003717d2978ac5e67d1b4917e0aba785c"
+          },
+          {
+            "path": "card-trick-python-kit.zip",
+            "sha256": "d859457c91e01d481c8ae02987f0598c4676e666be8275549e190341117e34de"
+          },
+          {
+            "path": "index.html",
+            "sha256": "eafaf9d106b0dc11cbb45e86e6223b2af3e099c454d22c80f4363204fa7af153"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "commit-gate",
@@ -256,30 +420,115 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/",
       "order": 5,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "ARX-1406.2901v2",
+            "doi": "10.1145/2684195",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL11033",
+            "doi": "10.1145/1030083.1030108",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL18624",
+            "doi": null,
+            "officialUrl": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "ARX-2103.00499v1",
+            "doi": "10.1145/3339252.3341477",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "ARX-1306.2252v1",
+            "doi": "10.48550/arxiv.1306.2252",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "covert-channel-studio",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "303409a51674ab02b163db6533a6ae5ca622dbd8",
+        "assets": [
+          {
+            "path": "assets/index-iHoGr_-T.js",
+            "sha256": "5afc5602212d27185645f0e4c6146c22af887f49f1c2b12dd642ed92d9590222"
+          },
+          {
+            "path": "assets/index-Cwve1iAV.css",
+            "sha256": "62f8930297d1c742bcef70087c85cc319e6d9d1d60f17585607b527f7b575cd0"
+          },
+          {
+            "path": "assets/runtime-B8nInfu6.js",
+            "sha256": "1dfd0da9aefedde22d5f9e3c3b4ebfb2cb473d4604c0f21570ca69b745051cd1"
+          },
+          {
+            "path": "covert-channel-studio-python-kit.zip",
+            "sha256": "b4e80e75700c201e649393226fd2b59dc6fa03a695fad8dd97f1adabd16d6192"
+          },
+          {
+            "path": "index.html",
+            "sha256": "ffce0e0d00d1eff827e848e83e165160fd594601ec66e44be4d7fb2ee67a7477"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".app-header",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#main > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "dc-net",
@@ -437,30 +686,115 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-dp-noise/",
       "order": 8,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "DWORK-ROTH-2014",
+            "doi": "10.1561/0400000042",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL21845",
+            "doi": "10.1145/2382196.2382264",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "ARX-1808.10410v1",
+            "doi": "10.48550/arxiv.1808.10410",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CKS-DISCRETE-GAUSSIAN",
+            "doi": "10.29012/jpc.784",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "BALLE-WANG-2018",
+            "doi": null,
+            "officialUrl": "https://proceedings.mlr.press/v80/balle18a.html",
+            "crossrefCheckedOn": "2026-12-12"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "dp-noise",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "37c2ac9be41919a449c6f08a99306c32487318d1",
+        "assets": [
+          {
+            "path": "assets/index-MrGC4Q4J.js",
+            "sha256": "5123321e39d87590f348b78697500f9d6f7ffa3ccaaf6e8245bd26412a00f202"
+          },
+          {
+            "path": "assets/index-FpVegv8d.css",
+            "sha256": "ead072342e63956c1b7a6ded61643bb827f126999044e307ac8309bcaaf2709d"
+          },
+          {
+            "path": "assets/runtime-Bde9xLw0.js",
+            "sha256": "8538f641c113e87e4b84b5fb5bb1b86c1f9702554caf1029ebef56bba8c5db97"
+          },
+          {
+            "path": "dp-noise-python-kit.zip",
+            "sha256": "e3a65c75a107e1b7164b521f06f80516c01340ffd2429b51b7967516844f63c1"
+          },
+          {
+            "path": "index.html",
+            "sha256": "42a119679f1f23699b69552043f4cfa49fe4ea46f807aba1cee566d918a826ef"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#app > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "rsa-educational",
@@ -520,28 +854,28 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "completed",
+        "state": "blocked",
         "sectionKey": "rsa-educational",
-        "blocker": null
+        "blocker": "Post-pass commits ae163c0 and a7e7295 added NIST SP 800-57 and TLS 1.3 security-strength/protocol claims after all five allowed primary sources were already consumed. Decision needed: remove those new claims from the rollout audit scope or substitute sources within the cap; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "fd61f8c8544fb1efffd1febeea766b74e6e8b75b",
+        "commit": "a7e729599f10add5dd95844f69ca7ed30238d742",
         "assets": [
           {
-            "path": "assets/index-Ce6gIvUD.js",
-            "sha256": "df59f9a4df0f4355f71e00c009fbfab112a335ea24e33a0007205c19b7f456cc"
+            "path": "assets/index-D5LErL8I.js",
+            "sha256": "7ab2b0a1f0244d74054831145211e315137d41948fc3001ba026f066c84f586b"
           },
           {
             "path": "assets/index-D34qU2UE.css",
             "sha256": "396a783921395ce748b7a46b692c28850d973021fc745f1579a2702bea71b644"
           },
           {
-            "path": "assets/runtime-C977wT8N.js",
-            "sha256": "a2087e5f387a9649084ee8a64366bb545747a4d3a873bdf5e965783786a2fc1c"
+            "path": "assets/runtime-DM69GpyB.js",
+            "sha256": "a528075090cb0df031676e8d47bd2f4ea0ddd924d9e00e7d0b28bd7b699a1950"
           },
           {
             "path": "index.html",
-            "sha256": "2086da2064d75387b7288b654366634b5808368f1750dafb10081550b240e00d"
+            "sha256": "aa59e7f6e656251a11d9ca067bbc07363c8ea96cc39c0a9bacecb3b379f19723"
           },
           {
             "path": "rsa-educational-python-kit.zip",
@@ -1006,30 +1340,119 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-oram-vault/",
       "order": 13,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL266",
+            "doi": "10.1145/3177872",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL18631",
+            "doi": "10.1145/233551.233553",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL4503",
+            "doi": "10.1007/978-3-319-96881-0_18",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL4519",
+            "doi": "10.1007/978-3-319-61204-1_32",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL4533",
+            "doi": "10.3233/jcs-171030",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "oram-vault",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "9f051a653fe8aa28e73aa2d4a76d6b7f3a0cda61",
+        "assets": [
+          {
+            "path": "assets/index-C0cvhOf9.css",
+            "sha256": "b954630d4846e825ab7baa3f4c846e5f6565b07513f7dafc1cacc9aa2ac3f159"
+          },
+          {
+            "path": "assets/index-CedI9gGZ.js",
+            "sha256": "9ee2e465605bc74b456ef159582b340d991f019b02c758384bccb76d7a3c02cb"
+          },
+          {
+            "path": "assets/oram-worker-CQOD4jJg.js",
+            "sha256": "f95892426aea31d44f58d06821bf57dd224f43e710d8bf9242bf8ece2e8e25c3"
+          },
+          {
+            "path": "assets/runtime-DTfkxIHM.js",
+            "sha256": "696fb81af8037eb818b3cd6780e7b8c9f15f4ee3e5ceec0c7b4bc4172b958f2a"
+          },
+          {
+            "path": "index.html",
+            "sha256": "2446de324787f2224d73b7a39852aa29df21d0bf667d4219e4708315b517c6f3"
+          },
+          {
+            "path": "oram-vault-python-kit.zip",
+            "sha256": "e852f518c7a3d739bc84c4c6f16984452b4fc8238cb1e7185efb91b2f475828a"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab7",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "ot-gate",
@@ -1038,30 +1461,115 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/",
       "order": 14,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "EP2015-0267",
+            "doi": "10.1007/978-3-319-22174-8_3",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL14647",
+            "doi": "10.1007/978-3-540-45146-4_9",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "EP2017-0370",
+            "doi": "10.1016/j.ipl.2020.105975",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL18696",
+            "doi": "10.17487/rfc7748",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL11469",
+            "doi": "10.6028/NIST.SP.800-38D",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "ot-gate",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813",
+        "assets": [
+          {
+            "path": "assets/index-D2g1u9NO.js",
+            "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+          },
+          {
+            "path": "assets/index-Dk8fK2vV.css",
+            "sha256": "0bc86085d0116940fd39deff022787dc5f0f82f6ce21b436fe73c7274de5350f"
+          },
+          {
+            "path": "assets/runtime-Duse52ex.js",
+            "sha256": "b4aded75571eff126a7df43e3728833a54578795b11c90baa273ff25b4d912ff"
+          },
+          {
+            "path": "index.html",
+            "sha256": "72e816d25ba7c8e8159e63bd8eec9e51f01453c5f08fd42a101e7a124fedd699"
+          },
+          {
+            "path": "ot-gate-python-kit.zip",
+            "sha256": "aa1b30c84ff54da48b8b243b4ec11086b5d4a2359e80bb67a7ad429b057232d1"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "otp-vault",
@@ -1318,30 +1826,107 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/",
       "order": 18,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL8325",
+            "doi": "10.1007/978-3-031-68391-6_10",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "CL5114",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2025/2283",
+            "crossrefCheckedOn": "2026-12-12"
+          },
+          {
+            "paperId": "REF001",
+            "doi": "10.6028/NIST.SP.800-22r1a",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-12"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "completed",
         "sectionKey": "pseudorandom-code",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "e0e439a6d02e02065ca148a144b3ca5ceb483ce0",
+        "assets": [
+          {
+            "path": "assets/index-BEXzITxO.js",
+            "sha256": "85fda8e4b960f08ce9117b06927f39bc2464d371b38c1723dba987f08a5322cd"
+          },
+          {
+            "path": "assets/index-BeL3KNyg.css",
+            "sha256": "ade30b83f1d8142c0c1eca05c0970e0a5cb0f5aaa3c6b2e56c7859eefc3717f0"
+          },
+          {
+            "path": "assets/runtime-Dhm_UiAT.js",
+            "sha256": "60fdd7086bf4c0387b79944819c4034fcaf8930d7d71e9b2e1df74033b89dd82"
+          },
+          {
+            "path": "assets/trials.worker-zH6BWrCl.js",
+            "sha256": "c6a18d6a65690df80e28aa064308c6327b34112ae415f5f87109caacbb23a32f"
+          },
+          {
+            "path": "index.html",
+            "sha256": "8cf879137f60749dc949a6dc500aa80859b817153f2292d680eaaf636c725201"
+          },
+          {
+            "path": "pseudorandom-code-python-kit.zip",
+            "sha256": "83904bd90535daf14808b85f108e8f50072c186e52bc7d7dce4cb9950d8cc4c9"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "residue-gate",

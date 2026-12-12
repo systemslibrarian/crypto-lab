@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "da40f7d285b7daf1bab61ed68fba7dc96e4ae939",
+    "mapBlob": "ef599625c4a52c29d9d308aa2627584a543a3426",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -94,24 +94,24 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "blocked",
+        "state": "completed",
         "sectionKey": "aes-modes",
-        "blocker": "Owner decision requested: identical GCM captures must report insufficient information instead of substituting recovered H=0; preserve valid attacks and vectors."
+        "blocker": null
       },
       "verifiedBuild": {
-        "commit": "33b8662be6d3c637c670834fcd98197cfb07cc3b",
+        "commit": "7b93726fc65d41f5d9f39bb6aa247a7a7b972547",
         "assets": [
           {
             "path": "assets/index-BMtyI2Kb.css",
             "sha256": "fafdf74d0fab9eb47424672fd30773870f46e945aab5fabf81d3c09d465c7290"
           },
           {
-            "path": "assets/index-tzWbTdcB.js",
-            "sha256": "01ee28f2561c4f75f095a6eeb9cb7af8274540cbfe750e187426785de67345f8"
+            "path": "assets/index-CteAFfdD.js",
+            "sha256": "07c516eae177313a43112533ccd77fa8787b3b968c21b83891a398a00afad040"
           },
           {
-            "path": "assets/runtime-WnwWra0L.js",
-            "sha256": "69aacd274cdbe9a6aa09bb576516d3839d3c5d7f028965950f8d6686f114303f"
+            "path": "assets/runtime-DF_qRl00.js",
+            "sha256": "3954eff4f74dd4cf4c68ae8bcd350d9bc9db93ec38566ad74b69d6c1c190075e"
           },
           {
             "path": "aes-modes-python-kit.zip",
@@ -119,7 +119,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "a16d5b6fa7b31714502e3a9c48bd1ab62f4b9c3432238041362d10d6e62246e6"
+            "sha256": "5d1d84258570674cc9b9224e84e20e65b3a2b74e0d6bf8be7a886430ca35d93d"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -493,28 +493,28 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "blocked",
+        "state": "completed",
         "sectionKey": "enclave-breach",
-        "blocker": "Owner decision requested: distinguish exponent 0 from 1 from the existing full page traces and report zero known bits when all observations are lost; preserve schedules, vectors and Challenge predictions."
+        "blocker": null
       },
       "verifiedBuild": {
-        "commit": "bd45307ede2a986167522f5f5d17bdda82cf991d",
+        "commit": "726a07d5cacc9d72fde5b3310ab8578258f78c72",
         "assets": [
           {
             "path": "assets/index-DCNhFXxE.css",
             "sha256": "af739ae8bda6422a7ae2455fb0fa815bfc66e5594e4ba29890b4c7dcfa774ef6"
           },
           {
-            "path": "assets/index-CXbpuUuT.js",
-            "sha256": "61cb897c8d33c7601e90b8fcc26cbf3266e9369ce508f01fe4f2e99911307d64"
+            "path": "assets/index-B7ktznzQ.js",
+            "sha256": "adb5b5e7b3b6c64fffcbec4fd246f3362aa6ed0c68b88a459576eba36ff64e50"
           },
           {
-            "path": "assets/runtime-s38SuLAt.js",
-            "sha256": "c3442eba689de586d93d07c1537fb0bfb469f69d63994c2dd69edff0a3101f2f"
+            "path": "assets/runtime-DM5h16PM.js",
+            "sha256": "de1b93bbbfb53481b0e00717a15108adec791b4b20af04823ac8649ca5a91e05"
           },
           {
-            "path": "assets/student-challenge-DSvG9JpH.js",
-            "sha256": "9c2a9cfdbc3ebcb9d68fdacbce1fe635393ecb263a27b62ec06a9462237de24b"
+            "path": "assets/student-challenge-tWlpHH7a.js",
+            "sha256": "19c9c3b201b7f673176c293a4b47adf75cba8fd95b28efa5b281b4dba99e121b"
           },
           {
             "path": "assets/student-challenge-CrbdNxsJ.css",
@@ -526,7 +526,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "8d624165ab6ca84584790f6d97eae79ed5098e9c2623b33afddb73c710539aba"
+            "sha256": "03541efea259464f5780a71b216f687d0a88b0334005fad0ae20802f56d02175"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6050,12 +6050,12 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "blocked",
+        "state": "completed",
         "sectionKey": "salamander",
-        "blocker": "Owner decision requested: repair the unused GCM helper for empty ciphertext with nonempty AAD; preserve all displayed attacks and vectors."
+        "blocker": null
       },
       "verifiedBuild": {
-        "commit": "44d00717d10362f377720eb43cdb819e3975a92a",
+        "commit": "971b487ebab8fb24acdec7be8c2251ffbb69082c",
         "assets": [
           {
             "path": "assets/index-BN4zx2H2.css",

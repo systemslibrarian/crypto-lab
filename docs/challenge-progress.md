@@ -46,6 +46,22 @@ Crypto-counsel batch grounding is pushed at `a7b23b31a27de245565e8f80339d8d6b0e3
 
 The required unscoped deploy-sync check remains fail-closed and nonzero: 271 deploying labs checked; 217 current, 9 stale, 2 running, 43 undetermined and 2 with no Pages publisher. The two running observations were crypto-counsel at the just-pushed batch commit and an unrelated Dedup Vault build. None of the five accepted lab deployments is stale or undetermined in this sweep. This older fleet publication backlog is not narrowed, hidden or reclassified as a batch regression.
 
+## Distinguish research batch 1 — 2026-12-12
+
+Research and contract preparation is complete for the next ten map-ordered Tier A labs: Blind Relay, Card Trick, Covert Channel Studio, Dilithium Reject, DP Noise, ElGamal Plain, ORAM Vault, OT Gate, Privacy Pass and Pseudorandom Code. No lab implementation, push or deployment is claimed by this checkpoint. The durable packet is `docs/challenge-research/batches/distinguish-1.md`; the DOI input and immutable verifier output are `distinguish-1-crossref.json` and `distinguish-1-crossref-evidence.json`.
+
+The live Master Catalog revision read was 2026-12-12T06:32:36.433Z. Unit Needs rows 158, 180, 213, 95, 181, 98, 107, 69, 203 and 265 were consulted; Review Map title/summary windows were respectively 12109–12128, 14368–14387, 20417–20436, 23990–24009, 25713–25732, 29239–29258, 69509–69528, 70407–70426, 79404–79423 and 83926–83945. Prior Review Findings were reconciled at the row sets recorded in the packet. Exact canonical-title searches supplemented the ranked leads. Privacy Pass's 2026 Blind-RSA attack source was located as CL5397 at All Papers row 5655 after searching ePrint 2026/2131; it was screened but not read because that lab's five-source cap had already been reached.
+
+The batch contains **47 selected primary sources**: five each for Blind Relay, Covert Channel Studio, Dilithium Reject, DP Noise, ElGamal Plain, ORAM Vault, OT Gate and Privacy Pass; four for Card Trick; and three for Pseudorandom Code. Crossref/DataCite verification passes all 47 records. DataCite correctly resolved the two arXiv DOIs after Crossref 404s. No paper DOI was guessed, and the Pseudorandom Code artifact's Zenodo DOI was not substituted for its ePrint paper.
+
+Accuracy preparation found three blocked labs. Dilithium Reject retains its existing owner decision on finite KS wording. ElGamal Plain reaches the cap before the primary weak-generator signature paper, so that live signature claim family is blocked. Privacy Pass reaches the cap before CL5397, so its detailed √eNFS/Blind-RSA cost and deployment claims remain blocked in addition to the existing pinned “NO COMPUTABLE MATCH” decision. Independent wording repairs are recorded for Blind Relay's scope/lifecycle, Covert Channel Studio's universal throughput language, DP Noise's finite-estimate and standard-deviation labels, ElGamal's advantage/generic-cost/attribution language and OT Gate's proof/security-model qualifications. Card Trick, ORAM Vault and Pseudorandom Code have no new decision blocker. The reconciled coverage-map blob for this checkpoint is `9b09b7152c367136a6bd52c1ba76677b46449147`; the tier counts remain 152 / 59 / 58.
+
+Repository baselines were inspected against remote `main`: Blind Relay `049f46aa`, Card Trick `c5235bf`, Covert Channel Studio `2718ce2`, Dilithium Reject `65fcab4`, DP Noise `45e0224`, ElGamal Plain `47f623c`, ORAM Vault `f0263da`, OT Gate `29486f4`, Privacy Pass `f2c32ce` and Pseudorandom Code `add5aa7`. ORAM's post-packet upstream commits are authored by Paul and only clarify focus/reset/repeated-leaf behavior plus workflow restoration; they were reconciled with the research snapshot. ElGamal's local untracked `BRIEF-elgamal-plain-cramer-shoup-extension.md` is preserved. Privacy Pass remains on a pre-existing `guard/no-reviewed-release-bypass` branch and will require an isolated clean checkout. Frodo Vault remains untouched and outside this active batch.
+
+The first post-research fleet run failed closed because Format Ward's previously pinned entry asset had been retired by a concurrent direct upstream deployment. Remote commits `1d5eb053979c354fad7261eb718be4776af3e0ad` and `ba2269506748e50456e6c2891d842c7c8d2468fc` are authored/committed by Paul Clark, not Dependabot or a workflow; they keep keyboard focus inside the FF1 round walkthrough and verify the tested release manifest. Workflow-only commit `6e0993e5e37a6115b87c39bd2688b41662a365d7` restores the standard Pages workflow with `[skip ci]`. The exact deployed marker is `ba2269506748e50456e6c2891d842c7c8d2468fc`, run `48942665763`. Its clean build passes 66 Vitest tests, 68 Chromium tests including both themes and the Challenge accessibility configurations, and the production build. All ten pinned live files match local SHA-256 byte for byte. The manifest now pins `index-CzR2e01R.js`, `runtime-DovSXZho.js`, unchanged CSS/kit/Pyodide assets and the new HTML. No shared release, Pyodide version, cryptographic result, Further reading entry or Accuracy finding changed.
+
+The exact next action is implementation of Blind Relay at its current remote head, followed sequentially by Card Trick and Covert Channel Studio. Blocked entries remain in queue but cannot be labelled complete. Each eligible lab will be committed independently; the batch will receive one push/deploy wait, one scripted live verification and one hub/corpus bookkeeping pass after the eligible implementations are ready.
+
 ## Authorization and queue
 
 The [full instruction](challenge-rollout-instruction.md) governs this rollout. Commit directly to main, no branches/PRs; one implementing agent makes sequential repository mutations, parallel reviewers are read-only. Do not disable automations. The owner explicitly prioritized Hidden Bit then MAC Race, and additionally requested MAC Race tabs like Hidden Bit to reduce page length. Preserve deep links, keep Challenge last and Further reading visible outside main.
@@ -335,7 +351,7 @@ On resume read this instruction/checkpoint/map/findings, inspect actual remote/l
 
 ## Pending owner decisions
 
-These seven decisions remain open; the already approved H15/A8, A4 and statistical-gate corrections are not being asked again. AES Modes, Salamander and Enclave Breach were resolved by direct upstream commits and have been removed from this list. Independent work continues while the affected Accuracy tracks stay blocked.
+These eight lab decisions remain open; the already approved H15/A8, A4 and statistical-gate corrections are not being asked again. AES Modes, Salamander and Enclave Breach were resolved by direct upstream commits and have been removed from this list. Independent work continues while the affected Accuracy tracks stay blocked.
 
 | Lab | Exact decision requested |
 |---|---|
@@ -343,7 +359,8 @@ These seven decisions remain open; the already approved H15/A8, A4 and statistic
 | ECDSA Forge | State the valid-signature and invertible-denominator conditions on the tested recovery claims. |
 | Commit Gate | Qualify the salted SHA-256 exact-half claim under the appropriate hiding assumption. |
 | Dilithium Reject | Scope the pinned KS-test and key-independence wording to what the finite test establishes. |
-| Privacy Pass | Replace the pinned “NO COMPUTABLE MATCH” verdict with “NO DIRECT POINT MATCH,” preserving VOPRF/curve/proof code and outcomes. |
+| ElGamal Plain | Within the five-source cap, substitute the primary weak-generator signature-forgery source or remove that unsettled signature claim family from this pass's audited scope. |
+| Privacy Pass | Replace the pinned “NO COMPUTABLE MATCH” verdict with “NO DIRECT POINT MATCH,” and within the same five-source cap either substitute CL5397 / ePrint 2026/2131 or remove the detailed √eNFS/Blind-RSA cost claim family from this pass's audited scope. Preserve VOPRF/curve/proof code and outcomes. |
 | Babel Hash | Within the five-source cap, choose whether to substitute a primary BLAKE3/Grover source or remove the unsettled live BLAKE3 tree/XOF and Grover-scaling claims from this pass. |
 | Curve Lens | Within the five-source cap, choose whether to substitute primary scalar-schedule/P-256 provenance sources or remove those unsettled claims from this pass. |
 

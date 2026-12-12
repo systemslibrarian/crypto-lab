@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "batch": "distinguish-1",
+  "checkedOn": "2026-12-12",
+  "papers": [
+    {
+      "lab": "blind-relay",
+      "paperId": "CL12435",
+      "doi": "10.2478/popets-2021-0085",
+      "expected": { "title": "Oblivious DNS over HTTPS (ODoH): A Practical Privacy Enhancement to DNS", "authors": ["Sudheesh Singanamalla", "Suphanat Chunhapanya", "Jonathan Hoyland", "Marek Vavruša", "Tanya Verma", "Peter Wu", "Marwan Fayed", "Kurtis Heimerl", "Nick Sullivan", "Christopher Wood"], "venue": "Proceedings on Privacy Enhancing Technologies", "volume": "2021", "issue": "4", "pages": "575-592", "year": 2021 }
+    },
+    {
+      "lab": "blind-relay",
+      "paperId": "CL18597",
+      "doi": "10.17487/rfc9180",
+      "expected": { "title": "Hybrid Public Key Encryption", "authors": ["R. Barnes", "K. Bhargavan", "B. Lipp", "C. Wood"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2022 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+    {
+      "lab": "blind-relay",
+      "paperId": "CL9655",
+      "officialUrl": "https://eprint.iacr.org/2020/243",
+      "officialVerification": "The IACR ePrint record identifies Benjamin Lipp, the report title, report number, and 2020 version; no DOI is asserted."
+    },
+    {
+      "lab": "blind-relay",
+      "paperId": "CL12345",
+      "doi": "10.14722/ndss.2020.24301",
+      "expected": { "title": "Encrypted DNS --> Privacy? A Traffic Analysis Perspective", "authors": ["Sandra Siby", "Marc Juarez", "Claudia Diaz", "Narseo Vallina-Rodriguez", "Carmela Troncoso"], "venue": "Proceedings 2020 Network and Distributed System Security Symposium", "volume": null, "issue": null, "pages": null, "year": 2020 },
+      "crossrefMissing": ["volume", "issue", "pages"]
+    },
+    {
+      "lab": "blind-relay",
+      "paperId": "RFC9458",
+      "doi": "10.17487/rfc9458",
+      "expected": { "title": "Oblivious HTTP", "authors": ["M. Thomson", "C. A. Wood"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2024 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+
+    {
+      "lab": "card-trick",
+      "paperId": "CL16053",
+      "doi": "10.1007/978-3-642-34961-4_36",
+      "expected": { "title": "The Five-Card Trick Can Be Done with Four Cards", "authors": ["Takaaki Mizuki", "Michihito Kumamoto", "Hideaki Sone"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "598-606", "year": 2012 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "card-trick",
+      "paperId": "EP2015-0865",
+      "doi": "10.1007/978-3-662-48797-6_32",
+      "expected": { "title": "Card-Based Cryptographic Protocols Using a Minimal Number of Cards", "authors": ["Alexander Koch", "Stefan Walzer", "Kevin Härtel"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "783-807", "year": 2015 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "card-trick",
+      "paperId": "ARX-2511.05111v1",
+      "officialUrl": "https://arxiv.org/abs/2511.05111v1",
+      "officialVerification": "The arXiv record identifies the title, authors, version 1, and November 2025 submission; no verified DOI is asserted."
+    },
+    {
+      "lab": "card-trick",
+      "paperId": "EP2018-0951",
+      "officialUrl": "https://eprint.iacr.org/2018/951",
+      "officialVerification": "The IACR ePrint record identifies the title, authors, and report number; no DOI is asserted."
+    },
+
+    {
+      "lab": "covert-channel-studio",
+      "paperId": "ARX-1406.2901v2",
+      "doi": "10.1145/2684195",
+      "expected": { "title": "Pattern-Based Survey and Categorization of Network Covert Channel Techniques", "authors": ["Steffen Wendzel", "Sebastian Zander", "Bernhard Fechner", "Christian Herdin"], "venue": "ACM Computing Surveys", "volume": "47", "issue": "3", "pages": "1-26", "year": 2015 }
+    },
+    {
+      "lab": "covert-channel-studio",
+      "paperId": "CL11033",
+      "doi": "10.1145/1030083.1030108",
+      "expected": { "title": "IP covert timing channels", "authors": ["Serdar Cabuk", "Carla E. Brodley", "Clay Shields"], "venue": "Proceedings of the 11th ACM conference on Computer and communications security", "volume": null, "issue": null, "pages": "178-187", "year": 2004 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "covert-channel-studio",
+      "paperId": "CL18624",
+      "officialUrl": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+      "officialVerification": "The saved Bell System Technical Journal article identifies Claude E. Shannon, the 1948 title and publication; the catalog does not pin a DOI for this saved version."
+    },
+    {
+      "lab": "covert-channel-studio",
+      "paperId": "ARX-2103.00499v1",
+      "doi": "10.1145/3339252.3341477",
+      "expected": { "title": "Protocol-independent Detection of \"Messaging Ordering\" Network Covert Channels", "authors": ["Steffen Wendzel"], "venue": "Proceedings of the 14th International Conference on Availability, Reliability and Security", "volume": null, "issue": null, "pages": "1-8", "year": 2019 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "covert-channel-studio",
+      "paperId": "ARX-1306.2252v1",
+      "doi": "10.48550/arXiv.1306.2252",
+      "expected": { "title": "An Insight to Covert Channels", "authors": ["Nitish Salwan", "Sandeep Singh", "Suket Arora", "Amarpreet Singh"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2013 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "This arXiv DOI is registered with DataCite; the verifier falls back after Crossref returns 404."
+    },
+
+    {
+      "lab": "dilithium-reject",
+      "paperId": "CL11488",
+      "doi": "10.6028/nist.fips.204",
+      "expected": { "title": "Module-lattice-based digital signature standard", "authors": ["National Institute of Standards and Technology (US)"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2024 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication supplies the FIPS series and full standard metadata omitted by Crossref."
+    },
+    {
+      "lab": "dilithium-reject",
+      "paperId": "CL15989",
+      "doi": "10.1007/978-3-642-10366-7_35",
+      "expected": { "title": "Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures", "authors": ["Vadim Lyubashevsky"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "598-616", "year": 2009 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "dilithium-reject",
+      "paperId": "CL080",
+      "officialUrl": "https://eprint.iacr.org/2026/2456",
+      "officialVerification": "The IACR ePrint record identifies the title, authors, and 2026/2456 version; no DOI is asserted."
+    },
+    {
+      "lab": "dilithium-reject",
+      "paperId": "ARX-2610.10992v1",
+      "officialUrl": "https://arxiv.org/abs/2610.10992v1",
+      "officialVerification": "The arXiv record identifies the title, authors, and version 1; no verified DOI is asserted."
+    },
+    {
+      "lab": "dilithium-reject",
+      "paperId": "CL1465",
+      "doi": "10.46586/tches.v2025.i4.817-847",
+      "expected": { "title": "Rejected Signatures’ Challenges Pose New Challenges: Key Recovery of CRYSTALS-Dilithium via Side-Channel Attacks", "authors": ["Yuanyuan Zhou", "Weijia Wang", "Yiteng Sun", "Yu Yu"], "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems", "volume": "2025", "issue": "4", "pages": "817-847", "year": 2025 }
+    },
+
+    {
+      "lab": "dp-noise",
+      "paperId": "CL21845",
+      "doi": "10.1145/2382196.2382264",
+      "expected": { "title": "On significance of the least significant bits for differential privacy", "authors": ["Ilya Mironov"], "venue": "Proceedings of the 2012 ACM conference on Computer and communications security", "volume": null, "issue": null, "pages": "650-661", "year": 2012 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "dp-noise",
+      "paperId": "ARX-1808.10410v1",
+      "doi": "10.48550/arXiv.1808.10410",
+      "expected": { "title": "The Bounded Laplace Mechanism in Differential Privacy", "authors": ["Naoise Holohan", "Spiros Antonatos", "Stefano Braghin", "Pól Mac Aonghusa"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2018 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "This arXiv DOI is registered with DataCite; the verifier falls back after Crossref returns 404."
+    },
+    {
+      "lab": "dp-noise",
+      "paperId": "CKS-DISCRETE-GAUSSIAN",
+      "doi": "10.29012/jpc.784",
+      "expected": { "title": "Discrete Gaussian for Differential Privacy", "authors": ["Clement Canonne", "Gautam Kamath", "Thomas Steinke"], "venue": "Journal of Privacy and Confidentiality", "volume": "12", "issue": "1", "pages": null, "year": 2022 },
+      "crossrefMissing": ["pages"]
+    },
+    {
+      "lab": "dp-noise",
+      "paperId": "DWORK-ROTH-2014",
+      "doi": "10.1561/0400000042",
+      "expected": { "title": "The Algorithmic Foundations of Differential Privacy", "authors": ["Cynthia Dwork", "Aaron Roth"], "venue": "Foundations and Trends® in Theoretical Computer Science", "volume": "9", "issue": "3-4", "pages": "211-487", "year": 2014 }
+    },
+    {
+      "lab": "dp-noise",
+      "paperId": "BALLE-WANG-2018",
+      "officialUrl": "https://proceedings.mlr.press/v80/balle18a.html",
+      "officialVerification": "The PMLR publication page identifies Borja Balle and Yu-Xiang Wang, the ICML 2018 venue, pages 394-403, and the analytical Gaussian mechanism paper; no DOI is asserted."
+    },
+
+    {
+      "lab": "elgamal-plain",
+      "paperId": "CL21369",
+      "doi": "10.1109/tit.1985.1057074",
+      "expected": { "title": "A public key cryptosystem and a signature scheme based on discrete logarithms", "authors": ["T. Elgamal"], "venue": "IEEE Transactions on Information Theory", "volume": "31", "issue": "4", "pages": "469-472", "year": 1985 }
+    },
+    {
+      "lab": "elgamal-plain",
+      "paperId": "CL17009",
+      "doi": "10.1007/3-540-44448-3_3",
+      "expected": { "title": "Why Textbook ElGamal and RSA Encryption Are Insecure", "authors": ["Dan Boneh", "Antoine Joux", "Phong Q. Nguyen"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "30-43", "year": 2000 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "elgamal-plain",
+      "paperId": "CL10326",
+      "doi": "10.1145/2810103.2813707",
+      "expected": { "title": "Imperfect Forward Secrecy", "authors": ["David Adrian", "Karthikeyan Bhargavan", "Zakir Durumeric", "Pierrick Gaudry", "Matthew Green", "J. Alex Halderman", "Nadia Heninger", "Drew Springall", "Emmanuel Thomé", "Luke Valenta", "Benjamin VanderSloot", "Eric Wustrow", "Santiago Zanella-Béguelin", "Paul Zimmermann"], "venue": "Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security", "volume": null, "issue": null, "pages": "5-17", "year": 2015 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "elgamal-plain",
+      "paperId": "EP1998-0006",
+      "doi": "10.1007/bfb0055717",
+      "expected": { "title": "A practical public key cryptosystem provably secure against adaptive chosen ciphertext attack", "authors": ["Ronald Cramer", "Victor Shoup"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "13-25", "year": 1998 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "elgamal-plain",
+      "paperId": "RFC3526",
+      "doi": "10.17487/rfc3526",
+      "expected": { "title": "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)", "authors": ["T. Kivinen", "M. Kojo"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2003 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+
+    {
+      "lab": "oram-vault",
+      "paperId": "CL266",
+      "doi": "10.1145/3177872",
+      "expected": { "title": "Path ORAM", "authors": ["Emil Stefanov", "Marten Van Dijk", "Elaine Shi", "T.-H. Hubert Chan", "Christopher Fletcher", "Ling Ren", "Xiangyao Yu", "Srinivas Devadas"], "venue": "Journal of the ACM", "volume": "65", "issue": "4", "pages": "1-26", "year": 2018 }
+    },
+    {
+      "lab": "oram-vault",
+      "paperId": "CL18631",
+      "doi": "10.1145/233551.233553",
+      "expected": { "title": "Software protection and simulation on oblivious RAMs", "authors": ["Oded Goldreich", "Rafail Ostrovsky"], "venue": "Journal of the ACM", "volume": "43", "issue": "3", "pages": "431-473", "year": 1996 }
+    },
+    {
+      "lab": "oram-vault",
+      "paperId": "CL4503",
+      "doi": "10.1007/978-3-319-96881-0_18",
+      "expected": { "title": "Yes, There is an Oblivious RAM Lower Bound!", "authors": ["Kasper Green Larsen", "Jesper Buus Nielsen"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "523-542", "year": 2018 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "oram-vault",
+      "paperId": "CL4519",
+      "doi": "10.1007/978-3-319-61204-1_32",
+      "expected": { "title": "Maliciously Secure Multi-Client ORAM", "authors": ["Matteo Maffei", "Giulio Malavolta", "Manuel Reinert", "Dominique Schröder"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "645-664", "year": 2017 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "oram-vault",
+      "paperId": "CL4533",
+      "doi": "10.3233/jcs-171030",
+      "expected": { "title": "Group ORAM for privacy and access control in outsourced personal records", "authors": ["Matteo Maffei", "Giulio Malavolta", "Manuel Reinert", "Dominique Schröder"], "venue": "Journal of Computer Security", "volume": "27", "issue": "1", "pages": "1-47", "year": 2019 }
+    },
+
+    {
+      "lab": "ot-gate",
+      "paperId": "EP2015-0267",
+      "doi": "10.1007/978-3-319-22174-8_3",
+      "expected": { "title": "The Simplest Protocol for Oblivious Transfer", "authors": ["Tung Chou", "Claudio Orlandi"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "40-58", "year": 2015 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "ot-gate",
+      "paperId": "CL14647",
+      "doi": "10.1007/978-3-540-45146-4_9",
+      "expected": { "title": "Extending Oblivious Transfers Efficiently", "authors": ["Yuval Ishai", "Joe Kilian", "Kobbi Nissim", "Erez Petrank"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "145-161", "year": 2003 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "ot-gate",
+      "paperId": "EP2017-0370",
+      "doi": "10.1016/j.ipl.2020.105975",
+      "expected": { "title": "“The simplest protocol for oblivious transfer” revisited", "authors": ["Ziya Alper Genç", "Vincenzo Iovino", "Alfredo Rial"], "venue": "Information Processing Letters", "volume": "161", "issue": null, "pages": "105975", "year": 2020 },
+      "crossrefMissing": ["issue"]
+    },
+    {
+      "lab": "ot-gate",
+      "paperId": "CL18696",
+      "doi": "10.17487/rfc7748",
+      "expected": { "title": "Elliptic Curves for Security", "authors": ["A. Langley", "M. Hamburg", "S. Turner"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2016 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+    {
+      "lab": "ot-gate",
+      "paperId": "CL11469",
+      "doi": "10.6028/NIST.SP.800-38D",
+      "expected": { "title": "Recommendation for block cipher modes of operation :", "authors": ["M J Dworkin"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2007 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication supplies the full subtitle, publication series, and author punctuation omitted or shortened by Crossref."
+    },
+
+    {
+      "lab": "privacy-pass",
+      "paperId": "RFC9576",
+      "doi": "10.17487/rfc9576",
+      "expected": { "title": "The Privacy Pass Architecture", "authors": ["A. Davidson", "J. Iyengar", "C. A. Wood"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2024 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+    {
+      "lab": "privacy-pass",
+      "paperId": "RFC9577",
+      "doi": "10.17487/rfc9577",
+      "expected": { "title": "The Privacy Pass HTTP Authentication Scheme", "authors": ["T. Pauly", "S. Valdez", "C. A. Wood"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2024 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+    {
+      "lab": "privacy-pass",
+      "paperId": "RFC9578",
+      "doi": "10.17487/rfc9578",
+      "expected": { "title": "Privacy Pass Issuance Protocols", "authors": ["S. Celi", "A. Davidson", "S. Valdez", "C. A. Wood"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2024 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+    {
+      "lab": "privacy-pass",
+      "paperId": "CL18902",
+      "doi": "10.17487/rfc9497",
+      "expected": { "title": "Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups", "authors": ["A. Davidson", "A. Faz-Hernandez", "N. Sullivan", "C. A. Wood"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2023 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+    {
+      "lab": "privacy-pass",
+      "paperId": "CL18903",
+      "doi": "10.17487/rfc9380",
+      "expected": { "title": "Hashing to Elliptic Curves", "authors": ["A. Faz-Hernandez", "S. Scott", "N. Sullivan", "R. S. Wahby", "C. A. Wood"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2023 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and publication metadata omitted by Crossref."
+    },
+
+    {
+      "lab": "pseudorandom-code",
+      "paperId": "CL8325",
+      "doi": "10.1007/978-3-031-68391-6_10",
+      "expected": { "title": "Pseudorandom Error-Correcting Codes", "authors": ["Miranda Christ", "Sam Gunn"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "325-347", "year": 2024 },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "pseudorandom-code",
+      "paperId": "CL5114",
+      "officialUrl": "https://eprint.iacr.org/2025/2283",
+      "officialVerification": "The IACR ePrint record identifies the six authors, title, and report number; no paper DOI is asserted. The artifact's Zenodo DOI is not substituted for the paper."
+    },
+    {
+      "lab": "pseudorandom-code",
+      "paperId": "REF001",
+      "doi": "10.6028/NIST.SP.800-22r1a",
+      "expected": { "title": "A statistical test suite for random and pseudorandom number generators for cryptographic applications", "authors": ["L E Bassham", "A L Rukhin", "J Soto", "J R Nechvatal", "M E Smid", "E B Barker", "S D Leigh", "M Levenson", "M Vangel", "D L Banks", "N A Heckert", "J F Dray", "S Vo"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2010 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication supplies the report series, revision, and full author formatting omitted or normalized by Crossref."
+    }
+  ]
+}

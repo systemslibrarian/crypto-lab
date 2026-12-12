@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-12T06:32:15.409Z",
+  "recordedAt": "2026-12-12T07:14:19.066Z",
   "proxyConfigured": false,
-  "mapBlob": "e17e97a6158251d09c77bf868c3f8a780a642312",
-  "manifestSha256": "b63f4e671ad36be36bcfc4424a3835fa0f241a920a3ce21ce500d7b5f39d743c",
+  "mapBlob": "9b09b7152c367136a6bd52c1ba76677b46449147",
+  "manifestSha256": "520188e7664edd5ded85b52d41d44f013a014b4a6f21f17f87f9267ebae45603",
   "checkerSha256": "2e086ac4c4d99893dcd49a28a11f73d1cc136640f4275394aeec7f0f4640b83b",
   "scope": 269,
   "tiers": {
@@ -2299,9 +2299,9 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 248,
+        "planned": 247,
         "in-progress": 0,
-        "blocked": 7,
+        "blocked": 8,
         "completed": 14
       },
       "outstanding": [
@@ -2337,8 +2337,8 @@
         },
         {
           "id": "elgamal-plain",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "Five-source cap reached before the primary weak-generator ElGamal signature-forgery source. Decision needed: substitute that source into the selected five or remove the unsettled signature claim family from this pass's audited scope."
         },
         {
           "id": "oram-vault",
@@ -5275,63 +5275,63 @@
         },
         {
           "track": "build",
-          "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/assets/index-7WYIyMz7.js",
-          "sha256": "be51d7e85782bc05b74c7de6816616ec9e60172e4a93c6d096ab2442fc90193d",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/assets/index-CzR2e01R.js",
+          "sha256": "43ce3115a4cc950023cf60dbfa8c73ce90733897ad7892de9f8f50ba58976dd5",
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/assets/index-CfwTuxHj.css",
           "sha256": "fa758211d76333986b2c78236a3ffd3b31ec0c100902f11f8786d7c0797674a5",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
-          "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/assets/runtime-DQ6-Ke9L.js",
-          "sha256": "fd6d0f4471bf821cb2fd33bfa8701de986e64ba10ac38d701dcc0b7e4309384b",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/assets/runtime-DovSXZho.js",
+          "sha256": "454a1e41b99af743048cc80caac3fa8b95ce1d6fa1141a4a01be1ee7689625ae",
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/format-ward-python-kit.zip",
           "sha256": "fb66a17aff9fb3c7bc053444e83d5826a628a3f55ae1427d785379266a159728",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/index.html",
-          "sha256": "d4fa7a0e6a34c4b80580c21039028e20b0094c5ed89a7bff216babc3cebc679c",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "sha256": "7a17f797c243e5cd29fe6f67ffcef5ea6bdf862f924c3a2bd08384d8c0323666",
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/pyodide/pyodide-lock.json",
           "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/pyodide/pyodide.asm.mjs",
           "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/pyodide/pyodide.asm.wasm",
           "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/pyodide/pyodide.mjs",
           "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
-          "commit": "f2f21296b651f788b272f4678509519d8a3ff6ba"
+          "commit": "ba2269506748e50456e6c2891d842c7c8d2468fc"
         }
       ]
     },

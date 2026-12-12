@@ -262,6 +262,8 @@ Source review only; Accuracy pass **BLOCKED** on the requested decision. Baselin
 | A below-threshold iteration-count KS result is labelled “indistinguishable”; surrounding prose infers key independence; src/main.ts verdictLines and e2e/claims.spec.ts parseKsVerdict | CL11488 doi:10.6028/NIST.FIPS.204 sections3.3–3.4 and Algorithm7; CL15989 doi:10.1007/978-3-642-10366-7_35 section3.1; independent finite-test interpretation | Decision requested from owner: retain the existing statistic > critical branch and all numeric consistency, fresh-key and positive-control checks, but state “threshold not crossed — no difference detected by this test” or “threshold crossed — evidence of a distribution difference in this sample.” A finite test does not prove equal distributions; the conventional threshold is approximate for discrete tied counts. Preserve real signing, sample sizes, threshold, simulated control, scoring and published vectors. |
 | Broader signature-independence wording conflates different observables | ARX-2610.10992v1 doi:10.48550/arXiv.2610.10992 sections4–5 and8–10; CL080 ePrint2026/2456 sections7–9 | Covered by the same pending wording decision. Accepted hint weight, rejected-response leakage and iteration counts are different observations. Do not claim that this lab's count experiment demonstrates the separate published hint-weight effect or a key-recovery attack. Saved versions and metadata are recorded in the source packet; arXiv DOI verified through DataCite after Crossref returned404. No full-paper reading credit. |
 
+The amended Distinguish batch rechecked this lab at the same source head using five sources. The state remains **0 fixed, 1 blocked and 2 no-change**; no sixth source was read and the pending decision above remains the only blocker.
+
 ## Version provenance
 
 EP2000-0039 read in saved expanded journal manuscript, which explicitly identifies the pinned EUROCRYPT2001 paper. CL615 read in July14,2007 author manuscript; pinned DOI verifies the 2008 journal version. Do not claim page-identical layouts or full-paper reading credit. Catalog records were not changed.
@@ -275,3 +277,100 @@ Source reviewed at `035a8acc5f74bea76f970d55e53ae80280e35625`; no implementation
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 |---|---|---|---|---|
 | PP-01 | `src/main.ts:237` renders “COLLUSION CHECK · NO COMPUTABLE MATCH” after `issuerCanLink` tests direct point equality; `e2e/claims.spec.ts` pins that wording. | CL6703, Security Analysis of Privately Verifiable Privacy Pass; doi:10.1145/3719027.3765172; §6.2.2 Theorem 6.6 and Appendix D.2. | blocked | decision: approve “NO DIRECT POINT MATCH” and the corresponding owning assertion. The paper derives unlinkability from VOPRF obliviousness in its defined game; a single unequal point pair demonstrates only the displayed comparison. Preserve curve/VOPRF/DLEQ code, outcomes and published vectors. |
+| PP-02 | Detailed 2026 Blind-RSA / √eNFS cost, query and deployment claims; README and `src/main.ts` “The Other Token Type” section. | Missing within the amended five-source selection. Catalog search found CL5397 / IACR ePrint 2026/2131 at All Papers row 5655. | blocked | The five slots were consumed by RFC 9576, RFC 9577, RFC 9578, RFC 9497 and RFC 9380. CL5397 was screened but not read after the cap was reached. Preserve its existing citation, do not re-assert the detailed numbers as newly checked, and do not mark the Accuracy pass complete until the owner substitutes this attack source into the five or removes those claims from this pass's audited scope. |
+| PP-03 | Shared-key blinding, replay and client-specific configuration statements; protocol and ledger panels. | RFC 9576 §§3.3, 4, 6; RFC 9577 §§2, 5; RFC 9578 §§5, 7; RFC 9497 §7. | no-change | The specifications support the declared ledger-only unlinkability model, identify replay as deployment-dependent, and require consistency mechanisms to prevent client-specific configuration partitioning. Timing, IP and side-channel metadata remain explicitly out of model. |
+
+The amended source-cap result is **0 fixed, 2 blocked and 1 no-change**. The local repository remains on the pre-existing `guard/no-reviewed-release-bypass` branch; no local source was changed.
+
+<!-- accuracy-lab: blind-relay -->
+## Blind Relay
+
+Research baseline `049f46aa0ebd7569a9c74a677e1872c5e15b7296`. Five sources were selected. Current state: **0 fixed, 0 blocked and 4 no-change**, with two wording/lifecycle repairs planned for the implementation pass.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| BR-01 | Relay/gateway separation is described as equivalent to every PIR or anonymity construction. | RFC 9458 §§6–7; CL12435 §4/§6.2; CL9655 compromise cases. | planned-fix | Separate OHTTP content privacy, client identity, PIR index privacy, metadata and non-collusion assumptions. No cryptographic change. |
+| BR-02 | Padding or relay separation is capable of defeating timing correlation. | CL12345 traffic model/padding sections; RFC 9458 §6.5. | planned-fix | Say padding hides the declared length join but not arbitrary traffic correlation; keep timing results scoped to the browser fixture. |
+| BR-03 | RFC vector sizes and HPKE schedule. | RFC 9458 Appendix A; RFC 9180 §§5, 7.3. | no-change | The 80-byte request, 35-byte response and HPKE derivation remain correct. Erratum 7781 is reported, not treated as verified. |
+| BR-04 | A late correlation result can overwrite a newer padding selection. | Source lifecycle inspection; not a literature discrepancy. | planned-fix | Bind the asynchronous result to its input snapshot/run id. Preserve crypto and fixtures. |
+
+<!-- accuracy-lab: card-trick -->
+## Card Trick
+
+Research baseline `c5235bf9daa79788d4e3535514a9a486e7757222`. Four sources were selected. Current state: **0 fixed, 0 blocked and 3 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| CT-01 | Uniform, almost and lazy cut success rates. | CL16053 §1.1; finite posterior derivation. | no-change | Exact rates 1/2, 5/8 and 1 match the stated left-rotation convention. |
+| CT-02 | One biased-cut example characterizes repeated practical shuffles. | ARX-2511.05111v1. | no-change | The page keeps the preset finite and does not transfer the repeated-shuffle result to every shuffle. |
+| CT-03 | Minimal/optimal card counts. | EP2015-0865; EP2018-0951. | no-change | These are reading extensions, not guarantees claimed for the page's exact transcript. |
+
+<!-- accuracy-lab: covert-channel-studio -->
+## Covert Channel Studio
+
+Research baseline `2718ce20db844c8e0d4c66867b38538198a5d18f`. Five sources were selected. Current state: **0 fixed, 0 blocked and 3 no-change**, with one wording repair planned.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| CC-01 | Higher throughput *always* creates a larger statistical footprint; README tradeoff prose. | ARX-1406.2901v2 pattern/countermeasure taxonomy; CL11033 detector/noise results. | planned-fix | Scope the tradeoff to a declared carrier, noise model and detector; do not make a universal monotonic claim. |
+| CC-02 | Cabuk and ordering detector rates generalize to deployments. | CL11033; ARX-2103.00499v1 results. | no-change | Keep rates dataset- and threshold-specific. The lab's own AUC/confusion matrix remains synthetic benchmark evidence. |
+| CC-03 | Anomaly score is a probability of covert traffic. | CL11033 detector model; current `VALIDATION.md`. | no-change | The page already says scores are indicators and AUC measures ordering only. |
+
+<!-- accuracy-lab: dp-noise -->
+## DP Noise
+
+Research baseline `45e0224bd22c5c98ab9749eb3be04ea95afb881b`. Five sources were selected. Current state: **0 fixed, 0 blocked and 4 no-change**, with two wording repairs planned.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| DP-01 | Every finite measured advantage must remain below the ideal expectation; coverage map. | DWORK-ROTH-2014; independent discrete-Laplace derivation. | planned-fix | Compare estimates and uncertainty to the ideal reference; a finite estimate can exceed its expectation. |
+| DP-02 | Averaging curve is the exact lattice-sampler standard deviation. | CKS-DISCRETE-GAUSSIAN; implementation algebra. | planned-fix | Label it the continuous-Laplace reference; the actual lattice value is about 1.019996 times that line at the shown parameters. |
+| DP-03 | Hard-capped completed discrete sampler is literally the unbounded pure-DP law. | CL21845 finite-precision warning; capped-sampler derivation. | no-change | Keep the ideal formula scoped and identify the fail-closed cap/conditional completed distribution. |
+| DP-04 | Bounded Laplace, clipping and analytic Gaussian calibration are interchangeable. | ARX-1808.10410v1; BALLE-WANG-2018. | no-change | Current prose distinguishes these models; retain the qualifications. |
+
+<!-- accuracy-lab: elgamal-plain -->
+## ElGamal Plain
+
+Research baseline `47f623cc378bd9fca7dcc6f35c3bb77d593c4091`. The five-source cap was reached. Current state: **0 fixed, 1 blocked and 3 no-change**, with three wording repairs planned.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| EG-01 | Map assigns advantage about 1/2 to an exact-success quadratic-character attack. | CL17009; independent A/B/C derivation. | planned-fix | Under signed `2p-1`, modes A/B have success 1 and advantage 1; encoded control C gives the named probe success 1/2 and advantage 0. |
+| EG-02 | Generic BSGS `2^1023` extrapolation is an all-attack bound. | CL10326 §2. | planned-fix | Label it a generic-group estimate; NFS/precomputation is a different model. |
+| EG-03 | 1998 Cramer–Shoup theorem is credited with a later target-collision-resistant assumption. | EP1998-0006 §§2–3. | planned-fix | Attribute only the assumption in the selected version; do not change the construction. |
+| EG-04 | Weak-generator ElGamal signature claims. | Missing within the five-source selection. | blocked | Bleichenbacher's primary forgery paper would be a sixth source. Do not read it in this pass. Decision needed: substitute it into the five or remove that claim family from this pass's audited scope. |
+
+<!-- accuracy-lab: oram-vault -->
+## ORAM Vault
+
+Current remote baseline `f0263da`; source packet snapshot `d9045f696a14a4239bff2da319c4ebf3b2af626c` was reconciled with the later focus/reset/repeated-leaf wording commits. Five sources were selected. Current state: **0 fixed, 0 blocked and 4 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| OR-01 | Path ORAM Z=5 stash theorem applies to the page's Z=4 unbounded demo. | CL266 theorem conditions. | no-change | The page must keep the finite theorem out of the Z=4 high-water-mark display. |
+| OR-02 | ORAM hides every timing/ciphertext/active-server channel. | CL18631 model; CL4503 lower-bound model. | no-change | Scope the Challenge to address traces at a fixed schedule. |
+| OR-03 | Single-client Path implementation inherits multi-client integrity/access control. | CL4519 security properties; CL4533 construction. | no-change | The stronger systems are Further reading, not implemented guarantees. |
+| OR-04 | Upstream focus/reset/repeated-leaf wording changes conflict with the source model. | CL266 §§2–3. | no-change | The changes clarify UI state and do not alter the Path construction or its declared scope. |
+
+<!-- accuracy-lab: ot-gate -->
+## OT Gate
+
+Research baseline `29486f4`. Five sources were selected. Current state: **0 fixed, 0 blocked and 3 no-change**, with three wording repairs planned.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| OT-01 | Simplest OT is presented as proved under CDH alone in the stated model. | EP2015-0267 protocol/correction; EP2017-0370 proof analysis. | planned-fix | State that the revisited analysis finds the original proof gap and points to a stronger gap-style assumption. Preserve protocol code. |
+| OT-02 | IKNP extension wording implies malicious security. | CL14647 definitions/§3. | planned-fix | Keep it semi-honest unless the consistency check is present; the broken receiver is a positive control. |
+| OT-03 | Edwards point interface is interchangeable with X25519, and GCM authentication has no nonce condition. | RFC7748 §§5–7; CL11469 §§5–8. | planned-fix | Keep the interfaces distinct and retain all-zero/small-order, nonce-uniqueness and authentication qualifications. |
+
+<!-- accuracy-lab: pseudorandom-code -->
+## Pseudorandom Code
+
+Research baseline `add5aa7`. Three sources were selected; no padding source was added. Current state: **0 fixed, 0 blocked and 4 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| PRC-01 | Weak-key repeated-row parity formulas. | CL5114 Attack II; independent Bernoulli parity derivation. | no-change | The equality probability and eta=0.05 values agree. Keep weak-key conditioning explicit. |
+| PRC-02 | Nearly-100% weak-key frequency applies to all keys. | CL5114 parameter evaluation. | no-change | Scope it to the paper's `t=3,4` LLM parameter settings. |
+| PRC-03 | `2^22` attack cost and “all practically feasible regimes” are universal. | CL5114 abstract/introduction/tables. | no-change | Identify the example and the analyzed parameter family; do not generalize beyond it. |
+| PRC-04 | Passing NIST output tests certifies cryptographic pseudorandomness. | REF001 abstract and §2.3. | no-change | The page correctly says the tests are a first screen and not a substitute for cryptanalysis. |

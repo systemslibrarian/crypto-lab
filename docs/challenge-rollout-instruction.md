@@ -1,6 +1,10 @@
 # Crypto Lab — complete the Python Challenge rollout, with Further reading and a literature accuracy pass in every lab
 
-**Rollout instruction, revised December 10, 2026; cadence amended December 11, 2026**
+**Rollout instruction, revised December 10, 2026; cadence amended December 11, 2026; workflow constraint amended December 12, 2026**
+
+## December 12 workflow-file amendment
+
+Do not modify `.github/workflows/*` in any lab commit. This prohibition includes temporary edits that would later be restored. Workflow files may be inspected and their existing behavior may be tested, but if the rollout appears to require a workflow change, stop that lab at the affected gate and record a blocker with the exact file, required change and decision needed. Do not edit around, weaken or silently bypass the workflow requirement. Concurrent upstream workflow changes may be reconciled as observed repository history, but this rollout must not author, amend or revert them.
 
 ## December 11 cadence amendment
 

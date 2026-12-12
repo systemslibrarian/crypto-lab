@@ -5,10 +5,10 @@
   "papers": [
     {
       "lab": "commit-gate",
-      "paperId": "ARX-1705.05897v1",
-      "doi": "10.1007/978-3-319-65127-9_22",
-      "expected": { "title": "Automated Cryptographic Analysis of the Pedersen Commitment Scheme", "authors": ["Roberto Metere", "Changyu Dong"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "275-287", "year": 2017 },
-      "crossrefMissing": ["volume", "issue"]
+      "paperId": "CL10115",
+      "doi": "10.1007/3-540-46766-1_9",
+      "expected": { "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing", "authors": ["Torben Pryds Pedersen"], "venue": "Lecture Notes in Computer Science", "volume": null, "issue": null, "pages": "129-140", "year": null },
+      "crossrefMissing": ["volume", "issue", "year"]
     },
     {
       "lab": "commit-gate",
@@ -75,9 +75,11 @@
 
     {
       "lab": "rsa-educational",
-      "paperId": "CL18641",
-      "officialUrl": "https://crypto.stanford.edu/~dabo/papers/RSA-survey.pdf",
-      "officialVerification": "The author's Stanford copy identifies Dan Boneh, the Notices of the AMS article, and the 1999 survey version; no DOI is asserted."
+      "paperId": "CL10132",
+      "doi": "10.21236/ada606588",
+      "expected": { "title": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems", "authors": ["R. L. Rivest", "A. Shamir", "L. Adleman"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 1978 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The catalog copy of the original MIT manuscript supplies the publication context and equations; Crossref's DTIC record omits venue and pages."
     },
     {
       "lab": "rsa-educational",
@@ -95,10 +97,11 @@
     },
     {
       "lab": "rsa-educational",
-      "paperId": "CL12005",
-      "doi": "10.1145/3052973.3053040",
-      "expected": { "title": "On the Robustness of RSA-OAEP Encryption and RSA-PSS Signatures Against (Malicious) Randomness Failures", "authors": ["Jacob C.N. Schuldt", "Kazumasa Shinagawa"], "venue": "Proceedings of the 2017 ACM on Asia Conference on Computer and Communications Security", "volume": null, "issue": null, "pages": "241-252", "year": 2017 },
-      "crossrefMissing": ["volume", "issue"]
+      "paperId": "CL18904",
+      "doi": "10.17487/rfc8017",
+      "expected": { "title": "PKCS #1: RSA Cryptography Specifications Version 2.2", "authors": ["B. Kaliski", "J. Jonsson", "A. Rusch"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2016 },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The RFC Editor copy supplies the RFC Series venue and full publication metadata omitted by Crossref."
     },
     {
       "lab": "rsa-educational",
@@ -334,6 +337,12 @@
       "expected": { "title": "A statistical test suite for random and pseudorandom number generators for cryptographic applications", "authors": ["L E Bassham", "A L Rukhin", "J Soto", "J R Nechvatal", "M E Smid", "E B Barker", "S D Leigh", "M Levenson", "M Vangel", "D L Banks", "N A Heckert", "J F Dray", "S Vo"], "venue": null, "volume": null, "issue": null, "pages": null, "year": 2010 },
       "crossrefMissing": ["venue", "volume", "issue", "pages"],
       "officialVerification": "The NIST SP 800-22 Rev. 1a front matter supplies the series, revision, punctuation, and author initials omitted or normalized by Crossref."
+    },
+    {
+      "lab": "next-number",
+      "paperId": "JAVA-SE21-RANDOM",
+      "officialUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html",
+      "officialVerification": "The Java SE 21 API specification defines java.util.Random's 48-bit linear congruential recurrence and the exact next(bits) state transition used by the lab."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "ef599625c4a52c29d9d308aa2627584a543a3426",
+    "mapBlob": "45e805e5d7449b99aa0e1e5d994850bae80a4c71",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -1508,9 +1508,9 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "babel-hash",
-        "blocker": null
+        "blocker": "The five-source cap excludes the primary BLAKE3 and Grover sources needed to settle live BLAKE3 tree/XOF and quantum-scaling claims; decide whether to remove those claims from scope, substitute sources within the cap, or revise the cap."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -1828,9 +1828,9 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "curve-lens",
-        "blocker": null
+        "blocker": "The five-source cap excludes the regular scalar-multiplication and primary recovered-seed sources needed to settle live schedule/constant-time and P-256 provenance claims; decide whether to remove those claims from scope, substitute sources within the cap, or revise the cap."
       },
       "verifiedBuild": null,
       "navigation": null,

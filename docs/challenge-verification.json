@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-12T00:25:34.669Z",
-  "proxyConfigured": true,
-  "mapBlob": "ef599625c4a52c29d9d308aa2627584a543a3426",
-  "manifestSha256": "965dba913818594e5dd1cce22ed270dc8dd1b5d54756a45545d00acd3ae43db9",
+  "recordedAt": "2026-12-12T04:19:31.666Z",
+  "proxyConfigured": false,
+  "mapBlob": "45e805e5d7449b99aa0e1e5d994850bae80a4c71",
+  "manifestSha256": "97ca050c9d2d763f59efe77bd4bfd3df9c5dfa3ec4ed590360f5490011878e90",
   "checkerSha256": "2e086ac4c4d99893dcd49a28a11f73d1cc136640f4275394aeec7f0f4640b83b",
   "scope": 269,
   "tiers": {
@@ -2349,9 +2349,9 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 255,
+        "planned": 253,
         "in-progress": 0,
-        "blocked": 5,
+        "blocked": 7,
         "completed": 9
       },
       "outstanding": [
@@ -2487,8 +2487,8 @@
         },
         {
           "id": "babel-hash",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The five-source cap excludes the primary BLAKE3 and Grover sources needed to settle live BLAKE3 tree/XOF and quantum-scaling claims; decide whether to remove those claims from scope, substitute sources within the cap, or revise the cap."
         },
         {
           "id": "bcrypt-forge",
@@ -2537,8 +2537,8 @@
         },
         {
           "id": "curve-lens",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The five-source cap excludes the regular scalar-multiplication and primary recovered-seed sources needed to settle live schedule/constant-time and P-256 provenance claims; decide whether to remove those claims from scope, substitute sources within the cap, or revise the cap."
         },
         {
           "id": "dead-sea-cipher",

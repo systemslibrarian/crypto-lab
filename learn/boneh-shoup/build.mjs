@@ -51,7 +51,7 @@ ${chapter.draftNote ? `<p class="notice draft-note">${esc(chapter.draftNote)}</p
 <p><strong>Coverage boundary:</strong> ${esc(chapter.limit)}</p>
 ${crossLinkHtml('boneh-shoup', `chapter-${chapter.chapter}`)}
 <label class="checkpoint"><input type="checkbox" data-chapter="${chapter.chapter}" disabled> I explored this chapter’s connections</label>
-</article>`;
+${chapter.chapter === 20 ? '<p><strong>Curve status · Dec 2026:</strong> the Ethereum Foundation warns that BN254 should be treated as insecure even against classical attackers. A passing proof verification does not establish curve security. See the <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">dated notice and primary sources</a>.</p>\n' : ''}</article>`;
 }).join('\n');
 
 const html = `<!doctype html>

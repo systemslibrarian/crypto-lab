@@ -76,7 +76,7 @@ const chapterHtml = entries.map(entry => {
 <p class="coverage-boundary"><strong>Coverage boundary:</strong> ${esc(entry.limit)}</p>
 ${crossLinkHtml('understanding-cryptography', entry.id)}
 <label class="checkpoint"><input type="checkbox" data-entry="${entry.id}" disabled> I explored this study stop</label>
-</article>`;
+${entry.id === 'chapter-9' ? '<p><strong>Curve status · Dec 2026:</strong> curve arithmetic and nominal work factors do not establish current security. The <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">dated notice</a> separates NSA inventory rules, Chrome CA-key policy and the EF BN254 advisory from unnamed findings.</p>\n' : entry.id === 'chapter-12' ? '<p><strong>Curve status · Dec 2026:</strong> governments and browsers are speeding up the move to post-quantum methods. Read the <a href="https://systemslibrarian.github.io/crypto-lab-what-is-pqc/#curve-status-2026-12">plain-language notice in What Is PQC</a> for the rules, warnings and what has not been named.</p>\n' : ''}</article>`;
 }).join('\n');
 
 const html = `<!doctype html>

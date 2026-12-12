@@ -48,7 +48,7 @@ ${chapter.originalTitle ? `<p class="small chapter-edition">2021 third-edition t
 <p><strong>Coverage boundary:</strong> ${esc(chapter.limit)}</p>
 ${crossLinkHtml('modern-cryptography', `chapter-${chapter.chapter}`)}
 <label class="checkpoint"><input type="checkbox" data-chapter="${chapter.chapter}" disabled> I explored this chapter’s connections</label>
-</article>`;
+${chapter.chapter === 9 ? '<p><strong>Curve status · Dec 2026:</strong> curve arithmetic and nominal work factors do not establish current security. The <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">dated notice</a> separates NSA inventory rules, Chrome CA-key policy and the EF BN254 advisory from unnamed findings.</p>\n' : ''}</article>`;
 }).join('\n');
 
 const html = `<!doctype html>

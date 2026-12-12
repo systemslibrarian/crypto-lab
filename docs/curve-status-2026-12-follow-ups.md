@@ -31,6 +31,21 @@ SNARK Arena was skipped in the initial pass when another change touched the same
 - Qualified the generic attack-cost answer in `teach/_src/modules/public-key.json` so its scaling model cannot be read as a blanket assurance about every curve. Regenerated the module and print pages. Existing source-commit and observable-review records retain their original dates; this wording update is not represented as a new full lab audit.
 - Added the BN254 advisory and verification-versus-security distinction to `learn/student-corrections/index.html#snark-arena`. Corrected the live proof link to `#exhibit-realproof`; the sample proof and its byte counts were not changed.
 - Added dated context to the Curve Lens entries in the Understanding Cryptography and Modern Cryptography companions, the What Is PQC entry in Understanding Cryptography, and the SNARK Arena entry in Boneh–Shoup. Regenerated their Markdown counterparts. Compatible entries that only describe mechanics were left as written.
+- Updated the three companion builders to emit those same notices. All six generated HTML and Markdown files remain byte-for-byte identical to the reviewed copy, and rebuilding now preserves the notices.
+
+## Link-only consistency pass
+
+The five labs below already kept their relevant assumptions and scope clear. Each now links the shared dated notice from its README and in-page Further reading, preserving its existing explanation. These are link-only updates rather than additional advisory text or cryptographic changes.
+
+| Repository | Final link update commit | Placement |
+| --- | --- | --- |
+| `crypto-lab-sm9-forge` | [ef8f230a509894be93e8608cf3112c427fa385fe](https://github.com/systemslibrarian/crypto-lab-sm9-forge/commit/ef8f230a509894be93e8608cf3112c427fa385fe) | Existing security-level note; the distinction between SM9's parameters and BN254 is retained. |
+| `crypto-lab-harvest-vault` | [302c3d27fba61d28077704a7b665bc3b786117ba](https://github.com/systemslibrarian/crypto-lab-harvest-vault/commit/302c3d27fba61d28077704a7b665bc3b786117ba) | Evidence and confidence section; conditional threat-model wording is retained. |
+| `crypto-lab-pq-tls-handshake` | [a257165bc202d62c884063827a5ad879b651d83d](https://github.com/systemslibrarian/crypto-lab-pq-tls-handshake/commit/a257165bc202d62c884063827a5ad879b651d83d) | Existing transcript footnote; the nine-section layout and confidentiality/authentication distinction are retained. |
+| `crypto-lab-https-padlock` | [04bdd9ad546b6fa407df8e8e6a5a1988956af642](https://github.com/systemslibrarian/crypto-lab-https-padlock/commit/04bdd9ad546b6fa407df8e8e6a5a1988956af642) | Further reading after the related-lab section; the offline-validator boundary is retained. |
+| `crypto-lab-pq-chooser` | [b40f2179730c5fc4c46d34d22c86dc61c0920eb8](https://github.com/systemslibrarian/crypto-lab-pq-chooser/commit/b40f2179730c5fc4c46d34d22c86dc61c0920eb8) | Further reading below related demos; benchmark measurements remain separate from security rankings. |
+
+All five production builds passed locally, and the published file trees exactly match the reviewed versions. Their existing hosted checks and deployment workflows are unchanged. The companion-generation correction also passed all 60 tests in the hub's Protocol workshops source-check command, without modifying any assertion or gate.
 
 ## Verification and preserved boundaries
 
@@ -44,7 +59,6 @@ Cryptographic implementations, pinned vectors, field/curve parameters, scenario 
 
 - **Curve Lens:** add P-384 in a separate pass. This update does not add it or change curve arithmetic, vectors or the student challenge engine. Also review unused legacy recommendation strings in `src/realcurve.ts`; the updated page does not render them.
 - **What Is PQC:** review the source-only comment in `src/exchange/x25519.ts` asserting current X25519 status. The rendered copy is corrected; this cryptographic source file was deliberately untouched.
-- Labs whose inspected copy already kept the relevant assumptions and scope clear did not receive speculative changes: SM9 Forge, Harvest Vault, PQ TLS Handshake, HTTPS Padlock and PQ Chooser. Their optional shared-notice links can be considered in a later fleet pass.
 
 ## Source limitations to preserve
 

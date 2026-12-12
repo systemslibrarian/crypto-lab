@@ -5374,8 +5374,8 @@
       "commit": "6a6883c61440196ce7c14a1efb76e770f6cbf724",
       "reviewed": "2026-11-15",
       "anchorsUnchangedAt": {
-        "commit": "c0dd6ab236b1b4679649058a26caf5e179bb88b0",
-        "checked": "2026-11-17",
+        "commit": "19d55dde0951d8714143a378a358632f5cd8107d",
+        "checked": "2026-12-07",
         "basis": "anchored-blobs-identical"
       },
       "reviewScope": "complete",
@@ -5669,6 +5669,11 @@
     "crypto-lab-ciphertext-mirror": {
       "commit": "551fbbc545339dc84b7454ac8ac7f077c2f99c7e",
       "reviewed": "2026-12-01",
+      "anchorsUnchangedAt": {
+        "commit": "44f3195724a4201e9249473fd8044e301d04e8cf",
+        "checked": "2026-12-07",
+        "basis": "anchored-blobs-identical"
+      },
       "exhibits": [
         {
           "id": "masked-comparison",
@@ -8852,6 +8857,11 @@
     "crypto-lab-dilithium-seal": {
       "commit": "44b4428b2cc2f6c547d81eb10879e27d8fca200b",
       "reviewed": "2026-12-01",
+      "anchorsUnchangedAt": {
+        "commit": "970a981064f7e8d9456102762e2e467b4e462ed9",
+        "checked": "2026-12-07",
+        "basis": "anchored-blobs-identical"
+      },
       "exhibits": [
         {
           "id": "seal-document",
@@ -10104,8 +10114,8 @@
       "commit": "3b270b231eabd985e5c767eeab4daf3f9a49dcaa",
       "reviewed": "2026-11-15",
       "anchorsUnchangedAt": {
-        "commit": "ab2f928f6a77a4e3384867b3127d75fcd71674af",
-        "checked": "2026-11-17",
+        "commit": "8d4cf22cb92005794a7b3af8f3f35577d06d6c1c",
+        "checked": "2026-12-07",
         "basis": "anchored-blobs-identical"
       },
       "reviewScope": "complete",
@@ -11371,8 +11381,8 @@
       "commit": "99b17d1cb90b8c934a85191b80876304e7aa5392",
       "reviewed": "2026-11-15",
       "anchorsUnchangedAt": {
-        "commit": "e0d55d42ed54810d459ab468e9d90c686fbdf953",
-        "checked": "2026-11-17",
+        "commit": "98762ea3b5bd38e0482a0cae236b5dbeec5952c7",
+        "checked": "2026-12-07",
         "basis": "anchored-blobs-identical"
       },
       "exhibits": [
@@ -14640,6 +14650,11 @@
     "crypto-lab-function-key": {
       "commit": "3b5334f474eeaa9b5dfc88a3aab178f88370beed",
       "reviewed": "2026-11-24",
+      "anchorsUnchangedAt": {
+        "commit": "0a6c10cdba1e199a4a13db46a0c5645c0960bdbc",
+        "checked": "2026-12-07",
+        "basis": "anchored-blobs-identical"
+      },
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -15876,6 +15891,11 @@
     "crypto-lab-harvest-timeline": {
       "commit": "38de5ee1e2aba1736ee94f9c1eb6362397bae637",
       "reviewed": "2026-12-01",
+      "anchorsUnchangedAt": {
+        "commit": "b8a0db355654b97af68c206c21b30aa3d0a68477",
+        "checked": "2026-12-07",
+        "basis": "anchored-blobs-identical"
+      },
       "exhibits": [
         {
           "id": "personal-risk",
@@ -34806,6 +34826,11 @@
     "crypto-lab-return-path": {
       "commit": "edd9e9141624f5a71824624d1d97edac90d00551",
       "reviewed": "2026-11-24",
+      "anchorsUnchangedAt": {
+        "commit": "35771f56d7e57f1a8c721b2ae8275e454a8c2aee",
+        "checked": "2026-12-07",
+        "basis": "anchored-blobs-identical"
+      },
       "reviewScope": "complete",
       "exhibits": [
         {
@@ -40246,8 +40271,8 @@
       "commit": "3772b4817fbf57181270f85be990620acef15f0a",
       "reviewed": "2026-11-15",
       "anchorsUnchangedAt": {
-        "commit": "58ac51bd355c379f29ea1e5dda2ebef28601be46",
-        "checked": "2026-11-17",
+        "commit": "29b2109c237134a156a8b73133002eac3183ee82",
+        "checked": "2026-12-07",
         "basis": "anchored-blobs-identical"
       },
       "reviewScope": "complete",
@@ -41096,8 +41121,8 @@
       "commit": "2a4c456664244b315b434a69188f6cd32c57d6bb",
       "reviewed": "2026-11-15",
       "anchorsUnchangedAt": {
-        "commit": "9c3abc74461f8045887ecbffd104144934363208",
-        "checked": "2026-11-17",
+        "commit": "136c041596ae37915efa79f48db675e2b09bb7b5",
+        "checked": "2026-12-07",
         "basis": "anchored-blobs-identical"
       },
       "exhibits": [
@@ -42865,8 +42890,8 @@
       "commit": "90b911ec970a352083cfad8c97381ac3d75352a9",
       "reviewed": "2026-11-15",
       "anchorsUnchangedAt": {
-        "commit": "00e1ccd85fe5b7b55f57ba630225592c6e1b931b",
-        "checked": "2026-11-17",
+        "commit": "eed48b7e51602fd1c36db39c61b63847acb37cef",
+        "checked": "2026-12-07",
         "basis": "anchored-blobs-identical"
       },
       "reviewScope": "selected",
@@ -44130,6 +44155,11 @@
     "crypto-lab-vector-gate": {
       "commit": "7fe21af49395a4fe87416687d24b4e9da25dddc5",
       "reviewed": "2026-11-24",
+      "anchorsUnchangedAt": {
+        "commit": "73948651c5033d65e8a3b627188fd0a46828d4fa",
+        "checked": "2026-12-07",
+        "basis": "anchored-blobs-identical"
+      },
       "reviewScope": "complete",
       "exhibits": [
         {

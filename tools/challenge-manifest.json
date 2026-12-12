@@ -623,7 +623,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+        "commit": "28b02d204275bb4ebd4a22c895fe3b7546cd462f",
         "assets": [
           {
             "path": "assets/exercises-Cx9WO7nK.js",
@@ -750,8 +750,8 @@
             "sha256": "e4c71658a1eebc5d2b50d801aa4450c94956da1342c2df261442d674ecb96f0e"
           },
           {
-            "path": "assets/index-BhD04GgI.js",
-            "sha256": "555bd24a3b910ad996de0ecf4a1d27a00d99bf55a5e0cd7c099a05c10f2f39f3"
+            "path": "assets/index-Ce1fX2VE.js",
+            "sha256": "506be6d241ba85aade6ca90808be1a6d770aa9d4d906f0cafa087b091e17f38b"
           },
           {
             "path": "assets/index-DQtn_OGZ.css",
@@ -770,8 +770,8 @@
             "sha256": "f0dcc9795666850cc4cd8d50d55c44d48d9103cc86f552b4a12f0793eb915840"
           },
           {
-            "path": "assets/runtime-C0FVApQx.js",
-            "sha256": "a7b2eca5e837adc09d9e00ebc1473682ca682dfdd7ff3b84d3e56527d0a5ae14"
+            "path": "assets/runtime-Gz0TiPOl.js",
+            "sha256": "f277f396b196c3a4fd16fa3f1bb63c905ca3f8974b992ce0a5f85d0df19e4e68"
           },
           {
             "path": "assets/worksheets-B0iVuNaT.js",
@@ -787,7 +787,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "eba5bdc199226572c19adadca4d325d1b04f37a9ebbcaf96d3e1bdba2b88573e"
+            "sha256": "d5d154e3f14042c0aeb6fe481ce74c7c37bb5c8e1caf13f6b04da119f6076569"
           },
           {
             "path": "pyodide/pyodide-lock.json",

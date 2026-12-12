@@ -9,6 +9,7 @@ These records preserve source preparation for the ongoing rollout. They are not 
 | [MAC Race migration](reference_runner/README.md) | One baseline lab and two exact shared-package revisions | Fixed statistics, independent control bounds, observed replay defect and concrete migration boundaries |
 | [DP / ElGamal / ORAM supplement](independent_adapters/pending/dp-elgamal-oram/README.md) | Three further labs; 60 candidates; 12 saved and four official scoped sources | Contracts, source identities, independent fixtures and bounded actual-module observations |
 | [First-two source report](reference_runner-addendum/first-two-source-review/SOURCE-REPORT.public.md) | Hidden Bit and MAC Race; nine retained DOI sources | Historical source screening and scoped reading report, with explicitly documented removal of private provider locators |
+| [Distinguish batch 2](batches/distinguish-2.md) | Eight Tier A labs; 160 ranked candidates screened; 36 selected source uses | Current contracts, sections read, prior-finding dispositions, Crossref/DataCite evidence and the Stego Suite five-source-cap blocker |
 
 Each packet names the exact source revision it reviewed. Recheck current main before implementation. A retained independent calculation or copied-adapter check does not substitute for a lab’s full tests, mutation gate, deployment or live verification. No full-paper reading credit is claimed. Review-time pending decisions are historical: later owner replies govern.
 

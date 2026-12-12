@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-12T13:47:20.188Z",
+  "recordedAt": "2026-12-12T23:19:49.168Z",
   "proxyConfigured": false,
-  "mapBlob": "05009e8453c23c98b73fc427adb03ba1c3d08d8b",
-  "manifestSha256": "ed8507b50da71752bd2c14b17c7dbb777d7cf8c78d5e9fb438add1d586315254",
+  "mapBlob": "c26b5779ee6c016b95257072d16b3e288dbab74b",
+  "manifestSha256": "031157a3adff7b84d7f26e00a0c4a27162dd15cc6d4d81d3eabeae712e3fa2ad",
   "checkerSha256": "2e086ac4c4d99893dcd49a28a11f73d1cc136640f4275394aeec7f0f4640b83b",
   "scope": 269,
   "tiers": {
@@ -14,9 +14,9 @@
     "challenge": {
       "denominator": 269,
       "states": {
-        "planned": 185,
+        "planned": 177,
         "legacy-awaiting-migration": 5,
-        "in-progress": 0,
+        "in-progress": 8,
         "blocked": 0,
         "completed": 21,
         "not-applicable": 58
@@ -44,42 +44,42 @@
         },
         {
           "id": "residue-gate",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ring-sign",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "shadow-vault",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "split-point",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "stego-suite",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "subliminal-channels",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "subverted-cipher",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "token-tell",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -977,9 +977,9 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 248,
+        "planned": 240,
         "completed-pending-recheck": 0,
-        "in-progress": 0,
+        "in-progress": 8,
         "blocked": 0,
         "completed": 21
       },
@@ -1006,42 +1006,42 @@
         },
         {
           "id": "residue-gate",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ring-sign",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "shadow-vault",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "split-point",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "stego-suite",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "subliminal-channels",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "subverted-cipher",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "token-tell",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -2229,9 +2229,9 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 240,
-        "in-progress": 0,
-        "blocked": 10,
+        "planned": 232,
+        "in-progress": 7,
+        "blocked": 11,
         "completed": 19
       },
       "outstanding": [
@@ -2267,42 +2267,42 @@
         },
         {
           "id": "residue-gate",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ring-sign",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "shadow-vault",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "split-point",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "stego-suite",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The five-source cap is reached without a canonical catalog source that settles the live WOW-inspired and SRNet-class lineage claims. Substitute within the cap or remove/narrow that claim family; no sixth source may be opened."
         },
         {
           "id": "subliminal-channels",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "subverted-cipher",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "token-tell",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -5340,63 +5340,63 @@
         },
         {
           "track": "build",
-          "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/assets/index-D2g1u9NO.js",
-          "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/assets/index-DfSCwT7-.js",
+          "sha256": "83fc4b1ab1331116e78774e8d8f6e0abdf7b01cf0305e8dd073a543c558bec5a",
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/assets/index-Dk8fK2vV.css",
           "sha256": "0bc86085d0116940fd39deff022787dc5f0f82f6ce21b436fe73c7274de5350f",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
-          "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/assets/runtime-Duse52ex.js",
-          "sha256": "b4aded75571eff126a7df43e3728833a54578795b11c90baa273ff25b4d912ff",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/assets/runtime-DHz98qz8.js",
+          "sha256": "ecc6a8c79420c720e58615750daecad553dc42c22e64e26c6fb3add4eb568ccb",
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/index.html",
-          "sha256": "72e816d25ba7c8e8159e63bd8eec9e51f01453c5f08fd42a101e7a124fedd699",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "sha256": "897450b23f78b0cbacac798fce0a45e0d63b2a81269faeeb9410cfedca9612c8",
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/ot-gate-python-kit.zip",
           "sha256": "aa1b30c84ff54da48b8b243b4ec11086b5d4a2359e80bb67a7ad429b057232d1",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/pyodide/pyodide-lock.json",
           "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/pyodide/pyodide.asm.mjs",
           "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/pyodide/pyodide.asm.wasm",
           "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/pyodide/pyodide.mjs",
           "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
-          "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813"
+          "commit": "f225c215392427d0949f8955161f5fe5c049c850"
         }
       ]
     },

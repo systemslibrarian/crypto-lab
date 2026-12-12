@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "05009e8453c23c98b73fc427adb03ba1c3d08d8b",
+    "mapBlob": "c26b5779ee6c016b95257072d16b3e288dbab74b",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -1517,23 +1517,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "79b3599ecd0729115baa7b193aa88e6b78d18813",
+        "commit": "f225c215392427d0949f8955161f5fe5c049c850",
         "assets": [
           {
-            "path": "assets/index-D2g1u9NO.js",
-            "sha256": "1a696a83e527fff9bdd25e2155f48ec4d3a9b1b4db7d2799b4a7da0400534093"
+            "path": "assets/index-DfSCwT7-.js",
+            "sha256": "83fc4b1ab1331116e78774e8d8f6e0abdf7b01cf0305e8dd073a543c558bec5a"
           },
           {
             "path": "assets/index-Dk8fK2vV.css",
             "sha256": "0bc86085d0116940fd39deff022787dc5f0f82f6ce21b436fe73c7274de5350f"
           },
           {
-            "path": "assets/runtime-Duse52ex.js",
-            "sha256": "b4aded75571eff126a7df43e3728833a54578795b11c90baa273ff25b4d912ff"
+            "path": "assets/runtime-DHz98qz8.js",
+            "sha256": "ecc6a8c79420c720e58615750daecad553dc42c22e64e26c6fb3add4eb568ccb"
           },
           {
             "path": "index.html",
-            "sha256": "72e816d25ba7c8e8159e63bd8eec9e51f01453c5f08fd42a101e7a124fedd699"
+            "sha256": "897450b23f78b0cbacac798fce0a45e0d63b2a81269faeeb9410cfedca9612c8"
           },
           {
             "path": "ot-gate-python-kit.zip",
@@ -1935,24 +1935,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-residue-gate/",
       "order": 19,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "residue-gate",
         "blocker": null
       },
@@ -1967,24 +1967,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ring-sign/",
       "order": 20,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "ring-sign",
         "blocker": null
       },
@@ -1999,24 +1999,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-shadow-vault/",
       "order": 21,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "shadow-vault",
         "blocker": null
       },
@@ -2031,24 +2031,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-split-point/",
       "order": 22,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "split-point",
         "blocker": null
       },
@@ -2063,26 +2063,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-stego-suite/",
       "order": 23,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Beginner",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "stego-suite",
-        "blocker": null
+        "blocker": "The five-source cap is reached without a canonical catalog source that settles the live WOW-inspired and SRNet-class lineage claims. Substitute within the cap or remove/narrow that claim family; no sixth source may be opened."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -2095,24 +2095,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-subliminal-channels/",
       "order": 24,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "subliminal-channels",
         "blocker": null
       },
@@ -2127,24 +2127,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-subverted-cipher/",
       "order": 25,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "subverted-cipher",
         "blocker": null
       },
@@ -2159,24 +2159,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-token-tell/",
       "order": 26,
       "mapKind": "GAME-DISTINGUISH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Distinguish",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "token-tell",
         "blocker": null
       },

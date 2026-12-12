@@ -1,6 +1,46 @@
 # Literature accuracy findings — Challenge rollout
 
-Review begun 2026-12-10 and updated 2026-12-12. Nineteen labs have completed reviewed source dispositions and live verification. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks but their Accuracy tracks are blocked after direct upstream commits added primary-source claim families beyond the amended source cap. Eight other labs have explicit tested-claim or five-source-cap blockers. The latest seven completed passes contain 11 fixed and 16 no-change findings; their 32 selected sources were verified through Crossref, with DataCite used after Crossref 404s for the arXiv DOIs. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-12. Nineteen labs have completed reviewed source dispositions and live verification. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks but their Accuracy tracks are blocked after direct upstream commits added primary-source claim families beyond the amended source cap. Nine other labs have explicit tested-claim or five-source-cap blockers, including the research-stage Stego Suite lineage blocker recorded below. The latest seven completed passes contain 11 fixed and 16 no-change findings; their 32 selected sources were verified through Crossref, with DataCite used after Crossref 404s for the arXiv DOIs. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
+
+<!-- accuracy-lab: residue-gate -->
+## Residue Gate
+
+Research-stage review at `fbd9713e7d91edbbd2d5e5871ba4b275fb9a7961`; implementation and live acceptance remain pending. Four selected sources were checked. The four prior catalog corrections are already present: computational confidentiality assumptions and the toy-modulus boundary, the unit condition for four Rabin roots, Blum–Goldwasser's ciphertext structure, and bit-packed/framing scope. Current disposition: **0 queued, 0 blocked, 4 no-change/already-fixed**. Final commit and live evidence will be added after implementation.
+
+<!-- accuracy-lab: ring-sign -->
+## Ring Sign
+
+Research-stage review at `60c8be2462fccad520f3492be7b7485ca0dc8dc1`; implementation and live acceptance remain pending. Three findings are **in-progress**: hide the privileged signer selector in verifier view; replace field-shape/statistical-opacity prose with the construction's conditional computational claim; document the second cofactor multiplication as a teaching-profile compatibility choice because the pinned RFC 9380 call already clears it. Focus restoration is already fixed. No signature arithmetic or vector change is authorized.
+
+<!-- accuracy-lab: shadow-vault -->
+## Shadow Vault
+
+Research-stage review at `4b7ecb5c71742c6e4728e2a5324fbd8c1f8c2a87`; implementation and live acceptance remain pending. Six findings are **in-progress**: align creation/open memory values; enforce the format's 1,361-byte 4 KiB capacity; remove delayed clipboard overwrite; narrow timing claims to a fixed valid-input derivation count; label the passphrase score a character-mix heuristic; and replace the invariant's statistical-indistinguishability claim with the exact tested file-shape properties. These do not authorize a format/vector change.
+
+<!-- accuracy-lab: split-point -->
+## Split Point
+
+Research-stage review at `8a023ed0d29878654417cc6f0059dd133e1f63c5`; implementation and live acceptance remain pending. All five prior findings are already fixed: verifiable-key admissibility versus answer integrity, per-server query units, exact reconstruction length checks, invalid-state clearing and focus retention. Current disposition: **0 queued, 0 blocked, 5 no-change/already-fixed**.
+
+<!-- accuracy-lab: stego-suite -->
+## Stego Suite
+
+Research-stage review at `1bf0bb6002c80447e1c3d9881bad16651327c092`; implementation and live acceptance remain pending. Three corrections are **in-progress**: keyboard-operable file pickers; run-scoped chi-square wording; and preserving the precise parser result while naming lossy re-encoding only as one possible cause. The Accuracy track is **blocked** for the live “WOW-inspired” and “SRNet-class” lineage claims. Exact-title catalog searches did not find the canonical primary papers, and the five selected sources do not settle those attributions. The five-source cap was reached; no sixth source was opened. Decision needed: substitute a canonical source within the five or remove/narrow the unsettled lineage claims. Further reading and independent Challenge work may continue.
+
+<!-- accuracy-lab: subliminal-channels -->
+## Subliminal Channels
+
+Research-stage review at `bb46b872adbe3d868ec387b3a6923391ef31569c`; implementation and live acceptance remain pending. Two findings are **in-progress**: identify the deterministic observer value as a property of one fixed illustrative signature; and display raw noble/browser outcomes so two rejections are not mislabeled as verifier disagreement. The existing “this channel, not every channel” qualification is retained.
+
+<!-- accuracy-lab: subverted-cipher -->
+## Subverted Cipher
+
+Research-stage review at `4d4e26b9b9be58e09056ee68ab55ccfba6bbdf9c`; implementation and live acceptance remain pending. Three findings are **in-progress**: state CTR's complete counter-block uniqueness requirement; identify the historical 2001 AES vector, current 2023 standard and McGrew–Viega GCM source; and distinguish exact byte equality from decoded display. No primitive or KAT changes are authorized.
+
+<!-- accuracy-lab: token-tell -->
+## Token Tell
+
+Research-stage review at `ffd4483fb6eb6ec903c9c34eb78da0a859438b17`; implementation and live acceptance remain pending. Six findings are **in-progress**: identify canonical claim bytes as the signed input; show assertion checks unavailable when no manifest exists; distinguish no local manifest from no possible provenance; scope the classroom detector away from commercial authentication; update the October 2026 non-text detector availability; and bind asynchronous signing results to the submitted text snapshot. CL178's C2PA 2.2/selected-validator setting is a recorded no-change boundary, not a claim about the current standard or classroom JSON.
 
 <!-- accuracy-lab: hidden-bit -->
 ## Hidden Bit
@@ -358,13 +398,13 @@ Baseline `f0263da788ab831fdcff18a83e97633f4550899b`; reviewed implementation `bc
 <!-- accuracy-lab: ot-gate -->
 ## OT Gate
 
-Research baseline `29486f47f4f46c1ede1af95b8314474f1361e433`; reviewed implementation `3eee5cf433ca22620db64a6a26e713adfc3ec86c`; final evidence `79b3599ecd0729115baa7b193aa88e6b78d18813`. Five sources were selected. Final state: **2 fixed, 0 blocked and 1 no-change**.
+Research baseline `29486f47f4f46c1ede1af95b8314474f1361e433`; reviewed implementation `3eee5cf433ca22620db64a6a26e713adfc3ec86c`; final evidence `f225c215392427d0949f8955161f5fe5c049c850`. Five sources were selected. Final state: **2 fixed, 0 blocked and 1 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
 | OT-01 | Simplest OT was presented as proved under CDH alone in the stated model; Privacy Audit, C3 and README. | EP2015-0267 protocol and original claim; EP2017-0370 proof analysis. | fixed | commit: 3eee5cf433ca22620db64a6a26e713adfc3ec86c states that the revisited analysis identifies the proof gap and a stronger gap-style setting while preserving the protocol code. |
 | OT-02 | IKNP extension wording could imply malicious security; extension overview and broken-receiver control. | CL14647 definitions and §3. | no-change | reason: the final README labels the extension semi-honest, requires an added consistency mechanism for malicious security and labels the broken receiver as a positive control. |
-| OT-03 | Edwards validation could be treated as interchangeable with X25519, and GCM authentication as lacking nonce and verification conditions; implementation boundary. | RFC 7748 §§5–7; CL11469 §§5–8. | fixed | commit: 3eee5cf433ca22620db64a6a26e713adfc3ec86c distinguishes the interfaces, retains the Edwards subgroup checks, and states authenticated-decryption and per-key IV-uniqueness conditions. |
+| OT-03 | Edwards validation could be treated as interchangeable with X25519, and GCM authentication as lacking nonce and verification conditions; implementation boundary. | RFC 7748 §§5–7; CL11469 §§5–8. | fixed | commit: f225c215392427d0949f8955161f5fe5c049c850 finalizes the interface and ordinary-transfer validation boundary after the initial 3eee5cf433ca22620db64a6a26e713adfc3ec86c repair, states the actual encoding/curve checks and missing separate subgroup/identity checks, and retains authenticated-decryption and per-key IV-uniqueness conditions. |
 
 <!-- accuracy-lab: pseudorandom-code -->
 ## Pseudorandom Code

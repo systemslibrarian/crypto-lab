@@ -1,0 +1,798 @@
+{
+  "batch": "distinguish-2",
+  "checkedOn": "2026-12-12",
+  "status": "VERIFIED",
+  "failures": [],
+  "papers": [
+    {
+      "lab": "residue-gate",
+      "paperId": "CL18657",
+      "doi": "10.1016/0022-0000(84)90070-9",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1016/0022-0000(84)90070-9",
+        "title": "Probabilistic encryption",
+        "authors": [
+          "Shafi Goldwasser",
+          "Silvio Micali"
+        ],
+        "venue": "Journal of Computer and System Sciences",
+        "volume": "28",
+        "issue": "2",
+        "pages": "270-299",
+        "years": [
+          1984
+        ]
+      }
+    },
+    {
+      "lab": "residue-gate",
+      "paperId": "CL18615",
+      "officialUrl": "https://hdl.handle.net/1721.1/149499",
+      "status": "OFFICIAL",
+      "note": "The MIT DSpace record identifies Michael O. Rabin, the title, January 1979, and report MIT-LCS-TR-212; no DOI is asserted."
+    },
+    {
+      "lab": "residue-gate",
+      "paperId": "CL23806",
+      "doi": "10.1137/0215025",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1137/0215025",
+        "title": "A Simple Unpredictable Pseudo-Random Number Generator",
+        "authors": [
+          "L. Blum",
+          "M. Blum",
+          "M. Shub"
+        ],
+        "venue": "SIAM Journal on Computing",
+        "volume": "15",
+        "issue": "2",
+        "pages": "364-383",
+        "years": [
+          1986,
+          2006
+        ]
+      }
+    },
+    {
+      "lab": "residue-gate",
+      "paperId": "CL22404",
+      "doi": "10.1007/3-540-39568-7_23",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-39568-7_23",
+        "title": "An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information",
+        "authors": [
+          "Manuel Blum",
+          "Shafi Goldwasser"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "289-299",
+        "years": []
+      }
+    },
+    {
+      "lab": "ring-sign",
+      "paperId": "EP2004-0027",
+      "doi": "10.1007/978-3-540-27800-9_28",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-540-27800-9_28",
+        "title": "Linkable Spontaneous Anonymous Group Signature for Ad Hoc Groups",
+        "authors": [
+          "Joseph K. Liu",
+          "Victor K. Wei",
+          "Duncan S. Wong"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "325-335",
+        "years": [
+          2004
+        ]
+      }
+    },
+    {
+      "lab": "ring-sign",
+      "paperId": "CL15797",
+      "doi": "10.1007/3-540-45682-1_32",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-45682-1_32",
+        "title": "How to Leak a Secret",
+        "authors": [
+          "Ronald L. Rivest",
+          "Adi Shamir",
+          "Yael Tauman"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "552-565",
+        "years": [
+          2001
+        ]
+      }
+    },
+    {
+      "lab": "ring-sign",
+      "paperId": "CL18903",
+      "doi": "10.17487/rfc9380",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc9380",
+        "title": "Hashing to Elliptic Curves",
+        "authors": [
+          "A. Faz-Hernandez",
+          "S. Scott",
+          "N. Sullivan",
+          "R. S. Wahby",
+          "C. A. Wood"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "shadow-vault",
+      "paperId": "CL12801",
+      "officialUrl": "https://spectrum.library.concordia.ca/id/eprint/975074/",
+      "status": "OFFICIAL",
+      "note": "The Concordia repository identifies Adam Skillen and Mohammad Mannan, the NDSS 2013 paper, venue, and published PDF; no DOI is asserted for this conference version."
+    },
+    {
+      "lab": "shadow-vault",
+      "paperId": "CL12384",
+      "doi": "10.1515/popets-2017-0035",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1515/popets-2017-0035",
+        "title": "DataLair: Efficient Block Storage with Plausible Deniability against Multi-Snapshot Adversaries",
+        "authors": [
+          "Anrin Chakraborti",
+          "Chen Chen",
+          "Radu Sion"
+        ],
+        "venue": "Proceedings on Privacy Enhancing Technologies",
+        "volume": "2017",
+        "issue": "3",
+        "pages": "179-197",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "lab": "shadow-vault",
+      "paperId": "CL9704",
+      "doi": "10.2478/popets-2022-0039",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.2478/popets-2022-0039",
+        "title": "SoK: Plausibly Deniable Storage",
+        "authors": [
+          "Chen Chen",
+          "Xiao Liang",
+          "Bogdan Carbunar",
+          "Radu Sion"
+        ],
+        "venue": "Proceedings on Privacy Enhancing Technologies",
+        "volume": "2022",
+        "issue": "2",
+        "pages": "132-151",
+        "years": [
+          2022
+        ]
+      }
+    },
+    {
+      "lab": "shadow-vault",
+      "paperId": "CL18599",
+      "doi": "10.17487/rfc9106",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc9106",
+        "title": "Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+        "authors": [
+          "A. Biryukov",
+          "D. Dinu",
+          "D. Khovratovich",
+          "S. Josefsson"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2021
+        ]
+      }
+    },
+    {
+      "lab": "shadow-vault",
+      "paperId": "CL18605",
+      "doi": "10.17487/rfc8439",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc8439",
+        "title": "ChaCha20 and Poly1305 for IETF Protocols",
+        "authors": [
+          "Y. Nir",
+          "A. Langley"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2018
+        ]
+      }
+    },
+    {
+      "lab": "split-point",
+      "paperId": "EP2018-0707",
+      "doi": "10.1145/2976749.2978429",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/2976749.2978429",
+        "title": "Function Secret Sharing",
+        "authors": [
+          "Elette Boyle",
+          "Niv Gilboa",
+          "Yuval Ishai"
+        ],
+        "venue": "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "1292-1303",
+        "years": [
+          2016
+        ]
+      }
+    },
+    {
+      "lab": "split-point",
+      "paperId": "CL16423",
+      "doi": "10.1007/978-3-642-55220-5_35",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-642-55220-5_35",
+        "title": "Distributed Point Functions and Their Applications",
+        "authors": [
+          "Niv Gilboa",
+          "Yuval Ishai"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "640-658",
+        "years": [
+          2014
+        ]
+      }
+    },
+    {
+      "lab": "split-point",
+      "paperId": "CL16425",
+      "doi": "10.1007/978-3-662-46803-6_12",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-662-46803-6_12",
+        "title": "Function Secret Sharing",
+        "authors": [
+          "Elette Boyle",
+          "Niv Gilboa",
+          "Yuval Ishai"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "337-367",
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "split-point",
+      "paperId": "CL19763",
+      "doi": "10.1109/sfcs.1995.492461",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/sfcs.1995.492461",
+        "title": "Private information retrieval",
+        "authors": [
+          "B. Chor",
+          "O. Goldreich",
+          "E. Kushilevitz",
+          "M. Sudan"
+        ],
+        "venue": "Proceedings of IEEE 36th Annual Foundations of Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "41-50",
+        "years": []
+      }
+    },
+    {
+      "lab": "stego-suite",
+      "paperId": "CL18608",
+      "doi": "10.1007/10719724_5",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/10719724_5",
+        "title": "Attacks on Steganographic Systems",
+        "authors": [
+          "Andreas Westfeld",
+          "Andreas Pfitzmann"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "61-76",
+        "years": [
+          2000
+        ]
+      }
+    },
+    {
+      "lab": "stego-suite",
+      "paperId": "CL18616",
+      "doi": "10.1007/3-540-45496-9_21",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-45496-9_21",
+        "title": "F5—A Steganographic Algorithm",
+        "authors": [
+          "Andreas Westfeld"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "289-302",
+        "years": [
+          2001
+        ]
+      }
+    },
+    {
+      "lab": "stego-suite",
+      "paperId": "CL29764",
+      "doi": "10.1007/978-1-4684-4730-9_5",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-1-4684-4730-9_5",
+        "title": "The Prisoners’ Problem and the Subliminal Channel",
+        "authors": [
+          "Gustavus J. Simmons"
+        ],
+        "venue": "Advances in Cryptology",
+        "volume": null,
+        "issue": null,
+        "pages": "51-67",
+        "years": [
+          1984
+        ]
+      }
+    },
+    {
+      "lab": "stego-suite",
+      "paperId": "CL27600",
+      "doi": "10.1109/tifs.2012.2190402",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/tifs.2012.2190402",
+        "title": "Rich Models for Steganalysis of Digital Images",
+        "authors": [
+          "Jessica Fridrich",
+          "Jan Kodovsky"
+        ],
+        "venue": "IEEE Transactions on Information Forensics and Security",
+        "volume": "7",
+        "issue": "3",
+        "pages": "868-882",
+        "years": [
+          2012
+        ]
+      }
+    },
+    {
+      "lab": "stego-suite",
+      "paperId": "ARX-1410.6656v1",
+      "doi": "10.48550/arxiv.1410.6656",
+      "status": "VERIFIED",
+      "registry": "DataCite",
+      "errors": [],
+      "datacite": {
+        "doi": "10.48550/arxiv.1410.6656",
+        "title": "StegExpose - A Tool for Detecting LSB Steganography",
+        "authors": [
+          "Benedikt Boehm"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2014
+        ]
+      }
+    },
+    {
+      "lab": "subliminal-channels",
+      "paperId": "CL29764",
+      "doi": "10.1007/978-1-4684-4730-9_5",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-1-4684-4730-9_5",
+        "title": "The Prisoners’ Problem and the Subliminal Channel",
+        "authors": [
+          "Gustavus J. Simmons"
+        ],
+        "venue": "Advances in Cryptology",
+        "volume": null,
+        "issue": null,
+        "pages": "51-67",
+        "years": [
+          1984
+        ]
+      }
+    },
+    {
+      "lab": "subliminal-channels",
+      "paperId": "CL17081",
+      "doi": "10.1007/3-540-39799-x_5",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-39799-x_5",
+        "title": "A Secure Subliminal Channel (?)",
+        "authors": [
+          "Gustavus J. Simmons"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "33-41",
+        "years": []
+      }
+    },
+    {
+      "lab": "subliminal-channels",
+      "paperId": "CL17417",
+      "doi": "10.1007/3-540-48285-7_18",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-48285-7_18",
+        "title": "Subliminal Communication is Easy Using the DSA",
+        "authors": [
+          "Gustavus J. Simmons"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "218-232",
+        "years": []
+      }
+    },
+    {
+      "lab": "subliminal-channels",
+      "paperId": "CL11487",
+      "doi": "10.6028/nist.fips.186-5",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.fips.186-5",
+        "title": "Digital Signature Standard (DSS)",
+        "authors": [
+          "National Institute of Standards and Technology (US)"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "subliminal-channels",
+      "paperId": "CL21398",
+      "doi": "10.17487/rfc6979",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc6979",
+        "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+        "authors": [
+          "T. Pornin"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2013
+        ]
+      }
+    },
+    {
+      "lab": "subverted-cipher",
+      "paperId": "EP2014-0438",
+      "doi": "10.1007/978-3-662-44371-2_1",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-662-44371-2_1",
+        "title": "Security of Symmetric Encryption against Mass Surveillance",
+        "authors": [
+          "Mihir Bellare",
+          "Kenneth G. Paterson",
+          "Phillip Rogaway"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "1-19",
+        "years": [
+          2014
+        ]
+      }
+    },
+    {
+      "lab": "subverted-cipher",
+      "paperId": "CL11485",
+      "doi": "10.6028/nist.fips.197-upd1",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.fips.197-upd1",
+        "title": "Advanced Encryption Standard (AES)",
+        "authors": [
+          "National Institute of Standards and Technology (US)"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "subverted-cipher",
+      "paperId": "CL11473",
+      "doi": "10.6028/nist.sp.800-38a",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-38a",
+        "title": "Recommendation for block cipher modes of operation :",
+        "authors": [
+          "M J Dworkin"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2001
+        ]
+      }
+    },
+    {
+      "lab": "subverted-cipher",
+      "paperId": "CL11469",
+      "doi": "10.6028/nist.sp.800-38d",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-38d",
+        "title": "Recommendation for block cipher modes of operation :",
+        "authors": [
+          "M J Dworkin"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2007
+        ]
+      }
+    },
+    {
+      "lab": "subverted-cipher",
+      "paperId": "CL21398",
+      "doi": "10.17487/rfc6979",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc6979",
+        "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+        "authors": [
+          "T. Pornin"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2013
+        ]
+      }
+    },
+    {
+      "lab": "token-tell",
+      "paperId": "CL18617",
+      "doi": "10.1038/s41586-024-08025-4",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1038/s41586-024-08025-4",
+        "title": "Scalable watermarking for identifying large language model outputs",
+        "authors": [
+          "Sumanth Dathathri",
+          "Abigail See",
+          "Sumedh Ghaisas",
+          "Po-Sen Huang",
+          "Rob McAdam",
+          "Johannes Welbl",
+          "Vandana Bachani",
+          "Alex Kaskasoli",
+          "Robert Stanforth",
+          "Tatiana Matejovicova",
+          "Jamie Hayes",
+          "Nidhi Vyas",
+          "Majd Al Merey",
+          "Jonah Brown-Cohen",
+          "Rudy Bunel",
+          "Borja Balle",
+          "Taylan Cemgil",
+          "Zahra Ahmed",
+          "Kitty Stacpoole",
+          "Ilia Shumailov",
+          "Ciprian Baetu",
+          "Sven Gowal",
+          "Demis Hassabis",
+          "Pushmeet Kohli"
+        ],
+        "venue": "Nature",
+        "volume": "634",
+        "issue": "8035",
+        "pages": "818-823",
+        "years": [
+          2024
+        ]
+      }
+    },
+    {
+      "lab": "token-tell",
+      "paperId": "CL9590",
+      "officialUrl": "https://eprint.iacr.org/2023/763",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Miranda Christ, Sam Gunn, Or Zamir, the title, report 2023/763, and the saved version; no DOI is asserted."
+    },
+    {
+      "lab": "token-tell",
+      "paperId": "ARX-2306.04634v4",
+      "doi": "10.48550/arxiv.2306.04634",
+      "status": "VERIFIED",
+      "registry": "DataCite",
+      "errors": [],
+      "datacite": {
+        "doi": "10.48550/arxiv.2306.04634",
+        "title": "On the Reliability of Watermarks for Large Language Models",
+        "authors": [
+          "John Kirchenbauer",
+          "Jonas Geiping",
+          "Yuxin Wen",
+          "Manli Shu",
+          "Khalid Saifullah",
+          "Kezhi Kong",
+          "Kasun Fernando",
+          "Aniruddha Saha",
+          "Micah Goldblum",
+          "Tom Goldstein"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "token-tell",
+      "paperId": "CL178",
+      "officialUrl": "https://eprint.iacr.org/2026/804",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the title, complete author list, report 2026/804, and 2026 version; no DOI is asserted."
+    },
+    {
+      "lab": "token-tell",
+      "paperId": "CL11487",
+      "doi": "10.6028/nist.fips.186-5",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.fips.186-5",
+        "title": "Digital Signature Standard (DSS)",
+        "authors": [
+          "National Institute of Standards and Technology (US)"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    }
+  ]
+}

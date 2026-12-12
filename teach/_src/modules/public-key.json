@@ -438,7 +438,7 @@
     "conceptual_answers": [
       "OAEP mixes a fresh random seed into the message before exponentiation, so equal plaintexts stop producing equal ciphertexts, and a product of ciphertexts decrypts to padding that fails the integrity check instead of to a related message. That removes the equality leak, the multiplicative forgery, and the common m that Håstad's CRT step relies on.",
       {
-        "text": "Each break shown is a search whose size is set by the parameters: trial division up to the square root of n, or walking a subgroup whose size is the group order. The mechanism is the same at real sizes; what changes is the cost, which the labs show growing beyond any feasible computation (a GNFS projection for RSA, and roughly the square root of the group order for generic discrete-log attacks).",
+        "text": "The small searches illustrate parameter scaling. The RSA projection uses a GNFS cost model; the generic discrete-log comparison grows roughly with the square root of the subgroup order. These model-dependent costs do not cover every possible attack or certify the current security of a particular curve. Separate the demonstrated computation, the hardness assumption and current policy or advisory status.",
         "exhibit": "ec-point-arithmetic",
         "rederived": "2026-10-21",
         "observable": {

@@ -500,6 +500,8 @@ Draft gap: the Bulletproofs, SNARKs and general zero-knowledge sections on print
 
 **The same idea in other companions:** [The Joy of Cryptography, ch. 19: Zero-Knowledge Proofs](https://crypto-lab.systemslibrarian.dev/learn/joy-of-cryptography/#chapter-19)
 
+**Curve status · Dec 2026:** the Ethereum Foundation warns that BN254 should be treated as insecure even against classical attackers. A passing proof verification does not establish curve security. See the [dated notice and primary sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md).
+
 Chapter 21 · Protocols
 
 ## Authenticated Key Exchange

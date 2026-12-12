@@ -233,6 +233,8 @@ Direct connection
 
 **The same idea in other companions:** [Understanding Cryptography, ch. 7: The RSA Cryptosystem](https://crypto-lab.systemslibrarian.dev/learn/understanding-cryptography/#chapter-7) · [Boneh & Shoup, ch. 10: Public key tools](https://crypto-lab.systemslibrarian.dev/learn/boneh-shoup/#chapter-10) · [Bellare & Rogaway, ch. 10: Number-Theoretic Primitives](https://crypto-lab.systemslibrarian.dev/learn/bellare-rogaway/#chapter-10) · [The Joy of Cryptography, ch. 13: Key Exchange](https://crypto-lab.systemslibrarian.dev/learn/joy-of-cryptography/#chapter-13)
 
+**Curve status · Dec 2026:** curve arithmetic and nominal work factors do not establish current security. The [dated notice](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) separates NSA inventory rules, Chrome CA-key policy and the EF BN254 advisory from unnamed findings.
+
 Chapter 10 · Public-key cryptography
 
 ## Algorithms for Factoring and Computing Discrete Logarithms

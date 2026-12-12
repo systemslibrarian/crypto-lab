@@ -590,10 +590,10 @@
   "crypto-lab-pairing-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-09",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-09T00:04:14Z",
-   "updatedFrom": "2026-11-28T22:18:04-05:00",
-   "updatedCommit": "da1a85ac9dcde3b6c1593d1f8b8e06d8136caac0"
+   "updatedFrom": "2026-12-12T02:15:13-05:00",
+   "updatedCommit": "34cc484021acf388068ec49632925cf685bcc46c"
   },
   "crypto-lab-oblivious-shelf": {
    "added": "2026-04",
@@ -958,10 +958,10 @@
   "crypto-lab-zk-arena": {
    "added": "2026-06",
    "addedOn": "2026-06-06",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-06T16:29:46Z",
-   "updatedFrom": "2026-11-26T06:36:51-05:00",
-   "updatedCommit": "e0820198bf6077ae96483980d72da930f97b50d6"
+   "updatedFrom": "2026-12-12T01:59:43-05:00",
+   "updatedCommit": "32b5cd35f78b040a71b32860fcbba268f7956eab"
   },
   "crypto-lab-jevil": {
    "added": "2026-06",
@@ -1198,10 +1198,10 @@
   "crypto-lab-tls-handshake": {
    "added": "2026-06",
    "addedOn": "2026-06-28",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-06-28T17:00:39Z",
-   "updatedFrom": "2026-11-25T19:37:55-05:00",
-   "updatedCommit": "c9eeac5c01a531ed33bc6ec02031030b61f32292"
+   "updatedFrom": "2026-12-12T02:02:53-05:00",
+   "updatedCommit": "751da496bc3d32328bb18b0db00e09d0c2159a9a"
   },
   "crypto-lab-vdf": {
    "added": "2026-06",
@@ -1550,10 +1550,10 @@
   "crypto-lab-polynomial-forge": {
    "added": "2026-08",
    "addedOn": "2026-08-21",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-08-21T21:12:18Z",
-   "updatedFrom": "2026-11-25T16:36:25-05:00",
-   "updatedCommit": "a1488139905f797ce2a7ed760cd1f877c437847c"
+   "updatedFrom": "2026-12-12T02:09:07-05:00",
+   "updatedCommit": "2b44ff1f4efdd6a95482e544e599621ecb8a3645"
   },
   "crypto-lab-dnssec-chain": {
    "added": "2026-08",

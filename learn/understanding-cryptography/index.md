@@ -252,6 +252,8 @@ Direct connection
 
 **The same idea in other companions:** [Katz & Lindell, ch. 9: Number Theory and Cryptographic Hardness Assumptions](https://crypto-lab.systemslibrarian.dev/learn/modern-cryptography/#chapter-9) · [Boneh & Shoup, ch. 15: Elliptic curve cryptography and pairings](https://crypto-lab.systemslibrarian.dev/learn/boneh-shoup/#chapter-15) · [The Joy of Cryptography, ch. 13: Key Exchange](https://crypto-lab.systemslibrarian.dev/learn/joy-of-cryptography/#chapter-13)
 
+**Curve status · Dec 2026:** curve arithmetic and nominal work factors do not establish current security. The [dated notice](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) separates NSA inventory rules, Chrome CA-key policy and the EF BN254 advisory from unnamed findings.
+
 Chapter 10 · Public-key cryptography
 
 ## Digital Signatures
@@ -345,6 +347,8 @@ Direct connection
 **Coverage boundary:** Small LWE/ring examples, Goppa-code experiments and shortened hash-signature views are teaching models. McEliece Gate does not implement the submitted KEM API. LMS Ledger teaches real LM-OTS and Merkle operations; its small HSS transcript is non-interoperable. What Is PQC, Dilithium Seal and SPHINCS+ Ledger have separate real ML-KEM, ML-DSA and SLH-DSA paths. The selected labs do not reproduce every derivation or parameter choice in the chapter. Legacy Kyber, Dilithium and SPHINCS+ names are not automatic conformance claims. The name LMS/XMSS is not evidence of an XMSS implementation.
 
 **The same idea in other companions:** [Katz & Lindell, ch. 14: Quantum-Secure Cryptography](https://crypto-lab.systemslibrarian.dev/learn/modern-cryptography/#chapter-14) · [Boneh & Shoup, ch. 17: Post-quantum cryptography from lattices](https://crypto-lab.systemslibrarian.dev/learn/boneh-shoup/#chapter-17)
+
+**Curve status · Dec 2026:** governments and browsers are speeding up the move to post-quantum methods. Read the [plain-language notice in What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/#curve-status-2026-12) for the rules, warnings and what has not been named.
 
 Chapter 13 · Hashing and authentication
 

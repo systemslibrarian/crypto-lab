@@ -42,7 +42,7 @@ On **5 December**, **Anthropic and OpenAI** said tests of unreleased models foun
 
 ## Reuse and source verification
 
-Use the standard notice verbatim in Curve Lens, Chain of Trust, and SNARK Arena; use the approved plain-language rendering in What Is PQC?. Each notice is dated and dismissible, with a permanent Further reading link to this file. Keep the labels **OFFICIAL ACTION**, **REPORTED**, and **NOT NAMED** unchanged. Dismissal hides the notice for the current page view; its sources remain in Further reading. Reassess on a new dated update.
+Use the standard notice verbatim in technical labs covered by this update and later fleet propagation; use the approved plain-language rendering in What Is PQC?. Each notice is dated and dismissible, with a permanent Further reading link to this file. Keep the labels **OFFICIAL ACTION**, **REPORTED**, and **NOT NAMED** unchanged. Dismissal hides the notice for the current page view; its sources remain in Further reading. Reassess on a new dated update.
 
 The NSA press release and Chrome post both link the same advisory. The defense.gov PDF endpoint denied access during this review. The advisory itself was read as a seven-page PDF facsimile in [OMB.report's archive][nsa-copy], including the inventory on page 1 and roots on page 2. The original NYT endpoint was inaccessible; the reporters' own syndicated article, explicitly credited to the New York Times, was read at the Inquirer. These are copies of primary documents/reporting, not commentary used to infer missing facts. No connection among the unnamed findings, Chrome policy, and EF warning is inferred.
 

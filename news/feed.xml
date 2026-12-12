@@ -453,7 +453,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-what-is-pqc/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-10-04-what-is-pqc</id>
     <updated>2026-10-04T00:00:00Z</updated>
-    <summary>Runs a real ML-KEM-768 exchange beside a real X25519 one and measures their key-agreement messages: 2,272 bytes for ML-KEM-768 and 64 for X25519. The two exchanges rely on different hard problems.</summary>
+    <summary>Compare real ML-KEM-768 and X25519 exchanges and their key-agreement message sizes. Plain-language December 2026 guidance explains why governments and browsers are speeding up migration and why Chrome recommends old and new methods together.</summary>
   </entry>
   <entry>
     <title>New lab: Vector Gate</title>
@@ -712,7 +712,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-polynomial-forge/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-polynomial-forge</id>
     <updated>2026-08-21T00:00:00Z</updated>
-    <summary>Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript.</summary>
+    <summary>Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.</summary>
   </entry>
   <entry>
     <title>New lab: Rekey Relay</title>
@@ -964,7 +964,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-chain-of-trust/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-15-chain-of-trust</id>
     <updated>2026-07-15T00:00:00Z</updated>
-    <summary>Building a certificate chain is not the same as validating it. Build chains yourself on a real cross-signed ECDSA hierarchy, watch a naive builder fail a valid leaf, and see valid signatures rejected under RFC 5280.</summary>
+    <summary>Build and validate chains on a real cross-signed ECDSA teaching hierarchy. Compare RFC 5280 checks with Chrome’s December 2026 CA-key policy, including intermediates, leaf-key scope and local teaching roots.</summary>
   </entry>
   <entry>
     <title>New lab: Downgrade Wire</title>
@@ -1125,7 +1125,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-tls-handshake/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-28-tls-handshake</id>
     <updated>2026-06-28T00:00:00Z</updated>
-    <summary>Step through the real X25519, Ed25519, HKDF and AES-GCM operations in a TLS teaching model. A separate exercise shows how certificate names, SNI and ALPN decide which service answers.</summary>
+    <summary>Step through the real X25519, Ed25519, HKDF and AES-GCM operations in a TLS teaching model. A separate exercise shows how certificate names, SNI and ALPN decide which service answers. The December 2026 notice separates key-agreement protection, authentication and CA-key policy.</summary>
   </entry>
   <entry>
     <title>New lab: VDF</title>
@@ -1244,7 +1244,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-06-hybrid-guide</id>
     <updated>2026-06-06T00:00:00Z</updated>
-    <summary>Simulate one half of a hybrid key exchange being broken, then run a real X25519 public-input collision and compare deriving keys from secrets only versus binding the context. ML-KEM remains a model.</summary>
+    <summary>Supply simulated component secrets, then explore a published X25519 public-input collision and compare secret-only key derivation with context binding. ML-KEM remains a model; hybrid protection is conditional on its component and combiner assumptions. Includes December 2026 guidance.</summary>
   </entry>
   <entry>
     <title>New lab: Multivariate UOV</title>
@@ -1265,7 +1265,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-zk-arena/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-06-zk-arena</id>
     <updated>2026-06-06T00:00:00Z</updated>
-    <summary>Compare zk-SNARK and zk-STARK proof systems side by side: setup, proving overhead, verification cost, and the tradeoffs between Groth16, PLONK and STARKs.</summary>
+    <summary>Compare zk-SNARK and zk-STARK proof systems side by side: setup, proving overhead, verification cost, and the tradeoffs between Groth16, PLONK and STARKs. Includes the December 2026 BN254 warning and separates a proof-system family from its curve assumptions.</summary>
   </entry>
   <entry>
     <title>New lab: Jevil</title>
@@ -1335,7 +1335,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-curve448/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-curve448</id>
     <updated>2026-04-19T00:00:00Z</updated>
-    <summary>X448 key exchange and Ed448 signatures beside Curve25519 and Ed25519: the 224-bit security level for keys that must last a long time.</summary>
+    <summary>Compare X448 and Ed448 with Curve25519 and Ed25519, including RFC vectors and nominal classical targets under their assumptions. The December 2026 notice separates those targets from current policy and advisory status.</summary>
   </entry>
   <entry>
     <title>New lab: Dilithium Reject</title>
@@ -1363,7 +1363,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-harvest-timeline/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-19-harvest-timeline</id>
     <updated>2026-04-19T00:00:00Z</updated>
-    <summary>The planning side of harvest-now-decrypt-later: which systems would be exposed once a quantum computer can break their keys, what each year of delay costs, and how far a real migration actually gets.</summary>
+    <summary>Explore assumed quantum timelines, data lifetimes and migration delays. Keep scenario calculations separate from current security assessments and the December 2026 policy and advisory sources.</summary>
   </entry>
   <entry>
     <title>New lab: HAWK</title>
@@ -1629,7 +1629,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-pki-chain/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-pki-chain</id>
     <updated>2026-04-12T00:00:00Z</updated>
-    <summary>Model how certificate chains are trusted, and what happens with a compromised CA, signed revocation evidence or stale OCSP responses under fail-open versus strict policy. Check Certificate Transparency proofs and compare reference ML-DSA sizes.</summary>
+    <summary>Model how certificate chains are trusted, and what happens with a compromised CA, signed revocation evidence or stale OCSP responses under fail-open versus strict policy. Check Certificate Transparency proofs and compare reference ML-DSA sizes. Includes Chrome’s December 2026 distinction between CA keys and leaf keys; the teaching validator does not enforce Chrome policy.</summary>
   </entry>
   <entry>
     <title>New lab: Ring Sign</title>
@@ -1643,14 +1643,14 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-snark-arena/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-snark-arena</id>
     <updated>2026-04-12T00:00:00Z</updated>
-    <summary>Generate and verify real BN254 Groth16 proofs, then compare a deliberately weak XOR relation with an in-circuit bit-constrained repair that rejects the same non-binary assignment. Separate toy-field panels demonstrate powers of tau and an accepted KZG opening forged with retained toxic waste; PLONK remains comparison-only.</summary>
+    <summary>Generate and verify real BN254 Groth16 proofs, then compare a deliberately weak XOR relation with an in-circuit bit-constrained repair that rejects the same non-binary assignment. Separate toy-field panels demonstrate powers of tau and an accepted KZG opening forged with retained toxic waste; PLONK remains comparison-only. Includes the December 2026 BN254 warning: a passing verifier does not establish security.</summary>
   </entry>
   <entry>
     <title>New lab: STARK Tower</title>
     <link href="https://systemslibrarian.github.io/crypto-lab-stark-tower/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-stark-tower</id>
     <updated>2026-04-12T00:00:00Z</updated>
-    <summary>Run a toy STARK prover and verifier, then use a ledger that sorts each security figure into exact, conditional, heuristic or measured, and lists the pieces of a full soundness proof that are still missing.</summary>
+    <summary>Run a toy STARK prover and verifier, then use a ledger that sorts each security figure into exact, conditional, heuristic or measured, and lists the pieces of a full soundness proof that are still missing. Includes December 2026 context for the BN254-based comparison; the toy verifier does not certify a production proof system.</summary>
   </entry>
   <entry>
     <title>New lab: Stego Suite</title>
@@ -1713,7 +1713,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-09-pairing-gate</id>
     <updated>2026-04-09T00:00:00Z</updated>
-    <summary>Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash.</summary>
+    <summary>Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.</summary>
   </entry>
   <entry>
     <title>New lab: ChaCha20 Stream</title>
@@ -1776,7 +1776,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-curve-lens/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-07-curve-lens</id>
     <updated>2026-04-07T00:00:00Z</updated>
-    <summary>Add and multiply points and run live ECDH on four widely used curves. Recompute brainpool's seeds from π and e, and rebuild P-256's seed from the recipe disclosed in October 2026, with the open questions explained.</summary>
+    <summary>Add and multiply points and run live ECDH across curve families. Recompute curve seed provenance, then distinguish NSA inventory status, Chrome CA-key policy and EF advisory status in the December 2026 notice.</summary>
   </entry>
   <entry>
     <title>New lab: Falcon Seal</title>

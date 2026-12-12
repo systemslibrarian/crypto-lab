@@ -4019,7 +4019,7 @@ Step through ChaCha20's quarter-round, watch its keystream, break it by reusing 
 
 [`crypto-lab-chain-of-trust`](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) · PKI & Certificates · SIGNATURES, PROTOCOLS
 
-Building a certificate chain is not the same as validating it. Build chains yourself on a real cross-signed ECDSA hierarchy, watch a naive builder fail a valid leaf, and see valid signatures rejected under RFC 5280.
+Build and validate chains on a real cross-signed ECDSA teaching hierarchy. Compare RFC 5280 checks with Chrome’s December 2026 CA-key policy, including intermediates, leaf-key scope and local teaching roots.
 
 - **Card topics (discovery only):** X.509, RFC 5280, ECDSA P-256, nameConstraints — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/pki/certgen.ts:77`, P-256 `src/pki/certgen.ts:20`, SHA-256 `src/pki/certgen.ts:77`
@@ -4860,7 +4860,7 @@ BBS selective disclosure over BLS12-381, checked against draft-14 vectors. Revea
 
 [`crypto-lab-curve-lens`](https://systemslibrarian.github.io/crypto-lab-curve-lens/) · Elliptic Curves · KEY EXCHANGE
 
-Add and multiply points and run live ECDH on four widely used curves. Recompute brainpool's seeds from π and e, and rebuild P-256's seed from the recipe disclosed in October 2026, with the open questions explained.
+Add and multiply points and run live ECDH across curve families. Recompute curve seed provenance, then distinguish NSA inventory status, Chrome CA-key policy and EF advisory status in the December 2026 notice.
 
 - **Card topics (discovery only):** brainpoolP256r1, Curve25519, ECDH, P-256 — labels do not establish what any section runs.
 - **Implements:** EC point arithmetic `src/curve.ts:105`, ECDH `src/realcurve.ts:313`, P-256 `src/realcurve.ts:1`, secp256k1 `src/realcurve.ts:90`, X25519 `src/realcurve.ts:257`
@@ -4907,9 +4907,9 @@ Add and multiply points and run live ECDH on four widely used curves. Recompute 
 
 ### Curve448
 
-[`crypto-lab-curve448`](https://systemslibrarian.github.io/crypto-lab-curve448/) · High-Security Curves · KEY EXCHANGE, SIGNATURES
+[`crypto-lab-curve448`](https://systemslibrarian.github.io/crypto-lab-curve448/) · Curve Parameters · KEY EXCHANGE, SIGNATURES
 
-X448 key exchange and Ed448 signatures beside Curve25519 and Ed25519: the 224-bit security level for keys that must last a long time.
+Compare X448 and Ed448 with Curve25519 and Ed25519, including RFC vectors and nominal classical targets under their assumptions. The December 2026 notice separates those targets from current policy and advisory status.
 
 - **Card topics (discovery only):** X448, Ed448, RFC 7748, RFC 8032 — labels do not establish what any section runs.
 - **Implements:** Ed25519 `src/main.ts:851`, Ed448 `src/main.ts:1060`, SHA-512 `src/hashdemo.ts:25`, SHAKE `src/hashdemo.ts:43`, X25519 `src/main.ts:953`, X448 `src/main.ts:1037`
@@ -7496,7 +7496,7 @@ See how Grover's quantum search speeds up guessing a secret key: watch the chanc
 
 [`crypto-lab-harvest-timeline`](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) · Migration Planning · POST-QUANTUM, PRIVACY
 
-The planning side of harvest-now-decrypt-later: which systems would be exposed once a quantum computer can break their keys, what each year of delay costs, and how far a real migration actually gets.
+Explore assumed quantum timelines, data lifetimes and migration delays. Keep scenario calculations separate from current security assessments and the December 2026 policy and advisory sources.
 
 - **Card topics (discovery only):** Mosca Inequality, CRQC Scenarios, Cost of Delay, PQC Migration — labels do not establish what any section runs.
 - **Implements:** AES `src/rekey.ts:197`, AES-GCM `src/rekey.ts:215`, RSA `src/rekey.ts:101`, SHA-256 `src/rekey.ts:198`
@@ -8326,7 +8326,7 @@ Take apart a certificate a real site presented, break each of its four checks in
 
 [`crypto-lab-hybrid-guide`](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) · Hybrid PQC · POST-QUANTUM, KEY EXCHANGE
 
-Simulate one half of a hybrid key exchange being broken, then run a real X25519 public-input collision and compare deriving keys from secrets only versus binding the context. ML-KEM remains a model.
+Supply simulated component secrets, then explore a published X25519 public-input collision and compare secret-only key derivation with context binding. ML-KEM remains a model; hybrid protection is conditional on its component and combiner assumptions. Includes December 2026 guidance.
 
 - **Card topics (discovery only):** KEM Combiner, X25519, Modelled ML-KEM, Public Context Binding — labels do not establish what any section runs.
 - **Implements:** AES `src/engine.ts:99`, AES-GCM `src/engine.ts:115`, Diffie-Hellman `src/context.ts:23`, HKDF `src/context.ts:34`, SHA-256 `src/engine.ts:50`, X25519 `src/context.ts:25`
@@ -12395,7 +12395,7 @@ Add numbers while they stay encrypted with Paillier's cryptosystem, tally withou
 
 [`crypto-lab-pairing-gate`](https://systemslibrarian.github.io/crypto-lab-pairing-gate/) · Pairing Cryptography · SIGNATURES
 
-Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash.
+Sign and verify BLS signatures on the BLS12-381 pairing curve, aggregate up to 100 signatures into one, and run a rogue-key attack. The same curve underpins Ethereum and Zcash. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.
 
 - **Card topics (discovery only):** BLS12-381, BLS Signatures, Signature Aggregation, Rogue Key Attack — labels do not establish what any section runs.
 - **Implements:** BLS signatures `src/main.ts:23`, BLS12-381 `src/main.ts:23`, Pairing `src/main.ts:127`
@@ -12627,7 +12627,7 @@ Generate classroom passwords from a passphrase with PBKDF2 and HMAC-DRBG instead
 
 [`crypto-lab-pki-chain`](https://systemslibrarian.github.io/crypto-lab-pki-chain/) · PKI & Certificates · SIGNATURES, PROTOCOLS
 
-Model how certificate chains are trusted, and what happens with a compromised CA, signed revocation evidence or stale OCSP responses under fail-open versus strict policy. Check Certificate Transparency proofs and compare reference ML-DSA sizes.
+Model how certificate chains are trusted, and what happens with a compromised CA, signed revocation evidence or stale OCSP responses under fail-open versus strict policy. Check Certificate Transparency proofs and compare reference ML-DSA sizes. Includes Chrome’s December 2026 distinction between CA keys and leaf keys; the teaching validator does not enforce Chrome policy.
 
 - **Card topics (discovery only):** X.509, Certificate Transparency, CA Compromise, ML-DSA Sizes Only — labels do not establish what any section runs.
 - **Implements:** ECDSA `src/ct.ts:339`, Merkle tree `src/ct.ts:171`, P-256 `src/ct.ts:374`, SHA-256 `src/ct.ts:110`
@@ -12886,7 +12886,7 @@ Compute Poly1305 one-time authentication tags step by step, compare all 16 tag b
 
 [`crypto-lab-polynomial-forge`](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/) · Polynomial Commitments · ZERO-KNOWLEDGE
 
-Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript.
+Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks and a toxic setup allow. Build two false KZG openings that pass a premature batch challenge, then bind the proofs into the transcript. December 2026 context distinguishes the BN254 warning from BLS12-381, which is NOT NAMED in that warning.
 
 - **Card topics (discovery only):** KZG, IPA, FRI, Degree Bound — labels do not establish what any section runs.
 - **Implements:** BLS12-381 `src/crypto/bls.ts:15`, FRI `src/crypto/fri.ts:83`, Hash-to-curve `src/crypto/bls.ts:171`, KZG commitment `src/crypto/compare.ts:108`, Merkle tree `src/crypto/compare.ts:30`, Pairing `src/crypto/bls.ts:83`, SHA-256 `src/crypto/kzg.ts:115`
@@ -15833,7 +15833,7 @@ China's identity-based SM9: extract a key from an identity, run its signature, k
 
 [`crypto-lab-snark-arena`](https://systemslibrarian.github.io/crypto-lab-snark-arena/) · Zero-Knowledge Proofs · ZERO-KNOWLEDGE
 
-Generate and verify real BN254 Groth16 proofs, then compare a deliberately weak XOR relation with an in-circuit bit-constrained repair that rejects the same non-binary assignment. Separate toy-field panels demonstrate powers of tau and an accepted KZG opening forged with retained toxic waste; PLONK remains comparison-only.
+Generate and verify real BN254 Groth16 proofs, then compare a deliberately weak XOR relation with an in-circuit bit-constrained repair that rejects the same non-binary assignment. Separate toy-field panels demonstrate powers of tau and an accepted KZG opening forged with retained toxic waste; PLONK remains comparison-only. Includes the December 2026 BN254 warning: a passing verifier does not establish security.
 
 - **Card topics (discovery only):** Groth16, R1CS, Constraint Gap, Trusted Setup, vs. PLONK — labels do not establish what any section runs.
 - **Implements:** Groth16 `src/ui/realproof.ts:92`, KZG commitment `src/crypto/setup.ts:116`
@@ -16346,7 +16346,7 @@ How SSH sets up a connection and remembers servers: X25519 key exchange, Ed25519
 
 [`crypto-lab-stark-tower`](https://systemslibrarian.github.io/crypto-lab-stark-tower/) · Zero-Knowledge Proofs · ZERO-KNOWLEDGE
 
-Run a toy STARK prover and verifier, then use a ledger that sorts each security figure into exact, conditional, heuristic or measured, and lists the pieces of a full soundness proof that are still missing.
+Run a toy STARK prover and verifier, then use a ledger that sorts each security figure into exact, conditional, heuristic or measured, and lists the pieces of a full soundness proof that are still missing. Includes December 2026 context for the BN254-based comparison; the toy verifier does not certify a production proof system.
 
 - **Card topics (discovery only):** zk-STARK, AIR Constraints, FRI, Soundness Ledger — labels do not establish what any section runs.
 - **Implements:** Fiat-Shamir `src/stark.ts:421`, FRI `src/stark.ts:754`, Merkle tree `src/merkle.ts:72`, SHA-256 `src/merkle.ts:55`, STARK `src/stark.ts:189`
@@ -17191,7 +17191,7 @@ Recover a hidden secret one byte at a time from an early-exit comparison, then w
 
 [`crypto-lab-tls-handshake`](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) · TLS 1.3 Walkthrough · KEY EXCHANGE, PROTOCOLS
 
-Step through the real X25519, Ed25519, HKDF and AES-GCM operations in a TLS teaching model. A separate exercise shows how certificate names, SNI and ALPN decide which service answers.
+Step through the real X25519, Ed25519, HKDF and AES-GCM operations in a TLS teaching model. A separate exercise shows how certificate names, SNI and ALPN decide which service answers. The December 2026 notice separates key-agreement protection, authentication and CA-key policy.
 
 - **Card topics (discovery only):** TLS 1.3, X25519, Ed25519, AES-GCM — labels do not establish what any section runs.
 - **Implements:** AES `src/primitives.ts:241`, AES-GCM `src/primitives.ts:241`, Ed25519 `src/primitives.ts:124`, HKDF `src/primitives.ts:152`, HMAC `src/primitives.ts:88`, SHA-256 `src/primitives.ts:83`, TLS 1.3 `src/antireplay.ts:101`, X25519 `src/primitives.ts:105`
@@ -18112,7 +18112,7 @@ Run real RC4 inside WEP, watch IVs repeat, forge a message by repairing its CRC-
 
 [`crypto-lab-what-is-pqc`](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) · Post-Quantum Basics · POST-QUANTUM, KEY EXCHANGE
 
-Runs a real ML-KEM-768 exchange beside a real X25519 one and measures their key-agreement messages: 2,272 bytes for ML-KEM-768 and 64 for X25519. The two exchanges rely on different hard problems.
+Compare real ML-KEM-768 and X25519 exchanges and their key-agreement message sizes. Plain-language December 2026 guidance explains why governments and browsers are speeding up migration and why Chrome recommends old and new methods together.
 
 - **Card topics (discovery only):** ML-KEM-768, X25519, FIPS 203, Size, Not Strength — labels do not establish what any section runs.
 - **Implements:** ML-KEM `src/exchange/mlkem.ts:39`, X25519 `src/exchange/x25519.ts:38`
@@ -18439,7 +18439,7 @@ See how X3DH, Signal's original key setup, works with real X25519: three require
 
 [`crypto-lab-zk-arena`](https://systemslibrarian.github.io/crypto-lab-zk-arena/) · Zero-Knowledge Proofs · ZERO-KNOWLEDGE
 
-Compare zk-SNARK and zk-STARK proof systems side by side: setup, proving overhead, verification cost, and the tradeoffs between Groth16, PLONK and STARKs.
+Compare zk-SNARK and zk-STARK proof systems side by side: setup, proving overhead, verification cost, and the tradeoffs between Groth16, PLONK and STARKs. Includes the December 2026 BN254 warning and separates a proof-system family from its curve assumptions.
 
 - **Card topics (discovery only):** zk-SNARK, zk-STARK compared, Proof Systems, Comparison — labels do not establish what any section runs.
 - **Implements:** Baby-step giant-step `src/pohlig.ts:71`, Fiat-Shamir `src/schnorr.ts:113`, Pohlig–Hellman `src/pohlig.ts:118`, Schnorr `src/ui.ts:1046`, SHA-256 `src/schnorr.ts:121`

@@ -2,7 +2,9 @@
 /*
  * crossref-batch-check.js — verify one research batch's DOI metadata in one run.
  * Run: node tools/crossref-batch-check.js <batch.json> --json <evidence.json>
- * The input accounts for DOI and official-no-DOI sources; only DOI rows call Crossref.
+ * Prevents: guessed or drifted citation metadata passing review, and a Crossref 404 being misreported before the required DataCite fallback
+ * Reads: the caller's research-batch JSON; https://api.crossref.org/works/<doi>; https://api.datacite.org/dois/<doi> after a Crossref 404; stable official URLs are recorded but not fetched
+ * The input accounts for DOI and official-no-DOI sources; DOI rows call Crossref first and DataCite only on a Crossref 404.
  */
 'use strict';
 

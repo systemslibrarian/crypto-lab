@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "batch": "legacy-implementations-1",
+  "labs": [
+    {
+      "id": "dc-net",
+      "tier": "A",
+      "commit": "c3f40e93c395878589c50cfd49a09b2d08c36af4"
+    },
+    {
+      "id": "rsa-educational",
+      "tier": "A",
+      "commit": "fd61f8c8544fb1efffd1febeea766b74e6e8b75b"
+    },
+    {
+      "id": "patron-shield",
+      "tier": "A",
+      "commit": "04b493a926a4b7d724c7a95903f68710b0c2fc74"
+    },
+    {
+      "id": "bcrypt-forge",
+      "tier": "A",
+      "commit": "52b185a0aa1fca6203e7eb9667c51ac512df79d4"
+    },
+    {
+      "id": "chacha20-stream",
+      "tier": "A",
+      "commit": "7c199db4aa1c701bd8cad4f6fed8dd22b86a0e24"
+    }
+  ]
+}

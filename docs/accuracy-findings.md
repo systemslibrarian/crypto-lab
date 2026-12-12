@@ -172,46 +172,51 @@ Source review only; Accuracy pass **BLOCKED** on the requested decision. Baselin
 |---|---|---|
 | The32-byte salted-hash worked program succeeds exactly1/2 because its differently sized inputs cannot match one-byte guesses; student-challenge.ts, worksheet and README | CL14734 doi:10.1007/3-540-68697-5_16 section1.3 pp.205–206 and independent probability derivation | Decision requested from owner: qualify approximate half success under the stated hash-hiding assumption and update its exact wording owner. For fixed SHA256 the success is1/2+(p0−p1)/2; different input lengths do not prove equal probabilities or exclude equal digests. Preserve every cryptographic implementation, worked program, numerical acceptance threshold, finite one-byte enumeration and Pedersen's exact-half theorem. |
 
+<!-- accuracy-lab: dc-net -->
 ## DC-net
 
-Batch source review complete; same-pass implementation is pending. Five sources were read, within the cap. Current finding counts are **0 fixed, 0 blocked and 2 no-change**, with one wording repair still planned.
+The literature and implementation pass is complete at `82164b861f5e3786cf11812781a751956c5ffda2`; mutation evidence is retained through `d093dd9f7ada227894b515e767f17e0467b07178`. Five sources were read, within the cap. The pass has **1 fixed, 0 blocked and 2 no-change** findings.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| The ordinary observer and one-member path coalition cannot distinguish C from E, while the isolating coalition succeeds exactly; Challenge contract and README | CL17461, doi:10.1007/bf00206326, §§1.1–1.4; independent enumeration of the lab's five-cycle view | **no-change** — ideal uniform masks make the first two joint views identical and give exact success 1/2; the isolating coalition knows C's incident masks and succeeds exactly because the payload is constrained nonzero. Preserve 1/2, 1/2 and 1. |
-| Basic DC-net is compared with disruption/accountability systems; limitations and README | CL18823, doi:10.1007/3-540-46885-4_33; CL16358, doi:10.1007/978-3-540-24676-3_27; ARX-1209.4819v3, official USENIX URL; EP2015-1213, doi:10.1007/978-3-662-54970-4_23 | **planned-fix** — keep Bos–den Boer, Golle–Juels, Verdict and Footprint as separate extensions. Qualify any blanket Verdict prevention wording because eager, lazy and hybrid verification differ. Do not add a new protocol exhibit. |
-| The page already limits anonymity to the declared observer graph and separates collision, disruption, dropout, reuse and late disclosure; limitations | All five selected papers and the preserved game model | **no-change** — the current limitations do not infer sender anonymity, accountability or availability outside the stated model. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| DC-01 | Basic DC-net was compared with Verdict using blanket disruption-prevention wording; limitations and README. | CL18823, doi:10.1007/3-540-46885-4_33; CL16358, doi:10.1007/978-3-540-24676-3_27; ARX-1209.4819v3, official USENIX record; EP2015-1213, doi:10.1007/978-3-662-54970-4_23. | fixed | commit: 82164b861f5e3786cf11812781a751956c5ffda2 keeps Bos–den Boer, Golle–Juels, Verdict and Footprint as separate extensions and qualifies Verdict's eager, lazy and hybrid verification modes without adding a protocol exhibit. |
+| DC-02 | The ordinary observer and one-member path coalition cannot distinguish C from E, while the isolating coalition succeeds exactly; Challenge contract and README. | CL17461, doi:10.1007/bf00206326, §§1.1–1.4; independent enumeration of the lab's five-cycle view. | no-change | reason: ideal uniform masks make the first two joint views identical and give exact success 1/2; the isolating coalition knows C's incident masks and succeeds exactly because the payload is constrained nonzero. |
+| DC-03 | Anonymity is limited to the declared observer graph and separated from collision, disruption, dropout, reuse and later disclosure; limitations. | All five selected records and the preserved game model. | no-change | reason: the page does not infer sender anonymity, accountability or availability outside the stated model. |
 
+<!-- accuracy-lab: rsa-educational -->
 ## Educational RSA
 
-Batch source review complete; same-pass implementation is pending. Five sources were read, within the cap. Current finding counts are **0 fixed, 0 blocked and 3 no-change**, with one stale wording owner still planned for repair.
+The literature and implementation pass is complete at `64823b0b36454b0527bba38df3d0d08c025470d2`; the shared-package dependency correction is `fd61f8c8544fb1efffd1febeea766b74e6e8b75b`. Five sources were read, within the cap. The pass has **1 fixed, 0 blocked and 3 no-change** findings.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| Textbook equality wins exactly; RSA-OAEP control is approximately half and ciphertext nondeterminism is not itself a security proof; Challenge and README | CL10132, doi:10.21236/ada606588, §§V–VI; CL18904, doi:10.17487/rfc8017, §§5.1, 7.1 and 7.1.1 | **no-change** in production prose — retain exact textbook success and approximately-half OAEP. **planned-fix** for the older browser owner that still expects the exact text `Success 1/2`; synchronize wording without changing the numerical gate. |
-| The 2048-bit display is a model estimate and the RSA-704 cost is historical, not a portable benchmark; factor panel and README | CL9728, official IACR ePrint 2012/369, §§1–2 | **no-change** — the page already labels the projection as heuristic, says factoring was not run and excludes implementation/hardware/parallelism. |
-| Physical power leakage is not assessed by the public browser oracle; limitations | CL13824, doi:10.1007/11894063_27, attack model | **no-change** — the boundary is explicit and no power-attack outcome is inferred from the arithmetic exhibits. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| RSA-01 | A stale browser assertion still owned the exact text `Success 1/2` for the randomized OAEP control; browser claims test. | CL10132, doi:10.21236/ada606588, §§V–VI; CL18904, doi:10.17487/rfc8017, §§5.1, 7.1 and 7.1.1. | fixed | commit: 64823b0b36454b0527bba38df3d0d08c025470d2 synchronizes the assertion with the approximately-half measured wording without changing the numerical gate or cryptographic implementation. |
+| RSA-02 | Textbook equality wins exactly, while the RSA-OAEP control is approximately half and ciphertext nondeterminism is not itself a security proof; Challenge and README. | CL10132, doi:10.21236/ada606588, §§V–VI; CL18904, doi:10.17487/rfc8017, §§5.1, 7.1 and 7.1.1. | no-change | reason: deterministic public encryption permits exact candidate recomputation, while the page scopes the OAEP result to the finite declared game rather than claiming a theorem from ciphertext variation alone. |
+| RSA-03 | The 2048-bit display is a model estimate and the RSA-704 cost is historical, not a portable benchmark; factor panel and README. | CL9728, official IACR ePrint 2012/369, §§1–2. | no-change | reason: the page labels the projection heuristic, says factoring was not run and excludes implementation, hardware and parallelism. |
+| RSA-04 | Physical power leakage is not assessed by the public browser oracle; limitations. | CL13824, doi:10.1007/11894063_27, attack model. | no-change | reason: the boundary is explicit and no power-attack outcome is inferred from the arithmetic exhibits. |
 
+<!-- accuracy-lab: patron-shield -->
 ## Patron Shield
 
-Batch source review complete; same-pass implementation is pending. Three sources were read. Current finding counts are **0 fixed, 0 blocked and 3 no-change**.
+The literature and implementation pass is complete at `368addc`; mutation evidence and the production-dependency correction are retained through `04b493a926a4b7d724c7a95903f68710b0c2fc74`. Three sources were read. The pass has **0 fixed, 0 blocked and 3 no-change** findings.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| One uniform server gives exact success 1/2, the named biased-mask classifier gives 3/4, and collusion gives 1; Challenge and privacy panel | CL19763, doi:10.1109/sfcs.1995.492461, end of §2 and §3.1; independent finite enumeration | **no-change** — retain 1/2, 3/4 and 1; the biased classifier's conditional rates are 15/16 and 9/16. |
-| The page scopes privacy to the lookup index and excludes transport/metadata/deployment protections; limitations | CL14050, official USENIX Security 2011 URL; EP2021-0345, official USENIX Security 2021 URL | **no-change** — the current qualifications match the deployment papers' broader threat models and do not claim them for the basic browser construction. |
-| Unit Needs lists Shamir secret sharing for this lab | Catalog Unit Needs row 27; CL19763 construction | **no-change** — this implementation is replicated XOR/subset PIR, not Shamir. Do not add Shamir or mark that need filled. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| PS-01 | One uniform server gives exact success 1/2, the named biased-mask classifier gives 3/4, and collusion gives 1; Challenge and privacy panel. | CL19763, doi:10.1109/sfcs.1995.492461, end of §2 and §3.1; independent finite enumeration. | no-change | reason: the construction gives the stated 1/2, 3/4 and 1 outcomes; the biased classifier's conditional rates are 15/16 and 9/16. |
+| PS-02 | Privacy is scoped to the lookup index and excludes transport, metadata and deployment protections; limitations. | CL14050, official USENIX Security 2011 record; EP2021-0345, official USENIX Security 2021 record. | no-change | reason: the qualifications match the deployment papers' broader threat models and do not claim those protections for the basic browser construction. |
+| PS-03 | Unit Needs lists Shamir secret sharing for this lab. | Catalog Unit Needs row 27; CL19763 construction. | no-change | reason: this implementation is replicated XOR/subset PIR, not Shamir; the rollout neither adds Shamir nor marks that need filled. |
 
+<!-- accuracy-lab: bcrypt-forge -->
 ## Bcrypt Forge
 
-Batch source review complete; same-pass implementation is pending. Five sources were read, within the cap. Current finding counts are **0 fixed, 0 blocked and 1 no-change**, with three wording repairs planned.
+The literature and implementation pass is complete at `dd5003efabf75670c9925fbad37ee348415beba1`; mutation evidence is retained through `5e82ab4d3faf6f643749209eb1b49a11bd37893a`. Five sources were read, within the cap. The pass has **3 fixed, 0 blocked and 1 no-change** findings.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| `2^cost` is called bcrypt “iterations”; README and work display | CL18645, official USENIX 1999 paper, §§4–5/Figures 2–3 | **planned-fix** — call these Eksblowfish key-expansion rounds/calls and preserve the exact 64/129 and 128/257 modeled counts. |
-| The 72-byte boundary can read as a universal historical bcrypt property; README/input path | CL18645, §5; bcryptjs 3.0.3 interface used by the lab | **planned-fix** — scope the concrete UTF-8 truncation behavior to this implementation and enforce or disclose it on the ordinary new-password path. Do not transfer the original paper's historical 56-byte pseudocode limit to bcryptjs. |
-| Browser timing and cost tuning can be read as portable attack cost; benchmark panel/README | CL471, official ePrint 2015/265; ARX-2101.10374v2, doi:10.48550/arXiv.2101.10374; CL9775, official ePrint 2015/139 | **planned-fix** — label timings as local measurements and keep differentiated-password-distribution and hardware results outside the lab's uniform 229-word modeled work. |
-| Argon2 context establishes that bcrypt is universally obsolete | CL256, official ePrint 2016/104, abstract/introduction | **no-change** — the page presents bcrypt as a legacy/deployed choice with specific limits rather than claiming universal optimality. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| BF-01 | `2^cost` was called bcrypt “iterations”; README and work display. | CL18645, official USENIX 1999 paper, §§4–5 and Figures 2–3. | fixed | commit: dd5003efabf75670c9925fbad37ee348415beba1 calls these Eksblowfish key-expansion rounds/calls while preserving the exact 64/129 and 128/257 modeled counts. |
+| BF-02 | The 72-byte boundary could read as a universal historical bcrypt property; README and ordinary input path. | CL18645, §5; bcryptjs 3.0.3 interface used by the lab. | fixed | commit: dd5003efabf75670c9925fbad37ee348415beba1 scopes concrete UTF-8 truncation behavior to the implementation and discloses it on the ordinary password path without transferring the paper's historical 56-byte pseudocode limit to bcryptjs. |
+| BF-03 | Browser timing and cost tuning could read as portable attack cost; benchmark panel and README. | CL471, official ePrint 2015/265; ARX-2101.10374v2, doi:10.48550/arXiv.2101.10374; CL9775, official ePrint 2015/139. | fixed | commit: dd5003efabf75670c9925fbad37ee348415beba1 labels timings as local measurements and keeps differentiated password-distribution and hardware results outside the lab's uniform 229-word modeled work. |
+| BF-04 | Argon2 context establishes that bcrypt is universally obsolete. | CL256, official ePrint 2016/104, abstract and introduction. | no-change | reason: the page presents bcrypt as a legacy or deployed choice with specific limits rather than claiming universal optimality. |
 
 ## Babel Hash
 
@@ -224,17 +229,18 @@ Batch source review reached the five-source cap. Accuracy pass **BLOCKED** on tw
 | The collision reading applies to full SHA-256 | CL5581, official IACR ePrint 2026/1120, §1 and §§4.2–4.3 | **no-change** — describe it only as a reduced-step SHA-2 result. |
 | BLAKE3 tree/XOF statements and Grover `2^128` quantum-scaling statements; README and comparison/quantum prose | The selected five sources do not include a primary BLAKE3 source or the original Grover theorem | **blocked** — the earlier packet placed both supporting sources beyond the new cap. Missing evidence: a primary BLAKE3 specification/paper and the original quantum-search theorem. Do not read a sixth source. Decision needed: remove these claim families from this pass's audited scope, substitute them into the five canonical selections, or revise the source cap. |
 
+<!-- accuracy-lab: chacha20-stream -->
 ## ChaCha20 Stream
 
-Batch source review complete; same-pass implementation is pending. Five sources were read, within the cap. Current finding counts are **0 fixed, 0 blocked and 2 no-change**, with three wording repairs planned.
+The literature and implementation pass is complete at `6ec5b942ff9cb2bf7dd000bbe5659a5d7ad01e65`; mutation evidence is retained through `f081f87fa068a8e1ce5cb6a55a3def4b1ade6219`. Five sources were read, within the cap. The pass has **3 fixed, 0 blocked and 2 no-change** findings.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| Counter capacity is described as 256 GB; limits prose | CL18605, doi:10.17487/rfc8439, §§2.3–2.8 and §4 | **planned-fix** — use 256 GiB for 2^32 64-byte blocks and retain block-zero reservation in the AEAD construction. |
-| ChaCha20 is broadly 2–3× faster and side-channel resistant; README | CL10203, author manuscript; CL4392, doi:10.1007/978-3-319-71667-1_4; CL4391, doi:10.1109/fdtc.2017.14 | **planned-fix** — scope performance to measured implementations/hardware. ARX removes table lookups but does not establish end-to-end side-channel or fault resistance. |
-| Random 96-bit nonces are said to stay safe for a fixed message count; Challenge control | CL18605, §4 | **planned-fix** — RFC 8439 requires nonce uniqueness. Do not promote a random-nonce heuristic into a universal protocol guarantee. |
-| Reduced-round cryptanalysis breaks ordinary 20-round ChaCha20 | CL2879, doi:10.1007/978-3-031-91107-1_15, introduction/Table 1 and §§5.5–5.6 | **no-change** if kept explicitly reduced-round; the paper does not establish the browser's 20-round encryption as broken. |
-| Reused-nonce zero encryption recovers the exact target while fresh nonces defeat the same program; Challenge | CL18605, stream construction, plus independent byte fixtures | **no-change** — preserve the exact positive and negative program behavior, leading U+FEFF and byte-identity convention. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| CS-01 | Counter capacity was described as 256 GB; limits prose. | CL18605, doi:10.17487/rfc8439, §§2.3–2.8 and §4. | fixed | commit: 6ec5b942ff9cb2bf7dd000bbe5659a5d7ad01e65 states 256 GiB for 2^32 64-byte blocks and retains block-zero reservation in the AEAD construction. |
+| CS-02 | ChaCha20 was described as broadly 2–3× faster and side-channel resistant; README. | CL10203, author manuscript; CL4392, doi:10.1007/978-3-319-71667-1_4; CL4391, doi:10.1109/fdtc.2017.14. | fixed | commit: 6ec5b942ff9cb2bf7dd000bbe5659a5d7ad01e65 scopes performance to measured implementations and hardware and says ARX removes table lookups without claiming end-to-end side-channel or fault resistance. |
+| CS-03 | Random 96-bit nonces were said to stay safe for a fixed message count; Challenge control. | CL18605, doi:10.17487/rfc8439, §4. | fixed | commit: 6ec5b942ff9cb2bf7dd000bbe5659a5d7ad01e65 states RFC 8439's nonce-uniqueness requirement and does not promote a random-nonce heuristic into a universal protocol guarantee. |
+| CS-04 | Reduced-round cryptanalysis breaks ordinary 20-round ChaCha20; research trace. | CL2879, doi:10.1007/978-3-031-91107-1_15, introduction, Table 1 and §§5.5–5.6. | no-change | reason: the page keeps the result explicitly reduced-round; the paper does not establish the browser's 20-round encryption as broken. |
+| CS-05 | Reused-nonce zero encryption recovers the exact target while fresh nonces defeat the same program; Challenge. | CL18605, doi:10.17487/rfc8439, stream construction; independent byte fixtures. | no-change | reason: the exact positive and negative program behavior, including the leading U+FEFF and byte-identity convention, follows from the declared stream-cipher game. |
 
 ## Curve Lens
 

@@ -60,9 +60,12 @@ Students write Python for a lab’s stated task and test it in the browser. The 
 Guess a hidden bit using the game’s permitted oracle queries.
 
 - [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/#challenge) Intermediate
+- [DC-net](https://systemslibrarian.github.io/crypto-lab-dc-net/#challenge) Intermediate
+- [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/#challenge) Intermediate
 - [Enclave Breach](https://systemslibrarian.github.io/crypto-lab-enclave-breach/#challenge) Intermediate
 - [Hidden Bit](https://systemslibrarian.github.io/crypto-lab-hidden-bit/#challenge) Advanced
 - [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/#challenge) Beginner
+- [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/#challenge) Advanced
 - [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/#challenge) Intermediate
 
 ### Forge
@@ -75,6 +78,8 @@ Create a fresh forgery accepted by the game.
 
 Recover the key, plaintext or secret named in the task.
 
+- [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/#challenge) Beginner
+- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/#challenge) Intermediate
 - [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
 

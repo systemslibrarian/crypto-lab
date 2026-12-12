@@ -2,6 +2,8 @@
 /*
  * challenge-batch-check.js — wait once and verify one deployed rollout batch.
  * Run: node tools/challenge-batch-check.js <batch.json> [--wait-minutes N] [--json report.json]
+ * Prevents: a batch report accepting a missing, duplicate, wrong-tier or unpinned lab, or recording success before the reviewed Pages bytes and UI are live
+ * Reads: the caller's batch JSON; tools/challenge-manifest.json and its current map inputs through challenge-check.js; each listed lab's live GitHub Pages HTML and pinned assets in Chromium
  * This is additive: challenge-check.js remains the non-narrowable whole-fleet gate.
  */
 'use strict';

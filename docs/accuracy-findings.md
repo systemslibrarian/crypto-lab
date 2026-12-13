@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review begun 2026-12-10 and updated 2026-12-13. Thirty-one labs now have completed source dispositions, while fifteen Accuracy tracks retain explicit decisions. Search batch 1 completed five more tracks and left five source-cap blockers; Babel Hash was already blocked before the batch, so those five decisions increase the fleet blocker count by four. Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the five-source cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. Crossref verified registered DOIs and the required DataCite fallback resolved expected arXiv records. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-13. Thirty-six labs now have completed source dispositions, while twenty-one Accuracy tracks retain explicit decisions. Search batch 3 completed seven tracks, kept ECDSA Forge blocked on recovery preconditions, left FROST Threshold blocked under the five-source cap, and blocked DVD Scramble because its canonical CSS analysis is absent from the Master Catalog. Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the five-source cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. Crossref verified registered DOIs and the required DataCite fallback resolved expected arXiv records. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
 
 <!-- accuracy-lab: residue-gate -->
 ## Residue Gate
@@ -712,3 +712,117 @@ Research baseline `b1af1969c75bc143dc6c64b68d5e3ce4f52c10b9`. Five sources were 
 | DA-04 | Batching has no state-compromise or side-channel boundary. | CL11482. | fixed | commit: 6bc747dbfa3cc83e874110fb09c018486bc2cce1 — records state-exposure and implementation-side-channel boundaries. |
 | DA-05 | “Good randomness quality” follows from a byte-frequency display. | CL18624, doi:10.1002/j.1538-7305.1948.tb01338.x; CL1003, official ePrint 2017/336. | fixed | commit: 6bc747dbfa3cc83e874110fb09c018486bc2cce1 — describes empirical byte-frequency behavior and preserves the non-certification warning. |
 | DA-06 | The 7.81 value is a proof of entropy. | CL1003, official ePrint 2017/336. | no-change | reason: preserve the existing sample-size explanation and explicitly deny certification. |
+
+<!-- accuracy-lab: drift-key -->
+## Drift Key
+
+Research baseline `751eea0175a13ee337a37091bdd71e8349dd45d4`. Four sources were selected. Current state: **0 fixed, 0 blocked, 3 planned-fix and 2 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| DK-01 | Exact helper-data loss and bounded-guess success are presented as the DORS theorem. | EP2003-0235, doi:10.1007/978-3-540-24676-3_31, Construction 2 and Theorem 5.1. | planned-fix | Separate the theorem's entropy-loss bound from the exact product-distribution probability computed by this lab. |
+| DK-02 | Two helpers from correlated readings are treated as ordinary single-enrollment security. | CL1010, doi:10.1007/s00145-020-09367-8, reusable-helper model. | planned-fix | State that reusable extraction has a separate model and assumptions not established by the single-helper exhibit. |
+| DK-03 | Wrong-key confirmation is described as active helper-tampering robustness. | CL991, doi:10.1007/978-3-030-90453-1_24, robustness model. | planned-fix | Distinguish detection of a wrong reconstruction from post-application robustness against modified helper data. |
+| DK-04 | HKDF output length itself proves source entropy. | CL18604, doi:10.17487/RFC5869, §§2–3. | no-change | reason: retain the existing distinction between conditional input entropy and a 32-byte derived output. |
+| DK-05 | The code-offset helper supports exact reproduction within the declared distance. | EP2003-0235, Construction 2. | no-change | reason: the implemented public decode path and distance condition match the selected construction's teaching scope. |
+
+<!-- accuracy-lab: dvd-scramble -->
+## DVD Scramble
+
+Research baseline `da5d5a6850a09688d08efb4ca950fbd5269c5f99`. Further reading and Accuracy are **BLOCKED**: exact catalog title, DeCSS, DVD and author searches did not locate Frank Stevenson's canonical CSS cryptanalysis, while the ranked GEA/DVB/generic-LFSR papers do not teach this lab. No unrelated paper was substituted.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| DVD-01 | CSS register/key-recovery, historical attribution and complexity claims throughout the lab. | Canonical Stevenson report is available from the Carnegie Mellon DeCSS archive but absent from the Master Catalog. | blocked | decision needed: file the canonical report in the library, then read it within the cap and perform the claim pass. |
+
+<!-- accuracy-lab: enigma-forge -->
+## Enigma Forge
+
+Research baseline `92114e3d1ecbb8ce105a7934f8e67e5903c201dc`. Five sources were selected. Current state: **0 fixed, 0 blocked, 3 planned-fix and 2 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| ENI-01 | Reciprocity and no-self-encryption are described as one property. | CL13138, doi:10.1080/01611194.2015.1028680. | planned-fix | Name the two design properties separately and use only no-self-encryption for the crib filter. |
+| ENI-02 | Historical prose collapses the Polish Bomba, Turing–Welchman Bombe and U.S. Navy systems. | CM387, official NSA monograph; CM351, doi:10.4064/am-16-4-543-559. | planned-fix | Restore the Polish permutation work and distinguish later mechanized lineages. |
+| ENI-03 | Bounded crib search is described as trivially recovering Enigma settings. | CM312, doi:10.1080/01611194.2016.1238423. | planned-fix | State ciphertext length, crib, machine-settings and search-space conditions. |
+| ENI-04 | Middle-rotor double stepping follows the displayed consecutive-keypress sequence. | CM316, doi:10.1080/0161-119791885779, pp. 47–50. | no-change | reason: the current mechanical sequence matches the selected source. |
+| ENI-05 | Rejewski's doubled-indicator permutation method is the same as the planned crib search. | CM351. | no-change | reason: keep the historical method and the classroom search as distinct exhibits. |
+
+<!-- accuracy-lab: entropy-collapse -->
+## Entropy Collapse
+
+Research baseline `798207060408996d66b5cfa3e6f0c3efffe5a308`. Five sources were selected. Current state: **0 fixed, 0 blocked, 4 planned-fix and 2 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| EC-01 | An empty input is described as a conformant HMAC_DRBG reseed. | CL11482, doi:10.6028/NIST.SP.800-90Ar1, §§8–10. | planned-fix | Call it a failed-source/API model; a conformant reseed requires fresh entropy input. |
+| EC-02 | Enumerable support size is labelled measured min-entropy. | CL11467, doi:10.6028/NIST.SP.800-90B, §§3–4. | planned-fix | Distinguish the modelled candidate count from assessed most-likely-value min-entropy. |
+| EC-03 | KAT/statistical success proves that seed entropy is retained. | CL11361, doi:10.1145/2976749.2978369. | planned-fix | Label KATs as conformance/regression evidence and entropy-loss detection as a separate property. |
+| EC-04 | Debian vulnerable-key corpus size and dimensions are rounded or generalized. | CL21380, doi:10.1145/1644893.1644896. | planned-fix | State the reported 32,768 PID values across three platforms and three `.rnd` states, and the required key replacement boundary. |
+| EC-05 | Internet shared-factor recovery uses product/remainder trees and distinguishes duplicate keys. | CL21358, official USENIX Security 2012 paper. | no-change | reason: retain the algorithm and repeated-key fallback already shown. |
+| EC-06 | The selected weak-key percentages describe the paper's measured populations. | CL21358. | no-change | reason: preserve denominators and do not transfer the observations to every device population. |
+
+<!-- accuracy-lab: export-grade -->
+## Export Grade
+
+Research baseline `e141fd35148b873fdf73cf52674f3322e81a1e1e`. Five sources were selected. Current state: **0 fixed, 0 blocked, 2 planned-fix and 3 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| EX-01 | Maximum sieve-in-the-middle advantage is shown as 2.49 bits. | EP2014-0932, official ePrint 2014/932, Table 1. | planned-fix | Correct the displayed maximum to 2.69 bits without changing AES code or vectors. |
+| EX-02 | TEA1 is described only as an 80-bit key with ordinary exhaustive complexity. | CL21534, official USENIX Security 2023 paper. | planned-fix | State the 80-to-32 working-key reduction and passive validation conditions. |
+| EX-03 | AES block/key sizes and round definitions match the governing standard. | CL11485, doi:10.6028/NIST.FIPS.197-upd1. | no-change | reason: the current algorithm facts are standard-scoped and unchanged. |
+| EX-04 | Biclique results are ordinary single-key full-round cryptanalysis, not practical AES key recovery. | CL232 and EP2014-0932, official ePrint records. | no-change | reason: retain exact time/data/memory figures and their model. |
+| EX-05 | The AES-192/256 result uses four related keys. | EP2009-0317, doi:10.1007/978-3-642-10366-7_1. | no-change | reason: keep the related-key model separate from the single-key Challenge. |
+
+<!-- accuracy-lab: factor-forge -->
+## Factor Forge
+
+Research baseline `ccf689f5aef514fe1088360bbb48a6f0ee6659ca`. Five sources were selected. Current state: **0 fixed, 0 blocked and 5 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| FF-01 | Quadratic-sieve factor-base, congruent-squares and GF(2) dependency description. | CL17214, doi:10.1007/3-540-39757-4_17. | no-change | reason: the current implementation and explanation preserve the source's mechanism at toy scale. |
+| FF-02 | ECM expected curve count depends chiefly on the smallest factor while per-curve arithmetic depends on N. | CL18626, doi:10.2307/1971363. | no-change | reason: the page already states both quantities separately. |
+| FF-03 | Batch GCD detects shared factors and handles repeated public keys separately. | CL21358, official USENIX Security 2012 paper. | no-change | reason: the product/remainder-tree and duplicate-key paths remain distinct. |
+| FF-04 | Close-prime incidents are examples of bad key generation, not a universal RSA factoring method. | EP2023-0026, official ePrint 2023/026. | no-change | reason: the page scopes Fermat to nearby factors and names the reported device setting. |
+| FF-05 | Shor's reduction is randomized and can require retries. | CL18223, doi:10.1109/SFCS.1994.365700. | no-change | reason: the current quantum boundary names order finding and failure/retry conditions. |
+
+<!-- accuracy-lab: feistel-forge -->
+## Feistel Forge
+
+Research baseline `406e7e17491380102965ce38732e1935b36fe4a0`. Four sources were selected. Current state: **0 fixed, 0 blocked and 4 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| FEF-01 | DES/TDEA wiring, parity and legacy status. | CL18891, official FIPS 46-3. | no-change | reason: implementation and withdrawal wording match the official standard record. |
+| FEF-02 | 2DES meet-in-the-middle takes about 2^57 block operations and needs additional known pairs to sieve false positives. | CL18214, doi:10.1109/c-m.1977.217750. | no-change | reason: the current attack uses two pairs and keeps the full-width projection separate from the measured toy run. |
+| FEF-03 | Sweet32's 64-bit birthday collision requires the stated CBC traffic and known-plaintext conditions. | EP2016-0798, official ePrint 2016/798. | no-change | reason: the current exhibit retains the prerequisites and mitigation boundary. |
+| FEF-04 | Three-round forward PRP and four-round strong-PRP statements assume independent pseudorandom round functions. | CL19015, doi:10.1137/0217022. | no-change | reason: current theorem wording retains the assumptions and the two-round distinguisher. |
+
+<!-- accuracy-lab: frost-threshold -->
+## FROST Threshold
+
+Research baseline `fe376a2429557f7e9b93732cf916fe8f50aca87a`. Five sources were selected. Accuracy is **BLOCKED by the source cap**. Current state: **0 fixed, 2 blocked, 2 planned-fix and 2 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| FROST-01 | The catalog PDF and existing note describe the proposed (k+1)-for-k message-capacity construction as secure. | CL2108, current official ePrint 2026/563 record, updated 2 November 2026. | planned-fix | State that the current record says the construction is forgeable and a fix is planned; keep it separate from this lab's complete nonce-pair reuse attack. |
+| FROST-02 | The map says two reused-pair sessions recover a share. | CL18622, doi:10.17487/RFC9591, response equation; lab's three-unknown system. | planned-fix | Correct the Challenge to three sessions: d, e and the weighted share are three unknowns. |
+| FROST-03 | Accountable-threshold-BLS claims in the live exhibits. | Primary accountable-BLS source is outside the selected five. | blocked | decision needed: substitute that source within the cap or defer/remove this claim family. No sixth source was opened. |
+| FROST-04 | Adaptive-corruption research claims in the live exhibits. | Primary adaptive-security source is outside the selected five. | blocked | decision needed: substitute that source within the cap or defer/remove this claim family. No sixth source was opened. |
+| FROST-05 | Ordinary FROST requires fresh hiding/binding nonces and binds responses to the transcript. | CL18622 and CL264. | no-change | reason: the implemented attack and safe control preserve that boundary. |
+| FROST-06 | Shamir reconstruction and Schnorr verification are distinct layers of the protocol. | CL3920 and CL17487. | no-change | reason: the page keeps share interpolation separate from the signature equation. |
+
+<!-- accuracy-lab: function-key -->
+## Function Key
+
+Research baseline `0a6c10cdba1e199a4a13db46a0c5645c0960bdbc`. Five sources were selected. Current state: **0 fixed, 0 blocked and 5 no-change**.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| FK-01 | n independent functional outputs determine x, while the selective game constrains challenge pairs to equal outputs for queried y. | EP2015-0017, doi:10.1007/978-3-662-46447-2_33, Construction 3.1 and Theorem 3.2. | no-change | reason: the page correctly calls this authorized functionality rather than a proof break. |
+| FK-02 | ABDP15 itself is adaptively secure. | EP2015-0608 and EP2016-0011. | no-change | reason: current prose says later constructions supply adaptive security and do not re-prove this construction. |
+| FK-03 | Bounded decryption yields a group element first and then requires a discrete-log search. | EP2015-0017. | no-change | reason: the staged UI and failure boundary match the source. |
+| FK-04 | Functional-encryption security means every key reveals nothing beyond a colloquial single-answer promise. | EP2010-0543, doi:10.1007/978-3-642-19571-6_16. | no-change | reason: the page uses the source's game/simulation boundary and avoids the stronger slogan. |
+| FK-05 | ristretto255 provides the concrete group encoding, not standardized IPFE vectors. | CL18998, doi:10.17487/RFC9496. | no-change | reason: the README explicitly says the group vectors are published and the IPFE fixtures are local. |

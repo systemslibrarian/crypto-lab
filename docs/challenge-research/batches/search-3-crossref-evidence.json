@@ -1,0 +1,701 @@
+{
+  "batch": "search-3",
+  "checkedOn": "2026-12-13",
+  "status": "VERIFIED",
+  "failures": [],
+  "papers": [
+    {
+      "lab": "drift-key",
+      "paperId": "EP2003-0235",
+      "doi": "10.1007/978-3-540-24676-3_31",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-540-24676-3_31",
+        "title": "Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data",
+        "authors": [
+          "Yevgeniy Dodis",
+          "Leonid Reyzin",
+          "Adam Smith"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "523-540",
+        "years": [
+          2004
+        ]
+      }
+    },
+    {
+      "lab": "drift-key",
+      "paperId": "CL18604",
+      "doi": "10.17487/rfc5869",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc5869",
+        "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+        "authors": [
+          "H. Krawczyk",
+          "P. Eronen"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2010
+        ]
+      }
+    },
+    {
+      "lab": "drift-key",
+      "paperId": "CL1010",
+      "doi": "10.1007/s00145-020-09367-8",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/s00145-020-09367-8",
+        "title": "Reusable Fuzzy Extractors for Low-Entropy Distributions",
+        "authors": [
+          "Ran Canetti",
+          "Benjamin Fuller",
+          "Omer Paneth",
+          "Leonid Reyzin",
+          "Adam Smith"
+        ],
+        "venue": "Journal of Cryptology",
+        "volume": "34",
+        "issue": "1",
+        "pages": null,
+        "years": [
+          2021,
+          2020
+        ]
+      }
+    },
+    {
+      "lab": "drift-key",
+      "paperId": "CL991",
+      "doi": "10.1007/978-3-030-90453-1_24",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-030-90453-1_24",
+        "title": "Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy",
+        "authors": [
+          "Hanwen Feng",
+          "Qiang Tang"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "689-717",
+        "years": [
+          2021
+        ]
+      }
+    },
+    {
+      "lab": "enigma-forge",
+      "paperId": "CM316",
+      "doi": "10.1080/0161-119791885779",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1080/0161-119791885779",
+        "title": "ENIGMA: ACTIONS INVOLVED IN THE ‘DOUBLE STEPPING’ OF THE MIDDLE ROTOR",
+        "authors": [
+          "David H. Hamer"
+        ],
+        "venue": "Cryptologia",
+        "volume": "21",
+        "issue": "1",
+        "pages": "47-50",
+        "years": [
+          1997
+        ]
+      }
+    },
+    {
+      "lab": "enigma-forge",
+      "paperId": "CL13138",
+      "doi": "10.1080/01611194.2015.1028680",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1080/01611194.2015.1028680",
+        "title": "Human factors and missed solutions to Enigma design weaknesses",
+        "authors": [
+          "Harold Thimbleby"
+        ],
+        "venue": "Cryptologia",
+        "volume": "40",
+        "issue": "2",
+        "pages": "177-202",
+        "years": [
+          2016,
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "enigma-forge",
+      "paperId": "CM387",
+      "officialUrl": "https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/",
+      "status": "OFFICIAL",
+      "note": "The NSA Center for Cryptologic History page identifies Jennifer Wilcox, the exact monograph title and its 2006 publication; no DOI is asserted."
+    },
+    {
+      "lab": "enigma-forge",
+      "paperId": "CM351",
+      "doi": "10.4064/am-16-4-543-559",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.4064/am-16-4-543-559",
+        "title": "An application of the theory of permutations in breaking the Enigma cipher",
+        "authors": [
+          "M. Rejewski"
+        ],
+        "venue": "Applicationes Mathematicae",
+        "volume": "16",
+        "issue": "4",
+        "pages": "543-559",
+        "years": [
+          1980
+        ]
+      }
+    },
+    {
+      "lab": "enigma-forge",
+      "paperId": "CM312",
+      "doi": "10.1080/01611194.2016.1238423",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1080/01611194.2016.1238423",
+        "title": "Modern breaking of Enigma ciphertexts",
+        "authors": [
+          "Olaf Ostwald",
+          "Frode Weierud"
+        ],
+        "venue": "Cryptologia",
+        "volume": "41",
+        "issue": "5",
+        "pages": "395-421",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "lab": "entropy-collapse",
+      "paperId": "CL11482",
+      "doi": "10.6028/nist.sp.800-90ar1",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-90ar1",
+        "title": "Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+        "authors": [
+          "Elaine B. Barker",
+          "John M. Kelsey"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "entropy-collapse",
+      "paperId": "CL11467",
+      "doi": "10.6028/nist.sp.800-90b",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-90b",
+        "title": "Recommendation for the entropy sources used for random bit generation",
+        "authors": [
+          "Meltem Sönmez Turan",
+          "Elaine Barker",
+          "John Kelsey",
+          "Kerry A McKay",
+          "Mary L Baish",
+          "Mike Boyle"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2018
+        ]
+      }
+    },
+    {
+      "lab": "entropy-collapse",
+      "paperId": "CL11361",
+      "doi": "10.1145/2976749.2978369",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/2976749.2978369",
+        "title": "Practical Detection of Entropy Loss in Pseudo-Random Number Generators",
+        "authors": [
+          "Felix Dörre",
+          "Vladimir Klebanov"
+        ],
+        "venue": "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "678-689",
+        "years": [
+          2016
+        ]
+      }
+    },
+    {
+      "lab": "entropy-collapse",
+      "paperId": "CL21358",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger",
+      "status": "OFFICIAL",
+      "note": "The USENIX Security 2012 proceedings page identifies Nadia Heninger, Zakir Durumeric, Eric Wustrow and J. Alex Halderman, the exact title and pages 205-220; no DOI is asserted."
+    },
+    {
+      "lab": "entropy-collapse",
+      "paperId": "CL21380",
+      "doi": "10.1145/1644893.1644896",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/1644893.1644896",
+        "title": "When private keys are public",
+        "authors": [
+          "Scott Yilek",
+          "Eric Rescorla",
+          "Hovav Shacham",
+          "Brandon Enright",
+          "Stefan Savage"
+        ],
+        "venue": "Proceedings of the 9th ACM SIGCOMM conference on Internet measurement",
+        "volume": null,
+        "issue": null,
+        "pages": "15-27",
+        "years": [
+          2009
+        ]
+      }
+    },
+    {
+      "lab": "export-grade",
+      "paperId": "CL21534",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity23/presentation/meijer",
+      "status": "OFFICIAL",
+      "note": "The USENIX Security 2023 proceedings page identifies Carlo Meijer, Wouter Bokslag and Jos Wetzels, the exact title and pages 7463-7479; no DOI is asserted."
+    },
+    {
+      "lab": "export-grade",
+      "paperId": "CL11485",
+      "doi": "10.6028/nist.fips.197-upd1",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.fips.197-upd1",
+        "title": "Advanced Encryption Standard (AES)",
+        "authors": [
+          "National Institute of Standards and Technology (US)"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "export-grade",
+      "paperId": "CL232",
+      "officialUrl": "https://eprint.iacr.org/2011/449",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Andrey Bogdanov, Dmitry Khovratovich and Christian Rechberger, the exact full-AES biclique title and report 2011/449; no DOI is asserted for the selected version."
+    },
+    {
+      "lab": "export-grade",
+      "paperId": "EP2014-0932",
+      "officialUrl": "https://eprint.iacr.org/2014/932",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the exact minimal-data biclique title and report 2014/932; no DOI is asserted."
+    },
+    {
+      "lab": "export-grade",
+      "paperId": "EP2009-0317",
+      "doi": "10.1007/978-3-642-10366-7_1",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-642-10366-7_1",
+        "title": "Related-Key Cryptanalysis of the Full AES-192 and AES-256",
+        "authors": [
+          "Alex Biryukov",
+          "Dmitry Khovratovich"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "1-18",
+        "years": [
+          2009
+        ]
+      }
+    },
+    {
+      "lab": "factor-forge",
+      "paperId": "CL17214",
+      "doi": "10.1007/3-540-39757-4_17",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-39757-4_17",
+        "title": "The Quadratic Sieve Factoring Algorithm",
+        "authors": [
+          "Carl Pomerance"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "169-182",
+        "years": []
+      }
+    },
+    {
+      "lab": "factor-forge",
+      "paperId": "CL18626",
+      "doi": "10.2307/1971363",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.2307/1971363",
+        "title": "Factoring Integers with Elliptic Curves",
+        "authors": [
+          "H. W. Lenstra"
+        ],
+        "venue": "The Annals of Mathematics",
+        "volume": "126",
+        "issue": "3",
+        "pages": "649",
+        "years": [
+          1987
+        ]
+      }
+    },
+    {
+      "lab": "factor-forge",
+      "paperId": "CL21358",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger",
+      "status": "OFFICIAL",
+      "note": "The USENIX Security 2012 proceedings page identifies the exact weak-keys title, ordered authors and pages 205-220; no DOI is asserted."
+    },
+    {
+      "lab": "factor-forge",
+      "paperId": "EP2023-0026",
+      "officialUrl": "https://eprint.iacr.org/2023/026",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Hanno Böck, the exact Fermat title and report 2023/026; no DOI is asserted."
+    },
+    {
+      "lab": "factor-forge",
+      "paperId": "CL18223",
+      "doi": "10.1109/sfcs.1994.365700",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/sfcs.1994.365700",
+        "title": "Algorithms for quantum computation: discrete logarithms and factoring",
+        "authors": [
+          "P.W. Shor"
+        ],
+        "venue": "Proceedings 35th Annual Symposium on Foundations of Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "124-134",
+        "years": []
+      }
+    },
+    {
+      "lab": "feistel-forge",
+      "paperId": "CL18891",
+      "officialUrl": "https://csrc.nist.gov/pubs/fips/46-3/final",
+      "status": "OFFICIAL",
+      "note": "The NIST publication page identifies FIPS 46-3, Data Encryption Standard, its 1999 publication and 2005 withdrawal; no DOI is asserted."
+    },
+    {
+      "lab": "feistel-forge",
+      "paperId": "CL18214",
+      "doi": "10.1109/c-m.1977.217750",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/c-m.1977.217750",
+        "title": "Special Feature Exhaustive Cryptanalysis of the NBS Data Encryption Standard",
+        "authors": [
+          "W. Diffie",
+          "M.E. Hellman"
+        ],
+        "venue": "Computer",
+        "volume": "10",
+        "issue": "6",
+        "pages": "74-84",
+        "years": [
+          1977
+        ]
+      }
+    },
+    {
+      "lab": "feistel-forge",
+      "paperId": "EP2016-0798",
+      "officialUrl": "https://eprint.iacr.org/2016/798",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Karthikeyan Bhargavan and Gaëtan Leurent, the exact Sweet32 title and report 2016/798; no DOI is asserted for the selected version."
+    },
+    {
+      "lab": "feistel-forge",
+      "paperId": "CL19015",
+      "doi": "10.1137/0217022",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1137/0217022",
+        "title": "How to Construct Pseudorandom Permutations from Pseudorandom Functions",
+        "authors": [
+          "Michael Luby",
+          "Charles Rackoff"
+        ],
+        "venue": "SIAM Journal on Computing",
+        "volume": "17",
+        "issue": "2",
+        "pages": "373-386",
+        "years": [
+          1988,
+          2006
+        ]
+      }
+    },
+    {
+      "lab": "frost-threshold",
+      "paperId": "CL18622",
+      "doi": "10.17487/rfc9591",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc9591",
+        "title": "The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures",
+        "authors": [
+          "D. Connolly",
+          "C. Komlo",
+          "I. Goldberg",
+          "C. A. Wood"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2024
+        ]
+      }
+    },
+    {
+      "lab": "frost-threshold",
+      "paperId": "CL264",
+      "officialUrl": "https://eprint.iacr.org/2020/852",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Chelsea Komlo and Ian Goldberg, the exact original FROST title and report 2020/852; no DOI is asserted for the selected version."
+    },
+    {
+      "lab": "frost-threshold",
+      "paperId": "CL3920",
+      "doi": "10.1145/359168.359176",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/359168.359176",
+        "title": "How to share a secret",
+        "authors": [
+          "Adi Shamir"
+        ],
+        "venue": "Communications of the ACM",
+        "volume": "22",
+        "issue": "11",
+        "pages": "612-613",
+        "years": [
+          1979
+        ]
+      }
+    },
+    {
+      "lab": "frost-threshold",
+      "paperId": "CL17487",
+      "doi": "10.1007/bf00196725",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/bf00196725",
+        "title": "Efficient signature generation by smart cards",
+        "authors": [
+          "C. P. Schnorr"
+        ],
+        "venue": "Journal of Cryptology",
+        "volume": "4",
+        "issue": "3",
+        "pages": "161-174",
+        "years": [
+          1991
+        ]
+      }
+    },
+    {
+      "lab": "frost-threshold",
+      "paperId": "CL2108",
+      "officialUrl": "https://eprint.iacr.org/2026/563",
+      "status": "OFFICIAL",
+      "note": "The current IACR ePrint record identifies Philipp Jovanovic, Ben Riva and Arnab Roy, the exact title and report 2026/563; its 2 November 2026 update says the proposed (k+1)-for-k protocol is forgeable and a fix is planned. No DOI is asserted."
+    },
+    {
+      "lab": "function-key",
+      "paperId": "EP2015-0017",
+      "doi": "10.1007/978-3-662-46447-2_33",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-662-46447-2_33",
+        "title": "Simple Functional Encryption Schemes for Inner Products",
+        "authors": [
+          "Michel Abdalla",
+          "Florian Bourse",
+          "Angelo De Caro",
+          "David Pointcheval"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "733-751",
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "function-key",
+      "paperId": "EP2015-0608",
+      "doi": "10.1007/978-3-662-53015-3_12",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-662-53015-3_12",
+        "title": "Fully Secure Functional Encryption for Inner Products, from Standard Assumptions",
+        "authors": [
+          "Shweta Agrawal",
+          "Benoît Libert",
+          "Damien Stehlé"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "333-362",
+        "years": [
+          2016
+        ]
+      }
+    },
+    {
+      "lab": "function-key",
+      "paperId": "EP2016-0011",
+      "officialUrl": "https://eprint.iacr.org/2016/011",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Michel Abdalla, Florian Bourse, Angelo De Caro and David Pointcheval, the exact title and report 2016/011; no DOI is asserted."
+    },
+    {
+      "lab": "function-key",
+      "paperId": "EP2010-0543",
+      "doi": "10.1007/978-3-642-19571-6_16",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-642-19571-6_16",
+        "title": "Functional Encryption: Definitions and Challenges",
+        "authors": [
+          "Dan Boneh",
+          "Amit Sahai",
+          "Brent Waters"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "253-273",
+        "years": [
+          2011
+        ]
+      }
+    },
+    {
+      "lab": "function-key",
+      "paperId": "CL18998",
+      "doi": "10.17487/rfc9496",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc9496",
+        "title": "The ristretto255 and decaf448 Groups",
+        "authors": [
+          "H. de Valence",
+          "J. Grigg",
+          "M. Hamburg",
+          "I. Lovecruft",
+          "G. Tankersley",
+          "F. Valsorda"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    }
+  ]
+}

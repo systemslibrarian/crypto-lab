@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "134efe7618f4d770aabe76a5f2a7a86ac4638003",
+    "mapBlob": "4d962a942bd675c7c074e84c4953b30de36f8d2b",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -859,23 +859,23 @@
         "blocker": "Post-pass commits ae163c0 and a7e7295 added NIST SP 800-57 and TLS 1.3 security-strength/protocol claims after all five allowed primary sources were already consumed. Decision needed: remove those new claims from the rollout audit scope or substitute sources within the cap; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "a7e729599f10add5dd95844f69ca7ed30238d742",
+        "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9",
         "assets": [
           {
-            "path": "assets/index-D5LErL8I.js",
-            "sha256": "7ab2b0a1f0244d74054831145211e315137d41948fc3001ba026f066c84f586b"
+            "path": "assets/index-Bc6SSkhl.js",
+            "sha256": "15932195ece00edb54d8d4e9548145cd9d0ece1db4e1bd889e59effef545a950"
           },
           {
             "path": "assets/index-D34qU2UE.css",
             "sha256": "396a783921395ce748b7a46b692c28850d973021fc745f1579a2702bea71b644"
           },
           {
-            "path": "assets/runtime-DM69GpyB.js",
-            "sha256": "a528075090cb0df031676e8d47bd2f4ea0ddd924d9e00e7d0b28bd7b699a1950"
+            "path": "assets/runtime-BCll23b5.js",
+            "sha256": "eeac1289301441e8f6f1aee8ae74d21fe90984f391e2112f7d16862a80255701"
           },
           {
             "path": "index.html",
-            "sha256": "aa59e7f6e656251a11d9ca067bbc07363c8ea96cc39c0a9bacecb3b379f19723"
+            "sha256": "b1d90a0a284d8171bda2aa9fd18ebadc8e5e9446495094fa3dbc0208387fd6bf"
           },
           {
             "path": "rsa-educational-python-kit.zip",
@@ -4853,24 +4853,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/",
       "order": 49,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "drift-key",
         "blocker": null
       },
@@ -4885,26 +4885,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-dvd-scramble/",
       "order": 50,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "blocked",
         "legacyAnchors": null,
-        "blocker": null
+        "blocker": "The canonical Frank Stevenson CSS cryptanalysis is absent from the Master Catalog; file and read it before approving the contract."
       },
       "reading": {
-        "state": "planned",
+        "state": "blocked",
         "sectionSelector": null,
         "papers": [],
-        "blocker": null
+        "blocker": "Exact-title, DeCSS, DVD and author searches found no relevant catalog paper; unrelated stream-cipher papers cannot pad the list."
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "dvd-scramble",
-        "blocker": null
+        "blocker": "The required paper-based claim pass cannot proceed until the canonical Stevenson report is filed and read."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -4949,24 +4949,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/",
       "order": 52,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Beginner",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "enigma-forge",
         "blocker": null
       },
@@ -4981,24 +4981,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-entropy-collapse/",
       "order": 53,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "entropy-collapse",
         "blocker": null
       },
@@ -5013,24 +5013,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-export-grade/",
       "order": 54,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "export-grade",
         "blocker": null
       },
@@ -5045,24 +5045,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-factor-forge/",
       "order": 55,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "factor-forge",
         "blocker": null
       },
@@ -5077,24 +5077,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-feistel-forge/",
       "order": 56,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Beginner",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "feistel-forge",
         "blocker": null
       },
@@ -5244,26 +5244,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-frost-threshold/",
       "order": 58,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "frost-threshold",
-        "blocker": null
+        "blocker": "The five-source cap omits the accountable-threshold-BLS and adaptive-corruption primary sources; substitute them within the cap or defer those claim families."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -5276,24 +5276,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-function-key/",
       "order": 59,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "function-key",
         "blocker": null
       },

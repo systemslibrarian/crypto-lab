@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "0e2ee07bb68d526eeecc8e6f153d1f583c47b161",
+    "mapBlob": "3172ede1002afb7b0c741c3dd16dacab7e00b066",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -5055,24 +5055,121 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CM316",
+            "doi": "10.1080/0161-119791885779",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL13138",
+            "doi": "10.1080/01611194.2015.1028680",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CM351",
+            "doi": "10.4064/am-16-4-543-559",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CM387",
+            "doi": null,
+            "officialUrl": "https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/",
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CM312",
+            "doi": "10.1080/01611194.2016.1238423",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "enigma-forge",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282",
+        "assets": [
+          {
+            "path": "assets/bombe.worker-BqQNqL_2.js",
+            "sha256": "f4c59b6fb4343e634000fe8925f5759020d30b96e0b0cf008f1518adf9984ac1"
+          },
+          {
+            "path": "assets/index-AwXglEKL.css",
+            "sha256": "31b4d9e9f6b9726b199944520cc0b795ed93611332d9e81b21c6af1b48a000f7"
+          },
+          {
+            "path": "assets/index-vjpAMJl5.js",
+            "sha256": "90ecac8e864f8ed77edcd5b4c44b572d4bbcbb7bdcff87a768b9459c3a13cee6"
+          },
+          {
+            "path": "assets/runtime-Dvyibzxx.js",
+            "sha256": "cedda3c3321dc4cf307549fa3b2f0f6221732ae4b83f401ab818ff29fccea330"
+          },
+          {
+            "path": "assets/student-challenge-DwzSEAvz.js",
+            "sha256": "fbfc58f35873039995cecdf4aa676a06d1198490d4394e6cac993cf34dbf78fa"
+          },
+          {
+            "path": "assets/student-challenge-NOx6E4nN.css",
+            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
+          },
+          {
+            "path": "enigma-forge-python-kit.zip",
+            "sha256": "ff462a3a6db356d22cf20bcf78b2d6c372fee09524b1068b322f1a48e174f8e1"
+          },
+          {
+            "path": "index.html",
+            "sha256": "96881624561d9580f6fa544e3208505524ee83840c054f591f332479e595fa8b"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#app > section.panel"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "entropy-collapse",

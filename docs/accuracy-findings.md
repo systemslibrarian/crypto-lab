@@ -738,15 +738,16 @@ Research baseline `da5d5a6850a09688d08efb4ca950fbd5269c5f99`. Further reading an
 <!-- accuracy-lab: enigma-forge -->
 ## Enigma Forge
 
-Research baseline `92114e3d1ecbb8ce105a7934f8e67e5903c201dc`. Five sources were selected. Current state: **0 fixed, 0 blocked, 3 planned-fix and 2 no-change**.
+Research baseline `92114e3d1ecbb8ce105a7934f8e67e5903c201dc`. Five sources were selected. Current state: **4 fixed, 0 blocked and 2 no-change**. The fixes shipped in lab commit `87920036dc462a4ac56a51451e4b4dd654e72489` and remain live at accepted head `5522ede86d702c4a7d6eabe1aa6de9907a978282`.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| ENI-01 | Reciprocity and no-self-encryption are described as one property. | CL13138, doi:10.1080/01611194.2015.1028680. | planned-fix | Name the two design properties separately and use only no-self-encryption for the crib filter. |
-| ENI-02 | Historical prose collapses the Polish Bomba, Turing–Welchman Bombe and U.S. Navy systems. | CM387, official NSA monograph; CM351, doi:10.4064/am-16-4-543-559. | planned-fix | Restore the Polish permutation work and distinguish later mechanized lineages. |
-| ENI-03 | Bounded crib search is described as trivially recovering Enigma settings. | CM312, doi:10.1080/01611194.2016.1238423. | planned-fix | State ciphertext length, crib, machine-settings and search-space conditions. |
+| ENI-01 | Reciprocity and no-self-encryption were described as one property; corrected at `src/ui/content.ts:141-147` and `README.md:24-27`. | CL13138, doi:10.1080/01611194.2015.1028680. | fixed | commit: 87920036dc462a4ac56a51451e4b4dd654e72489 — names the two properties separately and uses only no-self-encryption for crib rejection. |
+| ENI-02 | Historical prose collapsed the Polish bomba, Turing–Welchman Bombe and U.S. Navy systems; corrected at `src/ui/break-panel.ts:428-438` and `README.md:75-77`. | CM387, official NSA monograph; CM351, doi:10.4064/am-16-4-543-559. | fixed | commit: 87920036dc462a4ac56a51451e4b4dd654e72489 — restores the Polish permutation work and distinguishes the later mechanized lineages. |
+| ENI-03 | Bounded crib search was described as recovering Enigma settings without its conditions; corrected at `src/student-challenge.ts:35-75`. | CM312, doi:10.1080/01611194.2016.1238423. | fixed | commit: 87920036dc462a4ac56a51451e4b4dd654e72489 — states the fixed public configuration, 18-letter crib, bounded start-position space, one-query confirmation and exact checker rule. |
 | ENI-04 | Middle-rotor double stepping follows the displayed consecutive-keypress sequence. | CM316, doi:10.1080/0161-119791885779, pp. 47–50. | no-change | reason: the current mechanical sequence matches the selected source. |
 | ENI-05 | Rejewski's doubled-indicator permutation method is the same as the planned crib search. | CM351. | no-change | reason: keep the historical method and the classroom search as distinct exhibits. |
+| ENI-06 | Exact pre-step recovery was initially planned over all 17,576 starts, but the Enigma step is not injective: 650 pairs (1,300 states) converge before the first encrypted character. | CM316, doi:10.1080/0161-119791885779, pp. 47–50; independently enumerated with the lab's authoritative stepping implementation. | fixed | commit: 87920036dc462a4ac56a51451e4b4dd654e72489 — excludes middle starts E and F, samples uniformly from the remaining 16,224 identifiable states, and declares that scope at `src/challenge/position-recovery.ts:11-15,46-52` and `src/student-challenge.ts:71-75`. |
 
 <!-- accuracy-lab: entropy-collapse -->
 ## Entropy Collapse

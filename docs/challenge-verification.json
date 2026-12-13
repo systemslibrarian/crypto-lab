@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-13T15:28:26.160Z",
+  "recordedAt": "2026-12-13T16:33:12.210Z",
   "proxyConfigured": false,
-  "mapBlob": "0e2ee07bb68d526eeecc8e6f153d1f583c47b161",
-  "manifestSha256": "e6ff37c7d4f7b357811fe0586fa513f7fc516fa24a93c166df3143c609725985",
+  "mapBlob": "3172ede1002afb7b0c741c3dd16dacab7e00b066",
+  "manifestSha256": "e49389d749ae6c8ad45a355665c64373e54ab46c13b84528e7b17793f2390a8f",
   "checkerSha256": "c04a66ae5983db13169bd534bc3cc16397d71df319130d3c71a7eaeaa12d2d21",
   "scope": 269,
   "tiers": {
@@ -16,9 +16,9 @@
       "states": {
         "planned": 150,
         "legacy-awaiting-migration": 4,
-        "in-progress": 11,
+        "in-progress": 10,
         "blocked": 1,
-        "completed": 45,
+        "completed": 46,
         "not-applicable": 58
       },
       "outstanding": [
@@ -75,11 +75,6 @@
         {
           "id": "ecdsa-forge",
           "state": "legacy-awaiting-migration",
-          "blocker": null
-        },
-        {
-          "id": "enigma-forge",
-          "state": "in-progress",
           "blocker": null
         },
         {
@@ -859,9 +854,9 @@
       "states": {
         "planned": 211,
         "completed-pending-recheck": 0,
-        "in-progress": 12,
+        "in-progress": 11,
         "blocked": 1,
-        "completed": 45
+        "completed": 46
       },
       "outstanding": [
         {
@@ -917,11 +912,6 @@
         {
           "id": "ecdsa-forge",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "enigma-forge",
-          "state": "in-progress",
           "blocker": null
         },
         {
@@ -1990,9 +1980,9 @@
       "denominator": 269,
       "states": {
         "planned": 205,
-        "in-progress": 6,
+        "in-progress": 5,
         "blocked": 21,
-        "completed": 37
+        "completed": 38
       },
       "outstanding": [
         {
@@ -2089,11 +2079,6 @@
           "id": "ecdsa-forge",
           "state": "blocked",
           "blocker": "Owner decision requested: qualify ECDSA success claims by valid signatures and invertible recovery denominator, with independent exceptional fixtures; preserve signing, nonce policies, attacks, checkers and vectors."
-        },
-        {
-          "id": "enigma-forge",
-          "state": "in-progress",
-          "blocker": null
         },
         {
           "id": "entropy-collapse",
@@ -9320,6 +9305,173 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        }
+      ]
+    },
+    {
+      "id": "enigma-forge",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "CM316",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1080/0161-119791885779",
+                    "text": "doi:10.1080/0161-119791885779"
+                  }
+                ]
+              },
+              {
+                "id": "CL13138",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1080/01611194.2015.1028680",
+                    "text": "doi:10.1080/01611194.2015.1028680"
+                  }
+                ]
+              },
+              {
+                "id": "CM351",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.4064/am-16-4-543-559",
+                    "text": "doi:10.4064/am-16-4-543-559"
+                  }
+                ]
+              },
+              {
+                "id": "CM387",
+                "links": [
+                  {
+                    "href": "https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CM312",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1080/01611194.2016.1238423",
+                    "text": "doi:10.1080/01611194.2016.1238423"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1080/0161-119791885779",
+                "text": "doi:10.1080/0161-119791885779"
+              },
+              {
+                "href": "https://doi.org/10.1080/01611194.2015.1028680",
+                "text": "doi:10.1080/01611194.2015.1028680"
+              },
+              {
+                "href": "https://doi.org/10.4064/am-16-4-543-559",
+                "text": "doi:10.4064/am-16-4-543-559"
+              },
+              {
+                "href": "https://doi.org/10.1080/01611194.2016.1238423",
+                "text": "doi:10.1080/01611194.2016.1238423"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/assets/bombe.worker-BqQNqL_2.js",
+          "sha256": "f4c59b6fb4343e634000fe8925f5759020d30b96e0b0cf008f1518adf9984ac1",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/assets/index-AwXglEKL.css",
+          "sha256": "31b4d9e9f6b9726b199944520cc0b795ed93611332d9e81b21c6af1b48a000f7",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/assets/index-vjpAMJl5.js",
+          "sha256": "90ecac8e864f8ed77edcd5b4c44b572d4bbcbb7bdcff87a768b9459c3a13cee6",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/assets/runtime-Dvyibzxx.js",
+          "sha256": "cedda3c3321dc4cf307549fa3b2f0f6221732ae4b83f401ab818ff29fccea330",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/assets/student-challenge-DwzSEAvz.js",
+          "sha256": "fbfc58f35873039995cecdf4aa676a06d1198490d4394e6cac993cf34dbf78fa",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/assets/student-challenge-NOx6E4nN.css",
+          "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/enigma-forge-python-kit.zip",
+          "sha256": "ff462a3a6db356d22cf20bcf78b2d6c372fee09524b1068b322f1a48e174f8e1",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/index.html",
+          "sha256": "96881624561d9580f6fa544e3208505524ee83840c054f591f332479e595fa8b",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "5522ede86d702c4a7d6eabe1aa6de9907a978282"
         }
       ]
     },

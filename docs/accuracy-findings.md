@@ -608,10 +608,10 @@ Research baseline `795bf8d5cf89f26c7c2b6919cd37017274ef3114`. Five sources were 
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| CPL-01 | The separate-context control always produces equal lengths; `src/main.ts:49` and rendered verdict. | CL9759, doi:10.1145/3243734.3243768, context-separation constructions; authoritative page implementation. | blocked | decision needed: approve an actual `lengths.size` check and the owning expected-verdict assertion. The repair changes a rendered source condition and cannot be silently made under the Accuracy rule. |
+| CPL-01 | The separate-context control always produces equal lengths; `src/main.ts:49` and rendered verdict. | CL9759, doi:10.1007/978-3-662-47854-7_6, context-separation constructions; authoritative page implementation. | blocked | decision needed: approve an actual `lengths.size` check and the owning expected-verdict assertion. The repair changes a rendered source condition and cannot be silently made under the Accuracy rule. |
 | CPL-02 | SafeDeflate is a universal cure for compression leakage. | EP2016-0958, official ePrint 2016/958. | planned-fix | state its narrow model and measured construction rather than a universal result. |
-| CPL-03 | Gaussian padding removes the channel. | CL11410, doi:10.1145/2976749.2978385. | planned-fix | name the repeated-query and overhead tradeoff. |
-| CPL-04 | Every encrypted-compression attack has the same oracle. | CL14495 and CL186, doi:10.1109/SP.2013.44 and doi:10.1145/3243734.3243761. | no-change | reason: retain the page's synthetic length-oracle scope and do not generalize it to every protocol. |
+| CPL-03 | Gaussian padding removes the channel. | CL11410, doi:10.1145/3460120.3484590. | planned-fix | name the repeated-query and overhead tradeoff. |
+| CPL-04 | Every encrypted-compression attack has the same oracle. | CL14495 and CL186, doi:10.1007/3-540-45661-9_21 and doi:10.1145/3830454.3846748. | no-change | reason: retain the page's synthetic length-oracle scope and do not generalize it to every protocol. |
 
 <!-- accuracy-lab: corrupted-oracle -->
 ## Corrupted Oracle
@@ -620,10 +620,10 @@ Research baseline `df3f5d7084b410fdffae2fe295da2df7b909ac7f`. Five sources were 
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| CO-01 | The “same construction” is behind OpenBSD `arc4random` and Linux `getrandom`; `src/ui/panels.ts`. | CL283, doi:10.1007/978-3-642-00457-5_24; CL11482, doi:10.6028/NIST.SP.800-90Ar1. | planned-fix | replace with accurate educational ChaCha20-based-design wording; do not equate OS interfaces with Dual EC. |
-| CO-02 | Two truncated outputs plus the demonstration trapdoor recover the next block in the continuous toy model. | CL283 and CL7161, doi:10.1145/2508859.2516734. | no-change | reason: keep the exact continuous-model/truncation contract and distinguish it from a full historical DRBG request lifecycle. |
-| CO-03 | A fresh successful reseed leaves the stolen-state prediction valid. | CL11360, doi:10.1145/3133956.3134004; CL11482. | no-change | reason: the planned control correctly invalidates stale state after hidden fresh entropy. |
-| CO-04 | HMAC proof scope supplies a universal implementation guarantee. | ARX-1708.08542v1, doi:10.1007/978-3-319-70500-2_10. | no-change | reason: preserve proof assumptions and keep KATs, implementation state continuity and side channels separate. |
+| CO-01 | The “same construction” is behind OpenBSD `arc4random` and Linux `getrandom`; `src/ui/panels.ts`. | CL11482, doi:10.6028/NIST.SP.800-90Ar1; the page's own ChaCha20-based teaching construction. | planned-fix | replace with accurate educational ChaCha20-based-design wording; do not equate OS interfaces with this implementation. |
+| CO-02 | Two truncated outputs plus the demonstration trapdoor recover the next block in the continuous toy model. | CL283, official ePrint 2007/048; CL11482, historical Dual EC context. | no-change | reason: keep the exact continuous-model/truncation contract and distinguish it from a full historical DRBG request lifecycle. |
+| CO-03 | A fresh successful reseed leaves the stolen-state prediction valid. | CL11360, doi:10.1145/2660267.2660377; CL11482; CL7161, doi:10.1007/978-3-032-01901-1_15. | no-change | reason: the planned control correctly invalidates stale state after hidden fresh entropy and does not import stronger recovery claims from different DRBG models. |
+| CO-04 | HMAC proof scope supplies a universal implementation guarantee. | ARX-1708.08542v1, doi:10.1145/3133956.3133974. | no-change | reason: preserve proof assumptions and keep KATs, implementation state continuity and side channels separate. |
 
 <!-- accuracy-lab: dead-sea-cipher -->
 ## Dead Sea Cipher
@@ -645,10 +645,10 @@ Research baseline `d89841384f0a53832e9e0b64b47d837429d15cd3`. Five sources were 
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| DV-01 | Deduplication leakage is only ciphertext equality and length. | CL541 and CL317, doi:10.1007/978-3-642-32009-5_18 and doi:10.5555/2508859.2516670. | planned-fix | also name upload timing, reference-count and deletion metadata where the page discusses leakage. |
-| DV-02 | A per-principal VOPRF limit proves secrecy. | CL18902, RFC 9497; CL9749, doi:10.14722/ndss.2015.23291. | planned-fix | state that the limit delays online guessing and depends on identity/epoch enforcement; it is not a secrecy proof. |
+| DV-01 | Deduplication leakage is only ciphertext equality and length. | CL541, official ePrint 2012/631; CL317, official ePrint 2013/429. | planned-fix | also name upload timing, reference-count and deletion metadata where the page discusses leakage. |
+| DV-02 | A per-principal VOPRF limit proves secrecy. | CL18902, doi:10.17487/RFC9497; CL9749, doi:10.1145/2664168.2664169. | planned-fix | state that the limit delays online guessing and depends on identity/epoch enforcement; it is not a secrecy proof. |
 | DV-03 | Local deterministic MLE resists a public low-entropy dictionary. | CL541. | no-change | reason: the Challenge is intended to demonstrate exact enumeration in that declared dictionary. |
-| DV-04 | Proof of ownership provides confidentiality. | EP2011-0207, doi:10.1145/2046707.2046712. | no-change | reason: keep ownership authorization and confidentiality separate. |
+| DV-04 | Proof of ownership provides confidentiality. | EP2011-0207, doi:10.1145/2046707.2046765. | no-change | reason: keep ownership authorization and confidentiality separate. |
 | DV-05 | A threshold/distributed server removes every compromise mode. | CL9749. | no-change | reason: present it as an alternative trust/failure distribution, not a universal cure. |
 
 <!-- accuracy-lab: dh-mitm -->
@@ -659,7 +659,7 @@ Research baseline `2677c82cadf393dc45e7e763299afd8a4c99ac5e`. Five sources were 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
 | DH-01 | The decoded display round trip preserves a leading U+FEFF; tested display path. | The governing WHATWG encoding source is outside the selected five. | blocked | decision needed: substitute the encoding source into the five or remove/defer this claim family. Changing the current tested round trip is not authorized without that decision. |
-| DH-02 | Solving DLP and exploiting unauthenticated key exchange are the same attack. | CL10131, doi:10.1109/TIT.1976.1055638; CL13277, doi:10.1007/3-540-45682-1_19. | no-change | reason: keep the active substitution game distinct from passive DLP/CDH. |
+| DH-02 | Solving DLP and exploiting unauthenticated key exchange are the same attack. | CL10131, doi:10.1109/TIT.1976.1055638; CL13277, doi:10.1007/978-3-540-45146-4_24. | no-change | reason: keep the active substitution game distinct from passive DLP/CDH. |
 | DH-03 | Logjam breaks every finite-field DH deployment. | CL10326, doi:10.1145/2810103.2813707. | no-change | reason: preserve group/precomputation and deployment scope. |
 | DH-04 | SAS or hashed-DH alone authenticates arbitrary identities. | CL969 and EP2004-0099. | no-change | reason: retain their channel, authentication and KDF assumptions. |
 
@@ -670,10 +670,10 @@ Research baseline `6c285a29490a4f8a9639ca38256e00d9d2ad3302`. Five sources were 
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| DKG-01 | `1-(15/16)^16` is an exact theorem for all subsets. | CL5039, doi:10.1007/3-540-44647-8_27; the lab's candidate construction. | planned-fix | label the expression as an independence heuristic and report the measured authoritative ceremony result separately. |
-| DKG-02 | GJKR, Joint-Feldman and Pedersen DKG are interchangeable. | CL5039 and EP2012-0377, doi:10.1109/EuroSP.2016.37. | planned-fix | name the abstraction used by the page and preserve protocol-specific assumptions. |
+| DKG-01 | `1-(15/16)^16` is an exact theorem for all subsets. | CL5039, official ePrint 2026/042; the lab's candidate construction. | planned-fix | label the expression as an independence heuristic and report the measured authoritative ceremony result separately. |
+| DKG-02 | GJKR, Joint-Feldman and Pedersen DKG are interchangeable. | CL5039, official ePrint 2026/042; EP2012-0377, official ePrint 2012/377. | planned-fix | name the abstraction used by the page and preserve protocol-specific assumptions. |
 | DKG-03 | UC/adaptive security follows automatically from the classroom ceremony. | EP2004-0124 and CL5901. | no-change | reason: keep these as separate model/future-work results. |
-| DKG-04 | Lattice DKG directly proves the Ristretto implementation. | CL6670, doi:10.1007/978-3-031-58740-5_18. | no-change | reason: treat it as a distinct construction family. |
+| DKG-04 | Lattice DKG directly proves the Ristretto implementation. | CL6670, official ePrint 2025/1946. | no-change | reason: treat it as a distinct construction family. |
 
 <!-- accuracy-lab: dnssec-chain -->
 ## DNSSEC Chain
@@ -683,7 +683,7 @@ Research baseline `2f7a9682ae4934a7d756f244108161743122c9b1`. Five sources were 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
 | DNS-01 | The live DS direction/validation wording; chain explanation. | RFC 4035 is absent from the selected five and exact-title/catalog searches did not locate it. | blocked | decision needed: add/substitute the canonical RFC 4035 source within the cap or defer the DS-direction correction. Do not infer the rule from a secondary paper. |
-| DNS-02 | NSEC3 salt and iterations prevent dictionary recovery. | CL9878, doi:10.1007/978-3-642-38980-1_9. | no-change | reason: the planned Challenge correctly limits recovery to a declared candidate dictionary. |
+| DNS-02 | NSEC3 salt and iterations prevent dictionary recovery. | CL9878, official ePrint 2010/115. | no-change | reason: the planned Challenge correctly limits recovery to a declared candidate dictionary. |
 | DNS-03 | NSEC5 is a drop-in proof that removes all operational costs. | CL9755 and EP2017-0099. | no-change | reason: retain construction and deployment boundaries. |
 | DNS-04 | DNSSEC deployment/availability and cache attacks have one universal cause. | CL9737 and CL12254. | no-change | reason: keep the empirical settings distinct. |
 
@@ -696,7 +696,7 @@ Research baseline `46bd7cbc81934b9e5750480c017c8615a75524b0`. Five sources were 
 | --- | --- | --- | --- | --- |
 | DW-01 | The live sentinel is attributed to RFC 9846, and Bluetooth/DSTC claim families are audited in the same pass. | RFC 9846 was not found by exact catalog title/identifier search; Bluetooth and DSTC primary sources are outside the five. | blocked | decision needed: file and substitute the governing RFC/source records within the cap or remove those claim families from this pass. |
 | DW-02 | Concatenating raw hybrid secrets alone supplies transcript downgrade resistance. | ARX-2609.21273v1, doi:10.48550/arXiv.2609.21273; RFC 8446. | planned-fix | distinguish secret combination from transcript-bound key derivation and Finished verification. |
-| DW-03 | A local key-agreement benchmark is end-to-end network latency. | CL3126, doi:10.46586/tches.v2024.i4.555-588. | planned-fix | scope timing to the measured implementation/platform. |
+| DW-03 | A local key-agreement benchmark is end-to-end network latency. | CL3126, doi:10.1007/978-3-030-44223-1_5. | planned-fix | scope timing to the measured implementation/platform. |
 | DW-04 | RFC 9954's hybrid construction automatically authenticates every negotiation. | RFC 9954 and RFC 8446. | no-change | reason: retain the TLS transcript/Finished and negotiation assumptions. |
 
 <!-- accuracy-lab: drbg-arena -->
@@ -707,8 +707,8 @@ Research baseline `b1af1969c75bc143dc6c64b68d5e3ce4f52c10b9`. Five sources were 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
 | DA-01 | Hash_DRBG is universally the “simplest constrained” choice. | CL11482, doi:10.6028/NIST.SP.800-90Ar1. | planned-fix | remove the universal ranking and describe the particular mechanism. |
-| DA-02 | Statistical output tests are raw entropy-source health tests. | CL957 and CL11467, doi:10.6028/NIST.SP.800-22r1a and doi:10.6028/NIST.SP.800-90B. | planned-fix | separate source health testing from post-output diagnostics. |
-| DA-03 | Passing many correlated tests provides independent evidence each time. | CL957 and CL1003, doi:10.1145/1268776.1268783. | planned-fix | name diagnostic correlation and finite-sample limits. |
+| DA-02 | Statistical output tests are raw entropy-source health tests. | CL1003, official ePrint 2017/336; CL11467, doi:10.6028/NIST.SP.800-90B. | planned-fix | separate source health testing from post-output diagnostics. |
+| DA-03 | Passing many correlated tests provides independent evidence each time. | CL1003, official ePrint 2017/336. | planned-fix | name diagnostic correlation and finite-sample limits. |
 | DA-04 | Batching has no state-compromise or side-channel boundary. | CL11482. | planned-fix | add the no-batching/state-exposure and implementation-side-channel caveat. |
-| DA-05 | “Good randomness quality” follows from a byte-frequency display. | CL18624, doi:10.1002/j.1538-7305.1948.tb01338.x; CL957. | planned-fix | say empirical byte-frequency behavior and retain the non-certification warning. |
-| DA-06 | The 7.81 value is a proof of entropy. | CL957. | no-change | reason: preserve the existing sample-size explanation and explicitly deny certification. |
+| DA-05 | “Good randomness quality” follows from a byte-frequency display. | CL18624, doi:10.1002/j.1538-7305.1948.tb01338.x; CL1003, official ePrint 2017/336. | planned-fix | say empirical byte-frequency behavior and retain the non-certification warning. |
+| DA-06 | The 7.81 value is a proof of entropy. | CL1003, official ePrint 2017/336. | no-change | reason: preserve the existing sample-size explanation and explicitly deny certification. |

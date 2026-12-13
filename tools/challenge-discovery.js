@@ -23,6 +23,19 @@ const DESCRIPTION = {
 const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const insist = (condition, message) => { if (!condition) throw new Error(`CHALLENGE-DISCOVERY: ${message}`); };
 
+function isDirectChallengeUrl(observed, configured) {
+  try {
+    const actual = new URL(observed);
+    const expected = new URL(configured);
+    // A lab may retain a view-selection query while its deep-link handler
+    // reveals Challenge. The checker has already proved that view and panel;
+    // discovery still requires the configured site and the final anchor.
+    return actual.origin === expected.origin && actual.pathname === expected.pathname && actual.hash === '#challenge';
+  } catch {
+    return false;
+  }
+}
+
 function selectVerifiedOwn(input, report, checkerSha256) {
   const checked = checker.validate(input);
   insist(checked.errors.length === 0, checked.errors.map((error) => `${error.code}${error.lab ? ` ${error.lab}` : ''}: ${error.message}`).join('\n'));
@@ -38,7 +51,7 @@ function selectVerifiedOwn(input, report, checkerSha256) {
   insist(byId.size === live.length && live.length === due.length && due.every((lab) => byId.get(lab.id)?.ok === true), 'The live report must include every claimed-complete live lab without omissions, duplicates or failures.');
   for (const lab of candidates) {
     const observations = byId.get(lab.id).observations || [];
-    insist(observations.some((item) => item.track === 'challenge' && item.ownership === 'own' && item.liveUrl === `${lab.url}#challenge` && item.release === lab.componentRelease), `${lab.id}: the report has no matching live owning panel.`);
+    insist(observations.some((item) => item.track === 'challenge' && item.ownership === 'own' && isDirectChallengeUrl(item.liveUrl, lab.url) && item.release === lab.componentRelease), `${lab.id}: the report has no matching live owning panel.`);
     for (const asset of lab.verifiedBuild.assets) {
       const url = new URL(asset.path, lab.url).href;
       insist(observations.some((item) => item.track === 'build' && item.url === url && item.sha256 === asset.sha256 && item.commit === lab.verifiedBuild.commit), `${lab.id}: the live report does not match reviewed asset ${asset.path}.`);
@@ -87,4 +100,4 @@ function exerciseLabLink(owners, id, existingUrl) {
   return `<a href="${esc(owner ? `${owner.url}#challenge` : existingUrl)}">the lab</a>`;
 }
 
-module.exports = { REPORT, selectVerifiedOwn, readDiscovery, catalogData, catalogScript, groupedMarkup, exerciseLabLink };
+module.exports = { REPORT, isDirectChallengeUrl, selectVerifiedOwn, readDiscovery, catalogData, catalogScript, groupedMarkup, exerciseLabLink };

@@ -108,6 +108,20 @@ test('an owner needs the matching panel release and canonical live destination',
   for (const value of ['fixture-r2', null]) { const report = proof(input); report.live[0].observations[0].release = value; assert.throws(() => select(input, report), /matching live owning panel/); }
   const report = proof(input); report.live[0].observations[0].liveUrl = record(input).url; assert.throws(() => select(input, report), /matching live owning panel/);
 });
+test('a verified full-view query may identify the same direct Challenge destination', () => {
+  const input = fixture(); owner(input); const report = proof(input);
+  report.live[0].observations[0].liveUrl = `${record(input).url}?mode=lab#challenge`;
+  assert.equal(select(input, report).length, 1);
+  for (const liveUrl of [
+    'https://example.test/crypto-lab-hidden-bit/?mode=lab#challenge',
+    `${record(input).url}other/?mode=lab#challenge`,
+    `${record(input).url}?mode=lab#student-adversary`,
+    'not a URL',
+  ]) {
+    const invalid = proof(input); invalid.live[0].observations[0].liveUrl = liveUrl;
+    assert.throws(() => select(input, invalid), /matching live owning panel/);
+  }
+});
 test('every reviewed asset must be present with its actual hash and commit', () => {
   const input = fixture(); owner(input); const report = proof(input); report.live[0].observations[1].sha256 = '0'.repeat(64);
   assert.throws(() => select(input, report), /does not match reviewed asset/);

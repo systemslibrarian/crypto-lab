@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "c26b5779ee6c016b95257072d16b3e288dbab74b",
+    "mapBlob": "5bba22457f70e1dd9d4f91b41e632f4aea478e03",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -1396,27 +1396,27 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "9f051a653fe8aa28e73aa2d4a76d6b7f3a0cda61",
+        "commit": "3b1a9684a404c106a34f06a9e14b9b526e79e9f8",
         "assets": [
           {
             "path": "assets/index-C0cvhOf9.css",
             "sha256": "b954630d4846e825ab7baa3f4c846e5f6565b07513f7dafc1cacc9aa2ac3f159"
           },
           {
-            "path": "assets/index-CedI9gGZ.js",
-            "sha256": "9ee2e465605bc74b456ef159582b340d991f019b02c758384bccb76d7a3c02cb"
+            "path": "assets/index-WDJgzXum.js",
+            "sha256": "3d140eb90d856fe736d2ed184558fdf7275742edfa8774b40e8407be2774c10d"
           },
           {
             "path": "assets/oram-worker-CQOD4jJg.js",
             "sha256": "f95892426aea31d44f58d06821bf57dd224f43e710d8bf9242bf8ece2e8e25c3"
           },
           {
-            "path": "assets/runtime-DTfkxIHM.js",
-            "sha256": "696fb81af8037eb818b3cd6780e7b8c9f15f4ee3e5ceec0c7b4bc4172b958f2a"
+            "path": "assets/runtime-BkWQBPOp.js",
+            "sha256": "4247a5037e51226f87451d113b130c602b7717a829f72ff1815c57be02879428"
           },
           {
             "path": "index.html",
-            "sha256": "2446de324787f2224d73b7a39852aa29df21d0bf667d4219e4708315b517c6f3"
+            "sha256": "fd7c00a5c518948d8f697a4ad13246c075c6c821d0d4d41ea7f93b7f4da7ffbc"
           },
           {
             "path": "oram-vault-python-kit.zip",
@@ -1517,23 +1517,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "f225c215392427d0949f8955161f5fe5c049c850",
+        "commit": "0e6963d7c3cf7b3a7e3a9512734180ea893d3fcf",
         "assets": [
           {
-            "path": "assets/index-DfSCwT7-.js",
-            "sha256": "83fc4b1ab1331116e78774e8d8f6e0abdf7b01cf0305e8dd073a543c558bec5a"
+            "path": "assets/index-CTdyDiVE.js",
+            "sha256": "436ff4630639b083b05035a0d60220285805fb3eb12de5b80d3554e08e07b301"
           },
           {
             "path": "assets/index-Dk8fK2vV.css",
             "sha256": "0bc86085d0116940fd39deff022787dc5f0f82f6ce21b436fe73c7274de5350f"
           },
           {
-            "path": "assets/runtime-DHz98qz8.js",
-            "sha256": "ecc6a8c79420c720e58615750daecad553dc42c22e64e26c6fb3add4eb568ccb"
+            "path": "assets/runtime-D9_ROhjw.js",
+            "sha256": "812f3c4fa29e888d5f7094e565c69a9af4e8c2e58a85a2a91951cb4e5619cc14"
           },
           {
             "path": "index.html",
-            "sha256": "897450b23f78b0cbacac798fce0a45e0d63b2a81269faeeb9410cfedca9612c8"
+            "sha256": "a76547e79b7f55af3e27114a4ab34967462d29c3d4a295ce38a8d85d39c98afb"
           },
           {
             "path": "ot-gate-python-kit.zip",
@@ -1941,24 +1941,103 @@
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+    "state": "completed",
+    "legacyAnchors": [
+      "student-adversary",
+      "attack-challenge"
+    ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+    "state": "completed",
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {
+        "paperId": "CL18657",
+        "doi": "10.1016/0022-0000(84)90070-9",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL18615",
+        "doi": null,
+        "officialUrl": "https://hdl.handle.net/1721.1/149499",
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL23806",
+        "doi": "10.1137/0215025",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL22404",
+        "doi": "10.1007/3-540-39568-7_23",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      }
+    ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+    "state": "completed",
         "sectionKey": "residue-gate",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "6b3ad530140b0bde69f6c4d37a5147470407d7df",
+        "assets": [
+          {
+            "path": "assets/index-C8AniYhr.js",
+            "sha256": "d1103290b34b27009ee13dd3b5df3b39e7029a97756015f48c28f65fcbb0c04a"
+          },
+          {
+            "path": "assets/index-eQSqXkSa.css",
+            "sha256": "0d5ebef5d363941a60c0c0caa4ecaab2656035a369a71bf57eff9bdf58df1d26"
+          },
+          {
+            "path": "assets/runtime-BtbFktjg.js",
+            "sha256": "0a68e48b7c76bde046cccb5412c6768614fce6e1324c97c2d91db6e3276bbc31"
+          },
+          {
+            "path": "index.html",
+            "sha256": "8a324682a1db12fabd8af0ef577cbf40c3dfb5cbfdd0cb2a4e0fd1c0736b8131"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "residue-gate-python-kit.zip",
+            "sha256": "d331430acfd148af7b9a6aa2c76fef677294108df9f39f6a9ad7d5e2aabe642a"
+          }
+        ]
+      },
+  "navigation": {
+    "layout": "tabs",
+    "heroSelector": ".cl-hero",
+    "tabSelector": "#tab-challenge",
+    "views": [],
+    "fullViewActiveSelector": null,
+    "exhibitsSelector": null
+  },
+  "componentRelease": "2026.12.10.1"
     },
     {
       "id": "ring-sign",
@@ -1973,24 +2052,97 @@
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+    "state": "completed",
+    "legacyAnchors": [
+      "student-adversary",
+      "attack-challenge"
+    ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+    "state": "completed",
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {
+        "paperId": "EP2004-0027",
+        "doi": "10.1007/978-3-540-27800-9_28",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL15797",
+        "doi": "10.1007/3-540-45682-1_32",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL18903",
+        "doi": "10.17487/rfc9380",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      }
+    ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+    "state": "completed",
         "sectionKey": "ring-sign",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "e51c811fc1aeab6677553e5a3b18059d4544973b",
+        "assets": [
+          {
+            "path": "assets/index-BiEj_FST.js",
+            "sha256": "1722f499051a9a09ffe10541bbdfa3492845beb2b8dde65b9e76f37c0e4af247"
+          },
+          {
+            "path": "assets/index-L7kaYwEv.css",
+            "sha256": "93dbdecafcb76a1ddfab099076c62bfff266956b9b3b486621f86cbb1a6dd019"
+          },
+          {
+            "path": "assets/runtime-DpIpo9Ge.js",
+            "sha256": "0d3213c20816f324d56ffcebcc9881680c08713b7ff261c4938c692e496504b8"
+          },
+          {
+            "path": "index.html",
+            "sha256": "4af16da7ed5be189ac4c39629ddeff27e67e82e40173c7f1f804178c1ceb9519"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "ring-sign-python-kit.zip",
+            "sha256": "00ebd3f0a354b0b32e698168c07651339eb64f00eacc2b8920b3864243efea78"
+          }
+        ]
+      },
+  "navigation": {
+    "layout": "sections",
+    "heroSelector": ".cl-hero",
+    "tabSelector": null,
+    "views": [],
+    "fullViewActiveSelector": null,
+    "exhibitsSelector": "main > section:not(#challenge-host), #challenge"
+  },
+  "componentRelease": "2026.12.10.1"
     },
     {
       "id": "shadow-vault",
@@ -2005,24 +2157,113 @@
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+    "state": "completed",
+    "legacyAnchors": [
+      "student-adversary",
+      "attack-challenge"
+    ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+    "state": "completed",
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {
+        "paperId": "CL12801",
+        "doi": null,
+        "officialUrl": "https://spectrum.library.concordia.ca/id/eprint/975074/",
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL12384",
+        "doi": "10.1515/popets-2017-0035",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL9704",
+        "doi": "10.2478/popets-2022-0039",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL18599",
+        "doi": "10.17487/rfc9106",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL18605",
+        "doi": "10.17487/rfc8439",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      }
+    ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+    "state": "completed",
         "sectionKey": "shadow-vault",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "a273636597affcc6409805ba6e99e45978666e76",
+        "assets": [
+          {
+            "path": "assets/index-B00t2iTS.js",
+            "sha256": "b43709a6a3f8f4c1f83d72a56ee7065e2d79f421e7160dcc96a836a5c247bc29"
+          },
+          {
+            "path": "assets/index-nxuvKDA6.css",
+            "sha256": "29462d95c811c559f52d3d7edc36614f2fbc7618f5a9533485f40e13030a3e1f"
+          },
+          {
+            "path": "assets/runtime-C0zbSvWU.js",
+            "sha256": "51d0a7fd5f983a99c9f91f938428885e8dec9fa7f452dcfc78542644959f94c7"
+          },
+          {
+            "path": "index.html",
+            "sha256": "24bc76d4ff6589a73ee8d8e14276ce39c6c6150e575a403a419d569dd7abac1b"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "shadow-vault-python-kit.zip",
+            "sha256": "dadd43aeb5adeee456642f7c12234b6eeaea100cf08fc2b8133e6dfe5b48b556"
+          },
+          {
+            "path": "shadow_vault_crypto_bg.wasm",
+            "sha256": "28a65310423411eebe452aded1a032d099dd95d87bd43ad8afbe02a6eecaedfc"
+          }
+        ]
+      },
+  "navigation": {
+    "layout": "tabs",
+    "heroSelector": ".cl-hero",
+    "tabSelector": "#tab-challenge",
+    "views": [],
+    "fullViewActiveSelector": null,
+    "exhibitsSelector": null
+  },
+  "componentRelease": "2026.12.10.1"
     },
     {
       "id": "split-point",
@@ -2037,24 +2278,103 @@
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+    "state": "completed",
+    "legacyAnchors": [
+      "student-adversary",
+      "attack-challenge"
+    ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+    "state": "completed",
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {
+        "paperId": "EP2018-0707",
+        "doi": "10.1145/2976749.2978429",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL16423",
+        "doi": "10.1007/978-3-642-55220-5_35",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL16425",
+        "doi": "10.1007/978-3-662-46803-6_12",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL19763",
+        "doi": "10.1109/SFCS.1995.492461",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      }
+    ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+    "state": "completed",
         "sectionKey": "split-point",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "a47be9d74854fb7da18bbbbee9648b32bb594231",
+        "assets": [
+          {
+            "path": "assets/index-Dg1Z4iWf.js",
+            "sha256": "f91e7f6bc6b55749919f4bdd981d94acd0259d2896c92b00b5d00fc864e50a06"
+          },
+          {
+            "path": "assets/index-DnOeJvFj.css",
+            "sha256": "1f30b767c9156a698d09082e8c9a488af122fc805280317535a2c38d68d15055"
+          },
+          {
+            "path": "assets/runtime-D5RaAmI4.js",
+            "sha256": "b369181316d0c99eda87b268d97bcff2eccb080f27deaa2e05292f94d96ad49b"
+          },
+          {
+            "path": "index.html",
+            "sha256": "c8a9eb4fce8149cc16aacab7ca5257b9f4fb6fb65ff692879add479932b5db99"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "split-point-python-kit.zip",
+            "sha256": "35ac611eb9a49d0c8dcfe2639c7bf4d37a58cce7ab96f49096641d50304d0423"
+          }
+        ]
+      },
+  "navigation": {
+    "layout": "sections",
+    "heroSelector": ".cl-hero",
+    "tabSelector": null,
+    "views": [],
+    "fullViewActiveSelector": null,
+    "exhibitsSelector": "main > section:not(#challenge-host), #challenge"
+  },
+  "componentRelease": "2026.12.10.1"
     },
     {
       "id": "stego-suite",
@@ -2069,14 +2389,48 @@
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+    "state": "completed",
+    "legacyAnchors": [
+      "student-adversary",
+      "attack-challenge"
+    ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+    "state": "completed",
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {
+        "paperId": "CL18608",
+        "doi": "10.1007/10719724_5",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL18616",
+        "doi": "10.1007/3-540-45496-9_21",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL29764",
+        "doi": "10.1007/978-1-4684-4730-9_5",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL27600",
+        "doi": "10.1109/TIFS.2012.2190402",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "ARX-1410.6656v1",
+        "doi": "10.48550/arXiv.1410.6656",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      }
+    ],
         "blocker": null
       },
       "accuracy": {
@@ -2084,9 +2438,60 @@
         "sectionKey": "stego-suite",
         "blocker": "The five-source cap is reached without a canonical catalog source that settles the live WOW-inspired and SRNet-class lineage claims. Substitute within the cap or remove/narrow that claim family; no sixth source may be opened."
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "b87d1448b71713a6974e0a204972651134ab5649",
+        "assets": [
+          {
+            "path": "assets/index-Dbj-q9dG.css",
+            "sha256": "4bc4f09ac8bf8d167466a444fbcdf0e3237e58d965b7381022857a2969277725"
+          },
+          {
+            "path": "assets/index-C-WPCY-S.js",
+            "sha256": "6388960fc02b80a008992697eb1b84f8755fff979954cbba36a6cad762c6b218"
+          },
+          {
+            "path": "assets/runtime-Ce0KW5V3.js",
+            "sha256": "c6567cb05d9bd14fc1b43b55a70f32819d39c085c6a4d49506a374fe95d0f944"
+          },
+          {
+            "path": "index.html",
+            "sha256": "c1402be6b21023d975dc26b197bf655538ddb8c98955c57eaeb9d0c4d3f36eb9"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "stego-suite-python-kit.zip",
+            "sha256": "c2e288adcf12ef2ef83b6c85436d687f97e8457503c3b88a829627d947acf9b3"
+          }
+        ]
+      },
+  "navigation": {
+    "layout": "sections",
+    "heroSelector": ".cl-hero",
+    "tabSelector": null,
+    "views": [],
+    "fullViewActiveSelector": null,
+    "exhibitsSelector": "main > section:not(#challenge-host), #challenge"
+  },
+  "componentRelease": "2026.12.10.1"
     },
     {
       "id": "subliminal-channels",
@@ -2101,24 +2506,109 @@
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+    "state": "completed",
+    "legacyAnchors": [
+      "student-adversary",
+      "attack-challenge"
+    ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+    "state": "completed",
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {
+        "paperId": "CL29764",
+        "doi": "10.1007/978-1-4684-4730-9_5",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL17081",
+        "doi": "10.1007/3-540-39799-x_5",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL17417",
+        "doi": "10.1007/3-540-48285-7_18",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL11487",
+        "doi": "10.6028/NIST.FIPS.186-5",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL21398",
+        "doi": "10.17487/RFC6979",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      }
+    ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+    "state": "completed",
         "sectionKey": "subliminal-channels",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "4e8d723d521e02dc16cb3527ce8f639f9efdd407",
+        "assets": [
+          {
+            "path": "assets/index-CyuhMLxU.css",
+            "sha256": "bcbea659027b408ff99d4cc6fdff1ec3ef00868488992a00c0a9fb45d5f755d0"
+          },
+          {
+            "path": "assets/index-BULyPGnD.js",
+            "sha256": "37b6b1cfbebb9b2cd090c289b9ba60b736442b163725403ce5ab13a4118c4260"
+          },
+          {
+            "path": "assets/runtime-BJQJYGAf.js",
+            "sha256": "650e7bd010869fccbfdb0548cbea00e6dc311ea53921aaebd9078446b4a2689a"
+          },
+          {
+            "path": "index.html",
+            "sha256": "d8e4e671ec682f3dcf5c10728db528cbf65ae13b19b57f1f9cb49c87710587f2"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "subliminal-channels-python-kit.zip",
+            "sha256": "c4e19559ddb0ccadfb1cedf4b1937b7fb6574beb4522fd69561ebc86c81165be"
+          }
+        ]
+      },
+  "navigation": {
+    "layout": "sections",
+    "heroSelector": ".cl-hero",
+    "tabSelector": null,
+    "views": [],
+    "fullViewActiveSelector": null,
+        "exhibitsSelector": "#workbench [id^=\"exhibit-\"], #challenge"
+  },
+  "componentRelease": "2026.12.10.1"
     },
     {
       "id": "subverted-cipher",
@@ -2133,24 +2623,109 @@
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+    "state": "completed",
+    "legacyAnchors": [
+      "student-adversary",
+      "attack-challenge"
+    ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+    "state": "completed",
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {
+        "paperId": "EP2014-0438",
+        "doi": "10.1007/978-3-662-44371-2_1",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL11485",
+        "doi": "10.6028/NIST.FIPS.197-upd1",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL11473",
+        "doi": "10.6028/NIST.SP.800-38A",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL11469",
+        "doi": "10.6028/NIST.SP.800-38D",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL21398",
+        "doi": "10.17487/RFC6979",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      }
+    ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+    "state": "completed",
         "sectionKey": "subverted-cipher",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "eef51f19f10ddbc16ea70e4b1b21c57fb2060a0d",
+        "assets": [
+          {
+            "path": "assets/index-BJKTMDR6.css",
+            "sha256": "8870c6a89f5146a506e8a262296b4f5c48265c4da18964f6b117c03d6d441a82"
+          },
+          {
+            "path": "assets/index-g1gYFLD0.js",
+            "sha256": "12bbb5dcb1f8f33d52b3d494a3e076c188a03410cb68bd1b7076c8c469d5a126"
+          },
+          {
+            "path": "assets/runtime-CJ98ksQt.js",
+            "sha256": "9d5a17614d6d4c5e0c4417f7f6b9ee97812bd956c04b2a3b623a548a887367bb"
+          },
+          {
+            "path": "index.html",
+            "sha256": "e5f9c06fab0c1d8ba56b26e00102fc033c31d82be75195f246cf6eb87d8144f4"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "subverted-cipher-python-kit.zip",
+            "sha256": "0515153528796da93b8eafa04a5504a0d42a188f990c4cd1d8d5476e4a41576d"
+          }
+        ]
+      },
+  "navigation": {
+    "layout": "tabs",
+    "heroSelector": ".cl-hero",
+    "tabSelector": "#tab-challenge",
+    "views": [],
+    "fullViewActiveSelector": null,
+    "exhibitsSelector": null
+  },
+  "componentRelease": "2026.12.10.1"
     },
     {
       "id": "token-tell",
@@ -2165,24 +2740,118 @@
       "tier": "A",
       "tierBasis": "distinguishing attack",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+    "state": "completed",
+    "legacyAnchors": [
+      "student-adversary",
+      "attack-challenge"
+    ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+    "state": "completed",
+    "sectionSelector": "#lecture-reading",
+    "papers": [
+      {
+        "paperId": "CL18617",
+        "doi": "10.1038/s41586-024-08025-4",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL9590",
+        "doi": null,
+        "officialUrl": "https://eprint.iacr.org/2023/763",
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "ARX-2306.04634v4",
+        "doi": "10.48550/arXiv.2306.04634",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL178",
+        "doi": null,
+        "officialUrl": "https://eprint.iacr.org/2026/804",
+        "crossrefCheckedOn": "2026-12-12"
+      },
+      {
+        "paperId": "CL11487",
+        "doi": "10.6028/NIST.FIPS.186-5",
+        "officialUrl": null,
+        "crossrefCheckedOn": "2026-12-12"
+      }
+    ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+    "state": "completed",
         "sectionKey": "token-tell",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "050612d6cfa7a9ab7c308355d0c875712f4e26ca",
+        "assets": [
+          {
+            "path": "assets/index-BFYXlUEY.css",
+            "sha256": "930b3160601aa9a187a694690fc84a8b8c83d43ebd67fb8e80d4aeaa31fc9edc"
+          },
+          {
+            "path": "assets/index-BQXhLsvY.js",
+            "sha256": "464615f4ad6601d281eb45c8eb4b124c59b07576b0c1353ade7496fa846241e7"
+          },
+          {
+            "path": "assets/runtime-DTKpfwE_.js",
+            "sha256": "c2ca1857847958c7439314433075190c34446a693b26f6bdfa660a8cbd45aeba"
+          },
+          {
+            "path": "index.html",
+            "sha256": "8cc4ec18bd64808fdf635623e01d94fbf7833926565cdad0e884ee1557f4b325"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          },
+          {
+            "path": "token-tell-python-kit.zip",
+            "sha256": "1438867432840e8e6ac3a2cf4ec7379626187915880b2ab511779291a4572859"
+          }
+        ]
+      },
+  "navigation": {
+    "layout": "sections",
+    "heroSelector": ".cl-hero",
+    "tabSelector": null,
+    "views": [
+      {
+        "name": "Demo",
+        "selector": ".mode-switch-option:nth-of-type(1)"
+      },
+      {
+        "name": "Full lab",
+        "selector": ".mode-switch-option:nth-of-type(2)"
+      }
+    ],
+    "fullViewActiveSelector": ".mode-switch-option:nth-of-type(2)[aria-pressed=\"true\"]",
+    "exhibitsSelector": "main > section, #challenge"
+  },
+  "componentRelease": "2026.12.10.1"
     },
     {
       "id": "aes-anatomy",

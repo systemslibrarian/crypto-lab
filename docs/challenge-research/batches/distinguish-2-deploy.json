@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "batch": "distinguish-2",
+  "labs": [
+    {
+      "id": "residue-gate",
+      "tier": "A",
+      "commit": "6b3ad530140b0bde69f6c4d37a5147470407d7df"
+    },
+    {
+      "id": "ring-sign",
+      "tier": "A",
+      "commit": "e51c811fc1aeab6677553e5a3b18059d4544973b"
+    },
+    {
+      "id": "shadow-vault",
+      "tier": "A",
+      "commit": "a273636597affcc6409805ba6e99e45978666e76"
+    },
+    {
+      "id": "split-point",
+      "tier": "A",
+      "commit": "a47be9d74854fb7da18bbbbee9648b32bb594231"
+    },
+    {
+      "id": "stego-suite",
+      "tier": "A",
+      "commit": "b87d1448b71713a6974e0a204972651134ab5649"
+    },
+    {
+      "id": "subliminal-channels",
+      "tier": "A",
+      "commit": "4e8d723d521e02dc16cb3527ce8f639f9efdd407"
+    },
+    {
+      "id": "subverted-cipher",
+      "tier": "A",
+      "commit": "eef51f19f10ddbc16ea70e4b1b21c57fb2060a0d"
+    },
+    {
+      "id": "token-tell",
+      "tier": "A",
+      "commit": "050612d6cfa7a9ab7c308355d0c875712f4e26ca"
+    }
+  ]
+}

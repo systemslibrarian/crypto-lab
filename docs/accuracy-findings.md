@@ -1,46 +1,107 @@
 # Literature accuracy findings — Challenge rollout
 
-Review begun 2026-12-10 and updated 2026-12-12. Nineteen labs have completed reviewed source dispositions and live verification. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks but their Accuracy tracks are blocked after direct upstream commits added primary-source claim families beyond the amended source cap. Nine other labs have explicit tested-claim or five-source-cap blockers, including the research-stage Stego Suite lineage blocker recorded below. The latest seven completed passes contain 11 fixed and 16 no-change findings; their 32 selected sources were verified through Crossref, with DataCite used after Crossref 404s for the arXiv DOIs. Required catalog tabs, top twenty candidates and prior findings were read for the prepared labs. Existing DOI selections stay pinned. Source findings and deployment evidence remain separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-12. Twenty-six labs now have completed source dispositions; Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the five-source cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. The second Distinguish batch used 36 selected source slots; Crossref verified registered DOIs and DataCite resolved the two expected arXiv 404s. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
 
 <!-- accuracy-lab: residue-gate -->
 ## Residue Gate
 
-Research-stage review at `fbd9713e7d91edbbd2d5e5871ba4b275fb9a7961`; implementation and live acceptance remain pending. Four selected sources were checked. The four prior catalog corrections are already present: computational confidentiality assumptions and the toy-modulus boundary, the unit condition for four Rabin roots, Blum–Goldwasser's ciphertext structure, and bit-packed/framing scope. Current disposition: **0 queued, 0 blocked, 4 no-change/already-fixed**. Final commit and live evidence will be added after implementation.
+Four selected sources were checked against the page at `4f247e00127c1f45572933ba8718304ac3e876ab`. The earlier corrections remain intact; the rollout adds the source-backed Challenge and reading without changing those claims.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| RG-01 | The toy modulus and confidentiality boundary in `README.md` and the Goldwasser–Micali exhibit. | CL18657; doi:10.1016/0022-0000(84)90070-9; §§4.4–6. | no-change | reason: The page already identifies its modulus as a classroom value and states the computational quadratic-residuosity assumption rather than unconditional confidentiality. |
+| RG-02 | The statement that a Rabin square has four roots in the attack exhibit. | CL18615; official MIT-LCS-TR-212; opening construction and reduction. | no-change | reason: The current claim is explicitly restricted to units modulo the two-prime Blum modulus, which is the condition needed by the reduction. |
+| RG-03 | Blum–Goldwasser ciphertext composition and final-state rewind in the stream exhibit. | CL22404; doi:10.1007/3-540-39568-7_23; Algorithms A/B and Decoding Lemma. | no-change | reason: The exhibit keeps masked payload blocks separate from the transmitted final state and uses the factors only for the documented rewind. |
+| RG-04 | Bit packing and framing scope in `README.md` and the stream exhibit. | CL22404; doi:10.1007/3-540-39568-7_23; How to Encode. | no-change | reason: The page labels its classroom payload and framing conventions rather than presenting them as a universal wire format. |
 
 <!-- accuracy-lab: ring-sign -->
 ## Ring Sign
 
-Research-stage review at `60c8be2462fccad520f3492be7b7485ca0dc8dc1`; implementation and live acceptance remain pending. Three findings are **in-progress**: hide the privileged signer selector in verifier view; replace field-shape/statistical-opacity prose with the construction's conditional computational claim; document the second cofactor multiplication as a teaching-profile compatibility choice because the pinned RFC 9380 call already clears it. Focus restoration is already fixed. No signature arithmetic or vector change is authorized.
+Three source discrepancies were fixed in `e51c811fc1aeab6677553e5a3b18059d4544973b`; the already-correct focus behavior was retained. Signature arithmetic and vectors are unchanged.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| RS-01 | Verifier view still exposed the privileged signer selector in `src/main.ts`, Exhibit 1. | EP2004-0027; doi:10.1007/978-3-540-27800-9_28; §§4.1–4.3. | fixed | commit: e51c811fc1aeab6677553e5a3b18059d4544973b gates every signer reveal behind the owner view and adds a browser regression. |
+| RS-02 | Field-shape language implied statistical opacity rather than conditional computational signer ambiguity in `src/main.ts`. | EP2004-0027; doi:10.1007/978-3-540-27800-9_28; §§5.1; CL15797; doi:10.1007/3-540-45682-1_32; §§1–2.1. | fixed | commit: e51c811fc1aeab6677553e5a3b18059d4544973b states the construction's model-scoped computational claim and separates it from the original ring-signature contrast. |
+| RS-03 | `src/ring.ts` applied an additional cofactor multiplication after the pinned hash-to-curve suite already cleared it. | CL18903; doi:10.17487/rfc9380; §§3, 7 and 8.5. | fixed | commit: e51c811fc1aeab6677553e5a3b18059d4544973b documents the retained multiplication as a teaching-profile compatibility choice; the arithmetic and vectors are unchanged. |
+| RS-04 | Exhibit focus restoration after rerender. | UI inspection alongside EP2004-0027's verifier-view boundary. | no-change | reason: The current renderer already restores focus to the initiating control, so the source pass retained the behavior and its browser assertion. |
 
 <!-- accuracy-lab: shadow-vault -->
 ## Shadow Vault
 
-Research-stage review at `4b7ecb5c71742c6e4728e2a5324fbd8c1f8c2a87`; implementation and live acceptance remain pending. Six findings are **in-progress**: align creation/open memory values; enforce the format's 1,361-byte 4 KiB capacity; remove delayed clipboard overwrite; narrow timing claims to a fixed valid-input derivation count; label the passphrase score a character-mix heuristic; and replace the invariant's statistical-indistinguishability claim with the exact tested file-shape properties. These do not authorize a format/vector change.
+All six source and interface discrepancies were fixed in `904747d88e5a20958b3b2ef21c58d0e851016bff`; the authenticated format and vectors are unchanged.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| SV-01 | Creation and opening exposed different accepted Argon2 memory values in `src/ui/encrypt.ts` and `src/ui/decrypt.ts`. | CL18599; doi:10.17487/rfc9106; inputs and recommended profiles. | fixed | commit: 904747d88e5a20958b3b2ef21c58d0e851016bff gives creation and opening the same accepted memory choices and pins them in tests. |
+| SV-02 | The UI understated the native plaintext capacity of the 4 KiB format. | CL12801; official Concordia NDSS 2013 version; §2 threat model; lab `SPEC.md` layout derivation. | fixed | commit: 904747d88e5a20958b3b2ef21c58d0e851016bff exposes the format-derived 1,361-byte capacity without changing the container. |
+| SV-03 | A delayed clipboard overwrite could destroy unrelated clipboard content after a copy action. | CL9704; doi:10.2478/popets-2022-0039; model and unified definition. | fixed | commit: 904747d88e5a20958b3b2ef21c58d0e851016bff removes the delayed destructive overwrite and keeps the storage-threat claim separate from clipboard behavior. |
+| SV-04 | Timing prose overreached beyond a fixed valid-input KDF count. | CL18599; doi:10.17487/rfc9106; Argon2 inputs/profiles; CL9704 threat-model boundary. | fixed | commit: 904747d88e5a20958b3b2ef21c58d0e851016bff scopes the statement to the fixed valid-input derivation count and disclaims broader constant-time behavior. |
+| SV-05 | The passphrase meter presented character-class variety as password strength. | CL18599; doi:10.17487/rfc9106; password input and cost parameters. | fixed | commit: 904747d88e5a20958b3b2ef21c58d0e851016bff relabels it as a character-mix heuristic and does not turn it into an entropy estimate. |
+| SV-06 | `INVARIANTS.md` called tested equal-size file-shape properties statistical indistinguishability. | CL12801; CL12384 doi:10.1515/popets-2017-0035; CL9704 doi:10.2478/popets-2022-0039; stated threat models. | fixed | commit: 904747d88e5a20958b3b2ef21c58d0e851016bff replaces the theorem-like claim with the exact byte length and shape invariants actually tested. |
 
 <!-- accuracy-lab: split-point -->
 ## Split Point
 
-Research-stage review at `8a023ed0d29878654417cc6f0059dd133e1f63c5`; implementation and live acceptance remain pending. All five prior findings are already fixed: verifiable-key admissibility versus answer integrity, per-server query units, exact reconstruction length checks, invalid-state clearing and focus retention. Current disposition: **0 queued, 0 blocked, 5 no-change/already-fixed**.
+Four selected sources were checked against `a0eab9c8c2cceb12d286e2feb6ce16bde57295f5`. All five prior corrections remain present, and the rollout did not alter the DPF or PIR arithmetic.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| SP-01 | Verifiable-FSS key admissibility versus server-answer integrity in the trust-boundary exhibit. | EP2018-0707; doi:10.1145/2976749.2978429; definitions and verifiable-key scope. | no-change | reason: The page already states that admissible client keys and authenticated server answers are separate properties. |
+| SP-02 | Units for the basic two-server XOR query in the query-scale exhibit. | CL19763; doi:10.1109/SFCS.1995.492461; §§2 and 3.1–3.3. | no-change | reason: The page reports one query bit per record per server, then separately reports combined traffic. |
+| SP-03 | Reconstruction length validation in the PIR implementation and scope list. | CL16423; doi:10.1007/978-3-642-55220-5_35; DPF definition and PIR reduction. | no-change | reason: The current XOR reconstruction rejects empty or unequal-length answers and preserves every byte of wider records. |
+| SP-04 | Corrected numeric input left a stale invalid state in the private-shelf controls. | CL16423 PIR reduction; current browser-state regression. | no-change | reason: Current main clears the stale invalid state when the value becomes valid and the rollout retains the regression test. |
+| SP-05 | Fetch completion could lose meaningful keyboard focus. | Current browser-state regression alongside the CL16423 interaction boundary. | no-change | reason: Current main retains focus on the initiating control after completion, and the rollout keeps that behavior covered. |
 
 <!-- accuracy-lab: stego-suite -->
 ## Stego Suite
 
-Research-stage review at `1bf0bb6002c80447e1c3d9881bad16651327c092`; implementation and live acceptance remain pending. Three corrections are **in-progress**: keyboard-operable file pickers; run-scoped chi-square wording; and preserving the precise parser result while naming lossy re-encoding only as one possible cause. The Accuracy track is **blocked** for the live “WOW-inspired” and “SRNet-class” lineage claims. Exact-title catalog searches did not find the canonical primary papers, and the five selected sources do not settle those attributions. The five-source cap was reached; no sixth source was opened. Decision needed: substitute a canonical source within the five or remove/narrow the unsettled lineage claims. Further reading and independent Challenge work may continue.
+Three ordinary corrections were fixed in `77b7fb45f0cda145720eeae323538c66e129f7e9`. The Accuracy track remains **blocked** for the two unsettled lineage claims; no sixth source was opened.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| SS-01 | Image pickers in `src/main.ts` were not keyboard operable. | CL18608; doi:10.1007/10719724_5; §§4.1–4.2; implementation accessibility inspection. | fixed | commit: 77b7fb45f0cda145720eeae323538c66e129f7e9 replaces pointer-only activation with keyboard-operable controls and browser coverage. |
+| SS-02 | The chi-square text could read as an inevitable image-level flag instead of one run-scoped statistic. | CL18608; doi:10.1007/10719724_5; §§4.1–4.2; ARX-1410.6656v1 doi:10.48550/arXiv.1410.6656; threshold/ROC discussion. | fixed | commit: 77b7fb45f0cda145720eeae323538c66e129f7e9 scopes the verdict to the measured run, statistic and selected operating point. |
+| SS-03 | A no-packet parser result was replaced by an over-specific lossy-reencoding explanation. | CL18616; doi:10.1007/3-540-45496-9_21; coefficient-domain construction and shrinkage. | fixed | commit: 77b7fb45f0cda145720eeae323538c66e129f7e9 preserves the precise parser outcome and names lossy re-encoding only as one possible cause. |
+| SS-04 | “WOW-inspired” and “SRNet-class” lineage claims in the adaptive-analysis exhibit. | CL27600; doi:10.1109/TIFS.2012.2190402; residual/model construction; five-source exact-title search record in `distinguish-2.md`. | blocked | decision: Substitute the canonical WOW or SRNet primary source within the five-source allowance, or remove/narrow the two lineage attributions; do not open a sixth source. |
+| SS-05 | The research-stage near-3/4 projection for the Python Challenge did not match the fixed carrier's measured pair-count outcome in `src/student-challenge.ts`. | CL18608; doi:10.1007/10719724_5; §§4.1–4.2; accepted game derivation in `distinguish-2.md`. | no-change | reason: The paper's reference-distribution interpretation is not a universal probability for this deterministic carrier. The page scopes its near-1 prediction to the implemented 64×64 cover, full-capacity preset and classroom threshold, while the corrected contract records the paired 400-trial check and preserves the exact one-half constant control. |
 
 <!-- accuracy-lab: subliminal-channels -->
 ## Subliminal Channels
 
-Research-stage review at `bb46b872adbe3d868ec387b3a6923391ef31569c`; implementation and live acceptance remain pending. Two findings are **in-progress**: identify the deterministic observer value as a property of one fixed illustrative signature; and display raw noble/browser outcomes so two rejections are not mislabeled as verifier disagreement. The existing “this channel, not every channel” qualification is retained.
+Two discrepancies were fixed in `df6d5e9c317193f77f496c9ec98c31af6801230e`; the existing channel-scope qualification remains correct.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| SC-01 | Deterministic mode presented the observer bit as a general algorithm result rather than the value of one fixed illustrative signature. | CL21398; doi:10.17487/RFC6979; §§1 and 3. | fixed | commit: df6d5e9c317193f77f496c9ec98c31af6801230e labels the bit as a property of that exact fixed-key, fixed-message signature. |
+| SC-02 | Two verifier rejections could be summarized as verifier disagreement. | CL11487; doi:10.6028/NIST.FIPS.186-5; ECDSA sign/verify procedures. | fixed | commit: df6d5e9c317193f77f496c9ec98c31af6801230e exposes the raw noble and WebCrypto results and reserves disagreement for unequal outcomes. |
+| SC-03 | Deterministic signing closes every possible subliminal channel. | CL17081; doi:10.1007/3-540-39799-x_5; security caveats; CL21398 §§1 and 3. | no-change | reason: The page already says deterministic signing removes this signer-choice channel only and explicitly retains message, key, metadata, timing and outside channels. |
 
 <!-- accuracy-lab: subverted-cipher -->
 ## Subverted Cipher
 
-Research-stage review at `4d4e26b9b9be58e09056ee68ab55ccfba6bbdf9c`; implementation and live acceptance remain pending. Three findings are **in-progress**: state CTR's complete counter-block uniqueness requirement; identify the historical 2001 AES vector, current 2023 standard and McGrew–Viega GCM source; and distinguish exact byte equality from decoded display. No primitive or KAT changes are authorized.
+Three source discrepancies were fixed in `94ade4ab10cfbc80f31f53b9ef9ed930b2a3b91e`; the follow-up evidence commit `c7debe6f8fcc56b92bfcdae6fd5d02c59d6441db` changes no page claim or primitive.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| AS-01 | Honest CTR prose described only a random initial value, omitting uniqueness of every counter block under a key. | CL11473; doi:10.6028/NIST.SP.800-38A; §6.5 and Appendix B. | fixed | commit: 94ade4ab10cfbc80f31f53b9ef9ed930b2a3b91e states the full counter-block uniqueness condition before describing the lab's random initial block. |
+| AS-02 | Reference prose conflated the historical 2001 AES example, the current 2023 AES standard and GCM's origin. | CL11485; doi:10.6028/NIST.FIPS.197-upd1; CL11469; doi:10.6028/NIST.SP.800-38D. | fixed | commit: 94ade4ab10cfbc80f31f53b9ef9ed930b2a3b91e identifies the historical Appendix C.1 example, current standard and McGrew–Viega GCM source separately. |
+| AS-03 | Exact plaintext-byte equality was presented as though it were the decoded text display. | CL11473; doi:10.6028/NIST.SP.800-38A; CTR inverse operation. | fixed | commit: 94ade4ab10cfbc80f31f53b9ef9ed930b2a3b91e distinguishes the byte comparison that owns the verdict from the lossy human-readable `TextDecoder` preview. |
 
 <!-- accuracy-lab: token-tell -->
 ## Token Tell
 
-Research-stage review at `ffd4483fb6eb6ec903c9c34eb78da0a859438b17`; implementation and live acceptance remain pending. Six findings are **in-progress**: identify canonical claim bytes as the signed input; show assertion checks unavailable when no manifest exists; distinguish no local manifest from no possible provenance; scope the classroom detector away from commercial authentication; update the October 2026 non-text detector availability; and bind asynchronous signing results to the submitted text snapshot. CL178's C2PA 2.2/selected-validator setting is a recorded no-change boundary, not a claim about the current standard or classroom JSON.
+Six discrepancies and one asynchronous result race were fixed in `0a7eaf95d29b6127f203e5157672dbd5a43e9083`. CL178's selected C2PA 2.2 setting remains an explicit no-change boundary.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+|---|---|---|---|---|
+| TT-01 | Act V said the raw asset hash was signed, while the lab signs canonical claim bytes. | CL178; official ePrint 2026/804; signed-claim and validator scope. | fixed | commit: 0a7eaf95d29b6127f203e5157672dbd5a43e9083 names the canonical claim as the signed input and retains the asset hash as a claim field. |
+| TT-02 | Assertion checks displayed passing-looking zero counts when no manifest was present. | CL178; official ePrint 2026/804; provenance verification analysis. | fixed | commit: 0a7eaf95d29b6127f203e5157672dbd5a43e9083 displays assertion checks as unavailable when there is no manifest. |
+| TT-03 | “No manifest” could be read as no provenance existing anywhere. | CL178; official ePrint 2026/804; stated system and implementation scope. | fixed | commit: 0a7eaf95d29b6127f203e5157672dbd5a43e9083 says no attached local manifest and does not infer the absence of every external provenance record. |
+| TT-04 | The classroom detector comparison could be read as authenticating commercial or vendor/model output. | CL18617; doi:10.1038/s41586-024-08025-4; construction/evaluation; ARX-2306.04634v4 doi:10.48550/arXiv.2306.04634; threat model and removal study. | fixed | commit: 0a7eaf95d29b6127f203e5157672dbd5a43e9083 states that this configured classroom detector cannot authenticate commercial watermarks or general AI authorship. |
+| TT-05 | Act VII and `docs/MATH.md` retained an outdated October 2026 non-text detector availability statement. | CL18617 construction scope; current official product-availability record checked 2026-12-12. | fixed | commit: 0a7eaf95d29b6127f203e5157672dbd5a43e9083 records the December 2026 English image/video/audio availability and says no public detection algorithm is supplied. |
+| TT-06 | Async signing could apply a passing signature result to text edited during the operation. | CL11487; doi:10.6028/NIST.FIPS.186-5; signature generation and verification input binding. | fixed | commit: 0a7eaf95d29b6127f203e5157672dbd5a43e9083 snapshots the submitted text, disables both text inputs while signing and retires any stale result; a browser regression owns the race. |
+| TT-07 | CL178 studies C2PA 2.2 and selected validators, while this lab uses a bounded classroom JSON model. | CL178; official ePrint 2026/804; abstract and implementation scope. | no-change | reason: The reading note and page explicitly identify the paper's version/validator setting and do not transfer every implementation finding to the current standard or toy JSON. |
 
 <!-- accuracy-lab: hidden-bit -->
 ## Hidden Bit

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "batch": "search-2-implementation-1",
+  "labs": [
+    {
+      "id": "corrupted-oracle",
+      "tier": "B",
+      "commit": "34e0e3f0f7e2d3aa793fa71d980b4b9215c28a49"
+    },
+    {
+      "id": "dead-sea-cipher",
+      "tier": "A",
+      "commit": "f1fd4f11bac3f2989680d2dfb789b8a967d95685"
+    },
+    {
+      "id": "dedup-vault",
+      "tier": "A",
+      "commit": "1c305575e7c47f367a71a90e27a8e5c572eb1e6b"
+    },
+    {
+      "id": "dkg-gate",
+      "tier": "B",
+      "commit": "f2019153e30bd3f74234d1ba9ea194edd4b7135e"
+    },
+    {
+      "id": "drbg-arena",
+      "tier": "B",
+      "commit": "1a7a896977ff45da2d12fd93df9a8be55a2028c9"
+    }
+  ]
+}

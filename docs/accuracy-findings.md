@@ -616,11 +616,11 @@ Research baseline `795bf8d5cf89f26c7c2b6919cd37017274ef3114`. Five sources were 
 <!-- accuracy-lab: corrupted-oracle -->
 ## Corrupted Oracle
 
-Research baseline `df3f5d7084b410fdffae2fe295da2df7b909ac7f`. Five sources were selected. Current state: **0 fixed, 0 blocked, 1 planned-fix and 3 no-change**.
+Research baseline `df3f5d7084b410fdffae2fe295da2df7b909ac7f`. Five sources were selected. Current state: **1 fixed, 0 blocked and 3 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| CO-01 | The “same construction” is behind OpenBSD `arc4random` and Linux `getrandom`; `src/ui/panels.ts`. | CL11482, doi:10.6028/NIST.SP.800-90Ar1; the page's own ChaCha20-based teaching construction. | planned-fix | replace with accurate educational ChaCha20-based-design wording; do not equate OS interfaces with this implementation. |
+| CO-01 | The “same construction” is behind OpenBSD `arc4random` and Linux `getrandom`; `src/ui/panels.ts`. | CL11482, doi:10.6028/NIST.SP.800-90Ar1; the page's own ChaCha20-based teaching construction. | fixed | commit: f389e52371cc2dc8e5c9678fa0df37e53d381a0b — replaced the OS-interface equivalence with wording scoped to this educational ChaCha20-based generator. |
 | CO-02 | Two truncated outputs plus the demonstration trapdoor recover the next block in the continuous toy model. | CL283, official ePrint 2007/048; CL11482, historical Dual EC context. | no-change | reason: keep the exact continuous-model/truncation contract and distinguish it from a full historical DRBG request lifecycle. |
 | CO-03 | A fresh successful reseed leaves the stolen-state prediction valid. | CL11360, doi:10.1145/2660267.2660377; CL11482; CL7161, doi:10.1007/978-3-032-01901-1_15. | no-change | reason: the planned control correctly invalidates stale state after hidden fresh entropy and does not import stronger recovery claims from different DRBG models. |
 | CO-04 | HMAC proof scope supplies a universal implementation guarantee. | ARX-1708.08542v1, doi:10.1145/3133956.3133974. | no-change | reason: preserve proof assumptions and keep KATs, implementation state continuity and side channels separate. |
@@ -628,25 +628,25 @@ Research baseline `df3f5d7084b410fdffae2fe295da2df7b909ac7f`. Five sources were 
 <!-- accuracy-lab: dead-sea-cipher -->
 ## Dead Sea Cipher
 
-Research baseline `1c7ebd4fc4e940967b77cd1847ee0dd6a635cafb`. Five sources were selected. Current state: **0 fixed, 0 blocked, 4 planned-fix and 1 no-change**.
+Research baseline `1c7ebd4fc4e940967b77cd1847ee0dd6a635cafb`. Five sources were selected. Current state: **4 fixed, 0 blocked and 1 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| DSC-01 | Kasiski analysis “recovers” a period; explanatory prose. | ARX-1912.04519v1, doi:10.48550/arXiv.1912.04519. | planned-fix | say candidate/probable period and keep confirmation separate. |
-| DSC-02 | AES and GCM are interchangeable construction names. | CL11485 and CL11469, doi:10.6028/NIST.FIPS.197-upd1 and doi:10.6028/NIST.SP.800-38D. | planned-fix | separate the AES block cipher from GCM authenticated encryption. |
-| DSC-03 | An authentication tag is a “checksum you can't forge”; `src/main.ts`. | CL11469. | planned-fix | describe authenticity under the construction/key assumptions without an absolute non-forgeability claim. |
-| DSC-04 | One AES mode uniformly secures HTTPS, disk encryption and messaging. | CL11485 and CL11469. | planned-fix | separate applications and modes; remove the unsupported XTS family rather than opening a sixth source. |
+| DSC-01 | Kasiski analysis “recovers” a period; explanatory prose. | ARX-1912.04519v1, doi:10.48550/arXiv.1912.04519. | fixed | commit: d33d9269715b56de4330dc9845772543e0f935e3 — labels the period and key as candidates and keeps confirmation separate. |
+| DSC-02 | AES and GCM are interchangeable construction names. | CL11485 and CL11469, doi:10.6028/NIST.FIPS.197-upd1 and doi:10.6028/NIST.SP.800-38D. | fixed | commit: d33d9269715b56de4330dc9845772543e0f935e3 — separates the AES block cipher from the GCM authenticated-encryption construction. |
+| DSC-03 | An authentication tag is a “checksum you can't forge”; `src/main.ts`. | CL11469. | fixed | commit: d33d9269715b56de4330dc9845772543e0f935e3 — scopes authenticity to the key, nonce and construction assumptions without an absolute claim. |
+| DSC-04 | One AES mode uniformly secures HTTPS, disk encryption and messaging. | CL11485 and CL11469. | fixed | commit: d33d9269715b56de4330dc9845772543e0f935e3 — separates application and mode choices and removes the unsupported XTS claim family. |
 | DSC-05 | Classical substitution/transposition analysis is evidence that modern AES is weak. | TP021 and TP023. | no-change | reason: retain the explicit historical/toy-versus-modern boundary. |
 
 <!-- accuracy-lab: dedup-vault -->
 ## Dedup Vault
 
-Research baseline `d89841384f0a53832e9e0b64b47d837429d15cd3`. Five sources were selected. Current state: **0 fixed, 0 blocked, 2 planned-fix and 3 no-change**.
+Research baseline `d89841384f0a53832e9e0b64b47d837429d15cd3`. Five sources were selected. Current state: **2 fixed, 0 blocked and 3 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| DV-01 | Deduplication leakage is only ciphertext equality and length. | CL541, official ePrint 2012/631; CL317, official ePrint 2013/429. | planned-fix | also name upload timing, reference-count and deletion metadata where the page discusses leakage. |
-| DV-02 | A per-principal VOPRF limit proves secrecy. | CL18902, doi:10.17487/RFC9497; CL9749, doi:10.1145/2664168.2664169. | planned-fix | state that the limit delays online guessing and depends on identity/epoch enforcement; it is not a secrecy proof. |
+| DV-01 | Deduplication leakage is only ciphertext equality and length. | CL541, official ePrint 2012/631; CL317, official ePrint 2013/429. | fixed | commit: 59a22bf45ff87f2df97df20a936449b4a484f660 — names upload timing, reference-count and deletion metadata alongside equality and length. |
+| DV-02 | A per-principal VOPRF limit proves secrecy. | CL18902, doi:10.17487/RFC9497; CL9749, doi:10.1145/2664168.2664169. | fixed | commit: 59a22bf45ff87f2df97df20a936449b4a484f660 — scopes the limit to delaying online guesses under modeled identity and epoch enforcement. |
 | DV-03 | Local deterministic MLE resists a public low-entropy dictionary. | CL541. | no-change | reason: the Challenge is intended to demonstrate exact enumeration in that declared dictionary. |
 | DV-04 | Proof of ownership provides confidentiality. | EP2011-0207, doi:10.1145/2046707.2046765. | no-change | reason: keep ownership authorization and confidentiality separate. |
 | DV-05 | A threshold/distributed server removes every compromise mode. | CL9749. | no-change | reason: present it as an alternative trust/failure distribution, not a universal cure. |
@@ -666,12 +666,12 @@ Research baseline `2677c82cadf393dc45e7e763299afd8a4c99ac5e`. Five sources were 
 <!-- accuracy-lab: dkg-gate -->
 ## DKG Gate
 
-Research baseline `6c285a29490a4f8a9639ca38256e00d9d2ad3302`. Five sources were selected. Current state: **0 fixed, 0 blocked, 2 planned-fix and 2 no-change**.
+Research baseline `6c285a29490a4f8a9639ca38256e00d9d2ad3302`. Five sources were selected. Current state: **2 fixed, 0 blocked and 2 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| DKG-01 | `1-(15/16)^16` is an exact theorem for all subsets. | CL5039, official ePrint 2026/042; the lab's candidate construction. | planned-fix | label the expression as an independence heuristic and report the measured authoritative ceremony result separately. |
-| DKG-02 | GJKR, Joint-Feldman and Pedersen DKG are interchangeable. | CL5039, official ePrint 2026/042; EP2012-0377, official ePrint 2012/377. | planned-fix | name the abstraction used by the page and preserve protocol-specific assumptions. |
+| DKG-01 | `1-(15/16)^16` is an exact theorem for all subsets. | CL5039, official ePrint 2026/042; the lab's candidate construction. | fixed | commit: 550da7ecd23bc143a92ab8d763a69d8d65f48a8e — labels the expression as an independence heuristic and keeps the measured ceremony result separate. |
+| DKG-02 | GJKR, Joint-Feldman and Pedersen DKG are interchangeable. | CL5039, official ePrint 2026/042; EP2012-0377, official ePrint 2012/377. | fixed | commit: 550da7ecd23bc143a92ab8d763a69d8d65f48a8e — names the page's Joint-Feldman teaching ceremony and GJKR-shaped hiding comparison without conflating protocols. |
 | DKG-03 | UC/adaptive security follows automatically from the classroom ceremony. | EP2004-0124 and CL5901. | no-change | reason: keep these as separate model/future-work results. |
 | DKG-04 | Lattice DKG directly proves the Ristretto implementation. | CL6670, official ePrint 2025/1946. | no-change | reason: treat it as a distinct construction family. |
 
@@ -702,13 +702,13 @@ Research baseline `46bd7cbc81934b9e5750480c017c8615a75524b0`. Five sources were 
 <!-- accuracy-lab: drbg-arena -->
 ## DRBG Arena
 
-Research baseline `b1af1969c75bc143dc6c64b68d5e3ce4f52c10b9`. Five sources were selected. Current state: **0 fixed, 0 blocked, 5 planned-fix and 1 no-change**.
+Research baseline `b1af1969c75bc143dc6c64b68d5e3ce4f52c10b9`. Five sources were selected. Current state: **5 fixed, 0 blocked and 1 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| DA-01 | Hash_DRBG is universally the “simplest constrained” choice. | CL11482, doi:10.6028/NIST.SP.800-90Ar1. | planned-fix | remove the universal ranking and describe the particular mechanism. |
-| DA-02 | Statistical output tests are raw entropy-source health tests. | CL1003, official ePrint 2017/336; CL11467, doi:10.6028/NIST.SP.800-90B. | planned-fix | separate source health testing from post-output diagnostics. |
-| DA-03 | Passing many correlated tests provides independent evidence each time. | CL1003, official ePrint 2017/336. | planned-fix | name diagnostic correlation and finite-sample limits. |
-| DA-04 | Batching has no state-compromise or side-channel boundary. | CL11482. | planned-fix | add the no-batching/state-exposure and implementation-side-channel caveat. |
-| DA-05 | “Good randomness quality” follows from a byte-frequency display. | CL18624, doi:10.1002/j.1538-7305.1948.tb01338.x; CL1003, official ePrint 2017/336. | planned-fix | say empirical byte-frequency behavior and retain the non-certification warning. |
+| DA-01 | Hash_DRBG is universally the “simplest constrained” choice. | CL11482, doi:10.6028/NIST.SP.800-90Ar1. | fixed | commit: 6bc747dbfa3cc83e874110fb09c018486bc2cce1 — removes the universal ranking and describes the construction's particular mechanism. |
+| DA-02 | Statistical output tests are raw entropy-source health tests. | CL1003, official ePrint 2017/336; CL11467, doi:10.6028/NIST.SP.800-90B. | fixed | commit: 6bc747dbfa3cc83e874110fb09c018486bc2cce1 — separates entropy-source health testing from post-output diagnostics. |
+| DA-03 | Passing many correlated tests provides independent evidence each time. | CL1003, official ePrint 2017/336. | fixed | commit: 6bc747dbfa3cc83e874110fb09c018486bc2cce1 — names correlation and finite-sample limits. |
+| DA-04 | Batching has no state-compromise or side-channel boundary. | CL11482. | fixed | commit: 6bc747dbfa3cc83e874110fb09c018486bc2cce1 — records state-exposure and implementation-side-channel boundaries. |
+| DA-05 | “Good randomness quality” follows from a byte-frequency display. | CL18624, doi:10.1002/j.1538-7305.1948.tb01338.x; CL1003, official ePrint 2017/336. | fixed | commit: 6bc747dbfa3cc83e874110fb09c018486bc2cce1 — describes empirical byte-frequency behavior and preserves the non-certification warning. |
 | DA-06 | The 7.81 value is a proof of entropy. | CL1003, official ePrint 2017/336. | no-change | reason: preserve the existing sample-size explanation and explicitly deny certification. |

@@ -103,8 +103,18 @@ Recover the key, plaintext or secret named in the task.
 - [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/#challenge) Intermediate
 - [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/#challenge) Advanced
 - [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/#challenge) Intermediate
+- [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/#challenge) Beginner
+- [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/#challenge) Advanced
 - [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
+
+### Predict
+
+Make a prediction, run the experiment and explain the result.
+
+- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/#challenge) Advanced
+- [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/#challenge) Advanced
+- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/#challenge) Advanced
 
 ### Build
 

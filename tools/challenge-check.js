@@ -356,7 +356,14 @@ async function checkOwnPanel(page, lab, release) {
   const nav = lab.navigation;
   if (nav.layout === 'tabs') {
     const tab = page.locator(nav.tabSelector);
-    insist(await tab.getAttribute('aria-selected') === 'true' && await tab.getAttribute('aria-controls') === 'challenge', 'TAB-ACTIVATION', 'Deep links must activate the actual Challenge tab.');
+    insist(await tab.evaluate((node) => {
+      const controlledId = node.getAttribute('aria-controls');
+      const controlled = controlledId ? document.getElementById(controlledId) : null;
+      const challenge = document.getElementById('challenge');
+      return node.getAttribute('aria-selected') === 'true'
+        && !!controlled && !!challenge
+        && (controlled === challenge || controlled.contains(challenge));
+    }), 'TAB-ACTIVATION', 'Deep links must activate a tab whose declared controlled region is Challenge or contains it.');
     // Existing exhibit tabs retain their visible ordinal (for example 09).
     // Validate the authored accessible label, not CSS text-transform (some
     // lab themes render the same "Challenge" text in uppercase).

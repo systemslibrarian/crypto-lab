@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "5bba22457f70e1dd9d4f91b41e632f4aea478e03",
+    "mapBlob": "81e9fba85065f37e51ffaeae6bb257e89d809800",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -2860,26 +2860,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-aes-anatomy/",
       "order": 27,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "aes-anatomy",
-        "blocker": null
+        "blocker": "The five-source cap excludes the primary sources needed to settle the live TLS RFC 9846 and July 2026 modified-seven-round AES claim families; decide whether to remove those claims from scope or substitute sources within the cap."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -2892,26 +2892,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-air-stream/",
       "order": 28,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "air-stream",
-        "blocker": null
+        "blocker": "The five-source cap excludes the governing 3GPP source needed to settle the live Release 20 and withdrawal history; decide whether to remove that history from scope or substitute the official source within the cap."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -2924,26 +2924,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ascon/",
       "order": 29,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "ascon",
-        "blocker": null
+        "blocker": "The five-source cap excludes the primary Grain and GPU papers needed to settle their live README claim families; decide whether to remove those claims from scope or substitute sources within the cap."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -2956,26 +2956,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-attribute-gate/",
       "order": 30,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Build",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "attribute-gate",
-        "blocker": null
+        "blocker": "The five-source cap excludes the governing encoding source needed to settle the live leading-U+FEFF claim family; decide whether to remove that claim from scope or substitute the source within the cap."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -2988,8 +2988,8 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-babel-hash/",
       "order": 31,
       "mapKind": "GAME-SEARCH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Forge",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "forgery / integrity attack",
@@ -2999,7 +2999,7 @@
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
@@ -3141,24 +3141,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-biham-lens/",
       "order": 33,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "biham-lens",
         "blocker": null
       },
@@ -3173,24 +3173,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/",
       "order": 34,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Build",
       "level": "Intermediate",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "bitcoin-wallet",
         "blocker": null
       },
@@ -3205,24 +3205,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-broken-trust/",
       "order": 35,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "broken-trust",
         "blocker": null
       },
@@ -3354,24 +3354,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/",
       "order": 37,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "ciphertext-mirror",
         "blocker": null
       },
@@ -3386,24 +3386,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-cold-boot/",
       "order": 38,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "cold-boot",
         "blocker": null
       },

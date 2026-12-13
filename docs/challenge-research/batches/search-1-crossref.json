@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "batch": "search-1",
+  "checkedOn": "2026-12-13",
+  "papers": [
+    {
+      "lab": "aes-anatomy",
+      "paperId": "CL11485",
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "expected": {
+        "title": "Advanced Encryption Standard (AES)",
+        "authors": ["National Institute of Standards and Technology (US)"],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "year": 2023
+      },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication page supplies the FIPS 197 Update 1 series metadata omitted by Crossref."
+    },
+    {
+      "lab": "aes-anatomy",
+      "paperId": "CL18852",
+      "doi": "10.1007/3-540-46035-7_7",
+      "expected": {
+        "title": "AES and the Wide Trail Design Strategy",
+        "authors": ["Joan Daemen", "Vincent Rijmen"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "108-109",
+        "year": 2002
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "aes-anatomy",
+      "paperId": "CL4297",
+      "officialUrl": "https://eprint.iacr.org/2010/440",
+      "officialVerification": "The IACR ePrint record identifies Christophe Giraud and Adrian Thillard, the exact title, and report 2010/440; no DOI is asserted."
+    },
+    {
+      "lab": "aes-anatomy",
+      "paperId": "CL192",
+      "doi": "10.46586/tches.v2018.i3.547-572",
+      "expected": {
+        "title": "SIFA: Exploiting Ineffective Fault Inductions on Symmetric Cryptography",
+        "authors": ["Christoph Dobraunig", "Maria Eichlseder", "Thomas Korak", "Stefan Mangard", "Florian Mendel", "Robert Primas"],
+        "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+        "volume": null,
+        "issue": null,
+        "pages": "547-572",
+        "year": 2018
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "aes-anatomy",
+      "paperId": "CL1087",
+      "doi": "10.46586/tches.v2025.i3.693-716",
+      "expected": {
+        "title": "Practical Opcode-based Fault Attack on AES-NI",
+        "authors": ["Xue Gong", "Xin Zhang", "Qianmei Wu", "Fan Zhang", "Junge Xu", "Qingni Shen", "Zhi Zhang"],
+        "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+        "volume": "2025",
+        "issue": "3",
+        "pages": "693-716",
+        "year": 2025
+      }
+    },
+    {
+      "lab": "air-stream",
+      "paperId": "ARX-2208.06593v1",
+      "doi": "10.1007/978-3-319-01854-6_51",
+      "expected": {
+        "title": "Analysis and Implementation of the SNOW 3G Generator Used in 4G/LTE Systems",
+        "authors": ["J. Molina-Gil", "P. Caballero-Gil", "C. Caballero-Gil", "Amparo Fúster-Sabater"],
+        "venue": "Advances in Intelligent Systems and Computing",
+        "volume": null,
+        "issue": null,
+        "pages": "499-508",
+        "year": 2014
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "air-stream",
+      "paperId": "CL11473",
+      "doi": "10.6028/NIST.SP.800-38A",
+      "expected": {
+        "title": "Recommendation for block cipher modes of operation :",
+        "authors": ["M J Dworkin"],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "year": 2001
+      },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication page supplies the SP 800-38A series metadata omitted by Crossref."
+    },
+    {
+      "lab": "air-stream",
+      "paperId": "EP2012-0425",
+      "doi": "10.1007/978-3-642-34704-7_20",
+      "expected": {
+        "title": "The Stream Cipher Core of the 3GPP Encryption Standard 128-EEA3: Timing Attacks and Countermeasures",
+        "authors": ["Gautham Sekar"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "269-288",
+        "year": 2012
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "air-stream",
+      "paperId": "CL2081",
+      "doi": "10.46586/tosc.v2019.i3.1-42",
+      "expected": {
+        "title": "A new SNOW stream cipher called SNOW-V",
+        "authors": ["Patrik Ekdahl", "Thomas Johansson", "Alexander Maximov", "Jing Yang"],
+        "venue": "IACR Transactions on Symmetric Cryptology",
+        "volume": null,
+        "issue": null,
+        "pages": "1-42",
+        "year": 2019
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "air-stream",
+      "paperId": "EP2021-1439",
+      "officialUrl": "https://eprint.iacr.org/2021/1439",
+      "officialVerification": "The IACR ePrint record identifies the design-team addendum and report 2021/1439; no DOI is asserted."
+    },
+    {
+      "lab": "ascon",
+      "paperId": "CL18888",
+      "doi": "10.6028/NIST.SP.800-232",
+      "expected": {
+        "title": "Ascon-based lightweight cryptography standards for constrained devices :",
+        "authors": ["Meltem Sönmez Turan", "Kerry A McKay", "Donghoon Chang", "Jinkeon Kang", "John Kelsey"],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "year": 2025
+      },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication page supplies the SP 800-232 series metadata omitted by Crossref."
+    },
+    {
+      "lab": "ascon",
+      "paperId": "CL010",
+      "doi": "10.46586/tosc.v2025.i1.138-210",
+      "expected": {
+        "title": "SoK: Security of the Ascon Modes",
+        "authors": ["Charlotte Lefevre", "Bart Mennink"],
+        "venue": "IACR Transactions on Symmetric Cryptology",
+        "volume": "2025",
+        "issue": "1",
+        "pages": "138-210",
+        "year": 2025
+      }
+    },
+    {
+      "lab": "ascon",
+      "paperId": "CL1372",
+      "doi": "10.46586/tosc.v2022.i4.120-144",
+      "expected": {
+        "title": "Practical Cube Attack against Nonce-Misused Ascon",
+        "authors": ["Jules Baudrin", "Anne Canteaut", "Léo Perrin"],
+        "venue": "IACR Transactions on Symmetric Cryptology",
+        "volume": null,
+        "issue": null,
+        "pages": "120-144",
+        "year": 2022
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "ascon",
+      "paperId": "CL3053",
+      "officialUrl": "https://eprint.iacr.org/2023/1598",
+      "officialVerification": "The IACR ePrint record identifies Léo Weissbart and Stjepan Picek, the exact title, and report 2023/1598; no DOI is asserted."
+    },
+    {
+      "lab": "ascon",
+      "paperId": "CL088",
+      "officialUrl": "https://eprint.iacr.org/2026/1160",
+      "officialVerification": "The IACR ePrint record identifies the exact committing-attacks paper and report 2026/1160; no DOI is asserted."
+    },
+    {
+      "lab": "attribute-gate",
+      "paperId": "EP2017-0807",
+      "doi": "10.1145/3133956.3134014",
+      "expected": {
+        "title": "FAME",
+        "authors": ["Shashank Agrawal", "Melissa Chase"],
+        "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "665-682",
+        "year": 2017
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "attribute-gate",
+      "paperId": "CL328",
+      "doi": "10.1145/3658644.3670321",
+      "expected": {
+        "title": "FABESA: Fast (and Anonymous) Attribute-Based Encryption under Standard Assumption",
+        "authors": ["Long Meng", "Liqun Chen", "Yangguang Tian", "Mark Manulis"],
+        "venue": "Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "4688-4702",
+        "year": 2024
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "attribute-gate",
+      "paperId": "EP2015-0016",
+      "doi": "10.1007/978-3-662-47854-7_19",
+      "expected": {
+        "title": "Efficient Statically-Secure Large-Universe Multi-Authority Attribute-Based Encryption",
+        "authors": ["Yannis Rouselakis", "Brent Waters"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "315-332",
+        "year": 2015
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "attribute-gate",
+      "paperId": "EP2013-0762",
+      "doi": "10.1016/j.tcs.2016.12.027",
+      "expected": {
+        "title": "Self-updatable encryption: Time constrained access control with hidden attributes and better efficiency",
+        "authors": ["Kwangsu Lee", "Seung Geol Choi", "Dong Hoon Lee", "Jong Hwan Park", "Moti Yung"],
+        "venue": "Theoretical Computer Science",
+        "volume": "667",
+        "issue": null,
+        "pages": "51-92",
+        "year": 2017
+      },
+      "crossrefMissing": ["issue"]
+    },
+    {
+      "lab": "attribute-gate",
+      "paperId": "CL19554",
+      "doi": "10.1109/SP.2007.11",
+      "expected": {
+        "title": "Ciphertext-Policy Attribute-Based Encryption",
+        "authors": ["John Bethencourt", "Amit Sahai", "Brent Waters"],
+        "venue": "2007 IEEE Symposium on Security and Privacy (SP '07)",
+        "volume": null,
+        "issue": null,
+        "pages": "321-334",
+        "year": 2007
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "CL18621",
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "expected": {
+        "title": "Secure hash standard",
+        "authors": ["National Institute of Standards and Technology (US)"],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "year": 2015
+      },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication page supplies the FIPS 180-4 series metadata omitted by Crossref."
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "CL18620",
+      "doi": "10.6028/NIST.FIPS.202",
+      "expected": {
+        "title": "SHA-3 standard :",
+        "authors": ["National Institute of Standards and Technology (US)"],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "year": 2015
+      },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication page supplies the FIPS 202 series metadata omitted by Crossref."
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "EP2006-0043",
+      "doi": "10.1007/s00145-014-9185-x",
+      "expected": {
+        "title": "New Proofs for NMAC and HMAC: Security without Collision Resistance",
+        "authors": ["Mihir Bellare"],
+        "venue": "Journal of Cryptology",
+        "volume": "28",
+        "issue": "4",
+        "pages": "844-878",
+        "year": 2015
+      }
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "EP2009-0177",
+      "doi": "10.1007/978-3-642-01001-9_22",
+      "expected": {
+        "title": "Salvaging Merkle-Damgård for Practical Applications",
+        "authors": ["Yevgeniy Dodis", "Thomas Ristenpart", "Thomas Shrimpton"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "371-388",
+        "year": 2009
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "babel-hash",
+      "paperId": "CL5581",
+      "officialUrl": "https://eprint.iacr.org/2026/1120",
+      "officialVerification": "The IACR ePrint record identifies the exact reduced-step SHA-2 collision paper and report 2026/1120; no DOI is asserted."
+    },
+    {
+      "lab": "biham-lens",
+      "paperId": "CL13906",
+      "doi": "10.1007/3-540-38424-3_1",
+      "expected": {
+        "title": "Differential Cryptanalysis of DES-like Cryptosystems",
+        "authors": ["Eli Biham", "Adi Shamir"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "2-21",
+        "year": null
+      },
+      "crossrefMissing": ["volume", "issue", "year"]
+    },
+    {
+      "lab": "biham-lens",
+      "paperId": "CL17474",
+      "doi": "10.1007/BF00190801",
+      "expected": {
+        "title": "The cryptanalysis of FEAL-4 with 20 chosen plaintexts",
+        "authors": ["Sean Murphy"],
+        "venue": "Journal of Cryptology",
+        "volume": "2",
+        "issue": "3",
+        "pages": "145-154",
+        "year": 1990
+      }
+    },
+    {
+      "lab": "biham-lens",
+      "paperId": "CL14174",
+      "doi": "10.1007/978-3-540-74735-2_31",
+      "expected": {
+        "title": "PRESENT: An Ultra-Lightweight Block Cipher",
+        "authors": ["A. Bogdanov", "L. R. Knudsen", "G. Leander", "C. Paar", "A. Poschmann", "M. J. B. Robshaw", "Y. Seurin", "C. Vikkelsoe"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "450-466",
+        "year": 2007
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "biham-lens",
+      "paperId": "CL2229",
+      "doi": "10.46586/tosc.v2017.i2.203-227",
+      "expected": {
+        "title": "Refined Probability of Differential Characteristics Including Dependency Between Multiple Rounds",
+        "authors": ["Anne Canteaut", "Eran Lambooij", "Samuel Neves", "Shahram Rasoolzadeh", "Yu Sasaki", "Marc Stevens"],
+        "venue": "IACR Transactions on Symmetric Cryptology",
+        "volume": null,
+        "issue": null,
+        "pages": "203-227",
+        "year": 2017
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "biham-lens",
+      "paperId": "CL1431",
+      "doi": "10.46586/tosc.v2025.i3.475-515",
+      "expected": {
+        "title": "Trail-Estimator: An Automated Verifier for Differential Trails in Block Ciphers",
+        "authors": ["Thomas Peyrin", "Quan Quan Tan", "Hongyi Zhang", "Chunning Zhou"],
+        "venue": "IACR Transactions on Symmetric Cryptology",
+        "volume": "2025",
+        "issue": "3",
+        "pages": "475-515",
+        "year": 2025
+      }
+    },
+    {
+      "lab": "bitcoin-wallet",
+      "paperId": "EP2014-0998",
+      "doi": "10.1007/978-3-662-47854-7_31",
+      "expected": {
+        "title": "Hierarchical Deterministic Bitcoin Wallets that Tolerate Key Leakage",
+        "authors": ["Gus Gutoski", "Douglas Stebila"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "497-504",
+        "year": 2015
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "bitcoin-wallet",
+      "paperId": "EP2021-1287",
+      "doi": "10.1145/3460120.3484807",
+      "expected": {
+        "title": "The Exact Security of BIP32 Wallets",
+        "authors": ["Poulami Das", "Andreas Erwig", "Sebastian Faust", "Julian Loss", "Siavash Riahi"],
+        "venue": "Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "1020-1042",
+        "year": 2021
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "bitcoin-wallet",
+      "paperId": "EP2019-0698",
+      "doi": "10.1145/3319535.3354236",
+      "expected": {
+        "title": "A Formal Treatment of Deterministic Wallets",
+        "authors": ["Poulami Das", "Sebastian Faust", "Julian Loss"],
+        "venue": "Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "651-668",
+        "year": 2019
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "bitcoin-wallet",
+      "paperId": "CL2611",
+      "officialUrl": "https://eprint.iacr.org/2026/2300",
+      "officialVerification": "The IACR ePrint record identifies Jeroen van de Graaf and Renato Schiavinato Lopez, the exact title, and report 2026/2300; no DOI is asserted."
+    },
+    {
+      "lab": "bitcoin-wallet",
+      "paperId": "CL4252",
+      "doi": "10.1007/978-3-319-39555-5_9",
+      "expected": {
+        "title": "Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security",
+        "authors": ["Rosario Gennaro", "Steven Goldfeder", "Arvind Narayanan"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "156-174",
+        "year": 2016
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "broken-trust",
+      "paperId": "CL1750",
+      "officialUrl": "https://eprint.iacr.org/2026/472",
+      "officialVerification": "The IACR ePrint record identifies the exact scarce-leakage ML-DSA paper and report 2026/472; no DOI is asserted."
+    },
+    {
+      "lab": "broken-trust",
+      "paperId": "CL948",
+      "doi": "10.1007/978-3-031-91820-9_10",
+      "expected": {
+        "title": "One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures",
+        "authors": ["Simon Damm", "Nicolai Kraus", "Alexander May", "Julian Nowakowski", "Jonas Thietke"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "284-316",
+        "year": 2025
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "broken-trust",
+      "paperId": "EP2019-0715",
+      "doi": "10.1109/TIFS.2020.3045904",
+      "expected": {
+        "title": "On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage",
+        "authors": ["Yuejun Liu", "Yongbin Zhou", "Shuo Sun", "Tianyu Wang", "Rui Zhang", "Jingdian Ming"],
+        "venue": "IEEE Transactions on Information Forensics and Security",
+        "volume": "16",
+        "issue": null,
+        "pages": "1868-1879",
+        "year": 2021
+      },
+      "crossrefMissing": ["issue"]
+    },
+    {
+      "lab": "broken-trust",
+      "paperId": "CL2265",
+      "officialUrl": "https://eprint.iacr.org/2026/1712",
+      "officialVerification": "The IACR ePrint record identifies the exact noisy-randomness-leakage ML-DSA paper and report 2026/1712; no DOI is asserted."
+    },
+    {
+      "lab": "broken-trust",
+      "paperId": "CL739",
+      "doi": "10.46586/tches.v2024.i4.335-354",
+      "expected": {
+        "title": "Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium",
+        "authors": ["Jean-Sébastien Coron", "François Gérard", "Tancrède Lepoint", "Matthias Trannoy", "Rina Zeitoun"],
+        "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+        "volume": "2024",
+        "issue": "4",
+        "pages": "335-354",
+        "year": 2024
+      }
+    },
+    {
+      "lab": "ciphertext-mirror",
+      "paperId": "CL11489",
+      "doi": "10.6028/NIST.FIPS.203",
+      "expected": {
+        "title": "Module-lattice-based key-encapsulation mechanism standard",
+        "authors": ["National Institute of Standards and Technology (US)"],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "year": 2024
+      },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication page supplies the FIPS 203 series metadata omitted by Crossref."
+    },
+    {
+      "lab": "ciphertext-mirror",
+      "paperId": "CL8717",
+      "doi": "10.1145/3658644.3690339",
+      "expected": {
+        "title": "The Insecurity of Masked Comparisons: SCAs on ML-KEM's FO-Transform",
+        "authors": ["Julius Hermelink", "Kai-Chun Ning", "Richard Petri", "Emanuele Strieder"],
+        "venue": "Proceedings of the 2024 on ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "2430-2444",
+        "year": 2024
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "ciphertext-mirror",
+      "paperId": "CL1207",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity26/presentation/guo-qian",
+      "officialVerification": "The USENIX Security 2026 paper page identifies Qian Guo, Denis Nabokov, and Thomas Johansson and the exact title; the catalog also records ePrint 2026/070, and no DOI is asserted."
+    },
+    {
+      "lab": "ciphertext-mirror",
+      "paperId": "CL2407",
+      "officialUrl": "https://eprint.iacr.org/2025/181",
+      "officialVerification": "The IACR ePrint record identifies the exact combined-blinding countermeasure paper and report 2025/181; no DOI is asserted."
+    },
+    {
+      "lab": "ciphertext-mirror",
+      "paperId": "EP2021-0104",
+      "doi": "10.46586/tches.v2021.i3.334-359",
+      "expected": {
+        "title": "Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography",
+        "authors": ["Shivam Bhasin", "Jan-Pieter D’Anvers", "Daniel Heinz", "Thomas Pöppelmann", "Michiel Van Beirendonck"],
+        "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
+        "volume": null,
+        "issue": null,
+        "pages": "334-359",
+        "year": 2021
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "cold-boot",
+      "paperId": "TP040",
+      "officialUrl": "https://www.usenix.org/conference/17th-usenix-security-symposium/lest-we-remember-cold-boot-attacks-encryption-keys",
+      "officialVerification": "The USENIX Security 2008 paper page identifies J. Alex Halderman and coauthors, the exact title, and the proceedings paper; no DOI is asserted."
+    },
+    {
+      "lab": "cold-boot",
+      "paperId": "CL11485",
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "expected": {
+        "title": "Advanced Encryption Standard (AES)",
+        "authors": ["National Institute of Standards and Technology (US)"],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "year": 2023
+      },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "The NIST publication page supplies the FIPS 197 Update 1 series metadata omitted by Crossref."
+    },
+    {
+      "lab": "cold-boot",
+      "paperId": "CL4300",
+      "doi": "10.1109/SECURWARE.2010.42",
+      "expected": {
+        "title": "Applications of SAT Solvers to AES Key Recovery from Decayed Key Schedule Images",
+        "authors": ["Abdel Alim Kamal", "Amr M. Youssef"],
+        "venue": "2010 Fourth International Conference on Emerging Security Information, Systems and Technologies",
+        "volume": null,
+        "issue": null,
+        "pages": "216-220",
+        "year": 2010
+      },
+      "crossrefMissing": ["volume", "issue"]
+    },
+    {
+      "lab": "cold-boot",
+      "paperId": "ARX-2106.04876v1",
+      "doi": "10.48550/arXiv.2106.04876",
+      "expected": {
+        "title": "Recovering AES Keys with a Deep Cold Boot Attack",
+        "authors": ["Itamar Zimerman", "Eliya Nachmani", "Lior Wolf"],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "year": 2021
+      },
+      "crossrefMissing": ["venue", "volume", "issue", "pages"],
+      "officialVerification": "DataCite's arXiv record supplies the repository metadata; Crossref is expected not to register this DOI."
+    },
+    {
+      "lab": "cold-boot",
+      "paperId": "EP2011-0038",
+      "doi": "10.1007/978-3-642-21554-4_4",
+      "expected": {
+        "title": "Cold Boot Key Recovery by Solving Polynomial Systems with Noise",
+        "authors": ["Martin Albrecht", "Carlos Cid"],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "57-72",
+        "year": 2011
+      },
+      "crossrefMissing": ["volume", "issue"]
+    }
+  ]
+}

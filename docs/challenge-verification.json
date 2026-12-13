@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-13T04:21:51.248Z",
+  "recordedAt": "2026-12-13T05:11:18.218Z",
   "proxyConfigured": false,
-  "mapBlob": "5bba22457f70e1dd9d4f91b41e632f4aea478e03",
-  "manifestSha256": "c433c37a804d32a5c0ac5dacd02c50544d9a4f0b2a206270153e261793723f4a",
+  "mapBlob": "81e9fba85065f37e51ffaeae6bb257e89d809800",
+  "manifestSha256": "765286c100ef72c91431372c3315d5bf602ed4c0963a4e5530deb7ef5ee931c8",
   "checkerSha256": "2e086ac4c4d99893dcd49a28a11f73d1cc136640f4275394aeec7f0f4640b83b",
   "scope": 269,
   "tiers": {
@@ -14,9 +14,9 @@
     "challenge": {
       "denominator": 269,
       "states": {
-        "planned": 177,
+        "planned": 168,
         "legacy-awaiting-migration": 5,
-        "in-progress": 0,
+        "in-progress": 9,
         "blocked": 0,
         "completed": 29,
         "not-applicable": 58
@@ -44,22 +44,22 @@
         },
         {
           "id": "aes-anatomy",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "air-stream",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ascon",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "attribute-gate",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -69,27 +69,27 @@
         },
         {
           "id": "biham-lens",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "bitcoin-wallet",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "broken-trust",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ciphertext-mirror",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "cold-boot",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -937,9 +937,9 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 240,
+        "planned": 230,
         "completed-pending-recheck": 0,
-        "in-progress": 0,
+        "in-progress": 10,
         "blocked": 0,
         "completed": 29
       },
@@ -966,52 +966,52 @@
         },
         {
           "id": "aes-anatomy",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "air-stream",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ascon",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "attribute-gate",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "babel-hash",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "biham-lens",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "bitcoin-wallet",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "broken-trust",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ciphertext-mirror",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "cold-boot",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -2149,9 +2149,9 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 232,
-        "in-progress": 0,
-        "blocked": 11,
+        "planned": 223,
+        "in-progress": 5,
+        "blocked": 15,
         "completed": 26
       },
       "outstanding": [
@@ -2192,23 +2192,23 @@
         },
         {
           "id": "aes-anatomy",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The five-source cap excludes the primary sources needed to settle the live TLS RFC 9846 and July 2026 modified-seven-round AES claim families; decide whether to remove those claims from scope or substitute sources within the cap."
         },
         {
           "id": "air-stream",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The five-source cap excludes the governing 3GPP source needed to settle the live Release 20 and withdrawal history; decide whether to remove that history from scope or substitute the official source within the cap."
         },
         {
           "id": "ascon",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The five-source cap excludes the primary Grain and GPU papers needed to settle their live README claim families; decide whether to remove those claims from scope or substitute sources within the cap."
         },
         {
           "id": "attribute-gate",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The five-source cap excludes the governing encoding source needed to settle the live leading-U+FEFF claim family; decide whether to remove that claim from scope or substitute the source within the cap."
         },
         {
           "id": "babel-hash",
@@ -2217,27 +2217,27 @@
         },
         {
           "id": "biham-lens",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "bitcoin-wallet",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "broken-trust",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ciphertext-mirror",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "cold-boot",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {

@@ -324,6 +324,10 @@ async function checkOwnPanel(page, lab, release) {
   const panel = page.locator('#challenge');
   await panel.waitFor({ state: 'visible', timeout: 20000 });
   insist(await panel.count() === 1, 'PANEL-COUNT', 'Exactly one #challenge is required.');
+  // Several labs reveal the final exhibit before their shared workspace has
+  // hydrated. Wait for the first shared part so a fast hash navigation cannot
+  // misreport an empty heading or badge as a deployed regression.
+  await panel.locator('[data-challenge-part="title"]').waitFor({ state: 'visible', timeout: 20000 });
   insist(new URL(page.url()).hash === '#challenge', 'CHALLENGE-ANCHOR', 'Navigation must finish at #challenge.');
   insist((await panel.locator('h2').allTextContents()).length === 1 && (await panel.locator('h2').innerText()).trim() === 'Challenge', 'CHALLENGE-HEADING', 'The heading is exactly Challenge.');
   insist((await panel.locator('.challenge-kind').innerText()).trim() === lab.uiKind, 'CHALLENGE-KIND', 'The initial kind badge differs from the reviewed map.');
@@ -354,7 +358,9 @@ async function checkOwnPanel(page, lab, release) {
     const tab = page.locator(nav.tabSelector);
     insist(await tab.getAttribute('aria-selected') === 'true' && await tab.getAttribute('aria-controls') === 'challenge', 'TAB-ACTIVATION', 'Deep links must activate the actual Challenge tab.');
     // Existing exhibit tabs retain their visible ordinal (for example 09).
-    insist(/^(?:\d+\s+)?Challenge$/.test((await tab.innerText()).trim()), 'TAB-LABEL', 'The actual tab must be named Challenge, apart from its existing exhibit ordinal.');
+    // Validate the authored accessible label, not CSS text-transform (some
+    // lab themes render the same "Challenge" text in uppercase).
+    insist(/^(?:\d+\s+)?Challenge$/.test((await tab.textContent()).trim()), 'TAB-LABEL', 'The actual tab must be named Challenge, apart from its existing exhibit ordinal.');
     insist(await tab.evaluate((node) => [...node.closest('[role="tablist"]').querySelectorAll('[role="tab"]')].at(-1) === node), 'LAST-TAB', 'Challenge must be the last tab.');
   } else {
     insist(await page.locator(nav.exhibitsSelector).evaluateAll((nodes) => nodes.length > 0 && nodes.at(-1).id === 'challenge'), 'LAST-EXHIBIT', 'Challenge must be the final exhibit section.');

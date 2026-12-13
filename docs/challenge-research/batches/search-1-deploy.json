@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "batch": "search-1",
+  "labs": [
+    {
+      "id": "aes-anatomy",
+      "tier": "A",
+      "commit": "d9c6a8c25c81d4cbe41506683cf9c2e57df3b981"
+    },
+    {
+      "id": "air-stream",
+      "tier": "A",
+      "commit": "231f9d8837aec177a13a25a6eea2fb09848cb7ff"
+    },
+    {
+      "id": "ascon",
+      "tier": "A",
+      "commit": "318abe3e5a90fb9690a357fb9d66ed49e3e3ec9e"
+    },
+    {
+      "id": "attribute-gate",
+      "tier": "A",
+      "commit": "8059e5d460599ee4fca3a838f427463b5cbc4329"
+    },
+    {
+      "id": "babel-hash",
+      "tier": "A",
+      "commit": "d5891c2d1544b405a3ac80de729c39500df6f612"
+    },
+    {
+      "id": "biham-lens",
+      "tier": "A",
+      "commit": "b2738c35846670927b809fb0a5d806d654fa9ce9"
+    },
+    {
+      "id": "bitcoin-wallet",
+      "tier": "B",
+      "commit": "241d1bfd4dfae56700549d8249fdb672b193fe05"
+    },
+    {
+      "id": "broken-trust",
+      "tier": "A",
+      "commit": "4ea5b0a900bb6adaadb465022833b9a2b3c6bcc8"
+    },
+    {
+      "id": "ciphertext-mirror",
+      "tier": "A",
+      "commit": "0aca0cab8f3df37c29a8db2cc8784c2b9e4e3ee1"
+    },
+    {
+      "id": "cold-boot",
+      "tier": "A",
+      "commit": "30e041ad20d09ce1e96ab088741111be6586082b"
+    }
+  ]
+}

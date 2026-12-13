@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review begun 2026-12-10 and updated 2026-12-12. Twenty-six labs now have completed source dispositions; Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the five-source cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. The second Distinguish batch used 36 selected source slots; Crossref verified registered DOIs and DataCite resolved the two expected arXiv 404s. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-13. Thirty-one labs now have completed source dispositions, while fifteen Accuracy tracks retain explicit decisions. Search batch 1 completed five more tracks and left five source-cap blockers; Babel Hash was already blocked before the batch, so those five decisions increase the fleet blocker count by four. Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the five-source cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. Crossref verified registered DOIs and the required DataCite fallback resolved expected arXiv records. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
 
 <!-- accuracy-lab: residue-gate -->
 ## Residue Gate
@@ -484,7 +484,7 @@ Research baseline `add5aa796aece1be2890d96e0ba9dac8aa5fe5f2`; reviewed implement
 <!-- accuracy-lab: aes-anatomy -->
 ## AES Anatomy
 
-Research baseline `12fe06d660d7b0f6dae1b410b9c97b1fb399951b`. Five sources were selected. Current state: **0 fixed, 1 blocked and 5 no-change**; the ordinary selected-source findings are already reflected in current `main`.
+Research baseline `12fe06d660d7b0f6dae1b410b9c97b1fb399951b`. Five sources were selected. Current state: **0 fixed, 1 blocked and 4 no-change**; the ordinary selected-source findings are already reflected in current `main`.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -497,19 +497,19 @@ Research baseline `12fe06d660d7b0f6dae1b410b9c97b1fb399951b`. Five sources were 
 <!-- accuracy-lab: air-stream -->
 ## Air Stream
 
-Research baseline `b756853cc493e9f238ff2319f0c0bb46f2a50deb`. Five sources were selected. Current state: **0 fixed, 1 blocked, 3 no-change and 1 planned-fix**.
+Research baseline `b756853cc493e9f238ff2319f0c0bb46f2a50deb`. Five sources were selected. Current state: **1 fixed, 1 blocked and 2 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
 | AIR-01 | SNOW 3G LFSR/FSM structure and AES-CTR repeated-tuple recovery; mechanism and reuse panels. | ARX-2208.06593v1, doi:10.1007/978-3-319-01854-6_51; CL11473, doi:10.6028/NIST.SP.800-38A, §6.5/App. B. | no-change | reason: the mechanism and exact XOR recovery match the selected construction and generic CTR rule. |
-| AIR-02 | Passing KATs implies the hand-written SNOW/ZUC JavaScript is constant-time. | EP2012-0425, doi:10.1007/978-3-642-34704-7_20. | planned-fix | Add an explicit visible statement that secret-indexed tables were not side-channel audited and KAT agreement is not a constant-time result. |
+| AIR-02 | Passing KATs implies the hand-written SNOW/ZUC JavaScript is constant-time. | EP2012-0425, doi:10.1007/978-3-642-34704-7_20. | fixed | commit: 618e852418bd99d4e8c5adcbd433482a53eea5e2 adds the visible side-channel boundary: KAT agreement is not a constant-time result and the secret-indexed tables were not audited for that property. |
 | AIR-03 | SNOW-V and ZUC-256 are executable or conformance-checked here. | CL2081, doi:10.46586/tosc.v2019.i3.1-42; EP2021-1439, official ePrint. | no-change | reason: the page keeps them in a separate non-executable, not-KAT-verified panel. |
 | AIR-04 | Release 20/withdrawal history; live forward-looking panel. | Governing 3GPP material is not among the selected five. | blocked | decision needed: remove/substitute that claim family or select the official 3GPP source within the cap. No sixth source was opened. |
 
 <!-- accuracy-lab: ascon -->
 ## Ascon
 
-Research baseline `9af06ac6ccec1538b8f1281e1102faf22051d187`. Five sources were selected. Current state: **0 fixed, 1 blocked, 4 no-change and 1 planned-fix**.
+Research baseline `9af06ac6ccec1538b8f1281e1102faf22051d187`. Five sources were selected. Current state: **1 fixed, 1 blocked and 4 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -517,13 +517,13 @@ Research baseline `9af06ac6ccec1538b8f1281e1102faf22051d187`. Five sources were 
 | ASC-02 | A single diffusion trace proves a safe round count. | CL010, doi:10.46586/tosc.v2025.i1.138-210. | no-change | reason: current wording separates observed diffusion from ideal-permutation bounds and concrete-permutation security. |
 | ASC-03 | The nonce-reuse exhibit reproduces full state recovery or forgery. | CL1372, doi:10.46586/tosc.v2022.i4.120-144. | no-change | reason: it demonstrates only the bounded reused-mask prefix and distinguishes the older Ascon-128 cube-attack setting. |
 | ASC-04 | Bitslicing proves end-to-end side-channel resistance. | CL3053, official ePrint 2023/1598. | no-change | reason: current wording scopes the browser BigInt implementation and platform leakage; exact ROM comparison remains separate below. |
-| ASC-05 | “AES ~2 KB / Ascon ~500 bytes” and “Smallest”; scenario/table. | None of the selected sources establishes universal ROM sizes or a universal superlative. | planned-fix | Remove the exact cross-platform sizes and superlative or replace them with measurements tied to a named build/platform. |
+| ASC-05 | “AES ~2 KB / Ascon ~500 bytes” and “Smallest”; scenario/table. | None of the selected sources establishes universal ROM sizes or a universal superlative. | fixed | commit: 943c3345c6f28b781b6feecad77be7a47e1e03f9 removes the universal ROM figures and “Smallest” superlative, preserving only platform-qualified comparison guidance. |
 | ASC-06 | Grain and GPU research-update claim families; README. | Their primary papers are outside the selected five. | blocked | decision needed: remove or substitute those claim families within the cap. No sixth source was opened. |
 
 <!-- accuracy-lab: attribute-gate -->
 ## Attribute Gate
 
-Research baseline `61d2eb3f82d5daf4df387bd06cffb9d588b594f8`. Five sources were selected. Current state: **0 fixed, 1 blocked, 5 no-change and 1 planned-fix**.
+Research baseline `61d2eb3f82d5daf4df387bd06cffb9d588b594f8`. Five sources were selected. Current state: **1 fixed, 1 blocked and 5 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -532,7 +532,7 @@ Research baseline `61d2eb3f82d5daf4df387bd06cffb9d588b594f8`. Five sources were 
 | AG-03 | RW15 global identifiers are identity proof or remove all authority escrow. | EP2015-0016, doi:10.1007/978-3-662-47854-7_19. | no-change | reason: the page limits GID to cryptographic binding and retains issuer enrollment/escrow boundaries. |
 | AG-04 | The epoch wrapper inherits self-updatable/revocable ABE guarantees. | EP2013-0762, doi:10.1016/j.tcs.2016.12.027. | no-change | reason: the page labels owner-mediated rewrap as an application adaptation, not SUE/RS-ABE. |
 | AG-05 | BSW07 is the construction executed by the FAME route. | CL19554, doi:10.1109/SP.2007.11. | no-change | reason: BSW07 is historical context and the page names the actual Type-III FAME implementation. |
-| AG-06 | “Any string works” and the displayed 60-character GID limit; identifier guidance/parser. | FAME/RW15 input-binding scope and current parser behavior. | planned-fix | Remove the contradiction and align the displayed limit with the parser's 48-character rule without changing cryptography. |
+| AG-06 | “Any string works” and the displayed 60-character GID limit; identifier guidance/parser. | FAME/RW15 input-binding scope and current parser behavior. | fixed | commit: 467222ec1642d090bc61ade28d3a3e481562a009 removes “any string works” and aligns the displayed limit with the parser's 48-character rule without changing the cryptography. |
 | AG-07 | Leading U+FEFF survives default TextDecoder; record display path. | The governing WHATWG encoding source would be a sixth source. | blocked | decision needed: remove the claim family or substitute the governing source within the cap. No sixth source was opened. |
 
 <!-- accuracy-lab: biham-lens -->
@@ -551,52 +551,52 @@ Research baseline `881522763310abafbdb0d54f60b88b3672086a40`. Five sources were 
 <!-- accuracy-lab: bitcoin-wallet -->
 ## Bitcoin Wallet
 
-Research baseline `b0f02bf55e9d34eba4047c4b1fdc131ffeb9584a`. Five sources were selected. Current state: **0 fixed, 0 blocked, 2 no-change and 3 planned-fix**.
+Research baseline `b0f02bf55e9d34eba4047c4b1fdc131ffeb9584a`. Five sources were selected. Current state: **3 fixed, 0 blocked and 2 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| BW-01 | An xpub/chain code plus one non-hardened child private key does not endanger the parent. | EP2014-0998, doi:10.1007/978-3-662-47854-7_31. | planned-fix | Add the subtraction-based parent/branch recovery warning and keep hardened derivation separate. |
+| BW-01 | An xpub/chain code plus one non-hardened child private key does not endanger the parent. | EP2014-0998, doi:10.1007/978-3-662-47854-7_31. | fixed | commit: 9696300594f69e96f96254e3d2b74cd3626df6a4 adds the subtraction-based parent/branch recovery warning and keeps hardened derivation separate. |
 | BW-02 | BIP32 normal/hardened domains and concrete-security scope. | EP2021-1287, doi:10.1145/3460120.3484807. | no-change | reason: the page's derivation paths fit the normal/hardened index domains and do not claim a tight universal proof. |
 | BW-03 | Fresh deterministic addresses alone provide complete operational wallet security. | EP2019-0698, doi:10.1145/3319535.3354236. | no-change | reason: the page already names browser, compromise, phishing and address-reuse boundaries. |
-| BW-04 | Any entropy length and any 2,048 strings form BIP39. | CL2611, official ePrint 2026/2300. | planned-fix | Validate the permitted entropy lengths and exact 2,048-word vocabulary; retain checksum as error detection, not authentication. |
-| BW-05 | Deterministic derivation supplies threshold authorization. | CL4252, doi:10.1007/978-3-319-39555-5_9. | planned-fix | Separate address/key derivation from threshold signing and its availability boundary. |
+| BW-04 | Any entropy length and any 2,048 strings form BIP39. | CL2611, official ePrint 2026/2300. | fixed | commit: 9696300594f69e96f96254e3d2b74cd3626df6a4 states the permitted entropy lengths and exact 2,048-word vocabulary, and retains checksum as error detection rather than authentication. |
+| BW-05 | Deterministic derivation supplies threshold authorization. | CL4252, doi:10.1007/978-3-319-39555-5_9. | fixed | commit: 9696300594f69e96f96254e3d2b74cd3626df6a4 separates address/key derivation from threshold signing and names the latter's availability boundary. |
 
 <!-- accuracy-lab: broken-trust -->
 ## Broken Trust
 
-Research baseline `b93cfe60b3d02db6742fa4550754fec7a112ba93`. Five sources were selected. Current state: **0 fixed, 0 blocked, 1 no-change and 5 planned-fix**.
+Research baseline `b93cfe60b3d02db6742fa4550754fec7a112ba93`. Five sources were selected. Current state: **5 fixed, 0 blocked and 1 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| BT-01 | `5,000–35,000 leaks` and a categorical “not a fault attack”; overview/README. | CL1750, official ePrint 2026/472. | planned-fix | Say informative relations and qualify passive side channels or deterministic stuck-at faults as possible origins under the model. |
-| BT-02 | A zero score universally proves a unique secret. | CL1750 model and the page's known-answer check. | planned-fix | Say zero is consistency with displayed constraints; the classroom verdict checks its generated answer separately. |
-| BT-03 | Recovering one subkey automatically recovers the complete ML-DSA key. | CL948, doi:10.1007/978-3-031-91820-9_10. | planned-fix | State that one recovered block supplies hints/reduces the remaining lattice problem unless other components leak. |
+| BT-01 | `5,000–35,000 leaks` and a categorical “not a fault attack”; overview/README. | CL1750, official ePrint 2026/472. | fixed | commit: 363e0c254770bf72c8525646493ff01048874d05 says informative relations and qualifies passive side channels and deterministic stuck-at faults as possible origins under the model. |
+| BT-02 | A zero score universally proves a unique secret. | CL1750 model and the page's known-answer check. | fixed | commit: 363e0c254770bf72c8525646493ff01048874d05 says zero is consistency with displayed constraints and keeps the classroom known-answer equality check separate. |
+| BT-03 | Recovering one subkey automatically recovers the complete ML-DSA key. | CL948, doi:10.1007/978-3-031-91820-9_10. | fixed | commit: 363e0c254770bf72c8525646493ff01048874d05 states that one recovered block supplies hints or reduces the remaining lattice problem unless other components leak. |
 | BT-04 | Pre-standard implementation counts are FIPS 204 results. | EP2019-0715, doi:10.1109/TIFS.2020.3045904. | no-change | reason: the page keeps paper-scale/pre-standard results separate from the toy engine and standardized claim. |
-| BT-05 | Later noisy posterior estimator absent from update context. | CL2265, official ePrint 2026/1712. | planned-fix | Add its posterior/error-rate scope without replacing the page's noiseless toy measurement. |
-| BT-06 | “Use masking” without the selected construction/model boundary. | CL739, doi:10.46586/tches.v2024.i4.335-354. | planned-fix | Name high-order masked randomness/rejection sampling and its t-probing/composition and compliance limits. |
+| BT-05 | Later noisy posterior estimator absent from update context. | CL2265, official ePrint 2026/1712. | fixed | commit: 363e0c254770bf72c8525646493ff01048874d05 adds its posterior/error-rate scope without replacing the page's noiseless toy measurement. |
+| BT-06 | “Use masking” without the selected construction/model boundary. | CL739, doi:10.46586/tches.v2024.i4.335-354. | fixed | commit: 363e0c254770bf72c8525646493ff01048874d05 names high-order masked randomness and rejection sampling together with the t-probing, composition and compliance limits. |
 
 <!-- accuracy-lab: ciphertext-mirror -->
 ## Ciphertext Mirror
 
-Research baseline `5a134b61c1dd1ba8bcab0e2ae3d8f0b6a533dc97`. Five sources were selected. Current state: **0 fixed, 0 blocked, 3 no-change and 2 planned-fix**.
+Research baseline `5a134b61c1dd1ba8bcab0e2ae3d8f0b6a533dc97`. Five sources were selected. Current state: **2 fixed, 0 blocked and 3 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| CM-01 | Implicit rejection means “failures reveal nothing by design”; decapsulation primer. | CL11489, doi:10.6028/NIST.FIPS.203, Algorithms 18/21. | planned-fix | Describe selection of the real/fallback shared secret, separate public input checks and state that the interface format does not prove leakage resistance. |
+| CM-01 | Implicit rejection means “failures reveal nothing by design”; decapsulation primer. | CL11489, doi:10.6028/NIST.FIPS.203, Algorithms 18/21. | fixed | commit: aa990c8a9f5d113065bf5e029254eae01666ac99 describes selection of the real or fallback shared secret, separates public input checks and says the interface format does not prove leakage resistance. |
 | CM-02 | Masked comparison attacks directly recover the 256-bit shared secret. | CL8717, doi:10.1145/3658644.3690339. | no-change | reason: current scope identifies comparison-vector leakage and the separate long-term-secret recovery phase. |
-| CM-03 | Any repeated noisy response leaks the secret. | CL1207, official USENIX Security 2026 paper. | planned-fix | Require informative observations under the study's assumptions and state that chance-level or correlated repetition need not add information. |
+| CM-03 | Any repeated noisy response leaks the secret. | CL1207, official USENIX Security 2026 paper. | fixed | commit: aa990c8a9f5d113065bf5e029254eae01666ac99 requires informative observations under the study's assumptions and states that chance-level or correlated repetition need not add information. |
 | CM-04 | Combined blinding catches every effective fault. | CL2407, official ePrint 2025/181. | no-change | reason: the page preserves countermeasure scope and does not turn the empirical detector into a proof. |
 | CM-05 | FNvR and corrected masked comparison are interchangeable with the page's synthetic oracle. | EP2021-0104, doi:10.46586/tches.v2021.i3.334-359. | no-change | reason: the Challenge labels its per-coefficient predicate as a teaching oracle and not the paper's physical trace model. |
 
 <!-- accuracy-lab: cold-boot -->
 ## Cold Boot
 
-Research baseline `ae0bada5819429a2a545a2f68c6b83daa178308d`. Five sources were selected. Current state: **0 fixed, 0 blocked, 3 no-change and 2 planned-fix**.
+Research baseline `ae0bada5819429a2a545a2f68c6b83daa178308d`. Five sources were selected. Current state: **2 fixed, 0 blocked and 3 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| CB-01 | Hibernation is always no better than sleep except for one external-secret condition. | TP040, official USENIX Security 2008 paper, §8. | planned-fix | Discuss sleep and hibernation separately and qualify saved-state protection and resume authentication. |
-| CB-02 | AES itself requires software to cache a 176-byte schedule while a disk is mounted; schedule intro. | CL11485, doi:10.6028/NIST.FIPS.197-upd1, §§5.1–5.2/App. A.1. | planned-fix | Say some implementations cache expanded material; identify initial AddRoundKey plus ten AES-128 rounds. |
+| CB-01 | Hibernation is always no better than sleep except for one external-secret condition. | TP040, official USENIX Security 2008 paper, §8. | fixed | commit: 40dfa3332281109e524caecf05b2eef73124fbed discusses sleep and hibernation separately and qualifies saved-state protection and resume authentication. |
+| CB-02 | AES itself requires software to cache a 176-byte schedule while a disk is mounted; schedule intro. | CL11485, doi:10.6028/NIST.FIPS.197-upd1, §§5.1–5.2/App. A.1. | fixed | commit: 40dfa3332281109e524caecf05b2eef73124fbed says some implementations cache expanded material and identifies the initial AddRoundKey plus ten AES-128 rounds. |
 | CB-03 | One-way SAT recovery remains unique at arbitrary decay. | CL4300, doi:10.1109/SECURWARE.2010.42. | no-change | reason: the page reports bounded experiments and separates schedule certification from equality with the generated key. |
 | CB-04 | AES-256 deep-recovery rates validate this AES-128 slice search. | ARX-2106.04876v1, doi:10.48550/arXiv.2106.04876. | no-change | reason: the page labels the neural/SAT method and its reverse-flip rates as a different AES-256 result. |
 | CB-05 | Algebraic noisy recovery has the same assumptions and performance as the specialized page solver. | EP2011-0038, doi:10.1007/978-3-642-21554-4_4. | no-change | reason: the paper is Further reading and its cipher-flexible MIP scope is not imported as a page measurement. |

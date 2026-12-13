@@ -87,14 +87,22 @@ Guess a hidden bit using the game’s permitted oracle queries.
 
 Create a fresh forgery accepted by the game.
 
+- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/#challenge) Intermediate
 - [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge) Intermediate
 
 ### Recover
 
 Recover the key, plaintext or secret named in the task.
 
+- [AES Anatomy](https://systemslibrarian.github.io/crypto-lab-aes-anatomy/#challenge) Intermediate
+- [Air Stream](https://systemslibrarian.github.io/crypto-lab-air-stream/#challenge) Intermediate
+- [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/#challenge) Advanced
 - [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/#challenge) Beginner
+- [Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/#challenge) Advanced
+- [Broken Trust](https://systemslibrarian.github.io/crypto-lab-broken-trust/#challenge) Advanced
 - [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/#challenge) Intermediate
+- [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/#challenge) Advanced
+- [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/#challenge) Intermediate
 - [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
 
@@ -102,6 +110,8 @@ Recover the key, plaintext or secret named in the task.
 
 Construct an input that meets the task’s stated condition.
 
+- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/#challenge) Advanced
+- [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/#challenge) Intermediate
 - [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/#challenge) Advanced
 
 ## Exercise set: security games from CIS 5371

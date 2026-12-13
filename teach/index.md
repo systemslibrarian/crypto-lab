@@ -105,6 +105,7 @@ Recover the key, plaintext or secret named in the task.
 - [Cold Boot](https://systemslibrarian.github.io/crypto-lab-cold-boot/#challenge) Intermediate
 - [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/#challenge) Beginner
 - [Dedup Vault](https://systemslibrarian.github.io/crypto-lab-dedup-vault/#challenge) Advanced
+- [Drift Key](https://systemslibrarian.github.io/crypto-lab-drift-key/#challenge) Advanced
 - [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
 

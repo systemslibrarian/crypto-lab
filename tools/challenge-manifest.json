@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "4d962a942bd675c7c074e84c4953b30de36f8d2b",
+    "mapBlob": "0e2ee07bb68d526eeecc8e6f153d1f583c47b161",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -4859,24 +4859,124 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "EP2003-0235",
+            "doi": "10.1007/978-3-540-24676-3_31",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL18604",
+            "doi": "10.17487/RFC5869",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL1010",
+            "doi": "10.1007/s00145-020-09367-8",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL991",
+            "doi": "10.1007/978-3-030-90453-1_24",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "drift-key",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4",
+        "assets": [
+          {
+            "path": "assets/index-C4rGeSYB.css",
+            "sha256": "9a36520c8bba6132e1cdafd65e11fb79c241d29a03da3de5336eaaeb8ff711a0"
+          },
+          {
+            "path": "assets/index-Dw3Zk-2v.js",
+            "sha256": "76fb8b362a99ef4d55ce804564eff07b346438a50ed8879c427537a5a8958dbd"
+          },
+          {
+            "path": "assets/runtime-CLBn00S0.js",
+            "sha256": "4dc776c9252a168c45798c7e6ca8b4d8e5b6648c20a28f702778720eb9f143bf"
+          },
+          {
+            "path": "assets/student-challenge-CeXvkPP-.js",
+            "sha256": "731fe989621518468071552710518833ae6d2a9693868349ab22aa068c1f959f"
+          },
+          {
+            "path": "assets/student-challenge-NOx6E4nN.css",
+            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
+          },
+          {
+            "path": "assets/trials.worker-DQDBvKck.js",
+            "sha256": "f663399258885c3b4be8640498da6fe31446990986c257324798f4b237ff57fb"
+          },
+          {
+            "path": "drift-key-python-kit.zip",
+            "sha256": "e3d0192f67bd2e5b01c65a12ecc73c735ba9c76cee455871e51b07ece19de890"
+          },
+          {
+            "path": "index.html",
+            "sha256": "190ee5171801c8bb77bbddd0ad311207b02d3fef6aeb009596739d818daf0a60"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [
+          {
+            "name": "Demo",
+            "selector": "#mode-guided"
+          },
+          {
+            "name": "Full lab",
+            "selector": "#mode-explore"
+          }
+        ],
+        "fullViewActiveSelector": "#mode-explore[aria-pressed=\"true\"]",
+        "exhibitsSelector": ".panels > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "dvd-scramble",

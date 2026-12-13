@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-13T13:33:08.431Z",
+  "recordedAt": "2026-12-13T15:28:26.160Z",
   "proxyConfigured": false,
-  "mapBlob": "134efe7618f4d770aabe76a5f2a7a86ac4638003",
-  "manifestSha256": "4d7c0c5a76d833beeaeee8fecd357a75e75064f41cb1b89228675007e7f46157",
+  "mapBlob": "0e2ee07bb68d526eeecc8e6f153d1f583c47b161",
+  "manifestSha256": "e6ff37c7d4f7b357811fe0586fa513f7fc516fa24a93c166df3143c609725985",
   "checkerSha256": "c04a66ae5983db13169bd534bc3cc16397d71df319130d3c71a7eaeaa12d2d21",
   "scope": 269,
   "tiers": {
@@ -14,11 +14,11 @@
     "challenge": {
       "denominator": 269,
       "states": {
-        "planned": 159,
+        "planned": 150,
         "legacy-awaiting-migration": 4,
-        "in-progress": 4,
-        "blocked": 0,
-        "completed": 44,
+        "in-progress": 11,
+        "blocked": 1,
+        "completed": 45,
         "not-applicable": 58
       },
       "outstanding": [
@@ -68,14 +68,9 @@
           "blocker": null
         },
         {
-          "id": "drift-key",
-          "state": "planned",
-          "blocker": null
-        },
-        {
           "id": "dvd-scramble",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The canonical Frank Stevenson CSS cryptanalysis is absent from the Master Catalog; file and read it before approving the contract."
         },
         {
           "id": "ecdsa-forge",
@@ -84,37 +79,37 @@
         },
         {
           "id": "enigma-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "entropy-collapse",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "export-grade",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "factor-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "feistel-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "frost-threshold",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "function-key",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -862,11 +857,11 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 220,
+        "planned": 211,
         "completed-pending-recheck": 0,
-        "in-progress": 5,
-        "blocked": 0,
-        "completed": 44
+        "in-progress": 12,
+        "blocked": 1,
+        "completed": 45
       },
       "outstanding": [
         {
@@ -915,14 +910,9 @@
           "blocker": null
         },
         {
-          "id": "drift-key",
-          "state": "planned",
-          "blocker": null
-        },
-        {
           "id": "dvd-scramble",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "Exact-title, DeCSS, DVD and author searches found no relevant catalog paper; unrelated stream-cipher papers cannot pad the list."
         },
         {
           "id": "ecdsa-forge",
@@ -931,37 +921,37 @@
         },
         {
           "id": "enigma-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "entropy-collapse",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "export-grade",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "factor-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "feistel-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "frost-threshold",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "function-key",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -1999,10 +1989,10 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 214,
-        "in-progress": 0,
-        "blocked": 19,
-        "completed": 36
+        "planned": 205,
+        "in-progress": 6,
+        "blocked": 21,
+        "completed": 37
       },
       "outstanding": [
         {
@@ -2091,14 +2081,9 @@
           "blocker": "The five-source cap does not contain the live RFC 9846, Bluetooth or DSTC claim sources; substitute their governing sources or remove those claim families from this pass."
         },
         {
-          "id": "drift-key",
-          "state": "planned",
-          "blocker": null
-        },
-        {
           "id": "dvd-scramble",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The required paper-based claim pass cannot proceed until the canonical Stevenson report is filed and read."
         },
         {
           "id": "ecdsa-forge",
@@ -2107,37 +2092,37 @@
         },
         {
           "id": "enigma-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "entropy-collapse",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "export-grade",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "factor-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "feistel-forge",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "frost-threshold",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The five-source cap omits the accountable-threshold-BLS and adaptive-corruption primary sources; substitute them within the cap or defer those claim families."
         },
         {
           "id": "function-key",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -4184,63 +4169,63 @@
         },
         {
           "track": "build",
-          "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/assets/index-D5LErL8I.js",
-          "sha256": "7ab2b0a1f0244d74054831145211e315137d41948fc3001ba026f066c84f586b",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/assets/index-Bc6SSkhl.js",
+          "sha256": "15932195ece00edb54d8d4e9548145cd9d0ece1db4e1bd889e59effef545a950",
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/assets/index-D34qU2UE.css",
           "sha256": "396a783921395ce748b7a46b692c28850d973021fc745f1579a2702bea71b644",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
-          "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/assets/runtime-DM69GpyB.js",
-          "sha256": "a528075090cb0df031676e8d47bd2f4ea0ddd924d9e00e7d0b28bd7b699a1950",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/assets/runtime-BCll23b5.js",
+          "sha256": "eeac1289301441e8f6f1aee8ae74d21fe90984f391e2112f7d16862a80255701",
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/index.html",
-          "sha256": "aa59e7f6e656251a11d9ca067bbc07363c8ea96cc39c0a9bacecb3b379f19723",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "sha256": "b1d90a0a284d8171bda2aa9fd18ebadc8e5e9446495094fa3dbc0208387fd6bf",
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/rsa-educational-python-kit.zip",
           "sha256": "635712d63f7365e3ed99f8578ce0ad4238d50a701105d7fc46407a3b2b4e3767",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/pyodide/pyodide-lock.json",
           "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/pyodide/pyodide.asm.mjs",
           "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/pyodide/pyodide.asm.wasm",
           "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/pyodide/pyodide.mjs",
           "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         },
         {
           "track": "build",
           "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
-          "commit": "a7e729599f10add5dd95844f69ca7ed30238d742"
+          "commit": "e6d8082b7e810e7d5c015eb68726027f5ff108b9"
         }
       ]
     },
@@ -9041,6 +9026,300 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-drbg-arena/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "1a7a896977ff45da2d12fd93df9a8be55a2028c9"
+        }
+      ]
+    },
+    {
+      "id": "drift-key",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "EP2003-0235",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-540-24676-3_31",
+                    "text": "doi:10.1007/978-3-540-24676-3_31"
+                  }
+                ]
+              },
+              {
+                "id": "CL18604",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.17487/RFC5869",
+                    "text": "doi:10.17487/RFC5869"
+                  }
+                ]
+              },
+              {
+                "id": "CL1010",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/s00145-020-09367-8",
+                    "text": "doi:10.1007/s00145-020-09367-8"
+                  }
+                ]
+              },
+              {
+                "id": "CL991",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-030-90453-1_24",
+                    "text": "doi:10.1007/978-3-030-90453-1_24"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1007/978-3-540-24676-3_31",
+                "text": "doi:10.1007/978-3-540-24676-3_31"
+              },
+              {
+                "href": "https://doi.org/10.17487/RFC5869",
+                "text": "doi:10.17487/RFC5869"
+              },
+              {
+                "href": "https://doi.org/10.1007/s00145-020-09367-8",
+                "text": "doi:10.1007/s00145-020-09367-8"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-030-90453-1_24",
+                "text": "doi:10.1007/978-3-030-90453-1_24"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "reading",
+          "view": "Demo",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "EP2003-0235",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-540-24676-3_31",
+                    "text": "doi:10.1007/978-3-540-24676-3_31"
+                  }
+                ]
+              },
+              {
+                "id": "CL18604",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.17487/RFC5869",
+                    "text": "doi:10.17487/RFC5869"
+                  }
+                ]
+              },
+              {
+                "id": "CL1010",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/s00145-020-09367-8",
+                    "text": "doi:10.1007/s00145-020-09367-8"
+                  }
+                ]
+              },
+              {
+                "id": "CL991",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-030-90453-1_24",
+                    "text": "doi:10.1007/978-3-030-90453-1_24"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1007/978-3-540-24676-3_31",
+                "text": "doi:10.1007/978-3-540-24676-3_31"
+              },
+              {
+                "href": "https://doi.org/10.17487/RFC5869",
+                "text": "doi:10.17487/RFC5869"
+              },
+              {
+                "href": "https://doi.org/10.1007/s00145-020-09367-8",
+                "text": "doi:10.1007/s00145-020-09367-8"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-030-90453-1_24",
+                "text": "doi:10.1007/978-3-030-90453-1_24"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "reading",
+          "view": "Full lab",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "EP2003-0235",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-540-24676-3_31",
+                    "text": "doi:10.1007/978-3-540-24676-3_31"
+                  }
+                ]
+              },
+              {
+                "id": "CL18604",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.17487/RFC5869",
+                    "text": "doi:10.17487/RFC5869"
+                  }
+                ]
+              },
+              {
+                "id": "CL1010",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/s00145-020-09367-8",
+                    "text": "doi:10.1007/s00145-020-09367-8"
+                  }
+                ]
+              },
+              {
+                "id": "CL991",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-030-90453-1_24",
+                    "text": "doi:10.1007/978-3-030-90453-1_24"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1007/978-3-540-24676-3_31",
+                "text": "doi:10.1007/978-3-540-24676-3_31"
+              },
+              {
+                "href": "https://doi.org/10.17487/RFC5869",
+                "text": "doi:10.17487/RFC5869"
+              },
+              {
+                "href": "https://doi.org/10.1007/s00145-020-09367-8",
+                "text": "doi:10.1007/s00145-020-09367-8"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-030-90453-1_24",
+                "text": "doi:10.1007/978-3-030-90453-1_24"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-drift-key/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/assets/index-C4rGeSYB.css",
+          "sha256": "9a36520c8bba6132e1cdafd65e11fb79c241d29a03da3de5336eaaeb8ff711a0",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/assets/index-Dw3Zk-2v.js",
+          "sha256": "76fb8b362a99ef4d55ce804564eff07b346438a50ed8879c427537a5a8958dbd",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/assets/runtime-CLBn00S0.js",
+          "sha256": "4dc776c9252a168c45798c7e6ca8b4d8e5b6648c20a28f702778720eb9f143bf",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/assets/student-challenge-CeXvkPP-.js",
+          "sha256": "731fe989621518468071552710518833ae6d2a9693868349ab22aa068c1f959f",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/assets/student-challenge-NOx6E4nN.css",
+          "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/assets/trials.worker-DQDBvKck.js",
+          "sha256": "f663399258885c3b4be8640498da6fe31446990986c257324798f4b237ff57fb",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/drift-key-python-kit.zip",
+          "sha256": "e3d0192f67bd2e5b01c65a12ecc73c735ba9c76cee455871e51b07ece19de890",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/index.html",
+          "sha256": "190ee5171801c8bb77bbddd0ad311207b02d3fef6aeb009596739d818daf0a60",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4"
         }
       ]
     },

@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review begun 2026-12-10 and updated 2026-12-13. Thirty-six labs now have completed source dispositions, while twenty-one Accuracy tracks retain explicit decisions. Search batch 3 completed seven tracks, kept ECDSA Forge blocked on recovery preconditions, left FROST Threshold blocked under the five-source cap, and blocked DVD Scramble because its canonical CSS analysis is absent from the Master Catalog. Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the five-source cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. Crossref verified registered DOIs and the required DataCite fallback resolved expected arXiv records. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-13. Thirty-seven labs now have completed source dispositions, while twenty-one Accuracy tracks retain explicit decisions. Search batch 3 completed the Drift Key track, kept ECDSA Forge blocked on recovery preconditions, left FROST Threshold blocked under the five-source cap, and blocked DVD Scramble because its canonical CSS analysis is absent from the Master Catalog. Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the five-source cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. Crossref verified registered DOIs and the required DataCite fallback resolved expected arXiv records. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
 
 <!-- accuracy-lab: residue-gate -->
 ## Residue Gate
@@ -716,13 +716,13 @@ Research baseline `b1af1969c75bc143dc6c64b68d5e3ce4f52c10b9`. Five sources were 
 <!-- accuracy-lab: drift-key -->
 ## Drift Key
 
-Research baseline `751eea0175a13ee337a37091bdd71e8349dd45d4`. Four sources were selected. Current state: **0 fixed, 0 blocked, 3 planned-fix and 2 no-change**.
+Research baseline `751eea0175a13ee337a37091bdd71e8349dd45d4`. Four sources were selected. Current state: **3 fixed, 0 blocked and 2 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| DK-01 | Exact helper-data loss and bounded-guess success are presented as the DORS theorem. | EP2003-0235, doi:10.1007/978-3-540-24676-3_31, Construction 2 and Theorem 5.1. | planned-fix | Separate the theorem's entropy-loss bound from the exact product-distribution probability computed by this lab. |
-| DK-02 | Two helpers from correlated readings are treated as ordinary single-enrollment security. | CL1010, doi:10.1007/s00145-020-09367-8, reusable-helper model. | planned-fix | State that reusable extraction has a separate model and assumptions not established by the single-helper exhibit. |
-| DK-03 | Wrong-key confirmation is described as active helper-tampering robustness. | CL991, doi:10.1007/978-3-030-90453-1_24, robustness model. | planned-fix | Distinguish detection of a wrong reconstruction from post-application robustness against modified helper data. |
+| DK-01 | Exact helper-data loss and bounded-guess success are presented as the DORS theorem. | EP2003-0235, doi:10.1007/978-3-540-24676-3_31, Construction 2 and Theorem 5.1. | fixed | commit: 32197ba79120cdbb1e7b9f6344bd26687e3f7e54 — separates the theorem's entropy-loss bound from the exact product-distribution probability computed by this lab. |
+| DK-02 | Two helpers from correlated readings are treated as ordinary single-enrollment security. | CL1010, doi:10.1007/s00145-020-09367-8, reusable-helper model. | fixed | commit: 32197ba79120cdbb1e7b9f6344bd26687e3f7e54 — states that reusable extraction has a separate model and assumptions not established by the single-helper exhibit. |
+| DK-03 | Wrong-key confirmation is described as active helper-tampering robustness. | CL991, doi:10.1007/978-3-030-90453-1_24, robustness model. | fixed | commit: 32197ba79120cdbb1e7b9f6344bd26687e3f7e54 — distinguishes detection of a wrong reconstruction from post-application robustness against modified helper data. |
 | DK-04 | HKDF output length itself proves source entropy. | CL18604, doi:10.17487/RFC5869, §§2–3. | no-change | reason: retain the existing distinction between conditional input entropy and a 32-byte derived output. |
 | DK-05 | The code-offset helper supports exact reproduction within the declared distance. | EP2003-0235, Construction 2. | no-change | reason: the implemented public decode path and distance condition match the selected construction's teaching scope. |
 

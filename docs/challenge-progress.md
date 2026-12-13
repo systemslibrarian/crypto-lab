@@ -1,6 +1,18 @@
 # Challenge rollout recovery checkpoint
 
-**PARTIAL — 31 labs are accepted in all three tracks; 39 Challenges and 39 Further reading sections are accepted live.** Fifteen Accuracy tracks remain explicitly blocked, including the four newly blocked tracks in Search batch 1 (Babel Hash was already blocked). Updated 2026-12-13 (America/New_York). The remaining 238 map entries are individually outstanding in at least one track; this is not fleet completion.
+**PARTIAL — 31 labs are accepted in all three tracks; 39 Challenges and 39 Further reading sections are accepted live.** Nineteen Accuracy tracks remain explicitly blocked. Search batch 2 research adds four new blocked tracks and rechecks the existing Curve Lens blocker. Updated 2026-12-13 (America/New_York). The remaining 238 map entries are individually outstanding in at least one track; this is not fleet completion.
+
+## Search batch 2 research — 2026-12-13
+
+Source and contract review is complete for the next ten map-ordered Search labs: Compression Leak, Corrupted Oracle, Curve Lens, Dead Sea Cipher, Dedup Vault, DH MITM, DKG Gate, DNSSEC Chain, Downgrade Wire and DRBG Arena. The six Tier A labs are Compression Leak, Curve Lens, Dead Sea Cipher, Dedup Vault, DH MITM and DNSSEC Chain; the other four are Tier B. The durable record is `docs/challenge-research/batches/search-2.md`, and machine DOI input/evidence are `search-2-crossref.json` and `search-2-crossref-evidence.json`.
+
+The Master Catalog was reread at revision `2026-12-13T08:57:07.192Z`. Review Map top-twenty ranges, Unit Needs and prior Review Findings were screened for every lab, direct canonical-title searches were reconciled, and exactly five primary sources per lab were selected. The verifier passed **50/50 source uses**. Crossref verified 45 DOI records; the two arXiv DOIs that returned Crossref 404s—`10.48550/arXiv.1912.04519` and `10.48550/arXiv.2609.21273`—were verified through the required DataCite fallback. Five sources use stable official publication URLs. No sixth source was opened.
+
+All ten worktrees were clean after fast-forwarding to their current `origin/main`: Compression Leak `795bf8d5cf89f26c7c2b6919cd37017274ef3114`; Corrupted Oracle `df3f5d7084b410fdffae2fe295da2df7b909ac7f`; Curve Lens `d1bd21c22f2d04bbe2704e49e21cb618b959e28a`; Dead Sea Cipher `1c7ebd4fc4e940967b77cd1847ee0dd6a635cafb`; Dedup Vault `d89841384f0a53832e9e0b64b47d837429d15cd3`; DH MITM `2677c82cadf393dc45e7e763299afd8a4c99ac5e`; DKG Gate `6c285a29490a4f8a9639ca38256e00d9d2ad3302`; DNSSEC Chain `2f7a9682ae4934a7d756f244108161743122c9b1`; Downgrade Wire `46bd7cbc81934b9e5750480c017c8615a75524b0`; and DRBG Arena `b1af1969c75bc143dc6c64b68d5e3ce4f52c10b9`. Curve Lens's new claim-family material comes from person-authored Paul Clark commits `97e109d` and `d1bd21c`; it is not Dependabot or workflow output. The other observed current advances were reconciled without modifying any workflow file.
+
+Five Accuracy tracks are blocked. Compression Leak needs approval to repair a rendered separate-context verdict that asserts equal lengths without checking the observed set. Curve Lens's five selected sources do not settle its live scalar-schedule, P-256 provenance and new December 2026 policy/advisory claims. DH MITM's tested leading-U+FEFF display family needs the omitted governing encoding source. DNSSEC Chain's DS-direction repair needs RFC 4035, which catalog exact-title/identifier searches did not find. Downgrade Wire needs the governing RFC 9846, Bluetooth and DSTC sources substituted into its five or those claim families removed. Corrupted Oracle, Dead Sea Cipher, Dedup Vault, DKG Gate and DRBG Arena have implementable wording repairs and no research decision blocker.
+
+The map now records the resolved kinds—Recover for Compression Leak, Curve Lens, Dead Sea Cipher, Dedup Vault, DH MITM and DNSSEC Chain; Predict for Corrupted Oracle, DKG Gate and DRBG Arena; Build for Downgrade Wire—and independent in-progress/blocked states. Its research revision is `88597c46cf31454021d0ddd680442f79c3be973c`. The canonical checker then re-read all **39 claimed-complete live sites with zero required failures** and remained PARTIAL. Track counts are Challenge `159 planned / 4 legacy-awaiting-migration / 9 in-progress / 39 completed / 58 not-applicable`, Further reading `220 planned / 10 in-progress / 39 completed`, and Accuracy `214 planned / 5 in-progress / 19 blocked / 31 completed`. The exact next implementation action is Corrupted Oracle, the first fully independent eligible lab after the blocked Compression Leak entry. Dead Sea Cipher must first pass its independent curated-corpus/312-key derivation. No `.github/workflows/*` file was changed.
 
 ## Search batch 1 acceptance — 2026-12-13
 
@@ -40,7 +52,7 @@ Crypto-counsel commit `5ac231eee39269c1cbe5cbb58d3291e1ac61fb2c` is published. I
 
 Hub generated and focused gates are green: **74/74** Challenge/discovery tests, 44 synchronized teaching outputs, the **269-exhibit / 48-concept / 13-path / 5-module** knowledge map, 13 findability outputs for 268 labs, and **24/24 worksheets with zero drift**. The unfiltered hub run remains fail-closed at **1,158 passing, one failing and one skipped Node test**, followed by **35/35** Python controls. The sole failure is the pre-existing SM9 Forge/SM4 review-pin assertion in `tests/remove-settles-comment-only.test.cjs`; Search batch 1 changed neither that lab nor its review data. The required whole-fleet deployment audit also remains independently nonzero: **271 deploying labs checked; 222 current, 5 stale, 0 pending; 2 have no Pages publisher; 44 could not be determined** (40 API/live-byte evidence gaps and four failed newest checks). Every Search batch 1 lab is current and independently live-verified. Neither the lab commits nor this hub integration modifies `.github/workflows/*`.
 
-The next research batch is Compression Leak, Corrupted Oracle, Curve Lens, Dead Sea Cipher, Dedup Vault, DH MITM, DKG Gate, DNSSEC Chain, Downgrade Wire and DRBG Arena.
+The next executable lab is Corrupted Oracle. Compression Leak remains first in map order but its Accuracy track is blocked by the recorded tested-verdict decision; implementation can proceed independently later without hiding that state.
 
 ## Distinguish batch 2 acceptance — 2026-12-13
 
@@ -452,7 +464,7 @@ On resume read this instruction/checkpoint/map/findings and the final Search bat
 
 ## Pending owner decisions
 
-These thirteen lab decisions remain open; the already approved H15/A8, A4 and statistical-gate corrections are not being asked again. AES Modes, Salamander and Enclave Breach were resolved by direct upstream commits and have been removed from this list. Independent work continues while the affected Accuracy tracks stay blocked.
+These seventeen lab decisions remain open; the already approved H15/A8, A4 and statistical-gate corrections are not being asked again. AES Modes, Salamander and Enclave Breach were resolved by direct upstream commits and have been removed from this list. Independent work continues while the affected Accuracy tracks stay blocked.
 
 | Lab | Exact decision requested |
 |---|---|
@@ -467,7 +479,11 @@ These thirteen lab decisions remain open; the already approved H15/A8, A4 and st
 | ElGamal Plain | Within the five-source cap, substitute the primary weak-generator signature-forgery source or remove that unsettled signature claim family from this pass's audited scope. |
 | Privacy Pass | Replace the pinned “NO COMPUTABLE MATCH” verdict with “NO DIRECT POINT MATCH,” and within the same five-source cap either substitute CL5397 / ePrint 2026/2131 or remove the detailed √eNFS/Blind-RSA cost claim family from this pass's audited scope. Preserve VOPRF/curve/proof code and outcomes. |
 | Babel Hash | Within the five-source cap, choose whether to substitute a primary BLAKE3/Grover source or remove the unsettled live BLAKE3 tree/XOF and Grover-scaling claims from this pass. |
-| Curve Lens | Within the five-source cap, choose whether to substitute primary scalar-schedule/P-256 provenance sources or remove those unsettled claims from this pass. |
+| Compression Leak | Approve correcting the rendered separate-context verdict so it checks the observed length set instead of asserting equality unconditionally, with its owning expected-verdict test. |
+| Curve Lens | Within the five-source cap, choose whether to substitute primary scalar-schedule/P-256 provenance and December 2026 policy/advisory sources or remove those unsettled claims from this pass. |
+| DH MITM | Within the five-source cap, substitute the governing encoding source for the tested leading-U+FEFF display claim, or defer/remove that claim family. |
+| DNSSEC Chain | Add or substitute RFC 4035 within the five-source cap for the DS-direction correction, or defer that repair. |
+| Downgrade Wire | Substitute the governing RFC 9846, Bluetooth and DSTC sources within the five-source cap, or remove those unsettled claim families from this pass. |
 | Stego Suite | Within the five-source cap, substitute the canonical WOW/SRNet lineage source(s), or remove/narrow the live “WOW-inspired” and “SRNet-class” attribution family that the five selected sources do not settle. |
 
 Privacy Pass was confirmed against its pinned source and CL6703 Theorem 6.6 and Appendix D.2; no code was changed. Its historical addition advanced the map to `c9abc5b8f1b0b363ae25f48f8ee0ee77d4c4ccf2`; the current map revision is recorded above.

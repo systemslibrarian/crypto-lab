@@ -1,0 +1,966 @@
+{
+  "batch": "search-2",
+  "checkedOn": "2026-12-13",
+  "status": "VERIFIED",
+  "failures": [],
+  "papers": [
+    {
+      "lab": "compression-leak",
+      "paperId": "CL14495",
+      "doi": "10.1007/3-540-45661-9_21",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-45661-9_21",
+        "title": "Compression and Information Leakage of Plaintext",
+        "authors": [
+          "John Kelsey"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "263-276",
+        "years": [
+          2002
+        ]
+      }
+    },
+    {
+      "lab": "compression-leak",
+      "paperId": "CL9759",
+      "doi": "10.1007/978-3-662-47854-7_6",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-662-47854-7_6",
+        "title": "Protecting Encrypted Cookies from Compression Side-Channel Attacks",
+        "authors": [
+          "Janaka Alawatugoda",
+          "Douglas Stebila",
+          "Colin Boyd"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "86-106",
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "compression-leak",
+      "paperId": "EP2016-0958",
+      "officialUrl": "https://eprint.iacr.org/2016/958",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Michal Zielinski, the exact SafeDeflate title, and report 2016/958; no DOI is asserted."
+    },
+    {
+      "lab": "compression-leak",
+      "paperId": "CL11410",
+      "doi": "10.1145/3460120.3484590",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/3460120.3484590",
+        "title": "Hiding the Lengths of Encrypted Messages via Gaussian Padding",
+        "authors": [
+          "Jean Paul Degabriele"
+        ],
+        "venue": "Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "1549-1565",
+        "years": [
+          2021
+        ]
+      }
+    },
+    {
+      "lab": "compression-leak",
+      "paperId": "CL186",
+      "doi": "10.1145/3830454.3846748",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/3830454.3846748",
+        "title": "Criminology: Refined Techniques for Compression Side-Channel Attacks",
+        "authors": [
+          "Yuanming Song",
+          "Lenka Mareková",
+          "Kenneth G. Paterson"
+        ],
+        "venue": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "4357-4371",
+        "years": [
+          2026
+        ]
+      }
+    },
+    {
+      "lab": "corrupted-oracle",
+      "paperId": "CL283",
+      "officialUrl": "https://eprint.iacr.org/2007/048",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Daniel R. L. Brown and Kristian Gjoesteen, the exact Dual_EC analysis title, and report 2007/048; no DOI is asserted."
+    },
+    {
+      "lab": "corrupted-oracle",
+      "paperId": "ARX-1708.08542v1",
+      "doi": "10.1145/3133956.3133974",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/3133956.3133974",
+        "title": "Verified Correctness and Security of mbedTLS HMAC-DRBG",
+        "authors": [
+          "Katherine Q. Ye",
+          "Matthew Green",
+          "Naphat Sanguansin",
+          "Lennart Beringer",
+          "Adam Petcher",
+          "Andrew W. Appel"
+        ],
+        "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "2007-2020",
+        "years": [
+          2017
+        ]
+      }
+    },
+    {
+      "lab": "corrupted-oracle",
+      "paperId": "CL11360",
+      "doi": "10.1145/2660267.2660377",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/2660267.2660377",
+        "title": "Characterization of Real-Life PRNGs under Partial State Corruption",
+        "authors": [
+          "Mario Cornejo",
+          "Sylvain Ruhault"
+        ],
+        "venue": "Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "1004-1015",
+        "years": [
+          2014
+        ]
+      }
+    },
+    {
+      "lab": "corrupted-oracle",
+      "paperId": "CL11482",
+      "doi": "10.6028/nist.sp.800-90ar1",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-90ar1",
+        "title": "Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+        "authors": [
+          "Elaine B. Barker",
+          "John M. Kelsey"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "corrupted-oracle",
+      "paperId": "CL7161",
+      "doi": "10.1007/978-3-032-01901-1_15",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-032-01901-1_15",
+        "title": "Enhancing Provable Security and Efficiency of Permutation-Based DRBGs",
+        "authors": [
+          "Woohyuk Chung",
+          "Seongha Hwang",
+          "Hwigyeom Kim",
+          "Jooyoung Lee"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "467-496",
+        "years": [
+          2025
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL16293",
+      "doi": "10.1007/3-540-69053-0_18",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/3-540-69053-0_18",
+        "title": "Lower Bounds for Discrete Logarithms and Related Problems",
+        "authors": [
+          "Victor Shoup"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "256-266",
+        "years": [
+          1997,
+          2001
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL18993",
+      "doi": "10.6028/nist.sp.800-186",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-186",
+        "title": "Recommendations for Discrete Logarithm-based Cryptography:",
+        "authors": [
+          "Lily Chen",
+          "Dustin Moody",
+          "Andrew Regenscheid",
+          "Angela Robinson",
+          "Karen Randall"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL10186",
+      "doi": "10.1007/11745853_14",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/11745853_14",
+        "title": "Curve25519: New Diffie-Hellman Speed Records",
+        "authors": [
+          "Daniel J. Bernstein"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "207-228",
+        "years": [
+          2006
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL10131",
+      "doi": "10.1109/tit.1976.1055638",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/tit.1976.1055638",
+        "title": "New directions in cryptography",
+        "authors": [
+          "W. Diffie",
+          "M. Hellman"
+        ],
+        "venue": "IEEE Transactions on Information Theory",
+        "volume": "22",
+        "issue": "6",
+        "pages": "644-654",
+        "years": [
+          1976
+        ]
+      }
+    },
+    {
+      "lab": "curve-lens",
+      "paperId": "CL18696",
+      "doi": "10.17487/rfc7748",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc7748",
+        "title": "Elliptic Curves for Security",
+        "authors": [
+          "A. Langley",
+          "M. Hamburg",
+          "S. Turner"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2016
+        ]
+      }
+    },
+    {
+      "lab": "dead-sea-cipher",
+      "paperId": "TP021",
+      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+        "title": "Communication Theory of Secrecy Systems*",
+        "authors": [
+          "C. E. Shannon"
+        ],
+        "venue": "Bell System Technical Journal",
+        "volume": "28",
+        "issue": "4",
+        "pages": "656-715",
+        "years": [
+          1949,
+          2013
+        ]
+      }
+    },
+    {
+      "lab": "dead-sea-cipher",
+      "paperId": "TP023",
+      "doi": "10.1080/01611194.2011.583711",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1080/01611194.2011.583711",
+        "title": "Frank Miller: Inventor of the One-Time Pad",
+        "authors": [
+          "Steven M. Bellovin"
+        ],
+        "venue": "Cryptologia",
+        "volume": "35",
+        "issue": "3",
+        "pages": "203-222",
+        "years": [
+          2011
+        ]
+      }
+    },
+    {
+      "lab": "dead-sea-cipher",
+      "paperId": "ARX-1912.04519v1",
+      "doi": "10.48550/arxiv.1912.04519",
+      "status": "VERIFIED",
+      "registry": "DataCite",
+      "errors": [],
+      "datacite": {
+        "doi": "10.48550/arxiv.1912.04519",
+        "title": "Analyzing the Kasiski Method Against Vigenere Cipher",
+        "authors": [
+          "April Lia Hananto",
+          "Arip Solehudin",
+          "Agung Susilo Yuda Irawan",
+          "Bayu Priyatna"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2019
+        ]
+      }
+    },
+    {
+      "lab": "dead-sea-cipher",
+      "paperId": "CL11485",
+      "doi": "10.6028/nist.fips.197-upd1",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.fips.197-upd1",
+        "title": "Advanced Encryption Standard (AES)",
+        "authors": [
+          "National Institute of Standards and Technology (US)"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "dead-sea-cipher",
+      "paperId": "CL11469",
+      "doi": "10.6028/nist.sp.800-38d",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-38d",
+        "title": "Recommendation for block cipher modes of operation :",
+        "authors": [
+          "M J Dworkin"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2007
+        ]
+      }
+    },
+    {
+      "lab": "dedup-vault",
+      "paperId": "CL541",
+      "officialUrl": "https://eprint.iacr.org/2012/631",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Mihir Bellare, Sriram Keelveedhi and Thomas Ristenpart, the exact MLE title, and report 2012/631; no DOI is asserted."
+    },
+    {
+      "lab": "dedup-vault",
+      "paperId": "CL317",
+      "officialUrl": "https://eprint.iacr.org/2013/429",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Mihir Bellare, Sriram Keelveedhi and Thomas Ristenpart, the exact DupLESS title, and report 2013/429; no DOI is asserted."
+    },
+    {
+      "lab": "dedup-vault",
+      "paperId": "EP2011-0207",
+      "doi": "10.1145/2046707.2046765",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/2046707.2046765",
+        "title": "Proofs of ownership in remote storage systems",
+        "authors": [
+          "Shai Halevi",
+          "Danny Harnik",
+          "Benny Pinkas",
+          "Alexandra Shulman-Peleg"
+        ],
+        "venue": "Proceedings of the 18th ACM conference on Computer and communications security",
+        "volume": null,
+        "issue": null,
+        "pages": "491-500",
+        "years": [
+          2011
+        ]
+      }
+    },
+    {
+      "lab": "dedup-vault",
+      "paperId": "CL18902",
+      "doi": "10.17487/rfc9497",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc9497",
+        "title": "Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups",
+        "authors": [
+          "A. Davidson",
+          "A. Faz-Hernandez",
+          "N. Sullivan",
+          "C. A. Wood"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2023
+        ]
+      }
+    },
+    {
+      "lab": "dedup-vault",
+      "paperId": "CL9749",
+      "doi": "10.1145/2664168.2664169",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/2664168.2664169",
+        "title": "Distributed Key Generation for Encrypted Deduplication",
+        "authors": [
+          "Yitao Duan"
+        ],
+        "venue": "Proceedings of the 6th edition of the ACM Workshop on Cloud Computing Security",
+        "volume": null,
+        "issue": null,
+        "pages": "57-68",
+        "years": [
+          2014
+        ]
+      }
+    },
+    {
+      "lab": "diffie-hellman-mitm",
+      "paperId": "CL10131",
+      "doi": "10.1109/tit.1976.1055638",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/tit.1976.1055638",
+        "title": "New directions in cryptography",
+        "authors": [
+          "W. Diffie",
+          "M. Hellman"
+        ],
+        "venue": "IEEE Transactions on Information Theory",
+        "volume": "22",
+        "issue": "6",
+        "pages": "644-654",
+        "years": [
+          1976
+        ]
+      }
+    },
+    {
+      "lab": "diffie-hellman-mitm",
+      "paperId": "CL13277",
+      "doi": "10.1007/978-3-540-45146-4_24",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-540-45146-4_24",
+        "title": "SIGMA: The ‘SIGn-and-MAc’ Approach to Authenticated Diffie-Hellman and Its Use in the IKE Protocols",
+        "authors": [
+          "Hugo Krawczyk"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "400-425",
+        "years": [
+          2003
+        ]
+      }
+    },
+    {
+      "lab": "diffie-hellman-mitm",
+      "paperId": "CL10326",
+      "doi": "10.1145/2810103.2813707",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1145/2810103.2813707",
+        "title": "Imperfect Forward Secrecy",
+        "authors": [
+          "David Adrian",
+          "Karthikeyan Bhargavan",
+          "Zakir Durumeric",
+          "Pierrick Gaudry",
+          "Matthew Green",
+          "J. Alex Halderman",
+          "Nadia Heninger",
+          "Drew Springall",
+          "Emmanuel Thomé",
+          "Luke Valenta",
+          "Benjamin VanderSloot",
+          "Eric Wustrow",
+          "Santiago Zanella-Béguelin",
+          "Paul Zimmermann"
+        ],
+        "venue": "Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security",
+        "volume": null,
+        "issue": null,
+        "pages": "5-17",
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "diffie-hellman-mitm",
+      "paperId": "CL969",
+      "doi": "10.1109/tit.2008.921691",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1109/tit.2008.921691",
+        "title": "Tight Bounds for Unconditional Authentication Protocols in the Manual Channel and Shared Key Models",
+        "authors": [
+          "Moni Naor",
+          "Gil Segev",
+          "Adam Smith"
+        ],
+        "venue": "IEEE Transactions on Information Theory",
+        "volume": "54",
+        "issue": "6",
+        "pages": "2408-2425",
+        "years": [
+          2008
+        ]
+      }
+    },
+    {
+      "lab": "diffie-hellman-mitm",
+      "paperId": "EP2004-0099",
+      "doi": "10.1007/978-3-540-24676-3_22",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-540-24676-3_22",
+        "title": "Secure Hashed Diffie-Hellman over Non-DDH Groups",
+        "authors": [
+          "Rosario Gennaro",
+          "Hugo Krawczyk",
+          "Tal Rabin"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "361-381",
+        "years": [
+          2004
+        ]
+      }
+    },
+    {
+      "lab": "dkg-gate",
+      "paperId": "CL5039",
+      "officialUrl": "https://eprint.iacr.org/2026/042",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Karim Baghery and Hossein Moghaddas, the exact revisited DKG title, and report 2026/042; no DOI is asserted."
+    },
+    {
+      "lab": "dkg-gate",
+      "paperId": "EP2012-0377",
+      "officialUrl": "https://eprint.iacr.org/2012/377",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Aniket Kate, Yizhou Huang and Ian Goldberg, the exact DKG-in-the-wild title, and report 2012/377; no DOI is asserted."
+    },
+    {
+      "lab": "dkg-gate",
+      "paperId": "EP2004-0124",
+      "doi": "10.1007/978-3-540-30598-9_19",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-540-30598-9_19",
+        "title": "Universally Composable DKG with Linear Number of Exponentiations",
+        "authors": [
+          "Douglas Wikström"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "263-277",
+        "years": [
+          2005
+        ]
+      }
+    },
+    {
+      "lab": "dkg-gate",
+      "paperId": "CL5901",
+      "officialUrl": "https://eprint.iacr.org/2026/2534",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Hanwen Feng, Yuan Lu, Tiancheng Mai and Qiang Tang, the exact Circular Dragon title, and report 2026/2534; no DOI is asserted."
+    },
+    {
+      "lab": "dkg-gate",
+      "paperId": "CL6670",
+      "officialUrl": "https://eprint.iacr.org/2025/1946",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the exact lattice DKG title and report 2025/1946; no DOI is asserted."
+    },
+    {
+      "lab": "dnssec-chain",
+      "paperId": "CL9878",
+      "officialUrl": "https://eprint.iacr.org/2010/115",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Jason Bau and John C. Mitchell, the exact NSEC3 evaluation title, and report 2010/115; no DOI is asserted."
+    },
+    {
+      "lab": "dnssec-chain",
+      "paperId": "CL9737",
+      "officialUrl": "https://eprint.iacr.org/2013/254",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Amir Herzberg and Haya Shulman, the exact DNSSEC adoption title, and report 2013/254; no DOI is asserted."
+    },
+    {
+      "lab": "dnssec-chain",
+      "paperId": "CL9755",
+      "doi": "10.14722/ndss.2015.23211",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.14722/ndss.2015.23211",
+        "title": "NSEC5: Provably Preventing DNSSEC Zone Enumeration",
+        "authors": [
+          "Sharon Goldberg",
+          "Moni Naor",
+          "Dimitrios Papadopoulos",
+          "Leonid Reyzin",
+          "Sachin Vasant",
+          "Asaf Ziv"
+        ],
+        "venue": "Proceedings 2015 Network and Distributed System Security Symposium",
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "dnssec-chain",
+      "paperId": "EP2017-0099",
+      "officialUrl": "https://eprint.iacr.org/2017/099",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the exact practical NSEC5 title and report 2017/099; no DOI is asserted."
+    },
+    {
+      "lab": "dnssec-chain",
+      "paperId": "CL12254",
+      "officialUrl": "https://www.usenix.org/conference/usenixsecurity25/presentation/zhang-shuhan",
+      "status": "OFFICIAL",
+      "note": "The USENIX proceedings page identifies Shuhan Zhang, Shuai Wang, Li Chen, Dan Li and Baojun Liu, the exact title, USENIX Security 2025 and pages 3517-3535; no DOI is asserted."
+    },
+    {
+      "lab": "downgrade-wire",
+      "paperId": "CL9640",
+      "doi": "10.1007/978-3-030-01704-0_27",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-030-01704-0_27",
+        "title": "What’s in a Downgrade? A Taxonomy of Downgrade Attacks in the TLS Protocol and Application Protocols Using TLS",
+        "authors": [
+          "Eman Salem Alashwali",
+          "Kasper Rasmussen"
+        ],
+        "venue": "Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",
+        "volume": null,
+        "issue": null,
+        "pages": "468-487",
+        "years": [
+          2018
+        ]
+      }
+    },
+    {
+      "lab": "downgrade-wire",
+      "paperId": "ARX-2609.21273v1",
+      "doi": "10.48550/arxiv.2609.21273",
+      "status": "VERIFIED",
+      "registry": "DataCite",
+      "errors": [],
+      "datacite": {
+        "doi": "10.48550/arxiv.2609.21273",
+        "title": "Transcript-Bound Combiners for Downgrade-Resilient Hybrid Post-Quantum Key Establishment: Definition, Proof, and Embedded-Device Cost",
+        "authors": [
+          "Bhanwar Gupta",
+          "Sanjeev Rana"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2026
+        ]
+      }
+    },
+    {
+      "lab": "downgrade-wire",
+      "paperId": "CL3126",
+      "doi": "10.1007/978-3-030-44223-1_5",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1007/978-3-030-44223-1_5",
+        "title": "Benchmarking Post-quantum Cryptography in TLS",
+        "authors": [
+          "Christian Paquin",
+          "Douglas Stebila",
+          "Goutam Tamvada"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "volume": null,
+        "issue": null,
+        "pages": "72-91",
+        "years": [
+          2020
+        ]
+      }
+    },
+    {
+      "lab": "downgrade-wire",
+      "paperId": "CL18619",
+      "doi": "10.17487/rfc8446",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc8446",
+        "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+        "authors": [
+          "E. Rescorla"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2018
+        ]
+      }
+    },
+    {
+      "lab": "downgrade-wire",
+      "paperId": "CL18898",
+      "doi": "10.17487/rfc9954",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.17487/rfc9954",
+        "title": "Hybrid Key Exchange in TLS 1.3",
+        "authors": [
+          "D. Stebila",
+          "S. Fluhrer",
+          "S. Gueron"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2026
+        ]
+      }
+    },
+    {
+      "lab": "drbg-arena",
+      "paperId": "CL957",
+      "officialUrl": "https://eprint.iacr.org/2018/349",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies Joanne Woodage and Dan Shumow, the exact SP 800-90A analysis title, and report 2018/349; no DOI is asserted."
+    },
+    {
+      "lab": "drbg-arena",
+      "paperId": "CL11482",
+      "doi": "10.6028/nist.sp.800-90ar1",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-90ar1",
+        "title": "Recommendation for Random Number Generation Using Deterministic Random Bit Generators",
+        "authors": [
+          "Elaine B. Barker",
+          "John M. Kelsey"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2015
+        ]
+      }
+    },
+    {
+      "lab": "drbg-arena",
+      "paperId": "CL11467",
+      "doi": "10.6028/nist.sp.800-90b",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.6028/nist.sp.800-90b",
+        "title": "Recommendation for the entropy sources used for random bit generation",
+        "authors": [
+          "Meltem Sönmez Turan",
+          "Elaine Barker",
+          "John Kelsey",
+          "Kerry A McKay",
+          "Mary L Baish",
+          "Mike Boyle"
+        ],
+        "venue": null,
+        "volume": null,
+        "issue": null,
+        "pages": null,
+        "years": [
+          2018
+        ]
+      }
+    },
+    {
+      "lab": "drbg-arena",
+      "paperId": "CL1003",
+      "officialUrl": "https://eprint.iacr.org/2017/336",
+      "status": "OFFICIAL",
+      "note": "The IACR ePrint record identifies the exact NIST randomness-test dependence title and report 2017/336; no DOI is asserted."
+    },
+    {
+      "lab": "drbg-arena",
+      "paperId": "CL18624",
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "status": "VERIFIED",
+      "registry": "Crossref",
+      "errors": [],
+      "crossref": {
+        "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+        "title": "A Mathematical Theory of Communication",
+        "authors": [
+          "C. E. Shannon"
+        ],
+        "venue": "Bell System Technical Journal",
+        "volume": "27",
+        "issue": "3",
+        "pages": "379-423",
+        "years": [
+          1948,
+          2013
+        ]
+      }
+    }
+  ]
+}

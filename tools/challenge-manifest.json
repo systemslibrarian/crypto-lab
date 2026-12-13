@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "ce065339e8616bc8b9746bad35266544d7b5f9fb",
+    "mapBlob": "88597c46cf31454021d0ddd680442f79c3be973c",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -4108,26 +4108,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-compression-leak/",
       "order": 39,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "compression-leak",
-        "blocker": null
+        "blocker": "The separate-context verdict asserts equal lengths without checking the observed length set; approve the rendered-condition and owning-test correction before completing Accuracy."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -4140,24 +4140,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/",
       "order": 40,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "corrupted-oracle",
         "blocker": null
       },
@@ -4172,8 +4172,8 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-curve-lens/",
       "order": 41,
       "mapKind": "GAME-SEARCH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
@@ -4183,7 +4183,7 @@
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
@@ -4191,7 +4191,7 @@
       "accuracy": {
         "state": "blocked",
         "sectionKey": "curve-lens",
-        "blocker": "The five-source cap excludes the regular scalar-multiplication and primary recovered-seed sources needed to settle live schedule/constant-time and P-256 provenance claims; decide whether to remove those claims from scope, substitute sources within the cap, or revise the cap."
+        "blocker": "The five-source cap excludes the regular scalar-multiplication and primary recovered-seed/policy sources needed to settle live schedule, provenance and new December 2026 claims; remove those claims from scope or substitute sources within the cap."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -4204,24 +4204,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/",
       "order": 42,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Beginner",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "dead-sea-cipher",
         "blocker": null
       },
@@ -4236,24 +4236,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-dedup-vault/",
       "order": 43,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "dedup-vault",
         "blocker": null
       },
@@ -4268,26 +4268,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/",
       "order": 44,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "diffie-hellman-mitm",
-        "blocker": null
+        "blocker": "The five-source cap excludes the governing encoding source needed to settle the tested leading-U+FEFF display round trip; substitute that source or defer the claim family."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -4300,24 +4300,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-dkg-gate/",
       "order": 45,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "dkg-gate",
         "blocker": null
       },
@@ -4332,26 +4332,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-dnssec-chain/",
       "order": 46,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Beginner",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "dnssec-chain",
-        "blocker": null
+        "blocker": "The five-source cap excludes RFC 4035, which exact catalog searches did not locate and which is needed for the DS-direction correction; add/substitute it or defer that repair."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -4364,26 +4364,26 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-downgrade-wire/",
       "order": 47,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Build",
       "level": "Beginner",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "downgrade-wire",
-        "blocker": null
+        "blocker": "The five-source cap does not contain the live RFC 9846, Bluetooth or DSTC claim sources; substitute their governing sources or remove those claim families from this pass."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -4396,24 +4396,24 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-drbg-arena/",
       "order": 48,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "drbg-arena",
         "blocker": null
       },

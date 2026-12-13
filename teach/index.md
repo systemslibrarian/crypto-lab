@@ -73,6 +73,14 @@ Guess a hidden bit using the game’s permitted oracle queries.
 - [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/#challenge) Beginner
 - [Patron Shield](https://systemslibrarian.github.io/crypto-lab-patron-shield/#challenge) Advanced
 - [Pseudorandom Code](https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/#challenge) Advanced
+- [Residue Gate](https://systemslibrarian.github.io/crypto-lab-residue-gate/#challenge) Intermediate
+- [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/#challenge) Intermediate
+- [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/#challenge) Intermediate
+- [Split Point](https://systemslibrarian.github.io/crypto-lab-split-point/#challenge) Advanced
+- [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/#challenge) Beginner
+- [Subliminal Channels](https://systemslibrarian.github.io/crypto-lab-subliminal-channels/#challenge) Advanced
+- [Subverted Cipher](https://systemslibrarian.github.io/crypto-lab-subverted-cipher/#challenge) Intermediate
+- [Token Tell](https://systemslibrarian.github.io/crypto-lab-token-tell/#challenge) Intermediate
 - [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/#challenge) Intermediate
 
 ### Forge

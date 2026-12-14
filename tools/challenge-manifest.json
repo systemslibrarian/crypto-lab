@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "bc97c7c1e0a1144e15ac90979fe3bcd4ab0528c4",
+    "mapBlob": "d0f553ae759058e720c7239edc2d90783f74baca",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -1524,28 +1524,36 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "completed",
+        "state": "blocked",
         "sectionKey": "ot-gate",
-        "blocker": null
+        "blocker": "Post-pass commit 12c164a adds a BGW general-MPC claim after all five allowed sources were consumed; substitute BGW within the cap or defer that claim family."
       },
       "verifiedBuild": {
-        "commit": "0e6963d7c3cf7b3a7e3a9512734180ea893d3fcf",
+        "commit": "12c164a8fd61442897b1baf3243c99c17b180be5",
         "assets": [
           {
-            "path": "assets/index-CTdyDiVE.js",
-            "sha256": "436ff4630639b083b05035a0d60220285805fb3eb12de5b80d3554e08e07b301"
+            "path": "assets/index-CJ5rLO9d.js",
+            "sha256": "c39673923cd729c83279442c664d8a55742be86c53a42f4def1ff85e286f6232"
+          },
+          {
+            "path": "assets/index-CJ5rLO9d.js.map",
+            "sha256": "b807dde55194bb6556b013900b16d09c600976190a9265938407060b9f351c36"
           },
           {
             "path": "assets/index-Dk8fK2vV.css",
             "sha256": "0bc86085d0116940fd39deff022787dc5f0f82f6ce21b436fe73c7274de5350f"
           },
           {
-            "path": "assets/runtime-D9_ROhjw.js",
-            "sha256": "812f3c4fa29e888d5f7094e565c69a9af4e8c2e58a85a2a91951cb4e5619cc14"
+            "path": "assets/runtime-ByxWa-xd.js",
+            "sha256": "7128cb8ff52482eb8a3d4694072fbab59897fba67dd8b060fe95579fe16927cc"
+          },
+          {
+            "path": "assets/runtime-ByxWa-xd.js.map",
+            "sha256": "aaf9e108a5929e75bda1da38cf132cf49514bc2eab082ab348e3c0a46d18c91f"
           },
           {
             "path": "index.html",
-            "sha256": "a76547e79b7f55af3e27114a4ab34967462d29c3d4a295ce38a8d85d39c98afb"
+            "sha256": "f80e354cfecb917f1b9b1bead395086a8d8a7cad42a81311299ee9c563a66b95"
           },
           {
             "path": "ot-gate-python-kit.zip",
@@ -5853,14 +5861,48 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL3920",
+            "doi": "10.1145/359168.359176",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL18622",
+            "doi": "10.17487/RFC9591",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL264",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2020/852",
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL17487",
+            "doi": "10.1007/BF00196725",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL2108",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2026/563",
+            "crossrefCheckedOn": "2026-12-13"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
@@ -5868,9 +5910,80 @@
         "sectionKey": "frost-threshold",
         "blocker": "The five-source cap omits the accountable-threshold-BLS and adaptive-corruption primary sources; substitute them within the cap or defer those claim families."
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "ea155e6185eeaa971f408ed8a92c7ec36169513d",
+        "assets": [
+          {
+            "path": "assets/index-C3rJNSNP.js",
+            "sha256": "9461849b6880718d30ad6bc24faebfcbea8f58c4900bcb8cfbfb6affd5d69c21"
+          },
+          {
+            "path": "assets/index-C3rJNSNP.js.map",
+            "sha256": "53e82d8c96d40862d6110531f437d8d184e92cc805877ff1cfd7e6b3270a2553"
+          },
+          {
+            "path": "assets/index-H-46YnOO.css",
+            "sha256": "063b7bae3387d2bc67e846bc1b2c29002ca8c392e1074a57759d3b7f2449bcd1"
+          },
+          {
+            "path": "assets/runtime-D-fVAivR.js",
+            "sha256": "e2a8b4cad2b811a7ad5241733d8fd2e0aafe6c522cde6a688a971515b0fa6b67"
+          },
+          {
+            "path": "assets/runtime-D-fVAivR.js.map",
+            "sha256": "95badcffd261a7176ecc2c65337c529d8f94bca2a42597660b971834d95ee2ab"
+          },
+          {
+            "path": "assets/frost_threshold_wasm-CaH_yqBY.js",
+            "sha256": "055df7cdfe7ca66ab90e14868101b045a91dd5afe6b67874c77c7a33ffcbfdff"
+          },
+          {
+            "path": "assets/frost_threshold_wasm-CaH_yqBY.js.map",
+            "sha256": "b8481cd96f0f193e45afa2403c00342a0a65e35cb39cbd8dadea032f4c64ebd4"
+          },
+          {
+            "path": "assets/frost_threshold_wasm_bg-OvZaX4NS.wasm",
+            "sha256": "593cc753462b308bcfecc973a9e9d33cb1b7e18ee935fd5eb34f3dfaad2f195a"
+          },
+          {
+            "path": "frost-threshold-python-kit.zip",
+            "sha256": "0ffbe6b54378541472be130a0e2415f104894c19ebdb5eb4cf9fe52d16725080"
+          },
+          {
+            "path": "index.html",
+            "sha256": "991c0efe03aa9c46a4a9324cd2c014010aa2323c3a4f941010aab2f61c0beb7b"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "function-key",

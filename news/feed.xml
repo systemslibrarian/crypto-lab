@@ -1930,7 +1930,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-05-frost-threshold</id>
     <updated>2026-04-05T00:00:00Z</updated>
-    <summary>Any approved group of signers produces one standard Ed25519 signature together, without ever reassembling the private key. A browser walkthrough of FROST (RFC 9591).</summary>
+    <summary>Run threshold Ed25519 signing, compare accountable threshold BLS, and recover one signer's share in a Python Challenge when that signer reuses its complete FROST nonce pair across three sessions.</summary>
   </entry>
   <entry>
     <title>New lab: Silent Tally</title>

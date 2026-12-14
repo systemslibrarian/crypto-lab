@@ -1848,7 +1848,7 @@ Five hospitals compute a combined enrollment total without revealing any individ
 - Standards bodies: IETF, NIST
 - Added: 2026-04-05
 
-Any approved group of signers produces one standard Ed25519 signature together, without ever reassembling the private key. A browser walkthrough of FROST (RFC 9591).
+Run threshold Ed25519 signing, compare accountable threshold BLS, and recover one signer's share in a Python Challenge when that signer reuses its complete FROST nonce pair across three sessions.
 
 ### OT Gate
 

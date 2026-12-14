@@ -1806,10 +1806,10 @@
   "crypto-lab-function-key": {
    "added": "2026-09",
    "addedOn": "2026-09-29",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-29T17:49:02Z",
-   "updatedFrom": "2026-11-24T16:06:42-05:00",
-   "updatedCommit": "3b5334f474eeaa9b5dfc88a3aab178f88370beed"
+   "updatedFrom": "2026-12-14T08:12:31-05:00",
+   "updatedCommit": "594526db485501ab73d36ced551bdadab6dfd59c"
   },
   "crypto-lab-locks-and-keys": {
    "added": "2026-10",

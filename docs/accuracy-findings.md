@@ -820,7 +820,7 @@ Research baseline `fe376a2429557f7e9b93732cf916fe8f50aca87a`; accepted lab commi
 <!-- accuracy-lab: function-key -->
 ## Function Key
 
-Research baseline `0a6c10cdba1e199a4a13db46a0c5645c0960bdbc`. Five sources were selected. Current state: **0 fixed, 0 blocked and 5 no-change**.
+Research baseline `0a6c10cdba1e199a4a13db46a0c5645c0960bdbc`; accepted lab commit `594526db485501ab73d36ced551bdadab6dfd59c`. Five sources were selected. Final state: **0 fixed, 0 blocked and 5 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |

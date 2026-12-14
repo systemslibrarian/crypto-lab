@@ -509,7 +509,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-function-key/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-29-function-key</id>
     <updated>2026-09-29T00:00:00Z</updated>
-    <summary>Encrypt a vector, issue a key that releases a weighted sum and what that answer logically implies, then see how multiple keys can reveal the whole vector and the master secret.</summary>
+    <summary>Encrypt a vector, issue keys that release weighted sums, then write Python basis queries that recover all four signed coordinates in the bounded Challenge without claiming an ABDP15 break.</summary>
   </entry>
   <entry>
     <title>New lab: Glass Box</title>

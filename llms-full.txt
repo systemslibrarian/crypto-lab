@@ -1137,7 +1137,7 @@ One click turns a pre-signature the real BIP-340 verifier rejects into a valid s
 - Standards bodies: IETF, NIST
 - Added: 2026-09-29
 
-Encrypt a vector, issue a key that releases a weighted sum and what that answer logically implies, then see how multiple keys can reveal the whole vector and the master secret.
+Encrypt a vector, issue keys that release weighted sums, then write Python basis queries that recover all four signed coordinates in the bounded Challenge without claiming an ABDP15 break.
 
 ### Locks and Keys
 

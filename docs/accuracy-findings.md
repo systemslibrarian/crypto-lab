@@ -833,7 +833,7 @@ Research baseline `0a6c10cdba1e199a4a13db46a0c5645c0960bdbc`; accepted lab commi
 <!-- accuracy-lab: garbled-gate -->
 ## Garbled Gate
 
-Research parent `2c1a36934144`; current baseline `085d6d9aacdc` after Paul Clark's concurrent label-reuse Challenge commit. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+Research parent `2c1a36934144`; accepted lab commit `085d6d9aacdc98518b6968992bc1ccebfb4862c7`. Five sources were selected. Final state: **0 fixed, 0 blocked and 5 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |

@@ -1615,7 +1615,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-garbled-gate/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-garbled-gate</id>
     <updated>2026-04-12T00:00:00Z</updated>
-    <summary>Two people learn who is richer without revealing their wealth, using Yao's garbled circuits: garble each gate, and use oblivious transfer for the inputs. The founding two-party computation protocol.</summary>
+    <summary>Trace a real AES-GCM teaching garbling flow, then write Python to recover Alice's hidden bit from reused output labels. The attack intentionally violates a one-time encoding; it does not break fresh garbling.</summary>
   </entry>
   <entry>
     <title>New lab: GG20 Wallet</title>

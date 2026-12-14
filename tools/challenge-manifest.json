@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "419fcbf7ce4c6d8367753e1ddd03d39a7bc1d502",
+    "mapBlob": "1c11e813b01b08226bdc0098bf014142d71ecae8",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -6125,30 +6125,123 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/",
       "order": 60,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "EP2004-0175",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2004/175",
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL293",
+            "doi": "10.1145/2382196.2382279",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL28383",
+            "doi": "10.1007/978-3-540-70583-3_40",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "EP2015-0267",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2015/267",
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL507",
+            "doi": "10.1007/978-3-662-46803-6_8",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "garbled-gate",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7",
+        "assets": [
+          {
+            "path": "assets/index-B9x2hvp8.js",
+            "sha256": "985caa0314872024db7a4829da3c688f8d211226ce4407fb2c23e724711f04b6"
+          },
+          {
+            "path": "assets/index-B9x2hvp8.js.map",
+            "sha256": "e233ba791cc39b9988c94f5ecb708423c9f3b85891bdd18e45a2ff018bd5731f"
+          },
+          {
+            "path": "assets/index-NiOGeC_k.css",
+            "sha256": "2f8fd73386e3cfa5de14960e84175d267c47836ff213520dd8a0c585cabe12cf"
+          },
+          {
+            "path": "assets/runtime-BUPAmml6.js",
+            "sha256": "a792729db164071c8cd003efcefda6e453d87b027210b5aa3c981a2f2c0b498c"
+          },
+          {
+            "path": "assets/runtime-BUPAmml6.js.map",
+            "sha256": "0f2a9fd4bfef35f9861189799669734c64d2e035390612392929a55b5ac9099d"
+          },
+          {
+            "path": "garbled-gate-python-kit.zip",
+            "sha256": "7058a1d5163abcddab59c554f7be2a1f581be4b6f0b26a9b1f4d0dccfd0bab84"
+          },
+          {
+            "path": "index.html",
+            "sha256": "359b62de169332f4653b54c9c2efd1633e5aae2c0b709ffe02c7cd986cc37cd1"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#main-content section.section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "ggh-trapdoor",

@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-14T13:36:50.573Z",
+  "recordedAt": "2026-12-14T14:35:21.402Z",
   "proxyConfigured": false,
-  "mapBlob": "6f703fa2556224b872676b78c08493ee0d8d1548",
-  "manifestSha256": "895f19592f4295677684811e25e39ee27d77f27743325329bc9c44b14514ab92",
+  "mapBlob": "1c11e813b01b08226bdc0098bf014142d71ecae8",
+  "manifestSha256": "fea2895a6781df7eeceb43cb9e3ee7c012600fb3fa6eba5c677f597c7765581d",
   "checkerSha256": "39683bd73f3a3b1faa1e769cb5a3a2ac120514998cff7fb551d0b4374cea22e5",
   "scope": 269,
   "tiers": {
@@ -14,11 +14,11 @@
     "challenge": {
       "denominator": 269,
       "states": {
-        "planned": 150,
+        "planned": 140,
         "legacy-awaiting-migration": 4,
-        "in-progress": 4,
-        "blocked": 1,
-        "completed": 52,
+        "in-progress": 12,
+        "blocked": 2,
+        "completed": 53,
         "not-applicable": 58
       },
       "outstanding": [
@@ -78,53 +78,48 @@
           "blocker": null
         },
         {
-          "id": "garbled-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
           "id": "ggh-trapdoor",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ghost-commit",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "glass-box",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "good-randomness",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hash-hunt",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The canonical CL24817 Yuval library object is only a one-page publisher cover; replace it with the complete article before approving the collision contract."
         },
         {
           "id": "hash-zoo",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "honey-encryption",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hpke-envelope",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hqc-timing",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -822,11 +817,11 @@
     "reading": {
       "denominator": 269,
       "states": {
-        "planned": 211,
+        "planned": 201,
         "completed-pending-recheck": 0,
-        "in-progress": 5,
-        "blocked": 1,
-        "completed": 52
+        "in-progress": 13,
+        "blocked": 2,
+        "completed": 53
       },
       "outstanding": [
         {
@@ -885,53 +880,48 @@
           "blocker": null
         },
         {
-          "id": "garbled-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
           "id": "ggh-trapdoor",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ghost-commit",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "glass-box",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "good-randomness",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hash-hunt",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The canonical CL24817 Yuval library object is only a one-page publisher cover; no unrelated paper may be substituted."
         },
         {
           "id": "hash-zoo",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "honey-encryption",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hpke-envelope",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hqc-timing",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -1919,10 +1909,10 @@
     "accuracy": {
       "denominator": 269,
       "states": {
-        "planned": 205,
-        "in-progress": 0,
-        "blocked": 23,
-        "completed": 41
+        "planned": 195,
+        "in-progress": 8,
+        "blocked": 24,
+        "completed": 42
       },
       "outstanding": [
         {
@@ -2036,53 +2026,48 @@
           "blocker": "The five-source cap omits the accountable-threshold-BLS and adaptive-corruption primary sources; substitute them within the cap or defer those claim families."
         },
         {
-          "id": "garbled-gate",
-          "state": "planned",
-          "blocker": null
-        },
-        {
           "id": "ggh-trapdoor",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "ghost-commit",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "glass-box",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "good-randomness",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hash-hunt",
-          "state": "planned",
-          "blocker": null
+          "state": "blocked",
+          "blocker": "The canonical birthday-collision attribution and probability claims cannot be checked until the complete CL24817 article replaces the one-page cover."
         },
         {
           "id": "hash-zoo",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "honey-encryption",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hpke-envelope",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
           "id": "hqc-timing",
-          "state": "planned",
+          "state": "in-progress",
           "blocker": null
         },
         {
@@ -10620,6 +10605,163 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-function-key/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "594526db485501ab73d36ced551bdadab6dfd59c"
+        }
+      ]
+    },
+    {
+      "id": "garbled-gate",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "EP2004-0175",
+                "links": [
+                  {
+                    "href": "https://eprint.iacr.org/2004/175",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL293",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1145/2382196.2382279",
+                    "text": "doi:10.1145/2382196.2382279"
+                  }
+                ]
+              },
+              {
+                "id": "CL28383",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-540-70583-3_40",
+                    "text": "doi:10.1007/978-3-540-70583-3_40"
+                  }
+                ]
+              },
+              {
+                "id": "EP2015-0267",
+                "links": [
+                  {
+                    "href": "https://eprint.iacr.org/2015/267",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL507",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-662-46803-6_8",
+                    "text": "doi:10.1007/978-3-662-46803-6_8"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1145/2382196.2382279",
+                "text": "doi:10.1145/2382196.2382279"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-540-70583-3_40",
+                "text": "doi:10.1007/978-3-540-70583-3_40"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-662-46803-6_8",
+                "text": "doi:10.1007/978-3-662-46803-6_8"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/assets/index-B9x2hvp8.js",
+          "sha256": "985caa0314872024db7a4829da3c688f8d211226ce4407fb2c23e724711f04b6",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/assets/index-B9x2hvp8.js.map",
+          "sha256": "e233ba791cc39b9988c94f5ecb708423c9f3b85891bdd18e45a2ff018bd5731f",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/assets/index-NiOGeC_k.css",
+          "sha256": "2f8fd73386e3cfa5de14960e84175d267c47836ff213520dd8a0c585cabe12cf",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/assets/runtime-BUPAmml6.js",
+          "sha256": "a792729db164071c8cd003efcefda6e453d87b027210b5aa3c981a2f2c0b498c",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/assets/runtime-BUPAmml6.js.map",
+          "sha256": "0f2a9fd4bfef35f9861189799669734c64d2e035390612392929a55b5ac9099d",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/garbled-gate-python-kit.zip",
+          "sha256": "7058a1d5163abcddab59c554f7be2a1f581be4b6f0b26a9b1f4d0dccfd0bab84",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/index.html",
+          "sha256": "359b62de169332f4653b54c9c2efd1633e5aae2c0b709ffe02c7cd986cc37cd1",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
         }
       ]
     },

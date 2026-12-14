@@ -1821,7 +1821,7 @@ Several parties create one shared t-of-n key with no trusted dealer, and nobody 
 - Standards bodies: IETF, NIST
 - Added: 2026-04-12
 
-Two people learn who is richer without revealing their wealth, using Yao's garbled circuits: garble each gate, and use oblivious transfer for the inputs. The founding two-party computation protocol.
+Trace a real AES-GCM teaching garbling flow, then write Python to recover Alice's hidden bit from reused output labels. The attack intentionally violates a one-time encoding; it does not break fresh garbling.
 
 ### Silent Tally
 

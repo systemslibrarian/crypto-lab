@@ -246,10 +246,10 @@
   "crypto-lab-garbled-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-12",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-04-12T19:01:48Z",
-   "updatedFrom": "2026-11-28T17:36:49-05:00",
-   "updatedCommit": "b0e291d4100373dff116238604ddaed6849fed62"
+   "updatedFrom": "2026-12-14T09:16:53-05:00",
+   "updatedCommit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
   },
   "crypto-lab-silent-tally": {
    "added": "2026-04",

@@ -114,6 +114,7 @@ Recover the key, plaintext or secret named in the task.
 - [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
 - [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/#challenge) Advanced
 - [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/#challenge) Advanced
+- [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/#challenge) Advanced
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
 
 ### Predict

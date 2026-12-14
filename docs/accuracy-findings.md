@@ -752,16 +752,16 @@ Research baseline `92114e3d1ecbb8ce105a7934f8e67e5903c201dc`. Five sources were 
 <!-- accuracy-lab: entropy-collapse -->
 ## Entropy Collapse
 
-Research baseline `798207060408996d66b5cfa3e6f0c3efffe5a308`. Five sources were selected. Current state: **0 fixed, 0 blocked, 4 planned-fix and 2 no-change**.
+Research baseline `798207060408996d66b5cfa3e6f0c3efffe5a308`. Five sources were selected. Current state: **0 fixed, 0 blocked and 6 no-change**. The accepted lab head is `72ec9a1d3a08668de622a35c701628c294418167`; the four apparent wording discrepancies were already corrected on the research baseline, so this pass records the verified current locations instead of claiming new fixes.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| EC-01 | An empty input is described as a conformant HMAC_DRBG reseed. | CL11482, doi:10.6028/NIST.SP.800-90Ar1, §§8–10. | planned-fix | Call it a failed-source/API model; a conformant reseed requires fresh entropy input. |
-| EC-02 | Enumerable support size is labelled measured min-entropy. | CL11467, doi:10.6028/NIST.SP.800-90B, §§3–4. | planned-fix | Distinguish the modelled candidate count from assessed most-likely-value min-entropy. |
-| EC-03 | KAT/statistical success proves that seed entropy is retained. | CL11361, doi:10.1145/2976749.2978369. | planned-fix | Label KATs as conformance/regression evidence and entropy-loss detection as a separate property. |
-| EC-04 | Debian vulnerable-key corpus size and dimensions are rounded or generalized. | CL21380, doi:10.1145/1644893.1644896. | planned-fix | State the reported 32,768 PID values across three platforms and three `.rnd` states, and the required key replacement boundary. |
-| EC-05 | Internet shared-factor recovery uses product/remainder trees and distinguishes duplicate keys. | CL21358, official USENIX Security 2012 paper. | no-change | reason: retain the algorithm and repeated-key fallback already shown. |
-| EC-06 | The selected weak-key percentages describe the paper's measured populations. | CL21358. | no-change | reason: preserve denominators and do not transfer the observations to every device population. |
+| EC-01 | Whether an empty input is described as a conformant HMAC_DRBG reseed; checked at `src/crypto/hmac_drbg.ts:74-100` and `README.md:49-52`. | CL11482, doi:10.6028/NIST.SP.800-90Ar1, §§8–10. | no-change | reason: the public wrapper rejects empty and short input before mutation, while the separate method is explicitly named and described as a failed-source raw-mechanism model rather than a successful conformant reseed. |
+| EC-02 | Whether enumerable support size is labelled measured min-entropy; checked at `src/ui/entropyPanel.ts:123-183` and `src/entropy/boot.ts:27-55`. | CL11467, doi:10.6028/NIST.SP.800-90B, §§3–4. | no-change | reason: the control says “Seed distribution assumed by the model,” reports possible seeds, and explicitly says byte count alone cannot establish source entropy. |
+| EC-03 | Whether KAT/statistical success is claimed to prove seed entropy; checked at `README.md:15-26,125-138`. | CL11361, doi:10.1145/2976749.2978369. | no-change | reason: KATs are scoped to deterministic mechanism conformance/regression, while source unpredictability is identified as a separate evidence question. |
+| EC-04 | Debian vulnerable-key corpus size, dimensions and replacement boundary; checked at `src/ui/historyPanel.ts:29-42` and `README.md:83-89`. | CL21380, doi:10.1145/1644893.1644896. | no-change | reason: the page states 32,768 PID values across each of three platforms and three `.rnd` conditions, gives 294,912 candidates per key size, and says previously generated long-lived keys had to be replaced. |
+| EC-05 | Internet shared-factor recovery method and duplicate-key boundary; checked at `src/ui/historyPanel.ts:65-77,112-116` and `README.md:90-95`. | CL21358, official USENIX Security 2012 paper. | no-change | reason: this lab makes only the scoped GCD/repeated-nonce incident claims and explicitly says the exhibit does not reproduce either attack; it does not claim to implement the paper's product/remainder-tree or duplicate-key handling. |
+| EC-06 | Whether the selected weak-key percentages are transferred beyond the paper's measured populations; checked at `src/ui/historyPanel.ts:65-77` and `README.md:90-95`. | CL21358. | no-change | reason: each percentage retains its TLS-certificate, TLS-host or SSH-host denominator and is presented as the 2012 survey result, not as a universal device rate. |
 
 <!-- accuracy-lab: export-grade -->
 ## Export Grade

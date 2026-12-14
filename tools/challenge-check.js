@@ -320,7 +320,16 @@ async function checkCallout(page, lab, owner) {
   insist(text === (owner ? `🎯 Challenge — try it in ${owner.title} →` : '🎯 Challenge — write your own attack in Python and measure it →'), 'CALLOUT-TEXT', 'The standard callout text differs.');
 }
 
-async function checkOwnPanel(page, lab, release) {
+async function checkOwnPanel(page, lab, release, route = 'unspecified route') {
+  // A hash-only click dispatches `hashchange` after the browser has made the
+  // target visible. Labs with Demo / Full-lab views use that event to switch
+  // depth and canonicalise legacy anchors. Some also keep a chapter marker in
+  // the URL while a smooth scroll crosses the document, so observe the settled
+  // navigation instead of sampling an event turn or an intermediate chapter.
+  await page.waitForURL((url) => url.hash === '#challenge', { timeout: 20000 });
+  if (lab.navigation.views.length) {
+    await page.locator(lab.navigation.fullViewActiveSelector).waitFor({ state: 'visible', timeout: 20000 });
+  }
   const panel = page.locator('#challenge');
   await panel.waitFor({ state: 'visible', timeout: 20000 });
   insist(await panel.count() === 1, 'PANEL-COUNT', 'Exactly one #challenge is required.');
@@ -328,6 +337,20 @@ async function checkOwnPanel(page, lab, release) {
   // hydrated. Wait for the first shared part so a fast hash navigation cannot
   // misreport an empty heading or badge as a deployed regression.
   await panel.locator('[data-challenge-part="title"]').waitFor({ state: 'visible', timeout: 20000 });
+  const navigationSettled = await page.evaluate(() => new Promise((resolve) => {
+    const deadline = performance.now() + 20000; let previousY = Number.NaN; let stableFrames = 0;
+    const sample = () => {
+      const y = window.scrollY;
+      if (window.location.hash === '#challenge' && (Number.isNaN(previousY) || Math.abs(y - previousY) < 0.5)) stableFrames++;
+      else stableFrames = 0;
+      previousY = y;
+      if (stableFrames >= 6) resolve({ ok: true, hash: window.location.hash, scrollY: y });
+      else if (performance.now() >= deadline) resolve({ ok: false, hash: window.location.hash, scrollY: y });
+      else requestAnimationFrame(sample);
+    };
+    sample();
+  }));
+  insist(navigationSettled.ok, 'CHALLENGE-ANCHOR', `${route} did not settle at #challenge (ended at ${navigationSettled.hash || '(no hash)'}, scrollY ${navigationSettled.scrollY}).`);
   insist(new URL(page.url()).hash === '#challenge', 'CHALLENGE-ANCHOR', 'Navigation must finish at #challenge.');
   insist((await panel.locator('h2').allTextContents()).length === 1 && (await panel.locator('h2').innerText()).trim() === 'Challenge', 'CHALLENGE-HEADING', 'The heading is exactly Challenge.');
   insist((await panel.locator('.challenge-kind').innerText()).trim() === lab.uiKind, 'CHALLENGE-KIND', 'The initial kind badge differs from the reviewed map.');
@@ -409,7 +432,7 @@ async function checkLive(browser, manifest, lab) {
           // normal and target=_blank links without imposing a tab policy.
           await navigate(page, `${owner.url}#challenge`);
           insist(new URL(page.url()).href === `${owner.url}#challenge`, 'OWNER-LINK', 'The callout must navigate directly to its owning lab.');
-          await checkOwnPanel(page, owner, manifest.releases.find((release) => release.id === owner.componentRelease));
+          await checkOwnPanel(page, owner, manifest.releases.find((release) => release.id === owner.componentRelease), `${lab.id} ${view?.name || 'initial'} owner link`);
           observations.push({ track: 'challenge', ownership: 'link', view: view?.name || 'initial', target: page.url(), ownerRelease: owner.componentRelease });
         }
       } else {
@@ -417,16 +440,16 @@ async function checkLive(browser, manifest, lab) {
         // Fresh direct loads prove published URLs work without a prior click.
         for (const anchor of ['challenge', ...lab.challenge.legacyAnchors]) {
           await navigate(page, `${lab.url}#${anchor}`);
-          await checkOwnPanel(page, lab, release);
+          await checkOwnPanel(page, lab, release, `direct #${anchor}`);
         }
         for (const view of [null, ...nav.views]) {
           await navigate(page, lab.url); if (view) await page.locator(view.selector).click();
           await checkCallout(page, lab, null); await page.locator('.challenge-callout a').click();
-          await checkOwnPanel(page, lab, release);
+          await checkOwnPanel(page, lab, release, `${view?.name || 'initial'} callout`);
           for (const anchor of ['challenge', ...lab.challenge.legacyAnchors]) {
             await navigate(page, lab.url); if (view) await page.locator(view.selector).click();
             await page.evaluate((hash) => { location.hash = hash; }, anchor);
-            await checkOwnPanel(page, lab, release);
+            await checkOwnPanel(page, lab, release, `${view?.name || 'initial'} location.hash #${anchor}`);
           }
         }
         observations.push({ track: 'challenge', ownership: 'own', liveUrl: page.url(), release: lab.componentRelease });

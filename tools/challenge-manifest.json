@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "55608a498f5e9bd0b0fa6406414b3de5c86e332d",
+    "mapBlob": "237af5c79a93bf5441ed960e9a6dbf4fc7a0a0b1",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -859,23 +859,23 @@
         "blocker": "Post-pass commits ae163c0 and a7e7295 added NIST SP 800-57 and TLS 1.3 security-strength/protocol claims after all five allowed primary sources were already consumed. Decision needed: remove those new claims from the rollout audit scope or substitute sources within the cap; the deployed wording is preserved."
       },
       "verifiedBuild": {
-      "commit": "551e94c73e9eca1adbd3e9133924642e7e7a7194",
+      "commit": "bf75f13a9182bd8ede1d9099e60f8377ec4c706c",
         "assets": [
           {
-          "path": "assets/index-DW6TwRdN.js",
-          "sha256": "999cadc401c42436433d405c0384ad3a9edfdcc4df35989de9dc00681f52a2ff"
+          "path": "assets/index-DRaeZxaC.js",
+          "sha256": "5c21026d0244a28091d44d2a7ccb2ee9cad40b41207d6ea671e88c3f1e5c2108"
           },
           {
-            "path": "assets/index-D34qU2UE.css",
-            "sha256": "396a783921395ce748b7a46b692c28850d973021fc745f1579a2702bea71b644"
+            "path": "assets/index-DV6mNq4X.css",
+            "sha256": "3c3a477b96b85f9a7b7a820ca4e70ff488ebc5436fafee1c46304214895e8922"
           },
           {
-          "path": "assets/runtime-D0g-OVm1.js",
-          "sha256": "e94c68c43bc4f5e62931c5c48f61cd77ef3be92fa22ed001cad7f15d9bfc29b5"
+          "path": "assets/runtime-iFLs2-tX.js",
+          "sha256": "ac94ed322ccd2c3d45be38456e8fdf17d378deec0f3990be9cb91822d4fc9640"
           },
           {
             "path": "index.html",
-          "sha256": "36e570d2ddb8004cc67a3a122fceb6054ee3effc2ceb35cfeb5472d39cf6db8f"
+          "sha256": "813f24b9196246454e532f6ec72cbbc9be19e40890ca0a2d6ddb2e28a23a24f7"
           },
           {
             "path": "rsa-educational-python-kit.zip",
@@ -5309,24 +5309,137 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL21534",
+            "doi": null,
+            "officialUrl": "https://www.usenix.org/conference/usenixsecurity23/presentation/meijer",
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL11485",
+            "doi": "10.6028/NIST.FIPS.197-upd1",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL232",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2011/449",
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "EP2014-0932",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2014/932",
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "EP2009-0317",
+            "doi": "10.1007/978-3-642-10366-7_1",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "export-grade",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "bbb63cbe9f572d56ae8d809e3ad4d20a099451a9",
+        "assets": [
+          {
+            "path": "assets/index-BAPcODoW.css",
+            "sha256": "c61b2cd1feeeca3a79b5019d1e0384d13d8972dbd05042832fad872c8d3eceb6"
+          },
+          {
+            "path": "assets/index-DzHSU5i8.js",
+            "sha256": "65ba15fb3a52a97206d090ba5344c661e19798589b3c8a2ee20e9aba30d8a331"
+          },
+          {
+            "path": "assets/index-DzHSU5i8.js.map",
+            "sha256": "fd9c79d6192e7b02239d44895a9dd48edb32cef15ede03df99f42779e64726bb"
+          },
+          {
+            "path": "assets/runtime-ObfL33_M.js",
+            "sha256": "e88df79fb70e3bd165b04f40dd9edd68f39f9f9fee14612c97873f486a8b0eaf"
+          },
+          {
+            "path": "assets/runtime-ObfL33_M.js.map",
+            "sha256": "a1cf3a78f66a83a44c1d38b229da5ca1b02e496402e57e9bf6e71dd41216439e"
+          },
+          {
+            "path": "assets/student-challenge-DGyXqA_2.js",
+            "sha256": "895788ca3f05c466d9a73bc2ebc472f9a0e2e85dc1724ba34f162097fcddf87d"
+          },
+          {
+            "path": "assets/student-challenge-DGyXqA_2.js.map",
+            "sha256": "200b1046abc84e418442ea1015b9c3c7f56515e10ffefb31ae8248d44eedc8d5"
+          },
+          {
+            "path": "assets/student-challenge-NOx6E4nN.css",
+            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
+          },
+          {
+            "path": "assets/worker-kkA615wl.js",
+            "sha256": "9c30b74966cadd216e314d7f1a6d56f8d7b3f1d46ef0cae1ec6ed1be21484121"
+          },
+          {
+            "path": "assets/worker-kkA615wl.js.map",
+            "sha256": "15a75b9a7ee27e11bf5a07805bd08a888b343ea35518a084caca9d46fd62d96e"
+          },
+          {
+            "path": "export-grade-python-kit.zip",
+            "sha256": "7d677adb05a558d73fba78881d2c5adbda643a2df83b7b0ad1f355ae4d7e7d68"
+          },
+          {
+            "path": "index.html",
+            "sha256": "2af8300e310617bec3fc36507f9dc9ef8b976f57d5d72d8caa95e741f9651977"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "factor-forge",

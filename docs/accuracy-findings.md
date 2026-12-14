@@ -766,12 +766,12 @@ Research baseline `798207060408996d66b5cfa3e6f0c3efffe5a308`. Five sources were 
 <!-- accuracy-lab: export-grade -->
 ## Export Grade
 
-Research baseline `e141fd35148b873fdf73cf52674f3322e81a1e1e`. Five sources were selected. Current state: **0 fixed, 0 blocked, 2 planned-fix and 3 no-change**.
+Research baseline `e141fd35148b873fdf73cf52674f3322e81a1e1e`; accepted lab commit `bbb63cbe9f572d56ae8d809e3ad4d20a099451a9`. Five sources were selected. Current state: **2 fixed, 0 blocked and 3 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| EX-01 | Maximum sieve-in-the-middle advantage is shown as 2.49 bits. | EP2014-0932, official ePrint 2014/932, Table 1. | planned-fix | Correct the displayed maximum to 2.69 bits without changing AES code or vectors. |
-| EX-02 | TEA1 is described only as an 80-bit key with ordinary exhaustive complexity. | CL21534, official USENIX Security 2023 paper. | planned-fix | State the 80-to-32 working-key reduction and passive validation conditions. |
+| EX-01 | Maximum sieve-in-the-middle advantage is shown as 2.49 bits; checked at `index.html:522` and `README.md:42`. | EP2014-0932, official ePrint 2014/932, Table 1. | fixed | commit: bbb63cbe9f572d56ae8d809e3ad4d20a099451a9 keeps the selected without-SIM maximum at 2.49 bits and separately reports the paper's full-codebook AES-128 SIM time of 2^125.31, a 2.69-bit advantage under that model; AES code and vectors are unchanged. |
+| EX-02 | TEA1 is described only as an 80-bit key with ordinary exhaustive complexity; checked at `index.html:310` and `README.md:34`. | CL21534, official USENIX Security 2023 paper. | fixed | commit: bbb63cbe9f572d56ae8d809e3ad4d20a099451a9 retains the existing 80-to-32 working-register explanation and adds the missing passive-validation conditions: public frame plus enough known plaintext and ciphertext to derive keystream. |
 | EX-03 | AES block/key sizes and round definitions match the governing standard. | CL11485, doi:10.6028/NIST.FIPS.197-upd1. | no-change | reason: the current algorithm facts are standard-scoped and unchanged. |
 | EX-04 | Biclique results are ordinary single-key full-round cryptanalysis, not practical AES key recovery. | CL232 and EP2014-0932, official ePrint records. | no-change | reason: retain exact time/data/memory figures and their model. |
 | EX-05 | The AES-192/256 result uses four related keys. | EP2009-0317, doi:10.1007/978-3-642-10366-7_1. | no-change | reason: keep the related-key model separate from the single-key Challenge. |

@@ -2100,7 +2100,7 @@ scanner does not read, so there is no finding either way. `could not look` is no
 `nothing there`, and collapsing the two would publish "implements nothing" about source
 nobody opened. `crypto-lab-enclave-breach` (Python:9)
 
-**Partially unread (12)** — some bundled source or binary remains opaque
+**Partially unread (13)** — some bundled source or binary remains opaque
 to this index; the algorithm list is a floor rather than a total.
 
 ### Ablation Wire
@@ -6583,12 +6583,13 @@ Falcon's compact lattice signatures, built on NTRU and fast Fourier sampling, co
 
 [`crypto-lab-feistel-forge`](https://systemslibrarian.github.io/crypto-lab-feistel-forge/) · Feistel Networks · ENCRYPTION
 
-Step through real DES round by round and see why its round function need not be invertible (DES's is not). Then break double DES with meet-in-the-middle and watch a 64-bit block collide at the birthday bound.
+Step through real DES rounds, recover both keys in a reduced-space 2DES Python Challenge, and separate meet-in-the-middle work from the 64-bit Sweet32 collision boundary.
 
 - **Card topics (discovery only):** DES, Feistel Network, Meet-in-the-Middle, Sweet32 — labels do not establish what any section runs.
 - **Implements:** DES `src/attacks/lubyRackoff.ts:46`
+- **Partially unread:** Python:4 — source or compiled binary not fully available for review here.
 - **References:** 3DES, AES, AES-GCM, Blowfish, Camellia, FF1, KASUMI, MISTY1, SHA-256, Serpent, Simon, Speck, Toy SPN, Twofish
-- **Attacks shown:** Birthday bound `src/ui/mitmPanel.ts:296`, Brute force `src/attacks/complement.ts:138`, Chosen-plaintext attack `src/ui/complementPanel.ts:173`, Differential cryptanalysis `README.md:310`, Key recovery `README.md:337`, Known-plaintext attack `src/attacks/sweet32.ts:354`, Man-in-the-middle `src/main.ts:29`, Nonce reuse `src/ui/sweet32Panel.ts:590`, Padding oracle `README.md:227`, Side-channel (unspecified) `README.md:228`
+- **Attacks shown:** Birthday bound `src/ui/mitmPanel.ts:296`, Brute force `src/attacks/complement.ts:138`, Chosen-plaintext attack `src/ui/complementPanel.ts:173`, Collision attack `src/reading.ts:28`, Differential cryptanalysis `README.md:324`, Key recovery `src/student-challenge.ts:55`, Known-plaintext attack `src/attacks/sweet32.ts:354`, Man-in-the-middle `src/challenge/feistel-recovery.ts:10`, Nonce reuse `src/ui/sweet32Panel.ts:590`, Padding oracle `README.md:235`, Side-channel (unspecified) `README.md:236`
 - **Standards body:** NIST
 - **Implementation:** hand-rolled
 - **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [19aa5fed455d](https://github.com/systemslibrarian/crypto-lab-feistel-forge/commit/19aa5fed455db1da5d3651907f70e7b28b2dd861) reviewed 2026-11-15; 7 mapped sections.

@@ -661,7 +661,7 @@ Encrypting a large file in separately authenticated chunks saves memory but lose
 - Standards bodies: NIST
 - Added: 2026-08-21
 
-Step through real DES round by round and see why its round function need not be invertible (DES's is not). Then break double DES with meet-in-the-middle and watch a 64-bit block collide at the birthday bound.
+Step through real DES rounds, recover both keys in a reduced-space 2DES Python Challenge, and separate meet-in-the-middle work from the 64-bit Sweet32 collision boundary.
 
 ### Sector Vault
 

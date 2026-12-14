@@ -110,6 +110,7 @@ Recover the key, plaintext or secret named in the task.
 - [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/#challenge) Intermediate
 - [Export Grade](https://systemslibrarian.github.io/crypto-lab-export-grade/#challenge) Intermediate
 - [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/#challenge) Intermediate
+- [Feistel Forge](https://systemslibrarian.github.io/crypto-lab-feistel-forge/#challenge) Beginner
 - [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/#challenge) Advanced
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
 

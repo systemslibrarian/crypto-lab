@@ -793,7 +793,7 @@ Research baseline `ccf689f5aef514fe1088360bbb48a6f0ee6659ca`; accepted lab commi
 <!-- accuracy-lab: feistel-forge -->
 ## Feistel Forge
 
-Research baseline `406e7e17491380102965ce38732e1935b36fe4a0`. Four sources were selected. Current state: **0 fixed, 0 blocked and 4 no-change**.
+Research baseline `406e7e17491380102965ce38732e1935b36fe4a0`; accepted lab commit `89ccec8c05a4b5d49ea2b7cdacec61028c46f11a`. Four sources were selected. Final state: **0 fixed, 0 blocked and 4 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |

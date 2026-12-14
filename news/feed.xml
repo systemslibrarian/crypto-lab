@@ -698,7 +698,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-feistel-forge/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-feistel-forge</id>
     <updated>2026-08-21T00:00:00Z</updated>
-    <summary>Step through real DES round by round and see why its round function need not be invertible (DES's is not). Then break double DES with meet-in-the-middle and watch a 64-bit block collide at the birthday bound.</summary>
+    <summary>Step through real DES rounds, recover both keys in a reduced-space 2DES Python Challenge, and separate meet-in-the-middle work from the 64-bit Sweet32 collision boundary.</summary>
   </entry>
   <entry>
     <title>New lab: Masked Core</title>

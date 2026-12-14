@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "3fed432bc2e9b4af109307c8039dc920bd3abb6a",
+    "mapBlob": "bc97c7c1e0a1144e15ac90979fe3bcd4ab0528c4",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -1396,27 +1396,39 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "3b1a9684a404c106a34f06a9e14b9b526e79e9f8",
+        "commit": "0be5d35b826fd71003cf7e133e41e3946c5b2afa",
         "assets": [
           {
             "path": "assets/index-C0cvhOf9.css",
             "sha256": "b954630d4846e825ab7baa3f4c846e5f6565b07513f7dafc1cacc9aa2ac3f159"
           },
           {
-            "path": "assets/index-WDJgzXum.js",
-            "sha256": "3d140eb90d856fe736d2ed184558fdf7275742edfa8774b40e8407be2774c10d"
+            "path": "assets/index-DNoxcr8_.js",
+            "sha256": "40d8b5a3fa82aa6c1ba824a99311878f466df81c004089f18f921d6e43dd811c"
+          },
+          {
+            "path": "assets/index-DNoxcr8_.js.map",
+            "sha256": "db92d6f55e0ad6a3c3e1cdf6cc9c9688502459efe84dc7adaf2b4c433cf67b8b"
           },
           {
             "path": "assets/oram-worker-CQOD4jJg.js",
             "sha256": "f95892426aea31d44f58d06821bf57dd224f43e710d8bf9242bf8ece2e8e25c3"
           },
           {
-            "path": "assets/runtime-BkWQBPOp.js",
-            "sha256": "4247a5037e51226f87451d113b130c602b7717a829f72ff1815c57be02879428"
+            "path": "assets/oram-worker-CQOD4jJg.js.map",
+            "sha256": "f7042fc6f4f13d3323c95cf06eebd6a92f05840cf0bf3c7d26d202a26899e223"
+          },
+          {
+            "path": "assets/runtime-BcaHexSd.js",
+            "sha256": "90625eec8f7b565a5f050b3eff1535fea300657787c6fad3f3a7c59f2bc8f822"
+          },
+          {
+            "path": "assets/runtime-BcaHexSd.js.map",
+            "sha256": "5492f61db26c3dd6acde14273607ad41827b71efa2a3e457b50fa952f96ec2c1"
           },
           {
             "path": "index.html",
-            "sha256": "fd7c00a5c518948d8f697a4ad13246c075c6c821d0d4d41ea7f93b7f4da7ffbc"
+            "sha256": "d3c2e92e85c258814cc3ff6dd9a1b9754fbed408ae59c4be8a0aa15a63203312"
           },
           {
             "path": "oram-vault-python-kit.zip",
@@ -5587,24 +5599,111 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL18891",
+            "doi": null,
+            "officialUrl": "https://csrc.nist.gov/pubs/fips/46-3/final",
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL18214",
+            "doi": "10.1109/c-m.1977.217750",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "EP2016-0798",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2016/798",
+            "crossrefCheckedOn": "2026-12-13"
+          },
+          {
+            "paperId": "CL19015",
+            "doi": "10.1137/0217022",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-13"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "feistel-forge",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "89ccec8c05a4b5d49ea2b7cdacec61028c46f11a",
+        "assets": [
+          {
+            "path": "assets/index-p0hsk-2l.js",
+            "sha256": "5c63f3bab3e1e3ab6af35ec49d97ad981c810fa9be772b95adca1018aebcff89"
+          },
+          {
+            "path": "assets/index-p0hsk-2l.js.map",
+            "sha256": "c70cdfb7fbe5aed06c0fbeb4a859d6b3f1d2fda1caaa2d62b3b35ac71ca91548"
+          },
+          {
+            "path": "assets/index-C-YKuqJy.css",
+            "sha256": "af63b977e34e6404a8753c39c7a2f592f41755f11975f14be6a57db862e8aaab"
+          },
+          {
+            "path": "assets/runtime-BkLp_moc.js",
+            "sha256": "20e9792846ef08d9d65a195d80abf29dee60ada03442f64c9f95d6b1e6309bbe"
+          },
+          {
+            "path": "assets/runtime-BkLp_moc.js.map",
+            "sha256": "49bec1d39649631d566b792e8fd3680a10e79d4b9dd4db396bd01a50bb9d92c1"
+          },
+          {
+            "path": "feistel-forge-python-kit.zip",
+            "sha256": "e53d8cbf92e0b19a9deed4a4efe48e412b72ac749a2e57e0a0ad9cc18a528eb7"
+          },
+          {
+            "path": "index.html",
+            "sha256": "90e4ca24c4712ec1117dcbd773e7345bd8c15f29c49d3ab5391f09b32c18525a"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "tabs",
+        "heroSelector": ".cl-hero",
+        "tabSelector": "#tab-challenge",
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": null
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "format-ward",

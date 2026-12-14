@@ -1,6 +1,6 @@
 # Literature accuracy findings — Challenge rollout
 
-Review begun 2026-12-10 and updated 2026-12-14. Forty labs now have completed source dispositions, while twenty-three Accuracy tracks retain explicit decisions. Search batch 3 completed the Drift Key track, kept ECDSA Forge blocked on recovery preconditions, left FROST Threshold blocked under the five-source cap, and blocked DVD Scramble because its canonical CSS analysis is absent from the Master Catalog. FROST's ordinary recovery/capacity corrections are fixed, but accountable-BLS and adaptive-corruption claim families remain blocked within the cap. OT Gate returned to blocked after a person-authored post-pass commit added a BGW claim beyond its five selected sources. Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. Crossref verified registered DOIs and the required DataCite fallback resolved expected arXiv records. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
+Review begun 2026-12-10 and updated 2026-12-14. Forty-one labs now have completed source dispositions, while twenty-three Accuracy tracks retain explicit decisions. Search batch 3 completed the Drift Key track, kept ECDSA Forge blocked on recovery preconditions, left FROST Threshold blocked under the five-source cap, and blocked DVD Scramble because its canonical CSS analysis is absent from the Master Catalog. FROST's ordinary recovery/capacity corrections are fixed, but accountable-BLS and adaptive-corruption claim families remain blocked within the cap. OT Gate returned to blocked after a person-authored post-pass commit added a BGW claim beyond its five selected sources. Stego Suite's three ordinary corrections are fixed but its lineage finding remains blocked under the cap. AES Modes and Educational RSA retain accepted live Challenge and Further reading tracks while their Accuracy tracks remain blocked after direct upstream commits added primary-source claim families beyond the cap. Crossref verified registered DOIs and the required DataCite fallback resolved expected arXiv records. Required catalog tabs, top twenty candidates and prior findings were read. Existing DOI selections stay pinned, and deployment evidence remains separately recorded in the rollout checkpoint.
 
 <!-- accuracy-lab: residue-gate -->
 ## Residue Gate
@@ -846,7 +846,7 @@ Research parent `2c1a36934144`; accepted lab commit `085d6d9aacdc98518b6968992bc
 <!-- accuracy-lab: ggh-trapdoor -->
 ## GGH Trapdoor
 
-Research baseline `f0d3df415ff9`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+Accepted lab commit `1f2d3ab4483fe7a8e0a66869436240f3dda19c5c` (implementation commit `1d78546830324d0c6895a87e22cc5138d32592ba`). Five sources were selected. Accuracy is **complete** with **0 fixed, 0 blocked and 5 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |

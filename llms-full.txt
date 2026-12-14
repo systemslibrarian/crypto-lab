@@ -3326,7 +3326,7 @@ Compare a finite first-order trial with Boolean masking and a separate second-or
 - Implements: GGH
 - Added: 2026-09-08
 
-Two bases for one lattice: rounding with the private basis reliably recovers the message here, and the skewed public basis can also succeed for some errors. Two attacks then read the secret off the shape of GGH's own randomness.
+Build two bases for one lattice, compare round-off and the historical attacks, then write Python to recover a fresh binary plaintext from GGH's public residue modulo six.
 
 ### Factor Forge
 

@@ -663,7 +663,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-08-ggh-trapdoor</id>
     <updated>2026-09-08T00:00:00Z</updated>
-    <summary>Two bases for one lattice: rounding with the private basis reliably recovers the message here, and the skewed public basis can also succeed for some errors. Two attacks then read the secret off the shape of GGH's own randomness.</summary>
+    <summary>Build two bases for one lattice, compare round-off and the historical attacks, then write Python to recover a fresh binary plaintext from GGH's public residue modulo six.</summary>
   </entry>
   <entry>
     <title>New lab: Covert Channel Studio</title>

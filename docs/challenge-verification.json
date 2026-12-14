@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-14T14:35:21.402Z",
+  "recordedAt": "2026-12-14T15:22:14.590Z",
   "proxyConfigured": false,
-  "mapBlob": "1c11e813b01b08226bdc0098bf014142d71ecae8",
-  "manifestSha256": "fea2895a6781df7eeceb43cb9e3ee7c012600fb3fa6eba5c677f597c7765581d",
+  "mapBlob": "60bb95c27ec54a7e584a6114c015f83ce54e5117",
+  "manifestSha256": "4f2bbc58bf06c66f2d39eba1bf9c346b13e6ed9a529ec1e20b69ebdf57e58612",
   "checkerSha256": "39683bd73f3a3b1faa1e769cb5a3a2ac120514998cff7fb551d0b4374cea22e5",
   "scope": 269,
   "tiers": {
@@ -16,9 +16,9 @@
       "states": {
         "planned": 140,
         "legacy-awaiting-migration": 4,
-        "in-progress": 12,
+        "in-progress": 11,
         "blocked": 2,
-        "completed": 53,
+        "completed": 54,
         "not-applicable": 58
       },
       "outstanding": [
@@ -75,11 +75,6 @@
         {
           "id": "ecdsa-forge",
           "state": "legacy-awaiting-migration",
-          "blocker": null
-        },
-        {
-          "id": "ggh-trapdoor",
-          "state": "in-progress",
           "blocker": null
         },
         {
@@ -819,9 +814,9 @@
       "states": {
         "planned": 201,
         "completed-pending-recheck": 0,
-        "in-progress": 13,
+        "in-progress": 12,
         "blocked": 2,
-        "completed": 53
+        "completed": 54
       },
       "outstanding": [
         {
@@ -877,11 +872,6 @@
         {
           "id": "ecdsa-forge",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "ggh-trapdoor",
-          "state": "in-progress",
           "blocker": null
         },
         {
@@ -1910,9 +1900,9 @@
       "denominator": 269,
       "states": {
         "planned": 195,
-        "in-progress": 8,
+        "in-progress": 7,
         "blocked": 24,
-        "completed": 42
+        "completed": 43
       },
       "outstanding": [
         {
@@ -2024,11 +2014,6 @@
           "id": "frost-threshold",
           "state": "blocked",
           "blocker": "The five-source cap omits the accountable-threshold-BLS and adaptive-corruption primary sources; substitute them within the cap or defer those claim families."
-        },
-        {
-          "id": "ggh-trapdoor",
-          "state": "in-progress",
-          "blocker": null
         },
         {
           "id": "ghost-commit",
@@ -10762,6 +10747,179 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "085d6d9aacdc98518b6968992bc1ccebfb4862c7"
+        }
+      ]
+    },
+    {
+      "id": "ggh-trapdoor",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "CL14792",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/3-540-48405-1_18",
+                    "text": "doi:10.1007/3-540-48405-1_18"
+                  }
+                ]
+              },
+              {
+                "id": "CL15464",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/11761679_17",
+                    "text": "doi:10.1007/11761679_17"
+                  }
+                ]
+              },
+              {
+                "id": "EP2006-0387",
+                "links": [
+                  {
+                    "href": "https://eprint.iacr.org/2006/387",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "EP2018-0294",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/s00145-020-09366-9",
+                    "text": "doi:10.1007/s00145-020-09366-9"
+                  }
+                ]
+              },
+              {
+                "id": "CL9740",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-642-38980-1_14",
+                    "text": "doi:10.1007/978-3-642-38980-1_14"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1007/3-540-48405-1_18",
+                "text": "doi:10.1007/3-540-48405-1_18"
+              },
+              {
+                "href": "https://doi.org/10.1007/11761679_17",
+                "text": "doi:10.1007/11761679_17"
+              },
+              {
+                "href": "https://doi.org/10.1007/s00145-020-09366-9",
+                "text": "doi:10.1007/s00145-020-09366-9"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-642-38980-1_14",
+                "text": "doi:10.1007/978-3-642-38980-1_14"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/assets/break2.worker-Dfjjw_cl.js",
+          "sha256": "9a3edc08fa2b716f61fee5f8d95981f4ead30692afb9ee32032d2681dbfb68ad",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/assets/break2.worker-Dfjjw_cl.js.map",
+          "sha256": "c6da1ffd0a0e6f933a78d9fe5d4ce09ce8880ba6e80ef089fb3c353274d60518",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/assets/index-BDLKMSIf.js",
+          "sha256": "7b23ecc3ee3e02c30cecf9757675ad882f6b9ef7233aaa4a8eb2febed25d7725",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/assets/index-BDLKMSIf.js.map",
+          "sha256": "415fb5523d76ecdcf040dbcfd6b9931305dcf8bcd376ffe3fcbadd0bc01a6e00",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/assets/index-ByJfk7v3.css",
+          "sha256": "d9e79ff42780fb8f511ecbbaaae69285ef53579b0dcde066600c3af8bfd65232",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/assets/runtime-1-rbk36S.js",
+          "sha256": "272f41e158dcc1890c6f4de3e1f6b819d83773ed82f5b8fee14c47e6d4d5400b",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/assets/runtime-1-rbk36S.js.map",
+          "sha256": "506dce3a919695147c14fb0017afee16fc5f1a567c3fc9b036eea2b96f7b63fd",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/ggh-trapdoor-python-kit.zip",
+          "sha256": "52c5c249be64aabd5d02d7e9f543160477c3b15b191614a0d80abed85514b979",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/index.html",
+          "sha256": "e4272925814337c7c1938d40fd741f19e78eba099febfe5ae358847fba879b53",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
         }
       ]
     },

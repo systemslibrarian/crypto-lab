@@ -160,8 +160,8 @@
    "addedOn": "2026-04-04",
    "updated": "2026-12",
    "addedFrom": "2026-04-04T15:29:35Z",
-   "updatedFrom": "2026-12-12T21:43:59-05:00",
-   "updatedCommit": "3057721638f23dfe46feaa13b466d352763b9fed"
+   "updatedFrom": "2026-12-14T07:35:03-05:00",
+   "updatedCommit": "4822020ecdc4ec62ed865717c0d2d1ed7a7509c8"
   },
   "crypto-lab-shadow-vault": {
    "added": "2026-04",
@@ -328,8 +328,8 @@
    "addedOn": "2026-04-06",
    "updated": "2026-12",
    "addedFrom": "2026-04-06T10:15:14Z",
-   "updatedFrom": "2026-12-12T08:46:58-05:00",
-   "updatedCommit": "1b5cec8bace542d128b0ecd5395a873c76945059"
+   "updatedFrom": "2026-12-14T07:31:07-05:00",
+   "updatedCommit": "04116594daee43e5ca7be4f272eef36e174db328"
   },
   "crypto-lab-biham-lens": {
    "added": "2026-04",
@@ -472,8 +472,8 @@
    "addedOn": "2026-04-07",
    "updated": "2026-12",
    "addedFrom": "2026-04-07T19:55:04Z",
-   "updatedFrom": "2026-12-13T01:30:35-05:00",
-   "updatedCommit": "4534a653d4cefac45941cfd214b45564d3094545"
+   "updatedFrom": "2026-12-14T06:49:45-05:00",
+   "updatedCommit": "400ced3d5c95f1dd7574140343c69ed0a904536b"
   },
   "crypto-lab-frodo-vault": {
    "added": "2026-04",
@@ -504,8 +504,8 @@
    "addedOn": "2026-04-07",
    "updated": "2026-12",
    "addedFrom": "2026-04-07T18:56:04Z",
-   "updatedFrom": "2026-12-13T23:40:40-05:00",
-   "updatedCommit": "e9b188c1ec7104437b2c3b3a9811d2e94d2e9047"
+   "updatedFrom": "2026-12-14T06:53:30-05:00",
+   "updatedCommit": "82558ae1e649f582961dda34689c172a51486fd4"
   },
   "crypto-lab-chacha20-stream": {
    "added": "2026-04",
@@ -688,24 +688,24 @@
    "addedOn": "2026-04-17",
    "updated": "2026-12",
    "addedFrom": "2026-04-17T10:19:49Z",
-   "updatedFrom": "2026-12-13T22:46:39-05:00",
-   "updatedCommit": "28d025adf898b1ea454a4fd77a072484207794c2"
+   "updatedFrom": "2026-12-14T05:50:41-05:00",
+   "updatedCommit": "a9c727b4f69ec22ba5ae51b0ab449722a9c68044"
   },
   "crypto-lab-isogeny-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-18",
    "updated": "2026-12",
    "addedFrom": "2026-04-18T10:26:46Z",
-   "updatedFrom": "2026-12-13T22:40:31-05:00",
-   "updatedCommit": "d1fe36d7cc46e8597684b4f31cea365962da245e"
+   "updatedFrom": "2026-12-14T05:44:28-05:00",
+   "updatedCommit": "c3a154681fb33f26747218d152f72558e84d42cf"
   },
   "crypto-lab-lattice-fault": {
    "added": "2026-04",
    "addedOn": "2026-04-18",
    "updated": "2026-12",
    "addedFrom": "2026-04-18T11:29:57Z",
-   "updatedFrom": "2026-12-13T11:33:15-05:00",
-   "updatedCommit": "53fb388a633bfa2ea69280b23bfc759e51991a8b"
+   "updatedFrom": "2026-12-14T05:39:12-05:00",
+   "updatedCommit": "73a566ee904549e6ad2559059379d234bcf59531"
   },
   "crypto-lab-lll-break": {
    "added": "2026-04",
@@ -848,8 +848,8 @@
    "addedOn": "2026-04-19",
    "updated": "2026-12",
    "addedFrom": "2026-04-19T17:16:57Z",
-   "updatedFrom": "2026-12-13T04:52:38-05:00",
-   "updatedCommit": "2b630292a047d642c6be8dd134a5ab40052c6aa4"
+   "updatedFrom": "2026-12-14T04:40:38-05:00",
+   "updatedCommit": "c553e4858126b6b70d09bd6a8bb318f1b6d2a9f2"
   },
   "crypto-lab-ntru-classic": {
    "added": "2026-04",
@@ -904,8 +904,8 @@
    "addedOn": "2026-04-17",
    "updated": "2026-12",
    "addedFrom": "2026-04-17T13:31:25Z",
-   "updatedFrom": "2026-12-02T13:41:37-05:00",
-   "updatedCommit": "ec2a35e590c760536b2b8dad4b1323507b9df9ab"
+   "updatedFrom": "2026-12-14T05:23:36-05:00",
+   "updatedCommit": "d659f8223bee4e1a370eff9acfa95ee6a3f544a7"
   },
   "crypto-lab-threshold-mldsa": {
    "added": "2026-04",
@@ -1472,8 +1472,8 @@
    "addedOn": "2026-08-01",
    "updated": "2026-12",
    "addedFrom": "2026-08-01T13:11:00Z",
-   "updatedFrom": "2026-12-14T00:45:23-05:00",
-   "updatedCommit": "70ee3276191cb54fc071ce0f4290c4684c527665"
+   "updatedFrom": "2026-12-14T07:49:07-05:00",
+   "updatedCommit": "dc718248293ebfd100d3589b48b9bb1c81fe3939"
   },
   "crypto-lab-simon-period": {
    "added": "2026-08",
@@ -1616,8 +1616,8 @@
    "addedOn": "2026-09-08",
    "updated": "2026-12",
    "addedFrom": "2026-09-08T22:12:35Z",
-   "updatedFrom": "2026-12-14T00:32:43-05:00",
-   "updatedCommit": "795b16738283fc3f1e14f153b7a4fa3a0bc816e3"
+   "updatedFrom": "2026-12-14T10:08:29-05:00",
+   "updatedCommit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
   },
   "crypto-lab-factor-forge": {
    "added": "2026-09",

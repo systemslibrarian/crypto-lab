@@ -7223,7 +7223,7 @@ Several parties sign with one ECDSA key that none of them ever holds in full: GG
 
 [`crypto-lab-ggh-trapdoor`](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/) · Post-Quantum Cryptanalysis · POST-QUANTUM, ATTACKS
 
-Two bases for one lattice: rounding with the private basis reliably recovers the message here, and the skewed public basis can also succeed for some errors. Two attacks then read the secret off the shape of GGH's own randomness.
+Build two bases for one lattice, compare round-off and the historical attacks, then write Python to recover a fresh binary plaintext from GGH's public residue modulo six.
 
 - **Card topics (discovery only):** GGH, Babai Round-Off, LLL, Nguyen-Regev — labels do not establish what any section runs.
 - **Implements:** GGH `src/lattice/keygen.ts:72`

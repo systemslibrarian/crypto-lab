@@ -117,6 +117,7 @@ Recover the key, plaintext or secret named in the task.
 - [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/#challenge) Advanced
 - [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/#challenge) Advanced
 - [Ghost Commit](https://systemslibrarian.github.io/crypto-lab-ghost-commit/#challenge) Intermediate
+- [Glass Box](https://systemslibrarian.github.io/crypto-lab-glass-box/#challenge) Advanced
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
 
 ### Predict

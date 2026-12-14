@@ -872,7 +872,7 @@ Accepted lab commit `1fe6ef2a12a8b3a66aee61d00c701fb4488a4f6d` (implementation c
 <!-- accuracy-lab: glass-box -->
 ## Glass Box
 
-Research baseline `f12e1eaa5ee7`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+Accepted lab commit `e9124c0758e4947ae1c0b45f3a4f41d6773dbb72` (research baseline `f12e1eaa5ee71981dc71065be8804746c104ab09`). Five sources were selected. Accuracy is **complete** with **0 fixed, 0 blocked and 5 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |

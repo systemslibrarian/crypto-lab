@@ -688,24 +688,24 @@
    "addedOn": "2026-04-17",
    "updated": "2026-12",
    "addedFrom": "2026-04-17T10:19:49Z",
-   "updatedFrom": "2026-12-14T05:50:41-05:00",
-   "updatedCommit": "a9c727b4f69ec22ba5ae51b0ab449722a9c68044"
+   "updatedFrom": "2026-12-14T11:51:45-05:00",
+   "updatedCommit": "a809038df1bb083acbcd3ffd91e04dec43955e47"
   },
   "crypto-lab-isogeny-gate": {
    "added": "2026-04",
    "addedOn": "2026-04-18",
    "updated": "2026-12",
    "addedFrom": "2026-04-18T10:26:46Z",
-   "updatedFrom": "2026-12-14T05:44:28-05:00",
-   "updatedCommit": "c3a154681fb33f26747218d152f72558e84d42cf"
+   "updatedFrom": "2026-12-14T11:46:00-05:00",
+   "updatedCommit": "e5737de10cfe09e86780d7cc5758e6522ac0e809"
   },
   "crypto-lab-lattice-fault": {
    "added": "2026-04",
    "addedOn": "2026-04-18",
    "updated": "2026-12",
    "addedFrom": "2026-04-18T11:29:57Z",
-   "updatedFrom": "2026-12-14T05:39:12-05:00",
-   "updatedCommit": "73a566ee904549e6ad2559059379d234bcf59531"
+   "updatedFrom": "2026-12-14T11:40:09-05:00",
+   "updatedCommit": "4d1e59307235395382472c1cea56600d212b1ecf"
   },
   "crypto-lab-lll-break": {
    "added": "2026-04",
@@ -848,8 +848,8 @@
    "addedOn": "2026-04-19",
    "updated": "2026-12",
    "addedFrom": "2026-04-19T17:16:57Z",
-   "updatedFrom": "2026-12-14T04:40:38-05:00",
-   "updatedCommit": "c553e4858126b6b70d09bd6a8bb318f1b6d2a9f2"
+   "updatedFrom": "2026-12-14T10:43:19-05:00",
+   "updatedCommit": "e76b35bebeea941509bc45a1f38598153393dc5a"
   },
   "crypto-lab-ntru-classic": {
    "added": "2026-04",
@@ -1758,10 +1758,10 @@
   "crypto-lab-glass-box": {
    "added": "2026-09",
    "addedOn": "2026-09-29",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-09-29T09:46:01Z",
-   "updatedFrom": "2026-11-24T17:22:34-05:00",
-   "updatedCommit": "3b8f0aea3e84bc5b29b5b0088604a347443a4fb1"
+   "updatedFrom": "2026-12-14T12:10:08-05:00",
+   "updatedCommit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
   },
   "crypto-lab-return-path": {
    "added": "2026-09",

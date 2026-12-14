@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "342af1af4c9041f08c1e739492319f489817317a",
+    "mapBlob": "91195da9327c65fbbdc4a7c4e94af539a0de5604",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -1587,7 +1587,7 @@
         "tabSelector": null,
         "views": [],
         "fullViewActiveSelector": null,
-        "exhibitsSelector": "main > section"
+        "exhibitsSelector": "main > section, #challenge"
       },
       "componentRelease": "2026.12.10.1"
     },
@@ -6508,30 +6508,131 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/",
       "order": 63,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "EP2013-0104",
+            "doi": "10.1007/978-3-642-30904-5_9",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "EP2015-0753",
+            "doi": "10.1007/978-3-662-53140-2_11",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "EP2018-0301",
+            "doi": "10.1007/978-3-319-93387-0_6",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL885",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2013/455",
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL1752",
+            "doi": "10.13154/tches.v2019.i2.225-255",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "glass-box",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72",
+        "assets": [
+          {
+            "path": "assets/index-Dya50dib.css",
+            "sha256": "9248c0b5a0968860374922c7d148c1ccb87ef39274fb3dbc4cbcdfbe308bbac6"
+          },
+          {
+            "path": "assets/index-_g_us1Dy.js",
+            "sha256": "8dcbabcfc3a7a2ea72d770a3321ec12e19cac7a1580fff144bc993f77bfbb0ba"
+          },
+          {
+            "path": "assets/index-_g_us1Dy.js.map",
+            "sha256": "cb73af1529a8d749226fa03d656f4616bc493c26a0047b443aa568ce1eb3d035"
+          },
+          {
+            "path": "assets/lab.worker-X5K_WL1D.js",
+            "sha256": "663d1a3c0c8c734334fc8183a0ea06fb0fe6929e6ca62b84484d23f49c9b5d6b"
+          },
+          {
+            "path": "assets/lab.worker-X5K_WL1D.js.map",
+            "sha256": "8d4ca6039939ff72f8c768d7d701f3a4f58dde72bffc82ba2f4f4e57726a50f5"
+          },
+          {
+            "path": "assets/runtime-EfIo-3Q7.js",
+            "sha256": "a49f5ee6b12d2f3c8f3cc958581e38a4726c4a935819688e4de01e6df02a1960"
+          },
+          {
+            "path": "assets/runtime-EfIo-3Q7.js.map",
+            "sha256": "7da533ea1ca480b726c10226b2277c07971f48b3dd79452190223c43d6587aa9"
+          },
+          {
+            "path": "glass-box-python-kit.zip",
+            "sha256": "15f97a1e487d9a61f432b374d057541812bd33aec4643a25519018b5e311afe9"
+          },
+          {
+            "path": "index.html",
+            "sha256": "97993189fb252d86329043a15c4f5dacaa64b4194f0f13f2b70e09f4b476a84f"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "good-randomness",

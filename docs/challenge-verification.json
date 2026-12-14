@@ -1,8 +1,8 @@
 {
-  "recordedAt": "2026-12-14T16:15:46.897Z",
+  "recordedAt": "2026-12-14T17:37:53.272Z",
   "proxyConfigured": false,
-  "mapBlob": "342af1af4c9041f08c1e739492319f489817317a",
-  "manifestSha256": "efd98bad9a406b1653ea7d0c54dc541bf21f56ee2d3953f35500b1bde93e5de1",
+  "mapBlob": "91195da9327c65fbbdc4a7c4e94af539a0de5604",
+  "manifestSha256": "3d0bdea7668feb8e0db7e5eb715e94221f531d1de01da9597916b3ea6603700f",
   "checkerSha256": "39683bd73f3a3b1faa1e769cb5a3a2ac120514998cff7fb551d0b4374cea22e5",
   "scope": 269,
   "tiers": {
@@ -16,9 +16,9 @@
       "states": {
         "planned": 140,
         "legacy-awaiting-migration": 4,
-        "in-progress": 10,
+        "in-progress": 9,
         "blocked": 2,
-        "completed": 55,
+        "completed": 56,
         "not-applicable": 58
       },
       "outstanding": [
@@ -75,11 +75,6 @@
         {
           "id": "ecdsa-forge",
           "state": "legacy-awaiting-migration",
-          "blocker": null
-        },
-        {
-          "id": "glass-box",
-          "state": "in-progress",
           "blocker": null
         },
         {
@@ -809,9 +804,9 @@
       "states": {
         "planned": 201,
         "completed-pending-recheck": 0,
-        "in-progress": 11,
+        "in-progress": 10,
         "blocked": 2,
-        "completed": 55
+        "completed": 56
       },
       "outstanding": [
         {
@@ -867,11 +862,6 @@
         {
           "id": "ecdsa-forge",
           "state": "planned",
-          "blocker": null
-        },
-        {
-          "id": "glass-box",
-          "state": "in-progress",
           "blocker": null
         },
         {
@@ -1890,9 +1880,9 @@
       "denominator": 269,
       "states": {
         "planned": 195,
-        "in-progress": 6,
+        "in-progress": 5,
         "blocked": 24,
-        "completed": 44
+        "completed": 45
       },
       "outstanding": [
         {
@@ -2004,11 +1994,6 @@
           "id": "frost-threshold",
           "state": "blocked",
           "blocker": "The five-source cap omits the accountable-threshold-BLS and adaptive-corruption primary sources; substitute them within the cap or defer those claim families."
-        },
-        {
-          "id": "glass-box",
-          "state": "in-progress",
-          "blocker": null
         },
         {
           "id": "good-randomness",
@@ -11058,6 +11043,179 @@
           "url": "https://systemslibrarian.github.io/crypto-lab-ghost-commit/pyodide/python_stdlib.zip",
           "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
           "commit": "1fe6ef2a12a8b3a66aee61d00c701fb4488a4f6d"
+        }
+      ]
+    },
+    {
+      "id": "glass-box",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "EP2013-0104",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-642-30904-5_9",
+                    "text": "doi:10.1007/978-3-642-30904-5_9"
+                  }
+                ]
+              },
+              {
+                "id": "EP2015-0753",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-662-53140-2_11",
+                    "text": "doi:10.1007/978-3-662-53140-2_11"
+                  }
+                ]
+              },
+              {
+                "id": "EP2018-0301",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-319-93387-0_6",
+                    "text": "doi:10.1007/978-3-319-93387-0_6"
+                  }
+                ]
+              },
+              {
+                "id": "CL885",
+                "links": [
+                  {
+                    "href": "https://eprint.iacr.org/2013/455",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL1752",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.13154/tches.v2019.i2.225-255",
+                    "text": "doi:10.13154/tches.v2019.i2.225-255"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.1007/978-3-642-30904-5_9",
+                "text": "doi:10.1007/978-3-642-30904-5_9"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-662-53140-2_11",
+                "text": "doi:10.1007/978-3-662-53140-2_11"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-319-93387-0_6",
+                "text": "doi:10.1007/978-3-319-93387-0_6"
+              },
+              {
+                "href": "https://doi.org/10.13154/tches.v2019.i2.225-255",
+                "text": "doi:10.13154/tches.v2019.i2.225-255"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-glass-box/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/assets/index-Dya50dib.css",
+          "sha256": "9248c0b5a0968860374922c7d148c1ccb87ef39274fb3dbc4cbcdfbe308bbac6",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/assets/index-_g_us1Dy.js",
+          "sha256": "8dcbabcfc3a7a2ea72d770a3321ec12e19cac7a1580fff144bc993f77bfbb0ba",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/assets/index-_g_us1Dy.js.map",
+          "sha256": "cb73af1529a8d749226fa03d656f4616bc493c26a0047b443aa568ce1eb3d035",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/assets/lab.worker-X5K_WL1D.js",
+          "sha256": "663d1a3c0c8c734334fc8183a0ea06fb0fe6929e6ca62b84484d23f49c9b5d6b",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/assets/lab.worker-X5K_WL1D.js.map",
+          "sha256": "8d4ca6039939ff72f8c768d7d701f3a4f58dde72bffc82ba2f4f4e57726a50f5",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/assets/runtime-EfIo-3Q7.js",
+          "sha256": "a49f5ee6b12d2f3c8f3cc958581e38a4726c4a935819688e4de01e6df02a1960",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/assets/runtime-EfIo-3Q7.js.map",
+          "sha256": "7da533ea1ca480b726c10226b2277c07971f48b3dd79452190223c43d6587aa9",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/glass-box-python-kit.zip",
+          "sha256": "15f97a1e487d9a61f432b374d057541812bd33aec4643a25519018b5e311afe9",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/index.html",
+          "sha256": "97993189fb252d86329043a15c4f5dacaa64b4194f0f13f2b70e09f4b476a84f",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72"
         }
       ]
     },

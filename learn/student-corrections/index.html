@@ -498,7 +498,7 @@
 </section>
 <section aria-labelledby="ot-gate">
   <h2 id="ot-gate">OT Gate</h2>
-  <p><strong>Did the receiver get everything the sender typed?</strong> In the original lesson, the sender’s form trims both messages before encrypting them. Try the sample below as message zero, then choose zero. Its first character is U+FEFF, followed by two spaces. It also ends with two spaces. The receiver shows “Café 🔐” (10 UTF-8 bytes) although the sender entered 17. The form changed the text before the transfer.</p>
+  <p><strong>Did the receiver get everything the sender typed?</strong> Predict the byte count for the sample below, then paste it as message zero in <a href="https://systemslibrarian.github.io/crypto-lab-ot-gate/#section-b">OT Gate</a>. Choose <strong>Initialize Sender</strong>, select message zero, then choose <strong>Make Selection</strong>. The recovered text preserves the first character U+FEFF, both leading spaces and both trailing spaces. All 17 UTF-8 bytes survive the transfer. The visible “Café 🔐” alone occupies 10 bytes. The earlier form trimmed seven bytes before encryption.</p>
   <label for="ot-text-example">Copy this complete sample into either sender message</label>
   <textarea id="ot-text-example" readonly rows="1">&#xFEFF;  Café 🔐  </textarea>
 </section>

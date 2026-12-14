@@ -52,7 +52,7 @@ test('the two Cryptanalyst paths are an exact 12+9 partition of the original jou
 });
 test('source changes move the output; unchanged input is deterministic', t => {
   const dir=fixture(t),before=build(dir);
-  edit(dir,'index.html','Seven classical factoring methods','Seven classical factorisation methods');
+  edit(dir,'index.html','Run seven classical factoring methods','Run seven classical factorisation methods');
   assert.notDeepEqual(build(dir),before);
   assert.deepEqual(build(dir),build(dir));
 });
@@ -94,7 +94,7 @@ test('freshness check catches an actual stale saved snapshot', t => {
   fs.writeFileSync(path.join(dir,'knowledge-map/catalog.json'),JSON.stringify(build(dir),null,2)+'\n');
   let p=spawnSync(process.execPath,[path.join(dir,'tools/knowledge-map-sync.js'),'check'],{encoding:'utf8'});
   assert.equal(p.status,0,p.stderr);
-  edit(dir,'index.html','Seven classical factoring methods','Seven classical factorisation methods');
+  edit(dir,'index.html','Run seven classical factoring methods','Run seven classical factorisation methods');
   p=spawnSync(process.execPath,[path.join(dir,'tools/knowledge-map-sync.js'),'check'],{encoding:'utf8'});
   assert.equal(p.status,1);
   assert.match(p.stderr,/Knowledge map is stale/);

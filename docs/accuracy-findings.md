@@ -173,7 +173,7 @@ Baseline `c1006fd00994ae7344296e4e0d13246e569d3858`; clean implementation `32f34
 <!-- accuracy-lab: format-ward -->
 ## Format Ward
 
-Baseline `3832b93e1bf0b9312f15624f71b18ba084a7c5d2`; clean implementation `3114a7c`; reviewed, mutation-restored and deployed source `60595e32cc966cd274e2f239008a0eb2bca15701`. All eight selected sources were checked against the claims they address. The five earlier Master Catalog Review Findings were already reflected in the baseline wording and remain correct. This pass found no new discrepancy: **0 fixed, 0 blocked and 8 no-change**.
+Baseline `3832b93e1bf0b9312f15624f71b18ba084a7c5d2`; clean implementation `3114a7c`; reviewed rollout source `60595e32cc966cd274e2f239008a0eb2bca15701`; current deployed source `985fe2fd4109c1fe656b354bd4d82fdc9ff09b5a`. The original eight-source pass closed with eight no-change findings, but the post-pass source now states claims about the February 2025 second public draft that none of those eight selected records settles. The amended five-source cap forbids opening an additional source after this already-over-cap legacy pass. Current state: **0 fixed, 1 blocked and 8 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -185,6 +185,7 @@ Baseline `3832b93e1bf0b9312f15624f71b18ba084a7c5d2`; clean implementation `3114a
 | FW-06 | Chosen-tweak message recovery and the Left-Half Recovery vote; Challenge goal, solution and predicted outcomes. | CL394; doi:10.1145/2976749.2978390; §§4–5, pp.444–455. | no-change | reason: the Challenge implements the paper's paired-message game and vote, while explicitly deriving its tiny-domain predictions independently because the paper's theorem precondition does not hold for those parameters. |
 | FW-07 | Swap-or-not construction and bound; swap-or-not panel and Challenge control. | CL16264; doi:10.1007/978-3-642-32009-5_1; Figure 1 and Theorem 4, pp.1–13. | no-change | reason: the lab implements the defined construction with 108 rounds and labels the combined query ceiling as the lab's own calculation rather than a number stated by either source. |
 | FW-08 | FF3 slide attacks at larger domains; attack contrast and limitations. | EP2019-0244; doi:10.1007/978-3-030-17656-3_4; §§3–5, pp.85–116. | no-change | reason: the page lists the published larger-domain result as work its tiny browser experiment does not reproduce and makes no production-key or AES-break claim. |
+| FW-09 | Post-pass statements that the February 2025 second public draft retains FF1, drops FF3/FF3-1 and makes one million values an FF1 parameter floor; `src/ff1.ts` and `src/ui.ts` at `985fe2f`. | Governing second public draft is not among the pass's selected records. | blocked | decision needed: substitute the governing draft within the five-source cap, or explicitly exclude this post-pass claim family from the rollout audit. The owner-authored wording and passing deployment are preserved; no extra source was opened. |
 
 <!-- accuracy-lab: otp-vault -->
 ## OTP Vault
@@ -779,7 +780,7 @@ Research baseline `e141fd35148b873fdf73cf52674f3322e81a1e1e`; accepted lab commi
 <!-- accuracy-lab: factor-forge -->
 ## Factor Forge
 
-Research baseline `ccf689f5aef514fe1088360bbb48a6f0ee6659ca`. Five sources were selected. Current state: **0 fixed, 0 blocked and 5 no-change**.
+Research baseline `ccf689f5aef514fe1088360bbb48a6f0ee6659ca`; accepted lab commit `5865f731ebda14d4c5382ff5f6565e10c32e9fd1`. Five sources were selected. Final state: **0 fixed, 0 blocked and 5 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |

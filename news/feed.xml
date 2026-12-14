@@ -656,7 +656,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-factor-forge/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-09-08-factor-forge</id>
     <updated>2026-09-08T00:00:00Z</updated>
-    <summary>Seven classical factoring methods run on the same integer. Some benefit from special prime choices. A successful split on a small example can also occur with independently chosen primes.</summary>
+    <summary>Run seven classical factoring methods on the same integer, then use the Python Challenge to recover factors from close-prime or smooth p−1 toy keys. A successful small split does not show that general production RSA is broken.</summary>
   </entry>
   <entry>
     <title>New lab: GGH Trapdoor</title>

@@ -3339,7 +3339,7 @@ Two bases for one lattice: rounding with the private basis reliably recovers the
 - Implements: Jacobi symbol, Miller–Rabin, Shor's algorithm
 - Added: 2026-09-08
 
-Seven classical factoring methods run on the same integer. Some benefit from special prime choices. A successful split on a small example can also occur with independently chosen primes.
+Run seven classical factoring methods on the same integer, then use the Python Challenge to recover factors from close-prime or smooth p−1 toy keys. A successful small split does not show that general production RSA is broken.
 
 ### Glass Box
 

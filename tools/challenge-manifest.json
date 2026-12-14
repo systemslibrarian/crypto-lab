@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "6f703fa2556224b872676b78c08493ee0d8d1548",
+    "mapBlob": "419fcbf7ce4c6d8367753e1ddd03d39a7bc1d502",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -6131,18 +6131,18 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "garbled-gate",
         "blocker": null
       },
@@ -6163,18 +6163,18 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "ggh-trapdoor",
         "blocker": null
       },
@@ -6195,18 +6195,18 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "ghost-commit",
         "blocker": null
       },
@@ -6227,18 +6227,18 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "glass-box",
         "blocker": null
       },
@@ -6259,18 +6259,18 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "good-randomness",
         "blocker": null
       },
@@ -6291,20 +6291,20 @@
       "tier": "A",
       "tierBasis": "collision / preimage attack",
       "challenge": {
-        "state": "planned",
+        "state": "blocked",
         "legacyAnchors": null,
-        "blocker": null
+        "blocker": "The canonical CL24817 Yuval library object is only a one-page publisher cover; replace it with the complete article before approving the collision contract."
       },
       "reading": {
-        "state": "planned",
+        "state": "blocked",
         "sectionSelector": null,
         "papers": [],
-        "blocker": null
+        "blocker": "The canonical CL24817 Yuval library object is only a one-page publisher cover; no unrelated paper may be substituted."
       },
       "accuracy": {
-        "state": "planned",
+        "state": "blocked",
         "sectionKey": "hash-hunt",
-        "blocker": null
+        "blocker": "The canonical birthday-collision attribution and probability claims cannot be checked until the complete CL24817 article replaces the one-page cover."
       },
       "verifiedBuild": null,
       "navigation": null,
@@ -6323,18 +6323,18 @@
       "tier": "A",
       "tierBasis": "collision / preimage attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "hash-zoo",
         "blocker": null
       },
@@ -6355,18 +6355,18 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "honey-encryption",
         "blocker": null
       },
@@ -6387,18 +6387,18 @@
       "tier": "A",
       "tierBasis": "forgery / integrity attack",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "hpke-envelope",
         "blocker": null
       },
@@ -6419,18 +6419,18 @@
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "planned",
+        "state": "in-progress",
         "legacyAnchors": null,
         "blocker": null
       },
       "reading": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionSelector": null,
         "papers": [],
         "blocker": null
       },
       "accuracy": {
-        "state": "planned",
+        "state": "in-progress",
         "sectionKey": "hqc-timing",
         "blocker": null
       },

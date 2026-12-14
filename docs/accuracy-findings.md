@@ -829,3 +829,129 @@ Research baseline `0a6c10cdba1e199a4a13db46a0c5645c0960bdbc`; accepted lab commi
 | FK-03 | Bounded decryption yields a group element first and then requires a discrete-log search. | EP2015-0017. | no-change | reason: the staged UI and failure boundary match the source. |
 | FK-04 | Functional-encryption security means every key reveals nothing beyond a colloquial single-answer promise. | EP2010-0543, doi:10.1007/978-3-642-19571-6_16. | no-change | reason: the page uses the source's game/simulation boundary and avoids the stronger slogan. |
 | FK-05 | ristretto255 provides the concrete group encoding, not standardized IPFE vectors. | CL18998, doi:10.17487/RFC9496. | no-change | reason: the README explicitly says the group vectors are published and the IPFE fixtures are local. |
+
+<!-- accuracy-lab: garbled-gate -->
+## Garbled Gate
+
+Research parent `2c1a36934144`; current baseline `085d6d9aacdc` after Paul Clark's concurrent label-reuse Challenge commit. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| GGATE-01 | The browser's custom AES-GCM tables instantiate the formal privacy/authenticity definitions. | CL293, doi:10.1145/2382196.2382279. | no-change | reason: `README.md:31` and `src/main.ts:489-494` explicitly call this a teaching composition and deny inheritance of the paper's proof. |
+| GGATE-02 | Free XOR's global offset and security scope. | CL28383, doi:10.1007/978-3-540-70583-3_40. | no-change | reason: the implementation uses one global delta with forced low bit, and the reading note retains the semi-honest random-oracle scope. |
+| GGATE-03 | Half Gates are implemented by the live comparator. | CL507, doi:10.1007/978-3-662-46803-6_8. | no-change | reason: `src/main.ts:491` says Half Gates and row reduction are described, not implemented. |
+| GGATE-04 | Raw-ed25519 Chou-Orlandi OT provides the proceedings version's UC claim. | EP2015-0267, corrected ePrint 2015/267. | no-change | reason: `README.md:26,39` and `src/main.ts:493` record cofactor handling and the withdrawn claim. |
+| GGATE-05 | Showing garbling, transfer and evaluation components makes the browser an end-to-end proved realization of Yao's protocol. | EP2004-0175, official ePrint 2004/175. | no-change | reason: `README.md:5,14,31` and `src/main.ts:494` explicitly identify a custom semi-honest teaching composition and deny inheriting the cited protocol's security theorem. |
+
+<!-- accuracy-lab: ggh-trapdoor -->
+## GGH Trapdoor
+
+Research baseline `f0d3df415ff9`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| GGH-01 | Nguyen's mod-2sigma attack solved every published GGH challenge. | CL14792, doi:10.1007/3-540-48405-1_18. | no-change | reason: `README.md:36-49,63-68` says four of five were solved and dimension 400 yielded only partial plaintext information in that paper. |
+| GGH-02 | Learning a parallelepiped applies unconditionally to arbitrary hashed-message distributions. | CL15464, doi:10.1007/11761679_17. | no-change | reason: person-authored upstream wording at `README.md:50-55` states the idealized assumption and the sufficiently wide/random approximation. |
+| GGH-03 | A verifier-accepted good basis must equal the original secret basis. | CL15464 and EP2006-0387. | no-change | reason: `README.md:130-139,179-182` separates forgery capability from lab-only recovery up to sign and permutation. |
+| GGH-04 | The later DRS result is the same construction and evidence as this browser's GGH signature exhibit. | EP2018-0294, doi:10.1007/s00145-020-09366-9. | no-change | reason: the page presents it as a later learning result, not as the implemented experiment. |
+| GGH-05 | Sharing a lattice trapdoor proves the browser's small-dimensional public basis is secure. | CL9740, doi:10.1007/978-3-642-38980-1_14. | no-change | reason: the current page prominently measures ordinary LLL recovery at n=8–60 and denies a security conclusion. |
+
+<!-- accuracy-lab: ghost-commit -->
+## Ghost Commit
+
+Research baseline `f2a8f6989cb2`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| GC-01 | Removing a credential from the current tree removes its historical blob. | Official Git object-format documentation; CL13019, doi:10.1145/3196494.3196523. | no-change | reason: `README.md:13-15,27` and `src/git/repo.ts:136-213` retain immutable objects and reachable parent history. |
+| GC-02 | Rewriting a local history copy revokes the leaked credential. | GitHub official sensitive-data guidance. | no-change | reason: `README.md:32,54` and `src/ui/fix-panel.ts:48-58` put provider revocation first and keep clone coordination separate. |
+| GC-03 | Switching the repository to SHA-256 erases SHA-1 history. | Official Git hash-function-transition documentation. | no-change | reason: current prose describes two object formats and rebuilt identifiers without claiming that a format transition removes old objects. |
+| GC-04 | A clean HEAD-only scan establishes that a repository has no secret. | CL21805 and CL17626, doi:10.1109/SP61157.2025.00009. | no-change | reason: the side-by-side history walk is the lab's central counterexample and the scanner is explicitly bounded to one branch. |
+| GC-05 | Entropy/prefix rules form a complete production secret scanner. | CL21805 and GitHub official guidance. | no-change | reason: `README.md:19,38-40` names the synthetic prefix, limited rules and omitted branches/stashes/dangling objects. |
+
+<!-- accuracy-lab: glass-box -->
+## Glass Box
+
+Research baseline `f12e1eaa5ee7`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| GLASS-01 | The live Chow-style table network and threat model. | EP2013-0104, doi:10.1007/978-3-642-30904-5_9. | no-change | reason: the page implements the declared table family and scopes it to attacker-owned software. |
+| GLASS-02 | DCA recovers all AES keys from every white-box design in a fixed number of traces. | EP2015-0753, doi:10.1007/978-3-662-53140-2_11. | no-change | reason: `README.md:104-123,171-174` reports measured ranges for this generator and distinguishes sampling noise. |
+| GLASS-03 | Wider internal encodings make DCA-family attacks safe. | EP2018-0301, doi:10.1007/978-3-319-93387-0_6; CL1752, doi:10.13154/tches.v2019.i2.225-255. | no-change | reason: `README.md:167-174` explicitly denies that conclusion. |
+| GLASS-04 | The browser's algebraic step already recovers the AES key. | CL885, official ePrint 2013/455. | no-change | reason: `README.md:36-41,130-139` says only BGE step A1/output encodings are implemented while the published attack continues. |
+| GLASS-05 | External encodings kept outside the program prove general white-box security. | EP2013-0104 and CL885. | no-change | reason: the page says they stop this DCA setup while moving the secret boundary and not defeating the published algebraic route. |
+
+<!-- accuracy-lab: good-randomness -->
+## Good Randomness
+
+Research baseline `cfe42a49f699`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| GR-01 | Passing four byte-pattern checks proves a generator's seed is unpredictable. | CL002, doi:10.46586/tosc.v2017.i1.506-544. | no-change | reason: `README.md:21-26,42-55` makes the opposite scoped claim and keeps process evidence separate from output appearance. |
+| GR-02 | PCG state recovery is the implemented PIN/ChaCha attack. | CL003, doi:10.46586/tosc.v2020.i3.175-196. | no-change | reason: the paper informs the broader predictability lesson but the page and planned contract explicitly enumerate the four-digit PIN construction. |
+| GR-03 | A 32-byte output establishes 256 bits of source entropy. | CL001, doi:10.46586/tosc.v2017.i3.151-168. | no-change | reason: `README.md:49-55` distinguishes output width from the 10,000-value support. |
+| GR-04 | The hand-rolled stream is the RFC 8439 ChaCha20 construction. | CL18605, doi:10.17487/RFC8439, §2 and Appendix A. | no-change | reason: pinned RFC vectors and an independent OpenSSL implementation cover the declared mechanism. |
+| GR-05 | `getRandomValues` identifies a particular hardware entropy source or measured min-entropy. | W3C Web Cryptography recommendation. | no-change | reason: `src/ui/panel1.ts:88-90` and `src/crypto/real.ts:1-24` say the implementation manages the source and do not assign a measured entropy amount. |
+
+<!-- accuracy-lab: hash-hunt -->
+## Hash Hunt
+
+Research baseline `c7045b597479`. Challenge, Further reading and Accuracy are **BLOCKED**. The selected set reserves five slots, but the canonical CL24817 library object is only a one-page publisher cover and was not treated as read. The Hash Hunt Unit Needs row is separately corrupt and names unrelated Factoring/Hellman/UOV material.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| HH-01 | Birthday-collision/tag-transfer mechanism, probability and Yuval attribution throughout the lab. | CL24817, doi:10.1080/0161-117991854025; full article unavailable in the library object. | blocked | decision needed: replace the one-page cover with the complete canonical article, then read it within the reserved source slot and perform the claim pass. No substitute or sixth source was opened. |
+
+<!-- accuracy-lab: hash-zoo -->
+## Hash Zoo
+
+Research baseline `3a30d4c452f2`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| HZ-01 | SHA-256 construction and padding facts. | CL18621, doi:10.6028/NIST.FIPS.180-4. | no-change | reason: the implemented hash and length-extension fixture retain the governing block/padding rules. |
+| HZ-02 | SHA3-256 uses rate 1088, capacity 512 and the SHA-3 domain suffix, with generic 128-bit collision strength. | CL11472, doi:10.6028/NIST.FIPS.202, §6 and Table 4; CL1410, doi:10.46586/tosc.v2026.i1.31-75. | no-change | reason: `README.md:39-43` and `src/ui.ts:252-361` keep the quantities and generic-bound scope separate. |
+| HZ-03 | A Davies-Meyer fixed point for a chosen message-key is automatically reachable from the fixed IV. | CL30693, official KU Leuven thesis. | no-change | reason: `src/blockcipher/panel.ts:43-46,66` explicitly says reaching the point from a prescribed IV remains the hard part. |
+| HZ-04 | Removing feed-forward leaves an AES permutation that one inverse call can hit. | CL30693. | no-change | reason: `src/blockcipher/dm.ts:22-25` and the displayed relation exactly match the deliberately stripped construction. |
+| HZ-05 | BLAKE3 chunk boundaries follow application update calls. | Official C2SP BLAKE3 v1.0.0 specification. | no-change | reason: person-authored upstream `3a30d4c` now states fixed 1,024-byte chunks and invariant digest across update boundaries. |
+
+<!-- accuracy-lab: honey-encryption -->
+## Honey Encryption
+
+Research baseline `0a115fd52be4`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| HE-01 | The uniform-card inverse-sampling DTE and DTE-then-encrypt mechanism. | EP2014-0155, doi:10.1007/978-3-642-55220-5_17, §§5–7. | no-change | reason: `README.md:24-47` states the exact 64-bit classroom encoding and its uniform account-space assumption. |
+| HE-02 | Honey encryption remains secure with one known plaintext under the same low-entropy key. | EP2016-0174, doi:10.1007/978-3-662-49890-3_29, §4. | no-change | reason: `README.md:136-139` presents the known-message impossibility as a failure mode. |
+| HE-03 | Repeated-use security follows automatically from single-ciphertext message-recovery security. | CL12361, doi:10.4230/LIPIcs.ITC.2021.23. | no-change | reason: the live lab demonstrates one ciphertext and does not transfer a repeated-use theorem. |
+| HE-04 | A uniform card encoder covers arbitrary natural-language or real issuer distributions. | EP2017-0031, doi:10.1007/978-3-319-61273-7_7. | no-change | reason: the language encoder is a non-goal and `README.md:143-149` states the distribution-mismatch failure. |
+| HE-05 | Password-policy measurements are a honey-encryption security theorem. | CL19293, doi:10.1145/2891411. | no-change | reason: the source can inform candidate distributions only; current security claims remain tied to the HE papers and declared uniform dictionary. |
+
+<!-- accuracy-lab: hpke-envelope -->
+## HPKE Envelope
+
+Research baseline `402abaa06627`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| HPKE-01 | Recipient-key compromise permits Auth-mode KCI using `skR` and public `pkS`; AuthPSK additionally needs the PSK. | CL18597, doi:10.17487/RFC9180, §9.1.1. | no-change | reason: `README.md:41` and `src/ui/modes.ts:37-46` state those exact compromise sets. |
+| HPKE-02 | A PSK is an ordinary low-entropy password and AuthPSK needs no PSK identity binding. | CL8849, doi:10.1007/978-981-99-8736-8_11. | no-change | reason: current prose preserves the PSK/key-schedule conditions and warns against low-entropy PSKs. |
+| HPKE-03 | The lab's implementation inherits every formal proof assumption automatically. | CL9674, doi:10.1007/978-3-030-77870-5_4; CL9655, official ePrint 2020/243. | no-change | reason: the page fixes a specific suite, publishes the teaching boundary and retains the RFC's non-goals. |
+| HPKE-04 | HPKE Auth creates publicly transferable signature evidence. | CL18597 and EP2002-0046, doi:10.1007/3-540-46035-7_6. | no-change | reason: `README.md:52-56` and `src/ui/statics.ts:136` explicitly deny that inference and keep the separate StE profile bounded. |
+| HPKE-05 | Valid AEAD acceptance supplies replay protection, downgrade prevention or recipient-compromise forward secrecy. | CL18597, §9.7. | no-change | reason: `README.md:20,22,30` and `src/ui/statics.ts:52-84` list those application responsibilities and non-goals. |
+
+<!-- accuracy-lab: hqc-timing -->
+## HQC Timing
+
+Research baseline `a39ce0ad0540`. Five sources were selected. Accuracy is **in progress** with **1 planned fix, 0 blocked and 4 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| HQC-01 | `src/data.ts:17` reports “roughly 6,000 decoding requests” for the optimized full-recovery result. | CL1863, doi:10.1007/978-3-032-35398-6_8, reported full-recovery experiment. | planned-fix | use the paper's exact 5,441 requests, retain approximately 93% success and label the result by its historical parameters; do not change timing logic or vectors. |
+| HQC-02 | The browser timings are faithful physical measurements of a production HQC implementation. | CL9637, doi:10.3934/amc.2020126. | no-change | reason: current upstream calls the model synthetic and states its threat-model boundary. |
+| HQC-03 | Rejection-sampling timing and variable-division/cache timing are the same leakage mechanism. | CL1894, doi:10.46586/tches.v2022.i3.223-263; CL1670, official USENIX Security 2024 paper. | no-change | reason: the live explanatory families remain distinct. |
+| HQC-04 | Standard error and standard deviation are interchangeable in the plotted evidence. | CL474, official ePrint 2013/298. | no-change | reason: person-authored upstream wording already labels standard error and preserves finite-sample/power caveats. |
+| HQC-05 | One successful synthetic run establishes a universal request count. | CL9637, CL1894 and CL1863. | no-change | reason: current prose scopes success to the chosen noise/model/compiler settings and the Challenge contract will report per-run queries and Wilson intervals. |

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "60bb95c27ec54a7e584a6114c015f83ce54e5117",
+    "mapBlob": "342af1af4c9041f08c1e739492319f489817317a",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -6306,7 +6306,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c",
+        "commit": "dac86db95129fa05c99760bf3db863c10f303bb4",
         "assets": [
           {
             "path": "assets/break2.worker-Dfjjw_cl.js",
@@ -6317,24 +6317,24 @@
             "sha256": "c6da1ffd0a0e6f933a78d9fe5d4ce09ce8880ba6e80ef089fb3c353274d60518"
           },
           {
-            "path": "assets/index-BDLKMSIf.js",
-            "sha256": "7b23ecc3ee3e02c30cecf9757675ad882f6b9ef7233aaa4a8eb2febed25d7725"
+            "path": "assets/index-BE2_FtBH.js",
+            "sha256": "c78cde2a4e911e336d1911b2fec7bd16e55770110d87adea596d75c5c9a24b35"
           },
           {
-            "path": "assets/index-BDLKMSIf.js.map",
-            "sha256": "415fb5523d76ecdcf040dbcfd6b9931305dcf8bcd376ffe3fcbadd0bc01a6e00"
+            "path": "assets/index-BE2_FtBH.js.map",
+            "sha256": "a41e41ff44e757ee73c37cdd10b7a745df2e1f092b288ebabbe4697e010de7ce"
           },
           {
             "path": "assets/index-ByJfk7v3.css",
             "sha256": "d9e79ff42780fb8f511ecbbaaae69285ef53579b0dcde066600c3af8bfd65232"
           },
           {
-            "path": "assets/runtime-1-rbk36S.js",
-            "sha256": "272f41e158dcc1890c6f4de3e1f6b819d83773ed82f5b8fee14c47e6d4d5400b"
+            "path": "assets/runtime-IdYBVhdO.js",
+            "sha256": "b24c313d4326b5e9e1b2a8b7db66aaf278b2a70e70235f4fb9d65cfe9c88c055"
           },
           {
-            "path": "assets/runtime-1-rbk36S.js.map",
-            "sha256": "506dce3a919695147c14fb0017afee16fc5f1a567c3fc9b036eea2b96f7b63fd"
+            "path": "assets/runtime-IdYBVhdO.js.map",
+            "sha256": "615b0f4d1f2f24a7e245711839e1151c1fb7c0344a47b170e26d2487285bc204"
           },
           {
             "path": "ggh-trapdoor-python-kit.zip",
@@ -6342,7 +6342,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "e4272925814337c7c1938d40fd741f19e78eba099febfe5ae358847fba879b53"
+            "sha256": "fbb10ce475f1d40ab67cb321717b76fe2cdfa70afd9a6e90df759e04b7c0a308"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6383,30 +6383,123 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ghost-commit/",
       "order": 62,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
-      "level": "Beginner",
+      "ownership": "own",
+      "uiKind": "Recover",
+      "level": "Intermediate",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "CL13019",
+            "doi": "10.1145/3196494.3196523",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "GIT-HASH-TRANSITION",
+            "doi": null,
+            "officialUrl": "https://git-scm.com/docs/hash-function-transition",
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL17626",
+            "doi": "10.1109/SP61157.2025.00009",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL21805",
+            "doi": null,
+            "officialUrl": "https://www.usenix.org/conference/usenixsecurity23/presentation/krause",
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "GITHUB-SENSITIVE-DATA",
+            "doi": null,
+            "officialUrl": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+            "crossrefCheckedOn": "2026-12-14"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "ghost-commit",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "1fe6ef2a12a8b3a66aee61d00c701fb4488a4f6d",
+        "assets": [
+          {
+            "path": "assets/index--jJ5-NG-.css",
+            "sha256": "7d268cc117ec45174999daa119560879db3b427cfbc907616fbc611436bbafd7"
+          },
+          {
+            "path": "assets/index-DNTQlNiu.js",
+            "sha256": "eef1828bd78ba7a2274a07f1f0725c6322796bbc81bd19bb72ec06d4757ca614"
+          },
+          {
+            "path": "assets/index-DNTQlNiu.js.map",
+            "sha256": "75372a0521feefc1dbed523c37e884da9855df4850c371037dbec9939074d36a"
+          },
+          {
+            "path": "assets/runtime-Dexn8nJ4.js",
+            "sha256": "1f006176d9df4e4dc5aab61961734db9aa3e15d611a1389f17a43d8d37d023b0"
+          },
+          {
+            "path": "assets/runtime-Dexn8nJ4.js.map",
+            "sha256": "96a2e067d3fd94cbea32a681687d1e4b92645ee328e71c07f0dfdad39949a40e"
+          },
+          {
+            "path": "ghost-commit-python-kit.zip",
+            "sha256": "c8e2630ec54c8e351a12d21e018f5c47b68b799d425fcbb42e3514c6a83319b1"
+          },
+          {
+            "path": "index.html",
+            "sha256": "8916ed204981d1f0b012e9295f8bf488640294ce5897cfdce29042fe7d8cd304"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "glass-box",

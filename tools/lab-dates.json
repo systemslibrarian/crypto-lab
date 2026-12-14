@@ -1072,8 +1072,8 @@
    "addedOn": "2026-06-27",
    "updated": "2026-12",
    "addedFrom": "2026-06-27T12:37:01Z",
-   "updatedFrom": "2026-12-14T02:52:45-05:00",
-   "updatedCommit": "b59d89cfdb0da9e9cbaa315634051c33f9813a29"
+   "updatedFrom": "2026-12-14T09:40:47-05:00",
+   "updatedCommit": "a5b549d6d796874f7e0b78eb45013dd95043a810"
   },
   "crypto-lab-e91": {
    "added": "2026-06",
@@ -1168,8 +1168,8 @@
    "addedOn": "2026-07-10",
    "updated": "2026-12",
    "addedFrom": "2026-07-10T22:49:54Z",
-   "updatedFrom": "2026-12-14T01:57:13-05:00",
-   "updatedCommit": "020ebaf57ee0bfa80824e10d8cb5691a23cd7b87"
+   "updatedFrom": "2026-12-14T09:28:11-05:00",
+   "updatedCommit": "4d153a6e65111a7d3065433d48a6a48b7800269c"
   },
   "crypto-lab-shamir-vs-frost": {
    "added": "2026-06",
@@ -1320,8 +1320,8 @@
    "addedOn": "2026-07-15",
    "updated": "2026-12",
    "addedFrom": "2026-07-15T23:08:17Z",
-   "updatedFrom": "2026-12-13T00:02:30-05:00",
-   "updatedCommit": "b635e55e8362bf3125b4b8c6e9c41fb22344fd16"
+   "updatedFrom": "2026-12-14T08:46:19-05:00",
+   "updatedCommit": "75c74fcb7e93fcb2809bfb1ad78dedd500ae267e"
   },
   "crypto-lab-credential-veil": {
    "added": "2026-07",
@@ -1616,8 +1616,8 @@
    "addedOn": "2026-09-08",
    "updated": "2026-12",
    "addedFrom": "2026-09-08T22:12:35Z",
-   "updatedFrom": "2026-12-14T10:08:29-05:00",
-   "updatedCommit": "1f2d3ab4483fe7a8e0a66869436240f3dda19c5c"
+   "updatedFrom": "2026-12-14T10:51:40-05:00",
+   "updatedCommit": "2539ad25febd81b78060045b26c756d675579d48"
   },
   "crypto-lab-factor-forge": {
    "added": "2026-09",
@@ -1694,10 +1694,10 @@
   "crypto-lab-ghost-commit": {
    "added": "2026-07",
    "addedOn": "2026-07-31",
-   "updated": "2026-11",
+   "updated": "2026-12",
    "addedFrom": "2026-07-31T16:51:53Z",
-   "updatedFrom": "2026-11-24T20:09:23-05:00",
-   "updatedCommit": "203d008090215af3f89f26f06931654474c97254"
+   "updatedFrom": "2026-12-14T10:56:55-05:00",
+   "updatedCommit": "1fe6ef2a12a8b3a66aee61d00c701fb4488a4f6d"
   },
   "crypto-lab-lattice-builder": {
    "added": "2026-08",

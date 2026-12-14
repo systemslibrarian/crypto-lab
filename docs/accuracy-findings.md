@@ -846,7 +846,7 @@ Research parent `2c1a36934144`; accepted lab commit `085d6d9aacdc98518b6968992bc
 <!-- accuracy-lab: ggh-trapdoor -->
 ## GGH Trapdoor
 
-Accepted lab commit `1f2d3ab4483fe7a8e0a66869436240f3dda19c5c` (implementation commit `1d78546830324d0c6895a87e22cc5138d32592ba`). Five sources were selected. Accuracy is **complete** with **0 fixed, 0 blocked and 5 no-change** findings.
+Accepted lab commit `dac86db95129fa05c99760bf3db863c10f303bb4` (implementation commit `1d78546830324d0c6895a87e22cc5138d32592ba`; post-acceptance fixed-residue clarification `2539ad25febd81b78060045b26c756d675579d48`). Five sources were selected. Accuracy is **complete** with **0 fixed, 0 blocked and 5 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -859,7 +859,7 @@ Accepted lab commit `1f2d3ab4483fe7a8e0a66869436240f3dda19c5c` (implementation c
 <!-- accuracy-lab: ghost-commit -->
 ## Ghost Commit
 
-Research baseline `f2a8f6989cb2`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+Accepted lab commit `1fe6ef2a12a8b3a66aee61d00c701fb4488a4f6d` (implementation commit `fb095e4a8d990435bfe76eefe7220d603634f292`). Five sources were selected. Accuracy is **complete** with **0 fixed, 0 blocked and 5 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |

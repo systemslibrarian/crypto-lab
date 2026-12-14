@@ -817,7 +817,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-ghost-commit/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-07-31-ghost-commit</id>
     <updated>2026-07-31T00:00:00Z</updated>
-    <summary>Commit a sample API key and delete it two commits later. Compare a scan of the current files with one that follows the parent commits. Then revoke the sample key and see what changes.</summary>
+    <summary>Commit a sample API key, delete it, and compare a clean checkout with reachable history. Then write Python to walk real Git objects and recover a fresh fictional credential before separating deletion, history cleanup, and revocation.</summary>
   </entry>
   <entry>
     <title>New lab: Stream Ward</title>

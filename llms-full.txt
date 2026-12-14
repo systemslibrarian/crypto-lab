@@ -1601,7 +1601,7 @@ Adding one ML-KEM secret to the X3DH transcript is what survives a future break 
 - Standards bodies: NIST
 - Added: 2026-07-31
 
-Commit a sample API key and delete it two commits later. Compare a scan of the current files with one that follows the parent commits. Then revoke the sample key and see what changes.
+Commit a sample API key, delete it, and compare a clean checkout with reachable history. Then write Python to walk real Git objects and recover a fresh fictional credential before separating deletion, history cleanup, and revocation.
 
 ### HTTPS Padlock
 

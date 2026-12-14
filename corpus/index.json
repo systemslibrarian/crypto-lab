@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T06:38:28.257Z",
+  "generated_at": "2026-12-14T06:44:30.174Z",
   "registry": {
     "source": "index.html cards, via tools/card-reader.js",
     "cards": 269
@@ -71,15 +71,12 @@
     {
       "slug": "crypto-lab-corrupted-oracle",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-air-stream",
       "missing": [
-        "spec_citations",
-        "mutations",
         "verification"
       ]
     },
@@ -114,16 +111,13 @@
     {
       "slug": "crypto-lab-export-grade",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-drbg-arena",
       "missing": [
-        "accent",
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -171,7 +165,6 @@
     {
       "slug": "crypto-lab-shadow-vault",
       "missing": [
-        "accent",
         "claims",
         "mutations"
       ]
@@ -226,7 +219,6 @@
       "slug": "crypto-lab-patron-shield",
       "missing": [
         "accent",
-        "spec_citations",
         "verification"
       ]
     },
@@ -241,7 +233,6 @@
       "slug": "crypto-lab-dkg-gate",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -277,7 +268,6 @@
       "slug": "crypto-lab-ratchet-wire",
       "missing": [
         "accent",
-        "claims",
         "mutations",
         "verification"
       ]
@@ -328,7 +318,6 @@
     {
       "slug": "crypto-lab-biham-lens",
       "missing": [
-        "accent",
         "verification"
       ]
     },
@@ -352,7 +341,6 @@
     {
       "slug": "crypto-lab-babel-hash",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -365,7 +353,6 @@
     {
       "slug": "crypto-lab-rsa-educational",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -379,7 +366,6 @@
     {
       "slug": "crypto-lab-curve-lens",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -464,7 +450,6 @@
     {
       "slug": "crypto-lab-frodo-vault",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -486,7 +471,6 @@
     {
       "slug": "crypto-lab-falcon-seal",
       "missing": [
-        "claims",
         "mutations",
         "verification"
       ]
@@ -494,7 +478,6 @@
     {
       "slug": "crypto-lab-chacha20-stream",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -575,7 +558,6 @@
     {
       "slug": "crypto-lab-stego-suite",
       "missing": [
-        "spec_citations",
         "verification"
       ]
     },
@@ -605,7 +587,6 @@
       "slug": "crypto-lab-commit-gate",
       "missing": [
         "accent",
-        "mutations",
         "verification"
       ]
     },
@@ -648,7 +629,6 @@
       "slug": "crypto-lab-harvest-vault",
       "missing": [
         "accent",
-        "claims",
         "mutations",
         "verification"
       ]
@@ -707,7 +687,6 @@
     {
       "slug": "crypto-lab-ascon",
       "missing": [
-        "accent",
         "claims",
         "verification"
       ]
@@ -730,7 +709,6 @@
     {
       "slug": "crypto-lab-ecdsa-forge",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -814,7 +792,6 @@
     {
       "slug": "crypto-lab-oram-vault",
       "missing": [
-        "accent",
         "verification"
       ]
     },
@@ -917,7 +894,6 @@
     {
       "slug": "crypto-lab-ciphertext-mirror",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -932,7 +908,6 @@
     {
       "slug": "crypto-lab-pq-families",
       "missing": [
-        "claims",
         "mutations",
         "verification"
       ]
@@ -966,22 +941,18 @@
     {
       "slug": "crypto-lab-bitcoin-wallet",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-enigma-forge",
       "missing": [
-        "spec_citations",
-        "mutations",
         "verification"
       ]
     },
     {
       "slug": "crypto-lab-vigenere-break",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1016,7 +987,6 @@
     {
       "slug": "crypto-lab-hybrid-guide",
       "missing": [
-        "claims",
         "verification"
       ]
     },
@@ -1054,7 +1024,6 @@
     {
       "slug": "crypto-lab-broken-trust",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1146,7 +1115,6 @@
     {
       "slug": "crypto-lab-kem-trap",
       "missing": [
-        "claims",
         "mutations",
         "verification"
       ]
@@ -1161,8 +1129,6 @@
     {
       "slug": "crypto-lab-nonce-collision",
       "missing": [
-        "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1190,7 +1156,6 @@
     {
       "slug": "crypto-lab-blind-relay",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1218,7 +1183,6 @@
     {
       "slug": "crypto-lab-entropy-collapse",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1226,7 +1190,6 @@
       "slug": "crypto-lab-salamander",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1359,7 +1322,6 @@
       "slug": "crypto-lab-card-trick",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1402,12 +1364,6 @@
       "missing": [
         "mutations",
         "verification"
-      ]
-    },
-    {
-      "slug": "crypto-lab-token-tell",
-      "missing": [
-        "mutations"
       ]
     },
     {
@@ -1588,7 +1544,6 @@
         "description",
         "why_it_matters",
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1965,21 +1920,20 @@
     {
       "slug": "crypto-lab-enclave-breach",
       "missing": [
-        "mutations",
         "verification"
       ]
     }
   ],
   "missing_field_totals": {
     "verification": 264,
-    "mutations": 164,
-    "claims": 59,
-    "accent": 49,
+    "mutations": 139,
+    "claims": 52,
+    "accent": 44,
     "limitations": 15,
     "why_it_matters": 15,
     "subtitle": 9,
     "description": 9,
-    "spec_citations": 8
+    "spec_citations": 4
   },
   "shards": [],
   "files": [
@@ -1989,7 +1943,7 @@
     },
     {
       "file": "index.json",
-      "bytes": 35882
+      "bytes": 34959
     },
     {
       "file": "index.md",
@@ -1997,11 +1951,11 @@
     },
     {
       "file": "labs-full.md",
-      "bytes": 3928007
+      "bytes": 4071865
     },
     {
       "file": "labs.jsonl",
-      "bytes": 11551224
+      "bytes": 13295045
     }
   ]
 }

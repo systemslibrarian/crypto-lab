@@ -1608,7 +1608,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-frodo-vault</id>
     <updated>2026-04-12T00:00:00Z</updated>
-    <summary>A cautious post-quantum key exchange built on plain learning-with-errors, without the extra structure ML-KEM uses. Learn LWE from first principles, see the error distribution, and compare it with ML-KEM.</summary>
+    <summary>A cautious post-quantum key exchange built on plain learning-with-errors, without the extra structure ML-KEM uses. Learn LWE from first principles, compare it with ML-KEM, and see MAMBA-Frost replace sampled noise with public quantization.</summary>
   </entry>
   <entry>
     <title>New lab: Garbled Gate</title>

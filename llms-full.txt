@@ -2418,7 +2418,7 @@ Run a toy McEliece code and decoder, then picture Classic McEliece's 261,120-byt
 - Standards bodies: ISO, NIST
 - Added: 2026-04-12
 
-A cautious post-quantum key exchange built on plain learning-with-errors, without the extra structure ML-KEM uses. Learn LWE from first principles, see the error distribution, and compare it with ML-KEM.
+A cautious post-quantum key exchange built on plain learning-with-errors, without the extra structure ML-KEM uses. Learn LWE from first principles, compare it with ML-KEM, and see MAMBA-Frost replace sampled noise with public quantization.
 
 ### BIKE Vault
 

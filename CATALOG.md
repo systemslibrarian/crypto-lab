@@ -6849,7 +6849,7 @@ Encrypt data so it keeps its format with FF1 and FF3-1, study tiny-domain attack
 
 [`crypto-lab-frodo-vault`](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) · Post-Quantum KEM · POST-QUANTUM
 
-A cautious post-quantum key exchange built on plain learning-with-errors, without the extra structure ML-KEM uses. Learn LWE from first principles, see the error distribution, and compare it with ML-KEM.
+A cautious post-quantum key exchange built on plain learning-with-errors, without the extra structure ML-KEM uses. Learn LWE from first principles, compare it with ML-KEM, and see MAMBA-Frost replace sampled noise with public quantization.
 
 - **Card topics (discovery only):** FrodoKEM, LWE, Lattice, Post-Quantum — labels do not establish what any section runs.
 - **Implements:** FrodoKEM `src/frodo-kem.ts:54`, LWE `src/math.ts:173`, ML-KEM `src/frodo-kem.ts:63`, SHA-256 `src/main.ts:244`

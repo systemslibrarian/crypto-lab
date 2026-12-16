@@ -16170,7 +16170,7 @@ Sign with SLH-DSA (SPHINCS+), the stateless post-quantum signature that relies o
 
 [`crypto-lab-sphinx-mix`](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) · Mix Networks · PRIVACY
 
-Peel a real Sphinx packet across three mix servers, with per-hop blinding and a header that never changes length. Then trace one sender end to end on a quiet network while every cryptographic check passes.
+Peel a real Sphinx packet across three mix servers, with per-hop blinding and a header that never changes length. Then see how a one-sender network yields zero modeled sender uncertainty while packet checks pass.
 
 - **Card topics (discovery only):** Sphinx, ristretto255, LIONESS, Traffic Analysis — labels do not establish what any section runs.
 - **Implements:** ChaCha20 `src/sphinx/kat/vectors.ts:57`, HMAC `src/sphinx/kdf.ts:19`, ristretto255 `src/sphinx/kat/vectors.ts:23`, SHA-256 `src/sphinx/kdf.ts:14`, SHA-512 `src/sphinx/kat/vectors.ts:138`

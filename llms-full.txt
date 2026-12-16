@@ -2166,7 +2166,7 @@ Commit to polynomials with KZG, IPA and FRI, and see what missing degree checks 
 - Standards bodies: IETF, NIST
 - Added: 2026-08-21
 
-Peel a real Sphinx packet across three mix servers, with per-hop blinding and a header that never changes length. Then trace one sender end to end on a quiet network while every cryptographic check passes.
+Peel a real Sphinx packet across three mix servers, with per-hop blinding and a header that never changes length. Then see how a one-sender network yields zero modeled sender uncertainty while packet checks pass.
 
 ### Privacy Pass
 

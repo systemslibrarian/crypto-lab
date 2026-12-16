@@ -63,3 +63,13 @@ The October snapshot says the statistical results “still appear clean.” The 
 separate verdicts for each sample. A predictable sample can pass all four, and a random
 sample can fail. The corrected [classroom exercise](https://crypto-lab.systemslibrarian.dev/learn/student-corrections/#corrupted-oracle)
 shows the input lengths used by two of those tests. Recorded 2026-11-26.
+
+<a name="sphinx-mix"></a>
+
+### Sphinx Mix — sender uncertainty
+
+The October summary describes tracing one sender end to end. The timing meter
+measures the distribution of possible senders for each delivery. With one
+possible sender it reports zero bits even when several packets from that sender
+could match an output. [Published lesson source](https://github.com/systemslibrarian/crypto-lab-sphinx-mix/blob/96e3e4af859cec1c5426524262de4b837408a698/src/ui/act-timing.ts).
+Recorded 2026-12-16.

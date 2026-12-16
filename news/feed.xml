@@ -740,7 +740,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-sphinx-mix/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-sphinx-mix</id>
     <updated>2026-08-21T00:00:00Z</updated>
-    <summary>Peel a real Sphinx packet across three mix servers, with per-hop blinding and a header that never changes length. Then trace one sender end to end on a quiet network while every cryptographic check passes.</summary>
+    <summary>Peel a real Sphinx packet across three mix servers, with per-hop blinding and a header that never changes length. Then see how a one-sender network yields zero modeled sender uncertainty while packet checks pass.</summary>
   </entry>
   <entry>
     <title>New lab: Context Ward</title>

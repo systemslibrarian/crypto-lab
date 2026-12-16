@@ -56,7 +56,7 @@ The exhibit is one page of numbered sections, not tabs. Work top to bottom.
 
 > Editing **Prime p** or **Prime q** rebuilds the **Exponent e** list, so choose e last. While p and q are not two different primes, that list is empty.
 
-> Everything below Section 2 is rebuilt when you press **Generate** or **Roll random primes**, and the math disclosure in Section 3 closes again whenever you edit **Message (short ASCII)**. Open it after you have finished typing, as step 5 does.
+> **Generate** and **Roll random primes** update the textbook calculations. The OAEP comparison uses its own 2048-bit key and keeps its result when the textbook key changes. Press **Run the real OAEP comparison** for a fresh pair of OAEP ciphertexts. The math disclosure in Section 3 closes when you edit **Message (short ASCII)**. Open it after you finish typing, as in step 5.
 
 > If Section 2 shows a warning instead of the valid-keypair message, no new derivation is on screen. Set two different primes, choose an exponent, and press **Generate** before continuing.
 

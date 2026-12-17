@@ -99,19 +99,19 @@
         "blocker": "Post-pass commit 126bc73 added quantum-AES guidance sourced to the NIST PQC FAQ after this lab had already exceeded the five-primary-source cap. Decision needed: remove that new claim from the rollout audit scope or authorize a source substitution/cap exception; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "1614a7a1a5717daf91eb48d617df536184747494",
+        "commit": "a87e3eaa14314f3041436a7fbd8d1f29dcb360fa",
         "assets": [
           {
-            "path": "assets/index-BMtyI2Kb.css",
-            "sha256": "fafdf74d0fab9eb47424672fd30773870f46e945aab5fabf81d3c09d465c7290"
+            "path": "assets/index-Dg40AyTm.css",
+            "sha256": "72c1525eedb082b46eb89424ddf272eaeaf5796485e741ea9541b92201557d8c"
           },
           {
-            "path": "assets/index-xbZUGbvl.js",
-            "sha256": "2474aeabb02586fbcddb227482e4fee472319ce415dc278fb1d1bc11c4040e83"
+            "path": "assets/index-FUdQvLIK.js",
+            "sha256": "63718f32ecb69209810b13890e20e60cff2182394c4c937639bca0b9001313a9"
           },
           {
-            "path": "assets/runtime-CXHokSr_.js",
-            "sha256": "d99185e98867244fdac330fc58dfcc38105530b2adc406076338a89d0905809c"
+            "path": "assets/runtime-DD07wBMQ.js",
+            "sha256": "00ed2cc049179049077d81f2162282d7cdd31978aefb1eaf9a8b730ee65800e4"
           },
           {
             "path": "aes-modes-python-kit.zip",
@@ -119,7 +119,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "430b4be64e580e5eae2ed02926fd770f24956d4ef9b683cb653bf7a9ad737457"
+            "sha256": "2644bb850206fa25c51b52fa3b5c1d40bcf71113f5f4c381134280555220ea41"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -742,19 +742,19 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "37c2ac9be41919a449c6f08a99306c32487318d1",
+        "commit": "9a91e095087d2bc412f165baf0f25f007359b6d5",
         "assets": [
           {
-            "path": "assets/index-MrGC4Q4J.js",
-            "sha256": "5123321e39d87590f348b78697500f9d6f7ffa3ccaaf6e8245bd26412a00f202"
+            "path": "assets/index-Ci-DxVB6.js",
+            "sha256": "be28a7ad370d31de898046f4ab9fc2adabd543dfc010cd1dc9b1640531d162e8"
           },
           {
             "path": "assets/index-FpVegv8d.css",
             "sha256": "ead072342e63956c1b7a6ded61643bb827f126999044e307ac8309bcaaf2709d"
           },
           {
-            "path": "assets/runtime-Bde9xLw0.js",
-            "sha256": "8538f641c113e87e4b84b5fb5bb1b86c1f9702554caf1029ebef56bba8c5db97"
+            "path": "assets/runtime-CGXSVlbt.js",
+            "sha256": "0d43417730c21f6c6f3fcac2d7825274db21c655b17efc0496e953f0349f1f5a"
           },
           {
             "path": "dp-noise-python-kit.zip",
@@ -762,7 +762,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "42a119679f1f23699b69552043f4cfa49fe4ea46f807aba1cee566d918a826ef"
+            "sha256": "d019ba2e6103e2ab0c542fa44dc7fbcd4ec905fed6ca5fd07bc4b0e85891cfe6"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -1648,7 +1648,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "65f7f36b71ef30e666a8ecc91b5dd3bf253594e1",
+        "commit": "6d971fe701d4ccf76ac45455ad7a48d6cdae84ef",
         "assets": [
           {
             "path": "assets/index-BAVRVcHP.css",
@@ -1664,7 +1664,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "2975b5a864ced67a6b789021b0c8705de749345187f0924570bb56ea7ecf2b9a"
+            "sha256": "856932e46e21c0b03a07f3c9697cda0bcf35a6bf2279722508a11e9f80771c25"
           },
           {
             "path": "otp-vault-python-kit.zip",
@@ -3138,27 +3138,27 @@
         "blocker": "The five-source cap excludes the primary Grain and GPU papers needed to settle their live README claim families; decide whether to remove those claims from scope or substitute sources within the cap."
       },
       "verifiedBuild": {
-        "commit": "318abe3e5a90fb9690a357fb9d66ed49e3e3ec9e",
+        "commit": "b530dbeedace926b371779585f6d81786a9ea000",
         "assets": [
           {
             "path": "ascon-python-kit.zip",
             "sha256": "7d77177c1db30752e4dafb7abf0dcf36660d1aed1a75a8ead68caf1f833899b4"
           },
           {
-            "path": "assets/index-7f0YEzEt.css",
-            "sha256": "05e10e232f4711e69a2a4883fce512b0e31e865c476e5e774d480e9253f99efa"
+            "path": "assets/index-RtLSo8XN.css",
+            "sha256": "91749ce43a93d9ed27b3f3cca8ea9fe2a1fffe8bbe1800070dccd4fda62f8d29"
           },
           {
-            "path": "assets/index-DlNUM9Cf.js",
-            "sha256": "452cdea099d8ae13ee7e22475b72b7d517eff7065b3c2b59155a2bde76712cbc"
+            "path": "assets/index-COUT0PqT.js",
+            "sha256": "36c96a87d59a59edb28692befe0715fe86e7ae3c1b5c1f1857afd4b7b1f57a9a"
           },
           {
-            "path": "assets/runtime-Dfb6X171.js",
-            "sha256": "18ac9ce7865db060342530d5d6031a0a08d127118d56a16b927d68ad868ca32d"
+            "path": "assets/runtime-D_idx6Rf.js",
+            "sha256": "f03edbe06978b00a4707a0897cacd7fa27daf29c05aabd9cc5c45ce8f589e438"
           },
           {
             "path": "index.html",
-            "sha256": "a0898c6b5a89db62fbebb9c1b71404713ce04aad20460864832fea6ca3d5eb2e"
+            "sha256": "d874d6e1d1cb55dd28da18cba3787b0ce131b2c967a331c2d2bbc9b05f8e00c2"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -3663,19 +3663,19 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "241d1bfd4dfae56700549d8249fdb672b193fe05",
+        "commit": "2fa38e2f340ec08ec5a662ee7720b0569dc418f5",
         "assets": [
           {
             "path": "assets/index-BgkoNksQ.css",
             "sha256": "922512801b6d25eb530d8c36a7110c32f5be9e8581e61cb17396b3433f99edeb"
           },
           {
-            "path": "assets/index-CKSMgTrd.js",
-            "sha256": "12213fd69504321ad4507ecb3b4b68b880eedcbd1e79a1455e29a9d5671f5d8c"
+            "path": "assets/index-DHghnFAM.js",
+            "sha256": "fc69b715b196b1c2f630d163993ebaefa4dfd1f4fd7aecc04522dbc0fe628400"
           },
           {
-            "path": "assets/runtime-CqdgFx_S.js",
-            "sha256": "c7474deef3d30fc07b3a34aa508c169e083f9f4959c25381a20fc63636f0d13c"
+            "path": "assets/runtime-f_fM0IJP.js",
+            "sha256": "6da90e75073b89966ad721831d69829d1450206666e9d798db04e8f356aad103"
           },
           {
             "path": "bitcoin-wallet-python-kit.zip",
@@ -3683,7 +3683,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "353862fa7dfcaeefdcca2909186c3a5b14ec00c084eecfd62ff8f2c1d1bcb571"
+            "sha256": "1c0a049e233ba418572540c290747cd1a9936ffca9f33a29061a6dff1550ad9f"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6306,7 +6306,7 @@
         "blocker": "Post-pass commits 73ef715 and 5a0e2db add original-paper dimension and basis-derived error-parameter claims after all five selected sources were consumed. Substitute the original GGH paper within the cap or defer that claim family."
       },
       "verifiedBuild": {
-        "commit": "6622f10a6251e8e8d1fe9908399fce1979537819",
+        "commit": "36826b1a44277507f6b7bbe4791632a2bb426ea6",
         "assets": [
           {
             "path": "assets/break2.worker-Dfjjw_cl.js",
@@ -6317,24 +6317,24 @@
             "sha256": "c6da1ffd0a0e6f933a78d9fe5d4ce09ce8880ba6e80ef089fb3c353274d60518"
           },
           {
-            "path": "assets/index-DWHEl5i-.js",
-            "sha256": "19a92affc8ca0e2f39e487bb509865e2dc81493aa6a27d62d10c358aa7dcbee1"
+            "path": "assets/index-DUZdDtyU.js",
+            "sha256": "3a4ee70dc5058c88ac228ca7a05d5a5ffde665d9a7bb2006e756da7d564e10f2"
           },
           {
-            "path": "assets/index-DWHEl5i-.js.map",
-            "sha256": "f6ea4424bfd63138bd97f23b08a1febdb20ab384c9f508a07d63efa085e8e776"
+            "path": "assets/index-DUZdDtyU.js.map",
+            "sha256": "8989dd2b091bc3eeff6fd185ccb1710d538422b7857c7a06bee1e2d1661936c9"
           },
           {
-            "path": "assets/index-ByJfk7v3.css",
-            "sha256": "d9e79ff42780fb8f511ecbbaaae69285ef53579b0dcde066600c3af8bfd65232"
+            "path": "assets/index-BAoFZi68.css",
+            "sha256": "eb8769c1fe2f56dc2c4603f344b69a2352686aede6d23818a9a1ef5952166210"
           },
           {
-            "path": "assets/runtime-D2p8wPKj.js",
-            "sha256": "539547ef4c3bb1d0baf82115b1c64158fd6a4c6287af0e7c89167a4cb21fd322"
+            "path": "assets/runtime-C9TkwTw7.js",
+            "sha256": "eaf5b499e31ede13cdf7ee4e9fd3628c146e427f1f56345edc77c23a936d770b"
           },
           {
-            "path": "assets/runtime-D2p8wPKj.js.map",
-            "sha256": "3143965cfe77420bacd676b3d3442c7927704196ee528ac6ef1145f5901eb9a2"
+            "path": "assets/runtime-C9TkwTw7.js.map",
+            "sha256": "9bceff504727613333f2b4028e91e0e9aca7b7c736888eb5c76ab9057667af34"
           },
           {
             "path": "ggh-trapdoor-python-kit.zip",
@@ -6342,7 +6342,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "cf60cefabf1d3ea6283313a08b9d21202241247369698b410b6afbf591662d2d"
+            "sha256": "a41e2ec91cb46cdb8fe2c196340286962c06230022b74a999ec7adaed2602ea0"
           },
           {
             "path": "pyodide/pyodide-lock.json",

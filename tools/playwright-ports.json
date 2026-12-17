@@ -4,10 +4,6 @@
   "lab": "crypto-compare"
  },
  {
-  "port": 4173,
-  "lab": "crypto-lab-covert-channel-studio"
- },
- {
   "port": 4200,
   "lab": "crypto-lab-factor-forge"
  },
@@ -270,6 +266,10 @@
  {
   "port": 4265,
   "lab": "crypto-lab-collision-vault"
+ },
+ {
+  "port": 4266,
+  "lab": "crypto-lab-covert-channel-studio"
  },
  {
   "port": 4270,

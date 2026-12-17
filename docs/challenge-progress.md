@@ -24,7 +24,11 @@ The canonical full-scope checker completed at `2026-12-16T23:54:17.406Z`: **269 
 
 All generated catalog, README, teaching, news, findability, header and knowledge-map checks pass. Corpus-sync reports 269 catalog demos and 269 corpus entries with zero missing, stale, malformed, overview-drift or byte-faithfulness findings. The complete hub census remains **1,160 Node tests: 1,157 passing, two failing and one skipped**, followed by **35/35** passing maintainer Python controls. Both failures are unchanged and outside Good Randomness: Ratchet Wire's corpus pin names a claims file added after its reviewed commit, and the SM9 Forge/SM4 removal ruling remains fail-closed. The independent broad deployment audit remains nonzero and explicit: **271 deploying labs checked; 220 current, eight stale, zero pending, 43 undetermined and two without a Pages publisher**. Good Randomness and every other claimed-complete Challenge are independently covered by the stricter 57-site pinned-byte checker; none of the older fleet gaps was relabelled as accepted.
 
-The exact next action is to publish this checkpoint and record the hub live receipts. No Good Randomness implementation work remains locally; Hash Zoo is the next independent implementation.
+Hub acceptance commit `d104a854cc02d3779411b637f3081ca0ff4755d2` is published. Pages run `49937272176`, Public evidence `49937275716`, Protocol workshops `49937275828`, README catalog `49937275722`, Teach pages `49937276017`, Three arcade games `49937275872`, Learning games `49937275690` and CodeQL `49937273532` all succeeded at that exact head. No hub workflow file changed.
+
+The deployed custom-domain catalog, teaching HTML and Markdown, knowledge map, verification report and Challenge manifest are byte-identical to the acceptance commit at 1,309,236 bytes / SHA-256 `0b5e9748d3e675768dfd594e24fe64a3634020843cd7af7202bde1bea57b8107`, 110,904 / `32b6b6d794f1eef4033d1a39ac3eae4f4a67acbefc92cd0e909a0c7a4174da40`, 77,810 / `a26e00c24cead74db83997dbd8ae229d1fbac5b3bab46f3560526567c82d18ad`, 291,990 / `a107fa132ecb3d0243a08bf4be00a293e3735f9c22ceca091fad8d51784008bd`, 429,098 / `d5b2624e0623fec4ad9f3d55d6479fb2073e7222a0535ce6a83f1cc13281d905` and 411,926 / `d0007aee2f617d86a643799028e0d070f619dacc7ba985918df75b0d59dfe231`, respectively. The live catalog exposes Good Randomness in the verified Challenge set and `/teach/` groups it under Recover at Beginner level.
+
+Good Randomness is fully closed. Hash Zoo is the next independent implementation.
 
 ## Glass Box acceptance — 2026-12-14
 

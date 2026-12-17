@@ -338,8 +338,16 @@ test('excluding the open bracket does not change what is parsed', () => {
      one: it is the only channel in that section observed after the machine has
      stopped rather than while it computes. */
   /* 2026-11-24: five new cards each add one citation, in sections 4, 21, 23, 26 and 38. */
+  /* 2026-12-17: 351 -> 355, re-derived three ways before the pin moved
+     (concept-sync's parseConcepts, a middot split stripping parentheses,
+     emphasis and code spans, and separators + 1), all three reading 355.
+     The four are two built-but-uncarded labs filed with the
+     `(built, uncatalogued)` marker, each under two concepts:
+       Predicate Gate   §9 and §47
+       Circuit Gate     §10 and §47
+     Carding them later clears the markers and leaves this count unchanged. */
   assert.equal(before.length, 48, 'the input should still hold 48 concepts');
-  assert.equal(before.reduce((n, c) => n + c.cites.length, 0), 351);
+  assert.equal(before.reduce((n, c) => n + c.cites.length, 0), 355);
   assert.equal(JSON.stringify(after), JSON.stringify(before), 'output must be byte-identical');
 });
 

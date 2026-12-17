@@ -677,6 +677,8 @@ status change; §27 was already `DEEP` and §11 already `COVERED`. Catalogued to
 
 *Version 78 — files Boolean Function Bench under cipher structure, Consensus Arena under blockchain mechanics, Verifiable Ballot under zero knowledge, PUF Gate under authentication, and Enclave Breach under access-pattern privacy. Catalogued total moves to 269.*
 
+*Version 79 — records Attribute Gate's three ABE extension lessons under §9 and §47 without adding a card or changing a concept status. FAME's key-policy scheme runs from the ciphertext-policy setup, Sahai–Waters Fuzzy IBE and GPSW access trees run in a Type-3 placement with no proof claimed for it, and a modeled ABAC decision function is measured against real decryptions and the ETSI TS 103 532 clauses. Files Predicate Gate (inner-product predicate encryption over BLS12-381) under §9 and §47, and Circuit Gate (BGG+14 key-policy ABE for circuits from LWE, toy parameters) under §10 and §47, both as built, uncatalogued: both labs pass their own gates and wait only on GitHub Pages being enabled before a hub session cards them and clears the markers. §9 and §10 stay `DEEP` and §47 stays `COVERED`. Catalogued total remains 269.*
+
 **Purpose.** Crypto Lab is not trying to enumerate every cryptographic artifact — the
 artifact space is effectively unbounded (hundreds of standardized primitives, plus every
 named attack and variant). It is trying to cover the *concept* space: the finite set of
@@ -917,7 +919,8 @@ it — ABE controls *whether* the plaintext is released and resists collusion; I
 secret.
 
 **9. Pairings / bilinear maps — `DEEP`**
-Pairing Gate · IBE Gate · Credential Veil · Rekey Relay · Attribute Gate · SM9 Forge · Signature Gate.
+Pairing Gate · IBE Gate · Credential Veil · Rekey Relay · Attribute Gate · SM9 Forge · Signature Gate ·
+*Predicate Gate (built, uncatalogued)*.
 
 Rekey Relay and Attribute Gate are a **declared pair** — same curve, same section, both with
 an escrow subplot — and they are kept distinct by which question each leads on. Attribute
@@ -937,6 +940,17 @@ or a combined theorem. Rekey Relay leads on
 **delegation**: BBS98 against AFGH, where the older scheme's re-encryption key is `b·a⁻¹`, so
 the relay and the delegatee together recover the delegator's private key in one modular
 division. Read either as the other's mirror and the point of both is lost.
+
+Attribute Gate's three later lessons widen its pairing coverage without moving the section's
+status. FAME's own key-policy scheme runs from the same setup as the ciphertext-policy routes,
+so one authority issues both kinds of key, and the same splice that passes the policy check
+fails the tag on the key-policy side too. The origins lesson then runs Sahai–Waters Fuzzy IBE
+and the GPSW access trees in a Type-3 placement (`T_i`, `E_i` in G1, `D_x` in G2), the
+placement FAME's authors benchmarked and ETSI TS 103 532 standardises; the papers' proofs are in
+symmetric groups and the lab claims none for this one. Predicate Gate, built and awaiting its
+card, is the section's first inner-product predicate encryption: Wee's 2017 scheme over
+BLS12-381, where the ciphertext's attribute vector stays hidden and a key opens it only when the
+inner product is zero.
 
 SM9 Forge is the pair's counterpart one level down, on how the private key is MADE. Where
 Boneh-Franklin hashes an identity to a curve point and multiplies it by the master secret —
@@ -972,7 +986,8 @@ directory remains outside the construction.
 **10. Lattices (LWE / SIS / NTRU) — `DEEP`**
 Kyber Vault · Frodo Vault · Scloud+ Vault · NTRU Classic · GGH Trapdoor · Dilithium Seal ·
 Dilithium Reject · Falcon Seal · HAWK · LLL Break · LWE Hints · Quantum Vault KpqC ·
-Lattice Gentle · Lattice Builder · KpqC Pair · RSA Small Roots · Lattice IBE · LtHash.
+Lattice Gentle · Lattice Builder · KpqC Pair · RSA Small Roots · Lattice IBE · LtHash ·
+*Circuit Gate (built, uncatalogued)*.
 Lattice Gentle is the entry point by hand — SVP/CVP and LLL worked through before any named
 scheme appears — and Lattice Builder is the entry point by eye, two dials straightening a
 scrambled field until the shortest vector is readable.
@@ -1653,7 +1668,8 @@ everything the other four labs establish, which is the most useful thing this to
 teach.
 
 **47. Identity, attribute & functional encryption — `COVERED`**
-IBE Gate · Lattice IBE · Attribute Gate · Function Key · Beacon Lock · SM9 Forge.
+IBE Gate · Lattice IBE · Attribute Gate · Function Key · Beacon Lock · SM9 Forge ·
+*Predicate Gate (built, uncatalogued)* · *Circuit Gate (built, uncatalogued)*.
 
 Encrypt to a property instead of to a key. The public key becomes a string -- a name, an
 attribute set, a predicate -- and a trusted authority hands out the matching private key,
@@ -1668,6 +1684,21 @@ becomes the decryption key, so a clock replaces the key-issuing authority. SM9 F
 Chinese identity-based standard, filed under §40 as well for its signature half. The pairing
 machinery these rest on is §9; what is new here is that the ciphertext names a property
 rather than a recipient.
+
+Attribute-based encryption is now taught as an arc rather than one construction. Attribute
+Gate carries both directions of it — the rule on the ciphertext (FAME, FABESA, RW15) and the
+rule in the key (FAME's key-policy scheme, with the one-use cost measured moving from keys to
+ciphertexts) — and its origins lesson shows the design ABE replaced: one key per attribute lets
+two users pool their way past a threshold, while a fresh random polynomial per user makes the
+same pooling useless. Its last lesson runs one policy through a modeled ABAC decision function
+and real decryptions, measures where they differ (who holds plaintext, what a policy change
+does to a record that already exists), and maps the lab against the ETSI ABE standard by
+clause. Two labs built for this arc await their cards. Predicate Gate hides the attributes
+themselves: inner-product predicate encryption, with comparison and range predicates encoded as
+vectors and a measured account of what a key holder still learns. Circuit Gate is the lattice
+end, Boneh–Gentry–Gorbunov–Halevi–Nikolaenko–Segev–Vaikuntanathan–Vinayagamurthy key-policy ABE
+for circuits from LWE at toy parameters, where the circuit's depth is paid for in noise and the
+lab measures where decryption stops working.
 
 
 ---

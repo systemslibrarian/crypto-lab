@@ -1090,12 +1090,12 @@ A relay uses a delegation key to change who can open a ciphertext. Compare which
 - Section: Public-Key & Signatures
 - Categories: ENCRYPTION
 - Topic: Attribute-Based Encryption
-- Tags: FAME CP-ABE, FABESA CP-A2BE, RW15 Multi-Authority ABE, BLS12-381, Collusion Resistance, Partial Policy Hiding, Epoch Gating & DEK Rewrap
+- Tags: FAME CP-ABE, FABESA CP-A2BE, RW15 Multi-Authority ABE, KP-FAME KP-ABE, Fuzzy IBE & GPSW, BLS12-381, Collusion Resistance, Partial Policy Hiding, Epoch Gating & DEK Rewrap
 - Implements: AES, AES-GCM, BLS12-381, Hash-to-curve, HKDF, Pairing, SHA-256
 - Standards bodies: IETF, NIST
 - Added: 2026-08-21
 
-Encrypt so only people with the right attributes can read: four separate lessons on FAME policy encryption and collusion, bounded FABESA hidden values, RW15 independent issuers bound to one GID, and epoch gating with rewrap and rollback checks.
+Encrypt so only people with the right attributes can read: FAME policies and collusion, hidden FABESA values, independent RW15 issuers, epoch rewrap, rules written into keys, ABE’s Fuzzy IBE and GPSW origins, and ABE beside server-side access control.
 
 ### SM9 Forge
 

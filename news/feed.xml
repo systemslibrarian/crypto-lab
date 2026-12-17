@@ -684,7 +684,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-attribute-gate/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-08-21-attribute-gate</id>
     <updated>2026-08-21T00:00:00Z</updated>
-    <summary>Encrypt so only people with the right attributes can read: four separate lessons on FAME policy encryption and collusion, bounded FABESA hidden values, RW15 independent issuers bound to one GID, and epoch gating with rewrap and rollback checks.</summary>
+    <summary>Encrypt so only people with the right attributes can read: FAME policies and collusion, hidden FABESA values, independent RW15 issuers, epoch rewrap, rules written into keys, ABE’s Fuzzy IBE and GPSW origins, and ABE beside server-side access control.</summary>
   </entry>
   <entry>
     <title>New lab: DNSSEC Chain</title>

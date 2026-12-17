@@ -2481,6 +2481,7 @@ Compare ECB, CBC, CTR, OFB, CFB, GCM and CCM, run padding-oracle and nonce-reuse
 - **References:** 3DES, AES-CFB, AES-ECB, AES-OFB, Ascon, ChaCha20, ChaCha20-Poly1305, HMAC, Poly1305, RC4, Serpent, TLS 1.3
 - **Attacks shown:** Chosen-plaintext attack `src/reading.ts:70`, Ciphertext malleability `brief-extension.md:74`, IV reuse `src/cbc.ts:100`, Known-plaintext attack `index.html:579`, Nonce reuse `src/ctr.ts:114`, Padding oracle `src/cbc.ts:315`, Side-channel (unspecified) `src/reading.ts:50`
 - **Standards body:** NIST
+- **Standards status:** [SP 800-38A Revision 1 initial public draft](https://csrc.nist.gov/News/2026/nist-releases-sp-800-38ar1-ipd-for-comments), 9 December 2026: proposed restrictions on ECB use. The 2001 publication remains the published standard.
 - **Implementation:** WebCrypto
 - **Exhibit map:** COMPLETE SOURCE REVIEW. Source pin [ca6ef490ac16](https://github.com/systemslibrarian/crypto-lab-aes-modes/commit/ca6ef490ac16b98c77c1fee964c32eb3e186c053) reviewed 2026-10-22; 12 mapped sections.
   - **Zero-IV CFB-8 Weak-Key Search** (`cfb-zero-iv`; interactive; real-crypto)

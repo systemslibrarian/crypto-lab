@@ -132,6 +132,7 @@ function cards() {
       references: list(attr('references')),
       attacks: split(list(attr('attacks')), 'attacks', slug),
       standards: list(attr('standards')),
+      standardsNote: attr('standards-note'),
       implementation: attr('implementation') || 'UNKNOWN',
       overlaps: list(attr('overlaps')).map((o) => {
         const i = o.indexOf(':');
@@ -432,6 +433,7 @@ function build(list) {
     if (c.references.length) L.push(`- **References:** ${c.references.join(', ')}`);
     if (c.attacks.length) L.push(`- **Attacks shown:** ${c.attacks.map((a) => `${a.name}${anchor(a)}`).join(', ')}`);
     L.push(`- **Standards body:** ${c.standards.length ? c.standards.join(', ') : '—'}`);
+    if (c.standardsNote) L.push(`- **Standards status:** ${c.standardsNote}`);
     L.push(`- **Implementation:** ${c.implementation}`);
     if (c.overlaps.length) {
       L.push(`- **Overlaps:** ${c.overlaps.map((o) => `\`${o.slug}\` — ${o.difference || '**no difference stated**'}`).join('; ')}`);

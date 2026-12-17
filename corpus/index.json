@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-14T06:44:30.174Z",
+  "generated_at": "2026-12-17T18:49:20.625Z",
   "registry": {
     "source": "index.html cards, via tools/card-reader.js",
-    "cards": 269
+    "cards": 271
   },
-  "lab_count": 269,
-  "lesson_count": 268,
+  "lab_count": 271,
+  "lesson_count": 270,
   "learning_game_count": 1,
   "complete": true,
   "commit_sha_means": "the commit whose bytes each record was read from, not the remote tip",
@@ -13,8 +13,8 @@
   "per_category": {
     "ATTACKS": 88,
     "PROTOCOLS": 57,
-    "POST-QUANTUM": 54,
-    "ENCRYPTION": 53,
+    "ENCRYPTION": 55,
+    "POST-QUANTUM": 55,
     "SIGNATURES": 49,
     "KEY EXCHANGE": 37,
     "PRIVACY": 30,
@@ -27,7 +27,7 @@
     "HISTORICAL": 5
   },
   "per_level": {
-    "advanced": 160,
+    "advanced": 162,
     "intermediate": 76,
     "beginner": 33
   },
@@ -239,7 +239,6 @@
     {
       "slug": "crypto-lab-garbled-gate",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1457,7 +1456,6 @@
     {
       "slug": "crypto-lab-ggh-trapdoor",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1518,9 +1516,7 @@
     {
       "slug": "crypto-lab-ghost-commit",
       "missing": [
-        "spec_citations",
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1584,7 +1580,6 @@
     {
       "slug": "crypto-lab-glass-box",
       "missing": [
-        "mutations",
         "verification"
       ]
     },
@@ -1922,18 +1917,30 @@
       "missing": [
         "verification"
       ]
+    },
+    {
+      "slug": "crypto-lab-predicate-gate",
+      "missing": [
+        "verification"
+      ]
+    },
+    {
+      "slug": "crypto-lab-circuit-gate",
+      "missing": [
+        "verification"
+      ]
     }
   ],
   "missing_field_totals": {
-    "verification": 264,
-    "mutations": 139,
+    "verification": 266,
+    "mutations": 135,
     "claims": 52,
     "accent": 44,
     "limitations": 15,
     "why_it_matters": 15,
     "subtitle": 9,
     "description": 9,
-    "spec_citations": 4
+    "spec_citations": 3
   },
   "shards": [],
   "files": [
@@ -1943,7 +1950,7 @@
     },
     {
       "file": "index.json",
-      "bytes": 34959
+      "bytes": 35059
     },
     {
       "file": "index.md",
@@ -1951,11 +1958,11 @@
     },
     {
       "file": "labs-full.md",
-      "bytes": 4071865
+      "bytes": 4136191
     },
     {
       "file": "labs.jsonl",
-      "bytes": 13295045
+      "bytes": 13640937
     }
   ]
 }

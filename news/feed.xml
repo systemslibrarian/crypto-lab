@@ -1517,7 +1517,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-17-harvest-vault</id>
     <updated>2026-04-17T00:00:00Z</updated>
-    <summary>Could a session recorded today still matter when a quantum computer can decrypt it? Compare how long it stays sensitive with how long migration takes. A later upgrade protects future sessions, not recordings already made.</summary>
+    <summary>Could a session recorded today still matter when a quantum computer can decrypt it? Compare how long it stays sensitive with how long migration takes. New sessions can gain protection when they use suitable post-quantum key establishment. A later upgrade cannot change an existing recording.</summary>
   </entry>
   <entry>
     <title>New lab: Model Breach</title>

@@ -7568,7 +7568,7 @@ Explore assumed quantum timelines, data lifetimes and migration delays. Keep sce
 
 [`crypto-lab-harvest-vault`](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) · Quantum Threat · POST-QUANTUM, PRIVACY
 
-Could a session recorded today still matter when a quantum computer can decrypt it? Compare how long it stays sensitive with how long migration takes. A later upgrade protects future sessions, not recordings already made.
+Could a session recorded today still matter when a quantum computer can decrypt it? Compare how long it stays sensitive with how long migration takes. New sessions can gain protection when they use suitable post-quantum key establishment. A later upgrade cannot change an existing recording.
 
 - **Card topics (discovery only):** HNDL, Mosca's Theorem, Q-Day Timeline, PQC Migration — labels do not establish what any section runs.
 - **Implements:** AES `src/transcript.ts:230`, AES-GCM `src/transcript.ts:230`, Diffie-Hellman `src/transcript.ts:64`, HKDF `src/transcript.ts:112`, Ring-LWE `src/lattice.ts:28`, SHA-256 `src/transcript.ts:98`

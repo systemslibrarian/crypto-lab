@@ -909,14 +909,14 @@ Research baseline `c7045b597479`. Challenge, Further reading and Accuracy are **
 <!-- accuracy-lab: hash-zoo -->
 ## Hash Zoo
 
-Research baseline `3a30d4c452f2`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+Accepted source `71a2c1fefda7`. Five sources were read within the source cap. Accuracy is **completed** with **0 fixed, 0 blocked and 5 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
 | HZ-01 | SHA-256 construction and padding facts. | CL18621, doi:10.6028/NIST.FIPS.180-4. | no-change | reason: the implemented hash and length-extension fixture retain the governing block/padding rules. |
 | HZ-02 | SHA3-256 uses rate 1088, capacity 512 and the SHA-3 domain suffix, with generic 128-bit collision strength. | CL11472, doi:10.6028/NIST.FIPS.202, §6 and Table 4; CL1410, doi:10.46586/tosc.v2026.i1.31-75. | no-change | reason: `README.md:39-43` and `src/ui.ts:252-361` keep the quantities and generic-bound scope separate. |
 | HZ-03 | A Davies-Meyer fixed point for a chosen message-key is automatically reachable from the fixed IV. | CL30693, official KU Leuven thesis. | no-change | reason: `src/blockcipher/panel.ts:43-46,66` explicitly says reaching the point from a prescribed IV remains the hard part. |
-| HZ-04 | Removing feed-forward leaves an AES permutation that one inverse call can hit. | CL30693. | no-change | reason: `src/blockcipher/dm.ts:22-25` and the displayed relation exactly match the deliberately stripped construction. |
+| HZ-04 | Removing feed-forward leaves an AES permutation that one inverse call can hit. | CL30693. | no-change | reason: `src/blockcipher/dm.ts:22-25` and `src/challenge/free-start-preimage.ts` implement the displayed stripped construction; the accepted checker also requires the exact hidden preimage, an independent target reproduction, one info call, one inverse call and a strict restored-feed-forward mismatch. |
 | HZ-05 | BLAKE3 chunk boundaries follow application update calls. | Official C2SP BLAKE3 v1.0.0 specification. | no-change | reason: person-authored upstream `3a30d4c` now states fixed 1,024-byte chunks and invariant digest across update boundaries. |
 
 <!-- accuracy-lab: honey-encryption -->

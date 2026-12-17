@@ -5,8 +5,22 @@
   <link href="https://crypto-lab.systemslibrarian.dev/news/feed.xml" rel="self"/>
   <link href="https://crypto-lab.systemslibrarian.dev/news/"/>
   <id>https://crypto-lab.systemslibrarian.dev/news/</id>
-  <updated>2026-12-11T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
   <author><name>Paul A. Clark</name><uri>https://crypto-lab.systemslibrarian.dev/about/</uri></author>
+  <entry>
+    <title>New lab: Circuit Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-circuit-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-17-circuit-gate</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>A decryption key carries a whole circuit as its policy: BGG+14 key-policy ABE from LWE at toy parameters, where a ciphertext is re-keyed gate by gate and the lab measures how circuit depth turns into noise until decryption fails.</summary>
+  </entry>
+  <entry>
+    <title>New lab: Predicate Gate</title>
+    <link href="https://systemslibrarian.github.io/crypto-lab-predicate-gate/"/>
+    <id>https://crypto-lab.systemslibrarian.dev/news/#2026-12-17-predicate-gate</id>
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>A key answers one yes-or-no question about an encrypted record without revealing its attributes: Wee's inner-product predicate encryption over BLS12-381, with equality, comparison and range tests, and a measured account of what a key holder still learns.</summary>
+  </entry>
   <entry>
     <title>Curve status, December 2026: what is official and what is only reported</title>
     <link href="https://systemslibrarian.github.io/crypto-lab-snark-arena/#bn254-ef-warning"/>

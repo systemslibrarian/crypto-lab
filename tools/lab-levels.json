@@ -1631,6 +1631,18 @@
       "level": "intermediate",
       "why": "Relates observable page sequences to control flow and modular exponentiation.",
       "reviewed": "2026-11-24: README and exhibit scope"
+    },
+    "crypto-lab-predicate-gate": {
+      "title": "Predicate Gate",
+      "level": "advanced",
+      "why": "Works with pairings over BLS12-381 and encodes every query as a vector whose inner product with the record must be zero modulo the group order.",
+      "reviewed": "2026-12-17: README, exhibit scope and src/crypto/wee17.ts"
+    },
+    "crypto-lab-circuit-gate": {
+      "title": "Circuit Gate",
+      "level": "advanced",
+      "why": "Expects LWE, gadget matrices and trapdoor sampling, and reasons about noise growth through arithmetic circuits against a q/4 decryption margin.",
+      "reviewed": "2026-12-17: README, exhibit scope and src/abe/bgg.ts"
     }
   }
 }

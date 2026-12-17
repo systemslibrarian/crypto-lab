@@ -304,11 +304,12 @@ Titles beginning B Babel Hash · BB84 · Bcrypt Forge · Beacon Lock · Biham Le
 - Clark, P. A. _Broken Trust_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-broken-trust/
 - Clark, P. A. _Bulletproofs_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-bulletproofs/
 
-Titles beginning C Card Trick · ChaCha20 Stream · Chain of Trust · Ciphertext Mirror · CKKS Lab · Clock Arithmetic · Cold Boot · Collision Vault · Commit Gate · Compression Leak · Consensus Arena · Context Ward · Corrupted Oracle · Covert Channel Studio · Credential Veil · Curve Lens · Curve448
+Titles beginning C Card Trick · ChaCha20 Stream · Chain of Trust · Ciphertext Mirror · Circuit Gate · CKKS Lab · Clock Arithmetic · Cold Boot · Collision Vault · Commit Gate · Compression Leak · Consensus Arena · Context Ward · Corrupted Oracle · Covert Channel Studio · Credential Veil · Curve Lens · Curve448
 - Clark, P. A. _Card Trick_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-card-trick/
 - Clark, P. A. _ChaCha20 Stream_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-chacha20-stream/
 - Clark, P. A. _Chain of Trust_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-chain-of-trust/
 - Clark, P. A. _Ciphertext Mirror_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/
+- Clark, P. A. _Circuit Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-circuit-gate/
 - Clark, P. A. _CKKS Lab_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ckks-lab/
 - Clark, P. A. _Clock Arithmetic_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/
 - Clark, P. A. _Cold Boot_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-cold-boot/
@@ -469,7 +470,7 @@ Titles beginning O Oblivious Shelf · OPAQUE Gate · ORAM Vault · Order Leak ·
 - Clark, P. A. _OT Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-ot-gate/
 - Clark, P. A. _OTP Vault_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-otp-vault/
 
-Titles beginning P Padding Oracle · Paillier Gate · Pairing Gate · PAKE Gate · Passport Key · Patron Shield · Phantom Vault · PKI Chain · Point Arithmetic · Point Ledger · Poly1305 MAC · Polynomial Forge · Power Trace · PQ Chooser · PQ Families · PQ Rotation · PQ TLS Handshake · PQXDH Wire · Prime Witness · Privacy Pass · Proof Tally · Protocol Checker · Protocol Compose · Pseudorandom Code · PSI Gate · PUF Gate · Pulse Chain
+Titles beginning P Padding Oracle · Paillier Gate · Pairing Gate · PAKE Gate · Passport Key · Patron Shield · Phantom Vault · PKI Chain · Point Arithmetic · Point Ledger · Poly1305 MAC · Polynomial Forge · Power Trace · PQ Chooser · PQ Families · PQ Rotation · PQ TLS Handshake · PQXDH Wire · Predicate Gate · Prime Witness · Privacy Pass · Proof Tally · Protocol Checker · Protocol Compose · Pseudorandom Code · PSI Gate · PUF Gate · Pulse Chain
 - Clark, P. A. _Padding Oracle_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-padding-oracle/
 - Clark, P. A. _Paillier Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-paillier-gate/
 - Clark, P. A. _Pairing Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pairing-gate/
@@ -488,6 +489,7 @@ Titles beginning P Padding Oracle · Paillier Gate · Pairing Gate · PAKE Gate 
 - Clark, P. A. _PQ Rotation_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pq-rotation/
 - Clark, P. A. _PQ TLS Handshake_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/
 - Clark, P. A. _PQXDH Wire_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/
+- Clark, P. A. _Predicate Gate_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-predicate-gate/
 - Clark, P. A. _Prime Witness_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-prime-witness/
 - Clark, P. A. _Privacy Pass_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-privacy-pass/
 - Clark, P. A. _Proof Tally_ [Interactive teaching demonstration]. Crypto Lab. Retrieved [date accessed], from https://systemslibrarian.github.io/crypto-lab-proof-tally/

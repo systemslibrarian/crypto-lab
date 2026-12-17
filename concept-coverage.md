@@ -679,6 +679,8 @@ status change; §27 was already `DEEP` and §11 already `COVERED`. Catalogued to
 
 *Version 79 — records Attribute Gate's three ABE extension lessons under §9 and §47 without adding a card or changing a concept status. FAME's key-policy scheme runs from the ciphertext-policy setup, Sahai–Waters Fuzzy IBE and GPSW access trees run in a Type-3 placement with no proof claimed for it, and a modeled ABAC decision function is measured against real decryptions and the ETSI TS 103 532 clauses. Files Predicate Gate (inner-product predicate encryption over BLS12-381) under §9 and §47, and Circuit Gate (BGG+14 key-policy ABE for circuits from LWE, toy parameters) under §10 and §47, both as built, uncatalogued: both labs pass their own gates and wait only on GitHub Pages being enabled before a hub session cards them and clears the markers. §9 and §10 stay `DEEP` and §47 stays `COVERED`. Catalogued total remains 269.*
 
+*Version 80 — cards Predicate Gate and Circuit Gate, both live on GitHub Pages as of 2026-12-17, and clears the `(built, uncatalogued)` markers Version 79 filed them under. Predicate Gate (Wee 2017 inner-product predicate encryption over BLS12-381, deployed at `98ccf3192ade`) stays under §9 and §47; Circuit Gate (BGG+14 key-policy ABE for circuits from LWE at toy parameters, deployed at `84278d3670bd`) stays under §10 and §47. No citation is added or moved, so the four citations Version 79 counted are the same four now, read as cards rather than backlog. §9 and §10 stay `DEEP` and §47 stays `COVERED`. Catalogued total moves to 271.*
+
 **Purpose.** Crypto Lab is not trying to enumerate every cryptographic artifact — the
 artifact space is effectively unbounded (hundreds of standardized primitives, plus every
 named attack and variant). It is trying to cover the *concept* space: the finite set of
@@ -920,7 +922,7 @@ secret.
 
 **9. Pairings / bilinear maps — `DEEP`**
 Pairing Gate · IBE Gate · Credential Veil · Rekey Relay · Attribute Gate · SM9 Forge · Signature Gate ·
-*Predicate Gate (built, uncatalogued)*.
+Predicate Gate.
 
 Rekey Relay and Attribute Gate are a **declared pair** — same curve, same section, both with
 an escrow subplot — and they are kept distinct by which question each leads on. Attribute
@@ -987,7 +989,7 @@ directory remains outside the construction.
 Kyber Vault · Frodo Vault · Scloud+ Vault · NTRU Classic · GGH Trapdoor · Dilithium Seal ·
 Dilithium Reject · Falcon Seal · HAWK · LLL Break · LWE Hints · Quantum Vault KpqC ·
 Lattice Gentle · Lattice Builder · KpqC Pair · RSA Small Roots · Lattice IBE · LtHash ·
-*Circuit Gate (built, uncatalogued)*.
+Circuit Gate.
 Lattice Gentle is the entry point by hand — SVP/CVP and LLL worked through before any named
 scheme appears — and Lattice Builder is the entry point by eye, two dials straightening a
 scrambled field until the shortest vector is readable.
@@ -1669,7 +1671,7 @@ teach.
 
 **47. Identity, attribute & functional encryption — `COVERED`**
 IBE Gate · Lattice IBE · Attribute Gate · Function Key · Beacon Lock · SM9 Forge ·
-*Predicate Gate (built, uncatalogued)* · *Circuit Gate (built, uncatalogued)*.
+Predicate Gate · Circuit Gate.
 
 Encrypt to a property instead of to a key. The public key becomes a string -- a name, an
 attribute set, a predicate -- and a trusted authority hands out the matching private key,
@@ -2110,7 +2112,7 @@ specific construction, composition and teaching depth beyond this coarse taxonom
 map retains the concept boundaries; the roadmap tracks the implementation work and does
 not count a first exercise as completion of its broader proposal.
 
-**Catalogued total: 269.**
+**Catalogued total: 271.**
 
 ---
 

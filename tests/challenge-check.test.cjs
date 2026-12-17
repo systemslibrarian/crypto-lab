@@ -71,7 +71,7 @@ function fixture() {
     reading: { state: row.reading, sectionSelector: null, papers: [], blocker: null },
     accuracy: { state: row.accuracy, sectionKey: row.id, blocker: null }, navigation: null, verifiedBuild: null, componentRelease: null,
   }));
-  const input = { manifest: { schemaVersion: 1, scope: { denominator: 269, mapBlob: '', baselineInventorySha256: c.sha256(inventoryText) },
+  const input = { manifest: { schemaVersion: 1, scope: { denominator: c.DENOMINATOR, mapBlob: '', baselineInventorySha256: c.sha256(inventoryText) },
     releasePolicy: { approvedTarget: null, migration: null }, releases: [], labs },
     mapRows, mapText: '', inventory, inventoryText, cards: clone(cards), accuracyText: '', previousManifests: [],
   };
@@ -126,24 +126,24 @@ function valid(input) { const result = c.validate(input); assert.deepEqual(resul
 
 test('the complete initial denominator passes as PARTIAL without certifying the 19 legacy panels', () => {
   const input = fixture(); const result = valid(input); const summary = c.summarise(input.manifest, result);
-  assert.equal(summary.scope, 269); assert.equal(summary.status, 'PARTIAL');
-  assert.deepEqual(summary.tiers, { A: 152, B: 59, C: 58 });
+  assert.equal(summary.scope, 271); assert.equal(summary.status, 'PARTIAL');
+  assert.deepEqual(summary.tiers, { A: 153, B: 60, C: 58 });
   assert.equal(summary.tracks.challenge.states['legacy-awaiting-migration'], 19);
-  assert.equal(summary.tracks.challenge.outstanding.length, 211);
-  assert.equal(summary.tracks.reading.outstanding.length, 269); assert.equal(summary.tracks.accuracy.outstanding.length, 269);
+  assert.equal(summary.tracks.challenge.outstanding.length, 213);
+  assert.equal(summary.tracks.reading.outstanding.length, 271); assert.equal(summary.tracks.accuracy.outstanding.length, 271);
 });
 
 test('the tightened tier proposal accounts for every row and Tier C is exactly NONE', () => {
   const input = fixture();
-  assert.equal(input.manifest.labs.length, 269);
-  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'A').length, 152);
-  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'B').length, 59);
+  assert.equal(input.manifest.labs.length, 271);
+  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'A').length, 153);
+  assert.equal(input.manifest.labs.filter((lab) => lab.tier === 'B').length, 60);
   assert(input.manifest.labs.filter((lab) => lab.mapKind === 'SCENARIO').every((lab) => lab.tier === 'B'));
   assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'B' && lab.mapKind === 'GAME-SEARCH').map((lab) => lab.id), [
     'bitcoin-wallet', 'corrupted-oracle', 'dkg-gate', 'downgrade-wire', 'drbg-arena', 'lfsr-forge', 'next-number', 'puf-gate', 'traitor-trace', 'vrf-gate',
   ]);
   assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'B' && lab.mapKind === 'CONSTRUCT').map((lab) => lab.id), [
-    'chain-of-trust', 'shamir-gate', 'signed-bytes', 'vss-gate',
+    'chain-of-trust', 'shamir-gate', 'signed-bytes', 'vss-gate', 'circuit-gate',
   ]);
   assert.deepEqual(input.manifest.labs.filter((lab) => lab.tier === 'C').map((lab) => lab.id), input.manifest.labs.filter((lab) => lab.mapKind === 'NONE').map((lab) => lab.id));
 });
@@ -172,6 +172,24 @@ for (const source of ['manifest', 'map', 'inventory', 'catalog']) test(`a missin
   if (source === 'inventory') input.inventory.repositories.pop();
   if (source === 'catalog') input.cards.pop();
   code(input, 'DENOMINATOR');
+});
+test('the denominator is the immutable 269-row baseline plus only the additions the checker itself names', () => {
+  assert.equal(c.BASELINE_DENOMINATOR, 269);
+  assert.deepEqual([...c.ADDITIONS], ['predicate-gate', 'circuit-gate']);
+  assert.equal(c.DENOMINATOR, c.BASELINE_DENOMINATOR + c.ADDITIONS.length);
+  const input = fixture(); assert.equal(input.inventory.repositories.length, c.BASELINE_DENOMINATOR);
+  for (const id of c.ADDITIONS) assert.ok(input.manifest.labs.some((lab) => lab.id === id), id);
+  valid(input);
+});
+test('a declared addition already in the baseline inventory fails closed', () => {
+  const input = fixture(); input.inventory.repositories[0] = { ...input.inventory.repositories[0], slug: 'crypto-lab-predicate-gate' };
+  code(input, 'ADDITION-IN-BASELINE');
+});
+test('a lab outside the baseline that the checker does not name cannot join the scope', () => {
+  const input = fixture(); const lab = record(input, 'predicate-gate');
+  const fake = { ...clone(lab), id: 'unnamed-lab', repo: 'crypto-lab-unnamed-lab' };
+  input.manifest.labs[input.manifest.labs.indexOf(lab)] = fake;
+  code(input, 'SCOPE-JOIN');
 });
 test('changing the declared denominator does not redefine the gate', () => { const input = fixture(); input.manifest.scope.denominator = 268; code(input, 'DENOMINATOR'); });
 test('duplicate stable IDs do not substitute for a missing lab', () => { const input = fixture(); input.manifest.labs[1].id = input.manifest.labs[0].id; code(input, 'DUPLICATE-ID'); });

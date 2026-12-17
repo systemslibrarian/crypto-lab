@@ -10,7 +10,7 @@ Three levels, as the hub filters on them:
 | `intermediate` | comfortable with algebra and basic modular arithmetic | hashing, symmetric and asymmetric basics, simple attacks |
 | `advanced` | expects the underlying maths (groups, fields, lattices) | lattices, ZK, FHE, MPC, PQC internals, side channels, formal security games |
 
-**Counts:** Beginner — 33 · Intermediate — 76 · Advanced — 160. Total 269.
+**Counts:** Beginner — 33 · Intermediate — 76 · Advanced — 162. Total 271.
 
 Each level was read from that lab's own README and card copy, never from its name. Where a keyword rule and a reading disagreed, the reading won and the row says `hand`.
 
@@ -151,7 +151,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [WEP Crack](https://systemslibrarian.github.io/crypto-lab-wep-crack/) | hand | byte XOR, checksum correction and statistical votes; actual protocol construction is inspectable and attack budgets are explicit |
 | [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) | rule | school-level primitives: SHA-256, HKDF, Diffie-Hellman |
 
-## Advanced — `advanced` (160)
+## Advanced — `advanced` (162)
 
 | Lab | Source | Reason |
 |---|---|---|
@@ -175,6 +175,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) | rule | needs specialist background: zero-knowledge, Groth16, Fiat-Shamir |
 | [Card Trick](https://systemslibrarian.github.io/crypto-lab-card-trick/) | rule | needs specialist background: multi-party computation, MPC |
 | [Ciphertext Mirror](https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/) | rule | needs specialist background: ML-KEM, side-channel, quantum |
+| [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) | 2026-12-17: README, exhibit scope and src/abe/bgg.ts | Expects LWE, gadget matrices and trapdoor sampling, and reasons about noise growth through arithmetic circuits against a q/4 decryption margin. |
 | [CKKS Lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/) | rule | needs specialist background: homomorphic, FHE, BFV |
 | [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) | rule | needs specialist background: homomorphic, MPC, VSS |
 | [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) | rule | needs specialist background: DRBG |
@@ -262,6 +263,7 @@ These are the ones I am least sure about. Each is assigned, and each could reaso
 | [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/) | rule | needs specialist background: lattice, isogeny, SIKE |
 | [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) | rule | needs specialist background: ML-KEM, quantum |
 | [PQXDH Wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) | rule | needs specialist background: lattice, ML-KEM, quantum |
+| [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) | 2026-12-17: README, exhibit scope and src/crypto/wee17.ts | Works with pairings over BLS12-381 and encodes every query as a vector whose inner product with the record must be zero modulo the group order. |
 | [Privacy Pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/) | rule | needs specialist background: VOPRF |
 | [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) | rule | needs specialist background: secret sharing |
 | [Protocol Checker](https://systemslibrarian.github.io/crypto-lab-protocol-checker/) | rule | needs specialist background: OPAQUE |

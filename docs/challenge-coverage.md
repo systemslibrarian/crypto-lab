@@ -4,7 +4,7 @@ What kind of Challenge tab, if any, each Crypto Lab lab could carry. Planning do
 
 **Source.** Every row comes from the catalog's own data at hub commit `0cc6fb4dfcdf`: the cards in `index.html` (read with `tools/card-reader.js`) and each lab's exhibit map in `CATALOG.md` (visible sections and learner actions). Labs were not cloned or run. 19 labs have no learner actions in their catalog entry yet, so their rows rest on the card description alone; they are marked † below.
 
-**Scope.** 269 standalone labs, one row each. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
+**Scope.** 271 standalone labs, one row each: the 269 reconciled at the rollout baseline below, plus Predicate Gate and Circuit Gate, carded on 2026-12-17 after that baseline and appended as the last two rows so that no baseline row's order moves. The checker admits them only through its own `ADDITIONS` list; the baseline inventory stays immutable at 269. The hub-hosted interactive studies under `learn/` are outside the standalone-lab count and are not mapped.
 
 **Status is explicit per row.** Planned and legacy rows remain candidates until their source review, game contract, implementation, deployment and live gates pass. Completed rows have that lab-by-lab evidence recorded in the recovery checkpoint; blocked rows retain the exact unresolved decision instead of being treated as complete.
 
@@ -22,11 +22,11 @@ The tier changes repeated mutation depth only. Source review, the five-primary-s
 
 | Tier | Rows | Treatment |
 |---|---:|---|
-| A | 152 | The Challenge wins only when a cryptographic attack succeeds: distinguishing, forgery/integrity bypass, key or secret recovery, or collision/preimage. Run per-condition oracle mutations. |
-| B | 59 | Every other Challenge: unit, Python-kit and browser tests, one accessibility configuration, and one mutation of the oracle win/lose check. |
+| A | 153 | The Challenge wins only when a cryptographic attack succeeds: distinguishing, forgery/integrity bypass, key or secret recovery, or collision/preimage. Run per-condition oracle mutations. |
+| B | 60 | Every other Challenge: unit, Python-kit and browser tests, one accessibility configuration, and one mutation of the oracle win/lose check. |
 | C | 58 | Exactly the no-Challenge rows: Further reading and Accuracy pass only. |
 
-Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and four benign construction rows. Tier C is exactly the 58 `NONE` rows.
+Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, and five benign construction rows. Tier C is exactly the 58 `NONE` rows.
 
 ### Tier A IDs and win-condition reasons
 
@@ -182,6 +182,7 @@ Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, 
 - `simon-period` — Forgery/integrity win: Recovered period is correct; the forged tag verifies.
 - `snark-arena` — Forgery/integrity win: The weak circuit's Groth16 proof verifies for the violating assignment; the repaired circuit refuses it.
 - `vector-gate` — Forgery/integrity win: The flawed verifier accepts; the restored range check rejects.
+- `predicate-gate` — Recovery win: Returned value equals the encrypted value and is consistent with every answer given.
 ## Kinds
 
 | Kind | Meaning | Scored by |
@@ -197,14 +198,14 @@ Tier B comprises all 45 scenario rows, ten prediction/bias/evasion search rows, 
 | Kind | Beginner | Intermediate | Advanced | Total |
 |---|---|---|---|---|
 | GAME-DISTINGUISH | 2 | 11 | 14 | 27 |
-| GAME-SEARCH | 13 | 39 | 65 | 117 |
-| CONSTRUCT | 4 | 3 | 15 | 22 |
+| GAME-SEARCH | 12 | 40 | 66 | 118 |
+| CONSTRUCT | 4 | 3 | 16 | 23 |
 | SCENARIO | 5 | 13 | 27 | 45 |
 | NONE | 9 | 10 | 39 | 58 |
-| **All** | 33 | 76 | 160 | 269 |
+| **All** | 32 | 77 | 162 | 271 |
 
-- Labs with some challenge: 211 of 269. Game-shaped (the shared runner fits): 144.
-- Effort among non-NONE rows: S 110, M 95, L 6.
+- Labs with some challenge: 213 of 271. Game-shaped (the shared runner fits): 145.
+- Effort among non-NONE rows: S 112, M 95, L 6.
 - Rows flagged as overlapping another lab's challenge: 65 (22 of them marked NONE for that reason). Build the challenge once, in the lab named first, and link to it from the others.
 - Rows with a browser-feasibility condition: 12. Two timing labs need a modelled timing oracle: real `performance.now()` inside a sandboxed worker is too coarse and noisy to grade.
 
@@ -277,7 +278,7 @@ Columns: **Kind**; **Task** (concrete, or why NONE); **Success check** (exact, e
 | [AES Anatomy](https://systemslibrarian.github.io/crypto-lab-aes-anatomy/) | Intermediate | GAME-SEARCH | Recover the AES-128 last-round key from known-location round-9 byte faults. | Recovered key decrypts fresh ciphertexts. | real | OK | M |  | aes-anatomy | own | Recover | A | key / secret recovery | completed | completed | blocked |
 | [Air Stream](https://systemslibrarian.github.io/crypto-lab-air-stream/) | Intermediate | GAME-SEARCH | Two messages encrypted under a reused key/COUNT/bearer/direction tuple; with one known plaintext, recover the other. | Recovered plaintext equals the challenger's second message. | misuse | OK | S | chacha20-stream, otp-vault (keystream reuse) | air-stream | own | Recover | A | key / secret recovery | completed | completed | blocked |
 | [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/) | Advanced | GAME-SEARCH | Two packets under a reused Ascon nonce: recover the second plaintext from the first. | Recovered plaintext equals the second message. | misuse | OK | S | chacha20-stream (keystream reuse) | ascon | own | Recover | A | key / secret recovery | completed | completed | blocked |
-| [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) | Advanced | GAME-SEARCH | Splice two holders' key material to satisfy a policy neither satisfies alone, against the collusion-resistant FAME construction. | Decryption succeeds (it should not under FAME). | real | OK | M |  | attribute-gate | own | Build | A | key / secret recovery | completed | completed | blocked |
+| [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) | Advanced | GAME-SEARCH | Splice two holders' key material to satisfy a policy neither satisfies alone, against the collusion-resistant FAME construction. | Decryption succeeds (it should not under FAME). | real | OK | M |  | attribute-gate | own | Build | A | key / secret recovery | completed | blocked | blocked |
 | [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) | Intermediate | GAME-SEARCH | Forge a SHA-256(secret‖m) prefix MAC on an extended message without the secret, guessing the secret length. | The forged tag verifies; the HMAC control rejects. | real | OK | S | mac-race, hash-zoo (length extension) | babel-hash | own | Forge | A | forgery / integrity attack | completed | completed | blocked |
 | [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) | Beginner | GAME-SEARCH | Crack a breached record set: unsalted MD5 with a precomputed table, then salted bcrypt at a low cost, within a guess budget. | Number of passwords recovered, each confirmed by re-hashing. | real | OK at low bcrypt cost | S | kdf-arena (password storage) | bcrypt-forge | own | Recover | A | key / secret recovery | completed | completed | completed |
 | [Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/) | Advanced | GAME-SEARCH | Write a differential attack on the toy SPN that recovers the last-round subkey within a chosen-plaintext budget. | Recovered subkey decrypts fresh ciphertexts correctly. | toy | OK | M |  | biham-lens | own | Recover | A | key / secret recovery | completed | completed | completed |
@@ -517,6 +518,8 @@ Columns: **Kind**; **Task** (concrete, or why NONE); **Success check** (exact, e
 | [What Is PQC](https://systemslibrarian.github.io/crypto-lab-what-is-pqc/) | Beginner | NONE | Beginner introduction; already uses predict-then-run. | — | n/a | OK | — |  | what-is-pqc | none | — | C | no Challenge | not-applicable | planned | planned |
 | [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) | Beginner | NONE | Its ECB-versus-CBC case repeats AES Modes / Hidden Bit. | — | n/a | OK | — | aes-modes | world-ciphers | none | — | C | no Challenge | not-applicable | planned | planned |
 | [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) | Advanced | NONE | Comparison playground; its toy Pohlig–Hellman case repeats discrete-log labs. | — | n/a | OK | — |  | zk-arena | none | — | C | no Challenge | not-applicable | planned | planned |
+| [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) | Advanced | GAME-SEARCH | Write recover(oracle) that identifies a value from 1 to 32 encrypted under a fresh Wee17 master key, asking at most five authorised comparison keys for x ≤ a. | Returned value equals the encrypted value and is consistent with every answer given; a fixed guess wins 1 in 32. | real | OK | S | function-key | predicate-gate | own; contract review pending | Recover | A | key / secret recovery | in-progress | in-progress | in-progress |
+| [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) | Advanced | CONSTRUCT | Write build_input() returning a circuit, three bytes per gate, for odd parity of four attributes that still decrypts under the lab's toy BGG+14 parameters. | Under a fresh setup and a real key per trial, exactly the 8 odd-parity attribute vectors decrypt. | toy | OK | S |  | circuit-gate | own; contract review pending | Build | B | other Challenge | in-progress | in-progress | in-progress |
 
 † Classified from the card description only; the catalog entry has no learner actions yet.
 

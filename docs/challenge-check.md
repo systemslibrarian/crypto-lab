@@ -8,7 +8,7 @@ If the execution environment requires its supplied network proxy, set `CRYPTO_LA
 
 ## Three independent tracks
 
-The checker reports Challenge, Further reading, and Accuracy pass separately. All 269 mapped labs remain in the denominator, including Lattice Builder. `NONE` exempts only the Challenge track; those labs still require reading and accuracy work. The 19 initially recorded implementations remain identifiable from the immutable baseline inventory and cannot be relabelled as unbuilt work.
+The checker reports Challenge, Further reading, and Accuracy pass separately. All 271 mapped labs remain in the denominator, including Lattice Builder: the 269 in the immutable baseline inventory plus the post-baseline additions named in the checker's own `ADDITIONS` list (Predicate Gate and Circuit Gate, 2026-12-17). An addition must be absent from the baseline inventory, is never a recorded legacy implementation, and no manifest, map or inventory edit can add one. `NONE` exempts only the Challenge track; those labs still require reading and accuracy work. The 19 initially recorded implementations remain identifiable from the immutable baseline inventory and cannot be relabelled as unbuilt work.
 
 The coverage document and `tools/challenge-manifest.json` must agree on every identity, ownership assignment, kind, level, and state. The manifest records the coverage file's exact Git blob ID. It cannot remove rows to make a check pass. Previous committed manifest versions also prevent a completed regression from being relabelled planned and prevent an immutable release from being repointed or deleted.
 

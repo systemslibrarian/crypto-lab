@@ -2170,6 +2170,22 @@
    "addedFrom": "2026-11-23T14:30:34Z",
    "updatedFrom": "2026-12-11T19:13:37-05:00",
    "updatedCommit": "726a07d5cacc9d72fde5b3310ab8578258f78c72"
+  },
+  "crypto-lab-predicate-gate": {
+   "added": "2026-12",
+   "addedOn": "2026-12-17",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-17T12:05:50Z",
+   "updatedFrom": "2026-12-17T07:56:29-05:00",
+   "updatedCommit": "98ccf3192adebe0ffe20d481579b23177047c554"
+  },
+  "crypto-lab-circuit-gate": {
+   "added": "2026-12",
+   "addedOn": "2026-12-17",
+   "updated": "2026-12",
+   "addedFrom": "2026-12-17T12:06:17Z",
+   "updatedFrom": "2026-12-17T08:31:13-05:00",
+   "updatedCommit": "84278d3670bd30f63b604918c04d915c1a3938dd"
   }
  }
 }

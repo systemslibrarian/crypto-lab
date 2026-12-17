@@ -1,4 +1,4 @@
-# Crypto Lab — learn cryptography with 268 interactive browser labs
+# Crypto Lab — learn cryptography with 270 interactive browser labs
 
 > Hands-on labs that run in your browser and show how cryptography works — and how it breaks — from first principles to post-quantum. Every lab states what is real versus simulated and what it does not prove; each is a teaching demo, not production cryptography.
 
@@ -206,7 +206,7 @@ Block and stream ciphers, AES and its modes, authenticated encryption and lightw
 - [Lightweight Bench](https://systemslibrarian.github.io/crypto-lab-lightweight-bench/) — Intermediate. Five lightweight block ciphers (SIMON, SPECK, GIFT, SKINNY and PRINCE) checked against their designers' own test vectors, PRINCE decrypting through its encryption circuit, and a finite SPECK sample on rotational survival with and without the real key schedule.
 - [Boolean Function Bench](https://systemslibrarian.github.io/crypto-lab-boolean-bench/) — Advanced. Compare the AES S-box with small Boolean functions. Read a Walsh spectrum, inspect a difference table, and see which properties of a single S-box a cipher designer can measure.
 
-### Public-Key & Signatures (32)
+### Public-Key & Signatures (34)
 
 RSA, ECDSA, Ed25519, BLS, identity-based encryption, hash-based, blind and ring signatures.
 
@@ -242,6 +242,8 @@ RSA, ECDSA, Ed25519, BLS, identity-based encryption, hash-based, blind and ring 
 - [Signature Gate](https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/) — Advanced. Challenge real BLS12-381 confirmation proofs, then compare a one-message designated-verifier proof that either the branch witness or its verifier can make with a public equation check. The lesson remains a research preview, not a security proof of the complete confirmer scheme.
 - [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/) — Advanced. Lattice identity-based encryption: map identity bytes to a lattice syndrome, sample a trapdoor preimage, encrypt bits with GPV dual-LWE, then break the deliberately tiny profile with a public bounded search.
 - [Anamorphic Channel](https://systemslibrarian.github.io/crypto-lab-anamorphic/) — Advanced. Hide a second message in ElGamal: one Ristretto ciphertext opens under the ordinary key you surrender and under a separate PRF double key. See counter reuse, wrong-key and wrong-counter failures, and exactly what the construction does not prove.
+- [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) — Advanced. A key answers one yes-or-no question about an encrypted record without revealing its attributes: Wee's inner-product predicate encryption over BLS12-381, with equality, comparison and range tests, and a measured account of what a key holder still learns.
+- [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/) — Advanced. A decryption key carries a whole circuit as its policy: BGG+14 key-policy ABE from LWE at toy parameters, where a ciphertext is re-keyed gate by gate and the lab measures how circuit depth turns into noise until decryption fails.
 
 ### Key Exchange & Protocols (34)
 

@@ -1,4 +1,4 @@
-# Crypto Lab — every lab (268)
+# Crypto Lab — every lab (270)
 
 > Generated from https://crypto-lab.systemslibrarian.dev/ by tools/findability.js. One entry per interactive lab: where it lives, its level and section, what it teaches, the algorithms its own source implements (each anchored to a source line in the catalog's evidence), and the standards it cites. Labs are teaching demos, not production cryptography.
 
@@ -1208,6 +1208,34 @@ Lattice identity-based encryption: map identity bytes to a lattice syndrome, sam
 - Added: 2026-10-27
 
 Hide a second message in ElGamal: one Ristretto ciphertext opens under the ordinary key you surrender and under a separate PRF double key. See counter reuse, wrong-key and wrong-counter failures, and exactly what the construction does not prove.
+
+### Predicate Gate
+
+- URL: https://systemslibrarian.github.io/crypto-lab-predicate-gate/
+- Level: Advanced
+- Section: Public-Key & Signatures
+- Categories: ENCRYPTION
+- Topic: Predicate Encryption
+- Tags: Wee17 Inner-Product PE, BLS12-381, Comparison & Range Predicates, Attribute Hiding
+- Implements: AES, AES-GCM, BLS12-381, HKDF, Pairing, SHA-256
+- Standards bodies: IETF, NIST
+- Added: 2026-12-17
+
+A key answers one yes-or-no question about an encrypted record without revealing its attributes: Wee's inner-product predicate encryption over BLS12-381, with equality, comparison and range tests, and a measured account of what a key holder still learns.
+
+### Circuit Gate
+
+- URL: https://systemslibrarian.github.io/crypto-lab-circuit-gate/
+- Level: Advanced
+- Section: Public-Key & Signatures
+- Categories: ENCRYPTION, POST-QUANTUM
+- Topic: ABE for Circuits
+- Tags: BGG+14 KP-ABE, LWE (Toy-Scale Only), Gadget Trapdoor, Noise Growth by Depth
+- Implements: AES, AES-GCM, HKDF, LWE, SHA-256
+- Standards bodies: IETF, NIST
+- Added: 2026-12-17
+
+A decryption key carries a whole circuit as its policy: BGG+14 key-policy ABE from LWE at toy parameters, where a ciphertext is re-keyed gate by gate and the lab measures how circuit depth turns into noise until decryption fails.
 
 ## Key Exchange & Protocols
 

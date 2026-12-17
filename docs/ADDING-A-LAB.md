@@ -169,6 +169,14 @@ confidently and wrongly.
   actually read.
 - `tools/lab-levels.json`: the level, with your own `title` and `why` — not the
   sample's.
+- The Challenge rollout: `teach-build` fails with `CHALLENGE-DISCOVERY:
+  DENOMINATOR` on any card the rollout does not count. Name the lab in
+  `ADDITIONS` in `tools/challenge-check.js` (the 269-row baseline inventory is
+  immutable), append its row to the end of the table in
+  `docs/challenge-coverage.md` and to `tools/challenge-manifest.json`, recount
+  the map's counts from its table, and rerun `node tools/challenge-check.js
+  --json docs/challenge-verification.json` so the live report binds the new map
+  and manifest. Predicate Gate and Circuit Gate were the first, on 2026-12-17.
 
 **5. Run the stampers, which write onto `index.html`.**
 

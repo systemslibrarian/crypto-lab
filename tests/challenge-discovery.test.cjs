@@ -53,7 +53,7 @@ function owner(input, id = 'hidden-bit', kind = 'Distinguish') {
   input.manifest.releasePolicy.approvedTarget = 'fixture-r1'; state(input, id, 'completed'); return lab;
 }
 function proof(input) {
-  return { fixtureOnly: true, scope: 269, recordedAt: '2026-12-10T12:00:00Z', status: 'PARTIAL', failures: [],
+  return { fixtureOnly: true, scope: c.DENOMINATOR, recordedAt: '2026-12-10T12:00:00Z', status: 'PARTIAL', failures: [],
     manifestSha256: c.sha256(input.manifestText), mapBlob: c.blobId(input.mapText), checkerSha256: CHECKER_SHA,
     live: input.manifest.labs.filter((lab) => lab.challenge.state === 'completed' || lab.reading.state === 'completed').map((lab) => ({ id: lab.id, ok: true, observations: [
       { track: 'challenge', ownership: lab.ownership === 'own' ? 'own' : 'link', liveUrl: `${lab.url}#challenge`, release: lab.componentRelease },
@@ -83,7 +83,7 @@ test('completed link-only entries never acquire their owner’s badge', () => {
 });
 test('a recorded regression removes eligibility while retaining the manifest row', () => {
   const input = fixture(); owner(input); state(input, 'hidden-bit', 'in-progress');
-  assert.deepEqual(select(input, null), []); assert.equal(input.manifest.labs.length, 269);
+  assert.deepEqual(select(input, null), []); assert.equal(input.manifest.labs.length, c.DENOMINATOR);
 });
 test('a missing row cannot reduce the discovery denominator', () => {
   const input = fixture(); input.manifest.labs.pop(); refresh(input); assert.throws(() => select(input, null), /DENOMINATOR/);

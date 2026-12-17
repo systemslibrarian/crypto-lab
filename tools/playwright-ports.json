@@ -884,8 +884,16 @@
   "lab": "crypto-lab-attestation-gate"
  },
  {
+  "port": 4688,
+  "lab": "crypto-lab-predicate-gate"
+ },
+ {
   "port": 4689,
   "lab": "crypto-lab-dnssec-chain"
+ },
+ {
+  "port": 4690,
+  "lab": "crypto-lab-circuit-gate"
  },
  {
   "port": 4691,

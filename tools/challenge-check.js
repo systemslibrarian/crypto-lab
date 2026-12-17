@@ -17,7 +17,15 @@ const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { classify: classifyTier } = require('./challenge-tier-policy.js');
 
-const DENOMINATOR = 269;
+/* The rollout was approved at 269 labs, frozen in the immutable baseline
+   inventory. Labs carded after that baseline join the denominator only by
+   being named here, in the checker, so no manifest, map or inventory edit can
+   widen or shrink the gate on its own. An addition must be absent from the
+   baseline inventory and is never a recorded legacy implementation.
+     2026-12-17  predicate-gate, circuit-gate (carded after the baseline). */
+const BASELINE_DENOMINATOR = 269;
+const ADDITIONS = Object.freeze(['predicate-gate', 'circuit-gate']);
+const DENOMINATOR = BASELINE_DENOMINATOR + ADDITIONS.length;
 const INITIAL_IMPLEMENTATIONS = 19;
 const INITIAL_INVENTORY_SHA256 = 'f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41';
 const TRACKS = ['challenge', 'reading', 'accuracy'];
@@ -114,9 +122,11 @@ function validate(input) {
   const labs = Array.isArray(manifest.labs) ? manifest.labs : [];
   const baseline = Array.isArray(inventory.repositories) ? inventory.repositories : [];
   need(manifest.scope?.denominator === DENOMINATOR, 'DENOMINATOR', `The approved rollout denominator is ${DENOMINATOR}.`);
-  for (const [name, rows] of [['manifest', labs], ['coverage map', mapRows], ['baseline inventory', baseline], ['canonical catalog cards', cards]]) {
+  for (const [name, rows] of [['manifest', labs], ['coverage map', mapRows], ['canonical catalog cards', cards]]) {
     need(rows.length === DENOMINATOR, 'DENOMINATOR', `${name}: expected ${DENOMINATOR}, found ${rows.length}.`);
   }
+  need(baseline.length === BASELINE_DENOMINATOR, 'DENOMINATOR', `baseline inventory: expected ${BASELINE_DENOMINATOR}, found ${baseline.length}.`);
+  for (const id of ADDITIONS) need(!baseline.some((row) => row.slug === `crypto-lab-${id}`), 'ADDITION-IN-BASELINE', `${id} is declared a post-baseline addition but is already in the baseline inventory.`, id);
   need(manifest.scope?.mapBlob === blobId(mapText), 'MAP-REVISION', 'The manifest does not identify this exact coverage-map blob.');
   need(manifest.scope?.baselineInventorySha256 === INITIAL_INVENTORY_SHA256 && sha256(inventoryText) === INITIAL_INVENTORY_SHA256, 'BASELINE-REVISION', 'The immutable initial inventory digest changed.');
   const map = new Map(mapRows.map((row) => [row.id, row]));
@@ -148,8 +158,10 @@ function validate(input) {
     for (const id of migration.from || []) need(releases.has(id), 'MIGRATION-RELEASE', `Migration refers to unknown release ${id}.`);
   }
   for (const lab of labs) {
-    const expected = map.get(lab.id); const old = base.get(lab.repo); const card = catalog.get(lab.repo);
-    need(!!expected && !!old && !!card, 'SCOPE-JOIN', 'Every manifest lab must occur in the map, initial inventory and catalog.', lab.id);
+    const added = ADDITIONS.includes(lab.id);
+    const expected = map.get(lab.id); const card = catalog.get(lab.repo);
+    const old = added ? { slug: lab.repo, recorded_existing_implementation: false } : base.get(lab.repo);
+    need(!!expected && !!old && !!card, 'SCOPE-JOIN', 'Every manifest lab must occur in the map, initial inventory (or the declared post-baseline additions) and catalog.', lab.id);
     if (!expected || !old || !card) continue;
     for (const key of ['repo', 'title', 'url', 'order', 'level', 'mapKind', 'ownership', 'uiKind', 'tier', 'tierBasis']) {
       need(lab[key] === expected[key], 'MAP-DRIFT', `${key} disagrees with the coverage map.`, lab.id);
@@ -553,5 +565,5 @@ async function main(argv) {
   return report.failures.length || (final && !report.fleetComplete) ? 1 : 0;
 }
 
-module.exports = { DENOMINATOR, KINDS, TIERS, TIER_BASES, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
+module.exports = { DENOMINATOR, BASELINE_DENOMINATOR, ADDITIONS, KINDS, TIERS, TIER_BASES, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => { console.error(error.message); process.exitCode = 1; });

@@ -10,7 +10,7 @@ const TIER_B_SEARCH = new Set([
   'vrf-gate',
 ]);
 const TIER_B_CONSTRUCT = new Set([
-  'chain-of-trust', 'shamir-gate', 'signed-bytes', 'vss-gate',
+  'chain-of-trust', 'circuit-gate', 'shamir-gate', 'signed-bytes', 'vss-gate',
 ]);
 const COLLISION_OR_PREIMAGE = new Set([
   'aegis-gate', 'hash-hunt', 'hash-zoo', 'lattice-gentle', 'lthash',

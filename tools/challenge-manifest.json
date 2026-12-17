@@ -3764,19 +3764,19 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "4ea5b0a900bb6adaadb465022833b9a2b3c6bcc8",
+        "commit": "1cfa5bc1d3da2e0bdced87cf22c2fac4b9d1aa94",
         "assets": [
           {
             "path": "assets/index-Cw0uH2RJ.css",
             "sha256": "1f06b5bb46214893cd5697544cc2a0b42154e32d1f8411d26bffd53998d29b8e"
           },
           {
-            "path": "assets/index-DuguCwMx.js",
-            "sha256": "9accba2039432191a506b62fe80d8192be1f7e92fdc3e8765aa239ba6a429900"
+            "path": "assets/index-CFj8M44-.js",
+            "sha256": "ec053bf472e2f8c7249dc491159fd5be6e3d155cf5453482b60472615f822e84"
           },
           {
-            "path": "assets/runtime-Cr3VADbs.js",
-            "sha256": "fb84e113cd1de1ce780850c88a4dda32771614b62523e049d551aa4237e01c63"
+            "path": "assets/runtime-CHe93tDl.js",
+            "sha256": "ec221adcccf83ca4a454c9b9a9d5335a5ef71c80ee1d025263c582a688f5ff92"
           },
           {
             "path": "broken-trust-python-kit.zip",
@@ -3784,7 +3784,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "f1fe370a10a0c7df8547f8a5ccfe125afcbcd591ba325abffc98b25ee30f7d0d"
+            "sha256": "45cac3bb73a9cd59826d8e40d2745f7dd20bab0f2639e7d29eb9d53c689a7a5c"
           },
           {
             "path": "pyodide/pyodide-lock.json",

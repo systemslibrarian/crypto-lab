@@ -120,6 +120,7 @@ Recover the key, plaintext or secret named in the task.
 - [Glass Box](https://systemslibrarian.github.io/crypto-lab-glass-box/#challenge) Advanced
 - [Good Randomness](https://systemslibrarian.github.io/crypto-lab-good-randomness/#challenge) Beginner
 - [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/#challenge) Beginner
+- [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/#challenge) Intermediate
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
 
 ### Predict

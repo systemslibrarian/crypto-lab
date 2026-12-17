@@ -922,15 +922,15 @@ Accepted source `71a2c1fefda7`. Five sources were read within the source cap. Ac
 <!-- accuracy-lab: honey-encryption -->
 ## Honey Encryption
 
-Research baseline `0a115fd52be4`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+Accepted source `4cc8c5d71051`. Five sources were read within the source cap. Accuracy is **completed** with **0 fixed, 0 blocked and 5 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| HE-01 | The uniform-card inverse-sampling DTE and DTE-then-encrypt mechanism. | EP2014-0155, doi:10.1007/978-3-642-55220-5_17, §§5–7. | no-change | reason: `README.md:24-47` states the exact 64-bit classroom encoding and its uniform account-space assumption. |
-| HE-02 | Honey encryption remains secure with one known plaintext under the same low-entropy key. | EP2016-0174, doi:10.1007/978-3-662-49890-3_29, §4. | no-change | reason: `README.md:136-139` presents the known-message impossibility as a failure mode. |
-| HE-03 | Repeated-use security follows automatically from single-ciphertext message-recovery security. | CL12361, doi:10.4230/LIPIcs.ITC.2021.23. | no-change | reason: the live lab demonstrates one ciphertext and does not transfer a repeated-use theorem. |
-| HE-04 | A uniform card encoder covers arbitrary natural-language or real issuer distributions. | EP2017-0031, doi:10.1007/978-3-319-61273-7_7. | no-change | reason: the language encoder is a non-goal and `README.md:143-149` states the distribution-mismatch failure. |
-| HE-05 | Password-policy measurements are a honey-encryption security theorem. | CL19293, doi:10.1145/2891411. | no-change | reason: the source can inform candidate distributions only; current security claims remain tied to the HE papers and declared uniform dictionary. |
+| HE-01 | The uniform-card inverse-sampling DTE and DTE-then-encrypt mechanism. | EP2014-0155, doi:10.1007/978-3-642-55220-5_17, §§5–7. | no-change | reason: `src/he/dte.ts` and `src/he/he.ts` implement the exact 64-bit classroom encoding under the declared uniform account-space assumption. |
+| HE-02 | Honey encryption remains secure with one known plaintext under the same low-entropy key. | EP2016-0174, doi:10.1007/978-3-662-49890-3_29, §4. | no-change | reason: `src/he/attacks.ts` and `src/challenge/known-plaintext-recovery.ts` implement the known-message failure; the accepted checker requires the exact target, one info call, one decrypt call and independent known/target decryptions. |
+| HE-03 | Repeated-use security follows automatically from single-ciphertext message-recovery security. | CL12361, doi:10.4230/LIPIcs.ITC.2021.23. | no-change | reason: `src/reading.ts` keeps repeated use as a distinct boundary and the live lab does not transfer a repeated-use theorem. |
+| HE-04 | A uniform card encoder covers arbitrary natural-language or real issuer distributions. | EP2017-0031, doi:10.1007/978-3-319-61273-7_7. | no-change | reason: the language encoder is a non-goal; `src/he/dte.ts` exposes a separate non-uniform-distribution seam and the README states the distribution-mismatch failure. |
+| HE-05 | Password-policy measurements are a honey-encryption security theorem. | CL19293, doi:10.1145/2891411. | no-change | reason: `src/reading.ts` uses the measurement only as password-policy context; security claims remain tied to the HE papers and declared uniform dictionary. |
 
 <!-- accuracy-lab: hpke-envelope -->
 ## HPKE Envelope

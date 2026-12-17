@@ -173,14 +173,14 @@ Baseline `c1006fd00994ae7344296e4e0d13246e569d3858`; clean implementation `32f34
 <!-- accuracy-lab: format-ward -->
 ## Format Ward
 
-Baseline `3832b93e1bf0b9312f15624f71b18ba084a7c5d2`; clean implementation `3114a7c`; reviewed rollout source `60595e32cc966cd274e2f239008a0eb2bca15701`; current deployed source `985fe2fd4109c1fe656b354bd4d82fdc9ff09b5a`. The original eight-source pass closed with eight no-change findings, but the post-pass source now states claims about the February 2025 second public draft that none of those eight selected records settles. The amended five-source cap forbids opening an additional source after this already-over-cap legacy pass. Current state: **0 fixed, 1 blocked and 8 no-change**.
+Baseline `3832b93e1bf0b9312f15624f71b18ba084a7c5d2`; clean implementation `3114a7c`; reviewed rollout source `60595e32cc966cd274e2f239008a0eb2bca15701`; current deployed content source `a0d9fcbede78102d158097b454ba8ead106e7195`. The original eight-source pass closed with eight no-change findings, but post-pass source `985fe2f` states claims about the February 2025 second public draft that none of those eight selected records settles. The amended five-source cap forbids opening an additional source after this already-over-cap legacy pass. Person-authored follow-ups through `a0d9fcb` scope the already-reviewed Beyne estimate to its paper setting, separate research findings from the draft decision and distinguish repeated ciphertext values from the rows they occupy; those changes close as rechecks of FW-03 and FW-04 without opening another source. Current state: **0 fixed, 1 blocked and 8 no-change**.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
 | FW-01 | FF1/FF3 interfaces, parameters and the minimum-domain requirement; scope timeline, implementation and README. | CL11475; doi:10.6028/nist.sp.800-38g; §§4–6. | no-change | reason: the lab identifies the original standard, labels FF3-1 as draft-only, checks the original minimum domain where applicable and explicitly marks the Challenge's 16-point domain as nonconforming. |
 | FW-02 | Small-domain FF3 chosen-tweak attacks and the revision history; scope and codebook panels. | CL285; doi:10.1007/978-3-319-63715-0_23; §§3–4, pp.679–707. | no-change | reason: the page attributes the small-domain attack accurately, distinguishes its existing codebook demonstration from the separate chosen-tweak message-recovery Challenge and does not treat either as a conforming production parameter set. |
-| FW-03 | Multi-target attacks on small-domain Feistel FPE and their query/round limits; attack contrast. | CL393; doi:10.1007/978-3-319-96884-1_8; §§3–5, pp.221–251. | no-change | reason: the lab presents these as published attacks the toy browser exercise contextualizes, not as results reproduced by its four Challenge constructions. |
-| FW-04 | Linear cryptanalysis of FF3-1 and the scope of the worked parameters; scope timeline and attack contrast. | EP2021-0815; doi:10.1007/978-3-030-84242-0_3; §§3–5, pp.41–69. | no-change | reason: the page correctly says the paper's six-digit example sits at the revision's million-point floor and separately scopes its own 16-point classroom experiment. |
+| FW-03 | Multi-target attacks on small-domain Feistel FPE and their query/round limits; attack contrast and equality-leak scope, rechecked after owner commit `a0d9fcb`. | CL393; doi:10.1007/978-3-319-96884-1_8; §§3–5, pp.221–251. | no-change | reason: the lab presents these as published attacks the toy browser exercise contextualizes, not as results reproduced by its four Challenge constructions, and now distinguishes observed repeated ciphertext counts from identifying their plaintext values. |
+| FW-04 | Linear cryptanalysis of FF3-1 and the scope of the worked parameters; scope timeline and attack contrast, rechecked after owner commits `3db9e0c`, `1cff6f3` and `a0d9fcb`. | EP2021-0815; doi:10.1007/978-3-030-84242-0_3; §§3–5, pp.41–69. | no-change | reason: the page correctly says the paper's six-digit example sits at the revision's million-point floor, states distinguishing advantage and partial message recovery as separate published results, and separately scopes its own 16-point classroom experiment. |
 | FW-05 | Format re-identification with auxiliary information; shape-leakage panel. | CL090; official ePrint 2026/993; §§3.1–3.2. | no-change | reason: the lab uses an invented roster and qualitative narrowing example, cites the paper's mechanism and imports none of its empirical rates as measurements. |
 | FW-06 | Chosen-tweak message recovery and the Left-Half Recovery vote; Challenge goal, solution and predicted outcomes. | CL394; doi:10.1145/2976749.2978390; §§4–5, pp.444–455. | no-change | reason: the Challenge implements the paper's paired-message game and vote, while explicitly deriving its tiny-domain predictions independently because the paper's theorem precondition does not hold for those parameters. |
 | FW-07 | Swap-or-not construction and bound; swap-or-not panel and Challenge control. | CL16264; doi:10.1007/978-3-642-32009-5_1; Figure 1 and Theorem 4, pp.1–13. | no-change | reason: the lab implements the defined construction with 108 rounds and labels the combined query ceiling as the lab's own calculation rather than a number stated by either source. |
@@ -289,7 +289,7 @@ The literature and implementation pass is complete at `82164b861f5e3786cf1181278
 <!-- accuracy-lab: rsa-educational -->
 ## Educational RSA
 
-The original literature and implementation pass is complete at `64823b0b36454b0527bba38df3d0d08c025470d2`; the shared-package dependency correction is `fd61f8c8544fb1efffd1febeea766b74e6e8b75b`. Five sources were read, exactly at the cap. Direct Paul Clark commits through deployed head `a7e729599f10add5dd95844f69ca7ed30238d742` corrected the RFC 8017 editor metadata but also added security-strength and TLS claims sourced to two additional primary records. Accuracy is now **blocked** pending RSA-06; the two fixed and three no-change dispositions below remain final.
+The original literature and implementation pass is complete at `64823b0b36454b0527bba38df3d0d08c025470d2`; the shared-package dependency correction is `fd61f8c8544fb1efffd1febeea766b74e6e8b75b`. Five sources were read, exactly at the cap. Direct Paul Clark commits through deployed content source `c4fc1fd06ecf2353ecaf77c8d633474e3f761a97` corrected the RFC 8017 editor metadata and preserve significant input whitespace, but also add security-strength, TLS and Authenticode-format claims sourced to three additional primary records. Accuracy remains **blocked** pending RSA-06 and RSA-07; the two fixed and three no-change dispositions below remain final.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -299,6 +299,7 @@ The original literature and implementation pass is complete at `64823b0b36454b05
 | RSA-04 | Physical power leakage is not assessed by the public browser oracle; limitations. | CL13824, doi:10.1007/11894063_27, attack model. | no-change | reason: the boundary is explicit and no power-attack outcome is inferred from the arithmetic exhibits. |
 | RSA-05 | RFC 8017 citation omitted its named editor; `src/reading.ts` and README Primary Sources. | CL18904, doi:10.17487/rfc8017, document header and DOI metadata already selected within the cap. | fixed | commit: a7e729599f10add5dd95844f69ca7ed30238d742 adds K. Moriarty (ed.) without changing the DOI, paper ID, entry order or Challenge. |
 | RSA-06 | Post-pass prose states the RSA-2048/RSA-3072 classical strength mapping and TLS 1.3 RSA/PSK boundaries; overview and README. | NIST SP 800-57 Part 1 Rev. 5 and TLS 1.3 were added after the five selected primary sources were consumed. | blocked | decision needed: remove these new claim families from the rollout audit scope or substitute sources within the cap. The direct upstream wording and successful Pages deployment are preserved; Challenge logic and selected Further reading entries are unchanged. |
+| RSA-07 | Post-pass code-signing prose states the Authenticode PE-image coverage boundary; README at `d6d5804`. | Microsoft PE/COFF Authenticode documentation was added after the five selected primary sources were consumed. | blocked | decision needed: remove the Authenticode-format claim from this audit scope or substitute its governing source within the cap. The narrowed integrity wording and successful deployment are preserved. |
 
 <!-- accuracy-lab: patron-shield -->
 ## Patron Shield
@@ -846,7 +847,7 @@ Research parent `2c1a36934144`; accepted lab commit `085d6d9aacdc98518b6968992bc
 <!-- accuracy-lab: ggh-trapdoor -->
 ## GGH Trapdoor
 
-Accepted lab commit `dac86db95129fa05c99760bf3db863c10f303bb4` (implementation commit `1d78546830324d0c6895a87e22cc5138d32592ba`; post-acceptance fixed-residue clarification `2539ad25febd81b78060045b26c756d675579d48`). Five sources were selected. Accuracy is **complete** with **0 fixed, 0 blocked and 5 no-change** findings.
+Accepted rollout commit `dac86db95129fa05c99760bf3db863c10f303bb4` (implementation commit `1d78546830324d0c6895a87e22cc5138d32592ba`; post-acceptance fixed-residue clarification `2539ad25febd81b78060045b26c756d675579d48`); current deployed content source `5a0e2dbdbd2118c7eb1d1077cc7ee9bd4c0e7d2f`. Five sources were selected. Post-pass commits add original-paper dimension and basis-derived error-parameter claims whose governing original GGH paper is outside those five. Accuracy is now **blocked** with **0 fixed, 1 blocked and 5 no-change** findings; the existing dispositions remain final.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
@@ -855,6 +856,7 @@ Accepted lab commit `dac86db95129fa05c99760bf3db863c10f303bb4` (implementation c
 | GGH-03 | A verifier-accepted good basis must equal the original secret basis. | CL15464 and EP2006-0387. | no-change | reason: `README.md:130-139,179-182` separates forgery capability from lab-only recovery up to sign and permutation. |
 | GGH-04 | The later DRS result is the same construction and evidence as this browser's GGH signature exhibit. | EP2018-0294, doi:10.1007/s00145-020-09366-9. | no-change | reason: the page presents it as a later learning result, not as the implemented experiment. |
 | GGH-05 | Sharing a lattice trapdoor proves the browser's small-dimensional public basis is secure. | CL9740, doi:10.1007/978-3-642-38980-1_14. | no-change | reason: the current page prominently measures ordinary LLL recovery at n=8–60 and denies a security conclusion. |
+| GGH-06 | Post-pass prose states the original paper's round-off dimensions, says it derives sigma from the private basis and contrasts that rule with the fixed challenge value; README, Act 2 and Act 5 at `73ef715` and `5a0e2db`. | The original GGH paper linked by the lab is not among the five selected records. | blocked | decision needed: substitute the original paper within the five-source cap or explicitly defer this new claim family. The basis-specific bound correction, independent counterexample, Challenge contract and successful deployment are preserved. |
 
 <!-- accuracy-lab: ghost-commit -->
 ## Ghost Commit
@@ -885,7 +887,7 @@ Accepted lab commit `e9124c0758e4947ae1c0b45f3a4f41d6773dbb72` (research baselin
 <!-- accuracy-lab: good-randomness -->
 ## Good Randomness
 
-Research baseline `cfe42a49f699`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+Accepted lab commit `c2e040d1ca2bfb03fb94c1040cb3869890649278` (research baseline `cfe42a49f6999af366ca72f2aca8289675e929d2`). Five sources were selected. Accuracy is **complete** with **0 fixed, 0 blocked and 5 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |

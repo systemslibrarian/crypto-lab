@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 269,
-    "mapBlob": "91195da9327c65fbbdc4a7c4e94af539a0de5604",
+    "mapBlob": "de848c6f0bb9d2ee612d379109af3f559ebd57c5",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -859,23 +859,23 @@
         "blocker": "Post-pass commits ae163c0 and a7e7295 added NIST SP 800-57 and TLS 1.3 security-strength/protocol claims after all five allowed primary sources were already consumed. Decision needed: remove those new claims from the rollout audit scope or substitute sources within the cap; the deployed wording is preserved."
       },
       "verifiedBuild": {
-      "commit": "984eebc7fed3a95625aa0cab3a1895176ec47367",
+        "commit": "c4fc1fd06ecf2353ecaf77c8d633474e3f761a97",
         "assets": [
           {
-          "path": "assets/index-CspsxZa0.js",
-          "sha256": "f71d980cba30423738b361061ba51deee023a2cb51e2bd953499e0dae2d84edd"
+            "path": "assets/index-DEh5Gg-d.js",
+            "sha256": "a25b3256d35e8bc2dceb322185accd02cdace7e82d8c9c3db5701f0176f475a8"
           },
           {
-            "path": "assets/index-BOiXwDsi.css",
-            "sha256": "48e7dedd78e856d2fdeb92b7c7c55ec05e226f3f7b830e039aec41d65637d993"
+            "path": "assets/index-B3Rrb60q.css",
+            "sha256": "71342374fb4710f06e75c9f238eb385d095b4f75194273d4b420f4e86996f799"
           },
           {
-          "path": "assets/runtime-2bYdYMql.js",
-          "sha256": "d3a25f9f6d3dea3767e2df33344b8cce47af8282685eaa1f2cc6365923a74f1d"
+            "path": "assets/runtime-Dx_n9KvI.js",
+            "sha256": "b3524671d7c544ab60a1aefc4305ceed4d56a1876880c53c341930c6917e78b0"
           },
           {
             "path": "index.html",
-          "sha256": "1b6c3e97e5c4a8b954eb565bfa56bd61154fa312d0b50cb1ab61e0f99040d8ee"
+            "sha256": "cb8aece3bd1f8c9f9ddf8a21712d062cce3c8e98a47d963d2eb8f29d4805c033"
           },
           {
             "path": "rsa-educational-python-kit.zip",
@@ -2810,23 +2810,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-      "commit": "e3641888927ce059bc63ac1cf3a05577fa42ee92",
+        "commit": "b80f2f2640da5493f28615c302e2d0ec87718151",
         "assets": [
           {
             "path": "assets/index-BFYXlUEY.css",
             "sha256": "930b3160601aa9a187a694690fc84a8b8c83d43ebd67fb8e80d4aeaa31fc9edc"
           },
           {
-          "path": "assets/index-CpLxlFXv.js",
-          "sha256": "ca4ba21604291df57cc56dc6a275140161c8424ce8d7919fff4a562486732e9a"
+            "path": "assets/index-Cl4QzKca.js",
+            "sha256": "cb02983a17b39f513261d4c9203ed630db0ad73a97473136a93933b154ba4319"
           },
           {
-          "path": "assets/runtime-DdoG2ZET.js",
-          "sha256": "84b790cfce2f45dbf8369942cf08f7dbff46cef9725cf3b96a192bbcf42b3479"
+            "path": "assets/runtime-Du71uPG9.js",
+            "sha256": "265b278f350839b43969c6df6f328f13498edf7097d9924d4e9762f73e3d2456"
           },
           {
             "path": "index.html",
-          "sha256": "5eb6b99b3bd8482489589d7ff378da7e044ffda25220e32580102ad1ea2f561b"
+            "sha256": "7883208ee16f6f55381cfe8be4df76aed0bdf81c1c97315984eee94a704769f5"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -2936,7 +2936,7 @@
         "blocker": "The five-source cap excludes the primary sources needed to settle the live TLS RFC 9846 and July 2026 modified-seven-round AES claim families; decide whether to remove those claims from scope or substitute sources within the cap."
       },
       "verifiedBuild": {
-        "commit": "d9c6a8c25c81d4cbe41506683cf9c2e57df3b981",
+        "commit": "037092e78c1a8f6dace8f95dba503c0ae4cce7f8",
         "assets": [
           {
             "path": "aes-anatomy-python-kit.zip",
@@ -2947,16 +2947,16 @@
             "sha256": "33c7c7cd5d880046b337dfcef570fdba054647a254a8033c5c03d26aca5147c2"
           },
           {
-            "path": "assets/index-D0kskDZt.js",
-            "sha256": "e7e0ec1c132de16b3b72850576f82d05fca1db68705f0beb51f7acd1e0fed576"
+            "path": "assets/index-CMxAr0Fe.js",
+            "sha256": "e09739b1c5d59ed4ec0da0c05de39a0e92e97f82b43fac8ab3b2bcf3df22bde1"
           },
           {
-            "path": "assets/runtime-Dz2vkHDI.js",
-            "sha256": "6b314a6cc3f405e8353ce0f31c70001f0bcf1a07f255cca9d827bb0cfbc496d8"
+            "path": "assets/runtime-B22pmA3F.js",
+            "sha256": "c4df18ca1ed3afb04f2d4989939ebc5ccf38a552f892faad623606ab3e891251"
           },
           {
             "path": "index.html",
-            "sha256": "e589a796e106cd6bce038d5eda4f59508e8e8ab05e4c001db1abb6a4ba979850"
+            "sha256": "4f48f835930397c8ba077678f87db5e30ec9ecb54007ec1e21045815731fef5a"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -3037,7 +3037,7 @@
         "blocker": "The five-source cap excludes the governing 3GPP source needed to settle the live Release 20 and withdrawal history; decide whether to remove that history from scope or substitute the official source within the cap."
       },
       "verifiedBuild": {
-        "commit": "231f9d8837aec177a13a25a6eea2fb09848cb7ff",
+        "commit": "7e3a3c06f61535cf7167b03647e34f393cf537f4",
         "assets": [
           {
             "path": "air-stream-python-kit.zip",
@@ -3048,16 +3048,16 @@
             "sha256": "0075eac6c6b01d00c01e5d9f5edec6746e7566d4fab9c6e33a7e0e27ec456e43"
           },
           {
-            "path": "assets/index-f8_s8Gsu.js",
-            "sha256": "e186f3111bceb659f500788916aecc7d3892993c20f65b4ecbd846f4ac545584"
+            "path": "assets/index-DGE1eJDU.js",
+            "sha256": "14c9256afff4a3dc51518a4dea3f9ce5c4480d3bedd301b9b4ac7e6a112be788"
           },
           {
-            "path": "assets/runtime-DVfdhP-l.js",
-            "sha256": "4ce8eb8a44fc84d990762ea59d9866455d1cff3dd6db6b2a60306777e4c7802a"
+            "path": "assets/runtime-DAE_nAup.js",
+            "sha256": "15eb1d9f78991515dcf34630085350b5a745fc42ba287b3e37db78ffbf133037"
           },
           {
             "path": "index.html",
-            "sha256": "d7794edd7a385fd70208400d0d0491417343b2fadc37e0ff593e031013efa2f9"
+            "sha256": "90dfd27b5907b230aeeb8ec320063af2b802ae31f1342dd031c42312a4c7fc7a"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -4923,23 +4923,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4",
+        "commit": "44e0f9393cf6d8d00e67c3783a9214b9975c3e80",
         "assets": [
           {
             "path": "assets/index-C4rGeSYB.css",
             "sha256": "9a36520c8bba6132e1cdafd65e11fb79c241d29a03da3de5336eaaeb8ff711a0"
           },
           {
-            "path": "assets/index-Dw3Zk-2v.js",
-            "sha256": "76fb8b362a99ef4d55ce804564eff07b346438a50ed8879c427537a5a8958dbd"
+            "path": "assets/index-H-NEvsDv.js",
+            "sha256": "76a1ec6b21fb6abff0fd610057c1ccc33f38129009b9cf64bc4b12f05bfc0510"
           },
           {
-            "path": "assets/runtime-CLBn00S0.js",
-            "sha256": "4dc776c9252a168c45798c7e6ca8b4d8e5b6648c20a28f702778720eb9f143bf"
+            "path": "assets/runtime-DSajU2xJ.js",
+            "sha256": "df6575850f0e4ce475a9170c87dcc90e31ba27431b50778a7d30e45bfe30850f"
           },
           {
-            "path": "assets/student-challenge-CeXvkPP-.js",
-            "sha256": "731fe989621518468071552710518833ae6d2a9693868349ab22aa068c1f959f"
+            "path": "assets/student-challenge-k7fWZgSr.js",
+            "sha256": "999e9227ea5a2a825ddd979d50c268359db2fbff11d7afb05a0e5766a96e008c"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -4955,7 +4955,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "190ee5171801c8bb77bbddd0ad311207b02d3fef6aeb009596739d818daf0a60"
+            "sha256": "a7e53ae802c0e2c6d7204795ad6500ed6048789e5dd7771ea360c89d1bb34684"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -5379,47 +5379,47 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "bbb63cbe9f572d56ae8d809e3ad4d20a099451a9",
+        "commit": "c2983e55f1751d31f0c32dee108c050e30e2e7ec",
         "assets": [
           {
             "path": "assets/index-BAPcODoW.css",
             "sha256": "c61b2cd1feeeca3a79b5019d1e0384d13d8972dbd05042832fad872c8d3eceb6"
           },
           {
-            "path": "assets/index-DzHSU5i8.js",
-            "sha256": "65ba15fb3a52a97206d090ba5344c661e19798589b3c8a2ee20e9aba30d8a331"
+            "path": "assets/index-CR8ubBLk.js",
+            "sha256": "c1fd19c5542a37d5013567ee5090c8d7ea0335c0ea8ae6e319e921ec0145aa61"
           },
           {
-            "path": "assets/index-DzHSU5i8.js.map",
-            "sha256": "fd9c79d6192e7b02239d44895a9dd48edb32cef15ede03df99f42779e64726bb"
+            "path": "assets/index-CR8ubBLk.js.map",
+            "sha256": "b62f57a6a82635e22962d5a9123b766fe16c90e648054f37a03ef4a0da8415c5"
           },
           {
-            "path": "assets/runtime-ObfL33_M.js",
-            "sha256": "e88df79fb70e3bd165b04f40dd9edd68f39f9f9fee14612c97873f486a8b0eaf"
+            "path": "assets/runtime-BmIHFaDZ.js",
+            "sha256": "ad41aa30d9ce17179c2563daabb074e1b11ba55a202c2ee71e43809afb486dfb"
           },
           {
-            "path": "assets/runtime-ObfL33_M.js.map",
-            "sha256": "a1cf3a78f66a83a44c1d38b229da5ca1b02e496402e57e9bf6e71dd41216439e"
+            "path": "assets/runtime-BmIHFaDZ.js.map",
+            "sha256": "356c6a6a4a1b51a8c45d7b0ca8ca4c3e7fd340d2671ef54a92d2b87856dc251c"
           },
           {
-            "path": "assets/student-challenge-DGyXqA_2.js",
-            "sha256": "895788ca3f05c466d9a73bc2ebc472f9a0e2e85dc1724ba34f162097fcddf87d"
+            "path": "assets/student-challenge-ob6BYZv-.js",
+            "sha256": "7e9b600bc256fa071f96fed24137b9a58d50d857a4a37c4d31341ced0eb2609c"
           },
           {
-            "path": "assets/student-challenge-DGyXqA_2.js.map",
-            "sha256": "200b1046abc84e418442ea1015b9c3c7f56515e10ffefb31ae8248d44eedc8d5"
+            "path": "assets/student-challenge-ob6BYZv-.js.map",
+            "sha256": "fdf1f21c20f0bcc3bd3c047f687b77cc2c5f96a2fdfe95e7400e39f9377af6d8"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
             "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
           },
           {
-            "path": "assets/worker-kkA615wl.js",
-            "sha256": "9c30b74966cadd216e314d7f1a6d56f8d7b3f1d46ef0cae1ec6ed1be21484121"
+            "path": "assets/worker-B7Z0Tuog.js",
+            "sha256": "6b95ef64db2ea9f5f4babf2cd3414fe002eb84677a56f435abe66b924f3dd6cd"
           },
           {
-            "path": "assets/worker-kkA615wl.js.map",
-            "sha256": "15a75b9a7ee27e11bf5a07805bd08a888b343ea35518a084caca9d46fd62d96e"
+            "path": "assets/worker-B7Z0Tuog.js.map",
+            "sha256": "37e1a40d72538f5c2c348ce4204900435c2afd03a71c7106fa568864c61cc463"
           },
           {
             "path": "export-grade-python-kit.zip",
@@ -5427,7 +5427,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "2af8300e310617bec3fc36507f9dc9ef8b976f57d5d72d8caa95e741f9651977"
+            "sha256": "0124544c5fb8d430c1775c50889d291a1cdc177adc52c3b7c888b2fd66d2b553"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -5524,7 +5524,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "5865f731ebda14d4c5382ff5f6565e10c32e9fd1",
+        "commit": "fdcfa7c18ace7cb3daf445dad58eb0c675390c94",
         "assets": [
           {
             "path": "assets/factor.worker-BLZzB2gG.js",
@@ -5535,24 +5535,24 @@
             "sha256": "11a5d40805e915066d1f7c31db5b17799b2ca51f0509066c0550a4c1bac1a65d"
           },
           {
-            "path": "assets/index-DYDlAQCZ.js",
-            "sha256": "0d8870c96ff9adbe459dc7fe63a97708c7e69b04ec8e6799e4e6c9f5b33035cc"
+            "path": "assets/index-Bc4QlmJi.js",
+            "sha256": "ba3ed0693124d535205cec5ad16f61c94da0bded465885e3cd09bba9170a4c1a"
           },
           {
-            "path": "assets/index-DYDlAQCZ.js.map",
-            "sha256": "6dffc2b66d2d9675e2802b79c187aed9afbcd818131069db220c481def853e08"
+            "path": "assets/index-Bc4QlmJi.js.map",
+            "sha256": "d3c0ea008f3d04bb50e9de5fb382ab83c339796f7a395e36bc43eb86354f9c95"
           },
           {
             "path": "assets/index-DQxrVOKl.css",
             "sha256": "2d82d339fb1042dc1afa625ff50269c3849ca9b92ec5d7170f11ed9a5b4d91fe"
           },
           {
-            "path": "assets/runtime-b292nvF8.js",
-            "sha256": "6e13be1e2626540a0f0466b2d8dc8f6886eb0850526d60eb408b831a2e300e4f"
+            "path": "assets/runtime-5JnwUIUZ.js",
+            "sha256": "c81569aad104347f0ab29392d4943284124f62b91a732af7bb2710ddabae185d"
           },
           {
-            "path": "assets/runtime-b292nvF8.js.map",
-            "sha256": "3838bc1d372ee09b66b4f03eae0752d8193634b9a873bcc4186b030c4e0aea5e"
+            "path": "assets/runtime-5JnwUIUZ.js.map",
+            "sha256": "9083691e6fe8d500ae164b4326f8882d2c390387f8049910fd86702a88d5255c"
           },
           {
             "path": "factor-forge-python-kit.zip",
@@ -5560,7 +5560,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "54135a0c61c5140cf2dce5be1e7a6fa324e9e126f2c265e15828b1dc85b5f244"
+            "sha256": "b8df36ac4e69c2b2cb712bfa3d866852d0d76a8fcb2846093b253ffe4a306ebb"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -5794,19 +5794,19 @@
         "blocker": "Post-pass source 985fe2f adds February 2025 second-public-draft claims not settled by the selected records. Substitute the governing draft within the five-source cap or exclude that claim family from this audit; no ninth source was opened."
       },
       "verifiedBuild": {
-        "commit": "985fe2fd4109c1fe656b354bd4d82fdc9ff09b5a",
+        "commit": "a0d9fcbede78102d158097b454ba8ead106e7195",
         "assets": [
           {
-            "path": "assets/index-Ca6qV15Z.js",
-            "sha256": "91de5beaf7582a8770391739f6243d6f099a1b11d1b282f5b82a88d607043af0"
+            "path": "assets/index-C1eGt_Yc.js",
+            "sha256": "c8eee34cef89b2eed7b79d4834bf41d82ca955a4500a5c3ccc802b208f11fecc"
           },
           {
             "path": "assets/index-CfwTuxHj.css",
             "sha256": "fa758211d76333986b2c78236a3ffd3b31ec0c100902f11f8786d7c0797674a5"
           },
           {
-            "path": "assets/runtime-CfuDAgAQ.js",
-            "sha256": "159a1dedbc124e07d2bd3739e78e35f52a9593a92be96a6be07219ea072d0be2"
+            "path": "assets/runtime-u-Inf2xp.js",
+            "sha256": "2c83ec9fd84a12a5909cb87bad8aadc44a9415b9b6390df872259224c17945e2"
           },
           {
             "path": "format-ward-python-kit.zip",
@@ -5814,7 +5814,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "7a20df3d0c4c9e0b67ebcd6a12e57f40bed455950b0ae9851c4c1366fc730f83"
+            "sha256": "158ddda78579497f1fae91e5ee9433dac4737f9e1d12a1cb4df97464bdbcadd3"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6301,12 +6301,12 @@
         "blocker": null
       },
       "accuracy": {
-        "state": "completed",
+        "state": "blocked",
         "sectionKey": "ggh-trapdoor",
-        "blocker": null
+        "blocker": "Post-pass commits 73ef715 and 5a0e2db add original-paper dimension and basis-derived error-parameter claims after all five selected sources were consumed. Substitute the original GGH paper within the cap or defer that claim family."
       },
       "verifiedBuild": {
-        "commit": "dac86db95129fa05c99760bf3db863c10f303bb4",
+        "commit": "5a0e2dbdbd2118c7eb1d1077cc7ee9bd4c0e7d2f",
         "assets": [
           {
             "path": "assets/break2.worker-Dfjjw_cl.js",
@@ -6317,24 +6317,24 @@
             "sha256": "c6da1ffd0a0e6f933a78d9fe5d4ce09ce8880ba6e80ef089fb3c353274d60518"
           },
           {
-            "path": "assets/index-BE2_FtBH.js",
-            "sha256": "c78cde2a4e911e336d1911b2fec7bd16e55770110d87adea596d75c5c9a24b35"
+            "path": "assets/index-CQ36RI6y.js",
+            "sha256": "1a6f12051fa61b288fdcce60caa5759f201d16c4664f5ec5636cd67831a9bb24"
           },
           {
-            "path": "assets/index-BE2_FtBH.js.map",
-            "sha256": "a41e41ff44e757ee73c37cdd10b7a745df2e1f092b288ebabbe4697e010de7ce"
+            "path": "assets/index-CQ36RI6y.js.map",
+            "sha256": "7387b015eb815a2c43e31ef7112d91d251b0b06b86598012dc4b447dcafeb88a"
           },
           {
             "path": "assets/index-ByJfk7v3.css",
             "sha256": "d9e79ff42780fb8f511ecbbaaae69285ef53579b0dcde066600c3af8bfd65232"
           },
           {
-            "path": "assets/runtime-IdYBVhdO.js",
-            "sha256": "b24c313d4326b5e9e1b2a8b7db66aaf278b2a70e70235f4fb9d65cfe9c88c055"
+            "path": "assets/runtime-D-YbtLnK.js",
+            "sha256": "b7343bb8f911c33b33f96c05aa959097411de7e979a67c9ae8dcc852fc6808e0"
           },
           {
-            "path": "assets/runtime-IdYBVhdO.js.map",
-            "sha256": "615b0f4d1f2f24a7e245711839e1151c1fb7c0344a47b170e26d2487285bc204"
+            "path": "assets/runtime-D-YbtLnK.js.map",
+            "sha256": "e708fd1d056c488fafe9393396de75a93ad50099ab5dc054ba1ff4f614ad9e93"
           },
           {
             "path": "ggh-trapdoor-python-kit.zip",
@@ -6342,7 +6342,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "fbb10ce475f1d40ab67cb321717b76fe2cdfa70afd9a6e90df759e04b7c0a308"
+            "sha256": "0374bcfce9a60ca0b260e1165660b1a98fa94a5083dc85dcb453f94d01f3b552"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6641,30 +6641,123 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-good-randomness/",
       "order": 64,
       "mapKind": "GAME-SEARCH",
-      "ownership": "pending-review",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Recover",
       "level": "Beginner",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "student-adversary",
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "sectionSelector": "#lecture-reading",
+        "papers": [
+          {
+            "paperId": "W3C-WEBCRYPTO",
+            "doi": null,
+            "officialUrl": "https://www.w3.org/TR/WebCryptoAPI/",
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL002",
+            "doi": "10.46586/tosc.v2017.i1.506-544",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL001",
+            "doi": "10.46586/tosc.v2017.i3.151-168",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL003",
+            "doi": "10.46586/tosc.v2020.i3.175-196",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          },
+          {
+            "paperId": "CL18605",
+            "doi": "10.17487/RFC8439",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-14"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "good-randomness",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "c2e040d1ca2bfb03fb94c1040cb3869890649278",
+        "assets": [
+          {
+            "path": "assets/index-2IZwpwVi.js",
+            "sha256": "bbedb9613633fe34479b1371ee3dda54ced1eb51da6525ae06fa8d5f24a48ec5"
+          },
+          {
+            "path": "assets/index-2IZwpwVi.js.map",
+            "sha256": "bef1508fcb726c8b8ab1e436a84aecf39300a9724d1f7d1c60a54f07aa8f7f75"
+          },
+          {
+            "path": "assets/index-Bfr0aYbx.css",
+            "sha256": "3946832a96835d50b37ec552800dba8959c0b9e77ca25e6e4983bef59400bf48"
+          },
+          {
+            "path": "assets/runtime-BXo-0A77.js",
+            "sha256": "f7d5652b0d0a531c9c5a125f290bcdd223344014d369065ca24db344a3442597"
+          },
+          {
+            "path": "assets/runtime-BXo-0A77.js.map",
+            "sha256": "7e6a9cb7ce3d1b2d55f5e962fc8d9acb40565600a50b18fd81c741e6c6fb2b6b"
+          },
+          {
+            "path": "good-randomness-python-kit.zip",
+            "sha256": "531074d83d576016685eebfefb6a2e6fdc33eaa7982c532f0d9063eb352bd459"
+          },
+          {
+            "path": "index.html",
+            "sha256": "11056a2a50d56efba8eb11082d184c5f4a9ceed35be283cc56249db81d1c6913"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "main > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "hash-hunt",

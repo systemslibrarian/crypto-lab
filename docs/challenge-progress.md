@@ -24,7 +24,11 @@ The canonical full-scope checker completed at `2026-12-17T01:00:14.449Z`: **269 
 
 All generated catalog, README, teaching, news, findability, tools, concept, corpus and knowledge-map checks pass: 44 teaching outputs, 13 findability outputs, and a 269-exhibit / 48-concept / 13-path / 5-module map. The complete hub census remains **1,160 Node tests: 1,157 passing, two failing and one skipped**, followed by **35/35** passing maintainer Python controls. Both failures are unchanged and outside Hash Zoo: Ratchet Wire's corpus pin names a claims file added after its reviewed commit, and the SM9 Forge/SM4 removal ruling remains fail-closed. The independent broad deployment audit remains nonzero and explicit: **271 deploying labs checked; 220 current, seven stale, zero pending, 44 undetermined and two without a Pages publisher**. Hash Zoo and every other claimed-complete Challenge are independently covered by the stricter 58-site pinned-byte checker; none of the older fleet gaps was relabelled as accepted.
 
-The exact next action is to publish this checkpoint and record the hub live receipts. No Hash Zoo implementation work remains locally; Honey Encryption is the next independent implementation.
+Hub acceptance commit `89ba529786f3c569b06f67009508e0b5b251faae` is published. Pages run `49948780321`, Public evidence `49948783652`, Protocol workshops `49948783751`, README catalog `49948783839`, Teach pages `49948783752`, Three arcade games `49948784049`, Learning games `49948783743` and CodeQL `49948781960` all succeeded at that exact head. No hub workflow file changed.
+
+The deployed custom-domain catalog, teaching HTML and Markdown, knowledge map, verification report and Challenge manifest are byte-identical to the acceptance commit at 1,309,319 bytes / SHA-256 `0198d88b2ed2fb2d655719f7219d3ad1c4d8930a833d9c8b21ba51c94c89c826`, 111,038 / `8b2f401bd5bc3ccf5162fb69d97ed30c78d5125608c28bdd6da806a5527d6449`, 77,899 / `589a98e02b9415ec976f5ab83b2b063c3612b9a43627bc2b69df3bfb83ae1f99`, 291,990 / `ede490071ed0adf94835525b354ee636117e3871baa6f7c6e145e14af42ad535`, 434,968 / `7e4e259a4e04a56f3c90e8f250ddb5a5cba4593076acf29ecbe1b44e14376a0d` and 415,243 / `1e341381eab333600a4f77ab7450605e1c03e7468d19becd519cf432a631ec5e`, respectively. The live catalog exposes Hash Zoo in the verified Challenge set and `/teach/` groups it under Recover at Beginner level.
+
+Hash Zoo is fully closed. Honey Encryption is the next independent implementation.
 
 ## Good Randomness acceptance — 2026-12-14
 

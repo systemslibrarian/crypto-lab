@@ -1594,7 +1594,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-04-12-bcrypt-forge</id>
     <updated>2026-04-12T00:00:00Z</updated>
-    <summary>Take bcrypt, the workhorse password hash, apart: see its parts, benchmark cost factors, check passwords without timing leaks, and walk through a simulated real-world breach.</summary>
+    <summary>Take bcrypt, the workhorse password hash, apart: see its parts, benchmark cost factors, verify passwords and compare classroom timing examples, and walk through a simulated real-world breach.</summary>
   </entry>
   <entry>
     <title>New lab: CKKS Lab</title>

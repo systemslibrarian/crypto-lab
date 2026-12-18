@@ -88,6 +88,7 @@ Guess a hidden bit using the game’s permitted oracle queries.
 Create a fresh forgery accepted by the game.
 
 - [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/#challenge) Intermediate
+- [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/#challenge) Intermediate
 - [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/#challenge) Intermediate
 
 ### Recover

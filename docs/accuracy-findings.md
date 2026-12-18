@@ -935,13 +935,13 @@ Accepted source `4cc8c5d71051`. Five sources were read within the source cap. Ac
 <!-- accuracy-lab: hpke-envelope -->
 ## HPKE Envelope
 
-Research baseline `402abaa06627`. Five sources were selected. Accuracy is **in progress** with **0 planned fixes, 0 blocked and 5 no-change** findings.
+Accepted source `902af90dea7a`. Five sources were read within the source cap. Accuracy is **completed** with **0 fixed, 0 blocked and 5 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| HPKE-01 | Recipient-key compromise permits Auth-mode KCI using `skR` and public `pkS`; AuthPSK additionally needs the PSK. | CL18597, doi:10.17487/RFC9180, §9.1.1. | no-change | reason: `README.md:41` and `src/ui/modes.ts:37-46` state those exact compromise sets. |
+| HPKE-01 | Recipient-key compromise permits Auth-mode KCI using `skR` and public `pkS`; AuthPSK additionally needs the PSK. | CL18597, doi:10.17487/RFC9180, §9.1.1. | no-change | reason: `README.md`, `src/ui/modes.ts` and `src/challenge/auth-kci-forgery.ts` state and execute that exact compromise set; the accepted checker independently runs Auth recipient open for public `pkS` without disclosing `skS`. |
 | HPKE-02 | A PSK is an ordinary low-entropy password and AuthPSK needs no PSK identity binding. | CL8849, doi:10.1007/978-981-99-8736-8_11. | no-change | reason: current prose preserves the PSK/key-schedule conditions and warns against low-entropy PSKs. |
-| HPKE-03 | The lab's implementation inherits every formal proof assumption automatically. | CL9674, doi:10.1007/978-3-030-77870-5_4; CL9655, official ePrint 2020/243. | no-change | reason: the page fixes a specific suite, publishes the teaching boundary and retains the RFC's non-goals. |
+| HPKE-03 | The lab's implementation inherits every formal proof assumption automatically. | CL9674, doi:10.1007/978-3-030-77870-5_4; CL9655, official ePrint 2020/243. | no-change | reason: the page fixes a specific suite, publishes the teaching boundary and retains the one-message, export and RFC non-goals rather than claiming replay protection or general side-channel resilience. |
 | HPKE-04 | HPKE Auth creates publicly transferable signature evidence. | CL18597 and EP2002-0046, doi:10.1007/3-540-46035-7_6. | no-change | reason: `README.md:52-56` and `src/ui/statics.ts:136` explicitly deny that inference and keep the separate StE profile bounded. |
 | HPKE-05 | Valid AEAD acceptance supplies replay protection, downgrade prevention or recipient-compromise forward secrecy. | CL18597, §9.7. | no-change | reason: `README.md:20,22,30` and `src/ui/statics.ts:52-84` list those application responsibilities and non-goals. |
 

@@ -3136,7 +3136,7 @@ Count how many leaked hints it takes to break an LWE lattice problem with sparse
 - Implements: N/A
 - Added: 2026-06-14
 
-Code-based key exchanges fall below NIST Level 1 when one public key serves many session keys. Run a toy decode-one-of-many search, watch the measured work fall as √D, and work out when to rotate keys.
+See how public-key reuse changes modeled decoding work for BIKE, HQC and Classic McEliece. Compare the estimates with the paper’s 143-bit classical reference and try a toy decode-one-of-many search.
 
 ### Broken Trust
 

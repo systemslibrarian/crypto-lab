@@ -16598,7 +16598,7 @@ An AES-CTR encryptor that decrypts correctly and can pass the checks shown in th
 
 [`crypto-lab-syndrome-drain`](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/) · Multi-Instance Degradation · ATTACKS, POST-QUANTUM
 
-Code-based key exchanges fall below NIST Level 1 when one public key serves many session keys. Run a toy decode-one-of-many search, watch the measured work fall as √D, and work out when to rotate keys.
+See how public-key reuse changes modeled decoding work for BIKE, HQC and Classic McEliece. Compare the estimates with the paper’s 143-bit classical reference and try a toy decode-one-of-many search.
 
 - **Card topics (discovery only):** DOOM, Syndrome Decoding, vs. Code-Based KEMs, May & Sá Diogo 2026 — labels do not establish what any section runs.
 - **Implements:** N/A — reviewed source implements no named algorithm in this index

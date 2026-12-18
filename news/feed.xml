@@ -1202,7 +1202,7 @@
     <link href="https://systemslibrarian.github.io/crypto-lab-syndrome-drain/"/>
     <id>https://crypto-lab.systemslibrarian.dev/news/#2026-06-14-syndrome-drain</id>
     <updated>2026-06-14T00:00:00Z</updated>
-    <summary>Code-based key exchanges fall below NIST Level 1 when one public key serves many session keys. Run a toy decode-one-of-many search, watch the measured work fall as √D, and work out when to rotate keys.</summary>
+    <summary>See how public-key reuse changes modeled decoding work for BIKE, HQC and Classic McEliece. Compare the estimates with the paper’s 143-bit classical reference and try a toy decode-one-of-many search.</summary>
   </entry>
   <entry>
     <title>New lab: Bitcoin Wallet</title>

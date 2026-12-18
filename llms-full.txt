@@ -200,7 +200,7 @@ Build a Merkle tree of up to 16 leaves with real SHA-256, climb one proof level 
 - Standards bodies: IETF, NIST
 - Added: 2026-04-12
 
-Take bcrypt, the workhorse password hash, apart: see its parts, benchmark cost factors, check passwords without timing leaks, and walk through a simulated real-world breach.
+Take bcrypt, the workhorse password hash, apart: see its parts, benchmark cost factors, verify passwords and compare classroom timing examples, and walk through a simulated real-world breach.
 
 ### Commit Gate
 

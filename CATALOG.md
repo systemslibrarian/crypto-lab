@@ -3057,7 +3057,7 @@ A classical teaching simulation of BB84 quantum key distribution: compare bases,
 
 [`crypto-lab-bcrypt-forge`](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) · Password Hashing · HASHING & KDFS
 
-Take bcrypt, the workhorse password hash, apart: see its parts, benchmark cost factors, check passwords without timing leaks, and walk through a simulated real-world breach.
+Take bcrypt, the workhorse password hash, apart: see its parts, benchmark cost factors, verify passwords and compare classroom timing examples, and walk through a simulated real-world breach.
 
 - **Card topics (discovery only):** bcrypt, Blowfish, Cost Factor, Timing-Safe — labels do not establish what any section runs.
 - **Implements:** bcrypt `src/lib.ts:20`, MD5 `src/lib.ts:116`, PBKDF2 `src/crypto-client.ts:108`, SHA-256 `src/crypto-worker.ts:75`

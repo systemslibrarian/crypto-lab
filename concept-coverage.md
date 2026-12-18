@@ -949,8 +949,7 @@ so one authority issues both kinds of key, and the same splice that passes the p
 fails the tag on the key-policy side too. The origins lesson then runs Sahai–Waters Fuzzy IBE
 and the GPSW access trees in a Type-3 placement (`T_i`, `E_i` in G1, `D_x` in G2), the
 placement FAME's authors benchmarked and ETSI TS 103 532 standardises; the papers' proofs are in
-symmetric groups and the lab claims none for this one. Predicate Gate, built and awaiting its
-card, is the section's first inner-product predicate encryption: Wee's 2017 scheme over
+symmetric groups and the lab claims none for this one. Predicate Gate is the section's first inner-product predicate encryption: Wee's 2017 scheme over
 BLS12-381, where the ciphertext's attribute vector stays hidden and a key opens it only when the
 inner product is zero.
 
@@ -1695,7 +1694,7 @@ two users pool their way past a threshold, while a fresh random polynomial per u
 same pooling useless. Its last lesson runs one policy through a modeled ABAC decision function
 and real decryptions, measures where they differ (who holds plaintext, what a policy change
 does to a record that already exists), and maps the lab against the ETSI ABE standard by
-clause. Two labs built for this arc await their cards. Predicate Gate hides the attributes
+clause. Two labs carded with Version 80 extend the arc. Predicate Gate hides the attributes
 themselves: inner-product predicate encryption, with comparison and range predicates encoded as
 vectors and a measured account of what a key holder still learns. Circuit Gate is the lattice
 end, Boneh–Gentry–Gorbunov–Halevi–Nikolaenko–Segev–Vaikuntanathan–Vinayagamurthy key-policy ABE

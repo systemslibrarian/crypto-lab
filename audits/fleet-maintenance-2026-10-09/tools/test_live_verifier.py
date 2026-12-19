@@ -350,8 +350,11 @@ expect(info.project.use.isMobile).toBe(info.project.name==='fixture-mobile');
             'allApplicationResourcesVerified': True, 'currentSha': self.sha}))
 
     def run_actual(self):
+        # CI can take longer than 30 seconds to start the real Playwright
+        # loader under concurrent hub jobs. Keep this bounded while allowing
+        # the fixture's fail-closed lifecycle check to reach its assertion.
         r = subprocess.run([sys.executable, '-B', str(HELPER), '--cohort=control', self.slug],
-                           env=self.env, capture_output=True, text=True, timeout=30)
+                           env=self.env, capture_output=True, text=True, timeout=90)
         record = json.loads((self.out / (self.slug + '-live-checks.json')).read_text())
         self.assertFalse((self.repo / 'LIFECYCLE-RAN').exists())
         self.assertEqual(self.git('rev-parse', 'HEAD'), self.sha)

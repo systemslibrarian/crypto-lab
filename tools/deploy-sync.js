@@ -552,7 +552,11 @@ async function inspect({ repo, workflow, publishers = [], head, wf, workflowSour
       cause: unserved.cause, detail: unserved.detail };
   }
 
-  const raw = await ghOut(['run', 'list', '--repo', `systemslibrarian/${repo}`, '--limit', '60',
+  // A workflow's display name can change between a successful publish and a
+  // later workflow-only restoration. The workflow file keeps its GitHub
+  // identity across that rename, so select runs by file rather than by the
+  // current name printed in its YAML.
+  const raw = await ghOut(['run', 'list', '--repo', `systemslibrarian/${repo}`, '--workflow', workflow, '--limit', '60',
     '--json', 'databaseId,headSha,event,status,conclusion,name,updatedAt'], dir);
   if (!raw) return { repo, verdict: 'API-ERROR' };
 
@@ -560,11 +564,10 @@ async function inspect({ repo, workflow, publishers = [], head, wf, workflowSour
   try { runs = JSON.parse(raw); } catch { return { repo, verdict: 'API-ERROR' }; }
   // `dynamic` runs are Dependabot's own bookkeeping; they always succeed and
   // carry main's sha, so they look convincing and mean nothing here.
-  // Match on the workflow NAME the deploying file declares, not on a guess like
-  // /deploy|pages/. ablation-wire deploys from a workflow called "ci", so the
-  // guess reported it as never-deployed while its runs were green all along.
+  // The CLI has already restricted runs to this exact workflow file. A name
+  // comparison here would discard valid runs made before a display-name edit.
   if (!Array.isArray(runs)) return { repo, verdict: 'API-ERROR' };
-  const real = runs.filter((r) => r.event !== 'dynamic' && r.name === deployName && r.event !== 'pull_request');
+  const real = runs.filter((r) => r.event !== 'dynamic' && r.event !== 'pull_request');
   if (real.every((r) => r.updatedAt)) real.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const shipped = real.filter((r) => r.status === 'completed' && r.conclusion === 'success');
 
@@ -623,6 +626,45 @@ async function inspect({ repo, workflow, publishers = [], head, wf, workflowSour
   }
 
   async function published(run) {
+    let runWorkflow = wf;
+    let runSources = workflowSources;
+    if (run.headSha !== head) {
+      // Verify the jobs against the workflow that actually ran. Comparing an
+      // older run to main's restored workflow can reject a real publish, or
+      // credit a job that did not exist in the older workflow.
+      const source = await sh('git', ['show', `${run.headSha}:${workflow}`], dir);
+      if (source === null) {
+        unreadDetail = `workflow ${workflow} at ${run.headSha} could not be read`;
+        noteUnread('deploy-sync', repo, unreadDetail);
+        return false;
+      }
+      try {
+        runWorkflow = parseYaml(source);
+        if (!runWorkflow || typeof runWorkflow !== 'object' || Array.isArray(runWorkflow)) throw new Error('workflow object required');
+      } catch {
+        unreadDetail = `workflow ${workflow} at ${run.headSha} could not be parsed`;
+        noteUnread('deploy-sync', repo, unreadDetail);
+        return false;
+      }
+      const runPublishers = [...usesIn(source)].filter((use) => PAGES_PUBLISHERS.has(use));
+      if (!runPublishers.length || judgePublishPath(buildType, runPublishers)?.cause === 'PUBLISH-UNSERVED') {
+        failedVerification = `run ${run.databaseId} did not publish to the configured Pages source`;
+        return false;
+      }
+      runSources = {};
+      async function readCalls(value) {
+        for (const job of Object.values(value.jobs || {})) {
+          if (!job || typeof job !== 'object') continue;
+          if (typeof job.uses !== 'string' || !/^\.\/\.github\/workflows\/[A-Za-z0-9._-]+\.ya?ml$/.test(job.uses)) continue;
+          if (Object.hasOwn(runSources, job.uses)) continue;
+          const called = await sh('git', ['show', `${run.headSha}:${job.uses.slice(2)}`], dir);
+          try { runSources[job.uses] = called === null ? null : parseYaml(called); }
+          catch { runSources[job.uses] = null; }
+          if (runSources[job.uses]) await readCalls(runSources[job.uses]);
+        }
+      }
+      await readCalls(runWorkflow);
+    }
     const read = await readJobs(run.databaseId);
     if (read.why) {
       // read.why already opens with `run <id> jobs:`, so the subject is the lab.
@@ -631,7 +673,7 @@ async function inspect({ repo, workflow, publishers = [], head, wf, workflowSour
       return false;
     }
     const jobs = read.jobs;
-    if (!verifyPublishJobs(wf, jobs, workflowSources)) {
+    if (!verifyPublishJobs(runWorkflow, jobs, runSources)) {
       if (Array.isArray(jobs)) {
         const failed = jobs.find((job) => job && (job.conclusion === 'failure' || (Array.isArray(job.steps) && job.steps.some((step) => step?.conclusion === 'failure'))));
         if (failed) {

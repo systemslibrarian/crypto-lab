@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "batch": "search-4-hqc-timing",
+  "labs": [
+    {
+      "id": "hqc-timing",
+      "tier": "A",
+      "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+    }
+  ]
+}

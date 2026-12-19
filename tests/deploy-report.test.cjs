@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
-const positive = ['current', 'prior-ancestor', 'legacy-current', 'old-failure-new-success', 'new-cancelled-prior-success', 'optional-job-skipped', 'failure-diagnostic-skipped'];
+const positive = ['current', 'prior-ancestor', 'renamed-prior', 'legacy-current', 'old-failure-new-success', 'new-cancelled-prior-success', 'optional-job-skipped', 'failure-diagnostic-skipped'];
 const negative = ['api-error', 'pages-unread', 'pages-invalid', 'pending', 'no-main', 'unnamed', 'diff-unread', 'fetch-failed', 'tree-unread', 'workflow-unread', 'workflow-malformed', 'jobs-unread', 'jobs-invalid', 'jobs-empty', 'publish-skipped', 'publish-missing', 'publish-step-skipped', 'download-failed', 'job-failed', 'job-cancelled', 'job-pending', 'steps-unread', 'new-failure-old-success', 'prior-unrelated', 'prior-jobs-unread', 'legacy-build-unread', 'legacy-build-failed', 'legacy-wrong-commit', 'pull-request-only'];
 negative.push('download-skipped', 'build-steps-unread', 'build-step-failed', 'build-step-skipped', 'needed-job-skipped');
 for (const mode of [...positive, ...negative]) {
@@ -36,7 +36,7 @@ const a=process.argv.slice(2),m=process.env.DEPLOY_FIXTURE_MODE;
 if(a[0]==='fetch'&&m==='fetch-failed')process.exit(1);
 if(a[0]==='rev-parse'){if(m==='no-main')process.exit(1);console.log('a'.repeat(40));}
 if(a[0]==='ls-tree'){if(m==='tree-unread')process.exit(1);if(!process.cwd().endsWith('crypto-lab'))console.log('.github/workflows/deploy.yml');}
-if(a[0]==='show'){if(m==='workflow-unread')process.exit(1);console.log(m==='workflow-malformed'?'jobs: [':process.env.DEPLOY_FIXTURE_WORKFLOW);}
+if(a[0]==='show'){if(m==='workflow-unread')process.exit(1);console.log(m==='workflow-malformed'?'jobs: [':m==='renamed-prior'&&a[1].startsWith('b'.repeat(40)+':')?'name: Old Ship\\njobs:\\n  publish:\\n    steps:\\n      - name: Publish site\\n        uses: actions/deploy-pages@v5':process.env.DEPLOY_FIXTURE_WORKFLOW);}
 if(a[0]==='diff'&&m==='diff-unread')process.exit(1);
 if(a[0]==='merge-base'&&m==='prior-unrelated')process.exit(1);
 `, { mode: 0o755 });
@@ -50,7 +50,7 @@ if(a[0]==='api'){
  if(m==='jobs-unread'||m==='prior-jobs-unread')process.exit(1);
  if(m==='jobs-invalid'){console.log('not-json');process.exit(0);}
  let steps=[{name:'Download artifact',conclusion:m==='download-failed'?'failure':m==='download-skipped'?'skipped':'success'},{name:'Publish site',conclusion:m==='publish-step-skipped'?'skipped':'success'}];
- let jobs=[{name:m==='publish-missing'?'Other':'deploy',conclusion:m==='publish-skipped'?'skipped':'success',steps:m==='steps-unread'?null:steps}];
+ let jobs=[{name:m==='publish-missing'?'Other':m==='renamed-prior'?'publish':'deploy',conclusion:m==='publish-skipped'?'skipped':'success',steps:m==='steps-unread'?null:steps}];
  if(m.startsWith('job-'))jobs.push({name:'Build',conclusion:m==='job-failed'?'failure':m==='job-cancelled'?'cancelled':null});
  if(m==='optional-job-skipped')jobs.push({name:'Auto merge',conclusion:'skipped',steps:[]});
  if(m==='needed-job-skipped')jobs.push({name:'build',conclusion:'skipped',steps:[]});
@@ -58,7 +58,8 @@ if(a[0]==='api'){
  if(m==='failure-diagnostic-skipped')jobs.push({name:'build',conclusion:'success',steps:[{name:'Verify',conclusion:'success'},{name:'Upload failure diagnostics',conclusion:'skipped'}]});
  console.log(JSON.stringify({jobs:m==='jobs-empty'?[]:jobs}));
 }else{
- let r={databaseId:1,headSha:(m.startsWith('prior-')||m==='diff-unread'?'b':'a').repeat(40),event:m==='pull-request-only'?'pull_request':'push',name:'Ship',status:m==='pending'?'in_progress':'completed',conclusion:m==='pending'?null:'success',updatedAt:'2026-10-09T01:00:00Z'};
+ if(m==='renamed-prior'&&(!a.includes('--workflow')||!a.includes('.github/workflows/deploy.yml')))process.exit(1);
+ let r={databaseId:1,headSha:(m.startsWith('prior-')||m==='renamed-prior'||m==='diff-unread'?'b':'a').repeat(40),event:m==='pull-request-only'?'pull_request':'push',name:m==='renamed-prior'?'Old Ship':'Ship',status:m==='pending'?'in_progress':'completed',conclusion:m==='pending'?null:'success',updatedAt:'2026-10-09T01:00:00Z'};
  let runs=[r];
  if(m==='new-failure-old-success'||m==='new-cancelled-prior-success')runs.unshift({...r,databaseId:2,conclusion:m==='new-failure-old-success'?'failure':'cancelled',updatedAt:'2026-10-09T02:00:00Z'});
  if(m==='old-failure-new-success')runs.push({...r,databaseId:2,conclusion:'failure',updatedAt:'2026-10-08T01:00:00Z'});

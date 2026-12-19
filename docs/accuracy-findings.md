@@ -948,11 +948,11 @@ Accepted source `902af90dea7a`. Five sources were read within the source cap. Ac
 <!-- accuracy-lab: hqc-timing -->
 ## HQC Timing
 
-Research baseline `a39ce0ad0540`. Five sources were selected. Accuracy is **in progress** with **1 planned fix, 0 blocked and 4 no-change** findings.
+Accepted source `be31f1992c6e75ce551aa660dcba99538e72e211`. Five sources were checked. Accuracy is **completed** with **1 fixed, 0 blocked and 4 no-change** findings.
 
 | Finding | Claim / location | Paper / section | Disposition | Resolution |
 | --- | --- | --- | --- | --- |
-| HQC-01 | `src/data.ts:17` reports “roughly 6,000 decoding requests” for the optimized full-recovery result. | CL1863, doi:10.1007/978-3-032-35398-6_8, reported full-recovery experiment. | planned-fix | use the paper's exact 5,441 requests, retain approximately 93% success and label the result by its historical parameters; do not change timing logic or vectors. |
+| HQC-01 | `src/data.ts:17` rounded the historical HQC-128-1 BCH-decoder result to “roughly 6,000 decoding requests.” | CL9637, doi:10.3934/amc.2020126, Table 3 and abstract. | fixed | commit: b92774077a74d5d90652aae13ed1b044a88bb718; the page now says 5,441 requests, retains approximately 93% success and scopes the figure to the studied historical setup. No timing logic or vectors changed. |
 | HQC-02 | The browser timings are faithful physical measurements of a production HQC implementation. | CL9637, doi:10.3934/amc.2020126. | no-change | reason: current upstream calls the model synthetic and states its threat-model boundary. |
 | HQC-03 | Rejection-sampling timing and variable-division/cache timing are the same leakage mechanism. | CL1894, doi:10.46586/tches.v2022.i3.223-263; CL1670, official USENIX Security 2024 paper. | no-change | reason: the live explanatory families remain distinct. |
 | HQC-04 | Standard error and standard deviation are interchangeable in the plotted evidence. | CL474, official ePrint 2013/298. | no-change | reason: person-authored upstream wording already labels standard error and preserves finite-sample/power caveats. |

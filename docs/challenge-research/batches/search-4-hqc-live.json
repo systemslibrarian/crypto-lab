@@ -1,0 +1,162 @@
+{
+  "recordedAt": "2026-12-19T03:02:16.287Z",
+  "batch": "search-4-hqc-timing",
+  "status": "VERIFIED",
+  "failures": [],
+  "labs": [
+    {
+      "id": "hqc-timing",
+      "tier": "A",
+      "commit": "be31f1992c6e75ce551aa660dcba99538e72e211",
+      "ok": true,
+      "observations": [
+        {
+          "track": "reading",
+          "view": "initial",
+          "observation": {
+            "outsideMain": true,
+            "inDisclosure": false,
+            "heading": "Further reading",
+            "componentRelease": "2026.12.10.1",
+            "rows": [
+              {
+                "id": "CL9637",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.3934/amc.2020126",
+                    "text": "doi:10.3934/amc.2020126"
+                  }
+                ]
+              },
+              {
+                "id": "CL474",
+                "links": [
+                  {
+                    "href": "https://eprint.iacr.org/2013/298",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL1894",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.46586/tches.v2022.i3.223-263",
+                    "text": "doi:10.46586/tches.v2022.i3.223-263"
+                  }
+                ]
+              },
+              {
+                "id": "CL1670",
+                "links": [
+                  {
+                    "href": "https://www.usenix.org/conference/usenixsecurity24/presentation/schr%C3%B6der",
+                    "text": "Official source (no DOI)"
+                  }
+                ]
+              },
+              {
+                "id": "CL1863",
+                "links": [
+                  {
+                    "href": "https://doi.org/10.1007/978-3-032-35398-6_8",
+                    "text": "doi:10.1007/978-3-032-35398-6_8"
+                  }
+                ]
+              }
+            ],
+            "doiLinks": [
+              {
+                "href": "https://doi.org/10.3934/amc.2020126",
+                "text": "doi:10.3934/amc.2020126"
+              },
+              {
+                "href": "https://doi.org/10.46586/tches.v2022.i3.223-263",
+                "text": "doi:10.46586/tches.v2022.i3.223-263"
+              },
+              {
+                "href": "https://doi.org/10.1007/978-3-032-35398-6_8",
+                "text": "doi:10.1007/978-3-032-35398-6_8"
+              }
+            ],
+            "afterMain": true,
+            "beforeFooter": true
+          }
+        },
+        {
+          "track": "challenge",
+          "ownership": "own",
+          "liveUrl": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/#challenge",
+          "release": "2026.12.10.1"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/assets/index-BwXMY2nb.js",
+          "sha256": "4f32c2bc5e49f4c3c5a493006536664e609d6c7ca6c02a6e43e7e1fe9639cb22",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/assets/index-CC3RQHzc.css",
+          "sha256": "fa5c6f01e1988416477a6f0e967c06468d4b1b17ad09e34dee6cd2585a0a850d",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/assets/runtime-CHt2tJgQ.js",
+          "sha256": "2344d6916bb7b1414a5a0bb643709fa083776ff8f13818936bb0ec62e00e2536",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/favicon.svg",
+          "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/hqc-timing-python-kit.zip",
+          "sha256": "8a40e0b5b0a6f55c51a8d3f1ef6405128f441de72baa77fa0284b1018339e1ed",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/index.html",
+          "sha256": "2f859d286bcadac2f1d63525c0135a89c99bf116ff0e8b485e2bef497826c375",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/pyodide/pyodide-lock.json",
+          "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/pyodide/pyodide.asm.mjs",
+          "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/pyodide/pyodide.asm.wasm",
+          "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/pyodide/pyodide.mjs",
+          "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        },
+        {
+          "track": "build",
+          "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/pyodide/python_stdlib.zip",
+          "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28",
+          "commit": "be31f1992c6e75ce551aa660dcba99538e72e211"
+        }
+      ]
+    }
+  ],
+  "attempts": 1
+}

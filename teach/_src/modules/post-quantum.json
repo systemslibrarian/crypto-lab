@@ -370,6 +370,7 @@
       "harvest-vault (extension): a session sent before the PQC upgrade is recovered byte-identical at Q-Day; a session sent after the upgrade is not, even though the attacker solves the same discrete log, because the lattice half of the key never crossed the wire. The risk-matrix legend tells students to move the Q-Day slider to watch the dots move; the dots follow the Q-Day assumption buttons instead, and the slider does not touch them."
     ],
     "misconceptions": [
+      "“Q-Day is when the first quantum computer comes online.” Quantum computers already run experiments in the cloud. Q-Day would require a machine able to break deployed public-key systems such as RSA. Repeating a short experiment many times does not show that one long calculation can finish reliably. A migration deadline is a planning target.",
       "Watching Shor run in the browser means a quantum computer factored N. The lab labels its quantum steps as classically simulated, and because it tracks the full state classically it is limited to small N.",
       "Shor also breaks AES and hash functions. Shor targets factoring and discrete logarithms (RSA, ECC, classical Diffie-Hellman); symmetric ciphers and hashes face Grover's quadratic speedup instead.",
       "Grover makes AES-128 practically breakable because the idealized cost halves the key length. The per-iteration oracle is a full AES circuit and Grover is inherently sequential, so the real cost is far higher.",

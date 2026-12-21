@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:26:17.320Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-anamorphic/",
+  "filesMatched": 3,
+  "htmlSha256": "143dbe8037197045df4eeee1512f8ec528563e3ba630d4e9329f01d054ebcaee",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

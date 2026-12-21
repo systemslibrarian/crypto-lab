@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:32:40.791Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/real/",
+  "filesMatched": 3,
+  "htmlSha256": "9709e540b9c2c84833806e8390f589e6e4b6eb7e54c4dec441e810f4f1befbaf",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

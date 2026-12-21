@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T11:19:10.906051+00:00",
+  "updatedUtc": "2026-12-21T11:45:22.714196+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 30,
-  "citationEntries": 84,
+  "liveVerifiedLabs": 41,
+  "citationEntries": 113,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -1253,28 +1253,506 @@
           "editionNote": null
         }
       ]
+    },
+    {
+      "repo": "crypto-lab-mayo-seal",
+      "commit": "842eedbdf56487f836248f06b5652677fb6fcd82",
+      "doiCount": 2,
+      "paperCount": 3,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNote": "Build and selected encoding/finite-field functional checks passed; no forgery or attack tests driven locally.",
+      "deploymentRun": 50788956411,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-mayo-seal/",
+      "liveCheckedUtc": "2026-12-21T11:26:11.371Z",
+      "evidence": "evidence/mayo-seal-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": "2023"
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": null,
+          "doi": null,
+          "catalogId": null,
+          "label": "MAYO submission specification",
+          "citation": "Ward Beullens, Fabio Campos, Sofía Celi, Basil Hess, Matthias J. Kannwischer. MAYO specification. Round 3 Version, NIST submission document.",
+          "title": null,
+          "authors": null,
+          "date": null,
+          "dateKind": null,
+          "year": null,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://csrc.nist.gov/csrc/media/Projects/pqc-dig-sig/documents/mayo_specification.pdf",
+          "noDoiReason": "No DOI is printed on the consulted Round 3 Version title page; this entry links that exact submission document rather than assigning it an earlier paper’s DOI.",
+          "editionNote": null
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-anamorphic",
+      "commit": "292b7e5082dd0fe503d92878d25458b6438ba6f1",
+      "doiCount": 3,
+      "paperCount": 3,
+      "unitTests": 7,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Selected existing message encoding, encryption/decryption, scalar-sampling and input-validation checks passed. Existing counter-reuse and robustness-bound tests were not run locally.",
+      "deploymentRun": 50789797403,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-anamorphic/",
+      "liveCheckedUtc": "2026-12-21T11:26:17.320Z",
+      "evidence": "evidence/anamorphic-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-031-58723-8_1",
+          "catalogId": "CL160",
+          "title": "Anamorphic Encryption, Revisited",
+          "year": 2024
+        },
+        {
+          "doi": "10.1007/978-3-031-07085-3_2",
+          "catalogId": "CL159",
+          "title": "Anamorphic Encryption: Private Communication Against a Dictator",
+          "year": 2022
+        },
+        {
+          "doi": "10.17487/RFC9496",
+          "catalogId": "CL18998",
+          "title": "The ristretto255 and decaf448 Groups",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-blind-oracle",
+      "commit": "21a29db03137dc8ad6d86f23e9016d97d6f45208",
+      "doiCount": 2,
+      "paperCount": 2,
+      "unitTests": 28,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Formatting, build, existing mocked API/byte-encoding tests and publishing controls passed. No remote homomorphic evaluation was requested or certified.",
+      "deploymentRun": 50790095324,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-blind-oracle/",
+      "liveCheckedUtc": "2026-12-21T11:31:08.655Z",
+      "evidence": "evidence/blind-oracle-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/s00145-019-09319-x",
+          "catalogId": "CL269",
+          "title": "TFHE: Fast Fully Homomorphic Encryption Over the Torus",
+          "year": 2020
+        },
+        {
+          "doi": "10.1007/978-3-642-13190-5_2",
+          "catalogId": "CL342",
+          "title": "Fully Homomorphic Encryption over the Integers",
+          "year": 2010
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-clock-arithmetic",
+      "commit": "5718edb6e7cf987a3c94075840cfa98ffd848ead",
+      "doiCount": 3,
+      "paperCount": 3,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, generated-reading parity and reading interface checks passed; arithmetic and cryptographic algorithms unchanged. Montgomery and 2010 textbook catalog identities remain unresolved after bounded DOI/title searches.",
+      "deploymentRun": 50790299627,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/",
+      "liveCheckedUtc": "2026-12-21T11:40:39.075Z",
+      "evidence": "evidence/clock-arithmetic-live.json",
+      "papers": [
+        {
+          "doi": "10.1090/S0025-5718-1985-0777282-X",
+          "catalogId": null,
+          "title": "Modular multiplication without trial division",
+          "year": 1985
+        },
+        {
+          "doi": "10.1007/978-3-642-04101-3",
+          "catalogId": null,
+          "title": "Understanding Cryptography",
+          "year": 2010
+        },
+        {
+          "doi": "10.17487/RFC7919",
+          "catalogId": "CL30810",
+          "title": "Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for Transport Layer Security (TLS)",
+          "year": 2016
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-confirmer-signatures",
+      "commit": "632879ce3ef40c8b127f6704186331fc8263b176",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "The nested real/ workbench build and reading checks passed with separate QA tooling. Vite 8.3.4 was patched to 8.3.7; npm audit reports zero vulnerabilities. The historical one-time dependency-lock workflow is unchanged and triggers only on its own workflow file. No local proof-security or attack claims were certified.",
+      "deploymentRun": 50790865593,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/real/",
+      "liveCheckedUtc": "2026-12-21T11:32:40.791Z",
+      "evidence": "evidence/confirmer-signatures-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/3-540-68339-9_13",
+          "catalogId": "CL19785",
+          "title": "Designated Verifier Proofs and Their Applications",
+          "year": 1996
+        },
+        {
+          "doi": "10.1016/j.tcs.2015.12.025",
+          "catalogId": "CL36916",
+          "title": "A reduction of security notions in designated confirmer signatures",
+          "year": 2016
+        }
+      ],
+      "appPath": "research/real-pairing"
+    },
+    {
+      "repo": "crypto-lab-gg20-wallet",
+      "commit": "55eab3788d4c673bca666fb6f2b184bc763d8572",
+      "doiCount": 1,
+      "paperCount": 2,
+      "browserTests": 6,
+      "browserScope": "Three reading-only WCAG A/AA/parity widths plus three durable reading/first-panel reflow regression tests at 1280,390,320px.",
+      "validationNotes": "Build and reading checks passed. A pre-existing implicit grid track expanded the first teaching panel beyond 320px; minmax(0,1fr) and min-width:0 contain it while preserving scrollable tables. No threshold-signing or attack algorithms changed.",
+      "deploymentRun": 50791397743,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-gg20-wallet/",
+      "liveCheckedUtc": "2026-12-21T11:36:16.694Z",
+      "evidence": "evidence/gg20-wallet-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/3-540-48910-X_16",
+          "catalogId": "CM525",
+          "title": "Public-Key Cryptosystems Based on Composite Degree Residuosity Classes",
+          "year": 1999
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "ePrint 2020/540",
+          "doi": null,
+          "catalogId": "CL4241",
+          "label": "GG20 threshold-signing construction",
+          "citation": "Rosario Gennaro, Steven Goldfeder. One Round Threshold ECDSA with Identifiable Abort. Cryptology ePrint Archive, Report 2020/540, 2020.",
+          "title": "One Round Threshold ECDSA with Identifiable Abort",
+          "authors": [
+            "Rosario Gennaro",
+            "Steven Goldfeder"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2020,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://eprint.iacr.org/2020/540",
+          "noDoiReason": "The consulted report header and catalog entry identify ePrint 2020/540 without a DOI. A Crossref title search returned a different 2023 paper, One Round Threshold ECDSA Without Roll Call; that DOI is not assigned to GG20.",
+          "editionNote": null
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-hybrid-pqc",
+      "commit": "ce3c08ae6403a294e723bfb52a4a6cd9ac19352e",
+      "doiCount": 5,
+      "paperCount": 5,
+      "unitTests": 7,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Five existing component standards verified; no combiner/forgery security claims re-reviewed. Build, URL-state tests, publishing controls and reading checks passed. Updated only the ws tooling dependency within its allowed range; full npm audit reports zero vulnerabilities.",
+      "deploymentRun": 50791726124,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/",
+      "liveCheckedUtc": "2026-12-21T11:40:44.736Z",
+      "evidence": "evidence/hybrid-pqc-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC7748",
+          "catalogId": "CL18696",
+          "title": "Elliptic Curves for Security",
+          "year": "2016"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.204",
+          "catalogId": "CL11488",
+          "title": "Module-lattice-based digital signature standard",
+          "year": 2024
+        },
+        {
+          "doi": "10.17487/RFC8032",
+          "catalogId": "CL18623",
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "year": 2017
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": [
+            "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+          ],
+          "year": 2010
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-icy-dvrf",
+      "commit": "a9caa74866aed4e5a8e4f2dd191aec468a68e6e9",
+      "doiCount": 2,
+      "paperCount": 2,
+      "unitTests": 52,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Existing RFC 9496 group/encoding KATs passed; construction code and frozen transcripts unchanged. DOI identifies the 2026 IEEE Access journal article associated with catalog ePrint 2026/969.",
+      "deploymentRun": 50791935854,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-icy-dvrf/",
+      "liveCheckedUtc": "2026-12-21T11:40:50.029Z",
+      "evidence": "evidence/icy-dvrf-live.json",
+      "papers": [
+        {
+          "doi": "10.1109/ACCESS.2026.3712805",
+          "catalogId": "CL3627",
+          "title": "Icy-DVRF: A Distributed Verifiable Random Function Based on FROST Signatures",
+          "year": 2026
+        },
+        {
+          "doi": "10.17487/RFC9496",
+          "catalogId": "CL18998",
+          "title": "The ristretto255 and decaf448 Groups",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-kpqc-pair",
+      "commit": "ceca7d9c03225349b4ea36e39ffb5e55f2762a3f",
+      "doiCount": 2,
+      "paperCount": 3,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build and reading checks passed; candidate algorithms, artifacts and dated attack/hardness notes unchanged. NTRU+ journal identity CL17641 is distinct from the catalog’s CL9574 ePrint entry. AIMer specification catalog identity remains unresolved.",
+      "deploymentRun": 50792191808,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kpqc-pair/",
+      "liveCheckedUtc": "2026-12-21T11:40:54.906Z",
+      "evidence": "evidence/kpqc-pair-live.json",
+      "papers": [
+        {
+          "doi": "10.1109/TIFS.2023.3299172",
+          "catalogId": "CL17641",
+          "title": "NTRU+: Compact Construction of NTRU Using Simple Encoding Method",
+          "year": 2023
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": null,
+          "doi": null,
+          "catalogId": null,
+          "label": "AIMer implementation specification",
+          "citation": "Jihoon Cho et al. The AIMer Signature Scheme. Specification dated 30 January 2026.",
+          "title": "The AIMer Signature Scheme",
+          "authors": [
+            "Jihoon Cho",
+            "Jincheol Ha",
+            "Seongkwang Kim",
+            "Jihoon Kwon",
+            "Byeonghak Lee",
+            "Joohee Lee",
+            "Jooyoung Lee",
+            "Sangyub Lee",
+            "Dukjae Moon",
+            "Mincheol Son",
+            "Hyojin Yoon"
+          ],
+          "date": "2026-01-30",
+          "dateKind": "Specification cover",
+          "year": null,
+          "version": "v260130",
+          "titlePageDate": null,
+          "officialSource": "https://aimer-signature.org/docs/AIMer_Specification_v260130.pdf",
+          "noDoiReason": "No DOI is printed on the consulted specification cover. Catalog identity remains unresolved after bounded exact-title searches; no absence claim is made.",
+          "editionNote": null
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-lightweight-bench",
+      "commit": "fd6a79d74b108e9694fc4a01a6b50b7f672b1222",
+      "doiCount": 3,
+      "paperCount": 4,
+      "unitTests": 66,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Selected existing GIFT/SKINNY/PRINCE encryption and decryption checks passed. Original dependency pins and lockfile retained; npm audit reports zero vulnerabilities. No rotational-analysis tests driven locally; cipher/analysis algorithms unchanged.",
+      "deploymentRun": 50792678249,
+      "deploymentConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lightweight-bench/",
+      "liveCheckedUtc": "2026-12-21T11:44:12.189Z",
+      "evidence": "evidence/lightweight-bench-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-319-66787-4_16",
+          "catalogId": "EP2017-0622",
+          "title": "GIFT: A Small Present: Towards Reaching the Limit of Lightweight Encryption",
+          "year": 2017
+        },
+        {
+          "doi": "10.1007/978-3-662-53008-5_5",
+          "catalogId": "EP2016-0660",
+          "title": "The SKINNY Family of Block Ciphers and Its Low-Latency Variant MANTIS",
+          "year": 2016
+        },
+        {
+          "doi": "10.1007/978-3-642-34961-4_14",
+          "catalogId": "EP2012-0529",
+          "title": "PRINCE – A Low-Latency Block Cipher for Pervasive Computing Applications",
+          "year": 2012
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "ePrint 2013/404",
+          "doi": null,
+          "catalogId": "EP2013-0404",
+          "label": "SIMON and SPECK specifications",
+          "citation": "Ray Beaulieu et al. The SIMON and SPECK Families of Lightweight Block Ciphers. Cryptology ePrint Archive, Report 2013/404, 2013.",
+          "title": "The SIMON and SPECK Families of Lightweight Block Ciphers",
+          "authors": [
+            "Ray Beaulieu",
+            "Douglas Shors",
+            "Jason Smith",
+            "Stefan Treatman-Clark",
+            "Bryan Weeks",
+            "Louis Wingers"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2013,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://eprint.iacr.org/2013/404",
+          "noDoiReason": "The designers’ publication page lists the original June 2013 report separately from the 2015 DAC article, which has a different title and DOI. This entry identifies report 2013/404 and does not reuse the later article’s DOI.",
+          "editionNote": null
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-pq-families",
+      "commit": "87d73700a4c40517130bcf5850986e5fa6d02b96",
+      "doiCount": 4,
+      "paperCount": 5,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build and reading checks passed. Existing attack, hardness, quantum-resource, policy and implementation research claims were not re-reviewed. The Lamport reference identifies the 1979 report; no unverified publication DOI was assigned.",
+      "deploymentRun": 50792906430,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pq-families/",
+      "liveCheckedUtc": "2026-12-21T11:44:20.104Z",
+      "evidence": "evidence/pq-families-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.204",
+          "catalogId": "CL11488",
+          "title": "Module-lattice-based digital signature standard",
+          "year": 2024
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.205",
+          "catalogId": "CL11486",
+          "title": "Stateless hash-based digital signature standard",
+          "year": 2024
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "CSL-98",
+          "doi": null,
+          "catalogId": "CL18651",
+          "label": "Lamport one-time signatures",
+          "citation": "Leslie Lamport. Constructing Digital Signatures from a One Way Function. Technical report CSL-98, October 1979.",
+          "title": "Constructing Digital Signatures from a One Way Function",
+          "authors": [
+            "Leslie Lamport"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 1979,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/",
+          "noDoiReason": "The catalog identifies the 1979 report with no DOI. The author’s record also mentions a 2010 publication; a DOI for that edition has not been verified. An unrelated 1993 Crossref title-search result is not used.",
+          "editionNote": null
+        }
+      ]
     }
   ],
   "remainingInventory": [
-    "crypto-lab-anamorphic",
-    "crypto-lab-blind-oracle",
     "crypto-lab-boolean-bench",
-    "crypto-lab-clock-arithmetic",
     "crypto-lab-collision-vault",
-    "crypto-lab-confirmer-signatures",
     "crypto-lab-encrochat",
     "crypto-lab-frodo-vault",
-    "crypto-lab-gg20-wallet",
     "crypto-lab-hawk",
-    "crypto-lab-hybrid-pqc",
-    "crypto-lab-icy-dvrf",
     "crypto-lab-isogeny-atlas",
-    "crypto-lab-kpqc-pair",
-    "crypto-lab-lightweight-bench",
-    "crypto-lab-mayo-seal",
     "crypto-lab-misty-lens",
     "crypto-lab-point-ledger",
-    "crypto-lab-pq-families",
     "crypto-lab-quantum-vault-kpqc",
     "crypto-lab-rank-metric",
     "crypto-lab-scloud-vault",
@@ -1286,17 +1764,6 @@
     "crypto-lab-zk-arena"
   ],
   "remainingPlannedLabs": [
-    "crypto-lab-anamorphic",
-    "crypto-lab-blind-oracle",
-    "crypto-lab-clock-arithmetic",
-    "crypto-lab-confirmer-signatures",
-    "crypto-lab-gg20-wallet",
-    "crypto-lab-hybrid-pqc",
-    "crypto-lab-icy-dvrf",
-    "crypto-lab-kpqc-pair",
-    "crypto-lab-lightweight-bench",
-    "crypto-lab-mayo-seal",
-    "crypto-lab-pq-families",
     "crypto-lab-quantum-vault-kpqc",
     "crypto-lab-rank-metric",
     "crypto-lab-scloud-vault",
@@ -1346,16 +1813,6 @@
   ],
   "plannedLabGoal": 49,
   "nextQueue": [
-    "crypto-lab-anamorphic",
-    "crypto-lab-blind-oracle",
-    "crypto-lab-clock-arithmetic",
-    "crypto-lab-confirmer-signatures",
-    "crypto-lab-gg20-wallet",
-    "crypto-lab-hybrid-pqc",
-    "crypto-lab-icy-dvrf",
-    "crypto-lab-kpqc-pair",
-    "crypto-lab-lightweight-bench",
-    "crypto-lab-pq-families",
     "crypto-lab-quantum-vault-kpqc",
     "crypto-lab-rank-metric",
     "crypto-lab-scloud-vault",

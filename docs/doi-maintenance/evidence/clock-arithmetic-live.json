@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:40:39.075Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/",
+  "filesMatched": 3,
+  "htmlSha256": "ee5c054af43184ec377040d566ed50ebdf66c7c2b703bf03aadb411259920410",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

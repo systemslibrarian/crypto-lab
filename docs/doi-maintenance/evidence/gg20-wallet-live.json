@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:36:16.694Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-gg20-wallet/",
+  "filesMatched": 3,
+  "htmlSha256": "925a3fa2c995554e1a6fcde71a45239f24780739b24c4b786f35d17f311fbc01",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

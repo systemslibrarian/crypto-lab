@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:31:08.655Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-blind-oracle/",
+  "filesMatched": 3,
+  "htmlSha256": "19303ad37e42668ebdab448cc67857b39a904ac45919af67e7ac722145ae5a11",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

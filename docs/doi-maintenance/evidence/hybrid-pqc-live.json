@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:40:44.736Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/",
+  "filesMatched": 3,
+  "htmlSha256": "cd0aea3dcd5c84faaf2337e6e83346570c8664200c79fb2f4771f7fe057a4b75",
+  "doiCount": 5,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -3,12 +3,12 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
-const [root,base,output]=process.argv.slice(2);
-assert.ok(root&&base,'Usage: node verify-lab-dois.mjs ROOT BASE [REPORT]');
-const {chromium}=createRequire(resolve(root,'package.json'))('@playwright/test');
+const [root,base,output,buildDirectory="dist",toolingRoot=root]=process.argv.slice(2);
+assert.ok(root&&base,'Usage: node verify-lab-dois.mjs ROOT BASE [REPORT [BUILD_DIRECTORY [TOOLING_ROOT]]]');
+const {chromium}=createRequire(resolve(toolingRoot,'package.json'))('@playwright/test');
 const records=JSON.parse(await readFile(resolve(root,'docs/doi-verification.json'),'utf8')).records;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const html=await readFile(resolve(root,'dist/index.html'));
+const html=await readFile(resolve(root,buildDirectory,'index.html'));
 const response=await fetch(base,{cache:'no-store'});
 assert.equal(response.status,200);
 assert.equal(sha(Buffer.from(await response.arrayBuffer())),sha(html),'Published HTML differs from the tested build');
@@ -17,7 +17,7 @@ for(const path of assets){
  const remote=await fetch(new URL(path,base),{cache:'no-store'});
  assert.equal(remote.status,200);
  const relative=path.slice(path.indexOf('/assets/')+1);
- assert.equal(sha(Buffer.from(await remote.arrayBuffer())),sha(await readFile(resolve(root,'dist',relative))),'Asset mismatch: '+path);
+ assert.equal(sha(Buffer.from(await remote.arrayBuffer())),sha(await readFile(resolve(root,buildDirectory,relative))),'Asset mismatch: '+path);
 }
 const report={checkedUtc:new Date().toISOString(),url:base,filesMatched:assets.length+1,htmlSha256:sha(html),doiCount:records.length,widths:[]};
 const browser=await chromium.launch({headless:true});

@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:44:20.104Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-pq-families/",
+  "filesMatched": 3,
+  "htmlSha256": "602b3c3336992b6fe31140fb7da467e0068e2e6ac1be617569a580478b45c923",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

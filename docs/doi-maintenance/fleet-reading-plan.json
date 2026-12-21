@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T11:17:35.403674+00:00",
+  "updatedUtc": "2026-12-21T11:44:22.436423+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -1917,9 +1917,9 @@
       "repo": "crypto-lab-anamorphic",
       "title": "Anamorphic Channel",
       "url": "https://systemslibrarian.github.io/crypto-lab-anamorphic/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "292b7e5082dd0fe503d92878d25458b6438ba6f1",
       "hold": null
     },
     {
@@ -1944,9 +1944,9 @@
       "repo": "crypto-lab-blind-oracle",
       "title": "Blind Oracle",
       "url": "https://systemslibrarian.github.io/crypto-lab-blind-oracle/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "21a29db03137dc8ad6d86f23e9016d97d6f45208",
       "hold": null
     },
     {
@@ -1980,9 +1980,9 @@
       "repo": "crypto-lab-clock-arithmetic",
       "title": "Clock Arithmetic",
       "url": "https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "5718edb6e7cf987a3c94075840cfa98ffd848ead",
       "hold": null
     },
     {
@@ -2052,9 +2052,9 @@
       "repo": "crypto-lab-gg20-wallet",
       "title": "GG20 Wallet",
       "url": "https://systemslibrarian.github.io/crypto-lab-gg20-wallet/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "55eab3788d4c673bca666fb6f2b184bc763d8572",
       "hold": null
     },
     {
@@ -2088,18 +2088,18 @@
       "repo": "crypto-lab-hybrid-pqc",
       "title": "Hybrid PQC",
       "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "ce3c08ae6403a294e723bfb52a4a6cd9ac19352e",
       "hold": null
     },
     {
       "repo": "crypto-lab-icy-dvrf",
       "title": "Icy DVRF",
       "url": "https://systemslibrarian.github.io/crypto-lab-icy-dvrf/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "a9caa74866aed4e5a8e4f2dd191aec468a68e6e9",
       "hold": null
     },
     {
@@ -2160,9 +2160,9 @@
       "repo": "crypto-lab-kpqc-pair",
       "title": "KpqC Pair",
       "url": "https://systemslibrarian.github.io/crypto-lab-kpqc-pair/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "ceca7d9c03225349b4ea36e39ffb5e55f2762a3f",
       "hold": null
     },
     {
@@ -2187,9 +2187,9 @@
       "repo": "crypto-lab-lightweight-bench",
       "title": "Lightweight Bench",
       "url": "https://systemslibrarian.github.io/crypto-lab-lightweight-bench/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "fd6a79d74b108e9694fc4a01a6b50b7f672b1222",
       "hold": null
     },
     {
@@ -2205,7 +2205,7 @@
       "repo": "crypto-lab-mayo-seal",
       "title": "MAYO Seal",
       "url": "https://systemslibrarian.github.io/crypto-lab-mayo-seal/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "842eedbdf56487f836248f06b5652677fb6fcd82",
       "hold": null
@@ -2268,9 +2268,9 @@
       "repo": "crypto-lab-pq-families",
       "title": "PQ Families",
       "url": "https://systemslibrarian.github.io/crypto-lab-pq-families/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "87d73700a4c40517130bcf5850986e5fa6d02b96",
       "hold": null
     },
     {
@@ -2358,9 +2358,9 @@
       "repo": "crypto-lab-confirmer-signatures",
       "title": "Signature Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "632879ce3ef40c8b127f6704186331fc8263b176",
       "hold": null
     },
     {

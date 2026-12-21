@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:26:11.371Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-mayo-seal/",
+  "filesMatched": 3,
+  "htmlSha256": "92cd268f2fdc11d4e6f6ad89704debd7b947e0f21c1ae0390e9b105aa23320a7",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

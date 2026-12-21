@@ -1,6 +1,8 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **30 published lab pages**, with **84 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **41 published lab pages**, with **113 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+
+**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 41 additional live-verified reference updates and 170 outstanding labs. The original 49-lab pass is one batch within this target.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -36,6 +38,17 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [j-uniward](https://systemslibrarian.github.io/crypto-lab-j-uniward/) | [d2ef8a2](https://github.com/systemslibrarian/crypto-lab-j-uniward/commit/d2ef8a2639691348217fea3a5d8cf6da03311dc9) | 2 | [Observed 2026-12-21](evidence/j-uniward-live.json) |
 | [lattice-builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) | [9c6762b](https://github.com/systemslibrarian/crypto-lab-lattice-builder/commit/9c6762b9a6c8ee99ce8f786e687c95a728f736ba) | 2 | [Observed 2026-12-21](evidence/lattice-builder-live.json) |
 | [iron-serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) | [ea8ee2c](https://github.com/systemslibrarian/crypto-lab-iron-serpent/commit/ea8ee2cf4fdbf6db5254644dc6758d4848608be1) | 3 | [Observed 2026-12-21](evidence/iron-serpent-live.json) |
+| [mayo-seal](https://systemslibrarian.github.io/crypto-lab-mayo-seal/) | [842eedb](https://github.com/systemslibrarian/crypto-lab-mayo-seal/commit/842eedbdf56487f836248f06b5652677fb6fcd82) | 2 | [Observed 2026-12-21](evidence/mayo-seal-live.json) |
+| [anamorphic](https://systemslibrarian.github.io/crypto-lab-anamorphic/) | [292b7e5](https://github.com/systemslibrarian/crypto-lab-anamorphic/commit/292b7e5082dd0fe503d92878d25458b6438ba6f1) | 3 | [Observed 2026-12-21](evidence/anamorphic-live.json) |
+| [blind-oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/) | [21a29db](https://github.com/systemslibrarian/crypto-lab-blind-oracle/commit/21a29db03137dc8ad6d86f23e9016d97d6f45208) | 2 | [Observed 2026-12-21](evidence/blind-oracle-live.json) |
+| [clock-arithmetic](https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/) | [5718edb](https://github.com/systemslibrarian/crypto-lab-clock-arithmetic/commit/5718edb6e7cf987a3c94075840cfa98ffd848ead) | 3 | [Observed 2026-12-21](evidence/clock-arithmetic-live.json) |
+| [confirmer-signatures](https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/real/) | [632879c](https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/commit/632879ce3ef40c8b127f6704186331fc8263b176) | 2 | [Observed 2026-12-21](evidence/confirmer-signatures-live.json) |
+| [gg20-wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/) | [55eab37](https://github.com/systemslibrarian/crypto-lab-gg20-wallet/commit/55eab3788d4c673bca666fb6f2b184bc763d8572) | 1 | [Observed 2026-12-21](evidence/gg20-wallet-live.json) |
+| [hybrid-pqc](https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/) | [ce3c08a](https://github.com/systemslibrarian/crypto-lab-hybrid-pqc/commit/ce3c08ae6403a294e723bfb52a4a6cd9ac19352e) | 5 | [Observed 2026-12-21](evidence/hybrid-pqc-live.json) |
+| [icy-dvrf](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/) | [a9caa74](https://github.com/systemslibrarian/crypto-lab-icy-dvrf/commit/a9caa74866aed4e5a8e4f2dd191aec468a68e6e9) | 2 | [Observed 2026-12-21](evidence/icy-dvrf-live.json) |
+| [kpqc-pair](https://systemslibrarian.github.io/crypto-lab-kpqc-pair/) | [ceca7d9](https://github.com/systemslibrarian/crypto-lab-kpqc-pair/commit/ceca7d9c03225349b4ea36e39ffb5e55f2762a3f) | 2 | [Observed 2026-12-21](evidence/kpqc-pair-live.json) |
+| [lightweight-bench](https://systemslibrarian.github.io/crypto-lab-lightweight-bench/) | [fd6a79d](https://github.com/systemslibrarian/crypto-lab-lightweight-bench/commit/fd6a79d74b108e9694fc4a01a6b50b7f672b1222) | 3 | [Observed 2026-12-21](evidence/lightweight-bench-live.json) |
+| [pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) | [87d7370](https://github.com/systemslibrarian/crypto-lab-pq-families/commit/87d73700a4c40517130bcf5850986e5fa6d02b96) | 4 | [Observed 2026-12-21](evidence/pq-families-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -59,23 +72,12 @@ Remaining inventory entries are outstanding. This checkpoint does not mark the f
 
 The Further reading target is **all 271 standalone labs**, including labs without a new Challenge. The original 49-lab DOI pass is one batch, not the overall scope. The [full reading-work queue](fleet-reading-plan.json) keeps accepted reading, verified reference updates and outstanding work separate. Existing repository holds remain explicit. Bibliographic updates do not replace the literature and Accuracy acceptance gates.
 
-The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 19 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
+The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 8 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 
 The separate [catalog source-review blocker](catalog-review-blocker.md) records the automated check that still requires substantive reviews. DOI maintenance does not refresh those source-review pins.
 
 ## Remaining work in the initial batch
 
-- [anamorphic](https://github.com/systemslibrarian/crypto-lab-anamorphic)
-- [blind-oracle](https://github.com/systemslibrarian/crypto-lab-blind-oracle)
-- [clock-arithmetic](https://github.com/systemslibrarian/crypto-lab-clock-arithmetic)
-- [confirmer-signatures](https://github.com/systemslibrarian/crypto-lab-confirmer-signatures)
-- [gg20-wallet](https://github.com/systemslibrarian/crypto-lab-gg20-wallet)
-- [hybrid-pqc](https://github.com/systemslibrarian/crypto-lab-hybrid-pqc)
-- [icy-dvrf](https://github.com/systemslibrarian/crypto-lab-icy-dvrf)
-- [kpqc-pair](https://github.com/systemslibrarian/crypto-lab-kpqc-pair)
-- [lightweight-bench](https://github.com/systemslibrarian/crypto-lab-lightweight-bench)
-- [mayo-seal](https://github.com/systemslibrarian/crypto-lab-mayo-seal)
-- [pq-families](https://github.com/systemslibrarian/crypto-lab-pq-families)
 - [quantum-vault-kpqc](https://github.com/systemslibrarian/crypto-lab-quantum-vault-kpqc)
 - [rank-metric](https://github.com/systemslibrarian/crypto-lab-rank-metric)
 - [scloud-vault](https://github.com/systemslibrarian/crypto-lab-scloud-vault)

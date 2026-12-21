@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:01:36.261Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/",
+  "filesMatched": 3,
+  "htmlSha256": "c6524df77fa973e125e3474d8288d56a3b8979226ac836b79a20544f9f43a30e",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

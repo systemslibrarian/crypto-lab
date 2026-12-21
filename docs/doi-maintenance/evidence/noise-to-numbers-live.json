@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:01:41.270Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/",
+  "filesMatched": 3,
+  "htmlSha256": "821eea7c57994013041802f8f4eb010cdf994ebdb9fc0afb273bc58f56fd2a25",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

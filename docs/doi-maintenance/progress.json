@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T03:14:29.299282+00:00",
+  "updatedUtc": "2026-12-21T11:03:50.746459+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 22,
-  "citationEntries": 64,
+  "liveVerifiedLabs": 27,
+  "citationEntries": 77,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -912,14 +912,221 @@
           "year": 2019
         }
       ]
+    },
+    {
+      "repo": "crypto-lab-agreeing-in-public",
+      "commit": "618fd613a6965507f98cceef81038bf330a516a1",
+      "doiCount": 1,
+      "paperCount": 1,
+      "functionalTests": 33,
+      "browserTests": 3,
+      "browserScope": "Added bibliography: independent WCAG A/AA checks and link/copy parity at 1280,390,320px; no cryptographic experiments driven.",
+      "deploymentRun": 50785341359,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/",
+      "liveCheckedUtc": "2026-12-21T11:01:36.261Z",
+      "evidence": "evidence/agreeing-in-public-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC7748",
+          "catalogId": "CL18696",
+          "title": "Elliptic Curves for Security",
+          "year": "2016"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-noise-to-numbers",
+      "commit": "4d8e39db87ba234bbb1438ce2f44fc10deb3f4bc",
+      "doiCount": 3,
+      "paperCount": 3,
+      "functionalTests": 52,
+      "browserTests": 3,
+      "browserScope": "Added bibliography: independent WCAG A/AA checks and link/copy parity at 1280,390,320px; no cryptographic experiments driven.",
+      "deploymentRun": 50785358753,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/",
+      "liveCheckedUtc": "2026-12-21T11:01:41.270Z",
+      "evidence": "evidence/noise-to-numbers-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.SP.800-90B",
+          "catalogId": "CL11467",
+          "title": "Recommendation for the Entropy Sources Used for Random Bit Generation",
+          "year": 2018
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-90C",
+          "catalogId": "CL28404",
+          "title": "Recommendation for Random Bit Generator (RBG) Constructions",
+          "year": 2025
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-hqc-vault",
+      "commit": "27e93d1c7780a8b53dac0148a0b5f9d89b1cf5d0",
+      "doiCount": 3,
+      "paperCount": 4,
+      "functionalTests": 10,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px; cryptographic interaction not driven.",
+      "deploymentRun": 50785376218,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hqc-vault/",
+      "liveCheckedUtc": "2026-12-21T11:01:45.855Z",
+      "evidence": "evidence/hqc-vault-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": "2023"
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-38D",
+          "catalogId": "CL11469",
+          "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+          "year": 2007
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "HQC specification 2026-10-12",
+          "doi": null,
+          "catalogId": null,
+          "title": "Hamming Quasi-Cyclic (HQC)",
+          "authors": [
+            "Philippe Gaborit",
+            "Carlos Aguilar-Melchor",
+            "Nicolas Aragon",
+            "Slim Bettaieb",
+            "Loïc Bidoux",
+            "Olivier Blazy",
+            "Jean-Christophe Deneuville",
+            "Edoardo Persichetti",
+            "Gilles Zémor",
+            "Jurjen Bos",
+            "Arnaud Dion",
+            "Jérôme Lacan",
+            "Jean-Marc Robert",
+            "Pascal Véron",
+            "Paulo L. Barreto",
+            "Santosh Ghosh",
+            "Shay Gueron",
+            "Tim Güneysu",
+            "Rafael Misoczki",
+            "Jan Richter-Brockmann",
+            "Nicolas Sendrier",
+            "Jean-Pierre Tillich",
+            "Valentin Vasseur"
+          ],
+          "date": "2026-10-12",
+          "dateKind": null,
+          "year": null,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://pqc-hqc.org/doc/hqc_specifications_2026_10_12.pdf",
+          "noDoiReason": "The specification title page supplies no DOI.",
+          "editionNote": "Title-page submitter list and date checked; the date is corroborated by the dated filename and changelog date only. No algorithm, parameter or security analysis was performed. The displayed et al. citation is expanded to the complete title-page submitter list here."
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-bulletproofs",
+      "commit": "db234d71214ed7f9ec3358275a7345cbd28f246a",
+      "doiCount": 2,
+      "paperCount": 2,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": [
+        "All ten existing npm test scripts completed successfully; the seven count summaries total 120 assertions, with additional named assertions in the other scripts.",
+        "Vite patched to 8.3.7 and css-what updated within its dependency range; npm audit reports zero vulnerabilities."
+      ],
+      "deploymentRun": 50785396942,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bulletproofs/",
+      "liveCheckedUtc": "2026-12-21T11:01:50.649Z",
+      "evidence": "evidence/bulletproofs-live.json",
+      "papers": [
+        {
+          "doi": "10.1109/SP.2018.00020",
+          "catalogId": "CL267",
+          "title": "Bulletproofs: Short Proofs for Confidential Transactions and More",
+          "year": 2018
+        },
+        {
+          "doi": "10.17487/RFC9496",
+          "catalogId": "CL18998",
+          "title": "The ristretto255 and decaf448 Groups",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-oblivious-shelf",
+      "commit": "2f4b7b6e27d3f0bee2fc7c9b5d5b5c619ed828cf",
+      "doiCount": 4,
+      "paperCount": 4,
+      "unitTests": 63,
+      "functionalTests": 8,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "deploymentRun": 50785235588,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/",
+      "liveCheckedUtc": "2026-12-21T11:01:56.173Z",
+      "evidence": "evidence/oblivious-shelf-live.json",
+      "papers": [
+        {
+          "doi": "10.1145/293347.293350",
+          "catalogId": null,
+          "title": "Private information retrieval",
+          "year": 1998
+        },
+        {
+          "doi": "10.1007/s00145-007-0424-2",
+          "catalogId": "CL16452",
+          "title": "Robust Information-Theoretic Private Information Retrieval",
+          "year": 2007
+        },
+        {
+          "doi": "10.1109/SP.2007.23",
+          "catalogId": "CL18199",
+          "title": "Improving the Robustness of Private Information Retrieval",
+          "year": 2007
+        },
+        {
+          "doi": "10.1145/359168.359176",
+          "catalogId": "CL3920",
+          "title": "How to share a secret",
+          "year": 1979
+        }
+      ]
     }
   ],
   "remainingInventory": [
-    "crypto-lab-agreeing-in-public",
     "crypto-lab-anamorphic",
     "crypto-lab-blind-oracle",
     "crypto-lab-boolean-bench",
-    "crypto-lab-bulletproofs",
     "crypto-lab-clock-arithmetic",
     "crypto-lab-collision-vault",
     "crypto-lab-confirmer-signatures",
@@ -927,7 +1134,6 @@
     "crypto-lab-frodo-vault",
     "crypto-lab-gg20-wallet",
     "crypto-lab-hawk",
-    "crypto-lab-hqc-vault",
     "crypto-lab-hybrid-pqc",
     "crypto-lab-icy-dvrf",
     "crypto-lab-iron-serpent",
@@ -938,8 +1144,6 @@
     "crypto-lab-lightweight-bench",
     "crypto-lab-mayo-seal",
     "crypto-lab-misty-lens",
-    "crypto-lab-noise-to-numbers",
-    "crypto-lab-oblivious-shelf",
     "crypto-lab-point-ledger",
     "crypto-lab-pq-families",
     "crypto-lab-quantum-vault-kpqc",
@@ -952,7 +1156,91 @@
     "crypto-lab-vdf",
     "crypto-lab-zk-arena"
   ],
+  "remainingPlannedLabs": [
+    "crypto-lab-anamorphic",
+    "crypto-lab-blind-oracle",
+    "crypto-lab-clock-arithmetic",
+    "crypto-lab-confirmer-signatures",
+    "crypto-lab-gg20-wallet",
+    "crypto-lab-hybrid-pqc",
+    "crypto-lab-icy-dvrf",
+    "crypto-lab-iron-serpent",
+    "crypto-lab-j-uniward",
+    "crypto-lab-kpqc-pair",
+    "crypto-lab-lattice-builder",
+    "crypto-lab-lightweight-bench",
+    "crypto-lab-mayo-seal",
+    "crypto-lab-pq-families",
+    "crypto-lab-quantum-vault-kpqc",
+    "crypto-lab-rank-metric",
+    "crypto-lab-scloud-vault",
+    "crypto-lab-shelf-oracle",
+    "crypto-lab-tc26-pair",
+    "crypto-lab-threshold-mldsa",
+    "crypto-lab-vdf",
+    "crypto-lab-zk-arena"
+  ],
+  "excludedInventory": [
+    {
+      "repo": "crypto-lab-boolean-bench",
+      "reason": "Core is cryptanalytic S-box property analysis."
+    },
+    {
+      "repo": "crypto-lab-collision-vault",
+      "reason": "Core is cryptographic collision attacks."
+    },
+    {
+      "repo": "crypto-lab-encrochat",
+      "reason": "Attack-reconstruction lab outside the current constructive-reference pass."
+    },
+    {
+      "repo": "crypto-lab-frodo-vault",
+      "reason": "Existing repository hold: do not modify Frodo Vault."
+    },
+    {
+      "repo": "crypto-lab-hawk",
+      "reason": "Current rollout centers key-recovery research."
+    },
+    {
+      "repo": "crypto-lab-isogeny-atlas",
+      "reason": "Core includes mathematical attack and hardness/resource estimates."
+    },
+    {
+      "repo": "crypto-lab-misty-lens",
+      "reason": "Core executes a cryptanalytic related-key attack."
+    },
+    {
+      "repo": "crypto-lab-point-ledger",
+      "reason": "Core is quantum attack/resource and hardness estimates."
+    },
+    {
+      "repo": "crypto-lab-sleeve-check",
+      "reason": "Core is reconstruction from recovered cryptographic constants."
+    }
+  ],
+  "plannedLabGoal": 49,
   "nextQueue": [
-    "remaining permitted bibliography and interface maintenance"
+    "crypto-lab-anamorphic",
+    "crypto-lab-blind-oracle",
+    "crypto-lab-clock-arithmetic",
+    "crypto-lab-confirmer-signatures",
+    "crypto-lab-gg20-wallet",
+    "crypto-lab-hybrid-pqc",
+    "crypto-lab-icy-dvrf",
+    "crypto-lab-iron-serpent",
+    "crypto-lab-j-uniward",
+    "crypto-lab-kpqc-pair",
+    "crypto-lab-lattice-builder",
+    "crypto-lab-lightweight-bench",
+    "crypto-lab-mayo-seal",
+    "crypto-lab-pq-families",
+    "crypto-lab-quantum-vault-kpqc",
+    "crypto-lab-rank-metric",
+    "crypto-lab-scloud-vault",
+    "crypto-lab-shelf-oracle",
+    "crypto-lab-tc26-pair",
+    "crypto-lab-threshold-mldsa",
+    "crypto-lab-vdf",
+    "crypto-lab-zk-arena"
   ]
 }

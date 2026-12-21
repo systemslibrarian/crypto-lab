@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:01:50.649Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-bulletproofs/",
+  "filesMatched": 3,
+  "htmlSha256": "e8d44df6deed7636f394c0d8d18cd12bab144e8e71e33b0bd839aa47725aae8a",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

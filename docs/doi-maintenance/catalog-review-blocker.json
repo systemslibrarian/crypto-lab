@@ -1,0 +1,705 @@
+{
+  "checkedUtc": "2026-12-21T10:43:38.042859+00:00",
+  "run": 50741950198,
+  "source": "https://github.com/systemslibrarian/crypto-lab/actions/runs/50741950198",
+  "count": 139,
+  "status": "blocked-requires-substantive-source-reviews",
+  "reason": "The existing gate refuses to apply prior review decisions after substantive source changes. No review dates, pins, acceptance rules or workflow files were changed to clear this queue.",
+  "records": [
+    {
+      "repo": "crypto-lab-ipsec-ike",
+      "reviewed": "2026-10-25",
+      "pin": "4127c47c89977fa469a14bdddab9e2838de2bcf7"
+    },
+    {
+      "repo": "crypto-lab-confirmer-signatures",
+      "reviewed": "2026-10-25",
+      "pin": "db6695e0f136507572dcc10e652bff83ea357383"
+    },
+    {
+      "repo": "crypto-lab-dc-net",
+      "reviewed": "2026-10-25",
+      "pin": "aefafd27d636b2bde3487234fae545a5bb292ca5"
+    },
+    {
+      "repo": "crypto-lab-distance-bounding",
+      "reviewed": "2026-10-26",
+      "pin": "300ee055316eab797e65eae4480ab9761ad367e5"
+    },
+    {
+      "repo": "crypto-lab-residue-gate",
+      "reviewed": "2026-10-27",
+      "pin": "806c5c5688bf5f7e2cd39b80f05719099f94669b"
+    },
+    {
+      "repo": "crypto-lab-hash-hunt",
+      "reviewed": "2026-10-27",
+      "pin": "d1cff98c064a9f647c7ab785fe0572548ed6702e"
+    },
+    {
+      "repo": "crypto-lab-clock-arithmetic",
+      "reviewed": "2026-10-27",
+      "pin": "95fe7fa5d3b3d1cac6668671206ab85e95311523"
+    },
+    {
+      "repo": "crypto-lab-rank-metric",
+      "reviewed": "2026-10-27",
+      "pin": "205f8749f3e648bb1f8dd61a4d073fabd3bb9156"
+    },
+    {
+      "repo": "crypto-lab-saml-binding",
+      "reviewed": "2026-10-27",
+      "pin": "acb05e1dbff1579ca4c1828020fe4f8f2a72cff6"
+    },
+    {
+      "repo": "crypto-lab-quantum-vault-kpqc",
+      "reviewed": "2026-10-28",
+      "pin": "414ddef828b55b7a68e8886730f2c12512f70b27"
+    },
+    {
+      "repo": "crypto-lab-oram-vault",
+      "reviewed": "2026-10-29",
+      "pin": "f8e6b502b4ba735db51897a67f738b2b90cb4f39"
+    },
+    {
+      "repo": "crypto-lab-envelope-kms",
+      "reviewed": "2026-10-29",
+      "pin": "c9ad409f064742fc2b643c7e2f9579e3baf83133"
+    },
+    {
+      "repo": "crypto-lab-shamir-vs-frost",
+      "reviewed": "2026-10-29",
+      "pin": "b8758c0f64e6d8a9d6abe1133e9bb92dcd0998b6"
+    },
+    {
+      "repo": "crypto-lab-isogeny-atlas",
+      "reviewed": "2026-11-01",
+      "pin": "850f7e288a2953a440c46ec523e9b3f67f4e7301"
+    },
+    {
+      "repo": "crypto-lab-tc26-pair",
+      "reviewed": "2026-11-05",
+      "pin": "9265881b1080de7ec5021ca1a0b75ae0e5c02c9e"
+    },
+    {
+      "repo": "crypto-lab-model-breach",
+      "reviewed": "2026-11-05",
+      "pin": "ec7e754d6adf8d7fdc0a1cfaba4059c1d00fb698"
+    },
+    {
+      "repo": "crypto-lab-sphincs-ledger",
+      "reviewed": "2026-11-05",
+      "pin": "7047da1dd73dd364dab8bbaa9791d3909953029f"
+    },
+    {
+      "repo": "crypto-lab-hash-zoo",
+      "reviewed": "2026-11-05",
+      "pin": "8d4e7d59e3a65d015b56f89b5d26668ed65b7258"
+    },
+    {
+      "repo": "crypto-lab-stego-suite",
+      "reviewed": "2026-11-05",
+      "pin": "37ecad0dd4225cc30b8cb46795b52c086f0129a5"
+    },
+    {
+      "repo": "crypto-lab-lll-break",
+      "reviewed": "2026-11-05",
+      "pin": "5449b9c9db5e4f05f753ba62212fda368a4e6210"
+    },
+    {
+      "repo": "crypto-lab-ibe-gate",
+      "reviewed": "2026-11-05",
+      "pin": "96f5f1ebff16a45d6664117f37f3e71730344200"
+    },
+    {
+      "repo": "crypto-lab-syndrome-drain",
+      "reviewed": "2026-11-05",
+      "pin": "48f6ae1b5179b0eee5c534957838bcc810252f93"
+    },
+    {
+      "repo": "crypto-lab-broken-trust",
+      "reviewed": "2026-11-05",
+      "pin": "6ae3e1a5e6329973f3bc4d732f54215079818e2c"
+    },
+    {
+      "repo": "crypto-lab-chain-of-trust",
+      "reviewed": "2026-11-05",
+      "pin": "b3897753d706cd0bd95954705413d74d1cef11b0"
+    },
+    {
+      "repo": "crypto-lab-spake-gate",
+      "reviewed": "2026-11-05",
+      "pin": "768b1aa48652e4cbf4fe3dc39cb01d33dcf3769a"
+    },
+    {
+      "repo": "crypto-lab-power-trace",
+      "reviewed": "2026-11-05",
+      "pin": "7a55cfaa418f7fd0f8198fe00175e4a8f4288d95"
+    },
+    {
+      "repo": "crypto-lab-protocol-checker",
+      "reviewed": "2026-11-05",
+      "pin": "087ca15812bfabc7826d8e534f7d984ab53c3192"
+    },
+    {
+      "repo": "crypto-lab-spdz-forge",
+      "reviewed": "2026-11-05",
+      "pin": "19c2a1e7b90e7a3bb5089431c12aaa1be1761f3b"
+    },
+    {
+      "repo": "crypto-lab-ablation-wire",
+      "reviewed": "2026-11-05",
+      "pin": "41b484d97cdadcd90a5a13315966b3fb81f4d447"
+    },
+    {
+      "repo": "crypto-lab-matsui-line",
+      "reviewed": "2026-11-05",
+      "pin": "e36df58f6df7167e8e269879a8586b883b9bcd49"
+    },
+    {
+      "repo": "crypto-lab-kmac-gate",
+      "reviewed": "2026-11-05",
+      "pin": "9469fce3667847c1b3e97db590312a9d4a016bc3"
+    },
+    {
+      "repo": "crypto-lab-point-ledger",
+      "reviewed": "2026-11-05",
+      "pin": "38f8a019cdd0d675ea3ad9ec27cf785284f624eb"
+    },
+    {
+      "repo": "crypto-lab-lfsr-forge",
+      "reviewed": "2026-11-05",
+      "pin": "41351642c748668644265b02666517dd598af31d"
+    },
+    {
+      "repo": "crypto-lab-aes-anatomy",
+      "reviewed": "2026-11-05",
+      "pin": "73ef3209bb400966402e7dc6fa1845a61e6e46ac"
+    },
+    {
+      "repo": "crypto-lab-snark-arena",
+      "reviewed": "2026-11-06",
+      "pin": "ab3b0bd95bb2435501c58aba4ded58c3de075fb9"
+    },
+    {
+      "repo": "crypto-lab-zk-arena",
+      "reviewed": "2026-11-06",
+      "pin": "7a7e691c46386ed1e71b2c29134c62ca68391150"
+    },
+    {
+      "repo": "crypto-lab-web-of-trust",
+      "reviewed": "2026-11-06",
+      "pin": "4d578141cc1416dc734059c43f365f45383c2c8e"
+    },
+    {
+      "repo": "crypto-lab-quantum-entropy",
+      "reviewed": "2026-11-06",
+      "pin": "6e9fff750e3be77dfbdbda3ee091e19a76cd498e"
+    },
+    {
+      "repo": "crypto-lab-search-vault",
+      "reviewed": "2026-11-06",
+      "pin": "da15cf4d8dc09777d8d22ed0487ba2b523c71494"
+    },
+    {
+      "repo": "crypto-lab-token-tell",
+      "reviewed": "2026-11-06",
+      "pin": "001fb4fe9b21c24ee87598be958c9505d60913fc"
+    },
+    {
+      "repo": "crypto-lab-pq-chooser",
+      "reviewed": "2026-11-06",
+      "pin": "4bd76acadee1216850b70eba47b1c391e2cc8987"
+    },
+    {
+      "repo": "crypto-lab-rsa-small-roots",
+      "reviewed": "2026-11-06",
+      "pin": "189d4e6ef1a15f4b9393a13842839b266fb51ba4"
+    },
+    {
+      "repo": "crypto-lab-hostile-paths",
+      "reviewed": "2026-11-06",
+      "pin": "714ae55baa61a5aa18c6f636c159efa651cd431a"
+    },
+    {
+      "repo": "crypto-lab-rekey-relay",
+      "reviewed": "2026-11-07",
+      "pin": "baac0b95a806e83a51c4b2ce376a27adb1ade7d1"
+    },
+    {
+      "repo": "crypto-lab-attestation-gate",
+      "reviewed": "2026-11-07",
+      "pin": "3ddc6259798d5296c927511483696ac13f561166"
+    },
+    {
+      "repo": "crypto-lab-dedup-vault",
+      "reviewed": "2026-11-07",
+      "pin": "88149397a109bcb433f4102836b439b10ed3ebaf"
+    },
+    {
+      "repo": "crypto-lab-blind-oracle",
+      "reviewed": "2026-11-08",
+      "pin": "7c621b4708dc28428f64879dc37ce3400734dce7"
+    },
+    {
+      "repo": "crypto-lab-fhe-arena",
+      "reviewed": "2026-11-08",
+      "pin": "34adbc80b76e19bb926f6b3eb6cc5256325a753b"
+    },
+    {
+      "repo": "crypto-lab-kyber-vault",
+      "reviewed": "2026-11-08",
+      "pin": "1a13cf68e26fb27d0f590b1a69e11328416f85b2"
+    },
+    {
+      "repo": "crypto-lab-bike-vault",
+      "reviewed": "2026-11-08",
+      "pin": "a89cb0afb7355c18364f7e0a9299629e6879f9cd"
+    },
+    {
+      "repo": "crypto-lab-hqc-vault",
+      "reviewed": "2026-11-08",
+      "pin": "5babf50b4097c477601b12e122b397318665e8df"
+    },
+    {
+      "repo": "crypto-lab-ot-gate",
+      "reviewed": "2026-11-08",
+      "pin": "1c99bf0a31ee7c64c8277ca86f3fbda5978bf12a"
+    },
+    {
+      "repo": "crypto-lab-protocol-compose",
+      "reviewed": "2026-11-08",
+      "pin": "21318246c8d2872bac8fbfbffeb06a531bd9e49c"
+    },
+    {
+      "repo": "crypto-lab-hqc-timing",
+      "reviewed": "2026-11-08",
+      "pin": "e22f6e863ca081528dee5386ee0475f7568e1a18"
+    },
+    {
+      "repo": "crypto-lab-syndrome-hints",
+      "reviewed": "2026-11-08",
+      "pin": "f7584c7030cc2be425015e06ac3dad68163df106"
+    },
+    {
+      "repo": "crypto-lab-export-grade",
+      "reviewed": "2026-11-09",
+      "pin": "636ab1848edd109fb53ccc607b2a58d118671e9b"
+    },
+    {
+      "repo": "crypto-lab-shadow-vault",
+      "reviewed": "2026-11-09",
+      "pin": "448ff31fb58db06eea538ec22218797ab0ff570a"
+    },
+    {
+      "repo": "crypto-lab-stark-tower",
+      "reviewed": "2026-11-09",
+      "pin": "8a702cd8ce2254cd28f2364ca955a1128252c6c3"
+    },
+    {
+      "repo": "crypto-lab-silent-tally",
+      "reviewed": "2026-11-09",
+      "pin": "2736c8d933bcbf396b383d4b17a17440abef0cfd"
+    },
+    {
+      "repo": "crypto-lab-iron-serpent",
+      "reviewed": "2026-11-09",
+      "pin": "8443b0d1bf744ea56d0bd638dc8c9675d48fa9d0"
+    },
+    {
+      "repo": "crypto-lab-biham-lens",
+      "reviewed": "2026-11-09",
+      "pin": "a39d0ec5f6fe771c89c799f7d14dd330cbf0bb63"
+    },
+    {
+      "repo": "crypto-lab-babel-hash",
+      "reviewed": "2026-11-09",
+      "pin": "adbf59326f7dcbc7eb9f5c35de4db29a90366a1e"
+    },
+    {
+      "repo": "crypto-lab-rsa-educational",
+      "reviewed": "2026-11-09",
+      "pin": "16b04c5d5c984cffe9047a697262c09fb1543f11"
+    },
+    {
+      "repo": "crypto-lab-ec-point-arithmetic",
+      "reviewed": "2026-11-09",
+      "pin": "b11e51a9b6729afa05dcd2da31c3b667f260a85a"
+    },
+    {
+      "repo": "crypto-lab-format-ward",
+      "reviewed": "2026-11-09",
+      "pin": "c37f446cb7fe30d7b19a1779c5e839c5a2fce526"
+    },
+    {
+      "repo": "crypto-lab-mceliece-gate",
+      "reviewed": "2026-11-09",
+      "pin": "3aed228374acfd7ca66f297fe31f6e5264d59fb9"
+    },
+    {
+      "repo": "crypto-lab-frodo-vault",
+      "reviewed": "2026-11-09",
+      "pin": "b680ee200748cad1bcf615ccbf966573f91230e2"
+    },
+    {
+      "repo": "crypto-lab-commit-gate",
+      "reviewed": "2026-11-09",
+      "pin": "935f67a10e20629a4c4034c5d3061789028d7d8b"
+    },
+    {
+      "repo": "crypto-lab-isogeny-gate",
+      "reviewed": "2026-11-09",
+      "pin": "e99048ecc5edd228cc7918ed1a8edc677ac83e51"
+    },
+    {
+      "repo": "crypto-lab-aegis-gate",
+      "reviewed": "2026-11-09",
+      "pin": "03f5e7d5d49c3b58245a0c3b84c853581e3b0069"
+    },
+    {
+      "repo": "crypto-lab-elgamal-plain",
+      "reviewed": "2026-11-09",
+      "pin": "402b934e73fe4f54f85444fa92045fe8778846c7"
+    },
+    {
+      "repo": "crypto-lab-hqc-timing-break",
+      "reviewed": "2026-11-09",
+      "pin": "d34d2726e49be2cbb0b55a45637372739f4f7cf5"
+    },
+    {
+      "repo": "crypto-lab-e91",
+      "reviewed": "2026-11-09",
+      "pin": "4474423e9fb8c4f4187137e1f28f7bbbdd5d95e2"
+    },
+    {
+      "repo": "crypto-lab-hybrid-guide",
+      "reviewed": "2026-11-09",
+      "pin": "1d119c53ca3d2ef914bb3f9d9cba5144fa451ca1"
+    },
+    {
+      "repo": "crypto-lab-lwe-hints",
+      "reviewed": "2026-11-09",
+      "pin": "9b9c1c9e80c76c774b43d4f6dbd6a909362e165a"
+    },
+    {
+      "repo": "crypto-lab-bitcoin-script",
+      "reviewed": "2026-11-09",
+      "pin": "2f3b601e81e410b34276a79aaeadaeea9abf7380"
+    },
+    {
+      "repo": "crypto-lab-kem-trap",
+      "reviewed": "2026-11-09",
+      "pin": "c1fc7220c1d8fdd78a291c8b9241ecf628b38408"
+    },
+    {
+      "repo": "crypto-lab-nonce-collision",
+      "reviewed": "2026-11-09",
+      "pin": "27d12d1f91c4110a91e620f7a787ba4f779c5ff5"
+    },
+    {
+      "repo": "crypto-lab-hpke-envelope",
+      "reviewed": "2026-11-09",
+      "pin": "1d96ca16917a415022579917bec3dd2cf7845c96"
+    },
+    {
+      "repo": "crypto-lab-key-mirror",
+      "reviewed": "2026-11-09",
+      "pin": "685fea8173342bd66cb90e243daa70ae5d48816f"
+    },
+    {
+      "repo": "crypto-lab-frozen-heart",
+      "reviewed": "2026-11-09",
+      "pin": "7f9f7ba45f275871dfab67fd29044a1280304833"
+    },
+    {
+      "repo": "crypto-lab-credential-veil",
+      "reviewed": "2026-11-09",
+      "pin": "da517325c5071bd94927572851416e77b8e07ca5"
+    },
+    {
+      "repo": "crypto-lab-encrochat",
+      "reviewed": "2026-11-09",
+      "pin": "13a4c94dea9821a4ae0586966ce14205516b9008"
+    },
+    {
+      "repo": "crypto-lab-card-trick",
+      "reviewed": "2026-11-09",
+      "pin": "493a352c7f99a569019557901f3b5894e655d89c"
+    },
+    {
+      "repo": "crypto-lab-dp-noise",
+      "reviewed": "2026-11-09",
+      "pin": "b28e5629b05b326325fe39654defd1d0d8301b3e"
+    },
+    {
+      "repo": "crypto-lab-context-ward",
+      "reviewed": "2026-11-09",
+      "pin": "b986f0dc6c5ad356a9650d4f4b348944a405b411"
+    },
+    {
+      "repo": "crypto-lab-shelf-oracle",
+      "reviewed": "2026-11-09",
+      "pin": "1f091d1c42164cdc6c03be207ea94751cee5239f"
+    },
+    {
+      "repo": "crypto-lab-polynomial-forge",
+      "reviewed": "2026-11-09",
+      "pin": "41908e99ce11ad5943d485a062b0829fbd5a4b20"
+    },
+    {
+      "repo": "crypto-lab-masked-core",
+      "reviewed": "2026-11-09",
+      "pin": "ff207d327c0355dc6887cdba110efcb26e094b62"
+    },
+    {
+      "repo": "crypto-lab-sector-vault",
+      "reviewed": "2026-11-09",
+      "pin": "1550cab961e879e6b9a8534d78c8bfbd58326bcb"
+    },
+    {
+      "repo": "crypto-lab-proof-tally",
+      "reviewed": "2026-11-09",
+      "pin": "4607d2b5b760ea3c83ef7ca9c4be22f436db15a2"
+    },
+    {
+      "repo": "crypto-lab-ghost-commit",
+      "reviewed": "2026-11-09",
+      "pin": "5641f7abdb7c9a0f781778fabee7ed53c04b3c92"
+    },
+    {
+      "repo": "crypto-lab-covert-channel-studio",
+      "reviewed": "2026-11-09",
+      "pin": "34d9d7ac47e1251bb827f18c95487623a9e9988a"
+    },
+    {
+      "repo": "crypto-lab-sat-break",
+      "reviewed": "2026-11-09",
+      "pin": "bab6b492a429cba405127a60750f10acaf1f3703"
+    },
+    {
+      "repo": "crypto-lab-adaptor-gate",
+      "reviewed": "2026-11-09",
+      "pin": "dc51c24c8f2815d7600f3b14ab2997b2c3f33ec8"
+    },
+    {
+      "repo": "crypto-lab-locks-and-keys",
+      "reviewed": "2026-11-09",
+      "pin": "e8b8cd82e4ceded387049290b33b8a7862e412d8"
+    },
+    {
+      "repo": "crypto-lab-what-is-pqc",
+      "reviewed": "2026-11-09",
+      "pin": "837d42a45634b0958cfcc13db0a4d48d7c938295"
+    },
+    {
+      "repo": "crypto-lab-https-padlock",
+      "reviewed": "2026-11-09",
+      "pin": "9bcbd14523d7e342865023f1b83ea5ba174205d6"
+    },
+    {
+      "repo": "crypto-lab-good-randomness",
+      "reviewed": "2026-11-09",
+      "pin": "5c3e084712ffdb762053c9943cc69fe58364106b"
+    },
+    {
+      "repo": "crypto-lab-agreeing-in-public",
+      "reviewed": "2026-11-09",
+      "pin": "d237ec7eed0a84c998d2978662ce0cd755c00595"
+    },
+    {
+      "repo": "crypto-lab-wep-crack",
+      "reviewed": "2026-11-09",
+      "pin": "f1f393ab0d6577aa032466f2d7e68e5f3f11ac25"
+    },
+    {
+      "repo": "crypto-lab-prime-witness",
+      "reviewed": "2026-11-09",
+      "pin": "91a84f3951d68ffd950c62c9b84871d302bd2487"
+    },
+    {
+      "repo": "crypto-lab-log-forge",
+      "reviewed": "2026-11-09",
+      "pin": "d9496863b80c7e7f6daa5a4064bb9613875a1255"
+    },
+    {
+      "repo": "crypto-lab-dvd-scramble",
+      "reviewed": "2026-11-09",
+      "pin": "2e8e1a5aa53ef343f76e77645410cb05ec1e835a"
+    },
+    {
+      "repo": "crypto-lab-lattice-ibe",
+      "reviewed": "2026-11-09",
+      "pin": "4e9a55362a8211674f677f3a466730008854f03a"
+    },
+    {
+      "repo": "crypto-lab-anamorphic",
+      "reviewed": "2026-11-09",
+      "pin": "3ce0059c0b93f903dedc5293f2dd2bd9b58aebcd"
+    },
+    {
+      "repo": "crypto-lab-ratchet-wire",
+      "reviewed": "2026-11-10",
+      "pin": "5e3ee772a33f01834901c626975a53ae4117443f"
+    },
+    {
+      "repo": "crypto-lab-harvest-vault",
+      "reviewed": "2026-11-10",
+      "pin": "3eb39a801eb052b28b7c68857b3e8a1e073daa52"
+    },
+    {
+      "repo": "crypto-lab-psi-gate",
+      "reviewed": "2026-11-10",
+      "pin": "5bcb5047f751e93d3ac9515afc7363e76d8e2880"
+    },
+    {
+      "repo": "crypto-lab-bulletproofs",
+      "reviewed": "2026-11-10",
+      "pin": "6f89af9301ea5d578e56c50acf71e1c0e8445be7"
+    },
+    {
+      "repo": "crypto-lab-ssh-handshake",
+      "reviewed": "2026-11-10",
+      "pin": "ffb9388d0abb9e1dce30443fc9d8023be2c24668"
+    },
+    {
+      "repo": "crypto-lab-pake-gate",
+      "reviewed": "2026-11-10",
+      "pin": "8334867bc495b89e8712cdfd32abaf9f90f8015e"
+    },
+    {
+      "repo": "crypto-lab-blind-hello",
+      "reviewed": "2026-11-10",
+      "pin": "e1c914f898290ad05cdb8774bd5e89cbc3c93c20"
+    },
+    {
+      "repo": "crypto-lab-lattice-gentle",
+      "reviewed": "2026-11-10",
+      "pin": "3c83d969463d5f412b31e8a737f47d92b30a9f70"
+    },
+    {
+      "repo": "crypto-lab-fte",
+      "reviewed": "2026-11-10",
+      "pin": "53309aa266dc9080a33fba8d369f57ee92f574ac"
+    },
+    {
+      "repo": "crypto-lab-ggh-trapdoor",
+      "reviewed": "2026-11-10",
+      "pin": "1314ee76e99809044253c2c859c6380bc337d131"
+    },
+    {
+      "repo": "crypto-lab-mgm-mode",
+      "reviewed": "2026-11-10",
+      "pin": "91582981e27740987bba724a1408caf9e440bde1"
+    },
+    {
+      "repo": "crypto-lab-shamir-gate",
+      "reviewed": "2026-11-11",
+      "pin": "7a4d4381abfa28cbee5a52c24b0cd0ba21a0ff50"
+    },
+    {
+      "repo": "crypto-lab-hybrid-sign",
+      "reviewed": "2026-11-11",
+      "pin": "6e594bd8984b86cba827f1c772b019b4d871c682"
+    },
+    {
+      "repo": "crypto-lab-ckks-lab",
+      "reviewed": "2026-11-13",
+      "pin": "a8d1390cb3b8cae01ca0404c01e52ef56144ddf9"
+    },
+    {
+      "repo": "crypto-lab-lattice-fault",
+      "reviewed": "2026-11-13",
+      "pin": "7c2ad6b113bde9c519d5b4c413e3c46311ad09c2"
+    },
+    {
+      "repo": "crypto-lab-weak-curves",
+      "reviewed": "2026-11-15",
+      "pin": "02d9fcad76317e7656b3a266d46c5545f7fc068b"
+    },
+    {
+      "repo": "crypto-lab-tropical-exchange",
+      "reviewed": "2026-11-15",
+      "pin": "50094de8aa3faf4c25486b4ca23e8b7a3bf0c857"
+    },
+    {
+      "repo": "crypto-lab-dead-sea-cipher",
+      "reviewed": "2026-11-19",
+      "pin": "e7d269ec9460766d27feafd24982a99fd9a647fc"
+    },
+    {
+      "repo": "crypto-lab-pq-families",
+      "reviewed": "2026-11-19",
+      "pin": "77e32c2318227bca21994e94e91d5a28be1ef993"
+    },
+    {
+      "repo": "crypto-lab-collision-vault",
+      "reviewed": "2026-11-19",
+      "pin": "75c68956b99217debe82b0e04255fe89551257d3"
+    },
+    {
+      "repo": "crypto-lab-boolean-bench",
+      "reviewed": "2026-11-24",
+      "pin": "d34263b412b64daf37848b8e537e3af63087cf84"
+    },
+    {
+      "repo": "crypto-lab-consensus-arena",
+      "reviewed": "2026-11-24",
+      "pin": "d8eecc7596925fb80f3ae90ce39a74f5577f9774"
+    },
+    {
+      "repo": "crypto-lab-verifiable-ballot",
+      "reviewed": "2026-11-24",
+      "pin": "c5e48a0a65738b756a49d21b0f5b7d8366014774"
+    },
+    {
+      "repo": "crypto-lab-puf-gate",
+      "reviewed": "2026-11-24",
+      "pin": "2efc67d6f50188c85ca5179def9358a3a7d7bb21"
+    },
+    {
+      "repo": "crypto-lab-dilithium-seal",
+      "reviewed": "2026-12-01",
+      "pin": "44b4428b2cc2f6c547d81eb10879e27d8fca200b"
+    },
+    {
+      "repo": "crypto-lab-harvest-timeline",
+      "reviewed": "2026-12-01",
+      "pin": "38de5ee1e2aba1736ee94f9c1eb6362397bae637"
+    },
+    {
+      "repo": "crypto-lab-ciphertext-mirror",
+      "reviewed": "2026-12-01",
+      "pin": "551fbbc545339dc84b7454ac8ac7f077c2f99c7e"
+    },
+    {
+      "repo": "crypto-lab-key-exchange",
+      "reviewed": "2026-12-01",
+      "pin": "9c97f92614c5123d928d67f21eea61562a15b32a"
+    },
+    {
+      "repo": "crypto-lab-hidden-bit",
+      "reviewed": "2026-12-10",
+      "pin": "b70969fc88ded0ca8c983a9d1874f720072fbbd8"
+    },
+    {
+      "repo": "crypto-lab-vigenere-break",
+      "reviewed": "2026-12-11",
+      "pin": "a69b31dac043a7c56c0bb90780af4320daf3ea31"
+    },
+    {
+      "repo": "crypto-lab-salamander",
+      "reviewed": "2026-12-11",
+      "pin": "44d00717d10362f377720eb43cdb819e3975a92a"
+    },
+    {
+      "repo": "crypto-lab-enclave-breach",
+      "reviewed": "2026-12-11",
+      "pin": "ce37f8591cd1eb321812e7f69c07c04d7a9547af"
+    },
+    {
+      "repo": "crypto-lab-attribute-gate",
+      "reviewed": "2026-12-17",
+      "pin": "dfdffb460f3d97c60915421cd097bf254d679283"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **22 published lab pages**, with **64 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **27 published lab pages**, with **77 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -28,6 +28,11 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [pulse-chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/) | [266d936](https://github.com/systemslibrarian/crypto-lab-pulse-chain/commit/266d936b1b6fde7905ae8858ce0b32c1c06a1574) | 4 | [Observed 2026-12-21](evidence/pulse-chain-live.json) |
 | [bitcoin-script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/) | [ebfaf5f](https://github.com/systemslibrarian/crypto-lab-bitcoin-script/commit/ebfaf5fb3dd31119abe8a2475e4f408251e571df) | 2 | [Observed 2026-12-21](evidence/bitcoin-script-live.json) |
 | [ckks-lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/) | [022f107](https://github.com/systemslibrarian/crypto-lab-ckks-lab/commit/022f107ab059603306e4ffa9417bab487d0d3c8f) | 2 | [Observed 2026-12-21](evidence/ckks-lab-live.json) |
+| [agreeing-in-public](https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/) | [618fd61](https://github.com/systemslibrarian/crypto-lab-agreeing-in-public/commit/618fd613a6965507f98cceef81038bf330a516a1) | 1 | [Observed 2026-12-21](evidence/agreeing-in-public-live.json) |
+| [noise-to-numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) | [4d8e39d](https://github.com/systemslibrarian/crypto-lab-noise-to-numbers/commit/4d8e39db87ba234bbb1438ce2f44fc10deb3f4bc) | 3 | [Observed 2026-12-21](evidence/noise-to-numbers-live.json) |
+| [hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) | [27e93d1](https://github.com/systemslibrarian/crypto-lab-hqc-vault/commit/27e93d1c7780a8b53dac0148a0b5f9d89b1cf5d0) | 3 | [Observed 2026-12-21](evidence/hqc-vault-live.json) |
+| [bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) | [db234d7](https://github.com/systemslibrarian/crypto-lab-bulletproofs/commit/db234d71214ed7f9ec3358275a7345cbd28f246a) | 2 | [Observed 2026-12-21](evidence/bulletproofs-live.json) |
+| [oblivious-shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/) | [2f4b7b6](https://github.com/systemslibrarian/crypto-lab-oblivious-shelf/commit/2f4b7b6e27d3f0bee2fc7c9b5d5b5c619ed828cf) | 4 | [Observed 2026-12-21](evidence/oblivious-shelf-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -47,41 +52,43 @@ Bitcoin Script adds RFC/FIPS DOI links and official BIP 66/341 references. A nar
 
 Remaining inventory entries are outstanding. This checkpoint does not mark the full Challenge, Further reading or Accuracy rollout complete.
 
-## Remaining bibliography and interface inventory
+This pass plans bibliographic/interface maintenance for 49 eligible labs. 22 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 
-- [agreeing-in-public](https://github.com/systemslibrarian/crypto-lab-agreeing-in-public)
+The separate [catalog source-review blocker](catalog-review-blocker.md) records the automated check that still requires substantive reviews. DOI maintenance does not refresh those source-review pins.
+
+## Remaining planned bibliography and interface work
+
 - [anamorphic](https://github.com/systemslibrarian/crypto-lab-anamorphic)
 - [blind-oracle](https://github.com/systemslibrarian/crypto-lab-blind-oracle)
-- [boolean-bench](https://github.com/systemslibrarian/crypto-lab-boolean-bench)
-- [bulletproofs](https://github.com/systemslibrarian/crypto-lab-bulletproofs)
 - [clock-arithmetic](https://github.com/systemslibrarian/crypto-lab-clock-arithmetic)
-- [collision-vault](https://github.com/systemslibrarian/crypto-lab-collision-vault)
 - [confirmer-signatures](https://github.com/systemslibrarian/crypto-lab-confirmer-signatures)
-- [encrochat](https://github.com/systemslibrarian/crypto-lab-encrochat)
-- [frodo-vault](https://github.com/systemslibrarian/crypto-lab-frodo-vault)
 - [gg20-wallet](https://github.com/systemslibrarian/crypto-lab-gg20-wallet)
-- [hawk](https://github.com/systemslibrarian/crypto-lab-hawk)
-- [hqc-vault](https://github.com/systemslibrarian/crypto-lab-hqc-vault)
 - [hybrid-pqc](https://github.com/systemslibrarian/crypto-lab-hybrid-pqc)
 - [icy-dvrf](https://github.com/systemslibrarian/crypto-lab-icy-dvrf)
 - [iron-serpent](https://github.com/systemslibrarian/crypto-lab-iron-serpent)
-- [isogeny-atlas](https://github.com/systemslibrarian/crypto-lab-isogeny-atlas)
 - [j-uniward](https://github.com/systemslibrarian/crypto-lab-j-uniward)
 - [kpqc-pair](https://github.com/systemslibrarian/crypto-lab-kpqc-pair)
 - [lattice-builder](https://github.com/systemslibrarian/crypto-lab-lattice-builder)
 - [lightweight-bench](https://github.com/systemslibrarian/crypto-lab-lightweight-bench)
 - [mayo-seal](https://github.com/systemslibrarian/crypto-lab-mayo-seal)
-- [misty-lens](https://github.com/systemslibrarian/crypto-lab-misty-lens)
-- [noise-to-numbers](https://github.com/systemslibrarian/crypto-lab-noise-to-numbers)
-- [oblivious-shelf](https://github.com/systemslibrarian/crypto-lab-oblivious-shelf)
-- [point-ledger](https://github.com/systemslibrarian/crypto-lab-point-ledger)
 - [pq-families](https://github.com/systemslibrarian/crypto-lab-pq-families)
 - [quantum-vault-kpqc](https://github.com/systemslibrarian/crypto-lab-quantum-vault-kpqc)
 - [rank-metric](https://github.com/systemslibrarian/crypto-lab-rank-metric)
 - [scloud-vault](https://github.com/systemslibrarian/crypto-lab-scloud-vault)
 - [shelf-oracle](https://github.com/systemslibrarian/crypto-lab-shelf-oracle)
-- [sleeve-check](https://github.com/systemslibrarian/crypto-lab-sleeve-check)
 - [tc26-pair](https://github.com/systemslibrarian/crypto-lab-tc26-pair)
 - [threshold-mldsa](https://github.com/systemslibrarian/crypto-lab-threshold-mldsa)
 - [vdf](https://github.com/systemslibrarian/crypto-lab-vdf)
 - [zk-arena](https://github.com/systemslibrarian/crypto-lab-zk-arena)
+
+## Held or excluded from this pass
+
+- [boolean-bench](https://github.com/systemslibrarian/crypto-lab-boolean-bench): Core is cryptanalytic S-box property analysis.
+- [collision-vault](https://github.com/systemslibrarian/crypto-lab-collision-vault): Core is cryptographic collision attacks.
+- [encrochat](https://github.com/systemslibrarian/crypto-lab-encrochat): Attack-reconstruction lab outside the current constructive-reference pass.
+- [frodo-vault](https://github.com/systemslibrarian/crypto-lab-frodo-vault): Existing repository hold: do not modify Frodo Vault.
+- [hawk](https://github.com/systemslibrarian/crypto-lab-hawk): Current rollout centers key-recovery research.
+- [isogeny-atlas](https://github.com/systemslibrarian/crypto-lab-isogeny-atlas): Core includes mathematical attack and hardness/resource estimates.
+- [misty-lens](https://github.com/systemslibrarian/crypto-lab-misty-lens): Core executes a cryptanalytic related-key attack.
+- [point-ledger](https://github.com/systemslibrarian/crypto-lab-point-ledger): Core is quantum attack/resource and hardness estimates.
+- [sleeve-check](https://github.com/systemslibrarian/crypto-lab-sleeve-check): Core is reconstruction from recovered cryptographic constants.

@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:01:56.173Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/",
+  "filesMatched": 3,
+  "htmlSha256": "4d5926b5f2a203b1a2fad697e12b7a44d83deae16fd8d53245ef1222587363f0",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:53:48.500Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-reshare-circle/",
+  "filesMatched": 3,
+  "htmlSha256": "99d39957517fa5c829b0fa303551fde94027911587b5af8f15ab63d193ecf1d6",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

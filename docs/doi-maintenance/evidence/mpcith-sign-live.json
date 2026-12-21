@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:54:57.378Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-mpcith-sign/",
+  "filesMatched": 3,
+  "htmlSha256": "5a2cfe61df65e9ee86c6c8da389444561c670f7db43f9a65e65daf7144922c0a",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

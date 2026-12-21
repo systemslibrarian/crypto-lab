@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:02:51.463Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-schnorr-forge/assets/index-DbYcaFo_.js",
+      "sha256": "f07d4efcbe2ca8ac0199b755574cb08d7da9da75555c46ba5b1a388c0ac4dc49"
+    },
+    {
+      "path": "/crypto-lab-schnorr-forge/assets/index-BGA70b48.css",
+      "sha256": "406fc8ccaeec9e6fd12cfda2a516372fdeb77874464d6b7e9bfd3132b5351580"
+    }
+  ],
+  "htmlSha256": "a06259170c08cb5e90d644cca85b4f505405a0ac85085ea7ead53fd3f560eeb0",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

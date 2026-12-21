@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:53:35.930Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ibe-gate/",
+  "filesMatched": 3,
+  "htmlSha256": "76bb6baa5bff8cb7a5938139eb6cce80f7817af003c30d6a918978dc743b4068",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

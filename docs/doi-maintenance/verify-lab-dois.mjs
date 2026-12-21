@@ -13,13 +13,17 @@ const response=await fetch(base,{cache:'no-store'});
 assert.equal(response.status,200);
 assert.equal(sha(Buffer.from(await response.arrayBuffer())),sha(html),'Published HTML differs from the tested build');
 const assets=[...new Set([...html.toString().matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)].map(match=>match[1]))];
+const matchedAssets=[];
 for(const path of assets){
  const remote=await fetch(new URL(path,base),{cache:'no-store'});
  assert.equal(remote.status,200);
  const relative=path.slice(path.indexOf('/assets/')+1);
- assert.equal(sha(Buffer.from(await remote.arrayBuffer())),sha(await readFile(resolve(root,buildDirectory,relative))),'Asset mismatch: '+path);
+ const remoteBytes=Buffer.from(await remote.arrayBuffer());
+ const localBytes=await readFile(resolve(root,buildDirectory,relative));
+ assert.equal(sha(remoteBytes),sha(localBytes),'Asset mismatch: '+path);
+ matchedAssets.push({path,sha256:sha(localBytes)});
 }
-const report={checkedUtc:new Date().toISOString(),url:base,filesMatched:assets.length+1,htmlSha256:sha(html),doiCount:records.length,widths:[]};
+const report={checkedUtc:new Date().toISOString(),url:base,filesMatched:assets.length+1,assets:matchedAssets,htmlSha256:sha(html),doiCount:records.length,widths:[]};
 const browser=await chromium.launch({headless:true});
 try{
  for(const width of [1280,390,320]){

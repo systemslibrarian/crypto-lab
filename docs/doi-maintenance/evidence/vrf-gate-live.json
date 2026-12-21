@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:48:19.437Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/",
+  "filesMatched": 3,
+  "htmlSha256": "a1b367a65c83ac86a16ad727937a16bc6ba615dc9ae257fecde76e7c50afbf4f",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

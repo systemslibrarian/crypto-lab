@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:56:35.859Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-lthash/",
+  "filesMatched": 3,
+  "htmlSha256": "8e85455faa0df710f56e29c248a16319ba805a37e3e5d6e786596a0c733fbd3b",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

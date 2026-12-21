@@ -1,0 +1,36 @@
+{
+  "checkedUtc": "2026-12-21T14:02:25.199Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ed25519-forge/",
+  "filesMatched": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-ed25519-forge/assets/index-BaPCAF57.js",
+      "sha256": "ca3b76e655cb5b75253584e78157c710d83d701e2bed70f91a5cfc45029fbb61"
+    }
+  ],
+  "htmlSha256": "a2e24dbc5b249530a4f84529ed58419fd51e1f86a07805ae696e44fdaded428f",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:57:42.426Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-elgamal-plain/",
+  "filesMatched": 3,
+  "htmlSha256": "7174fd25652a01ebc65028d3e55ec29f68beffa0e86ccf56c089067b66a39e41",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

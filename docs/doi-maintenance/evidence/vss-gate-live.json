@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:51:48.511Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/",
+  "filesMatched": 3,
+  "htmlSha256": "4cf077b6f31891832d53029248b3b684fcb8ee322c8258863ae1bf8cc2d00b12",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

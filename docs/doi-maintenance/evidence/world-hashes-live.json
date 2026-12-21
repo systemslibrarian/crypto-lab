@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:48:57.067Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/",
+  "filesMatched": 3,
+  "htmlSha256": "5c758861dd315b55e24939352fe8bd4e5e99e2ed6790f06a05a4a9f2be351192",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

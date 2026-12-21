@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:49:58.132Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-attestation-gate/",
+  "filesMatched": 3,
+  "htmlSha256": "f71fa2bd5cff361f570f8af723583c8f16ca1413220c5d7e93b8a69c4b7121d4",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

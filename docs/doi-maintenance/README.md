@@ -1,8 +1,8 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **85 published lab pages**, with **221 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **95 published lab pages**, with **245 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
-**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 85 additional live-verified reference updates and 126 outstanding labs. The original 49-lab pass is one batch within this target.
+**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 95 additional live-verified reference updates and 116 outstanding labs. The original 49-lab pass is one batch within this target.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -93,6 +93,16 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [x3dh-wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) | [9c10863](https://github.com/systemslibrarian/crypto-lab-x3dh-wire/commit/9c1086385c49fac6d692892d8a68da44527a05ad) | 2 | [Observed 2026-12-21](evidence/x3dh-wire-live.json) |
 | [ake-ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) | [811b93a](https://github.com/systemslibrarian/crypto-lab-ake-ladder/commit/811b93ac9e77c7559e1028dce714a5d483d2bc21) | 3 | [Observed 2026-12-21](evidence/ake-ladder-live.json) |
 | [quantum-entropy](https://systemslibrarian.github.io/crypto-lab-quantum-entropy/) | [6603232](https://github.com/systemslibrarian/crypto-lab-quantum-entropy/commit/6603232656b42ca2cc9bd5a552b8b610c23880ab) | 3 | [Observed 2026-12-21](evidence/quantum-entropy-live.json) |
+| [ratchet-wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) | [60bcb9e](https://github.com/systemslibrarian/crypto-lab-ratchet-wire/commit/60bcb9e06adb30bf0dc6805f02b3007659409884) | 3 | [Observed 2026-12-21](evidence/ratchet-wire-live.json) |
+| [merkle-proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/) | [cb199e5](https://github.com/systemslibrarian/crypto-lab-merkle-proofs/commit/cb199e5812a063fc76507c05be15e783c7ae638c) | 2 | [Observed 2026-12-21](evidence/merkle-proofs-live.json) |
+| [merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) | [51a2b5f](https://github.com/systemslibrarian/crypto-lab-merkle-vault/commit/51a2b5f1555edbfa313608eb5f3d6f9e8083c974) | 2 | [Observed 2026-12-21](evidence/merkle-vault-live.json) |
+| [hybrid-wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) | [88c56b9](https://github.com/systemslibrarian/crypto-lab-hybrid-wire/commit/88c56b939beaa9ee565e75313bffd317629fa6f6) | 4 | [Observed 2026-12-21](evidence/hybrid-wire-live.json) |
+| [harvest-timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) | [0c12b56](https://github.com/systemslibrarian/crypto-lab-harvest-timeline/commit/0c12b561384fad566511fc4f6efebe5484362b65) | 2 | [Observed 2026-12-21](evidence/harvest-timeline-live.json) |
+| [harvest-vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) | [e392d0b](https://github.com/systemslibrarian/crypto-lab-harvest-vault/commit/e392d0b7fabeb0ed45baceb0b6fee1c92465ad07) | 3 | [Observed 2026-12-21](evidence/harvest-vault-live.json) |
+| [ipsec-ike](https://systemslibrarian.github.io/crypto-lab-ipsec-ike/) | [241f9ed](https://github.com/systemslibrarian/crypto-lab-ipsec-ike/commit/241f9ed8f01a41c4fe900b0ebe7cc6094b2c7e20) | 3 | [Observed 2026-12-21](evidence/ipsec-ike-live.json) |
+| [tesla-broadcast](https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/) | [e363f0c](https://github.com/systemslibrarian/crypto-lab-tesla-broadcast/commit/e363f0c2d2c2399147052b3d782090af62966ea9) | 3 | [Observed 2026-12-21](evidence/tesla-broadcast-live.json) |
+| [bb84](https://systemslibrarian.github.io/crypto-lab-bb84/) | [5d1a238](https://github.com/systemslibrarian/crypto-lab-bb84/commit/5d1a23849ba3064f3fc876bce5efe303bcc92749) | 1 | [Observed 2026-12-21](evidence/bb84-live.json) |
+| [e91](https://systemslibrarian.github.io/crypto-lab-e91/) | [86ca1ac](https://github.com/systemslibrarian/crypto-lab-e91/commit/86ca1ac866ff0bcf098b05571b1af38caebaefe7) | 1 | [Observed 2026-12-21](evidence/e91-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -125,8 +135,14 @@ These repository updates are not counted as live-verified.
 | [shelf-oracle](https://github.com/systemslibrarian/crypto-lab-shelf-oracle/commit/d3c023b2be0d6b3cb7e53ffccdcc43ed6feffabc) | [Existing Challenge gate blocks publication](https://github.com/systemslibrarian/crypto-lab-shelf-oracle/actions/runs/50797566774) |
 | [key-mirror](https://github.com/systemslibrarian/crypto-lab-key-mirror/commit/b54d2a751619d45d036bdb064d634c9b0b965a72) | Existing page-copy baseline blocks publication |
 | [rekey-relay](https://github.com/systemslibrarian/crypto-lab-rekey-relay/commit/c91143e48fd3722f85c36487d95e94f172236c04) | Existing Challenge gate blocks publication |
-| [ratchet-wire](https://github.com/systemslibrarian/crypto-lab-ratchet-wire/commit/60bcb9e06adb30bf0dc6805f02b3007659409884) | Pushed; deployment and live checks pending |
-| [merkle-proofs](https://github.com/systemslibrarian/crypto-lab-merkle-proofs/commit/cb199e5812a063fc76507c05be15e783c7ae638c) | Pushed; deployment and live checks pending |
+| [hybrid-guide](https://github.com/systemslibrarian/crypto-lab-hybrid-guide/commit/3300b86f61bc594b2cb9c148e6d4006dcf5b98e6) | Existing page-copy baseline blocks publication |
+| [attestation-gate](https://github.com/systemslibrarian/crypto-lab-attestation-gate/commit/c9379aefdf922510badad450d407e5c05024800a) | Pushed; deployment and live checks pending |
+| [protocol-compose](https://github.com/systemslibrarian/crypto-lab-protocol-compose/commit/79d1595820fbd98b8328bdd4cb0a5ab43dbe9070) | Existing Challenge gate blocks publication |
+| [aegis-gate](https://github.com/systemslibrarian/crypto-lab-aegis-gate/commit/2c46893c973c31e28f80ea2b95e89959d07da888) | Existing Challenge gate blocks publication |
+| [vrf-gate](https://github.com/systemslibrarian/crypto-lab-vrf-gate/commit/0e6b436a01f62f4c9f2fd7605a4b4abec16ab17e) | Pushed; deployment and live checks pending |
+| [lattice-gentle](https://github.com/systemslibrarian/crypto-lab-lattice-gentle/commit/1118e3696f240d9bac2a355728b0644be05d47f4) | Pushed; deployment and live checks pending |
+| [exposure-notification](https://github.com/systemslibrarian/crypto-lab-exposure-notification/commit/e4dbc2926e0140313a9e4a79bcc8e679eb19baea) | Pushed; deployment and live checks pending |
+| [world-hashes](https://github.com/systemslibrarian/crypto-lab-world-hashes/commit/1c3868b562202c5bb81d7e7bc01ba7bfd90ffd9b) | Pushed; deployment and live checks pending |
 
 The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 1 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 

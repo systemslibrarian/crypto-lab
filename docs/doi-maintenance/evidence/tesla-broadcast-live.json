@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:44:14.248Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/",
+  "filesMatched": 3,
+  "htmlSha256": "f08fde68b0816137adaadba81c13bb2f34a3b8ffbdd325b9cf69f889381bd131",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

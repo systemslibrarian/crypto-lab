@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:37:18.144Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-wire/",
+  "filesMatched": 3,
+  "htmlSha256": "a12c93194d9dd904d79394e2ed263b621fb8086b8b5cfab6c95c00f86d418427",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

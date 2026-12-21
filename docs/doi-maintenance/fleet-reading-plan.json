@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T13:32:08.518134+00:00",
+  "updatedUtc": "2026-12-21T13:47:01.804369+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -1008,9 +1008,9 @@
       "repo": "crypto-lab-protocol-compose",
       "title": "Protocol Compose",
       "url": "https://systemslibrarian.github.io/crypto-lab-protocol-compose/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-blocked",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "79d1595820fbd98b8328bdd4cb0a5ab43dbe9070",
       "hold": null
     },
     {
@@ -1188,9 +1188,9 @@
       "repo": "crypto-lab-tesla-broadcast",
       "title": "TESLA Broadcast",
       "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "e363f0c2d2c2399147052b3d782090af62966ea9",
       "hold": null
     },
     {
@@ -1251,9 +1251,9 @@
       "repo": "crypto-lab-vrf-gate",
       "title": "VRF Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "0e6b436a01f62f4c9f2fd7605a4b4abec16ab17e",
       "hold": null
     },
     {
@@ -1278,9 +1278,9 @@
       "repo": "crypto-lab-world-hashes",
       "title": "World Hashes",
       "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "1c3868b562202c5bb81d7e7bc01ba7bfd90ffd9b",
       "hold": null
     },
     {
@@ -1314,9 +1314,9 @@
       "repo": "crypto-lab-aegis-gate",
       "title": "AEGIS Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-aegis-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-blocked",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "2c46893c973c31e28f80ea2b95e89959d07da888",
       "hold": null
     },
     {
@@ -1359,9 +1359,9 @@
       "repo": "crypto-lab-lattice-gentle",
       "title": "Lattice Gentle",
       "url": "https://systemslibrarian.github.io/crypto-lab-lattice-gentle/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "1118e3696f240d9bac2a355728b0644be05d47f4",
       "hold": null
     },
     {
@@ -1377,7 +1377,7 @@
       "repo": "crypto-lab-merkle-proofs",
       "title": "Merkle Proofs",
       "url": "https://systemslibrarian.github.io/crypto-lab-merkle-proofs/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "cb199e5812a063fc76507c05be15e783c7ae638c",
       "hold": null
@@ -1386,9 +1386,9 @@
       "repo": "crypto-lab-merkle-vault",
       "title": "Merkle Vault",
       "url": "https://systemslibrarian.github.io/crypto-lab-merkle-vault/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "51a2b5f1555edbfa313608eb5f3d6f9e8083c974",
       "hold": null
     },
     {
@@ -1530,18 +1530,18 @@
       "repo": "crypto-lab-attestation-gate",
       "title": "Attestation Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-attestation-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "c9379aefdf922510badad450d407e5c05024800a",
       "hold": null
     },
     {
       "repo": "crypto-lab-bb84",
       "title": "BB84",
       "url": "https://systemslibrarian.github.io/crypto-lab-bb84/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "5d1a23849ba3064f3fc876bce5efe303bcc92749",
       "hold": null
     },
     {
@@ -1602,9 +1602,9 @@
       "repo": "crypto-lab-e91",
       "title": "E91",
       "url": "https://systemslibrarian.github.io/crypto-lab-e91/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "86ca1ac866ff0bcf098b05571b1af38caebaefe7",
       "hold": null
     },
     {
@@ -1620,9 +1620,9 @@
       "repo": "crypto-lab-exposure-notification",
       "title": "Exposure Notification",
       "url": "https://systemslibrarian.github.io/crypto-lab-exposure-notification/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "e4dbc2926e0140313a9e4a79bcc8e679eb19baea",
       "hold": null
     },
     {
@@ -1647,18 +1647,18 @@
       "repo": "crypto-lab-harvest-timeline",
       "title": "Harvest Timeline",
       "url": "https://systemslibrarian.github.io/crypto-lab-harvest-timeline/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "0c12b561384fad566511fc4f6efebe5484362b65",
       "hold": null
     },
     {
       "repo": "crypto-lab-harvest-vault",
       "title": "Harvest Vault",
       "url": "https://systemslibrarian.github.io/crypto-lab-harvest-vault/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "e392d0b7fabeb0ed45baceb0b6fee1c92465ad07",
       "hold": null
     },
     {
@@ -1674,9 +1674,9 @@
       "repo": "crypto-lab-hybrid-guide",
       "title": "Hybrid Guide",
       "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-guide/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-blocked",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "3300b86f61bc594b2cb9c148e6d4006dcf5b98e6",
       "hold": null
     },
     {
@@ -1692,9 +1692,9 @@
       "repo": "crypto-lab-hybrid-wire",
       "title": "Hybrid Wire",
       "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-wire/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "88c56b939beaa9ee565e75313bffd317629fa6f6",
       "hold": null
     },
     {
@@ -1710,9 +1710,9 @@
       "repo": "crypto-lab-ipsec-ike",
       "title": "IPsec / IKE",
       "url": "https://systemslibrarian.github.io/crypto-lab-ipsec-ike/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "241f9ed8f01a41c4fe900b0ebe7cc6094b2c7e20",
       "hold": null
     },
     {
@@ -1791,7 +1791,7 @@
       "repo": "crypto-lab-ratchet-wire",
       "title": "Ratchet Wire",
       "url": "https://systemslibrarian.github.io/crypto-lab-ratchet-wire/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "60bcb9e06adb30bf0dc6805f02b3007659409884",
       "hold": null

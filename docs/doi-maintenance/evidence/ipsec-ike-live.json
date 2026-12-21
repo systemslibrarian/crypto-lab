@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:42:15.962Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ipsec-ike/",
+  "filesMatched": 3,
+  "htmlSha256": "459654f550c9c5de0695503d2ad80c898bfd8ecb4c7719d5ec527bf3f19c0496",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

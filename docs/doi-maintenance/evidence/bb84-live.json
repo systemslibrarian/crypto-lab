@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:45:42.019Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-bb84/",
+  "filesMatched": 3,
+  "htmlSha256": "c19744e554bc615ee9d0b8cb969ade5a8a64696af2e6103872c91753754f7a31",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

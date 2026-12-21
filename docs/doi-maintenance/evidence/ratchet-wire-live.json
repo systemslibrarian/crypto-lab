@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:37:12.592Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ratchet-wire/",
+  "filesMatched": 3,
+  "htmlSha256": "054d199b82935f9d1474511d213ad9e1ad5e12efe4a1be328c891a24b82ecf28",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

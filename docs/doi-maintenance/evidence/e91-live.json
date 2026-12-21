@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:44:19.725Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-e91/",
+  "filesMatched": 3,
+  "htmlSha256": "257a7cf2c3bc365fc53b10e26cc759b600dd3720d43c2425903e7ff2cb779812",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

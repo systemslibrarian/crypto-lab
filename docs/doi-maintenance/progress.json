@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T13:32:21.811007+00:00",
+  "updatedUtc": "2026-12-21T13:47:03.226644+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 85,
-  "citationEntries": 221,
+  "liveVerifiedLabs": 95,
+  "citationEntries": 245,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -3341,6 +3341,355 @@
           "year": 2025
         }
       ]
+    },
+    {
+      "repo": "crypto-lab-ratchet-wire",
+      "commit": "60bcb9e06adb30bf0dc6805f02b3007659409884",
+      "doiCount": 3,
+      "paperCount": 4,
+      "functionalTests": 13,
+      "browserTests": 6,
+      "browserScope": "Three viewport bibliography checks plus the original passive page-copy comparison in Chromium, Firefox and WebKit; full added citation/link assertions precede exclusion of only the new section.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (ws) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50811750893,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ratchet-wire/",
+      "liveCheckedUtc": "2026-12-21T13:37:12.592Z",
+      "evidence": "evidence/ratchet-wire-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC7748",
+          "catalogId": "CL18696",
+          "title": "Elliptic Curves for Security",
+          "year": "2016"
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": [
+            "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+          ],
+          "year": 2010
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        }
+      ],
+      "appPath": "ratchet-wire",
+      "otherReferences": [
+        {
+          "identifier": null,
+          "doi": null,
+          "catalogId": "CL18655",
+          "label": "Double Ratchet specification",
+          "citation": "Trevor Perrin (ed.), Moxie Marlinspike, Rolfe Schmidt (revision 3+). The Double Ratchet Algorithm. Revision 4, 2025-11-04.",
+          "title": "The Double Ratchet Algorithm",
+          "authors": [
+            "Moxie Marlinspike",
+            "Rolfe Schmidt"
+          ],
+          "date": "2025-11-04",
+          "dateKind": null,
+          "year": null,
+          "version": 4,
+          "titlePageDate": null,
+          "officialSource": "https://signal.org/docs/specifications/doubleratchet/",
+          "noDoiReason": "No DOI is displayed for the cited specification; its official source and revision metadata are retained.",
+          "editionNote": "Official revision 4 metadata checked; bytes of the catalog’s stored copy were not compared."
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-merkle-proofs",
+      "commit": "cb199e5812a063fc76507c05be15e783c7ae638c",
+      "doiCount": 2,
+      "paperCount": 2,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (vite) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50811899034,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-merkle-proofs/",
+      "liveCheckedUtc": "2026-12-21T13:33:50.706Z",
+      "evidence": "evidence/merkle-proofs-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC6962",
+          "catalogId": "CL30825",
+          "title": "Certificate Transparency",
+          "year": 2013
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-merkle-vault",
+      "commit": "51a2b5f1555edbfa313608eb5f3d6f9e8083c974",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50812020491,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-merkle-vault/",
+      "liveCheckedUtc": "2026-12-21T13:35:02.337Z",
+      "evidence": "evidence/merkle-vault-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC6962",
+          "catalogId": "CL30825",
+          "title": "Certificate Transparency",
+          "year": 2013
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-hybrid-wire",
+      "commit": "88c56b939beaa9ee565e75313bffd317629fa6f6",
+      "doiCount": 4,
+      "paperCount": 4,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50812400711,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-wire/",
+      "liveCheckedUtc": "2026-12-21T13:37:18.144Z",
+      "evidence": "evidence/hybrid-wire-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.17487/RFC7748",
+          "catalogId": "CL18696",
+          "title": "Elliptic Curves for Security",
+          "year": "2016"
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": [
+            "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+          ],
+          "year": 2010
+        },
+        {
+          "doi": "10.17487/RFC10024",
+          "catalogId": "CL18895",
+          "title": "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
+          "year": 2026
+        }
+      ],
+      "appPath": "demos/hybrid-wire"
+    },
+    {
+      "repo": "crypto-lab-harvest-timeline",
+      "commit": "0c12b561384fad566511fc4f6efebe5484362b65",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 4,
+      "browserScope": "Three viewport bibliography checks and one passive original-copy test, including complete added citation assertions and the renamed policy-source heading. Saved snapshot values unchanged.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (ws) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50813338624,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-harvest-timeline/",
+      "liveCheckedUtc": "2026-12-21T13:44:09.351Z",
+      "evidence": "evidence/harvest-timeline-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.IR.8547",
+          "catalogId": "CL13074",
+          "title": "Transition to Post-Quantum Cryptography Standards",
+          "year": 2026
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-harvest-vault",
+      "commit": "e392d0b7fabeb0ed45baceb0b6fee1c92465ad07",
+      "doiCount": 3,
+      "paperCount": 3,
+      "browserTests": 4,
+      "browserScope": "Three viewport bibliography checks and one passive original-copy test, including complete added citation and DOI assertions. Saved snapshot values unchanged.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50814008005,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-harvest-vault/",
+      "liveCheckedUtc": "2026-12-21T13:45:37.490Z",
+      "evidence": "evidence/harvest-vault-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.IR.8547",
+          "catalogId": "CL13074",
+          "title": "Transition to Post-Quantum Cryptography Standards",
+          "year": 2026
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": [
+            "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+          ],
+          "year": 2010
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-38D",
+          "catalogId": "CL11469",
+          "title": [
+            "Recommendation for block cipher modes of operation :"
+          ],
+          "year": 2007
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-ipsec-ike",
+      "commit": "241f9ed8f01a41c4fe900b0ebe7cc6094b2c7e20",
+      "doiCount": 3,
+      "paperCount": 3,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50813061342,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ipsec-ike/",
+      "liveCheckedUtc": "2026-12-21T13:42:15.962Z",
+      "evidence": "evidence/ipsec-ike-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC7296",
+          "catalogId": null,
+          "title": "Internet Key Exchange Protocol Version 2 (IKEv2)",
+          "year": 2014
+        },
+        {
+          "doi": "10.17487/RFC4301",
+          "catalogId": null,
+          "title": "Security Architecture for the Internet Protocol",
+          "year": 2005
+        },
+        {
+          "doi": "10.17487/RFC4106",
+          "catalogId": null,
+          "title": "The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP)",
+          "year": 2005
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-tesla-broadcast",
+      "commit": "e363f0c2d2c2399147052b3d782090af62966ea9",
+      "doiCount": 3,
+      "paperCount": 3,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50813516895,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/",
+      "liveCheckedUtc": "2026-12-21T13:44:14.248Z",
+      "evidence": "evidence/tesla-broadcast-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC4082",
+          "catalogId": null,
+          "title": "Timed Efficient Stream Loss-Tolerant Authentication (TESLA): Multicast Source Authentication Transform Introduction",
+          "year": 2005
+        },
+        {
+          "doi": "10.17487/RFC2104",
+          "catalogId": "CL20103",
+          "title": "HMAC: Keyed-Hashing for Message Authentication",
+          "year": 1997
+        },
+        {
+          "doi": "10.17487/RFC8032",
+          "catalogId": "CL18623",
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "year": 2017
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-bb84",
+      "commit": "5d1a23849ba3064f3fc876bce5efe303bcc92749",
+      "doiCount": 1,
+      "paperCount": 1,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50813673709,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bb84/",
+      "liveCheckedUtc": "2026-12-21T13:45:42.019Z",
+      "evidence": "evidence/bb84-live.json",
+      "papers": [
+        {
+          "doi": "10.1016/j.tcs.2014.05.025",
+          "catalogId": "CL21360",
+          "title": "Quantum cryptography: Public key distribution and coin tossing",
+          "year": 2014
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-e91",
+      "commit": "86ca1ac866ff0bcf098b05571b1af38caebaefe7",
+      "doiCount": 1,
+      "paperCount": 1,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50813753134,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-e91/",
+      "liveCheckedUtc": "2026-12-21T13:44:19.725Z",
+      "evidence": "evidence/e91-live.json",
+      "papers": [
+        {
+          "doi": "10.1103/physrevlett.67.661",
+          "catalogId": "CL30891",
+          "title": "Quantum cryptography based on Bell’s theorem",
+          "year": 1991
+        }
+      ]
     }
   ],
   "remainingInventory": [
@@ -3422,13 +3771,46 @@
       "blocker": "Existing claims gate fails expecting RETIRED after editing an unencrypted initial message. No student exercise or related cryptographic gate changes made."
     },
     {
-      "repo": "crypto-lab-ratchet-wire",
-      "commit": "60bcb9e06adb30bf0dc6805f02b3007659409884",
+      "repo": "crypto-lab-hybrid-guide",
+      "commit": "3300b86f61bc594b2cb9c148e6d4006dcf5b98e6",
+      "status": "blocked-by-existing-copy-snapshot",
+      "blocker": "The combined existing page-copy and cryptographic exhibit gate rejects the added bibliography and renamed policy-source heading. Saved snapshot values and exhibit assertions remain unchanged; no further changes to that gate."
+    },
+    {
+      "repo": "crypto-lab-attestation-gate",
+      "commit": "c9379aefdf922510badad450d407e5c05024800a",
       "status": "pushed-awaiting-live-verification"
     },
     {
-      "repo": "crypto-lab-merkle-proofs",
-      "commit": "cb199e5812a063fc76507c05be15e783c7ae638c",
+      "repo": "crypto-lab-protocol-compose",
+      "commit": "79d1595820fbd98b8328bdd4cb0a5ab43dbe9070",
+      "status": "blocked-by-existing-challenge-gate",
+      "blocker": "Existing composition/attack teaching-copy assertion fails in the standard test suite (expected a named attack, observed cipher-suite explanatory copy). No related gate or cryptographic exercise changes made."
+    },
+    {
+      "repo": "crypto-lab-aegis-gate",
+      "commit": "2c46893c973c31e28f80ea2b95e89959d07da888",
+      "status": "blocked-by-existing-challenge-gate",
+      "blocker": "Existing nonce-reuse exercise assertion expects earlier leakage wording while the current lesson reports different observed-run wording. No changes made to the exercise or its gate."
+    },
+    {
+      "repo": "crypto-lab-vrf-gate",
+      "commit": "0e6b436a01f62f4c9f2fd7605a4b4abec16ab17e",
+      "status": "pushed-awaiting-live-verification"
+    },
+    {
+      "repo": "crypto-lab-lattice-gentle",
+      "commit": "1118e3696f240d9bac2a355728b0644be05d47f4",
+      "status": "pushed-awaiting-live-verification"
+    },
+    {
+      "repo": "crypto-lab-exposure-notification",
+      "commit": "e4dbc2926e0140313a9e4a79bcc8e679eb19baea",
+      "status": "pushed-awaiting-live-verification"
+    },
+    {
+      "repo": "crypto-lab-world-hashes",
+      "commit": "1c3868b562202c5bb81d7e7bc01ba7bfd90ffd9b",
       "status": "pushed-awaiting-live-verification"
     }
   ]

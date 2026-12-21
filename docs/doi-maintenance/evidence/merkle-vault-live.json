@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:35:02.337Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-merkle-vault/",
+  "filesMatched": 3,
+  "htmlSha256": "aba632f6a4f8898ced844339a5ab5574e17c1a01935f81e88d802ba779875ee6",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

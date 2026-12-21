@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:55:22.983Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-rsa-small-roots/assets/index-C3ayYQLe.js",
+      "sha256": "56784d0704defe5c5d9b2144fbf6ab68c1552b7cad5af9e935fa0bd81b6f4f93"
+    },
+    {
+      "path": "/crypto-lab-rsa-small-roots/assets/index-rRAmm-03.css",
+      "sha256": "e702723f3ab80c653a9ee08f843d671009d48b2114f7e95a0fbaeff43030b7e6"
+    }
+  ],
+  "htmlSha256": "bcfc68409d8fc3dabbdb2ea550a30562ea01c895eb83fae690a9cbf888f197a3",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

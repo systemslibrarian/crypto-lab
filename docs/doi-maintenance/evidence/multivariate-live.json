@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:07:27.448Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-multivariate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-multivariate/assets/index-B9jB5EK0.js",
+      "sha256": "bb85343f2c1ecf96dd6251e6305b5935a0a3631eff4594d14f1aa49dc549c7ca"
+    },
+    {
+      "path": "/crypto-lab-multivariate/assets/index-Dg4-v_3S.css",
+      "sha256": "8767eb47257249e9754c5c9a47031abe4273351907a28cee9b422d5e13bd0692"
+    }
+  ],
+  "htmlSha256": "3ded7459fe380949544435fa540a55f91d1946b1b696421ec07fdf0c99204eb0",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

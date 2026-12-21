@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:07:32.688Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-hostile-paths/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-hostile-paths/assets/index-CLzRz8Nm.js",
+      "sha256": "8dfad477d0fc8791b0142d237a2634ebc0331f07aa2fa546971667b687bcf4b8"
+    },
+    {
+      "path": "/crypto-lab-hostile-paths/assets/index-9BoamBI9.css",
+      "sha256": "816cd60d0c1cef6ea913271746a83912397679d26173509e7209ea1444c09b55"
+    }
+  ],
+  "htmlSha256": "fb2164c8b4a3d717cafe231a19eedaadd3bc3d10e63c02ef0ef89fcf14a3f492",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

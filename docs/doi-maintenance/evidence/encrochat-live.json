@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:56:03.819Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-encrochat/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-encrochat/assets/index-qeKhmb6C.js",
+      "sha256": "6e9ee4e151124ec68687810e58e990dfbccb7dab9eb1642ad9a5ca198ec7ce5c"
+    },
+    {
+      "path": "/crypto-lab-encrochat/assets/index-DFSOidWS.css",
+      "sha256": "0eceb8c55da2074b7e8852cba33720ddd8b3ca7e0264c72c58f80bc83b6c842a"
+    }
+  ],
+  "htmlSha256": "ed4a3961328600d8f9e6aa2bc368b0a8f9080bda9d7c722d4a3d4bc503db5ac5",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

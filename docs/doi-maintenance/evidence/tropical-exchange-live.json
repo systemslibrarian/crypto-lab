@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:35.648Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-tropical-exchange/assets/index-CLQ-2PDP.js",
+      "sha256": "a6f04374448c1238bc334bcefef5fa107090484205b3ae484913b8746afaddbd"
+    },
+    {
+      "path": "/crypto-lab-tropical-exchange/assets/index-BbS8mHHG.css",
+      "sha256": "c92c31b0841c65053a6b6fa2f0dc30da218d0a95a9753abb3ee97bf5aaa4f0cc"
+    }
+  ],
+  "htmlSha256": "e7e6200e4129bfa09465643d4519508e92aed51ee130cccfc7ee5506b3ced8f4",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

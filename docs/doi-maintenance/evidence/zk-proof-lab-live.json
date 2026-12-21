@@ -1,0 +1,48 @@
+{
+  "checkedUtc": "2026-12-21T15:07:44.075Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/",
+  "filesMatched": 5,
+  "assets": [
+    {
+      "path": "/crypto-lab-zk-proof-lab/assets/main-bx_uMMaV.js",
+      "sha256": "8b6b31688b04dc091b3f01d78dc83ab6c2c8aa73910c9c3faf433673fb416b44"
+    },
+    {
+      "path": "/crypto-lab-zk-proof-lab/assets/style-Db6-JZb4.js",
+      "sha256": "418c206484b89b68ef5f067277831e583fc9193a62aadf4de269acaaeb12a85f"
+    },
+    {
+      "path": "/crypto-lab-zk-proof-lab/assets/main-0V2iXoZK.js",
+      "sha256": "6c5053f7aafc49a5d65d77c2f4a230e66acda875fa6e09e52b9a8954909811d6"
+    },
+    {
+      "path": "/crypto-lab-zk-proof-lab/assets/style-UvVbBRmT.css",
+      "sha256": "dff214ddadea0a886997b93fafdb99054f8033afec9caf844c7c40ec42383326"
+    }
+  ],
+  "htmlSha256": "f730dffe62550b399907f2fa98bcda944930ca8dac297b656b09af9a9ca0ab88",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

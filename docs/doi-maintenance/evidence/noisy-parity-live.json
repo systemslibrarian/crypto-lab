@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:30.918Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-noisy-parity/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-noisy-parity/assets/index-EylonrDa.js",
+      "sha256": "9d1e170401c7f23af3b77fbf12cccc7e531dd5213c766033880f8a16084cfccd"
+    },
+    {
+      "path": "/crypto-lab-noisy-parity/assets/index-CddSXl7H.css",
+      "sha256": "a842d5c1e5ec94c01ede20d84e52b4ca5c7be1a2dfe9626c63f4c56b186882ae"
+    }
+  ],
+  "htmlSha256": "512964b51bcb48bb58f17d500a299aa201e830b356267a408b5332a6e048f56e",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

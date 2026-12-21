@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:55:49.365Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-consensus-arena/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-consensus-arena/assets/index-d3A86sfj.js",
+      "sha256": "7ace3a9ebcb0c89e144b70502233985b4c47ec8b1d5a58d55f202e80b2199819"
+    },
+    {
+      "path": "/crypto-lab-consensus-arena/assets/index-DNzIMc0z.css",
+      "sha256": "c001568a0f05817bec36c2d13161bbcc6a86d4abbfac9f1571d01ac038bf0f77"
+    }
+  ],
+  "htmlSha256": "a2df9855c7b3f945738b9cff59922b7b0e6501517016a3b2618563a80ebf33e8",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

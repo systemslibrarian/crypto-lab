@@ -6,7 +6,8 @@ import {createHash} from 'node:crypto';
 const [root,base,output,buildDirectory="dist",toolingRoot=root]=process.argv.slice(2);
 assert.ok(root&&base,'Usage: node verify-lab-dois.mjs ROOT BASE [REPORT [BUILD_DIRECTORY [TOOLING_ROOT]]]');
 const {chromium}=createRequire(resolve(toolingRoot,'package.json'))('@playwright/test');
-const records=JSON.parse(await readFile(resolve(root,'docs/doi-verification.json'),'utf8')).records;
+const audit=JSON.parse(await readFile(resolve(root,'docs/doi-verification.json'),'utf8'));
+const records=audit.records;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const html=await readFile(resolve(root,buildDirectory,'index.html'));
 const response=await fetch(base,{cache:'no-store'});
@@ -39,7 +40,7 @@ try{
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',err=>errors.push(err.message));
   await page.goto(base);
-  const section=page.locator('#further-reading');
+  const section=page.locator(audit.sectionSelector??'#further-reading');
   await section.waitFor();
   assert.equal(await section.isVisible(),true);
   assert.equal(await section.evaluate(el=>el.closest('main,details,[hidden]')===null),true);

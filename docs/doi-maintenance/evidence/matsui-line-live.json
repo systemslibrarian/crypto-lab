@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:55:29.218Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-matsui-line/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-matsui-line/assets/index-1MbpPVYB.js",
+      "sha256": "abb8503b2b403c2ba994d9ea822b2fefcbf9c3c7d6e5306da268db5ea30d15f0"
+    },
+    {
+      "path": "/crypto-lab-matsui-line/assets/index-DxkQDFL9.css",
+      "sha256": "9cc6f71517a1960d62aa9af64e4d072be47c14d52be972fea105e0730d6e3e19"
+    }
+  ],
+  "htmlSha256": "6e8318a337626893f9d6273dc39c4f40f45b4c0d24e9ca7faf5f3206a1c635b8",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

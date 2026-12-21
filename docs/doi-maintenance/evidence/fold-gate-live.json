@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:59:32.311Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-fold-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-fold-gate/assets/index-nBfH7URA.js",
+      "sha256": "b13ec35045830c1740b515c9773ade4e4ffd132abe1680fc742cddab9058b8b3"
+    },
+    {
+      "path": "/crypto-lab-fold-gate/assets/index-Co3jXXHI.css",
+      "sha256": "49a2c4aa60320f3e75860f015727e53602bb78a4c2647082d40514eff16ce770"
+    }
+  ],
+  "htmlSha256": "f96044f1ef194956403109a1a05f0580c68e1b98c71fc3a7b15547bf8e2f23ff",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

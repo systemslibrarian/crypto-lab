@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:09.347Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-hqc-timing-break/assets/index-BK5Ka6ZB.js",
+      "sha256": "c697ddc87392b2fc4a9d5053452de5faf3db691d33460f28ce9b274f488d7a23"
+    },
+    {
+      "path": "/crypto-lab-hqc-timing-break/assets/index-Ure0CEBC.css",
+      "sha256": "486437b929dcce96a856a410a9e58cc7c90a88138fbe5145b601dacae5c7a3ed"
+    }
+  ],
+  "htmlSha256": "8b6f094568fa368478e38663a4364d3f60b61ba7d248f2865450ec7619e773d0",
+  "doiCount": 0,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

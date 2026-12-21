@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:25.830Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-dvd-scramble/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-dvd-scramble/assets/index-Uqdanukl.js",
+      "sha256": "efaffbeb262082fd6d6df697e04b7dae11e531cd4c7063abce410beabd3bcb2f"
+    },
+    {
+      "path": "/crypto-lab-dvd-scramble/assets/index-wOeqCnoC.css",
+      "sha256": "fca991804717556a8d8772e069f2f2cf53bf7d0f101ec669d7cfe9d006984538"
+    }
+  ],
+  "htmlSha256": "59a479f536d3b82b4be5ff044f0202e32de0c86dd8e5a7af739f68af2c932ba0",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

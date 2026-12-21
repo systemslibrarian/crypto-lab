@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:20.528Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-simon-period/assets/index-DG1Lmg89.js",
+      "sha256": "f634ca16e0d809eedea7438d5cf3b89e3348859f9280175fd9728dc18d67793a"
+    },
+    {
+      "path": "/crypto-lab-simon-period/assets/index-B3q9I8Pq.css",
+      "sha256": "532555e4fec715d933bc9fc9c6d7f94a826e854ec5a2b1425999bf413e238920"
+    }
+  ],
+  "htmlSha256": "8ed2ef74749b343a64a4b1707fe167cb643d7c49d75538fc0c829f6dde537c24",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

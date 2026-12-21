@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:55:53.917Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-time-lock-puzzle/assets/index-BhKyugMM.js",
+      "sha256": "747c87fd35ad87af294f5292b6ef9657e5090da028f3c647e9b47ce435aa874e"
+    },
+    {
+      "path": "/crypto-lab-time-lock-puzzle/assets/index-Bes5ToBd.css",
+      "sha256": "ff19d950bc19ce8dfccd7dd31a40f03f4d12610e1096ce98f6aeeb9835a71536"
+    }
+  ],
+  "htmlSha256": "b92089fa31ac5859d072ba74e34c9407d5dc6967355b91be592738ccfc1d79b7",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

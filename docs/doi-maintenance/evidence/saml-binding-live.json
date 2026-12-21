@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:40.849Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-saml-binding/assets/index-JBtI651E.js",
+      "sha256": "a15eca1e7c97575214be23d758e2842b371c437a6064758f3561f129d40cab1b"
+    },
+    {
+      "path": "/crypto-lab-saml-binding/assets/index-CenlinwU.css",
+      "sha256": "061212ab2adf3b8c9d85a0c42c7a3f2472c8a9cf26928f472816c9def015d1e9"
+    }
+  ],
+  "htmlSha256": "893f558f6cb60e2b9ed94efb9af39b896b5b5e84134af417e4b574eeb35f4459",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

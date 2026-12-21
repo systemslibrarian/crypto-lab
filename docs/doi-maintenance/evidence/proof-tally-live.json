@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:07:38.360Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-proof-tally/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-proof-tally/assets/index-D8bskOem.js",
+      "sha256": "c87edd90f7e75308b23e4c74b679df51d165ce01bc62f215c11c0010f7e5132c"
+    },
+    {
+      "path": "/crypto-lab-proof-tally/assets/index-CiTXN8su.css",
+      "sha256": "f385bbc234e833845f3e27d8dbdfa67dcb18b93d55dd6fb1c90558a3e12abdd4"
+    }
+  ],
+  "htmlSha256": "1cdbe32e603b8e4c1d4802096341be5e42201a74624761c16d6ce40514a7aa5b",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

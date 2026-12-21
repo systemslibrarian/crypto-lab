@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:56.487Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-adaptor-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-adaptor-gate/assets/index-CB5JxxrA.js",
+      "sha256": "ba9a8f557954f276349ad0fef5ec1c22c9c1fe10944b400e4600570e5679dee7"
+    },
+    {
+      "path": "/crypto-lab-adaptor-gate/assets/index-Ct2hf7Jc.css",
+      "sha256": "f58c188f688c25b8f57ced4f724ccb5e0cfb4c609b66ec5b93551478d04079a4"
+    }
+  ],
+  "htmlSha256": "20d52202a49f2ea4c17e132e9e5880a98eb4c80b093f72f8759066599fb4e8ca",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

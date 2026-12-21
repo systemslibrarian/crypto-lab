@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:51.263Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-mceliece-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-mceliece-gate/assets/index-Co9uh-0x.js",
+      "sha256": "0f56a72e7d04de68bc1933d69ff8fea1f8a58192011b72bd5e15a9b4551510e7"
+    },
+    {
+      "path": "/crypto-lab-mceliece-gate/assets/index-bRw7VvYX.css",
+      "sha256": "8f23088b1170cfed69667e130d1ce8aca91c6ad3f4372b6ac85b5fafd69b219c"
+    }
+  ],
+  "htmlSha256": "bb979c06331e1a2d1a5f8507e500dd9e8e2a144769181f15f11334e3b528e3a8",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

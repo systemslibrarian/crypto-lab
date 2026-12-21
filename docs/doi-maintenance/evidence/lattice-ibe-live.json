@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:04.852Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-lattice-ibe/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-lattice-ibe/assets/index-qFVF-1Va.js",
+      "sha256": "90a83448b2a67a73551062849377b759705aec1fc8164e33369f3c3e88cb29ee"
+    },
+    {
+      "path": "/crypto-lab-lattice-ibe/assets/index-4pHPQJgc.css",
+      "sha256": "772a25c749912d253aca58ca439b3d3e378773c0324a7c837927cba531ef5b4a"
+    }
+  ],
+  "htmlSha256": "4f4e320853e052112ed50633aaa83a0803d0b8c13b5d30448dd33c92beb42905",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

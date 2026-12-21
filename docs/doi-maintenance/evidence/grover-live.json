@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:12:15.808Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-grover/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-grover/assets/index-BtACfaeR.js",
+      "sha256": "b9504af987439b33111106bd2fb186e2ffdf907038b716a72d5ccafb3a3f1393"
+    },
+    {
+      "path": "/crypto-lab-grover/assets/index-ZjyJvGm9.css",
+      "sha256": "3ee7bc8d8895c331381b6ab8fe09c5c379b5bce8e61219db1673f21021a02110"
+    }
+  ],
+  "htmlSha256": "d3618b30d6740e3b592473d0308687f9c3093ef0d08cf5f292b6b61e28415606",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

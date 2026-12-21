@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:07:52.671Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-isogeny-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-isogeny-gate/assets/index-CY4RoT4l.js",
+      "sha256": "a237ec0d075b8a955278bd840a97d4aa023541e0552a71f882df2ce678686de6"
+    },
+    {
+      "path": "/crypto-lab-isogeny-gate/assets/index-DIqrC4NW.css",
+      "sha256": "037c679ce179a06eafdf7f6f050d855e637a1b95036f42901c06773338ae3f91"
+    }
+  ],
+  "htmlSha256": "808c1916e83d7fbf6d6352714f0c807605140a31281a230367b2da90649b097b",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:07:48.291Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-passport-key/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-passport-key/assets/index-CRlGenUF.js",
+      "sha256": "3357a1cd28d0625c625c8cd6b15356a9d01cca81635c4cb181072f53900d2dd4"
+    },
+    {
+      "path": "/crypto-lab-passport-key/assets/index-DEuNs92y.css",
+      "sha256": "595a246346f047a6657907b2611eb5ab7f5cdb1d72c984befbc4f0db594f5f0e"
+    }
+  ],
+  "htmlSha256": "690c03915c383ed9498b1a9b307f7d95d99c1211688d58997acb25141c267218",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

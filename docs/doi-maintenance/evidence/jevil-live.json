@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:07:59.035Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-jevil/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-jevil/assets/index-DHybA_lr.js",
+      "sha256": "e2ecc42f88859de84397a444315236357ca9e1c755447fad5465b688634c0aef"
+    },
+    {
+      "path": "/crypto-lab-jevil/assets/index-c1sV_nZe.css",
+      "sha256": "a0d900a865455f6864f28848a383ef7bbdb9dca7ad0b5da23327c51b941872e3"
+    }
+  ],
+  "htmlSha256": "4c1fec82a41fdd0036e86ea649ab246c2f7b34aa220687a1d8711e1b7ae24ebc",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

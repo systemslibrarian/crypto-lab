@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:59:37.523Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-stark-tower/assets/index-BPRzAWuH.js",
+      "sha256": "4913e72a9a411a4eb5a6b426eb52305f515256e9429dbfafc8b7fc4ab9cb2857"
+    },
+    {
+      "path": "/crypto-lab-stark-tower/assets/index-C8Ecf7cN.css",
+      "sha256": "e3c05d2f950eddeb05c8db5def1d8c3fbc7536689a393acdb3cdd483ad8b99f1"
+    }
+  ],
+  "htmlSha256": "90dc8c839d08851e8e23da9a97e1c93422f1e25480a5e9d52e5469d316bad454",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

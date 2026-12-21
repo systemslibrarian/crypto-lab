@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:55:39.706Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-return-path/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-return-path/assets/index-CyYi8htc.js",
+      "sha256": "07db277ebda3296bc9da4a4737534e93de9664210d29e1ede089d07d654c910f"
+    },
+    {
+      "path": "/crypto-lab-return-path/assets/index-C1mYCBlX.css",
+      "sha256": "1214b3e019175c784bb29547ec12a5528a15003bb697e9b211c30228aaac2857"
+    }
+  ],
+  "htmlSha256": "5526bbde6ff34d09e78be46dedf11f88b8c5fb57a8657ed0b3ea94895212b23d",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

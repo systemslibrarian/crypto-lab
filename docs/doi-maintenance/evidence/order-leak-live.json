@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:55:34.463Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-order-leak/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-order-leak/assets/index-D1Hee17W.js",
+      "sha256": "03e57d5230eb394a7e1d841ccc3848004d43112af48bbbbf78a05815e59af68d"
+    },
+    {
+      "path": "/crypto-lab-order-leak/assets/index-CHdIy1vq.css",
+      "sha256": "c564d3e9f0efe88fcea919eadabb328b7dcbc9ddbeb1399165b2904f6404419e"
+    }
+  ],
+  "htmlSha256": "576bdb8de266c48b73d44e6b3ec47224ff616a518d3a880fc45926f41aa4c8fb",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

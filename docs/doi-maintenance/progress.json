@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T14:25:45.558919+00:00",
+  "updatedUtc": "2026-12-21T14:39:21.894764+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 122,
-  "citationEntries": 301,
+  "liveVerifiedLabs": 134,
+  "citationEntries": 322,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -4572,11 +4572,393 @@
           "year": 1979
         }
       ]
+    },
+    {
+      "repo": "crypto-lab-diffie-hellman-mitm",
+      "commit": "0f447029fdd41ec92e70cb101f9f7525f792a6d2",
+      "doiCount": 1,
+      "paperCount": 1,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized references, scoped WCAG and reflow checks passed at 1280,390,320px; full npm audit zero. Corrected native-select and grid-track minimum sizing at 320px. Cryptographic code and existing numerical/research claims unchanged.",
+      "deploymentRun": 50820671742,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/",
+      "liveCheckedUtc": "2026-12-21T14:26:27.324Z",
+      "evidence": "evidence/diffie-hellman-mitm-live.json",
+      "papers": [
+        {
+          "doi": "10.1109/tit.1976.1055638",
+          "catalogId": "CL10131",
+          "title": "New directions in cryptography",
+          "year": 1976
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-downgrade-wire",
+      "commit": "d18d840f7f8a7b87042459b37fc2e52b975113a3",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50820698936,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-downgrade-wire/",
+      "liveCheckedUtc": "2026-12-21T14:26:31.574Z",
+      "evidence": "evidence/downgrade-wire-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC9846",
+          "catalogId": "CL31224",
+          "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+          "year": 2026
+        },
+        {
+          "doi": "10.17487/rfc5246",
+          "catalogId": "CL21374",
+          "title": "The Transport Layer Security (TLS) Protocol Version 1.2",
+          "year": 2008
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-hash-hunt",
+      "commit": "b6233c2e5952c248f03a4c1191e23455979c17b8",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50820894857,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hash-hunt/",
+      "liveCheckedUtc": "2026-12-21T14:30:46.449Z",
+      "evidence": "evidence/hash-hunt-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        },
+        {
+          "doi": "10.17487/RFC2104",
+          "catalogId": "CL20103",
+          "title": "HMAC: Keyed-Hashing for Message Authentication",
+          "year": 1997
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-lattice-fault",
+      "commit": "8897a7eaaec2db19cf6b49e40012c462de106b6a",
+      "doiCount": 3,
+      "paperCount": 3,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50820931010,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lattice-fault/",
+      "liveCheckedUtc": "2026-12-21T14:26:37.719Z",
+      "evidence": "evidence/lattice-fault-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.204",
+          "catalogId": "CL11488",
+          "title": "Module-lattice-based digital signature standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-nonce-lattice",
+      "commit": "10c0dd1afd2107c4ad6675936e950c5cdbee0007",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50820969232,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-nonce-lattice/",
+      "liveCheckedUtc": "2026-12-21T14:26:43.190Z",
+      "evidence": "evidence/nonce-lattice-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.186-5",
+          "catalogId": "CL11487",
+          "title": "Digital Signature Standard (DSS)",
+          "year": 2023
+        },
+        {
+          "doi": "10.17487/RFC6979",
+          "catalogId": "CL21398",
+          "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+          "year": 2013
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-padding-oracle",
+      "commit": "f03d93bcb13a7796cd8351e7f85c394d9407734a",
+      "doiCount": 2,
+      "paperCount": 2,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50820997285,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-padding-oracle/",
+      "liveCheckedUtc": "2026-12-21T14:26:48.234Z",
+      "evidence": "evidence/padding-oracle-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": "2023"
+        },
+        {
+          "doi": "10.6028/nist.sp.800-38a",
+          "catalogId": "CL11473",
+          "title": "Recommendation for Block Cipher Modes of Operation: Methods and Techniques",
+          "year": 2001
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-power-trace",
+      "commit": "e2edefb27475f9d6836f170f3db2945c3f3b92bf",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50821028787,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-power-trace/",
+      "liveCheckedUtc": "2026-12-21T14:26:53.724Z",
+      "evidence": "evidence/power-trace-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": "2023"
+        },
+        {
+          "doi": "10.1007/978-3-540-45146-4_27",
+          "catalogId": "CL14445",
+          "title": "Private Circuits: Securing Hardware against Probing Attacks",
+          "year": 2003
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-psi-gate",
+      "commit": "b7b8c7a97c525723d48630e3edf554f393b5fa03",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50821057808,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-psi-gate/",
+      "liveCheckedUtc": "2026-12-21T14:26:58.550Z",
+      "evidence": "evidence/psi-gate-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC9496",
+          "catalogId": "CL18998",
+          "title": "The ristretto255 and decaf448 Groups",
+          "year": 2023
+        },
+        {
+          "doi": "10.17487/RFC9380",
+          "catalogId": "CL18903",
+          "title": "Hashing to Elliptic Curves",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-timing-oracle",
+      "commit": "8e351ee59eae2b0dd034dfac9da4e1a5ebf894d6",
+      "doiCount": 2,
+      "paperCount": 3,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (cross-spawn, minimatch) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50822058911,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/",
+      "liveCheckedUtc": "2026-12-21T14:30:51.089Z",
+      "evidence": "evidence/timing-oracle-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC2104",
+          "catalogId": "CL20103",
+          "title": "HMAC: Keyed-Hashing for Message Authentication",
+          "year": 1997
+        },
+        {
+          "doi": "10.17487/RFC8017",
+          "catalogId": "CL18904",
+          "title": [
+            "PKCS #1: RSA Cryptography Specifications Version 2.2"
+          ],
+          "year": 2016
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": null,
+          "doi": null,
+          "catalogId": "CL1509",
+          "label": "Constant-time implementation verification",
+          "citation": "José Bacelar Almeida, Manuel Barbosa, Gilles Barthe, François Dupressoir, Michael Emmi. Verifying Constant-Time Implementations. 25th USENIX Security Symposium, 2016, pp. 53-70.",
+          "title": "Verifying Constant-Time Implementations",
+          "authors": [
+            "José Bacelar Almeida",
+            "Manuel Barbosa",
+            "Gilles Barthe",
+            "François Dupressoir",
+            "Michael Emmi"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2016,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/almeida",
+          "noDoiReason": "The official USENIX proceedings entry and BibTeX display no DOI; the official publication URL is retained.",
+          "editionNote": "The official proceedings citation gives pp. 53–70. The catalog reports a 19-page stored file; byte-equivalence of that copy was not checked."
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-timing-sidechannel",
+      "commit": "d1f33a9ac44c89ca5303115c29d8d5a2dae43d73",
+      "doiCount": 0,
+      "paperCount": 1,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (cross-spawn, minimatch, ws) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50822102568,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/",
+      "liveCheckedUtc": "2026-12-21T14:30:55.734Z",
+      "evidence": "evidence/timing-sidechannel-live.json",
+      "papers": [],
+      "otherReferences": [
+        {
+          "identifier": null,
+          "doi": null,
+          "catalogId": "CL1509",
+          "label": "Constant-time implementation verification",
+          "citation": "José Bacelar Almeida, Manuel Barbosa, Gilles Barthe, François Dupressoir, Michael Emmi. Verifying Constant-Time Implementations. 25th USENIX Security Symposium, 2016, pp. 53-70.",
+          "title": "Verifying Constant-Time Implementations",
+          "authors": [
+            "José Bacelar Almeida",
+            "Manuel Barbosa",
+            "Gilles Barthe",
+            "François Dupressoir",
+            "Michael Emmi"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2016,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/almeida",
+          "noDoiReason": "The official USENIX proceedings entry and BibTeX display no DOI; the official publication URL is retained.",
+          "editionNote": "The official proceedings citation gives pp. 53–70. The catalog reports a 19-page stored file; byte-equivalence of that copy was not checked."
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-collision-vault",
+      "commit": "57b929411c5fcb9ff0c82348abcdb567bb583cd6",
+      "doiCount": 2,
+      "paperCount": 2,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (@eslint/config-array, @typescript-eslint/eslint-plugin, @typescript-eslint/parser, @typescript-eslint/type-utils, @typescript-eslint/typescript-estree, @typescript-eslint/utils, cross-spawn, eslint, minimatch, semver, typescript-eslint, vite) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50823783564,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-collision-vault/",
+      "liveCheckedUtc": "2026-12-21T14:38:29.739Z",
+      "evidence": "evidence/collision-vault-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
+        }
+      ],
+      "appPath": "demos/collision-vault"
+    },
+    {
+      "repo": "crypto-lab-boolean-bench",
+      "commit": "0fc2d286942aee2195723ecf13a5e415b30fff86",
+      "doiCount": 1,
+      "paperCount": 1,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50823906528,
+      "deploymentConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-boolean-bench/",
+      "liveCheckedUtc": "2026-12-21T14:38:34.545Z",
+      "evidence": "evidence/boolean-bench-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": "2023"
+        }
+      ]
     }
   ],
   "remainingInventory": [
-    "crypto-lab-boolean-bench",
-    "crypto-lab-collision-vault",
     "crypto-lab-encrochat",
     "crypto-lab-frodo-vault",
     "crypto-lab-hawk",
@@ -4587,17 +4969,10 @@
     "crypto-lab-sleeve-check"
   ],
   "remainingPlannedLabs": [
+    "crypto-lab-point-ledger",
     "crypto-lab-shelf-oracle"
   ],
   "excludedInventory": [
-    {
-      "repo": "crypto-lab-boolean-bench",
-      "reason": "Core is cryptanalytic S-box property analysis."
-    },
-    {
-      "repo": "crypto-lab-collision-vault",
-      "reason": "Core is cryptographic collision attacks."
-    },
     {
       "repo": "crypto-lab-encrochat",
       "reason": "Attack-reconstruction lab outside the current constructive-reference pass."
@@ -4619,19 +4994,15 @@
       "reason": "Core executes a cryptanalytic related-key attack."
     },
     {
-      "repo": "crypto-lab-point-ledger",
-      "reason": "Core is quantum attack/resource and hardness estimates."
-    },
-    {
       "repo": "crypto-lab-sleeve-check",
       "reason": "Core is reconstruction from recovered cryptographic constants."
     }
   ],
-  "plannedLabGoal": 49,
+  "plannedLabGoal": 52,
   "nextQueue": [],
   "fleetReadingTarget": 271,
-  "initialBatchLabGoal": 49,
-  "initialBatchLiveVerifiedLabs": 48,
+  "initialBatchLabGoal": 52,
+  "initialBatchLiveVerifiedLabs": 50,
   "referenceUpdatesAwaitingPublication": [
     {
       "repo": "crypto-lab-shelf-oracle",
@@ -4677,43 +5048,18 @@
       "blocker": "Existing token-editing UI assertion in the standard suite fails on a leading newline. The bibliography build and scoped interface checks pass; no related exercise or gate changes made."
     },
     {
-      "repo": "crypto-lab-diffie-hellman-mitm",
-      "commit": "0f447029fdd41ec92e70cb101f9f7525f792a6d2",
+      "repo": "crypto-lab-point-ledger",
+      "commit": "5673e1d602a814f33c5410fe3a0c17685d280042",
       "status": "pushed-awaiting-live-verification"
     },
     {
-      "repo": "crypto-lab-downgrade-wire",
-      "commit": "d18d840f7f8a7b87042459b37fc2e52b975113a3",
+      "repo": "crypto-lab-curve-lens",
+      "commit": "5ff7f3dbf32ad2586da7507444073681b0d1b210",
       "status": "pushed-awaiting-live-verification"
     },
     {
-      "repo": "crypto-lab-hash-hunt",
-      "commit": "b6233c2e5952c248f03a4c1191e23455979c17b8",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
-      "repo": "crypto-lab-lattice-fault",
-      "commit": "8897a7eaaec2db19cf6b49e40012c462de106b6a",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
-      "repo": "crypto-lab-nonce-lattice",
-      "commit": "10c0dd1afd2107c4ad6675936e950c5cdbee0007",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
-      "repo": "crypto-lab-padding-oracle",
-      "commit": "f03d93bcb13a7796cd8351e7f85c394d9407734a",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
-      "repo": "crypto-lab-power-trace",
-      "commit": "e2edefb27475f9d6836f170f3db2945c3f3b92bf",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
-      "repo": "crypto-lab-psi-gate",
-      "commit": "b7b8c7a97c525723d48630e3edf554f393b5fa03",
+      "repo": "crypto-lab-weak-curves",
+      "commit": "201da86465397fbaab7259397e5fcf12093b5550",
       "status": "pushed-awaiting-live-verification"
     }
   ]

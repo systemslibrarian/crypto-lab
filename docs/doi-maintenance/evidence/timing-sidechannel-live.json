@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:30:55.734Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-timing-sidechannel/assets/index-DfLNRKnh.js",
+      "sha256": "3592117b3ce353644794cdfb735e65eea7636ed84bea2efbc9fd9af8187bb7aa"
+    },
+    {
+      "path": "/crypto-lab-timing-sidechannel/assets/index-C_Y5f5kp.css",
+      "sha256": "abf9d754aa45b4a8716f536ec01e9aaeffe87175bb03e6e3475567768007e1d2"
+    }
+  ],
+  "htmlSha256": "7d42052aac729c08c5d26a46159449cc36ca01d72b6860d2b8515198f42d1c0b",
+  "doiCount": 0,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

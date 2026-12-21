@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:26:27.324Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-diffie-hellman-mitm/assets/index-BYjDEml9.js",
+      "sha256": "1bf26d1f16187f4196b81ec8335161c4a9544b71b938696676f794444818ae4c"
+    },
+    {
+      "path": "/crypto-lab-diffie-hellman-mitm/assets/index-BpYX8epl.css",
+      "sha256": "4e92e30c09523dc8e379a1103891af7ba2f4abf9d4e24da9dffd823fa32c284e"
+    }
+  ],
+  "htmlSha256": "dc3ffdc85bcce725c6f61ba917d96a932163f4c9bc36cb1920635bd79c36fa9a",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

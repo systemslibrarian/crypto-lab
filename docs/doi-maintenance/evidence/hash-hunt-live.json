@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:30:46.449Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-hash-hunt/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-hash-hunt/assets/index-C23g2XTI.js",
+      "sha256": "eee272ee3cc9fb2d821e1d8ba50da0c23e0db6d4a9059626fd780fa3f1ada2bf"
+    },
+    {
+      "path": "/crypto-lab-hash-hunt/assets/index-ClpS89d_.css",
+      "sha256": "f89d14f4b7e908490f6f41f3ff93957da36c53c95dc929a71159b5f103da96de"
+    }
+  ],
+  "htmlSha256": "f17db1d4e8457c8254d94eda07f425c7449724f13916e3dc9398a3a9bed6d6bf",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

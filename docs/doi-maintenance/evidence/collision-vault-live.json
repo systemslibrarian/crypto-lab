@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:38:29.739Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-collision-vault/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-collision-vault/assets/index-Bz3Yx530.js",
+      "sha256": "88f61ca121d155e4d1bb7a400378b56715552b2b0ac88d6af2c05b7616d01b67"
+    },
+    {
+      "path": "/crypto-lab-collision-vault/assets/index-BtK50ios.css",
+      "sha256": "89053d1f64f828bd3f21459d52ae1525e40bdfa847f30820fb19a899f48ba659"
+    }
+  ],
+  "htmlSha256": "daf378c7cf455d2aa9962ed4d0ecab3f01f18af60dc1a7d2198444e3bd9af829",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

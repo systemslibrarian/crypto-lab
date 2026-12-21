@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:30:51.089Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-timing-oracle/assets/index-BXSFcl51.js",
+      "sha256": "5d32a676c5daeb30e799d14b550ce65b25d0882912540422943f0b87f08e97a3"
+    },
+    {
+      "path": "/crypto-lab-timing-oracle/assets/index-dSSDCLJs.css",
+      "sha256": "4c4655166dccb402a7dcbb7b1578efc6f31243490f014f305e475219602a04b3"
+    }
+  ],
+  "htmlSha256": "df1b8fb00bac62ca0b0f17cf8447f042fc232a7b994878e814387c78a3bd5c2d",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

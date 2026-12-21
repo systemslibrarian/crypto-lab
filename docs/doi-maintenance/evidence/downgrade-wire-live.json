@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:26:31.574Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-downgrade-wire/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-downgrade-wire/assets/index-D80PRLKt.js",
+      "sha256": "4dec5b886801c47f1984ffec545790679131614c08513e0b914a7453a1f8996b"
+    },
+    {
+      "path": "/crypto-lab-downgrade-wire/assets/index-CO-3UWDh.css",
+      "sha256": "d2e356ba5d831418e5d386dfa5cf8499dddc9dd6ba9842a79bfa94b27ab2c88a"
+    }
+  ],
+  "htmlSha256": "4941af86b3b085926893461fdb9da2ef9359e40a396e87c29e6571729820f442",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

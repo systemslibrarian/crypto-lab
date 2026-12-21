@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:26:53.724Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-power-trace/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-power-trace/assets/index-C_XXVITW.js",
+      "sha256": "eca0d030791e2adfae78aa03ea43ef4882061952ccc911dca55e0b479e6246ee"
+    },
+    {
+      "path": "/crypto-lab-power-trace/assets/index-CCNEZZjR.css",
+      "sha256": "83f66d6a75d4c749286c4bf013b09001d75d0333d6c9760566196081a9189f7b"
+    }
+  ],
+  "htmlSha256": "7ee325e60050e802a3629d32ddd76d367ef77ad0f50a4df26637de9e05309451",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

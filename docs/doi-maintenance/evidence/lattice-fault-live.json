@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:26:37.719Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-lattice-fault/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-lattice-fault/assets/index-CA_UqbT-.js",
+      "sha256": "8b9c7580bc0c502d050396fb8235e8faac377f5078ca960463558f9a84570dea"
+    },
+    {
+      "path": "/crypto-lab-lattice-fault/assets/index-K71YCdsW.css",
+      "sha256": "de4732b3493cacd5ddf340eb145070892d512a9d983523210d11fb21bd974af1"
+    }
+  ],
+  "htmlSha256": "8177f143a577e920084a77139516e0b0d744b7486cd4cc55d69e680b35c4aeb1",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

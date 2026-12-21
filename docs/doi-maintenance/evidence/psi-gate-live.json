@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:26:58.550Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-psi-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-psi-gate/assets/index-D79V9Fum.js",
+      "sha256": "f0c27437d0e0a573479c5cc90e8bc8f8e70b0077f54d8ea85f8e52df446709e1"
+    },
+    {
+      "path": "/crypto-lab-psi-gate/assets/index-D01K8ypf.css",
+      "sha256": "78c73c3fae433f163a51b3a865ac43a6c505724d21da3947ada23c57922b9f2c"
+    }
+  ],
+  "htmlSha256": "bdfff670c66addf43d6e4d3bd932aad5a87ae2a2721f38b456f5ab96035d0a32",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

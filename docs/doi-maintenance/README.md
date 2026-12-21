@@ -1,8 +1,8 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **122 published lab pages**, with **301 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **134 published lab pages**, with **322 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
-**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 122 additional live-verified reference updates and 89 outstanding labs. The original 49-lab pass is one batch within this target.
+**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 134 additional live-verified reference updates and 77 outstanding labs. The original 49-lab pass is one batch within this target.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -130,6 +130,18 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [distance-bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/) | [159f895](https://github.com/systemslibrarian/crypto-lab-distance-bounding/commit/159f8957d4f38b888e776cdff2198da768be6fa2) | 2 | [Observed 2026-12-21](evidence/distance-bounding-live.json) |
 | [prime-witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/) | [5634f5b](https://github.com/systemslibrarian/crypto-lab-prime-witness/commit/5634f5b0ccea1c5f2a29332848c6a313a22ef503) | 2 | [Observed 2026-12-21](evidence/prime-witness-live.json) |
 | [silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) | [7a326ce](https://github.com/systemslibrarian/crypto-lab-silent-tally/commit/7a326cef8fc49ed6fd5097e89288f955dc18f512) | 1 | [Observed 2026-12-21](evidence/silent-tally-live.json) |
+| [diffie-hellman-mitm](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/) | [0f44702](https://github.com/systemslibrarian/crypto-lab-diffie-hellman-mitm/commit/0f447029fdd41ec92e70cb101f9f7525f792a6d2) | 1 | [Observed 2026-12-21](evidence/diffie-hellman-mitm-live.json) |
+| [downgrade-wire](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/) | [d18d840](https://github.com/systemslibrarian/crypto-lab-downgrade-wire/commit/d18d840f7f8a7b87042459b37fc2e52b975113a3) | 2 | [Observed 2026-12-21](evidence/downgrade-wire-live.json) |
+| [hash-hunt](https://systemslibrarian.github.io/crypto-lab-hash-hunt/) | [b6233c2](https://github.com/systemslibrarian/crypto-lab-hash-hunt/commit/b6233c2e5952c248f03a4c1191e23455979c17b8) | 2 | [Observed 2026-12-21](evidence/hash-hunt-live.json) |
+| [lattice-fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) | [8897a7e](https://github.com/systemslibrarian/crypto-lab-lattice-fault/commit/8897a7eaaec2db19cf6b49e40012c462de106b6a) | 3 | [Observed 2026-12-21](evidence/lattice-fault-live.json) |
+| [nonce-lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) | [10c0dd1](https://github.com/systemslibrarian/crypto-lab-nonce-lattice/commit/10c0dd1afd2107c4ad6675936e950c5cdbee0007) | 2 | [Observed 2026-12-21](evidence/nonce-lattice-live.json) |
+| [padding-oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) | [f03d93b](https://github.com/systemslibrarian/crypto-lab-padding-oracle/commit/f03d93bcb13a7796cd8351e7f85c394d9407734a) | 2 | [Observed 2026-12-21](evidence/padding-oracle-live.json) |
+| [power-trace](https://systemslibrarian.github.io/crypto-lab-power-trace/) | [e2edefb](https://github.com/systemslibrarian/crypto-lab-power-trace/commit/e2edefb27475f9d6836f170f3db2945c3f3b92bf) | 2 | [Observed 2026-12-21](evidence/power-trace-live.json) |
+| [psi-gate](https://systemslibrarian.github.io/crypto-lab-psi-gate/) | [b7b8c7a](https://github.com/systemslibrarian/crypto-lab-psi-gate/commit/b7b8c7a97c525723d48630e3edf554f393b5fa03) | 2 | [Observed 2026-12-21](evidence/psi-gate-live.json) |
+| [timing-oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/) | [8e351ee](https://github.com/systemslibrarian/crypto-lab-timing-oracle/commit/8e351ee59eae2b0dd034dfac9da4e1a5ebf894d6) | 2 | [Observed 2026-12-21](evidence/timing-oracle-live.json) |
+| [timing-sidechannel](https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/) | [d1f33a9](https://github.com/systemslibrarian/crypto-lab-timing-sidechannel/commit/d1f33a9ac44c89ca5303115c29d8d5a2dae43d73) | 0 | [Observed 2026-12-21](evidence/timing-sidechannel-live.json) |
+| [collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) | [57b9294](https://github.com/systemslibrarian/crypto-lab-collision-vault/commit/57b929411c5fcb9ff0c82348abcdb567bb583cd6) | 2 | [Observed 2026-12-21](evidence/collision-vault-live.json) |
+| [boolean-bench](https://systemslibrarian.github.io/crypto-lab-boolean-bench/) | [0fc2d28](https://github.com/systemslibrarian/crypto-lab-boolean-bench/commit/0fc2d286942aee2195723ecf13a5e415b30fff86) | 1 | [Observed 2026-12-21](evidence/boolean-bench-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -170,31 +182,24 @@ These repository updates are not counted as live-verified.
 | [protocol-compose](https://github.com/systemslibrarian/crypto-lab-protocol-compose/commit/79d1595820fbd98b8328bdd4cb0a5ab43dbe9070) | Existing Challenge gate blocks publication |
 | [aegis-gate](https://github.com/systemslibrarian/crypto-lab-aegis-gate/commit/2c46893c973c31e28f80ea2b95e89959d07da888) | Existing Challenge gate blocks publication |
 | [jwt-forge](https://github.com/systemslibrarian/crypto-lab-jwt-forge/commit/570b9d130642299c08f12120d43df4c3b8eac169) | Existing Challenge gate blocks publication |
-| [diffie-hellman-mitm](https://github.com/systemslibrarian/crypto-lab-diffie-hellman-mitm/commit/0f447029fdd41ec92e70cb101f9f7525f792a6d2) | Pushed; deployment and live checks pending |
-| [downgrade-wire](https://github.com/systemslibrarian/crypto-lab-downgrade-wire/commit/d18d840f7f8a7b87042459b37fc2e52b975113a3) | Pushed; deployment and live checks pending |
-| [hash-hunt](https://github.com/systemslibrarian/crypto-lab-hash-hunt/commit/b6233c2e5952c248f03a4c1191e23455979c17b8) | Pushed; deployment and live checks pending |
-| [lattice-fault](https://github.com/systemslibrarian/crypto-lab-lattice-fault/commit/8897a7eaaec2db19cf6b49e40012c462de106b6a) | Pushed; deployment and live checks pending |
-| [nonce-lattice](https://github.com/systemslibrarian/crypto-lab-nonce-lattice/commit/10c0dd1afd2107c4ad6675936e950c5cdbee0007) | Pushed; deployment and live checks pending |
-| [padding-oracle](https://github.com/systemslibrarian/crypto-lab-padding-oracle/commit/f03d93bcb13a7796cd8351e7f85c394d9407734a) | Pushed; deployment and live checks pending |
-| [power-trace](https://github.com/systemslibrarian/crypto-lab-power-trace/commit/e2edefb27475f9d6836f170f3db2945c3f3b92bf) | Pushed; deployment and live checks pending |
-| [psi-gate](https://github.com/systemslibrarian/crypto-lab-psi-gate/commit/b7b8c7a97c525723d48630e3edf554f393b5fa03) | Pushed; deployment and live checks pending |
+| [point-ledger](https://github.com/systemslibrarian/crypto-lab-point-ledger/commit/5673e1d602a814f33c5410fe3a0c17685d280042) | Pushed; deployment and live checks pending |
+| [curve-lens](https://github.com/systemslibrarian/crypto-lab-curve-lens/commit/5ff7f3dbf32ad2586da7507444073681b0d1b210) | Pushed; deployment and live checks pending |
+| [weak-curves](https://github.com/systemslibrarian/crypto-lab-weak-curves/commit/201da86465397fbaab7259397e5fcf12093b5550) | Pushed; deployment and live checks pending |
 
-The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 1 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
+The initial batch plans bibliographic/interface maintenance for 52 eligible labs. 2 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 
 The separate [catalog source-review blocker](catalog-review-blocker.md) records the automated check that still requires substantive reviews. DOI maintenance does not refresh those source-review pins.
 
 ## Remaining work in the initial batch
 
+- [point-ledger](https://github.com/systemslibrarian/crypto-lab-point-ledger)
 - [shelf-oracle](https://github.com/systemslibrarian/crypto-lab-shelf-oracle)
 
 ## Held or excluded from the initial batch
 
-- [boolean-bench](https://github.com/systemslibrarian/crypto-lab-boolean-bench): Core is cryptanalytic S-box property analysis.
-- [collision-vault](https://github.com/systemslibrarian/crypto-lab-collision-vault): Core is cryptographic collision attacks.
 - [encrochat](https://github.com/systemslibrarian/crypto-lab-encrochat): Attack-reconstruction lab outside the current constructive-reference pass.
 - [frodo-vault](https://github.com/systemslibrarian/crypto-lab-frodo-vault): Existing repository hold: do not modify Frodo Vault.
 - [hawk](https://github.com/systemslibrarian/crypto-lab-hawk): Current rollout centers key-recovery research.
 - [isogeny-atlas](https://github.com/systemslibrarian/crypto-lab-isogeny-atlas): Core includes mathematical attack and hardness/resource estimates.
 - [misty-lens](https://github.com/systemslibrarian/crypto-lab-misty-lens): Core executes a cryptanalytic related-key attack.
-- [point-ledger](https://github.com/systemslibrarian/crypto-lab-point-ledger): Core is quantum attack/resource and hardness estimates.
 - [sleeve-check](https://github.com/systemslibrarian/crypto-lab-sleeve-check): Core is reconstruction from recovered cryptographic constants.

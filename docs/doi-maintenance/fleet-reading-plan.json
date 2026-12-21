@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T14:25:44.161306+00:00",
+  "updatedUtc": "2026-12-21T14:38:35.750965+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -369,9 +369,9 @@
       "repo": "crypto-lab-curve-lens",
       "title": "Curve Lens",
       "url": "https://systemslibrarian.github.io/crypto-lab-curve-lens/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "in-progress",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "5ff7f3dbf32ad2586da7507444073681b0d1b210",
       "hold": null
     },
     {
@@ -396,7 +396,7 @@
       "repo": "crypto-lab-diffie-hellman-mitm",
       "title": "DH MITM",
       "url": "https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "in-progress",
       "referenceUpdateCommit": "0f447029fdd41ec92e70cb101f9f7525f792a6d2",
       "hold": null
@@ -423,7 +423,7 @@
       "repo": "crypto-lab-downgrade-wire",
       "title": "Downgrade Wire",
       "url": "https://systemslibrarian.github.io/crypto-lab-downgrade-wire/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "in-progress",
       "referenceUpdateCommit": "d18d840f7f8a7b87042459b37fc2e52b975113a3",
       "hold": null
@@ -585,7 +585,7 @@
       "repo": "crypto-lab-hash-hunt",
       "title": "Hash Hunt",
       "url": "https://systemslibrarian.github.io/crypto-lab-hash-hunt/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "blocked",
       "referenceUpdateCommit": "b6233c2e5952c248f03a4c1191e23455979c17b8",
       "hold": null
@@ -702,7 +702,7 @@
       "repo": "crypto-lab-lattice-fault",
       "title": "Lattice Fault",
       "url": "https://systemslibrarian.github.io/crypto-lab-lattice-fault/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "8897a7eaaec2db19cf6b49e40012c462de106b6a",
       "hold": null
@@ -891,7 +891,7 @@
       "repo": "crypto-lab-nonce-lattice",
       "title": "Nonce Lattice",
       "url": "https://systemslibrarian.github.io/crypto-lab-nonce-lattice/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "10c0dd1afd2107c4ad6675936e950c5cdbee0007",
       "hold": null
@@ -927,7 +927,7 @@
       "repo": "crypto-lab-padding-oracle",
       "title": "Padding Oracle",
       "url": "https://systemslibrarian.github.io/crypto-lab-padding-oracle/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "f03d93bcb13a7796cd8351e7f85c394d9407734a",
       "hold": null
@@ -990,7 +990,7 @@
       "repo": "crypto-lab-power-trace",
       "title": "Power Trace",
       "url": "https://systemslibrarian.github.io/crypto-lab-power-trace/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "e2edefb27475f9d6836f170f3db2945c3f3b92bf",
       "hold": null
@@ -1017,7 +1017,7 @@
       "repo": "crypto-lab-psi-gate",
       "title": "PSI Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-psi-gate/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "b7b8c7a97c525723d48630e3edf554f393b5fa03",
       "hold": null
@@ -1197,18 +1197,18 @@
       "repo": "crypto-lab-timing-oracle",
       "title": "Timing Oracle",
       "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "8e351ee59eae2b0dd034dfac9da4e1a5ebf894d6",
       "hold": null
     },
     {
       "repo": "crypto-lab-timing-sidechannel",
       "title": "Timing Side-Channel",
       "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "d1f33a9ac44c89ca5303115c29d8d5a2dae43d73",
       "hold": null
     },
     {
@@ -1260,9 +1260,9 @@
       "repo": "crypto-lab-weak-curves",
       "title": "Weak Curves",
       "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "201da86465397fbaab7259397e5fcf12093b5550",
       "hold": null
     },
     {
@@ -1485,10 +1485,12 @@
       "repo": "crypto-lab-vector-gate",
       "title": "Vector Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "held-required-cryptographic-verification",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": null,
-      "hold": null
+      "hold": null,
+      "readingWorkHold": "Repository instructions require cryptographic exercise and mutation verification before work is completed. Those checks are outside this bibliography-only pass; source and pinned fixtures remain untouched.",
+      "readingWorkHoldSource": "https://github.com/systemslibrarian/crypto-lab-vector-gate/blob/d189bedde9c672b5441e8366c7949e450f6ab339/AGENTS.md"
     },
     {
       "repo": "crypto-lab-vss-gate",
@@ -1953,9 +1955,9 @@
       "repo": "crypto-lab-boolean-bench",
       "title": "Boolean Function Bench",
       "url": "https://systemslibrarian.github.io/crypto-lab-boolean-bench/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "0fc2d286942aee2195723ecf13a5e415b30fff86",
       "hold": null
     },
     {
@@ -1989,9 +1991,9 @@
       "repo": "crypto-lab-collision-vault",
       "title": "Collision Vault",
       "url": "https://systemslibrarian.github.io/crypto-lab-collision-vault/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "57b929411c5fcb9ff0c82348abcdb567bb583cd6",
       "hold": null
     },
     {
@@ -2250,9 +2252,9 @@
       "repo": "crypto-lab-point-ledger",
       "title": "Point Ledger",
       "url": "https://systemslibrarian.github.io/crypto-lab-point-ledger/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "5673e1d602a814f33c5410fe3a0c17685d280042",
       "hold": null
     },
     {

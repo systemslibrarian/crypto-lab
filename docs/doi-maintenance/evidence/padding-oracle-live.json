@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:26:48.234Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-padding-oracle/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-padding-oracle/assets/index-CD3T3qTZ.js",
+      "sha256": "790f557a65a7e72b14f3f0bde493830a8f508f3f00a0a294eae9ae9e9d383f3a"
+    },
+    {
+      "path": "/crypto-lab-padding-oracle/assets/index-DmAnvbsV.css",
+      "sha256": "9186d9c8fa675393d3a6b74f529742e79b665bd1b97e289dd86bb0335a3f1559"
+    }
+  ],
+  "htmlSha256": "9edb508a9acafbb62e068d4e5f95e89b9f485ebe768b956e40394bd3a4dc6887",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

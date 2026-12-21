@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:26:43.190Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-nonce-lattice/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-nonce-lattice/assets/index-BLa_d18o.js",
+      "sha256": "ece13d21b1334c0e82204ed4270757256cb2ea23c76120ea179e70b39d313d32"
+    },
+    {
+      "path": "/crypto-lab-nonce-lattice/assets/index-Db_kftZn.css",
+      "sha256": "e5755552ae4d40875b15e572f08075a9e9298875798d0da44be47569acafe1b7"
+    }
+  ],
+  "htmlSha256": "673f9ea51a9e891f99e7c463070e0f83067cfba2fe6a1f1d004bf5bfa289b418",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

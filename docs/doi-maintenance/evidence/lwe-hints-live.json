@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:47:10.837Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-lwe-hints/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-lwe-hints/assets/index-CwzrvW3H.js",
+      "sha256": "e95f72b5ae1d7fcc266c4596113007b01eceecaa6f36f7cd19a3da64841f4f86"
+    },
+    {
+      "path": "/crypto-lab-lwe-hints/assets/index-BHIhz_pc.css",
+      "sha256": "56a6c0fe658664a0536d82948f1c49340d79212a7f783c71cb2f5104435916da"
+    }
+  ],
+  "htmlSha256": "849fb25eaf0bad3e779bebeeef654b8c8ed94c921b25d3805b3aa46d75733ef4",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

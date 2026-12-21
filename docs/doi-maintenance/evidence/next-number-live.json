@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:45:08.248Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-next-number/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-next-number/assets/index-KAAPg2ik.js",
+      "sha256": "8d25e6cf435a2719e27d2c65cbe8240c1632c9a8d02b48609c38d22e253e3a40"
+    },
+    {
+      "path": "/crypto-lab-next-number/assets/index-B6ZerMHa.css",
+      "sha256": "a8f7e21f1e2d6054f02edfc327a190ad0bf7ba46e116c3d60e9f1c9413553772"
+    }
+  ],
+  "htmlSha256": "4c96c7dc84b97208a79ff2944b88cf0c70b48c558d85581ee1d751b55b79db80",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

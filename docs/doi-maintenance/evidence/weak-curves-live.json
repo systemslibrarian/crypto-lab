@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:41:58.793Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-weak-curves/assets/index-CDlK7eoD.js",
+      "sha256": "165e5ec45fbbdbcce26403b6d9adbd1ebdf956600cd8215d8b6e936284ab6d03"
+    },
+    {
+      "path": "/crypto-lab-weak-curves/assets/index-Cv0Lj9HM.css",
+      "sha256": "96f6e03a7aa9bbdb322e46a64f1045e481c72e9cbcc8614f7a0dac3a65cbab61"
+    }
+  ],
+  "htmlSha256": "0c6a065be04ae59d24e4b9d47137628c5b3235406dc84a67b94988cf2d34c5a9",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

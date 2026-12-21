@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:48:46.604Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-compression-leak/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-compression-leak/assets/index-cFkJZawm.js",
+      "sha256": "a5eed6b77724fb2018ccd9ad0f066832d775aad29f74d6dfde08d67d2d80a735"
+    },
+    {
+      "path": "/crypto-lab-compression-leak/assets/index-DFHzZ3HQ.css",
+      "sha256": "678fd67064a9234cd7a780eebd4f74af3514cdc47e12987ca301d96512a69eef"
+    }
+  ],
+  "htmlSha256": "c92a2201d6239363910bbe3e24df1ba24922506832aa536be1170a51dfea2cb1",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

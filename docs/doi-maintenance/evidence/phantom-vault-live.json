@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:43:04.763Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-phantom-vault/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-phantom-vault/assets/index-qJuf9UC6.js",
+      "sha256": "06241fcf137ae4842cda0c920e8a924a69f58ee488f76516047ea3669aadecc3"
+    },
+    {
+      "path": "/crypto-lab-phantom-vault/assets/index-CXVMWrde.css",
+      "sha256": "b70bb319db3a4997cc0bd6bb2db20faaa0b12e67c2bff1840870cacacf1bae54"
+    }
+  ],
+  "htmlSha256": "05d3b23bf5d7ddd7ca1002bdb149fa47ab57f1813fbb764a7e43695ac945baaa",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

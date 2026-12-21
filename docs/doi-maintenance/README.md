@@ -1,8 +1,8 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **134 published lab pages**, with **322 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **152 published lab pages**, with **351 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
-**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 134 additional live-verified reference updates and 77 outstanding labs. The original 49-lab pass is one batch within this target.
+**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 152 additional live-verified reference updates and 59 outstanding labs. The original 49-lab pass is one batch within this target.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -142,6 +142,24 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [timing-sidechannel](https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/) | [d1f33a9](https://github.com/systemslibrarian/crypto-lab-timing-sidechannel/commit/d1f33a9ac44c89ca5303115c29d8d5a2dae43d73) | 0 | [Observed 2026-12-21](evidence/timing-sidechannel-live.json) |
 | [collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) | [57b9294](https://github.com/systemslibrarian/crypto-lab-collision-vault/commit/57b929411c5fcb9ff0c82348abcdb567bb583cd6) | 2 | [Observed 2026-12-21](evidence/collision-vault-live.json) |
 | [boolean-bench](https://systemslibrarian.github.io/crypto-lab-boolean-bench/) | [0fc2d28](https://github.com/systemslibrarian/crypto-lab-boolean-bench/commit/0fc2d286942aee2195723ecf13a5e415b30fff86) | 1 | [Observed 2026-12-21](evidence/boolean-bench-live.json) |
+| [point-ledger](https://systemslibrarian.github.io/crypto-lab-point-ledger/) | [5673e1d](https://github.com/systemslibrarian/crypto-lab-point-ledger/commit/5673e1d602a814f33c5410fe3a0c17685d280042) | 2 | [Observed 2026-12-21](evidence/point-ledger-live.json) |
+| [curve-lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/) | [5ff7f3d](https://github.com/systemslibrarian/crypto-lab-curve-lens/commit/5ff7f3dbf32ad2586da7507444073681b0d1b210) | 1 | [Observed 2026-12-21](evidence/curve-lens-live.json) |
+| [weak-curves](https://systemslibrarian.github.io/crypto-lab-weak-curves/) | [201da86](https://github.com/systemslibrarian/crypto-lab-weak-curves/commit/201da86465397fbaab7259397e5fcf12093b5550) | 1 | [Observed 2026-12-21](evidence/weak-curves-live.json) |
+| [phantom-vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) | [7b4fd74](https://github.com/systemslibrarian/crypto-lab-phantom-vault/commit/7b4fd74792e6788f7fb94c28132c25f65a00892d) | 3 | [Observed 2026-12-21](evidence/phantom-vault-live.json) |
+| [lll-break](https://systemslibrarian.github.io/crypto-lab-lll-break/) | [f4bc1d3](https://github.com/systemslibrarian/crypto-lab-lll-break/commit/f4bc1d34ea30650f789491eb3698456354968fbc) | 1 | [Observed 2026-12-21](evidence/lll-break-live.json) |
+| [twist-trap](https://systemslibrarian.github.io/crypto-lab-twist-trap/) | [08cb570](https://github.com/systemslibrarian/crypto-lab-twist-trap/commit/08cb570e1e2aae993c80b3971dd4b2df202f1ee8) | 1 | [Observed 2026-12-21](evidence/twist-trap-live.json) |
+| [wep-crack](https://systemslibrarian.github.io/crypto-lab-wep-crack/) | [16052a4](https://github.com/systemslibrarian/crypto-lab-wep-crack/commit/16052a410665bb19786af6298cedc437d3739562) | 1 | [Observed 2026-12-21](evidence/wep-crack-live.json) |
+| [misty-lens](https://systemslibrarian.github.io/crypto-lab-misty-lens/) | [b2177b3](https://github.com/systemslibrarian/crypto-lab-misty-lens/commit/b2177b3de832762e550e7251d9a0031ada44dffa) | 1 | [Observed 2026-12-21](evidence/misty-lens-live.json) |
+| [sm2-forge](https://systemslibrarian.github.io/crypto-lab-sm2-forge/) | [d4e7271](https://github.com/systemslibrarian/crypto-lab-sm2-forge/commit/d4e7271f176769651060c93c35b66e246c47e420) | 1 | [Observed 2026-12-21](evidence/sm2-forge-live.json) |
+| [kyberslash](https://systemslibrarian.github.io/crypto-lab-kyberslash/) | [0c88aa7](https://github.com/systemslibrarian/crypto-lab-kyberslash/commit/0c88aa758725321b647ae4da19113f881a47058b) | 1 | [Observed 2026-12-21](evidence/kyberslash-live.json) |
+| [next-number](https://systemslibrarian.github.io/crypto-lab-next-number/) | [5112418](https://github.com/systemslibrarian/crypto-lab-next-number/commit/5112418f7b1ecac0c932fb6a3b2995bf253c918b) | 1 | [Observed 2026-12-21](evidence/next-number-live.json) |
+| [compression-leak](https://systemslibrarian.github.io/crypto-lab-compression-leak/) | [b766a3b](https://github.com/systemslibrarian/crypto-lab-compression-leak/commit/b766a3b9ce68dffb321bffa87428c566bbba0970) | 2 | [Observed 2026-12-21](evidence/compression-leak-live.json) |
+| [log-forge](https://systemslibrarian.github.io/crypto-lab-log-forge/) | [37b727c](https://github.com/systemslibrarian/crypto-lab-log-forge/commit/37b727cd64aa50ebc71e16c50320de5a1fb2574e) | 2 | [Observed 2026-12-21](evidence/log-forge-live.json) |
+| [lwe-hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/) | [13f268b](https://github.com/systemslibrarian/crypto-lab-lwe-hints/commit/13f268bb119d98460e68863212564211a65dd8ad) | 2 | [Observed 2026-12-21](evidence/lwe-hints-live.json) |
+| [model-breach](https://systemslibrarian.github.io/crypto-lab-model-breach/) | [aebf81f](https://github.com/systemslibrarian/crypto-lab-model-breach/commit/aebf81f6f407f1a0c8c43d02069dec34c79dd949) | 1 | [Observed 2026-12-21](evidence/model-breach-live.json) |
+| [puf-gate](https://systemslibrarian.github.io/crypto-lab-puf-gate/) | [a93a42b](https://github.com/systemslibrarian/crypto-lab-puf-gate/commit/a93a42bb8ba7b12aeef31033621909db9974c9f6) | 1 | [Observed 2026-12-21](evidence/puf-gate-live.json) |
+| [fte](https://systemslibrarian.github.io/crypto-lab-fte/) | [8d83f09](https://github.com/systemslibrarian/crypto-lab-fte/commit/8d83f09baa2ef5f86adc712cd4b798ce9043aab9) | 3 | [Observed 2026-12-21](evidence/fte-live.json) |
+| [search-vault](https://systemslibrarian.github.io/crypto-lab-search-vault/) | [baf9ac1](https://github.com/systemslibrarian/crypto-lab-search-vault/commit/baf9ac1cf741efe3dd61f3d7822e16d045e0512e) | 4 | [Observed 2026-12-21](evidence/search-vault-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -182,24 +200,33 @@ These repository updates are not counted as live-verified.
 | [protocol-compose](https://github.com/systemslibrarian/crypto-lab-protocol-compose/commit/79d1595820fbd98b8328bdd4cb0a5ab43dbe9070) | Existing Challenge gate blocks publication |
 | [aegis-gate](https://github.com/systemslibrarian/crypto-lab-aegis-gate/commit/2c46893c973c31e28f80ea2b95e89959d07da888) | Existing Challenge gate blocks publication |
 | [jwt-forge](https://github.com/systemslibrarian/crypto-lab-jwt-forge/commit/570b9d130642299c08f12120d43df4c3b8eac169) | Existing Challenge gate blocks publication |
-| [point-ledger](https://github.com/systemslibrarian/crypto-lab-point-ledger/commit/5673e1d602a814f33c5410fe3a0c17685d280042) | Pushed; deployment and live checks pending |
-| [curve-lens](https://github.com/systemslibrarian/crypto-lab-curve-lens/commit/5ff7f3dbf32ad2586da7507444073681b0d1b210) | Pushed; deployment and live checks pending |
-| [weak-curves](https://github.com/systemslibrarian/crypto-lab-weak-curves/commit/201da86465397fbaab7259397e5fcf12093b5550) | Pushed; deployment and live checks pending |
+| [rsa-small-roots](https://github.com/systemslibrarian/crypto-lab-rsa-small-roots/commit/a5354cc6edf44b51e82305a6aa206b18bdc4cb7e) | Pushed; deployment and live checks pending |
+| [lfsr-forge](https://github.com/systemslibrarian/crypto-lab-lfsr-forge/commit/c90d85cbf5e7065e227a37c75c6185ea1ef81132) | Pushed; deployment and live checks pending |
+| [matsui-line](https://github.com/systemslibrarian/crypto-lab-matsui-line/commit/ce8993d9b793044395186eb005b1ff5479dfd468) | Pushed; deployment and live checks pending |
+| [order-leak](https://github.com/systemslibrarian/crypto-lab-order-leak/commit/9e32fdd5a79aa28df3cdbe56ad0c8c45cd49a496) | Pushed; deployment and live checks pending |
+| [return-path](https://github.com/systemslibrarian/crypto-lab-return-path/commit/64aaa30a024231482a41b3cc2cfa2721bd133671) | Pushed; deployment and live checks pending |
+| [spdz-forge](https://github.com/systemslibrarian/crypto-lab-spdz-forge/commit/4e91f244eb62f4c68b8f57c3d3bc25f896d1c5a7) | Pushed; deployment and live checks pending |
+| [stark-tower](https://github.com/systemslibrarian/crypto-lab-stark-tower/commit/48816b7c262d4b51cf843f58cb69e719a0eb9f38) | Pushed; deployment and live checks pending |
+| [traitor-trace](https://github.com/systemslibrarian/crypto-lab-traitor-trace/commit/36e8c15c8c1a590a91e0fd0c4fc29b2e11ba1a0b) | Pushed; deployment and live checks pending |
+| [bike-vault](https://github.com/systemslibrarian/crypto-lab-bike-vault/commit/e8e77dad5e05ddc8f6ec07fe0e4087539d96c51a) | Pushed; deployment and live checks pending |
+| [consensus-arena](https://github.com/systemslibrarian/crypto-lab-consensus-arena/commit/0ed34ca309596c6787f00ee6090808df6ec0f7a7) | Pushed; deployment and live checks pending |
+| [time-lock-puzzle](https://github.com/systemslibrarian/crypto-lab-time-lock-puzzle/commit/7d31b24282f11bc71df8e0902c45e84018a7e108) | Pushed; deployment and live checks pending |
+| [fold-gate](https://github.com/systemslibrarian/crypto-lab-fold-gate/commit/43d51698d62d070d54e31e8c1c13b722b97c860e) | [Pull request awaiting required checks](https://github.com/systemslibrarian/crypto-lab-fold-gate/pull/47) |
+| [verifiable-ballot](https://github.com/systemslibrarian/crypto-lab-verifiable-ballot/commit/e4bee689db66953d594fcfb76909aa1a7f06a408) | Pushed; deployment and live checks pending |
+| [encrochat](https://github.com/systemslibrarian/crypto-lab-encrochat/commit/ebc88a0ef825fead80594ce4a264156ea06718f7) | Pushed; deployment and live checks pending |
 
-The initial batch plans bibliographic/interface maintenance for 52 eligible labs. 2 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
+The initial batch plans bibliographic/interface maintenance for 54 eligible labs. 2 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 
 The separate [catalog source-review blocker](catalog-review-blocker.md) records the automated check that still requires substantive reviews. DOI maintenance does not refresh those source-review pins.
 
 ## Remaining work in the initial batch
 
-- [point-ledger](https://github.com/systemslibrarian/crypto-lab-point-ledger)
+- [encrochat](https://github.com/systemslibrarian/crypto-lab-encrochat)
 - [shelf-oracle](https://github.com/systemslibrarian/crypto-lab-shelf-oracle)
 
 ## Held or excluded from the initial batch
 
-- [encrochat](https://github.com/systemslibrarian/crypto-lab-encrochat): Attack-reconstruction lab outside the current constructive-reference pass.
 - [frodo-vault](https://github.com/systemslibrarian/crypto-lab-frodo-vault): Existing repository hold: do not modify Frodo Vault.
 - [hawk](https://github.com/systemslibrarian/crypto-lab-hawk): Current rollout centers key-recovery research.
 - [isogeny-atlas](https://github.com/systemslibrarian/crypto-lab-isogeny-atlas): Core includes mathematical attack and hardness/resource estimates.
-- [misty-lens](https://github.com/systemslibrarian/crypto-lab-misty-lens): Core executes a cryptanalytic related-key attack.
 - [sleeve-check](https://github.com/systemslibrarian/crypto-lab-sleeve-check): Core is reconstruction from recovered cryptographic constants.

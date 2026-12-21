@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:43:20.734Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-sm2-forge/assets/index-B9s8JNpy.js",
+      "sha256": "825a616faf47b3123285ac3798d404c412a07cd78172a6418da81dbb9404b0af"
+    },
+    {
+      "path": "/crypto-lab-sm2-forge/assets/index-BqMlTrvi.css",
+      "sha256": "ff24dfbc516f8b8609c2dac9c76d74f3ea332b49120b1eed3f71cd9a6eb6d65b"
+    }
+  ],
+  "htmlSha256": "54d1422c5cae838422c48a57038e2f2ee1a262e6baddbc39a554c877ce5e79ef",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

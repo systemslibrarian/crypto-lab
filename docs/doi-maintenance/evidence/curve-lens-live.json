@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:41:53.169Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-curve-lens/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-curve-lens/assets/index-CD1CYfHB.js",
+      "sha256": "3bebf2f07e9d0ae66697d38edcad806efc21b64bb4813906619d4fbc402b1b81"
+    },
+    {
+      "path": "/crypto-lab-curve-lens/assets/index-BogTr8gE.css",
+      "sha256": "485fb432da43e97e5bb127c04409ea574a14d24d2ec5b7b5a46d2627917be0d6"
+    }
+  ],
+  "htmlSha256": "bcf2f2c20c1f4460037d4dbb084786521a017aa2a4edb0afb2f67ea427d9dc85",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

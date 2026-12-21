@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:47:01.538Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-lll-break/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-lll-break/assets/index-BBFNa1xU.js",
+      "sha256": "d81853df0b833c7ee4cf4f8aec72802d9f8e42f0c8d332dc3aa7612c0e759b60"
+    },
+    {
+      "path": "/crypto-lab-lll-break/assets/index-DCnMO_QD.css",
+      "sha256": "de9b9fe8fcd656b0f3f7054da674c26916f120cbe140d3ed35b33a87c353e917"
+    }
+  ],
+  "htmlSha256": "90f60c692c9d0690bfd08366024266e5d537cba525d212909bdd143c832b9e67",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:43:11.004Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-twist-trap/assets/index-D1whRBvC.js",
+      "sha256": "b07f4e35abda0d77fac66968acb9440e48fed38c65b62d7f8551dc676e0abba6"
+    },
+    {
+      "path": "/crypto-lab-twist-trap/assets/index-CgR0Gg97.css",
+      "sha256": "aafc3319157649e88f07fae4e9816b1ba25190dc0aeb9acdaa2025fee75fa375"
+    }
+  ],
+  "htmlSha256": "143651a5db1a04e904ef0063239063b72d78132a607c09a4ae728387aa92f63d",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:44:57.096Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-wep-crack/assets/index-Bm4Admv0.js",
+      "sha256": "69965a156b2ee684b4ae19a557c9b375450d66e87048d0ac822c824f683e5a94"
+    },
+    {
+      "path": "/crypto-lab-wep-crack/assets/index-C1ujb8hO.css",
+      "sha256": "d0d08cf479f81257b7da1e3d433402bc4bfe67b1d724edd45c65b01992499f0e"
+    }
+  ],
+  "htmlSha256": "d46e3acc80e65558f9b21dd1809873f62575901c248f78952d1ea1f592abda9c",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

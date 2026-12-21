@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:50:58.016Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-log-forge/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-log-forge/assets/index-DkkuywEN.js",
+      "sha256": "01c3dc2d4c805b54180f62dc507431919df005525c282cba8f3981ec9c4fe9b0"
+    },
+    {
+      "path": "/crypto-lab-log-forge/assets/index-CIFhNopD.css",
+      "sha256": "f6f708f0f3e98b686063d9fb48b1427d090ba401a8cf45919fd30a5c7a8ffaca"
+    }
+  ],
+  "htmlSha256": "b25f30be95aae21689b6f24d41f559530b712ac0ce9141d1af5306cc7b927c75",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

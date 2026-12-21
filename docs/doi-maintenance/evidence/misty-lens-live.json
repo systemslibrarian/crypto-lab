@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:43:16.056Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-misty-lens/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-misty-lens/assets/index-CHlum2gx.js",
+      "sha256": "c9570b8c34f51041d02000408b486d0181929b58beb8bbff28accab8f29dfdc6"
+    },
+    {
+      "path": "/crypto-lab-misty-lens/assets/index-7lfj717o.css",
+      "sha256": "8c1c075924cb2f4b689d08a53b15e19c4abb36ec46d8f264f1344bcc44f3c0a6"
+    }
+  ],
+  "htmlSha256": "f3efb3714f6cd1de34f8f07adb91be2cbee4a0e2824b62193301c733e27581ba",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

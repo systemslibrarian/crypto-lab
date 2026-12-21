@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:49:04.641Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-fte/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-fte/assets/index-C4RC5cKO.js",
+      "sha256": "ec41b5167ce5006deea08668ca69ac148c033222e984f0e0f7dd8e0ff36e17bc"
+    },
+    {
+      "path": "/crypto-lab-fte/assets/index-CSts9Xcw.css",
+      "sha256": "5dfdbc3252c9f7306d74006270d1fc8878017ba1d42ad614f0d2d66879673522"
+    }
+  ],
+  "htmlSha256": "c7c3a6e7b1c7d0a96dd67d7c538da08da99501634b2a48c3988e29281ec86ea7",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

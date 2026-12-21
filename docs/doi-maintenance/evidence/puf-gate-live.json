@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:48:59.193Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-puf-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-puf-gate/assets/index-DVg40w0j.js",
+      "sha256": "b22261c3c634aa96743496a22118966100ac8e6ee49e978ddf0a11fed3297daf"
+    },
+    {
+      "path": "/crypto-lab-puf-gate/assets/index-CBdKf545.css",
+      "sha256": "e5903e1f1571ee2be78fa452924ce6c14af42eab7db27689d1e47d61bcdc52c4"
+    }
+  ],
+  "htmlSha256": "cdd330c9ca2c4d4e59d285e0fa30510783103837bad188f9463609001b165cc9",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

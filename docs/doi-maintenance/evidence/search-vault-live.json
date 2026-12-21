@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:51:06.262Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-search-vault/assets/index-DPd5vXQ4.js",
+      "sha256": "e0d1f40d2ccb289a422b73681eadb4ae3069bf4574d8c26111953730903aa200"
+    },
+    {
+      "path": "/crypto-lab-search-vault/assets/index-tuhHmcd3.css",
+      "sha256": "6a3a884d4fc7b37b9cd5a3eae309b1006dfc9402d3b535db55c02c9bb7692d35"
+    }
+  ],
+  "htmlSha256": "39fd2abd745e84f0e289d8f06dca3a08de72466990316e6becf6d865b85ee504",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

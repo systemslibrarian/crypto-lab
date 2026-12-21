@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:40:19.812Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-point-ledger/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-point-ledger/assets/index-ATxY1kWO.js",
+      "sha256": "6e052be5e0fa6419e77fe4ed8fde1209d97c76ab3e8d05b1e3fe9288d5cda252"
+    },
+    {
+      "path": "/crypto-lab-point-ledger/assets/index-KQVufxM9.css",
+      "sha256": "ccea4a5ac35297bd518098be0fb5bffbff23c6a4913934d248da0f270369a732"
+    }
+  ],
+  "htmlSha256": "a6bf6dd79fd55f45989eefbacdfd7e846a5da2b3c6d7689e91308bad506b1d69",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

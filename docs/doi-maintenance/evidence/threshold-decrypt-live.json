@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:08:36.471Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/",
+  "filesMatched": 3,
+  "htmlSha256": "84beef2d923be72ffef3358bb8294af52bf51603c33eb076c1a00cd3340d409f",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

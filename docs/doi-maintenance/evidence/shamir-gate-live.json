@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:08:30.237Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/",
+  "filesMatched": 3,
+  "htmlSha256": "f2432b514ad494c8ad447224bf32c129958a172905609ea9eb2a6b1478e5d0e0",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

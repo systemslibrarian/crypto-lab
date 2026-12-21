@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:08:24.412Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-blind-sign/",
+  "filesMatched": 3,
+  "htmlSha256": "146982633b0aa45c5aa651212b03b97f7c81cffb483cdf5d756b04638a28fb27",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

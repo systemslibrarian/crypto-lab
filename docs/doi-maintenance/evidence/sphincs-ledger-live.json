@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:12:36.114Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/",
+  "filesMatched": 3,
+  "htmlSha256": "1752705dcc8c41799ee48e38adb6ae788f0683cfcad003e2c107f7035fed918f",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

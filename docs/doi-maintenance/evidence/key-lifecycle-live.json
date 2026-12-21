@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:13:49.752Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-key-lifecycle/",
+  "filesMatched": 3,
+  "htmlSha256": "9211962d004035b997b46ecdbba8ee5e30129d985e3d8448bd36337cdcf750ae",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

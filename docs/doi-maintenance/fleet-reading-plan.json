@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T12:53:13.300534+00:00",
+  "updatedUtc": "2026-12-21T13:32:08.518134+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -153,9 +153,9 @@
       "repo": "crypto-lab-privacy-pass",
       "title": "Privacy Pass",
       "url": "https://systemslibrarian.github.io/crypto-lab-privacy-pass/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "482ca810256e931d6bf0bfadbb244b0db45bb75e",
       "hold": null
     },
     {
@@ -1044,9 +1044,9 @@
       "repo": "crypto-lab-rekey-relay",
       "title": "Rekey Relay",
       "url": "https://systemslibrarian.github.io/crypto-lab-rekey-relay/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-blocked",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "c91143e48fd3722f85c36487d95e94f172236c04",
       "hold": null
     },
     {
@@ -1152,9 +1152,9 @@
       "repo": "crypto-lab-sphincs-ledger",
       "title": "SPHINCS+ Ledger",
       "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "85f298e5db35d5269f74dded07997be31e15a9c8",
       "hold": null
     },
     {
@@ -1287,9 +1287,9 @@
       "repo": "crypto-lab-x3dh-wire",
       "title": "X3DH Wire",
       "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "9c1086385c49fac6d692892d8a68da44527a05ad",
       "hold": null
     },
     {
@@ -1377,9 +1377,9 @@
       "repo": "crypto-lab-merkle-proofs",
       "title": "Merkle Proofs",
       "url": "https://systemslibrarian.github.io/crypto-lab-merkle-proofs/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "cb199e5812a063fc76507c05be15e783c7ae638c",
       "hold": null
     },
     {
@@ -1440,9 +1440,9 @@
       "repo": "crypto-lab-shamir-gate",
       "title": "Shamir Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "00042cafdb4464518a3af2222a8ca0dce14faa06",
       "hold": null
     },
     {
@@ -1458,7 +1458,7 @@
       "repo": "crypto-lab-signed-bytes",
       "title": "Signed Bytes",
       "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "16aa87adedf68f43bd4f04fcfb21879f750f0239",
       "hold": null
@@ -1521,9 +1521,9 @@
       "repo": "crypto-lab-ake-ladder",
       "title": "AKE Ladder",
       "url": "https://systemslibrarian.github.io/crypto-lab-ake-ladder/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "811b93ac9e77c7559e1028dce714a5d483d2bc21",
       "hold": null
     },
     {
@@ -1566,9 +1566,9 @@
       "repo": "crypto-lab-blind-sign",
       "title": "Blind Sign",
       "url": "https://systemslibrarian.github.io/crypto-lab-blind-sign/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "190ed614e87e3b08706029c187bd1f65ee4daeb0",
       "hold": null
     },
     {
@@ -1584,9 +1584,9 @@
       "repo": "crypto-lab-context-ward",
       "title": "Context Ward",
       "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "256f8ea9eaa9f863270d5d73bc4bda041e775996",
       "hold": null
     },
     {
@@ -1683,9 +1683,9 @@
       "repo": "crypto-lab-hybrid-sign",
       "title": "Hybrid Sign",
       "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-sign/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "074f915fdd2f6d1aaa3007126903d27f67491056",
       "hold": null
     },
     {
@@ -1728,18 +1728,18 @@
       "repo": "crypto-lab-key-lifecycle",
       "title": "Key Lifecycle",
       "url": "https://systemslibrarian.github.io/crypto-lab-key-lifecycle/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "2b44673efc751243d5408ebc3850e7690ab3d5d1",
       "hold": null
     },
     {
       "repo": "crypto-lab-key-mirror",
       "title": "Key Mirror",
       "url": "https://systemslibrarian.github.io/crypto-lab-key-mirror/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-blocked",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "b54d2a751619d45d036bdb064d634c9b0b965a72",
       "hold": null
     },
     {
@@ -1773,27 +1773,27 @@
       "repo": "crypto-lab-pqxdh-wire",
       "title": "PQXDH Wire",
       "url": "https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "382e6b0e9632b20ed68876c7c0303c85432e7b76",
       "hold": null
     },
     {
       "repo": "crypto-lab-quantum-entropy",
       "title": "Quantum Entropy",
       "url": "https://systemslibrarian.github.io/crypto-lab-quantum-entropy/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "6603232656b42ca2cc9bd5a552b8b610c23880ab",
       "hold": null
     },
     {
       "repo": "crypto-lab-ratchet-wire",
       "title": "Ratchet Wire",
       "url": "https://systemslibrarian.github.io/crypto-lab-ratchet-wire/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "60bcb9e06adb30bf0dc6805f02b3007659409884",
       "hold": null
     },
     {
@@ -1809,9 +1809,9 @@
       "repo": "crypto-lab-sector-vault",
       "title": "Sector Vault",
       "url": "https://systemslibrarian.github.io/crypto-lab-sector-vault/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "773729bd6b8c1641580539498eaa43900753ae79",
       "hold": null
     },
     {
@@ -1827,9 +1827,9 @@
       "repo": "crypto-lab-ssh-handshake",
       "title": "SSH Handshake",
       "url": "https://systemslibrarian.github.io/crypto-lab-ssh-handshake/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "8eb994820e975dee5a36868cd47b5bb1cb93cc32",
       "hold": null
     },
     {
@@ -1845,18 +1845,18 @@
       "repo": "crypto-lab-threshold-decrypt",
       "title": "Threshold Decrypt",
       "url": "https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "ae23da59a9b349c1d746215ba80b7081ea44d551",
       "hold": null
     },
     {
       "repo": "crypto-lab-time-trust",
       "title": "Time Trust",
       "url": "https://systemslibrarian.github.io/crypto-lab-time-trust/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "b6391387f008a176920bf92b299b842f96dc1403",
       "hold": null
     },
     {
@@ -1890,9 +1890,9 @@
       "repo": "crypto-lab-web-of-trust",
       "title": "Web of Trust",
       "url": "https://systemslibrarian.github.io/crypto-lab-web-of-trust/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "659c38f90f90ccd76bdc1b4ac523f768b163fb50",
       "hold": null
     },
     {

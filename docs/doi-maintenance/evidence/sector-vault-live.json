@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:28:56.020Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-sector-vault/",
+  "filesMatched": 3,
+  "htmlSha256": "e18748d7af69c8859e8d276e89647f9154b5e8595ebfc1eb26add5347f770ef5",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

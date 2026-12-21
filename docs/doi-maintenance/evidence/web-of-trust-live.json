@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:08:15.275Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-web-of-trust/",
+  "filesMatched": 3,
+  "htmlSha256": "c5eeddd64fced6d0a7d55f1ce900d9019eb41e1fcca82d39e0db3e837727d997",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

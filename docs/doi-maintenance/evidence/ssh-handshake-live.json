@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:00:27.946Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ssh-handshake/",
+  "filesMatched": 3,
+  "htmlSha256": "c8cedd35a1edb8fa8ed43e406a1b256ec8f16cc30ac2d48ebcc817be2687efc3",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

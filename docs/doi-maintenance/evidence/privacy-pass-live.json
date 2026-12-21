@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:13:54.995Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-privacy-pass/",
+  "filesMatched": 3,
+  "htmlSha256": "df83433682f4e402e929d5b95990b1071d68f360c556ab91b05ecbc4e1d3cb5b",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

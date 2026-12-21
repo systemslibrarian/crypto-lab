@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:12:51.632Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/",
+  "filesMatched": 3,
+  "htmlSha256": "42810a84e9ce361d911abf2d6ad52187991d72ab30dce4633dd88b046df0951d",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

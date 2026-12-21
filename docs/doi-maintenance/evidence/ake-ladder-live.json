@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:12:58.940Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ake-ladder/",
+  "filesMatched": 3,
+  "htmlSha256": "30d96068bd4cd04a338cef65794177189c247a9b393957af7001f567fb8ca80a",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

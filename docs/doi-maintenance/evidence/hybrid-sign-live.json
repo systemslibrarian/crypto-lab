@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:12:41.456Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-sign/",
+  "filesMatched": 3,
+  "htmlSha256": "04e12485cb11d8c80df7a1bcbd7bb684b3c882125d10afa444dda3894a55d957",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

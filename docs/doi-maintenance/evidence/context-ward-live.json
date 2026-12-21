@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T13:12:46.098Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/",
+  "filesMatched": 3,
+  "htmlSha256": "2fafddc8f55d5a2c8bfa4e73bbacfe98fc1bd96fd9bdaad004c7007bfc62341a",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

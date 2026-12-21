@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:56:31.960Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/",
+  "filesMatched": 3,
+  "htmlSha256": "06477d2efa6a6d0cd337d447df2f224b3c86dd01ce87f9d31156267b2d226e61",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

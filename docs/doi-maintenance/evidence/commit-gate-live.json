@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:04:26.142Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-commit-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-commit-gate/assets/index-DqMLsFTK.js",
+      "sha256": "aac012479491b17db568b3e230e3dc0937ec972ad696eaec853e90465d1bdcc2"
+    },
+    {
+      "path": "/crypto-lab-commit-gate/assets/index-D44-__K0.css",
+      "sha256": "e9c640c531c55077837da0446c58d6dd35c295bd85ee78077df6a04fc9ad0128"
+    }
+  ],
+  "htmlSha256": "762ed45572ad58626068998b31f8bd015f9aa730352f3624a8efe66cd6a15343",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

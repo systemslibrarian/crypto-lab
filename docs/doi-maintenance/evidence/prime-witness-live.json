@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:21:52.208Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-prime-witness/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-prime-witness/assets/index-Bq8uIk9_.js",
+      "sha256": "61d794b52174ec37e4ca4a196cdc1e9fac34713f39d037759853814ed4896863"
+    },
+    {
+      "path": "/crypto-lab-prime-witness/assets/index-C8rG8IOm.css",
+      "sha256": "b03fa3774a00d62107cda8cec2276f50c77520b3027079c933e1d8c595286e8e"
+    }
+  ],
+  "htmlSha256": "839e3516ab9597f9f9de4199ee3c6b935b1cbd4d3de75b899002a5a66e90a9ef",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

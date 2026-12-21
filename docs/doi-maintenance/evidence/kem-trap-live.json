@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:07:53.861Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-kem-trap/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-kem-trap/assets/index-CYePyfyL.js",
+      "sha256": "01a8e7197001f9a23a8ea9c2b8bc72b8fde714362ab6c631fed35d472a92b892"
+    },
+    {
+      "path": "/crypto-lab-kem-trap/assets/index-DsQ8FjBi.css",
+      "sha256": "f7a40c7c42ab0270469d0888b892fd74815a986aea005c3ff1c02562897f10e7"
+    }
+  ],
+  "htmlSha256": "25f4853d5022401c35d40c90360970ad04b9bdf59bb1d7fdd8752bf8d2b64a8e",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

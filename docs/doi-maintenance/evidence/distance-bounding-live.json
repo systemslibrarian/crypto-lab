@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:19:08.427Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-distance-bounding/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-distance-bounding/assets/index-CsQY1ZGV.js",
+      "sha256": "ed4d318c650f4d44e286ade8c00e658fe6616bbce889903b759104dfd9e62a30"
+    },
+    {
+      "path": "/crypto-lab-distance-bounding/assets/index-CP7GE8Ix.css",
+      "sha256": "6639934ef4006ddfde0958420893ca06354d183692d267d801d06c7235eb4fe7"
+    }
+  ],
+  "htmlSha256": "f98c2aa948395b177669a13e9eea33b3138574160984a6f6f4f08ab7c92d9244",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

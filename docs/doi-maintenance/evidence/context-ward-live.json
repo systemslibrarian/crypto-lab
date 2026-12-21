@@ -1,7 +1,17 @@
 {
-  "checkedUtc": "2026-12-21T13:12:46.098Z",
+  "checkedUtc": "2026-12-21T14:07:49.141Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/",
   "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-context-ward/assets/index-TvurLLdf.js",
+      "sha256": "6b74e94f67732d10c78c889728c1cc7a9e54d5f8f0aaed80cdf614ef1e8da280"
+    },
+    {
+      "path": "/crypto-lab-context-ward/assets/index-XP3NvPmo.css",
+      "sha256": "3afad34350a8ac90ad3f58430e2aefd454ce66ac13b37471f7c92758128d1652"
+    }
+  ],
   "htmlSha256": "2fafddc8f55d5a2c8bfa4e73bbacfe98fc1bd96fd9bdaad004c7007bfc62341a",
   "doiCount": 3,
   "widths": [

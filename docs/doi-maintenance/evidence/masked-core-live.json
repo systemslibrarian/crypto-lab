@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:16:30.197Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-masked-core/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-masked-core/assets/index-DzXMW9Y-.js",
+      "sha256": "c0a531745ea2a08fb6cdcfeeb8223bf8b729dde8f909f56b860e1f68faccdb05"
+    },
+    {
+      "path": "/crypto-lab-masked-core/assets/index-BUz1tEjG.css",
+      "sha256": "17dc76f111628106f679408e5e9ecffa447bd68611e8ee7d69aaeb0325675145"
+    }
+  ],
+  "htmlSha256": "9088326fab0ff87fb9da3da3f77ffba3d8d42e729db87cc8b72dc6900c77710a",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

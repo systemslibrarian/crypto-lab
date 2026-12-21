@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:16:36.199Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-fhe-arena/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-fhe-arena/assets/index-Cvt58Iz-.js",
+      "sha256": "215a6cd5bb4c972cbb73c597e785cdc805a96810b617845ab8e44c1811053441"
+    },
+    {
+      "path": "/crypto-lab-fhe-arena/assets/index-dfLW5bAr.css",
+      "sha256": "89afa6d3cf00fee861587ed7878a086326aef65fed18e63206c0458cfe327fdb"
+    }
+  ],
+  "htmlSha256": "d58dc5706a13fc1795a9eacfc0efcadaa71f3e1dd4f0e10161fa687131f5fa42",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

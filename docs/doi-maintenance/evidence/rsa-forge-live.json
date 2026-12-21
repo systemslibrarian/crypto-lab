@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:04:21.809Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-rsa-forge/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-rsa-forge/assets/index-BtFxzeST.js",
+      "sha256": "9c1560b5ce3a2a8d802a6dc20b2359151027c33f6c3ed55cb741db203e705b89"
+    },
+    {
+      "path": "/crypto-lab-rsa-forge/assets/index-Frbiotn2.css",
+      "sha256": "5c8d9b1a0073536c4f340c6cb44673ef2ae34551a785a6b1764972ee797f27ba"
+    }
+  ],
+  "htmlSha256": "ea7fd45ae3900e0181eecde25a623daffeca77e02beb9e85089c52a429bad3e9",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

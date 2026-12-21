@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T14:02:54.112515+00:00",
+  "updatedUtc": "2026-12-21T14:25:45.558919+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 110,
-  "citationEntries": 277,
+  "liveVerifiedLabs": 122,
+  "citationEntries": 301,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -3099,20 +3099,21 @@
     },
     {
       "repo": "crypto-lab-context-ward",
-      "commit": "256f8ea9eaa9f863270d5d73bc4bda041e775996",
+      "commit": "89c1fa194c0f300b12026daccbcda9db576f3d47",
       "doiCount": 3,
       "paperCount": 3,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
       "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "openBibliographicItems": [
-        "RFC2104 DOI metadata is verified; Master Catalog lookup is pending after a shared Sheets read-quota response."
+      "bibliographicNotes": [
+        "RFC2104 catalog identity resolved by exact DOI and title to CL20103; the previously pending lookup is complete."
       ],
-      "deploymentRun": 50807710265,
+      "openBibliographicItems": [],
+      "deploymentRun": 50818073590,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/",
-      "liveCheckedUtc": "2026-12-21T13:12:46.098Z",
+      "liveCheckedUtc": "2026-12-21T14:07:49.141Z",
       "evidence": "evidence/context-ward-live.json",
       "papers": [
         {
@@ -3131,7 +3132,7 @@
         },
         {
           "doi": "10.17487/RFC2104",
-          "catalogId": null,
+          "catalogId": "CL20103",
           "title": "HMAC: Keyed-Hashing for Message Authentication",
           "year": 1997
         }
@@ -4088,6 +4089,38 @@
       ]
     },
     {
+      "repo": "crypto-lab-rsa-forge",
+      "commit": "b64d73f03efb288602b51be76c4490b1bdab8bdf",
+      "doiCount": 2,
+      "paperCount": 2,
+      "functionalTests": 11,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (vite) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50815759031,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-rsa-forge/",
+      "liveCheckedUtc": "2026-12-21T14:04:21.809Z",
+      "evidence": "evidence/rsa-forge-live.json",
+      "papers": [
+        {
+          "doi": "10.1145/359340.359342",
+          "catalogId": "CL10132",
+          "title": "A method for obtaining digital signatures and public-key cryptosystems",
+          "year": 1978
+        },
+        {
+          "doi": "10.17487/RFC8017",
+          "catalogId": "CL18904",
+          "title": [
+            "PKCS #1: RSA Cryptography Specifications Version 2.2"
+          ],
+          "year": 2016
+        }
+      ]
+    },
+    {
       "repo": "crypto-lab-elgamal-plain",
       "commit": "449230883d75257d93150d13e81f441685e53048",
       "doiCount": 2,
@@ -4190,6 +4223,355 @@
           "editionNote": null
         }
       ]
+    },
+    {
+      "repo": "crypto-lab-kem-trap",
+      "commit": "626e6147af66da2ddb706944e77abdbfd3307990",
+      "doiCount": 1,
+      "paperCount": 1,
+      "browserTests": 4,
+      "browserScope": "Three viewport bibliography checks and one passive original-copy test with complete added citation and DOI assertions. Saved snapshot values unchanged.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (cross-spawn, minimatch, ws) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50817723942,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kem-trap/",
+      "liveCheckedUtc": "2026-12-21T14:07:53.861Z",
+      "evidence": "evidence/kem-trap-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-dilithium-reject",
+      "commit": "63dbd1b3faa906d5164a5196e8202b3ca665b51c",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (cross-spawn, minimatch) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50817870213,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dilithium-reject/",
+      "liveCheckedUtc": "2026-12-21T14:08:35.724Z",
+      "evidence": "evidence/dilithium-reject-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.204",
+          "catalogId": "CL11488",
+          "title": "Module-lattice-based digital signature standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-commit-gate",
+      "commit": "17b023568d9b9a930c78a0c4cf7442382ea6b892",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50816875658,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-commit-gate/",
+      "liveCheckedUtc": "2026-12-21T14:04:26.142Z",
+      "evidence": "evidence/commit-gate-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/3-540-46766-1_9",
+          "catalogId": "CL10115",
+          "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
+          "year": 1992
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-sphinx-mix",
+      "commit": "7117159b92a299bbbcb1cd0ad05f8730b53f4255",
+      "doiCount": 3,
+      "paperCount": 3,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Bibliography build and three viewport source/link, WCAG and reflow checks passed again after the upstream dependency update 7117159. No cryptographic code or research claim changes authored in this reading-maintenance work.",
+      "deploymentRun": 50818609120,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sphinx-mix/",
+      "liveCheckedUtc": "2026-12-21T14:13:48.380Z",
+      "evidence": "evidence/sphinx-mix-live.json",
+      "papers": [
+        {
+          "doi": "10.1109/sp.2009.15",
+          "catalogId": "CL303",
+          "title": "Sphinx: A Compact and Provably Secure Mix Format",
+          "year": 2009
+        },
+        {
+          "doi": "10.17487/RFC9496",
+          "catalogId": "CL18998",
+          "title": "The ristretto255 and decaf448 Groups",
+          "year": 2023
+        },
+        {
+          "doi": "10.17487/RFC2104",
+          "catalogId": "CL20103",
+          "title": "HMAC: Keyed-Hashing for Message Authentication",
+          "year": 1997
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-accumulator",
+      "commit": "21c33a59007580acd7794c1f0e3d64044eb7d95e",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50818422413,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-accumulator/",
+      "liveCheckedUtc": "2026-12-21T14:10:59.983Z",
+      "evidence": "evidence/accumulator-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/3-540-48285-7_24",
+          "catalogId": "CL15174",
+          "title": "One-Way Accumulators: A Decentralized Alternative to Digital Signatures",
+          "year": 1994
+        },
+        {
+          "doi": "10.17487/RFC6962",
+          "catalogId": "CL30825",
+          "title": "Certificate Transparency",
+          "year": 2013
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-pake-gate",
+      "commit": "4d464064527135089fc11ea875c516eef6f01c85",
+      "doiCount": 4,
+      "paperCount": 4,
+      "functionalTests": 13,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50819108376,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pake-gate/",
+      "liveCheckedUtc": "2026-12-21T14:16:25.621Z",
+      "evidence": "evidence/pake-gate-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC5054",
+          "catalogId": null,
+          "title": "Using the Secure Remote Password (SRP) Protocol for TLS Authentication",
+          "year": 2007
+        },
+        {
+          "doi": "10.17487/RFC8236",
+          "catalogId": null,
+          "title": "J-PAKE: Password-Authenticated Key Exchange by Juggling",
+          "year": 2017
+        },
+        {
+          "doi": "10.17487/RFC7664",
+          "catalogId": null,
+          "title": "Dragonfly Key Exchange",
+          "year": 2015
+        },
+        {
+          "doi": "10.17487/RFC9807",
+          "catalogId": "CL19000",
+          "title": "The OPAQUE Augmented Password-Authenticated Key Exchange (aPAKE) Protocol",
+          "year": 2025
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-masked-core",
+      "commit": "393c69dc608239c8457724ebf15b3f16a0103abc",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50819358417,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-masked-core/",
+      "liveCheckedUtc": "2026-12-21T14:16:30.197Z",
+      "evidence": "evidence/masked-core-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-540-45146-4_27",
+          "catalogId": "CL14445",
+          "title": "Private Circuits: Securing Hardware against Probing Attacks",
+          "year": 2003
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": "2023"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-fhe-arena",
+      "commit": "ae531b272ba24e398b306e1c835a8b15ba72a545",
+      "doiCount": 1,
+      "paperCount": 2,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50819571950,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-fhe-arena/",
+      "liveCheckedUtc": "2026-12-21T14:16:36.199Z",
+      "evidence": "evidence/fhe-arena-live.json",
+      "papers": [
+        {
+          "doi": "10.1145/2090236.2090262",
+          "catalogId": "CL19300",
+          "title": "(Leveled) fully homomorphic encryption without bootstrapping",
+          "year": 2012
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": null,
+          "doi": null,
+          "catalogId": "CL343",
+          "label": "BFV construction report",
+          "citation": "Junfeng Fan, Frederik Vercauteren. Somewhat Practical Fully Homomorphic Encryption. Cryptology ePrint Archive, Paper 2012/144, 2012.",
+          "title": "Somewhat Practical Fully Homomorphic Encryption",
+          "authors": [
+            "Junfeng Fan",
+            "Frederik Vercauteren"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2012,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://eprint.iacr.org/2012/144",
+          "noDoiReason": "No DOI is displayed in the checked publication record for this report; the official ePrint identifier is retained.",
+          "editionNote": null
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-distance-bounding",
+      "commit": "159f8957d4f38b888e776cdff2198da768be6fa2",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50819693602,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-distance-bounding/",
+      "liveCheckedUtc": "2026-12-21T14:19:08.427Z",
+      "evidence": "evidence/distance-bounding-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/3-540-48285-7_30",
+          "catalogId": "CL15181",
+          "title": "Distance-Bounding Protocols",
+          "year": 1994
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-prime-witness",
+      "commit": "5634f5b0ccea1c5f2a29332848c6a313a22ef503",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50819771121,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-prime-witness/",
+      "liveCheckedUtc": "2026-12-21T14:21:52.208Z",
+      "evidence": "evidence/prime-witness-live.json",
+      "papers": [
+        {
+          "doi": "10.1016/0022-314x(80)90084-0",
+          "catalogId": "CL18607",
+          "title": "Probabilistic algorithm for testing primality",
+          "year": 1980
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.186-5",
+          "catalogId": "CL11487",
+          "title": "Digital Signature Standard (DSS)",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-silent-tally",
+      "commit": "7a326cef8fc49ed6fd5097e89288f955dc18f512",
+      "doiCount": 1,
+      "paperCount": 1,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "The ordinary local build passed. The reading interface was also checked on the exact Pages artifact from the successful source-matched CI build and accessibility workflow. Entry assets and the WebAssembly asset are compared byte for byte with live files; no cryptographic experiment was driven.",
+      "artifactProvenance": {
+        "artifactId": 17445937065,
+        "workflowRun": 50820082036,
+        "sourceCommit": "7a326cef8fc49ed6fd5097e89288f955dc18f512",
+        "artifactName": "github-pages"
+      },
+      "deploymentRun": 50820082036,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/",
+      "liveCheckedUtc": "2026-12-21T14:25:42.896Z",
+      "evidence": "evidence/silent-tally-live.json",
+      "papers": [
+        {
+          "doi": "10.1145/359168.359176",
+          "catalogId": "CL3920",
+          "title": "How to share a secret",
+          "year": 1979
+        }
+      ]
     }
   ],
   "remainingInventory": [
@@ -4289,29 +4671,49 @@
       "blocker": "Existing nonce-reuse exercise assertion expects earlier leakage wording while the current lesson reports different observed-run wording. No changes made to the exercise or its gate."
     },
     {
-      "repo": "crypto-lab-rsa-forge",
-      "commit": "b64d73f03efb288602b51be76c4490b1bdab8bdf",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
       "repo": "crypto-lab-jwt-forge",
       "commit": "570b9d130642299c08f12120d43df4c3b8eac169",
       "status": "blocked-by-existing-challenge-gate",
       "blocker": "Existing token-editing UI assertion in the standard suite fails on a leading newline. The bibliography build and scoped interface checks pass; no related exercise or gate changes made."
     },
     {
-      "repo": "crypto-lab-kem-trap",
-      "commit": "82658e91554d9fccbdd24e57106551fe112c8402",
+      "repo": "crypto-lab-diffie-hellman-mitm",
+      "commit": "0f447029fdd41ec92e70cb101f9f7525f792a6d2",
       "status": "pushed-awaiting-live-verification"
     },
     {
-      "repo": "crypto-lab-dilithium-reject",
-      "commit": "c6f0310baa2c1c4f222f43218fbb9ba3155c65a5",
+      "repo": "crypto-lab-downgrade-wire",
+      "commit": "d18d840f7f8a7b87042459b37fc2e52b975113a3",
       "status": "pushed-awaiting-live-verification"
     },
     {
-      "repo": "crypto-lab-commit-gate",
-      "commit": "17b023568d9b9a930c78a0c4cf7442382ea6b892",
+      "repo": "crypto-lab-hash-hunt",
+      "commit": "b6233c2e5952c248f03a4c1191e23455979c17b8",
+      "status": "pushed-awaiting-live-verification"
+    },
+    {
+      "repo": "crypto-lab-lattice-fault",
+      "commit": "8897a7eaaec2db19cf6b49e40012c462de106b6a",
+      "status": "pushed-awaiting-live-verification"
+    },
+    {
+      "repo": "crypto-lab-nonce-lattice",
+      "commit": "10c0dd1afd2107c4ad6675936e950c5cdbee0007",
+      "status": "pushed-awaiting-live-verification"
+    },
+    {
+      "repo": "crypto-lab-padding-oracle",
+      "commit": "f03d93bcb13a7796cd8351e7f85c394d9407734a",
+      "status": "pushed-awaiting-live-verification"
+    },
+    {
+      "repo": "crypto-lab-power-trace",
+      "commit": "e2edefb27475f9d6836f170f3db2945c3f3b92bf",
+      "status": "pushed-awaiting-live-verification"
+    },
+    {
+      "repo": "crypto-lab-psi-gate",
+      "commit": "b7b8c7a97c525723d48630e3edf554f393b5fa03",
       "status": "pushed-awaiting-live-verification"
     }
   ]

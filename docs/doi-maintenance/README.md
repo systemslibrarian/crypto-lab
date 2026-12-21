@@ -1,8 +1,8 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **110 published lab pages**, with **277 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **122 published lab pages**, with **301 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
-**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 110 additional live-verified reference updates and 101 outstanding labs. The original 49-lab pass is one batch within this target.
+**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 122 additional live-verified reference updates and 89 outstanding labs. The original 49-lab pass is one batch within this target.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -88,7 +88,7 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) | [ae23da5](https://github.com/systemslibrarian/crypto-lab-threshold-decrypt/commit/ae23da59a9b349c1d746215ba80b7081ea44d551) | 2 | [Observed 2026-12-21](evidence/threshold-decrypt-live.json) |
 | [privacy-pass](https://systemslibrarian.github.io/crypto-lab-privacy-pass/) | [482ca81](https://github.com/systemslibrarian/crypto-lab-privacy-pass/commit/482ca810256e931d6bf0bfadbb244b0db45bb75e) | 3 | [Observed 2026-12-21](evidence/privacy-pass-live.json) |
 | [hybrid-sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) | [074f915](https://github.com/systemslibrarian/crypto-lab-hybrid-sign/commit/074f915fdd2f6d1aaa3007126903d27f67491056) | 3 | [Observed 2026-12-21](evidence/hybrid-sign-live.json) |
-| [context-ward](https://systemslibrarian.github.io/crypto-lab-context-ward/) | [256f8ea](https://github.com/systemslibrarian/crypto-lab-context-ward/commit/256f8ea9eaa9f863270d5d73bc4bda041e775996) | 3 | [Observed 2026-12-21](evidence/context-ward-live.json) |
+| [context-ward](https://systemslibrarian.github.io/crypto-lab-context-ward/) | [89c1fa1](https://github.com/systemslibrarian/crypto-lab-context-ward/commit/89c1fa194c0f300b12026daccbcda9db576f3d47) | 3 | [Observed 2026-12-21](evidence/context-ward-live.json) |
 | [pqxdh-wire](https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/) | [382e6b0](https://github.com/systemslibrarian/crypto-lab-pqxdh-wire/commit/382e6b0e9632b20ed68876c7c0303c85432e7b76) | 3 | [Observed 2026-12-21](evidence/pqxdh-wire-live.json) |
 | [x3dh-wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) | [9c10863](https://github.com/systemslibrarian/crypto-lab-x3dh-wire/commit/9c1086385c49fac6d692892d8a68da44527a05ad) | 2 | [Observed 2026-12-21](evidence/x3dh-wire-live.json) |
 | [ake-ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/) | [811b93a](https://github.com/systemslibrarian/crypto-lab-ake-ladder/commit/811b93ac9e77c7559e1028dce714a5d483d2bc21) | 3 | [Observed 2026-12-21](evidence/ake-ladder-live.json) |
@@ -115,9 +115,21 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [beacon-lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/) | [98bbf59](https://github.com/systemslibrarian/crypto-lab-beacon-lock/commit/98bbf591af6a1b7946ec0250753fb83240d934ce) | 2 | [Observed 2026-12-21](evidence/beacon-lock-live.json) |
 | [mpcith-sign](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/) | [6d292a6](https://github.com/systemslibrarian/crypto-lab-mpcith-sign/commit/6d292a6a30f5fee21d9105bd7b83b0b4e9c2be0f) | 2 | [Observed 2026-12-21](evidence/mpcith-sign-live.json) |
 | [lthash](https://systemslibrarian.github.io/crypto-lab-lthash/) | [04030df](https://github.com/systemslibrarian/crypto-lab-lthash/commit/04030df52f153e231272ebc40c5b45239de11536) | 1 | [Observed 2026-12-21](evidence/lthash-live.json) |
+| [rsa-forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) | [b64d73f](https://github.com/systemslibrarian/crypto-lab-rsa-forge/commit/b64d73f03efb288602b51be76c4490b1bdab8bdf) | 2 | [Observed 2026-12-21](evidence/rsa-forge-live.json) |
 | [elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) | [4492308](https://github.com/systemslibrarian/crypto-lab-elgamal-plain/commit/449230883d75257d93150d13e81f441685e53048) | 2 | [Observed 2026-12-21](evidence/elgamal-plain-live.json) |
 | [ed25519-forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) | [bce3a0f](https://github.com/systemslibrarian/crypto-lab-ed25519-forge/commit/bce3a0fd557663b61f28efcc56bb13f0e2618d3a) | 2 | [Observed 2026-12-21](evidence/ed25519-forge-live.json) |
 | [schnorr-forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) | [48502c0](https://github.com/systemslibrarian/crypto-lab-schnorr-forge/commit/48502c089fec5957ca1c5a707f760b6056d32754) | 1 | [Observed 2026-12-21](evidence/schnorr-forge-live.json) |
+| [kem-trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) | [626e614](https://github.com/systemslibrarian/crypto-lab-kem-trap/commit/626e6147af66da2ddb706944e77abdbfd3307990) | 1 | [Observed 2026-12-21](evidence/kem-trap-live.json) |
+| [dilithium-reject](https://systemslibrarian.github.io/crypto-lab-dilithium-reject/) | [63dbd1b](https://github.com/systemslibrarian/crypto-lab-dilithium-reject/commit/63dbd1b3faa906d5164a5196e8202b3ca665b51c) | 2 | [Observed 2026-12-21](evidence/dilithium-reject-live.json) |
+| [commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) | [17b0235](https://github.com/systemslibrarian/crypto-lab-commit-gate/commit/17b023568d9b9a930c78a0c4cf7442382ea6b892) | 2 | [Observed 2026-12-21](evidence/commit-gate-live.json) |
+| [sphinx-mix](https://systemslibrarian.github.io/crypto-lab-sphinx-mix/) | [7117159](https://github.com/systemslibrarian/crypto-lab-sphinx-mix/commit/7117159b92a299bbbcb1cd0ad05f8730b53f4255) | 3 | [Observed 2026-12-21](evidence/sphinx-mix-live.json) |
+| [accumulator](https://systemslibrarian.github.io/crypto-lab-accumulator/) | [21c33a5](https://github.com/systemslibrarian/crypto-lab-accumulator/commit/21c33a59007580acd7794c1f0e3d64044eb7d95e) | 2 | [Observed 2026-12-21](evidence/accumulator-live.json) |
+| [pake-gate](https://systemslibrarian.github.io/crypto-lab-pake-gate/) | [4d46406](https://github.com/systemslibrarian/crypto-lab-pake-gate/commit/4d464064527135089fc11ea875c516eef6f01c85) | 4 | [Observed 2026-12-21](evidence/pake-gate-live.json) |
+| [masked-core](https://systemslibrarian.github.io/crypto-lab-masked-core/) | [393c69d](https://github.com/systemslibrarian/crypto-lab-masked-core/commit/393c69dc608239c8457724ebf15b3f16a0103abc) | 2 | [Observed 2026-12-21](evidence/masked-core-live.json) |
+| [fhe-arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/) | [ae531b2](https://github.com/systemslibrarian/crypto-lab-fhe-arena/commit/ae531b272ba24e398b306e1c835a8b15ba72a545) | 1 | [Observed 2026-12-21](evidence/fhe-arena-live.json) |
+| [distance-bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/) | [159f895](https://github.com/systemslibrarian/crypto-lab-distance-bounding/commit/159f8957d4f38b888e776cdff2198da768be6fa2) | 2 | [Observed 2026-12-21](evidence/distance-bounding-live.json) |
+| [prime-witness](https://systemslibrarian.github.io/crypto-lab-prime-witness/) | [5634f5b](https://github.com/systemslibrarian/crypto-lab-prime-witness/commit/5634f5b0ccea1c5f2a29332848c6a313a22ef503) | 2 | [Observed 2026-12-21](evidence/prime-witness-live.json) |
+| [silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) | [7a326ce](https://github.com/systemslibrarian/crypto-lab-silent-tally/commit/7a326cef8fc49ed6fd5097e89288f955dc18f512) | 1 | [Observed 2026-12-21](evidence/silent-tally-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -137,6 +149,8 @@ Bitcoin Script adds RFC/FIPS DOI links and official BIP 66/341 references. A nar
 
 Inline styles are covered by the complete HTML hash. New verification reports list each directly referenced asset and its SHA-256; the matched-file count follows the actual built HTML. Ed25519 Forge embeds its stylesheet and has one external entry script.
 
+The current verifier also hashes WebAssembly files in the build assets directory. Silent Tally was checked against the exact Pages artifact from its successful CI build and accessibility workflow; its public record links the artifact ID and workflow run to the source commit.
+
 Remaining inventory entries are outstanding. This checkpoint does not mark the full Challenge, Further reading or Accuracy rollout complete.
 
 ## Fleet-wide reading target
@@ -155,11 +169,15 @@ These repository updates are not counted as live-verified.
 | [hybrid-guide](https://github.com/systemslibrarian/crypto-lab-hybrid-guide/commit/3300b86f61bc594b2cb9c148e6d4006dcf5b98e6) | Existing page-copy baseline blocks publication |
 | [protocol-compose](https://github.com/systemslibrarian/crypto-lab-protocol-compose/commit/79d1595820fbd98b8328bdd4cb0a5ab43dbe9070) | Existing Challenge gate blocks publication |
 | [aegis-gate](https://github.com/systemslibrarian/crypto-lab-aegis-gate/commit/2c46893c973c31e28f80ea2b95e89959d07da888) | Existing Challenge gate blocks publication |
-| [rsa-forge](https://github.com/systemslibrarian/crypto-lab-rsa-forge/commit/b64d73f03efb288602b51be76c4490b1bdab8bdf) | Pushed; deployment and live checks pending |
 | [jwt-forge](https://github.com/systemslibrarian/crypto-lab-jwt-forge/commit/570b9d130642299c08f12120d43df4c3b8eac169) | Existing Challenge gate blocks publication |
-| [kem-trap](https://github.com/systemslibrarian/crypto-lab-kem-trap/commit/82658e91554d9fccbdd24e57106551fe112c8402) | Pushed; deployment and live checks pending |
-| [dilithium-reject](https://github.com/systemslibrarian/crypto-lab-dilithium-reject/commit/c6f0310baa2c1c4f222f43218fbb9ba3155c65a5) | Pushed; deployment and live checks pending |
-| [commit-gate](https://github.com/systemslibrarian/crypto-lab-commit-gate/commit/17b023568d9b9a930c78a0c4cf7442382ea6b892) | Pushed; deployment and live checks pending |
+| [diffie-hellman-mitm](https://github.com/systemslibrarian/crypto-lab-diffie-hellman-mitm/commit/0f447029fdd41ec92e70cb101f9f7525f792a6d2) | Pushed; deployment and live checks pending |
+| [downgrade-wire](https://github.com/systemslibrarian/crypto-lab-downgrade-wire/commit/d18d840f7f8a7b87042459b37fc2e52b975113a3) | Pushed; deployment and live checks pending |
+| [hash-hunt](https://github.com/systemslibrarian/crypto-lab-hash-hunt/commit/b6233c2e5952c248f03a4c1191e23455979c17b8) | Pushed; deployment and live checks pending |
+| [lattice-fault](https://github.com/systemslibrarian/crypto-lab-lattice-fault/commit/8897a7eaaec2db19cf6b49e40012c462de106b6a) | Pushed; deployment and live checks pending |
+| [nonce-lattice](https://github.com/systemslibrarian/crypto-lab-nonce-lattice/commit/10c0dd1afd2107c4ad6675936e950c5cdbee0007) | Pushed; deployment and live checks pending |
+| [padding-oracle](https://github.com/systemslibrarian/crypto-lab-padding-oracle/commit/f03d93bcb13a7796cd8351e7f85c394d9407734a) | Pushed; deployment and live checks pending |
+| [power-trace](https://github.com/systemslibrarian/crypto-lab-power-trace/commit/e2edefb27475f9d6836f170f3db2945c3f3b92bf) | Pushed; deployment and live checks pending |
+| [psi-gate](https://github.com/systemslibrarian/crypto-lab-psi-gate/commit/b7b8c7a97c525723d48630e3edf554f393b5fa03) | Pushed; deployment and live checks pending |
 
 The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 1 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 

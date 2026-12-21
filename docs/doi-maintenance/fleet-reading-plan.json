@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T14:02:52.789178+00:00",
+  "updatedUtc": "2026-12-21T14:25:44.161306+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -36,7 +36,7 @@
       "repo": "crypto-lab-commit-gate",
       "title": "Commit Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-commit-gate/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "17b023568d9b9a930c78a0c4cf7442382ea6b892",
       "hold": null
@@ -63,9 +63,9 @@
       "repo": "crypto-lab-dilithium-reject",
       "title": "Dilithium Reject",
       "url": "https://systemslibrarian.github.io/crypto-lab-dilithium-reject/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "c6f0310baa2c1c4f222f43218fbb9ba3155c65a5",
+      "referenceUpdateCommit": "63dbd1b3faa906d5164a5196e8202b3ca665b51c",
       "hold": null
     },
     {
@@ -396,9 +396,9 @@
       "repo": "crypto-lab-diffie-hellman-mitm",
       "title": "DH MITM",
       "url": "https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "in-progress",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "0f447029fdd41ec92e70cb101f9f7525f792a6d2",
       "hold": null
     },
     {
@@ -423,9 +423,9 @@
       "repo": "crypto-lab-downgrade-wire",
       "title": "Downgrade Wire",
       "url": "https://systemslibrarian.github.io/crypto-lab-downgrade-wire/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "in-progress",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "d18d840f7f8a7b87042459b37fc2e52b975113a3",
       "hold": null
     },
     {
@@ -585,9 +585,9 @@
       "repo": "crypto-lab-hash-hunt",
       "title": "Hash Hunt",
       "url": "https://systemslibrarian.github.io/crypto-lab-hash-hunt/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "blocked",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "b6233c2e5952c248f03a4c1191e23455979c17b8",
       "hold": null
     },
     {
@@ -666,9 +666,9 @@
       "repo": "crypto-lab-kem-trap",
       "title": "KEM Trap",
       "url": "https://systemslibrarian.github.io/crypto-lab-kem-trap/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "82658e91554d9fccbdd24e57106551fe112c8402",
+      "referenceUpdateCommit": "626e6147af66da2ddb706944e77abdbfd3307990",
       "hold": null
     },
     {
@@ -702,9 +702,9 @@
       "repo": "crypto-lab-lattice-fault",
       "title": "Lattice Fault",
       "url": "https://systemslibrarian.github.io/crypto-lab-lattice-fault/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "8897a7eaaec2db19cf6b49e40012c462de106b6a",
       "hold": null
     },
     {
@@ -783,9 +783,9 @@
       "repo": "crypto-lab-masked-core",
       "title": "Masked Core",
       "url": "https://systemslibrarian.github.io/crypto-lab-masked-core/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "393c69dc608239c8457724ebf15b3f16a0103abc",
       "hold": null
     },
     {
@@ -891,9 +891,9 @@
       "repo": "crypto-lab-nonce-lattice",
       "title": "Nonce Lattice",
       "url": "https://systemslibrarian.github.io/crypto-lab-nonce-lattice/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "10c0dd1afd2107c4ad6675936e950c5cdbee0007",
       "hold": null
     },
     {
@@ -927,9 +927,9 @@
       "repo": "crypto-lab-padding-oracle",
       "title": "Padding Oracle",
       "url": "https://systemslibrarian.github.io/crypto-lab-padding-oracle/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "f03d93bcb13a7796cd8351e7f85c394d9407734a",
       "hold": null
     },
     {
@@ -954,9 +954,9 @@
       "repo": "crypto-lab-pake-gate",
       "title": "PAKE Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-pake-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "4d464064527135089fc11ea875c516eef6f01c85",
       "hold": null
     },
     {
@@ -990,9 +990,9 @@
       "repo": "crypto-lab-power-trace",
       "title": "Power Trace",
       "url": "https://systemslibrarian.github.io/crypto-lab-power-trace/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "e2edefb27475f9d6836f170f3db2945c3f3b92bf",
       "hold": null
     },
     {
@@ -1017,9 +1017,9 @@
       "repo": "crypto-lab-psi-gate",
       "title": "PSI Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-psi-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "b7b8c7a97c525723d48630e3edf554f393b5fa03",
       "hold": null
     },
     {
@@ -1062,7 +1062,7 @@
       "repo": "crypto-lab-rsa-forge",
       "title": "RSA Forge",
       "url": "https://systemslibrarian.github.io/crypto-lab-rsa-forge/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "b64d73f03efb288602b51be76c4490b1bdab8bdf",
       "hold": null
@@ -1107,9 +1107,9 @@
       "repo": "crypto-lab-silent-tally",
       "title": "Silent Tally",
       "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "7a326cef8fc49ed6fd5097e89288f955dc18f512",
       "hold": null
     },
     {
@@ -1404,9 +1404,9 @@
       "repo": "crypto-lab-prime-witness",
       "title": "Prime Witness",
       "url": "https://systemslibrarian.github.io/crypto-lab-prime-witness/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "5634f5b0ccea1c5f2a29332848c6a313a22ef503",
       "hold": null
     },
     {
@@ -1512,9 +1512,9 @@
       "repo": "crypto-lab-accumulator",
       "title": "Accumulator",
       "url": "https://systemslibrarian.github.io/crypto-lab-accumulator/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "21c33a59007580acd7794c1f0e3d64044eb7d95e",
       "hold": null
     },
     {
@@ -1586,16 +1586,16 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "256f8ea9eaa9f863270d5d73bc4bda041e775996",
+      "referenceUpdateCommit": "89c1fa194c0f300b12026daccbcda9db576f3d47",
       "hold": null
     },
     {
       "repo": "crypto-lab-distance-bounding",
       "title": "Distance Bounding",
       "url": "https://systemslibrarian.github.io/crypto-lab-distance-bounding/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "159f8957d4f38b888e776cdff2198da768be6fa2",
       "hold": null
     },
     {
@@ -1629,9 +1629,9 @@
       "repo": "crypto-lab-fhe-arena",
       "title": "FHE Arena",
       "url": "https://systemslibrarian.github.io/crypto-lab-fhe-arena/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "ae531b272ba24e398b306e1c835a8b15ba72a545",
       "hold": null
     },
     {
@@ -1818,9 +1818,9 @@
       "repo": "crypto-lab-sphinx-mix",
       "title": "Sphinx Mix",
       "url": "https://systemslibrarian.github.io/crypto-lab-sphinx-mix/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "7117159b92a299bbbcb1cd0ad05f8730b53f4255",
       "hold": null
     },
     {

@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:08:35.724Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-dilithium-reject/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-dilithium-reject/assets/index-BLbOKZs6.js",
+      "sha256": "bc503ba211a597a0026d005038f52fa9c9a511213d98780b49d6e7b67b86a803"
+    },
+    {
+      "path": "/crypto-lab-dilithium-reject/assets/index-SFg77UXS.css",
+      "sha256": "836bef9d9853bdcfc99218b469a6b04c12faab88cf5674e26084716038e1d455"
+    }
+  ],
+  "htmlSha256": "50aee634d36ff849fc25668e7dd94e1d5b1c6cf26507bc65f85f94ac9073c0bd",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

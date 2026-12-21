@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:16:25.621Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-pake-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "./assets/index-B5bpvDft.js",
+      "sha256": "ce03fdd641f9089ddef9eca23d9cb57ad677a58ca5807bc49941475c39d32965"
+    },
+    {
+      "path": "./assets/index-U1umUBoQ.css",
+      "sha256": "2845fa77b5ac4983a3f5982ab1464ca612b1faf5c463c81893db62cc20663d6d"
+    }
+  ],
+  "htmlSha256": "a650736f138527ba10e719407c536efcf4166e4c09be2c2878e1922217ca5608",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

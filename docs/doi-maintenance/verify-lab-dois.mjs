@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
@@ -13,6 +13,15 @@ const response=await fetch(base,{cache:'no-store'});
 assert.equal(response.status,200);
 assert.equal(sha(Buffer.from(await response.arrayBuffer())),sha(html),'Published HTML differs from the tested build');
 const assets=[...new Set([...html.toString().matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)].map(match=>match[1]))];
+const assetRoot=assets.find(path=>path.includes('/assets/'));
+if(assetRoot){
+ const prefix=new URL(assetRoot.slice(0,assetRoot.lastIndexOf('/')+1),base);
+ for(const name of await readdir(resolve(root,buildDirectory,'assets'))){
+  if(!name.endsWith('.wasm'))continue;
+  const wasm=new URL(name,prefix);
+  if(!assets.some(path=>new URL(path,base).href===wasm.href))assets.push(wasm.pathname);
+ }
+}
 const matchedAssets=[];
 for(const path of assets){
  const remote=await fetch(new URL(path,base),{cache:'no-store'});

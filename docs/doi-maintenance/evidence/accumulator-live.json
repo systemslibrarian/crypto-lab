@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:10:59.983Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-accumulator/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-accumulator/assets/index-DDO9VVNw.js",
+      "sha256": "2846079efd8d5e2759cacc23038047f8019a22098f5b11b82fda48ed8226d307"
+    },
+    {
+      "path": "/crypto-lab-accumulator/assets/index--uSYMCKN.css",
+      "sha256": "0b61c92b86cb8a89d516ca0a1cb758bcad9c8eaa33697f0a1044593a11a5731b"
+    }
+  ],
+  "htmlSha256": "59aa513dae72c9b20e73fc4d81f6d527189b16c42dd30c8a386d2054fd86b91d",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

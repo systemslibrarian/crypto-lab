@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T14:13:48.380Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-sphinx-mix/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-sphinx-mix/assets/index-CR3Kpn64.js",
+      "sha256": "f00439449b0bd9200bbf27915bb0df7cb71c19481ead95cb3a30ada59edf3cf0"
+    },
+    {
+      "path": "/crypto-lab-sphinx-mix/assets/index-694t4at6.css",
+      "sha256": "5fdbe75cd798ecaf8cfa8cef299575978a1a9020e4014eb92537fc6f2ec00ff1"
+    }
+  ],
+  "htmlSha256": "418bf70bc546ed81fb136a975673b592b1528e25be363091634d73868090b33c",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

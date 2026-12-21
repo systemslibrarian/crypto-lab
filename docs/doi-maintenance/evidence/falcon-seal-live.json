@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T03:02:33.379Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-falcon-seal/",
+  "filesMatched": 3,
+  "htmlSha256": "5e68ae957e423ea1a632032f7c63d59f6a5bbaf488c08f392d3322bf5ea46e20",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

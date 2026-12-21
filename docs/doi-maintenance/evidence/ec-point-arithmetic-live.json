@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T02:58:16.429Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/",
+  "filesMatched": 3,
+  "htmlSha256": "6f970e8a230871a6963f8e85a10015590469b03d231c6e044e950b13cb8b364d",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

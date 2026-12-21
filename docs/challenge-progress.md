@@ -4,18 +4,7 @@
 
 ## DOI maintenance checkpoint — 2026-12-21 UTC
 
-The bibliography/interface maintenance pass has published and live-verified DOI
-citations in 13 lab pages. [The DOI maintenance record](doi-maintenance/README.md)
-lists exact commits, publisher runs, metadata scope and dated browser evidence.
-Dilithium Seal's former page-copy blocker is fixed with its original hashes
-preserved and independent assertions for the added bibliography. Its supported-Node
-build-script follow-up is also published and live-verified. PQ Rotation's Node 20
-reading-script correction is next, followed by prepared citation updates for
-Blind Hello and Shamir vs FROST.
-
-This checkpoint grants no new scientific reading credit or full-track
-acceptance. The coverage map, manifest, corpus and acceptance counts above are
-unchanged. Remaining entries are still outstanding.
+**22 lab pages have published, live-verified DOI references (64 citation entries).** This is bibliographic and interface maintenance; the accepted Challenge, full Further reading and Accuracy counts above remain unchanged. Dilithium Seal’s snapshot issue is resolved with its original hashes preserved. Exact commits, test scope, publisher runs and live observations are in the [DOI maintenance checkpoint](doi-maintenance/README.md).
 
 ## HQC Timing acceptance — 2026-12-18
 

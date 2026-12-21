@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T02:26:39.107Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-blind-hello/",
+  "filesMatched": 3,
+  "htmlSha256": "f576c5f4e71afef68edbf34b1964c01cbb118e1b0d436246deb9aa60bf2e14a5",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T02:10:26.312185+00:00",
+  "updatedUtc": "2026-12-21T03:14:29.299282+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 13,
-  "citationEntries": 42,
+  "liveVerifiedLabs": 22,
+  "citationEntries": 64,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -13,7 +13,6 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-what-is-pqc/",
       "liveCheckedUtc": "2026-12-21T00:24:35.555Z",
       "evidence": "evidence/what-is-pqc-live.json",
-      "deploymentRun": 50700103394,
       "papers": [
         {
           "doi": "10.17487/RFC7748",
@@ -59,7 +58,6 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-https-padlock/",
       "liveCheckedUtc": "2026-12-21T00:28:27.547Z",
       "evidence": "evidence/https-padlock-live.json",
-      "deploymentRun": 50700688622,
       "papers": [
         {
           "doi": "10.17487/RFC5280",
@@ -99,7 +97,6 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-kmac-gate/",
       "liveCheckedUtc": "2026-12-21T00:31:57.289Z",
       "evidence": "evidence/kmac-gate-live.json",
-      "deploymentRun": 50701087431,
       "papers": [
         {
           "doi": "10.6028/NIST.FIPS.202",
@@ -121,10 +118,12 @@
       "doiCount": 3,
       "unitTests": 322,
       "browserTests": 159,
+      "deploymentRun": 50711606014,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-dilithium-seal/",
       "liveCheckedUtc": "2026-12-21T02:09:54.975Z",
       "evidence": "evidence/dilithium-seal-live.json",
-      "deploymentRun": 50711606014,
       "papers": [
         {
           "doi": "10.6028/NIST.FIPS.204",
@@ -144,9 +143,7 @@
           "title": "Stateless hash-based digital signature standard",
           "year": 2024
         }
-      ],
-      "implementationCommit": "09cec226735f2b971817017d9f226364edcb3b0b",
-      "buildCompatibility": "Reading check verified on supported Node 22.12.0 and Node 26.9.0; complete publisher workflow succeeded; live entry assets unchanged."
+      ]
     },
     {
       "repo": "crypto-lab-curve448",
@@ -157,7 +154,6 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-curve448/",
       "liveCheckedUtc": "2026-12-21T00:41:03.286Z",
       "evidence": "evidence/curve448-live.json",
-      "deploymentRun": 50702131393,
       "papers": [
         {
           "doi": "10.17487/RFC7748",
@@ -185,7 +181,6 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-iron-letter/",
       "liveCheckedUtc": "2026-12-21T00:45:15.455Z",
       "evidence": "evidence/iron-letter-live.json",
-      "deploymentRun": 50702513657,
       "papers": [
         {
           "doi": "10.17487/RFC5869",
@@ -222,7 +217,6 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-locks-and-keys/",
       "liveCheckedUtc": "2026-12-21T00:54:41.712Z",
       "evidence": "evidence/locks-and-keys-live.json",
-      "deploymentRun": 50703143131,
       "papers": [
         {
           "doi": "10.17487/RFC8017",
@@ -243,7 +237,6 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/",
       "liveCheckedUtc": "2026-12-21T00:54:41.725Z",
       "evidence": "evidence/pq-tls-handshake-live.json",
-      "deploymentRun": 50703285298,
       "papers": [
         {
           "doi": "10.17487/RFC10024",
@@ -283,10 +276,11 @@
       "doiCount": 2,
       "unitTests": 226,
       "browserTests": 33,
+      "deploymentRun": 50704300342,
+      "deploymentConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-quic-packet/",
       "liveCheckedUtc": "2026-12-21T01:00:53.505Z",
       "evidence": "evidence/quic-packet-live.json",
-      "deploymentRun": 50704300342,
       "papers": [
         {
           "doi": "10.17487/RFC9001",
@@ -311,10 +305,12 @@
       "validationNotes": [
         "74 browser checks passed in the initial run; Firefox smoke passed after installing the missing browser."
       ],
+      "deploymentRun": 50704402918,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-pq-chooser/",
       "liveCheckedUtc": "2026-12-21T01:08:36.600Z",
       "evidence": "evidence/pq-chooser-live.json",
-      "deploymentRun": 50704402918,
       "papers": [
         {
           "doi": "10.6028/NIST.FIPS.203",
@@ -346,10 +342,12 @@
       "openBibliographicItems": [
         "RFC 7914 catalog identity unresolved; publisher DOI metadata verified."
       ],
+      "deploymentRun": 50709184521,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-kdf-chain/",
       "liveCheckedUtc": "2026-12-21T01:44:39.542Z",
       "evidence": "evidence/kdf-chain-live.json",
-      "deploymentRun": 50709184521,
       "papers": [
         {
           "doi": "10.17487/RFC5869",
@@ -379,20 +377,25 @@
     },
     {
       "repo": "crypto-lab-pq-rotation",
-      "commit": "e019987ff8b84fe743807ee08f7a2aaf5b210263",
+      "commit": "9e274ceb780b52351cd924d05cad2c6a4631198b",
       "doiCount": 4,
       "unitTests": 66,
       "browserTests": 43,
       "validationNotes": [
-        "Original policy snapshot hashes and workflow files unchanged."
+        "Original policy snapshot hashes and workflow files unchanged.",
+        "Full build passes on Node 20.19.0; 66 unit and 43 browser checks pass on current Node.",
+        "Empty-author negative check fails as required and restores exact source bytes."
       ],
       "bibliographicNotes": [
-        "IR 8547 complete byline follows official final PDF; Crossref lists only one of five authors. Both recorded."
+        "IR 8547 complete byline follows official final PDF; Crossref lists only one of five authors. Both recorded.",
+        "FIPS 204 corporate author copied from Crossref name field; the original blank byline is corrected and explicitly pinned."
       ],
+      "deploymentRun": 50713009052,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-pq-rotation/",
-      "liveCheckedUtc": "2026-12-21T01:53:22.888Z",
+      "liveCheckedUtc": "2026-12-21T02:19:06.766Z",
       "evidence": "evidence/pq-rotation-live.json",
-      "deploymentRun": 50710058012,
       "papers": [
         {
           "doi": "10.6028/NIST.IR.8547",
@@ -429,10 +432,11 @@
       "openBibliographicItems": [
         "The four RFC catalog identities remain unresolved; publisher DOI metadata verified."
       ],
+      "deploymentRun": 50711010023,
+      "deploymentConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-world-ciphers/",
       "liveCheckedUtc": "2026-12-21T02:02:37.072Z",
       "evidence": "evidence/world-ciphers-live.json",
-      "deploymentRun": 50711010023,
       "papers": [
         {
           "doi": "10.17487/RFC3713",
@@ -459,12 +463,496 @@
           "year": 2005
         }
       ]
+    },
+    {
+      "repo": "crypto-lab-blind-hello",
+      "commit": "ccc1a47c144caa8461df0c3ccb787e8ca26b4e48",
+      "doiCount": 4,
+      "unitTests": 48,
+      "browserTests": 9,
+      "openBibliographicItems": [
+        "RFC 9849 and RFC 8744 catalog identities unresolved; publisher DOI metadata verified."
+      ],
+      "deploymentRun": 50713848871,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-blind-hello/",
+      "liveCheckedUtc": "2026-12-21T02:26:39.107Z",
+      "evidence": "evidence/blind-hello-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC9846",
+          "catalogId": "CL31224",
+          "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+          "year": 2026
+        },
+        {
+          "doi": "10.17487/RFC9849",
+          "catalogId": null,
+          "title": "TLS Encrypted Client Hello",
+          "year": 2026
+        },
+        {
+          "doi": "10.17487/RFC9180",
+          "catalogId": "CL18597",
+          "title": "Hybrid Public Key Encryption",
+          "year": 2022
+        },
+        {
+          "doi": "10.17487/RFC8744",
+          "catalogId": null,
+          "title": "Issues and Requirements for Server Name Identification (SNI) Encryption in TLS",
+          "year": 2020
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-shamir-vs-frost",
+      "commit": "3b9b72520de951939d62a4a36a54eae299bcdeb0",
+      "doiCount": 3,
+      "unitTests": 41,
+      "browserTests": 9,
+      "bibliographicNotes": [
+        "The DOI identifies the CACM journal edition, distinct from the MIT technical memo."
+      ],
+      "deploymentRun": 50714348050,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/",
+      "liveCheckedUtc": "2026-12-21T02:29:49.742Z",
+      "evidence": "evidence/shamir-vs-frost-live.json",
+      "papers": [
+        {
+          "doi": "10.1145/359168.359176",
+          "catalogId": "CL3920",
+          "title": "How to share a secret",
+          "year": 1979
+        },
+        {
+          "doi": "10.17487/RFC9591",
+          "catalogId": "CL18622",
+          "title": "The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures",
+          "year": 2024
+        },
+        {
+          "doi": "10.17487/RFC8032",
+          "catalogId": "CL18623",
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "year": 2017
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-kyber-vault",
+      "commit": "35decd2afa30fc7fc95d786fff22a469ed7b23b4",
+      "doiCount": 2,
+      "unitTests": 58,
+      "browserTests": 19,
+      "validationNotes": [
+        "58 unit and 19 browser checks passed after patching Vite to 8.3.7 and ws to 8.23.4; npm audit reports zero vulnerabilities.",
+        "GitHub critical Vite alert 5 is marked fixed."
+      ],
+      "deploymentRun": 50716530985,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kyber-vault/",
+      "liveCheckedUtc": "2026-12-21T02:49:02.285Z",
+      "evidence": "evidence/kyber-vault-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
+        }
+      ],
+      "appPath": "demos/kyber-vault"
+    },
+    {
+      "repo": "crypto-lab-credential-veil",
+      "commit": "072422497d25106cd5cb29b32d967a583cffd621",
+      "doiCount": 2,
+      "paperCount": 4,
+      "unitTests": 105,
+      "browserTests": 36,
+      "validationNotes": [
+        "Reading check passes on Node 20.19; provenance check verifies all 30 pinned fixture files.",
+        "Vite patched to 8.3.7 for the known advisory; npm audit reports zero vulnerabilities."
+      ],
+      "openBibliographicItems": [
+        "Draft-14 catalog identity unresolved; official publisher lists no DOI for either draft."
+      ],
+      "deploymentRun": 50717190825,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-credential-veil/",
+      "liveCheckedUtc": "2026-12-21T02:58:32.710Z",
+      "evidence": "evidence/credential-veil-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC8032",
+          "catalogId": "CL18623",
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "year": 2017
+        },
+        {
+          "doi": "10.17487/RFC9380",
+          "catalogId": "CL18903",
+          "title": "Hashing to Elliptic Curves",
+          "year": 2023
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "draft-irtf-cfrg-bbs-signatures-14",
+          "doi": null,
+          "catalogId": null,
+          "title": "The BBS Signature Scheme",
+          "authors": [
+            "T. Looker",
+            "V. Kalos",
+            "A. Whitehead",
+            "M. Lodder",
+            "G. Bernstein"
+          ],
+          "date": "2026-10-29",
+          "dateKind": null,
+          "year": null,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://www.ietf.org/archive/id/draft-irtf-cfrg-bbs-signatures-14.txt",
+          "noDoiReason": "No DOI listed by the official draft publisher.",
+          "editionNote": "Work in progress. Numbered draft associated with the lab’s documented draft-14 SHA-256 baseline; fixture provenance is recorded separately in docs/spec-provenance.md."
+        },
+        {
+          "identifier": "draft-irtf-cfrg-bbs-signatures-16",
+          "doi": null,
+          "catalogId": "CL35723",
+          "title": "The BBS Signature Scheme",
+          "authors": [
+            "T. Looker",
+            "V. Kalos",
+            "A. Whitehead",
+            "M. Lodder",
+            "G. Bernstein"
+          ],
+          "date": "2026-12-15",
+          "dateKind": null,
+          "year": null,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-bbs-signatures-16",
+          "noDoiReason": "No DOI listed by the official draft publisher.",
+          "editionNote": "Work in progress. This is the later revision discussed in the existing status note; the lab’s tested baseline remains draft-14, with no draft-16 conformance claim."
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-ec-point-arithmetic",
+      "commit": "a84a86078f796f0929f56a2652f667b052270336",
+      "doiCount": 1,
+      "paperCount": 2,
+      "functionalTests": 40,
+      "browserTests": 2,
+      "browserScope": "Full-page dark-theme accessibility and pinned-theme checks locally, plus DOI/reflow checks at 1280/390/320px; existing CI gates passed.",
+      "validationNotes": [
+        "40 finite-field and real-group functional/compatibility tests passed; mathematical source unchanged.",
+        "Scoped cross-spawn/minimatch development-dependency patches; npm audit reports zero vulnerabilities."
+      ],
+      "openBibliographicItems": [
+        "Book and SEC 1 Master Catalog identities unresolved; publisher metadata verified."
+      ],
+      "deploymentRun": 50717512845,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/",
+      "liveCheckedUtc": "2026-12-21T02:58:16.429Z",
+      "evidence": "evidence/ec-point-arithmetic-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-662-69007-9",
+          "catalogId": null,
+          "title": "Understanding Cryptography",
+          "year": 2024
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "SEC 1 version 2.0",
+          "doi": null,
+          "catalogId": null,
+          "title": "Standards for Efficient Cryptography 1 (SEC 1): Elliptic Curve Cryptography",
+          "authors": [
+            "Certicom Research"
+          ],
+          "date": "2009-05-21",
+          "dateKind": null,
+          "year": null,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://www.secg.org/sec1-v2.pdf",
+          "noDoiReason": "The official specification title page supplies no DOI.",
+          "editionNote": "The official PDF title page states Version 2.0, 21 May 2009; the browser extraction labels it version 1.9, so the visible citation follows the title page."
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-falcon-seal",
+      "commit": "8b93e1113ade17f7b10cf43fa5a504df2bde74a1",
+      "doiCount": 2,
+      "paperCount": 3,
+      "functionalTests": 2,
+      "browserTests": 6,
+      "browserScope": "Two full-page dark accessibility checks, three bibliography/reflow checks, and the original whole-page copy snapshot locally; existing CI suite passed.",
+      "validationNotes": [
+        "Original claims-baseline.json and all workflow files unchanged. Added independent complete-citation assertions before removing only the new section from the legacy snapshot.",
+        "npm audit reports zero vulnerabilities. Existing falcon-crypto eval build warnings retained; vendor code unchanged."
+      ],
+      "deploymentRun": 50717992953,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-falcon-seal/",
+      "liveCheckedUtc": "2026-12-21T03:02:33.379Z",
+      "evidence": "evidence/falcon-seal-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.204",
+          "catalogId": "CL11488",
+          "title": "Module-lattice-based digital signature standard",
+          "year": 2024
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.205",
+          "catalogId": "CL11486",
+          "title": "Stateless hash-based digital signature standard",
+          "year": 2024
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "Falcon specification v1.2",
+          "doi": null,
+          "catalogId": "CL28450",
+          "title": "Falcon: Fast-Fourier Lattice-based Compact Signatures over NTRU",
+          "authors": [
+            "Pierre-Alain Fouque",
+            "Jeffrey Hoffstein",
+            "Paul Kirchner",
+            "Vadim Lyubashevsky",
+            "Thomas Pornin",
+            "Thomas Prest",
+            "Thomas Ricosset",
+            "Gregor Seiler",
+            "William Whyte",
+            "Zhenfei Zhang"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2020,
+          "version": "1.2",
+          "titlePageDate": "01/10/2020",
+          "officialSource": "https://falcon-sign.info/falcon.pdf",
+          "noDoiReason": "The official specification title page lists no DOI.",
+          "editionNote": "Visible citation identifies the cover’s v1.2 and 2020 year. Cover date retained verbatim without interpreting its day/month order; this is not a FIPS 206 publication citation."
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-pulse-chain",
+      "commit": "266d936b1b6fde7905ae8858ce0b32c1c06a1574",
+      "doiCount": 4,
+      "unitTests": 52,
+      "browserTests": 35,
+      "bibliographicNotes": [
+        "IR 8213 title, complete four-author byline and May 2019 date follow official NIST sources; shorter corporate-author Crossref metadata retained separately."
+      ],
+      "openBibliographicItems": [
+        "NISTIR 8213 initial-public-draft catalog identity unresolved."
+      ],
+      "deploymentRun": 50718431244,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pulse-chain/",
+      "liveCheckedUtc": "2026-12-21T03:06:20.690Z",
+      "evidence": "evidence/pulse-chain-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.IR.8213-draft",
+          "catalogId": null,
+          "title": "A Reference for Randomness Beacons: Format and Protocol Version 2",
+          "year": 2019
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        },
+        {
+          "doi": "10.17487/RFC8017",
+          "catalogId": "CL18904",
+          "title": "PKCS #1: RSA Cryptography Specifications Version 2.2",
+          "year": 2016
+        },
+        {
+          "doi": "10.17487/RFC9380",
+          "catalogId": "CL18903",
+          "title": "Hashing to Elliptic Curves",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-bitcoin-script",
+      "commit": "ebfaf5fb3dd31119abe8a2475e4f408251e571df",
+      "doiCount": 2,
+      "paperCount": 4,
+      "unitTests": 51,
+      "browserTests": 47,
+      "validationNotes": [
+        "Eight browser smoke checks pass after the card-grid fix; npm audit reports zero vulnerabilities.",
+        "A 280px minimum card width overflowed its column at 320px. The grid now caps that minimum at available width; new tests check every card plus bibliography links at 1280/390/320px."
+      ],
+      "openBibliographicItems": [
+        "BIP 66 and BIP 341 catalog identities unresolved; official headers list no DOI."
+      ],
+      "deploymentRun": 50719140188,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bitcoin-script/",
+      "liveCheckedUtc": "2026-12-21T03:11:46.477Z",
+      "evidence": "evidence/bitcoin-script-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC6979",
+          "catalogId": "CL21398",
+          "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+          "year": 2013
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "BIP 66",
+          "doi": null,
+          "catalogId": null,
+          "title": "Strict DER signatures",
+          "authors": [
+            "Pieter Wuille"
+          ],
+          "date": "2015-01-10",
+          "dateKind": "Assigned",
+          "year": null,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://bips.dev/66/",
+          "noDoiReason": "The official BIP header lists no DOI.",
+          "editionNote": "Bibliographic header only; existing consensus and relay-policy boundaries are unchanged."
+        },
+        {
+          "identifier": "BIP 341",
+          "doi": null,
+          "catalogId": null,
+          "title": "Taproot: SegWit version 1 spending rules",
+          "authors": [
+            "Pieter Wuille",
+            "Jonas Nick",
+            "Anthony Towns"
+          ],
+          "date": "2020-01-19",
+          "dateKind": "Assigned",
+          "year": null,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://bips.dev/341/",
+          "noDoiReason": "The official BIP header lists no DOI.",
+          "editionNote": "Source for the existing explanatory comparison; no Taproot implementation added."
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-ckks-lab",
+      "commit": "022f107ab059603306e4ffa9417bab487d0d3c8f",
+      "doiCount": 2,
+      "unitTests": 21,
+      "functionalTests": 2,
+      "browserTests": 28,
+      "bibliographicNotes": [
+        "Original CKKS catalog entry is the 2016 preprint; displayed DOI identifies the 2017 proceedings chapter.",
+        "The full RNS variant is the 2019 proceedings chapter of SAC 2018; catalog identifier EP2018-0931 retained exactly."
+      ],
+      "deploymentRun": 50719479566,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ckks-lab/",
+      "liveCheckedUtc": "2026-12-21T03:14:08.261Z",
+      "evidence": "evidence/ckks-lab-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-319-70694-8_15",
+          "catalogId": "CL239",
+          "title": "Homomorphic Encryption for Arithmetic of Approximate Numbers",
+          "year": 2017
+        },
+        {
+          "doi": "10.1007/978-3-030-10970-7_16",
+          "catalogId": "EP2018-0931",
+          "title": "A Full RNS Variant of Approximate Homomorphic Encryption",
+          "year": 2019
+        }
+      ]
     }
   ],
+  "remainingInventory": [
+    "crypto-lab-agreeing-in-public",
+    "crypto-lab-anamorphic",
+    "crypto-lab-blind-oracle",
+    "crypto-lab-boolean-bench",
+    "crypto-lab-bulletproofs",
+    "crypto-lab-clock-arithmetic",
+    "crypto-lab-collision-vault",
+    "crypto-lab-confirmer-signatures",
+    "crypto-lab-encrochat",
+    "crypto-lab-frodo-vault",
+    "crypto-lab-gg20-wallet",
+    "crypto-lab-hawk",
+    "crypto-lab-hqc-vault",
+    "crypto-lab-hybrid-pqc",
+    "crypto-lab-icy-dvrf",
+    "crypto-lab-iron-serpent",
+    "crypto-lab-isogeny-atlas",
+    "crypto-lab-j-uniward",
+    "crypto-lab-kpqc-pair",
+    "crypto-lab-lattice-builder",
+    "crypto-lab-lightweight-bench",
+    "crypto-lab-mayo-seal",
+    "crypto-lab-misty-lens",
+    "crypto-lab-noise-to-numbers",
+    "crypto-lab-oblivious-shelf",
+    "crypto-lab-point-ledger",
+    "crypto-lab-pq-families",
+    "crypto-lab-quantum-vault-kpqc",
+    "crypto-lab-rank-metric",
+    "crypto-lab-scloud-vault",
+    "crypto-lab-shelf-oracle",
+    "crypto-lab-sleeve-check",
+    "crypto-lab-tc26-pair",
+    "crypto-lab-threshold-mldsa",
+    "crypto-lab-vdf",
+    "crypto-lab-zk-arena"
+  ],
   "nextQueue": [
-    "crypto-lab-pq-rotation (Node 20 compatibility)",
-    "crypto-lab-blind-hello",
-    "crypto-lab-shamir-vs-frost",
-    "crypto-lab-kyber-vault"
+    "remaining permitted bibliography and interface maintenance"
   ]
 }

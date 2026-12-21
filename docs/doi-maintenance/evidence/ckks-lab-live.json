@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T03:14:08.261Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ckks-lab/",
+  "filesMatched": 3,
+  "htmlSha256": "bdd94b804a856bdf8c07fb1387c442bbb4c657bedb14418d7cd466fa4b109172",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

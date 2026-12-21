@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T03:06:20.690Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-pulse-chain/",
+  "filesMatched": 3,
+  "htmlSha256": "cee9057ab061a6fa1a566d9b69dc62e383df26a9e5bc7c882664223c85e4cfef",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

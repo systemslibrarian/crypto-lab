@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T11:03:50.746459+00:00",
+  "updatedUtc": "2026-12-21T11:19:10.906051+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 27,
-  "citationEntries": 77,
+  "liveVerifiedLabs": 30,
+  "citationEntries": 84,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -613,6 +613,8 @@
           "identifier": "draft-irtf-cfrg-bbs-signatures-14",
           "doi": null,
           "catalogId": null,
+          "label": null,
+          "citation": null,
           "title": "The BBS Signature Scheme",
           "authors": [
             "T. Looker",
@@ -634,6 +636,8 @@
           "identifier": "draft-irtf-cfrg-bbs-signatures-16",
           "doi": null,
           "catalogId": "CL35723",
+          "label": null,
+          "citation": null,
           "title": "The BBS Signature Scheme",
           "authors": [
             "T. Looker",
@@ -687,6 +691,8 @@
           "identifier": "SEC 1 version 2.0",
           "doi": null,
           "catalogId": null,
+          "label": null,
+          "citation": null,
           "title": "Standards for Efficient Cryptography 1 (SEC 1): Elliptic Curve Cryptography",
           "authors": [
             "Certicom Research"
@@ -739,6 +745,8 @@
           "identifier": "Falcon specification v1.2",
           "doi": null,
           "catalogId": "CL28450",
+          "label": null,
+          "citation": null,
           "title": "Falcon: Fast-Fourier Lattice-based Compact Signatures over NTRU",
           "authors": [
             "Pierre-Alain Fouque",
@@ -847,6 +855,8 @@
           "identifier": "BIP 66",
           "doi": null,
           "catalogId": null,
+          "label": null,
+          "citation": null,
           "title": "Strict DER signatures",
           "authors": [
             "Pieter Wuille"
@@ -864,6 +874,8 @@
           "identifier": "BIP 341",
           "doi": null,
           "catalogId": null,
+          "label": null,
+          "citation": null,
           "title": "Taproot: SegWit version 1 spending rules",
           "authors": [
             "Pieter Wuille",
@@ -1010,6 +1022,8 @@
           "identifier": "HQC specification 2026-10-12",
           "doi": null,
           "catalogId": null,
+          "label": null,
+          "citation": null,
           "title": "Hamming Quasi-Cyclic (HQC)",
           "authors": [
             "Philippe Gaborit",
@@ -1121,6 +1135,124 @@
           "year": 1979
         }
       ]
+    },
+    {
+      "repo": "crypto-lab-j-uniward",
+      "commit": "d2ef8a2639691348217fea3a5d8cf6da03311dc9",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNote": "Build and TypeScript check passed; unchanged publishing CI ran its existing test gates.",
+      "deploymentRun": 50786145804,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-j-uniward/",
+      "liveCheckedUtc": "2026-12-21T11:09:58.498Z",
+      "evidence": "evidence/j-uniward-live.json",
+      "papers": [
+        {
+          "doi": "10.1186/1687-417X-2014-1",
+          "catalogId": "CL18596",
+          "title": "Universal distortion function for steganography in an arbitrary domain",
+          "year": 2014
+        },
+        {
+          "doi": "10.1109/TIFS.2011.2134094",
+          "catalogId": "CL19736",
+          "title": "Minimizing Additive Distortion in Steganography Using Syndrome-Trellis Codes",
+          "year": 2011
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-lattice-builder",
+      "commit": "9c6762b9a6c8ee99ce8f786e687c95a728f736ba",
+      "doiCount": 2,
+      "paperCount": 2,
+      "unitTests": 181,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNote": "The existing ML-KEM ACVP test file passed 181 assertions, including 180 published functional vectors. No attack tests driven locally.",
+      "deploymentRun": 50788094929,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lattice-builder/",
+      "liveCheckedUtc": "2026-12-21T11:17:29.011Z",
+      "evidence": "evidence/lattice-builder-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-iron-serpent",
+      "commit": "ea8ee2cf4fdbf6db5254644dc6758d4848608be1",
+      "doiCount": 3,
+      "paperCount": 4,
+      "unitTests": 20,
+      "functionalTests": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNote": "Selected existing block-cipher KAT, authenticated round-trip, MAC and KDF tests passed; Argon2 is stubbed in the unit suite, so this does not certify real Argon2 browser execution. Two existing publishing controls passed.",
+      "deploymentRun": 50788301195,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-iron-serpent/",
+      "liveCheckedUtc": "2026-12-21T11:17:33.994Z",
+      "evidence": "evidence/iron-serpent-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC9106",
+          "catalogId": "CL18599",
+          "title": "Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+          "year": 2021
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": [
+            "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+          ],
+          "year": 2010
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ],
+      "appPath": "demos/iron-serpent",
+      "otherReferences": [
+        {
+          "identifier": null,
+          "doi": null,
+          "catalogId": null,
+          "label": "Serpent submission specification",
+          "citation": "Ross Anderson, Eli Biham, Lars Knudsen. Serpent: A Proposal for the Advanced Encryption Standard. AES submission, 1998.",
+          "title": null,
+          "authors": null,
+          "date": null,
+          "dateKind": null,
+          "year": null,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://www.cl.cam.ac.uk/archive/rja14/Papers/serpent.pdf",
+          "noDoiReason": "No DOI is printed on the consulted submission title page. The DOI for the earlier Serpent: A New Block Cipher Proposal is a distinct publication and is not assigned to this PDF.",
+          "editionNote": null
+        }
+      ]
     }
   ],
   "remainingInventory": [
@@ -1136,11 +1268,8 @@
     "crypto-lab-hawk",
     "crypto-lab-hybrid-pqc",
     "crypto-lab-icy-dvrf",
-    "crypto-lab-iron-serpent",
     "crypto-lab-isogeny-atlas",
-    "crypto-lab-j-uniward",
     "crypto-lab-kpqc-pair",
-    "crypto-lab-lattice-builder",
     "crypto-lab-lightweight-bench",
     "crypto-lab-mayo-seal",
     "crypto-lab-misty-lens",
@@ -1164,10 +1293,7 @@
     "crypto-lab-gg20-wallet",
     "crypto-lab-hybrid-pqc",
     "crypto-lab-icy-dvrf",
-    "crypto-lab-iron-serpent",
-    "crypto-lab-j-uniward",
     "crypto-lab-kpqc-pair",
-    "crypto-lab-lattice-builder",
     "crypto-lab-lightweight-bench",
     "crypto-lab-mayo-seal",
     "crypto-lab-pq-families",
@@ -1227,12 +1353,8 @@
     "crypto-lab-gg20-wallet",
     "crypto-lab-hybrid-pqc",
     "crypto-lab-icy-dvrf",
-    "crypto-lab-iron-serpent",
-    "crypto-lab-j-uniward",
     "crypto-lab-kpqc-pair",
-    "crypto-lab-lattice-builder",
     "crypto-lab-lightweight-bench",
-    "crypto-lab-mayo-seal",
     "crypto-lab-pq-families",
     "crypto-lab-quantum-vault-kpqc",
     "crypto-lab-rank-metric",
@@ -1242,5 +1364,7 @@
     "crypto-lab-threshold-mldsa",
     "crypto-lab-vdf",
     "crypto-lab-zk-arena"
-  ]
+  ],
+  "fleetReadingTarget": 271,
+  "initialBatchLabGoal": 49
 }

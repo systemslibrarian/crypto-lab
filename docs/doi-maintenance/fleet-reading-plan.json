@@ -1,0 +1,2448 @@
+{
+  "updatedUtc": "2026-12-21T11:17:35.403674+00:00",
+  "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
+  "denominator": 271,
+  "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
+  "prior49LabPass": "Batch subset only, not the fleet-wide Further reading target.",
+  "labs": [
+    {
+      "repo": "crypto-lab-aes-modes",
+      "title": "AES Modes",
+      "url": "https://systemslibrarian.github.io/crypto-lab-aes-modes/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-blind-relay",
+      "title": "Blind Relay",
+      "url": "https://systemslibrarian.github.io/crypto-lab-blind-relay/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-card-trick",
+      "title": "Card Trick",
+      "url": "https://systemslibrarian.github.io/crypto-lab-card-trick/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-commit-gate",
+      "title": "Commit Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-commit-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-covert-channel-studio",
+      "title": "Covert Channel Studio",
+      "url": "https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dc-net",
+      "title": "DC-net",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dc-net/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dilithium-reject",
+      "title": "Dilithium Reject",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dilithium-reject/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dp-noise",
+      "title": "DP Noise",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dp-noise/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-rsa-educational",
+      "title": "Educational RSA",
+      "url": "https://systemslibrarian.github.io/crypto-lab-rsa-educational/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-elgamal-plain",
+      "title": "ElGamal Plain",
+      "url": "https://systemslibrarian.github.io/crypto-lab-elgamal-plain/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-enclave-breach",
+      "title": "Enclave Breach",
+      "url": "https://systemslibrarian.github.io/crypto-lab-enclave-breach/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hidden-bit",
+      "title": "Hidden Bit",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hidden-bit/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-oram-vault",
+      "title": "ORAM Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-oram-vault/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ot-gate",
+      "title": "OT Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ot-gate/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-otp-vault",
+      "title": "OTP Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-otp-vault/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-patron-shield",
+      "title": "Patron Shield",
+      "url": "https://systemslibrarian.github.io/crypto-lab-patron-shield/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-privacy-pass",
+      "title": "Privacy Pass",
+      "url": "https://systemslibrarian.github.io/crypto-lab-privacy-pass/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pseudorandom-code",
+      "title": "Pseudorandom Code",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pseudorandom-code/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-residue-gate",
+      "title": "Residue Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-residue-gate/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ring-sign",
+      "title": "Ring Sign",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ring-sign/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-shadow-vault",
+      "title": "Shadow Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-shadow-vault/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-split-point",
+      "title": "Split Point",
+      "url": "https://systemslibrarian.github.io/crypto-lab-split-point/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-stego-suite",
+      "title": "Stego Suite",
+      "url": "https://systemslibrarian.github.io/crypto-lab-stego-suite/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-subliminal-channels",
+      "title": "Subliminal Channels",
+      "url": "https://systemslibrarian.github.io/crypto-lab-subliminal-channels/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-subverted-cipher",
+      "title": "Subverted Cipher",
+      "url": "https://systemslibrarian.github.io/crypto-lab-subverted-cipher/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-token-tell",
+      "title": "Token Tell",
+      "url": "https://systemslibrarian.github.io/crypto-lab-token-tell/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-aes-anatomy",
+      "title": "AES Anatomy",
+      "url": "https://systemslibrarian.github.io/crypto-lab-aes-anatomy/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-air-stream",
+      "title": "Air Stream",
+      "url": "https://systemslibrarian.github.io/crypto-lab-air-stream/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ascon",
+      "title": "Ascon",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ascon/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-attribute-gate",
+      "title": "Attribute Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-attribute-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "blocked",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-babel-hash",
+      "title": "Babel Hash",
+      "url": "https://systemslibrarian.github.io/crypto-lab-babel-hash/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-bcrypt-forge",
+      "title": "Bcrypt Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-biham-lens",
+      "title": "Biham Lens",
+      "url": "https://systemslibrarian.github.io/crypto-lab-biham-lens/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-bitcoin-wallet",
+      "title": "Bitcoin Wallet",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-broken-trust",
+      "title": "Broken Trust",
+      "url": "https://systemslibrarian.github.io/crypto-lab-broken-trust/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-chacha20-stream",
+      "title": "ChaCha20 Stream",
+      "url": "https://systemslibrarian.github.io/crypto-lab-chacha20-stream/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ciphertext-mirror",
+      "title": "Ciphertext Mirror",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ciphertext-mirror/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-cold-boot",
+      "title": "Cold Boot",
+      "url": "https://systemslibrarian.github.io/crypto-lab-cold-boot/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-compression-leak",
+      "title": "Compression Leak",
+      "url": "https://systemslibrarian.github.io/crypto-lab-compression-leak/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "in-progress",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-corrupted-oracle",
+      "title": "Corrupted Oracle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-curve-lens",
+      "title": "Curve Lens",
+      "url": "https://systemslibrarian.github.io/crypto-lab-curve-lens/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "in-progress",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dead-sea-cipher",
+      "title": "Dead Sea Cipher",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dedup-vault",
+      "title": "Dedup Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dedup-vault/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-diffie-hellman-mitm",
+      "title": "DH MITM",
+      "url": "https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "in-progress",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dkg-gate",
+      "title": "DKG Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dkg-gate/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dnssec-chain",
+      "title": "DNSSEC Chain",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dnssec-chain/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "in-progress",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-downgrade-wire",
+      "title": "Downgrade Wire",
+      "url": "https://systemslibrarian.github.io/crypto-lab-downgrade-wire/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "in-progress",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-drbg-arena",
+      "title": "DRBG Arena",
+      "url": "https://systemslibrarian.github.io/crypto-lab-drbg-arena/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-drift-key",
+      "title": "Drift Key",
+      "url": "https://systemslibrarian.github.io/crypto-lab-drift-key/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dvd-scramble",
+      "title": "DVD Scramble",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dvd-scramble/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "blocked",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ecdsa-forge",
+      "title": "ECDSA Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-enigma-forge",
+      "title": "Enigma Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-enigma-forge/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-entropy-collapse",
+      "title": "Entropy Collapse",
+      "url": "https://systemslibrarian.github.io/crypto-lab-entropy-collapse/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-export-grade",
+      "title": "Export Grade",
+      "url": "https://systemslibrarian.github.io/crypto-lab-export-grade/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-factor-forge",
+      "title": "Factor Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-factor-forge/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-feistel-forge",
+      "title": "Feistel Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-feistel-forge/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-format-ward",
+      "title": "Format Ward",
+      "url": "https://systemslibrarian.github.io/crypto-lab-format-ward/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-frost-threshold",
+      "title": "FROST Threshold",
+      "url": "https://systemslibrarian.github.io/crypto-lab-frost-threshold/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-function-key",
+      "title": "Function Key",
+      "url": "https://systemslibrarian.github.io/crypto-lab-function-key/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-garbled-gate",
+      "title": "Garbled Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-garbled-gate/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ggh-trapdoor",
+      "title": "GGH Trapdoor",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ghost-commit",
+      "title": "Ghost Commit",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ghost-commit/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-glass-box",
+      "title": "Glass Box",
+      "url": "https://systemslibrarian.github.io/crypto-lab-glass-box/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-good-randomness",
+      "title": "Good Randomness",
+      "url": "https://systemslibrarian.github.io/crypto-lab-good-randomness/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hash-hunt",
+      "title": "Hash Hunt",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hash-hunt/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "blocked",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hash-zoo",
+      "title": "Hash Zoo",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hash-zoo/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-honey-encryption",
+      "title": "Honey Encryption",
+      "url": "https://systemslibrarian.github.io/crypto-lab-honey-encryption/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hpke-envelope",
+      "title": "HPKE Envelope",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hpke-envelope/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hqc-timing",
+      "title": "HQC Timing",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hqc-timing-break",
+      "title": "HQC Timing Break",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hqc-timing-break/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-isogeny-gate",
+      "title": "Isogeny Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-isogeny-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-jevil",
+      "title": "Jevil",
+      "url": "https://systemslibrarian.github.io/crypto-lab-jevil/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-jwt-forge",
+      "title": "JWT Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-jwt-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-kem-trap",
+      "title": "KEM Trap",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kem-trap/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-kerberos",
+      "title": "Kerberos v5",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kerberos/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-key-exchange",
+      "title": "Key Exchange",
+      "url": "https://systemslibrarian.github.io/crypto-lab-key-exchange/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-kyberslash",
+      "title": "KyberSlash",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kyberslash/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lattice-fault",
+      "title": "Lattice Fault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lattice-fault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lattice-ibe",
+      "title": "Lattice IBE",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lattice-ibe/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lfsr-forge",
+      "title": "LFSR Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lfsr-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lll-break",
+      "title": "LLL Break",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lll-break/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lms-ledger",
+      "title": "LMS Ledger",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lms-ledger/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lms-xmss",
+      "title": "LMS/XMSS",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lms-xmss/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-log-forge",
+      "title": "Log Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-log-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lwe-hints",
+      "title": "LWE Hints",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lwe-hints/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-mac-race",
+      "title": "MAC Race",
+      "url": "https://systemslibrarian.github.io/crypto-lab-mac-race/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-masked-core",
+      "title": "Masked Core",
+      "url": "https://systemslibrarian.github.io/crypto-lab-masked-core/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-matsui-line",
+      "title": "Matsui Line",
+      "url": "https://systemslibrarian.github.io/crypto-lab-matsui-line/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-mceliece-gate",
+      "title": "McEliece Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-mceliece-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-mgm-mode",
+      "title": "MGM Mode",
+      "url": "https://systemslibrarian.github.io/crypto-lab-mgm-mode/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-model-breach",
+      "title": "Model Breach",
+      "url": "https://systemslibrarian.github.io/crypto-lab-model-breach/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-mpcith-sign",
+      "title": "MPCitH Sign",
+      "url": "https://systemslibrarian.github.io/crypto-lab-mpcith-sign/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-multivariate",
+      "title": "Multivariate UOV",
+      "url": "https://systemslibrarian.github.io/crypto-lab-multivariate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-musig-gate",
+      "title": "MuSig Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-musig-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-next-number",
+      "title": "Next Number",
+      "url": "https://systemslibrarian.github.io/crypto-lab-next-number/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-noisy-parity",
+      "title": "Noisy Parity",
+      "url": "https://systemslibrarian.github.io/crypto-lab-noisy-parity/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-nonce-collision",
+      "title": "Nonce Collision",
+      "url": "https://systemslibrarian.github.io/crypto-lab-nonce-collision/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-nonce-guard",
+      "title": "Nonce Guard",
+      "url": "https://systemslibrarian.github.io/crypto-lab-nonce-guard/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-nonce-lattice",
+      "title": "Nonce Lattice",
+      "url": "https://systemslibrarian.github.io/crypto-lab-nonce-lattice/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ntru-classic",
+      "title": "NTRU Classic",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ntru-classic/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-opaque-gate",
+      "title": "OPAQUE Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-opaque-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-order-leak",
+      "title": "Order Leak",
+      "url": "https://systemslibrarian.github.io/crypto-lab-order-leak/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-padding-oracle",
+      "title": "Padding Oracle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-padding-oracle/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-paillier-gate",
+      "title": "Paillier Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-paillier-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pairing-gate",
+      "title": "Pairing Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pairing-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pake-gate",
+      "title": "PAKE Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pake-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-passport-key",
+      "title": "Passport Key",
+      "url": "https://systemslibrarian.github.io/crypto-lab-passport-key/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-phantom-vault",
+      "title": "Phantom Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-phantom-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-poly1305-mac",
+      "title": "Poly1305 MAC",
+      "url": "https://systemslibrarian.github.io/crypto-lab-poly1305-mac/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-power-trace",
+      "title": "Power Trace",
+      "url": "https://systemslibrarian.github.io/crypto-lab-power-trace/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-proof-tally",
+      "title": "Proof Tally",
+      "url": "https://systemslibrarian.github.io/crypto-lab-proof-tally/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-protocol-compose",
+      "title": "Protocol Compose",
+      "url": "https://systemslibrarian.github.io/crypto-lab-protocol-compose/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-psi-gate",
+      "title": "PSI Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-psi-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-puf-gate",
+      "title": "PUF Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-puf-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-fte",
+      "title": "Regex Veil \u2014 FTE",
+      "url": "https://systemslibrarian.github.io/crypto-lab-fte/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-rekey-relay",
+      "title": "Rekey Relay",
+      "url": "https://systemslibrarian.github.io/crypto-lab-rekey-relay/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-return-path",
+      "title": "Return Path",
+      "url": "https://systemslibrarian.github.io/crypto-lab-return-path/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-rsa-forge",
+      "title": "RSA Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-rsa-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-rsa-small-roots",
+      "title": "RSA Small Roots",
+      "url": "https://systemslibrarian.github.io/crypto-lab-rsa-small-roots/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-sat-break",
+      "title": "SAT Break",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sat-break/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-schnorr-forge",
+      "title": "Schnorr Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-schnorr-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-search-vault",
+      "title": "Search Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-search-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-silent-tally",
+      "title": "Silent Tally",
+      "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-sm2-forge",
+      "title": "SM2 Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sm2-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-sm9-forge",
+      "title": "SM9 Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sm9-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-spake-gate",
+      "title": "SPAKE Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-spdz-forge",
+      "title": "SPDZ Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-sphincs-ledger",
+      "title": "SPHINCS+ Ledger",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-stark-tower",
+      "title": "STARK Tower",
+      "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-stream-ward",
+      "title": "Stream Ward",
+      "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-syndrome-hints",
+      "title": "Syndrome Hints",
+      "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-hints/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-tesla-broadcast",
+      "title": "TESLA Broadcast",
+      "url": "https://systemslibrarian.github.io/crypto-lab-tesla-broadcast/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-timing-oracle",
+      "title": "Timing Oracle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-timing-oracle/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-timing-sidechannel",
+      "title": "Timing Side-Channel",
+      "url": "https://systemslibrarian.github.io/crypto-lab-timing-sidechannel/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-traitor-trace",
+      "title": "Traitor Trace",
+      "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-tropical-exchange",
+      "title": "Tropical Exchange",
+      "url": "https://systemslibrarian.github.io/crypto-lab-tropical-exchange/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-twist-trap",
+      "title": "Twist Trap",
+      "url": "https://systemslibrarian.github.io/crypto-lab-twist-trap/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-vigenere-break",
+      "title": "Vigen\u00e8re Break",
+      "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-vrf-gate",
+      "title": "VRF Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-weak-curves",
+      "title": "Weak Curves",
+      "url": "https://systemslibrarian.github.io/crypto-lab-weak-curves/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-wep-crack",
+      "title": "WEP Crack",
+      "url": "https://systemslibrarian.github.io/crypto-lab-wep-crack/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-world-hashes",
+      "title": "World Hashes",
+      "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-x3dh-wire",
+      "title": "X3DH Wire",
+      "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-zk-proof-lab",
+      "title": "ZK Proof Lab",
+      "url": "https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-adaptor-gate",
+      "title": "Adaptor Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-adaptor-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-aegis-gate",
+      "title": "AEGIS Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-aegis-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-chain-of-trust",
+      "title": "Chain of Trust",
+      "url": "https://systemslibrarian.github.io/crypto-lab-chain-of-trust/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ed25519-forge",
+      "title": "Ed25519 Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ed25519-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-fold-gate",
+      "title": "Fold Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-fold-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-frozen-heart",
+      "title": "Frozen Heart",
+      "url": "https://systemslibrarian.github.io/crypto-lab-frozen-heart/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lattice-gentle",
+      "title": "Lattice Gentle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lattice-gentle/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lthash",
+      "title": "LtHash",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lthash/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-merkle-proofs",
+      "title": "Merkle Proofs",
+      "url": "https://systemslibrarian.github.io/crypto-lab-merkle-proofs/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-merkle-vault",
+      "title": "Merkle Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-merkle-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-polynomial-forge",
+      "title": "Polynomial Forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-polynomial-forge/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-prime-witness",
+      "title": "Prime Witness",
+      "url": "https://systemslibrarian.github.io/crypto-lab-prime-witness/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-protocol-checker",
+      "title": "Protocol Checker",
+      "url": "https://systemslibrarian.github.io/crypto-lab-protocol-checker/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-salamander",
+      "title": "Salamander",
+      "url": "https://systemslibrarian.github.io/crypto-lab-salamander/",
+      "readingWorkState": "accepted-reading",
+      "rolloutReadingState": "completed",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-saml-binding",
+      "title": "SAML Binding",
+      "url": "https://systemslibrarian.github.io/crypto-lab-saml-binding/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-shamir-gate",
+      "title": "Shamir Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-shor",
+      "title": "Shor",
+      "url": "https://systemslibrarian.github.io/crypto-lab-shor/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-signed-bytes",
+      "title": "Signed Bytes",
+      "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-simon-period",
+      "title": "Simon's Period",
+      "url": "https://systemslibrarian.github.io/crypto-lab-simon-period/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-snark-arena",
+      "title": "SNARK Arena",
+      "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-vector-gate",
+      "title": "Vector Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-vector-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-vss-gate",
+      "title": "VSS Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ablation-wire",
+      "title": "Ablation Wire",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-accumulator",
+      "title": "Accumulator",
+      "url": "https://systemslibrarian.github.io/crypto-lab-accumulator/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ake-ladder",
+      "title": "AKE Ladder",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ake-ladder/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-attestation-gate",
+      "title": "Attestation Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-attestation-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-bb84",
+      "title": "BB84",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bb84/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-beacon-lock",
+      "title": "Beacon Lock",
+      "url": "https://systemslibrarian.github.io/crypto-lab-beacon-lock/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-bike-vault",
+      "title": "BIKE Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bike-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-blind-sign",
+      "title": "Blind Sign",
+      "url": "https://systemslibrarian.github.io/crypto-lab-blind-sign/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-consensus-arena",
+      "title": "Consensus Arena",
+      "url": "https://systemslibrarian.github.io/crypto-lab-consensus-arena/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-context-ward",
+      "title": "Context Ward",
+      "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-distance-bounding",
+      "title": "Distance Bounding",
+      "url": "https://systemslibrarian.github.io/crypto-lab-distance-bounding/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-e91",
+      "title": "E91",
+      "url": "https://systemslibrarian.github.io/crypto-lab-e91/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-envelope-kms",
+      "title": "Envelope KMS",
+      "url": "https://systemslibrarian.github.io/crypto-lab-envelope-kms/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-exposure-notification",
+      "title": "Exposure Notification",
+      "url": "https://systemslibrarian.github.io/crypto-lab-exposure-notification/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-fhe-arena",
+      "title": "FHE Arena",
+      "url": "https://systemslibrarian.github.io/crypto-lab-fhe-arena/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-grover",
+      "title": "Grover",
+      "url": "https://systemslibrarian.github.io/crypto-lab-grover/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-harvest-timeline",
+      "title": "Harvest Timeline",
+      "url": "https://systemslibrarian.github.io/crypto-lab-harvest-timeline/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-harvest-vault",
+      "title": "Harvest Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-harvest-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hostile-paths",
+      "title": "Hostile Paths",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hostile-paths/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hybrid-guide",
+      "title": "Hybrid Guide",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-guide/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hybrid-sign",
+      "title": "Hybrid Sign",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-sign/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hybrid-wire",
+      "title": "Hybrid Wire",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-wire/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ibe-gate",
+      "title": "IBE Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ibe-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ipsec-ike",
+      "title": "IPsec / IKE",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ipsec-ike/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-kdf-arena",
+      "title": "KDF Arena",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kdf-arena/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-key-lifecycle",
+      "title": "Key Lifecycle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-key-lifecycle/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-key-mirror",
+      "title": "Key Mirror",
+      "url": "https://systemslibrarian.github.io/crypto-lab-key-mirror/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-mls-group",
+      "title": "MLS Group",
+      "url": "https://systemslibrarian.github.io/crypto-lab-mls-group/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-noise-pipe",
+      "title": "Noise Pipe",
+      "url": "https://systemslibrarian.github.io/crypto-lab-noise-pipe/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pki-chain",
+      "title": "PKI Chain",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pki-chain/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pqxdh-wire",
+      "title": "PQXDH Wire",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-quantum-entropy",
+      "title": "Quantum Entropy",
+      "url": "https://systemslibrarian.github.io/crypto-lab-quantum-entropy/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ratchet-wire",
+      "title": "Ratchet Wire",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ratchet-wire/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-reshare-circle",
+      "title": "Reshare Circle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-reshare-circle/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-sector-vault",
+      "title": "Sector Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sector-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-sphinx-mix",
+      "title": "Sphinx Mix",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sphinx-mix/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ssh-handshake",
+      "title": "SSH Handshake",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ssh-handshake/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-syndrome-drain",
+      "title": "Syndrome Drain",
+      "url": "https://systemslibrarian.github.io/crypto-lab-syndrome-drain/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-threshold-decrypt",
+      "title": "Threshold Decrypt",
+      "url": "https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-time-trust",
+      "title": "Time Trust",
+      "url": "https://systemslibrarian.github.io/crypto-lab-time-trust/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-time-lock-puzzle",
+      "title": "Time-Lock Puzzle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-time-lock-puzzle/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-tls-handshake",
+      "title": "TLS Handshake",
+      "url": "https://systemslibrarian.github.io/crypto-lab-tls-handshake/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-verifiable-ballot",
+      "title": "Verifiable Ballot",
+      "url": "https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-web-of-trust",
+      "title": "Web of Trust",
+      "url": "https://systemslibrarian.github.io/crypto-lab-web-of-trust/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-webauthn",
+      "title": "WebAuthn",
+      "url": "https://systemslibrarian.github.io/crypto-lab-webauthn/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-agreeing-in-public",
+      "title": "Agreeing in Public",
+      "url": "https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "618fd613a6965507f98cceef81038bf330a516a1",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-anamorphic",
+      "title": "Anamorphic Channel",
+      "url": "https://systemslibrarian.github.io/crypto-lab-anamorphic/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-bitcoin-script",
+      "title": "Bitcoin Script",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bitcoin-script/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "ebfaf5fb3dd31119abe8a2475e4f408251e571df",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-blind-hello",
+      "title": "Blind Hello",
+      "url": "https://systemslibrarian.github.io/crypto-lab-blind-hello/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "ccc1a47c144caa8461df0c3ccb787e8ca26b4e48",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-blind-oracle",
+      "title": "Blind Oracle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-blind-oracle/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-boolean-bench",
+      "title": "Boolean Function Bench",
+      "url": "https://systemslibrarian.github.io/crypto-lab-boolean-bench/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-bulletproofs",
+      "title": "Bulletproofs",
+      "url": "https://systemslibrarian.github.io/crypto-lab-bulletproofs/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "db234d71214ed7f9ec3358275a7345cbd28f246a",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ckks-lab",
+      "title": "CKKS Lab",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ckks-lab/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "022f107ab059603306e4ffa9417bab487d0d3c8f",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-clock-arithmetic",
+      "title": "Clock Arithmetic",
+      "url": "https://systemslibrarian.github.io/crypto-lab-clock-arithmetic/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-collision-vault",
+      "title": "Collision Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-collision-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-credential-veil",
+      "title": "Credential Veil",
+      "url": "https://systemslibrarian.github.io/crypto-lab-credential-veil/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "072422497d25106cd5cb29b32d967a583cffd621",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-curve448",
+      "title": "Curve448",
+      "url": "https://systemslibrarian.github.io/crypto-lab-curve448/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "609bcc3838ba61de48879eb3823fec6e50348c1a",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-dilithium-seal",
+      "title": "Dilithium Seal",
+      "url": "https://systemslibrarian.github.io/crypto-lab-dilithium-seal/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "249c3c779ffb5406feb96beefe2794c3eb62ff0b",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-encrochat",
+      "title": "Encrochat",
+      "url": "https://systemslibrarian.github.io/crypto-lab-encrochat/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-falcon-seal",
+      "title": "Falcon Seal",
+      "url": "https://systemslibrarian.github.io/crypto-lab-falcon-seal/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "8b93e1113ade17f7b10cf43fa5a504df2bde74a1",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-frodo-vault",
+      "title": "Frodo Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-frodo-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": "Existing do-not-modify hold remains in force."
+    },
+    {
+      "repo": "crypto-lab-gg20-wallet",
+      "title": "GG20 Wallet",
+      "url": "https://systemslibrarian.github.io/crypto-lab-gg20-wallet/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hawk",
+      "title": "HAWK",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hawk/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hqc-vault",
+      "title": "HQC Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hqc-vault/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "27e93d1c7780a8b53dac0148a0b5f9d89b1cf5d0",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-https-padlock",
+      "title": "HTTPS Padlock",
+      "url": "https://systemslibrarian.github.io/crypto-lab-https-padlock/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "a3cf746084077e2acd37d7974b07a8a411303a48",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-hybrid-pqc",
+      "title": "Hybrid PQC",
+      "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-pqc/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-icy-dvrf",
+      "title": "Icy DVRF",
+      "url": "https://systemslibrarian.github.io/crypto-lab-icy-dvrf/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-iron-letter",
+      "title": "Iron Letter",
+      "url": "https://systemslibrarian.github.io/crypto-lab-iron-letter/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "e05533d39748cb2624bcf949b41439553b18bd23",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-iron-serpent",
+      "title": "Iron Serpent",
+      "url": "https://systemslibrarian.github.io/crypto-lab-iron-serpent/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "ea8ee2cf4fdbf6db5254644dc6758d4848608be1",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-isogeny-atlas",
+      "title": "Isogeny Atlas",
+      "url": "https://systemslibrarian.github.io/crypto-lab-isogeny-atlas/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-j-uniward",
+      "title": "J-UNIWARD",
+      "url": "https://systemslibrarian.github.io/crypto-lab-j-uniward/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "d2ef8a2639691348217fea3a5d8cf6da03311dc9",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-kdf-chain",
+      "title": "KDF Chain",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kdf-chain/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "6d89b82404587f4c477c25a4143bc6c89d9ce890",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-kmac-gate",
+      "title": "KMAC Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kmac-gate/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "f564db2b5f5bfda11ee9824d8ce46a248afef189",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-kpqc-pair",
+      "title": "KpqC Pair",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kpqc-pair/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-kyber-vault",
+      "title": "Kyber Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-kyber-vault/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "35decd2afa30fc7fc95d786fff22a469ed7b23b4",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lattice-builder",
+      "title": "Lattice Builder",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lattice-builder/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "9c6762b9a6c8ee99ce8f786e687c95a728f736ba",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-lightweight-bench",
+      "title": "Lightweight Bench",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lightweight-bench/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-locks-and-keys",
+      "title": "Locks and Keys",
+      "url": "https://systemslibrarian.github.io/crypto-lab-locks-and-keys/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "3453e1833ab05479fb17c0fd191082c8df65bfac",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-mayo-seal",
+      "title": "MAYO Seal",
+      "url": "https://systemslibrarian.github.io/crypto-lab-mayo-seal/",
+      "readingWorkState": "reference-update-in-progress",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "842eedbdf56487f836248f06b5652677fb6fcd82",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-misty-lens",
+      "title": "Misty Lens",
+      "url": "https://systemslibrarian.github.io/crypto-lab-misty-lens/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-noise-to-numbers",
+      "title": "Noise to Numbers",
+      "url": "https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "4d8e39db87ba234bbb1438ce2f44fc10deb3f4bc",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-oblivious-shelf",
+      "title": "Oblivious Shelf",
+      "url": "https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "2f4b7b6e27d3f0bee2fc7c9b5d5b5c619ed828cf",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-ec-point-arithmetic",
+      "title": "Point Arithmetic",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "a84a86078f796f0929f56a2652f667b052270336",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-point-ledger",
+      "title": "Point Ledger",
+      "url": "https://systemslibrarian.github.io/crypto-lab-point-ledger/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pq-chooser",
+      "title": "PQ Chooser",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pq-chooser/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "be70464bed409e4eb3ad14c92629780b4995d731",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pq-families",
+      "title": "PQ Families",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pq-families/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pq-rotation",
+      "title": "PQ Rotation",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pq-rotation/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "9e274ceb780b52351cd924d05cad2c6a4631198b",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pq-tls-handshake",
+      "title": "PQ TLS Handshake",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "d7ccdff1326baef81f3134fddbac626ac9598495",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-pulse-chain",
+      "title": "Pulse Chain",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pulse-chain/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "266d936b1b6fde7905ae8858ce0b32c1c06a1574",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-quantum-vault-kpqc",
+      "title": "Quantum Vault KpqC",
+      "url": "https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-quic-packet",
+      "title": "QUIC Packet",
+      "url": "https://systemslibrarian.github.io/crypto-lab-quic-packet/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "847ab245e4d4e2941e75ed78effa4d30d0f6d879",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-rank-metric",
+      "title": "Rank Metric",
+      "url": "https://systemslibrarian.github.io/crypto-lab-rank-metric/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-scloud-vault",
+      "title": "Scloud+ Vault",
+      "url": "https://systemslibrarian.github.io/crypto-lab-scloud-vault/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-shamir-vs-frost",
+      "title": "Shamir vs FROST",
+      "url": "https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "3b9b72520de951939d62a4a36a54eae299bcdeb0",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-shelf-oracle",
+      "title": "Shelf Oracle",
+      "url": "https://systemslibrarian.github.io/crypto-lab-shelf-oracle/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-confirmer-signatures",
+      "title": "Signature Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-sleeve-check",
+      "title": "Sleeve Check",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sleeve-check/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-tc26-pair",
+      "title": "TC26 Pair",
+      "url": "https://systemslibrarian.github.io/crypto-lab-tc26-pair/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-threshold-mldsa",
+      "title": "Threshold ML-DSA",
+      "url": "https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-vdf",
+      "title": "VDF",
+      "url": "https://systemslibrarian.github.io/crypto-lab-vdf/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-what-is-pqc",
+      "title": "What Is PQC",
+      "url": "https://systemslibrarian.github.io/crypto-lab-what-is-pqc/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "810a251cb25d0af00e269c44bd5cf387ab73d239",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-world-ciphers",
+      "title": "World Ciphers",
+      "url": "https://systemslibrarian.github.io/crypto-lab-world-ciphers/",
+      "readingWorkState": "reference-update-live-verified",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": "7d8fe54a0853622fc40d4a8671a05609f0cb6e69",
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-zk-arena",
+      "title": "ZK Arena",
+      "url": "https://systemslibrarian.github.io/crypto-lab-zk-arena/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "planned",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-predicate-gate",
+      "title": "Predicate Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-predicate-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "in-progress",
+      "referenceUpdateCommit": null,
+      "hold": null
+    },
+    {
+      "repo": "crypto-lab-circuit-gate",
+      "title": "Circuit Gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-circuit-gate/",
+      "readingWorkState": "queued-for-source-selection",
+      "rolloutReadingState": "in-progress",
+      "referenceUpdateCommit": null,
+      "hold": null
+    }
+  ]
+}

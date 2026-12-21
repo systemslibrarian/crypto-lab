@@ -1,6 +1,6 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **27 published lab pages**, with **77 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **30 published lab pages**, with **84 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -33,6 +33,9 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) | [27e93d1](https://github.com/systemslibrarian/crypto-lab-hqc-vault/commit/27e93d1c7780a8b53dac0148a0b5f9d89b1cf5d0) | 3 | [Observed 2026-12-21](evidence/hqc-vault-live.json) |
 | [bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) | [db234d7](https://github.com/systemslibrarian/crypto-lab-bulletproofs/commit/db234d71214ed7f9ec3358275a7345cbd28f246a) | 2 | [Observed 2026-12-21](evidence/bulletproofs-live.json) |
 | [oblivious-shelf](https://systemslibrarian.github.io/crypto-lab-oblivious-shelf/) | [2f4b7b6](https://github.com/systemslibrarian/crypto-lab-oblivious-shelf/commit/2f4b7b6e27d3f0bee2fc7c9b5d5b5c619ed828cf) | 4 | [Observed 2026-12-21](evidence/oblivious-shelf-live.json) |
+| [j-uniward](https://systemslibrarian.github.io/crypto-lab-j-uniward/) | [d2ef8a2](https://github.com/systemslibrarian/crypto-lab-j-uniward/commit/d2ef8a2639691348217fea3a5d8cf6da03311dc9) | 2 | [Observed 2026-12-21](evidence/j-uniward-live.json) |
+| [lattice-builder](https://systemslibrarian.github.io/crypto-lab-lattice-builder/) | [9c6762b](https://github.com/systemslibrarian/crypto-lab-lattice-builder/commit/9c6762b9a6c8ee99ce8f786e687c95a728f736ba) | 2 | [Observed 2026-12-21](evidence/lattice-builder-live.json) |
+| [iron-serpent](https://systemslibrarian.github.io/crypto-lab-iron-serpent/) | [ea8ee2c](https://github.com/systemslibrarian/crypto-lab-iron-serpent/commit/ea8ee2cf4fdbf6db5254644dc6758d4848608be1) | 3 | [Observed 2026-12-21](evidence/iron-serpent-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -52,11 +55,15 @@ Bitcoin Script adds RFC/FIPS DOI links and official BIP 66/341 references. A nar
 
 Remaining inventory entries are outstanding. This checkpoint does not mark the full Challenge, Further reading or Accuracy rollout complete.
 
-This pass plans bibliographic/interface maintenance for 49 eligible labs. 22 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
+## Fleet-wide reading target
+
+The Further reading target is **all 271 standalone labs**, including labs without a new Challenge. The original 49-lab DOI pass is one batch, not the overall scope. The [full reading-work queue](fleet-reading-plan.json) keeps accepted reading, verified reference updates and outstanding work separate. Existing repository holds remain explicit. Bibliographic updates do not replace the literature and Accuracy acceptance gates.
+
+The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 19 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 
 The separate [catalog source-review blocker](catalog-review-blocker.md) records the automated check that still requires substantive reviews. DOI maintenance does not refresh those source-review pins.
 
-## Remaining planned bibliography and interface work
+## Remaining work in the initial batch
 
 - [anamorphic](https://github.com/systemslibrarian/crypto-lab-anamorphic)
 - [blind-oracle](https://github.com/systemslibrarian/crypto-lab-blind-oracle)
@@ -65,10 +72,7 @@ The separate [catalog source-review blocker](catalog-review-blocker.md) records 
 - [gg20-wallet](https://github.com/systemslibrarian/crypto-lab-gg20-wallet)
 - [hybrid-pqc](https://github.com/systemslibrarian/crypto-lab-hybrid-pqc)
 - [icy-dvrf](https://github.com/systemslibrarian/crypto-lab-icy-dvrf)
-- [iron-serpent](https://github.com/systemslibrarian/crypto-lab-iron-serpent)
-- [j-uniward](https://github.com/systemslibrarian/crypto-lab-j-uniward)
 - [kpqc-pair](https://github.com/systemslibrarian/crypto-lab-kpqc-pair)
-- [lattice-builder](https://github.com/systemslibrarian/crypto-lab-lattice-builder)
 - [lightweight-bench](https://github.com/systemslibrarian/crypto-lab-lightweight-bench)
 - [mayo-seal](https://github.com/systemslibrarian/crypto-lab-mayo-seal)
 - [pq-families](https://github.com/systemslibrarian/crypto-lab-pq-families)
@@ -81,7 +85,7 @@ The separate [catalog source-review blocker](catalog-review-blocker.md) records 
 - [vdf](https://github.com/systemslibrarian/crypto-lab-vdf)
 - [zk-arena](https://github.com/systemslibrarian/crypto-lab-zk-arena)
 
-## Held or excluded from this pass
+## Held or excluded from the initial batch
 
 - [boolean-bench](https://github.com/systemslibrarian/crypto-lab-boolean-bench): Core is cryptanalytic S-box property analysis.
 - [collision-vault](https://github.com/systemslibrarian/crypto-lab-collision-vault): Core is cryptographic collision attacks.

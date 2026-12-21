@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:17:33.994Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-iron-serpent/",
+  "filesMatched": 3,
+  "htmlSha256": "5932cb96f3e5321f4f71e41ed6090d02556bbb8d672b68df20faefcb263c4833",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

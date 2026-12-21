@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:09:58.498Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-j-uniward/",
+  "filesMatched": 3,
+  "htmlSha256": "4bda712e9e6d0ffd6264a1ee1d977122bd02a68b7540920491c6fd6a5c6c29df",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

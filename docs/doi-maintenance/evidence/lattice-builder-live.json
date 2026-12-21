@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T11:17:29.011Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-lattice-builder/",
+  "filesMatched": 3,
+  "htmlSha256": "dbca08c2fc7bf2b37e36c914229af56c115fb92c84f3521abbe0f629eb1a62ea",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

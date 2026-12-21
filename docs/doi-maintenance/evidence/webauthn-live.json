@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:37:38.327Z",
+  "checkedUtc": "2026-12-21T23:11:16.685Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-webauthn/",
   "filesMatched": 3,
-  "htmlSha256": "373b264a0c266d4b5619cebaedbe7ef2b8596f3e7a23f0edefc305350714566c",
-  "doiCount": 1,
+  "assets": [
+    {
+      "path": "/crypto-lab-webauthn/assets/index-GBuEHJ3F.js",
+      "sha256": "7873a64322a3ab372e861f746a020e008b97a6234b75b6957bfebdf378715f81"
+    },
+    {
+      "path": "/crypto-lab-webauthn/assets/index-07zbcU-p.css",
+      "sha256": "7e1b223da51b8b6d624d98fa6629137d914040f01641ae081d8d6d9ff114c351"
+    }
+  ],
+  "htmlSha256": "aeab1182ad4fad28196d7a57111e470665d606eec6433b3165d56db26efa552d",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

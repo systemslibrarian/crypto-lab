@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:48:50.179Z",
+  "checkedUtc": "2026-12-21T23:02:31.636Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-poly1305-mac/",
   "filesMatched": 3,
-  "htmlSha256": "96a209c114fe1f98a236382fb88352ff9a3f41b568ed5b7a56da1653f1a266be",
-  "doiCount": 1,
+  "assets": [
+    {
+      "path": "/crypto-lab-poly1305-mac/assets/index-ApsShVmo.js",
+      "sha256": "1e716b2182bfe922a681aff83a042207ae81ea278b7395d03b18481d05a3ae97"
+    },
+    {
+      "path": "/crypto-lab-poly1305-mac/assets/index-DmO7ebd6.css",
+      "sha256": "61e4474af39f0c942604bbc6acdb87e35959abad796ab20e68ec047ea189ab72"
+    }
+  ],
+  "htmlSha256": "31d1d6bef6ff0c0ba2aee0677816604f169bf62050d99d25c3e4fb90ae2b558e",
+  "doiCount": 2,
   "widths": [
     {
       "width": 1280,

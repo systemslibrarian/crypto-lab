@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T15:46:09.250780+00:00",
+  "updatedUtc": "2026-12-21T23:12:07.646460+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
   "liveVerifiedLabs": 193,
-  "citationEntries": 433,
+  "citationEntries": 440,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -334,21 +334,29 @@
     },
     {
       "repo": "crypto-lab-kdf-chain",
-      "commit": "6d89b82404587f4c477c25a4143bc6c89d9ce890",
-      "doiCount": 4,
-      "functionalTests": 9,
+      "commit": "32c755fe84c78498ce5b7c28f56d5fb4aa50756c",
+      "doiCount": 5,
+      "paperCount": 5,
+      "functionalTests": 2,
       "browserTests": 3,
-      "browserScope": "Two full-page accessibility checks plus the reading/reflow regression locally; full existing CI gates passed.",
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "HKDF paper selected for direct relevance to the existing extract-and-expand panel. Conference DOI/byline/title/pages verified against publisher and Crossref; Master Catalog work identity verified, with the longer ePrint edition distinguished in the audit. All four original RFC citation strings preserved byte for byte. Build, bibliography synchronization, audit and three passive reading viewports passed; no cryptographic, attack-cost or exercise logic changed.",
       "openBibliographicItems": [
         "RFC 7914 catalog identity unresolved; publisher DOI metadata verified."
       ],
-      "deploymentRun": 50709184521,
+      "deploymentRun": 50920089659,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-kdf-chain/",
-      "liveCheckedUtc": "2026-12-21T01:44:39.542Z",
+      "liveCheckedUtc": "2026-12-21T23:02:37.930Z",
       "evidence": "evidence/kdf-chain-live.json",
       "papers": [
+        {
+          "doi": "10.1007/978-3-642-14623-7_34",
+          "catalogId": "CL236",
+          "title": "Cryptographic Extraction and Key Derivation: The HKDF Scheme",
+          "year": 2010
+        },
         {
           "doi": "10.17487/RFC5869",
           "catalogId": "CL18604",
@@ -927,19 +935,26 @@
     },
     {
       "repo": "crypto-lab-agreeing-in-public",
-      "commit": "618fd613a6965507f98cceef81038bf330a516a1",
-      "doiCount": 1,
-      "paperCount": 1,
+      "commit": "91fa70ef1e9b6589aabb99eaf4ee949e4e274159",
+      "doiCount": 2,
+      "paperCount": 2,
       "functionalTests": 33,
       "browserTests": 3,
-      "browserScope": "Added bibliography: independent WCAG A/AA checks and link/copy parity at 1280,390,320px; no cryptographic experiments driven.",
-      "deploymentRun": 50785341359,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Original construction paper selected for direct relevance; author, title, conference edition, pages and DOI checked against publisher/Crossref and Master Catalog identity. Existing RFC profile retained. Build, audit, synchronized reading copy and three passive bibliography viewport checks passed; no cryptographic or exercise changes.",
+      "deploymentRun": 50919686127,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/",
-      "liveCheckedUtc": "2026-12-21T11:01:36.261Z",
+      "liveCheckedUtc": "2026-12-21T22:59:29.415Z",
       "evidence": "evidence/agreeing-in-public-live.json",
       "papers": [
+        {
+          "doi": "10.1007/11745853_14",
+          "catalogId": "CL10186",
+          "title": "Curve25519: New Diffie-Hellman Speed Records",
+          "year": 2006
+        },
         {
           "doi": "10.17487/RFC7748",
           "catalogId": "CL18696",
@@ -2293,17 +2308,17 @@
     },
     {
       "repo": "crypto-lab-webauthn",
-      "commit": "8a4245693567cfeb724c87d3ebd493f74ff3f298",
-      "doiCount": 1,
-      "paperCount": 2,
-      "browserTests": 9,
-      "browserScope": "Six passive layout regressions across three widths and saved dark/light preferences; authored dark-only rendering retained. Three bibliography-only WCAG A/AA checks.",
-      "validationNotes": "Build, reading synchronization and three scoped bibliography checks passed; six passive layout regressions cover saved dark/light preferences at 1280,390,320px while asserting the authored dark-only theme. Narrow grids and the long live-demo heading reflow without clipping; existing table scrollers preserved. Full npm audit zero. No passkey ceremony or attack scenario driven.",
-      "deploymentRun": 50801568308,
+      "commit": "672ba7f9468787f8a4daa491348703a0cdbef862",
+      "doiCount": 4,
+      "paperCount": 5,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Added directly relevant secure-implementation standards. Publisher and Crossref metadata verified. Build and synchronized page/README passed. Passive bibliography checks passed locally and live at three widths; served HTML and entry JS/CSS match the tested build. All publication and CodeQL workflows succeeded. No ceremony or incident-response experiment was driven by the bibliography checks.",
+      "deploymentRun": 50921728092,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-webauthn/",
-      "liveCheckedUtc": "2026-12-21T12:37:38.327Z",
+      "liveCheckedUtc": "2026-12-21T23:11:16.685Z",
       "evidence": "evidence/webauthn-live.json",
       "papers": [
         {
@@ -2311,6 +2326,24 @@
           "catalogId": "CL18621",
           "title": "Secure hash standard",
           "year": "2015"
+        },
+        {
+          "doi": "10.17487/RFC9052",
+          "catalogId": null,
+          "title": "CBOR Object Signing and Encryption (COSE): Structures and Process",
+          "year": 2022
+        },
+        {
+          "doi": "10.17487/RFC9053",
+          "catalogId": null,
+          "title": "CBOR Object Signing and Encryption (COSE): Initial Algorithms",
+          "year": 2022
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.186-5",
+          "catalogId": null,
+          "title": "Digital Signature Standard (DSS)",
+          "year": 2023
         }
       ],
       "otherReferences": [
@@ -2592,19 +2625,25 @@
     },
     {
       "repo": "crypto-lab-poly1305-mac",
-      "commit": "b41d2494e388e71a0a1f0b2777866b235d7f2ead",
-      "doiCount": 1,
-      "paperCount": 1,
+      "commit": "b46019946f2d63a127776db47e3e7f70eadd9cd3",
+      "doiCount": 2,
+      "paperCount": 2,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50803302849,
+      "validationNotes": "Original construction paper selected for direct relevance; author, title, conference edition, pages and DOI checked against publisher/Crossref and Master Catalog identity. Existing RFC profile retained. Build, audit, synchronized reading copy and three passive bibliography viewport checks passed; no cryptographic or exercise changes. Compatible development lock repair (parse5) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50919998009,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-poly1305-mac/",
-      "liveCheckedUtc": "2026-12-21T12:48:50.179Z",
+      "liveCheckedUtc": "2026-12-21T23:02:31.636Z",
       "evidence": "evidence/poly1305-mac-live.json",
       "papers": [
+        {
+          "doi": "10.1007/11502760_3",
+          "catalogId": "CL10182",
+          "title": "The Poly1305-AES Message-Authentication Code",
+          "year": 2005
+        },
         {
           "doi": "10.17487/RFC8439",
           "catalogId": "CL18605",
@@ -2968,17 +3007,17 @@
     },
     {
       "repo": "crypto-lab-key-lifecycle",
-      "commit": "2b44673efc751243d5408ebc3850e7690ab3d5d1",
-      "doiCount": 2,
-      "paperCount": 2,
+      "commit": "603cea4ada5409736242a772761a198c33d36a76",
+      "doiCount": 3,
+      "paperCount": 3,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50806993754,
+      "validationNotes": "Added directly relevant secure-implementation standards. Publisher and Crossref metadata verified. Build and synchronized page/README passed. Passive bibliography checks passed locally and live at three widths; served HTML and entry JS/CSS match the tested build. All publication and CodeQL workflows succeeded. No ceremony or incident-response experiment was driven by the bibliography checks.",
+      "deploymentRun": 50921720874,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-key-lifecycle/",
-      "liveCheckedUtc": "2026-12-21T13:13:49.752Z",
+      "liveCheckedUtc": "2026-12-21T23:09:25.325Z",
       "evidence": "evidence/key-lifecycle-live.json",
       "papers": [
         {
@@ -2994,6 +3033,12 @@
             "Recommendation for block cipher modes of operation :"
           ],
           "year": 2007
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-88r2",
+          "catalogId": null,
+          "title": "Guidelines for media sanitization",
+          "year": 2025
         }
       ]
     },

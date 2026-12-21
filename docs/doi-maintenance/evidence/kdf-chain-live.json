@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T01:44:39.542Z",
+  "checkedUtc": "2026-12-21T23:02:37.930Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-kdf-chain/",
   "filesMatched": 3,
-  "htmlSha256": "73041cf46051e0b3ba2e3832c71fc2f4e4c69d4480416ffa229c7f5828212915",
-  "doiCount": 4,
+  "assets": [
+    {
+      "path": "/crypto-lab-kdf-chain/assets/index-CAw-rS7Y.js",
+      "sha256": "d49c5b18191954fe71ee4a3ebdee654489065b8d1098b2381daf501dbea04f54"
+    },
+    {
+      "path": "/crypto-lab-kdf-chain/assets/index-C_BIui_b.css",
+      "sha256": "187b89359d7a9988a50fe724d632599d78a8041a2f2140bfa8ca7402cd2a52ba"
+    }
+  ],
+  "htmlSha256": "96315064ea3eedc04eb9ff0889139f206c9d9e13b5eb203a84539e732cb93637",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

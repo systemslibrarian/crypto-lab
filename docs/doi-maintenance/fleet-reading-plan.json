@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T15:45:17.283613+00:00",
+  "updatedUtc": "2026-12-21T23:11:59.923932+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -988,7 +988,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-poly1305-mac/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "b41d2494e388e71a0a1f0b2777866b235d7f2ead",
+      "referenceUpdateCommit": "b46019946f2d63a127776db47e3e7f70eadd9cd3",
       "hold": null
     },
     {
@@ -1739,7 +1739,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-key-lifecycle/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "2b44673efc751243d5408ebc3850e7690ab3d5d1",
+      "referenceUpdateCommit": "603cea4ada5409736242a772761a198c33d36a76",
       "hold": null
     },
     {
@@ -1911,7 +1911,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-webauthn/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "8a4245693567cfeb724c87d3ebd493f74ff3f298",
+      "referenceUpdateCommit": "672ba7f9468787f8a4daa491348703a0cdbef862",
       "hold": null
     },
     {
@@ -1920,7 +1920,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "618fd613a6965507f98cceef81038bf330a516a1",
+      "referenceUpdateCommit": "91fa70ef1e9b6589aabb99eaf4ee949e4e274159",
       "hold": null
     },
     {
@@ -2156,7 +2156,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-kdf-chain/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "6d89b82404587f4c477c25a4143bc6c89d9ce890",
+      "referenceUpdateCommit": "32c755fe84c78498ce5b7c28f56d5fb4aa50756c",
       "hold": null
     },
     {

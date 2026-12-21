@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:50:45.497Z",
+  "checkedUtc": "2026-12-21T23:25:13.962Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-tls-handshake/",
   "filesMatched": 3,
-  "htmlSha256": "15cf48ce44e823faaed2ee4300b85817588835c572b7097ce170f8a69ec30ec9",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-tls-handshake/assets/index-DgxaMX5e.js",
+      "sha256": "82c5a5614c8ba22c8e7a53fb7a7a8cd1a06fd30fdaaef7e16aac0bcd2efd7de0"
+    },
+    {
+      "path": "/crypto-lab-tls-handshake/assets/index-DCM4nUD4.css",
+      "sha256": "a1f312df9e9f99d19c46ef05ad898d5ec76ea60894db67200cc71cd19764863b"
+    }
+  ],
+  "htmlSha256": "cdd881182d704d6bdcf355e71d5b7440600c044f58cb85e599926ee0b1a40941",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

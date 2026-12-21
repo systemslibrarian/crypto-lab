@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T23:12:07.646460+00:00",
+  "updatedUtc": "2026-12-21T23:25:38.566418+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
   "liveVerifiedLabs": 193,
-  "citationEntries": 440,
+  "citationEntries": 446,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -2446,17 +2446,17 @@
     },
     {
       "repo": "crypto-lab-chain-of-trust",
-      "commit": "5e6420d946014537dec988c9576188a58ec7a0aa",
-      "doiCount": 2,
-      "paperCount": 2,
+      "commit": "a1e99ab408745eb4ba1315630ee4b3f77db34bc0",
+      "doiCount": 3,
+      "paperCount": 3,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50802855341,
+      "validationNotes": "Six directly relevant protocol and PKI standards added across this batch. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50923591291,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-chain-of-trust/",
-      "liveCheckedUtc": "2026-12-21T12:45:09.966Z",
+      "liveCheckedUtc": "2026-12-21T23:21:33.268Z",
       "evidence": "evidence/chain-of-trust-live.json",
       "papers": [
         {
@@ -2470,22 +2470,28 @@
           "catalogId": null,
           "title": "Service Identity in TLS",
           "year": 2023
+        },
+        {
+          "doi": "10.17487/RFC4158",
+          "catalogId": null,
+          "title": "Internet X.509 Public Key Infrastructure: Certification Path Building",
+          "year": 2005
         }
       ]
     },
     {
       "repo": "crypto-lab-pki-chain",
-      "commit": "5d60f746181d60682433489f22c2b61b8dc8399b",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "808aef7f359ffc89a594209328e35cee948bfe3d",
+      "doiCount": 5,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50803025428,
+      "validationNotes": "Six directly relevant protocol and PKI standards added across this batch. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50923584034,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-pki-chain/",
-      "liveCheckedUtc": "2026-12-21T12:45:14.752Z",
+      "liveCheckedUtc": "2026-12-21T23:21:32.443Z",
       "evidence": "evidence/pki-chain-live.json",
       "papers": [
         {
@@ -2505,22 +2511,34 @@
           "catalogId": "CL30825",
           "title": "Certificate Transparency",
           "year": 2013
+        },
+        {
+          "doi": "10.17487/RFC6960",
+          "catalogId": null,
+          "title": "X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP",
+          "year": 2013
+        },
+        {
+          "doi": "10.17487/RFC8555",
+          "catalogId": null,
+          "title": "Automatic Certificate Management Environment (ACME)",
+          "year": 2019
         }
       ]
     },
     {
       "repo": "crypto-lab-tls-handshake",
-      "commit": "0b1d7458dd9e85cd49532a22f1571a2ccbec29c4",
-      "doiCount": 2,
-      "paperCount": 2,
+      "commit": "7f5839de69d78a7415c4532c94e8ce4f088297f3",
+      "doiCount": 5,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50803064691,
+      "validationNotes": "Six directly relevant protocol and PKI standards added across this batch. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50923577439,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-tls-handshake/",
-      "liveCheckedUtc": "2026-12-21T12:50:45.497Z",
+      "liveCheckedUtc": "2026-12-21T23:25:13.962Z",
       "evidence": "evidence/tls-handshake-live.json",
       "papers": [
         {
@@ -2534,6 +2552,24 @@
           "catalogId": "CL18895",
           "title": "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3",
           "year": 2026
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+          "year": 2010
+        },
+        {
+          "doi": "10.17487/RFC7301",
+          "catalogId": null,
+          "title": "Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension",
+          "year": 2014
+        },
+        {
+          "doi": "10.17487/RFC9325",
+          "catalogId": null,
+          "title": "Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS)",
+          "year": 2022
         }
       ]
     },

@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:45:14.752Z",
+  "checkedUtc": "2026-12-21T23:21:32.443Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-pki-chain/",
   "filesMatched": 3,
-  "htmlSha256": "a0486c75793934ebd08603a11128013b9c7a3cfe94a8a4335690a4427f2fd431",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-pki-chain/assets/index-CXAvXC6H.js",
+      "sha256": "1ddfd0edaa30b160392bdca36a69df9ddc067c346c77164b0f2e9e106b1ed894"
+    },
+    {
+      "path": "/crypto-lab-pki-chain/assets/index-Cr_y47XD.css",
+      "sha256": "76a56cb392d1d1534ce935184c5ab48f66f8fd4a3875b0ec4549f84ab74cc362"
+    }
+  ],
+  "htmlSha256": "be4504f6a8b357a86c74bd82751c763566d978355e014c617ffca8b1fc90cbf8",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

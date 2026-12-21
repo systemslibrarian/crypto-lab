@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:45:09.966Z",
+  "checkedUtc": "2026-12-21T23:21:33.268Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-chain-of-trust/",
   "filesMatched": 3,
-  "htmlSha256": "a01ad994354f4d63b9d665493eac9839daf12f9afa1decdf319a5c4f96fab529",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-chain-of-trust/assets/index-ChUOoyTr.js",
+      "sha256": "f39bd953f7be53d33631673cb39b7bd4fcba306f83ed21c5031356957aec7571"
+    },
+    {
+      "path": "/crypto-lab-chain-of-trust/assets/index-C6yOMufh.css",
+      "sha256": "95bf9141b05d9b7cc5e63c795dfe248e2e68e3ea5fe4874dcd3b43877abb561d"
+    }
+  ],
+  "htmlSha256": "027c647b275c093198c87666ccb5e6966199e47ca1fdab33b054c0b52f4185d6",
+  "doiCount": 3,
   "widths": [
     {
       "width": 1280,

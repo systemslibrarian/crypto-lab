@@ -1,6 +1,6 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **193 published lab pages**, with **440 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **193 published lab pages**, with **446 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
 **Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 193 additional live-verified reference updates and 18 outstanding labs. The original 49-lab pass is one batch within this target.
 
@@ -66,9 +66,9 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [mls-group](https://systemslibrarian.github.io/crypto-lab-mls-group/) | [eb69969](https://github.com/systemslibrarian/crypto-lab-mls-group/commit/eb699690d56118d17bf67de5ca7604a29e4dda49) | 3 | [Observed 2026-12-21](evidence/mls-group-live.json) |
 | [webauthn](https://systemslibrarian.github.io/crypto-lab-webauthn/) | [672ba7f](https://github.com/systemslibrarian/crypto-lab-webauthn/commit/672ba7f9468787f8a4daa491348703a0cdbef862) | 4 | [Observed 2026-12-21](evidence/webauthn-live.json) |
 | [noise-pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) | [5f05f0c](https://github.com/systemslibrarian/crypto-lab-noise-pipe/commit/5f05f0c39900be7486d531672942c7acd886b50c) | 5 | [Observed 2026-12-21](evidence/noise-pipe-live.json) |
-| [chain-of-trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) | [5e6420d](https://github.com/systemslibrarian/crypto-lab-chain-of-trust/commit/5e6420d946014537dec988c9576188a58ec7a0aa) | 2 | [Observed 2026-12-21](evidence/chain-of-trust-live.json) |
-| [pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) | [5d60f74](https://github.com/systemslibrarian/crypto-lab-pki-chain/commit/5d60f746181d60682433489f22c2b61b8dc8399b) | 3 | [Observed 2026-12-21](evidence/pki-chain-live.json) |
-| [tls-handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) | [0b1d745](https://github.com/systemslibrarian/crypto-lab-tls-handshake/commit/0b1d7458dd9e85cd49532a22f1571a2ccbec29c4) | 2 | [Observed 2026-12-21](evidence/tls-handshake-live.json) |
+| [chain-of-trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) | [a1e99ab](https://github.com/systemslibrarian/crypto-lab-chain-of-trust/commit/a1e99ab408745eb4ba1315630ee4b3f77db34bc0) | 3 | [Observed 2026-12-21](evidence/chain-of-trust-live.json) |
+| [pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) | [808aef7](https://github.com/systemslibrarian/crypto-lab-pki-chain/commit/808aef7f359ffc89a594209328e35cee948bfe3d) | 5 | [Observed 2026-12-21](evidence/pki-chain-live.json) |
+| [tls-handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) | [7f5839d](https://github.com/systemslibrarian/crypto-lab-tls-handshake/commit/7f5839de69d78a7415c4532c94e8ce4f088297f3) | 5 | [Observed 2026-12-21](evidence/tls-handshake-live.json) |
 | [paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) | [d9839d2](https://github.com/systemslibrarian/crypto-lab-paillier-gate/commit/d9839d2e9725aec06f645db76172fb6a1f254ad7) | 1 | [Observed 2026-12-21](evidence/paillier-gate-live.json) |
 | [nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) | [80442f8](https://github.com/systemslibrarian/crypto-lab-nonce-guard/commit/80442f86755da1dcb1babcc20fca844d17f8edc1) | 2 | [Observed 2026-12-21](evidence/nonce-guard-live.json) |
 | [stream-ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) | [920bc97](https://github.com/systemslibrarian/crypto-lab-stream-ward/commit/920bc97302894c76c9d85b6f17fabaa1d1dc5065) | 2 | [Observed 2026-12-21](evidence/stream-ward-live.json) |

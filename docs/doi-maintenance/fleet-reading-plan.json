@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T23:11:59.923932+00:00",
+  "updatedUtc": "2026-12-21T23:25:31.868367+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -1038,7 +1038,7 @@
     },
     {
       "repo": "crypto-lab-fte",
-      "title": "Regex Veil \u2014 FTE",
+      "title": "Regex Veil — FTE",
       "url": "https://systemslibrarian.github.io/crypto-lab-fte/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
@@ -1247,7 +1247,7 @@
     },
     {
       "repo": "crypto-lab-vigenere-break",
-      "title": "Vigen\u00e8re Break",
+      "title": "Vigenère Break",
       "url": "https://systemslibrarian.github.io/crypto-lab-vigenere-break/",
       "readingWorkState": "accepted-reading",
       "rolloutReadingState": "completed",
@@ -1332,7 +1332,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-chain-of-trust/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "5e6420d946014537dec988c9576188a58ec7a0aa",
+      "referenceUpdateCommit": "a1e99ab408745eb4ba1315630ee4b3f77db34bc0",
       "hold": null
     },
     {
@@ -1775,7 +1775,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-pki-chain/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "5d60f746181d60682433489f22c2b61b8dc8399b",
+      "referenceUpdateCommit": "808aef7f359ffc89a594209328e35cee948bfe3d",
       "hold": null
     },
     {
@@ -1884,7 +1884,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-tls-handshake/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "0b1d7458dd9e85cd49532a22f1571a2ccbec29c4",
+      "referenceUpdateCommit": "7f5839de69d78a7415c4532c94e8ce4f088297f3",
       "hold": null
     },
     {

@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T00:24:35.555Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-what-is-pqc/",
+  "filesMatched": 3,
+  "htmlSha256": "b05074a94a02a89b40af1ae56a315f3769a0e3dbfdef913383d876e77ce8d5bd",
+  "doiCount": 5,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

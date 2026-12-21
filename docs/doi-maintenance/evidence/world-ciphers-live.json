@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T02:02:37.072Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-world-ciphers/",
+  "filesMatched": 3,
+  "htmlSha256": "a89dd7f9635487f494ec7a48943439950a30232a6a4f64cde7d3c1143ce9e246",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T00:45:15.455Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-iron-letter/",
+  "filesMatched": 3,
+  "htmlSha256": "dbad336f3c58ad6af04fcd77f7073b27fe45d8a5fbda8b3c3f6aed83292b52d8",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T00:54:41.725Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/",
+  "filesMatched": 3,
+  "htmlSha256": "262d1c5d74efc6bf85387952440ef09af3211c9114495212d6642c7c783056f6",
+  "doiCount": 5,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

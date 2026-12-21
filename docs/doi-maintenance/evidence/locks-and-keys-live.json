@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T00:54:41.712Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-locks-and-keys/",
+  "filesMatched": 3,
+  "htmlSha256": "3d2ee069890dac3033de7e82511f41280cdbc293cbe4b8ddfaec570a6a1da1e4",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

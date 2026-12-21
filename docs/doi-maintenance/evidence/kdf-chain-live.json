@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T01:44:39.542Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-kdf-chain/",
+  "filesMatched": 3,
+  "htmlSha256": "73041cf46051e0b3ba2e3832c71fc2f4e4c69d4480416ffa229c7f5828212915",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

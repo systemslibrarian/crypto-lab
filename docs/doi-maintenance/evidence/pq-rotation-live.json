@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T01:53:22.888Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-pq-rotation/",
+  "filesMatched": 3,
+  "htmlSha256": "4dcd326b57341ad710097da180cf32909b30cd5856d4d5eb78c3d0eab96b7416",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

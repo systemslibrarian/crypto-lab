@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T00:28:27.547Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-https-padlock/",
+  "filesMatched": 3,
+  "htmlSha256": "ce70c0816bce557f97106490c8fc5416d41d90a1a383eb1c97940387fe2ac7e6",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -2,6 +2,21 @@
 
 **PARTIAL — 49 labs are accepted in all three tracks; 61 Challenges and 60 Further reading sections are accepted live, out of a 271-lab scope.** Twenty-five Accuracy tracks remain explicitly blocked. Updated 2026-12-18 (America/New_York). The remaining 222 map entries are individually outstanding in at least one track; this is not fleet completion.
 
+## DOI maintenance checkpoint — 2026-12-21 UTC
+
+The bibliography/interface maintenance pass has published and live-verified DOI
+citations in 13 lab pages. [The DOI maintenance record](doi-maintenance/README.md)
+lists exact commits, publisher runs, metadata scope and dated browser evidence.
+Dilithium Seal's former page-copy blocker is fixed with its original hashes
+preserved and independent assertions for the added bibliography. Its supported-Node
+build-script follow-up is also published and live-verified. PQ Rotation's Node 20
+reading-script correction is next, followed by prepared citation updates for
+Blind Hello and Shamir vs FROST.
+
+This checkpoint grants no new scientific reading credit or full-track
+acceptance. The coverage map, manifest, corpus and acceptance counts above are
+unchanged. Remaining entries are still outstanding.
+
 ## HQC Timing acceptance — 2026-12-18
 
 HQC Timing is implemented and deployed at `be31f1992c6e75ce551aa660dcba99538e72e211` as an **Advanced / Recover / Tier A** Challenge. Student Python recovers a fresh four-of-sixteen support from exactly 256 chosen-flip synthetic timing samples and returns a two-byte little-endian bitset. The independently measured constant-time control stays near the exact 1/1,820 blind baseline. The implementation passed **54 TypeScript checks, three Python-kit checks, 8/8 Challenge mutations and 22/22 production-browser checks**, including fresh recovery and accessibility. Pages run `50434461479` and CodeQL run `50434461083` succeeded; the batch live report is **VERIFIED 1/1** with all eleven served files matching the accepted build.

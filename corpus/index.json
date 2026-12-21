@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T18:49:20.625Z",
+  "generated_at": "2026-12-21T06:33:59.829Z",
   "registry": {
     "source": "index.html cards, via tools/card-reader.js",
     "cards": 271
@@ -900,7 +900,6 @@
       "slug": "crypto-lab-hqc-timing",
       "missing": [
         "claims",
-        "mutations",
         "verification"
       ]
     },
@@ -1029,7 +1028,6 @@
     {
       "slug": "crypto-lab-bitcoin-script",
       "missing": [
-        "spec_citations",
         "mutations",
         "verification"
       ]
@@ -1933,14 +1931,14 @@
   ],
   "missing_field_totals": {
     "verification": 266,
-    "mutations": 135,
+    "mutations": 134,
     "claims": 52,
     "accent": 44,
     "limitations": 15,
     "why_it_matters": 15,
     "subtitle": 9,
     "description": 9,
-    "spec_citations": 3
+    "spec_citations": 2
   },
   "shards": [],
   "files": [
@@ -1950,7 +1948,7 @@
     },
     {
       "file": "index.json",
-      "bytes": 35059
+      "bytes": 35012
     },
     {
       "file": "index.md",
@@ -1958,11 +1956,11 @@
     },
     {
       "file": "labs-full.md",
-      "bytes": 4136191
+      "bytes": 4180065
     },
     {
       "file": "labs.jsonl",
-      "bytes": 13640937
+      "bytes": 13776589
     }
   ]
 }

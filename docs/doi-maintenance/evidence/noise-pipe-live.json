@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:40:26.732Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-noise-pipe/",
+  "filesMatched": 3,
+  "htmlSha256": "f7d289c455e47297fe47a15a786a9aa6be81d13d691fcc1bd12fc51ef885f471",
+  "doiCount": 5,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

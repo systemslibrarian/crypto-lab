@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:48:55.047Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-mgm-mode/",
+  "filesMatched": 3,
+  "htmlSha256": "4a4487d275d1babe3a2721567c7d2340ac940ee0d18de9e8a745b9f7848392c5",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

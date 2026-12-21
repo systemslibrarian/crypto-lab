@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:48:43.517Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-paillier-gate/",
+  "filesMatched": 3,
+  "htmlSha256": "b6650e793d01eaf4f0271ecaebbf52247ae7be26baaa8dbbbaed006789f30c16",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

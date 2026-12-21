@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:49:00.283Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-opaque-gate/",
+  "filesMatched": 3,
+  "htmlSha256": "748e884ce16a80e260c7cb89ab3dd047b90dd225bb1d4780d0fa54f461159165",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

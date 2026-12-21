@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:45:25.459Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/",
+  "filesMatched": 3,
+  "htmlSha256": "aa0bce393b75350c59160635aa8403581a1abb25aacedd6db18d0064c0b46c8d",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

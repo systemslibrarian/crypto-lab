@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:29:52.864Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-kdf-arena/",
+  "filesMatched": 3,
+  "htmlSha256": "0a609fe01db7643cb51b724f52a3e4fa955d63e331cabf3d1c8df48ddc49a803",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

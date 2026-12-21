@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:29:57.204Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-mls-group/",
+  "filesMatched": 3,
+  "htmlSha256": "66837ec99d9ccd51d49b3ced535c171217b3e172758f0468e81717777768d091",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

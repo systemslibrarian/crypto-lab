@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:22:20.730Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-kerberos/",
+  "filesMatched": 3,
+  "htmlSha256": "bb29a1cdc24d80a9bef56b2a4245e3da391781e4d39c8f5d44a292128a7fecb4",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

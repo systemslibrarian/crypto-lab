@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:50:53.027Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/",
+  "filesMatched": 3,
+  "htmlSha256": "f5ebe6e52e709020a79796557b7d7f114e154cffe0240542781398849eb11025",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

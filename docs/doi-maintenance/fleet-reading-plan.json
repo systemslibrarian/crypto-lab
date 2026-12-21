@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T12:21:42.548862+00:00",
+  "updatedUtc": "2026-12-21T12:53:13.300534+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -675,7 +675,7 @@
       "repo": "crypto-lab-kerberos",
       "title": "Kerberos v5",
       "url": "https://systemslibrarian.github.io/crypto-lab-kerberos/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "7ed2a5b4e9cd1d68e085cdb077eedd8474f197e6",
       "hold": null
@@ -684,9 +684,9 @@
       "repo": "crypto-lab-key-exchange",
       "title": "Key Exchange",
       "url": "https://systemslibrarian.github.io/crypto-lab-key-exchange/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "b592e697f68862417eeec588cb904fa7cbf73027",
+      "referenceUpdateCommit": "36972ab550911cdcecbc165911ab4da97bc6c470",
       "hold": null
     },
     {
@@ -738,7 +738,7 @@
       "repo": "crypto-lab-lms-ledger",
       "title": "LMS Ledger",
       "url": "https://systemslibrarian.github.io/crypto-lab-lms-ledger/",
-      "readingWorkState": "reference-update-in-progress",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "referenceUpdateCommit": "ba14079f5c5339a387f0e839527e7e30fc9da628",
       "hold": null
@@ -747,9 +747,9 @@
       "repo": "crypto-lab-lms-xmss",
       "title": "LMS/XMSS",
       "url": "https://systemslibrarian.github.io/crypto-lab-lms-xmss/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "87a0a6df7a2385f476fbc3799aaf68857b1ef324",
       "hold": null
     },
     {
@@ -810,9 +810,9 @@
       "repo": "crypto-lab-mgm-mode",
       "title": "MGM Mode",
       "url": "https://systemslibrarian.github.io/crypto-lab-mgm-mode/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "b42863560a7e25a7c60665acc40105badd60eba3",
       "hold": null
     },
     {
@@ -882,9 +882,9 @@
       "repo": "crypto-lab-nonce-guard",
       "title": "Nonce Guard",
       "url": "https://systemslibrarian.github.io/crypto-lab-nonce-guard/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "80442f86755da1dcb1babcc20fca844d17f8edc1",
       "hold": null
     },
     {
@@ -909,9 +909,9 @@
       "repo": "crypto-lab-opaque-gate",
       "title": "OPAQUE Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-opaque-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "8a642c114e0c234858d693413275ce25934c7e2e",
       "hold": null
     },
     {
@@ -936,9 +936,9 @@
       "repo": "crypto-lab-paillier-gate",
       "title": "Paillier Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-paillier-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "d9839d2e9725aec06f645db76172fb6a1f254ad7",
       "hold": null
     },
     {
@@ -981,9 +981,9 @@
       "repo": "crypto-lab-poly1305-mac",
       "title": "Poly1305 MAC",
       "url": "https://systemslibrarian.github.io/crypto-lab-poly1305-mac/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "b41d2494e388e71a0a1f0b2777866b235d7f2ead",
       "hold": null
     },
     {
@@ -1134,9 +1134,9 @@
       "repo": "crypto-lab-spake-gate",
       "title": "SPAKE Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "c813245ce11e7f44ba846e1640ab028f6b92afae",
       "hold": null
     },
     {
@@ -1170,9 +1170,9 @@
       "repo": "crypto-lab-stream-ward",
       "title": "Stream Ward",
       "url": "https://systemslibrarian.github.io/crypto-lab-stream-ward/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "920bc97302894c76c9d85b6f17fabaa1d1dc5065",
       "hold": null
     },
     {
@@ -1323,9 +1323,9 @@
       "repo": "crypto-lab-chain-of-trust",
       "title": "Chain of Trust",
       "url": "https://systemslibrarian.github.io/crypto-lab-chain-of-trust/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "5e6420d946014537dec988c9576188a58ec7a0aa",
       "hold": null
     },
     {
@@ -1458,9 +1458,9 @@
       "repo": "crypto-lab-signed-bytes",
       "title": "Signed Bytes",
       "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "16aa87adedf68f43bd4f04fcfb21879f750f0239",
       "hold": null
     },
     {
@@ -1611,9 +1611,9 @@
       "repo": "crypto-lab-envelope-kms",
       "title": "Envelope KMS",
       "url": "https://systemslibrarian.github.io/crypto-lab-envelope-kms/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "80a323492a16c02d10053cde5fcedb4a8f155691",
       "hold": null
     },
     {
@@ -1719,9 +1719,9 @@
       "repo": "crypto-lab-kdf-arena",
       "title": "KDF Arena",
       "url": "https://systemslibrarian.github.io/crypto-lab-kdf-arena/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "2d118653de68c004213215b39a103b7ecc319904",
       "hold": null
     },
     {
@@ -1746,27 +1746,27 @@
       "repo": "crypto-lab-mls-group",
       "title": "MLS Group",
       "url": "https://systemslibrarian.github.io/crypto-lab-mls-group/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "eb699690d56118d17bf67de5ca7604a29e4dda49",
       "hold": null
     },
     {
       "repo": "crypto-lab-noise-pipe",
       "title": "Noise Pipe",
       "url": "https://systemslibrarian.github.io/crypto-lab-noise-pipe/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "5f05f0c39900be7486d531672942c7acd886b50c",
       "hold": null
     },
     {
       "repo": "crypto-lab-pki-chain",
       "title": "PKI Chain",
       "url": "https://systemslibrarian.github.io/crypto-lab-pki-chain/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "5d60f746181d60682433489f22c2b61b8dc8399b",
       "hold": null
     },
     {
@@ -1872,9 +1872,9 @@
       "repo": "crypto-lab-tls-handshake",
       "title": "TLS Handshake",
       "url": "https://systemslibrarian.github.io/crypto-lab-tls-handshake/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "0b1d7458dd9e85cd49532a22f1571a2ccbec29c4",
       "hold": null
     },
     {
@@ -1899,9 +1899,9 @@
       "repo": "crypto-lab-webauthn",
       "title": "WebAuthn",
       "url": "https://systemslibrarian.github.io/crypto-lab-webauthn/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "8a4245693567cfeb724c87d3ebd493f74ff3f298",
       "hold": null
     },
     {

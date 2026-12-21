@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:45:20.907Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-nonce-guard/",
+  "filesMatched": 3,
+  "htmlSha256": "eb43b2e6d3ee917c7d6f09194798d57dfcee5e1d81440a4c6a436b4aa51404cc",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

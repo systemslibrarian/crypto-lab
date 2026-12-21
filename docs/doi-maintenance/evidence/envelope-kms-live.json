@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:37:33.189Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-envelope-kms/",
+  "filesMatched": 3,
+  "htmlSha256": "1d9c17402130f3a6ca7ea51591b8c410efa3b687ff9c5180178d8dae71146084",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

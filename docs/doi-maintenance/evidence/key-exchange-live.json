@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:33:32.331Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-key-exchange/",
+  "filesMatched": 3,
+  "htmlSha256": "b8188a25ff72ac28bdf819cd958019491bb069c28f9ee54a325b3b21a62ef274",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

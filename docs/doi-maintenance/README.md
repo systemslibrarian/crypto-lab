@@ -1,8 +1,8 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **49 published lab pages**, with **133 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **68 published lab pages**, with **178 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
-**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 49 additional live-verified reference updates and 162 outstanding labs. The original 49-lab pass is one batch within this target.
+**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 68 additional live-verified reference updates and 143 outstanding labs. The original 49-lab pass is one batch within this target.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -57,6 +57,25 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [vdf](https://systemslibrarian.github.io/crypto-lab-vdf/) | [16ac0a0](https://github.com/systemslibrarian/crypto-lab-vdf/commit/16ac0a0591d9abb358b1bde75406d0658bc5ca44) | 2 | [Observed 2026-12-21](evidence/vdf-live.json) |
 | [zk-arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) | [71ddb96](https://github.com/systemslibrarian/crypto-lab-zk-arena/commit/71ddb966df7a2ca7005108bf1504f90116501d9a) | 2 | [Observed 2026-12-21](evidence/zk-arena-live.json) |
 | [dnssec-chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/) | [0081deb](https://github.com/systemslibrarian/crypto-lab-dnssec-chain/commit/0081deb0f595441fab13d2750664f95bbd56bbc9) | 2 | [Observed 2026-12-21](evidence/dnssec-chain-live.json) |
+| [kerberos](https://systemslibrarian.github.io/crypto-lab-kerberos/) | [7ed2a5b](https://github.com/systemslibrarian/crypto-lab-kerberos/commit/7ed2a5b4e9cd1d68e085cdb077eedd8474f197e6) | 2 | [Observed 2026-12-21](evidence/kerberos-live.json) |
+| [key-exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) | [36972ab](https://github.com/systemslibrarian/crypto-lab-key-exchange/commit/36972ab550911cdcecbc165911ab4da97bc6c470) | 3 | [Observed 2026-12-21](evidence/key-exchange-live.json) |
+| [lms-ledger](https://systemslibrarian.github.io/crypto-lab-lms-ledger/) | [ba14079](https://github.com/systemslibrarian/crypto-lab-lms-ledger/commit/ba14079f5c5339a387f0e839527e7e30fc9da628) | 2 | [Observed 2026-12-21](evidence/lms-ledger-live.json) |
+| [lms-xmss](https://systemslibrarian.github.io/crypto-lab-lms-xmss/) | [87a0a6d](https://github.com/systemslibrarian/crypto-lab-lms-xmss/commit/87a0a6df7a2385f476fbc3799aaf68857b1ef324) | 2 | [Observed 2026-12-21](evidence/lms-xmss-live.json) |
+| [envelope-kms](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) | [80a3234](https://github.com/systemslibrarian/crypto-lab-envelope-kms/commit/80a323492a16c02d10053cde5fcedb4a8f155691) | 3 | [Observed 2026-12-21](evidence/envelope-kms-live.json) |
+| [kdf-arena](https://systemslibrarian.github.io/crypto-lab-kdf-arena/) | [2d11865](https://github.com/systemslibrarian/crypto-lab-kdf-arena/commit/2d118653de68c004213215b39a103b7ecc319904) | 4 | [Observed 2026-12-21](evidence/kdf-arena-live.json) |
+| [mls-group](https://systemslibrarian.github.io/crypto-lab-mls-group/) | [eb69969](https://github.com/systemslibrarian/crypto-lab-mls-group/commit/eb699690d56118d17bf67de5ca7604a29e4dda49) | 3 | [Observed 2026-12-21](evidence/mls-group-live.json) |
+| [webauthn](https://systemslibrarian.github.io/crypto-lab-webauthn/) | [8a42456](https://github.com/systemslibrarian/crypto-lab-webauthn/commit/8a4245693567cfeb724c87d3ebd493f74ff3f298) | 1 | [Observed 2026-12-21](evidence/webauthn-live.json) |
+| [noise-pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) | [5f05f0c](https://github.com/systemslibrarian/crypto-lab-noise-pipe/commit/5f05f0c39900be7486d531672942c7acd886b50c) | 5 | [Observed 2026-12-21](evidence/noise-pipe-live.json) |
+| [chain-of-trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/) | [5e6420d](https://github.com/systemslibrarian/crypto-lab-chain-of-trust/commit/5e6420d946014537dec988c9576188a58ec7a0aa) | 2 | [Observed 2026-12-21](evidence/chain-of-trust-live.json) |
+| [pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) | [5d60f74](https://github.com/systemslibrarian/crypto-lab-pki-chain/commit/5d60f746181d60682433489f22c2b61b8dc8399b) | 3 | [Observed 2026-12-21](evidence/pki-chain-live.json) |
+| [tls-handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) | [0b1d745](https://github.com/systemslibrarian/crypto-lab-tls-handshake/commit/0b1d7458dd9e85cd49532a22f1571a2ccbec29c4) | 2 | [Observed 2026-12-21](evidence/tls-handshake-live.json) |
+| [paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) | [d9839d2](https://github.com/systemslibrarian/crypto-lab-paillier-gate/commit/d9839d2e9725aec06f645db76172fb6a1f254ad7) | 1 | [Observed 2026-12-21](evidence/paillier-gate-live.json) |
+| [nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) | [80442f8](https://github.com/systemslibrarian/crypto-lab-nonce-guard/commit/80442f86755da1dcb1babcc20fca844d17f8edc1) | 2 | [Observed 2026-12-21](evidence/nonce-guard-live.json) |
+| [stream-ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/) | [920bc97](https://github.com/systemslibrarian/crypto-lab-stream-ward/commit/920bc97302894c76c9d85b6f17fabaa1d1dc5065) | 2 | [Observed 2026-12-21](evidence/stream-ward-live.json) |
+| [poly1305-mac](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) | [b41d249](https://github.com/systemslibrarian/crypto-lab-poly1305-mac/commit/b41d2494e388e71a0a1f0b2777866b235d7f2ead) | 1 | [Observed 2026-12-21](evidence/poly1305-mac-live.json) |
+| [mgm-mode](https://systemslibrarian.github.io/crypto-lab-mgm-mode/) | [b428635](https://github.com/systemslibrarian/crypto-lab-mgm-mode/commit/b42863560a7e25a7c60665acc40105badd60eba3) | 3 | [Observed 2026-12-21](evidence/mgm-mode-live.json) |
+| [opaque-gate](https://systemslibrarian.github.io/crypto-lab-opaque-gate/) | [8a642c1](https://github.com/systemslibrarian/crypto-lab-opaque-gate/commit/8a642c114e0c234858d693413275ce25934c7e2e) | 2 | [Observed 2026-12-21](evidence/opaque-gate-live.json) |
+| [spake-gate](https://systemslibrarian.github.io/crypto-lab-spake-gate/) | [c813245](https://github.com/systemslibrarian/crypto-lab-spake-gate/commit/c813245ce11e7f44ba846e1640ab028f6b92afae) | 2 | [Observed 2026-12-21](evidence/spake-gate-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -87,9 +106,7 @@ These repository updates are not counted as live-verified.
 | Lab | Status |
 | --- | --- |
 | [shelf-oracle](https://github.com/systemslibrarian/crypto-lab-shelf-oracle/commit/d3c023b2be0d6b3cb7e53ffccdcc43ed6feffabc) | [Existing Challenge gate blocks publication](https://github.com/systemslibrarian/crypto-lab-shelf-oracle/actions/runs/50797566774) |
-| [kerberos](https://github.com/systemslibrarian/crypto-lab-kerberos/commit/7ed2a5b4e9cd1d68e085cdb077eedd8474f197e6) | Pushed; deployment and live checks pending |
-| [key-exchange](https://github.com/systemslibrarian/crypto-lab-key-exchange/commit/b592e697f68862417eeec588cb904fa7cbf73027) | Pushed; deployment and live checks pending |
-| [lms-ledger](https://github.com/systemslibrarian/crypto-lab-lms-ledger/commit/ba14079f5c5339a387f0e839527e7e30fc9da628) | Pushed; deployment and live checks pending |
+| [signed-bytes](https://github.com/systemslibrarian/crypto-lab-signed-bytes/commit/16aa87adedf68f43bd4f04fcfb21879f750f0239) | Pushed; deployment and live checks pending |
 
 The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 1 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 

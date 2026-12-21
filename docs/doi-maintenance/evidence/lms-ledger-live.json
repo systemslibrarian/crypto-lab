@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:23:34.349Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-lms-ledger/",
+  "filesMatched": 3,
+  "htmlSha256": "f6acad2cb6fb55a8e3990f9dc3beafe5ecc8f604839df845e4e3328b1dc67c59",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

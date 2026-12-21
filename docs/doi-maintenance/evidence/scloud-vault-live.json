@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:04:42.961Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-scloud-vault/",
+  "filesMatched": 3,
+  "htmlSha256": "2147098fd0ef889b6b8ccef5afadd2b4550c7c85e39db2f1a15ab42c69084165",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

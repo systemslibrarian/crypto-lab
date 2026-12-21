@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:13:30.195Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-vdf/",
+  "filesMatched": 3,
+  "htmlSha256": "e31bbd23aa3b8ba87112a3f1071f5f31890ffe11804c0c286d6ea5209aeacc06",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

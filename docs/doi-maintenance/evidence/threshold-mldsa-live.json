@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:13:25.645Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/",
+  "filesMatched": 3,
+  "htmlSha256": "8464519852f116cd26d347de904d47ff092d5083b3cd8931fce48092ccd1b02f",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

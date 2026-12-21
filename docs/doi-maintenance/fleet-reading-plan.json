@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T11:44:22.436423+00:00",
+  "updatedUtc": "2026-12-21T12:21:42.548862+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -414,9 +414,9 @@
       "repo": "crypto-lab-dnssec-chain",
       "title": "DNSSEC Chain",
       "url": "https://systemslibrarian.github.io/crypto-lab-dnssec-chain/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "in-progress",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "0081deb0f595441fab13d2750664f95bbd56bbc9",
       "hold": null
     },
     {
@@ -675,18 +675,18 @@
       "repo": "crypto-lab-kerberos",
       "title": "Kerberos v5",
       "url": "https://systemslibrarian.github.io/crypto-lab-kerberos/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "7ed2a5b4e9cd1d68e085cdb077eedd8474f197e6",
       "hold": null
     },
     {
       "repo": "crypto-lab-key-exchange",
       "title": "Key Exchange",
       "url": "https://systemslibrarian.github.io/crypto-lab-key-exchange/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "b592e697f68862417eeec588cb904fa7cbf73027",
       "hold": null
     },
     {
@@ -738,9 +738,9 @@
       "repo": "crypto-lab-lms-ledger",
       "title": "LMS Ledger",
       "url": "https://systemslibrarian.github.io/crypto-lab-lms-ledger/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-in-progress",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "ba14079f5c5339a387f0e839527e7e30fc9da628",
       "hold": null
     },
     {
@@ -2304,9 +2304,9 @@
       "repo": "crypto-lab-quantum-vault-kpqc",
       "title": "Quantum Vault KpqC",
       "url": "https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "487aa50884a386bdbba2908b9fae215f84101c0e",
       "hold": null
     },
     {
@@ -2322,18 +2322,18 @@
       "repo": "crypto-lab-rank-metric",
       "title": "Rank Metric",
       "url": "https://systemslibrarian.github.io/crypto-lab-rank-metric/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "49eecbc00cd38026247acea3d630a7f1af5a682f",
       "hold": null
     },
     {
       "repo": "crypto-lab-scloud-vault",
       "title": "Scloud+ Vault",
       "url": "https://systemslibrarian.github.io/crypto-lab-scloud-vault/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "000017dfb69e9806cdb037e93e9777f68840538e",
       "hold": null
     },
     {
@@ -2349,10 +2349,12 @@
       "repo": "crypto-lab-shelf-oracle",
       "title": "Shelf Oracle",
       "url": "https://systemslibrarian.github.io/crypto-lab-shelf-oracle/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-blocked",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
-      "hold": null
+      "referenceUpdateCommit": "d3c023b2be0d6b3cb7e53ffccdcc43ed6feffabc",
+      "hold": null,
+      "blocker": "Existing Challenge browser gate blocks publication; reading update saved in the repository.",
+      "blockerUrl": "https://github.com/systemslibrarian/crypto-lab-shelf-oracle/actions/runs/50797566774"
     },
     {
       "repo": "crypto-lab-confirmer-signatures",
@@ -2376,27 +2378,27 @@
       "repo": "crypto-lab-tc26-pair",
       "title": "TC26 Pair",
       "url": "https://systemslibrarian.github.io/crypto-lab-tc26-pair/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "232028bf48a3bed3cb5cfa9067fc10e3952ef8db",
       "hold": null
     },
     {
       "repo": "crypto-lab-threshold-mldsa",
       "title": "Threshold ML-DSA",
       "url": "https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "c04735f997ea5cde023f2683ef4be40a72817f3b",
       "hold": null
     },
     {
       "repo": "crypto-lab-vdf",
       "title": "VDF",
       "url": "https://systemslibrarian.github.io/crypto-lab-vdf/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "16ac0a0591d9abb358b1bde75406d0658bc5ca44",
       "hold": null
     },
     {
@@ -2421,9 +2423,9 @@
       "repo": "crypto-lab-zk-arena",
       "title": "ZK Arena",
       "url": "https://systemslibrarian.github.io/crypto-lab-zk-arena/",
-      "readingWorkState": "queued-for-source-selection",
+      "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": null,
+      "referenceUpdateCommit": "71ddb966df7a2ca7005108bf1504f90116501d9a",
       "hold": null
     },
     {

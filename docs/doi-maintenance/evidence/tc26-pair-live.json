@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:10:06.554Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-tc26-pair/",
+  "filesMatched": 3,
+  "htmlSha256": "05e8c8b455ce16e7347b4559c8c141f43b31f9f5a167f5bb8b0c076efcacb8e5",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

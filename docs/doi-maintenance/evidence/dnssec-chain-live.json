@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:21:17.697Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-dnssec-chain/",
+  "filesMatched": 3,
+  "htmlSha256": "60ab5788c2cc6c0ecdc014cb4d979ae9e28c1cad69448c8465c881073a79e208",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

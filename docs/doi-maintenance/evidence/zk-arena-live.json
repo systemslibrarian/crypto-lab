@@ -1,0 +1,30 @@
+{
+  "checkedUtc": "2026-12-21T12:18:03.217Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-zk-arena/",
+  "filesMatched": 3,
+  "htmlSha256": "00c1e8f2472164f7a3536f65ab2506b2f2a028e4c41a92876103a5cbfea6ac2e",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

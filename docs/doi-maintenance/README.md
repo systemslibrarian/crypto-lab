@@ -1,8 +1,8 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **41 published lab pages**, with **113 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **49 published lab pages**, with **133 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
-**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 41 additional live-verified reference updates and 170 outstanding labs. The original 49-lab pass is one batch within this target.
+**Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 49 additional live-verified reference updates and 162 outstanding labs. The original 49-lab pass is one batch within this target.
 
 The [machine-readable record](progress.json) contains exact commits, publisher runs, citation identities, validation scope and dated live observations.
 
@@ -49,6 +49,14 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [kpqc-pair](https://systemslibrarian.github.io/crypto-lab-kpqc-pair/) | [ceca7d9](https://github.com/systemslibrarian/crypto-lab-kpqc-pair/commit/ceca7d9c03225349b4ea36e39ffb5e55f2762a3f) | 2 | [Observed 2026-12-21](evidence/kpqc-pair-live.json) |
 | [lightweight-bench](https://systemslibrarian.github.io/crypto-lab-lightweight-bench/) | [fd6a79d](https://github.com/systemslibrarian/crypto-lab-lightweight-bench/commit/fd6a79d74b108e9694fc4a01a6b50b7f672b1222) | 3 | [Observed 2026-12-21](evidence/lightweight-bench-live.json) |
 | [pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) | [87d7370](https://github.com/systemslibrarian/crypto-lab-pq-families/commit/87d73700a4c40517130bcf5850986e5fa6d02b96) | 4 | [Observed 2026-12-21](evidence/pq-families-live.json) |
+| [quantum-vault-kpqc](https://systemslibrarian.github.io/crypto-lab-quantum-vault-kpqc/) | [487aa50](https://github.com/systemslibrarian/crypto-lab-quantum-vault-kpqc/commit/487aa50884a386bdbba2908b9fae215f84101c0e) | 5 | [Observed 2026-12-21](evidence/quantum-vault-kpqc-live.json) |
+| [rank-metric](https://systemslibrarian.github.io/crypto-lab-rank-metric/) | [49eecbc](https://github.com/systemslibrarian/crypto-lab-rank-metric/commit/49eecbc00cd38026247acea3d630a7f1af5a682f) | 1 | [Observed 2026-12-21](evidence/rank-metric-live.json) |
+| [scloud-vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/) | [000017d](https://github.com/systemslibrarian/crypto-lab-scloud-vault/commit/000017dfb69e9806cdb037e93e9777f68840538e) | 2 | [Observed 2026-12-21](evidence/scloud-vault-live.json) |
+| [tc26-pair](https://systemslibrarian.github.io/crypto-lab-tc26-pair/) | [232028b](https://github.com/systemslibrarian/crypto-lab-tc26-pair/commit/232028bf48a3bed3cb5cfa9067fc10e3952ef8db) | 3 | [Observed 2026-12-21](evidence/tc26-pair-live.json) |
+| [threshold-mldsa](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) | [c04735f](https://github.com/systemslibrarian/crypto-lab-threshold-mldsa/commit/c04735f997ea5cde023f2683ef4be40a72817f3b) | 3 | [Observed 2026-12-21](evidence/threshold-mldsa-live.json) |
+| [vdf](https://systemslibrarian.github.io/crypto-lab-vdf/) | [16ac0a0](https://github.com/systemslibrarian/crypto-lab-vdf/commit/16ac0a0591d9abb358b1bde75406d0658bc5ca44) | 2 | [Observed 2026-12-21](evidence/vdf-live.json) |
+| [zk-arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) | [71ddb96](https://github.com/systemslibrarian/crypto-lab-zk-arena/commit/71ddb966df7a2ca7005108bf1504f90116501d9a) | 2 | [Observed 2026-12-21](evidence/zk-arena-live.json) |
+| [dnssec-chain](https://systemslibrarian.github.io/crypto-lab-dnssec-chain/) | [0081deb](https://github.com/systemslibrarian/crypto-lab-dnssec-chain/commit/0081deb0f595441fab13d2750664f95bbd56bbc9) | 2 | [Observed 2026-12-21](evidence/dnssec-chain-live.json) |
 
 Dilithium Seal’s bibliography is published. Its original whole-page snapshot hashes are preserved: the added section has independent complete-copy and DOI assertions before exclusion from the legacy snapshot. All 322 unit and 159 browser tests passed. PQ Rotation preserves its existing policy-output snapshots and passed 66 unit and 43 browser tests; its generated reading data also builds on Node 20.19. KDF Chain corrects a narrow-screen button overflow and includes a 320px reflow regression.
 
@@ -72,20 +80,24 @@ Remaining inventory entries are outstanding. This checkpoint does not mark the f
 
 The Further reading target is **all 271 standalone labs**, including labs without a new Challenge. The original 49-lab DOI pass is one batch, not the overall scope. The [full reading-work queue](fleet-reading-plan.json) keeps accepted reading, verified reference updates and outstanding work separate. Existing repository holds remain explicit. Bibliographic updates do not replace the literature and Accuracy acceptance gates.
 
-The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 8 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
+## Updates awaiting publication
+
+These repository updates are not counted as live-verified.
+
+| Lab | Status |
+| --- | --- |
+| [shelf-oracle](https://github.com/systemslibrarian/crypto-lab-shelf-oracle/commit/d3c023b2be0d6b3cb7e53ffccdcc43ed6feffabc) | [Existing Challenge gate blocks publication](https://github.com/systemslibrarian/crypto-lab-shelf-oracle/actions/runs/50797566774) |
+| [kerberos](https://github.com/systemslibrarian/crypto-lab-kerberos/commit/7ed2a5b4e9cd1d68e085cdb077eedd8474f197e6) | Pushed; deployment and live checks pending |
+| [key-exchange](https://github.com/systemslibrarian/crypto-lab-key-exchange/commit/b592e697f68862417eeec588cb904fa7cbf73027) | Pushed; deployment and live checks pending |
+| [lms-ledger](https://github.com/systemslibrarian/crypto-lab-lms-ledger/commit/ba14079f5c5339a387f0e839527e7e30fc9da628) | Pushed; deployment and live checks pending |
+
+The initial batch plans bibliographic/interface maintenance for 49 eligible labs. 1 remain in the planned pass. Nine held or excluded entries remain separately identified; they are not counted as finished.
 
 The separate [catalog source-review blocker](catalog-review-blocker.md) records the automated check that still requires substantive reviews. DOI maintenance does not refresh those source-review pins.
 
 ## Remaining work in the initial batch
 
-- [quantum-vault-kpqc](https://github.com/systemslibrarian/crypto-lab-quantum-vault-kpqc)
-- [rank-metric](https://github.com/systemslibrarian/crypto-lab-rank-metric)
-- [scloud-vault](https://github.com/systemslibrarian/crypto-lab-scloud-vault)
 - [shelf-oracle](https://github.com/systemslibrarian/crypto-lab-shelf-oracle)
-- [tc26-pair](https://github.com/systemslibrarian/crypto-lab-tc26-pair)
-- [threshold-mldsa](https://github.com/systemslibrarian/crypto-lab-threshold-mldsa)
-- [vdf](https://github.com/systemslibrarian/crypto-lab-vdf)
-- [zk-arena](https://github.com/systemslibrarian/crypto-lab-zk-arena)
 
 ## Held or excluded from the initial batch
 

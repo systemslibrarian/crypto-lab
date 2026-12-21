@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:28:42.894Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-circuit-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-circuit-gate/assets/index-DCW0AD1Y.js",
+      "sha256": "16b66715e94faa22ddfcdebe288752e14976f9824c1023ef1d4bdd717b6b6898"
+    },
+    {
+      "path": "/crypto-lab-circuit-gate/assets/index-CS-eEJ5_.css",
+      "sha256": "d2cb2c7ed0dbadbd0ef4032204ea7d580fd1e30ed50596bf47c0a3c1354e08b3"
+    }
+  ],
+  "htmlSha256": "a25a42eaa65afb4d9884e0f81755438811a5fc7bd8ed20419e9283e0395129a1",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

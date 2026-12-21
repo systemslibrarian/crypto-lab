@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T15:15:24.649568+00:00",
+  "updatedUtc": "2026-12-21T15:46:09.250780+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 181,
-  "citationEntries": 395,
+  "liveVerifiedLabs": 193,
+  "citationEntries": 433,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -5285,6 +5285,35 @@
       ]
     },
     {
+      "repo": "crypto-lab-lfsr-forge",
+      "commit": "c90d85cbf5e7065e227a37c75c6185ea1ef81132",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50825635922,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-lfsr-forge/",
+      "liveCheckedUtc": "2026-12-21T15:32:36.741Z",
+      "evidence": "evidence/lfsr-forge-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC8439",
+          "catalogId": "CL18605",
+          "title": "ChaCha20 and Poly1305 for IETF Protocols",
+          "year": 2018
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ]
+    },
+    {
       "repo": "crypto-lab-log-forge",
       "commit": "37b727cd64aa50ebc71e16c50320de5a1fb2574e",
       "doiCount": 2,
@@ -5538,6 +5567,29 @@
       ]
     },
     {
+      "repo": "crypto-lab-spdz-forge",
+      "commit": "4573e2655f49180328e025840633acb8dc439819",
+      "doiCount": 1,
+      "paperCount": 1,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (vite) used Node22/npm10; runtime package versions and integrity pins preserved. Fixed intrinsic dropdown width causing document overflow at 320px; bibliography, build and three passive viewport checks passed. No cryptographic protocol or exercise changes authored. The existing accessibility setup now selects the exact visible status chip instead of matching both that chip and its screen-reader announcement. The expected status and visibility assertion are retained. Local validation covers build and passive bibliography checks; no exercise interactions were run locally. The same status-announcement ambiguity also affected the existing variance label; its visible-label locator now uses exact text. No expected numeric result or cryptographic condition changed. The existing empty-bank recovery test now selects the visible warning chip, distinguishing it from its duplicate screen-reader announcement. Original message and visibility assertions retained. The recovery check selects the visible step heading by role, keeping its exact message and focus assertion.",
+      "deploymentRun": 50836725136,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/",
+      "liveCheckedUtc": "2026-12-21T15:45:10.670Z",
+      "evidence": "evidence/spdz-forge-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ]
+    },
+    {
       "repo": "crypto-lab-stark-tower",
       "commit": "163b299c7d940b5b94df470fa4ce8661764b4c5d",
       "doiCount": 1,
@@ -5558,6 +5610,37 @@
           "catalogId": "CL18621",
           "title": "Secure hash standard",
           "year": "2015"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-traitor-trace",
+      "commit": "e072f82d52880ba981cedd19a89e79941307287c",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three passive bibliography checks passed; full npm audit zero. Named the existing broadcast-summary status to distinguish it from the selected-subscriber announcement, and updated the existing UI recovery test locator to use that accessible name. All original expected status text and result assertions are retained. No cryptographic processing or exercises changed; no experiment interactions run locally. Named the existing detail container as a region and updated the UI recovery test to find its existing result card there, alongside the separate status announcement. Expected summary counts, card severity and recovery assertions unchanged. Named the existing parent result card and selected it directly for the retained alarm-class assertion; no card state logic or expected receiver counts changed.",
+      "deploymentRun": 50836748451,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/",
+      "liveCheckedUtc": "2026-12-21T15:45:15.908Z",
+      "evidence": "evidence/traitor-trace-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": "2023"
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": [
+            "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+          ],
+          "year": 2010
         }
       ]
     },
@@ -6150,6 +6233,29 @@
       ]
     },
     {
+      "repo": "crypto-lab-protocol-checker",
+      "commit": "eab17db9864de900408bfeb2444f6f569519a338",
+      "doiCount": 1,
+      "paperCount": 1,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50830074414,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-protocol-checker/",
+      "liveCheckedUtc": "2026-12-21T15:16:15.532Z",
+      "evidence": "evidence/protocol-checker-live.json",
+      "papers": [
+        {
+          "doi": "10.1145/359657.359659",
+          "catalogId": "CL18627",
+          "title": "Using encryption for authentication in large networks of computers",
+          "year": 1978
+        }
+      ]
+    },
+    {
       "repo": "crypto-lab-saml-binding",
       "commit": "1918ca00923a9cf919b7d77519b64364e708c2ab",
       "doiCount": 1,
@@ -6365,14 +6471,412 @@
           "editionNote": null
         }
       ]
+    },
+    {
+      "repo": "crypto-lab-pairing-gate",
+      "commit": "920c97d8ce791e358612f1b3c11ba64278246c24",
+      "doiCount": 2,
+      "paperCount": 2,
+      "functionalTests": 2,
+      "browserTests": 6,
+      "browserScope": "Bibliography copy/link parity, scoped WCAG A/AA and passive whole-page landmark identity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50831904076,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-pairing-gate/",
+      "liveCheckedUtc": "2026-12-21T15:20:56.281Z",
+      "evidence": "evidence/pairing-gate-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/3-540-45682-1_30",
+          "catalogId": "CL15810",
+          "title": "Short Signatures from the Weil Pairing",
+          "year": 2001
+        },
+        {
+          "doi": "10.17487/RFC9380",
+          "catalogId": "CL18903",
+          "title": "Hashing to Elliptic Curves",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-polynomial-forge",
+      "commit": "cf39afa73fa9f60af3d5f88b52e27a36d52220de",
+      "doiCount": 2,
+      "paperCount": 2,
+      "browserTests": 6,
+      "browserScope": "Bibliography copy/link parity, scoped WCAG A/AA and passive whole-page landmark identity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (vite) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50831968371,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-polynomial-forge/",
+      "liveCheckedUtc": "2026-12-21T15:24:06.183Z",
+      "evidence": "evidence/polynomial-forge-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-642-17373-8_11",
+          "catalogId": "CL16010",
+          "title": "Constant-Size Commitments to Polynomials and Their Applications",
+          "year": 2010
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure hash standard",
+          "year": "2015"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-snark-arena",
+      "commit": "5683ecb783b5d22e9e0d8b69dd784005ee8b7f53",
+      "doiCount": 1,
+      "paperCount": 1,
+      "browserTests": 6,
+      "browserScope": "Bibliography copy/link parity, scoped WCAG A/AA and passive whole-page landmark identity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (vite) used Node22/npm10; runtime package versions and integrity pins preserved.",
+      "deploymentRun": 50832014414,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/",
+      "liveCheckedUtc": "2026-12-21T15:24:15.904Z",
+      "evidence": "evidence/snark-arena-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-662-49896-5_11",
+          "catalogId": "CL240",
+          "title": "On the Size of Pairing-Based Non-interactive Arguments",
+          "year": 2016
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-sleeve-check",
+      "commit": "a972d24d45bc725e5001d2ddcd32a00b1571b6d8",
+      "doiCount": 3,
+      "paperCount": 3,
+      "browserTests": 6,
+      "browserScope": "Bibliography copy/link parity, scoped WCAG A/AA and passive whole-page landmark identity at 1280,390,320px.",
+      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "deploymentRun": 50832047246,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-sleeve-check/",
+      "liveCheckedUtc": "2026-12-21T15:21:04.453Z",
+      "evidence": "evidence/sleeve-check-live.json",
+      "papers": [
+        {
+          "doi": "10.17487/RFC6986",
+          "catalogId": null,
+          "title": "GOST R 34.11-2012: Hash Function",
+          "year": 2013
+        },
+        {
+          "doi": "10.17487/RFC7801",
+          "catalogId": null,
+          "title": "GOST R 34.12-2015: Block Cipher \"Kuznyechik\"",
+          "year": 2016
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": "2023"
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-attribute-gate",
+      "commit": "2662f44f58e0759fd91d31c0665d3498b762410d",
+      "doiCount": 8,
+      "paperCount": 10,
+      "browserTests": 3,
+      "browserScope": "Existing bibliography citation copy/links, metadata, scoped WCAG A/AA, exact served build and reflow at 1280,390,320px. Existing scientific notes and exercises not evaluated.",
+      "validationNotes": "Production build, three passive bibliography checks and full npm audit zero. Existing reading data, scientific notes and cryptographic code unchanged.",
+      "deploymentRun": 50832779389,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-attribute-gate/",
+      "liveCheckedUtc": "2026-12-21T15:32:30.600Z",
+      "evidence": "evidence/attribute-gate-live.json",
+      "papers": [
+        {
+          "doi": "10.1145/3133956.3134014",
+          "catalogId": "EP2017-0807",
+          "title": "FAME: Fast Attribute-based Message Encryption",
+          "year": 2017
+        },
+        {
+          "doi": "10.1145/3658644.3670321",
+          "catalogId": "CL328",
+          "title": "FABESA: Fast (and Anonymous) Attribute-Based Encryption under Standard Assumption",
+          "year": 2024
+        },
+        {
+          "doi": "10.1007/978-3-662-47854-7_19",
+          "catalogId": "EP2015-0016",
+          "title": "Efficient Statically-Secure Large-Universe Multi-Authority Attribute-Based Encryption",
+          "year": 2015
+        },
+        {
+          "doi": "10.1016/j.tcs.2016.12.027",
+          "catalogId": "EP2013-0762",
+          "title": "Self-updatable encryption: Time constrained access control with hidden attributes and better efficiency",
+          "year": 2017
+        },
+        {
+          "doi": "10.1109/SP.2007.11",
+          "catalogId": "CL19554",
+          "title": "Ciphertext-Policy Attribute-Based Encryption",
+          "year": 2007
+        },
+        {
+          "doi": "10.1007/11426639_27",
+          "catalogId": "CL433",
+          "title": "Fuzzy Identity-Based Encryption",
+          "year": 2005
+        },
+        {
+          "doi": "10.1145/1180405.1180418",
+          "catalogId": "CL305",
+          "title": "Attribute-based encryption for fine-grained access control of encrypted data",
+          "year": 2006
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-162",
+          "catalogId": null,
+          "title": "Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+          "year": 2014
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "ETSI TS 103 532 V1.2.1",
+          "doi": null,
+          "catalogId": null,
+          "label": null,
+          "citation": "ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021",
+          "title": "CYBER; Attribute Based Encryption for Attribute Based Access Control",
+          "authors": [
+            "ETSI"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2021,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf",
+          "noDoiReason": "The official PDF title page identifies the May 2021 edition. No DOI is displayed in that selected standard.",
+          "editionNote": null
+        },
+        {
+          "identifier": "ETSI TS 103 458 V1.1.1",
+          "doi": null,
+          "catalogId": null,
+          "label": null,
+          "citation": "ETSI, “CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements,” Technical Specification ETSI TS 103 458 V1.1.1, June 2018",
+          "title": "CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements",
+          "authors": [
+            "ETSI"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2018,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf",
+          "noDoiReason": "The official PDF title page identifies the June 2018 edition. No DOI is displayed in that selected standard.",
+          "editionNote": null
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-predicate-gate",
+      "commit": "dccf87d70dad3cb30223b6e09fbd7dfebda5de3c",
+      "doiCount": 6,
+      "paperCount": 6,
+      "browserTests": 3,
+      "browserScope": "Existing bibliography citation copy/links, metadata, scoped WCAG A/AA, exact served build and reflow at 1280,390,320px. Existing scientific notes and exercises not evaluated.",
+      "validationNotes": "Production build, three passive bibliography checks and full npm audit zero. Existing reading data, scientific notes and cryptographic code unchanged. Compatible development lock repair (vite) used Node22/npm10; exact runtime versions, source URLs, integrity pins and declarations preserved.",
+      "deploymentRun": 50832831565,
+      "deploymentConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-predicate-gate/",
+      "liveCheckedUtc": "2026-12-21T15:28:37.696Z",
+      "evidence": "evidence/predicate-gate-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-540-70936-7_29",
+          "catalogId": "EP2006-0287",
+          "title": "Conjunctive, Subset, and Range Queries on Encrypted Data",
+          "year": 2007
+        },
+        {
+          "doi": "10.1007/978-3-319-70500-2_8",
+          "catalogId": "CL14930",
+          "title": "Attribute-Hiding Predicate Encryption in Bilinear Groups, Revisited",
+          "year": 2017
+        },
+        {
+          "doi": "10.1007/978-3-540-78967-3_9",
+          "catalogId": "EP2007-0404",
+          "title": "Predicate Encryption Supporting Disjunctions, Polynomial Equations, and Inner Products",
+          "year": 2008
+        },
+        {
+          "doi": "10.1007/978-3-642-00457-5_27",
+          "catalogId": "EP2008-0536",
+          "title": "Predicate Privacy in Encryption Systems",
+          "year": 2009
+        },
+        {
+          "doi": "10.1007/978-3-642-19571-6_16",
+          "catalogId": "EP2010-0543",
+          "title": "Functional Encryption: Definitions and Challenges",
+          "year": 2011
+        },
+        {
+          "doi": "10.1007/978-3-642-25385-0_2",
+          "catalogId": "EP2011-0410",
+          "title": "Functional Encryption for Inner Product Predicates from Learning with Errors",
+          "year": 2011
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-circuit-gate",
+      "commit": "f63bbbf706469df8b349c9ac100344fa0cbc0cb3",
+      "doiCount": 4,
+      "paperCount": 5,
+      "browserTests": 3,
+      "browserScope": "Existing bibliography citation copy/links, metadata, scoped WCAG A/AA, exact served build and reflow at 1280,390,320px. Existing scientific notes and exercises not evaluated.",
+      "validationNotes": "Production build, three passive bibliography checks and full npm audit zero. Existing reading data, scientific notes and cryptographic code unchanged.",
+      "deploymentRun": 50832873513,
+      "deploymentConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-circuit-gate/",
+      "liveCheckedUtc": "2026-12-21T15:28:42.894Z",
+      "evidence": "evidence/circuit-gate-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/978-3-642-55220-5_30",
+          "catalogId": "CL635",
+          "title": "Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits",
+          "year": 2014
+        },
+        {
+          "doi": "10.1007/978-3-642-13190-5_28",
+          "catalogId": "CL15494",
+          "title": "Efficient Lattice (H)IBE in the Standard Model",
+          "year": 2010
+        },
+        {
+          "doi": "10.1007/978-3-642-29011-4_41",
+          "catalogId": "CL9906",
+          "title": "Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller",
+          "year": 2012
+        },
+        {
+          "doi": "10.1145/1374376.1374407",
+          "catalogId": "CL10320",
+          "title": "Trapdoors for hard lattices and new cryptographic constructions",
+          "year": 2008
+        }
+      ],
+      "otherReferences": [
+        {
+          "identifier": "IACR ePrint 2013/337",
+          "doi": null,
+          "catalogId": "EP2013-0337",
+          "label": null,
+          "citation": "Sergey Gorbunov, Vinod Vaikuntanathan and Hoeteck Wee, “Attribute-Based Encryption for Circuits,” IACR Cryptology ePrint Archive, Report 2013/337, 2013",
+          "title": "Attribute-Based Encryption for Circuits",
+          "authors": [
+            "Sergey Gorbunov",
+            "Vinod Vaikuntanathan",
+            "Hoeteck Wee"
+          ],
+          "date": null,
+          "dateKind": null,
+          "year": 2013,
+          "version": null,
+          "titlePageDate": null,
+          "officialSource": "https://eprint.iacr.org/2013/337",
+          "noDoiReason": "The selected archive edition is cited by report number. Related conference and journal DOIs identify their own editions.",
+          "editionNote": null
+        }
+      ]
+    },
+    {
+      "repo": "crypto-lab-ablation-wire",
+      "commit": "b526c4f5d87aeea37205023ac4d654b8fdbd7512",
+      "doiCount": 6,
+      "paperCount": 6,
+      "browserTests": 3,
+      "browserScope": "Passive bibliography WCAG A/AA, citation/link parity and reflow at 1280,390,320px. HTML, module-loader and WebAssembly bytes compared against the proposed static artifact. No cryptographic experiments driven.",
+      "validationNotes": "Artifact packaging and document-link checks passed, with positive and negative bibliography-synchronization controls. Local bibliography checks used the unchanged WASM package from successful CI run 50634892608 at the exact starting source commit. Rust code, dependencies and existing gates unchanged. Final live verification must use the new source commit’s CI artifact.",
+      "artifactProvenance": {
+        "artifactId": 17453480562,
+        "workflowRun": 50835234543,
+        "sourceCommit": "b526c4f5d87aeea37205023ac4d654b8fdbd7512",
+        "artifactName": "github-pages"
+      },
+      "deploymentRun": 50835234543,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/",
+      "liveCheckedUtc": "2026-12-21T15:41:46.569Z",
+      "evidence": "evidence/ablation-wire-live.json",
+      "papers": [
+        {
+          "doi": "10.6028/NIST.FIPS.203",
+          "catalogId": "CL11489",
+          "title": "Module-lattice-based key-encapsulation mechanism standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.204",
+          "catalogId": "CL11488",
+          "title": "Module-lattice-based digital signature standard",
+          "year": "2024"
+        },
+        {
+          "doi": "10.17487/RFC7748",
+          "catalogId": "CL18696",
+          "title": "Elliptic Curves for Security",
+          "year": "2016"
+        },
+        {
+          "doi": "10.17487/RFC8032",
+          "catalogId": "CL18623",
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "year": 2017
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": [
+            "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
+          ],
+          "year": 2010
+        },
+        {
+          "doi": "10.17487/RFC8439",
+          "catalogId": "CL18605",
+          "title": "ChaCha20 and Poly1305 for IETF Protocols",
+          "year": 2018
+        }
+      ],
+      "appPath": "web"
     }
   ],
   "remainingInventory": [
     "crypto-lab-frodo-vault",
     "crypto-lab-hawk",
     "crypto-lab-isogeny-atlas",
-    "crypto-lab-shelf-oracle",
-    "crypto-lab-sleeve-check"
+    "crypto-lab-shelf-oracle"
   ],
   "remainingPlannedLabs": [
     "crypto-lab-hawk",
@@ -6386,17 +6890,14 @@
     {
       "repo": "crypto-lab-isogeny-atlas",
       "reason": "Core includes mathematical attack and hardness/resource estimates."
-    },
-    {
-      "repo": "crypto-lab-sleeve-check",
-      "reason": "Core is reconstruction from recovered cryptographic constants."
     }
   ],
-  "plannedLabGoal": 55,
+  "plannedLabGoal": 56,
   "nextQueue": [],
   "fleetReadingTarget": 271,
-  "initialBatchLabGoal": 55,
-  "initialBatchLiveVerifiedLabs": 53,
+  "initialBatchLabGoal": 49,
+  "initialBatchLiveVerifiedLabs": 48,
+  "expandedInventoryLiveVerifiedLabs": 54,
   "referenceUpdatesAwaitingPublication": [
     {
       "repo": "crypto-lab-shelf-oracle",
@@ -6442,21 +6943,6 @@
       "blocker": "Existing token-editing UI assertion in the standard suite fails on a leading newline. The bibliography build and scoped interface checks pass; no related exercise or gate changes made."
     },
     {
-      "repo": "crypto-lab-lfsr-forge",
-      "commit": "c90d85cbf5e7065e227a37c75c6185ea1ef81132",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
-      "repo": "crypto-lab-spdz-forge",
-      "commit": "00ebe7fd2d93eb0909c479d6823b3251e9aeca08",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
-      "repo": "crypto-lab-traitor-trace",
-      "commit": "eaf8f8f68f73b5c8168eec175e0b09c02864d5a4",
-      "status": "pushed-awaiting-live-verification"
-    },
-    {
       "repo": "crypto-lab-frozen-heart",
       "commit": "0536c46c7ba628b27d2efa8e32868c2d76e8e08c",
       "status": "blocked-by-existing-challenge-gate",
@@ -6476,11 +6962,6 @@
       "status": "blocked-by-existing-challenge-gate",
       "blocker": "Existing sampler/sign-bit exercise setup expects its reveal control to be enabled. That exercise gate was left unchanged. A separate publishing workflow passed, but the failed additional CI gate prevents completion credit.",
       "blockerUrl": "https://github.com/systemslibrarian/crypto-lab-hawk/actions/runs/50829930957"
-    },
-    {
-      "repo": "crypto-lab-protocol-checker",
-      "commit": "eab17db9864de900408bfeb2444f6f569519a338",
-      "status": "pushed-awaiting-live-verification"
     }
   ]
 }

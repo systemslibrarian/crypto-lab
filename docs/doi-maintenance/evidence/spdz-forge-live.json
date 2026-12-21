@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:45:10.670Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-spdz-forge/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-spdz-forge/assets/index-DLbRE30x.js",
+      "sha256": "43b46e3ce17cf08db4cf67275efe431e9e12df9ea69ac5e5e086c915e0ef113a"
+    },
+    {
+      "path": "/crypto-lab-spdz-forge/assets/index-Cy51UDET.css",
+      "sha256": "5987935954c58d03fe55fba3b69b9211bddcadb78ca03a8dc6d17f30e7d989e5"
+    }
+  ],
+  "htmlSha256": "66036b69b51091ca87c6b75e44b5420fede5c63414bf76d009fb268521a08a81",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

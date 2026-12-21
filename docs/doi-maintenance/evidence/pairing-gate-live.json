@@ -1,0 +1,36 @@
+{
+  "checkedUtc": "2026-12-21T15:20:56.281Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-pairing-gate/",
+  "filesMatched": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-pairing-gate/assets/index-BnC5XUcT.js",
+      "sha256": "61eadf93fece0654afe1c1dd153b64a85845f269414af39a27fa4eeda616feae"
+    }
+  ],
+  "htmlSha256": "8833b4d96dfad8e3d357497271c35e1e1fef840580c3601f6dcfa45a4893fe37",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

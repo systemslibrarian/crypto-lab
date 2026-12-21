@@ -1,0 +1,79 @@
+{
+  "updatedUtc": "2026-12-21T15:42:02.115711+00:00",
+  "scope": "Existing reading interfaces only; no independently verified paper metadata or scientific-review credit. Separate from the reference-update totals.",
+  "records": [
+    {
+      "repo": "crypto-lab-ecdsa-forge",
+      "url": "https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/",
+      "checkedUtc": "2026-12-21T15:39:44.402Z",
+      "scope": "Read-only existing reading interface: visible citation copy, links and scoped accessibility/reflow. No independent paper metadata or scientific review, no source change, no cryptographic exercise driven.",
+      "paperCount": 5,
+      "doiCount": 3,
+      "widths": [
+        {
+          "width": 1280,
+          "visibleOutsideMain": true,
+          "sourceCitationCopyAndLinksMatch": true,
+          "scopedWcagAa": true,
+          "noDocumentOverflow": true
+        },
+        {
+          "width": 390,
+          "visibleOutsideMain": true,
+          "sourceCitationCopyAndLinksMatch": true,
+          "scopedWcagAa": true,
+          "noDocumentOverflow": true
+        },
+        {
+          "width": 320,
+          "visibleOutsideMain": true,
+          "sourceCitationCopyAndLinksMatch": true,
+          "scopedWcagAa": true,
+          "noDocumentOverflow": true
+        }
+      ],
+      "evidence": "evidence/ecdsa-forge-existing-interface.json",
+      "commit": "20ba0e24b1338a82992a875972c37769d8350a2c",
+      "maintenance": "Comparison panels shrink and wrap at 320px; CSS only.",
+      "build": "passed",
+      "npmAudit": 0,
+      "deploymentRun": 50834510930,
+      "ciRuns": [
+        50834510930,
+        50834509180
+      ]
+    },
+    {
+      "repo": "crypto-lab-musig-gate",
+      "url": "https://systemslibrarian.github.io/crypto-lab-musig-gate/",
+      "checkedUtc": "2026-12-21T15:16:34.770Z",
+      "scope": "Read-only existing reading interface: visible citation copy, links and scoped accessibility/reflow. No independent paper metadata or scientific review, no source change, no cryptographic exercise driven.",
+      "paperCount": 5,
+      "doiCount": 5,
+      "widths": [
+        {
+          "width": 1280,
+          "visibleOutsideMain": true,
+          "sourceCitationCopyAndLinksMatch": true,
+          "scopedWcagAa": true,
+          "noDocumentOverflow": true
+        },
+        {
+          "width": 390,
+          "visibleOutsideMain": true,
+          "sourceCitationCopyAndLinksMatch": true,
+          "scopedWcagAa": true,
+          "noDocumentOverflow": true
+        },
+        {
+          "width": 320,
+          "visibleOutsideMain": true,
+          "sourceCitationCopyAndLinksMatch": true,
+          "scopedWcagAa": true,
+          "noDocumentOverflow": true
+        }
+      ],
+      "evidence": "evidence/musig-gate-existing-interface.json"
+    }
+  ]
+}

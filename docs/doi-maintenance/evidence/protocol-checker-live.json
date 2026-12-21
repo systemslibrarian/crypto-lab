@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:16:15.532Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-protocol-checker/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-protocol-checker/assets/index-ByiBSpnn.js",
+      "sha256": "695cbc269c798146bd0264f3e270f8ebbfd0547d797579f02443bac1f8b5e783"
+    },
+    {
+      "path": "/crypto-lab-protocol-checker/assets/index-BAoaD9j2.css",
+      "sha256": "9e00b87902e1f96cb82d86f20355f9d5544c8cf10c8b09e4bcc8c9d059dce633"
+    }
+  ],
+  "htmlSha256": "6dc27117cddc1d75d7313e019a756f474be2692c788d50230f27a8a41d1d8ff3",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

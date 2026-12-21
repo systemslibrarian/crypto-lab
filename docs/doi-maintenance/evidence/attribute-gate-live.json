@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:32:30.600Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-attribute-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-attribute-gate/assets/index-DpWH6_ds.js",
+      "sha256": "15243529778aa29b37b8bfa7ad1a0fb6b3b6725b8588d6f7181896e2ee710a77"
+    },
+    {
+      "path": "/crypto-lab-attribute-gate/assets/index-Co237HQ8.css",
+      "sha256": "1865458b8df2266b0c77149b10f6c4f2f3acc51b350db72ebcbd5e97e923f438"
+    }
+  ],
+  "htmlSha256": "9d9ea68d2f03bbe96617321437e318c578012c0a1b0a9312cd5f8ee5a28a002a",
+  "doiCount": 8,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "checkedUtc": "2026-12-21T15:46:04.238679+00:00",
+  "scope": "Dated maintenance checks. The catalog verification reads committed local checkouts; its counts are distinct from the earlier CI review queue. No review pins, human review dates, workflows, manifest or corpus entries changed.",
+  "inventory": {
+    "exitCode": 1,
+    "publicRepositories": 273,
+    "browserDemos": 272,
+    "catalogCards": 271,
+    "unreadableRepositories": 0,
+    "liveUncatalogued": [
+      "crypto-lab-structure-lens"
+    ],
+    "action": "Separate catalog addition remains outstanding."
+  },
+  "protection": {
+    "exitCode": 0,
+    "checked": 273,
+    "states": {
+      "none": 269,
+      "classic": 3,
+      "ruleset": 1
+    }
+  },
+  "catalogSourceReview": {
+    "exitCode": 1,
+    "anchorsChecked": 1719,
+    "findingCounts": {
+      "STALE-REVIEW": 144,
+      "NO-REVIEW": 122,
+      "STALE-ANCHOR": 274,
+      "PIN-RANGE": 2,
+      "CLONE-BEHIND": 49,
+      "DISCLAIMED-ANCHOR": 1,
+      "ANCHOR-RULED": 1,
+      "EXHIBIT-BEHIND": 70,
+      "CLONE-HELD": 1
+    },
+    "action": "Substantive source reviews and catalog decisions remain outstanding; no automatic review credit applied."
+  },
+  "localSynchronization": {
+    "readme": "passed",
+    "corpus": "passed",
+    "conceptCoverage": "passed",
+    "theme": "passed"
+  },
+  "deployment": {
+    "exitCode": 1,
+    "checked": 273,
+    "currentDuringSweep": 263,
+    "staleDuringSweep": [
+      "crypto-lab-covert-channel-studio",
+      "crypto-lab-pq-families"
+    ],
+    "pendingDuringSweep": [
+      "crypto-lab-spdz-forge"
+    ],
+    "failedChecks": [
+      "crypto-lab-aegis-gate",
+      "crypto-lab-feistel-forge",
+      "crypto-lab-frozen-heart",
+      "crypto-lab-hybrid-guide",
+      "crypto-lab-shelf-oracle",
+      "crypto-lab-shor"
+    ],
+    "unread": [
+      "crypto-lab-frodo-vault"
+    ],
+    "ownerHoldHandling": "A git wrapper refused the Frodo Vault fetch to preserve the owner hold. The checker reported it as unread; the fleet is not certified clean.",
+    "laterResolution": {
+      "repo": "crypto-lab-spdz-forge",
+      "deploymentRun": 50836725136,
+      "conclusion": "success",
+      "readingLiveVerified": true
+    },
+    "scope": "Dated publication sweep; current denotes the checker result, not independent byte verification of every fleet page. Other pending/stale/failed findings remain outstanding."
+  }
+}

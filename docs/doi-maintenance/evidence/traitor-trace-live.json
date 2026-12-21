@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:45:15.908Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-traitor-trace/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-traitor-trace/assets/index-DoUlmOh4.js",
+      "sha256": "337bda6f6b31cc4f59c40083c7dd21415ab713d834601085fe3f7a5f8b16ffeb"
+    },
+    {
+      "path": "/crypto-lab-traitor-trace/assets/index-CGEB1ce1.css",
+      "sha256": "9ecc7084aabf433fe13593807e49b57df93042a2af9931d437f738baba15d373"
+    }
+  ],
+  "htmlSha256": "a31b6060be0a0be1429a5ff4a3031fe9090f68c1bc78b184caedbcbbef860eea",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

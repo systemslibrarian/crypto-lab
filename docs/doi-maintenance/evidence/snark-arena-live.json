@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:24:15.904Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-snark-arena/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-snark-arena/assets/index-CA9F5Q-V.js",
+      "sha256": "195640356c442bcfb37cd66d201a7df506a258b09ee3ce22f67e4d265408f5af"
+    },
+    {
+      "path": "/crypto-lab-snark-arena/assets/index-Bw78m3-K.css",
+      "sha256": "85979043d209ecbf92de1a08b0d3e4e2faa7df4b9dea78cecc7f60f52cdf17ae"
+    }
+  ],
+  "htmlSha256": "4e61098c8dda45ff72a515f061a300a9bdfe2f98adcb0d35b9dca15d5573bd25",
+  "doiCount": 1,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

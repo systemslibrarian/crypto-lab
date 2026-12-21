@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:21:04.453Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-sleeve-check/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-sleeve-check/assets/index-DzRkQ2Y1.js",
+      "sha256": "3081253ebfd099bde4e7d0bd941dee57d09b3126ddcd582e6014566c4ef03ec4"
+    },
+    {
+      "path": "/crypto-lab-sleeve-check/assets/index-Ufy_pisq.css",
+      "sha256": "719353a414d018c43041bb2804befe3dc6182dd8ac4d8f3cdcbf61a069c4ff38"
+    }
+  ],
+  "htmlSha256": "0ffffa5cbe72b96e7d7a3d1cf74890be68f795e953134bfe4feb1f26eeb86c80",
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

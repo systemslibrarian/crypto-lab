@@ -1,0 +1,41 @@
+{
+  "checkedUtc": "2026-12-21T15:41:46.569Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ablation-wire/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-ablation-wire/pkg/codetalker_wasm.js",
+      "sha256": "22691a4cb65138926e0173094b0e1f3b8a5496e5d7afbeddccd346d0e40ae929"
+    },
+    {
+      "path": "/crypto-lab-ablation-wire/pkg/codetalker_wasm_bg.wasm",
+      "sha256": "22d0f09420abc84c9205db020fbe34ec01e7f5a37d935b9cd5088bf4a1b661be"
+    }
+  ],
+  "htmlSha256": "277b5d795e2c71dd2a92fe641c28fe6524e47ffd0606dc5e60e0e6c4305f54ba",
+  "doiCount": 6,
+  "artifactProfile": "static-wasm",
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

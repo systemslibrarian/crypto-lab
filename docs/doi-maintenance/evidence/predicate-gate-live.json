@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:28:37.696Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-predicate-gate/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-predicate-gate/assets/index-DMQqJ6GK.js",
+      "sha256": "13b8732e370dea0f5e4ffccd888c9125713ba5aed780d68437efc4240dd1da90"
+    },
+    {
+      "path": "/crypto-lab-predicate-gate/assets/index-Cfu37TUS.css",
+      "sha256": "b6ed7182f2d977b7854ad8ecdc198d3f779413073f0b04357682c765bbd38957"
+    }
+  ],
+  "htmlSha256": "60c6ef4162dab6655cc2c6ba246d9fc61dec476e01cd96288e7245fee7506953",
+  "doiCount": 6,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

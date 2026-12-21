@@ -1,0 +1,31 @@
+{
+  "repo": "crypto-lab-ecdsa-forge",
+  "url": "https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/",
+  "checkedUtc": "2026-12-21T15:39:44.402Z",
+  "scope": "Read-only existing reading interface: visible citation copy, links and scoped accessibility/reflow. No independent paper metadata or scientific review, no source change, no cryptographic exercise driven.",
+  "paperCount": 5,
+  "doiCount": 3,
+  "widths": [
+    {
+      "width": 1280,
+      "visibleOutsideMain": true,
+      "sourceCitationCopyAndLinksMatch": true,
+      "scopedWcagAa": true,
+      "noDocumentOverflow": true
+    },
+    {
+      "width": 390,
+      "visibleOutsideMain": true,
+      "sourceCitationCopyAndLinksMatch": true,
+      "scopedWcagAa": true,
+      "noDocumentOverflow": true
+    },
+    {
+      "width": 320,
+      "visibleOutsideMain": true,
+      "sourceCitationCopyAndLinksMatch": true,
+      "scopedWcagAa": true,
+      "noDocumentOverflow": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T15:32:36.741Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-lfsr-forge/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-lfsr-forge/assets/index-B7vzv_d_.js",
+      "sha256": "a44384ea9793031f12d28430c4cdd4510476b1e993b371d8d90ed8c2f3dc3810"
+    },
+    {
+      "path": "/crypto-lab-lfsr-forge/assets/index-Ky_8SRwd.css",
+      "sha256": "5b5f9a52ae714ca9dd154471ea705bd1ab6f04800ea7d3cf0dd5ab10eb6241cc"
+    }
+  ],
+  "htmlSha256": "b65ee97585f89f26f18cc78a63f8b7b599dab887b47af23ec9d6d892d0f32d58",
+  "doiCount": 2,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

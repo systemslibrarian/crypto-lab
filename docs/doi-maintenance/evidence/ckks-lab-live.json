@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T03:14:08.261Z",
+  "checkedUtc": "2026-12-22T04:17:02.666Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-ckks-lab/",
   "filesMatched": 3,
-  "htmlSha256": "bdd94b804a856bdf8c07fb1387c442bbb4c657bedb14418d7cd466fa4b109172",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-ckks-lab/assets/index-mwvGLv66.js",
+      "sha256": "7f018ed363ada4cf1652f2a90dbb23d6baf2c165ae693f4e8e0207f263121473"
+    },
+    {
+      "path": "/crypto-lab-ckks-lab/assets/index-IJYfPs3c.css",
+      "sha256": "57565193a18ee78a9f2399c3f97234444dc472d23707246a07f54cda004ebd99"
+    }
+  ],
+  "htmlSha256": "4fa2d8ba3667fefd46e917b454c15e944a3370e39d9cd8144f0f055c2f37567d",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

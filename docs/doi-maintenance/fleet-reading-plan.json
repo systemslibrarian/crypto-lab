@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-22T04:12:06.144161+00:00",
+  "updatedUtc": "2026-12-22T04:38:54.799516+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -1006,7 +1006,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-proof-tally/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "df47b159d736235930fd5b452349f7f28328d477",
+      "referenceUpdateCommit": "8b512ea36ac77f8e97299c02de55eeeaa0de7e23",
       "hold": null
     },
     {
@@ -1115,7 +1115,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "7a326cef8fc49ed6fd5097e89288f955dc18f512",
+      "referenceUpdateCommit": "5e8157d88c9cbbb355182fdaf41361f223ab9804",
       "hold": null
     },
     {
@@ -1314,7 +1314,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-adaptor-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "860bc025ece04f292ac770da23bd4bcc7ddfbc0a",
+      "referenceUpdateCommit": "40aaf6edcb3e1eeae77143718a1ebb9589ccb113",
       "hold": null
     },
     {
@@ -1938,7 +1938,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-bitcoin-script/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "ebfaf5fb3dd31119abe8a2475e4f408251e571df",
+      "referenceUpdateCommit": "bc170982f08c98f773046851662a5ef8185cc659",
       "hold": null
     },
     {
@@ -1983,7 +1983,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ckks-lab/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "022f107ab059603306e4ffa9417bab487d0d3c8f",
+      "referenceUpdateCommit": "256e9d19cf8cb8a5451e9e7b6633f68189f9e9a6",
       "hold": null
     },
     {
@@ -2110,7 +2110,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-icy-dvrf/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "a9caa74866aed4e5a8e4f2dd191aec468a68e6e9",
+      "referenceUpdateCommit": "1a8c9b186a4f92cbae56222c58c1638d1b9fa32f",
       "hold": null
     },
     {
@@ -2255,7 +2255,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "a84a86078f796f0929f56a2652f667b052270336",
+      "referenceUpdateCommit": "f7dceaf5dfa73fd07c4ec8f7b9b3f5bba97b01d6",
       "hold": null
     },
     {

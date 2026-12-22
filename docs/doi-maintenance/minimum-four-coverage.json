@@ -1,14 +1,14 @@
 {
-  "recordedAtUtc": "2026-12-22T04:12:32.783852+00:00",
+  "recordedAtUtc": "2026-12-22T04:39:05.814372+00:00",
   "denominator": 271,
   "minimumDistinctDoisPerLab": 4,
   "scope": "Bibliography inventory. Recorded DOI counts alone do not certify current catalog selection, live placement, substantive literature review or scientific accuracy. Explicit minimum-met status requires at least four catalog-selected works with distinct published DOIs, successful CI and live bibliography checks. Published editions matched to catalog preprints are disclosed individually. Cryptanalytic curation is outside this work; existing holds remain in force.",
-  "labsWithAtLeastFourRecordedDois": 138,
-  "labsBelowFourRecordedDois": 133,
-  "labsWithFourRecordedCatalogIdentities": 125,
-  "labsMinimumMetCatalogSelectedLiveVerified": 71,
+  "labsWithAtLeastFourRecordedDois": 145,
+  "labsBelowFourRecordedDois": 126,
+  "labsWithFourRecordedCatalogIdentities": 132,
+  "labsMinimumMetCatalogSelectedLiveVerified": 78,
   "labsPreviouslyAcceptedWithFourCatalogDois": 37,
-  "totalRecordedDoiDeficit": 316,
+  "totalRecordedDoiDeficit": 299,
   "labs": [
     {
       "repo": "crypto-lab-aes-modes",
@@ -174,7 +174,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "63dbd1b3faa906d5164a5196e8202b3ca665b51c"
     },
     {
@@ -1892,7 +1894,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "catalog-identity-gap",
+      "scopeObservation": "Defining RFCs remain verified references, but current catalog identities are unresolved. No identifier or publication DOI inferred and no unrelated references added to reach four.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "b42863560a7e25a7c60665acc40105badd60eba3"
     },
     {
@@ -2551,19 +2555,58 @@
       "title": "Proof Tally",
       "url": "https://systemslibrarian.github.io/crypto-lab-proof-tally/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 1,
-      "recordedCatalogLinkedDoiCount": 0,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 3,
-      "catalogDoiDeficit": 4,
+      "recordedDistinctDoiCount": 5,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "df47b159d736235930fd5b452349f7f28328d477"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "8b512ea36ac77f8e97299c02de55eeeaa0de7e23",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:32:39.742199+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/978-3-030-26954-8_3",
+            "catalogId": "EP2019-0188",
+            "catalogRowAtCheck": 25985,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+            "selectionReason": "Original fully linear proof construction for statements about secret-shared data, providing the proof-system lineage behind Prio3 report validation. The pinned VDAF draft separately defines the concrete Prio3Count and Prio3Sum protocols implemented here."
+          },
+          {
+            "doi": "10.1007/11681878_14",
+            "catalogId": "CL16776",
+            "catalogRowAtCheck": 41708,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+            "selectionReason": "Foundational sensitivity-based noise calibration for the differential-privacy lesson. The lab separately fixes its replace-one adjacency, bounded inputs, discrete noise distribution and one-release policy; this citation does not certify that teaching composition."
+          },
+          {
+            "doi": "10.1007/11761679_29",
+            "catalogId": "CL16378",
+            "catalogRowAtCheck": 41310,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+            "selectionReason": "Original distributed-noise generation work connects multiparty computation with statistical privacy. It supplies broader construction context; the lab’s participant-contributed discrete-Laplace lesson is a distinct composition and does not implement these distributed sampling protocols."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.202",
+            "catalogId": "CL11472",
+            "catalogRowAtCheck": 35038,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+            "selectionReason": "Defines the Keccak-p permutation family underlying the TurboSHAKE128 core. RFC 9861 separately specifies its reduced-round use, domain separation and XOF interface; TurboSHAKE128 is not the FIPS 202 SHAKE128 function."
+          }
+        ]
+      },
+      "evidence": "evidence/proof-tally-live.json"
     },
     {
       "repo": "crypto-lab-protocol-compose",
@@ -2894,19 +2937,58 @@
       "title": "Silent Tally",
       "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 1,
-      "recordedCatalogLinkedDoiCount": 1,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 3,
-      "catalogDoiDeficit": 3,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "7a326cef8fc49ed6fd5097e89288f955dc18f512"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "5e8157d88c9cbbb355182fdaf41361f223ab9804",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:25:24.668094+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1145/359168.359176",
+            "catalogId": "CL3920",
+            "catalogRowAtCheck": 4178,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+            "selectionReason": "The original Shamir construction underlying the threshold-sharing model."
+          },
+          {
+            "doi": "10.1145/62212.62213",
+            "catalogId": "CL10291",
+            "catalogRowAtCheck": 33704,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+            "selectionReason": "Seminal information-theoretic MPC construction and security model for computing on shared values. Read its passive and active settings separately: the lab implements linear secure summation, not the paper’s general multiplication protocol or active-security machinery."
+          },
+          {
+            "doi": "10.1145/62212.62214",
+            "catalogId": "CL11698",
+            "catalogRowAtCheck": 35327,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+            "selectionReason": "Independent original construction of unconditionally secure multiparty computation with private authenticated channels and an honest-majority condition. The lab’s three-of-five sharing privacy threshold does not itself provide those active-protocol guarantees."
+          },
+          {
+            "doi": "10.1007/3-540-45539-6_22",
+            "catalogId": "EP2000-0037",
+            "catalogRowAtCheck": 10497,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+            "selectionReason": "Connects linear secret-sharing access structures with general secure computation. It places the lab’s addition of Shamir shares in a broader construction framework; the teaching tally does not implement a general MPC compiler."
+          }
+        ]
+      },
+      "evidence": "evidence/silent-tally-live.json"
     },
     {
       "repo": "crypto-lab-sm2-forge",
@@ -3020,7 +3102,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "4573e2655f49180328e025840633acb8dc439819"
     },
     {
@@ -3155,7 +3239,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "920bc97302894c76c9d85b6f17fabaa1d1dc5065"
     },
     {
@@ -3192,7 +3278,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "e363f0c2d2c2399147052b3d782090af62966ea9"
     },
     {
@@ -3505,19 +3593,58 @@
       "title": "Adaptor Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-adaptor-gate/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "860bc025ece04f292ac770da23bd4bcc7ddfbc0a"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "40aaf6edcb3e1eeae77143718a1ebb9589ccb113",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:20:04.374924+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/BF00196725",
+            "catalogId": "CL17487",
+            "catalogRowAtCheck": 42422,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to current catalog on 2026-12-22. Original 1991 journal construction edition.",
+            "selectionReason": "The original journal publication of the Schnorr signature construction."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to current catalog on 2026-12-22. Bibliographic identity only.",
+            "selectionReason": "The defining hash-function specification for the component."
+          },
+          {
+            "doi": "10.1007/978-3-030-92075-3_22",
+            "catalogId": "EP2020-0476",
+            "catalogRowAtCheck": 21468,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched. Catalog EP2020-0476 identifies the 2020 preprint; reading uses the ASIACRYPT 2021 chapter. No saved-preprint/chapter PDF equivalence asserted.",
+            "selectionReason": "The original standalone adaptor-signature definition and generalized-channel construction cited by the lab. It supplies the pre-sign/adapt/extract baseline; later refinements and the lab’s precise BIP-340 encoding remain separately documented."
+          },
+          {
+            "doi": "10.1007/3-540-47721-7_12",
+            "catalogId": "CL14559",
+            "catalogRowAtCheck": 38627,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched. Reading uses the 1987 publication of the CRYPTO 1986 proceedings contribution; no later archive year used.",
+            "selectionReason": "Original Fiat–Shamir transformation background for the hash-derived Schnorr challenge. BIP 340 separately fixes tagged hashing, x-only encodings and parity rules; this historical paper does not specify the Bitcoin adaptor layer."
+          }
+        ]
+      },
+      "evidence": "evidence/adaptor-gate-live.json"
     },
     {
       "repo": "crypto-lab-aegis-gate",
@@ -3535,7 +3662,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review"
+      "scopeStatus": "existing-attack-exercise-blocker",
+      "scopeObservation": "Prior deployment record identifies a failing attack-exercise gate. No repair or bypass attempted for bibliography publication.",
+      "scopeObservedUtc": "2026-12-22"
     },
     {
       "repo": "crypto-lab-chain-of-trust",
@@ -3762,7 +3891,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "5634f5b0ccea1c5f2a29332848c6a313a22ef503"
     },
     {
@@ -5939,19 +6070,58 @@
       "title": "Bitcoin Script",
       "url": "https://systemslibrarian.github.io/crypto-lab-bitcoin-script/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "ebfaf5fb3dd31119abe8a2475e4f408251e571df"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "bc170982f08c98f773046851662a5ef8185cc659",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:15:30.265391+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.17487/RFC6979",
+            "catalogId": "CL21398",
+            "catalogRowAtCheck": 46198,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Reference for the deterministic nonce generation used by the signing library."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Defines the SHA-256 step in HASH160 and the double-SHA256 transaction digest."
+          },
+          {
+            "doi": "10.1007/3-540-60865-6_44",
+            "catalogId": "CL23202",
+            "catalogRowAtCheck": 48666,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "The original RIPEMD-160 construction paper identifies the second hash in HASH160: RIPEMD-160(SHA-256(public key)). It defines the hash component, while Bitcoin separately defines its use in P2PKH locking scripts."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.186-5",
+            "catalogId": "CL11487",
+            "catalogRowAtCheck": 35053,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Normative ECDSA algorithm and signature-verification background for OP_CHECKSIG. Bitcoin’s secp256k1 parameters, transaction sighash and DER rules are separate; this reference does not claim that the Bitcoin curve or teaching app is FIPS approved."
+          }
+        ]
+      },
+      "evidence": "evidence/bitcoin-script-live.json"
     },
     {
       "repo": "crypto-lab-blind-hello",
@@ -6046,7 +6216,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "0fc2d286942aee2195723ecf13a5e415b30fff86"
     },
     {
@@ -6112,26 +6284,58 @@
       "title": "CKKS Lab",
       "url": "https://systemslibrarian.github.io/crypto-lab-ckks-lab/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "pendingMinimumUpdate": {
-        "status": "prepared",
-        "addedDois": [
-          "10.1007/978-3-319-78381-9_14",
-          "10.1007/978-3-030-40186-3_16"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "256e9d19cf8cb8a5451e9e7b6633f68189f9e9a6",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:12:06.601028+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/978-3-319-70694-8_15",
+            "catalogId": "CL239",
+            "catalogRowAtCheck": 345,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Catalog CL239 records the 2016 ePrint 2016/421 under the exact construction title with no DOI. The retained reading identifies its published ASIACRYPT 2017 chapter; no PDF equivalence asserted.",
+            "selectionReason": "This DOI identifies the published 2017 proceedings chapter; the Master Catalog work entry identifies the earlier 2016 preprint."
+          },
+          {
+            "doi": "10.1007/978-3-030-10970-7_16",
+            "catalogId": "EP2018-0931",
+            "catalogRowAtCheck": 25557,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched. The catalog records the 2018 preprint; the retained reading uses the SAC 2018 proceedings chapter published in 2019.",
+            "selectionReason": "The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019."
+          },
+          {
+            "doi": "10.1007/978-3-319-78381-9_14",
+            "catalogId": "EP2018-0153",
+            "catalogRowAtCheck": 24883,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current catalog on 2026-12-22; the published EUROCRYPT 2018 chapter is selected. Saved preprint and chapter PDF equivalence not asserted.",
+            "selectionReason": "Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain."
+          },
+          {
+            "doi": "10.1007/978-3-030-40186-3_16",
+            "catalogId": "EP2019-0688",
+            "catalogRowAtCheck": 20401,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched. Catalog EP2019-0688 identifies the 2019 preprint; reading selects the CT-RSA 2020 chapter. No preprint/chapter PDF equivalence asserted.",
+            "selectionReason": "Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core."
+          }
         ]
       },
-      "sourceCommit": "022f107ab059603306e4ffa9417bab487d0d3c8f"
+      "evidence": "evidence/ckks-lab-live.json"
     },
     {
       "repo": "crypto-lab-clock-arithmetic",
@@ -6149,7 +6353,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "5718edb6e7cf987a3c94075840cfa98ffd848ead"
     },
     {
@@ -6303,7 +6509,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "native-source-registry-pending",
+      "scopeObservation": "Uses a native primary-source registry. No new edits in this pass; preserve its scientific review date and keep secure-implementation bibliography separate from research-source work.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "249c3c779ffb5406feb96beefe2794c3eb62ff0b"
     },
     {
@@ -6397,7 +6605,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review"
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22"
     },
     {
       "repo": "crypto-lab-hqc-vault",
@@ -6500,19 +6710,66 @@
       "title": "Icy DVRF",
       "url": "https://systemslibrarian.github.io/crypto-lab-icy-dvrf/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 5,
+      "recordedCatalogLinkedDoiCount": 5,
+      "currentSelectedCatalogWorkDoiCount": 5,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "a9caa74866aed4e5a8e4f2dd191aec468a68e6e9"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "1a8c9b186a4f92cbae56222c58c1638d1b9fa32f",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:15:29.149508+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1109/ACCESS.2026.3712805",
+            "catalogId": "CL3627",
+            "catalogRowAtCheck": 3885,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "The published journal edition associated with report 2026/969. The lab documents its own ristretto255 instantiation separately."
+          },
+          {
+            "doi": "10.17487/RFC9496",
+            "catalogId": "CL18998",
+            "catalogRowAtCheck": 44031,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Defining specification for the concrete prime-order group used by the lab."
+          },
+          {
+            "doi": "10.1007/978-3-030-81652-0_2",
+            "catalogId": "CL264",
+            "catalogRowAtCheck": 372,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Catalog CL264 identifies ePrint 2020/852 without a DOI. Reading uses the published Komlo–Goldberg SAC 2020 chapter, published in 2021. Report/chapter byte equivalence is not asserted.",
+            "selectionReason": "Original FROST source for the preprocessed nonce-commitment and two-round threshold protocol lineage. Icy-DVRF is a distinct VRF construction; the lab documents its own ristretto255 instantiation and does not claim FROST signing conformance."
+          },
+          {
+            "doi": "10.1007/3-540-48071-4_7",
+            "catalogId": "CL22473",
+            "catalogRowAtCheck": 47937,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Original Chaum–Pedersen equality-of-discrete-logarithms proof foundation for verifying partial evaluations. The lab separately specifies its Fiat–Shamir transcript, binding factors and aggregate equations."
+          },
+          {
+            "doi": "10.1145/359168.359176",
+            "catalogId": "CL3920",
+            "catalogRowAtCheck": 4178,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Original polynomial threshold-sharing construction underlying the teaching dealer and Lagrange-weighted combination. Sharing alone supplies neither the VRF proof nor distributed key generation; the browser dealer retains the secret."
+          }
+        ]
+      },
+      "evidence": "evidence/icy-dvrf-live.json"
     },
     {
       "repo": "crypto-lab-iron-letter",
@@ -7154,29 +7411,58 @@
       "title": "Point Arithmetic",
       "url": "https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 1,
-      "recordedCatalogLinkedDoiCount": 0,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 3,
-      "catalogDoiDeficit": 4,
+      "recordedDistinctDoiCount": 5,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "pendingMinimumUpdate": {
-        "status": "pushed-awaiting-ci-and-live-checks",
-        "commit": "f7dceaf5dfa73fd07c4ec8f7b9b3f5bba97b01d6",
-        "addedDois": [
-          "10.6028/NIST.SP.800-186",
-          "10.1007/3-540-39799-X_31",
-          "10.1007/978-3-662-49890-3_16",
-          "10.1007/978-3-540-76900-2_3"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "f7dceaf5dfa73fd07c4ec8f7b9b3f5bba97b01d6",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:06:57.020946+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.SP.800-186",
+            "catalogId": "CL18993",
+            "catalogRowAtCheck": 44026,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22; published edition identity only.",
+            "selectionReason": "Authoritative domain-parameter and subgroup terminology for the finite-field curve setting. This is a standards comparison; it does not approve the toy curve presets or certify the teaching implementation."
+          },
+          {
+            "doi": "10.1007/3-540-39799-X_31",
+            "catalogId": "CL10134",
+            "catalogRowAtCheck": 28406,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact catalog title and DOI matched. Reading uses the 1986 proceedings publication of the CRYPTO 1985 contribution, not its later online archive date.",
+            "selectionReason": "Miller’s original construction paper explains why elliptic-curve group operations support public-key protocols. It supplies historical context for the displayed point operations, rather than a specification of the teaching app."
+          },
+          {
+            "doi": "10.1007/978-3-662-49890-3_16",
+            "catalogId": "CL572",
+            "catalogRowAtCheck": 694,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Catalog CL572 identifies the 2015 ePrint 2015/1060 without a DOI. Exact title and authors match the EUROCRYPT 2016 published chapter selected here. Publication identity only; no saved-preprint or publisher PDF equivalence asserted.",
+            "selectionReason": "Primary secure-implementation reading on complete addition for prime-order short-Weierstrass curves in characteristic other than 2 or 3. Compare its restrictions with the lab’s exceptional affine cases; the visualizer does not implement these complete projective formulas."
+          },
+          {
+            "doi": "10.1007/978-3-540-76900-2_3",
+            "catalogId": "EP2007-0286",
+            "catalogRowAtCheck": 12493,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22; published edition identity only.",
+            "selectionReason": "Primary implementation comparison of curve forms and coordinate choices, centered on Edwards arithmetic. The lab visualizes short-Weierstrass affine formulas; the Edwards formulas in this reading are a separate implementation design."
+          }
         ]
       },
-      "sourceCommit": "a84a86078f796f0929f56a2652f667b052270336"
+      "evidence": "evidence/ec-point-arithmetic-live.json"
     },
     {
       "repo": "crypto-lab-point-ledger",
@@ -7194,7 +7480,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "5673e1d602a814f33c5410fe3a0c17685d280042"
     },
     {
@@ -7559,7 +7847,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review"
+      "scopeStatus": "existing-attack-exercise-blocker",
+      "scopeObservation": "Prior deployment record identifies a failing attack-exercise gate. No repair or bypass attempted for bibliography publication.",
+      "scopeObservedUtc": "2026-12-22"
     },
     {
       "repo": "crypto-lab-confirmer-signatures",
@@ -7596,7 +7886,9 @@
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
+      "scopeStatus": "requires-separate-safe-scope",
+      "scopeObservation": "Observed lab scope includes attack, side-channel, structural-recovery or hardness-assessment exercises. No cryptanalytic reading curation performed; existing source and acceptance records retained.",
+      "scopeObservedUtc": "2026-12-22",
       "sourceCommit": "a972d24d45bc725e5001d2ddcd32a00b1571b6d8"
     },
     {

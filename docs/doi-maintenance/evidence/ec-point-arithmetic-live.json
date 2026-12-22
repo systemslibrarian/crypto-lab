@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T02:58:16.429Z",
+  "checkedUtc": "2026-12-22T04:15:38.218Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/",
   "filesMatched": 3,
-  "htmlSha256": "6f970e8a230871a6963f8e85a10015590469b03d231c6e044e950b13cb8b364d",
-  "doiCount": 1,
+  "assets": [
+    {
+      "path": "/crypto-lab-ec-point-arithmetic/assets/index-DJHFAU_l.js",
+      "sha256": "56451ba150816aa2f3ac2a44549a2464b5215f648d29ec30e7332b387b0dd6f7"
+    },
+    {
+      "path": "/crypto-lab-ec-point-arithmetic/assets/index-B8TaCSiA.css",
+      "sha256": "6dfc6edb751cfd125bd5d456edd59476894e52d4e63f3d4830356f4242b9e23d"
+    }
+  ],
+  "htmlSha256": "0fd50939379190525511553eff42bb248d2515b5c364bc53174ca9c4688123dd",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

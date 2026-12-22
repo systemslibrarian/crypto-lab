@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:25:42.896Z",
+  "checkedUtc": "2026-12-22T04:36:16.222Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/",
   "filesMatched": 4,
   "assets": [
@@ -16,8 +16,8 @@
       "sha256": "9938c38ab6313333d1c2f22be78be2e4dd2a9190754b9bf96c3cf49dd19f19eb"
     }
   ],
-  "htmlSha256": "7d8317be994221bf22369b6f1391eb9fc7495973437f8b5e529f735171b14e63",
-  "doiCount": 1,
+  "htmlSha256": "af3c98f5b1210bce7c81172b94de52ac6df852f9bb540ef4dcc646a9832e371d",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

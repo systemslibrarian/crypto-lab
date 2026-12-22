@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T11:40:50.029Z",
+  "checkedUtc": "2026-12-22T04:20:32.630Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-icy-dvrf/",
   "filesMatched": 3,
-  "htmlSha256": "e096d926444385fca9c57eaebd75c8016bb9c19838e52abcd1bf35618ed1edb0",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-icy-dvrf/assets/index-D8YpsyIQ.js",
+      "sha256": "45e48a3b56fc97d8eba78d62faa79164650a4c6f691baa4271ed244e6ff9b169"
+    },
+    {
+      "path": "/crypto-lab-icy-dvrf/assets/index-R_z1V6Un.css",
+      "sha256": "8fd3714aa4c2deaf19699217867083eaf7b01f5e23575dee4bae134d44b4ea83"
+    }
+  ],
+  "htmlSha256": "1e31607bcf2d7af3642664e6cf1b1b62d4c5dc78bbea6408c524a568c4c8212b",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

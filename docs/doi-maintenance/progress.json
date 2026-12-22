@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-22T04:13:34.371310+00:00",
+  "updatedUtc": "2026-12-22T04:39:52.981940+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
   "liveVerifiedLabs": 194,
-  "citationEntries": 595,
+  "citationEntries": 615,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -1139,24 +1139,20 @@
     },
     {
       "repo": "crypto-lab-ec-point-arithmetic",
-      "commit": "a84a86078f796f0929f56a2652f667b052270336",
-      "doiCount": 1,
-      "paperCount": 2,
-      "functionalTests": 40,
-      "browserTests": 2,
-      "browserScope": "Full-page dark-theme accessibility and pinned-theme checks locally, plus DOI/reflow checks at 1280/390/320px; existing CI gates passed.",
-      "validationNotes": [
-        "40 finite-field and real-group functional/compatibility tests passed; mathematical source unchanged.",
-        "Scoped cross-spawn/minimatch development-dependency patches; npm audit reports zero vulnerabilities."
-      ],
+      "commit": "f7dceaf5dfa73fd07c4ec8f7b9b3f5bba97b01d6",
+      "doiCount": 5,
+      "paperCount": 6,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and DOI-registry metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
       "openBibliographicItems": [
         "Book and SEC 1 Master Catalog identities unresolved; publisher metadata verified."
       ],
-      "deploymentRun": 50717512845,
+      "deploymentRun": 50969645736,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-ec-point-arithmetic/",
-      "liveCheckedUtc": "2026-12-21T02:58:16.429Z",
+      "liveCheckedUtc": "2026-12-22T04:15:38.218Z",
       "evidence": "evidence/ec-point-arithmetic-live.json",
       "papers": [
         {
@@ -1164,8 +1160,70 @@
           "catalogId": null,
           "title": "Understanding Cryptography",
           "year": 2024
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-186",
+          "catalogId": "CL18993",
+          "title": "Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters",
+          "year": 2023
+        },
+        {
+          "doi": "10.1007/3-540-39799-X_31",
+          "catalogId": "CL10134",
+          "title": "Use of Elliptic Curves in Cryptography",
+          "year": 1986
+        },
+        {
+          "doi": "10.1007/978-3-662-49890-3_16",
+          "catalogId": "CL572",
+          "title": "Complete Addition Formulas for Prime Order Elliptic Curves",
+          "year": 2016
+        },
+        {
+          "doi": "10.1007/978-3-540-76900-2_3",
+          "catalogId": "EP2007-0286",
+          "title": "Faster Addition and Doubling on Elliptic Curves",
+          "year": 2007
         }
       ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:06:57.020946+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.SP.800-186",
+            "catalogId": "CL18993",
+            "catalogRowAtCheck": 44026,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22; published edition identity only.",
+            "selectionReason": "Authoritative domain-parameter and subgroup terminology for the finite-field curve setting. This is a standards comparison; it does not approve the toy curve presets or certify the teaching implementation."
+          },
+          {
+            "doi": "10.1007/3-540-39799-X_31",
+            "catalogId": "CL10134",
+            "catalogRowAtCheck": 28406,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact catalog title and DOI matched. Reading uses the 1986 proceedings publication of the CRYPTO 1985 contribution, not its later online archive date.",
+            "selectionReason": "Miller’s original construction paper explains why elliptic-curve group operations support public-key protocols. It supplies historical context for the displayed point operations, rather than a specification of the teaching app."
+          },
+          {
+            "doi": "10.1007/978-3-662-49890-3_16",
+            "catalogId": "CL572",
+            "catalogRowAtCheck": 694,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Catalog CL572 identifies the 2015 ePrint 2015/1060 without a DOI. Exact title and authors match the EUROCRYPT 2016 published chapter selected here. Publication identity only; no saved-preprint or publisher PDF equivalence asserted.",
+            "selectionReason": "Primary secure-implementation reading on complete addition for prime-order short-Weierstrass curves in characteristic other than 2 or 3. Compare its restrictions with the lab’s exceptional affine cases; the visualizer does not implement these complete projective formulas."
+          },
+          {
+            "doi": "10.1007/978-3-540-76900-2_3",
+            "catalogId": "EP2007-0286",
+            "catalogRowAtCheck": 12493,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22; published edition identity only.",
+            "selectionReason": "Primary implementation comparison of curve forms and coordinate choices, centered on Edwards arithmetic. The lab visualizes short-Weierstrass affine formulas; the Edwards formulas in this reading are a separate implementation design."
+          }
+        ]
+      },
       "otherReferences": [
         {
           "identifier": "SEC 1 version 2.0",
@@ -1298,23 +1356,20 @@
     },
     {
       "repo": "crypto-lab-bitcoin-script",
-      "commit": "ebfaf5fb3dd31119abe8a2475e4f408251e571df",
-      "doiCount": 2,
-      "paperCount": 4,
-      "unitTests": 51,
-      "browserTests": 47,
-      "validationNotes": [
-        "Eight browser smoke checks pass after the card-grid fix; npm audit reports zero vulnerabilities.",
-        "A 280px minimum card width overflowed its column at 320px. The grid now caps that minimum at available width; new tests check every card plus bibliography links at 1280/390/320px."
-      ],
+      "commit": "bc170982f08c98f773046851662a5ef8185cc659",
+      "doiCount": 4,
+      "paperCount": 6,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and DOI-registry metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
       "openBibliographicItems": [
         "BIP 66 and BIP 341 catalog identities unresolved; official headers list no DOI."
       ],
-      "deploymentRun": 50719140188,
+      "deploymentRun": 50971347887,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-bitcoin-script/",
-      "liveCheckedUtc": "2026-12-21T03:11:46.477Z",
+      "liveCheckedUtc": "2026-12-22T04:24:42.313Z",
       "evidence": "evidence/bitcoin-script-live.json",
       "papers": [
         {
@@ -1328,8 +1383,58 @@
           "catalogId": "CL18621",
           "title": "Secure hash standard",
           "year": "2015"
+        },
+        {
+          "doi": "10.1007/3-540-60865-6_44",
+          "catalogId": "CL23202",
+          "title": "RIPEMD-160: A strengthened version of RIPEMD",
+          "year": 1996
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.186-5",
+          "catalogId": "CL11487",
+          "title": "Digital Signature Standard (DSS)",
+          "year": 2023
         }
       ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:15:30.265391+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.17487/RFC6979",
+            "catalogId": "CL21398",
+            "catalogRowAtCheck": 46198,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Reference for the deterministic nonce generation used by the signing library."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Defines the SHA-256 step in HASH160 and the double-SHA256 transaction digest."
+          },
+          {
+            "doi": "10.1007/3-540-60865-6_44",
+            "catalogId": "CL23202",
+            "catalogRowAtCheck": 48666,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "The original RIPEMD-160 construction paper identifies the second hash in HASH160: RIPEMD-160(SHA-256(public key)). It defines the hash component, while Bitcoin separately defines its use in P2PKH locking scripts."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.186-5",
+            "catalogId": "CL11487",
+            "catalogRowAtCheck": 35053,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Normative ECDSA algorithm and signature-verification background for OP_CHECKSIG. Bitcoin’s secp256k1 parameters, transaction sighash and DER rules are separate; this reference does not claim that the Bitcoin curve or teaching app is FIPS approved."
+          }
+        ]
+      },
       "otherReferences": [
         {
           "identifier": "BIP 66",
@@ -1375,20 +1480,21 @@
     },
     {
       "repo": "crypto-lab-ckks-lab",
-      "commit": "022f107ab059603306e4ffa9417bab487d0d3c8f",
-      "doiCount": 2,
-      "unitTests": 21,
-      "functionalTests": 2,
-      "browserTests": 28,
+      "commit": "256e9d19cf8cb8a5451e9e7b6633f68189f9e9a6",
+      "doiCount": 4,
+      "paperCount": 4,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and DOI-registry metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
       "bibliographicNotes": [
         "Original CKKS catalog entry is the 2016 preprint; displayed DOI identifies the 2017 proceedings chapter.",
         "The full RNS variant is the 2019 proceedings chapter of SAC 2018; catalog identifier EP2018-0931 retained exactly."
       ],
-      "deploymentRun": 50719479566,
+      "deploymentRun": 50970115470,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-ckks-lab/",
-      "liveCheckedUtc": "2026-12-21T03:14:08.261Z",
+      "liveCheckedUtc": "2026-12-22T04:17:02.666Z",
       "evidence": "evidence/ckks-lab-live.json",
       "papers": [
         {
@@ -1402,8 +1508,58 @@
           "catalogId": "EP2018-0931",
           "title": "A Full RNS Variant of Approximate Homomorphic Encryption",
           "year": 2019
+        },
+        {
+          "doi": "10.1007/978-3-319-78381-9_14",
+          "catalogId": "EP2018-0153",
+          "title": "Bootstrapping for Approximate Homomorphic Encryption",
+          "year": 2018
+        },
+        {
+          "doi": "10.1007/978-3-030-40186-3_16",
+          "catalogId": "EP2019-0688",
+          "title": "Better Bootstrapping for Approximate Homomorphic Encryption",
+          "year": 2020
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:12:06.601028+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/978-3-319-70694-8_15",
+            "catalogId": "CL239",
+            "catalogRowAtCheck": 345,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Catalog CL239 records the 2016 ePrint 2016/421 under the exact construction title with no DOI. The retained reading identifies its published ASIACRYPT 2017 chapter; no PDF equivalence asserted.",
+            "selectionReason": "This DOI identifies the published 2017 proceedings chapter; the Master Catalog work entry identifies the earlier 2016 preprint."
+          },
+          {
+            "doi": "10.1007/978-3-030-10970-7_16",
+            "catalogId": "EP2018-0931",
+            "catalogRowAtCheck": 25557,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched. The catalog records the 2018 preprint; the retained reading uses the SAC 2018 proceedings chapter published in 2019.",
+            "selectionReason": "The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019."
+          },
+          {
+            "doi": "10.1007/978-3-319-78381-9_14",
+            "catalogId": "EP2018-0153",
+            "catalogRowAtCheck": 24883,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current catalog on 2026-12-22; the published EUROCRYPT 2018 chapter is selected. Saved preprint and chapter PDF equivalence not asserted.",
+            "selectionReason": "Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain."
+          },
+          {
+            "doi": "10.1007/978-3-030-40186-3_16",
+            "catalogId": "EP2019-0688",
+            "catalogRowAtCheck": 20401,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched. Catalog EP2019-0688 identifies the 2019 preprint; reading selects the CT-RSA 2020 chapter. No preprint/chapter PDF equivalence asserted.",
+            "selectionReason": "Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-agreeing-in-public",
@@ -2344,18 +2500,17 @@
     },
     {
       "repo": "crypto-lab-icy-dvrf",
-      "commit": "a9caa74866aed4e5a8e4f2dd191aec468a68e6e9",
-      "doiCount": 2,
-      "paperCount": 2,
-      "unitTests": 52,
+      "commit": "1a8c9b186a4f92cbae56222c58c1638d1b9fa32f",
+      "doiCount": 5,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Existing RFC 9496 group/encoding KATs passed; construction code and frozen transcripts unchanged. DOI identifies the 2026 IEEE Access journal article associated with catalog ePrint 2026/969.",
-      "deploymentRun": 50791935854,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and DOI-registry metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50970779405,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-icy-dvrf/",
-      "liveCheckedUtc": "2026-12-21T11:40:50.029Z",
+      "liveCheckedUtc": "2026-12-22T04:20:32.630Z",
       "evidence": "evidence/icy-dvrf-live.json",
       "papers": [
         {
@@ -2369,8 +2524,72 @@
           "catalogId": "CL18998",
           "title": "The ristretto255 and decaf448 Groups",
           "year": 2023
+        },
+        {
+          "doi": "10.1007/978-3-030-81652-0_2",
+          "catalogId": "CL264",
+          "title": "FROST: Flexible Round-Optimized Schnorr Threshold Signatures",
+          "year": 2021
+        },
+        {
+          "doi": "10.1007/3-540-48071-4_7",
+          "catalogId": "CL22473",
+          "title": "Wallet Databases with Observers",
+          "year": 1993
+        },
+        {
+          "doi": "10.1145/359168.359176",
+          "catalogId": "CL3920",
+          "title": "How to share a secret",
+          "year": 1979
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:15:29.149508+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1109/ACCESS.2026.3712805",
+            "catalogId": "CL3627",
+            "catalogRowAtCheck": 3885,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "The published journal edition associated with report 2026/969. The lab documents its own ristretto255 instantiation separately."
+          },
+          {
+            "doi": "10.17487/RFC9496",
+            "catalogId": "CL18998",
+            "catalogRowAtCheck": 44031,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Defining specification for the concrete prime-order group used by the lab."
+          },
+          {
+            "doi": "10.1007/978-3-030-81652-0_2",
+            "catalogId": "CL264",
+            "catalogRowAtCheck": 372,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Catalog CL264 identifies ePrint 2020/852 without a DOI. Reading uses the published Komlo–Goldberg SAC 2020 chapter, published in 2021. Report/chapter byte equivalence is not asserted.",
+            "selectionReason": "Original FROST source for the preprocessed nonce-commitment and two-round threshold protocol lineage. Icy-DVRF is a distinct VRF construction; the lab documents its own ristretto255 instantiation and does not claim FROST signing conformance."
+          },
+          {
+            "doi": "10.1007/3-540-48071-4_7",
+            "catalogId": "CL22473",
+            "catalogRowAtCheck": 47937,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Original Chaum–Pedersen equality-of-discrete-logarithms proof foundation for verifying partial evaluations. The lab separately specifies its Fiat–Shamir transcript, binding factors and aggregate equations."
+          },
+          {
+            "doi": "10.1145/359168.359176",
+            "catalogId": "CL3920",
+            "catalogRowAtCheck": 4178,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic identity only; no new scientific review credit or PDF equivalence asserted.",
+            "selectionReason": "Original polynomial threshold-sharing construction underlying the teaching dealer and Lagrange-weighted combination. Sharing alone supplies neither the VRF proof nor distributed key generation; the browser dealer retains the secret."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-kpqc-pair",
@@ -7826,23 +8045,27 @@
     },
     {
       "repo": "crypto-lab-silent-tally",
-      "commit": "7a326cef8fc49ed6fd5097e89288f955dc18f512",
-      "doiCount": 1,
-      "paperCount": 1,
+      "commit": "5e8157d88c9cbbb355182fdaf41361f223ab9804",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "The ordinary local build passed. The reading interface was also checked on the exact Pages artifact from the successful source-matched CI build and accessibility workflow. Entry assets and the WebAssembly asset are compared byte for byte with live files; no cryptographic experiment was driven.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and DOI-registry metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks. Local and live byte matching used the checksummed publication artifact from that exact successful CI run. Initial local source-build output differed; no reproducible-build equivalence is claimed.",
       "artifactProvenance": {
-        "artifactId": 17445937065,
-        "workflowRun": 50820082036,
-        "sourceCommit": "7a326cef8fc49ed6fd5097e89288f955dc18f512",
-        "artifactName": "github-pages"
+        "kind": "GitHub Actions publication artifact",
+        "run": 50972290471,
+        "runUrl": "https://github.com/systemslibrarian/crypto-lab-silent-tally/actions/runs/50972290471",
+        "artifactId": 17511027713,
+        "artifactName": "github-pages",
+        "artifactArchiveSha256": "52714c9ce33948dae203cbf6eb10e69af9b6386a6c6e562c95b2725915ec38da",
+        "commit": "5e8157d88c9cbbb355182fdaf41361f223ab9804",
+        "scope": "Passive local and live verification use the checksummed publication artifact from the successful full CI run. Initial local source-build output differed; CI regenerates WebAssembly before Vite. No reproducible-build equivalence is claimed."
       },
-      "deploymentRun": 50820082036,
+      "deploymentRun": 50972290471,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-silent-tally/",
-      "liveCheckedUtc": "2026-12-21T14:25:42.896Z",
+      "liveCheckedUtc": "2026-12-22T04:36:16.222Z",
       "evidence": "evidence/silent-tally-live.json",
       "papers": [
         {
@@ -7850,8 +8073,64 @@
           "catalogId": "CL3920",
           "title": "How to share a secret",
           "year": 1979
+        },
+        {
+          "doi": "10.1145/62212.62213",
+          "catalogId": "CL10291",
+          "title": "Completeness theorems for non-cryptographic fault-tolerant distributed computation",
+          "year": 1988
+        },
+        {
+          "doi": "10.1145/62212.62214",
+          "catalogId": "CL11698",
+          "title": "Multiparty unconditionally secure protocols",
+          "year": 1988
+        },
+        {
+          "doi": "10.1007/3-540-45539-6_22",
+          "catalogId": "EP2000-0037",
+          "title": "General Secure Multi-party Computation from any Linear Secret-Sharing Scheme",
+          "year": 2000
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:25:24.668094+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1145/359168.359176",
+            "catalogId": "CL3920",
+            "catalogRowAtCheck": 4178,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+            "selectionReason": "The original Shamir construction underlying the threshold-sharing model."
+          },
+          {
+            "doi": "10.1145/62212.62213",
+            "catalogId": "CL10291",
+            "catalogRowAtCheck": 33704,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+            "selectionReason": "Seminal information-theoretic MPC construction and security model for computing on shared values. Read its passive and active settings separately: the lab implements linear secure summation, not the paper’s general multiplication protocol or active-security machinery."
+          },
+          {
+            "doi": "10.1145/62212.62214",
+            "catalogId": "CL11698",
+            "catalogRowAtCheck": 35327,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+            "selectionReason": "Independent original construction of unconditionally secure multiparty computation with private authenticated channels and an honest-majority condition. The lab’s three-of-five sharing privacy threshold does not itself provide those active-protocol guarantees."
+          },
+          {
+            "doi": "10.1007/3-540-45539-6_22",
+            "catalogId": "EP2000-0037",
+            "catalogRowAtCheck": 10497,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance asserted.",
+            "selectionReason": "Connects linear secret-sharing access structures with general secure computation. It places the lab’s addition of Shamir shares in a broader construction framework; the teaching tally does not implement a general MPC compiler."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-diffie-hellman-mitm",
@@ -9575,17 +9854,17 @@
     },
     {
       "repo": "crypto-lab-proof-tally",
-      "commit": "df47b159d736235930fd5b452349f7f28328d477",
-      "doiCount": 1,
-      "paperCount": 2,
+      "commit": "8b512ea36ac77f8e97299c02de55eeeaa0de7e23",
+      "doiCount": 5,
+      "paperCount": 6,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50828511524,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and DOI-registry metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50973256783,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-proof-tally/",
-      "liveCheckedUtc": "2026-12-21T15:07:38.360Z",
+      "liveCheckedUtc": "2026-12-22T04:38:15.500Z",
       "evidence": "evidence/proof-tally-live.json",
       "papers": [
         {
@@ -9593,8 +9872,70 @@
           "catalogId": null,
           "title": "KangarooTwelve and TurboSHAKE",
           "year": 2025
+        },
+        {
+          "doi": "10.1007/978-3-030-26954-8_3",
+          "catalogId": "EP2019-0188",
+          "title": "Zero-Knowledge Proofs on Secret-Shared Data via Fully Linear PCPs",
+          "year": 2019
+        },
+        {
+          "doi": "10.1007/11681878_14",
+          "catalogId": "CL16776",
+          "title": "Calibrating Noise to Sensitivity in Private Data Analysis",
+          "year": 2006
+        },
+        {
+          "doi": "10.1007/11761679_29",
+          "catalogId": "CL16378",
+          "title": "Our Data, Ourselves: Privacy Via Distributed Noise Generation",
+          "year": 2006
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.202",
+          "catalogId": "CL11472",
+          "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+          "year": 2015
         }
       ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:32:39.742199+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/978-3-030-26954-8_3",
+            "catalogId": "EP2019-0188",
+            "catalogRowAtCheck": 25985,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+            "selectionReason": "Original fully linear proof construction for statements about secret-shared data, providing the proof-system lineage behind Prio3 report validation. The pinned VDAF draft separately defines the concrete Prio3Count and Prio3Sum protocols implemented here."
+          },
+          {
+            "doi": "10.1007/11681878_14",
+            "catalogId": "CL16776",
+            "catalogRowAtCheck": 41708,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+            "selectionReason": "Foundational sensitivity-based noise calibration for the differential-privacy lesson. The lab separately fixes its replace-one adjacency, bounded inputs, discrete noise distribution and one-release policy; this citation does not certify that teaching composition."
+          },
+          {
+            "doi": "10.1007/11761679_29",
+            "catalogId": "CL16378",
+            "catalogRowAtCheck": 41310,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+            "selectionReason": "Original distributed-noise generation work connects multiparty computation with statistical privacy. It supplies broader construction context; the lab’s participant-contributed discrete-Laplace lesson is a distinct composition and does not implement these distributed sampling protocols."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.202",
+            "catalogId": "CL11472",
+            "catalogRowAtCheck": 35038,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Published work identity only; no saved-PDF equivalence or scientific acceptance inferred.",
+            "selectionReason": "Defines the Keccak-p permutation family underlying the TurboSHAKE128 core. RFC 9861 separately specifies its reduced-round use, domain separation and XOF interface; TurboSHAKE128 is not the FIPS 202 SHAKE128 function."
+          }
+        ]
+      },
       "otherReferences": [
         {
           "identifier": null,
@@ -10087,17 +10428,17 @@
     },
     {
       "repo": "crypto-lab-adaptor-gate",
-      "commit": "860bc025ece04f292ac770da23bd4bcc7ddfbc0a",
-      "doiCount": 2,
-      "paperCount": 3,
+      "commit": "40aaf6edcb3e1eeae77143718a1ebb9589ccb113",
+      "doiCount": 4,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50830222647,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and DOI-registry metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50971290579,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-adaptor-gate/",
-      "liveCheckedUtc": "2026-12-21T15:12:56.487Z",
+      "liveCheckedUtc": "2026-12-22T04:26:02.605Z",
       "evidence": "evidence/adaptor-gate-live.json",
       "papers": [
         {
@@ -10111,8 +10452,58 @@
           "catalogId": "CL18621",
           "title": "Secure hash standard",
           "year": "2015"
+        },
+        {
+          "doi": "10.1007/978-3-030-92075-3_22",
+          "catalogId": "EP2020-0476",
+          "title": "Generalized Channels from Limited Blockchain Scripts and Adaptor Signatures",
+          "year": 2021
+        },
+        {
+          "doi": "10.1007/3-540-47721-7_12",
+          "catalogId": "CL14559",
+          "title": "How To Prove Yourself: Practical Solutions to Identification and Signature Problems",
+          "year": 1987
         }
       ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T04:20:04.374924+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/BF00196725",
+            "catalogId": "CL17487",
+            "catalogRowAtCheck": 42422,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to current catalog on 2026-12-22. Original 1991 journal construction edition.",
+            "selectionReason": "The original journal publication of the Schnorr signature construction."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to current catalog on 2026-12-22. Bibliographic identity only.",
+            "selectionReason": "The defining hash-function specification for the component."
+          },
+          {
+            "doi": "10.1007/978-3-030-92075-3_22",
+            "catalogId": "EP2020-0476",
+            "catalogRowAtCheck": 21468,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched. Catalog EP2020-0476 identifies the 2020 preprint; reading uses the ASIACRYPT 2021 chapter. No saved-preprint/chapter PDF equivalence asserted.",
+            "selectionReason": "The original standalone adaptor-signature definition and generalized-channel construction cited by the lab. It supplies the pre-sign/adapt/extract baseline; later refinements and the lab’s precise BIP-340 encoding remain separately documented."
+          },
+          {
+            "doi": "10.1007/3-540-47721-7_12",
+            "catalogId": "CL14559",
+            "catalogRowAtCheck": 38627,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched. Reading uses the 1987 publication of the CRYPTO 1986 proceedings contribution; no later archive year used.",
+            "selectionReason": "Original Fiat–Shamir transformation background for the hash-derived Schnorr challenge. BIP 340 separately fixes tagged hashing, x-only encodings and parity rules; this historical paper does not specify the Bitcoin adaptor layer."
+          }
+        ]
+      },
       "otherReferences": [
         {
           "identifier": null,

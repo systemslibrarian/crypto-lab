@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T03:11:46.477Z",
+  "checkedUtc": "2026-12-22T04:24:42.313Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-bitcoin-script/",
   "filesMatched": 3,
-  "htmlSha256": "2ef0f30fb6624c38ac14ef652ef0a9d66d125c92a16f3c7a5f39eecd9b7b8ed9",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-bitcoin-script/assets/index-DRYxM4vk.js",
+      "sha256": "b3b3000b7878a24446b9cb9ebedbaa0d6d10baec0aeeaf52f71be7868fab6543"
+    },
+    {
+      "path": "/crypto-lab-bitcoin-script/assets/index-Dk0nkFyk.css",
+      "sha256": "8bd229c3a4c07cae8be32ffdee9379a34e58189bfe8994a57bfb9685d0159e33"
+    }
+  ],
+  "htmlSha256": "25c8cbdf2f2288dae9e387f5b09cdc35a58e8fe5b0c14229f74eb1c18d947b1c",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

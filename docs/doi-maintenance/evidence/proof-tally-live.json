@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T15:07:38.360Z",
+  "checkedUtc": "2026-12-22T04:38:15.500Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-proof-tally/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "f385bbc234e833845f3e27d8dbdfa67dcb18b93d55dd6fb1c90558a3e12abdd4"
     }
   ],
-  "htmlSha256": "1cdbe32e603b8e4c1d4802096341be5e42201a74624761c16d6ce40514a7aa5b",
-  "doiCount": 1,
+  "htmlSha256": "449b24b9ebf8c55a4f350d41d1eb37bad4d70a7b931155404c1150a9c38ef8ab",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

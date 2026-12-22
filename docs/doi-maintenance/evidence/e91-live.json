@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:44:19.725Z",
+  "checkedUtc": "2026-12-22T03:59:23.778Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-e91/",
   "filesMatched": 3,
-  "htmlSha256": "257a7cf2c3bc365fc53b10e26cc759b600dd3720d43c2425903e7ff2cb779812",
-  "doiCount": 1,
+  "assets": [
+    {
+      "path": "/crypto-lab-e91/assets/index-CF5nduJO.js",
+      "sha256": "e6e47393506001ee5e313e019123819c020e31b9113f46f4d88f69f83f5406c1"
+    },
+    {
+      "path": "/crypto-lab-e91/assets/index-DQaDCvq_.css",
+      "sha256": "7469bad33749fbf71e1b6d2f8c0fc2adddae4e3a1191e70170f61cf6e836b580"
+    }
+  ],
+  "htmlSha256": "0114e2fc060fc7b13bb9fc0d8836b2ec51915b6868b4fc35a6a59c05cff48a42",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

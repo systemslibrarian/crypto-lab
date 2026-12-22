@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:45:42.019Z",
+  "checkedUtc": "2026-12-22T03:56:16.099Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-bb84/",
   "filesMatched": 3,
-  "htmlSha256": "c19744e554bc615ee9d0b8cb969ade5a8a64696af2e6103872c91753754f7a31",
-  "doiCount": 1,
+  "assets": [
+    {
+      "path": "/crypto-lab-bb84/assets/index-B9ZJb_pb.js",
+      "sha256": "61499ca23911bb5b2d748d5d6890bc4f19fd26683810b36569101f36ca14d08a"
+    },
+    {
+      "path": "/crypto-lab-bb84/assets/index-DWCyTdFd.css",
+      "sha256": "b39f92e4c50f83044d4ec99110cc8fda76c9f1ec27799e5f2ab5b6d9a0be6722"
+    }
+  ],
+  "htmlSha256": "5ebd4e60b0a52a3a7fd13e823a4e0fd3ee8772eedab6c436153a96dbc0dd55c6",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:10:59.983Z",
+  "checkedUtc": "2026-12-22T03:45:22.335Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-accumulator/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "0b61c92b86cb8a89d516ca0a1cb758bcad9c8eaa33697f0a1044593a11a5731b"
     }
   ],
-  "htmlSha256": "59aa513dae72c9b20e73fc4d81f6d527189b16c42dd30c8a386d2054fd86b91d",
-  "doiCount": 2,
+  "htmlSha256": "e0b46c53816aedb66a2c5dea376b49db5f746abb3b93dd7ff2625ed25a9a8896",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

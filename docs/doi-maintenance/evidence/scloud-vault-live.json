@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:04:42.961Z",
+  "checkedUtc": "2026-12-22T03:59:23.798Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-scloud-vault/",
   "filesMatched": 3,
-  "htmlSha256": "2147098fd0ef889b6b8ccef5afadd2b4550c7c85e39db2f1a15ab42c69084165",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-scloud-vault/assets/index-CNKrGJ-2.js",
+      "sha256": "330ef9c1fbff2f87ba3dda50e28d6524335beee86ae05f910e55e64ad13778f9"
+    },
+    {
+      "path": "/crypto-lab-scloud-vault/assets/index-CLe45oS9.css",
+      "sha256": "b10c8ee17a0094a2359d238b4e9242b5d4e3e9d46bc67877744ad5f6700d4d93"
+    }
+  ],
+  "htmlSha256": "61c1d0840be5cbfa8e0803c466d94884d8a5f639f2cdbc670da59c7d4408664a",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

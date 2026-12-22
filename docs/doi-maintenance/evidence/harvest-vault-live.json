@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:45:37.490Z",
+  "checkedUtc": "2026-12-22T03:59:23.789Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-harvest-vault/",
   "filesMatched": 3,
-  "htmlSha256": "f56e832cb3b7c46e792b94a28066804d0b2fe97f9757f20ee5e51e146a9620d3",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-harvest-vault/assets/index-DXn6j_2F.js",
+      "sha256": "9c20089b4a7473f5c8fbcb856e8e4cfadc19dbf12c8b999ead4ffbfef6d073c5"
+    },
+    {
+      "path": "/crypto-lab-harvest-vault/assets/index-BbaO4nyO.css",
+      "sha256": "5ce0fa372aae5012503f88d95d4c9718aef7cd431759033b7f9bad7fd2d8bf21"
+    }
+  ],
+  "htmlSha256": "4f5021c3740a6234594d4ccf18f8eca3f8aa581a22d902c1ddbb539173241838",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

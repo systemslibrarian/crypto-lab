@@ -1,14 +1,14 @@
 {
-  "recordedAtUtc": "2026-12-22T03:33:08.102444+00:00",
+  "recordedAtUtc": "2026-12-22T04:12:32.783852+00:00",
   "denominator": 271,
   "minimumDistinctDoisPerLab": 4,
   "scope": "Bibliography inventory. Recorded DOI counts alone do not certify current catalog selection, live placement, substantive literature review or scientific accuracy. Explicit minimum-met status requires at least four catalog-selected works with distinct published DOIs, successful CI and live bibliography checks. Published editions matched to catalog preprints are disclosed individually. Cryptanalytic curation is outside this work; existing holds remain in force.",
-  "labsWithAtLeastFourRecordedDois": 127,
-  "labsBelowFourRecordedDois": 144,
-  "labsWithFourRecordedCatalogIdentities": 114,
-  "labsMinimumMetCatalogSelectedLiveVerified": 60,
+  "labsWithAtLeastFourRecordedDois": 138,
+  "labsBelowFourRecordedDois": 133,
+  "labsWithFourRecordedCatalogIdentities": 125,
+  "labsMinimumMetCatalogSelectedLiveVerified": 71,
   "labsPreviouslyAcceptedWithFourCatalogDois": 37,
-  "totalRecordedDoiDeficit": 340,
+  "totalRecordedDoiDeficit": 316,
   "labs": [
     {
       "repo": "crypto-lab-aes-modes",
@@ -819,19 +819,58 @@
       "title": "Curve Lens",
       "url": "https://systemslibrarian.github.io/crypto-lab-curve-lens/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 1,
-      "recordedCatalogLinkedDoiCount": 1,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 3,
-      "catalogDoiDeficit": 3,
+      "recordedDistinctDoiCount": 5,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "in-progress",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "5ff7f3dbf32ad2586da7507444073681b0d1b210"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "505fedacd98d594ca29556e11bbb3f9792b7ec63",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:55:51.004656+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/nist.sp.800-186",
+            "catalogId": "CL18993",
+            "catalogRowAtCheck": 44026,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The published curve-domain-parameter reference for comparison with the teaching models."
+          },
+          {
+            "doi": "10.17487/RFC7748",
+            "catalogId": "CL18696",
+            "catalogRowAtCheck": 43729,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "Defines X25519 function and encoding requirements used by the Curve25519 key-agreement path. It is distinct from the short-Weierstrass arithmetic used by the other displayed curves."
+          },
+          {
+            "doi": "10.1007/11745853_14",
+            "catalogId": "CL10186",
+            "catalogRowAtCheck": 33599,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "Bernstein’s original Curve25519 construction paper gives the design and implementation lineage for the X25519 path. RFC 7748 separately fixes the interoperable function and input/output rules."
+          },
+          {
+            "doi": "10.1007/3-540-39799-X_31",
+            "catalogId": "CL10134",
+            "catalogRowAtCheck": 28406,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current catalog. Reading uses the 1986 published proceedings edition of the CRYPTO 1985 contribution, not the later online archive date.",
+            "selectionReason": "Miller’s original elliptic-curve key-agreement proposal gives the construction lineage for exchanging curve points. It predates the specific curves and profiles compared here."
+          }
+        ]
+      },
+      "evidence": "evidence/curve-lens-live.json"
     },
     {
       "repo": "crypto-lab-dead-sea-cipher",
@@ -1517,19 +1556,58 @@
       "title": "Lattice IBE",
       "url": "https://systemslibrarian.github.io/crypto-lab-lattice-ibe/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "6e20c45ef8df767bc32537601a5ad8a17f0d0f15"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "ccbf912e5a13e44cf1653d770b3d9f0db63fd959",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:46:05.182195+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1145/1374376.1374407",
+            "catalogId": "CL10320",
+            "catalogRowAtCheck": 33733,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The original paper defining the GPV trapdoor-based identity-encryption construction."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The defining SHA-256 and SHA-512 function specification for the hash component."
+          },
+          {
+            "doi": "10.1007/978-3-642-13190-5_28",
+            "catalogId": "CL15494",
+            "catalogRowAtCheck": 39971,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The standard-model lattice (H)IBE construction is the extension reading already named by the lab. Its hierarchy and trapdoor-delegation route differ from the implemented GPV random-oracle teaching profile."
+          },
+          {
+            "doi": "10.1007/3-540-39568-7_5",
+            "catalogId": "CL23130",
+            "catalogRowAtCheck": 48594,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI match the catalog. Catalog year 2007 is discrepant; reading uses the original 1985 proceedings edition verified from the publisher, not an archive date.",
+            "selectionReason": "Shamir’s original identity-based cryptography proposal gives the trusted key-generation-center context. It predates the GPV lattice construction and does not specify this lab’s key-extraction algorithms."
+          }
+        ]
+      },
+      "evidence": "evidence/lattice-ibe-live.json"
     },
     {
       "repo": "crypto-lab-lfsr-forge",
@@ -1992,19 +2070,58 @@
       "title": "Nonce Guard",
       "url": "https://systemslibrarian.github.io/crypto-lab-nonce-guard/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "80442f86755da1dcb1babcc20fca844d17f8edc1"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "5ff2dafa9a3155cebc3ed7719cdec1e7db19f890",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:55:50.497585+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.SP.800-38D",
+            "catalogId": "CL11469",
+            "catalogRowAtCheck": 35035,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The authenticated-encryption mode specification for the GCM implementation."
+          },
+          {
+            "doi": "10.17487/RFC8452",
+            "catalogId": "CL18990",
+            "catalogRowAtCheck": 44023,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The separate authenticated-encryption construction compared with GCM."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.197-upd1",
+            "catalogId": "CL11485",
+            "catalogRowAtCheck": 35051,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "Defines AES, the block cipher underlying the demonstrated GCM and GCM-SIV authenticated-encryption modes. Their nonce handling and authentication rules belong to the separate mode specifications."
+          },
+          {
+            "doi": "10.1007/11761679_23",
+            "catalogId": "EP2006-0221",
+            "catalogRowAtCheck": 12013,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Catalog identifies ePrint 2006/221 under its later Deterministic Authenticated-Encryption title without a DOI. Reading uses the published EUROCRYPT 2006 chapter, titled A Provable-Security Treatment of the Key-Wrap Problem. Author publication history confirms the retitling; no preprint/chapter PDF equivalence is claimed.",
+            "selectionReason": "The original SIV design paradigm is primary background for misuse-resistant authenticated encryption. AES-GCM-SIV is a distinct later construction; RFC 8452 separately defines the concrete mode demonstrated here."
+          }
+        ]
+      },
+      "evidence": "evidence/nonce-guard-live.json"
     },
     {
       "repo": "crypto-lab-nonce-lattice",
@@ -2203,19 +2320,58 @@
       "title": "Pairing Gate",
       "url": "https://systemslibrarian.github.io/crypto-lab-pairing-gate/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "920c97d8ce791e358612f1b3c11ba64278246c24"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "0fdcc68a2193e98a33d5305b8ec65862311cf22e",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:33:50.164088+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/3-540-45682-1_30",
+            "catalogId": "CL15810",
+            "catalogRowAtCheck": 40741,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The original short-signature construction paper."
+          },
+          {
+            "doi": "10.17487/RFC9380",
+            "catalogId": "CL18903",
+            "catalogRowAtCheck": 43936,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The mapping and interoperability specification for the local hash-to-curve component."
+          },
+          {
+            "doi": "10.1007/3-540-39200-9_26",
+            "catalogId": "EP2002-0175",
+            "catalogRowAtCheck": 10793,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Catalog title and DOI match the aggregate-signature work; catalog year 2002 is the preprint year, while the cited EUROCRYPT chapter was published in 2003. No file-equivalence claim.",
+            "selectionReason": "The original aggregate-signature construction grounds the aggregation lesson. Its original model is distinct from the current proof-of-possession ciphersuite; the lab’s stated input-validation and proof requirements remain necessary."
+          },
+          {
+            "doi": "10.1007/3-540-44647-8_13",
+            "catalogId": "CL304",
+            "catalogRowAtCheck": 412,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Catalog identifies the original Boneh–Franklin 2001 work without a DOI in column N; reading uses its independently verified conference chapter DOI. No PDF equivalence claim.",
+            "selectionReason": "A foundational comparison application of pairings to identity-based encryption, linked through the related IBE lab. This page implements BLS signing rather than the Boneh–Franklin encryption protocol."
+          }
+        ]
+      },
+      "evidence": "evidence/pairing-gate-live.json"
     },
     {
       "repo": "crypto-lab-pake-gate",
@@ -2509,19 +2665,58 @@
       "title": "Regex Veil — FTE",
       "url": "https://systemslibrarian.github.io/crypto-lab-fte/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 3,
-      "recordedCatalogLinkedDoiCount": 3,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 1,
-      "catalogDoiDeficit": 1,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "8d83f09baa2ef5f86adc712cd4b798ce9043aab9"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "53659850fedd91aeafff87a7db64d675c222e6f7",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:55:49.919389+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.FIPS.197-upd1",
+            "catalogId": "CL11485",
+            "catalogRowAtCheck": 35051,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The defining AES construction specification for the component named in the lab."
+          },
+          {
+            "doi": "10.17487/RFC5869",
+            "catalogId": "CL18604",
+            "catalogRowAtCheck": 43637,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The extract-and-expand key-derivation specification."
+          },
+          {
+            "doi": "10.17487/RFC7748",
+            "catalogId": "CL18696",
+            "catalogRowAtCheck": 43729,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The curve and function specification for the X25519 key-agreement component."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-38G",
+            "catalogId": "CL11475",
+            "catalogRowAtCheck": 35041,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "Defines FF1, used to encipher ranked values inside the regex-language slice. The lab separately specifies regex ranking, length/domain restrictions and cycle walking; this citation identifies the 2016 updated-final specification."
+          }
+        ]
+      },
+      "evidence": "evidence/fte-live.json"
     },
     {
       "repo": "crypto-lab-rekey-relay",
@@ -2891,19 +3086,58 @@
       "title": "STARK Tower",
       "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 1,
-      "recordedCatalogLinkedDoiCount": 1,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 3,
-      "catalogDoiDeficit": 3,
+      "recordedDistinctDoiCount": 5,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "163b299c7d940b5b94df470fa4ce8661764b4c5d"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "8f1fc6afb0663f3cac4b6075625902ce9b1e693f",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:33:50.727833+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The defining SHA-256 and SHA-512 function specification for the hash component."
+          },
+          {
+            "doi": "10.4230/LIPIcs.ITCS.2020.5",
+            "catalogId": "EP2019-0336",
+            "catalogRowAtCheck": 26115,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Catalog title and DOI match DEEP-FRI; catalog year 2019 identifies the preprint, while the cited ITCS proceedings article was published in 2020. No preprint/article byte-equivalence claim.",
+            "selectionReason": "DEEP-FRI is the primary follow-on reading for the FRI proximity-test design. It is an extension reading; the browser’s stated FRI teaching model does not implement the complete DEEP-FRI protocol."
+          },
+          {
+            "doi": "10.1007/3-540-48184-2_32",
+            "catalogId": "CL10143",
+            "catalogRowAtCheck": 28415,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. The reading uses the 1988 proceedings publication of the CRYPTO 1987 contribution.",
+            "selectionReason": "Merkle’s original hash-tree construction supplies the commitment and authentication-path layer used for queried trace and FRI values. It is distinct from the polynomial proximity test."
+          },
+          {
+            "doi": "10.1007/3-540-47721-7_12",
+            "catalogId": "CL14559",
+            "catalogRowAtCheck": 38627,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The original Fiat–Shamir approach supplies the historical challenge-from-hash background. The complete STARK transcript and modern non-interactive proof analysis require their own encodings and arguments; this reference does not certify the toy composition."
+          }
+        ]
+      },
+      "evidence": "evidence/stark-tower-live.json"
     },
     {
       "repo": "crypto-lab-stream-ward",
@@ -3859,19 +4093,58 @@
       "title": "Accumulator",
       "url": "https://systemslibrarian.github.io/crypto-lab-accumulator/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "21c33a59007580acd7794c1f0e3d64044eb7d95e"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "db80c69837e2e5020bae93e040a41ffa590610ad",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:33:47.967140+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/3-540-48285-7_24",
+            "catalogId": "CL15174",
+            "catalogRowAtCheck": 39576,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The EUROCRYPT ’93 extended abstract in its 1994 proceedings edition."
+          },
+          {
+            "doi": "10.17487/RFC6962",
+            "catalogId": "CL30825",
+            "catalogRowAtCheck": 57152,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Catalog title and 2013 year identify Certificate Transparency; column N has no DOI. Reading retains its independently verified RFC 6962 DOI. Work identity only; no PDF equivalence claim.",
+            "selectionReason": "The published tree and inclusion-path reference used by the hash-tree comparison."
+          },
+          {
+            "doi": "10.1007/3-540-45708-9_5",
+            "catalogId": "CL14592",
+            "catalogRowAtCheck": 38658,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The original dynamic-accumulator construction supplies the update and credential-revocation learning path beyond a static accumulated set. The browser model separately fixes its setup and witness-update conventions."
+          },
+          {
+            "doi": "10.1007/978-3-540-72738-5_17",
+            "catalogId": "CL19824",
+            "catalogRowAtCheck": 44610,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The universal-accumulator construction is primary reading for succinct nonmembership proofs, complementing the original membership accumulator. The lab’s concrete encoding and setup choices remain separately scoped."
+          }
+        ]
+      },
+      "evidence": "evidence/accumulator-live.json"
     },
     {
       "repo": "crypto-lab-ake-ladder",
@@ -3994,19 +4267,58 @@
       "title": "BB84",
       "url": "https://systemslibrarian.github.io/crypto-lab-bb84/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 1,
-      "recordedCatalogLinkedDoiCount": 1,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 3,
-      "catalogDoiDeficit": 3,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "5d1a23849ba3064f3fc876bce5efe303bcc92749"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "d986d6d56cf8ed3d5982b3ed197bdf1b3181e3c8",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:46:06.647628+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1016/j.tcs.2014.05.025",
+            "catalogId": "CL21360",
+            "catalogRowAtCheck": 46160,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The 2014 journal edition of Bennett and Brassard’s paper. This DOI identifies that edition, rather than the 1984 conference publication."
+          },
+          {
+            "doi": "10.1103/PhysRevLett.67.661",
+            "catalogId": "CL30891",
+            "catalogRowAtCheck": 57238,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Catalog title and 1991 year identify Ekert's E91 article; column N has no DOI. Published PRL DOI independently verified; work identity only, not PDF byte equivalence.",
+            "selectionReason": "Ekert’s original entanglement-based QKD construction is a comparison to BB84’s prepare-and-measure design. It is a different protocol, not a proof of this simulator’s implementation."
+          },
+          {
+            "doi": "10.1103/PhysRevLett.68.3121",
+            "catalogId": "CL31161",
+            "catalogRowAtCheck": 57543,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The original B92 construction is the two-state QKD comparison named in the lab’s protocol-family context. It is distinct from BB84’s four-state preparation and sifting."
+          },
+          {
+            "doi": "10.1103/PhysRevLett.85.441",
+            "catalogId": "ARX-quant-ph-0003004v2",
+            "catalogRowAtCheck": 28592,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Catalog identifies the arXiv BB84 security-proof work and records its published PRL DOI. Reading uses the 2000 journal article; arXiv-version and journal PDF byte equivalence is not asserted.",
+            "selectionReason": "A primary security proof for BB84 under its stated authenticated-channel and postprocessing model. The simulator’s illustrative SHA-256 derivation does not implement or inherit the complete proof’s postprocessing guarantees."
+          }
+        ]
+      },
+      "evidence": "evidence/bb84-live.json"
     },
     {
       "repo": "crypto-lab-beacon-lock",
@@ -4244,19 +4556,58 @@
       "title": "E91",
       "url": "https://systemslibrarian.github.io/crypto-lab-e91/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 1,
-      "recordedCatalogLinkedDoiCount": 1,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 3,
-      "catalogDoiDeficit": 3,
+      "recordedDistinctDoiCount": 5,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "86ca1ac866ff0bcf098b05571b1af38caebaefe7"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "2713b235da1e4ff5968325c9e135a1de080d2513",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:46:06.993477+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1103/physrevlett.67.661",
+            "catalogId": "CL30891",
+            "catalogRowAtCheck": 57238,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Catalog title and 1991 year identify Ekert's E91 article; column N has no DOI. Published PRL DOI independently verified; work identity only, not PDF byte equivalence.",
+            "selectionReason": "The original 1991 journal paper introducing the protocol modeled by the lab."
+          },
+          {
+            "doi": "10.1016/j.tcs.2014.05.025",
+            "catalogId": "CL21360",
+            "catalogRowAtCheck": 46160,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The BB84 paper supplies the prepare-and-measure comparison to the lab’s entanglement-based protocol. This citation uses the 2014 journal edition of the earlier contribution."
+          },
+          {
+            "doi": "10.1103/PhysRevLett.68.3121",
+            "catalogId": "CL31161",
+            "catalogRowAtCheck": 57543,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "B92 is the original two-state QKD construction, useful for comparing protocol families and state choices. It is not the entanglement/Bell-test protocol simulated here."
+          },
+          {
+            "doi": "10.1103/PhysRevLett.85.441",
+            "catalogId": "ARX-quant-ph-0003004v2",
+            "catalogRowAtCheck": 28592,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Catalog identifies the arXiv BB84 security-proof work and records its published PRL DOI. Reading uses the 2000 journal article; arXiv-version and journal PDF byte equivalence is not asserted.",
+            "selectionReason": "The BB84 proof is comparison reading for the assumptions and classical postprocessing needed in a complete QKD security argument. It is not a proof of this E91 simulator or of security with untrusted devices."
+          }
+        ]
+      },
+      "evidence": "evidence/e91-live.json"
     },
     {
       "repo": "crypto-lab-envelope-kms",
@@ -4475,19 +4826,58 @@
       "title": "Harvest Vault",
       "url": "https://systemslibrarian.github.io/crypto-lab-harvest-vault/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 3,
-      "recordedCatalogLinkedDoiCount": 3,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 1,
-      "catalogDoiDeficit": 1,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "e392d0b7fabeb0ed45baceb0b6fee1c92465ad07"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "b894d9b563eacfcd4277024e25e031c283a23180",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:46:04.534373+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.IR.8547",
+            "catalogId": "CL13074",
+            "catalogRowAtCheck": 36889,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The final NIST report for migration planning; it does not validate the lab’s toy constructions or assumed dates."
+          },
+          {
+            "doi": "10.17487/RFC5869",
+            "catalogId": "CL18604",
+            "catalogRowAtCheck": 43637,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The extract-and-expand KDF specification for the session-key derivation."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-38D",
+            "catalogId": "CL11469",
+            "catalogRowAtCheck": 35035,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The authenticated-encryption specification for the record layer."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.197-upd1",
+            "catalogId": "CL11485",
+            "catalogRowAtCheck": 35051,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "Defines AES, the block cipher in the lab’s AES-256-GCM record encryption. GCM and HKDF have separate specifications; this component reading does not supply a quantum-resource estimate or a Q-Day prediction."
+          }
+        ]
+      },
+      "evidence": "evidence/harvest-vault-live.json"
     },
     {
       "repo": "crypto-lab-hostile-paths",
@@ -5734,6 +6124,13 @@
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
       "scopeStatus": "pending-scope-review",
+      "pendingMinimumUpdate": {
+        "status": "prepared",
+        "addedDois": [
+          "10.1007/978-3-319-78381-9_14",
+          "10.1007/978-3-030-40186-3_16"
+        ]
+      },
       "sourceCommit": "022f107ab059603306e4ffa9417bab487d0d3c8f"
     },
     {
@@ -6769,6 +7166,16 @@
       "previouslyAcceptedFourCatalogDois": false,
       "selectionStatus": "pending-selection-and-verification",
       "scopeStatus": "pending-scope-review",
+      "pendingMinimumUpdate": {
+        "status": "pushed-awaiting-ci-and-live-checks",
+        "commit": "f7dceaf5dfa73fd07c4ec8f7b9b3f5bba97b01d6",
+        "addedDois": [
+          "10.6028/NIST.SP.800-186",
+          "10.1007/3-540-39799-X_31",
+          "10.1007/978-3-662-49890-3_16",
+          "10.1007/978-3-540-76900-2_3"
+        ]
+      },
       "sourceCommit": "a84a86078f796f0929f56a2652f667b052270336"
     },
     {
@@ -7025,19 +7432,58 @@
       "title": "Scloud+ Vault",
       "url": "https://systemslibrarian.github.io/crypto-lab-scloud-vault/",
       "minimumDistinctDois": 4,
-      "recordedDistinctDoiCount": 2,
-      "recordedCatalogLinkedDoiCount": 2,
-      "currentSelectedCatalogWorkDoiCount": 0,
-      "doiDeficit": 2,
-      "catalogDoiDeficit": 2,
+      "recordedDistinctDoiCount": 4,
+      "recordedCatalogLinkedDoiCount": 4,
+      "currentSelectedCatalogWorkDoiCount": 4,
+      "doiDeficit": 0,
+      "catalogDoiDeficit": 0,
       "evidenceBasis": "committed-doi-audit",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
       "hold": null,
       "previouslyAcceptedFourCatalogDois": false,
-      "selectionStatus": "pending-selection-and-verification",
-      "scopeStatus": "pending-scope-review",
-      "sourceCommit": "000017dfb69e9806cdb037e93e9777f68840538e"
+      "selectionStatus": "minimum-met-catalog-selected-live-verified",
+      "scopeStatus": "construction-and-secure-implementation",
+      "sourceCommit": "23869339592627974c63a39df5f6ce36a95c46af",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T03:46:05.594875+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/978-3-031-87541-0_7",
+            "catalogId": "CL9065",
+            "catalogRowAtCheck": 9331,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Catalog title and DOI identify the Scloud+ work; 2024 is its ePrint/event year, while the cited SSR chapter was published in 2025. No report/chapter PDF equivalence claim.",
+            "selectionReason": "The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.202",
+            "catalogId": "CL11472",
+            "catalogRowAtCheck": 35038,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "Defining standard for the hash and extendable-output functions used by the implementation."
+          },
+          {
+            "doi": "10.1007/s00145-011-9114-1",
+            "catalogId": "CL16488",
+            "catalogRowAtCheck": 41420,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.203",
+            "catalogId": "CL11489",
+            "catalogRowAtCheck": 35055,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+            "selectionReason": "The defining ML-KEM standard for the existing structured-versus-unstructured KEM comparison. ML-KEM is the comparison construction, not the Scloud+ algorithm implemented here."
+          }
+        ]
+      },
+      "evidence": "evidence/scloud-vault-live.json"
     },
     {
       "repo": "crypto-lab-shamir-vs-frost",

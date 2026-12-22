@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:41:53.169Z",
+  "checkedUtc": "2026-12-22T04:11:32.094Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-curve-lens/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "485fb432da43e97e5bb127c04409ea574a14d24d2ec5b7b5a46d2627917be0d6"
     }
   ],
-  "htmlSha256": "bcf2f2c20c1f4460037d4dbb084786521a017aa2a4edb0afb2f67ea427d9dc85",
-  "doiCount": 1,
+  "htmlSha256": "9d2e8ce3f82ed6499669ec323802447c8a0706ef7cee2c70c938f10d87b85999",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

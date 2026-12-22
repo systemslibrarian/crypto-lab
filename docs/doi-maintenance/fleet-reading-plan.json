@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-22T03:31:54.300314+00:00",
+  "updatedUtc": "2026-12-22T04:12:06.144161+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -371,7 +371,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-curve-lens/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "in-progress",
-      "referenceUpdateCommit": "5ff7f3dbf32ad2586da7507444073681b0d1b210",
+      "referenceUpdateCommit": "505fedacd98d594ca29556e11bbb3f9792b7ec63",
       "hold": null
     },
     {
@@ -716,7 +716,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-lattice-ibe/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "6e20c45ef8df767bc32537601a5ad8a17f0d0f15",
+      "referenceUpdateCommit": "ccbf912e5a13e44cf1653d770b3d9f0db63fd959",
       "hold": null
     },
     {
@@ -889,7 +889,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-nonce-guard/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "80442f86755da1dcb1babcc20fca844d17f8edc1",
+      "referenceUpdateCommit": "5ff2dafa9a3155cebc3ed7719cdec1e7db19f890",
       "hold": null
     },
     {
@@ -952,7 +952,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-pairing-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "920c97d8ce791e358612f1b3c11ba64278246c24",
+      "referenceUpdateCommit": "0fdcc68a2193e98a33d5305b8ec65862311cf22e",
       "hold": null
     },
     {
@@ -1042,7 +1042,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-fte/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "8d83f09baa2ef5f86adc712cd4b798ce9043aab9",
+      "referenceUpdateCommit": "53659850fedd91aeafff87a7db64d675c222e6f7",
       "hold": null
     },
     {
@@ -1169,7 +1169,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-stark-tower/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "163b299c7d940b5b94df470fa4ce8661764b4c5d",
+      "referenceUpdateCommit": "8f1fc6afb0663f3cac4b6075625902ce9b1e693f",
       "hold": null
     },
     {
@@ -1523,7 +1523,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-accumulator/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "21c33a59007580acd7794c1f0e3d64044eb7d95e",
+      "referenceUpdateCommit": "db80c69837e2e5020bae93e040a41ffa590610ad",
       "hold": null
     },
     {
@@ -1550,7 +1550,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-bb84/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "5d1a23849ba3064f3fc876bce5efe303bcc92749",
+      "referenceUpdateCommit": "d986d6d56cf8ed3d5982b3ed197bdf1b3181e3c8",
       "hold": null
     },
     {
@@ -1613,7 +1613,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-e91/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "86ca1ac866ff0bcf098b05571b1af38caebaefe7",
+      "referenceUpdateCommit": "2713b235da1e4ff5968325c9e135a1de080d2513",
       "hold": null
     },
     {
@@ -1667,7 +1667,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-harvest-vault/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "e392d0b7fabeb0ed45baceb0b6fee1c92465ad07",
+      "referenceUpdateCommit": "b894d9b563eacfcd4277024e25e031c283a23180",
       "hold": null
     },
     {
@@ -2345,7 +2345,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-scloud-vault/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "000017dfb69e9806cdb037e93e9777f68840538e",
+      "referenceUpdateCommit": "23869339592627974c63a39df5f6ce36a95c46af",
       "hold": null
     },
     {

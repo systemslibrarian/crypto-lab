@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:45:20.907Z",
+  "checkedUtc": "2026-12-22T04:08:36.286Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-nonce-guard/",
   "filesMatched": 3,
-  "htmlSha256": "eb43b2e6d3ee917c7d6f09194798d57dfcee5e1d81440a4c6a436b4aa51404cc",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-nonce-guard/assets/index-DHKDoSxB.js",
+      "sha256": "f49ecb99d169831a4d2bd83a9d78eed1027392e54d4c616b946716426db7fa2a"
+    },
+    {
+      "path": "/crypto-lab-nonce-guard/assets/index-KWVPO51a.css",
+      "sha256": "e0d2078e00f5d46cda0b6f57a89aeca1d920fe553cf159abca7c4d0d7f8aec4b"
+    }
+  ],
+  "htmlSha256": "8fee86685409e6af2bdf541ebf093c8b8593aa00c05bab9285434edb7b0fc1c5",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

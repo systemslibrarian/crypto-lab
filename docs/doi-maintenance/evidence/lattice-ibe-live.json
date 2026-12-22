@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T15:12:04.852Z",
+  "checkedUtc": "2026-12-22T03:56:16.105Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-lattice-ibe/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "772a25c749912d253aca58ca439b3d3e378773c0324a7c837927cba531ef5b4a"
     }
   ],
-  "htmlSha256": "4f4e320853e052112ed50633aaa83a0803d0b8c13b5d30448dd33c92beb42905",
-  "doiCount": 2,
+  "htmlSha256": "a4d507d1dc833ef5b12c5d0717510f1223b4b1910c5f3429a3a1230054eef153",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

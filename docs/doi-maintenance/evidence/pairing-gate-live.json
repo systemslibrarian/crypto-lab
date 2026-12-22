@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T15:20:56.281Z",
+  "checkedUtc": "2026-12-22T03:47:57.756Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-pairing-gate/",
   "filesMatched": 2,
   "assets": [
@@ -8,8 +8,8 @@
       "sha256": "61eadf93fece0654afe1c1dd153b64a85845f269414af39a27fa4eeda616feae"
     }
   ],
-  "htmlSha256": "8833b4d96dfad8e3d357497271c35e1e1fef840580c3601f6dcfa45a4893fe37",
-  "doiCount": 2,
+  "htmlSha256": "755f28a18af0ca723ee61e43171c5ac2fba8288701cac73812037c503c63f612",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

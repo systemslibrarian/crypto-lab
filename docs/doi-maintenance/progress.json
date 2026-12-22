@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-21T23:25:38.566418+00:00",
+  "updatedUtc": "2026-12-22T00:37:26.321409+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
   "liveVerifiedLabs": 193,
-  "citationEntries": 446,
+  "citationEntries": 456,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -2038,17 +2038,17 @@
     },
     {
       "repo": "crypto-lab-dnssec-chain",
-      "commit": "0081deb0f595441fab13d2750664f95bbd56bbc9",
-      "doiCount": 2,
-      "paperCount": 2,
+      "commit": "36444d0a9193b42ff8480c0eabebcccbb390a06c",
+      "doiCount": 5,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50798912779,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50935177122,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-dnssec-chain/",
-      "liveCheckedUtc": "2026-12-21T12:21:17.697Z",
+      "liveCheckedUtc": "2026-12-22T00:32:55.266Z",
       "evidence": "evidence/dnssec-chain-live.json",
       "papers": [
         {
@@ -2062,6 +2062,24 @@
           "catalogId": null,
           "title": "Protocol Modifications for the DNS Security Extensions",
           "year": 2005
+        },
+        {
+          "doi": "10.17487/RFC6781",
+          "catalogId": null,
+          "title": "DNSSEC Operational Practices, Version 2",
+          "year": 2012
+        },
+        {
+          "doi": "10.17487/RFC6840",
+          "catalogId": null,
+          "title": "Clarifications and Implementation Notes for DNS Security (DNSSEC)",
+          "year": 2013
+        },
+        {
+          "doi": "10.17487/RFC8080",
+          "catalogId": null,
+          "title": "Edwards-Curve Digital Security Algorithm (EdDSA) for DNSSEC",
+          "year": 2017
         }
       ]
     },
@@ -2270,18 +2288,17 @@
     },
     {
       "repo": "crypto-lab-mls-group",
-      "commit": "eb699690d56118d17bf67de5ca7604a29e4dda49",
-      "doiCount": 3,
-      "paperCount": 3,
-      "functionalTests": 2,
+      "commit": "a1d77728b1db4c919fe5f1c1e5e73ab82a142223",
+      "doiCount": 5,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50800301270,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50935182979,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-mls-group/",
-      "liveCheckedUtc": "2026-12-21T12:29:57.204Z",
+      "liveCheckedUtc": "2026-12-22T00:29:52.526Z",
       "evidence": "evidence/mls-group-live.json",
       "papers": [
         {
@@ -2303,6 +2320,18 @@
             "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
           ],
           "year": 2010
+        },
+        {
+          "doi": "10.17487/RFC9750",
+          "catalogId": null,
+          "title": "The Messaging Layer Security (MLS) Architecture",
+          "year": 2025
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-38D",
+          "catalogId": "CL11469",
+          "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+          "year": 2007
         }
       ]
     },
@@ -2864,17 +2893,17 @@
     },
     {
       "repo": "crypto-lab-time-trust",
-      "commit": "b6391387f008a176920bf92b299b842f96dc1403",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "9a3300a93032f2f1acc6b71b8cbe56618444f0a1",
+      "doiCount": 5,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed. Development dependency audit repair performed with Node22/npm10; full npm audit zero. Clock, token, MAC/signature and Challenge behavior unchanged.",
-      "deploymentRun": 50806018517,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50935190440,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-time-trust/",
-      "liveCheckedUtc": "2026-12-21T13:08:20.000Z",
+      "liveCheckedUtc": "2026-12-22T00:32:53.454Z",
       "evidence": "evidence/time-trust-live.json",
       "papers": [
         {
@@ -2894,6 +2923,18 @@
           "catalogId": "CL21396",
           "title": "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
           "year": 2008
+        },
+        {
+          "doi": "10.17487/RFC7519",
+          "catalogId": "CL27397",
+          "title": "JSON Web Token (JWT)",
+          "year": 2015
+        },
+        {
+          "doi": "10.17487/RFC4226",
+          "catalogId": null,
+          "title": "HOTP: An HMAC-Based One-Time Password Algorithm",
+          "year": 2005
         }
       ]
     },
@@ -3221,17 +3262,17 @@
     },
     {
       "repo": "crypto-lab-pqxdh-wire",
-      "commit": "382e6b0e9632b20ed68876c7c0303c85432e7b76",
-      "doiCount": 3,
-      "paperCount": 4,
+      "commit": "f79679c82d5109325ae9376efbef02125bf859af",
+      "doiCount": 4,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50807742606,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50936173948,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/",
-      "liveCheckedUtc": "2026-12-21T13:12:51.632Z",
+      "liveCheckedUtc": "2026-12-22T00:35:21.914Z",
       "evidence": "evidence/pqxdh-wire-live.json",
       "papers": [
         {
@@ -3253,6 +3294,12 @@
             "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
           ],
           "year": 2010
+        },
+        {
+          "doi": "10.17487/RFC8032",
+          "catalogId": "CL18623",
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "year": 2017
         }
       ],
       "otherReferences": [
@@ -3280,17 +3327,17 @@
     },
     {
       "repo": "crypto-lab-x3dh-wire",
-      "commit": "9c1086385c49fac6d692892d8a68da44527a05ad",
-      "doiCount": 2,
-      "paperCount": 3,
+      "commit": "f95f6e24cbf93afa62e6d50f63163af4b47ede0d",
+      "doiCount": 4,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (vite) used Node22/npm10; runtime package versions and integrity pins preserved.",
-      "deploymentRun": 50809453380,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50936167989,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/",
-      "liveCheckedUtc": "2026-12-21T13:29:05.027Z",
+      "liveCheckedUtc": "2026-12-22T00:36:48.961Z",
       "evidence": "evidence/x3dh-wire-live.json",
       "papers": [
         {
@@ -3306,6 +3353,18 @@
             "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)"
           ],
           "year": 2010
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-38D",
+          "catalogId": "CL11469",
+          "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+          "year": 2007
+        },
+        {
+          "doi": "10.17487/RFC8032",
+          "catalogId": "CL18623",
+          "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+          "year": 2017
         }
       ],
       "otherReferences": [

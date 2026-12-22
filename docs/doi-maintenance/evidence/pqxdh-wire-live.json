@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:12:51.632Z",
+  "checkedUtc": "2026-12-22T00:35:21.914Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/",
   "filesMatched": 3,
-  "htmlSha256": "42810a84e9ce361d911abf2d6ad52187991d72ab30dce4633dd88b046df0951d",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-pqxdh-wire/assets/index-BeAcr4KO.js",
+      "sha256": "f2973f90c68fd97071cacf89303845a09acaf181456b39744acf85bea3a287d1"
+    },
+    {
+      "path": "/crypto-lab-pqxdh-wire/assets/index-gucK_TSH.css",
+      "sha256": "3b80d4396a5b1418eedfd38e1e3e989f2f5248560535ea2aca903a97280a80f6"
+    }
+  ],
+  "htmlSha256": "bb15b78988ecc9da10016e6a0768aec54e47dc6e509e6f751e852ed00d27d001",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

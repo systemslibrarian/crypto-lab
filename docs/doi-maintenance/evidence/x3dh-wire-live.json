@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:29:05.027Z",
+  "checkedUtc": "2026-12-22T00:36:48.961Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/",
   "filesMatched": 3,
-  "htmlSha256": "2d2105e76c37fd23a4fdfa408057f9f5e404afe2ae3d89822b3565b6ea8d715b",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-x3dh-wire/assets/index-D3Pho75R.js",
+      "sha256": "4602faab357a383ac7cca2c963c83ca6409e1a7164cda2e4cb3944e631dc2e62"
+    },
+    {
+      "path": "/crypto-lab-x3dh-wire/assets/index-T6PQjU__.css",
+      "sha256": "7334763252985bc168e71ba7bf029ed95641e0166c8b8c3aaf17be28348d00fe"
+    }
+  ],
+  "htmlSha256": "aa1b918a32ef0b92aaf90a18daed60339a7252190302d500e83a40ef6409a60d",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

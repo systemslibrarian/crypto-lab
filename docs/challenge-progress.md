@@ -2,9 +2,9 @@
 
 **PARTIAL — 49 labs are accepted in all three tracks; 61 Challenges and 60 Further reading sections are accepted live, out of a 271-lab scope.** Twenty-five Accuracy tracks remain explicitly blocked. Updated 2026-12-18 (America/New_York). The remaining 222 map entries are individually outstanding in at least one track; this is not fleet completion.
 
-## DOI maintenance checkpoint — 2026-12-21 UTC
+## DOI maintenance checkpoint — 2026-12-22 UTC
 
-**193 lab pages have published, live-verified DOI references (446 citation entries).** This is bibliographic and interface maintenance; the accepted Challenge, full Further reading and Accuracy counts above remain unchanged. Dilithium Seal’s snapshot issue is resolved with its original hashes preserved. Exact commits, test scope, publisher runs and live observations are in the [DOI maintenance checkpoint](doi-maintenance/README.md).
+**193 lab pages have published, live-verified DOI references (456 citation entries).** This is bibliographic and interface maintenance; the accepted Challenge, full Further reading and Accuracy counts above remain unchanged. Dilithium Seal’s snapshot issue is resolved with its original hashes preserved. Exact commits, test scope, publisher runs and live observations are in the [DOI maintenance checkpoint](doi-maintenance/README.md).
 
 ## HQC Timing acceptance — 2026-12-18
 

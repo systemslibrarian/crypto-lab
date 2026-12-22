@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-21T23:25:31.868367+00:00",
+  "updatedUtc": "2026-12-22T00:37:23.657180+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -416,7 +416,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-dnssec-chain/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "in-progress",
-      "referenceUpdateCommit": "0081deb0f595441fab13d2750664f95bbd56bbc9",
+      "referenceUpdateCommit": "36444d0a9193b42ff8480c0eabebcccbb390a06c",
       "hold": null
     },
     {
@@ -1296,7 +1296,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-x3dh-wire/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "9c1086385c49fac6d692892d8a68da44527a05ad",
+      "referenceUpdateCommit": "f95f6e24cbf93afa62e6d50f63163af4b47ede0d",
       "hold": null
     },
     {
@@ -1757,7 +1757,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-mls-group/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "eb699690d56118d17bf67de5ca7604a29e4dda49",
+      "referenceUpdateCommit": "a1d77728b1db4c919fe5f1c1e5e73ab82a142223",
       "hold": null
     },
     {
@@ -1784,7 +1784,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-pqxdh-wire/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "382e6b0e9632b20ed68876c7c0303c85432e7b76",
+      "referenceUpdateCommit": "f79679c82d5109325ae9376efbef02125bf859af",
       "hold": null
     },
     {
@@ -1866,7 +1866,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-time-trust/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "b6391387f008a176920bf92b299b842f96dc1403",
+      "referenceUpdateCommit": "9a3300a93032f2f1acc6b71b8cbe56618444f0a1",
       "hold": null
     },
     {

@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:08:15.275Z",
+  "checkedUtc": "2026-12-22T01:06:21.080Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-web-of-trust/",
   "filesMatched": 3,
-  "htmlSha256": "c5eeddd64fced6d0a7d55f1ce900d9019eb41e1fcca82d39e0db3e837727d997",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-web-of-trust/assets/index-Djr03tKz.js",
+      "sha256": "457f1aaaef763e057650f3c58410408a02faa2070d3dc6e1dec00765619c59e1"
+    },
+    {
+      "path": "/crypto-lab-web-of-trust/assets/index-DxRvHfRO.css",
+      "sha256": "7a7ea398141a7d572ea07e0bf5b90497e551d7b61b619bdf983bafdbb3d735f0"
+    }
+  ],
+  "htmlSha256": "9d223fe977a795f90705c71b1fcb8fe1b94ab320305095e88e5f90787d66913b",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

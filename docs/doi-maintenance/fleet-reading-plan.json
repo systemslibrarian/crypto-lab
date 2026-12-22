@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-22T00:37:23.657180+00:00",
+  "updatedUtc": "2026-12-22T01:07:01.363536+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -1902,7 +1902,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-web-of-trust/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "659c38f90f90ccd76bdc1b4ac523f768b163fb50",
+      "referenceUpdateCommit": "0b3094d23f4cce02ab33517358b53ed19bb3c055",
       "hold": null
     },
     {

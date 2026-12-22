@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-22T00:37:26.321409+00:00",
+  "updatedUtc": "2026-12-22T01:07:12.793931+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
   "liveVerifiedLabs": 193,
-  "citationEntries": 456,
+  "citationEntries": 459,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -2864,17 +2864,17 @@
     },
     {
       "repo": "crypto-lab-web-of-trust",
-      "commit": "659c38f90f90ccd76bdc1b4ac523f768b163fb50",
-      "doiCount": 2,
-      "paperCount": 2,
+      "commit": "0b3094d23f4cce02ab33517358b53ed19bb3c055",
+      "doiCount": 5,
+      "paperCount": 5,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three scoped browser checks passed. Development dependency audit repair performed with Node22/npm10; full npm audit zero. Trust-graph logic, signature functions and dated research notes unchanged. RFC9580 editor P. Wouters retained separately from Crossref’s authors.",
-      "deploymentRun": 50805586170,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50940982662,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-web-of-trust/",
-      "liveCheckedUtc": "2026-12-21T13:08:15.275Z",
+      "liveCheckedUtc": "2026-12-22T01:06:21.080Z",
       "evidence": "evidence/web-of-trust-live.json",
       "papers": [
         {
@@ -2888,6 +2888,24 @@
           "catalogId": "CL18623",
           "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
           "year": 2017
+        },
+        {
+          "doi": "10.17487/RFC7638",
+          "catalogId": null,
+          "title": "JSON Web Key (JWK) Thumbprint",
+          "year": 2015
+        },
+        {
+          "doi": "10.17487/RFC8037",
+          "catalogId": null,
+          "title": "CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE)",
+          "year": 2017
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.186-5",
+          "catalogId": "CL11487",
+          "title": "Digital Signature Standard (DSS)",
+          "year": 2023
         }
       ]
     },

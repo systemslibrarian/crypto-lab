@@ -1,6 +1,6 @@
 # Further reading DOI maintenance
 
-This checkpoint records bibliographic and interface maintenance for **193 published lab pages**, with **456 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
+This checkpoint records bibliographic and interface maintenance for **193 published lab pages**, with **459 DOI-linked citation entries**. Full rollout acceptance states and counts remain unchanged.
 
 **Full reading target: 271 labs.** Current records distinguish 60 accepted reading sections, 193 additional live-verified reference updates and 18 outstanding labs. The original 49-lab pass is one batch within this target.
 
@@ -78,7 +78,7 @@ The [machine-readable record](progress.json) contains exact commits, publisher r
 | [spake-gate](https://systemslibrarian.github.io/crypto-lab-spake-gate/) | [c813245](https://github.com/systemslibrarian/crypto-lab-spake-gate/commit/c813245ce11e7f44ba846e1640ab028f6b92afae) | 2 | [Observed 2026-12-21](evidence/spake-gate-live.json) |
 | [signed-bytes](https://systemslibrarian.github.io/crypto-lab-signed-bytes/) | [16aa87a](https://github.com/systemslibrarian/crypto-lab-signed-bytes/commit/16aa87adedf68f43bd4f04fcfb21879f750f0239) | 2 | [Observed 2026-12-21](evidence/signed-bytes-live.json) |
 | [ssh-handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) | [8eb9948](https://github.com/systemslibrarian/crypto-lab-ssh-handshake/commit/8eb994820e975dee5a36868cd47b5bb1cb93cc32) | 1 | [Observed 2026-12-21](evidence/ssh-handshake-live.json) |
-| [web-of-trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) | [659c38f](https://github.com/systemslibrarian/crypto-lab-web-of-trust/commit/659c38f90f90ccd76bdc1b4ac523f768b163fb50) | 2 | [Observed 2026-12-21](evidence/web-of-trust-live.json) |
+| [web-of-trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) | [0b3094d](https://github.com/systemslibrarian/crypto-lab-web-of-trust/commit/0b3094d23f4cce02ab33517358b53ed19bb3c055) | 5 | [Observed 2026-12-22](evidence/web-of-trust-live.json) |
 | [time-trust](https://systemslibrarian.github.io/crypto-lab-time-trust/) | [9a3300a](https://github.com/systemslibrarian/crypto-lab-time-trust/commit/9a3300a93032f2f1acc6b71b8cbe56618444f0a1) | 5 | [Observed 2026-12-22](evidence/time-trust-live.json) |
 | [blind-sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/) | [190ed61](https://github.com/systemslibrarian/crypto-lab-blind-sign/commit/190ed614e87e3b08706029c187bd1f65ee4daeb0) | 2 | [Observed 2026-12-21](evidence/blind-sign-live.json) |
 | [sphincs-ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) | [85f298e](https://github.com/systemslibrarian/crypto-lab-sphincs-ledger/commit/85f298e5db35d5269f74dded07997be31e15a9c8) | 3 | [Observed 2026-12-21](evidence/sphincs-ledger-live.json) |

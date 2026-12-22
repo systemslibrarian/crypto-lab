@@ -1,9 +1,27 @@
 {
-  "checkedUtc": "2026-12-21T12:10:06.554Z",
+  "checkedUtc": "2026-12-22T03:19:35.754Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-tc26-pair/",
-  "filesMatched": 3,
-  "htmlSha256": "05e8c8b455ce16e7347b4559c8c141f43b31f9f5a167f5bb8b0c076efcacb8e5",
-  "doiCount": 3,
+  "filesMatched": 5,
+  "assets": [
+    {
+      "path": "/crypto-lab-tc26-pair/assets/index-cha7qutu.js",
+      "sha256": "1d6aa2ce7a6c6d34a082d42371929c75ee04902020ac2a7113a53d0d932ecf33"
+    },
+    {
+      "path": "/crypto-lab-tc26-pair/assets/index-ByryvJrS.css",
+      "sha256": "714cc7119cf9908a7314dc7ce3f97883343ab09914fc48cc97fd57925d480d82"
+    },
+    {
+      "path": "/crypto-lab-tc26-pair/assets/hypericum-BnjoNMEe.wasm",
+      "sha256": "9c103702c37ac855cf1e2d17d750b10ee96fc53930e7c142f8b0833b9005bace"
+    },
+    {
+      "path": "/crypto-lab-tc26-pair/assets/shipovnik-CBj65_At.wasm",
+      "sha256": "5cea7a780a8fa18ac6bfcf9718dda96613e3f02de1300faed58f28c8f4530a4a"
+    }
+  ],
+  "htmlSha256": "981013d845ed0c589ba0e20abebb6fa56d8a0a6143cb0aa84c5b373d672691ba",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

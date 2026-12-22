@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:53:41.078Z",
+  "checkedUtc": "2026-12-22T03:25:31.226Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-beacon-lock/",
   "filesMatched": 3,
-  "htmlSha256": "979eebcb2b3303ec49b311fc33c616cf2af052879719f89317eddc6f2a1501d7",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-beacon-lock/assets/index-Bbm7redy.js",
+      "sha256": "163478e8ff4ae2fc4e3699c61576c7bafebc0cc2583af0a2fc77c112fc4d521e"
+    },
+    {
+      "path": "/crypto-lab-beacon-lock/assets/index-CLL7umOu.css",
+      "sha256": "76fcb75bae1a92581d7179c22221dd2b5064ae3bac0cef3c5b67302c3fd172c7"
+    }
+  ],
+  "htmlSha256": "359617f294b065bf6cde2c7f103e985e5f109296bca4f33bb1fdbad5e5b88215",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

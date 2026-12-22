@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-22T02:52:50.425315+00:00",
+  "updatedUtc": "2026-12-22T03:31:54.300314+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -38,7 +38,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-commit-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "17b023568d9b9a930c78a0c4cf7442382ea6b892",
+      "referenceUpdateCommit": "8eb96645e820cb08d41f305c6532dcd1f5066d25",
       "hold": null
     },
     {
@@ -155,7 +155,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-privacy-pass/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "482ca810256e931d6bf0bfadbb244b0db45bb75e",
+      "referenceUpdateCommit": "af74642d27d7ed90af03844e55b16692d2503a40",
       "hold": null
     },
     {
@@ -979,7 +979,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-phantom-vault/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "7b4fd74792e6788f7fb94c28132c25f65a00892d",
+      "referenceUpdateCommit": "5e8043102be863bce7c91349cab95781ce794916",
       "hold": null
     },
     {
@@ -1160,7 +1160,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "85f298e5db35d5269f74dded07997be31e15a9c8",
+      "referenceUpdateCommit": "b2dff31a6ad196c3c36561a6b05ebc9dab7d25c9",
       "hold": null
     },
     {
@@ -1332,7 +1332,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-chain-of-trust/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "a1e99ab408745eb4ba1315630ee4b3f77db34bc0",
+      "referenceUpdateCommit": "2272e5d9498b4d9ca8dbaa700eb1ed4b3d768ca5",
       "hold": null
     },
     {
@@ -1532,7 +1532,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ake-ladder/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "811b93ac9e77c7559e1028dce714a5d483d2bc21",
+      "referenceUpdateCommit": "7c97cba3b10204b33cf44148a59356c795e337ac",
       "hold": null
     },
     {
@@ -1559,7 +1559,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-beacon-lock/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "98bbf591af6a1b7946ec0250753fb83240d934ce",
+      "referenceUpdateCommit": "1e3510bab765fecea24b93dcf776abb82fb84d8f",
       "hold": null
     },
     {
@@ -1739,7 +1739,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-key-lifecycle/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "603cea4ada5409736242a772761a198c33d36a76",
+      "referenceUpdateCommit": "40efa9012467f055be720d34d4e1c73e3740eae2",
       "hold": null
     },
     {
@@ -1920,7 +1920,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "91fa70ef1e9b6589aabb99eaf4ee949e4e274159",
+      "referenceUpdateCommit": "8024c759fb4430b62a59e91d195a6558fc8f3c45",
       "hold": null
     },
     {
@@ -2119,7 +2119,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-iron-letter/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "e05533d39748cb2624bcf949b41439553b18bd23",
+      "referenceUpdateCommit": "26f71dfa86b229ac965b25ba5483812b234f445c",
       "hold": null
     },
     {
@@ -2174,7 +2174,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-kpqc-pair/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "ceca7d9c03225349b4ea36e39ffb5e55f2762a3f",
+      "referenceUpdateCommit": "39584a570d751364f8227b4d31063de2768bcc81",
       "hold": null
     },
     {
@@ -2210,7 +2210,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-locks-and-keys/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "3453e1833ab05479fb17c0fd191082c8df65bfac",
+      "referenceUpdateCommit": "ca701fa32a9ee16bcf8c624a655fcb06f108c158",
       "hold": null
     },
     {
@@ -2219,7 +2219,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-mayo-seal/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "842eedbdf56487f836248f06b5652677fb6fcd82",
+      "referenceUpdateCommit": "6f356167f65666eeec8407dae25358031a85a045",
       "hold": null
     },
     {
@@ -2392,7 +2392,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-tc26-pair/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "232028bf48a3bed3cb5cfa9067fc10e3952ef8db",
+      "referenceUpdateCommit": "917bfce87ce0697edf68d66c8154b09026fa771b",
       "hold": null
     },
     {
@@ -2401,7 +2401,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "c04735f997ea5cde023f2683ef4be40a72817f3b",
+      "referenceUpdateCommit": "11256973495d37f426d0a734bf6ed5e4125f4385",
       "hold": null
     },
     {

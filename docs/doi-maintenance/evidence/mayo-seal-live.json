@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T11:26:11.371Z",
+  "checkedUtc": "2026-12-22T03:21:59.994Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-mayo-seal/",
   "filesMatched": 3,
-  "htmlSha256": "92cd268f2fdc11d4e6f6ad89704debd7b947e0f21c1ae0390e9b105aa23320a7",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-mayo-seal/assets/index-Fwi4wVw9.js",
+      "sha256": "133497ad7da34b8e09b1c504f4126c2ba7237f84a5b02ec36c55a0c0fd896222"
+    },
+    {
+      "path": "/crypto-lab-mayo-seal/assets/index-BM_10WsR.css",
+      "sha256": "4328b4cdc678f32334cba66ef41d5c913aac449527952033d67a744f4f7841ef"
+    }
+  ],
+  "htmlSha256": "0cebe2e331b35ee7350da73aa5eca0e45470737292c2bb802aa702dc01b36bde",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

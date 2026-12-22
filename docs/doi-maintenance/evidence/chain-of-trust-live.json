@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T23:21:33.268Z",
+  "checkedUtc": "2026-12-22T02:55:03.020Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-chain-of-trust/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "95bf9141b05d9b7cc5e63c795dfe248e2e68e3ea5fe4874dcd3b43877abb561d"
     }
   ],
-  "htmlSha256": "027c647b275c093198c87666ccb5e6966199e47ca1fdab33b054c0b52f4185d6",
-  "doiCount": 3,
+  "htmlSha256": "0c56c2245309402241e807f747c4c346c3570cbfa970ed65e245bd8d7c919b06",
+  "doiCount": 6,
   "widths": [
     {
       "width": 1280,

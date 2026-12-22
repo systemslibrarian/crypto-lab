@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:12:58.940Z",
+  "checkedUtc": "2026-12-22T03:00:13.842Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-ake-ladder/",
   "filesMatched": 3,
-  "htmlSha256": "30d96068bd4cd04a338cef65794177189c247a9b393957af7001f567fb8ca80a",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-ake-ladder/assets/index-Cikr2xT3.js",
+      "sha256": "2151b75fe31c53a1c9889c7603849a3af0e68a8266e925c9267cc3aae39f749d"
+    },
+    {
+      "path": "/crypto-lab-ake-ladder/assets/index-C7yQOu5M.css",
+      "sha256": "1a994483223b1550ca35e8b641f457825b358d628125928c96b5be81d3c91503"
+    }
+  ],
+  "htmlSha256": "f8bdb5bbdd08c09aa6a42f455fca27674f31d65e37a8ae6ad16854764db58215",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

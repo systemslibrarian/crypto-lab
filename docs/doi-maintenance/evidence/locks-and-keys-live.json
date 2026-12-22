@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T00:54:41.712Z",
+  "checkedUtc": "2026-12-22T03:25:31.120Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-locks-and-keys/",
   "filesMatched": 3,
-  "htmlSha256": "3d2ee069890dac3033de7e82511f41280cdbc293cbe4b8ddfaec570a6a1da1e4",
-  "doiCount": 1,
+  "assets": [
+    {
+      "path": "/crypto-lab-locks-and-keys/assets/index-DBF3tkGF.js",
+      "sha256": "a8fe09f692ca2ffa2a0055702e7e4abd4d19d00cfc1d760eb3973b84f8bb5d73"
+    },
+    {
+      "path": "/crypto-lab-locks-and-keys/assets/index-DrAqtka1.css",
+      "sha256": "250ac1b283fcd960a2f2b284b070030ecc4daeaba0d3d648f4a416f1db02fca0"
+    }
+  ],
+  "htmlSha256": "8e8ad6821d025b3d4815746677de21169a7ee863ebef457e14fc2d3170b9a230",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

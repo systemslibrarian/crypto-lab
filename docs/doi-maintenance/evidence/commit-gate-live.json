@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:04:26.142Z",
+  "checkedUtc": "2026-12-22T03:01:28.615Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-commit-gate/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "e9c640c531c55077837da0446c58d6dd35c295bd85ee78077df6a04fc9ad0128"
     }
   ],
-  "htmlSha256": "762ed45572ad58626068998b31f8bd015f9aa730352f3624a8efe66cd6a15343",
-  "doiCount": 2,
+  "htmlSha256": "20db219fd5c978f5a80de9c8f9780b57d87cea5d41005d4af2bc84354a5c5e78",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

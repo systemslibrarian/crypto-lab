@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:13:25.645Z",
+  "checkedUtc": "2026-12-22T03:00:13.914Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/",
   "filesMatched": 3,
-  "htmlSha256": "8464519852f116cd26d347de904d47ff092d5083b3cd8931fce48092ccd1b02f",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-threshold-mldsa/assets/index-VVMqm4OQ.js",
+      "sha256": "452ec13aee26908e0972b61954d69e1631c3552fa58e3ba8a49587e87c040854"
+    },
+    {
+      "path": "/crypto-lab-threshold-mldsa/assets/index-l2TtL66C.css",
+      "sha256": "91ebc0c88dd0300f4286d4f642d46fcc88ccc601d6c69a0b736ca5b22fab8ad2"
+    }
+  ],
+  "htmlSha256": "cc83ecab4930cd67378f290a8a2dd6f50cc24f97d9fc1a85030025c9e2eec385",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

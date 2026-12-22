@@ -1,9 +1,27 @@
 {
-  "checkedUtc": "2026-12-21T11:40:54.906Z",
+  "checkedUtc": "2026-12-22T03:19:57.216Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-kpqc-pair/",
-  "filesMatched": 3,
-  "htmlSha256": "6c8f9d25f151f21855fe88b9595bedc7ac6916b49eac2089edac275d539a541b",
-  "doiCount": 2,
+  "filesMatched": 5,
+  "assets": [
+    {
+      "path": "/crypto-lab-kpqc-pair/assets/index-CfPshVWS.js",
+      "sha256": "c3d6cf1dd9493ed9555e5cae8595c8b50d98136df3888cf075831693bb42054a"
+    },
+    {
+      "path": "/crypto-lab-kpqc-pair/assets/index-B0j4iMYE.css",
+      "sha256": "f6b271cf1d3c14a55e3f0a3b834122b4485d3efbbd7f0e9cb2a410f0048bb303"
+    },
+    {
+      "path": "/crypto-lab-kpqc-pair/assets/aimer-DvaVssj6.wasm",
+      "sha256": "84891f67519658f64544b34bf472a3a7206fd054bc19a815a554438207a96805"
+    },
+    {
+      "path": "/crypto-lab-kpqc-pair/assets/ntruplus-BV2qlow6.wasm",
+      "sha256": "67c2657135e114f6b532b8d764059b1a52354f28cfa9b45c4d392769b8e8629d"
+    }
+  ],
+  "htmlSha256": "d27f9d5b483ecc26c76c40a19c9117b1c1d1cca55e5ca92c1b3773f4f261a971",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

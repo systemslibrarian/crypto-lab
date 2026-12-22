@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T00:45:15.455Z",
+  "checkedUtc": "2026-12-22T03:12:18.593Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-iron-letter/",
   "filesMatched": 3,
-  "htmlSha256": "dbad336f3c58ad6af04fcd77f7073b27fe45d8a5fbda8b3c3f6aed83292b52d8",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-iron-letter/assets/index-CglGww6h.js",
+      "sha256": "f072712502c7dc51ec68d29977e50de724529b709a7619736ce51f18b585b237"
+    },
+    {
+      "path": "/crypto-lab-iron-letter/assets/index-DZLUkv8Q.css",
+      "sha256": "5da7206f257dc8cbb77e8df74840412e523cf3478dd3c6cf9da4d0967e436295"
+    }
+  ],
+  "htmlSha256": "9f9af16b10b9c49d0d0fb163780772850d35f2cad0a0ce47ded703c4d41ab7ad",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

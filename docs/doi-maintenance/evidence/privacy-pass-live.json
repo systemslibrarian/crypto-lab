@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:13:54.995Z",
+  "checkedUtc": "2026-12-22T03:29:23.865Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-privacy-pass/",
   "filesMatched": 3,
-  "htmlSha256": "df83433682f4e402e929d5b95990b1071d68f360c556ab91b05ecbc4e1d3cb5b",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-privacy-pass/assets/index-Dd3kyuYX.js",
+      "sha256": "1b7b2849d351b1031b417db11300ab1edea34ea1728f0d9276cefb3cf9c4fc94"
+    },
+    {
+      "path": "/crypto-lab-privacy-pass/assets/index-n8kekgLG.css",
+      "sha256": "61549c8501a2827bb3f4b5bb144639aafbb2c43599283c90e3008205cd9b1765"
+    }
+  ],
+  "htmlSha256": "bc221ece076b2b28c6d22adeb543d1e308f6803bf0d7c473bedeea64430f7868",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

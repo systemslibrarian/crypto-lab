@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:53:48.500Z",
+  "checkedUtc": "2026-12-22T01:23:47.567Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-reshare-circle/",
   "filesMatched": 3,
-  "htmlSha256": "99d39957517fa5c829b0fa303551fde94027911587b5af8f15ab63d193ecf1d6",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-reshare-circle/assets/index-D_0TZ9Ms.js",
+      "sha256": "14fe46236c7e37f0775e249d2435b40fdd010b5b257895e16b8376cab296de07"
+    },
+    {
+      "path": "/crypto-lab-reshare-circle/assets/index-DUA2SpQ1.css",
+      "sha256": "fcaab1ee410f12545670b528329991fc1236ee829fb1d970595c7955796aa5f8"
+    }
+  ],
+  "htmlSha256": "a240ed2f4ec5a208e8d5013f0ec2e4b2298a1333e287bf238b130715699b2bcb",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

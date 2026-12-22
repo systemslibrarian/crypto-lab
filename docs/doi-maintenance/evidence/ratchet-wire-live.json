@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:37:12.592Z",
+  "checkedUtc": "2026-12-22T01:30:41.615Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-ratchet-wire/",
   "filesMatched": 3,
-  "htmlSha256": "054d199b82935f9d1474511d213ad9e1ad5e12efe4a1be328c891a24b82ecf28",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-ratchet-wire/assets/index-DBa-pmwC.js",
+      "sha256": "33a893e0ad355ac282ef74b440597e241639486245dbe4f0c9525760c8ae6729"
+    },
+    {
+      "path": "/crypto-lab-ratchet-wire/assets/index-UlwntraX.css",
+      "sha256": "e91a308ef73067f23982a900a3cefeffd36ffc110e5e7f11482b8f1398091ce2"
+    }
+  ],
+  "htmlSha256": "9468b5b8e95485deb54bd52ad1c00ed2c00ab7390f9e5ad98412fe65825e90b3",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

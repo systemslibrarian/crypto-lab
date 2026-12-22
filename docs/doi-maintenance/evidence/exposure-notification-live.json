@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:50:04.408Z",
+  "checkedUtc": "2026-12-22T01:29:24.272Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-exposure-notification/",
   "filesMatched": 3,
-  "htmlSha256": "d4e65cfc6a629a8db911a2b127ad8e53b401e51bc64923aeff0a5a476675f211",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-exposure-notification/assets/index-CXuB228U.js",
+      "sha256": "94cec49219e12d517a2b9871526fdd1ae6ceeac0b1c5c8f0f6928e886a6b0777"
+    },
+    {
+      "path": "/crypto-lab-exposure-notification/assets/index-chU9nMim.css",
+      "sha256": "931d22c8083f723843090f757b2f2634e277c28bef7510081d0fd9117ee546ab"
+    }
+  ],
+  "htmlSha256": "87ca36c8fe1a0c0411a9c9c40508cde6e6caa6a0122bb1a3b974db1ae9281594",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

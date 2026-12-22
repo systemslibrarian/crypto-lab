@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T11:01:41.270Z",
+  "checkedUtc": "2026-12-22T01:37:56.353Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/",
   "filesMatched": 3,
-  "htmlSha256": "821eea7c57994013041802f8f4eb010cdf994ebdb9fc0afb273bc58f56fd2a25",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-noise-to-numbers/assets/index-DyIrIiXH.js",
+      "sha256": "d68daeebe39e1270ad3629617a2db169a4a3db6914fd79db5360dd85b397006c"
+    },
+    {
+      "path": "/crypto-lab-noise-to-numbers/assets/index-Bb4gH_S5.css",
+      "sha256": "86591f6bd2924d68bb310e5759e01567ba8b01a2aa37128d053193c0acb82df7"
+    }
+  ],
+  "htmlSha256": "db00ac8f3cfcb715d345afb6d5c740a7724fd7781abd5cfd941b5f53f4b974f9",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

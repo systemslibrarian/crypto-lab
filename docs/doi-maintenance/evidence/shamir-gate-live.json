@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:08:30.237Z",
+  "checkedUtc": "2026-12-22T01:23:47.571Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/",
   "filesMatched": 3,
-  "htmlSha256": "f2432b514ad494c8ad447224bf32c129958a172905609ea9eb2a6b1478e5d0e0",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-shamir-gate/assets/index-BFbEeWrO.js",
+      "sha256": "66d986ebea7e519cc216067dc919f3a61a49264f8bd695d5073c4b05de67d523"
+    },
+    {
+      "path": "/crypto-lab-shamir-gate/assets/index-BJCGx00b.css",
+      "sha256": "153278d41ea48003e141677c2fabb1f35e70eb15530632f269822a6ecc21f80b"
+    }
+  ],
+  "htmlSha256": "d72a0c0b7457098411ed844fd2a4bfeaa65339ff5b5de6c132cf3527238a24f5",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

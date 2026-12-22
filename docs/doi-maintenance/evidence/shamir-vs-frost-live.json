@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T02:29:49.742Z",
+  "checkedUtc": "2026-12-22T01:23:54.958Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/",
   "filesMatched": 3,
-  "htmlSha256": "2ba246477553d0224a04b10809c9eb86ddb46fbe2cdceb8bd38e4a7210285d34",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-shamir-vs-frost/assets/index-G33j7Srd.js",
+      "sha256": "6b8fe40fa1a32dc6b24b7e1a568e3bf539a7c952a127879cc03b4c38c699a9cb"
+    },
+    {
+      "path": "/crypto-lab-shamir-vs-frost/assets/index-D0XnMlMx.css",
+      "sha256": "fd530fdd92ea99da3807fff6cb1c085eca08e80f26c3f5edb16bed7c15cee788"
+    }
+  ],
+  "htmlSha256": "62c178c883a4865bb69ca0b502eb7c9800b3a2b6bc8175c31c712c9b1b67dac8",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

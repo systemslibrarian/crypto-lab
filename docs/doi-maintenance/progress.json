@@ -1,8 +1,8 @@
 {
-  "updatedUtc": "2026-12-22T01:07:12.793931+00:00",
+  "updatedUtc": "2026-12-22T01:44:20.567298+00:00",
   "scope": "Bibliographic DOI/edition/attribution and reading-interface maintenance. No new scientific reading credit; Challenge, full Further reading, Accuracy acceptance, manifest and corpus states unchanged.",
-  "liveVerifiedLabs": 193,
-  "citationEntries": 459,
+  "liveVerifiedLabs": 194,
+  "citationEntries": 481,
   "records": [
     {
       "repo": "crypto-lab-what-is-pqc",
@@ -516,18 +516,20 @@
     },
     {
       "repo": "crypto-lab-shamir-vs-frost",
-      "commit": "3b9b72520de951939d62a4a36a54eae299bcdeb0",
-      "doiCount": 3,
-      "unitTests": 41,
-      "browserTests": 9,
+      "commit": "9af34ee6eb3de160e4f597b93ee9d824c7aebfd1",
+      "doiCount": 4,
+      "paperCount": 4,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
       "bibliographicNotes": [
         "The DOI identifies the CACM journal edition, distinct from the MIT technical memo."
       ],
-      "deploymentRun": 50714348050,
+      "deploymentRun": 50943690752,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-shamir-vs-frost/",
-      "liveCheckedUtc": "2026-12-21T02:29:49.742Z",
+      "liveCheckedUtc": "2026-12-22T01:23:54.958Z",
       "evidence": "evidence/shamir-vs-frost-live.json",
       "papers": [
         {
@@ -547,8 +549,52 @@
           "catalogId": "CL18623",
           "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
           "year": 2017
+        },
+        {
+          "doi": "10.1007/978-3-030-81652-0_2",
+          "catalogId": "CL264",
+          "title": "FROST: Flexible Round-Optimized Schnorr Threshold Signatures",
+          "year": 2021
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:18:56.183915+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1145/359168.359176",
+            "catalogId": "CL3920",
+            "catalogRowAtCheck": 4178,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original reconstruction-based sharing construction on the comparison side."
+          },
+          {
+            "doi": "10.17487/RFC9591",
+            "catalogId": "CL18622",
+            "catalogRowAtCheck": 43655,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Normative two-round FROST protocol on the signing side."
+          },
+          {
+            "doi": "10.17487/RFC8032",
+            "catalogId": "CL18623",
+            "catalogRowAtCheck": 43656,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Normative Ed25519 format and verification specification for signature interoperability."
+          },
+          {
+            "doi": "10.1007/978-3-030-81652-0_2",
+            "catalogId": "CL264",
+            "catalogRowAtCheck": 372,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Current catalog title and authors matched to the publisher SAC 2020 edition; the catalog records the 2020 ePrint without a DOI, not this published DOI.",
+            "selectionReason": "Original FROST research construction, using its publisher edition."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-kyber-vault",
@@ -965,17 +1011,17 @@
     },
     {
       "repo": "crypto-lab-noise-to-numbers",
-      "commit": "4d8e39db87ba234bbb1438ce2f44fc10deb3f4bc",
-      "doiCount": 3,
-      "paperCount": 3,
-      "functionalTests": 52,
+      "commit": "10fae4f23755d853370e02cbd356e2f78c23d2b4",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
-      "browserScope": "Added bibliography: independent WCAG A/AA checks and link/copy parity at 1280,390,320px; no cryptographic experiments driven.",
-      "deploymentRun": 50785358753,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50945640584,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/",
-      "liveCheckedUtc": "2026-12-21T11:01:41.270Z",
+      "liveCheckedUtc": "2026-12-22T01:37:56.353Z",
       "evidence": "evidence/noise-to-numbers-live.json",
       "papers": [
         {
@@ -986,7 +1032,7 @@
         },
         {
           "doi": "10.6028/NIST.SP.800-90C",
-          "catalogId": "CL28404",
+          "catalogId": "CL11480",
           "title": "Recommendation for Random Bit Generator (RBG) Constructions",
           "year": 2025
         },
@@ -995,8 +1041,52 @@
           "catalogId": "CL11472",
           "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
           "year": 2015
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure Hash Standard (SHS)",
+          "year": 2015
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:30:20.572383+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.SP.800-90B",
+            "catalogId": "CL11467",
+            "catalogRowAtCheck": 35033,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Final January 2018 publication underlying the lab’s pinned entropy-assessment evidence."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-90C",
+            "catalogId": "CL11480",
+            "catalogRowAtCheck": 35046,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Canonical work identity CL11480 replaces retired duplicate CL28404. The canonical catalog DOI field names the fourth public draft (10.6028/nist.sp.800-90c.4pd); this reading cites the separately verified final September 2025 edition at its final DOI. Catalog DOI/edition discrepancy remains unresolved; no byte equivalence inferred.",
+            "selectionReason": "Final September 2025 edition already linked by the construction-context section; this is distinct from the earlier public drafts."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.202",
+            "catalogId": "CL11472",
+            "catalogRowAtCheck": 35038,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Defines the Keccak-f[1600] permutation; the lab describes its conditioning construction separately."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Defines SHA-256, used by the published counter-stream control in the entropy-assessment comparison. A correct hash implementation and statistically convincing output do not establish an unpredictable noise source."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-hqc-vault",
@@ -2208,17 +2298,17 @@
     },
     {
       "repo": "crypto-lab-envelope-kms",
-      "commit": "80a323492a16c02d10053cde5fcedb4a8f155691",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "c762e81728eea2664e1095ef10e84f648dd024c5",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, formatting, lint and three viewport bibliography checks passed; lint retains one pre-existing gate console warning. Patched cross-spawn and minimatch development dependencies using Node22/npm10; full npm audit zero. Wrapping/encryption implementations and existing tests unchanged.",
-      "deploymentRun": 50800004324,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50944360859,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-envelope-kms/",
-      "liveCheckedUtc": "2026-12-21T12:37:33.189Z",
+      "liveCheckedUtc": "2026-12-22T01:36:36.069Z",
       "evidence": "evidence/envelope-kms-live.json",
       "papers": [
         {
@@ -2240,8 +2330,52 @@
             "Recommendation for block cipher modes of operation :"
           ],
           "year": 2007
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-57pt1r5",
+          "catalogId": "CL11481",
+          "title": "Recommendation for Key Management: Part 1 – General",
+          "year": 2020
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:22:55.256747+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.17487/RFC3394",
+            "catalogId": "CL30725",
+            "catalogRowAtCheck": 56915,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The wrapping algorithm used for the key-encryption-key and data-encryption-key hierarchy."
+          },
+          {
+            "doi": "10.17487/RFC5649",
+            "catalogId": "CL27385",
+            "catalogRowAtCheck": 53190,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The separate padded wrapping variant discussed alongside the implemented key-wrap profile."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-38D",
+            "catalogId": "CL11469",
+            "catalogRowAtCheck": 35035,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The GCM specification for the data-encryption layer."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-57pt1r5",
+            "catalogId": "CL11481",
+            "catalogRowAtCheck": 35047,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The key-management guidance for the DEK/KEK hierarchy, key purpose, cryptoperiods, backup and recovery decisions. It complements the algorithm specifications; wrapping or dropping a browser key reference does not establish secure storage or erasure."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-kdf-arena",
@@ -2812,17 +2946,17 @@
     },
     {
       "repo": "crypto-lab-signed-bytes",
-      "commit": "16aa87adedf68f43bd4f04fcfb21879f750f0239",
-      "doiCount": 2,
-      "paperCount": 2,
-      "browserTests": 6,
-      "browserScope": "Three passive mechanism/byte-pane reflow and reduced-motion regressions, plus three bibliography-only WCAG A/AA checks at 1280,390,320px.",
-      "validationNotes": "Build and reading checks passed; three new passive geometry regressions preserve contained byte scrollers and reduced-motion behavior. The mechanism stacks with downward arrows and a vertical position marker on narrow screens. Full npm audit zero. Signing, parsing, canonicalization, protocol semantics and existing Challenge exercises unchanged.",
-      "deploymentRun": 50804915892,
+      "commit": "c9e363be3440d6b3411df3594a90f322d908adde",
+      "doiCount": 4,
+      "paperCount": 4,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50945644810,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-signed-bytes/",
-      "liveCheckedUtc": "2026-12-21T12:56:31.960Z",
+      "liveCheckedUtc": "2026-12-22T01:37:56.307Z",
       "evidence": "evidence/signed-bytes-live.json",
       "papers": [
         {
@@ -2836,8 +2970,58 @@
           "catalogId": "CL18623",
           "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
           "year": 2017
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure Hash Standard (SHS)",
+          "year": 2015
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.186-5",
+          "catalogId": "CL11487",
+          "title": "Digital Signature Standard (DSS)",
+          "year": 2023
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:30:20.655113+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.17487/RFC8785",
+            "catalogId": "CL28532",
+            "catalogRowAtCheck": 54457,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The JCS specification for turning JSON values into a canonical byte representation."
+          },
+          {
+            "doi": "10.17487/RFC8032",
+            "catalogId": "CL18623",
+            "catalogRowAtCheck": 43656,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The EdDSA function and encoding reference for the lab’s signatures."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.186-5",
+            "catalogId": "CL11487",
+            "catalogRowAtCheck": 35053,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-ssh-handshake",
@@ -3026,18 +3210,17 @@
     },
     {
       "repo": "crypto-lab-shamir-gate",
-      "commit": "00042cafdb4464518a3af2222a8ca0dce14faa06",
-      "doiCount": 3,
-      "paperCount": 3,
-      "functionalTests": 2,
+      "commit": "392914eb816fb2d3215a4873b008e298cf00d9df",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50806924509,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50943669854,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-shamir-gate/",
-      "liveCheckedUtc": "2026-12-21T13:08:30.237Z",
+      "liveCheckedUtc": "2026-12-22T01:23:47.571Z",
       "evidence": "evidence/shamir-gate-live.json",
       "papers": [
         {
@@ -3059,23 +3242,67 @@
           "catalogId": "CL18622",
           "title": "The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures",
           "year": 2024
+        },
+        {
+          "doi": "10.1007/BFb0053419",
+          "catalogId": "CL17433",
+          "title": "Visual cryptography",
+          "year": 1995
         }
       ],
-      "appPath": "demos/shamir-gate"
+      "appPath": "demos/shamir-gate",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:18:55.080139+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1145/359168.359176",
+            "catalogId": "CL3920",
+            "catalogRowAtCheck": 4178,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original polynomial secret-sharing construction."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-38D",
+            "catalogId": "CL11469",
+            "catalogRowAtCheck": 35035,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Normative authenticated-encryption specification for the AES-GCM split-key exhibit."
+          },
+          {
+            "doi": "10.17487/RFC9591",
+            "catalogId": "CL18622",
+            "catalogRowAtCheck": 43655,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Normative threshold-signing follow-on explicitly linked by this lab."
+          },
+          {
+            "doi": "10.1007/BFb0053419",
+            "catalogId": "CL17433",
+            "catalogRowAtCheck": 42368,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original visual-sharing construction directly implemented in the separate visual exhibit."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-sector-vault",
-      "commit": "773729bd6b8c1641580539498eaa43900753ae79",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "5c1628248b06154f6155d031c9799faf83ba04bc",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (vite) used Node22/npm10; runtime package versions and integrity pins preserved. Passive footer-order checks preserve the original scripture footer after the reading section; its existing verbatim assertion is unchanged.",
-      "deploymentRun": 50809161983,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50945634950,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-sector-vault/",
-      "liveCheckedUtc": "2026-12-21T13:28:56.020Z",
+      "liveCheckedUtc": "2026-12-22T01:37:56.344Z",
       "evidence": "evidence/sector-vault-live.json",
       "papers": [
         {
@@ -3097,8 +3324,52 @@
             "Recommendation for block cipher modes of operation :"
           ],
           "year": 2007
+        },
+        {
+          "doi": "10.1007/978-3-540-30539-2_2",
+          "catalogId": "CL15871",
+          "title": "Efficient Instantiations of Tweakable Blockciphers and Refinements to Modes OCB and PMAC",
+          "year": 2004
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:30:20.490015+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.SP.800-38E",
+            "catalogId": "CL11466",
+            "catalogRowAtCheck": 35032,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The original final NIST profile for the XTS-AES storage mode shown in the lab."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.197-upd1",
+            "catalogId": "CL11485",
+            "catalogRowAtCheck": 35051,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The updated AES standard defining the underlying block cipher."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-38D",
+            "catalogId": "CL11469",
+            "catalogRowAtCheck": 35035,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The GCM specification for the encrypted record layer."
+          },
+          {
+            "doi": "10.1007/978-3-540-30539-2_2",
+            "catalogId": "CL15871",
+            "catalogRowAtCheck": 40803,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Rogaway’s original XE/XEX constructions explain the tweakable-block foundation behind XTS. Read this for the XEX layer and SP 800-38E for the separate storage-mode profile; the paper does not specify the lab’s EME2 comparison."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-key-lifecycle",
@@ -3239,21 +3510,21 @@
     },
     {
       "repo": "crypto-lab-context-ward",
-      "commit": "89c1fa194c0f300b12026daccbcda9db576f3d47",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "3a68ecf1f64a5a6d7d1c64775af431c2dd66feb8",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
       "bibliographicNotes": [
         "RFC2104 catalog identity resolved by exact DOI and title to CL20103; the previously pending lookup is complete."
       ],
       "openBibliographicItems": [],
-      "deploymentRun": 50818073590,
+      "deploymentRun": 50944350303,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-context-ward/",
-      "liveCheckedUtc": "2026-12-21T14:07:49.141Z",
+      "liveCheckedUtc": "2026-12-22T01:29:18.179Z",
       "evidence": "evidence/context-ward-live.json",
       "papers": [
         {
@@ -3275,8 +3546,52 @@
           "catalogId": "CL20103",
           "title": "HMAC: Keyed-Hashing for Message Authentication",
           "year": 1997
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.180-4",
+          "catalogId": "CL18621",
+          "title": "Secure Hash Standard (SHS)",
+          "year": 2015
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:22:55.098361+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.17487/RFC8032",
+            "catalogId": "CL18623",
+            "catalogRowAtCheck": 43656,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The function reference for the signed envelopes."
+          },
+          {
+            "doi": "10.17487/RFC5869",
+            "catalogId": "CL18604",
+            "catalogRowAtCheck": 43637,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The extract-and-expand KDF used to derive purpose-specific keys."
+          },
+          {
+            "doi": "10.17487/RFC2104",
+            "catalogId": "CL20103",
+            "catalogRowAtCheck": 44903,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The keyed-hash authentication construction used with SHA-256."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Defines SHA-256, the digest used to bind segment content and history in the hash chain. Hashing alone does not identify an author or decide whether an agent should follow text; the HMAC, signature and application trust policy have separate roles."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-pqxdh-wire",
@@ -3502,19 +3817,97 @@
       ]
     },
     {
-      "repo": "crypto-lab-ratchet-wire",
-      "commit": "60bcb9e06adb30bf0dc6805f02b3007659409884",
-      "doiCount": 3,
+      "repo": "crypto-lab-rekey-relay",
+      "commit": "d0f7f7e04f386bd7df14264f82185e4d5b76d21d",
+      "doiCount": 4,
       "paperCount": 4,
-      "functionalTests": 13,
-      "browserTests": 6,
-      "browserScope": "Three viewport bibliography checks plus the original passive page-copy comparison in Chromium, Firefox and WebKit; full added citation/link assertions precede exclusion of only the new section.",
-      "validationNotes": "Build, synchronized reading and three scoped bibliography checks passed; full npm audit zero. Cryptographic code and scientific claims unchanged. Compatible development lock repair (ws) used Node22/npm10; runtime package versions and integrity pins preserved.",
-      "deploymentRun": 50811750893,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50944339145,
+      "deploymentConclusion": "success",
+      "codeqlConclusion": "success",
+      "url": "https://systemslibrarian.github.io/crypto-lab-rekey-relay/",
+      "liveCheckedUtc": "2026-12-22T01:29:18.283Z",
+      "evidence": "evidence/rekey-relay-live.json",
+      "papers": [
+        {
+          "doi": "10.1007/BFb0054122",
+          "catalogId": "CL15264",
+          "title": "Divertible protocols and atomic proxy cryptography",
+          "year": 1998
+        },
+        {
+          "doi": "10.1145/1127345.1127346",
+          "catalogId": "CL9818",
+          "title": "Improved proxy re-encryption schemes with applications to secure distributed storage",
+          "year": 2006
+        },
+        {
+          "doi": "10.17487/RFC5869",
+          "catalogId": "CL18604",
+          "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+          "year": 2010
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-38D",
+          "catalogId": "CL11469",
+          "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+          "year": 2007
+        }
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:22:54.928781+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/BFb0054122",
+            "catalogId": "CL15264",
+            "catalogRowAtCheck": 39666,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original construction reference for the first delegation example."
+          },
+          {
+            "doi": "10.1145/1127345.1127346",
+            "catalogId": "CL9818",
+            "catalogRowAtCheck": 10083,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The 2006 journal publication of the construction used by the second relay example."
+          },
+          {
+            "doi": "10.17487/RFC5869",
+            "catalogId": "CL18604",
+            "catalogRowAtCheck": 43637,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The specification for the HKDF-SHA-256 step in this lab’s hybrid text wrapper. The original proxy-re-encryption papers define the group-level delegation schemes; this KDF belongs to the exhibit’s separately described wrapper."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-38D",
+            "catalogId": "CL11469",
+            "catalogRowAtCheck": 35035,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The authenticated-encryption specification for the AES-256-GCM text wrapper used with both relay constructions. Read its IV and authentication requirements separately from the group-level re-encryption equations."
+          }
+        ]
+      }
+    },
+    {
+      "repo": "crypto-lab-ratchet-wire",
+      "commit": "7eddf2cf415cca7a4a515d66890014cb8bd37aa1",
+      "doiCount": 4,
+      "paperCount": 5,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50944365888,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-ratchet-wire/",
-      "liveCheckedUtc": "2026-12-21T13:37:12.592Z",
+      "liveCheckedUtc": "2026-12-22T01:30:41.615Z",
       "evidence": "evidence/ratchet-wire-live.json",
       "papers": [
         {
@@ -3536,9 +3929,53 @@
           "catalogId": "CL11489",
           "title": "Module-lattice-based key-encapsulation mechanism standard",
           "year": "2024"
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-38D",
+          "catalogId": "CL11469",
+          "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+          "year": 2007
         }
       ],
       "appPath": "ratchet-wire",
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:22:55.445280+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.17487/RFC7748",
+            "catalogId": "CL18696",
+            "catalogRowAtCheck": 43729,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The curve function used by the classical ratchet."
+          },
+          {
+            "doi": "10.17487/RFC5869",
+            "catalogId": "CL18604",
+            "catalogRowAtCheck": 43637,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The key-derivation function for the root and message-key chains."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.203",
+            "catalogId": "CL11489",
+            "catalogRowAtCheck": 35055,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The ML-KEM standard for the optional session setup; the ongoing message ratchet is separately scoped."
+          },
+          {
+            "doi": "10.6028/NIST.SP.800-38D",
+            "catalogId": "CL11469",
+            "catalogRowAtCheck": 35035,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The authenticated-encryption specification for the message layer’s AES-GCM ciphertext, associated data and tag. It complements the Double Ratchet state and key-derivation specifications, and does not by itself establish messenger interoperability."
+          }
+        ]
+      },
       "otherReferences": [
         {
           "identifier": null,
@@ -3667,17 +4104,17 @@
     },
     {
       "repo": "crypto-lab-attestation-gate",
-      "commit": "c9379aefdf922510badad450d407e5c05024800a",
-      "doiCount": 3,
-      "paperCount": 3,
-      "browserTests": 8,
-      "browserScope": "Three bibliography viewports, three passive footer-order viewports and the two original desktop/mobile page-landmark/footer tests.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50813886221,
+      "commit": "3d62e61d8a95a2a1e2b68716bd5a8287be84d8c7",
+      "doiCount": 4,
+      "paperCount": 4,
+      "browserTests": 3,
+      "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50945629508,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-attestation-gate/",
-      "liveCheckedUtc": "2026-12-21T13:49:58.132Z",
+      "liveCheckedUtc": "2026-12-22T01:39:50.990Z",
       "evidence": "evidence/attestation-gate-live.json",
       "papers": [
         {
@@ -3697,8 +4134,52 @@
           "catalogId": "CL18621",
           "title": "Secure hash standard",
           "year": "2015"
+        },
+        {
+          "doi": "10.17487/RFC6979",
+          "catalogId": "CL21398",
+          "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+          "year": 2013
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:30:20.398665+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.17487/RFC9334",
+            "catalogId": "CL27463",
+            "catalogRowAtCheck": 53342,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The architecture and terminology reference for attester, verifier and relying party roles."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.186-5",
+            "catalogId": "CL11487",
+            "catalogRowAtCheck": 35053,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The signature standard for the ECDSA component described by the lab."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The hash specification for measured-data digests."
+          },
+          {
+            "doi": "10.17487/RFC6979",
+            "catalogId": "CL21398",
+            "catalogRowAtCheck": 46198,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The deterministic ECDSA procedure used to make the quote-signature bytes reproducible. Read it alongside FIPS 186-5 and the lab’s explicit TPM model; repeatable signatures do not establish hardware-backed key protection."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-harvest-timeline",
@@ -3770,17 +4251,17 @@
     },
     {
       "repo": "crypto-lab-ipsec-ike",
-      "commit": "241f9ed8f01a41c4fe900b0ebe7cc6094b2c7e20",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "7c7be4bc67cb25a5fd35d3b0342716d32707acb6",
+      "doiCount": 7,
+      "paperCount": 7,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50813061342,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50945652008,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-ipsec-ike/",
-      "liveCheckedUtc": "2026-12-21T13:42:15.962Z",
+      "liveCheckedUtc": "2026-12-22T01:38:03.094Z",
       "evidence": "evidence/ipsec-ike-live.json",
       "papers": [
         {
@@ -3800,8 +4281,70 @@
           "catalogId": null,
           "title": "The Use of Galois/Counter Mode (GCM) in IPsec Encapsulating Security Payload (ESP)",
           "year": 2005
+        },
+        {
+          "doi": "10.6028/NIST.SP.800-38D",
+          "catalogId": "CL11469",
+          "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+          "year": 2007
+        },
+        {
+          "doi": "10.17487/RFC7748",
+          "catalogId": "CL18696",
+          "title": "Elliptic Curves for Security",
+          "year": 2016
+        },
+        {
+          "doi": "10.17487/RFC2104",
+          "catalogId": "CL20103",
+          "title": "HMAC: Keyed-Hashing for Message Authentication",
+          "year": 1997
+        },
+        {
+          "doi": "10.6028/NIST.FIPS.197-upd1",
+          "catalogId": "CL11485",
+          "title": "Advanced Encryption Standard (AES)",
+          "year": 2023
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:30:20.734850+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.6028/NIST.SP.800-38D",
+            "catalogId": "CL11469",
+            "catalogRowAtCheck": 35035,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The defining GCM construction behind the lab’s ESP encryption and authentication. RFC 4106 separately supplies the IPsec nonce and packet profile; this generic mode specification does not replace that profile."
+          },
+          {
+            "doi": "10.17487/RFC7748",
+            "catalogId": "CL18696",
+            "catalogRowAtCheck": 43729,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Specifies the X25519 function used by this lab’s bounded IKEv2 exchange. This is a component reference; the negotiated protocol and key schedule remain governed by IKEv2."
+          },
+          {
+            "doi": "10.17487/RFC2104",
+            "catalogId": "CL20103",
+            "catalogRowAtCheck": 44903,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Defines the HMAC construction instantiated with SHA-256 for the lab’s PRF and authentication calculations. IKEv2’s PRF+ schedule is specified by RFC 7296; it is separate from HKDF. The RFC’s historical hash examples are not the lab’s SHA-256 choice."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.197-upd1",
+            "catalogId": "CL11485",
+            "catalogRowAtCheck": 35051,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Defines AES-128, the block-cipher component of this lab’s AES-GCM-16/128 ESP suite. The GCM mode and the ESP packet profile are separate references above."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-tesla-broadcast",
@@ -3952,16 +4495,17 @@
     },
     {
       "repo": "crypto-lab-exposure-notification",
-      "commit": "e4dbc2926e0140313a9e4a79bcc8e679eb19baea",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "8ff83e0672cfb4b2f01d2fb920625992d62867bf",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50814370924,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50944354696,
       "deploymentConclusion": "success",
+      "codeqlConclusion": "No CodeQL workflow configured in the committed repository; no CodeQL pass claimed.",
       "url": "https://systemslibrarian.github.io/crypto-lab-exposure-notification/",
-      "liveCheckedUtc": "2026-12-21T13:50:04.408Z",
+      "liveCheckedUtc": "2026-12-22T01:29:24.272Z",
       "evidence": "evidence/exposure-notification-live.json",
       "papers": [
         {
@@ -3983,8 +4527,52 @@
           "catalogId": "CL18621",
           "title": "Secure hash standard",
           "year": "2015"
+        },
+        {
+          "doi": "10.17487/RFC2104",
+          "catalogId": "CL20103",
+          "title": "HMAC: Keyed-Hashing for Message Authentication",
+          "year": 1997
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:22:55.177804+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.17487/RFC5869",
+            "catalogId": "CL18604",
+            "catalogRowAtCheck": 43637,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The KDF reference for deriving protocol keys."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.197-upd1",
+            "catalogId": "CL11485",
+            "catalogRowAtCheck": 35051,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The block-cipher standard for identifier generation."
+          },
+          {
+            "doi": "10.6028/NIST.FIPS.180-4",
+            "catalogId": "CL18621",
+            "catalogRowAtCheck": 43654,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The hash-function standard for the SHA-256 component."
+          },
+          {
+            "doi": "10.17487/RFC2104",
+            "catalogId": "CL20103",
+            "catalogRowAtCheck": 44903,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Defines the keyed-hash construction used by the hand-written HKDF and the DP-3T pseudorandom-function step. This lab instantiates HMAC with SHA-256; the 1997 document’s historical MD5 examples are not the lab’s hash choice."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-world-hashes",
@@ -4024,17 +4612,17 @@
     },
     {
       "repo": "crypto-lab-reshare-circle",
-      "commit": "861204a28493b41b2b7007ad700b234ef33869ad",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "991903a577b75d2b1ae973325d0d39088d39eb4d",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50815352275,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50943685406,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-reshare-circle/",
-      "liveCheckedUtc": "2026-12-21T13:53:48.500Z",
+      "liveCheckedUtc": "2026-12-22T01:23:47.567Z",
       "evidence": "evidence/reshare-circle-live.json",
       "papers": [
         {
@@ -4054,8 +4642,52 @@
           "catalogId": "CL10115",
           "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
           "year": 1992
+        },
+        {
+          "doi": "10.1109/SFCS.1987.4",
+          "catalogId": "CL18417",
+          "title": "A practical scheme for non-interactive verifiable secret sharing",
+          "year": 1987
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:18:55.935505+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1007/3-540-44750-4_27",
+            "catalogId": "CL14518",
+            "catalogRowAtCheck": 38585,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original proactive-refresh construction demonstrated by this lab."
+          },
+          {
+            "doi": "10.1145/359168.359176",
+            "catalogId": "CL3920",
+            "catalogRowAtCheck": 4178,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original polynomial-sharing foundation reused by refresh."
+          },
+          {
+            "doi": "10.1007/3-540-46766-1_9",
+            "catalogId": "CL10115",
+            "catalogRowAtCheck": 10380,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original blinded-commitment construction for comparing verifiable sharing choices."
+          },
+          {
+            "doi": "10.1109/SFCS.1987.4",
+            "catalogId": "CL18417",
+            "catalogRowAtCheck": 43401,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original commitment and verification layer used by each refresh dealing."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-ntru-classic",
@@ -4082,18 +4714,17 @@
     },
     {
       "repo": "crypto-lab-vss-gate",
-      "commit": "818c06b872184fc003ebe6fb47b8d16e66704f38",
-      "doiCount": 3,
-      "paperCount": 3,
-      "functionalTests": 2,
+      "commit": "29a6bff5bb63a27cc4d31a3a65febd7c84c35c92",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Build, synchronized reading output and three viewport bibliography checks passed; full npm audit zero. Existing cryptographic code, research claims and Challenge exercises unchanged.",
-      "deploymentRun": 50815063081,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; publication and CodeQL workflows succeeded. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50943678565,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-vss-gate/",
-      "liveCheckedUtc": "2026-12-21T13:51:48.511Z",
+      "liveCheckedUtc": "2026-12-22T01:23:47.584Z",
       "evidence": "evidence/vss-gate-live.json",
       "papers": [
         {
@@ -4113,8 +4744,52 @@
           "catalogId": "CL3920",
           "title": "How to share a secret",
           "year": 1979
+        },
+        {
+          "doi": "10.1007/3-540-44750-4_27",
+          "catalogId": "CL14518",
+          "title": "Proactive Secret Sharing Or: How to Cope With Perpetual Leakage",
+          "year": 1995
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:18:55.718152+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1109/SFCS.1987.4",
+            "catalogId": "CL18417",
+            "catalogRowAtCheck": 43401,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original Feldman construction implemented by this lab."
+          },
+          {
+            "doi": "10.1007/3-540-46766-1_9",
+            "catalogId": "CL10115",
+            "catalogRowAtCheck": 10380,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original Pedersen construction implemented by this lab."
+          },
+          {
+            "doi": "10.1145/359168.359176",
+            "catalogId": "CL3920",
+            "catalogRowAtCheck": 4178,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Original secret-sharing foundation on which both verification schemes build."
+          },
+          {
+            "doi": "10.1007/3-540-44750-4_27",
+            "catalogId": "CL14518",
+            "catalogRowAtCheck": 38585,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Foundational proactive-maintenance application for the lab’s linked learning path."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-ibe-gate",
@@ -4465,17 +5140,17 @@
     },
     {
       "repo": "crypto-lab-sphinx-mix",
-      "commit": "7117159b92a299bbbcb1cd0ad05f8730b53f4255",
-      "doiCount": 3,
-      "paperCount": 3,
+      "commit": "615c2f772877ee16150342a41a56b9e1e4fbc0af",
+      "doiCount": 4,
+      "paperCount": 4,
       "browserTests": 3,
       "browserScope": "Bibliography-only WCAG A/AA and source/link parity at 1280,390,320px.",
-      "validationNotes": "Bibliography build and three viewport source/link, WCAG and reflow checks passed again after the upstream dependency update 7117159. No cryptographic code or research claim changes authored in this reading-maintenance work.",
-      "deploymentRun": 50818609120,
+      "validationNotes": "Directly relevant implementation and protocol references added. Publisher and Crossref metadata verified. Build, reading synchronization and passive bibliography checks passed locally and live at three widths. Served HTML and entry JS/CSS match the tested build; configured publication and static-analysis workflows succeeded where present. No cryptographic experiment or network protocol exercise driven by the bibliography checks.",
+      "deploymentRun": 50944345057,
       "deploymentConclusion": "success",
       "codeqlConclusion": "success",
       "url": "https://systemslibrarian.github.io/crypto-lab-sphinx-mix/",
-      "liveCheckedUtc": "2026-12-21T14:13:48.380Z",
+      "liveCheckedUtc": "2026-12-22T01:29:18.267Z",
       "evidence": "evidence/sphinx-mix-live.json",
       "papers": [
         {
@@ -4495,8 +5170,52 @@
           "catalogId": "CL20103",
           "title": "HMAC: Keyed-Hashing for Message Authentication",
           "year": 1997
+        },
+        {
+          "doi": "10.17487/RFC8439",
+          "catalogId": "CL18605",
+          "title": "ChaCha20 and Poly1305 for IETF Protocols",
+          "year": 2018
         }
-      ]
+      ],
+      "catalogSelection": {
+        "checkedUtc": "2026-12-22T01:22:55.018803+00:00",
+        "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+        "records": [
+          {
+            "doi": "10.1109/sp.2009.15",
+            "catalogId": "CL303",
+            "catalogRowAtCheck": 411,
+            "catalogReviewStatusAtCheck": "Read",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The original IEEE conference paper describing the mix packet format."
+          },
+          {
+            "doi": "10.17487/RFC9496",
+            "catalogId": "CL18998",
+            "catalogRowAtCheck": 44031,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The group and encoding specification used by this implementation."
+          },
+          {
+            "doi": "10.17487/RFC2104",
+            "catalogId": "CL20103",
+            "catalogRowAtCheck": 44903,
+            "catalogReviewStatusAtCheck": "Not reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "The keyed-hash authentication specification."
+          },
+          {
+            "doi": "10.17487/RFC8439",
+            "catalogId": "CL18605",
+            "catalogRowAtCheck": 43638,
+            "catalogReviewStatusAtCheck": "Reviewed",
+            "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+            "selectionReason": "Section 2.3 specifies the ChaCha20 block and stream function used for routing blocks and filler in this teaching profile. The lab’s HMAC and LIONESS payload construction are separately described; it does not use the RFC’s combined ChaCha20-Poly1305 AEAD profile."
+          }
+        ]
+      }
     },
     {
       "repo": "crypto-lab-accumulator",
@@ -7069,12 +7788,6 @@
       "commit": "b54d2a751619d45d036bdb064d634c9b0b965a72",
       "status": "blocked-by-existing-copy-snapshot",
       "blocker": "The original visible-copy snapshot fails on both the pre-reading parent 4063df7c4673a97f9cda50f7f16852193c5a6985 and current page after the new section is excluded: normalized visible text is identical (SHA256 6af079deb972ec233e573937a0d5b7ad0669d4fc5f740d17788a17a59b28a98b), differing from the saved 5a40d79d7d113046ac6bb27dcd4819aaf56aff29e70f6e7edc104ccb53d2fd05. Existing fixture remains unchanged."
-    },
-    {
-      "repo": "crypto-lab-rekey-relay",
-      "commit": "c91143e48fd3722f85c36487d95e94f172236c04",
-      "status": "blocked-by-existing-challenge-gate",
-      "blocker": "Existing claims gate fails expecting RETIRED after editing an unencrypted initial message. No student exercise or related cryptographic gate changes made."
     },
     {
       "repo": "crypto-lab-hybrid-guide",

@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:42:15.962Z",
+  "checkedUtc": "2026-12-22T01:38:03.094Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-ipsec-ike/",
   "filesMatched": 3,
-  "htmlSha256": "459654f550c9c5de0695503d2ad80c898bfd8ecb4c7719d5ec527bf3f19c0496",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-ipsec-ike/assets/index-CEcNh8-g.js",
+      "sha256": "534ab4a0c1bce40a9365c85ef3237c43429811cc35203a9c83d5240e2b0734c5"
+    },
+    {
+      "path": "/crypto-lab-ipsec-ike/assets/index-uSLb9xYI.css",
+      "sha256": "b9b46716e44fe031893e47fa0e1379a5ac19390979b90209aa8094cf18bf9755"
+    }
+  ],
+  "htmlSha256": "c634ec68e23b889ff9f925c3ac4ec72b2d87340507a5db182363c011f367ee97",
+  "doiCount": 7,
   "widths": [
     {
       "width": 1280,

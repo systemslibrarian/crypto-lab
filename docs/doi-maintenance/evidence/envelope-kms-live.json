@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:37:33.189Z",
+  "checkedUtc": "2026-12-22T01:36:36.069Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-envelope-kms/",
   "filesMatched": 3,
-  "htmlSha256": "1d9c17402130f3a6ca7ea51591b8c410efa3b687ff9c5180178d8dae71146084",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-envelope-kms/assets/index-D_UQZRSu.js",
+      "sha256": "dbbc6bc76caaaf65b311e86801e9a07b2d9ee291242bae72960a880678080092"
+    },
+    {
+      "path": "/crypto-lab-envelope-kms/assets/index-Dlbx6RGP.css",
+      "sha256": "b85575b2512e61615bdb3fe449a6b22adf4f58138bbdd1101f8daa1a6945fbd9"
+    }
+  ],
+  "htmlSha256": "cbe859f7f2267fd5925ea089c31b38794b578e12c4ef54fe827aaa7a36d1dea3",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

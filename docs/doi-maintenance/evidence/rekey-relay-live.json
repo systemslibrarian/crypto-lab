@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-22T01:29:18.283Z",
+  "url": "https://systemslibrarian.github.io/crypto-lab-rekey-relay/",
+  "filesMatched": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-rekey-relay/assets/index-PwbLXK1H.js",
+      "sha256": "f677dfc1224f0004f61ac6730a30ae127bd0abac0ae2fb93d2fe249c7ec44133"
+    },
+    {
+      "path": "/crypto-lab-rekey-relay/assets/index-BF8Z8U-d.css",
+      "sha256": "c28bf38fd617bba9ae5ea384f975be62c780630779f2fead8898508fbf99425f"
+    }
+  ],
+  "htmlSha256": "17ff82b35c50bfbc51c388ad8c9c0ecfb2106d6df69ddef104767653f89e9587",
+  "doiCount": 4,
+  "widths": [
+    {
+      "width": 1280,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 390,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    },
+    {
+      "width": 320,
+      "visible": true,
+      "outsideMain": true,
+      "noOverflow": true,
+      "doiLinksMatch": true
+    }
+  ]
+}

@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:48:43.517Z",
+  "checkedUtc": "2026-12-22T02:51:56.981Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-paillier-gate/",
   "filesMatched": 3,
-  "htmlSha256": "b6650e793d01eaf4f0271ecaebbf52247ae7be26baaa8dbbbaed006789f30c16",
-  "doiCount": 1,
+  "assets": [
+    {
+      "path": "/crypto-lab-paillier-gate/assets/index-BU2PFhnP.js",
+      "sha256": "0ea0b4aba248569a39c79d6a2cebc6bce9c88a282804ff3eb4320ad6eef2c36a"
+    },
+    {
+      "path": "/crypto-lab-paillier-gate/assets/index-C1eg7T44.css",
+      "sha256": "7a9fb1e5a4db625942c703995a162c8f3eae6f6210f6985b8e90e369f323f463"
+    }
+  ],
+  "htmlSha256": "1d7905a271a0558379a65aad57d177d3d28829f702531ab1ce4c85765ae201fc",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

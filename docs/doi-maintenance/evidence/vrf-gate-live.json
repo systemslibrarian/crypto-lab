@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:48:19.437Z",
+  "checkedUtc": "2026-12-22T01:59:16.014Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/",
   "filesMatched": 3,
-  "htmlSha256": "a1b367a65c83ac86a16ad727937a16bc6ba615dc9ae257fecde76e7c50afbf4f",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-vrf-gate/assets/index-CHFyPuX6.js",
+      "sha256": "500baa1e3fbe8f19d57c037ccb3c71988a0b923e7d4b24a70da775a0799387a3"
+    },
+    {
+      "path": "/crypto-lab-vrf-gate/assets/index-DyHTNYRm.css",
+      "sha256": "8d12502f4715fe1bda15261fb57c3fb3adfa1a4e834f7d10f3e3105875605e2f"
+    }
+  ],
+  "htmlSha256": "33e88b72c3ff10ac673cf61f2e9ec43eda8f0750bde69527759a9eb6a95cdbca",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

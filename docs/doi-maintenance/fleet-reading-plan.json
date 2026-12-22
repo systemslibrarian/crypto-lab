@@ -1,5 +1,5 @@
 {
-  "updatedUtc": "2026-12-22T01:43:52.874568+00:00",
+  "updatedUtc": "2026-12-22T02:52:50.425315+00:00",
   "scope": "Visible Further reading coverage across all 271 standalone labs, including labs without a new Challenge. Work is limited to bibliographic verification of defining constructions, standards, secure implementation and interface work. A bibliography update does not certify attack-related research claims or complete the rollout literature/Accuracy gates.",
   "denominator": 271,
   "sourceManifestBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
@@ -743,7 +743,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-lms-ledger/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "ba14079f5c5339a387f0e839527e7e30fc9da628",
+      "referenceUpdateCommit": "94ef48788c967c73d246370af3640f6f16344dd3",
       "hold": null
     },
     {
@@ -752,7 +752,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-lms-xmss/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "87a0a6df7a2385f476fbc3799aaf68857b1ef324",
+      "referenceUpdateCommit": "08e76cb7429ce8fff85819261efc9157d86eebd7",
       "hold": null
     },
     {
@@ -833,7 +833,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-mpcith-sign/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "6d292a6a30f5fee21d9105bd7b83b0b4e9c2be0f",
+      "referenceUpdateCommit": "61783b5681508eaca96e9cd889ad3b03f0a529c5",
       "hold": null
     },
     {
@@ -916,7 +916,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-opaque-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "8a642c114e0c234858d693413275ce25934c7e2e",
+      "referenceUpdateCommit": "750dafb651908cc9aa1ded27e154b131e7ee8592",
       "hold": null
     },
     {
@@ -943,7 +943,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-paillier-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "d9839d2e9725aec06f645db76172fb6a1f254ad7",
+      "referenceUpdateCommit": "e8e2ae6631dcbacc9d78c84a36aa9c76ba845dac",
       "hold": null
     },
     {
@@ -988,7 +988,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-poly1305-mac/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "b46019946f2d63a127776db47e3e7f70eadd9cd3",
+      "referenceUpdateCommit": "1235beb7f998bd58962b054329ac3dcc38aff62b",
       "hold": null
     },
     {
@@ -1024,7 +1024,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-psi-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "b7b8c7a97c525723d48630e3edf554f393b5fa03",
+      "referenceUpdateCommit": "3f975428ed98d157ec2b12c39e49b27a83c29165",
       "hold": null
     },
     {
@@ -1142,7 +1142,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "c813245ce11e7f44ba846e1640ab028f6b92afae",
+      "referenceUpdateCommit": "a99ea521693e89669252bc3de5bb248e942cd338",
       "hold": null
     },
     {
@@ -1260,7 +1260,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-vrf-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "0e6b436a01f62f4c9f2fd7605a4b4abec16ab17e",
+      "referenceUpdateCommit": "62170c99622a29b569da64789f2341943fa8c200",
       "hold": null
     },
     {
@@ -1287,7 +1287,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-world-hashes/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "1c3868b562202c5bb81d7e7bc01ba7bfd90ffd9b",
+      "referenceUpdateCommit": "08f9961da1b0c2ba3d3c7b1e8cf8fc15832dba16",
       "hold": null
     },
     {
@@ -1577,7 +1577,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-blind-sign/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "190ed614e87e3b08706029c187bd1f65ee4daeb0",
+      "referenceUpdateCommit": "c5bd7d6388d8077acd7bf201e35d701884e6046c",
       "hold": null
     },
     {
@@ -1640,7 +1640,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-fhe-arena/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "ae531b272ba24e398b306e1c835a8b15ba72a545",
+      "referenceUpdateCommit": "f5e3a89d367fd3e04c5717499f0aaed9a59acbae",
       "hold": null
     },
     {
@@ -1694,7 +1694,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-hybrid-sign/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "074f915fdd2f6d1aaa3007126903d27f67491056",
+      "referenceUpdateCommit": "35129140c16d1aaf683f67742b95245d3d091a35",
       "hold": null
     },
     {
@@ -1712,7 +1712,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ibe-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "5d79b825ebe6e3aaa6bbd6d48caa2695efba774f",
+      "referenceUpdateCommit": "f301671178a71dd9d26ce17a03a92e4661e06a47",
       "hold": null
     },
     {
@@ -1793,7 +1793,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-quantum-entropy/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "6603232656b42ca2cc9bd5a552b8b610c23880ab",
+      "referenceUpdateCommit": "3c92aa0738c34ac671f2fd1cc1e896a8fd04a87e",
       "hold": null
     },
     {
@@ -1838,7 +1838,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-ssh-handshake/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "8eb994820e975dee5a36868cd47b5bb1cb93cc32",
+      "referenceUpdateCommit": "3a10679597363a3707a25c294653634e1bab6538",
       "hold": null
     },
     {
@@ -1857,7 +1857,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "ae23da59a9b349c1d746215ba80b7081ea44d551",
+      "referenceUpdateCommit": "d2c8964d20f94ebef836f1fb5a6363376554bd40",
       "hold": null
     },
     {
@@ -1893,7 +1893,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "e4bee689db66953d594fcfb76909aa1a7f06a408",
+      "referenceUpdateCommit": "65c226d24f0550109511e5fdb6e5e70d94282e8c",
       "hold": null
     },
     {
@@ -1956,7 +1956,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-blind-oracle/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "21a29db03137dc8ad6d86f23e9016d97d6f45208",
+      "referenceUpdateCommit": "f389761d3a2179aacb1373cdb76edc8df8591f07",
       "hold": null
     },
     {
@@ -1974,7 +1974,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-bulletproofs/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "db234d71214ed7f9ec3358275a7345cbd28f246a",
+      "referenceUpdateCommit": "5d0f48c8f48e0aaf7a049429acd61f4dc3fe7fe3",
       "hold": null
     },
     {
@@ -2010,7 +2010,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-credential-veil/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "072422497d25106cd5cb29b32d967a583cffd621",
+      "referenceUpdateCommit": "f94e4fae12292bc1bbd8e4eedaaa5b69c9ade327",
       "hold": null
     },
     {
@@ -2019,7 +2019,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-curve448/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "609bcc3838ba61de48879eb3823fec6e50348c1a",
+      "referenceUpdateCommit": "dc01c6299d226476682000669622504d1d5d4756",
       "hold": null
     },
     {
@@ -2083,7 +2083,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-hqc-vault/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "27e93d1c7780a8b53dac0148a0b5f9d89b1cf5d0",
+      "referenceUpdateCommit": "50b0468d47c53d87bdf703089061951a5cff3862",
       "hold": null
     },
     {
@@ -2128,7 +2128,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-iron-serpent/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "ea8ee2cf4fdbf6db5254644dc6758d4848608be1",
+      "referenceUpdateCommit": "628321b1f6c5822812745e97d05cbd452c612e32",
       "hold": null
     },
     {
@@ -2165,7 +2165,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-kmac-gate/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "f564db2b5f5bfda11ee9824d8ce46a248afef189",
+      "referenceUpdateCommit": "8a60443c556704259b4fde83656fcda9ab5743af",
       "hold": null
     },
     {
@@ -2183,7 +2183,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-kyber-vault/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "35decd2afa30fc7fc95d786fff22a469ed7b23b4",
+      "referenceUpdateCommit": "3e63544ded08558816fd22395a05faf42043853c",
       "hold": null
     },
     {
@@ -2201,7 +2201,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-lightweight-bench/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "fd6a79d74b108e9694fc4a01a6b50b7f672b1222",
+      "referenceUpdateCommit": "8733b5150cab99a3a83c38ed7b4ea40b8c21d64a",
       "hold": null
     },
     {
@@ -2273,7 +2273,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-pq-chooser/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "be70464bed409e4eb3ad14c92629780b4995d731",
+      "referenceUpdateCommit": "f704dba0c589cb5985218c9e3b72b1e56a092bb3",
       "hold": null
     },
     {
@@ -2327,7 +2327,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-quic-packet/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "847ab245e4d4e2941e75ed78effa4d30d0f6d879",
+      "referenceUpdateCommit": "b04b6336ad222b485aaf0590ca9717951268fdec",
       "hold": null
     },
     {
@@ -2437,7 +2437,7 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-zk-arena/",
       "readingWorkState": "reference-update-live-verified",
       "rolloutReadingState": "planned",
-      "referenceUpdateCommit": "71ddb966df7a2ca7005108bf1504f90116501d9a",
+      "referenceUpdateCommit": "1bc7dee45f20e306242ec4d174b0023b31dd49f1",
       "hold": null
     },
     {

@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:49:00.283Z",
+  "checkedUtc": "2026-12-22T01:56:37.103Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-opaque-gate/",
   "filesMatched": 3,
-  "htmlSha256": "748e884ce16a80e260c7cb89ab3dd047b90dd225bb1d4780d0fa54f461159165",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-opaque-gate/assets/index-DiWzIGq_.js",
+      "sha256": "77149f31210605c38163f4b193ee50ad63442fc80c5114339631826c311cfb82"
+    },
+    {
+      "path": "/crypto-lab-opaque-gate/assets/index-Ble3fswS.css",
+      "sha256": "2189f645a80d1bd75d08cb99a7b5be6d218ef711533d693b8cb40e773ce29e32"
+    }
+  ],
+  "htmlSha256": "c181dc32455bf0c1c91f0425b31366f35f4946d3f4ece117bc2764aa7d9a69db",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

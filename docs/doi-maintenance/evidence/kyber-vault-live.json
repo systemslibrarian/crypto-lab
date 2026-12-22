@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T02:49:02.285Z",
+  "checkedUtc": "2026-12-22T01:42:28.055Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-kyber-vault/",
   "filesMatched": 3,
-  "htmlSha256": "99c62a2eebbf50c9fe5683b69c3a33030af7e04244339d2a21e121524e28c116",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-kyber-vault/assets/index-DI-3zIUz.js",
+      "sha256": "23e3c553fe6db270872ae9a7aacbb9f573c2d25880858dcb0f6e4e58e95c1874"
+    },
+    {
+      "path": "/crypto-lab-kyber-vault/assets/index-CAMaWvAY.css",
+      "sha256": "32fc0f45ccc9609c24d2d9bd46a03f817e5b5913c6b6abbe28b72cd7f18adf8f"
+    }
+  ],
+  "htmlSha256": "303282653a9469ff0d10e37b72494ea28968f6f0646230f1b2e12fd31f9afffb",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

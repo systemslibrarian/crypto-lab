@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T11:17:33.994Z",
+  "checkedUtc": "2026-12-22T02:32:55.014Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-iron-serpent/",
   "filesMatched": 3,
-  "htmlSha256": "5932cb96f3e5321f4f71e41ed6090d02556bbb8d672b68df20faefcb263c4833",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-iron-serpent/assets/index-Bh_IyTKf.js",
+      "sha256": "b443e6ba9513a71d22198a3f0f917eb989a9d03da994a0aed47b007a96844ada"
+    },
+    {
+      "path": "/crypto-lab-iron-serpent/assets/index-DJj_qHNV.css",
+      "sha256": "7cde8b2d419f5eace16cd16f8cd07685198fd42680f4d2c6f5acfa265d7fbc23"
+    }
+  ],
+  "htmlSha256": "74346eae1c3a05584fd5dd9541a1f7bf43a8ab62f9f03fbb075a79dc36838fa2",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

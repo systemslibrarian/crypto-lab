@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:26:58.550Z",
+  "checkedUtc": "2026-12-22T02:16:07.486Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-psi-gate/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "78c73c3fae433f163a51b3a865ac43a6c505724d21da3947ada23c57922b9f2c"
     }
   ],
-  "htmlSha256": "bdfff670c66addf43d6e4d3bd932aad5a87ae2a2721f38b456f5ab96035d0a32",
-  "doiCount": 2,
+  "htmlSha256": "813214b6521b6c473a56336fb01f3e2f1f7e4f1c11bbfbda99c1a65a3a42c6d4",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T00:31:57.289Z",
+  "checkedUtc": "2026-12-22T02:34:33.910Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-kmac-gate/",
   "filesMatched": 3,
-  "htmlSha256": "9124e97fa06179a60b07b77a62da481f8c34d004fbd3b5777ee1b3a3c32270b9",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-kmac-gate/assets/index-B0Q80gJ-.js",
+      "sha256": "a4b3a2139c6ef28eb0043c5ad4eea6a7ac2c9691fb2f4bd6e459b3a065bc1f7c"
+    },
+    {
+      "path": "/crypto-lab-kmac-gate/assets/index-DBc2al2-.css",
+      "sha256": "9907dab34240903b6aa45e9e332b50e8b1a85560377a8910ab7edf0730436eed"
+    }
+  ],
+  "htmlSha256": "bb2ba561fe6fc084563e18f0968665d39d51a2d154b97e6f18f9673ef5055dcf",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

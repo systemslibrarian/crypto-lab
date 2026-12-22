@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T11:01:50.649Z",
+  "checkedUtc": "2026-12-22T02:16:07.479Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-bulletproofs/",
   "filesMatched": 3,
-  "htmlSha256": "e8d44df6deed7636f394c0d8d18cd12bab144e8e71e33b0bd839aa47725aae8a",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-bulletproofs/assets/index-DmLFL9AD.js",
+      "sha256": "791e760f420a97f004ab65df94658fd7c4cf22530ea5c19730369f524765d3c5"
+    },
+    {
+      "path": "/crypto-lab-bulletproofs/assets/index-C4Ywokso.css",
+      "sha256": "3cd41d8a98cad90ffd7f96ccc408a28163dfea347826db6fa4aaf248ffbb08f2"
+    }
+  ],
+  "htmlSha256": "4d221ed1d0398a5816dfd782c083d9b1baf3376eff78ec6e6276dda653560e52",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

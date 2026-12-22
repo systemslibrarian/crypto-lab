@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T00:41:03.286Z",
+  "checkedUtc": "2026-12-22T02:34:34.896Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-curve448/",
   "filesMatched": 3,
-  "htmlSha256": "25a3f8bcd8267725d22e5105da3f7f3ecc6404625f56736aacf1ef87b591e7f6",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-curve448/assets/index-BOyFYdMP.js",
+      "sha256": "ee0e365a805eb7b4da94d315bf326b4c86e84cf4cd979ec62d06b7ae718b04e1"
+    },
+    {
+      "path": "/crypto-lab-curve448/assets/index-IJzeImz6.css",
+      "sha256": "5fbc259fd6c5a86fffbd736ac6a2551873f18f0330b6135839eaf689554971e4"
+    }
+  ],
+  "htmlSha256": "8c71d4b41c997c830fd4f43c48981e219f309c7485ad026833659ca6c4cdafb3",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

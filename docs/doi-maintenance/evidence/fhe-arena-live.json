@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:16:36.199Z",
+  "checkedUtc": "2026-12-22T02:00:25.927Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-fhe-arena/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "89afa6d3cf00fee861587ed7878a086326aef65fed18e63206c0458cfe327fdb"
     }
   ],
-  "htmlSha256": "d58dc5706a13fc1795a9eacfc0efcadaa71f3e1dd4f0e10161fa687131f5fa42",
-  "doiCount": 1,
+  "htmlSha256": "74fc91a7122bfe8a19a6b6840b403a68fca7b3427229beaf64879a43716da9ef",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

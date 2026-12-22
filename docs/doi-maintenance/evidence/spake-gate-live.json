@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:50:53.027Z",
+  "checkedUtc": "2026-12-22T01:56:37.094Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-spake-gate/",
   "filesMatched": 3,
-  "htmlSha256": "f5ebe6e52e709020a79796557b7d7f114e154cffe0240542781398849eb11025",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-spake-gate/assets/index-BSFLxu2M.js",
+      "sha256": "b765e752723c717b25a989ea53742c113c33a1ff2ec9ceeb246fa127c3c1d0af"
+    },
+    {
+      "path": "/crypto-lab-spake-gate/assets/index-DWs_YJzp.css",
+      "sha256": "241fc8c8be97e8964d8237bd101cbf05771f507d15a15440bc85bcb24b98c16a"
+    }
+  ],
+  "htmlSha256": "10e7d7833cc528204f709af27d4d8424f834b7b46d6e30d1d15c19c491e9c1f6",
+  "doiCount": 5,
   "widths": [
     {
       "width": 1280,

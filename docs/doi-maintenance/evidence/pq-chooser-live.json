@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T01:08:36.600Z",
+  "checkedUtc": "2026-12-22T02:40:32.294Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-pq-chooser/",
   "filesMatched": 3,
-  "htmlSha256": "1f042c5f3cf2a100583154fc15237049d5b1511fdc726c4d552fe127d22a8139",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-pq-chooser/assets/index-C44hUtAb.js",
+      "sha256": "d03d2529145ebd5ef6ea5ef995ed5e36d024bb6bded48fd1e67c086ba0b67354"
+    },
+    {
+      "path": "/crypto-lab-pq-chooser/assets/index-BHZKOsj9.css",
+      "sha256": "c9b1dc6a7db081537b0a55689951338b37326c881d0f86fa3d4021fba2767d51"
+    }
+  ],
+  "htmlSha256": "cbe9986ce967f2c5f1988865e97617b4049d512563c7efc4cbead16eddedb787",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

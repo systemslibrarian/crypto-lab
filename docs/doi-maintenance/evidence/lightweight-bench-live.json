@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T11:44:12.189Z",
+  "checkedUtc": "2026-12-22T01:56:51.492Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-lightweight-bench/",
   "filesMatched": 3,
-  "htmlSha256": "b537df93d5e3ee6b82b9bf67bb8146b2a4e3b21b5119880c9168aa7b2ee92288",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-lightweight-bench/assets/index-B_j6UZVY.js",
+      "sha256": "7c4f132ab29603d2867a49bce93b1aa0c28ca28acd59a1de564ec23b7ddbf185"
+    },
+    {
+      "path": "/crypto-lab-lightweight-bench/assets/index-CinV6X4M.css",
+      "sha256": "39fd6b1a51b18aa28def757e277c24ff08d531f03c07ce1f7fc28fae0ebe0ca7"
+    }
+  ],
+  "htmlSha256": "d259f5c99ca08c3464db031f2f64db7452c752ad07adfd0627b6b3075b4e63b1",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

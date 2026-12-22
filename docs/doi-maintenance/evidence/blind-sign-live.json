@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:08:24.412Z",
+  "checkedUtc": "2026-12-22T01:56:37.098Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-blind-sign/",
   "filesMatched": 3,
-  "htmlSha256": "146982633b0aa45c5aa651212b03b97f7c81cffb483cdf5d756b04638a28fb27",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-blind-sign/assets/index-gQXLb91w.js",
+      "sha256": "a5eed8cf4cd9fb9eca2d9ff50f8b0e7e06f26db3647ce0f20541188895963b19"
+    },
+    {
+      "path": "/crypto-lab-blind-sign/assets/index-CnShmiYo.css",
+      "sha256": "6db5688cff18616d83ccba431581b93ca3e02e895a55d06c2b4bdb509f5154f7"
+    }
+  ],
+  "htmlSha256": "b18dd521f48c25c8c5110ac6522e23a1456dcd20234f1e34fef634711e517d0b",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

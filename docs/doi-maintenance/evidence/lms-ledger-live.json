@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T12:23:34.349Z",
+  "checkedUtc": "2026-12-22T01:42:28.050Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-lms-ledger/",
   "filesMatched": 3,
-  "htmlSha256": "f6acad2cb6fb55a8e3990f9dc3beafe5ecc8f604839df845e4e3328b1dc67c59",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-lms-ledger/assets/index-BCEM2cii.js",
+      "sha256": "5059c33543eccca537ef69bee9b805af3e3868035cd6a92f44226e73e2bf1627"
+    },
+    {
+      "path": "/crypto-lab-lms-ledger/assets/index-LIpYh_9O.css",
+      "sha256": "1153d298a318dbd690c9c65b1fde86f109a72fb455b3121c3c19a771df7e7255"
+    }
+  ],
+  "htmlSha256": "96379ef9aad5687754dc51488f5c98f677be877c064df02f3f4a4cb6a27cd92e",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:54:57.378Z",
+  "checkedUtc": "2026-12-22T02:32:41.619Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-mpcith-sign/",
   "filesMatched": 3,
-  "htmlSha256": "5a2cfe61df65e9ee86c6c8da389444561c670f7db43f9a65e65daf7144922c0a",
-  "doiCount": 2,
+  "assets": [
+    {
+      "path": "/crypto-lab-mpcith-sign/assets/index-DDszdja_.js",
+      "sha256": "4449aa603802df0bfae0bf1a6fa580bbbaff6f90e0b9a4ffedb1c1c5c477a06c"
+    },
+    {
+      "path": "/crypto-lab-mpcith-sign/assets/index-EXBpV6A9.css",
+      "sha256": "f96efb7598fa86649aec298c35e82ced069801489bcafc138e0242bbf35c9890"
+    }
+  ],
+  "htmlSha256": "5e8620944c56cc58b9ffc5c7f913f097283df616603b7f8c345cd9396b8bc706",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:13:03.915Z",
+  "checkedUtc": "2026-12-22T01:42:34.712Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-quantum-entropy/",
   "filesMatched": 3,
-  "htmlSha256": "3a789b6eaaad45545e62dc7d97bb8466c8cd5a425bfddec9939b29fbcccc5f9a",
-  "doiCount": 3,
+  "assets": [
+    {
+      "path": "/crypto-lab-quantum-entropy/assets/index-hA7etAu8.js",
+      "sha256": "162fd79f8b4908a73406ca23eae25530101d7edf56335a05db8f8291374a488e"
+    },
+    {
+      "path": "/crypto-lab-quantum-entropy/assets/index-C6bjgXtL.css",
+      "sha256": "8e7906ca4f78a0ad11697abef28e35749c32ee7676687e324ec2cb7a92c181b0"
+    }
+  ],
+  "htmlSha256": "c4f087db32f3c3a56a49f8bbb33d1d71f531cb66aa8cd22ea405ce74f454a6a4",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

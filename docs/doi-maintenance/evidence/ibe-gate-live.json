@@ -1,9 +1,19 @@
 {
-  "checkedUtc": "2026-12-21T13:53:35.930Z",
+  "checkedUtc": "2026-12-22T02:51:06.315Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-ibe-gate/",
   "filesMatched": 3,
-  "htmlSha256": "76bb6baa5bff8cb7a5938139eb6cce80f7817af003c30d6a918978dc743b4068",
-  "doiCount": 1,
+  "assets": [
+    {
+      "path": "/crypto-lab-ibe-gate/assets/index-D3jkUusF.js",
+      "sha256": "08f4d0605c1a578081cbff4bdfba381ec5362a7907f5df7713bcd3b739a80126"
+    },
+    {
+      "path": "/crypto-lab-ibe-gate/assets/index-CR7ElA0q.css",
+      "sha256": "f5a41f73e40477187c68f362688345f89aa7c80a0f0d3d41695280460da7f398"
+    }
+  ],
+  "htmlSha256": "da04bd96fbdb71107745626b619613438a06e1daf78c7881bc7a4bb702671694",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

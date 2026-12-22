@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:55:58.527Z",
+  "checkedUtc": "2026-12-22T02:51:06.242Z",
   "url": "https://systemslibrarian.github.io/crypto-lab-verifiable-ballot/",
   "filesMatched": 3,
   "assets": [
@@ -12,8 +12,8 @@
       "sha256": "50d091871b89dcb30a8fb05eb5a88a30f9d8349f534b75c38940ccba01c7fd94"
     }
   ],
-  "htmlSha256": "13057f7a4c0348792e6aeea9e7c7eab7c715310765da27e180c9653ae7f3fd5e",
-  "doiCount": 2,
+  "htmlSha256": "5f40c5824ed4ad71287d993c59dc36037c665704b9fdbeca350be2cdf1b0ef8b",
+  "doiCount": 4,
   "widths": [
     {
       "width": 1280,

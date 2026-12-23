@@ -1,0 +1,1864 @@
+{
+ "ablation-wire": {
+  "state": "layout-local",
+  "ahead": [
+   "311333e Bring the page to the shared layout",
+   "b148abf Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "accumulator": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "adaptor-gate": {
+  "state": "layout-local",
+  "ahead": [
+   "bfcb9d8 Re-baseline the phone opening snapshot and fix the README test notes",
+   "6bb3a25 Bring the page to the shared layout",
+   "3a9a658 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "aegis-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "aes-anatomy": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "aes-modes": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "agreeing-in-public": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "air-stream": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ake-ladder": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "anamorphic": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ascon": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "attestation-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "attribute-gate": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "babel-hash": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "bb84": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "bcrypt-forge": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "beacon-lock": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "biham-lens": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "bike-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "bitcoin-script": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "bitcoin-wallet": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "blind-hello": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "blind-oracle": {
+  "state": "layout-local",
+  "ahead": [
+   "ed56bcf Correct two Further reading notes to what the papers support",
+   "a0d90f6 Bring the page to the shared layout",
+   "8766422 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "blind-relay": {
+  "state": "layout-local",
+  "ahead": [
+   "a4ac9d7 Bring the page to the shared layout",
+   "507d739 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "blind-sign": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "boolean-bench": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "broken-trust": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "bulletproofs": {
+  "state": "layout-local",
+  "ahead": [
+   "fa42eae Keep the Fiat-Shamir pitfalls note to what its title supports",
+   "3432bda Bring the page to the shared layout",
+   "bbdb660 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "card-trick": {
+  "state": "layout-local",
+  "ahead": [
+   "eedfce3 Bring the page to the shared layout",
+   "597e96c Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "chacha20-stream": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "chain-of-trust": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ciphertext-mirror": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "circuit-gate": {
+  "state": "layout-local",
+  "ahead": [
+   "098a24b Bring the page to the shared layout",
+   "d7d5528 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "ckks-lab": {
+  "state": "layout-local",
+  "ahead": [
+   "5d7512e Correct two Further reading notes to what their sources support",
+   "c549d4a Bring the page to the shared layout",
+   "c858700 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "clock-arithmetic": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "cold-boot": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "collision-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "commit-gate": {
+  "state": "layout-local",
+  "ahead": [
+   "2dca601 Bring the page to the shared layout",
+   "d5bdb33 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "compression-leak": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "confirmer-signatures": {
+  "state": "layout-local",
+  "ahead": [
+   "149f62f Bring the page to the shared layout",
+   "586f8e0 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "consensus-arena": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "context-ward": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "corrupted-oracle": {
+  "state": "other-local-work",
+  "ahead": [
+   "6eac385 Verification fixes for the Python Challenge review",
+   "216e0d4 Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "covert-channel-studio": {
+  "state": "other-local-work",
+  "ahead": [
+   "03c705f Challenge intro: 88 gaps, not the gaps between 88 packets",
+   "a16562c Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "credential-veil": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "curve-lens": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "curve448": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dc-net": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dead-sea-cipher": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dedup-vault": {
+  "state": "other-local-work",
+  "ahead": [
+   "daf88e2 Review fixes for the Python Challenge"
+  ],
+  "dirty": 3,
+  "accepted_at_head": true
+ },
+ "diffie-hellman-mitm": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dilithium-reject": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dilithium-seal": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "distance-bounding": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dkg-gate": {
+  "state": "other-local-work",
+  "ahead": [
+   "4236708 Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dnssec-chain": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "downgrade-wire": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dp-noise": {
+  "state": "layout-local",
+  "ahead": [
+   "1a9dff6 Bring the page to the shared layout",
+   "4c6b9ac Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "drbg-arena": {
+  "state": "other-local-work",
+  "ahead": [
+   "43382a2 Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "drift-key": {
+  "state": "other-local-work",
+  "ahead": [
+   "f2a3d9d Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "dvd-scramble": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "e91": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ec-point-arithmetic": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ecdsa-forge": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ed25519-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "elgamal-plain": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "enclave-breach": {
+  "state": "layout-local",
+  "ahead": [
+   "9827811 Match two Further reading notes to their abstracts",
+   "b64ef88 Bring the page to the shared layout",
+   "6838317 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "encrochat": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "enigma-forge": {
+  "state": "other-local-work",
+  "ahead": [
+   "1c791f7 Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "entropy-collapse": {
+  "state": "other-local-work",
+  "ahead": [
+   "c2baca3 Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "envelope-kms": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "export-grade": {
+  "state": "other-local-work",
+  "ahead": [
+   "8925503 Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "exposure-notification": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "factor-forge": {
+  "state": "live+local-changes",
+  "ahead": [
+   "d0d449b Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "falcon-seal": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "feistel-forge": {
+  "state": "layout-local",
+  "ahead": [
+   "78a9a2f Review fixes for the Python Challenge",
+   "9da437a Bring the page to the shared layout",
+   "8da855b Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "fhe-arena": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "fold-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "format-ward": {
+  "state": "layout-local",
+  "ahead": [
+   "0b71c60 Review fixes for the Python Challenge",
+   "9866184 Correct the Further reading note on the 2009 FPE paper",
+   "cce3385 Bring the page to the shared layout",
+   "f3b95bf Add research and attack papers to Further reading"
+  ],
+  "dirty": 1,
+  "accepted_at_head": false
+ },
+ "frodo-vault": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "frost-threshold": {
+  "state": "layout-local",
+  "ahead": [
+   "b251ae4 Review fixes for the Python Challenge",
+   "7db1477 Restore the exhibit-anchor check in the reading unit test",
+   "3dc9fc1 Bring the page to the shared layout",
+   "61e5ed4 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "frozen-heart": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "fte": {
+  "state": "layout-local",
+  "ahead": [
+   "58e3ade Bring the page to the shared layout",
+   "8510443 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "function-key": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "garbled-gate": {
+  "state": "layout-local",
+  "ahead": [
+   "ae93e83 Review fixes for the Python Challenge",
+   "5ac2e95 Relabel the reusable garbled circuits reading entry",
+   "1333081 Bring the page to the shared layout",
+   "59bd71e Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "gg20-wallet": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ggh-trapdoor": {
+  "state": "layout-local",
+  "ahead": [
+   "91866b4 Review fixes for the Python Challenge",
+   "2cd98a4 Bring the page to the shared layout",
+   "e33ec1f Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ghost-commit": {
+  "state": "layout-local",
+  "ahead": [
+   "dbd583a Review fixes for the Python Challenge",
+   "3dadb09 Correct three Further reading notes and one citation title",
+   "6339e4c Bring the page to the shared layout",
+   "52ee0fa Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "glass-box": {
+  "state": "layout-local",
+  "ahead": [
+   "c8814b6 Bring the page to the shared layout",
+   "0bdd090 Add research and attack papers to Further reading"
+  ],
+  "dirty": 17,
+  "accepted_at_head": false
+ },
+ "good-randomness": {
+  "state": "layout-local",
+  "ahead": [
+   "288cfc3 Bring the page to the shared layout",
+   "8226cc9 Add research and attack papers to Further reading"
+  ],
+  "dirty": 19,
+  "accepted_at_head": false
+ },
+ "grover": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "harvest-timeline": {
+  "state": "layout-local",
+  "ahead": [
+   "4d08321 Bring the page to the shared layout",
+   "bbec679 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "harvest-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "hash-hunt": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "hash-zoo": {
+  "state": "layout-local",
+  "ahead": [
+   "c5a0eab Check the new Further reading notes against their abstracts",
+   "0ce09bb Bring the page to the shared layout",
+   "24bb24b Add research and attack papers to Further reading"
+  ],
+  "dirty": 14,
+  "accepted_at_head": false
+ },
+ "hawk": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "hidden-bit": {
+  "state": "other-local-work",
+  "ahead": [
+   "8e674bf Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "honey-encryption": {
+  "state": "live+local-changes",
+  "ahead": [],
+  "dirty": 2,
+  "accepted_at_head": true
+ },
+ "hostile-paths": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "hpke-envelope": {
+  "state": "layout-local",
+  "ahead": [
+   "050110e Cite RFC 9180's key-compromise impersonation source in Further reading",
+   "fedeef2 Bring the page to the shared layout",
+   "1391810 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "hqc-timing": {
+  "state": "layout-local",
+  "ahead": [
+   "e7c9da5 Keep each new Further reading note to one sentence",
+   "370291a Bring the page to the shared layout",
+   "fcf33af Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "hqc-timing-break": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "hqc-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "https-padlock": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "hybrid-guide": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "hybrid-pqc": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "hybrid-sign": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "hybrid-wire": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ibe-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "icy-dvrf": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ipsec-ike": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "iron-letter": {
+  "state": "live+local-changes",
+  "ahead": [],
+  "dirty": 1,
+  "accepted_at_head": true
+ },
+ "iron-serpent": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "isogeny-atlas": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "isogeny-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "j-uniward": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "jevil": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "jwt-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "kdf-arena": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "kdf-chain": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "kem-trap": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "kerberos": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "key-exchange": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "key-lifecycle": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "key-mirror": {
+  "state": "layout-local",
+  "ahead": [
+   "53df9a8 Bring the page to the shared layout",
+   "ea72503 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "kmac-gate": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "kpqc-pair": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "kyber-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "kyberslash": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lattice-builder": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lattice-fault": {
+  "state": "layout-local",
+  "ahead": [
+   "65f477b Bring the page to the shared layout",
+   "cbc12a5 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "lattice-gentle": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lattice-ibe": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lfsr-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lightweight-bench": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lll-break": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lms-ledger": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lms-xmss": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "locks-and-keys": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "log-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lthash": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "lwe-hints": {
+  "state": "other-local-work",
+  "ahead": [],
+  "dirty": 8,
+  "accepted_at_head": false
+ },
+ "mac-race": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "masked-core": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "matsui-line": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "mayo-seal": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "mceliece-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "merkle-proofs": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "merkle-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "mgm-mode": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "misty-lens": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "mls-group": {
+  "state": "layout-local",
+  "ahead": [
+   "01353e3 Correct the Rosler et al. note in Further reading",
+   "ba878a8 Bring the page to the shared layout",
+   "be64d1a Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "model-breach": {
+  "state": "layout-local",
+  "ahead": [
+   "a5628ae Bring the page to the shared layout",
+   "f82807e Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "mpcith-sign": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "multivariate": {
+  "state": "live+local-changes",
+  "ahead": [],
+  "dirty": 1,
+  "accepted_at_head": true
+ },
+ "musig-gate": {
+  "state": "layout-local",
+  "ahead": [
+   "5881366 Bring the page to the shared layout",
+   "3cde256 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "next-number": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "noise-pipe": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "noise-to-numbers": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "noisy-parity": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "nonce-collision": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "nonce-guard": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "nonce-lattice": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ntru-classic": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "oblivious-shelf": {
+  "state": "layout-local",
+  "ahead": [
+   "bf63e6f Correct the survey note in Further reading",
+   "ef3e774 Bring the page to the shared layout",
+   "9e7eb27 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "opaque-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "oram-vault": {
+  "state": "other-local-work",
+  "ahead": [],
+  "dirty": 13,
+  "accepted_at_head": false
+ },
+ "order-leak": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ot-gate": {
+  "state": "other-local-work",
+  "ahead": [],
+  "dirty": 7,
+  "accepted_at_head": false
+ },
+ "otp-vault": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "padding-oracle": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "paillier-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "pairing-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "pake-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "passport-key": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "patron-shield": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "phantom-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "pki-chain": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "point-ledger": {
+  "state": "layout-local",
+  "ahead": [
+   "f986e69 Tighten two reading notes and box the Why it matters aside",
+   "6e06652 Bring the page to the shared layout",
+   "3b031ab Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "poly1305-mac": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "polynomial-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "power-trace": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "pq-chooser": {
+  "state": "layout-local",
+  "ahead": [
+   "35ec88b Bring the page to the shared layout",
+   "f73c1e5 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "pq-families": {
+  "state": "layout-local",
+  "ahead": [
+   "0c69d39 Bring the page to the shared layout",
+   "40ec1e2 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "pq-rotation": {
+  "state": "layout-local",
+  "ahead": [
+   "e27ebb0 Tighten the Shor note in Further reading",
+   "7651e67 Bring the page to the shared layout",
+   "2add0bf Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "pq-tls-handshake": {
+  "state": "layout-local",
+  "ahead": [
+   "a388224 Tighten the KEM combiner note and a stale audit comment",
+   "b09089c Bring the page to the shared layout",
+   "ff127ef Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "pqxdh-wire": {
+  "state": "layout-local",
+  "ahead": [
+   "3e2f4d0 Fix the strip's current-exhibit underline and tighten one reading note",
+   "aac7caa Bring the page to the shared layout",
+   "fd99c99 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "predicate-gate": {
+  "state": "layout-local",
+  "ahead": [
+   "6c6c6c8 Bring the page to the shared layout",
+   "db374bd Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "prime-witness": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "privacy-pass": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": false,
+  "note": "layout merged via PR #35 (squash), so its subject differs"
+ },
+ "proof-tally": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "protocol-checker": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "protocol-compose": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "pseudorandom-code": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "psi-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "puf-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "pulse-chain": {
+  "state": "layout-local",
+  "ahead": [
+   "cbe786f Correct the RANDAO note in Further reading",
+   "8e37d32 Bring the page to the shared layout",
+   "e8933cf Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "quantum-entropy": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "quantum-vault-kpqc": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "quic-packet": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "rank-metric": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ratchet-wire": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "rekey-relay": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "reshare-circle": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "residue-gate": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "return-path": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ring-sign": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "rsa-educational": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "rsa-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "rsa-small-roots": {
+  "state": "layout-local",
+  "ahead": [
+   "18e869f Name the exhibits in the Further reading notes",
+   "5bcc64e Bring the page to the shared layout",
+   "cf48e78 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "salamander": {
+  "state": "layout-local",
+  "ahead": [
+   "abf8863 Bring the page to the shared layout",
+   "187f179 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "saml-binding": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "sat-break": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "schnorr-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "scloud-vault": {
+  "state": "layout-local",
+  "ahead": [
+   "eb9ed37 Keep the Frodo Vault deep links in the README and record a preprint abstract check",
+   "7ec12a2 Bring the page to the shared layout",
+   "dfd3bba Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "search-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "sector-vault": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "shadow-vault": {
+  "state": "other-local-work",
+  "ahead": [
+   "2db8cf1 Review fixes for the Python Challenge"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "shamir-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "shamir-vs-frost": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "shelf-oracle": {
+  "state": "layout-local",
+  "ahead": [
+   "25423f7 Bring the page to the shared layout",
+   "ea499ee Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "shor": {
+  "state": "layout-local",
+  "ahead": [
+   "c2b38c4 Bring the page to the shared layout",
+   "1df2405 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "signed-bytes": {
+  "state": "layout-local",
+  "ahead": [
+   "e44180f Keep two Further reading notes to their abstracts",
+   "8c34215 Bring the page to the shared layout",
+   "4405547 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "silent-tally": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "simon-period": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "sleeve-check": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "sm2-forge": {
+  "state": "layout-local",
+  "ahead": [
+   "015ab56 Tighten two Further reading notes to what the sources support",
+   "a94cef1 Bring the page to the shared layout",
+   "afd32db Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "sm9-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "snark-arena": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "spake-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "spdz-forge": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "sphincs-ledger": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "sphinx-mix": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "split-point": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "ssh-handshake": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "stark-tower": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "stego-suite": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "stream-ward": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "subliminal-channels": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "subverted-cipher": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "syndrome-drain": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "syndrome-hints": {
+  "state": "layout-local",
+  "ahead": [
+   "94ee147 Bring the page to the shared layout",
+   "87f7535 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "tc26-pair": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "tesla-broadcast": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "threshold-decrypt": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "threshold-mldsa": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "time-lock-puzzle": {
+  "state": "layout-local",
+  "ahead": [
+   "7e2e31e Bring the page to the shared layout",
+   "7d9f6a7 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "time-trust": {
+  "state": "layout-local",
+  "ahead": [
+   "e1e84bb Correct the Chronos note in Further reading",
+   "ba25d90 Bring the page to the shared layout",
+   "01e61a4 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "timing-oracle": {
+  "state": "layout-local",
+  "ahead": [
+   "eaf5d6f Bring the page to the shared layout"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "timing-sidechannel": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "tls-handshake": {
+  "state": "layout-local",
+  "ahead": [
+   "04e31aa Keep the Dowling et al. note in Further reading to what the abstract says",
+   "7663b1b Bring the page to the shared layout",
+   "ade3300 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "token-tell": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "traitor-trace": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "tropical-exchange": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "twist-trap": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "vdf": {
+  "state": "layout-local",
+  "ahead": [
+   "689acb5 Correct three Further reading notes to what their sources support",
+   "cfc5a4f Bring the page to the shared layout",
+   "2e92935 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "vector-gate": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "verifiable-ballot": {
+  "state": "layout-local",
+  "ahead": [
+   "2376b6c Bring the page to the shared layout",
+   "a0eb327 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "vigenere-break": {
+  "state": "layout-local",
+  "ahead": [
+   "4cc1ac9 Bring the page to the shared layout",
+   "9ec1aa1 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "vrf-gate": {
+  "state": "layout-local",
+  "ahead": [
+   "f8e7a2e Measure the exhibit strip numbers instead of rejecting them as hidden text",
+   "554fb1b Correct the Micali-Rabin-Vadhan note in Further reading",
+   "9027548 Bring the page to the shared layout",
+   "4b425a1 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "vss-gate": {
+  "state": "layout-local",
+  "ahead": [
+   "7cc9e8e Review: correct a reading note and reach every exhibit from the strip",
+   "ae5ca70 Bring the page to the shared layout",
+   "2382e6e Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "weak-curves": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "web-of-trust": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "webauthn": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "wep-crack": {
+  "state": "layout-local",
+  "ahead": [
+   "cbd4549 Correct the Smashing WEP note in Further reading",
+   "7bc410f Bring the page to the shared layout",
+   "8973241 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "what-is-pqc": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "world-ciphers": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "world-hashes": {
+  "state": "layout-local",
+  "ahead": [
+   "78c2404 Bring the page to the shared layout",
+   "5527aa5 Add research and attack papers to Further reading"
+  ],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "x3dh-wire": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ },
+ "zk-arena": {
+  "state": "not-started",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": false
+ },
+ "zk-proof-lab": {
+  "state": "live",
+  "ahead": [],
+  "dirty": 0,
+  "accepted_at_head": true
+ }
+}

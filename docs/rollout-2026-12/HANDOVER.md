@@ -41,10 +41,10 @@ in PAGE-STANDARD.md and READING.md in this folder; reading-sync.mjs is the stand
    - lll-break: page gate still failing at 14:32: lll-break has nothing to push 
    - wep-crack: rc4 bias statistical unit test (5 s) and claims.spec.ts:739 RC4 bias verdict time out under load; 3 runs
    - key-mirror: page gate still failing at 15:55: key-mirror NOT ACCEPTED /tmp/claude-0/s/573121781924/scratchpad/shipped/key-mirror.log:  FAIL browser tests (/tmp/claude-0/s/573121781924/scratchpad/accept/crypto-lab-key-mirror/e2e.log) /tmp/claude-0
-   - feistel-forge: page gate still failing at 16:10: /tmp/claude-0/s/573121781924/scratchpad/accept/crypto-lab-feistel-forge/e2e.log:  ✓  17 [claims] › e2e/claims.spec.ts:403:3 › Same Circuit Both Ways › FAILURE CODE SEMI_WEAK_KEY names the part
+   - feistel-forge: page gate still failing at 16:10: /tmp/claude-0/s/573121781924/scratchpad/accept/crypto-lab-feistel-forge/e2e.log:  17 [claims] › e2e/claims.spec.ts:403:3 › Same Circuit Both Ways › FAILURE CODE SEMI_WEAK_KEY names the part
    - blind-oracle: page gate still failing at 16:17: /tmp/claude-0/s/573121781924/scratchpad/shipped/blind-oracle.log:  FAIL browser tests (/tmp/claude-0/s/573121781924/scratchpad/accept/crypto-lab-blind-oracle/e2e.log) /tmp/claude-0/s/573121781924/scra
    - bulletproofs: page gate still failing at 17:22: /tmp/claude-0/s/573121781924/scratchpad/shipped/bulletproofs.log:  FAIL browser tests (/tmp/claude-0/s/573121781924/scratchpad/accept/crypto-lab-bulletproofs/e2e.log) /tmp/claude-0/s/573121781924/scra
-   - format-ward: page gate still failing at 17:25: /tmp/claude-0/s/573121781924/scratchpad/accept/crypto-lab-format-ward/e2e.log:  ✓  74 [chromium] › e2e/student-challenge.spec.ts:178:3 › message-recovery challenge › FAIL-CLOSED: Python except
+   - format-ward: page gate still failing at 17:25: /tmp/claude-0/s/573121781924/scratchpad/accept/crypto-lab-format-ward/e2e.log:  74 [chromium] › e2e/student-challenge.spec.ts:178:3 › message-recovery challenge › FAIL-CLOSED: Python except
    - frost-threshold: page gate still failing at 17:25: frost-threshold has uncommitted changes 
    - pq-tls-handshake: unit timing assertion in scripts/phase-checks.ts fails under load (3 runs)
    - scloud-vault: a11y #bm-run click and claims.spec.ts:77 time out under load (benchmark blocks the main thread); align clash fixed

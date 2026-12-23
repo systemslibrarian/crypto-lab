@@ -1,0 +1,247 @@
+From c3b62356a6dbde0125f1776b8c8e4d4eb0ecd961 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:46:36 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against its OpenAlex record for title, year
+and first author):
+- 10.1007/pl00003816 van Oorschot and Wiener, parallel collision search
+  (scaling of the collision hunt's generic search)
+- 10.1080/0161-117991854025 Yuval, How to Swindle Rabin (meaningful
+  collision forgery)
+- 10.1109/tit.1980.1056220 Hellman, cryptanalytic time-memory trade-off
+  (chained tables)
+- 10.1007/978-3-540-45146-4_36 Oechslin, faster time-memory trade-off
+  (rainbow chains and the salt experiment)
+- 10.1007/978-3-540-28628-8_19 Joux, multicollisions in iterated hash
+  functions (multicollisions and H1||H2)
+- 10.1007/978-3-642-34931-7_28 Aumasson and Bernstein, SipHash
+  (keyed hashing against hash-table flooding)
+
+No entries removed; the FIPS 180-4 and RFC 2104 entries are kept.
+docs/doi-verification.json gains one record per new DOI, with OpenAlex
+as the metadata source.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and
+index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |   6 +++
+ docs/doi-verification.json | 104 +++++++++++++++++++++++++++++++++++++
+ index.html                 |   6 +++
+ src/reading.json           |  48 +++++++++++++++++
+ 4 files changed, 164 insertions(+)
+
+diff --git a/README.md b/README.md
+index cd7c8dd..1183bd6 100644
+--- a/README.md
++++ b/README.md
+@@ -112,6 +112,12 @@ The research papers and specifications behind this lab: where each construction
+ 
+ - **SHA-256 construction.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for SHA-256.
+ - **HMAC construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The keyed-hash authentication specification for the HMAC component.
++- **Parallel collision search.** P. C. van Oorschot, M. J. Wiener. Parallel Collision Search with Cryptanalytic Applications. Journal of Cryptology 12(1), 1999. [doi:10.1007/pl00003816](https://doi.org/10.1007/pl00003816). Runs collision search in parallel for cryptanalytic attacks, the scaling step after the single-machine birthday and Floyd searches of the collision hunt, which the lab names but does not implement.
++- **Meaningful-collision attack on signatures.** G. Yuval. How to Swindle Rabin. Cryptologia 3(3), 1979. [doi:10.1080/0161-117991854025](https://doi.org/10.1080/0161-117991854025). Shows a computational short-cut that can compromise Rabin's digital signature system; the lab cites it for the meaningful forgery, where a tag approved on one letter also verifies on its colliding twin.
++- **Hellman's time-memory trade-off.** M. E. Hellman. A Cryptanalytic Time-Memory Trade-Off. IEEE Transactions on Information Theory 26(4), 1980. [doi:10.1109/tit.1980.1056220](https://doi.org/10.1109/tit.1980.1056220). Recovers a key of any N-key cryptosystem in about N^(2/3) operations with N^(2/3) words of memory after an N-operation precomputation, between exhaustive search and full table lookup; the chained tables exhibit runs this trade-off as Hellman tables against the shortened hash.
++- **Faster time-memory trade-off.** P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology - CRYPTO 2003, 2003. [doi:10.1007/978-3-540-45146-4_36](https://doi.org/10.1007/978-3-540-45146-4_36). Proposes a faster cryptanalytic time-memory trade-off; read it beside the chained tables exhibit, which builds Hellman and rainbow chains over the same shortened hash, and the salt experiment, where fresh salts stop a precomputed table from being reused.
++- **Multicollisions and cascaded hashes.** A. Joux. Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions. Advances in Cryptology - CRYPTO 2004, 2004. [doi:10.1007/978-3-540-28628-8_19](https://doi.org/10.1007/978-3-540-28628-8_19). Studies multicollisions in iterated hash functions and applies them to cascaded constructions; the multicollision exhibit chains b compression collisions into 2^b same-digest messages and uses them to collide H1‖H2.
++- **Keyed hashing for hash tables.** J.-P. Aumasson, D. J. Bernstein. SipHash: A Fast Short-Input PRF. Progress in Cryptology - INDOCRYPT 2012, 2012. [doi:10.1007/978-3-642-34931-7_28](https://doi.org/10.1007/978-3-642-34931-7_28). Defines SipHash, a fast pseudorandom function for short inputs; the hash-table flood cites it for keyed bucket mappings, while the flood's keyed comparison itself uses HMAC-SHA-256.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index a1ded3c..ef97dba 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -39,6 +39,110 @@
+       "catalogId": "CL20103",
+       "catalogRowAtCheck": 44903,
+       "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997."
++    },
++    {
++      "catalogId": "CL18694",
++      "doi": "10.1007/pl00003816",
++      "title": "Parallel Collision Search with Cryptanalytic Applications",
++      "authors": [
++        "Paul C. van Oorschot",
++        "Michael J. Wiener"
++      ],
++      "year": 1999,
++      "venue": "Journal of Cryptology",
++      "volume": "12",
++      "issue": "1",
++      "pages": "1-28",
++      "publisher": "Springer Science+Business Media",
++      "citation": "P. C. van Oorschot, M. J. Wiener. Parallel Collision Search with Cryptanalytic Applications. Journal of Cryptology 12(1), 1999.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/pl00003816",
++      "note": "OpenAlex has no abstract for this DOI; the note rests on the title and the lab's own text."
++    },
++    {
++      "catalogId": "CL24817",
++      "doi": "10.1080/0161-117991854025",
++      "title": "HOW TO SWINDLE RABIN",
++      "authors": [
++        "Gideon Yuval"
++      ],
++      "year": 1979,
++      "venue": "Cryptologia",
++      "volume": "3",
++      "issue": "3",
++      "pages": "187-191",
++      "publisher": "Taylor & Francis",
++      "citation": "G. Yuval. How to Swindle Rabin. Cryptologia 3(3), 1979.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-117991854025",
++      "note": "Note checked against the OpenAlex abstract and the lab's own citation of this paper for meaningful collisions."
++    },
++    {
++      "catalogId": "CL18642",
++      "doi": "10.1109/tit.1980.1056220",
++      "title": "A cryptanalytic time-memory trade-off",
++      "authors": [
++        "Martin E. Hellman"
++      ],
++      "year": 1980,
++      "venue": "IEEE Transactions on Information Theory",
++      "volume": "26",
++      "issue": "4",
++      "pages": "401-406",
++      "publisher": "Institute of Electrical and Electronics Engineers",
++      "citation": "M. E. Hellman. A Cryptanalytic Time-Memory Trade-Off. IEEE Transactions on Information Theory 26(4), 1980.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tit.1980.1056220",
++      "note": "Note checked against the OpenAlex abstract."
++    },
++    {
++      "catalogId": "CL16193",
++      "doi": "10.1007/978-3-540-45146-4_36",
++      "title": "Making a Faster Cryptanalytic Time-Memory Trade-Off",
++      "authors": [
++        "Philippe Oechslin"
++      ],
++      "year": 2003,
++      "venue": "Advances in Cryptology - CRYPTO 2003 (Lecture Notes in Computer Science)",
++      "pages": "617-630",
++      "publisher": "Springer Science+Business Media",
++      "citation": "P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology - CRYPTO 2003, 2003.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_36",
++      "note": "OpenAlex has no abstract for this DOI; the note rests on the title and the lab's own text."
++    },
++    {
++      "catalogId": "CL14314",
++      "doi": "10.1007/978-3-540-28628-8_19",
++      "title": "Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions",
++      "authors": [
++        "Antoine Joux"
++      ],
++      "year": 2004,
++      "venue": "Advances in Cryptology - CRYPTO 2004 (Lecture Notes in Computer Science)",
++      "pages": "306-316",
++      "publisher": "Springer Science+Business Media",
++      "citation": "A. Joux. Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions. Advances in Cryptology - CRYPTO 2004, 2004.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-28628-8_19",
++      "note": "OpenAlex has no abstract for this DOI; the note rests on the title and the lab's own text."
++    },
++    {
++      "catalogId": "EP2012-0351",
++      "doi": "10.1007/978-3-642-34931-7_28",
++      "title": "SipHash: A Fast Short-Input PRF",
++      "authors": [
++        "Jean-Philippe Aumasson",
++        "Daniel J. Bernstein"
++      ],
++      "year": 2012,
++      "venue": "Progress in Cryptology - INDOCRYPT 2012 (Lecture Notes in Computer Science)",
++      "pages": "489-508",
++      "publisher": "Springer Science+Business Media",
++      "citation": "J.-P. Aumasson, D. J. Bernstein. SipHash: A Fast Short-Input PRF. Progress in Cryptology - INDOCRYPT 2012, 2012.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-34931-7_28",
++      "note": "OpenAlex has no abstract for this DOI; the note rests on the title and the lab's own text."
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index 24b8595..d980cc9 100644
+--- a/index.html
++++ b/index.html
+@@ -140,6 +140,12 @@
+     <ul role="list">
+       <li><strong>SHA-256 construction.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The hash-function standard for SHA-256.</li>
+       <li><strong>HMAC construction.</strong> H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, 1997. <a href="https://doi.org/10.17487/RFC2104" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC2104</a>. The keyed-hash authentication specification for the HMAC component.</li>
++      <li><strong>Parallel collision search.</strong> P. C. van Oorschot, M. J. Wiener. Parallel Collision Search with Cryptanalytic Applications. Journal of Cryptology 12(1), 1999. <a href="https://doi.org/10.1007/pl00003816" target="_blank" rel="noopener noreferrer">doi:10.1007/pl00003816</a>. Runs collision search in parallel for cryptanalytic attacks, the scaling step after the single-machine birthday and Floyd searches of the collision hunt, which the lab names but does not implement.</li>
++      <li><strong>Meaningful-collision attack on signatures.</strong> G. Yuval. How to Swindle Rabin. Cryptologia 3(3), 1979. <a href="https://doi.org/10.1080/0161-117991854025" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-117991854025</a>. Shows a computational short-cut that can compromise Rabin&#39;s digital signature system; the lab cites it for the meaningful forgery, where a tag approved on one letter also verifies on its colliding twin.</li>
++      <li><strong>Hellman&#39;s time-memory trade-off.</strong> M. E. Hellman. A Cryptanalytic Time-Memory Trade-Off. IEEE Transactions on Information Theory 26(4), 1980. <a href="https://doi.org/10.1109/tit.1980.1056220" target="_blank" rel="noopener noreferrer">doi:10.1109/tit.1980.1056220</a>. Recovers a key of any N-key cryptosystem in about N^(2/3) operations with N^(2/3) words of memory after an N-operation precomputation, between exhaustive search and full table lookup; the chained tables exhibit runs this trade-off as Hellman tables against the shortened hash.</li>
++      <li><strong>Faster time-memory trade-off.</strong> P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology - CRYPTO 2003, 2003. <a href="https://doi.org/10.1007/978-3-540-45146-4_36" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-45146-4_36</a>. Proposes a faster cryptanalytic time-memory trade-off; read it beside the chained tables exhibit, which builds Hellman and rainbow chains over the same shortened hash, and the salt experiment, where fresh salts stop a precomputed table from being reused.</li>
++      <li><strong>Multicollisions and cascaded hashes.</strong> A. Joux. Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions. Advances in Cryptology - CRYPTO 2004, 2004. <a href="https://doi.org/10.1007/978-3-540-28628-8_19" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-28628-8_19</a>. Studies multicollisions in iterated hash functions and applies them to cascaded constructions; the multicollision exhibit chains b compression collisions into 2^b same-digest messages and uses them to collide H1‖H2.</li>
++      <li><strong>Keyed hashing for hash tables.</strong> J.-P. Aumasson, D. J. Bernstein. SipHash: A Fast Short-Input PRF. Progress in Cryptology - INDOCRYPT 2012, 2012. <a href="https://doi.org/10.1007/978-3-642-34931-7_28" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-34931-7_28</a>. Defines SipHash, a fast pseudorandom function for short inputs; the hash-table flood cites it for keyed bucket mappings, while the flood&#39;s keyed comparison itself uses HMAC-SHA-256.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 44c5c3b..fcc6f4b 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -14,5 +14,53 @@
+     "checkedUtc": "2026-12-21",
+     "label": "HMAC construction",
+     "note": "The keyed-hash authentication specification for the HMAC component."
++  },
++  {
++    "label": "Parallel collision search",
++    "citation": "P. C. van Oorschot, M. J. Wiener. Parallel Collision Search with Cryptanalytic Applications. Journal of Cryptology 12(1), 1999.",
++    "doi": "10.1007/pl00003816",
++    "catalogId": "CL18694",
++    "checkedUtc": "2026-12-23",
++    "note": "Runs collision search in parallel for cryptanalytic attacks, the scaling step after the single-machine birthday and Floyd searches of the collision hunt, which the lab names but does not implement."
++  },
++  {
++    "label": "Meaningful-collision attack on signatures",
++    "citation": "G. Yuval. How to Swindle Rabin. Cryptologia 3(3), 1979.",
++    "doi": "10.1080/0161-117991854025",
++    "catalogId": "CL24817",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows a computational short-cut that can compromise Rabin's digital signature system; the lab cites it for the meaningful forgery, where a tag approved on one letter also verifies on its colliding twin."
++  },
++  {
++    "label": "Hellman's time-memory trade-off",
++    "citation": "M. E. Hellman. A Cryptanalytic Time-Memory Trade-Off. IEEE Transactions on Information Theory 26(4), 1980.",
++    "doi": "10.1109/tit.1980.1056220",
++    "catalogId": "CL18642",
++    "checkedUtc": "2026-12-23",
++    "note": "Recovers a key of any N-key cryptosystem in about N^(2/3) operations with N^(2/3) words of memory after an N-operation precomputation, between exhaustive search and full table lookup; the chained tables exhibit runs this trade-off as Hellman tables against the shortened hash."
++  },
++  {
++    "label": "Faster time-memory trade-off",
++    "citation": "P. Oechslin. Making a Faster Cryptanalytic Time-Memory Trade-Off. Advances in Cryptology - CRYPTO 2003, 2003.",
++    "doi": "10.1007/978-3-540-45146-4_36",
++    "catalogId": "CL16193",
++    "checkedUtc": "2026-12-23",
++    "note": "Proposes a faster cryptanalytic time-memory trade-off; read it beside the chained tables exhibit, which builds Hellman and rainbow chains over the same shortened hash, and the salt experiment, where fresh salts stop a precomputed table from being reused."
++  },
++  {
++    "label": "Multicollisions and cascaded hashes",
++    "citation": "A. Joux. Multicollisions in Iterated Hash Functions. Application to Cascaded Constructions. Advances in Cryptology - CRYPTO 2004, 2004.",
++    "doi": "10.1007/978-3-540-28628-8_19",
++    "catalogId": "CL14314",
++    "checkedUtc": "2026-12-23",
++    "note": "Studies multicollisions in iterated hash functions and applies them to cascaded constructions; the multicollision exhibit chains b compression collisions into 2^b same-digest messages and uses them to collide H1‖H2."
++  },
++  {
++    "label": "Keyed hashing for hash tables",
++    "citation": "J.-P. Aumasson, D. J. Bernstein. SipHash: A Fast Short-Input PRF. Progress in Cryptology - INDOCRYPT 2012, 2012.",
++    "doi": "10.1007/978-3-642-34931-7_28",
++    "catalogId": "EP2012-0351",
++    "checkedUtc": "2026-12-23",
++    "note": "Defines SipHash, a fast pseudorandom function for short inputs; the hash-table flood cites it for keyed bucket mappings, while the flood's keyed comparison itself uses HMAC-SHA-256."
+   }
+ ]
+-- 
+2.43.0
+

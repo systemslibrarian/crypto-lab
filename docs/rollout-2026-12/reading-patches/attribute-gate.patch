@@ -1,0 +1,261 @@
+From 3f1a9e1327e7c516370816d4987163dfb067f77b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:39:45 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (inserted before the standards, each checked against
+OpenAlex on 2026-12-23):
+- 10.1007/978-3-030-75539-3_5 - Venema and Alpar, CT-RSA 2021: attacks
+  that show published ABE schemes broken (Exhibit 5, collusion resistance)
+- 10.48550/arXiv.2002.07811 - Meamari et al., 2020 preprint: collusion
+  attacks between authorities and users on decentralized ABE (Exhibit 10)
+- 10.1109/ACCESS.2019.2953300 - Lee, IEEE Access 2019: attack on a
+  revocable ABE scheme with ciphertext update (Exhibit 11)
+- 10.1007/s10623-022-01093-5 - Venema, Alpar and Hoepman, DCC: survey
+  of pairing-based ABE properties against access-control needs (Exhibit 14)
+
+No entries removed. docs/doi-verification.json gains one record per new
+DOI. src/reading.test.ts and e2e/reading.spec.ts pin the list, so their
+DOI lists and checkedUtc ranges are updated to the new list.
+
+Check run: node scripts/reading-sync.mjs check (14 entries, README.md
+and index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 ++
+ docs/doi-verification.json | 88 ++++++++++++++++++++++++++++++++++++++
+ e2e/reading.spec.ts        |  4 ++
+ index.html                 |  4 ++
+ src/reading.json           | 32 ++++++++++++++
+ src/reading.test.ts        |  9 +++-
+ 6 files changed, 139 insertions(+), 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index 9c7775f..684e1cb 100644
+--- a/README.md
++++ b/README.md
+@@ -214,6 +214,10 @@ The research papers and specifications behind this lab: where each construction
+ - **Classic ciphertext-policy ABE from access trees.** John Bethencourt, Amit Sahai and Brent Waters, “Ciphertext-Policy Attribute-Based Encryption,” 2007 IEEE Symposium on Security and Privacy, 2007, pp. 321–334. [doi:10.1109/SP.2007.11](https://doi.org/10.1109/SP.2007.11). Exhibit 1 — FAME construction: Sections 3–4 give the classic access-tree construction and per-user randomization that motivates the page’s explicit Type-3 boundary. Exhibit 5 — collusion resistance: The collusion-resistance discussion supplies the earlier access-tree comparison without transferring its symmetric-pairing implementation to BLS12-381. Challenge: The abstract states that the scheme is secure against collusion attacks. This game tries such an attack on FAME: two users pool keys that each fail the policy alone.
+ - **Fuzzy identity-based encryption.** Amit Sahai and Brent Waters, “Fuzzy Identity-Based Encryption,” Advances in Cryptology – EUROCRYPT 2005, Lecture Notes in Computer Science, 2005, pp. 457–473 (the catalog copy is the earlier IACR ePrint version, report 2004/086). [doi:10.1007/11426639_27](https://doi.org/10.1007/11426639_27). Exhibit 13 — Fuzzy IBE and GPSW: Section 3 sets aside issuing one key per attribute because colluders can pool keys; Section 4 then gives each user a fresh random polynomial behind a single threshold gate. The strawman is the Section 3 design.
+ - **Key-policy ABE from access trees.** Vipul Goyal, Omkant Pandey, Amit Sahai and Brent Waters, “Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 89–98. [doi:10.1145/1180405.1180418](https://doi.org/10.1145/1180405.1180418). Exhibit 12 — key policy: The introduction’s two-analyst example and the audit-log application near the end are the scenario retold here; the key-policy idea itself is the paper’s contribution. Exhibit 13 — Fuzzy IBE and GPSW: The Section 4 construction chooses one polynomial per tree node from the root down and decrypts from the leaves up by Lagrange interpolation; compare it with the tree exhibit’s gate table.
++- **Attacks on published ABE schemes.** Marloes Venema and Greg Alpár, “A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption,” Topics in Cryptology – CT-RSA 2021, Lecture Notes in Computer Science, 2021, pp. 100–125. [doi:10.1007/978-3-030-75539-3_5](https://doi.org/10.1007/978-3-030-75539-3_5). Exhibit 5 — collusion resistance: Introduces a simple linear approach to analyzing the security of attribute-based encryption and applies it to a bunch of schemes that it shows to be broken. Every ABE paper claims collusion resistance; this exhibit checks that claim for FAME by computing the term that refuses to cancel.
++- **Collusion attacks on decentralized ABE.** Ehsan Meamari, Hao Guo, Chien-Chung Shen and Junbeom Hur, “Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution,” arXiv preprint arXiv:2002.07811, 2020. [doi:10.48550/arXiv.2002.07811](https://doi.org/10.48550/arXiv.2002.07811). Exhibit 10 — RW15: Decentralizing ABE answers key escrow, where a single authority can issue itself keys that decrypt every ciphertext, but it raises collusion attacks. The preprint reviews two known kinds, adds a third between authorities and data users, and shows six existing decentralized schemes vulnerable to it; compare this exhibit’s raw cross-GID pool and its compromised Hospital authority.
++- **Attack on a revocable ABE scheme.** Kwangsu Lee, “Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme With Time Encodings,” IEEE Access, 7, 2019, pp. 165122–165126. [doi:10.1109/ACCESS.2019.2953300](https://doi.org/10.1109/ACCESS.2019.2953300). Exhibit 11 — update boundary: Shows that in Xu et al.’s revocable ABE scheme, which updates ciphertexts and revokes users, a cloud server that gathers the invalidated credentials of revoked users can obtain the plaintext of stored ciphertexts, and that the scheme can still be secure in a weaker model where the server obtains no such credentials. Here too, revoked key material keeps its value: Bob’s old key still opens the retained epoch-1 snapshot.
++- **Systematization of pairing-based ABE in practice.** Marloes Venema, Greg Alpár and Jaap-Henk Hoepman, “Systematizing core properties of pairing-based attribute-based encryption to uncover remaining challenges in enforcing access control in practice,” Designs, Codes and Cryptography, 91(1), pp. 165–220, published online September 2022. [doi:10.1007/s10623-022-01093-5](https://doi.org/10.1007/s10623-022-01093-5). Exhibit 14 — ABAC and ETSI: A systematized overview of pairing-based ABE schemes and their core properties, set against real-world access-control requirements and including multi-authority variants without a central authority; it shows that a few challenges remain before ABE can enforce access control in practice. Read it beside this exhibit’s comparison of a modeled ABAC decision with real decryptions.
+ - **ETSI standard for attribute-based encryption.** ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021. [Official source (no DOI)](https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf). Exhibit 14 — ABAC and ETSI: Clause 4 specifies the four attribute-based KEMs and the hybrid and CCA wrappers; clauses 5 and 6 cover trust models and key distribution. The clause map on the page says which parts this lab implements. Cited by clause and paraphrased; ETSI restricts reproduction of its text.
+ - **ETSI requirements for uses of ABE.** ETSI, “CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements,” Technical Specification ETSI TS 103 458 V1.1.1, June 2018. [Official source (no DOI)](https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf). Exhibit 14 — ABAC and ETSI: Clauses 4 to 7 list high-level requirements for mobile, federated wireless, IoT and cloud use; the IoT clause is where data bundled with its own access policy is motivated.
+ - **NIST guide to attribute-based access control.** Vincent C. Hu, David Ferraiolo, Rick Kuhn, Adam Schnitzer, Kenneth Sandlin, Robert Miller and Karen Scarfone, “Guide to Attribute Based Access Control (ABAC) Definition and Considerations,” NIST Special Publication 800-162, National Institute of Standards and Technology, January 2014 (includes updates as of August 2019). [doi:10.6028/NIST.SP.800-162](https://doi.org/10.6028/NIST.SP.800-162). Exhibit 14 — ABAC and ETSI: Defines the decision point and enforcement point that the modeled ABAC column stands in for; ABE replaces neither the definition nor its policy language.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index dc3c2bc..838bef2 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -10,6 +10,10 @@
+     "CL19554",
+     "CL433",
+     "CL305",
++    "EP2020-0460",
++    "CL31783",
++    "ARX-1809.06015v2",
++    "CL434",
+     "ETSI-TS-103532",
+     "ETSI-TS-103458",
+     "NIST-SP-800-162"
+@@ -255,6 +259,90 @@
+       "displayCitation": "Vipul Goyal, Omkant Pandey, Amit Sahai and Brent Waters, “Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 89–98",
+       "catalogTitleAtCheck": "Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data"
+     },
++    {
++      "doi": "10.1007/978-3-030-75539-3_5",
++      "title": "A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption",
++      "authors": [
++        "Marloes Venema",
++        "Greg Alpár"
++      ],
++      "year": 2021,
++      "publisher": "Springer",
++      "venue": "Topics in Cryptology – CT-RSA 2021, Lecture Notes in Computer Science",
++      "pages": "100-125",
++      "officialSource": "https://doi.org/10.1007/978-3-030-75539-3_5",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-75539-3_5",
++      "catalogId": "EP2020-0460",
++      "sourcePaperId": "EP2020-0460",
++      "displayCitation": "Marloes Venema and Greg Alpár, “A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption,” Topics in Cryptology – CT-RSA 2021, Lecture Notes in Computer Science, 2021, pp. 100–125",
++      "catalogTitleAtCheck": "A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption",
++      "catalogEditionNote": "The catalog row dates the work 2020, the year of its IACR ePrint report 2020/460; the DOI identifies the CT-RSA 2021 publisher edition, which OpenAlex dates 2021. OpenAlex holds no abstract for this DOI, so the note keeps to what the title states.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.48550/arXiv.2002.07811",
++      "title": "Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution",
++      "authors": [
++        "Ehsan Meamari",
++        "Hao Guo",
++        "Chien-Chung Shen",
++        "Junbeom Hur"
++      ],
++      "year": 2020,
++      "publisher": "arXiv",
++      "venue": "arXiv preprint arXiv:2002.07811",
++      "officialSource": "https://arxiv.org/abs/2002.07811",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2002.07811",
++      "catalogId": "CL31783",
++      "sourcePaperId": "CL31783",
++      "displayCitation": "Ehsan Meamari, Hao Guo, Chien-Chung Shen and Junbeom Hur, “Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution,” arXiv preprint arXiv:2002.07811, 2020",
++      "catalogTitleAtCheck": "Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution",
++      "editionNote": "Preprint. An OpenAlex title search found no published edition, so the arXiv DOI is cited. The title’s “Attributed-Based” is the authors’ own wording.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/ACCESS.2019.2953300",
++      "title": "Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme With Time Encodings",
++      "authors": [
++        "Kwangsu Lee"
++      ],
++      "year": 2019,
++      "publisher": "IEEE",
++      "venue": "IEEE Access",
++      "volume": "7",
++      "pages": "165122-165126",
++      "officialSource": "https://doi.org/10.1109/ACCESS.2019.2953300",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/ACCESS.2019.2953300",
++      "catalogId": "ARX-1809.06015v2",
++      "sourcePaperId": "ARX-1809.06015v2",
++      "displayCitation": "Kwangsu Lee, “Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme With Time Encodings,” IEEE Access, 7, 2019, pp. 165122–165126",
++      "catalogTitleAtCheck": "Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme with Time Encodings",
++      "catalogEditionNote": "The catalog row carries the arXiv DOI 10.48550/arxiv.1809.06015. OpenAlex resolves that DOI to this IEEE Access record, which lists arXiv 1809.06015 among its identifiers, so the published edition’s DOI is cited.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/s10623-022-01093-5",
++      "title": "Systematizing core properties of pairing-based attribute-based encryption to uncover remaining challenges in enforcing access control in practice",
++      "authors": [
++        "Marloes Venema",
++        "Greg Alpár",
++        "Jaap-Henk Hoepman"
++      ],
++      "year": 2022,
++      "publisher": "Springer Nature",
++      "venue": "Designs, Codes and Cryptography",
++      "volume": "91",
++      "issue": "1",
++      "pages": "165-220",
++      "officialSource": "https://doi.org/10.1007/s10623-022-01093-5",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-022-01093-5",
++      "catalogId": "CL434",
++      "sourcePaperId": "CL434",
++      "displayCitation": "Marloes Venema, Greg Alpár and Jaap-Henk Hoepman, “Systematizing core properties of pairing-based attribute-based encryption to uncover remaining challenges in enforcing access control in practice,” Designs, Codes and Cryptography, 91(1), pp. 165–220, published online September 2022",
++      "catalogTitleAtCheck": "Systematizing Core Properties of Pairing-Based Attribute-Based Encryption to Uncover Remaining Challenges in Enforcing Access Control in Practice",
++      "catalogEditionNote": "The catalog row is the IACR ePrint report 2021/1172, dated 2021, with no DOI. This DOI identifies the journal edition; OpenAlex gives publication year 2022 and date 2022-09-06.",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/NIST.SP.800-162",
+       "crossrefDoi": "10.6028/nist.sp.800-162",
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index dc84c62..28ee822 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -8,6 +8,10 @@ const links = [
+   ['doi:10.1109/SP.2007.11', 'https://doi.org/10.1109/SP.2007.11'],
+   ['doi:10.1007/11426639_27', 'https://doi.org/10.1007/11426639_27'],
+   ['doi:10.1145/1180405.1180418', 'https://doi.org/10.1145/1180405.1180418'],
++  ['doi:10.1007/978-3-030-75539-3_5', 'https://doi.org/10.1007/978-3-030-75539-3_5'],
++  ['doi:10.48550/arXiv.2002.07811', 'https://doi.org/10.48550/arXiv.2002.07811'],
++  ['doi:10.1109/ACCESS.2019.2953300', 'https://doi.org/10.1109/ACCESS.2019.2953300'],
++  ['doi:10.1007/s10623-022-01093-5', 'https://doi.org/10.1007/s10623-022-01093-5'],
+   ['Official source (no DOI)', 'https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf'],
+   ['Official source (no DOI)', 'https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf'],
+   ['doi:10.6028/NIST.SP.800-162', 'https://doi.org/10.6028/NIST.SP.800-162'],
+diff --git a/index.html b/index.html
+index ed1d3e0..350b476 100644
+--- a/index.html
++++ b/index.html
+@@ -225,6 +225,10 @@
+       <li><strong>Classic ciphertext-policy ABE from access trees.</strong> John Bethencourt, Amit Sahai and Brent Waters, “Ciphertext-Policy Attribute-Based Encryption,” 2007 IEEE Symposium on Security and Privacy, 2007, pp. 321–334. <a href="https://doi.org/10.1109/SP.2007.11" target="_blank" rel="noopener noreferrer">doi:10.1109/SP.2007.11</a>. Exhibit 1 — FAME construction: Sections 3–4 give the classic access-tree construction and per-user randomization that motivates the page’s explicit Type-3 boundary. Exhibit 5 — collusion resistance: The collusion-resistance discussion supplies the earlier access-tree comparison without transferring its symmetric-pairing implementation to BLS12-381. Challenge: The abstract states that the scheme is secure against collusion attacks. This game tries such an attack on FAME: two users pool keys that each fail the policy alone.</li>
+       <li><strong>Fuzzy identity-based encryption.</strong> Amit Sahai and Brent Waters, “Fuzzy Identity-Based Encryption,” Advances in Cryptology – EUROCRYPT 2005, Lecture Notes in Computer Science, 2005, pp. 457–473 (the catalog copy is the earlier IACR ePrint version, report 2004/086). <a href="https://doi.org/10.1007/11426639_27" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_27</a>. Exhibit 13 — Fuzzy IBE and GPSW: Section 3 sets aside issuing one key per attribute because colluders can pool keys; Section 4 then gives each user a fresh random polynomial behind a single threshold gate. The strawman is the Section 3 design.</li>
+       <li><strong>Key-policy ABE from access trees.</strong> Vipul Goyal, Omkant Pandey, Amit Sahai and Brent Waters, “Attribute-Based Encryption for Fine-Grained Access Control of Encrypted Data,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 89–98. <a href="https://doi.org/10.1145/1180405.1180418" target="_blank" rel="noopener noreferrer">doi:10.1145/1180405.1180418</a>. Exhibit 12 — key policy: The introduction’s two-analyst example and the audit-log application near the end are the scenario retold here; the key-policy idea itself is the paper’s contribution. Exhibit 13 — Fuzzy IBE and GPSW: The Section 4 construction chooses one polynomial per tree node from the root down and decrypts from the leaves up by Lagrange interpolation; compare it with the tree exhibit’s gate table.</li>
++      <li><strong>Attacks on published ABE schemes.</strong> Marloes Venema and Greg Alpár, “A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption,” Topics in Cryptology – CT-RSA 2021, Lecture Notes in Computer Science, 2021, pp. 100–125. <a href="https://doi.org/10.1007/978-3-030-75539-3_5" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-75539-3_5</a>. Exhibit 5 — collusion resistance: Introduces a simple linear approach to analyzing the security of attribute-based encryption and applies it to a bunch of schemes that it shows to be broken. Every ABE paper claims collusion resistance; this exhibit checks that claim for FAME by computing the term that refuses to cancel.</li>
++      <li><strong>Collusion attacks on decentralized ABE.</strong> Ehsan Meamari, Hao Guo, Chien-Chung Shen and Junbeom Hur, “Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution,” arXiv preprint arXiv:2002.07811, 2020. <a href="https://doi.org/10.48550/arXiv.2002.07811" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2002.07811</a>. Exhibit 10 — RW15: Decentralizing ABE answers key escrow, where a single authority can issue itself keys that decrypt every ciphertext, but it raises collusion attacks. The preprint reviews two known kinds, adds a third between authorities and data users, and shows six existing decentralized schemes vulnerable to it; compare this exhibit’s raw cross-GID pool and its compromised Hospital authority.</li>
++      <li><strong>Attack on a revocable ABE scheme.</strong> Kwangsu Lee, “Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme With Time Encodings,” IEEE Access, 7, 2019, pp. 165122–165126. <a href="https://doi.org/10.1109/ACCESS.2019.2953300" target="_blank" rel="noopener noreferrer">doi:10.1109/ACCESS.2019.2953300</a>. Exhibit 11 — update boundary: Shows that in Xu et al.’s revocable ABE scheme, which updates ciphertexts and revokes users, a cloud server that gathers the invalidated credentials of revoked users can obtain the plaintext of stored ciphertexts, and that the scheme can still be secure in a weaker model where the server obtains no such credentials. Here too, revoked key material keeps its value: Bob’s old key still opens the retained epoch-1 snapshot.</li>
++      <li><strong>Systematization of pairing-based ABE in practice.</strong> Marloes Venema, Greg Alpár and Jaap-Henk Hoepman, “Systematizing core properties of pairing-based attribute-based encryption to uncover remaining challenges in enforcing access control in practice,” Designs, Codes and Cryptography, 91(1), pp. 165–220, published online September 2022. <a href="https://doi.org/10.1007/s10623-022-01093-5" target="_blank" rel="noopener noreferrer">doi:10.1007/s10623-022-01093-5</a>. Exhibit 14 — ABAC and ETSI: A systematized overview of pairing-based ABE schemes and their core properties, set against real-world access-control requirements and including multi-authority variants without a central authority; it shows that a few challenges remain before ABE can enforce access control in practice. Read it beside this exhibit’s comparison of a modeled ABAC decision with real decryptions.</li>
+       <li><strong>ETSI standard for attribute-based encryption.</strong> ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021. <a href="https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 14 — ABAC and ETSI: Clause 4 specifies the four attribute-based KEMs and the hybrid and CCA wrappers; clauses 5 and 6 cover trust models and key distribution. The clause map on the page says which parts this lab implements. Cited by clause and paraphrased; ETSI restricts reproduction of its text.</li>
+       <li><strong>ETSI requirements for uses of ABE.</strong> ETSI, “CYBER; Application of Attribute Based Encryption (ABE) for PII and personal data protection on IoT devices, WLAN, cloud and mobile services – High level requirements,” Technical Specification ETSI TS 103 458 V1.1.1, June 2018. <a href="https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 14 — ABAC and ETSI: Clauses 4 to 7 list high-level requirements for mobile, federated wireless, IoT and cloud use; the IoT clause is where data bundled with its own access policy is motivated.</li>
+       <li><strong>NIST guide to attribute-based access control.</strong> Vincent C. Hu, David Ferraiolo, Rick Kuhn, Adam Schnitzer, Kenneth Sandlin, Robert Miller and Karen Scarfone, “Guide to Attribute Based Access Control (ABAC) Definition and Considerations,” NIST Special Publication 800-162, National Institute of Standards and Technology, January 2014 (includes updates as of August 2019). <a href="https://doi.org/10.6028/NIST.SP.800-162" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-162</a>. Exhibit 14 — ABAC and ETSI: Defines the decision point and enforcement point that the modeled ABAC column stands in for; ABE replaces neither the definition nor its policy language.</li>
+diff --git a/src/reading.json b/src/reading.json
+index 011084a..f944c4e 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -55,6 +55,38 @@
+     "checkedUtc": "2026-12-17",
+     "note": "Exhibit 12 — key policy: The introduction’s two-analyst example and the audit-log application near the end are the scenario retold here; the key-policy idea itself is the paper’s contribution. Exhibit 13 — Fuzzy IBE and GPSW: The Section 4 construction chooses one polynomial per tree node from the root down and decrypts from the leaves up by Lagrange interpolation; compare it with the tree exhibit’s gate table."
+   },
++  {
++    "label": "Attacks on published ABE schemes",
++    "citation": "Marloes Venema and Greg Alpár, “A Bunch of Broken Schemes: A Simple yet Powerful Linear Approach to Analyzing Security of Attribute-Based Encryption,” Topics in Cryptology – CT-RSA 2021, Lecture Notes in Computer Science, 2021, pp. 100–125.",
++    "doi": "10.1007/978-3-030-75539-3_5",
++    "catalogId": "EP2020-0460",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 5 — collusion resistance: Introduces a simple linear approach to analyzing the security of attribute-based encryption and applies it to a bunch of schemes that it shows to be broken. Every ABE paper claims collusion resistance; this exhibit checks that claim for FAME by computing the term that refuses to cancel."
++  },
++  {
++    "label": "Collusion attacks on decentralized ABE",
++    "citation": "Ehsan Meamari, Hao Guo, Chien-Chung Shen and Junbeom Hur, “Collusion Attacks on Decentralized Attributed-Based Encryption: Analyses and a Solution,” arXiv preprint arXiv:2002.07811, 2020.",
++    "doi": "10.48550/arXiv.2002.07811",
++    "catalogId": "CL31783",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 10 — RW15: Decentralizing ABE answers key escrow, where a single authority can issue itself keys that decrypt every ciphertext, but it raises collusion attacks. The preprint reviews two known kinds, adds a third between authorities and data users, and shows six existing decentralized schemes vulnerable to it; compare this exhibit’s raw cross-GID pool and its compromised Hospital authority."
++  },
++  {
++    "label": "Attack on a revocable ABE scheme",
++    "citation": "Kwangsu Lee, “Ciphertext Outdate Attacks on the Revocable Attribute-Based Encryption Scheme With Time Encodings,” IEEE Access, 7, 2019, pp. 165122–165126.",
++    "doi": "10.1109/ACCESS.2019.2953300",
++    "catalogId": "ARX-1809.06015v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 11 — update boundary: Shows that in Xu et al.’s revocable ABE scheme, which updates ciphertexts and revokes users, a cloud server that gathers the invalidated credentials of revoked users can obtain the plaintext of stored ciphertexts, and that the scheme can still be secure in a weaker model where the server obtains no such credentials. Here too, revoked key material keeps its value: Bob’s old key still opens the retained epoch-1 snapshot."
++  },
++  {
++    "label": "Systematization of pairing-based ABE in practice",
++    "citation": "Marloes Venema, Greg Alpár and Jaap-Henk Hoepman, “Systematizing core properties of pairing-based attribute-based encryption to uncover remaining challenges in enforcing access control in practice,” Designs, Codes and Cryptography, 91(1), pp. 165–220, published online September 2022.",
++    "doi": "10.1007/s10623-022-01093-5",
++    "catalogId": "CL434",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 14 — ABAC and ETSI: A systematized overview of pairing-based ABE schemes and their core properties, set against real-world access-control requirements and including multi-authority variants without a central authority; it shows that a few challenges remain before ABE can enforce access control in practice. Read it beside this exhibit’s comparison of a modeled ABAC decision with real decryptions."
++  },
+   {
+     "label": "ETSI standard for attribute-based encryption",
+     "citation": "ETSI, “CYBER; Attribute Based Encryption for Attribute Based Access Control,” Technical Specification ETSI TS 103 532 V1.2.1, May 2021.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 4214682..0be2bec 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -11,6 +11,10 @@ const expected = [
+   ['CL19554', '10.1109/SP.2007.11'],
+   ['CL433', '10.1007/11426639_27'],
+   ['CL305', '10.1145/1180405.1180418'],
++  ['EP2020-0460', '10.1007/978-3-030-75539-3_5'],
++  ['CL31783', '10.48550/arXiv.2002.07811'],
++  ['ARX-1809.06015v2', '10.1109/ACCESS.2019.2953300'],
++  ['CL434', '10.1007/s10623-022-01093-5'],
+   // The two ETSI standards and the NIST guide have no catalog row.
+   [null, 'https://www.etsi.org/deliver/etsi_ts/103500_103599/103532/01.02.01_60/ts_103532v010201p.pdf'],
+   [null, 'https://www.etsi.org/deliver/etsi_ts/103400_103499/103458/01.01.01_60/ts_103458v010101p.pdf'],
+@@ -24,11 +28,12 @@ const generatedSection = page.slice(
+ );
+ 
+ describe('Further reading data', () => {
+-  it('pins the ten reviewed sources and verified identifiers in order', () => {
++  it('pins the fourteen reviewed sources and verified identifiers in order', () => {
+     expect(READING_LIST).toHaveLength(expected.length);
+     expect(READING_LIST.map((record) => [record.catalogId, record.doi ?? record.officialSource])).toEqual(expected);
+     expect(READING_LIST.slice(0, 5).every((record) => record.checkedUtc === '2026-12-13')).toBe(true);
+-    expect(READING_LIST.slice(5).every((record) => record.checkedUtc === '2026-12-17')).toBe(true);
++    expect([...READING_LIST.slice(5, 7), ...READING_LIST.slice(11)].every((record) => record.checkedUtc === '2026-12-17')).toBe(true);
++    expect(READING_LIST.slice(7, 11).every((record) => record.checkedUtc === '2026-12-23')).toBe(true);
+   });
+ 
+   it('names only existing exhibits and keeps decimal DOI fractions out of note prose', () => {
+-- 
+2.43.0
+

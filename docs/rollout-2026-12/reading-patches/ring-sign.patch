@@ -1,0 +1,243 @@
+From 339ba435da59988ae9e80734da35f3fb08f3c02e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:51:14 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (title, year and first author checked at OpenAlex; notes
+written from the OpenAlex abstract, or for Chaum and van Heyst, which has
+none there, from the title and the lab's own text):
+- 10.1515/popets-2018-0025: Moser et al. 2018, attack: chain-reaction
+  and newest-input tracing of Monero decoys (Exhibits 3 and 5).
+- 10.1109/csf.2019.00014: Yu, Au and Esteves-Verissimo 2019, attack and
+  analysis: new passive and active tracing of CryptoNote-style
+  transactions, untraceability is #P-complete (Exhibit 5).
+- 10.1007/3-540-46416-6_22: Chaum and van Heyst 1991, origin of group
+  signatures, the scheme Exhibit 4 models.
+
+Entries removed: none; the three existing entries are kept unchanged.
+
+docs/doi-verification.json gains one record per new DOI. The tests that
+pin the list (src/reading.test.ts, e2e/reading.spec.ts) now pin the six
+DOIs, catalog IDs and check dates, and map the newly named Exhibits 3
+and 4 to their page ids.
+
+Check run: node scripts/reading-sync.mjs check (README.md and index.html
+match the data). npm test, build and browser specs not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 ++
+ docs/doi-verification.json | 58 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 ++
+ index.html                 |  3 ++
+ src/reading.json           | 24 ++++++++++++++++
+ src/reading.test.ts        | 20 ++++++++++---
+ 6 files changed, 106 insertions(+), 5 deletions(-)
+
+diff --git a/README.md b/README.md
+index d7cb5f4..f68eaaf 100644
+--- a/README.md
++++ b/README.md
+@@ -79,6 +79,9 @@ The research papers and specifications behind this lab: where each construction
+ - **Exhibit 1 — The Ring, Exhibit 2 — Linkability and Key Images, Exhibit 5 — Real World, Challenge.** Joseph K. Liu, Victor K. Wei and Duncan S. Wong, “Linkable Spontaneous Anonymous Group Signature for Ad Hoc Groups,” Lecture Notes in Computer Science, 2004, pp. 325–335. [doi:10.1007/978-3-540-27800-9_28](https://doi.org/10.1007/978-3-540-27800-9_28). Exhibit 1 — The Ring: Sections 4.1–4.3 define the linked challenge chain and its computational signer-ambiguity claim under the paper’s stated model. Exhibit 2 — Linkability and Key Images: Section 4.1 defines the linkability tag and explains why repeated use can be detected without publishing a signer index. Exhibit 5 — Real World: The linked construction supplies the conditional security boundary for the LSAG-family comparison. Challenge: Its definitions of signer ambiguity and linkability say what one signature hides and what two signatures by the same key show.
+ - **Exhibit 1 — The Ring, Exhibit 5 — Real World.** Ronald L. Rivest, Adi Shamir and Yael Tauman, “How to Leak a Secret,” Lecture Notes in Computer Science, 2001, pp. 552–565. [doi:10.1007/3-540-45682-1_32](https://doi.org/10.1007/3-540-45682-1_32). Exhibit 1 — The Ring: Sections 1 and 2.1 introduce ring signatures and the original unconditional signer-ambiguity contrast used by the explainer. Exhibit 5 — Real World: The original construction supplies the historical ring-signature baseline used in the real-world comparison.
+ - **Exhibit 1 — The Ring, Challenge.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby and C. A. Wood, “Hashing to Elliptic Curves,” RFC 9380, 2023. [doi:10.17487/rfc9380](https://doi.org/10.17487/rfc9380). Exhibit 1 — The Ring: Sections 3, 7 and 8.5 specify the hash-to-curve suite behind this lab’s public-key-to-point map. Challenge: Its hash_to_curve suite turns each public key P into the point Hp(P) that the key image uses.
++- **Exhibit 3 — Ring Size vs Privacy, Exhibit 5 — Real World.** Malte Möser, Kyle Soska, Ethan Heilman, Kevin Lee, Henry Heffan, Shashvat Srivastava, Kyle Hogan, Jason Hennessey, Andrew Miller, Arvind Narayanan and Nicolas Christin, “An Empirical Analysis of Traceability in the Monero Blockchain,” Proceedings on Privacy Enhancing Technologies, vol. 2018, no. 3, 2018, pp. 143–163. [doi:10.1515/popets-2018-0025](https://doi.org/10.1515/popets-2018-0025). Exhibit 3 — Ring Size vs Privacy: Measures two weaknesses in how Monero sampled its decoys (“mixins”): about 62% of transaction inputs with one or more mixins were open to “chain-reaction” analysis, which deduces the real input by elimination, and the real input was usually the newest one, a heuristic estimated to guess it with 80% accuracy, so a ring’s nominal size can overstate its real anonymity set. Exhibit 5 — Real World: The measurements come from Monero’s own blockchain, the deployed system this exhibit describes, and the paper proposes and evaluates two countermeasures.
++- **Exhibit 5 — Real World.** Jiangshan Yu, Man Ho Allen Au and Paulo Esteves-Verissimo, “Re-Thinking Untraceability in the CryptoNote-Style Blockchain,” 2019 IEEE 32nd Computer Security Foundations Symposium (CSF), 2019. [doi:10.1109/csf.2019.00014](https://doi.org/10.1109/csf.2019.00014). Exhibit 5 — Real World: Finds new attacks, by a passive and by an active adaptive attacker, that trace CryptoNote-style transactions which the earlier cascade-effect attacks of 2017 and 2018 (the 2018 analysis above among them) could not, proves that computing transaction untraceability is #P-complete, and gives a strategy for optimal untraceability with Monero as the worked example.
++- **Exhibit 4 — Group Signatures.** David Chaum and Eugène van Heyst, “Group Signatures,” Lecture Notes in Computer Science, 1991, pp. 257–265. [doi:10.1007/3-540-46416-6_22](https://doi.org/10.1007/3-540-46416-6_22). Exhibit 4 — Group Signatures: Chaum and van Heyst’s 1991 paper on group signatures, the kind of scheme this exhibit models with manager-issued credentials, in which a manager can open a signature and name the signer, where a ring signature has no opener.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 96a77fb..5402230 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json. The records dated 12 December 2026 were taken from the citations and the 12 December 2026 Crossref check already recorded in this repository, with no new lookup when this file was written. The records dated 23 December 2026 were checked against OpenAlex (title, year and first author), as each record's metadataSource says.",
+   "records": [
+     {
+       "doi": "10.1007/978-3-540-27800-9_28",
+@@ -50,6 +50,62 @@
+       "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby and C. A. Wood, “Hashing to Elliptic Curves,” RFC 9380, 2023.",
+       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
++    },
++    {
++      "doi": "10.1515/popets-2018-0025",
++      "title": "An Empirical Analysis of Traceability in the Monero Blockchain",
++      "authors": [
++        "Malte Möser",
++        "Kyle Soska",
++        "Ethan Heilman",
++        "Kevin Lee",
++        "Henry Heffan",
++        "Shashvat Srivastava",
++        "Kyle Hogan",
++        "Jason Hennessey",
++        "Andrew Miller",
++        "Arvind Narayanan",
++        "Nicolas Christin"
++      ],
++      "year": 2018,
++      "venue": "Proceedings on Privacy Enhancing Technologies",
++      "volume": "2018",
++      "issue": "3",
++      "pages": "143-163",
++      "catalogId": "CL19980",
++      "citation": "Malte Möser, Kyle Soska, Ethan Heilman, Kevin Lee, Henry Heffan, Shashvat Srivastava, Kyle Hogan, Jason Hennessey, Andrew Miller, Arvind Narayanan and Nicolas Christin, “An Empirical Analysis of Traceability in the Monero Blockchain,” Proceedings on Privacy Enhancing Technologies, vol. 2018, no. 3, 2018, pp. 143–163.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1515/popets-2018-0025",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/csf.2019.00014",
++      "title": "Re-Thinking Untraceability in the CryptoNote-Style Blockchain",
++      "authors": [
++        "Jiangshan Yu",
++        "Man Ho Allen Au",
++        "Paulo Esteves-Verissimo"
++      ],
++      "year": 2019,
++      "venue": "2019 IEEE 32nd Computer Security Foundations Symposium (CSF)",
++      "catalogId": "EP2019-0186",
++      "citation": "Jiangshan Yu, Man Ho Allen Au and Paulo Esteves-Verissimo, “Re-Thinking Untraceability in the CryptoNote-Style Blockchain,” 2019 IEEE 32nd Computer Security Foundations Symposium (CSF), 2019.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/csf.2019.00014",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/3-540-46416-6_22",
++      "title": "Group Signatures",
++      "authors": [
++        "David Chaum",
++        "Eugène van Heyst"
++      ],
++      "year": 1991,
++      "venue": "Lecture Notes in Computer Science",
++      "pages": "257-265",
++      "catalogId": "CM530",
++      "citation": "David Chaum and Eugène van Heyst, “Group Signatures,” Lecture Notes in Computer Science, 1991, pp. 257–265.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46416-6_22",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 9941125..2bfea96 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -5,6 +5,9 @@ const expected = [
+   ['doi:10.1007/978-3-540-27800-9_28', 'https://doi.org/10.1007/978-3-540-27800-9_28'],
+   ['doi:10.1007/3-540-45682-1_32', 'https://doi.org/10.1007/3-540-45682-1_32'],
+   ['doi:10.17487/rfc9380', 'https://doi.org/10.17487/rfc9380'],
++  ['doi:10.1515/popets-2018-0025', 'https://doi.org/10.1515/popets-2018-0025'],
++  ['doi:10.1109/csf.2019.00014', 'https://doi.org/10.1109/csf.2019.00014'],
++  ['doi:10.1007/3-540-46416-6_22', 'https://doi.org/10.1007/3-540-46416-6_22'],
+ ] as const;
+ 
+ test('Further reading is visible on initial load outside main in pinned order', async ({ page }) => {
+diff --git a/index.html b/index.html
+index 7a13f43..eb9bd69 100644
+--- a/index.html
++++ b/index.html
+@@ -160,6 +160,9 @@
+       <li><strong>Exhibit 1 — The Ring, Exhibit 2 — Linkability and Key Images, Exhibit 5 — Real World, Challenge.</strong> Joseph K. Liu, Victor K. Wei and Duncan S. Wong, “Linkable Spontaneous Anonymous Group Signature for Ad Hoc Groups,” Lecture Notes in Computer Science, 2004, pp. 325–335. <a href="https://doi.org/10.1007/978-3-540-27800-9_28" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-27800-9_28</a>. Exhibit 1 — The Ring: Sections 4.1–4.3 define the linked challenge chain and its computational signer-ambiguity claim under the paper’s stated model. Exhibit 2 — Linkability and Key Images: Section 4.1 defines the linkability tag and explains why repeated use can be detected without publishing a signer index. Exhibit 5 — Real World: The linked construction supplies the conditional security boundary for the LSAG-family comparison. Challenge: Its definitions of signer ambiguity and linkability say what one signature hides and what two signatures by the same key show.</li>
+       <li><strong>Exhibit 1 — The Ring, Exhibit 5 — Real World.</strong> Ronald L. Rivest, Adi Shamir and Yael Tauman, “How to Leak a Secret,” Lecture Notes in Computer Science, 2001, pp. 552–565. <a href="https://doi.org/10.1007/3-540-45682-1_32" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45682-1_32</a>. Exhibit 1 — The Ring: Sections 1 and 2.1 introduce ring signatures and the original unconditional signer-ambiguity contrast used by the explainer. Exhibit 5 — Real World: The original construction supplies the historical ring-signature baseline used in the real-world comparison.</li>
+       <li><strong>Exhibit 1 — The Ring, Challenge.</strong> A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby and C. A. Wood, “Hashing to Elliptic Curves,” RFC 9380, 2023. <a href="https://doi.org/10.17487/rfc9380" target="_blank" rel="noopener noreferrer">doi:10.17487/rfc9380</a>. Exhibit 1 — The Ring: Sections 3, 7 and 8.5 specify the hash-to-curve suite behind this lab’s public-key-to-point map. Challenge: Its hash_to_curve suite turns each public key P into the point Hp(P) that the key image uses.</li>
++      <li><strong>Exhibit 3 — Ring Size vs Privacy, Exhibit 5 — Real World.</strong> Malte Möser, Kyle Soska, Ethan Heilman, Kevin Lee, Henry Heffan, Shashvat Srivastava, Kyle Hogan, Jason Hennessey, Andrew Miller, Arvind Narayanan and Nicolas Christin, “An Empirical Analysis of Traceability in the Monero Blockchain,” Proceedings on Privacy Enhancing Technologies, vol. 2018, no. 3, 2018, pp. 143–163. <a href="https://doi.org/10.1515/popets-2018-0025" target="_blank" rel="noopener noreferrer">doi:10.1515/popets-2018-0025</a>. Exhibit 3 — Ring Size vs Privacy: Measures two weaknesses in how Monero sampled its decoys (“mixins”): about 62% of transaction inputs with one or more mixins were open to “chain-reaction” analysis, which deduces the real input by elimination, and the real input was usually the newest one, a heuristic estimated to guess it with 80% accuracy, so a ring’s nominal size can overstate its real anonymity set. Exhibit 5 — Real World: The measurements come from Monero’s own blockchain, the deployed system this exhibit describes, and the paper proposes and evaluates two countermeasures.</li>
++      <li><strong>Exhibit 5 — Real World.</strong> Jiangshan Yu, Man Ho Allen Au and Paulo Esteves-Verissimo, “Re-Thinking Untraceability in the CryptoNote-Style Blockchain,” 2019 IEEE 32nd Computer Security Foundations Symposium (CSF), 2019. <a href="https://doi.org/10.1109/csf.2019.00014" target="_blank" rel="noopener noreferrer">doi:10.1109/csf.2019.00014</a>. Exhibit 5 — Real World: Finds new attacks, by a passive and by an active adaptive attacker, that trace CryptoNote-style transactions which the earlier cascade-effect attacks of 2017 and 2018 (the 2018 analysis above among them) could not, proves that computing transaction untraceability is #P-complete, and gives a strategy for optimal untraceability with Monero as the worked example.</li>
++      <li><strong>Exhibit 4 — Group Signatures.</strong> David Chaum and Eugène van Heyst, “Group Signatures,” Lecture Notes in Computer Science, 1991, pp. 257–265. <a href="https://doi.org/10.1007/3-540-46416-6_22" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46416-6_22</a>. Exhibit 4 — Group Signatures: Chaum and van Heyst’s 1991 paper on group signatures, the kind of scheme this exhibit models with manager-issued credentials, in which a manager can open a signature and name the signer, where a ring signature has no opener.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 55e7825..4385549 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -22,5 +22,29 @@
+     "catalogId": "CL18903",
+     "checkedUtc": "2026-12-12",
+     "note": "Exhibit 1 — The Ring: Sections 3, 7 and 8.5 specify the hash-to-curve suite behind this lab’s public-key-to-point map. Challenge: Its hash_to_curve suite turns each public key P into the point Hp(P) that the key image uses."
++  },
++  {
++    "label": "Exhibit 3 — Ring Size vs Privacy, Exhibit 5 — Real World",
++    "citation": "Malte Möser, Kyle Soska, Ethan Heilman, Kevin Lee, Henry Heffan, Shashvat Srivastava, Kyle Hogan, Jason Hennessey, Andrew Miller, Arvind Narayanan and Nicolas Christin, “An Empirical Analysis of Traceability in the Monero Blockchain,” Proceedings on Privacy Enhancing Technologies, vol. 2018, no. 3, 2018, pp. 143–163.",
++    "doi": "10.1515/popets-2018-0025",
++    "catalogId": "CL19980",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 3 — Ring Size vs Privacy: Measures two weaknesses in how Monero sampled its decoys (“mixins”): about 62% of transaction inputs with one or more mixins were open to “chain-reaction” analysis, which deduces the real input by elimination, and the real input was usually the newest one, a heuristic estimated to guess it with 80% accuracy, so a ring’s nominal size can overstate its real anonymity set. Exhibit 5 — Real World: The measurements come from Monero’s own blockchain, the deployed system this exhibit describes, and the paper proposes and evaluates two countermeasures."
++  },
++  {
++    "label": "Exhibit 5 — Real World",
++    "citation": "Jiangshan Yu, Man Ho Allen Au and Paulo Esteves-Verissimo, “Re-Thinking Untraceability in the CryptoNote-Style Blockchain,” 2019 IEEE 32nd Computer Security Foundations Symposium (CSF), 2019.",
++    "doi": "10.1109/csf.2019.00014",
++    "catalogId": "EP2019-0186",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 5 — Real World: Finds new attacks, by a passive and by an active adaptive attacker, that trace CryptoNote-style transactions which the earlier cascade-effect attacks of 2017 and 2018 (the 2018 analysis above among them) could not, proves that computing transaction untraceability is #P-complete, and gives a strategy for optimal untraceability with Monero as the worked example."
++  },
++  {
++    "label": "Exhibit 4 — Group Signatures",
++    "citation": "David Chaum and Eugène van Heyst, “Group Signatures,” Lecture Notes in Computer Science, 1991, pp. 257–265.",
++    "doi": "10.1007/3-540-46416-6_22",
++    "catalogId": "CM530",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 4 — Group Signatures: Chaum and van Heyst’s 1991 paper on group signatures, the kind of scheme this exhibit models with manager-issued credentials, in which a manager can open a signature and name the signer, where a ring signature has no opener."
+   }
+ ]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 2e578f7..26ae25c 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -6,12 +6,17 @@ const expected = [
+   '10.1007/978-3-540-27800-9_28',
+   '10.1007/3-540-45682-1_32',
+   '10.17487/rfc9380',
++  '10.1515/popets-2018-0025',
++  '10.1109/csf.2019.00014',
++  '10.1007/3-540-46416-6_22',
+ ] as const;
+ 
+ /** The exhibits the reading notes name, with the element id of each on the page. */
+ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+   'Exhibit 1 — The Ring': 'ex1',
+   'Exhibit 2 — Linkability and Key Images': 'ex2',
++  'Exhibit 3 — Ring Size vs Privacy': 'ex3',
++  'Exhibit 4 — Group Signatures': 'ex4',
+   'Exhibit 5 — Real World': 'ex5',
+   Challenge: 'challenge',
+ };
+@@ -19,8 +24,15 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+ describe('Further reading data', () => {
+   it('pins the selected DOI order, catalog IDs and Crossref check date', () => {
+     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+-    expect(READING_LIST.map((record) => record.catalogId)).toEqual(['EP2004-0027', 'CL15797', 'CL18903']);
+-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
++    expect(READING_LIST.map((record) => record.catalogId)).toEqual(['EP2004-0027', 'CL15797', 'CL18903', 'CL19980', 'EP2019-0186', 'CM530']);
++    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual([
++      '2026-12-12',
++      '2026-12-12',
++      '2026-12-12',
++      '2026-12-23',
++      '2026-12-23',
++      '2026-12-23',
++    ]);
+     const page = readFileSync('index.html', 'utf8');
+     const markup = page.slice(
+       page.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
+@@ -38,9 +50,9 @@ describe('Further reading data', () => {
+       for (const label of labels) expect(record.note).toContain(`${label}: `);
+       return labels;
+     });
+-    expect([...new Set(named)].map((label) => EXHIBIT_IDS[label])).toEqual(['ex1', 'ex2', 'ex5', 'challenge']);
++    expect([...new Set(named)].map((label) => EXHIBIT_IDS[label])).toEqual(['ex1', 'ex2', 'ex5', 'challenge', 'ex3', 'ex4']);
+     const source = readFileSync('src/main.ts', 'utf8');
+-    for (const id of ['ex1', 'ex2', 'ex5']) expect(source).toContain(`id="${id}"`);
++    for (const id of ['ex1', 'ex2', 'ex3', 'ex4', 'ex5']) expect(source).toContain(`id="${id}"`);
+     expect(readFileSync('src/student-challenge.ts', 'utf8')).toContain("section.id = 'challenge'");
+     const card = withReading('challenge', { construction: 'c', game: 'g', budget: 'b', predict: 'p' });
+     expect(card.notes?.join(' ')).not.toMatch(/\b\d+\.\d+\b/);
+-- 
+2.43.0
+

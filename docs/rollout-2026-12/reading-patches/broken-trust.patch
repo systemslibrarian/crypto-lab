@@ -1,0 +1,269 @@
+From 941fca0b4160b056e74f8b3a3cea11462803d9cf Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:44:06 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex on 23 December 2026):
+- 10.1007/978-3-642-10366-7_35  Lyubashevsky, Fiat-Shamir with Aborts
+  (ASIACRYPT 2009): origin of the abort-and-retry design behind the
+  rejection sampling the Mechanism explainer names as ML-DSA's defense.
+- 10.1007/s00145-026-09584-7  Damm, Kraus, May, Nowakowski and Thietke,
+  One (Noisy) Bit to Rule Them All (Journal of Cryptology 2026): the
+  randomness-leakage attack on ML-DSA with noisy leaked bits (43% noise),
+  the figure the paper-scale noise result is compared with.
+- 10.1109/tifs.2022.3215913  Qiao et al., Practical Public Template
+  Attacks on CRYSTALS-Dilithium With Randomness Leakages (IEEE TIFS 18,
+  2023): power analysis that reads the leaked randomness bit and recovers
+  the key of unprotected and masked Dilithium on a Cortex-M4.
+
+No entries removed; the existing DOIs were rechecked against OpenAlex and
+kept. docs/doi-verification.json gains one record per new DOI.
+src/reading.test.ts and e2e/reading.spec.ts pin the DOI list, its order
+and the entry count; their lists, counts and link positions now match the
+eight entries, nothing else changed.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and index.html
+match the data). npm test, the build and the browser specs were not run
+here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 53 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        | 15 ++++++-----
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++
+ src/reading.test.ts        |  5 +++-
+ 6 files changed, 95 insertions(+), 8 deletions(-)
+
+diff --git a/README.md b/README.md
+index 87642aa..8d0d917 100644
+--- a/README.md
++++ b/README.md
+@@ -198,9 +198,12 @@ Python 3.10+.
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Live multi-tier descent, Paper-scale results, Challenge.** Carsten Schubert, Niklas Julius Müller, Jean-Pierre Seifert and Marian Margraf, “Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization,” IACR Cryptology ePrint Archive, Report 2026/472, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/472). Live multi-tier descent: The candidate verifier and multi-tier local optimizer are the two mechanisms reconstructed by the toy descent. Paper-scale results: Tables 1–4 supply the parameter-set relation counts, reduction factors and preliminary noisy experiments displayed here. Challenge: The paper checks a candidate subkey using only the leaked relations, and finds the subkey with a multi-tier hill-climbing search that lowers a score. Your program does the same on a dimension-eight toy.
++- **Mechanism explainer.** Vadim Lyubashevsky, “Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures,” Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 598–616. [doi:10.1007/978-3-642-10366-7_35](https://doi.org/10.1007/978-3-642-10366-7_35). Mechanism explainer: The Fiat-Shamir with aborts design for lattice signatures, in which the signer aborts and retries instead of releasing a response that could reveal the secret: the rejection sampling that the explainer's first step names as ML-DSA's defense.
+ - **Mechanism explainer, Challenge.** Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” Lecture Notes in Computer Science, 2025, pp. 284–316. [doi:10.1007/978-3-031-91820-9_10](https://doi.org/10.1007/978-3-031-91820-9_10). Mechanism explainer: The filter-and-shift construction and subkey scope are the real attack boundary behind the simplified relation model. Challenge: This earlier attack uses one leaked bit per signature to recover one subkey, a part of the ML-DSA secret key. Recovering a subkey is not the same as recovering every part of the secret key.
+ - **Mechanism explainer.** Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” IEEE Transactions on Information Forensics and Security, 16, 2021, pp. 1868–1879. [doi:10.1109/tifs.2020.3045904](https://doi.org/10.1109/tifs.2020.3045904). Mechanism explainer: The randomness-leakage model explains how one masking bit can turn public signature data into a secret-dependent constraint.
++- **Paper-scale results.** Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA,” Journal of Cryptology, 39(4), 2026, article 28. [doi:10.1007/s00145-026-09584-7](https://doi.org/10.1007/s00145-026-09584-7). Paper-scale results: In the same authors' later journal paper, the filter-and-shift attack also handles noisy leakage and still recovers the secret with 43% noise on the leaked bit, at 170 times the noise-free signature count; the source paper's 45% result shown here goes past that figure.
+ - **Paper-scale results.** Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” IACR Cryptology ePrint Archive, Report 2026/1712, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/1712). Paper-scale results: The later posterior method estimates leakage error rates and weighs noisy observations under its stated statistical model.
++- **Implications and countermeasures.** Zehua Qiao, Yuejun Liu, Yongbin Zhou, Jingdian Ming, Chengbin Jin and Huizhong Li, “Practical Public Template Attacks on CRYSTALS-Dilithium With Randomness Leakages,” IEEE Transactions on Information Forensics and Security, 18, 2023, pp. 1–14. [doi:10.1109/tifs.2022.3215913](https://doi.org/10.1109/tifs.2022.3215913). Implications and countermeasures: Puts the Liu et al. one-bit randomness leakage into practice with non-profiled power analysis on an Arm Cortex-M4, recovering the randomness bit from one power trace and then the private key of both unprotected and masked Dilithium.
+ - **Implications and countermeasures.** Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024(4), 2024, pp. 335–354. [doi:10.46586/tches.v2024.i4.335-354](https://doi.org/10.46586/tches.v2024.i4.335-354). Implications and countermeasures: The high-order masked generation and rejection-sampling construction states a probing-model guarantee and its composition limits.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index a8cf047..69d4516 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,7 +1,21 @@
+ {
+   "checkedUtc": "2026-12-13",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records whose metadataSource is an OpenAlex address were added on 23 December 2026 from that OpenAlex lookup (title, year and first author). OpenAlex dates the IEEE TIFS paper by Qiao et al. 2022, when it appeared online; its year here is that of volume 18, 2023, as in the Master Catalog.",
+   "records": [
++    {
++      "doi": "10.1007/978-3-642-10366-7_35",
++      "title": "Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures",
++      "authors": [
++        "Vadim Lyubashevsky"
++      ],
++      "year": 2009,
++      "venue": "Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science",
++      "pages": "598-616",
++      "catalogId": "CL15989",
++      "citation": "Vadim Lyubashevsky, “Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures,” Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 598–616.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-10366-7_35",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1007/978-3-031-91820-9_10",
+       "title": "One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures",
+@@ -39,6 +53,43 @@
+       "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.1007/s00145-026-09584-7",
++      "title": "One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA",
++      "authors": [
++        "Simon Damm",
++        "Nicolai Kraus",
++        "Alexander May",
++        "Julian Nowakowski",
++        "Jonas Thietke"
++      ],
++      "year": 2026,
++      "venue": "Journal of Cryptology, 39(4)",
++      "article": "28",
++      "catalogId": "CL35548",
++      "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA,” Journal of Cryptology, 39(4), 2026, article 28.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-026-09584-7",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/tifs.2022.3215913",
++      "title": "Practical Public Template Attacks on CRYSTALS-Dilithium With Randomness Leakages",
++      "authors": [
++        "Zehua Qiao",
++        "Yuejun Liu",
++        "Yongbin Zhou",
++        "Jingdian Ming",
++        "Chengbin Jin",
++        "Huizhong Li"
++      ],
++      "year": 2023,
++      "venue": "IEEE Transactions on Information Forensics and Security, 18",
++      "pages": "1-14",
++      "catalogId": "CL25406",
++      "citation": "Zehua Qiao, Yuejun Liu, Yongbin Zhou, Jingdian Ming, Chengbin Jin and Huizhong Li, “Practical Public Template Attacks on CRYSTALS-Dilithium With Randomness Leakages,” IEEE Transactions on Information Forensics and Security, 18, 2023, pp. 1–14.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tifs.2022.3215913",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.46586/tches.v2024.i4.335-354",
+       "title": "Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium",
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index a79e0d1..363ea8d 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -1,8 +1,11 @@
+ import { expect, test } from '@playwright/test';
+ 
+ const DOIS = [
++  '10.1007/978-3-642-10366-7_35',
+   '10.1007/978-3-031-91820-9_10',
+   '10.1109/tifs.2020.3045904',
++  '10.1007/s00145-026-09584-7',
++  '10.1109/tifs.2022.3215913',
+   '10.46586/tches.v2024.i4.335-354',
+ ];
+ 
+@@ -12,23 +15,23 @@ test('Further reading is visible outside main with pinned matching links', async
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+   expect(await section.evaluate((node) => node.closest('main') === null)).toBe(true);
+   const links = section.locator('a');
+-  await expect(links).toHaveCount(5);
++  await expect(links).toHaveCount(8);
+   await expect(links.nth(0)).toHaveText('Official source (no DOI)');
+   await expect(links.nth(0)).toHaveAttribute('href', 'https://eprint.iacr.org/2026/472');
+   for (const [index, doi] of DOIS.entries()) {
+-    const linkIndex = index < 2 ? index + 1 : index + 2;
++    const linkIndex = index < 4 ? index + 1 : index + 2;
+     await expect(links.nth(linkIndex)).toHaveText(`doi:${doi}`);
+     await expect(links.nth(linkIndex)).toHaveAttribute('href', `https://doi.org/${doi}`);
+   }
+-  await expect(links.nth(3)).toHaveText('Official source (no DOI)');
+-  await expect(links.nth(3)).toHaveAttribute('href', 'https://eprint.iacr.org/2026/1712');
+-  await expect(section.locator('ul > li')).toHaveCount(5);
++  await expect(links.nth(5)).toHaveText('Official source (no DOI)');
++  await expect(links.nth(5)).toHaveAttribute('href', 'https://eprint.iacr.org/2026/1712');
++  await expect(section.locator('ul > li')).toHaveCount(8);
+ });
+ 
+ test('Further reading remains visible when a Challenge deep link is active', async ({ page }) => {
+   await page.goto('./#challenge');
+   await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+   await expect(page.locator('#further-reading')).toBeVisible();
+-  await expect(page.locator('#further-reading ul > li')).toHaveCount(5);
++  await expect(page.locator('#further-reading ul > li')).toHaveCount(8);
+   await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+ });
+diff --git a/index.html b/index.html
+index a316eb7..d2a642c 100644
+--- a/index.html
++++ b/index.html
+@@ -859,9 +859,12 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Live multi-tier descent, Paper-scale results, Challenge.</strong> Carsten Schubert, Niklas Julius Müller, Jean-Pierre Seifert and Marian Margraf, “Descent into Broken Trust: Uncovering ML-DSA Subkeys with Scarce Leakage and Local Optimization,” IACR Cryptology ePrint Archive, Report 2026/472, 2026. <a href="https://eprint.iacr.org/2026/472" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Live multi-tier descent: The candidate verifier and multi-tier local optimizer are the two mechanisms reconstructed by the toy descent. Paper-scale results: Tables 1–4 supply the parameter-set relation counts, reduction factors and preliminary noisy experiments displayed here. Challenge: The paper checks a candidate subkey using only the leaked relations, and finds the subkey with a multi-tier hill-climbing search that lowers a score. Your program does the same on a dimension-eight toy.</li>
++      <li><strong>Mechanism explainer.</strong> Vadim Lyubashevsky, “Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures,” Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 598–616. <a href="https://doi.org/10.1007/978-3-642-10366-7_35" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-10366-7_35</a>. Mechanism explainer: The Fiat-Shamir with aborts design for lattice signatures, in which the signer aborts and retries instead of releasing a response that could reveal the secret: the rejection sampling that the explainer&#39;s first step names as ML-DSA&#39;s defense.</li>
+       <li><strong>Mechanism explainer, Challenge.</strong> Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” Lecture Notes in Computer Science, 2025, pp. 284–316. <a href="https://doi.org/10.1007/978-3-031-91820-9_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-91820-9_10</a>. Mechanism explainer: The filter-and-shift construction and subkey scope are the real attack boundary behind the simplified relation model. Challenge: This earlier attack uses one leaked bit per signature to recover one subkey, a part of the ML-DSA secret key. Recovering a subkey is not the same as recovering every part of the secret key.</li>
+       <li><strong>Mechanism explainer.</strong> Yuejun Liu, Yongbin Zhou, Shuo Sun, Tianyu Wang, Rui Zhang and Jingdian Ming, “On the Security of Lattice-Based Fiat-Shamir Signatures in the Presence of Randomness Leakage,” IEEE Transactions on Information Forensics and Security, 16, 2021, pp. 1868–1879. <a href="https://doi.org/10.1109/tifs.2020.3045904" target="_blank" rel="noopener noreferrer">doi:10.1109/tifs.2020.3045904</a>. Mechanism explainer: The randomness-leakage model explains how one masking bit can turn public signature data into a secret-dependent constraint.</li>
++      <li><strong>Paper-scale results.</strong> Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA,” Journal of Cryptology, 39(4), 2026, article 28. <a href="https://doi.org/10.1007/s00145-026-09584-7" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-026-09584-7</a>. Paper-scale results: In the same authors&#39; later journal paper, the filter-and-shift attack also handles noisy leakage and still recovers the secret with 43% noise on the leaked bit, at 170 times the noise-free signature count; the source paper&#39;s 45% result shown here goes past that figure.</li>
+       <li><strong>Paper-scale results.</strong> Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” IACR Cryptology ePrint Archive, Report 2026/1712, 2026. <a href="https://eprint.iacr.org/2026/1712" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Paper-scale results: The later posterior method estimates leakage error rates and weighs noisy observations under its stated statistical model.</li>
++      <li><strong>Implications and countermeasures.</strong> Zehua Qiao, Yuejun Liu, Yongbin Zhou, Jingdian Ming, Chengbin Jin and Huizhong Li, “Practical Public Template Attacks on CRYSTALS-Dilithium With Randomness Leakages,” IEEE Transactions on Information Forensics and Security, 18, 2023, pp. 1–14. <a href="https://doi.org/10.1109/tifs.2022.3215913" target="_blank" rel="noopener noreferrer">doi:10.1109/tifs.2022.3215913</a>. Implications and countermeasures: Puts the Liu et al. one-bit randomness leakage into practice with non-profiled power analysis on an Arm Cortex-M4, recovering the randomness bit from one power trace and then the private key of both unprotected and masked Dilithium.</li>
+       <li><strong>Implications and countermeasures.</strong> Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024(4), 2024, pp. 335–354. <a href="https://doi.org/10.46586/tches.v2024.i4.335-354" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2024.i4.335-354</a>. Implications and countermeasures: The high-order masked generation and rejection-sampling construction states a probing-model guarantee and its composition limits.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index a909b30..c735710 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -10,6 +10,14 @@
+     "noDoiReason": "Published as an IACR Cryptology ePrint Archive report, which has no DOI.",
+     "note": "Live multi-tier descent: The candidate verifier and multi-tier local optimizer are the two mechanisms reconstructed by the toy descent. Paper-scale results: Tables 1–4 supply the parameter-set relation counts, reduction factors and preliminary noisy experiments displayed here. Challenge: The paper checks a candidate subkey using only the leaked relations, and finds the subkey with a multi-tier hill-climbing search that lowers a score. Your program does the same on a dimension-eight toy."
+   },
++  {
++    "label": "Mechanism explainer",
++    "citation": "Vadim Lyubashevsky, “Fiat-Shamir with Aborts: Applications to Lattice and Factoring-Based Signatures,” Advances in Cryptology – ASIACRYPT 2009, Lecture Notes in Computer Science, 2009, pp. 598–616.",
++    "doi": "10.1007/978-3-642-10366-7_35",
++    "catalogId": "CL15989",
++    "checkedUtc": "2026-12-23",
++    "note": "Mechanism explainer: The Fiat-Shamir with aborts design for lattice signatures, in which the signer aborts and retries instead of releasing a response that could reveal the secret: the rejection sampling that the explainer's first step names as ML-DSA's defense."
++  },
+   {
+     "label": "Mechanism explainer, Challenge",
+     "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One Bit to Rule Them All – Imperfect Randomness Harms Lattice Signatures,” Lecture Notes in Computer Science, 2025, pp. 284–316.",
+@@ -26,6 +34,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Mechanism explainer: The randomness-leakage model explains how one masking bit can turn public signature data into a secret-dependent constraint."
+   },
++  {
++    "label": "Paper-scale results",
++    "citation": "Simon Damm, Nicolai Kraus, Alexander May, Julian Nowakowski and Jonas Thietke, “One (Noisy) Bit to Rule Them All: Key Recovery from Randomness Leakage in ML-DSA,” Journal of Cryptology, 39(4), 2026, article 28.",
++    "doi": "10.1007/s00145-026-09584-7",
++    "catalogId": "CL35548",
++    "checkedUtc": "2026-12-23",
++    "note": "Paper-scale results: In the same authors' later journal paper, the filter-and-shift attack also handles noisy leakage and still recovers the secret with 43% noise on the leaked bit, at 170 times the noise-free signature count; the source paper's 45% result shown here goes past that figure."
++  },
+   {
+     "label": "Paper-scale results",
+     "citation": "Niklas Paskarbeit, Carsten Schubert, Marian Margraf and Jean-Pierre Seifert, “Statistical Inference from Noisy Randomness Leakage for ML-DSA Attacks,” IACR Cryptology ePrint Archive, Report 2026/1712, 2026.",
+@@ -37,6 +53,14 @@
+     "noDoiReason": "Published as an IACR Cryptology ePrint Archive report, which has no DOI.",
+     "note": "Paper-scale results: The later posterior method estimates leakage error rates and weighs noisy observations under its stated statistical model."
+   },
++  {
++    "label": "Implications and countermeasures",
++    "citation": "Zehua Qiao, Yuejun Liu, Yongbin Zhou, Jingdian Ming, Chengbin Jin and Huizhong Li, “Practical Public Template Attacks on CRYSTALS-Dilithium With Randomness Leakages,” IEEE Transactions on Information Forensics and Security, 18, 2023, pp. 1–14.",
++    "doi": "10.1109/tifs.2022.3215913",
++    "catalogId": "CL25406",
++    "checkedUtc": "2026-12-23",
++    "note": "Implications and countermeasures: Puts the Liu et al. one-bit randomness leakage into practice with non-profiled power analysis on an Arm Cortex-M4, recovering the randomness bit from one power trace and then the private key of both unprotected and masked Dilithium."
++  },
+   {
+     "label": "Implications and countermeasures",
+     "citation": "Jean-Sébastien Coron, François Gérard, Tancrède Lepoint, Matthias Trannoy and Rina Zeitoun, “Improved High-Order Masked Generation of Masking Vector and Rejection Sampling in Dilithium,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2024(4), 2024, pp. 335–354.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index e99c348..6099788 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -5,9 +5,12 @@ import { EXHIBIT_NOTES, READING_LIST } from './reading';
+ 
+ const expected = [
+   null,
++  '10.1007/978-3-642-10366-7_35',
+   '10.1007/978-3-031-91820-9_10',
+   '10.1109/tifs.2020.3045904',
++  '10.1007/s00145-026-09584-7',
+   null,
++  '10.1109/tifs.2022.3215913',
+   '10.46586/tches.v2024.i4.335-354',
+ ];
+ 
+@@ -23,7 +26,7 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+ const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+ 
+ describe('Further reading data', () => {
+-  it('pins the three verified DOIs and two official no-DOI sources in order', () => {
++  it('pins the six verified DOIs and two official no-DOI sources in order', () => {
+     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+     const markup = page.slice(
+       page.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
+-- 
+2.43.0
+

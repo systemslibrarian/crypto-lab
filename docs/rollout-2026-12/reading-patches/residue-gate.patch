@@ -1,0 +1,256 @@
+From a580022e578881b0ea10624e7f5392ebbd70bbb7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:50:25 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked on OpenAlex: title, year, first author, abstract):
+- 10.1145/103418.103474 Dolev, Dwork, Naor, Non-malleable cryptography
+  (STOC '91): the malleability notion behind the GM pseudosquare bit flip
+  and the Blum-Goldwasser ciphertext bit flip.
+- 10.1145/100216.100273 Naor, Yung (STOC '90): chosen-ciphertext security
+  from quadratic residuosity, the guarantee the Rabin root-oracle break lacks.
+- 10.1137/0217013 Alexi, Chor, Goldreich, Schnorr (SIAM J. Comput. 1988):
+  hardness of the low bits of x^2 mod N, behind the BBS stream's security.
+- 10.1007/3-540-69710-1_12 Kelsey, Schneier, Wagner, Hall (FSE '98):
+  cryptanalytic attacks on pseudorandom number generators, the failure
+  class of the stream exhibit's state-disclosure and seed-reuse controls.
+
+No entries removed. Added OpenAlex records to docs/doi-verification.json.
+Updated the two tests that pin the list (src/reading.test.ts DOI order,
+e2e/reading.spec.ts link order) to the new eight-entry list.
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and index.html
+match the data). npm test, build and browser tests not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 +++
+ docs/doi-verification.json | 67 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  4 +++
+ index.html                 |  4 +++
+ src/reading.json           | 32 ++++++++++++++++++
+ src/reading.test.ts        |  4 +++
+ 6 files changed, 114 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 8ee27d9..e096f0f 100644
+--- a/README.md
++++ b/README.md
+@@ -64,9 +64,13 @@ Quadratic residuosity underlies the historical Goldwasser–Micali construction
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Jacobi-positive classes, Goldwasser–Micali encryption, Challenge.** Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299. [doi:10.1016/0022-0000(84)90070-9](https://doi.org/10.1016/0022-0000(84)90070-9). Jacobi-positive classes: Read the construction and security sections for the public Jacobi-positive classes that the grid keeps visually indistinguishable until the factors are revealed. Goldwasser–Micali encryption: The probabilistic-encryption construction explains why both plaintext classes have public Jacobi symbol positive while decryption with a factor separates them. Challenge: Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known.
++- **Goldwasser–Micali encryption, BBS and Blum–Goldwasser stream.** Danny Dolev, Cynthia Dwork and Moni Naor, “Non-malleable cryptography,” Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), 1991, pp. 542–552. [doi:10.1145/103418.103474](https://doi.org/10.1145/103418.103474). Goldwasser–Micali encryption: Defines non-malleability, an extension of semantic security: given a ciphertext, it must be impossible to make a different ciphertext whose plaintext is related, and multiplying a GM ciphertext by the public pseudosquare does exactly that by flipping the hidden bit. BBS and Blum–Goldwasser stream: Flipping a Blum–Goldwasser ciphertext bit flips the same plaintext bit, another related ciphertext of this kind, and nothing in the scheme rejects it.
+ - **Rabin root-oracle break, Challenge.** Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979. [Official source (no DOI)](https://hdl.handle.net/1721.1/149499). Rabin root-oracle break: The opening reduction connects a nontrivial square-root answer to factoring, which is the exact mechanism measured in the oracle break. Challenge: Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root.
++- **Rabin root-oracle break.** Moni Naor and Moti Yung, “Public-key cryptosystems provably secure against chosen ciphertext attacks,” Proceedings of the 22nd Annual ACM Symposium on Theory of Computing (STOC ’90), 1990, pp. 427–437. [doi:10.1145/100216.100273](https://doi.org/10.1145/100216.100273). Rabin root-oracle break: Builds public-key encryption secure against chosen-ciphertext attacks from a scheme secure against passive eavesdropping plus a non-interactive zero-knowledge proof, with a concrete version based on quadratic residuosity; the oracle break shows why that step is needed, because Rabin inversion is as hard as factoring and yet one chosen-ciphertext query to the root oracle factors the modulus.
+ - **BBS and Blum–Goldwasser stream.** L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” SIAM Journal on Computing 15(2), 1986, pp. 364–383. [doi:10.1137/0215025](https://doi.org/10.1137/0215025). BBS and Blum–Goldwasser stream: Sections on the generator and backward unpredictability define the repeated-squaring state chain and the distributional boundary used by the stream exhibit.
+ - **BBS and Blum–Goldwasser stream.** Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” Lecture Notes in Computer Science 196, 1985, pp. 289–299. [doi:10.1007/3-540-39568-7_23](https://doi.org/10.1007/3-540-39568-7_23). BBS and Blum–Goldwasser stream: The encoding, encryption and decoding algorithms explain the masked blocks, transmitted final state and factor-assisted rewind.
++- **BBS and Blum–Goldwasser stream.** Werner Alexi, Benny Chor, Oded Goldreich and Claus P. Schnorr, “RSA and Rabin Functions: Certain Parts are as Hard as the Whole,” SIAM Journal on Computing 17(2), 1988, pp. 194–209. [doi:10.1137/0217013](https://doi.org/10.1137/0217013). BBS and Blum–Goldwasser stream: Proves that guessing the least-significant bit of x from x² mod N with any non-negligible advantage is as hard as factoring N, and that the log n low bits (n the length of N) are secure together, the scale of the h = ⌊log₂⌊log₂ N⌋⌋ low bits the stream exhibit takes from each squared state.
++- **BBS and Blum–Goldwasser stream.** John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE ’98), Lecture Notes in Computer Science, 1998, pp. 168–188. [doi:10.1007/3-540-69710-1_12](https://doi.org/10.1007/3-540-69710-1_12). BBS and Blum–Goldwasser stream: A study of cryptanalytic attacks on pseudorandom number generators, the kind of failure the stream exhibit's controls show for the x² mod N generator: a disclosed internal state hands over its current block and every later block, and a reused seed repeats the keystream.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 76ba502..3844a39 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records with checkedUtc 2026-12-23 were checked against OpenAlex on 23 December 2026 (title, year, first author and abstract); their metadataSource is the OpenAlex record.",
+   "records": [
+     {
+       "doi": "10.1016/0022-0000(84)90070-9",
+@@ -17,6 +17,37 @@
+       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
+     },
++    {
++      "doi": "10.1145/103418.103474",
++      "title": "Non-malleable cryptography",
++      "authors": [
++        "Danny Dolev",
++        "Cynthia Dwork",
++        "Moni Naor"
++      ],
++      "year": 1991,
++      "venue": "Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91)",
++      "pages": "542-552",
++      "catalogId": "CL10145",
++      "citation": "Danny Dolev, Cynthia Dwork and Moni Naor, “Non-malleable cryptography,” Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), 1991, pp. 542–552.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/103418.103474",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/100216.100273",
++      "title": "Public-key cryptosystems provably secure against chosen ciphertext attacks",
++      "authors": [
++        "Moni Naor",
++        "Moti Yung"
++      ],
++      "year": 1990,
++      "venue": "Proceedings of the 22nd Annual ACM Symposium on Theory of Computing (STOC ’90)",
++      "pages": "427-437",
++      "catalogId": "CL10311",
++      "citation": "Moni Naor and Moti Yung, “Public-key cryptosystems provably secure against chosen ciphertext attacks,” Proceedings of the 22nd Annual ACM Symposium on Theory of Computing (STOC ’90), 1990, pp. 427–437.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/100216.100273",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1137/0215025",
+       "title": "A Simple Unpredictable Pseudo-Random Number Generator",
+@@ -47,6 +78,40 @@
+       "citation": "Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” Lecture Notes in Computer Science 196, 1985, pp. 289–299.",
+       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
++    },
++    {
++      "doi": "10.1137/0217013",
++      "title": "RSA and Rabin Functions: Certain Parts are as Hard as the Whole",
++      "authors": [
++        "Werner Alexi",
++        "Benny Chor",
++        "Oded Goldreich",
++        "Claus P. Schnorr"
++      ],
++      "year": 1988,
++      "venue": "SIAM Journal on Computing 17(2)",
++      "pages": "194-209",
++      "catalogId": "CL31211",
++      "citation": "Werner Alexi, Benny Chor, Oded Goldreich and Claus P. Schnorr, “RSA and Rabin Functions: Certain Parts are as Hard as the Whole,” SIAM Journal on Computing 17(2), 1988, pp. 194–209.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1137/0217013",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/3-540-69710-1_12",
++      "title": "Cryptanalytic Attacks on Pseudorandom Number Generators",
++      "authors": [
++        "John Kelsey",
++        "Bruce Schneier",
++        "David Wagner",
++        "Chris Hall"
++      ],
++      "year": 1998,
++      "venue": "Fast Software Encryption (FSE ’98), Lecture Notes in Computer Science",
++      "pages": "168-188",
++      "catalogId": "CL13335",
++      "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE ’98), Lecture Notes in Computer Science, 1998, pp. 168–188.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69710-1_12",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index aabd83f..4a8ee96 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -3,9 +3,13 @@ import { boot } from './gate';
+ 
+ const expected = [
+   ['doi:10.1016/0022-0000(84)90070-9', 'https://doi.org/10.1016/0022-0000(84)90070-9'],
++  ['doi:10.1145/103418.103474', 'https://doi.org/10.1145/103418.103474'],
+   ['Official source (no DOI)', 'https://hdl.handle.net/1721.1/149499'],
++  ['doi:10.1145/100216.100273', 'https://doi.org/10.1145/100216.100273'],
+   ['doi:10.1137/0215025', 'https://doi.org/10.1137/0215025'],
+   ['doi:10.1007/3-540-39568-7_23', 'https://doi.org/10.1007/3-540-39568-7_23'],
++  ['doi:10.1137/0217013', 'https://doi.org/10.1137/0217013'],
++  ['doi:10.1007/3-540-69710-1_12', 'https://doi.org/10.1007/3-540-69710-1_12'],
+ ] as const;
+ 
+ test('Further reading is visible on initial load outside main in pinned order', async ({ page }) => {
+diff --git a/index.html b/index.html
+index 7ca811c..a29a735 100644
+--- a/index.html
++++ b/index.html
+@@ -138,9 +138,13 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Jacobi-positive classes, Goldwasser–Micali encryption, Challenge.</strong> Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299. <a href="https://doi.org/10.1016/0022-0000(84)90070-9" target="_blank" rel="noopener noreferrer">doi:10.1016/0022-0000(84)90070-9</a>. Jacobi-positive classes: Read the construction and security sections for the public Jacobi-positive classes that the grid keeps visually indistinguishable until the factors are revealed. Goldwasser–Micali encryption: The probabilistic-encryption construction explains why both plaintext classes have public Jacobi symbol positive while decryption with a factor separates them. Challenge: Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known.</li>
++      <li><strong>Goldwasser–Micali encryption, BBS and Blum–Goldwasser stream.</strong> Danny Dolev, Cynthia Dwork and Moni Naor, “Non-malleable cryptography,” Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), 1991, pp. 542–552. <a href="https://doi.org/10.1145/103418.103474" target="_blank" rel="noopener noreferrer">doi:10.1145/103418.103474</a>. Goldwasser–Micali encryption: Defines non-malleability, an extension of semantic security: given a ciphertext, it must be impossible to make a different ciphertext whose plaintext is related, and multiplying a GM ciphertext by the public pseudosquare does exactly that by flipping the hidden bit. BBS and Blum–Goldwasser stream: Flipping a Blum–Goldwasser ciphertext bit flips the same plaintext bit, another related ciphertext of this kind, and nothing in the scheme rejects it.</li>
+       <li><strong>Rabin root-oracle break, Challenge.</strong> Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979. <a href="https://hdl.handle.net/1721.1/149499" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Rabin root-oracle break: The opening reduction connects a nontrivial square-root answer to factoring, which is the exact mechanism measured in the oracle break. Challenge: Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root.</li>
++      <li><strong>Rabin root-oracle break.</strong> Moni Naor and Moti Yung, “Public-key cryptosystems provably secure against chosen ciphertext attacks,” Proceedings of the 22nd Annual ACM Symposium on Theory of Computing (STOC ’90), 1990, pp. 427–437. <a href="https://doi.org/10.1145/100216.100273" target="_blank" rel="noopener noreferrer">doi:10.1145/100216.100273</a>. Rabin root-oracle break: Builds public-key encryption secure against chosen-ciphertext attacks from a scheme secure against passive eavesdropping plus a non-interactive zero-knowledge proof, with a concrete version based on quadratic residuosity; the oracle break shows why that step is needed, because Rabin inversion is as hard as factoring and yet one chosen-ciphertext query to the root oracle factors the modulus.</li>
+       <li><strong>BBS and Blum–Goldwasser stream.</strong> L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” SIAM Journal on Computing 15(2), 1986, pp. 364–383. <a href="https://doi.org/10.1137/0215025" target="_blank" rel="noopener noreferrer">doi:10.1137/0215025</a>. BBS and Blum–Goldwasser stream: Sections on the generator and backward unpredictability define the repeated-squaring state chain and the distributional boundary used by the stream exhibit.</li>
+       <li><strong>BBS and Blum–Goldwasser stream.</strong> Manuel Blum and Shafi Goldwasser, “An Efficient Probabilistic Public-Key Encryption Scheme Which Hides All Partial Information,” Lecture Notes in Computer Science 196, 1985, pp. 289–299. <a href="https://doi.org/10.1007/3-540-39568-7_23" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-39568-7_23</a>. BBS and Blum–Goldwasser stream: The encoding, encryption and decoding algorithms explain the masked blocks, transmitted final state and factor-assisted rewind.</li>
++      <li><strong>BBS and Blum–Goldwasser stream.</strong> Werner Alexi, Benny Chor, Oded Goldreich and Claus P. Schnorr, “RSA and Rabin Functions: Certain Parts are as Hard as the Whole,” SIAM Journal on Computing 17(2), 1988, pp. 194–209. <a href="https://doi.org/10.1137/0217013" target="_blank" rel="noopener noreferrer">doi:10.1137/0217013</a>. BBS and Blum–Goldwasser stream: Proves that guessing the least-significant bit of x from x² mod N with any non-negligible advantage is as hard as factoring N, and that the log n low bits (n the length of N) are secure together, the scale of the h = ⌊log₂⌊log₂ N⌋⌋ low bits the stream exhibit takes from each squared state.</li>
++      <li><strong>BBS and Blum–Goldwasser stream.</strong> John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE ’98), Lecture Notes in Computer Science, 1998, pp. 168–188. <a href="https://doi.org/10.1007/3-540-69710-1_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-69710-1_12</a>. BBS and Blum–Goldwasser stream: A study of cryptanalytic attacks on pseudorandom number generators, the kind of failure the stream exhibit&#39;s controls show for the x² mod N generator: a disclosed internal state hands over its current block and every later block, and a reused seed repeats the keystream.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index b3f01ed..1910589 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Jacobi-positive classes: Read the construction and security sections for the public Jacobi-positive classes that the grid keeps visually indistinguishable until the factors are revealed. Goldwasser–Micali encryption: The probabilistic-encryption construction explains why both plaintext classes have public Jacobi symbol positive while decryption with a factor separates them. Challenge: Their encryption scheme rests on the question in this game: is a number with Jacobi symbol +1 a square or a pseudosquare? Without the factors, no fast way to answer it is known."
+   },
++  {
++    "label": "Goldwasser–Micali encryption, BBS and Blum–Goldwasser stream",
++    "citation": "Danny Dolev, Cynthia Dwork and Moni Naor, “Non-malleable cryptography,” Proceedings of the 23rd Annual ACM Symposium on Theory of Computing (STOC ’91), 1991, pp. 542–552.",
++    "doi": "10.1145/103418.103474",
++    "catalogId": "CL10145",
++    "checkedUtc": "2026-12-23",
++    "note": "Goldwasser–Micali encryption: Defines non-malleability, an extension of semantic security: given a ciphertext, it must be impossible to make a different ciphertext whose plaintext is related, and multiplying a GM ciphertext by the public pseudosquare does exactly that by flipping the hidden bit. BBS and Blum–Goldwasser stream: Flipping a Blum–Goldwasser ciphertext bit flips the same plaintext bit, another related ciphertext of this kind, and nothing in the scheme rejects it."
++  },
+   {
+     "label": "Rabin root-oracle break, Challenge",
+     "citation": "Michael O. Rabin, “Digitalized Signatures and Public-key Functions as Intractable as Factorization,” MIT Laboratory for Computer Science Technical Report MIT-LCS-TR-212, 1979.",
+@@ -18,6 +26,14 @@
+     "noDoiReason": "An MIT technical report with no verified DOI; the link is its official MIT handle.",
+     "note": "Rabin root-oracle break: The opening reduction connects a nontrivial square-root answer to factoring, which is the exact mechanism measured in the oracle break. Challenge: Rabin shows that anyone who can take square roots modulo n can factor n. Your program uses that idea with a single root."
+   },
++  {
++    "label": "Rabin root-oracle break",
++    "citation": "Moni Naor and Moti Yung, “Public-key cryptosystems provably secure against chosen ciphertext attacks,” Proceedings of the 22nd Annual ACM Symposium on Theory of Computing (STOC ’90), 1990, pp. 427–437.",
++    "doi": "10.1145/100216.100273",
++    "catalogId": "CL10311",
++    "checkedUtc": "2026-12-23",
++    "note": "Rabin root-oracle break: Builds public-key encryption secure against chosen-ciphertext attacks from a scheme secure against passive eavesdropping plus a non-interactive zero-knowledge proof, with a concrete version based on quadratic residuosity; the oracle break shows why that step is needed, because Rabin inversion is as hard as factoring and yet one chosen-ciphertext query to the root oracle factors the modulus."
++  },
+   {
+     "label": "BBS and Blum–Goldwasser stream",
+     "citation": "L. Blum, M. Blum and M. Shub, “A Simple Unpredictable Pseudo-Random Number Generator,” SIAM Journal on Computing 15(2), 1986, pp. 364–383.",
+@@ -33,5 +49,21 @@
+     "catalogId": "CL22404",
+     "checkedUtc": "2026-12-12",
+     "note": "BBS and Blum–Goldwasser stream: The encoding, encryption and decoding algorithms explain the masked blocks, transmitted final state and factor-assisted rewind."
++  },
++  {
++    "label": "BBS and Blum–Goldwasser stream",
++    "citation": "Werner Alexi, Benny Chor, Oded Goldreich and Claus P. Schnorr, “RSA and Rabin Functions: Certain Parts are as Hard as the Whole,” SIAM Journal on Computing 17(2), 1988, pp. 194–209.",
++    "doi": "10.1137/0217013",
++    "catalogId": "CL31211",
++    "checkedUtc": "2026-12-23",
++    "note": "BBS and Blum–Goldwasser stream: Proves that guessing the least-significant bit of x from x² mod N with any non-negligible advantage is as hard as factoring N, and that the log n low bits (n the length of N) are secure together, the scale of the h = ⌊log₂⌊log₂ N⌋⌋ low bits the stream exhibit takes from each squared state."
++  },
++  {
++    "label": "BBS and Blum–Goldwasser stream",
++    "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE ’98), Lecture Notes in Computer Science, 1998, pp. 168–188.",
++    "doi": "10.1007/3-540-69710-1_12",
++    "catalogId": "CL13335",
++    "checkedUtc": "2026-12-23",
++    "note": "BBS and Blum–Goldwasser stream: A study of cryptanalytic attacks on pseudorandom number generators, the kind of failure the stream exhibit's controls show for the x² mod N generator: a disclosed internal state hands over its current block and every later block, and a reused seed repeats the keystream."
+   }
+ ]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 063ce69..c949f80 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -27,8 +27,12 @@ describe('Further reading data', () => {
+   it('pins the reviewed DOI and official-source set in rendered order', () => {
+     expect(READING_LIST.flatMap((record) => record.doi ? [record.doi] : [])).toEqual([
+       '10.1016/0022-0000(84)90070-9',
++      '10.1145/103418.103474',
++      '10.1145/100216.100273',
+       '10.1137/0215025',
+       '10.1007/3-540-39568-7_23',
++      '10.1137/0217013',
++      '10.1007/3-540-69710-1_12',
+     ]);
+     expect(READING_LIST.flatMap((record) => record.officialSource ? [record.officialSource] : [])).toEqual([
+       'https://hdl.handle.net/1721.1/149499',
+-- 
+2.43.0
+

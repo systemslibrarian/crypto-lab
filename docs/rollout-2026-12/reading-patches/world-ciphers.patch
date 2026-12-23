@@ -1,0 +1,210 @@
+From 42e4bdc69b609947299447e34e48b3431b26e110 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:55:10 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against its OpenAlex record):
+- 10.1007/3-540-44983-3_4: Aoki et al., Camellia design and analysis
+  (SAC 2000), the original Camellia paper.
+- 10.1145/237814.237866: Grover, quantum database search (STOC '96),
+  the key-search speedup behind the SM4, BelT and SEED key-size warnings.
+- 10.1007/978-3-662-49890-3_15: Biryukov, Perrin, Udovenko,
+  reverse-engineering the Kuznyechik/Streebog S-box (EUROCRYPT 2016).
+- 10.46586/tosc.v2019.i1.302-329: Perrin, partitions in the
+  Kuznyechik/Streebog S-box (ToSC 2019), the panel's second source.
+
+Entries removed: none; the four RFC entries are kept unchanged.
+Records for the new DOIs added to docs/doi-verification.json.
+Check run: node scripts/reading-sync.mjs check (8 entries, README.md
+and index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 +++
+ docs/doi-verification.json | 70 +++++++++++++++++++++++++++++++++++++-
+ index.html                 |  4 +++
+ src/reading.json           | 32 +++++++++++++++++
+ 4 files changed, 109 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index a3ce574..72cc2e4 100644
+--- a/README.md
++++ b/README.md
+@@ -113,8 +113,12 @@ Crossref and the RFC Editor on **21 December 2026 UTC**.
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Camellia panel.** M. Matsui, J. Nakajima, S. Moriai. A Description of the Camellia Encryption Algorithm. RFC 3713, RFC Editor, 2004. [doi:10.17487/RFC3713](https://doi.org/10.17487/RFC3713). Appendix A supplies the published test vectors used in the panel.
++- **Original Camellia paper.** K. Aoki, T. Ichikawa, M. Kanda, M. Matsui, S. Moriai, J. Nakajima, T. Tokita. Camellia: A 128-Bit Block Cipher Suitable for Multiple Platforms — Design and Analysis. Selected Areas in Cryptography (SAC 2000), Springer, 2001. [doi:10.1007/3-540-44983-3_4](https://doi.org/10.1007/3-540-44983-3_4). The designers' own account of Camellia's design and its security analysis: the published rationale that the Kuznyechik panel contrasts with an S-box given without one.
+ - **ARIA panel.** J. Lee, J. Lee, J. Kim, D. Kwon, C. Kim. A Description of the ARIA Encryption Algorithm. RFC 5794, RFC Editor, 2010. [doi:10.17487/RFC5794](https://doi.org/10.17487/RFC5794). Defines ARIA and its published test vectors.
++- **Quantum key search.** L. K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96), ACM, 1996. [doi:10.1145/237814.237866](https://doi.org/10.1145/237814.237866). Gives a quantum algorithm that finds the one matching record among N in about √N steps, the square-root speedup that the SM4, BelT and SEED panels apply to key search when they give a headline figure of about 64 bits of post-quantum security for a 128-bit key.
+ - **Kuznyechik panel.** V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher "Kuznyechik". RFC 7801, RFC Editor, 2016. [doi:10.17487/RFC7801](https://doi.org/10.17487/RFC7801). Reference for the cipher definition and official test-vector checks.
++- **Reverse-engineering the Kuznyechik S-box.** A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 2016. [doi:10.1007/978-3-662-49890-3_15](https://doi.org/10.1007/978-3-662-49890-3_15). Recovers a hidden structure in the S-box that Kuznyechik shares with Streebog, published without a design rationale: the first of the two findings behind the S-box controversy in the Kuznyechik panel.
++- **Partitions in the Kuznyechik S-box.** L. Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology, 2019(1), 2019. [doi:10.46586/tosc.v2019.i1.302-329](https://doi.org/10.46586/tosc.v2019.i1.302-329). Finds a third decomposition of the same S-box, closely related to finite-field logarithms, argues that it is the structure its designers used on purpose, and reports no attack built on it: the second source in the Kuznyechik panel.
+ - **SEED panel.** H.J. Lee, S.J. Lee, J.H. Yoon, D.H. Cheon, J.I. Lee. The SEED Encryption Algorithm. RFC 4269, RFC Editor, 2005. [doi:10.17487/RFC4269](https://doi.org/10.17487/RFC4269). Appendix B supplies the official SEED test vectors.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 163df7c..09509ac 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-21T01:51:02.784335+00:00",
+-  "scope": "Bibliographic DOI, edition and attribution verification for the existing Camellia, ARIA, Kuznyechik and SEED cipher-specification references. No attack/hardness analysis or scientific review; full rollout states remain unchanged.",
++  "scope": "Bibliographic DOI, edition and attribution verification for the existing Camellia, ARIA, Kuznyechik and SEED cipher-specification references. No attack/hardness analysis or scientific review; full rollout states remain unchanged. On 2026-12-23 four research papers were added to Further reading (the Camellia design paper, Grover's search algorithm and two analyses of the Kuznyechik S-box); each was checked against its OpenAlex record (title, year, first author, and the abstract where OpenAlex has one), named in that record's metadataSource.",
+   "catalogSearches": [
+     "For all four RFCs: DOI column N1:N62480 and official source column K1:K62480 searched in bounded chunks; titles searched in B30001:B62480. Identities unresolved."
+   ],
+@@ -78,6 +78,74 @@
+       "crossrefPages": null,
+       "officialSource": "https://www.rfc-editor.org/info/rfc4269",
+       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4269"
++    },
++    {
++      "catalogId": "CL20793",
++      "catalogIdentityStatus": "matched by DOI in the Master Catalog",
++      "doi": "10.1007/3-540-44983-3_4",
++      "title": "Camellia: A 128-Bit Block Cipher Suitable for Multiple Platforms — Design and Analysis",
++      "authors": [
++        "Kazumaro Aoki",
++        "Tetsuya Ichikawa",
++        "Masayuki Kanda",
++        "Mitsuru Matsui",
++        "Shiho Moriai",
++        "Junko Nakajima",
++        "Toshio Tokita"
++      ],
++      "year": 2001,
++      "venue": "Selected Areas in Cryptography (SAC 2000), Lecture Notes in Computer Science",
++      "publisher": "Springer",
++      "citation": "K. Aoki, T. Ichikawa, M. Kanda, M. Matsui, S. Moriai, J. Nakajima, T. Tokita. Camellia: A 128-Bit Block Cipher Suitable for Multiple Platforms — Design and Analysis. Selected Areas in Cryptography (SAC 2000), Springer, 2001.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44983-3_4"
++    },
++    {
++      "catalogId": "CL10135",
++      "catalogIdentityStatus": "matched by DOI in the Master Catalog",
++      "doi": "10.1145/237814.237866",
++      "title": "A fast quantum mechanical algorithm for database search",
++      "authors": [
++        "Lov K. Grover"
++      ],
++      "year": 1996,
++      "venue": "Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96)",
++      "publisher": "Association for Computing Machinery",
++      "citation": "L. K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96), ACM, 1996.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/237814.237866"
++    },
++    {
++      "catalogId": "CL9797",
++      "catalogIdentityStatus": "matched by DOI in the Master Catalog",
++      "doi": "10.1007/978-3-662-49890-3_15",
++      "title": "Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1",
++      "authors": [
++        "Alex Biryukov",
++        "Léo Perrin",
++        "Aleksei Udovenko"
++      ],
++      "year": 2016,
++      "venue": "Advances in Cryptology – EUROCRYPT 2016, Lecture Notes in Computer Science",
++      "publisher": "Springer",
++      "citation": "A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 2016.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-49890-3_15"
++    },
++    {
++      "catalogId": "CL2420",
++      "catalogIdentityStatus": "matched by DOI in the Master Catalog",
++      "doi": "10.46586/tosc.v2019.i1.302-329",
++      "title": "Partitions in the S-Box of Streebog and Kuznyechik",
++      "authors": [
++        "Léo Perrin"
++      ],
++      "year": 2019,
++      "venue": "IACR Transactions on Symmetric Cryptology, 2019(1)",
++      "publisher": "Ruhr University Bochum",
++      "citation": "L. Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology, 2019(1), 2019.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2019.i1.302-329"
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index 2316a60..fea0948 100644
+--- a/index.html
++++ b/index.html
+@@ -1304,8 +1304,12 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Camellia panel.</strong> M. Matsui, J. Nakajima, S. Moriai. A Description of the Camellia Encryption Algorithm. RFC 3713, RFC Editor, 2004. <a href="https://doi.org/10.17487/RFC3713" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC3713</a>. Appendix A supplies the published test vectors used in the panel.</li>
++      <li><strong>Original Camellia paper.</strong> K. Aoki, T. Ichikawa, M. Kanda, M. Matsui, S. Moriai, J. Nakajima, T. Tokita. Camellia: A 128-Bit Block Cipher Suitable for Multiple Platforms — Design and Analysis. Selected Areas in Cryptography (SAC 2000), Springer, 2001. <a href="https://doi.org/10.1007/3-540-44983-3_4" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44983-3_4</a>. The designers&#39; own account of Camellia&#39;s design and its security analysis: the published rationale that the Kuznyechik panel contrasts with an S-box given without one.</li>
+       <li><strong>ARIA panel.</strong> J. Lee, J. Lee, J. Kim, D. Kwon, C. Kim. A Description of the ARIA Encryption Algorithm. RFC 5794, RFC Editor, 2010. <a href="https://doi.org/10.17487/RFC5794" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5794</a>. Defines ARIA and its published test vectors.</li>
++      <li><strong>Quantum key search.</strong> L. K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC &#39;96), ACM, 1996. <a href="https://doi.org/10.1145/237814.237866" target="_blank" rel="noopener noreferrer">doi:10.1145/237814.237866</a>. Gives a quantum algorithm that finds the one matching record among N in about √N steps, the square-root speedup that the SM4, BelT and SEED panels apply to key search when they give a headline figure of about 64 bits of post-quantum security for a 128-bit key.</li>
+       <li><strong>Kuznyechik panel.</strong> V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher &quot;Kuznyechik&quot;. RFC 7801, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7801" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7801</a>. Reference for the cipher definition and official test-vector checks.</li>
++      <li><strong>Reverse-engineering the Kuznyechik S-box.</strong> A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 2016. <a href="https://doi.org/10.1007/978-3-662-49890-3_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-49890-3_15</a>. Recovers a hidden structure in the S-box that Kuznyechik shares with Streebog, published without a design rationale: the first of the two findings behind the S-box controversy in the Kuznyechik panel.</li>
++      <li><strong>Partitions in the Kuznyechik S-box.</strong> L. Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology, 2019(1), 2019. <a href="https://doi.org/10.46586/tosc.v2019.i1.302-329" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2019.i1.302-329</a>. Finds a third decomposition of the same S-box, closely related to finite-field logarithms, argues that it is the structure its designers used on purpose, and reports no attack built on it: the second source in the Kuznyechik panel.</li>
+       <li><strong>SEED panel.</strong> H.J. Lee, S.J. Lee, J.H. Yoon, D.H. Cheon, J.I. Lee. The SEED Encryption Algorithm. RFC 4269, RFC Editor, 2005. <a href="https://doi.org/10.17487/RFC4269" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4269</a>. Appendix B supplies the official SEED test vectors.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index fdeea6c..7b66e23 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-21",
+     "note": "Appendix A supplies the published test vectors used in the panel."
+   },
++  {
++    "label": "Original Camellia paper",
++    "citation": "K. Aoki, T. Ichikawa, M. Kanda, M. Matsui, S. Moriai, J. Nakajima, T. Tokita. Camellia: A 128-Bit Block Cipher Suitable for Multiple Platforms — Design and Analysis. Selected Areas in Cryptography (SAC 2000), Springer, 2001.",
++    "doi": "10.1007/3-540-44983-3_4",
++    "catalogId": "CL20793",
++    "checkedUtc": "2026-12-23",
++    "note": "The designers' own account of Camellia's design and its security analysis: the published rationale that the Kuznyechik panel contrasts with an S-box given without one."
++  },
+   {
+     "label": "ARIA panel",
+     "citation": "J. Lee, J. Lee, J. Kim, D. Kwon, C. Kim. A Description of the ARIA Encryption Algorithm. RFC 5794, RFC Editor, 2010.",
+@@ -15,6 +23,14 @@
+     "checkedUtc": "2026-12-21",
+     "note": "Defines ARIA and its published test vectors."
+   },
++  {
++    "label": "Quantum key search",
++    "citation": "L. K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96), ACM, 1996.",
++    "doi": "10.1145/237814.237866",
++    "catalogId": "CL10135",
++    "checkedUtc": "2026-12-23",
++    "note": "Gives a quantum algorithm that finds the one matching record among N in about √N steps, the square-root speedup that the SM4, BelT and SEED panels apply to key search when they give a headline figure of about 64 bits of post-quantum security for a 128-bit key."
++  },
+   {
+     "label": "Kuznyechik panel",
+     "citation": "V. Dolmatov (ed.). GOST R 34.12-2015: Block Cipher \"Kuznyechik\". RFC 7801, RFC Editor, 2016.",
+@@ -23,6 +39,22 @@
+     "checkedUtc": "2026-12-21",
+     "note": "Reference for the cipher definition and official test-vector checks."
+   },
++  {
++    "label": "Reverse-engineering the Kuznyechik S-box",
++    "citation": "A. Biryukov, L. Perrin, A. Udovenko. Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1. Advances in Cryptology – EUROCRYPT 2016, Springer, 2016.",
++    "doi": "10.1007/978-3-662-49890-3_15",
++    "catalogId": "CL9797",
++    "checkedUtc": "2026-12-23",
++    "note": "Recovers a hidden structure in the S-box that Kuznyechik shares with Streebog, published without a design rationale: the first of the two findings behind the S-box controversy in the Kuznyechik panel."
++  },
++  {
++    "label": "Partitions in the Kuznyechik S-box",
++    "citation": "L. Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology, 2019(1), 2019.",
++    "doi": "10.46586/tosc.v2019.i1.302-329",
++    "catalogId": "CL2420",
++    "checkedUtc": "2026-12-23",
++    "note": "Finds a third decomposition of the same S-box, closely related to finite-field logarithms, argues that it is the structure its designers used on purpose, and reports no attack built on it: the second source in the Kuznyechik panel."
++  },
+   {
+     "label": "SEED panel",
+     "citation": "H.J. Lee, S.J. Lee, J.H. Yoon, D.H. Cheon, J.I. Lee. The SEED Encryption Algorithm. RFC 4269, RFC Editor, 2005.",
+-- 
+2.43.0
+

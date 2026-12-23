@@ -1,0 +1,126 @@
+From 4821e5a4d7e8b0c3c4d624cd7270e6cfc003040f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:57:51 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Added:
+- 10.1109/TIT.1978.1055817 (Pohlig, Hellman 1978): the attack paper
+  behind the toy group, whose composite p - 1 the lab's Run
+  Pohlig-Hellman panels exploit. Checked against OpenAlex (title, year,
+  first author, abstract); verification record added to
+  docs/doi-verification.json.
+
+Removed: none. All seven existing entries are kept unchanged.
+
+Only one paper fits the HTML size budget (6144 bytes gzipped; 5911 at
+the previous commit). This entry is projected at about 6101. Weak
+Fiat-Shamir attacks (10.1109/SP46215.2023.10179408), NIZKs with an
+untrusted CRS (10.1007/978-3-662-53890-6_26) and Goldwasser-Micali-
+Rackoff (10.1137/0218012) were checked on OpenAlex but would push the
+page over budget, so they are left out.
+
+Check run: node scripts/reading-sync.mjs check (8 entries, README.md
+and index.html match the data). npm test, build, check:size and the
+browser specs not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  1 +
+ docs/doi-verification.json | 28 ++++++++++++++++++++++++++++
+ index.html                 |  1 +
+ src/reading.json           |  8 ++++++++
+ 4 files changed, 38 insertions(+)
+
+diff --git a/README.md b/README.md
+index 6260d00..5d2ee61 100644
+--- a/README.md
++++ b/README.md
+@@ -97,6 +97,7 @@ The research papers and specifications behind this lab: where each construction
+ - **STARK report.** Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. [Author-hosted report](https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf). STARK comparison.
+ - **Fiat–Shamir.** Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. CRYPTO ’86, 1987. [doi:10.1007/3-540-47721-7_12](https://doi.org/10.1007/3-540-47721-7_12). Hash-derived challenges.
+ - **SHA-256.** NIST. Secure Hash Standard (SHS). FIPS 180-4, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Transcript hashing.
++- **Pohlig–Hellman.** S. C. Pohlig, M. E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Trans. Inf. Theory, 1978. [doi:10.1109/TIT.1978.1055817](https://doi.org/10.1109/TIT.1978.1055817). Discrete logs are easy when p − 1 has only small prime factors; the lab runs this attack on its toy group.
+ - **Curve status notice.** Shared Crypto Lab notice, reviewed 12 December 2026. [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md). Shared dated notice and source links.
+ - **BN254 security warning.** Ethereum Foundation, 6 December 2026. [Ethereum Foundation, BN254 security warning](https://blog.ethereum.org/2026/12/06/bn254-security-warning). OFFICIAL ACTION; no attack, cost, or security level is published.
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 444e188..d011dce 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -79,6 +79,28 @@
+       "catalogRowAtCheck": 43654,
+       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+       "fullCitationBeforePresentationCompaction": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015."
++    },
++    {
++      "catalogId": "CL18653",
++      "doi": "10.1109/TIT.1978.1055817",
++      "title": "An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance",
++      "openalexTitle": "An improved algorithm for computing logarithms overGF(p)and its cryptographic significance (Corresp.)",
++      "authors": [
++        "Stephen C. Pohlig",
++        "Martin E. Hellman"
++      ],
++      "openalexFirstAuthor": "S.C. Pohlig",
++      "year": 1978,
++      "publisher": "Institute of Electrical and Electronics Engineers",
++      "venue": "IEEE Transactions on Information Theory",
++      "volume": "24",
++      "issue": "1",
++      "pages": "106-110",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TIT.1978.1055817",
++      "checkedUtc": "2026-12-23",
++      "catalogIdentityStatus": "Master Catalog DOI, title, year and authors matched to the OpenAlex record on 2026-12-23; OpenAlex prints the title without spaces around GF(p) and with the suffix (Corresp.).",
++      "editionNote": "Attack paper for the lab's toy group. The OpenAlex abstract states that logarithms over GF(p) take O(log^2 p) when p - 1 has only small prime factors and that such p must be avoided.",
++      "citation": "S. C. Pohlig, M. E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Trans. Inf. Theory, 1978."
+     }
+   ],
+   "otherReferences": [
+@@ -139,6 +161,12 @@
+         "catalogReviewStatusAtCheck": "Reviewed",
+         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+         "selectionReason": "Defines the SHA-2 hash functions used for transcript and commitment digests in the teaching models. Each proof protocol must still specify its own transcript framing and public statement."
++      },
++      {
++        "doi": "10.1109/TIT.1978.1055817",
++        "catalogId": "CL18653",
++        "identityStatus": "Master Catalog DOI, title, year and authors matched to the OpenAlex record on 2026-12-23.",
++        "selectionReason": "The attack behind the lab's composite-order toy group: p - 1 = 2 · 3 · 7 · 13441 · q′, and the Run Pohlig–Hellman panels recover the secret modulo the small factors from the public value alone."
+       }
+     ]
+   },
+diff --git a/index.html b/index.html
+index bdafc00..790bac3 100644
+--- a/index.html
++++ b/index.html
+@@ -221,6 +221,7 @@
+       <li><strong>STARK report.</strong> Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" target="_blank" rel="noopener noreferrer">Author-hosted report</a>. STARK comparison.</li>
+       <li><strong>Fiat–Shamir.</strong> Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. CRYPTO ’86, 1987. <a href="https://doi.org/10.1007/3-540-47721-7_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-47721-7_12</a>. Hash-derived challenges.</li>
+       <li><strong>SHA-256.</strong> NIST. Secure Hash Standard (SHS). FIPS 180-4, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Transcript hashing.</li>
++      <li><strong>Pohlig–Hellman.</strong> S. C. Pohlig, M. E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Trans. Inf. Theory, 1978. <a href="https://doi.org/10.1109/TIT.1978.1055817" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.1978.1055817</a>. Discrete logs are easy when p − 1 has only small prime factors; the lab runs this attack on its toy group.</li>
+       <li><strong>Curve status notice.</strong> Shared Crypto Lab notice, reviewed 12 December 2026. <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Curve status · Dec 2026</a>. Shared dated notice and source links.</li>
+       <li><strong>BN254 security warning.</strong> Ethereum Foundation, 6 December 2026. <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning" target="_blank" rel="noopener noreferrer">Ethereum Foundation, BN254 security warning</a>. OFFICIAL ACTION; no attack, cost, or security level is published.</li>
+     </ul>
+diff --git a/src/reading.json b/src/reading.json
+index 7518241..36236be 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -42,6 +42,14 @@
+     "checkedUtc": "2026-12-22",
+     "note": "Transcript hashing."
+   },
++  {
++    "label": "Pohlig–Hellman",
++    "citation": "S. C. Pohlig, M. E. Hellman. An Improved Algorithm for Computing Logarithms over GF(p) and Its Cryptographic Significance. IEEE Trans. Inf. Theory, 1978.",
++    "doi": "10.1109/TIT.1978.1055817",
++    "catalogId": "CL18653",
++    "checkedUtc": "2026-12-23",
++    "note": "Discrete logs are easy when p − 1 has only small prime factors; the lab runs this attack on its toy group."
++  },
+   {
+     "label": "Curve status notice",
+     "citation": "Shared Crypto Lab notice, reviewed 12 December 2026.",
+-- 
+2.43.0
+

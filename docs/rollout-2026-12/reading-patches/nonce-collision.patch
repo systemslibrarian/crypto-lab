@@ -1,0 +1,295 @@
+From e5283cc662fc3548ba790701cd746625ad999e07 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:48:58 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex on 2026-12-23):
+- 10.1145/1180405.1180435 Mason, Watkins, Eisner, Stubblefield (CCS 2006):
+  automated recovery of two-time-pad messages, the attack behind The XOR reveal.
+- 10.5220/0002104100990109 Bard (SECRYPT 2006): chosen-plaintext attack on
+  SSL/TLS 1.0 CBC with predictable IVs, behind the CBC predictable-IV experiment.
+- 10.1007/978-3-540-30556-9_27 McGrew and Viega (INDOCRYPT 2004): the original
+  GCM security and performance paper, for Forgery algebra.
+- 10.1145/3133956.3134027 Vanhoef and Piessens (CCS 2017): key reinstallation
+  attacks forcing nonce reuse in WPA2, for Nonce collision sources.
+
+No entry removed. docs/doi-verification.json gains one record per new DOI.
+The worksheet's Further reading list (docs/attack-challenge.md) gains the same
+four citations, because src/reading.test.ts requires it to hold every entry.
+The pinned DOI lists in src/reading.test.ts and e2e/reading.spec.ts now list
+the new set in reading order.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (13 entries; README.md and index.html
+match the data). npm test, build and browser tests were not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 +++
+ docs/attack-challenge.md   |  4 +++
+ docs/doi-verification.json | 63 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  4 +++
+ index.html                 |  4 +++
+ src/reading.json           | 32 +++++++++++++++++++
+ src/reading.test.ts        |  4 +++
+ 7 files changed, 114 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 873d6c5..40920bf 100644
+--- a/README.md
++++ b/README.md
+@@ -92,13 +92,17 @@ skipped.
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **The XOR reveal, Challenge.** M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST Special Publication 800-38A, 2001. [doi:10.6028/nist.sp.800-38a](https://doi.org/10.6028/nist.sp.800-38a). The XOR reveal: Appendix B explains why repeating a complete counter block repeats keystream and exposes corresponding plaintext bytes when the other plaintext is known. Challenge: Appendix B supplies the repeated-counter relation tested by the distinguisher.
++- **The XOR reveal.** Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 235–244. [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435). The XOR reveal: Shows that messages encrypted under the same keystream can be recovered automatically when only the type of each message is known, such as an English HTML page, using a statistical language model in place of the guessed words and phrases that crib-dragging in this exhibit relies on.
+ - **Four construction outcomes, Nonce collision sources.** M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007. [doi:10.6028/nist.sp.800-38d](https://doi.org/10.6028/nist.sp.800-38d). Four construction outcomes: Sections 7–8 and Appendices A–B separate GCM authentication-subkey recovery from recovery of the AES key. Nonce collision sources: Section 8 gives the IV-construction requirements and aggregate invocation limits.
+ - **Four construction outcomes.** Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky and Philipp Jovanovic, “Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS,” 10th USENIX Workshop on Offensive Technologies (WOOT 16), 2016. [Official source (no DOI)](https://www.usenix.org/conference/woot16/workshop-program/presentation/bock). Four construction outcomes: Section 3 derives the repeated-mask polynomial and discusses authentication-key candidates in general captures.
+ - **Four construction outcomes, Forgery algebra.** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. [doi:10.17487/rfc8439](https://doi.org/10.17487/rfc8439). Four construction outcomes: Sections 2.5–2.8 define Poly1305 key derivation and the complete ChaCha20-Poly1305 authenticated input. Forgery algebra: Sections 2.5–2.6 distinguish the Poly1305 prime-field reduction from addition of the secret pad modulo two to the power of 128.
+ - **Four construction outcomes.** Jean Paul Degabriele, Jérôme Govinden, Felix Günther and Kenneth G. Paterson, “The Security of ChaCha20-Poly1305 in the Multi-User Setting,” Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security, 2021, pp. 1981–2003. [doi:10.1145/3460120.3484814](https://doi.org/10.1145/3460120.3484814). Four construction outcomes: Section 4 states the corrected nonce-respecting security bound and its dependence on verification attempts and message size.
+ - **Four construction outcomes, Challenge.** M. Bellare, A. Desai, E. Jokipii and P. Rogaway, “A Concrete Security Treatment of Symmetric Encryption,” Proceedings 38th Annual Symposium on Foundations of Computer Science, 1997, pp. 394–403. [doi:10.1109/SFCS.1997.646128](https://doi.org/10.1109/SFCS.1997.646128). Four construction outcomes: Section 4.3 shows how knowledge of the next CBC IV enables chosen-plaintext compensation. Challenge: The real-or-random definition provides a framework to compare with this lab’s separately defined uniform-byte world.
++- **Four construction outcomes.** Gregory V. Bard, “A Challenging but Feasible Blockwise-Adaptive Chosen-Plaintext Attack on SSL,” Proceedings of the International Conference on Security and Cryptography (SECRYPT 2006), 2006, pp. 99–109. [doi:10.5220/0002104100990109](https://doi.org/10.5220/0002104100990109). Four construction outcomes: Shows that SSL and TLS 1.0 took each CBC IV after the first from the last ciphertext block of the previous message, so the adversary knew it in advance, and builds a blockwise-adaptive chosen-plaintext attack that recovers low-entropy secret strings; the CBC predictable-IV experiment tests a chosen-plaintext first-block comparison under the same kind of known next IV.
++- **Forgery algebra.** David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology – INDOCRYPT 2004, 2004, pp. 343–355. [doi:10.1007/978-3-540-30556-9_27](https://doi.org/10.1007/978-3-540-30556-9_27). Forgery algebra: McGrew and Viega’s analysis of the security and performance of GCM, the mode whose tag combines GHASH under the authentication subkey H with a per-nonce mask; when a nonce repeats, this exhibit cancels that mask and solves for H.
+ - **Forgery algebra.** John Mattsson and Magnus Westerlund, “Authentication Key Recovery on Galois/Counter Mode (GCM),” Progress in Cryptology – AFRICACRYPT 2016, 2016, pp. 127–143. [doi:10.1007/978-3-319-31517-1_7](https://doi.org/10.1007/978-3-319-31517-1_7). Forgery algebra: Sections 2–3 connect complete authenticated input and forgery feedback with recovery of the GCM authentication key.
+ - **Nonce collision sources.** John Preuß Mattsson, “Collision-Based Attacks on Block Cipher Modes — Exploiting Collisions and Their Absence,” Cryptology ePrint Archive, Paper 2024/1111, 2024. [Official source (no DOI)](https://eprint.iacr.org/2024/1111). Nonce collision sources: Section 2.1 discusses random-IV collision approximations and distinguishes the author’s recommendations from normative limits.
++- **Nonce collision sources.** Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328. [doi:10.1145/3133956.3134027](https://doi.org/10.1145/3133956.3134027). Nonce collision sources: Shows how replayed Wi-Fi handshake messages trick a device into reinstalling a key already in use, which resets its transmit nonce and forces nonce reuse; against GCMP, packets can then be replayed, decrypted and forged, a protocol case of the counters that rewind in this exhibit.
+ - **Mitigations.** S. Gueron, A. Langley and Y. Lindell, “AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption,” RFC 8452, 2019. [doi:10.17487/rfc8452](https://doi.org/10.17487/rfc8452). Mitigations: Sections 4 and 9 bind plaintext and associated data into a synthetic tag and explain the equality leakage and usage limits that remain under nonce reuse.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/attack-challenge.md b/docs/attack-challenge.md
+index 497bba4..64c0c1f 100644
+--- a/docs/attack-challenge.md
++++ b/docs/attack-challenge.md
+@@ -93,11 +93,15 @@ The mutation gate requires every changed program to typecheck and build, then fa
+ ## Further reading
+ 
+ - M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST Special Publication 800-38A, 2001. [doi:10.6028/nist.sp.800-38a](https://doi.org/10.6028/nist.sp.800-38a).
++- Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 235–244. [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435).
+ - M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007. [doi:10.6028/nist.sp.800-38d](https://doi.org/10.6028/nist.sp.800-38d).
+ - Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky and Philipp Jovanovic, “Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS,” 10th USENIX Workshop on Offensive Technologies (WOOT 16), 2016. [Official source (no DOI)](https://www.usenix.org/conference/woot16/workshop-program/presentation/bock).
+ - Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. [doi:10.17487/rfc8439](https://doi.org/10.17487/rfc8439).
+ - Jean Paul Degabriele, Jérôme Govinden, Felix Günther and Kenneth G. Paterson, “The Security of ChaCha20-Poly1305 in the Multi-User Setting,” Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security, 2021, pp. 1981–2003. [doi:10.1145/3460120.3484814](https://doi.org/10.1145/3460120.3484814).
+ - M. Bellare, A. Desai, E. Jokipii and P. Rogaway, “A Concrete Security Treatment of Symmetric Encryption,” Proceedings 38th Annual Symposium on Foundations of Computer Science, 1997, pp. 394–403. [doi:10.1109/SFCS.1997.646128](https://doi.org/10.1109/SFCS.1997.646128).
++- Gregory V. Bard, “A Challenging but Feasible Blockwise-Adaptive Chosen-Plaintext Attack on SSL,” Proceedings of the International Conference on Security and Cryptography (SECRYPT 2006), 2006, pp. 99–109. [doi:10.5220/0002104100990109](https://doi.org/10.5220/0002104100990109).
++- David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology – INDOCRYPT 2004, 2004, pp. 343–355. [doi:10.1007/978-3-540-30556-9_27](https://doi.org/10.1007/978-3-540-30556-9_27).
+ - John Mattsson and Magnus Westerlund, “Authentication Key Recovery on Galois/Counter Mode (GCM),” Progress in Cryptology – AFRICACRYPT 2016, 2016, pp. 127–143. [doi:10.1007/978-3-319-31517-1_7](https://doi.org/10.1007/978-3-319-31517-1_7).
+ - John Preuß Mattsson, “Collision-Based Attacks on Block Cipher Modes — Exploiting Collisions and Their Absence,” Cryptology ePrint Archive, Paper 2024/1111, 2024. [Official source (no DOI)](https://eprint.iacr.org/2024/1111).
++- Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328. [doi:10.1145/3133956.3134027](https://doi.org/10.1145/3133956.3134027).
+ - S. Gueron, A. Langley and Y. Lindell, “AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption,” RFC 8452, 2019. [doi:10.17487/rfc8452](https://doi.org/10.17487/rfc8452).
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index eb73587..ba21e06 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-11",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. The records checked on 23 December 2026 were looked up in OpenAlex; each names that source in metadataSource.",
+   "records": [
+     {
+       "doi": "10.6028/nist.sp.800-38a",
+@@ -15,6 +15,23 @@
+       "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
+       "checkedUtc": "2026-12-11"
+     },
++    {
++      "doi": "10.1145/1180405.1180435",
++      "title": "A Natural Language Approach to Automated Cryptanalysis of Two-time Pads",
++      "authors": [
++        "Joshua Mason",
++        "Kathryn Watkins",
++        "Jason M. Eisner",
++        "Adam Stubblefield"
++      ],
++      "year": 2006,
++      "venue": "Proceedings of the 13th ACM Conference on Computer and Communications Security",
++      "pages": "235-244",
++      "catalogId": "TP067",
++      "citation": "Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 235–244.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1180405.1180435",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/nist.sp.800-38d",
+       "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+@@ -76,6 +93,35 @@
+       "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
+       "checkedUtc": "2026-12-11"
+     },
++    {
++      "doi": "10.5220/0002104100990109",
++      "title": "A Challenging but Feasible Blockwise-Adaptive Chosen-Plaintext Attack on SSL",
++      "authors": [
++        "Gregory V. Bard"
++      ],
++      "year": 2006,
++      "venue": "Proceedings of the International Conference on Security and Cryptography (SECRYPT 2006)",
++      "pages": "99-109",
++      "catalogId": "EP2006-0136",
++      "citation": "Gregory V. Bard, “A Challenging but Feasible Blockwise-Adaptive Chosen-Plaintext Attack on SSL,” Proceedings of the International Conference on Security and Cryptography (SECRYPT 2006), 2006, pp. 99–109.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.5220/0002104100990109",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-540-30556-9_27",
++      "title": "The Security and Performance of the Galois/Counter Mode (GCM) of Operation",
++      "authors": [
++        "David A. McGrew",
++        "John Viega"
++      ],
++      "year": 2004,
++      "venue": "Progress in Cryptology – INDOCRYPT 2004",
++      "pages": "343-355",
++      "catalogId": "EP2004-0193",
++      "citation": "David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology – INDOCRYPT 2004, 2004, pp. 343–355.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-30556-9_27",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1007/978-3-319-31517-1_7",
+       "title": "Authentication Key Recovery on Galois/Counter Mode (GCM)",
+@@ -91,6 +137,21 @@
+       "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
+       "checkedUtc": "2026-12-11"
+     },
++    {
++      "doi": "10.1145/3133956.3134027",
++      "title": "Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2",
++      "authors": [
++        "Mathy Vanhoef",
++        "Frank Piessens"
++      ],
++      "year": 2017,
++      "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
++      "pages": "1313-1328",
++      "catalogId": "CL10394",
++      "citation": "Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3133956.3134027",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.17487/rfc8452",
+       "title": "AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption",
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 63dd0c8..39e4be6 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -3,11 +3,15 @@ import { assertThisLab } from './identity';
+ 
+ const dois = [
+   '10.6028/nist.sp.800-38a',
++  '10.1145/1180405.1180435',
+   '10.6028/nist.sp.800-38d',
+   '10.17487/rfc8439',
+   '10.1145/3460120.3484814',
+   '10.1109/SFCS.1997.646128',
++  '10.5220/0002104100990109',
++  '10.1007/978-3-540-30556-9_27',
+   '10.1007/978-3-319-31517-1_7',
++  '10.1145/3133956.3134027',
+   '10.17487/rfc8452',
+ ];
+ 
+diff --git a/index.html b/index.html
+index 224f794..378623b 100644
+--- a/index.html
++++ b/index.html
+@@ -482,13 +482,17 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>The XOR reveal, Challenge.</strong> M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST Special Publication 800-38A, 2001. <a href="https://doi.org/10.6028/nist.sp.800-38a" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-38a</a>. The XOR reveal: Appendix B explains why repeating a complete counter block repeats keystream and exposes corresponding plaintext bytes when the other plaintext is known. Challenge: Appendix B supplies the repeated-counter relation tested by the distinguisher.</li>
++      <li><strong>The XOR reveal.</strong> Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 235–244. <a href="https://doi.org/10.1145/1180405.1180435" target="_blank" rel="noopener noreferrer">doi:10.1145/1180405.1180435</a>. The XOR reveal: Shows that messages encrypted under the same keystream can be recovered automatically when only the type of each message is known, such as an English HTML page, using a statistical language model in place of the guessed words and phrases that crib-dragging in this exhibit relies on.</li>
+       <li><strong>Four construction outcomes, Nonce collision sources.</strong> M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007. <a href="https://doi.org/10.6028/nist.sp.800-38d" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-38d</a>. Four construction outcomes: Sections 7–8 and Appendices A–B separate GCM authentication-subkey recovery from recovery of the AES key. Nonce collision sources: Section 8 gives the IV-construction requirements and aggregate invocation limits.</li>
+       <li><strong>Four construction outcomes.</strong> Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky and Philipp Jovanovic, “Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS,” 10th USENIX Workshop on Offensive Technologies (WOOT 16), 2016. <a href="https://www.usenix.org/conference/woot16/workshop-program/presentation/bock" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Four construction outcomes: Section 3 derives the repeated-mask polynomial and discusses authentication-key candidates in general captures.</li>
+       <li><strong>Four construction outcomes, Forgery algebra.</strong> Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. <a href="https://doi.org/10.17487/rfc8439" target="_blank" rel="noopener noreferrer">doi:10.17487/rfc8439</a>. Four construction outcomes: Sections 2.5–2.8 define Poly1305 key derivation and the complete ChaCha20-Poly1305 authenticated input. Forgery algebra: Sections 2.5–2.6 distinguish the Poly1305 prime-field reduction from addition of the secret pad modulo two to the power of 128.</li>
+       <li><strong>Four construction outcomes.</strong> Jean Paul Degabriele, Jérôme Govinden, Felix Günther and Kenneth G. Paterson, “The Security of ChaCha20-Poly1305 in the Multi-User Setting,” Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security, 2021, pp. 1981–2003. <a href="https://doi.org/10.1145/3460120.3484814" target="_blank" rel="noopener noreferrer">doi:10.1145/3460120.3484814</a>. Four construction outcomes: Section 4 states the corrected nonce-respecting security bound and its dependence on verification attempts and message size.</li>
+       <li><strong>Four construction outcomes, Challenge.</strong> M. Bellare, A. Desai, E. Jokipii and P. Rogaway, “A Concrete Security Treatment of Symmetric Encryption,” Proceedings 38th Annual Symposium on Foundations of Computer Science, 1997, pp. 394–403. <a href="https://doi.org/10.1109/SFCS.1997.646128" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1997.646128</a>. Four construction outcomes: Section 4.3 shows how knowledge of the next CBC IV enables chosen-plaintext compensation. Challenge: The real-or-random definition provides a framework to compare with this lab’s separately defined uniform-byte world.</li>
++      <li><strong>Four construction outcomes.</strong> Gregory V. Bard, “A Challenging but Feasible Blockwise-Adaptive Chosen-Plaintext Attack on SSL,” Proceedings of the International Conference on Security and Cryptography (SECRYPT 2006), 2006, pp. 99–109. <a href="https://doi.org/10.5220/0002104100990109" target="_blank" rel="noopener noreferrer">doi:10.5220/0002104100990109</a>. Four construction outcomes: Shows that SSL and TLS 1.0 took each CBC IV after the first from the last ciphertext block of the previous message, so the adversary knew it in advance, and builds a blockwise-adaptive chosen-plaintext attack that recovers low-entropy secret strings; the CBC predictable-IV experiment tests a chosen-plaintext first-block comparison under the same kind of known next IV.</li>
++      <li><strong>Forgery algebra.</strong> David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology – INDOCRYPT 2004, 2004, pp. 343–355. <a href="https://doi.org/10.1007/978-3-540-30556-9_27" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-30556-9_27</a>. Forgery algebra: McGrew and Viega’s analysis of the security and performance of GCM, the mode whose tag combines GHASH under the authentication subkey H with a per-nonce mask; when a nonce repeats, this exhibit cancels that mask and solves for H.</li>
+       <li><strong>Forgery algebra.</strong> John Mattsson and Magnus Westerlund, “Authentication Key Recovery on Galois/Counter Mode (GCM),” Progress in Cryptology – AFRICACRYPT 2016, 2016, pp. 127–143. <a href="https://doi.org/10.1007/978-3-319-31517-1_7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-31517-1_7</a>. Forgery algebra: Sections 2–3 connect complete authenticated input and forgery feedback with recovery of the GCM authentication key.</li>
+       <li><strong>Nonce collision sources.</strong> John Preuß Mattsson, “Collision-Based Attacks on Block Cipher Modes — Exploiting Collisions and Their Absence,” Cryptology ePrint Archive, Paper 2024/1111, 2024. <a href="https://eprint.iacr.org/2024/1111" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Nonce collision sources: Section 2.1 discusses random-IV collision approximations and distinguishes the author’s recommendations from normative limits.</li>
++      <li><strong>Nonce collision sources.</strong> Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328. <a href="https://doi.org/10.1145/3133956.3134027" target="_blank" rel="noopener noreferrer">doi:10.1145/3133956.3134027</a>. Nonce collision sources: Shows how replayed Wi-Fi handshake messages trick a device into reinstalling a key already in use, which resets its transmit nonce and forces nonce reuse; against GCMP, packets can then be replayed, decrypted and forged, a protocol case of the counters that rewind in this exhibit.</li>
+       <li><strong>Mitigations.</strong> S. Gueron, A. Langley and Y. Lindell, “AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption,” RFC 8452, 2019. <a href="https://doi.org/10.17487/rfc8452" target="_blank" rel="noopener noreferrer">doi:10.17487/rfc8452</a>. Mitigations: Sections 4 and 9 bind plaintext and associated data into a synthetic tag and explain the equality leakage and usage limits that remain under nonce reuse.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index 408f9fb..7544d94 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-11",
+     "note": "The XOR reveal: Appendix B explains why repeating a complete counter block repeats keystream and exposes corresponding plaintext bytes when the other plaintext is known. Challenge: Appendix B supplies the repeated-counter relation tested by the distinguisher."
+   },
++  {
++    "label": "The XOR reveal",
++    "citation": "Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security, 2006, pp. 235–244.",
++    "doi": "10.1145/1180405.1180435",
++    "catalogId": "TP067",
++    "checkedUtc": "2026-12-23",
++    "note": "The XOR reveal: Shows that messages encrypted under the same keystream can be recovered automatically when only the type of each message is known, such as an English HTML page, using a statistical language model in place of the guessed words and phrases that crib-dragging in this exhibit relies on."
++  },
+   {
+     "label": "Four construction outcomes, Nonce collision sources",
+     "citation": "M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
+@@ -50,6 +58,22 @@
+     "checkedUtc": "2026-12-11",
+     "note": "Four construction outcomes: Section 4.3 shows how knowledge of the next CBC IV enables chosen-plaintext compensation. Challenge: The real-or-random definition provides a framework to compare with this lab’s separately defined uniform-byte world."
+   },
++  {
++    "label": "Four construction outcomes",
++    "citation": "Gregory V. Bard, “A Challenging but Feasible Blockwise-Adaptive Chosen-Plaintext Attack on SSL,” Proceedings of the International Conference on Security and Cryptography (SECRYPT 2006), 2006, pp. 99–109.",
++    "doi": "10.5220/0002104100990109",
++    "catalogId": "EP2006-0136",
++    "checkedUtc": "2026-12-23",
++    "note": "Four construction outcomes: Shows that SSL and TLS 1.0 took each CBC IV after the first from the last ciphertext block of the previous message, so the adversary knew it in advance, and builds a blockwise-adaptive chosen-plaintext attack that recovers low-entropy secret strings; the CBC predictable-IV experiment tests a chosen-plaintext first-block comparison under the same kind of known next IV."
++  },
++  {
++    "label": "Forgery algebra",
++    "citation": "David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology – INDOCRYPT 2004, 2004, pp. 343–355.",
++    "doi": "10.1007/978-3-540-30556-9_27",
++    "catalogId": "EP2004-0193",
++    "checkedUtc": "2026-12-23",
++    "note": "Forgery algebra: McGrew and Viega’s analysis of the security and performance of GCM, the mode whose tag combines GHASH under the authentication subkey H with a per-nonce mask; when a nonce repeats, this exhibit cancels that mask and solves for H."
++  },
+   {
+     "label": "Forgery algebra",
+     "citation": "John Mattsson and Magnus Westerlund, “Authentication Key Recovery on Galois/Counter Mode (GCM),” Progress in Cryptology – AFRICACRYPT 2016, 2016, pp. 127–143.",
+@@ -69,6 +93,14 @@
+     "noDoiReason": "No verified DOI for the cited version; the link is the official Cryptology ePrint Archive page.",
+     "note": "Nonce collision sources: Section 2.1 discusses random-IV collision approximations and distinguishes the author’s recommendations from normative limits."
+   },
++  {
++    "label": "Nonce collision sources",
++    "citation": "Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328.",
++    "doi": "10.1145/3133956.3134027",
++    "catalogId": "CL10394",
++    "checkedUtc": "2026-12-23",
++    "note": "Nonce collision sources: Shows how replayed Wi-Fi handshake messages trick a device into reinstalling a key already in use, which resets its transmit nonce and forces nonce reuse; against GCMP, packets can then be replayed, decrypted and forged, a protocol case of the counters that rewind in this exhibit."
++  },
+   {
+     "label": "Mitigations",
+     "citation": "S. Gueron, A. Langley and Y. Lindell, “AES-GCM-SIV: Nonce Misuse-Resistant Authenticated Encryption,” RFC 8452, 2019.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index db4c164..7f46fb4 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -8,11 +8,15 @@ const readme = readFileSync(resolve('README.md'), 'utf8');
+ const worksheet = readFileSync(resolve('docs/attack-challenge.md'), 'utf8');
+ const expectedDois = [
+   '10.6028/nist.sp.800-38a',
++  '10.1145/1180405.1180435',
+   '10.6028/nist.sp.800-38d',
+   '10.17487/rfc8439',
+   '10.1145/3460120.3484814',
+   '10.1109/SFCS.1997.646128',
++  '10.5220/0002104100990109',
++  '10.1007/978-3-540-30556-9_27',
+   '10.1007/978-3-319-31517-1_7',
++  '10.1145/3133956.3134027',
+   '10.17487/rfc8452',
+ ];
+ 
+-- 
+2.43.0
+

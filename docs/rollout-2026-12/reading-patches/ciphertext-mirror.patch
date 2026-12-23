@@ -1,0 +1,266 @@
+From 437af9c3e0d96fbfa486d7debd1207c5ac70daf1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:43:15 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex and the Master Catalog):
+- 10.46586/tches.v2020.i3.307-335 (Ravi et al., TCHES 2020): side-channel
+  plaintext-checking oracle on FO decapsulation, the attack class behind
+  the lab's plaintext-checking-oracle warning.
+- 10.46586/tches.v2023.i1.89-112 (Shen et al., TCHES 2023(1)): key
+  recovery from imperfect plaintext-checking oracles with detection codes,
+  compared with majority voting, the Challenge's worked strategy.
+- 10.46586/tches.v2021.i2.37-60 (Pessl and Prokop, TCHES 2021): fault
+  attack on FO-protected lattice KEMs, beside the additive-blinding
+  toy's fault check.
+
+No entries removed. docs/doi-verification.json gains a record for each
+new DOI. src/reading.test.ts and e2e/reading.spec.ts pin the reading list
+and are updated to the eight-entry list (the panel-cited DOIs keep their
+own pinned list).
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries, README.md and index.html
+match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 52 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        | 14 +++++++++-
+ index.html                 |  3 +++
+ src/reading.json           | 24 ++++++++++++++++++
+ src/reading.test.ts        | 12 +++++++--
+ 6 files changed, 104 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index 7752cb5..2019d19 100644
+--- a/README.md
++++ b/README.md
+@@ -140,9 +140,12 @@ python3 -m unittest discover -s tests -v
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Decapsulation pipeline primer, Challenge.** National Institute of Standards and Technology (US), “Module-lattice-based key-encapsulation mechanism standard,” Federal Information Processing Standards Publication 203, 2024. [doi:10.6028/nist.fips.203](https://doi.org/10.6028/nist.fips.203). Decapsulation pipeline primer: Algorithms 18 and 21 define the re-encryption comparison, implicit-rejection selection and decapsulation input requirements shown by the primer. Challenge: In the standard, decapsulation returns either the real shared key or a pseudorandom fallback key and gives no failure signal, so correct ML-KEM does not answer the Challenge’s questions.
++- **Plaintext-checking oracle from side-channel leakage.** Prasanna Ravi, Sujoy Sinha Roy, Anupam Chattopadhyay and Shivam Bhasin, “Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2020(3), 2020, pp. 307–335. [doi:10.46586/tches.v2020.i3.307-335](https://doi.org/10.46586/tches.v2020.i3.307-335). Turns EM leakage from the error-correcting-code and Fujisaki-Okamoto steps of decapsulation into a plaintext-checking oracle, which gives binary information about the decrypted message for chosen ciphertexts, and recovers complete keys of six lattice-based PKE and KEM schemes on an ARM Cortex-M4: the attack class behind the lab’s warning that a decapsulation revealing whether re-encryption matched can be queried to recover the secret key.
+ - **Generic masking leakage toy.** Julius Hermelink, Kai-Chun Ning, Richard Petri and Emanuele Strieder, “The Insecurity of Masked Comparisons: SCAs on ML-KEM’s FO-Transform,” Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security, 2024, pp. 2430–2444. [doi:10.1145/3658644.3690339](https://doi.org/10.1145/3658644.3690339). Generic masking leakage toy: The targeted masked comparison, trace models, recovery assumptions and countermeasure boundary are the paper context behind this generic leakage replay.
+ - **Generic parity-decoder toy, Challenge.** Qian Guo, Denis Nabokov and Thomas Johansson, “Unlocking the True Potential of Decryption Failure Oracles: A Hybrid Adaptive-LDPC Attack on ML-KEM Using Imperfect Oracles,” 35th USENIX Security Symposium, 2026. [Official source (no DOI)](https://www.usenix.org/conference/usenixsecurity26/presentation/guo-qian). Generic parity-decoder toy: The balanced nonbinary predicates, adaptive linking and belief-propagation recovery explain what the generic parity toy deliberately leaves out. Challenge: The paper recovers ML-KEM keys from an imperfect decryption-failure oracle, for example one that answers correctly 95 percent of the time. The Challenge keeps only the noisy answers and asks much simpler questions about one coefficient at a time.
++- **Key recovery from an imperfect side-channel oracle.** Muyan Shen, Chi Cheng, Xiaohan Zhang, Qian Guo and Tao Jiang, “Find the Bad Apples: An efficient method for perfect key recovery under imperfect SCA oracles – A case study of Kyber,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023(1), 2022, pp. 89–112. [doi:10.46586/tches.v2023.i1.89-112](https://doi.org/10.46586/tches.v2023.i1.89-112). When the plaintext-checking oracle is imperfect, detection codes find the wrongly recovered key entries and a few extra traces correct them; in the authors’ EM experiments on Kyber512 this needed only 41 percent of the traces of a majority-voting attack, the strategy of the Challenge’s worked solution.
+ - **Additive-blinding toy.** Mounir Taha, Julien Cam, Max Duparc, Rémi Pelletier and Diomedes Villegas, “Combined blinding Side-Channel and Fault countermeasures for Lattice-Based schemes,” IACR Cryptology ePrint Archive, Report 2025/181, 2025. [Official source (no DOI)](https://eprint.iacr.org/2025/181). Additive-blinding toy: The mixed-block NTT and CRT-RNR construction, measured overhead and remaining effective faults are the real countermeasure boundary.
++- **Fault attack on FO-protected lattice KEMs.** Peter Pessl and Lukas Prokop, “Fault Attacks on CCA-secure Lattice KEMs,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(2), 2021, pp. 37–60. [doi:10.46586/tches.v2021.i2.37-60](https://doi.org/10.46586/tches.v2021.i2.37-60). Shows that the FO re-encryption check does not stop a single instruction-skipping fault in the decoding step of decapsulation: seeing only whether the fault changed the result recovers the key (about 6,500 faulty decapsulations for Kyber512 in simulation) and bypasses many forms of double execution, a contrast to the additive-blinding toy, whose duplicate-byte check catches one selected bit flip.
+ - **FNvR-style regression fixture.** Shivam Bhasin, Jan-Pieter D’Anvers, Daniel Heinz, Thomas Pöppelmann and Michiel Van Beirendonck, “Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(3), 2021, pp. 334–359. [doi:10.46586/tches.v2021.i3.334-359](https://doi.org/10.46586/tches.v2021.i3.334-359). FNvR-style regression fixture: The atomic correction and fixed-versus-random validation method motivate the separate regression fixture without turning it into security proof.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 369bfde..be8efe2 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-13",
+-  "scope": "One record for every DOI in src/reading.json, written from facts already in this repository: the citations, catalog ids and check date that src/reading.ts held, with its note that the DOI metadata was verified with Crossref on 13 December 2026. No new metadata lookup was made when this file was written. The two entries without a DOI (USENIX Security 2026, catalog CL1207, and IACR ePrint 2025/181, catalog CL2407) link to their official pages. No change to cryptographic code, attack exercises or research claims.",
++  "scope": "One record for every DOI in src/reading.json, written from facts already in this repository: the citations, catalog ids and check date that src/reading.ts held, with its note that the DOI metadata was verified with Crossref on 13 December 2026. No new metadata lookup was made when this file was written. The two entries without a DOI (USENIX Security 2026, catalog CL1207, and IACR ePrint 2025/181, catalog CL2407) link to their official pages. No change to cryptographic code, attack exercises or research claims. The records for 10.46586/tches.v2020.i3.307-335, 10.46586/tches.v2023.i1.89-112 and 10.46586/tches.v2021.i2.37-60 were added on 23 December 2026; their title, authors, year and pages were checked against OpenAlex (metadataSource) and the Master Catalog.",
+   "records": [
+     {
+       "doi": "10.6028/nist.fips.203",
+@@ -14,6 +14,23 @@
+       "citation": "National Institute of Standards and Technology (US), “Module-lattice-based key-encapsulation mechanism standard,” Federal Information Processing Standards Publication 203, 2024.",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.46586/tches.v2020.i3.307-335",
++      "title": "Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs",
++      "authors": [
++        "Prasanna Ravi",
++        "Sujoy Sinha Roy",
++        "Anupam Chattopadhyay",
++        "Shivam Bhasin"
++      ],
++      "year": 2020,
++      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems, 2020(3)",
++      "pages": "307-335",
++      "catalogId": "CL1777",
++      "citation": "Prasanna Ravi, Sujoy Sinha Roy, Anupam Chattopadhyay and Shivam Bhasin, “Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2020(3), 2020, pp. 307–335.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2020.i3.307-335"
++    },
+     {
+       "doi": "10.1145/3658644.3690339",
+       "title": "The Insecurity of Masked Comparisons: SCAs on ML-KEM’s FO-Transform",
+@@ -30,6 +47,39 @@
+       "citation": "Julius Hermelink, Kai-Chun Ning, Richard Petri and Emanuele Strieder, “The Insecurity of Masked Comparisons: SCAs on ML-KEM’s FO-Transform,” Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security, 2024, pp. 2430–2444.",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.46586/tches.v2023.i1.89-112",
++      "title": "Find the Bad Apples: An efficient method for perfect key recovery under imperfect SCA oracles – A case study of Kyber",
++      "authors": [
++        "Muyan Shen",
++        "Chi Cheng",
++        "Xiaohan Zhang",
++        "Qian Guo",
++        "Tao Jiang"
++      ],
++      "year": 2022,
++      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023(1)",
++      "pages": "89-112",
++      "catalogId": "CL1984",
++      "citation": "Muyan Shen, Chi Cheng, Xiaohan Zhang, Qian Guo and Tao Jiang, “Find the Bad Apples: An efficient method for perfect key recovery under imperfect SCA oracles – A case study of Kyber,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023(1), 2022, pp. 89–112.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2023.i1.89-112"
++    },
++    {
++      "doi": "10.46586/tches.v2021.i2.37-60",
++      "title": "Fault Attacks on CCA-secure Lattice KEMs",
++      "authors": [
++        "Peter Pessl",
++        "Lukas Prokop"
++      ],
++      "year": 2021,
++      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(2)",
++      "pages": "37-60",
++      "catalogId": "CL1793",
++      "citation": "Peter Pessl and Lukas Prokop, “Fault Attacks on CCA-secure Lattice KEMs,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(2), 2021, pp. 37–60.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2021.i2.37-60"
++    },
+     {
+       "doi": "10.46586/tches.v2021.i3.334-359",
+       "title": "Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography",
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index e733f3f..45d0f8e 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,12 +2,24 @@ import { expect, test } from '@playwright/test'
+ 
+ const LINKS = [
+   ['doi:10.6028/nist.fips.203', 'https://doi.org/10.6028/nist.fips.203'],
++  [
++    'doi:10.46586/tches.v2020.i3.307-335',
++    'https://doi.org/10.46586/tches.v2020.i3.307-335',
++  ],
+   ['doi:10.1145/3658644.3690339', 'https://doi.org/10.1145/3658644.3690339'],
+   [
+     'Official source (no DOI)',
+     'https://www.usenix.org/conference/usenixsecurity26/presentation/guo-qian',
+   ],
++  [
++    'doi:10.46586/tches.v2023.i1.89-112',
++    'https://doi.org/10.46586/tches.v2023.i1.89-112',
++  ],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2025/181'],
++  [
++    'doi:10.46586/tches.v2021.i2.37-60',
++    'https://doi.org/10.46586/tches.v2021.i2.37-60',
++  ],
+   [
+     'doi:10.46586/tches.v2021.i3.334-359',
+     'https://doi.org/10.46586/tches.v2021.i3.334-359',
+@@ -29,7 +41,7 @@ for (const [label, target] of [
+       await expect(links.nth(index)).toHaveText(text)
+       await expect(links.nth(index)).toHaveAttribute('href', href)
+     }
+-    await expect(section.locator('li')).toHaveCount(5)
++    await expect(section.locator('li')).toHaveCount(8)
+     await expect(page.locator('#lecture-reading, .lecture-reading')).toHaveCount(0)
+   })
+ }
+diff --git a/index.html b/index.html
+index b36a6a9..10f6e04 100644
+--- a/index.html
++++ b/index.html
+@@ -272,9 +272,12 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Decapsulation pipeline primer, Challenge.</strong> National Institute of Standards and Technology (US), “Module-lattice-based key-encapsulation mechanism standard,” Federal Information Processing Standards Publication 203, 2024. <a href="https://doi.org/10.6028/nist.fips.203" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.fips.203</a>. Decapsulation pipeline primer: Algorithms 18 and 21 define the re-encryption comparison, implicit-rejection selection and decapsulation input requirements shown by the primer. Challenge: In the standard, decapsulation returns either the real shared key or a pseudorandom fallback key and gives no failure signal, so correct ML-KEM does not answer the Challenge’s questions.</li>
++      <li><strong>Plaintext-checking oracle from side-channel leakage.</strong> Prasanna Ravi, Sujoy Sinha Roy, Anupam Chattopadhyay and Shivam Bhasin, “Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2020(3), 2020, pp. 307–335. <a href="https://doi.org/10.46586/tches.v2020.i3.307-335" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2020.i3.307-335</a>. Turns EM leakage from the error-correcting-code and Fujisaki-Okamoto steps of decapsulation into a plaintext-checking oracle, which gives binary information about the decrypted message for chosen ciphertexts, and recovers complete keys of six lattice-based PKE and KEM schemes on an ARM Cortex-M4: the attack class behind the lab’s warning that a decapsulation revealing whether re-encryption matched can be queried to recover the secret key.</li>
+       <li><strong>Generic masking leakage toy.</strong> Julius Hermelink, Kai-Chun Ning, Richard Petri and Emanuele Strieder, “The Insecurity of Masked Comparisons: SCAs on ML-KEM’s FO-Transform,” Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security, 2024, pp. 2430–2444. <a href="https://doi.org/10.1145/3658644.3690339" target="_blank" rel="noopener noreferrer">doi:10.1145/3658644.3690339</a>. Generic masking leakage toy: The targeted masked comparison, trace models, recovery assumptions and countermeasure boundary are the paper context behind this generic leakage replay.</li>
+       <li><strong>Generic parity-decoder toy, Challenge.</strong> Qian Guo, Denis Nabokov and Thomas Johansson, “Unlocking the True Potential of Decryption Failure Oracles: A Hybrid Adaptive-LDPC Attack on ML-KEM Using Imperfect Oracles,” 35th USENIX Security Symposium, 2026. <a href="https://www.usenix.org/conference/usenixsecurity26/presentation/guo-qian" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Generic parity-decoder toy: The balanced nonbinary predicates, adaptive linking and belief-propagation recovery explain what the generic parity toy deliberately leaves out. Challenge: The paper recovers ML-KEM keys from an imperfect decryption-failure oracle, for example one that answers correctly 95 percent of the time. The Challenge keeps only the noisy answers and asks much simpler questions about one coefficient at a time.</li>
++      <li><strong>Key recovery from an imperfect side-channel oracle.</strong> Muyan Shen, Chi Cheng, Xiaohan Zhang, Qian Guo and Tao Jiang, “Find the Bad Apples: An efficient method for perfect key recovery under imperfect SCA oracles – A case study of Kyber,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023(1), 2022, pp. 89–112. <a href="https://doi.org/10.46586/tches.v2023.i1.89-112" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2023.i1.89-112</a>. When the plaintext-checking oracle is imperfect, detection codes find the wrongly recovered key entries and a few extra traces correct them; in the authors’ EM experiments on Kyber512 this needed only 41 percent of the traces of a majority-voting attack, the strategy of the Challenge’s worked solution.</li>
+       <li><strong>Additive-blinding toy.</strong> Mounir Taha, Julien Cam, Max Duparc, Rémi Pelletier and Diomedes Villegas, “Combined blinding Side-Channel and Fault countermeasures for Lattice-Based schemes,” IACR Cryptology ePrint Archive, Report 2025/181, 2025. <a href="https://eprint.iacr.org/2025/181" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Additive-blinding toy: The mixed-block NTT and CRT-RNR construction, measured overhead and remaining effective faults are the real countermeasure boundary.</li>
++      <li><strong>Fault attack on FO-protected lattice KEMs.</strong> Peter Pessl and Lukas Prokop, “Fault Attacks on CCA-secure Lattice KEMs,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(2), 2021, pp. 37–60. <a href="https://doi.org/10.46586/tches.v2021.i2.37-60" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2021.i2.37-60</a>. Shows that the FO re-encryption check does not stop a single instruction-skipping fault in the decoding step of decapsulation: seeing only whether the fault changed the result recovers the key (about 6,500 faulty decapsulations for Kyber512 in simulation) and bypasses many forms of double execution, a contrast to the additive-blinding toy, whose duplicate-byte check catches one selected bit flip.</li>
+       <li><strong>FNvR-style regression fixture.</strong> Shivam Bhasin, Jan-Pieter D’Anvers, Daniel Heinz, Thomas Pöppelmann and Michiel Van Beirendonck, “Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(3), 2021, pp. 334–359. <a href="https://doi.org/10.46586/tches.v2021.i3.334-359" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2021.i3.334-359</a>. FNvR-style regression fixture: The atomic correction and fixed-versus-random validation method motivate the separate regression fixture without turning it into security proof.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index 5d89dd3..c3e720c 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Decapsulation pipeline primer: Algorithms 18 and 21 define the re-encryption comparison, implicit-rejection selection and decapsulation input requirements shown by the primer. Challenge: In the standard, decapsulation returns either the real shared key or a pseudorandom fallback key and gives no failure signal, so correct ML-KEM does not answer the Challenge’s questions."
+   },
++  {
++    "label": "Plaintext-checking oracle from side-channel leakage",
++    "citation": "Prasanna Ravi, Sujoy Sinha Roy, Anupam Chattopadhyay and Shivam Bhasin, “Generic Side-channel attacks on CCA-secure lattice-based PKE and KEMs,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2020(3), 2020, pp. 307–335.",
++    "doi": "10.46586/tches.v2020.i3.307-335",
++    "catalogId": "CL1777",
++    "checkedUtc": "2026-12-23",
++    "note": "Turns EM leakage from the error-correcting-code and Fujisaki-Okamoto steps of decapsulation into a plaintext-checking oracle, which gives binary information about the decrypted message for chosen ciphertexts, and recovers complete keys of six lattice-based PKE and KEM schemes on an ARM Cortex-M4: the attack class behind the lab’s warning that a decapsulation revealing whether re-encryption matched can be queried to recover the secret key."
++  },
+   {
+     "label": "Generic masking leakage toy",
+     "citation": "Julius Hermelink, Kai-Chun Ning, Richard Petri and Emanuele Strieder, “The Insecurity of Masked Comparisons: SCAs on ML-KEM’s FO-Transform,” Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security, 2024, pp. 2430–2444.",
+@@ -26,6 +34,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Generic parity-decoder toy: The balanced nonbinary predicates, adaptive linking and belief-propagation recovery explain what the generic parity toy deliberately leaves out. Challenge: The paper recovers ML-KEM keys from an imperfect decryption-failure oracle, for example one that answers correctly 95 percent of the time. The Challenge keeps only the noisy answers and asks much simpler questions about one coefficient at a time."
+   },
++  {
++    "label": "Key recovery from an imperfect side-channel oracle",
++    "citation": "Muyan Shen, Chi Cheng, Xiaohan Zhang, Qian Guo and Tao Jiang, “Find the Bad Apples: An efficient method for perfect key recovery under imperfect SCA oracles – A case study of Kyber,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023(1), 2022, pp. 89–112.",
++    "doi": "10.46586/tches.v2023.i1.89-112",
++    "catalogId": "CL1984",
++    "checkedUtc": "2026-12-23",
++    "note": "When the plaintext-checking oracle is imperfect, detection codes find the wrongly recovered key entries and a few extra traces correct them; in the authors’ EM experiments on Kyber512 this needed only 41 percent of the traces of a majority-voting attack, the strategy of the Challenge’s worked solution."
++  },
+   {
+     "label": "Additive-blinding toy",
+     "citation": "Mounir Taha, Julien Cam, Max Duparc, Rémi Pelletier and Diomedes Villegas, “Combined blinding Side-Channel and Fault countermeasures for Lattice-Based schemes,” IACR Cryptology ePrint Archive, Report 2025/181, 2025.",
+@@ -37,6 +53,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Additive-blinding toy: The mixed-block NTT and CRT-RNR construction, measured overhead and remaining effective faults are the real countermeasure boundary."
+   },
++  {
++    "label": "Fault attack on FO-protected lattice KEMs",
++    "citation": "Peter Pessl and Lukas Prokop, “Fault Attacks on CCA-secure Lattice KEMs,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(2), 2021, pp. 37–60.",
++    "doi": "10.46586/tches.v2021.i2.37-60",
++    "catalogId": "CL1793",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows that the FO re-encryption check does not stop a single instruction-skipping fault in the decoding step of decapsulation: seeing only whether the fault changed the result recovers the key (about 6,500 faulty decapsulations for Kyber512 in simulation) and bypasses many forms of double execution, a contrast to the additive-blinding toy, whose duplicate-byte check catches one selected bit flip."
++  },
+   {
+     "label": "FNvR-style regression fixture",
+     "citation": "Shivam Bhasin, Jan-Pieter D’Anvers, Daniel Heinz, Thomas Pöppelmann and Michiel Van Beirendonck, “Attacking and Defending Masked Polynomial Comparison for Lattice-Based Cryptography,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2021(3), 2021, pp. 334–359.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 0c1e885..db0acc0 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -4,7 +4,15 @@ import page from '../index.html?raw'
+ import readme from '../README.md?raw'
+ import { READING_DATA, READING_LIST, withReading } from './reading'
+ 
+-const DOI_ORDER = ['10.6028/nist.fips.203', '10.1145/3658644.3690339', '10.46586/tches.v2021.i3.334-359']
++const DOI_ORDER = [
++  '10.6028/nist.fips.203',
++  '10.46586/tches.v2020.i3.307-335',
++  '10.1145/3658644.3690339',
++  '10.46586/tches.v2023.i1.89-112',
++  '10.46586/tches.v2021.i2.37-60',
++  '10.46586/tches.v2021.i3.334-359',
++]
++const PANEL_DOI_ORDER = ['10.6028/nist.fips.203', '10.1145/3658644.3690339', '10.46586/tches.v2021.i3.334-359']
+ const OFFICIAL_SOURCES = [
+   'https://www.usenix.org/conference/usenixsecurity26/presentation/guo-qian',
+   'https://eprint.iacr.org/2025/181',
+@@ -23,7 +31,7 @@ describe('Further reading data', () => {
+     expect(READING_LIST.flatMap((record) => (record.doi ? [record.doi] : []))).toEqual(DOI_ORDER)
+     expect(READING_LIST.flatMap((record) => record.officialSource ?? [])).toEqual(OFFICIAL_SOURCES)
+     expect(Object.values(READING_DATA.papers).flatMap((paper) => ('doi' in paper ? [paper.doi] : []))).toEqual(
+-      DOI_ORDER,
++      PANEL_DOI_ORDER,
+     )
+     expect(READING_DATA.papers.hybridOracle.url).toBe(
+       'https://www.usenix.org/conference/usenixsecurity26/presentation/guo-qian',
+-- 
+2.43.0
+

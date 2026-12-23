@@ -1,0 +1,247 @@
+From 31e38472af159ba33137eb20a8179dbab4dc5ea1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:48:14 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (checked against OpenAlex on 2026-12-23):
+- 10.1109/jaiee.1926.6534724 - Vernam (1926), the original printing-telegraph
+  cipher system paper (origin of the construction), Panel 1.
+- 10.1145/1180405.1180435 - Mason, Watkins, Eisner and Stubblefield (CCS 2006),
+  automated cryptanalysis of two-time pads and keystream reuse, Panels 3 and 4.
+- 10.1145/3133956.3134027 - Vanhoef and Piessens (CCS 2017), key reinstallation
+  attacks forcing nonce reuse in WPA2, Panel 4.
+
+No entries removed. docs/doi-verification.json gains one OpenAlex-sourced
+record per new DOI. The worksheet's Further reading list
+(docs/attack-challenge.md) gains the same three entries, because
+src/reading.test.ts requires every listed source there. The tests that pin
+the list (src/reading.test.ts: DOI order and the exhibit labels the notes
+name, now including Panel 4; e2e/reading.spec.ts: DOI order and entry count)
+are updated to the new list.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (7 entries; README.md and index.html
+match the data). npm test, the build and browser specs were not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/attack-challenge.md   |  3 +++
+ docs/doi-verification.json | 48 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  5 +++-
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++++
+ src/reading.test.ts        |  4 ++++
+ 7 files changed, 88 insertions(+), 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index 1938843..f0b85b9 100644
+--- a/README.md
++++ b/README.md
+@@ -163,10 +163,13 @@ advantage and Wilson interval.
+ 
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
++- **Panel 1 · Encrypt and decrypt.** G. S. Vernam, “Cipher Printing Telegraph Systems: For Secret Wire and Radio Telegraphic Communications,” Journal of the A.I.E.E., vol. 45, no. 2, 1926, pp. 109–115. [doi:10.1109/jaiee.1926.6534724](https://doi.org/10.1109/jaiee.1926.6534724). Panel 1 · Encrypt and decrypt: Describes the printing-telegraph cipher system built for the U.S. Army Signal Corps during the First World War, in which messages stay enciphered from sender to addressee and are deciphered automatically, and claims that a copied message cannot be read even by an enemy who knows the methods and apparatus; Panel 1 likewise keeps only the pad secret, not the method.
+ - **Panel 1 · Encrypt and decrypt, Panel 2 · Perfect secrecy, Panel 2b · Limits of perfect secrecy, Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x). Panel 1 · Encrypt and decrypt: The introduction and Section 10 state the perfect-secrecy setting and its key-space requirement; the browser’s random bytes are an illustration, not a proof that its environment meets those assumptions. Panel 2 · Perfect secrecy: Section 10 gives the equal-size characterization behind the one-key-per-candidate display at a fixed message length. Panel 2b · Limits of perfect secrecy: Section 10 supplies the fixed-message-length key-space lower bound modeled by the exhaustive finite table. Challenge: The perfect-pad exercise: every program wins exactly half of the games because of the perfect-secrecy theorem, not because of a batch of games.
+ - **Panel 1 · Encrypt and decrypt.** Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” Information Theoretic Security, 2011, pp. 6–24. [doi:10.1007/978-3-642-20728-0_2](https://doi.org/10.1007/978-3-642-20728-0_2). Panel 1 · Encrypt and decrypt: The introduction’s bit-flip example shows why perfect secrecy alone does not provide ciphertext integrity.
+ - **Panel 2b · Limits of perfect secrecy, Panel 3 · Two-time pad, Challenge.** Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” Cryptology ePrint Archive, Report 2012/383, revised 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/383). Panel 2b · Limits of perfect secrecy: Sections 3.1–3.4 distinguish exact one-use secrecy over all allowed message distributions from repeated-use security. Panel 3 · Two-time pad: Section 3.4 explains why a one-use statement does not automatically cover repeated encryption under one key. Challenge: The reused-pad exercise leaves the one-use setting on purpose: two challenges under one key.
+ - **Panel 2b · Prior and posterior, Challenge.** Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” Advances in Cryptology – CRYPTO 2015, 2015, pp. 463–482. [doi:10.1007/978-3-662-48000-7_23](https://doi.org/10.1007/978-3-662-48000-7_23). Panel 2b · Prior and posterior: The introduction and Section 3.1 frame privacy with imperfect sources; this lab’s independent one-quarter-bit posterior is a specific exact example, not a theorem about every weak source. Challenge: The biased-pad exercise uses one weak key only: independent key bits that are 1 with probability one quarter. Its predictions are worked out for that key alone.
++- **Panel 3 · Two-time pad, Panel 4 · Keystream reuse.** Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS ’06), 2006, pp. 235–244. [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435). Panel 3 · Two-time pad: Where crib dragging needs guessed words, this attack recovers messages encrypted under one reused pad automatically, knowing only the type of each message (for example an English HTML page), with a statistical language model and dynamic programming, at up to 99% accuracy on realistic data. Panel 4 · Keystream reuse: The paper treats keystream reuse in stream ciphers as the same problem and uses its tool to recover documents encrypted by Microsoft Word 2002.
++- **Panel 4 · Keystream reuse.** Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS ’17), 2017, pp. 1313–1328. [doi:10.1145/3133956.3134027](https://doi.org/10.1145/3133956.3134027). Panel 4 · Keystream reuse: Replayed Wi-Fi handshake messages trick a victim into reinstalling a key already in use, which resets its transmit nonce to the initial value; packets can then be replayed and decrypted, and under WPA-TKIP and GCMP also forged. It is a forced nonce reuse in a deployed protocol, the failure this panel shows with a reused stream-cipher nonce.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/attack-challenge.md b/docs/attack-challenge.md
+index e5149c9..304a99f 100644
+--- a/docs/attack-challenge.md
++++ b/docs/attack-challenge.md
+@@ -107,7 +107,10 @@ it is not a claim that every imperfect source behaves the same way.
+ 
+ ## Further reading
+ 
++- **Printing-telegraph cipher system.** G. S. Vernam, “Cipher Printing Telegraph Systems: For Secret Wire and Radio Telegraphic Communications,” *Journal of the A.I.E.E.*, vol. 45, no. 2, 1926, pp. 109–115. [doi:10.1109/jaiee.1926.6534724](https://doi.org/10.1109/jaiee.1926.6534724).
+ - **Ideal one-use pad and fixed-length key-space bound.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” *Bell System Technical Journal*, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
+ - **Secrecy does not supply integrity.** Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” *Information Theoretic Security*, 2011, pp. 6–24. [doi:10.1007/978-3-642-20728-0_2](https://doi.org/10.1007/978-3-642-20728-0_2).
+ - **One-use and repeated-use definitions.** Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” *Cryptology ePrint Archive*, Report 2012/383, revised 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/383).
+ - **Scope of imperfect randomness.** Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” *Advances in Cryptology – CRYPTO 2015*, 2015, pp. 463–482. [doi:10.1007/978-3-662-48000-7_23](https://doi.org/10.1007/978-3-662-48000-7_23).
++- **Automated two-time-pad cryptanalysis.** Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” *Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS ’06)*, 2006, pp. 235–244. [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435).
++- **Forced nonce reuse in WPA2.** Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” *Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS ’17)*, 2017, pp. 1313–1328. [doi:10.1145/3133956.3134027](https://doi.org/10.1145/3133956.3134027).
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 73a2ad3..81fa688 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,7 +1,21 @@
+ {
+   "checkedUtc": "2026-12-11",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records with a later checkedUtc were added from the OpenAlex lookup named in their metadataSource.",
+   "records": [
++    {
++      "doi": "10.1109/jaiee.1926.6534724",
++      "title": "Cipher printing telegraph systems: For secret wire and radio telegraphic communications",
++      "authors": [
++        "G. S. Vernam"
++      ],
++      "year": 1926,
++      "venue": "Journal of the A.I.E.E., vol. 45, no. 2",
++      "pages": "109-115",
++      "catalogId": "CL30139",
++      "citation": "G. S. Vernam, “Cipher Printing Telegraph Systems: For Secret Wire and Radio Telegraphic Communications,” Journal of the A.I.E.E., vol. 45, no. 2, 1926, pp. 109–115.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/jaiee.1926.6534724",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+       "title": "Communication Theory of Secrecy Systems*",
+@@ -46,6 +60,38 @@
+       "citation": "Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” Advances in Cryptology – CRYPTO 2015, 2015, pp. 463–482.",
+       "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
+       "checkedUtc": "2026-12-11"
++    },
++    {
++      "doi": "10.1145/1180405.1180435",
++      "title": "A natural language approach to automated cryptanalysis of two-time pads",
++      "authors": [
++        "Joshua Mason",
++        "Kathryn Watkins",
++        "Jason M. Eisner",
++        "Adam Stubblefield"
++      ],
++      "year": 2006,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "235-244",
++      "catalogId": "TP067",
++      "citation": "Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS ’06), 2006, pp. 235–244.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1180405.1180435",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/3133956.3134027",
++      "title": "Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2",
++      "authors": [
++        "Mathy Vanhoef",
++        "Frank Piessens"
++      ],
++      "year": 2017,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "1313-1328",
++      "catalogId": "CL10394",
++      "citation": "Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS ’17), 2017, pp. 1313–1328.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3133956.3134027",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 5a59917..f286c33 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,9 +2,12 @@ import { expect, test } from "@playwright/test";
+ import { assertThisLab } from "./identity";
+ 
+ const dois = [
++  "10.1109/jaiee.1926.6534724",
+   "10.1002/j.1538-7305.1949.tb00928.x",
+   "10.1007/978-3-642-20728-0_2",
+   "10.1007/978-3-662-48000-7_23",
++  "10.1145/1180405.1180435",
++  "10.1145/3133956.3134027",
+ ];
+ 
+ test("Further reading is initially visible outside main with pinned DOI text and order", async ({ page }) => {
+@@ -13,7 +16,7 @@ test("Further reading is initially visible outside main with pinned DOI text and
+   await expect(section).toBeVisible();
+   await expect(section.getByRole("heading", { name: "Further reading" })).toBeVisible();
+   expect(await section.evaluate((node) => node.closest("main"))).toBeNull();
+-  await expect(section.locator("li")).toHaveCount(4);
++  await expect(section.locator("li")).toHaveCount(7);
+   const links = section.locator('a[href^="https://doi.org/"]');
+   await expect(links).toHaveCount(dois.length);
+   expect(await links.evaluateAll((nodes) => nodes.map((node) => ({ text: node.textContent, href: (node as HTMLAnchorElement).href })))).toEqual(
+diff --git a/index.html b/index.html
+index edf19ac..914dc06 100644
+--- a/index.html
++++ b/index.html
+@@ -157,10 +157,13 @@
+     <h2 id="further-reading-title">Further reading</h2>
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
++      <li><strong>Panel 1 · Encrypt and decrypt.</strong> G. S. Vernam, “Cipher Printing Telegraph Systems: For Secret Wire and Radio Telegraphic Communications,” Journal of the A.I.E.E., vol. 45, no. 2, 1926, pp. 109–115. <a href="https://doi.org/10.1109/jaiee.1926.6534724" target="_blank" rel="noopener noreferrer">doi:10.1109/jaiee.1926.6534724</a>. Panel 1 · Encrypt and decrypt: Describes the printing-telegraph cipher system built for the U.S. Army Signal Corps during the First World War, in which messages stay enciphered from sender to addressee and are deciphered automatically, and claims that a copied message cannot be read even by an enemy who knows the methods and apparatus; Panel 1 likewise keeps only the pad secret, not the method.</li>
+       <li><strong>Panel 1 · Encrypt and decrypt, Panel 2 · Perfect secrecy, Panel 2b · Limits of perfect secrecy, Challenge.</strong> C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x" target="_blank" rel="noopener noreferrer">doi:10.1002/j.1538-7305.1949.tb00928.x</a>. Panel 1 · Encrypt and decrypt: The introduction and Section 10 state the perfect-secrecy setting and its key-space requirement; the browser’s random bytes are an illustration, not a proof that its environment meets those assumptions. Panel 2 · Perfect secrecy: Section 10 gives the equal-size characterization behind the one-key-per-candidate display at a fixed message length. Panel 2b · Limits of perfect secrecy: Section 10 supplies the fixed-message-length key-space lower bound modeled by the exhaustive finite table. Challenge: The perfect-pad exercise: every program wins exactly half of the games because of the perfect-secrecy theorem, not because of a batch of games.</li>
+       <li><strong>Panel 1 · Encrypt and decrypt.</strong> Akinori Kawachi, Christopher Portmann and Keisuke Tanaka, “Characterization of the Relations between Information-Theoretic Non-malleability, Secrecy, and Authenticity,” Information Theoretic Security, 2011, pp. 6–24. <a href="https://doi.org/10.1007/978-3-642-20728-0_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-20728-0_2</a>. Panel 1 · Encrypt and decrypt: The introduction’s bit-flip example shows why perfect secrecy alone does not provide ciphertext integrity.</li>
+       <li><strong>Panel 2b · Limits of perfect secrecy, Panel 3 · Two-time pad, Challenge.</strong> Junji Shikata, “Formalization of Information-Theoretic Security for Encryption and Key Agreement, Revisited,” Cryptology ePrint Archive, Report 2012/383, revised 2012. <a href="https://eprint.iacr.org/2012/383" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Panel 2b · Limits of perfect secrecy: Sections 3.1–3.4 distinguish exact one-use secrecy over all allowed message distributions from repeated-use security. Panel 3 · Two-time pad: Section 3.4 explains why a one-use statement does not automatically cover repeated encryption under one key. Challenge: The reused-pad exercise leaves the one-use setting on purpose: two challenges under one key.</li>
+       <li><strong>Panel 2b · Prior and posterior, Challenge.</strong> Yevgeniy Dodis and Yanqing Yao, “Privacy with Imperfect Randomness,” Advances in Cryptology – CRYPTO 2015, 2015, pp. 463–482. <a href="https://doi.org/10.1007/978-3-662-48000-7_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-48000-7_23</a>. Panel 2b · Prior and posterior: The introduction and Section 3.1 frame privacy with imperfect sources; this lab’s independent one-quarter-bit posterior is a specific exact example, not a theorem about every weak source. Challenge: The biased-pad exercise uses one weak key only: independent key bits that are 1 with probability one quarter. Its predictions are worked out for that key alone.</li>
++      <li><strong>Panel 3 · Two-time pad, Panel 4 · Keystream reuse.</strong> Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS ’06), 2006, pp. 235–244. <a href="https://doi.org/10.1145/1180405.1180435" target="_blank" rel="noopener noreferrer">doi:10.1145/1180405.1180435</a>. Panel 3 · Two-time pad: Where crib dragging needs guessed words, this attack recovers messages encrypted under one reused pad automatically, knowing only the type of each message (for example an English HTML page), with a statistical language model and dynamic programming, at up to 99% accuracy on realistic data. Panel 4 · Keystream reuse: The paper treats keystream reuse in stream ciphers as the same problem and uses its tool to recover documents encrypted by Microsoft Word 2002.</li>
++      <li><strong>Panel 4 · Keystream reuse.</strong> Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS ’17), 2017, pp. 1313–1328. <a href="https://doi.org/10.1145/3133956.3134027" target="_blank" rel="noopener noreferrer">doi:10.1145/3133956.3134027</a>. Panel 4 · Keystream reuse: Replayed Wi-Fi handshake messages trick a victim into reinstalling a key already in use, which resets its transmit nonce to the initial value; packets can then be replayed and decrypted, and under WPA-TKIP and GCMP also forged. It is a forced nonce reuse in a deployed protocol, the failure this panel shows with a reused stream-cipher nonce.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index a35d0b3..983c12a 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,12 @@
+ [
++  {
++    "label": "Panel 1 · Encrypt and decrypt",
++    "citation": "G. S. Vernam, “Cipher Printing Telegraph Systems: For Secret Wire and Radio Telegraphic Communications,” Journal of the A.I.E.E., vol. 45, no. 2, 1926, pp. 109–115.",
++    "doi": "10.1109/jaiee.1926.6534724",
++    "catalogId": "CL30139",
++    "checkedUtc": "2026-12-23",
++    "note": "Panel 1 · Encrypt and decrypt: Describes the printing-telegraph cipher system built for the U.S. Army Signal Corps during the First World War, in which messages stay enciphered from sender to addressee and are deciphered automatically, and claims that a copied message cannot be read even by an enemy who knows the methods and apparatus; Panel 1 likewise keeps only the pad secret, not the method."
++  },
+   {
+     "label": "Panel 1 · Encrypt and decrypt, Panel 2 · Perfect secrecy, Panel 2b · Limits of perfect secrecy, Challenge",
+     "citation": "C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715.",
+@@ -33,5 +41,21 @@
+     "catalogId": "CL964",
+     "checkedUtc": "2026-12-11",
+     "note": "Panel 2b · Prior and posterior: The introduction and Section 3.1 frame privacy with imperfect sources; this lab’s independent one-quarter-bit posterior is a specific exact example, not a theorem about every weak source. Challenge: The biased-pad exercise uses one weak key only: independent key bits that are 1 with probability one quarter. Its predictions are worked out for that key alone."
++  },
++  {
++    "label": "Panel 3 · Two-time pad, Panel 4 · Keystream reuse",
++    "citation": "Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS ’06), 2006, pp. 235–244.",
++    "doi": "10.1145/1180405.1180435",
++    "catalogId": "TP067",
++    "checkedUtc": "2026-12-23",
++    "note": "Panel 3 · Two-time pad: Where crib dragging needs guessed words, this attack recovers messages encrypted under one reused pad automatically, knowing only the type of each message (for example an English HTML page), with a statistical language model and dynamic programming, at up to 99% accuracy on realistic data. Panel 4 · Keystream reuse: The paper treats keystream reuse in stream ciphers as the same problem and uses its tool to recover documents encrypted by Microsoft Word 2002."
++  },
++  {
++    "label": "Panel 4 · Keystream reuse",
++    "citation": "Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security (CCS ’17), 2017, pp. 1313–1328.",
++    "doi": "10.1145/3133956.3134027",
++    "catalogId": "CL10394",
++    "checkedUtc": "2026-12-23",
++    "note": "Panel 4 · Keystream reuse: Replayed Wi-Fi handshake messages trick a victim into reinstalling a key already in use, which resets its transmit nonce to the initial value; packets can then be replayed and decrypted, and under WPA-TKIP and GCMP also forged. It is a forced nonce reuse in a deployed protocol, the failure this panel shows with a reused stream-cipher nonce."
+   }
+ ]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 008f5a2..dd7309c 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -12,9 +12,12 @@ const page = readFileSync(resolve("index.html"), "utf8");
+ const readme = readFileSync(resolve("README.md"), "utf8");
+ const worksheet = readFileSync(resolve("docs/attack-challenge.md"), "utf8");
+ const expectedDois = [
++  "10.1109/jaiee.1926.6534724",
+   "10.1002/j.1538-7305.1949.tb00928.x",
+   "10.1007/978-3-642-20728-0_2",
+   "10.1007/978-3-662-48000-7_23",
++  "10.1145/1180405.1180435",
++  "10.1145/3133956.3134027",
+ ];
+ 
+ /** The exhibits the notes name, with the element id of each on the page. */
+@@ -24,6 +27,7 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+   "Panel 2b · Limits of perfect secrecy": "panel-limits",
+   "Panel 2b · Prior and posterior": "prior-comparison",
+   "Panel 3 · Two-time pad": "panel-ttp",
++  "Panel 4 · Keystream reuse": "panel-keystream",
+   Challenge: "challenge",
+ };
+ 
+-- 
+2.43.0
+

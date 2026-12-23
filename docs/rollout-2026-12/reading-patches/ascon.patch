@@ -1,0 +1,248 @@
+From b19d1d0116aad67d6f65ef9fce8e87ae16bd9926 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:37:39 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex for title, year and first
+author, notes checked against the OpenAlex abstract):
+- 10.1007/s00145-021-09398-9: original Ascon design paper (Ascon v1.2,
+  Journal of Cryptology 2021)
+- 10.46586/tosc.v2021.i1.130-155: nonce-respecting cube key recovery on
+  7-round Ascon (ToSC 2021)
+- 10.46586/tches.v2023.i4.344-366: power-trace template attack on 32-bit
+  Ascon implementations (TCHES 2023)
+
+No entry removed. docs/doi-verification.json gains a record for each new
+DOI. src/reading.test.ts and e2e/reading.spec.ts pin the list, so they now
+pin the eight entries (the unit test also pins each entry's check date).
+
+Check run: node scripts/reading-sync.mjs check (8 entries, README.md and
+index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 52 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 +++
+ index.html                 |  3 +++
+ src/reading.json           | 24 ++++++++++++++++++
+ src/reading.test.ts        | 18 +++++++------
+ 6 files changed, 94 insertions(+), 9 deletions(-)
+
+diff --git a/README.md b/README.md
+index 0ed07e1..457daac 100644
+--- a/README.md
++++ b/README.md
+@@ -93,9 +93,12 @@ Alexander Maximov and Martin Hell, *Software Evaluation of Grain-128AEAD for Emb
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **The Ascon standard.** Meltem Sönmez Turan, Kerry A McKay, Donghoon Chang, Jinkeon Kang and John Kelsey, “Ascon-Based Lightweight Cryptography Standards for Constrained Devices,” NIST Special Publication 800-232, 2025. [doi:10.6028/NIST.SP.800-232](https://doi.org/10.6028/NIST.SP.800-232). Exhibit 1 — sponge and permutation: Sections 3–5 specify the 320-bit permutation, mode parameters and algorithms driven by the live state walkthrough. Challenge: Algorithm 3 XORs each plaintext block into the rate and only then applies p8. With the same key, nonce and associated data, the first block of both messages gets the same mask, so this one-block recovery is exact.
++- **Original Ascon design paper.** Christoph Dobraunig, Maria Eichlseder, Florian Mendel and Martin Schläffer, “Ascon v1.2: Lightweight Authenticated Encryption and Hashing,” Journal of Cryptology, 2021, vol. 34, article 33. [doi:10.1007/s00145-021-09398-9](https://doi.org/10.1007/s00145-021-09398-9). Exhibit 1 — sponge and permutation: The designers’ own specification of Ascon-128 and Ascon-128a, the CAESAR portfolio’s primary choice for lightweight authenticated encryption, and of Ascon-Hash and Ascon-Xof, with a survey of the cryptanalysis and implementation results known at the time; Ascon-128 is the version that came before the standard’s Ascon-AEAD128 run in this lab.
+ - **Security of the Ascon modes.** Charlotte Lefevre and Bart Mennink, “SoK: Security of the Ascon Modes,” IACR Transactions on Symmetric Cryptology, 2025, pp. 138–210. [doi:10.46586/tosc.v2025.i1.138-210](https://doi.org/10.46586/tosc.v2025.i1.138-210). Exhibit 1 — sponge and permutation: The mode survey separates ideal-permutation analyses from claims about the concrete permutation, the boundary stated beside the diffusion display. Exhibit 4 — nonce reuse: The misuse-model discussion distinguishes confidentiality leakage, authenticity and the limits of a single classroom trace.
+ - **Nonce-misuse attack on Ascon.** Jules Baudrin, Anne Canteaut and Léo Perrin, “Practical Cube Attack against Nonce-Misused Ascon,” IACR Transactions on Symmetric Cryptology, 2022, pp. 120–144. [doi:10.46586/tosc.v2022.i4.120-144](https://doi.org/10.46586/tosc.v2022.i4.120-144). Exhibit 4 — nonce reuse: The paper studies a chosen two-block nonce-misuse attack on the older Ascon-128 setting; compare that scope with this exhibit’s smaller reused-mask prefix. Challenge: The paper attacks Ascon-128, the version before the standard, with reused nonces: it recovers the hidden capacity part of the state with about 2^40 chosen messages and leaves key recovery and forgery open. This Challenge shows only the simpler first-block leak and never shows a tag.
++- **Key recovery on 7-round Ascon.** Raghvendra Rohit, Kai Hu, Sumanta Sarkar and Siwei Sun, “Misuse-Free Key-Recovery and Distinguishing Attacks on 7-Round Ascon,” IACR Transactions on Symmetric Cryptology, 2021, pp. 130–155. [doi:10.46586/tosc.v2021.i1.130-155](https://doi.org/10.46586/tosc.v2021.i1.130-155). Exhibit 1 — sponge and permutation: Without reusing nonces and within the designers’ data limit, a cube attack recovers the 128-bit key of Ascon cut to 7 of its 12 rounds with about 2^123 permutation calls and 2^64 data; the authors state this is far from threatening the full 12 rounds, a margin the diffusion display alone cannot show.
+ - **Side-channel analysis of Ascon.** Léo Weissbart and Stjepan Picek, “Lightweight but Not Easy: Side-channel Analysis of the Ascon Authenticated Cipher on a 32-bit Microcontroller,” IACR Cryptology ePrint Archive, Report 2023/1598, 2023. [Official source (no DOI)](https://eprint.iacr.org/2023/1598). Exhibit 8 — constrained-device scope: The ARMv7-M and STM32F4 experiments show why a bitsliced design still needs implementation- and device-specific leakage evaluation.
++- **Template attack on 32-bit Ascon.** Shih-Chun You, Markus G. Kuhn, Sumanta Sarkar and Feng Hao, “Low Trace-Count Template Attacks on 32-bit Implementations of ASCON AEAD,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023, pp. 344–366. [doi:10.46586/tches.v2023.i4.344-366](https://doi.org/10.46586/tches.v2023.i4.344-366). Exhibit 8 — constrained-device scope: A template attack on power traces from an STM32 microcontroller running 32-bit Ascon-128 code recovers the key from one trace for an unmasked build compiled for size and succeeds over 90% of the time with 20 traces against a masked build, each after enumerating at most 2^24 key candidates, and programming style and compiler settings change the outcome, so leakage has to be measured on the target device, as this exhibit says.
+ - **Generic committing attacks.** Nilanjan Datta, Hrithik Nandi, Soumit Pal, Yu Sasaki, Patrick Struck and Maximiliane Weishäupl, “Generic Committing Attacks: Zero-Padded Ascon is Less Secure than Expected,” IACR Cryptology ePrint Archive, Report 2026/1160, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/1160). Exhibit 7 — what this does not show: Section 4 gives zero-padded committing-attack examples and the qualifications needed before transferring them to standardized Ascon.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 372437f..4478980 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-13",
+-  "scope": "One record for each DOI in src/reading.json. The facts are those the lab already recorded when it verified the DOI metadata with Crossref on 13 December 2026; nothing was looked up again when the list moved to src/reading.json. The two IACR ePrint reports have no DOI record.",
++  "scope": "One record for each DOI in src/reading.json. The facts are those the lab already recorded when it verified the DOI metadata with Crossref on 13 December 2026; nothing was looked up again when the list moved to src/reading.json. The two IACR ePrint reports have no DOI record. The three records checked on 23 December 2026 were verified against OpenAlex, the source each record's metadataSource names.",
+   "records": [
+     {
+       "doi": "10.6028/NIST.SP.800-232",
+@@ -19,6 +19,22 @@
+       "metadataSource": "Crossref",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.1007/s00145-021-09398-9",
++      "title": "Ascon v1.2: Lightweight Authenticated Encryption and Hashing",
++      "authors": [
++        "Christoph Dobraunig",
++        "Maria Eichlseder",
++        "Florian Mendel",
++        "Martin Schläffer"
++      ],
++      "year": 2021,
++      "venue": "Journal of Cryptology",
++      "catalogId": "CL14401",
++      "citation": "Christoph Dobraunig, Maria Eichlseder, Florian Mendel and Martin Schläffer, “Ascon v1.2: Lightweight Authenticated Encryption and Hashing,” Journal of Cryptology, 2021, vol. 34, article 33.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-021-09398-9",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.46586/tosc.v2025.i1.138-210",
+       "title": "SoK: Security of the Ascon Modes",
+@@ -49,6 +65,40 @@
+       "citation": "Jules Baudrin, Anne Canteaut and Léo Perrin, “Practical Cube Attack against Nonce-Misused Ascon,” IACR Transactions on Symmetric Cryptology, 2022, pp. 120–144.",
+       "metadataSource": "Crossref",
+       "checkedUtc": "2026-12-13"
++    },
++    {
++      "doi": "10.46586/tosc.v2021.i1.130-155",
++      "title": "Misuse-Free Key-Recovery and Distinguishing Attacks on 7-Round Ascon",
++      "authors": [
++        "Raghvendra Rohit",
++        "Kai Hu",
++        "Sumanta Sarkar",
++        "Siwei Sun"
++      ],
++      "year": 2021,
++      "venue": "IACR Transactions on Symmetric Cryptology",
++      "pages": "130-155",
++      "catalogId": "CL2217",
++      "citation": "Raghvendra Rohit, Kai Hu, Sumanta Sarkar and Siwei Sun, “Misuse-Free Key-Recovery and Distinguishing Attacks on 7-Round Ascon,” IACR Transactions on Symmetric Cryptology, 2021, pp. 130–155.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2021.i1.130-155",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.46586/tches.v2023.i4.344-366",
++      "title": "Low Trace-Count Template Attacks on 32-bit Implementations of ASCON AEAD",
++      "authors": [
++        "Shih-Chun You",
++        "Markus G. Kuhn",
++        "Sumanta Sarkar",
++        "Feng Hao"
++      ],
++      "year": 2023,
++      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
++      "pages": "344-366",
++      "catalogId": "CL1746",
++      "citation": "Shih-Chun You, Markus G. Kuhn, Sumanta Sarkar and Feng Hao, “Low Trace-Count Template Attacks on 32-bit Implementations of ASCON AEAD,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023, pp. 344–366.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2023.i4.344-366",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 9154f80..f127175 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,9 +2,12 @@ import { expect, test } from '@playwright/test';
+ 
+ const links = [
+   ['doi:10.6028/NIST.SP.800-232', 'https://doi.org/10.6028/NIST.SP.800-232'],
++  ['doi:10.1007/s00145-021-09398-9', 'https://doi.org/10.1007/s00145-021-09398-9'],
+   ['doi:10.46586/tosc.v2025.i1.138-210', 'https://doi.org/10.46586/tosc.v2025.i1.138-210'],
+   ['doi:10.46586/tosc.v2022.i4.120-144', 'https://doi.org/10.46586/tosc.v2022.i4.120-144'],
++  ['doi:10.46586/tosc.v2021.i1.130-155', 'https://doi.org/10.46586/tosc.v2021.i1.130-155'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2023/1598'],
++  ['doi:10.46586/tches.v2023.i4.344-366', 'https://doi.org/10.46586/tches.v2023.i4.344-366'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2026/1160'],
+ ] as const;
+ 
+diff --git a/index.html b/index.html
+index a31e14e..e90c767 100644
+--- a/index.html
++++ b/index.html
+@@ -167,9 +167,12 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>The Ascon standard.</strong> Meltem Sönmez Turan, Kerry A McKay, Donghoon Chang, Jinkeon Kang and John Kelsey, “Ascon-Based Lightweight Cryptography Standards for Constrained Devices,” NIST Special Publication 800-232, 2025. <a href="https://doi.org/10.6028/NIST.SP.800-232" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-232</a>. Exhibit 1 — sponge and permutation: Sections 3–5 specify the 320-bit permutation, mode parameters and algorithms driven by the live state walkthrough. Challenge: Algorithm 3 XORs each plaintext block into the rate and only then applies p8. With the same key, nonce and associated data, the first block of both messages gets the same mask, so this one-block recovery is exact.</li>
++      <li><strong>Original Ascon design paper.</strong> Christoph Dobraunig, Maria Eichlseder, Florian Mendel and Martin Schläffer, “Ascon v1.2: Lightweight Authenticated Encryption and Hashing,” Journal of Cryptology, 2021, vol. 34, article 33. <a href="https://doi.org/10.1007/s00145-021-09398-9" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-021-09398-9</a>. Exhibit 1 — sponge and permutation: The designers’ own specification of Ascon-128 and Ascon-128a, the CAESAR portfolio’s primary choice for lightweight authenticated encryption, and of Ascon-Hash and Ascon-Xof, with a survey of the cryptanalysis and implementation results known at the time; Ascon-128 is the version that came before the standard’s Ascon-AEAD128 run in this lab.</li>
+       <li><strong>Security of the Ascon modes.</strong> Charlotte Lefevre and Bart Mennink, “SoK: Security of the Ascon Modes,” IACR Transactions on Symmetric Cryptology, 2025, pp. 138–210. <a href="https://doi.org/10.46586/tosc.v2025.i1.138-210" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2025.i1.138-210</a>. Exhibit 1 — sponge and permutation: The mode survey separates ideal-permutation analyses from claims about the concrete permutation, the boundary stated beside the diffusion display. Exhibit 4 — nonce reuse: The misuse-model discussion distinguishes confidentiality leakage, authenticity and the limits of a single classroom trace.</li>
+       <li><strong>Nonce-misuse attack on Ascon.</strong> Jules Baudrin, Anne Canteaut and Léo Perrin, “Practical Cube Attack against Nonce-Misused Ascon,” IACR Transactions on Symmetric Cryptology, 2022, pp. 120–144. <a href="https://doi.org/10.46586/tosc.v2022.i4.120-144" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2022.i4.120-144</a>. Exhibit 4 — nonce reuse: The paper studies a chosen two-block nonce-misuse attack on the older Ascon-128 setting; compare that scope with this exhibit’s smaller reused-mask prefix. Challenge: The paper attacks Ascon-128, the version before the standard, with reused nonces: it recovers the hidden capacity part of the state with about 2^40 chosen messages and leaves key recovery and forgery open. This Challenge shows only the simpler first-block leak and never shows a tag.</li>
++      <li><strong>Key recovery on 7-round Ascon.</strong> Raghvendra Rohit, Kai Hu, Sumanta Sarkar and Siwei Sun, “Misuse-Free Key-Recovery and Distinguishing Attacks on 7-Round Ascon,” IACR Transactions on Symmetric Cryptology, 2021, pp. 130–155. <a href="https://doi.org/10.46586/tosc.v2021.i1.130-155" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2021.i1.130-155</a>. Exhibit 1 — sponge and permutation: Without reusing nonces and within the designers’ data limit, a cube attack recovers the 128-bit key of Ascon cut to 7 of its 12 rounds with about 2^123 permutation calls and 2^64 data; the authors state this is far from threatening the full 12 rounds, a margin the diffusion display alone cannot show.</li>
+       <li><strong>Side-channel analysis of Ascon.</strong> Léo Weissbart and Stjepan Picek, “Lightweight but Not Easy: Side-channel Analysis of the Ascon Authenticated Cipher on a 32-bit Microcontroller,” IACR Cryptology ePrint Archive, Report 2023/1598, 2023. <a href="https://eprint.iacr.org/2023/1598" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 8 — constrained-device scope: The ARMv7-M and STM32F4 experiments show why a bitsliced design still needs implementation- and device-specific leakage evaluation.</li>
++      <li><strong>Template attack on 32-bit Ascon.</strong> Shih-Chun You, Markus G. Kuhn, Sumanta Sarkar and Feng Hao, “Low Trace-Count Template Attacks on 32-bit Implementations of ASCON AEAD,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023, pp. 344–366. <a href="https://doi.org/10.46586/tches.v2023.i4.344-366" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2023.i4.344-366</a>. Exhibit 8 — constrained-device scope: A template attack on power traces from an STM32 microcontroller running 32-bit Ascon-128 code recovers the key from one trace for an unmasked build compiled for size and succeeds over 90% of the time with 20 traces against a masked build, each after enumerating at most 2^24 key candidates, and programming style and compiler settings change the outcome, so leakage has to be measured on the target device, as this exhibit says.</li>
+       <li><strong>Generic committing attacks.</strong> Nilanjan Datta, Hrithik Nandi, Soumit Pal, Yu Sasaki, Patrick Struck and Maximiliane Weishäupl, “Generic Committing Attacks: Zero-Padded Ascon is Less Secure than Expected,” IACR Cryptology ePrint Archive, Report 2026/1160, 2026. <a href="https://eprint.iacr.org/2026/1160" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 7 — what this does not show: Section 4 gives zero-padded committing-attack examples and the qualifications needed before transferring them to standardized Ascon.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index 5a0f3c8..b2a233c 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 1 — sponge and permutation: Sections 3–5 specify the 320-bit permutation, mode parameters and algorithms driven by the live state walkthrough. Challenge: Algorithm 3 XORs each plaintext block into the rate and only then applies p8. With the same key, nonce and associated data, the first block of both messages gets the same mask, so this one-block recovery is exact."
+   },
++  {
++    "label": "Original Ascon design paper",
++    "citation": "Christoph Dobraunig, Maria Eichlseder, Florian Mendel and Martin Schläffer, “Ascon v1.2: Lightweight Authenticated Encryption and Hashing,” Journal of Cryptology, 2021, vol. 34, article 33.",
++    "doi": "10.1007/s00145-021-09398-9",
++    "catalogId": "CL14401",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 1 — sponge and permutation: The designers’ own specification of Ascon-128 and Ascon-128a, the CAESAR portfolio’s primary choice for lightweight authenticated encryption, and of Ascon-Hash and Ascon-Xof, with a survey of the cryptanalysis and implementation results known at the time; Ascon-128 is the version that came before the standard’s Ascon-AEAD128 run in this lab."
++  },
+   {
+     "label": "Security of the Ascon modes",
+     "citation": "Charlotte Lefevre and Bart Mennink, “SoK: Security of the Ascon Modes,” IACR Transactions on Symmetric Cryptology, 2025, pp. 138–210.",
+@@ -23,6 +31,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 4 — nonce reuse: The paper studies a chosen two-block nonce-misuse attack on the older Ascon-128 setting; compare that scope with this exhibit’s smaller reused-mask prefix. Challenge: The paper attacks Ascon-128, the version before the standard, with reused nonces: it recovers the hidden capacity part of the state with about 2^40 chosen messages and leaves key recovery and forgery open. This Challenge shows only the simpler first-block leak and never shows a tag."
+   },
++  {
++    "label": "Key recovery on 7-round Ascon",
++    "citation": "Raghvendra Rohit, Kai Hu, Sumanta Sarkar and Siwei Sun, “Misuse-Free Key-Recovery and Distinguishing Attacks on 7-Round Ascon,” IACR Transactions on Symmetric Cryptology, 2021, pp. 130–155.",
++    "doi": "10.46586/tosc.v2021.i1.130-155",
++    "catalogId": "CL2217",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 1 — sponge and permutation: Without reusing nonces and within the designers’ data limit, a cube attack recovers the 128-bit key of Ascon cut to 7 of its 12 rounds with about 2^123 permutation calls and 2^64 data; the authors state this is far from threatening the full 12 rounds, a margin the diffusion display alone cannot show."
++  },
+   {
+     "label": "Side-channel analysis of Ascon",
+     "citation": "Léo Weissbart and Stjepan Picek, “Lightweight but Not Easy: Side-channel Analysis of the Ascon Authenticated Cipher on a 32-bit Microcontroller,” IACR Cryptology ePrint Archive, Report 2023/1598, 2023.",
+@@ -34,6 +50,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 8 — constrained-device scope: The ARMv7-M and STM32F4 experiments show why a bitsliced design still needs implementation- and device-specific leakage evaluation."
+   },
++  {
++    "label": "Template attack on 32-bit Ascon",
++    "citation": "Shih-Chun You, Markus G. Kuhn, Sumanta Sarkar and Feng Hao, “Low Trace-Count Template Attacks on 32-bit Implementations of ASCON AEAD,” IACR Transactions on Cryptographic Hardware and Embedded Systems, 2023, pp. 344–366.",
++    "doi": "10.46586/tches.v2023.i4.344-366",
++    "catalogId": "CL1746",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 8 — constrained-device scope: A template attack on power traces from an STM32 microcontroller running 32-bit Ascon-128 code recovers the key from one trace for an unmasked build compiled for size and succeeds over 90% of the time with 20 traces against a masked build, each after enumerating at most 2^24 key candidates, and programming style and compiler settings change the outcome, so leakage has to be measured on the target device, as this exhibit says."
++  },
+   {
+     "label": "Generic committing attacks",
+     "citation": "Nilanjan Datta, Hrithik Nandi, Soumit Pal, Yu Sasaki, Patrick Struck and Maximiliane Weishäupl, “Generic Committing Attacks: Zero-Padded Ascon is Less Secure than Expected,” IACR Cryptology ePrint Archive, Report 2026/1160, 2026.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 3b43c1f..a814e79 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -4,11 +4,14 @@ import { describe, expect, it } from 'vitest';
+ import { EXHIBIT_NOTES, READING_LIST } from './reading';
+ 
+ const expected = [
+-  ['CL18888', '10.6028/NIST.SP.800-232'],
+-  ['CL010', '10.46586/tosc.v2025.i1.138-210'],
+-  ['CL1372', '10.46586/tosc.v2022.i4.120-144'],
+-  ['CL3053', 'https://eprint.iacr.org/2023/1598'],
+-  ['CL088', 'https://eprint.iacr.org/2026/1160'],
++  ['CL18888', '10.6028/NIST.SP.800-232', '2026-12-13'],
++  ['CL14401', '10.1007/s00145-021-09398-9', '2026-12-23'],
++  ['CL010', '10.46586/tosc.v2025.i1.138-210', '2026-12-13'],
++  ['CL1372', '10.46586/tosc.v2022.i4.120-144', '2026-12-13'],
++  ['CL2217', '10.46586/tosc.v2021.i1.130-155', '2026-12-23'],
++  ['CL3053', 'https://eprint.iacr.org/2023/1598', '2026-12-13'],
++  ['CL1746', '10.46586/tches.v2023.i4.344-366', '2026-12-23'],
++  ['CL088', 'https://eprint.iacr.org/2026/1160', '2026-12-13'],
+ ] as const;
+ 
+ /** The exhibits the notes name, and the section each one is on the page. */
+@@ -27,10 +30,9 @@ const generated = page.slice(
+ );
+ 
+ describe('Further reading data', () => {
+-  it('pins the five reviewed sources and their verified identifiers in order', () => {
++  it('pins the eight reviewed sources, their verified identifiers and check dates in order', () => {
+     expect(READING_LIST).toHaveLength(expected.length);
+-    expect(READING_LIST.map((record) => [record.catalogId, record.doi ?? record.officialSource])).toEqual(expected);
+-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-13')).toBe(true);
++    expect(READING_LIST.map((record) => [record.catalogId, record.doi ?? record.officialSource, record.checkedUtc])).toEqual(expected);
+   });
+ 
+   it('names only existing exhibits and keeps DOI fractions out of card-note prose', () => {
+-- 
+2.43.0
+

@@ -1,0 +1,232 @@
+From bf5407312dfedeb06064824070a84ff64fcfa87d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:53:47 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex on 2026-12-23):
+- 10.1145/2810103.2813635 Ateniese, Magri, Venturi, Subversion-Resilient
+  Signature Schemes (CCS 2015): undetectable subversion attacks on
+  randomized signatures, and why unique signatures resist them
+  (Exhibit 2, Challenge).
+- 10.1007/11496618_14 Bohli, Steinwandt, On Subliminal Channels in
+  Deterministic Signature Schemes (ICISC 2004): the boundary that
+  deterministic signing leaves open (Exhibit 4).
+- 10.1007/s102070100002 Johnson, Menezes, Vanstone, The Elliptic Curve
+  Digital Signature Algorithm (ECDSA) (2001): original paper of the
+  signature scheme the lab signs with (Exhibit 2).
+
+No entry removed; the five existing entries are unchanged.
+docs/doi-verification.json has a record for each new DOI.
+src/reading.test.ts and e2e/reading.spec.ts pin the list and were
+updated to the eight DOIs, catalog ids and check dates.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and
+index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 49 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 +++
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++++
+ src/reading.test.ts        |  9 ++++---
+ 6 files changed, 87 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index 5b54292..c726fdc 100644
+--- a/README.md
++++ b/README.md
+@@ -64,8 +64,11 @@ The research papers and specifications behind this lab: where each construction
+ - **Exhibit 1 — Channel question.** Gustavus J. Simmons, “The Prisoners’ Problem and the Subliminal Channel,” Advances in Cryptology, 1984, pp. 51–67. [doi:10.1007/978-1-4684-4730-9_5](https://doi.org/10.1007/978-1-4684-4730-9_5). Exhibit 1 — Channel question: The prisoners-and-warden model introduces a channel carried inside otherwise permitted authenticated communication.
+ - **Exhibit 1 — Channel question, Exhibit 4 — Boundaries and deterministic comparison.** Gustavus J. Simmons, “A Secure Subliminal Channel (?),” Advances in Cryptology — CRYPTO ’85, 1986, pp. 33–41. [doi:10.1007/3-540-39799-x_5](https://doi.org/10.1007/3-540-39799-x_5). Exhibit 1 — Channel question: The security caveats explain why a documented symbol channel is not automatically secret or undetectable. Exhibit 4 — Boundaries and deterministic comparison: The caveats keep the deterministic comparison scoped to this signer-choice mechanism rather than all possible channels.
+ - **Exhibit 2 — Signer selection, Challenge.** Gustavus J. Simmons, “Subliminal Communication is Easy Using the DSA,” Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 218–232. [doi:10.1007/3-540-48285-7_18](https://doi.org/10.1007/3-540-48285-7_18). Exhibit 2 — Signer selection: The DSA construction distinguishes narrowband selection channels from higher-capacity channels controlled by the signer. Challenge: Shows that a DSA signer can hide information in its free choice of signature. This is the choice that RFC 6979 takes away.
++- **Exhibit 2 — Signer selection.** Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63. [doi:10.1007/s102070100002](https://doi.org/10.1007/s102070100002). Exhibit 2 — Signer selection: A journal paper on ECDSA, the signature scheme behind every signature in this lab. Each ECDSA signature uses a secret one-time number k, the nonce; a signer free to choose k can make many valid signatures for one document, and this exhibit’s signer selects among them.
+ - **Exhibit 2 — Signer selection, Exhibit 3 — Ordinary verification and observer, Challenge.** National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Exhibit 2 — Signer selection: The ECDSA per-message secret, signing and verification procedures define the genuine signatures selected by this exhibit. Exhibit 3 — Ordinary verification and observer: The verification procedure checks signature validity for the message and public key, not the signer’s reason for selecting one valid encoding. Challenge: The standard that defines ECDSA. Both signers in this game make valid ECDSA signatures by its rules.
+ - **Exhibit 4 — Boundaries and deterministic comparison, Challenge.** T. Pornin, “Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA),” RFC 6979, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). Exhibit 4 — Boundaries and deterministic comparison: Sections one and three define deterministic nonce generation, explaining why identical key and message inputs repeat this signature. Challenge: Its section 3 makes the nonce k from the key and the message only (the b = 0 signer), and also shows how to add extra random data to k (the b = 1 signer).
++- **Exhibit 2 — Signer selection, Challenge.** Giuseppe Ateniese, Bernardo Magri and Daniele Venturi, “Subversion-Resilient Signature Schemes,” Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS ’15), 2015, pp. 364–375. [doi:10.1145/2810103.2813635](https://doi.org/10.1145/2810103.2813635). Exhibit 2 — Signer selection: Shows that a broad class of randomized signature schemes is unavoidably insecure against subversion attacks, even if signing uses a single bit of randomness, and makes undetectability the attacker’s goal: even users who know the signing key should not notice. This exhibit’s openly documented one-bit choice among valid signatures shows the room that randomized signing leaves. Challenge: The paper also shows that schemes with unique signatures resist all attacks that meet a basic undetectability requirement. RFC 6979 removes the signer’s free choice of k, but ECDSA signatures are not unique, so equal signatures do not prove that a signer followed it.
++- **Exhibit 4 — Boundaries and deterministic comparison.** Jens-Matthias Bohli and Rainer Steinwandt, “On Subliminal Channels in Deterministic Signature Schemes,” Information Security and Cryptology — ICISC 2004, 2005, pp. 182–194. [doi:10.1007/11496618_14](https://doi.org/10.1007/11496618_14). Exhibit 4 — Boundaries and deterministic comparison: A paper on subliminal channels in signature schemes that are deterministic, the question this exhibit leaves open: deterministic signing removes this lab’s random-signature choice, not every possible channel.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 2716a4a..13836c0 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made for those records when this file was written. The records with checkedUtc 2026-12-23 were checked against OpenAlex on that date (see each record’s metadataSource).",
+   "records": [
+     {
+       "doi": "10.1007/978-1-4684-4730-9_5",
+@@ -44,6 +44,22 @@
+       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
+     },
++    {
++      "doi": "10.1007/s102070100002",
++      "title": "The Elliptic Curve Digital Signature Algorithm (ECDSA)",
++      "authors": [
++        "Don B. Johnson",
++        "Alfred Menezes",
++        "Scott A. Vanstone"
++      ],
++      "year": 2001,
++      "venue": "International Journal of Information Security",
++      "pages": "36-63",
++      "catalogId": "CL29222",
++      "citation": "Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s102070100002",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/NIST.FIPS.186-5",
+       "title": "Digital Signature Standard (DSS)",
+@@ -69,6 +85,37 @@
+       "citation": "T. Pornin, “Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA),” RFC 6979, 2013.",
+       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
++    },
++    {
++      "doi": "10.1145/2810103.2813635",
++      "title": "Subversion-Resilient Signature Schemes",
++      "authors": [
++        "Giuseppe Ateniese",
++        "Bernardo Magri",
++        "Daniele Venturi"
++      ],
++      "year": 2015,
++      "venue": "Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security",
++      "pages": "364-375",
++      "catalogId": "CL11912",
++      "citation": "Giuseppe Ateniese, Bernardo Magri and Daniele Venturi, “Subversion-Resilient Signature Schemes,” Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS ’15), 2015, pp. 364–375.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813635",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/11496618_14",
++      "title": "On Subliminal Channels in Deterministic Signature Schemes",
++      "authors": [
++        "Jens-Matthias Bohli",
++        "Rainer Steinwandt"
++      ],
++      "year": 2005,
++      "venue": "Information Security and Cryptology — ICISC 2004",
++      "pages": "182-194",
++      "catalogId": "CL28237",
++      "citation": "Jens-Matthias Bohli and Rainer Steinwandt, “On Subliminal Channels in Deterministic Signature Schemes,” Information Security and Cryptology — ICISC 2004, 2005, pp. 182–194.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11496618_14",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index f1d0060..51b6453 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -4,8 +4,11 @@ const expected = [
+   ['doi:10.1007/978-1-4684-4730-9_5', 'https://doi.org/10.1007/978-1-4684-4730-9_5'],
+   ['doi:10.1007/3-540-39799-x_5', 'https://doi.org/10.1007/3-540-39799-x_5'],
+   ['doi:10.1007/3-540-48285-7_18', 'https://doi.org/10.1007/3-540-48285-7_18'],
++  ['doi:10.1007/s102070100002', 'https://doi.org/10.1007/s102070100002'],
+   ['doi:10.6028/NIST.FIPS.186-5', 'https://doi.org/10.6028/NIST.FIPS.186-5'],
+   ['doi:10.17487/RFC6979', 'https://doi.org/10.17487/RFC6979'],
++  ['doi:10.1145/2810103.2813635', 'https://doi.org/10.1145/2810103.2813635'],
++  ['doi:10.1007/11496618_14', 'https://doi.org/10.1007/11496618_14'],
+ ] as const;
+ 
+ test('Further reading is visible on initial load outside main in pinned order', async ({ page }) => {
+diff --git a/index.html b/index.html
+index 2530480..8046ed9 100644
+--- a/index.html
++++ b/index.html
+@@ -30,8 +30,11 @@
+       <li><strong>Exhibit 1 — Channel question.</strong> Gustavus J. Simmons, “The Prisoners’ Problem and the Subliminal Channel,” Advances in Cryptology, 1984, pp. 51–67. <a href="https://doi.org/10.1007/978-1-4684-4730-9_5" target="_blank" rel="noopener noreferrer">doi:10.1007/978-1-4684-4730-9_5</a>. Exhibit 1 — Channel question: The prisoners-and-warden model introduces a channel carried inside otherwise permitted authenticated communication.</li>
+       <li><strong>Exhibit 1 — Channel question, Exhibit 4 — Boundaries and deterministic comparison.</strong> Gustavus J. Simmons, “A Secure Subliminal Channel (?),” Advances in Cryptology — CRYPTO ’85, 1986, pp. 33–41. <a href="https://doi.org/10.1007/3-540-39799-x_5" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-39799-x_5</a>. Exhibit 1 — Channel question: The security caveats explain why a documented symbol channel is not automatically secret or undetectable. Exhibit 4 — Boundaries and deterministic comparison: The caveats keep the deterministic comparison scoped to this signer-choice mechanism rather than all possible channels.</li>
+       <li><strong>Exhibit 2 — Signer selection, Challenge.</strong> Gustavus J. Simmons, “Subliminal Communication is Easy Using the DSA,” Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 218–232. <a href="https://doi.org/10.1007/3-540-48285-7_18" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48285-7_18</a>. Exhibit 2 — Signer selection: The DSA construction distinguishes narrowband selection channels from higher-capacity channels controlled by the signer. Challenge: Shows that a DSA signer can hide information in its free choice of signature. This is the choice that RFC 6979 takes away.</li>
++      <li><strong>Exhibit 2 — Signer selection.</strong> Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63. <a href="https://doi.org/10.1007/s102070100002" target="_blank" rel="noopener noreferrer">doi:10.1007/s102070100002</a>. Exhibit 2 — Signer selection: A journal paper on ECDSA, the signature scheme behind every signature in this lab. Each ECDSA signature uses a secret one-time number k, the nonce; a signer free to choose k can make many valid signatures for one document, and this exhibit’s signer selects among them.</li>
+       <li><strong>Exhibit 2 — Signer selection, Exhibit 3 — Ordinary verification and observer, Challenge.</strong> National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Exhibit 2 — Signer selection: The ECDSA per-message secret, signing and verification procedures define the genuine signatures selected by this exhibit. Exhibit 3 — Ordinary verification and observer: The verification procedure checks signature validity for the message and public key, not the signer’s reason for selecting one valid encoding. Challenge: The standard that defines ECDSA. Both signers in this game make valid ECDSA signatures by its rules.</li>
+       <li><strong>Exhibit 4 — Boundaries and deterministic comparison, Challenge.</strong> T. Pornin, “Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA),” RFC 6979, 2013. <a href="https://doi.org/10.17487/RFC6979" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6979</a>. Exhibit 4 — Boundaries and deterministic comparison: Sections one and three define deterministic nonce generation, explaining why identical key and message inputs repeat this signature. Challenge: Its section 3 makes the nonce k from the key and the message only (the b = 0 signer), and also shows how to add extra random data to k (the b = 1 signer).</li>
++      <li><strong>Exhibit 2 — Signer selection, Challenge.</strong> Giuseppe Ateniese, Bernardo Magri and Daniele Venturi, “Subversion-Resilient Signature Schemes,” Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS ’15), 2015, pp. 364–375. <a href="https://doi.org/10.1145/2810103.2813635" target="_blank" rel="noopener noreferrer">doi:10.1145/2810103.2813635</a>. Exhibit 2 — Signer selection: Shows that a broad class of randomized signature schemes is unavoidably insecure against subversion attacks, even if signing uses a single bit of randomness, and makes undetectability the attacker’s goal: even users who know the signing key should not notice. This exhibit’s openly documented one-bit choice among valid signatures shows the room that randomized signing leaves. Challenge: The paper also shows that schemes with unique signatures resist all attacks that meet a basic undetectability requirement. RFC 6979 removes the signer’s free choice of k, but ECDSA signatures are not unique, so equal signatures do not prove that a signer followed it.</li>
++      <li><strong>Exhibit 4 — Boundaries and deterministic comparison.</strong> Jens-Matthias Bohli and Rainer Steinwandt, “On Subliminal Channels in Deterministic Signature Schemes,” Information Security and Cryptology — ICISC 2004, 2005, pp. 182–194. <a href="https://doi.org/10.1007/11496618_14" target="_blank" rel="noopener noreferrer">doi:10.1007/11496618_14</a>. Exhibit 4 — Boundaries and deterministic comparison: A paper on subliminal channels in signature schemes that are deterministic, the question this exhibit leaves open: deterministic signing removes this lab’s random-signature choice, not every possible channel.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index aaba56a..dfa4518 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -23,6 +23,14 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Exhibit 2 — Signer selection: The DSA construction distinguishes narrowband selection channels from higher-capacity channels controlled by the signer. Challenge: Shows that a DSA signer can hide information in its free choice of signature. This is the choice that RFC 6979 takes away."
+   },
++  {
++    "label": "Exhibit 2 — Signer selection",
++    "citation": "Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63.",
++    "doi": "10.1007/s102070100002",
++    "catalogId": "CL29222",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 2 — Signer selection: A journal paper on ECDSA, the signature scheme behind every signature in this lab. Each ECDSA signature uses a secret one-time number k, the nonce; a signer free to choose k can make many valid signatures for one document, and this exhibit’s signer selects among them."
++  },
+   {
+     "label": "Exhibit 2 — Signer selection, Exhibit 3 — Ordinary verification and observer, Challenge",
+     "citation": "National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023.",
+@@ -38,5 +46,21 @@
+     "catalogId": "CL21398",
+     "checkedUtc": "2026-12-12",
+     "note": "Exhibit 4 — Boundaries and deterministic comparison: Sections one and three define deterministic nonce generation, explaining why identical key and message inputs repeat this signature. Challenge: Its section 3 makes the nonce k from the key and the message only (the b = 0 signer), and also shows how to add extra random data to k (the b = 1 signer)."
++  },
++  {
++    "label": "Exhibit 2 — Signer selection, Challenge",
++    "citation": "Giuseppe Ateniese, Bernardo Magri and Daniele Venturi, “Subversion-Resilient Signature Schemes,” Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS ’15), 2015, pp. 364–375.",
++    "doi": "10.1145/2810103.2813635",
++    "catalogId": "CL11912",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 2 — Signer selection: Shows that a broad class of randomized signature schemes is unavoidably insecure against subversion attacks, even if signing uses a single bit of randomness, and makes undetectability the attacker’s goal: even users who know the signing key should not notice. This exhibit’s openly documented one-bit choice among valid signatures shows the room that randomized signing leaves. Challenge: The paper also shows that schemes with unique signatures resist all attacks that meet a basic undetectability requirement. RFC 6979 removes the signer’s free choice of k, but ECDSA signatures are not unique, so equal signatures do not prove that a signer followed it."
++  },
++  {
++    "label": "Exhibit 4 — Boundaries and deterministic comparison",
++    "citation": "Jens-Matthias Bohli and Rainer Steinwandt, “On Subliminal Channels in Deterministic Signature Schemes,” Information Security and Cryptology — ICISC 2004, 2005, pp. 182–194.",
++    "doi": "10.1007/11496618_14",
++    "catalogId": "CL28237",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 4 — Boundaries and deterministic comparison: A paper on subliminal channels in signature schemes that are deterministic, the question this exhibit leaves open: deterministic signing removes this lab’s random-signature choice, not every possible channel."
+   }
+ ]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index a5d9c19..e403a22 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -6,8 +6,11 @@ const expected = [
+   '10.1007/978-1-4684-4730-9_5',
+   '10.1007/3-540-39799-x_5',
+   '10.1007/3-540-48285-7_18',
++  '10.1007/s102070100002',
+   '10.6028/NIST.FIPS.186-5',
+   '10.17487/RFC6979',
++  '10.1145/2810103.2813635',
++  '10.1007/11496618_14',
+ ] as const;
+ 
+ /** The exhibits the notes name, with the element id of each on the page. */
+@@ -29,10 +32,10 @@ function generated(file: string): string {
+ }
+ 
+ describe('Further reading data', () => {
+-  it('pins the five selected catalog sources and Crossref check date', () => {
++  it('pins the eight selected catalog sources and their check dates', () => {
+     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+-    expect(READING_LIST.map((record) => record.catalogId)).toEqual(['CL29764', 'CL17081', 'CL17417', 'CL11487', 'CL21398']);
+-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
++    expect(READING_LIST.map((record) => record.catalogId)).toEqual(['CL29764', 'CL17081', 'CL17417', 'CL29222', 'CL11487', 'CL21398', 'CL11912', 'CL28237']);
++    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual(['2026-12-12', '2026-12-12', '2026-12-12', '2026-12-23', '2026-12-12', '2026-12-12', '2026-12-23', '2026-12-23']);
+     const markup = generated('index.html');
+     for (const doi of expected) {
+       expect(markup).toContain(`href="https://doi.org/${doi}"`);
+-- 
+2.43.0
+

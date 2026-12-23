@@ -1,0 +1,245 @@
+From 18005097fed3eabae25cfdd77a84dc273b502fcd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:39:24 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against its OpenAlex record and the Master
+Catalog on 2026-12-23):
+- 10.1007/978-3-642-17650-0_13 (CL19860): implementation attack, the
+  timing attack on SNOW 3G behind Pane 1's constant-time scope note.
+- 10.1109/SP.2019.00006 (CL24576): attack, aLTEr on LTE user data
+  encrypted with AES-CTR but not integrity protected.
+- 10.1145/1180405.1180435 (TP067): attack, automated cryptanalysis of
+  two-time pads, the keystream-reuse failure of Pane 3 and the Challenge.
+
+Entries removed: none; the five existing sources are kept unchanged.
+docs/doi-verification.json has a record for each new DOI with its
+OpenAlex metadataSource. src/reading.test.ts and e2e/reading.spec.ts
+pin the list, so their expected identifiers, order and check dates now
+name the eight entries; nothing else in them changed.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and index.html
+match the data). npm test, the build and the browser specs were not run
+here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 ++
+ docs/doi-verification.json | 56 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 ++
+ index.html                 |  3 ++
+ src/reading.json           | 24 ++++++++++++++++
+ src/reading.test.ts        | 10 +++++--
+ 6 files changed, 96 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 5eb653e..919a616 100644
+--- a/README.md
++++ b/README.md
+@@ -102,8 +102,11 @@ The teaching UI deliberately caps requests at 256 bytes so state inspection stay
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **SNOW 3G generator and its implementation.** J. Molina-Gil, P. Caballero-Gil, C. Caballero-Gil and Amparo Fúster-Sabater, “Analysis and Implementation of the SNOW 3G Generator Used in 4G/LTE Systems,” Advances in Intelligent Systems and Computing, 2014, pp. 499–508. [doi:10.1007/978-3-319-01854-6_51](https://doi.org/10.1007/978-3-319-01854-6_51). Pane 1 — the three families: Sections 2–3 give the 16-stage LFSR, three-register FSM and implementation structure shown in the SNOW 3G family card. Pane 2 — the mechanism: The generator description identifies the exact LFSR/FSM state and word operation exposed by the live clock. Challenge: Describes the SNOW 3G generator, one of the three keystream generators that this game uses.
++- **Timing attack on SNOW 3G.** Billy Bob Brumley, Risto M. Hakala, Kaisa Nyberg and Sampo Sovio, “Consecutive S-box Lookups: A Timing Attack on SNOW 3G,” Lecture Notes in Computer Science (ICICS 2010), 2010, pp. 171–185. [doi:10.1007/978-3-642-17650-0_13](https://doi.org/10.1007/978-3-642-17650-0_13). Pane 1 — the three families: A timing attack on SNOW 3G through its consecutive S-box lookups, the SNOW 3G side of this pane’s scope note that known-answer agreement says nothing about timing in the hand-written, table-indexed SNOW 3G code.
+ - **Counter mode specification.** M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST Special Publication 800-38A, 2001. [doi:10.6028/NIST.SP.800-38A](https://doi.org/10.6028/NIST.SP.800-38A). Pane 1 — the three families: The counter-mode section and Appendix B define counter-block encryption and the uniqueness condition illustrated by the AES-EEA2 path. Challenge: Appendix B explains why a counter must never be reused under one key: a reused counter repeats the keystream, as in this game.
++- **Attack on unprotected AES-CTR in LTE.** David Rupprecht, Katharina Kohls, Thorsten Holz and Christina Pöpper, “Breaking LTE on Layer Two,” 2019 IEEE Symposium on Security and Privacy (SP), 2019, pp. 1121–1136. [doi:10.1109/SP.2019.00006](https://doi.org/10.1109/SP.2019.00006). Pane 1 — the three families: Its aLTEr attack exploits the fact that LTE user data is encrypted with AES in counter mode, the AES-CTR family shown here, but not integrity protected, so an active attacker can modify the payload and redirect DNS requests: confidentiality alone, the only service this lab computes, does not stop tampering.
+ - **Timing attacks on the ZUC cipher core.** Gautham Sekar, “The Stream Cipher Core of the 3GPP Encryption Standard 128-EEA3: Timing Attacks and Countermeasures,” Lecture Notes in Computer Science, 2012, pp. 269–288. [doi:10.1007/978-3-642-34704-7_20](https://doi.org/10.1007/978-3-642-34704-7_20). Pane 1 — the three families: The paper analyzes the ZUC core and explains why table-indexed code needs a side-channel review beyond known-answer agreement. Pane 2 — the mechanism: The implementation analysis supplies the timing boundary attached to the hand-written ZUC mechanism.
++- **Two-time pad cryptanalysis.** Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244. [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435). Pane 3 — reuse and evolution: Recovers messages encrypted under the same keystream when only the type of each message is known, such as an HTML page in English, using a statistical language model, so a reused tuple leaks both messages even without the known message A used here. Challenge: Earlier attacks relied on guessing words in one of the plaintexts; the game gives you a whole known plaintext, so one XOR recovers the keystream.
+ - **SNOW-V design.** Patrik Ekdahl, Thomas Johansson, Alexander Maximov and Jing Yang, “A new SNOW stream cipher called SNOW-V,” IACR Transactions on Symmetric Cryptology, 2019, pp. 1–42. [doi:10.46586/tosc.v2019.i3.1-42](https://doi.org/10.46586/tosc.v2019.i3.1-42). Pane 3 — reuse and evolution: The design paper defines SNOW-V and its implementation goals; this lab cites it only in the fenced, non-executable successor panel.
+ - **ZUC-256 addendum.** ZUC Design Team, “An Addendum to the ZUC-256 Stream Cipher,” IACR Cryptology ePrint Archive, Report 2021/1439, 2021. [Official source (no DOI)](https://eprint.iacr.org/2021/1439). Pane 3 — reuse and evolution: Sections 2–3 specify the revised ZUC-256 initialization and its analysis; the lab does not claim to execute or conformance-test it.
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 9da5f3a..60ee2f8 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-13",
+-  "scope": "One record for every DOI in src/reading.json, written from facts already in this repository: the citations, catalog ids and check date that src/reading.ts held, with its note that the DOI metadata was verified with Crossref on 13 December 2026. No new metadata lookup was made when this file was written. The one entry without a DOI (IACR ePrint 2021/1439, catalog EP2021-1439) links to its ePrint page. No change to cryptographic code, attack exercises or research claims.",
++  "scope": "One record for every DOI in src/reading.json, written from facts already in this repository: the citations, catalog ids and check date that src/reading.ts held, with its note that the DOI metadata was verified with Crossref on 13 December 2026. No new metadata lookup was made when this file was written. The one entry without a DOI (IACR ePrint 2021/1439, catalog EP2021-1439) links to its ePrint page. No change to cryptographic code, attack exercises or research claims. The records dated 2026-12-23 were added later from the OpenAlex record named in each metadataSource, which was fetched and checked against the Master Catalog on that date.",
+   "records": [
+     {
+       "doi": "10.1007/978-3-319-01854-6_51",
+@@ -58,6 +58,60 @@
+       "catalogId": "CL2081",
+       "citation": "Patrik Ekdahl, Thomas Johansson, Alexander Maximov and Jing Yang, “A new SNOW stream cipher called SNOW-V,” IACR Transactions on Symmetric Cryptology, 2019, pp. 1–42.",
+       "checkedUtc": "2026-12-13"
++    },
++    {
++      "doi": "10.1007/978-3-642-17650-0_13",
++      "title": "Consecutive S-box Lookups: A Timing Attack on SNOW 3G",
++      "authors": [
++        "Billy Bob Brumley",
++        "Risto M. Hakala",
++        "Kaisa Nyberg",
++        "Sampo Sovio"
++      ],
++      "year": 2010,
++      "venue": "Lecture Notes in Computer Science (ICICS 2010)",
++      "publisher": "Springer Science+Business Media",
++      "pages": "171-185",
++      "catalogId": "CL19860",
++      "citation": "Billy Bob Brumley, Risto M. Hakala, Kaisa Nyberg and Sampo Sovio, “Consecutive S-box Lookups: A Timing Attack on SNOW 3G,” Lecture Notes in Computer Science (ICICS 2010), 2010, pp. 171–185.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-17650-0_13",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/SP.2019.00006",
++      "title": "Breaking LTE on Layer Two",
++      "authors": [
++        "David Rupprecht",
++        "Katharina Siobhan Kohls",
++        "Thorsten Holz",
++        "Christina Pöpper"
++      ],
++      "year": 2019,
++      "venue": "2019 IEEE Symposium on Security and Privacy (SP)",
++      "publisher": "IEEE Computer Society",
++      "pages": "1121-1136",
++      "catalogId": "CL24576",
++      "citation": "David Rupprecht, Katharina Kohls, Thorsten Holz and Christina Pöpper, “Breaking LTE on Layer Two,” 2019 IEEE Symposium on Security and Privacy (SP), 2019, pp. 1121–1136.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP.2019.00006",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/1180405.1180435",
++      "title": "A natural language approach to automated cryptanalysis of two-time pads",
++      "authors": [
++        "Joshua Mason",
++        "Kathryn Watkins",
++        "Jason M. Eisner",
++        "Adam Stubblefield"
++      ],
++      "year": 2006,
++      "venue": "Proceedings of the 13th ACM Conference on Computer and Communications Security",
++      "publisher": "Association for Computing Machinery",
++      "pages": "235-244",
++      "catalogId": "TP067",
++      "citation": "Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1180405.1180435",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 3e716e6..028f0d5 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,8 +2,11 @@ import { expect, test } from '@playwright/test'
+ 
+ const links = [
+   ['doi:10.1007/978-3-319-01854-6_51', 'https://doi.org/10.1007/978-3-319-01854-6_51'],
++  ['doi:10.1007/978-3-642-17650-0_13', 'https://doi.org/10.1007/978-3-642-17650-0_13'],
+   ['doi:10.6028/NIST.SP.800-38A', 'https://doi.org/10.6028/NIST.SP.800-38A'],
++  ['doi:10.1109/SP.2019.00006', 'https://doi.org/10.1109/SP.2019.00006'],
+   ['doi:10.1007/978-3-642-34704-7_20', 'https://doi.org/10.1007/978-3-642-34704-7_20'],
++  ['doi:10.1145/1180405.1180435', 'https://doi.org/10.1145/1180405.1180435'],
+   ['doi:10.46586/tosc.v2019.i3.1-42', 'https://doi.org/10.46586/tosc.v2019.i3.1-42'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2021/1439'],
+ ] as const
+diff --git a/index.html b/index.html
+index 6f3ca8d..05b27dd 100644
+--- a/index.html
++++ b/index.html
+@@ -75,8 +75,11 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>SNOW 3G generator and its implementation.</strong> J. Molina-Gil, P. Caballero-Gil, C. Caballero-Gil and Amparo Fúster-Sabater, “Analysis and Implementation of the SNOW 3G Generator Used in 4G/LTE Systems,” Advances in Intelligent Systems and Computing, 2014, pp. 499–508. <a href="https://doi.org/10.1007/978-3-319-01854-6_51" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-01854-6_51</a>. Pane 1 — the three families: Sections 2–3 give the 16-stage LFSR, three-register FSM and implementation structure shown in the SNOW 3G family card. Pane 2 — the mechanism: The generator description identifies the exact LFSR/FSM state and word operation exposed by the live clock. Challenge: Describes the SNOW 3G generator, one of the three keystream generators that this game uses.</li>
++      <li><strong>Timing attack on SNOW 3G.</strong> Billy Bob Brumley, Risto M. Hakala, Kaisa Nyberg and Sampo Sovio, “Consecutive S-box Lookups: A Timing Attack on SNOW 3G,” Lecture Notes in Computer Science (ICICS 2010), 2010, pp. 171–185. <a href="https://doi.org/10.1007/978-3-642-17650-0_13" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-17650-0_13</a>. Pane 1 — the three families: A timing attack on SNOW 3G through its consecutive S-box lookups, the SNOW 3G side of this pane’s scope note that known-answer agreement says nothing about timing in the hand-written, table-indexed SNOW 3G code.</li>
+       <li><strong>Counter mode specification.</strong> M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST Special Publication 800-38A, 2001. <a href="https://doi.org/10.6028/NIST.SP.800-38A" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38A</a>. Pane 1 — the three families: The counter-mode section and Appendix B define counter-block encryption and the uniqueness condition illustrated by the AES-EEA2 path. Challenge: Appendix B explains why a counter must never be reused under one key: a reused counter repeats the keystream, as in this game.</li>
++      <li><strong>Attack on unprotected AES-CTR in LTE.</strong> David Rupprecht, Katharina Kohls, Thorsten Holz and Christina Pöpper, “Breaking LTE on Layer Two,” 2019 IEEE Symposium on Security and Privacy (SP), 2019, pp. 1121–1136. <a href="https://doi.org/10.1109/SP.2019.00006" target="_blank" rel="noopener noreferrer">doi:10.1109/SP.2019.00006</a>. Pane 1 — the three families: Its aLTEr attack exploits the fact that LTE user data is encrypted with AES in counter mode, the AES-CTR family shown here, but not integrity protected, so an active attacker can modify the payload and redirect DNS requests: confidentiality alone, the only service this lab computes, does not stop tampering.</li>
+       <li><strong>Timing attacks on the ZUC cipher core.</strong> Gautham Sekar, “The Stream Cipher Core of the 3GPP Encryption Standard 128-EEA3: Timing Attacks and Countermeasures,” Lecture Notes in Computer Science, 2012, pp. 269–288. <a href="https://doi.org/10.1007/978-3-642-34704-7_20" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-34704-7_20</a>. Pane 1 — the three families: The paper analyzes the ZUC core and explains why table-indexed code needs a side-channel review beyond known-answer agreement. Pane 2 — the mechanism: The implementation analysis supplies the timing boundary attached to the hand-written ZUC mechanism.</li>
++      <li><strong>Two-time pad cryptanalysis.</strong> Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244. <a href="https://doi.org/10.1145/1180405.1180435" target="_blank" rel="noopener noreferrer">doi:10.1145/1180405.1180435</a>. Pane 3 — reuse and evolution: Recovers messages encrypted under the same keystream when only the type of each message is known, such as an HTML page in English, using a statistical language model, so a reused tuple leaks both messages even without the known message A used here. Challenge: Earlier attacks relied on guessing words in one of the plaintexts; the game gives you a whole known plaintext, so one XOR recovers the keystream.</li>
+       <li><strong>SNOW-V design.</strong> Patrik Ekdahl, Thomas Johansson, Alexander Maximov and Jing Yang, “A new SNOW stream cipher called SNOW-V,” IACR Transactions on Symmetric Cryptology, 2019, pp. 1–42. <a href="https://doi.org/10.46586/tosc.v2019.i3.1-42" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2019.i3.1-42</a>. Pane 3 — reuse and evolution: The design paper defines SNOW-V and its implementation goals; this lab cites it only in the fenced, non-executable successor panel.</li>
+       <li><strong>ZUC-256 addendum.</strong> ZUC Design Team, “An Addendum to the ZUC-256 Stream Cipher,” IACR Cryptology ePrint Archive, Report 2021/1439, 2021. <a href="https://eprint.iacr.org/2021/1439" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Pane 3 — reuse and evolution: Sections 2–3 specify the revised ZUC-256 initialization and its analysis; the lab does not claim to execute or conformance-test it.</li>
+     </ul>
+diff --git a/src/reading.json b/src/reading.json
+index d945255..969c9eb 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Pane 1 — the three families: Sections 2–3 give the 16-stage LFSR, three-register FSM and implementation structure shown in the SNOW 3G family card. Pane 2 — the mechanism: The generator description identifies the exact LFSR/FSM state and word operation exposed by the live clock. Challenge: Describes the SNOW 3G generator, one of the three keystream generators that this game uses."
+   },
++  {
++    "label": "Timing attack on SNOW 3G",
++    "citation": "Billy Bob Brumley, Risto M. Hakala, Kaisa Nyberg and Sampo Sovio, “Consecutive S-box Lookups: A Timing Attack on SNOW 3G,” Lecture Notes in Computer Science (ICICS 2010), 2010, pp. 171–185.",
++    "doi": "10.1007/978-3-642-17650-0_13",
++    "catalogId": "CL19860",
++    "checkedUtc": "2026-12-23",
++    "note": "Pane 1 — the three families: A timing attack on SNOW 3G through its consecutive S-box lookups, the SNOW 3G side of this pane’s scope note that known-answer agreement says nothing about timing in the hand-written, table-indexed SNOW 3G code."
++  },
+   {
+     "label": "Counter mode specification",
+     "citation": "M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST Special Publication 800-38A, 2001.",
+@@ -15,6 +23,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Pane 1 — the three families: The counter-mode section and Appendix B define counter-block encryption and the uniqueness condition illustrated by the AES-EEA2 path. Challenge: Appendix B explains why a counter must never be reused under one key: a reused counter repeats the keystream, as in this game."
+   },
++  {
++    "label": "Attack on unprotected AES-CTR in LTE",
++    "citation": "David Rupprecht, Katharina Kohls, Thorsten Holz and Christina Pöpper, “Breaking LTE on Layer Two,” 2019 IEEE Symposium on Security and Privacy (SP), 2019, pp. 1121–1136.",
++    "doi": "10.1109/SP.2019.00006",
++    "catalogId": "CL24576",
++    "checkedUtc": "2026-12-23",
++    "note": "Pane 1 — the three families: Its aLTEr attack exploits the fact that LTE user data is encrypted with AES in counter mode, the AES-CTR family shown here, but not integrity protected, so an active attacker can modify the payload and redirect DNS requests: confidentiality alone, the only service this lab computes, does not stop tampering."
++  },
+   {
+     "label": "Timing attacks on the ZUC cipher core",
+     "citation": "Gautham Sekar, “The Stream Cipher Core of the 3GPP Encryption Standard 128-EEA3: Timing Attacks and Countermeasures,” Lecture Notes in Computer Science, 2012, pp. 269–288.",
+@@ -23,6 +39,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Pane 1 — the three families: The paper analyzes the ZUC core and explains why table-indexed code needs a side-channel review beyond known-answer agreement. Pane 2 — the mechanism: The implementation analysis supplies the timing boundary attached to the hand-written ZUC mechanism."
+   },
++  {
++    "label": "Two-time pad cryptanalysis",
++    "citation": "Joshua Mason, Kathryn Watkins, Jason Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244.",
++    "doi": "10.1145/1180405.1180435",
++    "catalogId": "TP067",
++    "checkedUtc": "2026-12-23",
++    "note": "Pane 3 — reuse and evolution: Recovers messages encrypted under the same keystream when only the type of each message is known, such as an HTML page in English, using a statistical language model, so a reused tuple leaks both messages even without the known message A used here. Challenge: Earlier attacks relied on guessing words in one of the plaintexts; the game gives you a whole known plaintext, so one XOR recovers the keystream."
++  },
+   {
+     "label": "SNOW-V design",
+     "citation": "Patrik Ekdahl, Thomas Johansson, Alexander Maximov and Jing Yang, “A new SNOW stream cipher called SNOW-V,” IACR Transactions on Symmetric Cryptology, 2019, pp. 1–42.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 74e74e1..7f55fbd 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -4,12 +4,18 @@ import { CARD_NOTES, READING_LIST } from './reading'
+ 
+ const expected = [
+   ['ARX-2208.06593v1', '10.1007/978-3-319-01854-6_51'],
++  ['CL19860', '10.1007/978-3-642-17650-0_13'],
+   ['CL11473', '10.6028/NIST.SP.800-38A'],
++  ['CL24576', '10.1109/SP.2019.00006'],
+   ['EP2012-0425', '10.1007/978-3-642-34704-7_20'],
++  ['TP067', '10.1145/1180405.1180435'],
+   ['CL2081', '10.46586/tosc.v2019.i3.1-42'],
+   ['EP2021-1439', 'https://eprint.iacr.org/2021/1439'],
+ ] as const
+ 
++/** The check date of each entry, in the same order: 2026-12-13 for the five original sources, 2026-12-23 for the three papers added later. */
++const checkedDates = ['2026-12-13', '2026-12-23', '2026-12-13', '2026-12-23', '2026-12-13', '2026-12-23', '2026-12-13', '2026-12-13']
++
+ /** How a note in src/reading.json names an exhibit, and that exhibit's id on the page. */
+ const exhibitIds: Readonly<Record<string, string>> = {
+   'Pane 1 — the three families': 'families',
+@@ -25,10 +31,10 @@ const generatedSection = page.slice(
+ )
+ 
+ describe('Further reading data', () => {
+-  it('pins the five reviewed sources and their verified identifiers in order', () => {
++  it('pins the eight reviewed sources and their verified identifiers in order', () => {
+     expect(READING_LIST).toHaveLength(expected.length)
+     expect(READING_LIST.map((record) => [record.catalogId, record.doi ?? record.officialSource])).toEqual(expected)
+-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-13')).toBe(true)
++    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual(checkedDates)
+   })
+ 
+   it('names only existing exhibits and keeps DOI fractions out of card-note prose', () => {
+-- 
+2.43.0
+

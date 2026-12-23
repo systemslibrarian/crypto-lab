@@ -1,0 +1,215 @@
+From cd1abab04016d80d51d2c5b83695ed52821132b8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:54:12 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex on 23 December 2026):
+- 10.1145/2810103.2813681  Bellare, Jaeger and Kane, Mass-surveillance
+  without the State (ACM CCS 2015): stateless algorithm-substitution
+  attacks on every randomized scheme, the stateless variant of Exhibit 4's
+  biased-ciphertext attack that the lab leaves out of scope.
+- 10.1007/978-3-662-48116-5_28  Degabriele, Farshim and Poettering, A More
+  Cautious Approach to Security Against Mass Surveillance (FSE 2015): an
+  implicit assumption of the CRYPTO 2014 model, the notion made
+  unsatisfiable by weakening it, and the positive result behind Exhibit 6
+  restored in a refined model.
+- 10.46586/tosc.v2021.i2.389-422  Hodges and Stebila, Algorithm
+  Substitution Attacks: State Reset Detection and Asymmetric Modifications
+  (IACR ToSC 2021): state resets detect many stateful attacks, the
+  weakness of Exhibit 3's IV replacement, plus asymmetric attacks.
+
+No entries removed; the five existing DOIs were rechecked against OpenAlex
+and kept. docs/doi-verification.json gains one record per new DOI.
+src/reading.test.ts and e2e/reading.spec.ts pin the DOI list and its order
+(the unit test also the catalog ids and check dates); their lists now match
+the eight entries, nothing else changed.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and index.html
+match the data). npm test, the build and the browser specs were not run
+here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 49 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 +++
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++++
+ src/reading.test.ts        |  8 +++----
+ 6 files changed, 85 insertions(+), 5 deletions(-)
+
+diff --git a/README.md b/README.md
+index 269cbb4..335a475 100644
+--- a/README.md
++++ b/README.md
+@@ -207,6 +207,9 @@ The Challenge tab is a Python workspace (Pyodide, in a sandboxed frame on the pa
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Exhibit 2 — Swap the code, Exhibit 3 — IV replacement, Exhibit 4 — Biased ciphertexts, Exhibit 5 — How little randomness, Exhibit 6 — Nothing to choose, Challenge.** Mihir Bellare, Kenneth G. Paterson, Phillip Rogaway, “Security of Symmetric Encryption against Mass Surveillance,” Lecture Notes in Computer Science, 2014, pp. 1–19. [doi:10.1007/978-3-662-44371-2_1](https://doi.org/10.1007/978-3-662-44371-2_1). Exhibit 2 — Swap the code: The introduction and security model separate correct decryption from resistance to a replaced encryption implementation. Exhibit 3 — IV replacement: Section 4.1 gives the stateful IV-replacement attack that carries the user key in the first ciphertext. Exhibit 4 — Biased ciphertexts: Section 4.2 gives the biased-ciphertext attack and its one-key-bit-per-ciphertext extraction rule. Exhibit 5 — How little randomness: The coin-budget analysis explains the failure probability measured by this exhibit. Exhibit 6 — Nothing to choose: Section 5 defines unique ciphertexts and gives the stateful nonce-based construction used by the exhibit. Challenge: The IV-replacement attack gives the two encryptors of this game: an honest random IV, or a first IV that is the user key encrypted under the subversion key.
++- **Exhibit 4 — Biased ciphertexts.** Mihir Bellare, Joseph Jaeger, Daniel M. Kane, “Mass-surveillance without the State: Strongly Undetectable Algorithm-Substitution Attacks,” ACM SIGSAC Conference on Computer and Communications Security (CCS), 2015, pp. 1431–1440. [doi:10.1145/2810103.2813681](https://doi.org/10.1145/2810103.2813681). Exhibit 4 — Biased ciphertexts: Gives stateless algorithm-substitution attacks that break every randomized scheme, not only the coin-injective ones this exhibit's stateful attack needs, under a strong undetectability notion the paper formalizes; it is the stateless variant this lab leaves out of scope.
++- **Exhibit 6 — Nothing to choose.** Jean Paul Degabriele, Pooya Farshim, Bertram Poettering, “A More Cautious Approach to Security Against Mass Surveillance,” Fast Software Encryption, Lecture Notes in Computer Science, 2015, pp. 579–598. [doi:10.1007/978-3-662-48116-5_28](https://doi.org/10.1007/978-3-662-48116-5_28). Exhibit 6 — Nothing to choose: Argues that an assumption implicit in the CRYPTO 2014 model severely limits the subverter, shows that weakening it slightly leaves the security notion unsatisfiable by any symmetric scheme, deterministic or stateful, and restores that paper's positive result in a refined model while cautioning that this defence does not stop most other covert-channel attacks.
++- **Exhibit 3 — IV replacement.** Philip Hodges, Douglas Stebila, “Algorithm Substitution Attacks: State Reset Detection and Asymmetric Modifications,” IACR Transactions on Symmetric Cryptology, 2021(2), 2021, pp. 389–422. [doi:10.46586/tosc.v2021.i2.389-422](https://doi.org/10.46586/tosc.v2021.i2.389-422). Exhibit 3 — IV replacement: Shows that many published stateful algorithm-substitution attacks can be detected by simple methods that reset the encryptor's state, the weakness this exhibit points to when a reset makes the subverted code repeat its IV, and introduces asymmetric attacks on symmetric encryption that stay undetectable or unexploitable even for someone who knows the embedded subversion key.
+ - **Exhibit 1 — Honest encryptor, Challenge.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” FIPS 197-upd1, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Exhibit 1 — Honest encryptor: The current AES standard defines the real block cipher used throughout the lab; the page identifies the historical example vector separately. Challenge: AES decryption of one block is how the key holder turns the IV back into the user key.
+ - **Exhibit 1 — Honest encryptor, Challenge.** M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST SP 800-38A, 2001. [doi:10.6028/NIST.SP.800-38A](https://doi.org/10.6028/NIST.SP.800-38A). Exhibit 1 — Honest encryptor: Section 6.5 and Appendix B define counter-mode operation and the complete uniqueness requirement for counter blocks. Challenge: Counter-mode decryption is how your program tests a candidate key on the message it knows.
+ - **Exhibit 6 — Nothing to choose.** M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Exhibit 6 — Nothing to choose: The GCM authenticated-encryption definition governs the real AEAD instance and its nonce-uniqueness boundary.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 988a3b8..4bd4252 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records whose metadataSource is an OpenAlex address were added on 23 December 2026 from that OpenAlex lookup (title, year, authors, venue and pages).",
+   "records": [
+     {
+       "doi": "10.1007/978-3-662-44371-2_1",
+@@ -18,6 +18,53 @@
+       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
+     },
++    {
++      "doi": "10.1145/2810103.2813681",
++      "title": "Mass-surveillance without the State: Strongly Undetectable Algorithm-Substitution Attacks",
++      "authors": [
++        "Mihir Bellare",
++        "Joseph Jaeger",
++        "Daniel M. Kane"
++      ],
++      "year": 2015,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "1431-1440",
++      "catalogId": "EP2015-0808",
++      "citation": "Mihir Bellare, Joseph Jaeger, Daniel M. Kane, “Mass-surveillance without the State: Strongly Undetectable Algorithm-Substitution Attacks,” ACM SIGSAC Conference on Computer and Communications Security (CCS), 2015, pp. 1431–1440.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813681",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-662-48116-5_28",
++      "title": "A More Cautious Approach to Security Against Mass Surveillance",
++      "authors": [
++        "Jean Paul Degabriele",
++        "Pooya Farshim",
++        "Bertram Poettering"
++      ],
++      "year": 2015,
++      "venue": "Fast Software Encryption, Lecture Notes in Computer Science",
++      "pages": "579-598",
++      "catalogId": "EP2015-0748",
++      "citation": "Jean Paul Degabriele, Pooya Farshim, Bertram Poettering, “A More Cautious Approach to Security Against Mass Surveillance,” Fast Software Encryption, Lecture Notes in Computer Science, 2015, pp. 579–598.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-48116-5_28",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.46586/tosc.v2021.i2.389-422",
++      "title": "Algorithm Substitution Attacks: State Reset Detection and Asymmetric Modifications",
++      "authors": [
++        "Philip Hodges",
++        "Douglas Stebila"
++      ],
++      "year": 2021,
++      "venue": "IACR Transactions on Symmetric Cryptology, 2021(2)",
++      "pages": "389-422",
++      "catalogId": "CL1426",
++      "citation": "Philip Hodges, Douglas Stebila, “Algorithm Substitution Attacks: State Reset Detection and Asymmetric Modifications,” IACR Transactions on Symmetric Cryptology, 2021(2), 2021, pp. 389–422.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2021.i2.389-422",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/NIST.FIPS.197-upd1",
+       "title": "Advanced Encryption Standard (AES)",
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 17c87d0..08d0812 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -3,6 +3,9 @@ import { boot } from './gate';
+ 
+ const expected = [
+   ['doi:10.1007/978-3-662-44371-2_1', 'https://doi.org/10.1007/978-3-662-44371-2_1'],
++  ['doi:10.1145/2810103.2813681', 'https://doi.org/10.1145/2810103.2813681'],
++  ['doi:10.1007/978-3-662-48116-5_28', 'https://doi.org/10.1007/978-3-662-48116-5_28'],
++  ['doi:10.46586/tosc.v2021.i2.389-422', 'https://doi.org/10.46586/tosc.v2021.i2.389-422'],
+   ['doi:10.6028/NIST.FIPS.197-upd1', 'https://doi.org/10.6028/NIST.FIPS.197-upd1'],
+   ['doi:10.6028/NIST.SP.800-38A', 'https://doi.org/10.6028/NIST.SP.800-38A'],
+   ['doi:10.6028/NIST.SP.800-38D', 'https://doi.org/10.6028/NIST.SP.800-38D'],
+diff --git a/index.html b/index.html
+index 12434b7..7361e99 100644
+--- a/index.html
++++ b/index.html
+@@ -225,6 +225,9 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Exhibit 2 — Swap the code, Exhibit 3 — IV replacement, Exhibit 4 — Biased ciphertexts, Exhibit 5 — How little randomness, Exhibit 6 — Nothing to choose, Challenge.</strong> Mihir Bellare, Kenneth G. Paterson, Phillip Rogaway, “Security of Symmetric Encryption against Mass Surveillance,” Lecture Notes in Computer Science, 2014, pp. 1–19. <a href="https://doi.org/10.1007/978-3-662-44371-2_1" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-44371-2_1</a>. Exhibit 2 — Swap the code: The introduction and security model separate correct decryption from resistance to a replaced encryption implementation. Exhibit 3 — IV replacement: Section 4.1 gives the stateful IV-replacement attack that carries the user key in the first ciphertext. Exhibit 4 — Biased ciphertexts: Section 4.2 gives the biased-ciphertext attack and its one-key-bit-per-ciphertext extraction rule. Exhibit 5 — How little randomness: The coin-budget analysis explains the failure probability measured by this exhibit. Exhibit 6 — Nothing to choose: Section 5 defines unique ciphertexts and gives the stateful nonce-based construction used by the exhibit. Challenge: The IV-replacement attack gives the two encryptors of this game: an honest random IV, or a first IV that is the user key encrypted under the subversion key.</li>
++      <li><strong>Exhibit 4 — Biased ciphertexts.</strong> Mihir Bellare, Joseph Jaeger, Daniel M. Kane, “Mass-surveillance without the State: Strongly Undetectable Algorithm-Substitution Attacks,” ACM SIGSAC Conference on Computer and Communications Security (CCS), 2015, pp. 1431–1440. <a href="https://doi.org/10.1145/2810103.2813681" target="_blank" rel="noopener noreferrer">doi:10.1145/2810103.2813681</a>. Exhibit 4 — Biased ciphertexts: Gives stateless algorithm-substitution attacks that break every randomized scheme, not only the coin-injective ones this exhibit&#39;s stateful attack needs, under a strong undetectability notion the paper formalizes; it is the stateless variant this lab leaves out of scope.</li>
++      <li><strong>Exhibit 6 — Nothing to choose.</strong> Jean Paul Degabriele, Pooya Farshim, Bertram Poettering, “A More Cautious Approach to Security Against Mass Surveillance,” Fast Software Encryption, Lecture Notes in Computer Science, 2015, pp. 579–598. <a href="https://doi.org/10.1007/978-3-662-48116-5_28" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-48116-5_28</a>. Exhibit 6 — Nothing to choose: Argues that an assumption implicit in the CRYPTO 2014 model severely limits the subverter, shows that weakening it slightly leaves the security notion unsatisfiable by any symmetric scheme, deterministic or stateful, and restores that paper&#39;s positive result in a refined model while cautioning that this defence does not stop most other covert-channel attacks.</li>
++      <li><strong>Exhibit 3 — IV replacement.</strong> Philip Hodges, Douglas Stebila, “Algorithm Substitution Attacks: State Reset Detection and Asymmetric Modifications,” IACR Transactions on Symmetric Cryptology, 2021(2), 2021, pp. 389–422. <a href="https://doi.org/10.46586/tosc.v2021.i2.389-422" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2021.i2.389-422</a>. Exhibit 3 — IV replacement: Shows that many published stateful algorithm-substitution attacks can be detected by simple methods that reset the encryptor&#39;s state, the weakness this exhibit points to when a reset makes the subverted code repeat its IV, and introduces asymmetric attacks on symmetric encryption that stay undetectable or unexploitable even for someone who knows the embedded subversion key.</li>
+       <li><strong>Exhibit 1 — Honest encryptor, Challenge.</strong> National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” FIPS 197-upd1, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. Exhibit 1 — Honest encryptor: The current AES standard defines the real block cipher used throughout the lab; the page identifies the historical example vector separately. Challenge: AES decryption of one block is how the key holder turns the IV back into the user key.</li>
+       <li><strong>Exhibit 1 — Honest encryptor, Challenge.</strong> M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST SP 800-38A, 2001. <a href="https://doi.org/10.6028/NIST.SP.800-38A" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38A</a>. Exhibit 1 — Honest encryptor: Section 6.5 and Appendix B define counter-mode operation and the complete uniqueness requirement for counter blocks. Challenge: Counter-mode decryption is how your program tests a candidate key on the message it knows.</li>
+       <li><strong>Exhibit 6 — Nothing to choose.</strong> M J Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. Exhibit 6 — Nothing to choose: The GCM authenticated-encryption definition governs the real AEAD instance and its nonce-uniqueness boundary.</li>
+diff --git a/src/reading.json b/src/reading.json
+index 6021c2d..ed8fca1 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,30 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Exhibit 2 — Swap the code: The introduction and security model separate correct decryption from resistance to a replaced encryption implementation. Exhibit 3 — IV replacement: Section 4.1 gives the stateful IV-replacement attack that carries the user key in the first ciphertext. Exhibit 4 — Biased ciphertexts: Section 4.2 gives the biased-ciphertext attack and its one-key-bit-per-ciphertext extraction rule. Exhibit 5 — How little randomness: The coin-budget analysis explains the failure probability measured by this exhibit. Exhibit 6 — Nothing to choose: Section 5 defines unique ciphertexts and gives the stateful nonce-based construction used by the exhibit. Challenge: The IV-replacement attack gives the two encryptors of this game: an honest random IV, or a first IV that is the user key encrypted under the subversion key."
+   },
++  {
++    "label": "Exhibit 4 — Biased ciphertexts",
++    "citation": "Mihir Bellare, Joseph Jaeger, Daniel M. Kane, “Mass-surveillance without the State: Strongly Undetectable Algorithm-Substitution Attacks,” ACM SIGSAC Conference on Computer and Communications Security (CCS), 2015, pp. 1431–1440.",
++    "doi": "10.1145/2810103.2813681",
++    "catalogId": "EP2015-0808",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 4 — Biased ciphertexts: Gives stateless algorithm-substitution attacks that break every randomized scheme, not only the coin-injective ones this exhibit's stateful attack needs, under a strong undetectability notion the paper formalizes; it is the stateless variant this lab leaves out of scope."
++  },
++  {
++    "label": "Exhibit 6 — Nothing to choose",
++    "citation": "Jean Paul Degabriele, Pooya Farshim, Bertram Poettering, “A More Cautious Approach to Security Against Mass Surveillance,” Fast Software Encryption, Lecture Notes in Computer Science, 2015, pp. 579–598.",
++    "doi": "10.1007/978-3-662-48116-5_28",
++    "catalogId": "EP2015-0748",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 6 — Nothing to choose: Argues that an assumption implicit in the CRYPTO 2014 model severely limits the subverter, shows that weakening it slightly leaves the security notion unsatisfiable by any symmetric scheme, deterministic or stateful, and restores that paper's positive result in a refined model while cautioning that this defence does not stop most other covert-channel attacks."
++  },
++  {
++    "label": "Exhibit 3 — IV replacement",
++    "citation": "Philip Hodges, Douglas Stebila, “Algorithm Substitution Attacks: State Reset Detection and Asymmetric Modifications,” IACR Transactions on Symmetric Cryptology, 2021(2), 2021, pp. 389–422.",
++    "doi": "10.46586/tosc.v2021.i2.389-422",
++    "catalogId": "CL1426",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 3 — IV replacement: Shows that many published stateful algorithm-substitution attacks can be detected by simple methods that reset the encryptor's state, the weakness this exhibit points to when a reset makes the subverted code repeat its IV, and introduces asymmetric attacks on symmetric encryption that stay undetectable or unexploitable even for someone who knows the embedded subversion key."
++  },
+   {
+     "label": "Exhibit 1 — Honest encryptor, Challenge",
+     "citation": "National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” FIPS 197-upd1, 2023.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index fa3a62c..f1fa28b 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading.js';
+ 
+-const expected = ['10.1007/978-3-662-44371-2_1', '10.6028/NIST.FIPS.197-upd1', '10.6028/NIST.SP.800-38A', '10.6028/NIST.SP.800-38D', '10.17487/RFC6979'] as const;
++const expected = ['10.1007/978-3-662-44371-2_1', '10.1145/2810103.2813681', '10.1007/978-3-662-48116-5_28', '10.46586/tosc.v2021.i2.389-422', '10.6028/NIST.FIPS.197-upd1', '10.6028/NIST.SP.800-38A', '10.6028/NIST.SP.800-38D', '10.17487/RFC6979'] as const;
+ 
+ /** The exhibits the notes name, with the element id of each one's tab panel. */
+ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+@@ -18,10 +18,10 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+ const page = readFileSync('index.html', 'utf8');
+ 
+ describe('Further reading data', () => {
+-  it('pins the five selected catalog sources and Crossref check date', () => {
++  it('pins the eight selected catalog sources and their check dates', () => {
+     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+-    expect(READING_LIST.map((record) => record.catalogId)).toEqual(['EP2014-0438', 'CL11485', 'CL11473', 'CL11469', 'CL21398']);
+-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
++    expect(READING_LIST.map((record) => record.catalogId)).toEqual(['EP2014-0438', 'EP2015-0808', 'EP2015-0748', 'CL1426', 'CL11485', 'CL11473', 'CL11469', 'CL21398']);
++    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual(['2026-12-12', '2026-12-23', '2026-12-23', '2026-12-23', '2026-12-12', '2026-12-12', '2026-12-12', '2026-12-12']);
+     const markup = page.slice(page.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'), page.indexOf('<!-- END GENERATED FURTHER READING -->'));
+     for (const doi of expected) { expect(markup).toContain(`href="https://doi.org/${doi}"`); expect(markup).toContain(`>doi:${doi}</a>`); }
+   });
+-- 
+2.43.0
+

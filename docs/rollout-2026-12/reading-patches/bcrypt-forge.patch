@@ -1,0 +1,226 @@
+From f01d7fa26a48ed52c406d48452d89c9d189a2e16 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:37:57 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: title, year, first author,
+abstract where OpenAlex has one):
+- 10.1145/1455526.1455530 Crosby, Wallach and Riedi 2009: remote timing
+  measurement, for the Verify exhibit's early-exit timing leak.
+- 10.1145/359168.359172 Morris and Thompson 1979: password security case
+  history, for the Attack Demo's storage scenarios and cost trade.
+- 10.1007/978-3-540-45146-4_36 Oechslin 2003: faster time-memory trade-off,
+  for the precomputed table that Scenario B contrasts and salts defeat.
+
+No entry removed. Records added to docs/doi-verification.json. The
+worksheet's Further reading list (docs/attack-challenge.md) gains the three
+DOIs because src/reading.test.ts requires every reading DOI there. The
+pinned lists in src/reading.test.ts (DOI order, exhibit names) and
+e2e/reading.spec.ts (link order) are updated to the new list.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries, README.md and index.html
+match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/attack-challenge.md   |  3 +++
+ docs/doi-verification.json | 47 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 +++
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++++
+ src/reading.test.ts        |  5 ++++
+ 7 files changed, 87 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 0476ca3..2b300cb 100644
+--- a/README.md
++++ b/README.md
+@@ -133,7 +133,10 @@ The research papers and specifications behind this lab: where each construction
+ - **Anatomy and key schedule.** Niels Provos and David Mazières, “A Future-Adaptable Password Scheme,” Proceedings of the FREENIX Track: 1999 USENIX Annual Technical Conference, 1999, pp. 81–91. [Official source (no DOI)](https://www.usenix.org/legacy/event/usenix99/full_papers/provos/provos.pdf). Anatomy and key schedule: Sections 4–5 and Figures 2–3 define Eksblowfish’s initial salted expansion, the repeated key-expansion schedule and bcrypt’s adaptable cost. Challenge: Use the original salt and cost construction to distinguish reusable MD5 work from record-specific bcrypt guesses.
+ - **Local benchmark.** George Hatzivasilis, Ioannis Papaefstathiou and Charalampos Manifavas, “Password Hashing Competition - Survey and Benchmark,” IACR Cryptology ePrint Archive, Report 2015/265, 2015. [Official source (no DOI)](https://eprint.iacr.org/2015/265). Local benchmark: The survey’s benchmark method shows why timing comparisons belong to a named platform and implementation.
+ - **Local benchmark.** Donghoon Chang, Arpan Jati, Sweta Mishra and Somitra Kumar Sanadhya, “Performance Analysis of Some Password Hashing Schemes,” IACR Cryptology ePrint Archive, Report 2015/139, 2015. [Official source (no DOI)](https://eprint.iacr.org/2015/139). Local benchmark: The benchmark setup and methodology make the hardware, compiler, memory and repetition assumptions explicit.
++- **Remote timing measurement.** Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, vol. 12, no. 3, 2009, pp. 1–29. [doi:10.1145/1455526.1455530](https://doi.org/10.1145/1455526.1455530). Verify timing: Measures how finely an attacker can time a server’s responses through network jitter, to 15–100 microseconds across the Internet and as good as 100 nanoseconds on a local network, and concludes that security-related server code must avoid timing leaks at that accuracy, the kind of leak this exhibit’s early-exit comparison shows.
+ - **Password-hashing context.** Jos Wetzels, “Open Sesame: The Password Hashing Competition and Argon2,” IACR Cryptology ePrint Archive, Report 2016/104, 2016. [Official source (no DOI)](https://eprint.iacr.org/2016/104). Password-hashing context: The abstract and introduction place bcrypt in the memory-hard password-hashing and dedicated-hardware context without turning this lab into a policy ranking.
++- **Password security case history.** Robert Morris and Ken Thompson, “Password Security: A Case History,” Communications of the ACM, vol. 22, no. 11, 1979, pp. 594–597. [doi:10.1145/359168.359172](https://doi.org/10.1145/359168.359172). Attack demo: The design history of the password scheme of a remotely accessed time-sharing system, reshaped to counter observed attempts to penetrate it and ending in a compromise between security and ease of use, the same trade the cost selector makes between fast logins and slow guessing.
++- **Time-memory trade-off tables.** Philippe Oechslin, “Making a Faster Cryptanalytic Time-Memory Trade-Off,” Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 617–630. [doi:10.1007/978-3-540-45146-4_36](https://doi.org/10.1007/978-3-540-45146-4_36). Attack demo: Presents a faster cryptanalytic time-memory trade-off, a precomputation that trades memory for lookup time like the one Scenario B contrasts with its full lookup table, and which a per-user salt keeps from being reused across records.
+ - **Challenge distribution model.** Wenjie Bai and Jeremiah Blocki, “DAHash: Distribution Aware Tuning of Password Hashing Costs,” arXiv, 2021. [doi:10.48550/arXiv.2101.10374](https://doi.org/10.48550/arXiv.2101.10374). Challenge: The cost model and nonuniform password distributions show why this lab’s uniform 229-word rates must not be generalized to real users.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/attack-challenge.md b/docs/attack-challenge.md
+index e875820..dfe079a 100644
+--- a/docs/attack-challenge.md
++++ b/docs/attack-challenge.md
+@@ -60,4 +60,7 @@ every construction.
+ - George Hatzivasilis, Ioannis Papaefstathiou and Charalampos Manifavas, “Password Hashing Competition - Survey and Benchmark,” IACR Cryptology ePrint Archive, Report 2015/265, 2015; official ePrint (no DOI): https://eprint.iacr.org/2015/265
+ - Donghoon Chang, Arpan Jati, Sweta Mishra and Somitra Kumar Sanadhya, “Performance Analysis of Some Password Hashing Schemes,” IACR Cryptology ePrint Archive, Report 2015/139, 2015; official ePrint (no DOI): https://eprint.iacr.org/2015/139
+ - Wenjie Bai and Jeremiah Blocki, “DAHash: Distribution Aware Tuning of Password Hashing Costs,” arXiv, 2021; doi:10.48550/arXiv.2101.10374 — https://doi.org/10.48550/arXiv.2101.10374
++- Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, vol. 12, no. 3, 2009, pp. 1–29; doi:10.1145/1455526.1455530 — https://doi.org/10.1145/1455526.1455530
++- Robert Morris and Ken Thompson, “Password Security: A Case History,” Communications of the ACM, vol. 22, no. 11, 1979, pp. 594–597; doi:10.1145/359168.359172 — https://doi.org/10.1145/359168.359172
++- Philippe Oechslin, “Making a Faster Cryptanalytic Time-Memory Trade-Off,” Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 617–630; doi:10.1007/978-3-540-45146-4_36 — https://doi.org/10.1007/978-3-540-45146-4_36
+ - Jos Wetzels, “Open Sesame: The Password Hashing Competition and Argon2,” IACR Cryptology ePrint Archive, Report 2016/104, 2016; official ePrint (no DOI): https://eprint.iacr.org/2016/104
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 8cd080f..2ac0948 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-11",
+-  "scope": "One record for each DOI in src/reading.json. The facts are those the lab already recorded on 11 December 2026: the arXiv DOI resolved through DataCite after Crossref returned 404. Nothing was looked up again when the list moved to src/reading.json. The other four sources have no DOI and are cited by their official archives.",
++  "scope": "One record for each DOI in src/reading.json. The facts are those the lab already recorded on 11 December 2026: the arXiv DOI resolved through DataCite after Crossref returned 404. Nothing was looked up again when the list moved to src/reading.json. The other four sources have no DOI and are cited by their official archives. The three DOIs added on 23 December 2026 were checked against OpenAlex (title, year, authors, venue and abstract where OpenAlex has one); each record names its OpenAlex URL in metadataSource.",
+   "records": [
+     {
+       "doi": "10.48550/arXiv.2101.10374",
+@@ -15,6 +15,51 @@
+       "citation": "Wenjie Bai and Jeremiah Blocki, “DAHash: Distribution Aware Tuning of Password Hashing Costs,” arXiv, 2021.",
+       "metadataSource": "DataCite",
+       "checkedUtc": "2026-12-11"
++    },
++    {
++      "doi": "10.1145/1455526.1455530",
++      "title": "Opportunities and Limits of Remote Timing Attacks",
++      "authors": [
++        "Scott A. Crosby",
++        "Dan S. Wallach",
++        "Rudolf H. Riedi"
++      ],
++      "year": 2009,
++      "venue": "ACM Transactions on Information and System Security",
++      "publisher": "Association for Computing Machinery",
++      "catalogId": "CL12008",
++      "citation": "Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, vol. 12, no. 3, 2009, pp. 1–29.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1455526.1455530",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/359168.359172",
++      "title": "Password security: a case history",
++      "authors": [
++        "Robert Morris",
++        "Ken Thompson"
++      ],
++      "year": 1979,
++      "venue": "Communications of the ACM",
++      "publisher": "Association for Computing Machinery",
++      "catalogId": "CL18643",
++      "citation": "Robert Morris and Ken Thompson, “Password Security: A Case History,” Communications of the ACM, vol. 22, no. 11, 1979, pp. 594–597.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/359168.359172",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-540-45146-4_36",
++      "title": "Making a Faster Cryptanalytic Time-Memory Trade-Off",
++      "authors": [
++        "Philippe Oechslin"
++      ],
++      "year": 2003,
++      "venue": "Advances in Cryptology – CRYPTO 2003 (Lecture Notes in Computer Science)",
++      "publisher": "Springer Science+Business Media",
++      "catalogId": "CL16193",
++      "citation": "Philippe Oechslin, “Making a Faster Cryptanalytic Time-Memory Trade-Off,” Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 617–630.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-45146-4_36",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 904f373..bd48282 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -4,7 +4,10 @@ const expected = [
+   ['Official source (no DOI)', 'https://www.usenix.org/legacy/event/usenix99/full_papers/provos/provos.pdf'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2015/265'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2015/139'],
++  ['doi:10.1145/1455526.1455530', 'https://doi.org/10.1145/1455526.1455530'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2016/104'],
++  ['doi:10.1145/359168.359172', 'https://doi.org/10.1145/359168.359172'],
++  ['doi:10.1007/978-3-540-45146-4_36', 'https://doi.org/10.1007/978-3-540-45146-4_36'],
+   ['doi:10.48550/arXiv.2101.10374', 'https://doi.org/10.48550/arXiv.2101.10374'],
+ ] as const;
+ 
+diff --git a/index.html b/index.html
+index c96ec37..71c835b 100644
+--- a/index.html
++++ b/index.html
+@@ -749,7 +749,10 @@
+       <li><strong>Anatomy and key schedule.</strong> Niels Provos and David Mazières, “A Future-Adaptable Password Scheme,” Proceedings of the FREENIX Track: 1999 USENIX Annual Technical Conference, 1999, pp. 81–91. <a href="https://www.usenix.org/legacy/event/usenix99/full_papers/provos/provos.pdf" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Anatomy and key schedule: Sections 4–5 and Figures 2–3 define Eksblowfish’s initial salted expansion, the repeated key-expansion schedule and bcrypt’s adaptable cost. Challenge: Use the original salt and cost construction to distinguish reusable MD5 work from record-specific bcrypt guesses.</li>
+       <li><strong>Local benchmark.</strong> George Hatzivasilis, Ioannis Papaefstathiou and Charalampos Manifavas, “Password Hashing Competition - Survey and Benchmark,” IACR Cryptology ePrint Archive, Report 2015/265, 2015. <a href="https://eprint.iacr.org/2015/265" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Local benchmark: The survey’s benchmark method shows why timing comparisons belong to a named platform and implementation.</li>
+       <li><strong>Local benchmark.</strong> Donghoon Chang, Arpan Jati, Sweta Mishra and Somitra Kumar Sanadhya, “Performance Analysis of Some Password Hashing Schemes,” IACR Cryptology ePrint Archive, Report 2015/139, 2015. <a href="https://eprint.iacr.org/2015/139" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Local benchmark: The benchmark setup and methodology make the hardware, compiler, memory and repetition assumptions explicit.</li>
++      <li><strong>Remote timing measurement.</strong> Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, vol. 12, no. 3, 2009, pp. 1–29. <a href="https://doi.org/10.1145/1455526.1455530" target="_blank" rel="noopener noreferrer">doi:10.1145/1455526.1455530</a>. Verify timing: Measures how finely an attacker can time a server’s responses through network jitter, to 15–100 microseconds across the Internet and as good as 100 nanoseconds on a local network, and concludes that security-related server code must avoid timing leaks at that accuracy, the kind of leak this exhibit’s early-exit comparison shows.</li>
+       <li><strong>Password-hashing context.</strong> Jos Wetzels, “Open Sesame: The Password Hashing Competition and Argon2,” IACR Cryptology ePrint Archive, Report 2016/104, 2016. <a href="https://eprint.iacr.org/2016/104" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Password-hashing context: The abstract and introduction place bcrypt in the memory-hard password-hashing and dedicated-hardware context without turning this lab into a policy ranking.</li>
++      <li><strong>Password security case history.</strong> Robert Morris and Ken Thompson, “Password Security: A Case History,” Communications of the ACM, vol. 22, no. 11, 1979, pp. 594–597. <a href="https://doi.org/10.1145/359168.359172" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359172</a>. Attack demo: The design history of the password scheme of a remotely accessed time-sharing system, reshaped to counter observed attempts to penetrate it and ending in a compromise between security and ease of use, the same trade the cost selector makes between fast logins and slow guessing.</li>
++      <li><strong>Time-memory trade-off tables.</strong> Philippe Oechslin, “Making a Faster Cryptanalytic Time-Memory Trade-Off,” Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 617–630. <a href="https://doi.org/10.1007/978-3-540-45146-4_36" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-45146-4_36</a>. Attack demo: Presents a faster cryptanalytic time-memory trade-off, a precomputation that trades memory for lookup time like the one Scenario B contrasts with its full lookup table, and which a per-user salt keeps from being reused across records.</li>
+       <li><strong>Challenge distribution model.</strong> Wenjie Bai and Jeremiah Blocki, “DAHash: Distribution Aware Tuning of Password Hashing Costs,” arXiv, 2021. <a href="https://doi.org/10.48550/arXiv.2101.10374" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2101.10374</a>. Challenge: The cost model and nonuniform password distributions show why this lab’s uniform 229-word rates must not be generalized to real users.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index 8c37753..d256341 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -32,6 +32,14 @@
+     "checkedUtc": "2026-12-11",
+     "note": "Local benchmark: The benchmark setup and methodology make the hardware, compiler, memory and repetition assumptions explicit."
+   },
++  {
++    "label": "Remote timing measurement",
++    "citation": "Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, vol. 12, no. 3, 2009, pp. 1–29.",
++    "doi": "10.1145/1455526.1455530",
++    "catalogId": "CL12008",
++    "checkedUtc": "2026-12-23",
++    "note": "Verify timing: Measures how finely an attacker can time a server’s responses through network jitter, to 15–100 microseconds across the Internet and as good as 100 nanoseconds on a local network, and concludes that security-related server code must avoid timing leaks at that accuracy, the kind of leak this exhibit’s early-exit comparison shows."
++  },
+   {
+     "label": "Password-hashing context",
+     "citation": "Jos Wetzels, “Open Sesame: The Password Hashing Competition and Argon2,” IACR Cryptology ePrint Archive, Report 2016/104, 2016.",
+@@ -43,6 +51,22 @@
+     "checkedUtc": "2026-12-11",
+     "note": "Password-hashing context: The abstract and introduction place bcrypt in the memory-hard password-hashing and dedicated-hardware context without turning this lab into a policy ranking."
+   },
++  {
++    "label": "Password security case history",
++    "citation": "Robert Morris and Ken Thompson, “Password Security: A Case History,” Communications of the ACM, vol. 22, no. 11, 1979, pp. 594–597.",
++    "doi": "10.1145/359168.359172",
++    "catalogId": "CL18643",
++    "checkedUtc": "2026-12-23",
++    "note": "Attack demo: The design history of the password scheme of a remotely accessed time-sharing system, reshaped to counter observed attempts to penetrate it and ending in a compromise between security and ease of use, the same trade the cost selector makes between fast logins and slow guessing."
++  },
++  {
++    "label": "Time-memory trade-off tables",
++    "citation": "Philippe Oechslin, “Making a Faster Cryptanalytic Time-Memory Trade-Off,” Advances in Cryptology – CRYPTO 2003, Springer, 2003, pp. 617–630.",
++    "doi": "10.1007/978-3-540-45146-4_36",
++    "catalogId": "CL16193",
++    "checkedUtc": "2026-12-23",
++    "note": "Attack demo: Presents a faster cryptanalytic time-memory trade-off, a precomputation that trades memory for lookup time like the one Scenario B contrasts with its full lookup table, and which a per-user salt keeps from being reused across records."
++  },
+   {
+     "label": "Challenge distribution model",
+     "citation": "Wenjie Bai and Jeremiah Blocki, “DAHash: Distribution Aware Tuning of Password Hashing Costs,” arXiv, 2021.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 3395e76..8d00724 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -14,7 +14,9 @@ const generated = page.slice(page.indexOf(START), page.indexOf(END));
+ const exhibitIds: Readonly<Record<string, string>> = {
+   'Anatomy and key schedule': 'panel-1',
+   'Local benchmark': 'panel-3',
++  'Verify timing': 'panel-4',
+   'Password-hashing context': 'panel-5',
++  'Attack demo': 'panel-6',
+   Challenge: 'challenge',
+ };
+ const exhibitName = new RegExp(`(?:${Object.keys(exhibitIds).join('|')})(?=: )`, 'gu');
+@@ -24,6 +26,9 @@ const markerOf = (record: (typeof READING_LIST)[number]): string => (record.doi
+ describe('Further reading data', () => {
+   it('pins the reviewed DOI and official-source set in rendered order', () => {
+     expect(READING_LIST.flatMap((record) => record.doi ? [record.doi] : [])).toEqual([
++      '10.1145/1455526.1455530',
++      '10.1145/359168.359172',
++      '10.1007/978-3-540-45146-4_36',
+       '10.48550/arXiv.2101.10374',
+     ]);
+     expect(READING_LIST.flatMap((record) => record.officialSource ? [record.officialSource] : [])).toEqual([
+-- 
+2.43.0
+

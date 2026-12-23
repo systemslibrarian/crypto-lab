@@ -1,0 +1,171 @@
+From 8e7c5e13e94e958a259ff66c11c389581fba1a28 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:43:18 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (title, year and first author checked with OpenAlex):
+- 10.1090/s0025-5718-1978-0491431-9 Pollard 1978: the rho method for
+  discrete logarithms, the square-root attack of Panel 3 and the Challenge.
+- 10.1007/3-540-69053-0_18 Shoup 1997: the generic-group lower bound
+  (q^2/n) that the Attack Challenge uses.
+- 10.1007/3-540-68697-5_9 Kocher 1996: timing attacks on Diffie-Hellman
+  implementations, the leak in What Can Go Wrong.
+- 10.1007/s10623-015-0146-7 Galbraith and Gaudry 2015: survey of recent
+  ECDLP algorithms, background for the Panel 3 research note.
+
+Records for the four DOIs added to docs/doi-verification.json, with
+OpenAlex as the metadata source. No entries removed.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (17 entries; README.md and
+index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 +++
+ docs/doi-verification.json | 53 ++++++++++++++++++++++++++++++++++++++
+ index.html                 |  4 +++
+ src/reading.json           | 32 +++++++++++++++++++++++
+ 4 files changed, 93 insertions(+)
+
+diff --git a/README.md b/README.md
+index f11dc42..c2e771f 100644
+--- a/README.md
++++ b/README.md
+@@ -128,6 +128,10 @@ The research papers and specifications behind this lab: where each construction
+ - **secp256k1 and secp256r1 definitions.** Cited by this lab for §2.1, §2.4 and Table 1. [SEC 2 v2.0](https://www.secg.org/sec2-v2.pdf). Primary definitions of secp256k1 and secp256r1, including their distinct domain parameters and classical strength estimates. P-256 is secp256r1, not secp256k1. Both use 256-bit prime fields, but their domain parameters differ; SEC 2 Table 1 gives each an approximate 128-bit classical strength under its assumptions. The r and k labels are parameter-family names, not a ranking of security.
+ - **X25519 and Ed25519.** Read beside RFC 7748, listed above. [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032.html). X25519 key agreement and Ed25519 signatures, with their own encodings. X25519 agrees on key material; Ed25519 signs messages. Their 32-byte public keys encode different values despite the related curves.
+ - **Schnorr signatures on secp256k1.** Bitcoin Improvement Proposal. [BIP 340](https://bips.dev/340/). Bitcoin uses secp256k1 for Schnorr as well as ECDSA signatures; a curve and a signature scheme are separate choices.
++- **Rho method for discrete logarithms.** John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), pp. 918–924, 1978. [doi:10.1090/s0025-5718-1978-0491431-9](https://doi.org/10.1090/s0025-5718-1978-0491431-9). Computes discrete logarithms modulo a prime in about √p operations without stored tables, the rho method that Panel 3 and the Challenge apply to curve groups as about √n additions; the paper also gives the kangaroo method for a logarithm known to lie in an interval.
++- **Generic-group lower bound.** Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997. [doi:10.1007/3-540-69053-0_18](https://doi.org/10.1007/3-540-69053-0_18). The lower bound behind the Attack Challenge: a program that can only add opaque labels finds k after q additions with probability at most about q²/n, so the square-root cost of baby-step giant-step is also a lower bound for generic attacks.
++- **Timing attacks on Diffie-Hellman implementations.** Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology — CRYPTO ’96, pp. 104–113, 1996. [doi:10.1007/3-540-68697-5_9](https://doi.org/10.1007/3-540-68697-5_9). Timing attacks on implementations of Diffie-Hellman, RSA and DSS; What Can Go Wrong describes the same kind of leak for a variable-time double-and-add loop, whose running time reveals bits of the secret scalar.
++- **Survey of elliptic-curve discrete-log algorithms.** Steven D. Galbraith, Pierrick Gaudry. Recent progress on the elliptic curve discrete logarithm problem. Designs, Codes and Cryptography 78(1), pp. 51–72, 2015. [doi:10.1007/s10623-015-0146-7](https://doi.org/10.1007/s10623-015-0146-7). Reviews recent progress on the elliptic-curve discrete logarithm problem; background for weighing new attack claims, such as those in the Panel 3 research note, against the generic Pollard rho bound.
+ - **Overview article.** CEO Economy (10 December 2026). [CEO Economy: Elliptic curve cryptography explained](https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum). Secondary overview of the arithmetic, applications and recent reporting; the dated primary sources below establish the scope of official actions. Use the primary references for exact technical details.
+ - **Comparison article.** Ashutoshkumarsingh (25 January 2026). [Ashutoshkumarsingh: Explaining secp256k1 vs P-256](https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9). Secondary comparison. Its deployment recommendations predate the December policy changes; use the primary specifications and dated notices for those decisions.
+ - **Curve status notice.** Shared Crypto Lab notice, reviewed 12 December 2026. [Curve status · Dec 2026 — shared text and primary sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md). OFFICIAL ACTION, REPORTED, and NOT NAMED remain distinct; source-access details are recorded in the shared text. Its links remain available after dismissal of the notice.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 67cc5fc..4312d7d 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -89,6 +89,59 @@
+       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5639",
+       "editionNote": "Current Master Catalog identity remains unresolved; published RFC metadata verified, no identifier inferred, and this extra source is not counted among the four catalog-selected DOI works.",
+       "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
++    },
++    {
++      "doi": "10.1090/s0025-5718-1978-0491431-9",
++      "title": "Monte Carlo Methods for Index Computation (mod p)",
++      "authors": ["John M. Pollard"],
++      "year": 1978,
++      "venue": "Mathematics of Computation",
++      "publisher": "American Mathematical Society",
++      "citation": "John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), pp. 918–924, 1978.",
++      "catalogId": "CL18614",
++      "checkedUtc": "2026-12-23T20:42:34+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1090/s0025-5718-1978-0491431-9",
++      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row and OpenAlex. Bibliographic work/edition identity only."
++    },
++    {
++      "doi": "10.1007/3-540-69053-0_18",
++      "title": "Lower Bounds for Discrete Logarithms and Related Problems",
++      "authors": ["Victor Shoup"],
++      "year": 1997,
++      "venue": "Advances in Cryptology – EUROCRYPT 1997",
++      "publisher": "Springer Science+Business Media",
++      "citation": "Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997.",
++      "catalogId": "CL16293",
++      "checkedUtc": "2026-12-23T20:42:34+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69053-0_18",
++      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row and OpenAlex. Bibliographic work/edition identity only."
++    },
++    {
++      "doi": "10.1007/3-540-68697-5_9",
++      "title": "Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems",
++      "authors": ["Paul C. Kocher"],
++      "year": 1996,
++      "venue": "Advances in Cryptology — CRYPTO ’96",
++      "publisher": "Springer Science+Business Media",
++      "citation": "Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology — CRYPTO ’96, pp. 104–113, 1996.",
++      "catalogId": "CL14517",
++      "checkedUtc": "2026-12-23T20:42:34+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-68697-5_9",
++      "catalogIdentityStatus": "Title and DOI match the Master Catalog row, which records no year or authors; year and author taken from OpenAlex. Bibliographic work/edition identity only."
++    },
++    {
++      "doi": "10.1007/s10623-015-0146-7",
++      "title": "Recent progress on the elliptic curve discrete logarithm problem",
++      "authors": ["Steven D. Galbraith", "Pierrick Gaudry"],
++      "year": 2015,
++      "venue": "Designs, Codes and Cryptography",
++      "publisher": "Springer Nature",
++      "citation": "Steven D. Galbraith, Pierrick Gaudry. Recent progress on the elliptic curve discrete logarithm problem. Designs, Codes and Cryptography 78(1), pp. 51–72, 2015.",
++      "catalogId": "EP2015-1022",
++      "checkedUtc": "2026-12-23T20:42:34+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-015-0146-7",
++      "editionNote": "OpenAlex gives volume 78, issue 1, pages 51–72 and publication date 2015-11-23.",
++      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row and OpenAlex. Bibliographic work/edition identity only."
+     }
+   ],
+   "catalogSelection": {
+diff --git a/index.html b/index.html
+index 9587258..6c1468b 100644
+--- a/index.html
++++ b/index.html
+@@ -246,6 +246,10 @@
+       <li><strong>secp256k1 and secp256r1 definitions.</strong> Cited by this lab for §2.1, §2.4 and Table 1. <a href="https://www.secg.org/sec2-v2.pdf" target="_blank" rel="noopener noreferrer">SEC 2 v2.0</a>. Primary definitions of secp256k1 and secp256r1, including their distinct domain parameters and classical strength estimates. P-256 is secp256r1, not secp256k1. Both use 256-bit prime fields, but their domain parameters differ; SEC 2 Table 1 gives each an approximate 128-bit classical strength under its assumptions. The r and k labels are parameter-family names, not a ranking of security.</li>
+       <li><strong>X25519 and Ed25519.</strong> Read beside RFC 7748, listed above. <a href="https://www.rfc-editor.org/rfc/rfc8032.html" target="_blank" rel="noopener noreferrer">RFC 8032</a>. X25519 key agreement and Ed25519 signatures, with their own encodings. X25519 agrees on key material; Ed25519 signs messages. Their 32-byte public keys encode different values despite the related curves.</li>
+       <li><strong>Schnorr signatures on secp256k1.</strong> Bitcoin Improvement Proposal. <a href="https://bips.dev/340/" target="_blank" rel="noopener noreferrer">BIP 340</a>. Bitcoin uses secp256k1 for Schnorr as well as ECDSA signatures; a curve and a signature scheme are separate choices.</li>
++      <li><strong>Rho method for discrete logarithms.</strong> John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), pp. 918–924, 1978. <a href="https://doi.org/10.1090/s0025-5718-1978-0491431-9" target="_blank" rel="noopener noreferrer">doi:10.1090/s0025-5718-1978-0491431-9</a>. Computes discrete logarithms modulo a prime in about √p operations without stored tables, the rho method that Panel 3 and the Challenge apply to curve groups as about √n additions; the paper also gives the kangaroo method for a logarithm known to lie in an interval.</li>
++      <li><strong>Generic-group lower bound.</strong> Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997. <a href="https://doi.org/10.1007/3-540-69053-0_18" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-69053-0_18</a>. The lower bound behind the Attack Challenge: a program that can only add opaque labels finds k after q additions with probability at most about q²/n, so the square-root cost of baby-step giant-step is also a lower bound for generic attacks.</li>
++      <li><strong>Timing attacks on Diffie-Hellman implementations.</strong> Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology — CRYPTO ’96, pp. 104–113, 1996. <a href="https://doi.org/10.1007/3-540-68697-5_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-68697-5_9</a>. Timing attacks on implementations of Diffie-Hellman, RSA and DSS; What Can Go Wrong describes the same kind of leak for a variable-time double-and-add loop, whose running time reveals bits of the secret scalar.</li>
++      <li><strong>Survey of elliptic-curve discrete-log algorithms.</strong> Steven D. Galbraith, Pierrick Gaudry. Recent progress on the elliptic curve discrete logarithm problem. Designs, Codes and Cryptography 78(1), pp. 51–72, 2015. <a href="https://doi.org/10.1007/s10623-015-0146-7" target="_blank" rel="noopener noreferrer">doi:10.1007/s10623-015-0146-7</a>. Reviews recent progress on the elliptic-curve discrete logarithm problem; background for weighing new attack claims, such as those in the Panel 3 research note, against the generic Pollard rho bound.</li>
+       <li><strong>Overview article.</strong> CEO Economy (10 December 2026). <a href="https://ceoeconomy.com/article/elliptic-curve-cryptography-explained-ecdsa-bitcoin-quantum" target="_blank" rel="noopener noreferrer">CEO Economy: Elliptic curve cryptography explained</a>. Secondary overview of the arithmetic, applications and recent reporting; the dated primary sources below establish the scope of official actions. Use the primary references for exact technical details.</li>
+       <li><strong>Comparison article.</strong> Ashutoshkumarsingh (25 January 2026). <a href="https://ashutoshkumars1ngh.medium.com/explaining-secp256k1-vs-p-256-secp256r1-7de00ce834a9" target="_blank" rel="noopener noreferrer">Ashutoshkumarsingh: Explaining secp256k1 vs P-256</a>. Secondary comparison. Its deployment recommendations predate the December policy changes; use the primary specifications and dated notices for those decisions.</li>
+       <li><strong>Curve status notice.</strong> Shared Crypto Lab notice, reviewed 12 December 2026. <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Curve status · Dec 2026 — shared text and primary sources</a>. OFFICIAL ACTION, REPORTED, and NOT NAMED remain distinct; source-access details are recorded in the shared text. Its links remain available after dismissal of the notice.</li>
+diff --git a/src/reading.json b/src/reading.json
+index 567831d..e978de5 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -72,6 +72,38 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Bitcoin uses secp256k1 for Schnorr as well as ECDSA signatures; a curve and a signature scheme are separate choices."
+   },
++  {
++    "label": "Rho method for discrete logarithms",
++    "citation": "John M. Pollard. Monte Carlo Methods for Index Computation (mod p). Mathematics of Computation 32(143), pp. 918–924, 1978.",
++    "doi": "10.1090/s0025-5718-1978-0491431-9",
++    "catalogId": "CL18614",
++    "checkedUtc": "2026-12-23",
++    "note": "Computes discrete logarithms modulo a prime in about √p operations without stored tables, the rho method that Panel 3 and the Challenge apply to curve groups as about √n additions; the paper also gives the kangaroo method for a logarithm known to lie in an interval."
++  },
++  {
++    "label": "Generic-group lower bound",
++    "citation": "Victor Shoup. Lower Bounds for Discrete Logarithms and Related Problems. Advances in Cryptology – EUROCRYPT ’97, pp. 256–266, 1997.",
++    "doi": "10.1007/3-540-69053-0_18",
++    "catalogId": "CL16293",
++    "checkedUtc": "2026-12-23",
++    "note": "The lower bound behind the Attack Challenge: a program that can only add opaque labels finds k after q additions with probability at most about q²/n, so the square-root cost of baby-step giant-step is also a lower bound for generic attacks."
++  },
++  {
++    "label": "Timing attacks on Diffie-Hellman implementations",
++    "citation": "Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology — CRYPTO ’96, pp. 104–113, 1996.",
++    "doi": "10.1007/3-540-68697-5_9",
++    "catalogId": "CL14517",
++    "checkedUtc": "2026-12-23",
++    "note": "Timing attacks on implementations of Diffie-Hellman, RSA and DSS; What Can Go Wrong describes the same kind of leak for a variable-time double-and-add loop, whose running time reveals bits of the secret scalar."
++  },
++  {
++    "label": "Survey of elliptic-curve discrete-log algorithms",
++    "citation": "Steven D. Galbraith, Pierrick Gaudry. Recent progress on the elliptic curve discrete logarithm problem. Designs, Codes and Cryptography 78(1), pp. 51–72, 2015.",
++    "doi": "10.1007/s10623-015-0146-7",
++    "catalogId": "EP2015-1022",
++    "checkedUtc": "2026-12-23",
++    "note": "Reviews recent progress on the elliptic-curve discrete logarithm problem; background for weighing new attack claims, such as those in the Panel 3 research note, against the generic Pollard rho bound."
++  },
+   {
+     "label": "Overview article",
+     "citation": "CEO Economy (10 December 2026).",
+-- 
+2.43.0
+

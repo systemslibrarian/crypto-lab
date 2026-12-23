@@ -1,0 +1,231 @@
+From dbb48b75eae7e9d66cd445c7fc1497cd5a1440ae Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:49:02 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (src/reading.json, docs/doi-verification.json; each checked
+against its OpenAlex record on 2026-12-23):
+- 10.1145/3717823.3718309 Alrabiah et al., Ideal Pseudorandom Codes
+  (STOC 2025): proves the Christ-Gunn codes adaptively robust.
+- 10.1145/3798129.3800916 Christ et al., Improved Pseudorandom Codes
+  from Permuted Puzzles (STOC 2026): later construction aimed at
+  pseudorandomness against distinguishing attacks.
+- 10.48550/arxiv.2611.39688 Liu and Sakzad, Concrete Cryptanalysis of
+  the Permuted Reed-Solomon Pseudorandom Code (arXiv 2026): keyless
+  distinguisher costed at deployable sizes.
+
+No entry removed; the three existing entries are kept.
+src/reading.test.ts and e2e/reading.spec.ts pin the list and its order;
+they are updated to the six entries.
+
+Check run: node scripts/reading-sync.mjs check (6 entries; README.md
+and index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 52 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 +++
+ index.html                 |  3 +++
+ src/reading.json           | 24 ++++++++++++++++++
+ src/reading.test.ts        | 15 ++++++++---
+ 6 files changed, 96 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index a4d8c84..012f41b 100644
+--- a/README.md
++++ b/README.md
+@@ -237,7 +237,10 @@ and is never persisted or transmitted.
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Construction and keys, Public-key distinguisher, Challenge.** Miranda Christ and Sam Gunn, “Pseudorandom Error-Correcting Codes,” Lecture Notes in Computer Science, 2024, pp. 325–347. [doi:10.1007/978-3-031-68391-6_10](https://doi.org/10.1007/978-3-031-68391-6_10). Construction and keys: Construction 2 and the security definitions explain the zero-bit public-key PRC and its watermarking application. Public-key distinguisher: Compare the concrete weak-key experiment with the construction's asymptotic security setting rather than treating them as the same claim. Challenge: Construction 2 encodes as x = G·u ⊕ z ⊕ e, which is how the Challenge makes its noisy codewords.
++- **Construction and keys.** Omar Alrabiah, Prabhanjan Ananth, Miranda Christ, Yevgeniy Dodis and Sam Gunn, “Ideal Pseudorandom Codes,” Proceedings of the 57th Annual ACM Symposium on Theory of Computing, 2025, pp. 1638–1647. [doi:10.1145/3717823.3718309](https://doi.org/10.1145/3717823.3718309). Construction and keys: Proves that the pseudorandom codes of Christ and Gunn, the family built here, are adaptively robust, so they still decode when the errors may depend on codewords seen earlier, a stronger demand than the random substitutions of tab 3, and uses that property to build ideal pseudorandom codes and, in the random oracle model, CCA-secure ones.
+ - **Public-key distinguisher, Challenge.** Tianrui Wang, Anyu Wang, Tianshuo Cong, Delong Ran, Jinyuan Liu and Xiaoyun Wang, “Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes,” IACR Cryptology ePrint Archive, Report 2025/2283, 2025. [Official source (no DOI)](https://eprint.iacr.org/2025/2283). Public-key distinguisher: Attack II derives the repeated-row distinguisher and reports its concrete parameter scope; this official ePrint has no verified paper DOI. Challenge: Attack-II, the attack of tab 5, compares the bits at two equal rows of the public matrix G, as the worked Python program does.
++- **Public-key distinguisher.** Miranda Christ, Noah Golowich, Sam Gunn, Ankur Moitra and Daniel Wichs, “Improved Pseudorandom Codes from Permuted Puzzles,” Proceedings of the 58th Annual ACM Symposium on Theory of Computing, 2026, pp. 2130–2139. [doi:10.1145/3798129.3800916](https://doi.org/10.1145/3798129.3800916). Public-key distinguisher: A later construction aimed at the property tab 5 breaks, pseudorandomness; it notes that the pseudorandom codes proposed after the 2024 paper (at NeurIPS 2024, RANDOM 2025 and STOC 2025) are all open to quasipolynomial-time distinguishing attacks, and builds codes on a new permuted-codes conjecture with plausible subexponential pseudorandomness, robustness to worst-case edits, and robustness even against an adversary who holds the detection key.
++- **Public-key distinguisher.** Shuiyin Liu and Amin Sakzad, “Concrete Cryptanalysis of the Permuted Reed–Solomon Pseudorandom Code for LLM Watermarking,” arXiv preprint 2611.39688, 2026. [doi:10.48550/arxiv.2611.39688](https://doi.org/10.48550/arxiv.2611.39688). Public-key distinguisher: A keyless distinguisher against a different pseudorandom code, the permuted Reed–Solomon code, that counts the symbols at which two responses agree and works out the sample cost at deployable sizes; that cost grows superpolynomially, so it does not contradict the code's asymptotic conjecture, the same asymptotic-versus-concrete distinction this lab draws for the LDPC code.
+ - **Statistical-test scope.** L E Bassham III, A L Rukhin, J Soto, J R Nechvatal, M E Smid, E B Barker, S D Leigh, M Levenson, M Vangel, D L Banks, N A Heckert, J F Dray and S Vo, “A statistical test suite for random and pseudorandom number generators for cryptographic applications,” NIST Special Publication 800-22 Revision 1a, 2010. [doi:10.6028/NIST.SP.800-22r1a](https://doi.org/10.6028/NIST.SP.800-22r1a). Statistical-test scope: Section 2.3 and the abstract frame statistical tests as first-step diagnostics, not proofs of cryptographic pseudorandomness.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 46e210f..7d333c0 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 check already recorded in this repository (docs/accuracy-pass.md). No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 check already recorded in this repository (docs/accuracy-pass.md). No new lookup was made when this file was written. The records with an OpenAlex metadataSource were added on 23 December 2026 from that OpenAlex record.",
+   "records": [
+     {
+       "doi": "10.1007/978-3-031-68391-6_10",
+@@ -17,6 +17,56 @@
+       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
+     },
++    {
++      "doi": "10.1145/3717823.3718309",
++      "title": "Ideal Pseudorandom Codes",
++      "authors": [
++        "Omar Alrabiah",
++        "Prabhanjan Ananth",
++        "Miranda Christ",
++        "Yevgeniy Dodis",
++        "Sam Gunn"
++      ],
++      "year": 2025,
++      "pages": "1638-1647",
++      "venue": "Proceedings of the 57th Annual ACM Symposium on Theory of Computing",
++      "catalogId": "CL7628",
++      "citation": "Omar Alrabiah, Prabhanjan Ananth, Miranda Christ, Yevgeniy Dodis and Sam Gunn, “Ideal Pseudorandom Codes,” Proceedings of the 57th Annual ACM Symposium on Theory of Computing, 2025, pp. 1638–1647.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3717823.3718309",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/3798129.3800916",
++      "title": "Improved Pseudorandom Codes from Permuted Puzzles",
++      "authors": [
++        "Miranda Christ",
++        "Noah Golowich",
++        "Sam Gunn",
++        "Ankur Moitra",
++        "Daniel Wichs"
++      ],
++      "year": 2026,
++      "pages": "2130-2139",
++      "venue": "Proceedings of the 58th Annual ACM Symposium on Theory of Computing",
++      "catalogId": "CL5115",
++      "citation": "Miranda Christ, Noah Golowich, Sam Gunn, Ankur Moitra and Daniel Wichs, “Improved Pseudorandom Codes from Permuted Puzzles,” Proceedings of the 58th Annual ACM Symposium on Theory of Computing, 2026, pp. 2130–2139.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3798129.3800916",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.48550/arxiv.2611.39688",
++      "title": "Concrete Cryptanalysis of the Permuted Reed–Solomon Pseudorandom Code for LLM Watermarking",
++      "authors": [
++        "Shuiyin Liu",
++        "Amin Sakzad"
++      ],
++      "year": 2026,
++      "venue": "arXiv",
++      "catalogId": "ARX-2611.39688v1",
++      "citation": "Shuiyin Liu and Amin Sakzad, “Concrete Cryptanalysis of the Permuted Reed–Solomon Pseudorandom Code for LLM Watermarking,” arXiv preprint 2611.39688, 2026.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2611.39688",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/NIST.SP.800-22r1a",
+       "title": "A statistical test suite for random and pseudorandom number generators for cryptographic applications",
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index a8babb3..52f7493 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -3,7 +3,10 @@ import { assertThisLab } from './identity';
+ 
+ const expected = [
+   ['doi:10.1007/978-3-031-68391-6_10', 'https://doi.org/10.1007/978-3-031-68391-6_10'],
++  ['doi:10.1145/3717823.3718309', 'https://doi.org/10.1145/3717823.3718309'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2025/2283'],
++  ['doi:10.1145/3798129.3800916', 'https://doi.org/10.1145/3798129.3800916'],
++  ['doi:10.48550/arxiv.2611.39688', 'https://doi.org/10.48550/arxiv.2611.39688'],
+   ['doi:10.6028/NIST.SP.800-22r1a', 'https://doi.org/10.6028/NIST.SP.800-22r1a'],
+ ] as const;
+ 
+diff --git a/index.html b/index.html
+index 527948c..99276fa 100644
+--- a/index.html
++++ b/index.html
+@@ -219,7 +219,10 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Construction and keys, Public-key distinguisher, Challenge.</strong> Miranda Christ and Sam Gunn, “Pseudorandom Error-Correcting Codes,” Lecture Notes in Computer Science, 2024, pp. 325–347. <a href="https://doi.org/10.1007/978-3-031-68391-6_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-68391-6_10</a>. Construction and keys: Construction 2 and the security definitions explain the zero-bit public-key PRC and its watermarking application. Public-key distinguisher: Compare the concrete weak-key experiment with the construction&#39;s asymptotic security setting rather than treating them as the same claim. Challenge: Construction 2 encodes as x = G·u ⊕ z ⊕ e, which is how the Challenge makes its noisy codewords.</li>
++      <li><strong>Construction and keys.</strong> Omar Alrabiah, Prabhanjan Ananth, Miranda Christ, Yevgeniy Dodis and Sam Gunn, “Ideal Pseudorandom Codes,” Proceedings of the 57th Annual ACM Symposium on Theory of Computing, 2025, pp. 1638–1647. <a href="https://doi.org/10.1145/3717823.3718309" target="_blank" rel="noopener noreferrer">doi:10.1145/3717823.3718309</a>. Construction and keys: Proves that the pseudorandom codes of Christ and Gunn, the family built here, are adaptively robust, so they still decode when the errors may depend on codewords seen earlier, a stronger demand than the random substitutions of tab 3, and uses that property to build ideal pseudorandom codes and, in the random oracle model, CCA-secure ones.</li>
+       <li><strong>Public-key distinguisher, Challenge.</strong> Tianrui Wang, Anyu Wang, Tianshuo Cong, Delong Ran, Jinyuan Liu and Xiaoyun Wang, “Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes,” IACR Cryptology ePrint Archive, Report 2025/2283, 2025. <a href="https://eprint.iacr.org/2025/2283" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Public-key distinguisher: Attack II derives the repeated-row distinguisher and reports its concrete parameter scope; this official ePrint has no verified paper DOI. Challenge: Attack-II, the attack of tab 5, compares the bits at two equal rows of the public matrix G, as the worked Python program does.</li>
++      <li><strong>Public-key distinguisher.</strong> Miranda Christ, Noah Golowich, Sam Gunn, Ankur Moitra and Daniel Wichs, “Improved Pseudorandom Codes from Permuted Puzzles,” Proceedings of the 58th Annual ACM Symposium on Theory of Computing, 2026, pp. 2130–2139. <a href="https://doi.org/10.1145/3798129.3800916" target="_blank" rel="noopener noreferrer">doi:10.1145/3798129.3800916</a>. Public-key distinguisher: A later construction aimed at the property tab 5 breaks, pseudorandomness; it notes that the pseudorandom codes proposed after the 2024 paper (at NeurIPS 2024, RANDOM 2025 and STOC 2025) are all open to quasipolynomial-time distinguishing attacks, and builds codes on a new permuted-codes conjecture with plausible subexponential pseudorandomness, robustness to worst-case edits, and robustness even against an adversary who holds the detection key.</li>
++      <li><strong>Public-key distinguisher.</strong> Shuiyin Liu and Amin Sakzad, “Concrete Cryptanalysis of the Permuted Reed–Solomon Pseudorandom Code for LLM Watermarking,” arXiv preprint 2611.39688, 2026. <a href="https://doi.org/10.48550/arxiv.2611.39688" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2611.39688</a>. Public-key distinguisher: A keyless distinguisher against a different pseudorandom code, the permuted Reed–Solomon code, that counts the symbols at which two responses agree and works out the sample cost at deployable sizes; that cost grows superpolynomially, so it does not contradict the code&#39;s asymptotic conjecture, the same asymptotic-versus-concrete distinction this lab draws for the LDPC code.</li>
+       <li><strong>Statistical-test scope.</strong> L E Bassham III, A L Rukhin, J Soto, J R Nechvatal, M E Smid, E B Barker, S D Leigh, M Levenson, M Vangel, D L Banks, N A Heckert, J F Dray and S Vo, “A statistical test suite for random and pseudorandom number generators for cryptographic applications,” NIST Special Publication 800-22 Revision 1a, 2010. <a href="https://doi.org/10.6028/NIST.SP.800-22r1a" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-22r1a</a>. Statistical-test scope: Section 2.3 and the abstract frame statistical tests as first-step diagnostics, not proofs of cryptographic pseudorandomness.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index bd44d96..23ee494 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Construction and keys: Construction 2 and the security definitions explain the zero-bit public-key PRC and its watermarking application. Public-key distinguisher: Compare the concrete weak-key experiment with the construction's asymptotic security setting rather than treating them as the same claim. Challenge: Construction 2 encodes as x = G·u ⊕ z ⊕ e, which is how the Challenge makes its noisy codewords."
+   },
++  {
++    "label": "Construction and keys",
++    "citation": "Omar Alrabiah, Prabhanjan Ananth, Miranda Christ, Yevgeniy Dodis and Sam Gunn, “Ideal Pseudorandom Codes,” Proceedings of the 57th Annual ACM Symposium on Theory of Computing, 2025, pp. 1638–1647.",
++    "doi": "10.1145/3717823.3718309",
++    "catalogId": "CL7628",
++    "checkedUtc": "2026-12-23",
++    "note": "Construction and keys: Proves that the pseudorandom codes of Christ and Gunn, the family built here, are adaptively robust, so they still decode when the errors may depend on codewords seen earlier, a stronger demand than the random substitutions of tab 3, and uses that property to build ideal pseudorandom codes and, in the random oracle model, CCA-secure ones."
++  },
+   {
+     "label": "Public-key distinguisher, Challenge",
+     "citation": "Tianrui Wang, Anyu Wang, Tianshuo Cong, Delong Ran, Jinyuan Liu and Xiaoyun Wang, “Cryptanalysis of LDPC-Based Pseudorandom Error-Correcting Codes,” IACR Cryptology ePrint Archive, Report 2025/2283, 2025.",
+@@ -18,6 +26,22 @@
+     "noDoiReason": "Published as an IACR Cryptology ePrint Archive report; no verified paper DOI.",
+     "note": "Public-key distinguisher: Attack II derives the repeated-row distinguisher and reports its concrete parameter scope; this official ePrint has no verified paper DOI. Challenge: Attack-II, the attack of tab 5, compares the bits at two equal rows of the public matrix G, as the worked Python program does."
+   },
++  {
++    "label": "Public-key distinguisher",
++    "citation": "Miranda Christ, Noah Golowich, Sam Gunn, Ankur Moitra and Daniel Wichs, “Improved Pseudorandom Codes from Permuted Puzzles,” Proceedings of the 58th Annual ACM Symposium on Theory of Computing, 2026, pp. 2130–2139.",
++    "doi": "10.1145/3798129.3800916",
++    "catalogId": "CL5115",
++    "checkedUtc": "2026-12-23",
++    "note": "Public-key distinguisher: A later construction aimed at the property tab 5 breaks, pseudorandomness; it notes that the pseudorandom codes proposed after the 2024 paper (at NeurIPS 2024, RANDOM 2025 and STOC 2025) are all open to quasipolynomial-time distinguishing attacks, and builds codes on a new permuted-codes conjecture with plausible subexponential pseudorandomness, robustness to worst-case edits, and robustness even against an adversary who holds the detection key."
++  },
++  {
++    "label": "Public-key distinguisher",
++    "citation": "Shuiyin Liu and Amin Sakzad, “Concrete Cryptanalysis of the Permuted Reed–Solomon Pseudorandom Code for LLM Watermarking,” arXiv preprint 2611.39688, 2026.",
++    "doi": "10.48550/arxiv.2611.39688",
++    "catalogId": "ARX-2611.39688v1",
++    "checkedUtc": "2026-12-23",
++    "note": "Public-key distinguisher: A keyless distinguisher against a different pseudorandom code, the permuted Reed–Solomon code, that counts the symbols at which two responses agree and works out the sample cost at deployable sizes; that cost grows superpolynomially, so it does not contradict the code's asymptotic conjecture, the same asymptotic-versus-concrete distinction this lab draws for the LDPC code."
++  },
+   {
+     "label": "Statistical-test scope",
+     "citation": "L E Bassham III, A L Rukhin, J Soto, J R Nechvatal, M E Smid, E B Barker, S D Leigh, M Levenson, M Vangel, D L Banks, N A Heckert, J F Dray and S Vo, “A statistical test suite for random and pseudorandom number generators for cryptographic applications,” NIST Special Publication 800-22 Revision 1a, 2010.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 35356a7..694542c 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -13,13 +13,16 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+ };
+ 
+ describe('Further reading data', () => {
+-  it('pins the three verified source records', () => {
++  it('pins the six verified source records', () => {
+     expect(READING_LIST.map((record) => record.doi ?? record.officialSource)).toEqual([
+       '10.1007/978-3-031-68391-6_10',
++      '10.1145/3717823.3718309',
+       'https://eprint.iacr.org/2025/2283',
++      '10.1145/3798129.3800916',
++      '10.48550/arxiv.2611.39688',
+       '10.6028/NIST.SP.800-22r1a',
+     ]);
+-    expect(READING_LIST).toHaveLength(3);
++    expect(READING_LIST).toHaveLength(6);
+   });
+ 
+   it('names only real page or Challenge regions', () => {
+@@ -49,7 +52,13 @@ describe('Further reading data', () => {
+       page.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
+       page.indexOf('<!-- END GENERATED FURTHER READING -->'),
+     );
+-    for (const doi of ['10.1007/978-3-031-68391-6_10', '10.6028/NIST.SP.800-22r1a']) {
++    for (const doi of [
++      '10.1007/978-3-031-68391-6_10',
++      '10.1145/3717823.3718309',
++      '10.1145/3798129.3800916',
++      '10.48550/arxiv.2611.39688',
++      '10.6028/NIST.SP.800-22r1a',
++    ]) {
+       expect(markup).toContain(`href="https://doi.org/${doi}"`);
+       expect(markup).toContain(`>doi:${doi}</a>`);
+     }
+-- 
+2.43.0
+

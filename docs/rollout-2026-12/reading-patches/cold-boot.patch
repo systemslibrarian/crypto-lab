@@ -1,0 +1,251 @@
+From 92272659f6346e246c4f3895b6ff178693b39cde Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:42:22 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (title, year and first author checked against OpenAlex):
+- 10.1109/ares.2013.52 - Gruhn and Mueller 2013, independent re-test of the
+  2008 cold boot claims on 17 systems (Exhibit 2, Decay).
+- 10.1007/978-3-642-05445-7_14 - Tsow 2009, improved key recovery from
+  decayed AES key schedule images (Exhibit 5, Full recovery).
+- 10.1109/hpca.2017.10 - Yitbarek et al. 2017, cold boot attack through the
+  DDR4 memory scramblers of Skylake processors (Exhibit 7, What defends).
+
+No entry removed; all five existing entries are kept unchanged.
+docs/doi-verification.json gets one record per new DOI, with
+metadataSource pointing at OpenAlex.
+
+Tests that pin the list, updated to the new list: src/reading.test.ts
+(expected DOIs, test title and per-entry check dates) and
+e2e/student-challenge.spec.ts (Further reading item count 5 -> 8).
+
+Check run: node scripts/reading-sync.mjs check (8 entries; README.md and
+index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                     |  3 +++
+ docs/doi-verification.json    | 48 ++++++++++++++++++++++++++++++++++-
+ e2e/student-challenge.spec.ts |  2 +-
+ index.html                    |  3 +++
+ src/reading.json              | 24 ++++++++++++++++++
+ src/reading.test.ts           | 16 ++++++++++--
+ 6 files changed, 92 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index 503ebd5..b6257b7 100644
+--- a/README.md
++++ b/README.md
+@@ -317,9 +317,12 @@ The research papers and specifications behind this lab: where each construction
+ 
+ - **Exhibit 1 · The expanded key, Challenge.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197, update 1, 2023. [doi:10.6028/nist.fips.197-upd1](https://doi.org/10.6028/nist.fips.197-upd1). Exhibit 1 · The expanded key: Sections 5.1–5.2 and Appendix A.1 define and exemplify the AES-128 key expansion used byte for byte by the first exhibit. Challenge: The standard defines the AES-128 key expansion. The page uses it to expand your key and check it against all 176 image bytes.
+ - **Exhibit 2 · Decay, Exhibit 3 · Naive search, Exhibit 4 · One slice, Exhibit 7 · What defends, Challenge.** J. Alex Halderman, Seth D. Schoen, Nadia Heninger, William Clarkson, William Paul, Joseph A. Calandrino, Ariel J. Feldman, Jacob Appelbaum and Edward W. Felten, “Lest We Remember: Cold Boot Attacks on Encryption Keys,” 17th USENIX Security Symposium, 2008, pp. 45–60. [Official source (no DOI)](https://www.usenix.org/conference/17th-usenix-security-symposium/lest-we-remember-cold-boot-attacks-encryption-keys). Exhibit 2 · Decay: Sections 3 and 5.1 give the remanence observations, asymmetric error model and mixed-ground-state limits that bound the decay dial. Exhibit 3 · Naive search: Section 5.1 gives the combinatorial key-search example that the exact naive-search counter reproduces. Exhibit 4 · One slice: Section 5.2 develops the AES key-schedule redundancy that lets the slice search reject inconsistent byte candidates. Exhibit 7 · What defends: Section 8 separates screen lock, sleep, hibernation, full power-off and key-schedule caching countermeasures with their stated limits. Challenge: The paper recovers AES keys from a decayed image of the expanded key, with no plaintext or ciphertext. This game asks you to do the same on a toy image.
++- **Exhibit 2 · Decay.** Michael Gruhn and Tilo Müller, “On the Practicability of Cold Boot Attacks,” 2013 International Conference on Availability, Reliability and Security, 2013, pp. 390–397. [doi:10.1109/ares.2013.52](https://doi.org/10.1109/ares.2013.52). Exhibit 2 · Decay: Re-tests the 2008 paper’s claims independently on 17 systems and system configurations: the DDR1 and DDR2 measurements largely agree with the original results, but the authors could not reproduce the attack against modern DDR3 chips, physical measurements that this lab’s decay model does not make.
+ - **Exhibit 4 · One slice, Exhibit 6 · Many keys.** Abdel Alim Kamal and Amr M. Youssef, “Applications of SAT Solvers to AES Key Recovery from Decayed Key Schedule Images,” 2010 Fourth International Conference on Emerging Security Information, Systems and Technologies, 2010, pp. 216–220. [doi:10.1109/securware.2010.42](https://doi.org/10.1109/securware.2010.42). Exhibit 4 · One slice: Sections III–IV encode the same decayed-schedule constraints for a SAT solver and report a distinct 10,000-trial recovery boundary. Exhibit 6 · Many keys: The experimental section reports recovery rates over 10,000 trials, useful context for interpreting this browser’s much smaller measured sample.
++- **Exhibit 5 · Full recovery.** Alex Tsow, “An Improved Recovery Algorithm for Decayed AES Key Schedule Images,” Selected Areas in Cryptography, Lecture Notes in Computer Science, 2009, pp. 215–230. [doi:10.1007/978-3-642-05445-7_14](https://doi.org/10.1007/978-3-642-05445-7_14). Exhibit 5 · Full recovery: Presents an improved algorithm for the problem this exhibit solves, rebuilding the AES key from a decayed image of its key schedule.
+ - **Exhibit 5 · Full recovery.** Martin Albrecht and Carlos Cid, “Cold Boot Key Recovery by Solving Polynomial Systems with Noise,” Lecture Notes in Computer Science, 2011, pp. 57–72. [doi:10.1007/978-3-642-21554-4_4](https://doi.org/10.1007/978-3-642-21554-4_4). Exhibit 5 · Full recovery: Sections 2–4 formulate noisy AES-128 schedule recovery as weighted polynomial and mixed-integer optimization problems.
+ - **Exhibit 5 · Full recovery.** Itamar Zimerman, Eliya Nachmani and Lior Wolf, “Recovering AES Keys with a Deep Cold Boot Attack,” arXiv, 2021. [doi:10.48550/arxiv.2106.04876](https://doi.org/10.48550/arxiv.2106.04876). Exhibit 5 · Full recovery: Sections 3–5 combine learned error correction with constraint solving for AES-256 and test reverse-flip noise omitted by this one-way toy.
++- **Exhibit 7 · What defends.** Salessawi Ferede Yitbarek, Misiker Tadesse Aga, Reetuparna Das and Todd M. Austin, “Cold Boot Attacks are Still Hot: Security Analysis of Memory Scramblers in Modern Processors,” 2017 IEEE International Symposium on High Performance Computer Architecture (HPCA), 2017, pp. 313–324. [doi:10.1109/hpca.2017.10](https://doi.org/10.1109/hpca.2017.10). Exhibit 7 · What defends: A 2017 study of memory scramblers: the DDR4 scramblers of 6th-generation Intel Core (Skylake) processors still did not give sufficient protection, a proof-of-concept cold boot attack extracted memory-resident AES keys, and the authors argue for low-overhead full memory encryption instead.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 8070bcc..a195bdf 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-13",
+-  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts: the relevant sections were read from the catalog copies, and the DOI metadata was verified with Crossref, or with DataCite for the arXiv DOI, on 2026-12-13. Nothing was looked up again when this file was made. No change to cryptographic code, attack exercises or research claims.",
++  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts: the relevant sections were read from the catalog copies, and the DOI metadata was verified with Crossref, or with DataCite for the arXiv DOI, on 2026-12-13. Nothing was looked up again when this file was made. No change to cryptographic code, attack exercises or research claims. The records for 10.1109/ares.2013.52, 10.1007/978-3-642-05445-7_14 and 10.1109/hpca.2017.10 were added on 2026-12-23: title, year and authors were checked against OpenAlex (metadataSource), and their notes in src/reading.json rest on the OpenAlex abstract, or on the title alone where OpenAlex has none.",
+   "records": [
+     {
+       "doi": "10.6028/nist.fips.197-upd1",
+@@ -15,6 +15,21 @@
+       "verifiedWith": "Crossref",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.1109/ares.2013.52",
++      "title": "On the Practicability of Cold Boot Attacks",
++      "authors": [
++        "Michael Gruhn",
++        "Tilo Müller"
++      ],
++      "year": 2013,
++      "venue": "2013 International Conference on Availability, Reliability and Security",
++      "pages": "390-397",
++      "catalogId": "CL30659",
++      "citation": "Michael Gruhn and Tilo Müller, “On the Practicability of Cold Boot Attacks,” 2013 International Conference on Availability, Reliability and Security, 2013, pp. 390–397.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/ares.2013.52",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1109/securware.2010.42",
+       "title": "Applications of SAT Solvers to AES Key Recovery from Decayed Key Schedule Images",
+@@ -30,6 +45,20 @@
+       "verifiedWith": "Crossref",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.1007/978-3-642-05445-7_14",
++      "title": "An Improved Recovery Algorithm for Decayed AES Key Schedule Images",
++      "authors": [
++        "Alex Tsow"
++      ],
++      "year": 2009,
++      "venue": "Selected Areas in Cryptography, Lecture Notes in Computer Science",
++      "pages": "215-230",
++      "catalogId": "CL23402",
++      "citation": "Alex Tsow, “An Improved Recovery Algorithm for Decayed AES Key Schedule Images,” Selected Areas in Cryptography, Lecture Notes in Computer Science, 2009, pp. 215–230.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-05445-7_14",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1007/978-3-642-21554-4_4",
+       "title": "Cold Boot Key Recovery by Solving Polynomial Systems with Noise",
+@@ -59,6 +88,23 @@
+       "citation": "Itamar Zimerman, Eliya Nachmani and Lior Wolf, “Recovering AES Keys with a Deep Cold Boot Attack,” arXiv, 2021.",
+       "verifiedWith": "DataCite",
+       "checkedUtc": "2026-12-13"
++    },
++    {
++      "doi": "10.1109/hpca.2017.10",
++      "title": "Cold Boot Attacks are Still Hot: Security Analysis of Memory Scramblers in Modern Processors",
++      "authors": [
++        "Salessawi Ferede Yitbarek",
++        "Misiker Tadesse Aga",
++        "Reetuparna Das",
++        "Todd M. Austin"
++      ],
++      "year": 2017,
++      "venue": "2017 IEEE International Symposium on High Performance Computer Architecture (HPCA)",
++      "pages": "313-324",
++      "catalogId": "CL30663",
++      "citation": "Salessawi Ferede Yitbarek, Misiker Tadesse Aga, Reetuparna Das and Todd M. Austin, “Cold Boot Attacks are Still Hot: Security Analysis of Memory Scramblers in Modern Processors,” 2017 IEEE International Symposium on High Performance Computer Architecture (HPCA), 2017, pp. 313–324.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/hpca.2017.10",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/student-challenge.spec.ts b/e2e/student-challenge.spec.ts
+index 68a0b9e..ce5982e 100644
+--- a/e2e/student-challenge.spec.ts
++++ b/e2e/student-challenge.spec.ts
+@@ -43,7 +43,7 @@ test.describe('Python recovery Challenge', () => {
+     await expect(page.locator('#further-reading')).toBeVisible();
+     await expect(page.locator('main #further-reading')).toHaveCount(0);
+     await expect(page.locator('#further-reading h2')).toHaveText('Further reading');
+-    await expect(page.locator('#further-reading li')).toHaveCount(5);
++    await expect(page.locator('#further-reading li')).toHaveCount(8);
+     expect(pyodideRequests).toEqual([]);
+ 
+     for (const anchor of ['student-adversary', 'attack-challenge', 'challenge']) {
+diff --git a/index.html b/index.html
+index 4c055bd..e50d61b 100644
+--- a/index.html
++++ b/index.html
+@@ -468,9 +468,12 @@
+     <ul role="list">
+       <li><strong>Exhibit 1 · The expanded key, Challenge.</strong> National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197, update 1, 2023. <a href="https://doi.org/10.6028/nist.fips.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.fips.197-upd1</a>. Exhibit 1 · The expanded key: Sections 5.1–5.2 and Appendix A.1 define and exemplify the AES-128 key expansion used byte for byte by the first exhibit. Challenge: The standard defines the AES-128 key expansion. The page uses it to expand your key and check it against all 176 image bytes.</li>
+       <li><strong>Exhibit 2 · Decay, Exhibit 3 · Naive search, Exhibit 4 · One slice, Exhibit 7 · What defends, Challenge.</strong> J. Alex Halderman, Seth D. Schoen, Nadia Heninger, William Clarkson, William Paul, Joseph A. Calandrino, Ariel J. Feldman, Jacob Appelbaum and Edward W. Felten, “Lest We Remember: Cold Boot Attacks on Encryption Keys,” 17th USENIX Security Symposium, 2008, pp. 45–60. <a href="https://www.usenix.org/conference/17th-usenix-security-symposium/lest-we-remember-cold-boot-attacks-encryption-keys" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 2 · Decay: Sections 3 and 5.1 give the remanence observations, asymmetric error model and mixed-ground-state limits that bound the decay dial. Exhibit 3 · Naive search: Section 5.1 gives the combinatorial key-search example that the exact naive-search counter reproduces. Exhibit 4 · One slice: Section 5.2 develops the AES key-schedule redundancy that lets the slice search reject inconsistent byte candidates. Exhibit 7 · What defends: Section 8 separates screen lock, sleep, hibernation, full power-off and key-schedule caching countermeasures with their stated limits. Challenge: The paper recovers AES keys from a decayed image of the expanded key, with no plaintext or ciphertext. This game asks you to do the same on a toy image.</li>
++      <li><strong>Exhibit 2 · Decay.</strong> Michael Gruhn and Tilo Müller, “On the Practicability of Cold Boot Attacks,” 2013 International Conference on Availability, Reliability and Security, 2013, pp. 390–397. <a href="https://doi.org/10.1109/ares.2013.52" target="_blank" rel="noopener noreferrer">doi:10.1109/ares.2013.52</a>. Exhibit 2 · Decay: Re-tests the 2008 paper’s claims independently on 17 systems and system configurations: the DDR1 and DDR2 measurements largely agree with the original results, but the authors could not reproduce the attack against modern DDR3 chips, physical measurements that this lab’s decay model does not make.</li>
+       <li><strong>Exhibit 4 · One slice, Exhibit 6 · Many keys.</strong> Abdel Alim Kamal and Amr M. Youssef, “Applications of SAT Solvers to AES Key Recovery from Decayed Key Schedule Images,” 2010 Fourth International Conference on Emerging Security Information, Systems and Technologies, 2010, pp. 216–220. <a href="https://doi.org/10.1109/securware.2010.42" target="_blank" rel="noopener noreferrer">doi:10.1109/securware.2010.42</a>. Exhibit 4 · One slice: Sections III–IV encode the same decayed-schedule constraints for a SAT solver and report a distinct 10,000-trial recovery boundary. Exhibit 6 · Many keys: The experimental section reports recovery rates over 10,000 trials, useful context for interpreting this browser’s much smaller measured sample.</li>
++      <li><strong>Exhibit 5 · Full recovery.</strong> Alex Tsow, “An Improved Recovery Algorithm for Decayed AES Key Schedule Images,” Selected Areas in Cryptography, Lecture Notes in Computer Science, 2009, pp. 215–230. <a href="https://doi.org/10.1007/978-3-642-05445-7_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-05445-7_14</a>. Exhibit 5 · Full recovery: Presents an improved algorithm for the problem this exhibit solves, rebuilding the AES key from a decayed image of its key schedule.</li>
+       <li><strong>Exhibit 5 · Full recovery.</strong> Martin Albrecht and Carlos Cid, “Cold Boot Key Recovery by Solving Polynomial Systems with Noise,” Lecture Notes in Computer Science, 2011, pp. 57–72. <a href="https://doi.org/10.1007/978-3-642-21554-4_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-21554-4_4</a>. Exhibit 5 · Full recovery: Sections 2–4 formulate noisy AES-128 schedule recovery as weighted polynomial and mixed-integer optimization problems.</li>
+       <li><strong>Exhibit 5 · Full recovery.</strong> Itamar Zimerman, Eliya Nachmani and Lior Wolf, “Recovering AES Keys with a Deep Cold Boot Attack,” arXiv, 2021. <a href="https://doi.org/10.48550/arxiv.2106.04876" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2106.04876</a>. Exhibit 5 · Full recovery: Sections 3–5 combine learned error correction with constraint solving for AES-256 and test reverse-flip noise omitted by this one-way toy.</li>
++      <li><strong>Exhibit 7 · What defends.</strong> Salessawi Ferede Yitbarek, Misiker Tadesse Aga, Reetuparna Das and Todd M. Austin, “Cold Boot Attacks are Still Hot: Security Analysis of Memory Scramblers in Modern Processors,” 2017 IEEE International Symposium on High Performance Computer Architecture (HPCA), 2017, pp. 313–324. <a href="https://doi.org/10.1109/hpca.2017.10" target="_blank" rel="noopener noreferrer">doi:10.1109/hpca.2017.10</a>. Exhibit 7 · What defends: A 2017 study of memory scramblers: the DDR4 scramblers of 6th-generation Intel Core (Skylake) processors still did not give sufficient protection, a proof-of-concept cold boot attack extracted memory-resident AES keys, and the authors argue for low-overhead full memory encryption instead.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index f0b5ee8..c52a8d3 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -18,6 +18,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 2 · Decay: Sections 3 and 5.1 give the remanence observations, asymmetric error model and mixed-ground-state limits that bound the decay dial. Exhibit 3 · Naive search: Section 5.1 gives the combinatorial key-search example that the exact naive-search counter reproduces. Exhibit 4 · One slice: Section 5.2 develops the AES key-schedule redundancy that lets the slice search reject inconsistent byte candidates. Exhibit 7 · What defends: Section 8 separates screen lock, sleep, hibernation, full power-off and key-schedule caching countermeasures with their stated limits. Challenge: The paper recovers AES keys from a decayed image of the expanded key, with no plaintext or ciphertext. This game asks you to do the same on a toy image."
+   },
++  {
++    "label": "Exhibit 2 · Decay",
++    "citation": "Michael Gruhn and Tilo Müller, “On the Practicability of Cold Boot Attacks,” 2013 International Conference on Availability, Reliability and Security, 2013, pp. 390–397.",
++    "doi": "10.1109/ares.2013.52",
++    "catalogId": "CL30659",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 2 · Decay: Re-tests the 2008 paper’s claims independently on 17 systems and system configurations: the DDR1 and DDR2 measurements largely agree with the original results, but the authors could not reproduce the attack against modern DDR3 chips, physical measurements that this lab’s decay model does not make."
++  },
+   {
+     "label": "Exhibit 4 · One slice, Exhibit 6 · Many keys",
+     "citation": "Abdel Alim Kamal and Amr M. Youssef, “Applications of SAT Solvers to AES Key Recovery from Decayed Key Schedule Images,” 2010 Fourth International Conference on Emerging Security Information, Systems and Technologies, 2010, pp. 216–220.",
+@@ -26,6 +34,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 4 · One slice: Sections III–IV encode the same decayed-schedule constraints for a SAT solver and report a distinct 10,000-trial recovery boundary. Exhibit 6 · Many keys: The experimental section reports recovery rates over 10,000 trials, useful context for interpreting this browser’s much smaller measured sample."
+   },
++  {
++    "label": "Exhibit 5 · Full recovery",
++    "citation": "Alex Tsow, “An Improved Recovery Algorithm for Decayed AES Key Schedule Images,” Selected Areas in Cryptography, Lecture Notes in Computer Science, 2009, pp. 215–230.",
++    "doi": "10.1007/978-3-642-05445-7_14",
++    "catalogId": "CL23402",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 5 · Full recovery: Presents an improved algorithm for the problem this exhibit solves, rebuilding the AES key from a decayed image of its key schedule."
++  },
+   {
+     "label": "Exhibit 5 · Full recovery",
+     "citation": "Martin Albrecht and Carlos Cid, “Cold Boot Key Recovery by Solving Polynomial Systems with Noise,” Lecture Notes in Computer Science, 2011, pp. 57–72.",
+@@ -41,5 +57,13 @@
+     "catalogId": "ARX-2106.04876v1",
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 5 · Full recovery: Sections 3–5 combine learned error correction with constraint solving for AES-256 and test reverse-flip noise omitted by this one-way toy."
++  },
++  {
++    "label": "Exhibit 7 · What defends",
++    "citation": "Salessawi Ferede Yitbarek, Misiker Tadesse Aga, Reetuparna Das and Todd M. Austin, “Cold Boot Attacks are Still Hot: Security Analysis of Memory Scramblers in Modern Processors,” 2017 IEEE International Symposium on High Performance Computer Architecture (HPCA), 2017, pp. 313–324.",
++    "doi": "10.1109/hpca.2017.10",
++    "catalogId": "CL30663",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 7 · What defends: A 2017 study of memory scramblers: the DDR4 scramblers of 6th-generation Intel Core (Skylake) processors still did not give sufficient protection, a proof-of-concept cold boot attack extracted memory-resident AES keys, and the authors argue for low-overhead full memory encryption instead."
+   }
+ ]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 065e2e2..aba8d3e 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -10,9 +10,12 @@ const readme = readFileSync(resolve('README.md'), 'utf8');
+ /** In rendered order: the order in which the exhibits first use each source. */
+ const EXPECTED_DOIS = [
+   '10.6028/nist.fips.197-upd1',
++  '10.1109/ares.2013.52',
+   '10.1109/securware.2010.42',
++  '10.1007/978-3-642-05445-7_14',
+   '10.1007/978-3-642-21554-4_4',
+   '10.48550/arxiv.2106.04876',
++  '10.1109/hpca.2017.10',
+ ];
+ 
+ /** The exhibit names a Further reading label may use, in page order, and the tab each stands for. */
+@@ -37,10 +40,19 @@ function generatedBlock(text: string): string {
+ }
+ 
+ describe('Further reading data', () => {
+-  it('pins the four verified DOIs and one official no-DOI source', () => {
++  it('pins the seven verified DOIs and one official no-DOI source', () => {
+     expect(READING_LIST.flatMap((paper) => (paper.doi ? [paper.doi] : []))).toEqual(EXPECTED_DOIS);
+     expect(READING_LIST.filter((paper) => paper.officialSource).map((paper) => paper.catalogId)).toEqual(['TP040']);
+-    expect(READING_LIST.every((paper) => paper.checkedUtc === '2026-12-13')).toBe(true);
++    expect(READING_LIST.map((paper) => paper.checkedUtc)).toEqual([
++      '2026-12-13',
++      '2026-12-13',
++      '2026-12-23',
++      '2026-12-13',
++      '2026-12-23',
++      '2026-12-13',
++      '2026-12-13',
++      '2026-12-23',
++    ]);
+   });
+ 
+   it('names only real exhibits, covers every one, and gives each source use a specific reading note', () => {
+-- 
+2.43.0
+

@@ -1,0 +1,252 @@
+From 52beed9fad4a37c1d716123ba447f1b4a299b3f3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:42:40 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added:
+- 10.1515/tmmp-2016-0030 (Courtois, Song and Castellucci, 2016): weak-key
+  scan and brain-wallet password cracking on secp256k1; Exhibits 1-2 and
+  Safety boundaries.
+- 10.1145/3830454.3832700 (Baek et al., MnemonicHack, CCS 2026):
+  side-channel recovery of all BIP-39 words from a hardware wallet's
+  mnemonic check; Exhibits 3-5 and Safety boundaries.
+- 10.14722/ndss.2026.242854 (Jiang et al., CtPhishCapture, NDSS 2026):
+  measurement of credential-theft phishing against cryptocurrency
+  wallets; Safety boundaries.
+
+No entry removed. One record per new DOI added to
+docs/doi-verification.json, taken from OpenAlex. src/reading.test.ts and
+e2e/reading.spec.ts pin the list and now pin the eight entries. The README
+sentence that counted the list now says eight.
+
+Check run: node scripts/reading-sync.mjs check (8 entries; README.md and
+index.html match the data). npm test, the build and the browser specs
+were not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  5 +++-
+ docs/doi-verification.json | 60 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  9 ++++--
+ index.html                 |  3 ++
+ src/reading.json           | 24 +++++++++++++++
+ src/reading.test.ts        |  7 +++--
+ 6 files changed, 101 insertions(+), 7 deletions(-)
+
+diff --git a/README.md b/README.md
+index b22fa04..28c0843 100644
+--- a/README.md
++++ b/README.md
+@@ -32,7 +32,7 @@ The exhibits, in page order and under the numbers of the exhibit strip, are:
+ 7. **Stay safe** — the rules of self-custody: do not fund keys made here, never enter a real phrase into a website, every layer below the words can spend, and verify the intended address or phrase.
+ 8. **Challenge** — write `build_input()` in Python: read a fresh public phrase and the official word list, and return the phrase with a different last word that the checksum still accepts. The worked solution, which tries every last word, wins every game; a random different last word wins with probability `127/2047`.
+ 
+-After the exhibits, **Further reading** lists the five source records supporting the deterministic-wallet, BIP-32 leakage, BIP-39 checksum, and threshold-authorization boundaries, with verified DOI or official ePrint links.
++After the exhibits, **Further reading** lists the eight source records supporting the deterministic-wallet, BIP-32 leakage, BIP-39 checksum, and threshold-authorization boundaries, and the weak-key, hardware side-channel and wallet-phishing attacks behind the safety advice, with verified DOI or official ePrint links.
+ 
+ ## Challenge: change the last word and keep the checksum valid
+ 
+@@ -92,6 +92,9 @@ The research papers and specifications behind this lab: where each construction
+ - **Exhibit 6 — wallet concepts.** Gus Gutoski and Douglas Stebila, “Hierarchical Deterministic Bitcoin Wallets that Tolerate Key Leakage,” Lecture Notes in Computer Science, 2015, pp. 497–504. [doi:10.1007/978-3-662-47854-7_31](https://doi.org/10.1007/978-3-662-47854-7_31). Exhibit 6 — wallet concepts: The non-hardened relation shows how an xpub plus one matching child private key exposes its parent branch.
+ - **Exhibits 3–5 — BIP-39 and HD wallet, Challenge.** Jeroen van de Graaf and Renato Schiavinato Lopez, “DuraShare: BIP39-native secret sharing with full manual fallback,” IACR Cryptology ePrint Archive, Report 2026/2300, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/2300). Exhibits 3–5 — BIP-39 and HD wallet: The BIP-39 encoding discussion identifies the permitted entropy/checksum structure and treats the checksum as error detection rather than authentication. Challenge: It describes how BIP-39 turns 128 to 256 random bits into 12 to 24 words, each word standing for its number in a fixed list of 2,048 words.
+ - **Exhibit 6 — wallet concepts, Safety boundaries.** Rosario Gennaro, Steven Goldfeder and Arvind Narayanan, “Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security,” Lecture Notes in Computer Science, 2016, pp. 156–174. [doi:10.1007/978-3-319-39555-5_9](https://doi.org/10.1007/978-3-319-39555-5_9). Exhibit 6 — wallet concepts: The threshold protocol makes clear that deterministic derivation alone does not distribute signing authority. Safety boundaries: The wallet application discusses both compromise resistance and the availability cost of requiring a signing quorum.
++- **Exhibits 1–2 — key and address pipeline, Safety boundaries.** Nicolas Courtois, Guangyan Song and Ryan Castellucci, “Speed Optimizations in Bitcoin Key Recovery Attacks,” Tatra Mountains Mathematical Publications, vol. 67, no. 1, 2016, pp. 55–68. [doi:10.1515/tmmp-2016-0030](https://doi.org/10.1515/tmmp-2016-0030). Exhibits 1–2 — key and address pipeline: It benchmarks implementations of secp256k1, the curve that turns the private key into the public key in Exhibit 1, and its own faster implementation scans the Bitcoin blockchain for weak keys faster than any earlier one. Safety boundaries: The brain-wallet passwords it cracked show that a key made from a password instead of fresh random bytes is not secure in practice, even for quite complex passwords.
++- **Exhibits 3–5 — BIP-39 and HD wallet, Safety boundaries.** Jiwoo Baek, Daehyeon Bae, Gyusang Kim, Gilsang Ahn, Insup Lee, Sujin Park, Seokhie Hong and HeeSeok Kim, “MnemonicHack: Recovering the Master Seed from Bitcoin Hardware Wallets via Side-Channel Attacks,” Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security, 2026, pp. 1627–1639. [doi:10.1145/3830454.3832700](https://doi.org/10.1145/3830454.3832700). Exhibits 3–5 — BIP-39 and HD wallet: It shows that BIP-39's efficiency-oriented guidance for looking up words can lead to implementations whose execution varies with the secret word, and it recovers all 24 words of a Trezor One phrase from the electromagnetic leakage of the device's mnemonic integrity check, in most trials from a single trace. Safety boundaries: The hardware wallets this page recommends for real funds keep keys away from a compromised computer, but this attack needs only temporary physical access to the device and no change to its firmware.
++- **Safety boundaries.** Hui Jiang, Zhenrui Zhang, Xiang Li, Yan Li, Anpeng Zhou, Chenghui Wu, Man Hou, Jia Zhang and Zongpeng Li, “CtPhishCapture: Uncovering Credential-Theft-Based Phishing Scams Targeting Cryptocurrency Wallets,” Proceedings 2026 Network and Distributed System Security Symposium, 2026. [doi:10.14722/ndss.2026.242854](https://doi.org/10.14722/ndss.2026.242854). Safety boundaries: It measures credential-theft phishing against cryptocurrency wallets, in which websites and applications that mimic real wallets get victims to enter their wallet credentials so that attackers can move their funds; in a six-month deployment its detector found 5,138 such websites and 10,612 such applications, the kind of theft behind this page's rule never to enter a real seed phrase into a website.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 86ad3eb..15b561b 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-13",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json. The first four records were taken from the citations and the 13 December 2026 Crossref check already recorded in this repository; no new lookup was made for them. The records checked on 23 December 2026 were taken from OpenAlex, as each record's metadataSource says.",
+   "records": [
+     {
+       "doi": "10.1145/3319535.3354236",
+@@ -66,6 +66,64 @@
+       "citation": "Rosario Gennaro, Steven Goldfeder and Arvind Narayanan, “Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security,” Lecture Notes in Computer Science, 2016, pp. 156–174.",
+       "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+       "checkedUtc": "2026-12-13"
++    },
++    {
++      "doi": "10.1515/tmmp-2016-0030",
++      "title": "Speed Optimizations in Bitcoin Key Recovery Attacks",
++      "authors": [
++        "Nicolas Courtois",
++        "Guangyan Song",
++        "Ryan Castellucci"
++      ],
++      "year": 2016,
++      "venue": "Tatra Mountains Mathematical Publications",
++      "pages": "55-68",
++      "catalogId": "EP2016-0103",
++      "citation": "Nicolas Courtois, Guangyan Song and Ryan Castellucci, “Speed Optimizations in Bitcoin Key Recovery Attacks,” Tatra Mountains Mathematical Publications, vol. 67, no. 1, 2016, pp. 55–68.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1515/tmmp-2016-0030",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/3830454.3832700",
++      "title": "MnemonicHack: Recovering the Master Seed from Bitcoin Hardware Wallets via Side-Channel Attacks",
++      "authors": [
++        "Jiwoo Baek",
++        "Daehyeon Bae",
++        "Gyusang Kim",
++        "Gilsang Ahn",
++        "Insup Lee",
++        "Sujin Park",
++        "Seokhie Hong",
++        "HeeSeok Kim"
++      ],
++      "year": 2026,
++      "venue": "Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security",
++      "pages": "1627-1639",
++      "catalogId": "CL19697",
++      "citation": "Jiwoo Baek, Daehyeon Bae, Gyusang Kim, Gilsang Ahn, Insup Lee, Sujin Park, Seokhie Hong and HeeSeok Kim, “MnemonicHack: Recovering the Master Seed from Bitcoin Hardware Wallets via Side-Channel Attacks,” Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security, 2026, pp. 1627–1639.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3830454.3832700",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.14722/ndss.2026.242854",
++      "title": "CtPhishCapture: Uncovering Credential-Theft-Based Phishing Scams Targeting Cryptocurrency Wallets",
++      "authors": [
++        "Hui Jiang",
++        "Zhenrui Zhang",
++        "Xiang Li",
++        "Yan Li",
++        "Anpeng Zhou",
++        "Chenghui Wu",
++        "Man Hou",
++        "Jia Zhang",
++        "Zongpeng Li"
++      ],
++      "year": 2026,
++      "venue": "Proceedings 2026 Network and Distributed System Security Symposium",
++      "catalogId": "CL11496",
++      "citation": "Hui Jiang, Zhenrui Zhang, Xiang Li, Yan Li, Anpeng Zhou, Chenghui Wu, Man Hou, Jia Zhang and Zongpeng Li, “CtPhishCapture: Uncovering Credential-Theft-Based Phishing Scams Targeting Cryptocurrency Wallets,” Proceedings 2026 Network and Distributed System Security Symposium, 2026.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2026.242854",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index b7ead07..97036ed 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -5,6 +5,9 @@ const DOIS = [
+   '10.1145/3460120.3484807',
+   '10.1007/978-3-662-47854-7_31',
+   '10.1007/978-3-319-39555-5_9',
++  '10.1515/tmmp-2016-0030',
++  '10.1145/3830454.3832700',
++  '10.14722/ndss.2026.242854',
+ ];
+ 
+ test('Further reading is visible outside main with pinned matching links', async ({ page }) => {
+@@ -13,7 +16,7 @@ test('Further reading is visible outside main with pinned matching links', async
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+   expect(await section.evaluate((node) => node.closest('main') === null)).toBe(true);
+   const links = section.locator('a');
+-  await expect(links).toHaveCount(5);
++  await expect(links).toHaveCount(8);
+   for (let index = 0; index < DOIS.length; index += 1) {
+     const link = links.nth(index < 3 ? index : index + 1);
+     await expect(link).toHaveText(`doi:${DOIS[index]}`);
+@@ -21,13 +24,13 @@ test('Further reading is visible outside main with pinned matching links', async
+   }
+   await expect(links.nth(3)).toHaveText('Official source (no DOI)');
+   await expect(links.nth(3)).toHaveAttribute('href', 'https://eprint.iacr.org/2026/2300');
+-  await expect(section.locator('ul > li')).toHaveCount(5);
++  await expect(section.locator('ul > li')).toHaveCount(8);
+ });
+ 
+ test('Further reading remains visible when a Challenge deep link is active', async ({ page }) => {
+   await page.goto('./#challenge');
+   await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+   await expect(page.locator('#further-reading')).toBeVisible();
+-  await expect(page.locator('#further-reading ul > li')).toHaveCount(5);
++  await expect(page.locator('#further-reading ul > li')).toHaveCount(8);
+   await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+ });
+diff --git a/index.html b/index.html
+index 9c432a3..d7069d0 100644
+--- a/index.html
++++ b/index.html
+@@ -150,6 +150,9 @@
+       <li><strong>Exhibit 6 — wallet concepts.</strong> Gus Gutoski and Douglas Stebila, “Hierarchical Deterministic Bitcoin Wallets that Tolerate Key Leakage,” Lecture Notes in Computer Science, 2015, pp. 497–504. <a href="https://doi.org/10.1007/978-3-662-47854-7_31" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-47854-7_31</a>. Exhibit 6 — wallet concepts: The non-hardened relation shows how an xpub plus one matching child private key exposes its parent branch.</li>
+       <li><strong>Exhibits 3–5 — BIP-39 and HD wallet, Challenge.</strong> Jeroen van de Graaf and Renato Schiavinato Lopez, “DuraShare: BIP39-native secret sharing with full manual fallback,” IACR Cryptology ePrint Archive, Report 2026/2300, 2026. <a href="https://eprint.iacr.org/2026/2300" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibits 3–5 — BIP-39 and HD wallet: The BIP-39 encoding discussion identifies the permitted entropy/checksum structure and treats the checksum as error detection rather than authentication. Challenge: It describes how BIP-39 turns 128 to 256 random bits into 12 to 24 words, each word standing for its number in a fixed list of 2,048 words.</li>
+       <li><strong>Exhibit 6 — wallet concepts, Safety boundaries.</strong> Rosario Gennaro, Steven Goldfeder and Arvind Narayanan, “Threshold-Optimal DSA/ECDSA Signatures and an Application to Bitcoin Wallet Security,” Lecture Notes in Computer Science, 2016, pp. 156–174. <a href="https://doi.org/10.1007/978-3-319-39555-5_9" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-39555-5_9</a>. Exhibit 6 — wallet concepts: The threshold protocol makes clear that deterministic derivation alone does not distribute signing authority. Safety boundaries: The wallet application discusses both compromise resistance and the availability cost of requiring a signing quorum.</li>
++      <li><strong>Exhibits 1–2 — key and address pipeline, Safety boundaries.</strong> Nicolas Courtois, Guangyan Song and Ryan Castellucci, “Speed Optimizations in Bitcoin Key Recovery Attacks,” Tatra Mountains Mathematical Publications, vol. 67, no. 1, 2016, pp. 55–68. <a href="https://doi.org/10.1515/tmmp-2016-0030" target="_blank" rel="noopener noreferrer">doi:10.1515/tmmp-2016-0030</a>. Exhibits 1–2 — key and address pipeline: It benchmarks implementations of secp256k1, the curve that turns the private key into the public key in Exhibit 1, and its own faster implementation scans the Bitcoin blockchain for weak keys faster than any earlier one. Safety boundaries: The brain-wallet passwords it cracked show that a key made from a password instead of fresh random bytes is not secure in practice, even for quite complex passwords.</li>
++      <li><strong>Exhibits 3–5 — BIP-39 and HD wallet, Safety boundaries.</strong> Jiwoo Baek, Daehyeon Bae, Gyusang Kim, Gilsang Ahn, Insup Lee, Sujin Park, Seokhie Hong and HeeSeok Kim, “MnemonicHack: Recovering the Master Seed from Bitcoin Hardware Wallets via Side-Channel Attacks,” Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security, 2026, pp. 1627–1639. <a href="https://doi.org/10.1145/3830454.3832700" target="_blank" rel="noopener noreferrer">doi:10.1145/3830454.3832700</a>. Exhibits 3–5 — BIP-39 and HD wallet: It shows that BIP-39&#39;s efficiency-oriented guidance for looking up words can lead to implementations whose execution varies with the secret word, and it recovers all 24 words of a Trezor One phrase from the electromagnetic leakage of the device&#39;s mnemonic integrity check, in most trials from a single trace. Safety boundaries: The hardware wallets this page recommends for real funds keep keys away from a compromised computer, but this attack needs only temporary physical access to the device and no change to its firmware.</li>
++      <li><strong>Safety boundaries.</strong> Hui Jiang, Zhenrui Zhang, Xiang Li, Yan Li, Anpeng Zhou, Chenghui Wu, Man Hou, Jia Zhang and Zongpeng Li, “CtPhishCapture: Uncovering Credential-Theft-Based Phishing Scams Targeting Cryptocurrency Wallets,” Proceedings 2026 Network and Distributed System Security Symposium, 2026. <a href="https://doi.org/10.14722/ndss.2026.242854" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2026.242854</a>. Safety boundaries: It measures credential-theft phishing against cryptocurrency wallets, in which websites and applications that mimic real wallets get victims to enter their wallet credentials so that attackers can move their funds; in a six-month deployment its detector found 5,138 such websites and 10,612 such applications, the kind of theft behind this page&#39;s rule never to enter a real seed phrase into a website.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index e6a4fc5..d7c1b24 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -41,5 +41,29 @@
+     "catalogId": "CL4252",
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 6 — wallet concepts: The threshold protocol makes clear that deterministic derivation alone does not distribute signing authority. Safety boundaries: The wallet application discusses both compromise resistance and the availability cost of requiring a signing quorum."
++  },
++  {
++    "label": "Exhibits 1–2 — key and address pipeline, Safety boundaries",
++    "citation": "Nicolas Courtois, Guangyan Song and Ryan Castellucci, “Speed Optimizations in Bitcoin Key Recovery Attacks,” Tatra Mountains Mathematical Publications, vol. 67, no. 1, 2016, pp. 55–68.",
++    "doi": "10.1515/tmmp-2016-0030",
++    "catalogId": "EP2016-0103",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibits 1–2 — key and address pipeline: It benchmarks implementations of secp256k1, the curve that turns the private key into the public key in Exhibit 1, and its own faster implementation scans the Bitcoin blockchain for weak keys faster than any earlier one. Safety boundaries: The brain-wallet passwords it cracked show that a key made from a password instead of fresh random bytes is not secure in practice, even for quite complex passwords."
++  },
++  {
++    "label": "Exhibits 3–5 — BIP-39 and HD wallet, Safety boundaries",
++    "citation": "Jiwoo Baek, Daehyeon Bae, Gyusang Kim, Gilsang Ahn, Insup Lee, Sujin Park, Seokhie Hong and HeeSeok Kim, “MnemonicHack: Recovering the Master Seed from Bitcoin Hardware Wallets via Side-Channel Attacks,” Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security, 2026, pp. 1627–1639.",
++    "doi": "10.1145/3830454.3832700",
++    "catalogId": "CL19697",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibits 3–5 — BIP-39 and HD wallet: It shows that BIP-39's efficiency-oriented guidance for looking up words can lead to implementations whose execution varies with the secret word, and it recovers all 24 words of a Trezor One phrase from the electromagnetic leakage of the device's mnemonic integrity check, in most trials from a single trace. Safety boundaries: The hardware wallets this page recommends for real funds keep keys away from a compromised computer, but this attack needs only temporary physical access to the device and no change to its firmware."
++  },
++  {
++    "label": "Safety boundaries",
++    "citation": "Hui Jiang, Zhenrui Zhang, Xiang Li, Yan Li, Anpeng Zhou, Chenghui Wu, Man Hou, Jia Zhang and Zongpeng Li, “CtPhishCapture: Uncovering Credential-Theft-Based Phishing Scams Targeting Cryptocurrency Wallets,” Proceedings 2026 Network and Distributed System Security Symposium, 2026.",
++    "doi": "10.14722/ndss.2026.242854",
++    "catalogId": "CL11496",
++    "checkedUtc": "2026-12-23",
++    "note": "Safety boundaries: It measures credential-theft phishing against cryptocurrency wallets, in which websites and applications that mimic real wallets get victims to enter their wallet credentials so that attackers can move their funds; in a six-month deployment its detector found 5,138 such websites and 10,612 such applications, the kind of theft behind this page's rule never to enter a real seed phrase into a website."
+   }
+ ]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 3f98de4..29a23e4 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -21,16 +21,19 @@ const markup = page.slice(
+ );
+ 
+ describe('Further reading data', () => {
+-  it('pins the four verified DOIs and one official no-DOI source in order', () => {
++  it('pins the seven verified DOIs and one official no-DOI source in order', () => {
+     expect(READING_LIST.map((record) => record.doi ?? record.officialSource)).toEqual([
+       '10.1145/3319535.3354236',
+       '10.1145/3460120.3484807',
+       '10.1007/978-3-662-47854-7_31',
+       'https://eprint.iacr.org/2026/2300',
+       '10.1007/978-3-319-39555-5_9',
++      '10.1515/tmmp-2016-0030',
++      '10.1145/3830454.3832700',
++      '10.14722/ndss.2026.242854',
+     ]);
+     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
+-      'EP2019-0698', 'EP2021-1287', 'EP2014-0998', 'CL2611', 'CL4252',
++      'EP2019-0698', 'EP2021-1287', 'EP2014-0998', 'CL2611', 'CL4252', 'EP2016-0103', 'CL19697', 'CL11496',
+     ]);
+   });
+ 
+-- 
+2.43.0
+

@@ -1,0 +1,158 @@
+From e2f1dc53bc29af1164231dbe89c4ed60a0989269 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:53:52 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex for title, year and first
+author; notes limited to what the abstract or title supports):
+- 10.1007/978-3-642-23822-2_27 Ulrich et al., Investigating the OpenPGP
+  Web of Trust (ESORICS 2011): study of the deployed Web of Trust.
+- 10.1007/978-3-319-24174-6_22 Barenghi et al., Challenging the
+  Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof? (ESORICS 2015):
+  attack analysis of compromised keypairs in the Web of Trust.
+- 10.1186/s13174-018-0082-7 Wolf and Gonzalez Quiroga, curated
+  Web-of-Trust in Debian (JISA 2018): deployed curated Web of Trust,
+  set against PKI.
+
+No entries removed. Verification records added to
+docs/doi-verification.json with OpenAlex as the metadata source.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and
+index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 49 ++++++++++++++++++++++++++++++++++++++
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++++
+ 4 files changed, 79 insertions(+)
+
+diff --git a/README.md b/README.md
+index 0cdbc97..6dd8a19 100644
+--- a/README.md
++++ b/README.md
+@@ -57,6 +57,9 @@ Unit coverage checks delayed delivery, copy isolation, forged signatures, wrong-
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **OpenPGP format reference.** P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. [doi:10.17487/RFC9580](https://doi.org/10.17487/RFC9580). The OpenPGP format specification for comparison with the lab’s abstract trust graph.
++- **Study of the OpenPGP Web of Trust.** A. Ulrich, R. Holz, P. Hauck, G. Carle. Investigating the OpenPGP Web of Trust. Computer Security – ESORICS 2011, Springer, 2011. [doi:10.1007/978-3-642-23822-2_27](https://doi.org/10.1007/978-3-642-23822-2_27). Investigates the OpenPGP Web of Trust itself, the deployed network that this lab’s small keyring models.
++- **Compromised keys in the Web of Trust.** A. Barenghi, A. Di Federico, G. Pelosi, S. Sanfilippo. Challenging the Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof? Computer Security – ESORICS 2015, Springer, 2015. [doi:10.1007/978-3-319-24174-6_22](https://doi.org/10.1007/978-3-319-24174-6_22). Analyses a threat model built on compromising OpenPGP keypairs and estimates that, although few weak keypairs turn up in the global key repository, about 70% of the Web-of-Trust strong set is potentially affected under its assumptions; the lab’s forged Alice → Stranger certification fails only because the forger lacks Alice’s private key.
++- **Curated Web of Trust in Debian.** G. Wolf, V. González Quiroga. Insights on the large-scale deployment of a curated Web-of-Trust: the Debian project’s cryptographic keyring. Journal of Internet Services and Applications 9(1):11, Springer, 2018. [doi:10.1186/s13174-018-0082-7](https://doi.org/10.1186/s13174-018-0082-7). Explains why the Debian project authenticates its participants with a curated Web of Trust, since centralized PKI did not fit its flat organization and the plain OpenPGP Web of Trust was insufficient by itself: a real-world answer to this lab’s Web of Trust versus PKI comparison.
+ - **Ed25519 primitive.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The signature-function reference for the model’s key certifications.
+ - **JWK thumbprints.** M. Jones, N. Sakimura. JSON Web Key (JWK) Thumbprint. RFC 7638, RFC Editor, 2015. [doi:10.17487/RFC7638](https://doi.org/10.17487/RFC7638). Defines the canonical public-key thumbprint used by the model’s certification signatures. The abbreviated identifiers on screen remain display labels.
+ - **Ed25519 JWK representation.** I. Liusvaara. CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE). RFC 8037, RFC Editor, 2017. [doi:10.17487/RFC8037](https://doi.org/10.17487/RFC8037). Defines the OKP public-key members used to represent Ed25519 keys and compute their JWK thumbprints.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index e641637..a8c783f 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -97,6 +97,55 @@
+       "editionNote": "February 3, 2023 final edition. The NIST publication page lists potential updates dated December 18, 2026; this bibliography does not assert FIPS validation.",
+       "catalogRowAtCheck": 35053,
+       "catalogIdentityStatus": "Previously verified exact-DOI catalog identity retained; the catalog was not independently re-reviewed in this batch."
++    },
++    {
++      "doi": "10.1007/978-3-642-23822-2_27",
++      "title": "Investigating the OpenPGP Web of Trust",
++      "authors": [
++        "A. Ulrich",
++        "R. Holz",
++        "P. Hauck",
++        "G. Carle"
++      ],
++      "year": 2011,
++      "venue": "Computer Security – ESORICS 2011 (Lecture Notes in Computer Science), pp. 489–507",
++      "publisher": "Springer Science+Business Media",
++      "citation": "A. Ulrich, R. Holz, P. Hauck, G. Carle. Investigating the OpenPGP Web of Trust. Computer Security – ESORICS 2011, Springer, 2011.",
++      "catalogId": "CL19352",
++      "checkedUtc": "2026-12-23T20:53:34.857301+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-23822-2_27"
++    },
++    {
++      "doi": "10.1007/978-3-319-24174-6_22",
++      "title": "Challenging the Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof?",
++      "authors": [
++        "A. Barenghi",
++        "A. Di Federico",
++        "G. Pelosi",
++        "S. Sanfilippo"
++      ],
++      "year": 2015,
++      "venue": "Computer Security – ESORICS 2015 (Lecture Notes in Computer Science), pp. 429–446",
++      "publisher": "Springer Science+Business Media",
++      "citation": "A. Barenghi, A. Di Federico, G. Pelosi, S. Sanfilippo. Challenging the Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof? Computer Security – ESORICS 2015, Springer, 2015.",
++      "catalogId": "CL19108",
++      "checkedUtc": "2026-12-23T20:53:34.857301+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-24174-6_22"
++    },
++    {
++      "doi": "10.1186/s13174-018-0082-7",
++      "title": "Insights on the large-scale deployment of a curated Web-of-Trust: the Debian project’s cryptographic keyring",
++      "authors": [
++        "G. Wolf",
++        "V. González Quiroga"
++      ],
++      "year": 2018,
++      "venue": "Journal of Internet Services and Applications 9(1):11",
++      "publisher": "Springer Science+Business Media",
++      "citation": "G. Wolf, V. González Quiroga. Insights on the large-scale deployment of a curated Web-of-Trust: the Debian project’s cryptographic keyring. Journal of Internet Services and Applications 9(1):11, Springer, 2018.",
++      "catalogId": "CM1070",
++      "checkedUtc": "2026-12-23T20:53:34.857301+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1186/s13174-018-0082-7"
+     }
+   ],
+   "enrichmentScope": "Add directly relevant key-serialization and signature implementation references to Web of Trust; preserve prior citations, application behavior and rollout acceptance states."
+diff --git a/index.html b/index.html
+index 96802bf..b96d3f7 100644
+--- a/index.html
++++ b/index.html
+@@ -162,6 +162,9 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>OpenPGP format reference.</strong> P. Wouters (ed.), D. Huigens, J. Winter, Y. Niibe. OpenPGP. RFC 9580, 2024. <a href="https://doi.org/10.17487/RFC9580" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9580</a>. The OpenPGP format specification for comparison with the lab’s abstract trust graph.</li>
++      <li><strong>Study of the OpenPGP Web of Trust.</strong> A. Ulrich, R. Holz, P. Hauck, G. Carle. Investigating the OpenPGP Web of Trust. Computer Security – ESORICS 2011, Springer, 2011. <a href="https://doi.org/10.1007/978-3-642-23822-2_27" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-23822-2_27</a>. Investigates the OpenPGP Web of Trust itself, the deployed network that this lab’s small keyring models.</li>
++      <li><strong>Compromised keys in the Web of Trust.</strong> A. Barenghi, A. Di Federico, G. Pelosi, S. Sanfilippo. Challenging the Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof? Computer Security – ESORICS 2015, Springer, 2015. <a href="https://doi.org/10.1007/978-3-319-24174-6_22" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-24174-6_22</a>. Analyses a threat model built on compromising OpenPGP keypairs and estimates that, although few weak keypairs turn up in the global key repository, about 70% of the Web-of-Trust strong set is potentially affected under its assumptions; the lab’s forged Alice → Stranger certification fails only because the forger lacks Alice’s private key.</li>
++      <li><strong>Curated Web of Trust in Debian.</strong> G. Wolf, V. González Quiroga. Insights on the large-scale deployment of a curated Web-of-Trust: the Debian project’s cryptographic keyring. Journal of Internet Services and Applications 9(1):11, Springer, 2018. <a href="https://doi.org/10.1186/s13174-018-0082-7" target="_blank" rel="noopener noreferrer">doi:10.1186/s13174-018-0082-7</a>. Explains why the Debian project authenticates its participants with a curated Web of Trust, since centralized PKI did not fit its flat organization and the plain OpenPGP Web of Trust was insufficient by itself: a real-world answer to this lab’s Web of Trust versus PKI comparison.</li>
+       <li><strong>Ed25519 primitive.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The signature-function reference for the model’s key certifications.</li>
+       <li><strong>JWK thumbprints.</strong> M. Jones, N. Sakimura. JSON Web Key (JWK) Thumbprint. RFC 7638, RFC Editor, 2015. <a href="https://doi.org/10.17487/RFC7638" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7638</a>. Defines the canonical public-key thumbprint used by the model’s certification signatures. The abbreviated identifiers on screen remain display labels.</li>
+       <li><strong>Ed25519 JWK representation.</strong> I. Liusvaara. CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE). RFC 8037, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8037" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8037</a>. Defines the OKP public-key members used to represent Ed25519 keys and compute their JWK thumbprints.</li>
+diff --git a/src/reading.json b/src/reading.json
+index 2226cf9..8bf3bc3 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,30 @@
+     "label": "OpenPGP format reference",
+     "note": "The OpenPGP format specification for comparison with the lab’s abstract trust graph."
+   },
++  {
++    "label": "Study of the OpenPGP Web of Trust",
++    "citation": "A. Ulrich, R. Holz, P. Hauck, G. Carle. Investigating the OpenPGP Web of Trust. Computer Security – ESORICS 2011, Springer, 2011.",
++    "doi": "10.1007/978-3-642-23822-2_27",
++    "catalogId": "CL19352",
++    "checkedUtc": "2026-12-23",
++    "note": "Investigates the OpenPGP Web of Trust itself, the deployed network that this lab’s small keyring models."
++  },
++  {
++    "label": "Compromised keys in the Web of Trust",
++    "citation": "A. Barenghi, A. Di Federico, G. Pelosi, S. Sanfilippo. Challenging the Trustworthiness of PGP: Is the Web-of-Trust Tear-Proof? Computer Security – ESORICS 2015, Springer, 2015.",
++    "doi": "10.1007/978-3-319-24174-6_22",
++    "catalogId": "CL19108",
++    "checkedUtc": "2026-12-23",
++    "note": "Analyses a threat model built on compromising OpenPGP keypairs and estimates that, although few weak keypairs turn up in the global key repository, about 70% of the Web-of-Trust strong set is potentially affected under its assumptions; the lab’s forged Alice → Stranger certification fails only because the forger lacks Alice’s private key."
++  },
++  {
++    "label": "Curated Web of Trust in Debian",
++    "citation": "G. Wolf, V. González Quiroga. Insights on the large-scale deployment of a curated Web-of-Trust: the Debian project’s cryptographic keyring. Journal of Internet Services and Applications 9(1):11, Springer, 2018.",
++    "doi": "10.1186/s13174-018-0082-7",
++    "catalogId": "CM1070",
++    "checkedUtc": "2026-12-23",
++    "note": "Explains why the Debian project authenticates its participants with a curated Web of Trust, since centralized PKI did not fit its flat organization and the plain OpenPGP Web of Trust was insufficient by itself: a real-world answer to this lab’s Web of Trust versus PKI comparison."
++  },
+   {
+     "label": "Ed25519 primitive",
+     "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+-- 
+2.43.0
+

@@ -1,0 +1,241 @@
+From 8d5b53d741f52ccffdfe0dafd1f3d9cd83c1fcd6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:38:04 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex on 2026-12-23):
+- 10.1007/3-540-44750-4_1 Preneel and van Oorschot, MDx-MAC (CRYPTO '95):
+  shows secret-prefix, secret-suffix and envelope MACs unsatisfactory
+  (Exhibit 2, Challenge).
+- 10.1145/1455526.1455530 Crosby, Wallach and Riedi, remote timing
+  attacks (TISSEC 2009): timing side channel behind Exhibit 3's
+  early-exit rule.
+- 10.1007/978-3-032-25333-0_4 Zhang, Li, Gao and Wang, 37-step SHA-256
+  collision attacks (EUROCRYPT 2026): the paper the Reduced-step SHA-2
+  block cites.
+
+No entry removed. docs/doi-verification.json has a record for each new
+DOI. The reading tests that pin the list (src/__tests__/reading.test.ts,
+e2e/reading.spec.ts) now pin the new list, and the root README's
+Primary Sources sentence names the eight sources.
+
+Check run: node scripts/reading-sync.mjs write, then check (8 entries;
+README.md and index.html match the data). npm test, build and browser
+tests not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                     |  2 +-
+ demos/babel-hash/README.md                    |  3 ++
+ demos/babel-hash/e2e/reading.spec.ts          |  3 ++
+ demos/babel-hash/index.html                   |  3 ++
+ .../babel-hash/src/__tests__/reading.test.ts  |  7 ++-
+ demos/babel-hash/src/reading.json             | 24 +++++++++
+ docs/doi-verification.json                    | 50 ++++++++++++++++++-
+ 7 files changed, 88 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index a4f2621..37fb51d 100644
+--- a/README.md
++++ b/README.md
+@@ -139,4 +139,4 @@ in [docs/attack-challenge.md](docs/attack-challenge.md).
+ ## Primary Sources
+ 
+ The live Further reading section and the [demo README](./demos/babel-hash/README.md#further-reading)
+-list the same five sources by exhibit, both written from `demos/babel-hash/src/reading.json`: FIPS 180-4 ([doi:10.6028/nist.fips.180-4](https://doi.org/10.6028/nist.fips.180-4)), FIPS 202 ([doi:10.6028/nist.fips.202](https://doi.org/10.6028/nist.fips.202)), Dodis–Ristenpart–Shrimpton ([doi:10.1007/978-3-642-01001-9_22](https://doi.org/10.1007/978-3-642-01001-9_22)), Bellare ([doi:10.1007/s00145-014-9185-x](https://doi.org/10.1007/s00145-014-9185-x)), and Li et al. ([ePrint 2026/1120, no DOI](https://eprint.iacr.org/2026/1120)).
++list the same eight sources by exhibit, both written from `demos/babel-hash/src/reading.json`: FIPS 180-4 ([doi:10.6028/nist.fips.180-4](https://doi.org/10.6028/nist.fips.180-4)), FIPS 202 ([doi:10.6028/nist.fips.202](https://doi.org/10.6028/nist.fips.202)), Preneel–van Oorschot ([doi:10.1007/3-540-44750-4_1](https://doi.org/10.1007/3-540-44750-4_1)), Dodis–Ristenpart–Shrimpton ([doi:10.1007/978-3-642-01001-9_22](https://doi.org/10.1007/978-3-642-01001-9_22)), Bellare ([doi:10.1007/s00145-014-9185-x](https://doi.org/10.1007/s00145-014-9185-x)), Crosby–Wallach–Riedi ([doi:10.1145/1455526.1455530](https://doi.org/10.1145/1455526.1455530)), Zhang et al. ([doi:10.1007/978-3-032-25333-0_4](https://doi.org/10.1007/978-3-032-25333-0_4)), and Li et al. ([ePrint 2026/1120, no DOI](https://eprint.iacr.org/2026/1120)).
+diff --git a/demos/babel-hash/README.md b/demos/babel-hash/README.md
+index 2d5df93..af001c3 100644
+--- a/demos/babel-hash/README.md
++++ b/demos/babel-hash/README.md
+@@ -64,8 +64,11 @@ The research papers and specifications behind this lab: where each construction
+ 
+ - **Exhibit 1 — avalanche and constructions, Exhibit 2 — length extension, Challenge.** National Institute of Standards and Technology (US), “Secure hash standard,” Federal Information Processing Standards Publication 180-4, 2015. [doi:10.6028/nist.fips.180-4](https://doi.org/10.6028/nist.fips.180-4). Exhibit 1 — avalanche and constructions: Sections 5–6 specify the padding, schedule and compression steps behind the SHA-256 bit-diffusion display. Exhibit 2 — length extension: The padding and preprocessing sections specify the strengthened padding that the forged message reconstructs. Challenge: Defines the SHA-256 padding and the hash value, which is the final hash state. The forgery in this Challenge continues from that state.
+ - **Exhibit 1 — avalanche and constructions.** National Institute of Standards and Technology (US), “SHA-3 standard: Permutation-based hash and extendable-output functions,” Federal Information Processing Standards Publication 202, 2015. [doi:10.6028/nist.fips.202](https://doi.org/10.6028/nist.fips.202). Exhibit 1 — avalanche and constructions: Algorithm 8 and Sections 5–6 define SHA3-256’s sponge parameters and domain suffix used by the comparison.
++- **Exhibit 2 — length extension, Challenge.** Bart Preneel and Paul C. van Oorschot, “MDx-MAC and Building Fast MACs from Hash Functions,” Advances in Cryptology — CRYPTO ’95, Lecture Notes in Computer Science, vol. 963, 1995, pp. 1–14. [doi:10.1007/3-540-44750-4_1](https://doi.org/10.1007/3-540-44750-4_1). Exhibit 2 — length extension: Shows that the secret-prefix, secret-suffix and envelope methods of building a MAC from a hash function are unsatisfactory, and describes a forgery attack that applies to all iterated MACs. Challenge: The secret-prefix method it examines is the SHA-256(secret || message) tag of the two prefix-MAC games.
+ - **Exhibit 2 — length extension, Challenge.** Yevgeniy Dodis, Thomas Ristenpart and Thomas Shrimpton, “Salvaging Merkle-Damgård for Practical Applications,” Lecture Notes in Computer Science, 2009, pp. 371–388. [doi:10.1007/978-3-642-01001-9_22](https://doi.org/10.1007/978-3-642-01001-9_22). Exhibit 2 — length extension: The introduction isolates the secret-prefix extension problem and distinguishes it from collision resistance. Challenge: Discusses the secret-prefix construction, hash(secret || message), that the two SHA-256 games use.
+ - **Exhibit 3 — HMAC control, Challenge.** Mihir Bellare, “New Proofs for NMAC and HMAC: Security without Collision Resistance,” Journal of Cryptology, 28(4), 2015, pp. 844–878. [doi:10.1007/s00145-014-9185-x](https://doi.org/10.1007/s00145-014-9185-x). Exhibit 3 — HMAC control: Section 1 and the security analyses explain the nested keyed construction and the conditional scope of its guarantee. Challenge: Gives the security result for HMAC that makes it the control here. A run with no wins shows only that this program fails; it is not a proof.
++- **Exhibit 3 — HMAC control.** Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, 12(3), 2009, pp. 1–29. [doi:10.1145/1455526.1455530](https://doi.org/10.1145/1455526.1455530). Exhibit 3 — HMAC control: Measures how precisely an attacker can time a server’s responses: 15–100 μs across the Internet and as good as 100 ns over a local network. This tab’s rule that tag verification must avoid secret-dependent early exits guards against that kind of repeatable timing oracle.
++- **Reduced-step SHA-2 research.** Zhuolong Zhang, Muzhou Li, Lei Gao and Meiqin Wang, “Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search,” Advances in Cryptology – EUROCRYPT 2026, Lecture Notes in Computer Science, 2026, pp. 91–120. [doi:10.1007/978-3-032-25333-0_4](https://doi.org/10.1007/978-3-032-25333-0_4). Reduced-step SHA-2 research: The published EUROCRYPT 2026 paper behind this block’s 37-step SHA-256 collision attacks, reached with an improved trail search. Full SHA-256 has 64 steps, so the result is not a full-round collision.
+ - **Reduced-step SHA-2 research.** Yingxin Li, Zhuolong Zhang, Muzhou Li, Fukang Liu, Haifeng Qian and Jinwei Zhu, “Pushing Collision Attacks on SHA-2 to 39 Steps,” Cryptology ePrint Archive, Report 2026/1120, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/1120). Reduced-step SHA-2 research: The introduction, comparison table and attack-analysis sections separate the reduced-step work factors from the supplied 36-step pair and from full SHA-256.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/demos/babel-hash/e2e/reading.spec.ts b/demos/babel-hash/e2e/reading.spec.ts
+index c87e834..552b770 100644
+--- a/demos/babel-hash/e2e/reading.spec.ts
++++ b/demos/babel-hash/e2e/reading.spec.ts
+@@ -3,8 +3,11 @@ import { expect, test } from '@playwright/test';
+ const links = [
+   ['doi:10.6028/nist.fips.180-4', 'https://doi.org/10.6028/nist.fips.180-4'],
+   ['doi:10.6028/nist.fips.202', 'https://doi.org/10.6028/nist.fips.202'],
++  ['doi:10.1007/3-540-44750-4_1', 'https://doi.org/10.1007/3-540-44750-4_1'],
+   ['doi:10.1007/978-3-642-01001-9_22', 'https://doi.org/10.1007/978-3-642-01001-9_22'],
+   ['doi:10.1007/s00145-014-9185-x', 'https://doi.org/10.1007/s00145-014-9185-x'],
++  ['doi:10.1145/1455526.1455530', 'https://doi.org/10.1145/1455526.1455530'],
++  ['doi:10.1007/978-3-032-25333-0_4', 'https://doi.org/10.1007/978-3-032-25333-0_4'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2026/1120'],
+ ] as const;
+ 
+diff --git a/demos/babel-hash/index.html b/demos/babel-hash/index.html
+index 5d9bec3..807f70c 100644
+--- a/demos/babel-hash/index.html
++++ b/demos/babel-hash/index.html
+@@ -150,8 +150,11 @@
+     <ul role="list">
+       <li><strong>Exhibit 1 — avalanche and constructions, Exhibit 2 — length extension, Challenge.</strong> National Institute of Standards and Technology (US), “Secure hash standard,” Federal Information Processing Standards Publication 180-4, 2015. <a href="https://doi.org/10.6028/nist.fips.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.fips.180-4</a>. Exhibit 1 — avalanche and constructions: Sections 5–6 specify the padding, schedule and compression steps behind the SHA-256 bit-diffusion display. Exhibit 2 — length extension: The padding and preprocessing sections specify the strengthened padding that the forged message reconstructs. Challenge: Defines the SHA-256 padding and the hash value, which is the final hash state. The forgery in this Challenge continues from that state.</li>
+       <li><strong>Exhibit 1 — avalanche and constructions.</strong> National Institute of Standards and Technology (US), “SHA-3 standard: Permutation-based hash and extendable-output functions,” Federal Information Processing Standards Publication 202, 2015. <a href="https://doi.org/10.6028/nist.fips.202" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.fips.202</a>. Exhibit 1 — avalanche and constructions: Algorithm 8 and Sections 5–6 define SHA3-256’s sponge parameters and domain suffix used by the comparison.</li>
++      <li><strong>Exhibit 2 — length extension, Challenge.</strong> Bart Preneel and Paul C. van Oorschot, “MDx-MAC and Building Fast MACs from Hash Functions,” Advances in Cryptology — CRYPTO ’95, Lecture Notes in Computer Science, vol. 963, 1995, pp. 1–14. <a href="https://doi.org/10.1007/3-540-44750-4_1" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44750-4_1</a>. Exhibit 2 — length extension: Shows that the secret-prefix, secret-suffix and envelope methods of building a MAC from a hash function are unsatisfactory, and describes a forgery attack that applies to all iterated MACs. Challenge: The secret-prefix method it examines is the SHA-256(secret || message) tag of the two prefix-MAC games.</li>
+       <li><strong>Exhibit 2 — length extension, Challenge.</strong> Yevgeniy Dodis, Thomas Ristenpart and Thomas Shrimpton, “Salvaging Merkle-Damgård for Practical Applications,” Lecture Notes in Computer Science, 2009, pp. 371–388. <a href="https://doi.org/10.1007/978-3-642-01001-9_22" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-01001-9_22</a>. Exhibit 2 — length extension: The introduction isolates the secret-prefix extension problem and distinguishes it from collision resistance. Challenge: Discusses the secret-prefix construction, hash(secret || message), that the two SHA-256 games use.</li>
+       <li><strong>Exhibit 3 — HMAC control, Challenge.</strong> Mihir Bellare, “New Proofs for NMAC and HMAC: Security without Collision Resistance,” Journal of Cryptology, 28(4), 2015, pp. 844–878. <a href="https://doi.org/10.1007/s00145-014-9185-x" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-014-9185-x</a>. Exhibit 3 — HMAC control: Section 1 and the security analyses explain the nested keyed construction and the conditional scope of its guarantee. Challenge: Gives the security result for HMAC that makes it the control here. A run with no wins shows only that this program fails; it is not a proof.</li>
++      <li><strong>Exhibit 3 — HMAC control.</strong> Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, 12(3), 2009, pp. 1–29. <a href="https://doi.org/10.1145/1455526.1455530" target="_blank" rel="noopener noreferrer">doi:10.1145/1455526.1455530</a>. Exhibit 3 — HMAC control: Measures how precisely an attacker can time a server’s responses: 15–100 μs across the Internet and as good as 100 ns over a local network. This tab’s rule that tag verification must avoid secret-dependent early exits guards against that kind of repeatable timing oracle.</li>
++      <li><strong>Reduced-step SHA-2 research.</strong> Zhuolong Zhang, Muzhou Li, Lei Gao and Meiqin Wang, “Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search,” Advances in Cryptology – EUROCRYPT 2026, Lecture Notes in Computer Science, 2026, pp. 91–120. <a href="https://doi.org/10.1007/978-3-032-25333-0_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-032-25333-0_4</a>. Reduced-step SHA-2 research: The published EUROCRYPT 2026 paper behind this block’s 37-step SHA-256 collision attacks, reached with an improved trail search. Full SHA-256 has 64 steps, so the result is not a full-round collision.</li>
+       <li><strong>Reduced-step SHA-2 research.</strong> Yingxin Li, Zhuolong Zhang, Muzhou Li, Fukang Liu, Haifeng Qian and Jinwei Zhu, “Pushing Collision Attacks on SHA-2 to 39 Steps,” Cryptology ePrint Archive, Report 2026/1120, 2026. <a href="https://eprint.iacr.org/2026/1120" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Reduced-step SHA-2 research: The introduction, comparison table and attack-analysis sections separate the reduced-step work factors from the supplied 36-step pair and from full SHA-256.</li>
+     </ul>
+   </section>
+diff --git a/demos/babel-hash/src/__tests__/reading.test.ts b/demos/babel-hash/src/__tests__/reading.test.ts
+index 975ba26..8cc4ec1 100644
+--- a/demos/babel-hash/src/__tests__/reading.test.ts
++++ b/demos/babel-hash/src/__tests__/reading.test.ts
+@@ -6,8 +6,11 @@ import { READING_LIST, withReading } from '../reading';
+ const expected = [
+   '10.6028/nist.fips.180-4',
+   '10.6028/nist.fips.202',
++  '10.1007/3-540-44750-4_1',
+   '10.1007/978-3-642-01001-9_22',
+   '10.1007/s00145-014-9185-x',
++  '10.1145/1455526.1455530',
++  '10.1007/978-3-032-25333-0_4',
+ ] as const;
+ 
+ /** The exhibits the reading notes name, with the element id of each on the page. */
+@@ -28,8 +31,8 @@ describe('Further reading data', () => {
+     expect(READING_LIST.flatMap((record) => record.doi ? [record.doi] : [])).toEqual(expected);
+     expect(READING_LIST).toHaveLength(expected.length + 1);
+     expect(READING_LIST.at(-1)).toMatchObject({ doi: null, officialSource: 'https://eprint.iacr.org/2026/1120' });
+-    expect(READING_LIST.map((record) => record.catalogId)).toEqual(['CL18621', 'CL18620', 'EP2009-0177', 'EP2006-0043', 'CL5581']);
+-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-13')).toBe(true);
++    expect(READING_LIST.map((record) => record.catalogId)).toEqual(['CL18621', 'CL18620', 'CL14480', 'EP2009-0177', 'EP2006-0043', 'CL12008', 'CL5806', 'CL5581']);
++    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual(['2026-12-13', '2026-12-13', '2026-12-23', '2026-12-13', '2026-12-13', '2026-12-23', '2026-12-23', '2026-12-13']);
+   });
+ 
+   it('names only real exhibit ids and keeps card prose free of decimal fractions', () => {
+diff --git a/demos/babel-hash/src/reading.json b/demos/babel-hash/src/reading.json
+index 1a3b970..24bda11 100644
+--- a/demos/babel-hash/src/reading.json
++++ b/demos/babel-hash/src/reading.json
+@@ -15,6 +15,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 1 — avalanche and constructions: Algorithm 8 and Sections 5–6 define SHA3-256’s sponge parameters and domain suffix used by the comparison."
+   },
++  {
++    "label": "Exhibit 2 — length extension, Challenge",
++    "citation": "Bart Preneel and Paul C. van Oorschot, “MDx-MAC and Building Fast MACs from Hash Functions,” Advances in Cryptology — CRYPTO ’95, Lecture Notes in Computer Science, vol. 963, 1995, pp. 1–14.",
++    "doi": "10.1007/3-540-44750-4_1",
++    "catalogId": "CL14480",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 2 — length extension: Shows that the secret-prefix, secret-suffix and envelope methods of building a MAC from a hash function are unsatisfactory, and describes a forgery attack that applies to all iterated MACs. Challenge: The secret-prefix method it examines is the SHA-256(secret || message) tag of the two prefix-MAC games."
++  },
+   {
+     "label": "Exhibit 2 — length extension, Challenge",
+     "citation": "Yevgeniy Dodis, Thomas Ristenpart and Thomas Shrimpton, “Salvaging Merkle-Damgård for Practical Applications,” Lecture Notes in Computer Science, 2009, pp. 371–388.",
+@@ -31,6 +39,22 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Exhibit 3 — HMAC control: Section 1 and the security analyses explain the nested keyed construction and the conditional scope of its guarantee. Challenge: Gives the security result for HMAC that makes it the control here. A run with no wins shows only that this program fails; it is not a proof."
+   },
++  {
++    "label": "Exhibit 3 — HMAC control",
++    "citation": "Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, 12(3), 2009, pp. 1–29.",
++    "doi": "10.1145/1455526.1455530",
++    "catalogId": "CL12008",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 3 — HMAC control: Measures how precisely an attacker can time a server’s responses: 15–100 μs across the Internet and as good as 100 ns over a local network. This tab’s rule that tag verification must avoid secret-dependent early exits guards against that kind of repeatable timing oracle."
++  },
++  {
++    "label": "Reduced-step SHA-2 research",
++    "citation": "Zhuolong Zhang, Muzhou Li, Lei Gao and Meiqin Wang, “Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search,” Advances in Cryptology – EUROCRYPT 2026, Lecture Notes in Computer Science, 2026, pp. 91–120.",
++    "doi": "10.1007/978-3-032-25333-0_4",
++    "catalogId": "CL5806",
++    "checkedUtc": "2026-12-23",
++    "note": "Reduced-step SHA-2 research: The published EUROCRYPT 2026 paper behind this block’s 37-step SHA-256 collision attacks, reached with an improved trail search. Full SHA-256 has 64 steps, so the result is not a full-round collision."
++  },
+   {
+     "label": "Reduced-step SHA-2 research",
+     "citation": "Yingxin Li, Zhuolong Zhang, Muzhou Li, Fukang Liu, Haifeng Qian and Jinwei Zhu, “Pushing Collision Attacks on SHA-2 to 39 Steps,” Cryptology ePrint Archive, Report 2026/1120, 2026.",
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 7dd73c4..72ae6c6 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-13",
+-  "scope": "One bibliographic record per DOI in demos/babel-hash/src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. The one entry without a DOI (Li et al., IACR ePrint 2026/1120, catalog CL5581) links to its ePrint page.",
++  "scope": "One bibliographic record per DOI in demos/babel-hash/src/reading.json, taken from the citations and the 13 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. The one entry without a DOI (Li et al., IACR ePrint 2026/1120, catalog CL5581) links to its ePrint page. The three records added on 23 December 2026 were checked against OpenAlex, as each record's metadataSource says.",
+   "records": [
+     {
+       "doi": "10.6028/nist.fips.180-4",
+@@ -28,6 +28,21 @@
+       "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.1007/3-540-44750-4_1",
++      "title": "MDx-MAC and Building Fast MACs from Hash Functions",
++      "authors": [
++        "Bart Preneel",
++        "Paul C. van Oorschot"
++      ],
++      "year": 1995,
++      "venue": "Lecture Notes in Computer Science (Advances in Cryptology — CRYPTO ’95)",
++      "pages": "1-14",
++      "catalogId": "CL14480",
++      "citation": "Bart Preneel and Paul C. van Oorschot, “MDx-MAC and Building Fast MACs from Hash Functions,” Advances in Cryptology — CRYPTO ’95, Lecture Notes in Computer Science, vol. 963, 1995, pp. 1–14.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44750-4_1",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1007/978-3-642-01001-9_22",
+       "title": "Salvaging Merkle-Damgård for Practical Applications",
+@@ -57,6 +72,39 @@
+       "citation": "Mihir Bellare, “New Proofs for NMAC and HMAC: Security without Collision Resistance,” Journal of Cryptology, 28(4), 2015, pp. 844–878.",
+       "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+       "checkedUtc": "2026-12-13"
++    },
++    {
++      "doi": "10.1145/1455526.1455530",
++      "title": "Opportunities and Limits of Remote Timing Attacks",
++      "authors": [
++        "Scott A. Crosby",
++        "Dan S. Wallach",
++        "Rudolf H. Riedi"
++      ],
++      "year": 2009,
++      "venue": "ACM Transactions on Information and System Security, 12(3)",
++      "pages": "1-29",
++      "catalogId": "CL12008",
++      "citation": "Scott A. Crosby, Dan S. Wallach and Rudolf H. Riedi, “Opportunities and Limits of Remote Timing Attacks,” ACM Transactions on Information and System Security, 12(3), 2009, pp. 1–29.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1455526.1455530",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-032-25333-0_4",
++      "title": "Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search",
++      "authors": [
++        "Zhuolong Zhang",
++        "Muzhou Li",
++        "Lei Gao",
++        "Meiqin Wang"
++      ],
++      "year": 2026,
++      "venue": "Lecture Notes in Computer Science (Advances in Cryptology – EUROCRYPT 2026)",
++      "pages": "91-120",
++      "catalogId": "CL5806",
++      "citation": "Zhuolong Zhang, Muzhou Li, Lei Gao and Meiqin Wang, “Collision Attacks on SHA-256 up to 37 Steps with Improved Trail Search,” Advances in Cryptology – EUROCRYPT 2026, Lecture Notes in Computer Science, 2026, pp. 91–120.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-25333-0_4",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+-- 
+2.43.0
+

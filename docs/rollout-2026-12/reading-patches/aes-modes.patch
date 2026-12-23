@@ -1,0 +1,253 @@
+From 92d978314b02f58fb6511b0f2737ccfa9aae3d88 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:37:57 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex on 23 December 2026):
+- 10.1007/3-540-46035-7_35  Vaudenay, Security Flaws Induced by CBC Padding
+  (EUROCRYPT 2002): the CBC padding attack behind the Oracle tab.
+- 10.1109/sp.2013.42  AlFardan and Paterson, Lucky Thirteen (IEEE S&P 2013):
+  timing-based plaintext recovery against TLS and DTLS, the Lucky 13
+  incident the CBC and Oracle panels name.
+- 10.1145/3133956.3134027  Vanhoef and Piessens, Key Reinstallation Attacks
+  (CCS 2017): forced nonce reuse in WPA2 against AES-CCMP and GCMP.
+- 10.1007/978-3-540-30556-9_27  McGrew and Viega, The Security and
+  Performance of GCM (INDOCRYPT 2004): the GCM construction paper.
+
+No entries removed. docs/doi-verification.json gains one record per new
+DOI. src/reading.test.ts and e2e/reading.spec.ts pin the exact DOI list
+in order; their lists now include the four DOIs, nothing else changed.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (13 entries; README.md and
+index.html match the data). npm test, the build and the browser specs
+were not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 +++
+ docs/doi-verification.json | 61 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  4 +++
+ index.html                 |  4 +++
+ src/reading.json           | 32 ++++++++++++++++++++
+ src/reading.test.ts        |  4 +++
+ 6 files changed, 108 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index b2de7f1..d6bf84a 100644
+--- a/README.md
++++ b/README.md
+@@ -77,10 +77,14 @@ The research papers and specifications behind this lab: where each construction
+ - **ECB.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” FIPS 197, updated 2023. [doi:10.6028/nist.fips.197-upd1](https://doi.org/10.6028/nist.fips.197-upd1). ECB: The AES standard defines the fixed 128-bit block transformation used here.
+ - **ECB, CBC, CTR, OFB, CFB, Challenge.** M. J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST Special Publication 800-38A, 2001. [doi:10.6028/nist.sp.800-38a](https://doi.org/10.6028/nist.sp.800-38a). ECB: Section 6.1 defines ECB and the equal-plaintext-block relation the exhibit reveals. CBC: Section 6.2 and Appendices C–D specify CBC’s unpredictable-IV condition and error propagation. CTR: Appendix B explains why complete counter blocks must be unique and how reuse repeats keystream. OFB: Section 6.4 traces the feedback chain and requires a unique IV for each execution under a key. CFB: Section 6.3 and Appendix D connect the feedback segment size with error propagation. Challenge: The ECB definition supplies the deterministic repeated-block event used by the distinguisher.
+ - **CBC, Padding oracle.** Mihir Bellare and Chanathip Namprempre, “Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm,” Journal of Cryptology 21(4), 2008, pp. 469–491. [doi:10.1007/s00145-008-9026-x](https://doi.org/10.1007/s00145-008-9026-x). CBC: Section 4.3 states the assumptions behind independent-key Encrypt-then-MAC over the complete encryption output. Padding oracle: The Encrypt-then-MAC result explains why verification must precede decryption and padding handling.
++- **GCM.** David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology — INDOCRYPT 2004, 2004, pp. 343–355. [doi:10.1007/978-3-540-30556-9_27](https://doi.org/10.1007/978-3-540-30556-9_27). GCM: Analyses the security and performance of Galois/Counter Mode, which this panel runs as CTR encryption with GHASH authentication.
+ - **GCM, GCM forbidden attack.** M. J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007. [doi:10.6028/nist.sp.800-38d](https://doi.org/10.6028/nist.sp.800-38d). GCM: Sections 7–8 and Appendices A–B define the full GHASH input, nonce requirements and finite authentication assurance. GCM forbidden attack: Appendix A explains that repeating an IV under one key will likely reveal the hash subkey H, after which an adversary can compute a valid tag for any substitute ciphertext and so control the decrypted plaintext.
+ - **GCM forbidden attack.** Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky and Philipp Jovanovic, “Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS,” 10th USENIX Workshop on Offensive Technologies (WOOT 16), 2016. [Official source (no DOI)](https://www.usenix.org/conference/woot16/workshop-program/presentation/bock). GCM forbidden attack: Section 3 derives the repeated-mask polynomial and explains why general captures may leave several candidates for H.
+ - **CCM.** M. J. Dworkin, “Recommendation for Block Cipher Modes of Operation: The CCM Mode for Authentication and Confidentiality,” NIST Special Publication 800-38C, 2004, errata update 2007. [doi:10.6028/nist.sp.800-38c](https://doi.org/10.6028/nist.sp.800-38c). CCM: Appendix A ties nonce length to the payload limit and defines the associated-data length encodings.
++- **CCM, GCM forbidden attack.** Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328. [doi:10.1145/3133956.3134027](https://doi.org/10.1145/3133956.3134027). CCM: Tricks Wi-Fi devices into reinstalling a key, which resets its packet nonce; against AES-CCMP the attacker can then replay and decrypt, but not forge, packets. GCM forbidden attack: Against GCMP the same forced nonce reuse also lets packets be forged.
++- **Padding oracle.** Serge Vaudenay, “Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS...,” Advances in Cryptology — EUROCRYPT 2002, 2002, pp. 534–545. [doi:10.1007/3-540-46035-7_35](https://doi.org/10.1007/3-540-46035-7_35). Padding oracle: Shows security flaws induced by CBC padding, with applications to SSL, IPsec and WTLS; the Oracle tab attacks the same CBC padding, one byte at a time.
+ - **Padding oracle.** John Black and Hector Urtubia, “Side-Channel Attacks on Symmetric Encryption Schemes: The Case for Authenticated Encryption,” 11th USENIX Security Symposium, 2002, pp. 327–338. [Official source (no DOI)](https://www.usenix.org/conference/11th-usenix-security-symposium/side-channel-attacks-symmetric-encryption-schemes-case). Padding oracle: Section 3 gives the CBC padding-validity attack and its query-cost improvement.
++- **Padding oracle.** Nadhem J. AlFardan and Kenneth G. Paterson, “Lucky Thirteen: Breaking the TLS and DTLS Record Protocols,” 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526–540. [doi:10.1109/sp.2013.42](https://doi.org/10.1109/sp.2013.42). Padding oracle: Recovers plaintext from TLS and DTLS records by a timing analysis of decryption processing, tested against implementations including OpenSSL: the Lucky 13 incident the CBC and Oracle panels name.
+ - **CBC, Challenge.** M. Bellare, A. Desai, E. Jokipii and P. Rogaway, “A Concrete Security Treatment of Symmetric Encryption,” Proceedings 38th Annual Symposium on Foundations of Computer Science, 1997, pp. 394–403. [doi:10.1109/SFCS.1997.646128](https://doi.org/10.1109/SFCS.1997.646128). CBC: Section 4.3 shows why a predictable next CBC IV enables chosen-plaintext compensation. Challenge: The paper’s real-or-random definition provides a framework to compare with this lab’s separately defined uniform-ciphertext world.
+ - **Secondary explanation.** CEO Economy (10 December 2026). [AES and SHA-2, the other half of encryption](https://ceoeconomy.com/article/aes-sha-symmetric-encryption-hashing-explained-quantum-grover). The standard and original research above support the technical claims.
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 93c871e..bcf64b8 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-10",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 10 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 10 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records whose metadataSource is an OpenAlex address were added on 23 December 2026 from that OpenAlex lookup.",
+   "records": [
+     {
+       "doi": "10.6028/nist.fips.197-upd1",
+@@ -43,6 +43,21 @@
+       "metadataSource": "Crossref, as recorded in this repository on 10 December 2026",
+       "checkedUtc": "2026-12-10"
+     },
++    {
++      "doi": "10.1007/978-3-540-30556-9_27",
++      "title": "The Security and Performance of the Galois/Counter Mode (GCM) of Operation",
++      "authors": [
++        "David A. McGrew",
++        "John Viega"
++      ],
++      "year": 2004,
++      "venue": "Progress in Cryptology — INDOCRYPT 2004",
++      "pages": "343-355",
++      "catalogId": "EP2004-0193",
++      "citation": "David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology — INDOCRYPT 2004, 2004, pp. 343–355.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-30556-9_27",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/nist.sp.800-38d",
+       "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+@@ -69,6 +84,50 @@
+       "metadataSource": "Crossref, as recorded in this repository on 10 December 2026",
+       "checkedUtc": "2026-12-10"
+     },
++    {
++      "doi": "10.1145/3133956.3134027",
++      "title": "Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2",
++      "authors": [
++        "Mathy Vanhoef",
++        "Frank Piessens"
++      ],
++      "year": 2017,
++      "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
++      "pages": "1313-1328",
++      "catalogId": "CL10394",
++      "citation": "Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3133956.3134027",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/3-540-46035-7_35",
++      "title": "Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS...",
++      "authors": [
++        "Serge Vaudenay"
++      ],
++      "year": 2002,
++      "venue": "Advances in Cryptology — EUROCRYPT 2002",
++      "pages": "534-545",
++      "catalogId": "CL18840",
++      "citation": "Serge Vaudenay, “Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS...,” Advances in Cryptology — EUROCRYPT 2002, 2002, pp. 534–545.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46035-7_35",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/sp.2013.42",
++      "title": "Lucky Thirteen: Breaking the TLS and DTLS Record Protocols",
++      "authors": [
++        "Nadhem J. AlFardan",
++        "Kenneth G. Paterson"
++      ],
++      "year": 2013,
++      "venue": "2013 IEEE Symposium on Security and Privacy",
++      "pages": "526-540",
++      "catalogId": "CL18460",
++      "citation": "Nadhem J. AlFardan and Kenneth G. Paterson, “Lucky Thirteen: Breaking the TLS and DTLS Record Protocols,” 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526–540.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2013.42",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1109/SFCS.1997.646128",
+       "title": "A Concrete Security Treatment of Symmetric Encryption",
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index a07ada1..bb6b3ae 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -5,8 +5,12 @@ const dois = [
+   '10.6028/nist.fips.197-upd1',
+   '10.6028/nist.sp.800-38a',
+   '10.1007/s00145-008-9026-x',
++  '10.1007/978-3-540-30556-9_27',
+   '10.6028/nist.sp.800-38d',
+   '10.6028/nist.sp.800-38c',
++  '10.1145/3133956.3134027',
++  '10.1007/3-540-46035-7_35',
++  '10.1109/sp.2013.42',
+   '10.1109/SFCS.1997.646128',
+ ];
+ 
+diff --git a/index.html b/index.html
+index e8fc9f4..31e42f2 100644
+--- a/index.html
++++ b/index.html
+@@ -1084,10 +1084,14 @@
+       <li><strong>ECB.</strong> National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” FIPS 197, updated 2023. <a href="https://doi.org/10.6028/nist.fips.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.fips.197-upd1</a>. ECB: The AES standard defines the fixed 128-bit block transformation used here.</li>
+       <li><strong>ECB, CBC, CTR, OFB, CFB, Challenge.</strong> M. J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods and Techniques,” NIST Special Publication 800-38A, 2001. <a href="https://doi.org/10.6028/nist.sp.800-38a" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-38a</a>. ECB: Section 6.1 defines ECB and the equal-plaintext-block relation the exhibit reveals. CBC: Section 6.2 and Appendices C–D specify CBC’s unpredictable-IV condition and error propagation. CTR: Appendix B explains why complete counter blocks must be unique and how reuse repeats keystream. OFB: Section 6.4 traces the feedback chain and requires a unique IV for each execution under a key. CFB: Section 6.3 and Appendix D connect the feedback segment size with error propagation. Challenge: The ECB definition supplies the deterministic repeated-block event used by the distinguisher.</li>
+       <li><strong>CBC, Padding oracle.</strong> Mihir Bellare and Chanathip Namprempre, “Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm,” Journal of Cryptology 21(4), 2008, pp. 469–491. <a href="https://doi.org/10.1007/s00145-008-9026-x" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-008-9026-x</a>. CBC: Section 4.3 states the assumptions behind independent-key Encrypt-then-MAC over the complete encryption output. Padding oracle: The Encrypt-then-MAC result explains why verification must precede decryption and padding handling.</li>
++      <li><strong>GCM.</strong> David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology — INDOCRYPT 2004, 2004, pp. 343–355. <a href="https://doi.org/10.1007/978-3-540-30556-9_27" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-30556-9_27</a>. GCM: Analyses the security and performance of Galois/Counter Mode, which this panel runs as CTR encryption with GHASH authentication.</li>
+       <li><strong>GCM, GCM forbidden attack.</strong> M. J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007. <a href="https://doi.org/10.6028/nist.sp.800-38d" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-38d</a>. GCM: Sections 7–8 and Appendices A–B define the full GHASH input, nonce requirements and finite authentication assurance. GCM forbidden attack: Appendix A explains that repeating an IV under one key will likely reveal the hash subkey H, after which an adversary can compute a valid tag for any substitute ciphertext and so control the decrypted plaintext.</li>
+       <li><strong>GCM forbidden attack.</strong> Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky and Philipp Jovanovic, “Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS,” 10th USENIX Workshop on Offensive Technologies (WOOT 16), 2016. <a href="https://www.usenix.org/conference/woot16/workshop-program/presentation/bock" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. GCM forbidden attack: Section 3 derives the repeated-mask polynomial and explains why general captures may leave several candidates for H.</li>
+       <li><strong>CCM.</strong> M. J. Dworkin, “Recommendation for Block Cipher Modes of Operation: The CCM Mode for Authentication and Confidentiality,” NIST Special Publication 800-38C, 2004, errata update 2007. <a href="https://doi.org/10.6028/nist.sp.800-38c" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-38c</a>. CCM: Appendix A ties nonce length to the payload limit and defines the associated-data length encodings.</li>
++      <li><strong>CCM, GCM forbidden attack.</strong> Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328. <a href="https://doi.org/10.1145/3133956.3134027" target="_blank" rel="noopener noreferrer">doi:10.1145/3133956.3134027</a>. CCM: Tricks Wi-Fi devices into reinstalling a key, which resets its packet nonce; against AES-CCMP the attacker can then replay and decrypt, but not forge, packets. GCM forbidden attack: Against GCMP the same forced nonce reuse also lets packets be forged.</li>
++      <li><strong>Padding oracle.</strong> Serge Vaudenay, “Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS...,” Advances in Cryptology — EUROCRYPT 2002, 2002, pp. 534–545. <a href="https://doi.org/10.1007/3-540-46035-7_35" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46035-7_35</a>. Padding oracle: Shows security flaws induced by CBC padding, with applications to SSL, IPsec and WTLS; the Oracle tab attacks the same CBC padding, one byte at a time.</li>
+       <li><strong>Padding oracle.</strong> John Black and Hector Urtubia, “Side-Channel Attacks on Symmetric Encryption Schemes: The Case for Authenticated Encryption,” 11th USENIX Security Symposium, 2002, pp. 327–338. <a href="https://www.usenix.org/conference/11th-usenix-security-symposium/side-channel-attacks-symmetric-encryption-schemes-case" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Padding oracle: Section 3 gives the CBC padding-validity attack and its query-cost improvement.</li>
++      <li><strong>Padding oracle.</strong> Nadhem J. AlFardan and Kenneth G. Paterson, “Lucky Thirteen: Breaking the TLS and DTLS Record Protocols,” 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526–540. <a href="https://doi.org/10.1109/sp.2013.42" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2013.42</a>. Padding oracle: Recovers plaintext from TLS and DTLS records by a timing analysis of decryption processing, tested against implementations including OpenSSL: the Lucky 13 incident the CBC and Oracle panels name.</li>
+       <li><strong>CBC, Challenge.</strong> M. Bellare, A. Desai, E. Jokipii and P. Rogaway, “A Concrete Security Treatment of Symmetric Encryption,” Proceedings 38th Annual Symposium on Foundations of Computer Science, 1997, pp. 394–403. <a href="https://doi.org/10.1109/SFCS.1997.646128" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1997.646128</a>. CBC: Section 4.3 shows why a predictable next CBC IV enables chosen-plaintext compensation. Challenge: The paper’s real-or-random definition provides a framework to compare with this lab’s separately defined uniform-ciphertext world.</li>
+       <li><strong>Secondary explanation.</strong> CEO Economy (10 December 2026). <a href="https://ceoeconomy.com/article/aes-sha-symmetric-encryption-hashing-explained-quantum-grover" target="_blank" rel="noopener noreferrer">AES and SHA-2, the other half of encryption</a>. The standard and original research above support the technical claims.</li>
+     </ul>
+diff --git a/src/reading.json b/src/reading.json
+index 92a23d4..4aefce7 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -23,6 +23,14 @@
+     "checkedUtc": "2026-12-10",
+     "note": "CBC: Section 4.3 states the assumptions behind independent-key Encrypt-then-MAC over the complete encryption output. Padding oracle: The Encrypt-then-MAC result explains why verification must precede decryption and padding handling."
+   },
++  {
++    "label": "GCM",
++    "citation": "David A. McGrew and John Viega, “The Security and Performance of the Galois/Counter Mode (GCM) of Operation,” Progress in Cryptology — INDOCRYPT 2004, 2004, pp. 343–355.",
++    "doi": "10.1007/978-3-540-30556-9_27",
++    "catalogId": "EP2004-0193",
++    "checkedUtc": "2026-12-23",
++    "note": "GCM: Analyses the security and performance of Galois/Counter Mode, which this panel runs as CTR encryption with GHASH authentication."
++  },
+   {
+     "label": "GCM, GCM forbidden attack",
+     "citation": "M. J. Dworkin, “Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
+@@ -50,6 +58,22 @@
+     "checkedUtc": "2026-12-10",
+     "note": "CCM: Appendix A ties nonce length to the payload limit and defines the associated-data length encodings."
+   },
++  {
++    "label": "CCM, GCM forbidden attack",
++    "citation": "Mathy Vanhoef and Frank Piessens, “Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 1313–1328.",
++    "doi": "10.1145/3133956.3134027",
++    "catalogId": "CL10394",
++    "checkedUtc": "2026-12-23",
++    "note": "CCM: Tricks Wi-Fi devices into reinstalling a key, which resets its packet nonce; against AES-CCMP the attacker can then replay and decrypt, but not forge, packets. GCM forbidden attack: Against GCMP the same forced nonce reuse also lets packets be forged."
++  },
++  {
++    "label": "Padding oracle",
++    "citation": "Serge Vaudenay, “Security Flaws Induced by CBC Padding — Applications to SSL, IPSEC, WTLS...,” Advances in Cryptology — EUROCRYPT 2002, 2002, pp. 534–545.",
++    "doi": "10.1007/3-540-46035-7_35",
++    "catalogId": "CL18840",
++    "checkedUtc": "2026-12-23",
++    "note": "Padding oracle: Shows security flaws induced by CBC padding, with applications to SSL, IPsec and WTLS; the Oracle tab attacks the same CBC padding, one byte at a time."
++  },
+   {
+     "label": "Padding oracle",
+     "citation": "John Black and Hector Urtubia, “Side-Channel Attacks on Symmetric Encryption Schemes: The Case for Authenticated Encryption,” 11th USENIX Security Symposium, 2002, pp. 327–338.",
+@@ -61,6 +85,14 @@
+     "checkedUtc": "2026-12-10",
+     "note": "Padding oracle: Section 3 gives the CBC padding-validity attack and its query-cost improvement."
+   },
++  {
++    "label": "Padding oracle",
++    "citation": "Nadhem J. AlFardan and Kenneth G. Paterson, “Lucky Thirteen: Breaking the TLS and DTLS Record Protocols,” 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526–540.",
++    "doi": "10.1109/sp.2013.42",
++    "catalogId": "CL18460",
++    "checkedUtc": "2026-12-23",
++    "note": "Padding oracle: Recovers plaintext from TLS and DTLS records by a timing analysis of decryption processing, tested against implementations including OpenSSL: the Lucky 13 incident the CBC and Oracle panels name."
++  },
+   {
+     "label": "CBC, Challenge",
+     "citation": "M. Bellare, A. Desai, E. Jokipii and P. Rogaway, “A Concrete Security Treatment of Symmetric Encryption,” Proceedings 38th Annual Symposium on Foundations of Computer Science, 1997, pp. 394–403.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 493467d..36a7d2b 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -8,8 +8,12 @@ const expectedDois = [
+   '10.6028/nist.fips.197-upd1',
+   '10.6028/nist.sp.800-38a',
+   '10.1007/s00145-008-9026-x',
++  '10.1007/978-3-540-30556-9_27',
+   '10.6028/nist.sp.800-38d',
+   '10.6028/nist.sp.800-38c',
++  '10.1145/3133956.3134027',
++  '10.1007/3-540-46035-7_35',
++  '10.1109/sp.2013.42',
+   '10.1109/SFCS.1997.646128',
+ ];
+ /** The panel each exhibit name in a label or note stands for. */
+-- 
+2.43.0
+

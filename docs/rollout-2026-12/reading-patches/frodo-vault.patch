@@ -1,0 +1,206 @@
+From f8fe02a3f5d4df485a9fa5518aeb5773194ee790 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:46:58 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex on 2026-12-23):
+- 10.62056/ayivom2hd: FrodoKEM construction paper (IACR CiC 2025), the
+  CCA-secure KEM and its Fujisaki-Okamoto transform.
+- 10.1007/978-3-030-68890-5_10: key mismatch attack on Frodo (ICISC 2020),
+  the chosen-ciphertext attack class the tamper test's FO check blocks.
+- 10.1007/978-3-030-17259-6_19: decryption-failure attacks on IND-CCA
+  lattice schemes (PKC 2019), behind Exhibit 5's failure rates.
+- 10.1007/978-3-030-56880-1_13: key-recovery timing attack on the FO
+  transform applied to FrodoKEM (CRYPTO 2020), the implementation attack.
+
+No entries removed. docs/doi-verification.json gains one record per new
+DOI with an OpenAlex metadataSource.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (14 entries; README.md and index.html
+match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 ++
+ docs/doi-verification.json | 78 +++++++++++++++++++++++++++++++++++++-
+ index.html                 |  4 ++
+ src/reading.json           | 36 ++++++++++++++++++
+ 4 files changed, 121 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 3f67517..9e9b950 100644
+--- a/README.md
++++ b/README.md
+@@ -128,6 +128,10 @@ The research papers and specifications behind this lab: where each construction
+ - **MAMBA-Frost NGCC submission (different parameters).** Shanxiang Lyu, Ke Ma, Junzuo Lai, Zheng Qin, and Ming Li. MAMBA-Frost: Specification for a Key Encapsulation Mechanism from Learning with Quantization. NGCC/NICCS Round-1 KEM submission, candidate kem-20, June 30, 2026, 33 PDF pages; no numbered revision. No DOI. [https://github.com/ngcc-dev/ngcc-harness/blob/dc66c6cb3c06e75bdea0048e21fa4e13c63f00af/kem-20/kem-20-spec.pdf](https://github.com/ngcc-dev/ngcc-harness/blob/dc66c6cb3c06e75bdea0048e21fa4e13c63f00af/kem-20/kem-20-spec.pdf). Error panel in MAMBA-Frost: Table 3 gives delta_pk = delta_u = 32, but delta_v = 1024; section 6.2 retains the mean of one half. What this preprint and this toy establish: Sections 3 and 4 distinguish five default profiles, compact-ciphertext variants, and ten submitted KAT instances.
+ - **FrodoKEM error sampler and variants.** FrodoKEM project. FrodoKEM: Learning With Errors Key Encapsulation. Preliminary Standardization Proposal, revision September 29, 2025 (original March 14, 2023), §7.5, §9.6 and Annex A. No DOI. [https://frodokem.org/files/FrodoKEM_standard_proposal_20250929.pdf](https://frodokem.org/files/FrodoKEM_standard_proposal_20250929.pdf). Error Distribution: Section 7.5 and Table A.4 supply the existing sampled-error histogram’s threshold tables. Frost-128 sizes: Section 9.6 and Annex A distinguish standard FrodoKEM from the ephemeral variant used by the live demo.
+ - **Original Frodo paper (existing reference).** Joppe Bos, Craig Costello, Leo Ducas, Ilya Mironov, Michael Naehrig, Valeria Nikolaenko, Ananth Raghunathan, and Douglas Stebila. Frodo: Take off the Ring! Practical, Quantum-Secure Key Exchange from LWE. Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1006–1018. [doi:10.1145/2976749.2978425](https://doi.org/10.1145/2976749.2978425). LWE Problem: The original unstructured-LWE construction supplies the background for comparing sampled errors with quantization errors.
++- **FrodoKEM construction paper.** Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila, and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology, vol. 2, no. 3, 2025. [doi:10.62056/ayivom2hd](https://doi.org/10.62056/ayivom2hd). Encap / Decap: Describes FrodoKEM, a conservative KEM on unstructured lattices that gets IND-CCA security from a variant of the Fujisaki–Okamoto transform applied to FrodoPKE (the step behind the tamper test’s implicit rejection) and multi-target security from a salted form of that transform.
++- **Key mismatch attack on Frodo.** Jan Vacek and Jan Václavek. Key Mismatch Attack on ThreeBears, Frodo and Round5. Information Security and Cryptology – ICISC 2020, Springer, 2021, pp. 182–198. [doi:10.1007/978-3-030-68890-5_10](https://doi.org/10.1007/978-3-030-68890-5_10). Encap / Decap: A key mismatch attack whose targets include Frodo; read it as the kind of chosen-ciphertext attack that the Fujisaki–Okamoto check and implicit rejection in the tamper test are there to block.
++- **Decryption-failure attacks on CCA-secure lattice schemes.** Jan-Pieter D’Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren, and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography – PKC 2019, Springer, 2019, pp. 565–598. [doi:10.1007/978-3-030-17259-6_19](https://doi.org/10.1007/978-3-030-17259-6_19). Error Distribution: Decryption failures can be used to attack lattice schemes even when they are IND-CCA secure; this is the attack class that FrodoKEM’s failure rates, set below each security level in this exhibit, are chosen to rule out.
++- **Key-recovery timing attack on FrodoKEM.** Qian Guo, Thomas Johansson, and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology – CRYPTO 2020, Springer, 2020, pp. 359–386. [doi:10.1007/978-3-030-56880-1_13](https://doi.org/10.1007/978-3-030-56880-1_13). Encap / Decap: A key-recovery timing attack on schemes that use the Fujisaki–Okamoto transform, applied to FrodoKEM; it concerns the decapsulation whose re-encapsulation check the tamper test exercises, and this browser demo makes no constant-time claim.
+ - **Scloud+ and BW32 message coding.** Anyu Wang, Zhongxiang Zheng, Chunhuan Zhao, Zhiyuan Qiu, Guang Zeng, Ye Yuan, Changchun Mu, and Xiaoyun Wang. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), LNCS 15559, Springer, 2025, pp. 147–174. Published online April 10, 2025. [doi:10.1007/978-3-031-87541-0_7](https://doi.org/10.1007/978-3-031-87541-0_7). E8 decoding: The authors use BW32 lattice coding for noise control; compare that idea with the E8 block shown here. Frost-128 sizes: This is the Scloud+ design reference. The comparison sizes and approximately 8% claim belong exclusively to the Frost ePrint tables and abstract.
+ - **Independent implementation findings.** Contributors credited individually in the findings; site maintained by Markku-Juhani O. Saarinen. MAMBA-Frost (kem-20): implementation and side-channel findings. ngcc.dev, findings kem-20-1 through kem-20-7, live page checked December 14, 2026. No DOI. [https://ngcc.dev/reports/kem-20.html](https://ngcc.dev/reports/kem-20.html). What this preprint and this toy establish: Read each finding’s scope, status, date and limits; implementation faults are distinct from a break of the hardness assumption. Toy PKE: Findings kem-20-1 and kem-20-3 motivate throwing on failed dependencies in the toy model.
+ - **Independent compiled-code review.** ngcc.dev contributors. Constant-time review: MAMBA-Frost. ngcc.dev, compiled-code update December 6, 2026; live page checked December 14, 2026. No DOI. [https://ngcc.dev/constant-time/kem-20.html](https://ngcc.dev/constant-time/kem-20.html). What this preprint and this toy establish: The E8 selection can acquire branches after compilation; JavaScript correctness is not a constant-time claim.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 1955bfc..f2538bc 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "Bibliographic records for every DOI in src/reading.json, moved unchanged from src/frost/sources.ts. The Crossref check of 2026-12-12 is described in docs/accuracy-findings.md; nothing was looked up again for this file. No change to cryptographic code, source parameters or research claims.",
++  "scope": "Bibliographic records for every DOI in src/reading.json, moved unchanged from src/frost/sources.ts. The Crossref check of 2026-12-12 is described in docs/accuracy-findings.md; nothing was looked up again for this file. No change to cryptographic code, source parameters or research claims. The four records added on 2026-12-23 were checked against OpenAlex, which each record names as its metadataSource; they carry no Crossref fields.",
+   "records": [
+     {
+       "doi": "10.1145/2976749.2978425",
+@@ -51,6 +51,82 @@
+       "citation": "Anyu Wang, Zhongxiang Zheng, Chunhuan Zhao, Zhiyuan Qiu, Guang Zeng, Ye Yuan, Changchun Mu, and Xiaoyun Wang. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), LNCS 15559, Springer, 2025, pp. 147–174. Published online April 10, 2025.",
+       "crossrefCheckedAt": "2026-12-12",
+       "checkedUtc": "2026-12-12"
++    },
++    {
++      "doi": "10.62056/ayivom2hd",
++      "url": "https://doi.org/10.62056/ayivom2hd",
++      "title": "FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism",
++      "authors": [
++        "Lewis Glabush",
++        "Patrick Longa",
++        "Michael Naehrig",
++        "Chris Peikert",
++        "Douglas Stebila",
++        "Fernando Virdia"
++      ],
++      "year": 2025,
++      "venue": "IACR Communications in Cryptology, vol. 2, no. 3",
++      "date": "2025-10-06",
++      "catalogId": "CL197",
++      "citation": "Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila, and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology, vol. 2, no. 3, 2025.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.62056/ayivom2hd",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-030-68890-5_10",
++      "url": "https://doi.org/10.1007/978-3-030-68890-5_10",
++      "title": "Key Mismatch Attack on ThreeBears, Frodo and Round5",
++      "authors": [
++        "Jan Vacek",
++        "Jan Václavek"
++      ],
++      "year": 2021,
++      "venue": "Information Security and Cryptology – ICISC 2020, Lecture Notes in Computer Science, Springer",
++      "pages": "182–198",
++      "date": "2021-02-07",
++      "catalogId": "CL27744",
++      "citation": "Jan Vacek and Jan Václavek. Key Mismatch Attack on ThreeBears, Frodo and Round5. Information Security and Cryptology – ICISC 2020, Springer, 2021, pp. 182–198.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-68890-5_10",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-030-17259-6_19",
++      "url": "https://doi.org/10.1007/978-3-030-17259-6_19",
++      "title": "Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes",
++      "authors": [
++        "Jan-Pieter D’Anvers",
++        "Qian Guo",
++        "Thomas Johansson",
++        "Alexander Nilsson",
++        "Fréderik Vercauteren",
++        "Ingrid M.R. Verbauwhede"
++      ],
++      "year": 2019,
++      "venue": "Public-Key Cryptography – PKC 2019, Lecture Notes in Computer Science, Springer",
++      "pages": "565–598",
++      "date": "2019-04-06",
++      "catalogId": "CL13417",
++      "citation": "Jan-Pieter D’Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren, and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography – PKC 2019, Springer, 2019, pp. 565–598.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-17259-6_19",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-030-56880-1_13",
++      "url": "https://doi.org/10.1007/978-3-030-56880-1_13",
++      "title": "A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM",
++      "authors": [
++        "Qian Guo",
++        "Thomas Johansson",
++        "Alexander Nilsson"
++      ],
++      "year": 2020,
++      "venue": "Advances in Cryptology – CRYPTO 2020, Lecture Notes in Computer Science, Springer",
++      "pages": "359–386",
++      "date": "2020-08-10",
++      "catalogId": "CL9660",
++      "citation": "Qian Guo, Thomas Johansson, and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology – CRYPTO 2020, Springer, 2020, pp. 359–386.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-56880-1_13",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index 6cc973a..c4dc1c0 100644
+--- a/index.html
++++ b/index.html
+@@ -160,6 +160,10 @@
+       <li><strong>MAMBA-Frost NGCC submission (different parameters).</strong> Shanxiang Lyu, Ke Ma, Junzuo Lai, Zheng Qin, and Ming Li. MAMBA-Frost: Specification for a Key Encapsulation Mechanism from Learning with Quantization. NGCC/NICCS Round-1 KEM submission, candidate kem-20, June 30, 2026, 33 PDF pages; no numbered revision. No DOI. <a href="https://github.com/ngcc-dev/ngcc-harness/blob/dc66c6cb3c06e75bdea0048e21fa4e13c63f00af/kem-20/kem-20-spec.pdf" target="_blank" rel="noopener noreferrer">https://github.com/ngcc-dev/ngcc-harness/blob/dc66c6cb3c06e75bdea0048e21fa4e13c63f00af/kem-20/kem-20-spec.pdf</a>. Error panel in MAMBA-Frost: Table 3 gives delta_pk = delta_u = 32, but delta_v = 1024; section 6.2 retains the mean of one half. What this preprint and this toy establish: Sections 3 and 4 distinguish five default profiles, compact-ciphertext variants, and ten submitted KAT instances.</li>
+       <li><strong>FrodoKEM error sampler and variants.</strong> FrodoKEM project. FrodoKEM: Learning With Errors Key Encapsulation. Preliminary Standardization Proposal, revision September 29, 2025 (original March 14, 2023), §7.5, §9.6 and Annex A. No DOI. <a href="https://frodokem.org/files/FrodoKEM_standard_proposal_20250929.pdf" target="_blank" rel="noopener noreferrer">https://frodokem.org/files/FrodoKEM_standard_proposal_20250929.pdf</a>. Error Distribution: Section 7.5 and Table A.4 supply the existing sampled-error histogram’s threshold tables. Frost-128 sizes: Section 9.6 and Annex A distinguish standard FrodoKEM from the ephemeral variant used by the live demo.</li>
+       <li><strong>Original Frodo paper (existing reference).</strong> Joppe Bos, Craig Costello, Leo Ducas, Ilya Mironov, Michael Naehrig, Valeria Nikolaenko, Ananth Raghunathan, and Douglas Stebila. Frodo: Take off the Ring! Practical, Quantum-Secure Key Exchange from LWE. Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 1006–1018. <a href="https://doi.org/10.1145/2976749.2978425" target="_blank" rel="noopener noreferrer">doi:10.1145/2976749.2978425</a>. LWE Problem: The original unstructured-LWE construction supplies the background for comparing sampled errors with quantization errors.</li>
++      <li><strong>FrodoKEM construction paper.</strong> Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila, and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology, vol. 2, no. 3, 2025. <a href="https://doi.org/10.62056/ayivom2hd" target="_blank" rel="noopener noreferrer">doi:10.62056/ayivom2hd</a>. Encap / Decap: Describes FrodoKEM, a conservative KEM on unstructured lattices that gets IND-CCA security from a variant of the Fujisaki–Okamoto transform applied to FrodoPKE (the step behind the tamper test’s implicit rejection) and multi-target security from a salted form of that transform.</li>
++      <li><strong>Key mismatch attack on Frodo.</strong> Jan Vacek and Jan Václavek. Key Mismatch Attack on ThreeBears, Frodo and Round5. Information Security and Cryptology – ICISC 2020, Springer, 2021, pp. 182–198. <a href="https://doi.org/10.1007/978-3-030-68890-5_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-68890-5_10</a>. Encap / Decap: A key mismatch attack whose targets include Frodo; read it as the kind of chosen-ciphertext attack that the Fujisaki–Okamoto check and implicit rejection in the tamper test are there to block.</li>
++      <li><strong>Decryption-failure attacks on CCA-secure lattice schemes.</strong> Jan-Pieter D’Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren, and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography – PKC 2019, Springer, 2019, pp. 565–598. <a href="https://doi.org/10.1007/978-3-030-17259-6_19" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-17259-6_19</a>. Error Distribution: Decryption failures can be used to attack lattice schemes even when they are IND-CCA secure; this is the attack class that FrodoKEM’s failure rates, set below each security level in this exhibit, are chosen to rule out.</li>
++      <li><strong>Key-recovery timing attack on FrodoKEM.</strong> Qian Guo, Thomas Johansson, and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology – CRYPTO 2020, Springer, 2020, pp. 359–386. <a href="https://doi.org/10.1007/978-3-030-56880-1_13" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-56880-1_13</a>. Encap / Decap: A key-recovery timing attack on schemes that use the Fujisaki–Okamoto transform, applied to FrodoKEM; it concerns the decapsulation whose re-encapsulation check the tamper test exercises, and this browser demo makes no constant-time claim.</li>
+       <li><strong>Scloud+ and BW32 message coding.</strong> Anyu Wang, Zhongxiang Zheng, Chunhuan Zhao, Zhiyuan Qiu, Guang Zeng, Ye Yuan, Changchun Mu, and Xiaoyun Wang. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), LNCS 15559, Springer, 2025, pp. 147–174. Published online April 10, 2025. <a href="https://doi.org/10.1007/978-3-031-87541-0_7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-87541-0_7</a>. E8 decoding: The authors use BW32 lattice coding for noise control; compare that idea with the E8 block shown here. Frost-128 sizes: This is the Scloud+ design reference. The comparison sizes and approximately 8% claim belong exclusively to the Frost ePrint tables and abstract.</li>
+       <li><strong>Independent implementation findings.</strong> Contributors credited individually in the findings; site maintained by Markku-Juhani O. Saarinen. MAMBA-Frost (kem-20): implementation and side-channel findings. ngcc.dev, findings kem-20-1 through kem-20-7, live page checked December 14, 2026. No DOI. <a href="https://ngcc.dev/reports/kem-20.html" target="_blank" rel="noopener noreferrer">https://ngcc.dev/reports/kem-20.html</a>. What this preprint and this toy establish: Read each finding’s scope, status, date and limits; implementation faults are distinct from a break of the hardness assumption. Toy PKE: Findings kem-20-1 and kem-20-3 motivate throwing on failed dependencies in the toy model.</li>
+       <li><strong>Independent compiled-code review.</strong> ngcc.dev contributors. Constant-time review: MAMBA-Frost. ngcc.dev, compiled-code update December 6, 2026; live page checked December 14, 2026. No DOI. <a href="https://ngcc.dev/constant-time/kem-20.html" target="_blank" rel="noopener noreferrer">https://ngcc.dev/constant-time/kem-20.html</a>. What this preprint and this toy establish: The E8 selection can acquire branches after compilation; JavaScript correctness is not a constant-time claim.</li>
+diff --git a/src/reading.json b/src/reading.json
+index 4c9f0ae..7576f11 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -55,6 +55,42 @@
+     "version": "ACM CCS 2016 publication",
+     "catalogNote": "Saved copy is the 26-page full version dated 2017-02-23, whose first-page notice identifies the 2016 proceedings DOI and updated Tables 1–4. The retained 2016 citation and this saved edition are distinct."
+   },
++  {
++    "label": "FrodoKEM construction paper",
++    "citation": "Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila, and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology, vol. 2, no. 3, 2025.",
++    "doi": "10.62056/ayivom2hd",
++    "catalogId": "CL197",
++    "checkedUtc": "2026-12-23",
++    "note": "Encap / Decap: Describes FrodoKEM, a conservative KEM on unstructured lattices that gets IND-CCA security from a variant of the Fujisaki–Okamoto transform applied to FrodoPKE (the step behind the tamper test’s implicit rejection) and multi-target security from a salted form of that transform.",
++    "anchor": "frost-reading-frodokem-cic2025"
++  },
++  {
++    "label": "Key mismatch attack on Frodo",
++    "citation": "Jan Vacek and Jan Václavek. Key Mismatch Attack on ThreeBears, Frodo and Round5. Information Security and Cryptology – ICISC 2020, Springer, 2021, pp. 182–198.",
++    "doi": "10.1007/978-3-030-68890-5_10",
++    "catalogId": "CL27744",
++    "checkedUtc": "2026-12-23",
++    "note": "Encap / Decap: A key mismatch attack whose targets include Frodo; read it as the kind of chosen-ciphertext attack that the Fujisaki–Okamoto check and implicit rejection in the tamper test are there to block.",
++    "anchor": "frost-reading-key-mismatch-icisc2020"
++  },
++  {
++    "label": "Decryption-failure attacks on CCA-secure lattice schemes",
++    "citation": "Jan-Pieter D’Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren, and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography – PKC 2019, Springer, 2019, pp. 565–598.",
++    "doi": "10.1007/978-3-030-17259-6_19",
++    "catalogId": "CL13417",
++    "checkedUtc": "2026-12-23",
++    "note": "Error Distribution: Decryption failures can be used to attack lattice schemes even when they are IND-CCA secure; this is the attack class that FrodoKEM’s failure rates, set below each security level in this exhibit, are chosen to rule out.",
++    "anchor": "frost-reading-decryption-failure-pkc2019"
++  },
++  {
++    "label": "Key-recovery timing attack on FrodoKEM",
++    "citation": "Qian Guo, Thomas Johansson, and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology – CRYPTO 2020, Springer, 2020, pp. 359–386.",
++    "doi": "10.1007/978-3-030-56880-1_13",
++    "catalogId": "CL9660",
++    "checkedUtc": "2026-12-23",
++    "note": "Encap / Decap: A key-recovery timing attack on schemes that use the Fujisaki–Okamoto transform, applied to FrodoKEM; it concerns the decapsulation whose re-encapsulation check the tamper test exercises, and this browser demo makes no constant-time claim.",
++    "anchor": "frost-reading-fo-timing-crypto2020"
++  },
+   {
+     "label": "Scloud+ and BW32 message coding",
+     "citation": "Anyu Wang, Zhongxiang Zheng, Chunhuan Zhao, Zhiyuan Qiu, Guang Zeng, Ye Yuan, Changchun Mu, and Xiaoyun Wang. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), LNCS 15559, Springer, 2025, pp. 147–174. Published online April 10, 2025.",
+-- 
+2.43.0
+

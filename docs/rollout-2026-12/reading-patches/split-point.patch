@@ -1,0 +1,214 @@
+From ec9a92a67781a5a82d69f251b9560b2a66b4ffaa Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:50:58 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against its OpenAlex record):
+- 10.1109/sp.2007.23 - Goldberg, Improving the Robustness of PIR (2007):
+  Byzantine-robust PIR against servers that return incorrect answers,
+  and privacy against colluding servers (Private Shelf tamper toggle,
+  Trust Boundary collusion).
+- 10.4230/lipics.itc.2025.8 - Alon and Beimel, On the Definition of
+  Malicious PIR (2025): malicious-server security, and a selective-abort
+  attack on PIR with error detection (Private Shelf tampering).
+- 10.1109/jproc.2026.3716615 - Arunachalaramanan, Chen and Ren, PIR: A
+  Tutorial and Survey (2026): survey of PIR settings and the concrete
+  efficiency of its design paradigms (Private Shelf, Query Scale).
+
+Entries removed: none; the four existing entries are kept unchanged.
+
+docs/doi-verification.json gains one record per new DOI. The reading
+tests that pin the list (src/reading.test.ts, e2e/reading.spec.ts) now
+pin the seven DOIs, catalog ids and check dates.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (7 entries; README.md and
+index.html match the data). npm test, the build and the browser
+specs were not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 47 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 +++
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++++
+ src/reading.test.ts        | 11 ++++++---
+ 6 files changed, 87 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index 7ad4f95..9d9b158 100644
+--- a/README.md
++++ b/README.md
+@@ -53,6 +53,9 @@ The research papers and specifications behind this lab: where each construction
+ - **Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary, Challenge.** Niv Gilboa and Yuval Ishai, “Distributed Point Functions and Their Applications,” Lecture Notes in Computer Science, 2014, pp. 640–658. [doi:10.1007/978-3-642-55220-5_35](https://doi.org/10.1007/978-3-642-55220-5_35). Exhibit 2 — Private Shelf: The DPF definition and two-server PIR reduction explain why each server can fold its own share without receiving the target index. Exhibit 4 — Trust Boundary: The privacy definition is explicitly a one-key view, so giving one server both keys leaves that model. Challenge: The first definition of a DPF and its use for two-server PIR: why one server’s key should not show the index.
+ - **Exhibit 1 — Tree Microscope, Challenge.** Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Lecture Notes in Computer Science, 2015, pp. 337–367. [doi:10.1007/978-3-662-46803-6_12](https://doi.org/10.1007/978-3-662-46803-6_12). Exhibit 1 — Tree Microscope: Algorithms one and two give the earlier tree-construction lineage and the formal function-sharing syntax. Challenge: Its security game: two functions are chosen, and the adversary must tell which one a key was made for. The first exercise plays this game with targets 3 and 12.
+ - **Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale.** B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50. [doi:10.1109/SFCS.1995.492461](https://doi.org/10.1109/SFCS.1995.492461). Exhibit 2 — Private Shelf: The basic two-database protocol supplies the full-length random-subset XOR baseline used by this comparison. Exhibit 3 — Query Scale: The basic protocol gives one query bit per database position for each server before later communication improvements.
++- **Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary.** Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148. [doi:10.1109/sp.2007.23](https://doi.org/10.1109/sp.2007.23). Exhibit 2 — Private Shelf: Its Byzantine-robust PIR protocol lets the user still compute the correct result when some of the responding servers return incorrect information; the tamper toggle here shows a two-server scheme with no such protection. Exhibit 4 — Trust Boundary: The same protocol keeps the query information-theoretically private against coalitions of up to all but one of the responding servers, and an extension keeps computational protection even if all of them collude, whereas one server holding both keys here sees α.
++- **Exhibit 2 — Private Shelf.** Bar Alon and Amos Beimel, “On the Definition of Malicious Private Information Retrieval,” 6th Conference on Information-Theoretic Cryptography (ITC 2025), LIPIcs vol. 343, 2025, pp. 8:1–8:23. [doi:10.4230/lipics.itc.2025.8](https://doi.org/10.4230/lipics.itc.2025.8). Exhibit 2 — Private Shelf: Defines security for multi-server PIR when some servers are malicious and do not follow the protocol, and shows that some PIR protocols with error detection that meet the earlier property-based definition can still be attacked through selective abort. The tampered fetch here has no error detection at all, so the corrupted record comes back without any failure.
++- **Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale.** Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835. [doi:10.1109/jproc.2026.3716615](https://doi.org/10.1109/jproc.2026.3716615). Exhibit 2 — Private Shelf: A tutorial for readers new to PIR that describes schemes with information-theoretic or computational security, with a single server or with several non-colluding servers, the setting of this lab. Exhibit 3 — Query Scale: It characterizes the concrete efficiency of the main PIR design paradigms and gives guidance on choosing one in practice, beyond the two query sizes compared here.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 2ccc9f7..7d89409 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. Records whose metadataSource is an OpenAlex URL were added on 23 December 2026: their title, year, authors, volume and pages were checked against that OpenAlex record, and the venue name is the Master Catalog’s.",
+   "records": [
+     {
+       "doi": "10.1145/2976749.2978429",
+@@ -65,6 +65,51 @@
+       "citation": "B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50.",
+       "metadataSource": "Crossref, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
++    },
++    {
++      "doi": "10.1109/sp.2007.23",
++      "title": "Improving the Robustness of Private Information Retrieval",
++      "authors": [
++        "Ian Goldberg"
++      ],
++      "year": 2007,
++      "venue": "2007 IEEE Symposium on Security and Privacy (SP ’07)",
++      "pages": "131-148",
++      "catalogId": "CL18199",
++      "citation": "Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2007.23",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.4230/lipics.itc.2025.8",
++      "title": "On the Definition of Malicious Private Information Retrieval",
++      "authors": [
++        "Bar Alon",
++        "Amos Beimel"
++      ],
++      "year": 2025,
++      "venue": "6th Conference on Information-Theoretic Cryptography (ITC 2025), LIPIcs vol. 343",
++      "pages": "8:1-8:23",
++      "catalogId": "CL3845",
++      "citation": "Bar Alon and Amos Beimel, “On the Definition of Malicious Private Information Retrieval,” 6th Conference on Information-Theoretic Cryptography (ITC 2025), LIPIcs vol. 343, 2025, pp. 8:1–8:23.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.4230/lipics.itc.2025.8",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/jproc.2026.3716615",
++      "title": "Private Information Retrieval: A Tutorial and Survey",
++      "authors": [
++        "Pranav Shriram Arunachalaramanan",
++        "Yue Chen",
++        "Ling Ren"
++      ],
++      "year": 2026,
++      "venue": "Proceedings of the IEEE, vol. 114, no. 6",
++      "pages": "809-835",
++      "catalogId": "CL046",
++      "citation": "Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/jproc.2026.3716615",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 052a88a..0ad2496 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -6,6 +6,9 @@ const expected = [
+   ['doi:10.1007/978-3-642-55220-5_35', 'https://doi.org/10.1007/978-3-642-55220-5_35'],
+   ['doi:10.1007/978-3-662-46803-6_12', 'https://doi.org/10.1007/978-3-662-46803-6_12'],
+   ['doi:10.1109/SFCS.1995.492461', 'https://doi.org/10.1109/SFCS.1995.492461'],
++  ['doi:10.1109/sp.2007.23', 'https://doi.org/10.1109/sp.2007.23'],
++  ['doi:10.4230/lipics.itc.2025.8', 'https://doi.org/10.4230/lipics.itc.2025.8'],
++  ['doi:10.1109/jproc.2026.3716615', 'https://doi.org/10.1109/jproc.2026.3716615'],
+ ] as const;
+ 
+ test('Further reading is visible on initial load outside main in pinned order', async ({ page }) => {
+diff --git a/index.html b/index.html
+index 8108bdb..be06e79 100644
+--- a/index.html
++++ b/index.html
+@@ -221,6 +221,9 @@
+       <li><strong>Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary, Challenge.</strong> Niv Gilboa and Yuval Ishai, “Distributed Point Functions and Their Applications,” Lecture Notes in Computer Science, 2014, pp. 640–658. <a href="https://doi.org/10.1007/978-3-642-55220-5_35" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-55220-5_35</a>. Exhibit 2 — Private Shelf: The DPF definition and two-server PIR reduction explain why each server can fold its own share without receiving the target index. Exhibit 4 — Trust Boundary: The privacy definition is explicitly a one-key view, so giving one server both keys leaves that model. Challenge: The first definition of a DPF and its use for two-server PIR: why one server’s key should not show the index.</li>
+       <li><strong>Exhibit 1 — Tree Microscope, Challenge.</strong> Elette Boyle, Niv Gilboa and Yuval Ishai, “Function Secret Sharing,” Lecture Notes in Computer Science, 2015, pp. 337–367. <a href="https://doi.org/10.1007/978-3-662-46803-6_12" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-46803-6_12</a>. Exhibit 1 — Tree Microscope: Algorithms one and two give the earlier tree-construction lineage and the formal function-sharing syntax. Challenge: Its security game: two functions are chosen, and the adversary must tell which one a key was made for. The first exercise plays this game with targets 3 and 12.</li>
+       <li><strong>Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale.</strong> B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50. <a href="https://doi.org/10.1109/SFCS.1995.492461" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1995.492461</a>. Exhibit 2 — Private Shelf: The basic two-database protocol supplies the full-length random-subset XOR baseline used by this comparison. Exhibit 3 — Query Scale: The basic protocol gives one query bit per database position for each server before later communication improvements.</li>
++      <li><strong>Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary.</strong> Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148. <a href="https://doi.org/10.1109/sp.2007.23" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2007.23</a>. Exhibit 2 — Private Shelf: Its Byzantine-robust PIR protocol lets the user still compute the correct result when some of the responding servers return incorrect information; the tamper toggle here shows a two-server scheme with no such protection. Exhibit 4 — Trust Boundary: The same protocol keeps the query information-theoretically private against coalitions of up to all but one of the responding servers, and an extension keeps computational protection even if all of them collude, whereas one server holding both keys here sees α.</li>
++      <li><strong>Exhibit 2 — Private Shelf.</strong> Bar Alon and Amos Beimel, “On the Definition of Malicious Private Information Retrieval,” 6th Conference on Information-Theoretic Cryptography (ITC 2025), LIPIcs vol. 343, 2025, pp. 8:1–8:23. <a href="https://doi.org/10.4230/lipics.itc.2025.8" target="_blank" rel="noopener noreferrer">doi:10.4230/lipics.itc.2025.8</a>. Exhibit 2 — Private Shelf: Defines security for multi-server PIR when some servers are malicious and do not follow the protocol, and shows that some PIR protocols with error detection that meet the earlier property-based definition can still be attacked through selective abort. The tampered fetch here has no error detection at all, so the corrupted record comes back without any failure.</li>
++      <li><strong>Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale.</strong> Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835. <a href="https://doi.org/10.1109/jproc.2026.3716615" target="_blank" rel="noopener noreferrer">doi:10.1109/jproc.2026.3716615</a>. Exhibit 2 — Private Shelf: A tutorial for readers new to PIR that describes schemes with information-theoretic or computational security, with a single server or with several non-colluding servers, the setting of this lab. Exhibit 3 — Query Scale: It characterizes the concrete efficiency of the main PIR design paradigms and gives guidance on choosing one in practice, beyond the two query sizes compared here.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 7516a96..61e7899 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -30,5 +30,29 @@
+     "catalogId": "CL19763",
+     "checkedUtc": "2026-12-12",
+     "note": "Exhibit 2 — Private Shelf: The basic two-database protocol supplies the full-length random-subset XOR baseline used by this comparison. Exhibit 3 — Query Scale: The basic protocol gives one query bit per database position for each server before later communication improvements."
++  },
++  {
++    "label": "Exhibit 2 — Private Shelf, Exhibit 4 — Trust Boundary",
++    "citation": "Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148.",
++    "doi": "10.1109/sp.2007.23",
++    "catalogId": "CL18199",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 2 — Private Shelf: Its Byzantine-robust PIR protocol lets the user still compute the correct result when some of the responding servers return incorrect information; the tamper toggle here shows a two-server scheme with no such protection. Exhibit 4 — Trust Boundary: The same protocol keeps the query information-theoretically private against coalitions of up to all but one of the responding servers, and an extension keeps computational protection even if all of them collude, whereas one server holding both keys here sees α."
++  },
++  {
++    "label": "Exhibit 2 — Private Shelf",
++    "citation": "Bar Alon and Amos Beimel, “On the Definition of Malicious Private Information Retrieval,” 6th Conference on Information-Theoretic Cryptography (ITC 2025), LIPIcs vol. 343, 2025, pp. 8:1–8:23.",
++    "doi": "10.4230/lipics.itc.2025.8",
++    "catalogId": "CL3845",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 2 — Private Shelf: Defines security for multi-server PIR when some servers are malicious and do not follow the protocol, and shows that some PIR protocols with error detection that meet the earlier property-based definition can still be attacked through selective abort. The tampered fetch here has no error detection at all, so the corrupted record comes back without any failure."
++  },
++  {
++    "label": "Exhibit 2 — Private Shelf, Exhibit 3 — Query Scale",
++    "citation": "Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835.",
++    "doi": "10.1109/jproc.2026.3716615",
++    "catalogId": "CL046",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 2 — Private Shelf: A tutorial for readers new to PIR that describes schemes with information-theoretic or computational security, with a single server or with several non-colluding servers, the setting of this lab. Exhibit 3 — Query Scale: It characterizes the concrete efficiency of the main PIR design paradigms and gives guidance on choosing one in practice, beyond the two query sizes compared here."
+   }
+ ]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index b93a6d2..d4d50ef 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -7,6 +7,9 @@ const expected = [
+   '10.1007/978-3-642-55220-5_35',
+   '10.1007/978-3-662-46803-6_12',
+   '10.1109/SFCS.1995.492461',
++  '10.1109/sp.2007.23',
++  '10.4230/lipics.itc.2025.8',
++  '10.1109/jproc.2026.3716615',
+ ] as const;
+ 
+ /** The exhibits the labels and notes name, with the element id of each on the page. */
+@@ -21,12 +24,14 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+ const html = readFileSync('index.html', 'utf8');
+ 
+ describe('Further reading data', () => {
+-  it('pins the four selected catalog sources and Crossref check date', () => {
++  it('pins the seven selected catalog sources and their check dates', () => {
+     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
+-      'EP2018-0707', 'CL16423', 'CL16425', 'CL19763',
++      'EP2018-0707', 'CL16423', 'CL16425', 'CL19763', 'CL18199', 'CL3845', 'CL046',
++    ]);
++    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual([
++      '2026-12-12', '2026-12-12', '2026-12-12', '2026-12-12', '2026-12-23', '2026-12-23', '2026-12-23',
+     ]);
+-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
+     const markup = html.slice(
+       html.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
+       html.indexOf('<!-- END GENERATED FURTHER READING -->'),
+-- 
+2.43.0
+

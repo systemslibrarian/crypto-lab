@@ -1,0 +1,256 @@
+From 5ad96080383f90498b9a8011ae6dc62c069bf18f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:48:52 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: title, year, first author,
+abstract):
+- 10.1109/sp.2007.23: Goldberg 2007, Byzantine-robust PIR that stays
+  private when a limited number of servers collude (collusion attack,
+  incorrect server answers).
+- 10.1109/sp54263.2024.00095: Gong, Henry, Psomas, Kate 2024, deterring
+  covert server collusion in multi-server PIR (collusion attack).
+- 10.1109/focs.2004.44: Dodis, Ong, Prabhakaran, Sahai 2004, privacy
+  primitives are impossible with imperfect randomness (biased-mask game
+  of the Challenge).
+- 10.1109/jproc.2026.3716615: Arunachalaramanan, Chen, Ren 2026, PIR
+  tutorial and survey.
+
+No entry removed. docs/doi-verification.json gets one OpenAlex-sourced
+record per new DOI. The worksheet's Further reading list
+(docs/attack-challenge.md) gets the same four papers, because
+src/reading.test.ts requires every entry there. src/reading.test.ts
+(pinned DOI list; new label "Collusion attack" mapped to the page's
+collusion-attack element) and e2e/reading.spec.ts (pinned link list)
+are updated to the new list.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (7 entries, README.md and
+index.html match the data). npm test, build and browser tests not run
+here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 +++
+ docs/attack-challenge.md   |  4 +++
+ docs/doi-verification.json | 68 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  4 +++
+ index.html                 |  4 +++
+ src/reading.json           | 32 ++++++++++++++++++
+ src/reading.test.ts        |  5 +++
+ 7 files changed, 120 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index 0cafd4a..e0e6e97 100644
+--- a/README.md
++++ b/README.md
+@@ -164,6 +164,10 @@ worksheet, the predictions and the deliberate-mistake checks are in
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Two-server PIR construction, Challenge.** B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50. [doi:10.1109/sfcs.1995.492461](https://doi.org/10.1109/sfcs.1995.492461). Two-server PIR construction: The end of Section 2 and Section 3.1 define the replicated-server privacy model and the XOR/subset construction illustrated here. Challenge: Use the paper’s single-server view and non-collusion condition to interpret the uniform, biased-randomness and colluding-server games.
++- **Collusion attack.** Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148. [doi:10.1109/sp.2007.23](https://doi.org/10.1109/sp.2007.23). Collusion attack: Gives a Byzantine-robust multi-server PIR protocol whose queries stay information-theoretically private when a limited number of servers collude, and which still lets the client compute the correct result when some servers return incorrect information: the two failures the privacy analysis here names, pooled masks and a server that returns arbitrary bytes.
++- **Collusion attack.** Tiantian Gong, Ryan Henry, Alexandros Psomas and Aniket Kate, “More is Merrier: Relax the Non-Collusion Assumption in Multi-Server PIR,” 2024 IEEE Symposium on Security and Privacy (SP), 2024, pp. 4348–4366. [doi:10.1109/sp54263.2024.00095](https://doi.org/10.1109/sp54263.2024.00095). Collusion attack: Starts from the point that the non-collusion assumption is open to covert, undetectable collusion, and for multi-server 1-private PIR designs and implements a mechanism of small rewards and penalties on a public bulletin board that makes collusion undesirable for rational servers, one answer to the pooled-mask attack shown here.
++- **Challenge.** Yevgeniy Dodis, Shien Jin Ong, Manoj Prabhakaran and Amit Sahai, “On the (Im)possibility of Cryptography with Imperfect Randomness,” 45th Annual IEEE Symposium on Foundations of Computer Science, 2004, pp. 196–205. [doi:10.1109/focs.2004.44](https://doi.org/10.1109/focs.2004.44). Challenge: Proves, without unproven assumptions, that encryption, secret sharing and bit commitment are impossible to realize from entropy sources with slightly less than perfect entropy, the general result behind the biased-mask game, where a biased S lets server 2 tell from S′ = S ⊕ {i} which book was fetched.
++- **Two-server PIR construction.** Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835. [doi:10.1109/jproc.2026.3716615](https://doi.org/10.1109/jproc.2026.3716615). Two-server PIR construction: A tutorial for readers new to PIR that surveys the settings the field has studied (information-theoretic or computational security, one server or several noncolluding servers, with or without preprocessing), describes schemes behind the main design paradigms, compares their concrete efficiency and discusses practical applications.
+ - **Deployment boundaries.** Prateek Mittal, Femi Olumofin, Carmela Troncoso, Nikita Borisov and Ian Goldberg, “PIR-Tor: Scalable Anonymous Communication Using Private Information Retrieval,” 20th USENIX Security Symposium, 2011. [Official source (no DOI)](https://www.usenix.org/conference/usenix-security-11/pir-tor-scalable-anonymous-communication-using-private-information). Deployment boundaries: The introduction and system model show the extra deployment and anonymity requirements surrounding a practical PIR use case.
+ - **Deployment boundaries.** Dmitry Kogan and Henry Corrigan-Gibbs, “Private Blocklist Lookups with Checklist,” 30th USENIX Security Symposium, 2021, pp. 875–892. [Official source (no DOI)](https://www.usenix.org/conference/usenixsecurity21/presentation/kogan). Deployment boundaries: The introduction, security model and offline/online design show operational protections that this basic browser construction does not provide.
+ 
+diff --git a/docs/attack-challenge.md b/docs/attack-challenge.md
+index 4b2f716..dd3f2c4 100644
+--- a/docs/attack-challenge.md
++++ b/docs/attack-challenge.md
+@@ -61,5 +61,9 @@ that the named test fails, then restores the file. The last record is in
+ ## Further reading
+ 
+ - **Two-server PIR construction.** B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50; [doi:10.1109/sfcs.1995.492461](https://doi.org/10.1109/sfcs.1995.492461). Library ID CL19763.
++- **Byzantine-robust, collusion-tolerant PIR.** Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148; [doi:10.1109/sp.2007.23](https://doi.org/10.1109/sp.2007.23). Library ID CL18199.
++- **Deterring server collusion.** Tiantian Gong, Ryan Henry, Alexandros Psomas and Aniket Kate, “More is Merrier: Relax the Non-Collusion Assumption in Multi-Server PIR,” 2024 IEEE Symposium on Security and Privacy (SP), 2024, pp. 4348–4366; [doi:10.1109/sp54263.2024.00095](https://doi.org/10.1109/sp54263.2024.00095). Library ID CL15616.
++- **Privacy with imperfect randomness.** Yevgeniy Dodis, Shien Jin Ong, Manoj Prabhakaran and Amit Sahai, “On the (Im)possibility of Cryptography with Imperfect Randomness,” 45th Annual IEEE Symposium on Foundations of Computer Science, 2004, pp. 196–205; [doi:10.1109/focs.2004.44](https://doi.org/10.1109/focs.2004.44). Library ID TP061.
++- **PIR tutorial and survey.** Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835; [doi:10.1109/jproc.2026.3716615](https://doi.org/10.1109/jproc.2026.3716615). Library ID CL046.
+ - **PIR deployment and anonymity.** Prateek Mittal, Femi Olumofin, Carmela Troncoso, Nikita Borisov and Ian Goldberg, “PIR-Tor: Scalable Anonymous Communication Using Private Information Retrieval,” 20th USENIX Security Symposium, 2011; [official USENIX publication](https://www.usenix.org/conference/usenix-security-11/pir-tor-scalable-anonymous-communication-using-private-information) (no DOI). Library ID CL14050.
+ - **Private blocklist deployment.** Dmitry Kogan and Henry Corrigan-Gibbs, “Private Blocklist Lookups with Checklist,” 30th USENIX Security Symposium, 2021, pp. 875–892; [official USENIX publication](https://www.usenix.org/conference/usenixsecurity21/presentation/kogan) (no DOI). Library ID EP2021-0345.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 3778edf..776d462 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-11",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citation and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citation and the 11 December 2026 Crossref check already recorded in this repository. No new lookup was made when this file was written. The records added on 23 December 2026 were checked against OpenAlex (title, year, authors and abstract), as each one’s metadataSource says.",
+   "records": [
+     {
+       "doi": "10.1109/sfcs.1995.492461",
+@@ -18,6 +18,72 @@
+       "citation": "B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50.",
+       "metadataSource": "Crossref, as recorded in this repository on 11 December 2026",
+       "checkedUtc": "2026-12-11"
++    },
++    {
++      "doi": "10.1109/sp.2007.23",
++      "title": "Improving the Robustness of Private Information Retrieval",
++      "authors": [
++        "Ian Goldberg"
++      ],
++      "year": 2007,
++      "venue": "2007 IEEE Symposium on Security and Privacy (SP ’07)",
++      "pages": "131-148",
++      "catalogId": "CL18199",
++      "citation": "Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2007.23",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/sp54263.2024.00095",
++      "title": "More is Merrier: Relax the Non-Collusion Assumption in Multi-Server PIR",
++      "authors": [
++        "Tiantian Gong",
++        "Ryan Henry",
++        "Alexandros Psomas",
++        "Aniket Kate"
++      ],
++      "year": 2024,
++      "venue": "2024 IEEE Symposium on Security and Privacy (SP)",
++      "pages": "4348-4366",
++      "catalogId": "CL15616",
++      "citation": "Tiantian Gong, Ryan Henry, Alexandros Psomas and Aniket Kate, “More is Merrier: Relax the Non-Collusion Assumption in Multi-Server PIR,” 2024 IEEE Symposium on Security and Privacy (SP), 2024, pp. 4348–4366.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp54263.2024.00095",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/focs.2004.44",
++      "title": "On the (Im)possibility of Cryptography with Imperfect Randomness",
++      "authors": [
++        "Yevgeniy Dodis",
++        "Shien Jin Ong",
++        "Manoj Prabhakaran",
++        "Amit Sahai"
++      ],
++      "year": 2004,
++      "venue": "45th Annual IEEE Symposium on Foundations of Computer Science",
++      "pages": "196-205",
++      "catalogId": "TP061",
++      "citation": "Yevgeniy Dodis, Shien Jin Ong, Manoj Prabhakaran and Amit Sahai, “On the (Im)possibility of Cryptography with Imperfect Randomness,” 45th Annual IEEE Symposium on Foundations of Computer Science, 2004, pp. 196–205.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/focs.2004.44",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/jproc.2026.3716615",
++      "title": "Private Information Retrieval: A Tutorial and Survey",
++      "authors": [
++        "Pranav Shriram Arunachalaramanan",
++        "Yue Chen",
++        "Ling Ren"
++      ],
++      "year": 2026,
++      "venue": "Proceedings of the IEEE",
++      "volume": "114",
++      "issue": "6",
++      "pages": "809-835",
++      "catalogId": "CL046",
++      "citation": "Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/jproc.2026.3716615",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 947091b..1d240ff 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -3,6 +3,10 @@ import { boot } from './gate';
+ 
+ const expected = [
+   ['doi:10.1109/sfcs.1995.492461', 'https://doi.org/10.1109/sfcs.1995.492461'],
++  ['doi:10.1109/sp.2007.23', 'https://doi.org/10.1109/sp.2007.23'],
++  ['doi:10.1109/sp54263.2024.00095', 'https://doi.org/10.1109/sp54263.2024.00095'],
++  ['doi:10.1109/focs.2004.44', 'https://doi.org/10.1109/focs.2004.44'],
++  ['doi:10.1109/jproc.2026.3716615', 'https://doi.org/10.1109/jproc.2026.3716615'],
+   [
+     'Official source (no DOI)',
+     'https://www.usenix.org/conference/usenix-security-11/pir-tor-scalable-anonymous-communication-using-private-information',
+diff --git a/index.html b/index.html
+index aa9e048..4dd9384 100644
+--- a/index.html
++++ b/index.html
+@@ -668,6 +668,10 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Two-server PIR construction, Challenge.</strong> B. Chor, O. Goldreich, E. Kushilevitz and M. Sudan, “Private information retrieval,” Proceedings of IEEE 36th Annual Foundations of Computer Science, 1995, pp. 41–50. <a href="https://doi.org/10.1109/sfcs.1995.492461" target="_blank" rel="noopener noreferrer">doi:10.1109/sfcs.1995.492461</a>. Two-server PIR construction: The end of Section 2 and Section 3.1 define the replicated-server privacy model and the XOR/subset construction illustrated here. Challenge: Use the paper’s single-server view and non-collusion condition to interpret the uniform, biased-randomness and colluding-server games.</li>
++      <li><strong>Collusion attack.</strong> Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148. <a href="https://doi.org/10.1109/sp.2007.23" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2007.23</a>. Collusion attack: Gives a Byzantine-robust multi-server PIR protocol whose queries stay information-theoretically private when a limited number of servers collude, and which still lets the client compute the correct result when some servers return incorrect information: the two failures the privacy analysis here names, pooled masks and a server that returns arbitrary bytes.</li>
++      <li><strong>Collusion attack.</strong> Tiantian Gong, Ryan Henry, Alexandros Psomas and Aniket Kate, “More is Merrier: Relax the Non-Collusion Assumption in Multi-Server PIR,” 2024 IEEE Symposium on Security and Privacy (SP), 2024, pp. 4348–4366. <a href="https://doi.org/10.1109/sp54263.2024.00095" target="_blank" rel="noopener noreferrer">doi:10.1109/sp54263.2024.00095</a>. Collusion attack: Starts from the point that the non-collusion assumption is open to covert, undetectable collusion, and for multi-server 1-private PIR designs and implements a mechanism of small rewards and penalties on a public bulletin board that makes collusion undesirable for rational servers, one answer to the pooled-mask attack shown here.</li>
++      <li><strong>Challenge.</strong> Yevgeniy Dodis, Shien Jin Ong, Manoj Prabhakaran and Amit Sahai, “On the (Im)possibility of Cryptography with Imperfect Randomness,” 45th Annual IEEE Symposium on Foundations of Computer Science, 2004, pp. 196–205. <a href="https://doi.org/10.1109/focs.2004.44" target="_blank" rel="noopener noreferrer">doi:10.1109/focs.2004.44</a>. Challenge: Proves, without unproven assumptions, that encryption, secret sharing and bit commitment are impossible to realize from entropy sources with slightly less than perfect entropy, the general result behind the biased-mask game, where a biased S lets server 2 tell from S′ = S ⊕ {i} which book was fetched.</li>
++      <li><strong>Two-server PIR construction.</strong> Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835. <a href="https://doi.org/10.1109/jproc.2026.3716615" target="_blank" rel="noopener noreferrer">doi:10.1109/jproc.2026.3716615</a>. Two-server PIR construction: A tutorial for readers new to PIR that surveys the settings the field has studied (information-theoretic or computational security, one server or several noncolluding servers, with or without preprocessing), describes schemes behind the main design paradigms, compares their concrete efficiency and discusses practical applications.</li>
+       <li><strong>Deployment boundaries.</strong> Prateek Mittal, Femi Olumofin, Carmela Troncoso, Nikita Borisov and Ian Goldberg, “PIR-Tor: Scalable Anonymous Communication Using Private Information Retrieval,” 20th USENIX Security Symposium, 2011. <a href="https://www.usenix.org/conference/usenix-security-11/pir-tor-scalable-anonymous-communication-using-private-information" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Deployment boundaries: The introduction and system model show the extra deployment and anonymity requirements surrounding a practical PIR use case.</li>
+       <li><strong>Deployment boundaries.</strong> Dmitry Kogan and Henry Corrigan-Gibbs, “Private Blocklist Lookups with Checklist,” 30th USENIX Security Symposium, 2021, pp. 875–892. <a href="https://www.usenix.org/conference/usenixsecurity21/presentation/kogan" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Deployment boundaries: The introduction, security model and offline/online design show operational protections that this basic browser construction does not provide.</li>
+     </ul>
+diff --git a/src/reading.json b/src/reading.json
+index 7511e3a..41164de 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,38 @@
+     "checkedUtc": "2026-12-11",
+     "note": "Two-server PIR construction: The end of Section 2 and Section 3.1 define the replicated-server privacy model and the XOR/subset construction illustrated here. Challenge: Use the paper’s single-server view and non-collusion condition to interpret the uniform, biased-randomness and colluding-server games."
+   },
++  {
++    "label": "Collusion attack",
++    "citation": "Ian Goldberg, “Improving the Robustness of Private Information Retrieval,” 2007 IEEE Symposium on Security and Privacy (SP ’07), 2007, pp. 131–148.",
++    "doi": "10.1109/sp.2007.23",
++    "catalogId": "CL18199",
++    "checkedUtc": "2026-12-23",
++    "note": "Collusion attack: Gives a Byzantine-robust multi-server PIR protocol whose queries stay information-theoretically private when a limited number of servers collude, and which still lets the client compute the correct result when some servers return incorrect information: the two failures the privacy analysis here names, pooled masks and a server that returns arbitrary bytes."
++  },
++  {
++    "label": "Collusion attack",
++    "citation": "Tiantian Gong, Ryan Henry, Alexandros Psomas and Aniket Kate, “More is Merrier: Relax the Non-Collusion Assumption in Multi-Server PIR,” 2024 IEEE Symposium on Security and Privacy (SP), 2024, pp. 4348–4366.",
++    "doi": "10.1109/sp54263.2024.00095",
++    "catalogId": "CL15616",
++    "checkedUtc": "2026-12-23",
++    "note": "Collusion attack: Starts from the point that the non-collusion assumption is open to covert, undetectable collusion, and for multi-server 1-private PIR designs and implements a mechanism of small rewards and penalties on a public bulletin board that makes collusion undesirable for rational servers, one answer to the pooled-mask attack shown here."
++  },
++  {
++    "label": "Challenge",
++    "citation": "Yevgeniy Dodis, Shien Jin Ong, Manoj Prabhakaran and Amit Sahai, “On the (Im)possibility of Cryptography with Imperfect Randomness,” 45th Annual IEEE Symposium on Foundations of Computer Science, 2004, pp. 196–205.",
++    "doi": "10.1109/focs.2004.44",
++    "catalogId": "TP061",
++    "checkedUtc": "2026-12-23",
++    "note": "Challenge: Proves, without unproven assumptions, that encryption, secret sharing and bit commitment are impossible to realize from entropy sources with slightly less than perfect entropy, the general result behind the biased-mask game, where a biased S lets server 2 tell from S′ = S ⊕ {i} which book was fetched."
++  },
++  {
++    "label": "Two-server PIR construction",
++    "citation": "Pranav Shriram Arunachalaramanan, Yue Chen and Ling Ren, “Private Information Retrieval: A Tutorial and Survey,” Proceedings of the IEEE, vol. 114, no. 6, 2026, pp. 809–835.",
++    "doi": "10.1109/jproc.2026.3716615",
++    "catalogId": "CL046",
++    "checkedUtc": "2026-12-23",
++    "note": "Two-server PIR construction: A tutorial for readers new to PIR that surveys the settings the field has studied (information-theoretic or computational security, one server or several noncolluding servers, with or without preprocessing), describes schemes behind the main design paradigms, compares their concrete efficiency and discusses practical applications."
++  },
+   {
+     "label": "Deployment boundaries",
+     "citation": "Prateek Mittal, Femi Olumofin, Carmela Troncoso, Nikita Borisov and Ian Goldberg, “PIR-Tor: Scalable Anonymous Communication Using Private Information Retrieval,” 20th USENIX Security Symposium, 2011.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index b0e3be6..b17acf0 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -10,6 +10,7 @@ const worksheet = readFileSync('docs/attack-challenge.md', 'utf8');
+ /** The parts of the lab the notes name, with the element id of each on the page. */
+ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+   'Two-server PIR construction': 'hero',
++  'Collusion attack': 'collusion-attack',
+   'Deployment boundaries': 'comparison',
+   Challenge: 'challenge',
+ };
+@@ -18,6 +19,10 @@ describe('Further reading data', () => {
+   it('pins the reviewed DOI and official-source set in rendered order', () => {
+     expect(READING_LIST.flatMap((entry) => (entry.doi ? [entry.doi] : []))).toEqual([
+       '10.1109/sfcs.1995.492461',
++      '10.1109/sp.2007.23',
++      '10.1109/sp54263.2024.00095',
++      '10.1109/focs.2004.44',
++      '10.1109/jproc.2026.3716615',
+     ]);
+     expect(READING_LIST.flatMap((entry) => (entry.officialSource ? [entry.officialSource] : []))).toEqual([
+       'https://www.usenix.org/conference/usenix-security-11/pir-tor-scalable-anonymous-communication-using-private-information',
+-- 
+2.43.0
+

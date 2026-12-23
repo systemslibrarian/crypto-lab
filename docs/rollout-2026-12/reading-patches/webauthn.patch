@@ -1,0 +1,190 @@
+From 111fde12fe647a48d4236f3bd535e98b681e41a3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:54:32 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex for title, year and first
+author; notes limited to what the abstract, or for the first paper the
+title and the lab's own text, supports):
+- 10.1007/978-3-662-54970-4_25: Lang et al., Security Keys: Practical
+  Cryptographic Second Factors for the Modern Web, FC (LNCS) 2017.
+  Original security-key paper, the hardware second factor that uses
+  this lab's ceremony.
+- 10.1145/3576915.3623063: Kuchhal et al., Evaluating the Security
+  Posture of Real-World FIDO2 Deployments, ACM CCS 2023. Threats to
+  FIDO2 deployments when the client side is compromised, measured on
+  the Tranco Top 1K; the limit of the origin check the lab shows.
+- 10.1109/sp61157.2025.00219: Roche, EUCLEAK Side-Channel Attack on
+  the YubiKey 5 Series, IEEE S&P 2025. EM side-channel extraction of
+  the ECDSA key of a security key and a clone of the device, the key
+  the Cloned authenticator attack assumes.
+
+No entry removed. The three papers also get records in
+docs/doi-verification.json. No test pins the reading list.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and
+index.html match the data). npm test, the build and the browser specs
+were not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 55 +++++++++++++++++++++++++++++++++++++-
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++
+ 4 files changed, 84 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index bd3a84f..47f7eb3 100644
+--- a/README.md
++++ b/README.md
+@@ -79,10 +79,13 @@ The account-recovery exercise separates passkey revocation, session logout, reco
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **WebAuthn Level 3.** Tim Cappalli, Akshay Kumar, Emil Lundberg, Matthew Miller, Pascoe, Nina Satragno (eds.). Web Authentication: An API for accessing Public Key Credentials Level 3. W3C Recommendation, 25 August 2026. [W3C Recommendation](https://www.w3.org/TR/2026/REC-webauthn-3-20260825/). The browser API and relying-party ceremony specification, including registration and assertion verification.
++- **Original security-key paper.** Juan Lang, Alexei Czeskis, Dirk Balfanz, Marius Schilder, Sampath Srinivas. Security Keys: Practical Cryptographic Second Factors for the Modern Web. Financial Cryptography and Data Security, Springer LNCS, 2017, pp. 422–440. [doi:10.1007/978-3-662-54970-4_25](https://doi.org/10.1007/978-3-662-54970-4_25). Presents security keys, hardware tokens designed as practical cryptographic second factors for web login; hardware security keys such as YubiKeys use the ceremony this lab models as a second factor.
++- **FIDO2 deployments under compromised clients.** Dhruv Kuchhal, Muhammad Saad, Adam Oest, Frank Li. Evaluating the Security Posture of Real-World FIDO2 Deployments. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2023, pp. 2381–2395. [doi:10.1145/3576915.3623063](https://doi.org/10.1145/3576915.3623063). Systematizes the threats to FIDO2 deployments when client-side components are not benign, as with malware, and measures the server-side and client-side posture of deployments across the Tranco Top 1K websites, finding weak configurations and mitigations with critical shortcomings or minimal adoption. This lab’s origin check relies on the origin that the browser records in clientDataJSON.
+ - **SHA-256.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash standard for the relying-party identifier and client-data hashes.
+ - **COSE key representation.** J. Schaad. CBOR Object Signing and Encryption (COSE): Structures and Process. RFC 9052, RFC Editor, 2022. [doi:10.17487/RFC9052](https://doi.org/10.17487/RFC9052). Defines the CBOR key-map representation read by the real-passkey panel. WebAuthn defines its own assertion signing input; it does not use a COSE_Sign message here.
+ - **COSE ES256 and EC2 profile.** J. Schaad. CBOR Object Signing and Encryption (COSE): Initial Algorithms. RFC 9053, RFC Editor, 2022. [doi:10.17487/RFC9053](https://doi.org/10.17487/RFC9053). Defines the ES256 identifier and EC2/P-256 key profile used by the real-passkey panel. The RFC Editor status page lists subsequent updates.
+ - **ECDSA signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). The ECDSA specification behind the browser’s P-256 signing and verification operations. The official publication page also provides potential updates.
++- **Side-channel cloning of a security key.** Thomas Roche. EUCLEAK Side-Channel Attack on the YubiKey 5 Series (Revealing and Breaking Infineon ECDSA Implementation on the Way). IEEE Symposium on Security and Privacy (S&P), 2025, pp. 4026–4043. [doi:10.1109/sp61157.2025.00219](https://doi.org/10.1109/sp61157.2025.00219). Shows how an attacker with physical access can obtain the private credential that the Cloned authenticator attack assumes: a non-constant-time modular inversion in Infineon’s ECDSA library lets a few minutes of local electromagnetic measurements extract the secret key of a YubiKey 5 and create a clone of the FIDO device.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 7e32661..9bd906a 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-21T23:06:01.794872+00:00",
+-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
++  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged. Research-paper records that carry metadataSource were added on 23 December 2026 after a check of each DOI against OpenAlex.",
+   "records": [
+     {
+       "catalogId": "CL18621",
+@@ -68,6 +68,59 @@
+       "catalogIdentityStatus": "Not verified in the current Master Catalog. No exact DOI match in the local November 26 snapshot; no identity inferred.",
+       "checkedUtc": "2026-12-21T23:06:01.794865+00:00",
+       "editionNote": "February 3, 2023 final edition. NIST page carries a December 18, 2026 potential-updates notice; bibliography does not claim FIPS validation."
++    },
++    {
++      "doi": "10.1007/978-3-662-54970-4_25",
++      "title": "Security Keys: Practical Cryptographic Second Factors for the Modern Web",
++      "authors": [
++        "Juan Lang",
++        "Alexei Czeskis",
++        "Dirk Balfanz",
++        "Marius Schilder",
++        "Sampath Srinivas"
++      ],
++      "year": 2017,
++      "venue": "Financial Cryptography and Data Security (Lecture Notes in Computer Science)",
++      "publisher": "Springer Science+Business Media",
++      "pages": "422-440",
++      "catalogId": "CL28252",
++      "citation": "Juan Lang, Alexei Czeskis, Dirk Balfanz, Marius Schilder, Sampath Srinivas. Security Keys: Practical Cryptographic Second Factors for the Modern Web. Financial Cryptography and Data Security, Springer LNCS, 2017, pp. 422–440.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-54970-4_25",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/3576915.3623063",
++      "title": "Evaluating the Security Posture of Real-World FIDO2 Deployments",
++      "authors": [
++        "Dhruv Kuchhal",
++        "Muhammad Saad",
++        "Adam Oest",
++        "Frank Li"
++      ],
++      "year": 2023,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "publisher": "Association for Computing Machinery",
++      "pages": "2381-2395",
++      "catalogId": "CL10375",
++      "citation": "Dhruv Kuchhal, Muhammad Saad, Adam Oest, Frank Li. Evaluating the Security Posture of Real-World FIDO2 Deployments. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2023, pp. 2381–2395.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3576915.3623063",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/sp61157.2025.00219",
++      "title": "EUCLEAK Side-Channel Attack on the YubiKey 5 Series (Revealing and Breaking Infineon ECDSA Implementation on the Way)",
++      "authors": [
++        "Thomas Roche"
++      ],
++      "year": 2025,
++      "venue": "IEEE Symposium on Security and Privacy (S&P)",
++      "publisher": "IEEE Computer Society",
++      "pages": "4026-4043",
++      "catalogId": "CL9377",
++      "citation": "Thomas Roche. EUCLEAK Side-Channel Attack on the YubiKey 5 Series (Revealing and Breaking Infineon ECDSA Implementation on the Way). IEEE Symposium on Security and Privacy (S&P), 2025, pp. 4026–4043.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp61157.2025.00219",
++      "catalogNote": "The Master Catalog row gives the year 2024 (the preprint year) and writes the title with a colon after EUCLEAK; its DOI and venue are this 2025 IEEE S&P version, whose OpenAlex title and year are recorded here.",
++      "checkedUtc": "2026-12-23"
+     }
+   ],
+   "otherReferences": [
+diff --git a/index.html b/index.html
+index 8c99e4c..fa480f0 100644
+--- a/index.html
++++ b/index.html
+@@ -145,10 +145,13 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>WebAuthn Level 3.</strong> Tim Cappalli, Akshay Kumar, Emil Lundberg, Matthew Miller, Pascoe, Nina Satragno (eds.). Web Authentication: An API for accessing Public Key Credentials Level 3. W3C Recommendation, 25 August 2026. <a href="https://www.w3.org/TR/2026/REC-webauthn-3-20260825/" target="_blank" rel="noopener noreferrer">W3C Recommendation</a>. The browser API and relying-party ceremony specification, including registration and assertion verification.</li>
++      <li><strong>Original security-key paper.</strong> Juan Lang, Alexei Czeskis, Dirk Balfanz, Marius Schilder, Sampath Srinivas. Security Keys: Practical Cryptographic Second Factors for the Modern Web. Financial Cryptography and Data Security, Springer LNCS, 2017, pp. 422–440. <a href="https://doi.org/10.1007/978-3-662-54970-4_25" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-54970-4_25</a>. Presents security keys, hardware tokens designed as practical cryptographic second factors for web login; hardware security keys such as YubiKeys use the ceremony this lab models as a second factor.</li>
++      <li><strong>FIDO2 deployments under compromised clients.</strong> Dhruv Kuchhal, Muhammad Saad, Adam Oest, Frank Li. Evaluating the Security Posture of Real-World FIDO2 Deployments. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2023, pp. 2381–2395. <a href="https://doi.org/10.1145/3576915.3623063" target="_blank" rel="noopener noreferrer">doi:10.1145/3576915.3623063</a>. Systematizes the threats to FIDO2 deployments when client-side components are not benign, as with malware, and measures the server-side and client-side posture of deployments across the Tranco Top 1K websites, finding weak configurations and mitigations with critical shortcomings or minimal adoption. This lab’s origin check relies on the origin that the browser records in clientDataJSON.</li>
+       <li><strong>SHA-256.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The hash standard for the relying-party identifier and client-data hashes.</li>
+       <li><strong>COSE key representation.</strong> J. Schaad. CBOR Object Signing and Encryption (COSE): Structures and Process. RFC 9052, RFC Editor, 2022. <a href="https://doi.org/10.17487/RFC9052" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9052</a>. Defines the CBOR key-map representation read by the real-passkey panel. WebAuthn defines its own assertion signing input; it does not use a COSE_Sign message here.</li>
+       <li><strong>COSE ES256 and EC2 profile.</strong> J. Schaad. CBOR Object Signing and Encryption (COSE): Initial Algorithms. RFC 9053, RFC Editor, 2022. <a href="https://doi.org/10.17487/RFC9053" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9053</a>. Defines the ES256 identifier and EC2/P-256 key profile used by the real-passkey panel. The RFC Editor status page lists subsequent updates.</li>
+       <li><strong>ECDSA signature standard.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. The ECDSA specification behind the browser’s P-256 signing and verification operations. The official publication page also provides potential updates.</li>
++      <li><strong>Side-channel cloning of a security key.</strong> Thomas Roche. EUCLEAK Side-Channel Attack on the YubiKey 5 Series (Revealing and Breaking Infineon ECDSA Implementation on the Way). IEEE Symposium on Security and Privacy (S&amp;P), 2025, pp. 4026–4043. <a href="https://doi.org/10.1109/sp61157.2025.00219" target="_blank" rel="noopener noreferrer">doi:10.1109/sp61157.2025.00219</a>. Shows how an attacker with physical access can obtain the private credential that the Cloned authenticator attack assumes: a non-constant-time modular inversion in Infineon’s ECDSA library lets a few minutes of local electromagnetic measurements extract the secret key of a YubiKey 5 and create a clone of the FIDO device.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 4aefda4..d19889d 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -10,6 +10,22 @@
+     "noDoiReason": "The dated W3C Recommendation has no DOI displayed; the version-specific official URL is retained.",
+     "note": "The browser API and relying-party ceremony specification, including registration and assertion verification."
+   },
++  {
++    "label": "Original security-key paper",
++    "citation": "Juan Lang, Alexei Czeskis, Dirk Balfanz, Marius Schilder, Sampath Srinivas. Security Keys: Practical Cryptographic Second Factors for the Modern Web. Financial Cryptography and Data Security, Springer LNCS, 2017, pp. 422–440.",
++    "doi": "10.1007/978-3-662-54970-4_25",
++    "catalogId": "CL28252",
++    "checkedUtc": "2026-12-23",
++    "note": "Presents security keys, hardware tokens designed as practical cryptographic second factors for web login; hardware security keys such as YubiKeys use the ceremony this lab models as a second factor."
++  },
++  {
++    "label": "FIDO2 deployments under compromised clients",
++    "citation": "Dhruv Kuchhal, Muhammad Saad, Adam Oest, Frank Li. Evaluating the Security Posture of Real-World FIDO2 Deployments. ACM SIGSAC Conference on Computer and Communications Security (CCS), 2023, pp. 2381–2395.",
++    "doi": "10.1145/3576915.3623063",
++    "catalogId": "CL10375",
++    "checkedUtc": "2026-12-23",
++    "note": "Systematizes the threats to FIDO2 deployments when client-side components are not benign, as with malware, and measures the server-side and client-side posture of deployments across the Tranco Top 1K websites, finding weak configurations and mitigations with critical shortcomings or minimal adoption. This lab’s origin check relies on the origin that the browser records in clientDataJSON."
++  },
+   {
+     "label": "SHA-256",
+     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+@@ -41,5 +57,13 @@
+     "note": "The ECDSA specification behind the browser’s P-256 signing and verification operations. The official publication page also provides potential updates.",
+     "catalogId": null,
+     "checkedUtc": "2026-12-21"
++  },
++  {
++    "label": "Side-channel cloning of a security key",
++    "citation": "Thomas Roche. EUCLEAK Side-Channel Attack on the YubiKey 5 Series (Revealing and Breaking Infineon ECDSA Implementation on the Way). IEEE Symposium on Security and Privacy (S&P), 2025, pp. 4026–4043.",
++    "doi": "10.1109/sp61157.2025.00219",
++    "catalogId": "CL9377",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows how an attacker with physical access can obtain the private credential that the Cloned authenticator attack assumes: a non-constant-time modular inversion in Infineon’s ECDSA library lets a few minutes of local electromagnetic measurements extract the secret key of a YubiKey 5 and create a clone of the FIDO device."
+   }
+ ]
+-- 
+2.43.0
+

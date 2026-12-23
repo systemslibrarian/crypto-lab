@@ -1,0 +1,257 @@
+From 4d1ce8787a437c2b251a332d1c3a4e27b3d8e55d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:45:16 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex for title, year and first
+author; notes limited to what the abstract, or for the first paper the
+title and the lab's own text, supports):
+- 10.1007/s102070100002: Johnson, Menezes and Vanstone, The Elliptic
+  Curve Digital Signature Algorithm (ECDSA), IJIS 2001. The ECDSA paper
+  itself (What Is ECDSA?).
+- 10.1109/icbc67748.2026.11575555: Madhwal et al., Chain Reactions: How
+  Nonce Collisions in ECDSA Compromise Polygon MEV Searchers, ICBC 2026.
+  Nonce reuse and predictable nonce patterns on a production blockchain,
+  keys recovered by elementary algebra (The Nonce-Reuse Attack).
+- 10.1109/eurosp.2018.00031: Poddebniak et al., Attacking Deterministic
+  Signature Schemes Using Fault Attacks, IEEE EuroS&P 2018. Fault attacks
+  on deterministic ECDSA and EdDSA (RFC 6979 Deterministic Nonces).
+
+No entry removed. The three papers also get records in
+docs/doi-verification.json and lines in the worksheet's Further reading
+(docs/attack-challenge.md), which src/reading.test.ts keeps in step with
+the list. The pinned DOI lists in src/reading.test.ts and
+e2e/reading.spec.ts (and its item count, 5 to 8) follow the new list.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and index.html
+match the data). npm test, the build and the browser specs were not run
+here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/attack-challenge.md   |  3 +++
+ docs/doi-verification.json | 43 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        | 11 ++++++++--
+ index.html                 |  3 +++
+ src/reading.json           | 24 +++++++++++++++++++++
+ src/reading.test.ts        |  3 +++
+ 7 files changed, 87 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 020e661..e7bff31 100644
+--- a/README.md
++++ b/README.md
+@@ -112,10 +112,13 @@ Educational demo repository.
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **ECDSA specification (SEC 1).** Certicom Research, “SEC 1: Elliptic Curve Cryptography,” Version 1.0, Standards for Efficient Cryptography, 2000, pp. 37–39. [Official source (no DOI)](https://www.secg.org/SEC1-Ver-1.0.pdf). What Is ECDSA?: Sections 4.1.3 and 4.1.4 give the signing and verification equations, including the nonzero component and range checks. The Math You Can See: The mathematical conventions connect scalar multiplication and public-key validation to the signature scheme used by the lab. The Nonce-Reuse Attack: The standard signing equation supplies the two equations eliminated by the exact-reuse and related-nonce attacks. Challenge: It defines ECDSA key pairs and signatures. A win needs your 32-byte number d to give the published public key Q = d·G.
++- **The ECDSA journal paper.** Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63. [doi:10.1007/s102070100002](https://doi.org/10.1007/s102070100002). What Is ECDSA?: A journal paper on ECDSA itself, the signature scheme whose key generation, signing and verification this exhibit runs and whose nonce the later exhibits attack.
+ - **Digital Signature Standard.** National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS PUB 186-5, 2023, pp. 24–25. [doi:10.6028/nist.fips.186-5](https://doi.org/10.6028/nist.fips.186-5). What Is ECDSA?: Section 6.4.1 states the current deterministic ECDSA generation procedure and its exceptional failure rule. RFC 6979 Deterministic Nonces: Step 11 differs from the RFC erratum path when deterministic signing produces a zero signature component; the page states that distinction.
+ - **Deterministic nonce derivation (RFC 6979).** T. Pornin, “Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA),” RFC 6979, RFC Editor, 2013, pp. 10–12 and 33. [doi:10.17487/rfc6979](https://doi.org/10.17487/rfc6979). RFC 6979 Deterministic Nonces: Section 3.2 defines the HMAC-DRBG sequence, while Appendix A.2.5 supplies the P-256 known-answer vector used by the tests. Challenge: Its section “Generation of k” gives the way the control’s signer makes each nonce from the private key and the message hash.
+ - **Key recovery from two related nonces.** Jamie Gilchrist, William J. Buchanan and Keir Finlow-Bates, “Breaking ECDSA with Two Affinely Related Nonces,” Cryptology ePrint Archive, Report 2025/705, 2025, pp. 6–7. [Official source (no DOI)](https://eprint.iacr.org/2025/705). The Nonce-Reuse Attack: Section 4 derives private-key recovery for two known affinely related nonces and states the required invertible denominator. Challenge: The related-nonce exercise is the affine case k2 = a·k1 + b with a = 1 and b = 1. The attack needs the denominator s2·r1 − s1·r2 to be nonzero modulo n.
++- **Nonce reuse on a production blockchain.** Yash Madhwal, Andrey Seoev, Raffaele Della Pietra, Anastasiia Smirnova and Yury Yanovich, “Chain Reactions: How Nonce Collisions in ECDSA Compromise Polygon MEV Searchers,” IEEE International Conference on Blockchain and Cryptocurrency (ICBC), 2026, pp. 1–3. [doi:10.1109/icbc67748.2026.11575555](https://doi.org/10.1109/icbc67748.2026.11575555). The Nonce-Reuse Attack: Reports systematic nonce reuse and predictable nonce patterns in the on-chain ECDSA signatures of Polygon MEV searchers, and shows that the linear relations between those signatures let a passive attacker recover the private keys with elementary algebra, the same kind of algebra this exhibit uses on a reused nonce.
+ - **What the security of RFC 6979 nonces assumes.** Ilia Prosianoi, “Deterministic ECDSA on secp256k1: the RFC 6979 assumption, a counterexample, and the state of deployed implementations,” arXiv:2611.18449v1, 2026, pp. 1–3 and 16–21. [doi:10.48550/arXiv.2611.18449](https://doi.org/10.48550/arXiv.2611.18449). RFC 6979 Deterministic Nonces: Sections 1–3 isolate the transcript-security assumption, and Appendix B supplies the secp256k1 digest-at-least-order vector.
++- **Fault attacks on deterministic signatures.** Damian Poddebniak, Juraj Somorovsky, Sebastian Schinzel, Manfred Lochter and Paul Rösler, “Attacking Deterministic Signature Schemes Using Fault Attacks,” IEEE European Symposium on Security and Privacy, 2018, pp. 338–352. [doi:10.1109/eurosp.2018.00031](https://doi.org/10.1109/eurosp.2018.00031). RFC 6979 Deterministic Nonces: Shows that removing the random number generator from deterministic ECDSA and EdDSA enables new kinds of fault attacks, describes practical Rowhammer attack scenarios against EdDSA, and states what a protocol must allow before it is vulnerable: the risk behind this exhibit’s warning that determinism does not protect against fault injection.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/attack-challenge.md b/docs/attack-challenge.md
+index 9a34b7d..358bf05 100644
+--- a/docs/attack-challenge.md
++++ b/docs/attack-challenge.md
+@@ -68,7 +68,10 @@ evidence is in `docs/evidence/student-challenge-mutations.json` and in each CI r
+ ## Further reading
+ 
+ - **What Is ECDSA?; The Math You Can See; The Nonce-Reuse Attack; Challenge.** Certicom Research, “SEC 1: Elliptic Curve Cryptography,” Version 1.0, Standards for Efficient Cryptography, 2000, pp. 37–39. [Official source (no DOI)](https://www.secg.org/SEC1-Ver-1.0.pdf).
++- **What Is ECDSA?** Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63. [doi:10.1007/s102070100002](https://doi.org/10.1007/s102070100002).
+ - **What Is ECDSA?; RFC 6979 Deterministic Nonces.** National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS PUB 186-5, 2023, pp. 24–25. [doi:10.6028/nist.fips.186-5](https://doi.org/10.6028/nist.fips.186-5).
+ - **RFC 6979 Deterministic Nonces; Challenge.** T. Pornin, “Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA),” RFC 6979, RFC Editor, 2013, pp. 10–12 and 33. [doi:10.17487/rfc6979](https://doi.org/10.17487/rfc6979).
+ - **The Nonce-Reuse Attack; Challenge.** Jamie Gilchrist, William J. Buchanan and Keir Finlow-Bates, “Breaking ECDSA with Two Affinely Related Nonces,” Cryptology ePrint Archive, Report 2025/705, 2025, pp. 6–7. [Official source (no DOI)](https://eprint.iacr.org/2025/705).
++- **The Nonce-Reuse Attack.** Yash Madhwal, Andrey Seoev, Raffaele Della Pietra, Anastasiia Smirnova and Yury Yanovich, “Chain Reactions: How Nonce Collisions in ECDSA Compromise Polygon MEV Searchers,” IEEE International Conference on Blockchain and Cryptocurrency (ICBC), 2026, pp. 1–3. [doi:10.1109/icbc67748.2026.11575555](https://doi.org/10.1109/icbc67748.2026.11575555).
+ - **RFC 6979 Deterministic Nonces.** Ilia Prosianoi, “Deterministic ECDSA on secp256k1: the RFC 6979 assumption, a counterexample, and the state of deployed implementations,” arXiv:2611.18449v1, 2026, pp. 1–3 and 16–21. [doi:10.48550/arXiv.2611.18449](https://doi.org/10.48550/arXiv.2611.18449) (DataCite record; Crossref has no record for this registrar).
++- **RFC 6979 Deterministic Nonces.** Damian Poddebniak, Juraj Somorovsky, Sebastian Schinzel, Manfred Lochter and Paul Rösler, “Attacking Deterministic Signature Schemes Using Fault Attacks,” IEEE European Symposium on Security and Privacy, 2018, pp. 338–352. [doi:10.1109/eurosp.2018.00031](https://doi.org/10.1109/eurosp.2018.00031).
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index f0f4ac8..ec2f6a3 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,7 +1,20 @@
+ {
+   "checkedUtc": "2026-12-11",
+-  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts and README.md: the relevant saved-library sections were read before the notes were written, and DOI metadata was checked on 11 December 2026. Nothing was looked up again when this file was made.",
++  "scope": "One record for every DOI in src/reading.json, carried over from the notes this repository already kept in src/reading.ts and README.md: the relevant saved-library sections were read before the notes were written, and DOI metadata was checked on 11 December 2026. Nothing was looked up again when this file was made. The records that carry metadataSource were added on 23 December 2026 after a check of each DOI against OpenAlex.",
+   "records": [
++    {
++      "doi": "10.1007/s102070100002",
++      "title": "The Elliptic Curve Digital Signature Algorithm (ECDSA)",
++      "authors": ["Don B. Johnson", "Alfred Menezes", "Scott A. Vanstone"],
++      "year": 2001,
++      "venue": "International Journal of Information Security",
++      "publisher": "Springer Science+Business Media",
++      "pages": "36-63",
++      "catalogId": "CL29222",
++      "citation": "Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s102070100002",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/nist.fips.186-5",
+       "title": "Digital Signature Standard (DSS)",
+@@ -25,6 +38,20 @@
+       "citation": "T. Pornin, “Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA),” RFC 6979, RFC Editor, 2013, pp. 10–12 and 33.",
+       "checkedUtc": "2026-12-11"
+     },
++    {
++      "doi": "10.1109/icbc67748.2026.11575555",
++      "title": "Chain Reactions: How Nonce Collisions in ECDSA Compromise Polygon MEV Searchers",
++      "authors": ["Yash Madhwal", "Andrey Seoev", "Raffaele Della Pietra", "Anastasiia Smirnova", "Yury Yanovich"],
++      "year": 2026,
++      "venue": "IEEE International Conference on Blockchain and Cryptocurrency (ICBC)",
++      "publisher": "Institute of Electrical and Electronics Engineers",
++      "pages": "1-3",
++      "catalogId": "ARX-2605.21498v1",
++      "citation": "Yash Madhwal, Andrey Seoev, Raffaele Della Pietra, Anastasiia Smirnova and Yury Yanovich, “Chain Reactions: How Nonce Collisions in ECDSA Compromise Polygon MEV Searchers,” IEEE International Conference on Blockchain and Cryptocurrency (ICBC), 2026, pp. 1–3.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/icbc67748.2026.11575555",
++      "catalogNote": "The Master Catalog row cites the arXiv preprint (10.48550/arXiv.2605.21498); OpenAlex resolves that DOI to this published ICBC 2026 version, whose DOI is cited here.",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.48550/arXiv.2611.18449",
+       "title": "Deterministic ECDSA on secp256k1: the RFC 6979 assumption, a counterexample, and the state of deployed implementations",
+@@ -37,6 +64,20 @@
+       "verifiedWith": "DataCite",
+       "registrarNote": "The arXiv DOI is registered with DataCite; Crossref correctly returns no record for that registrar.",
+       "checkedUtc": "2026-12-11"
++    },
++    {
++      "doi": "10.1109/eurosp.2018.00031",
++      "title": "Attacking Deterministic Signature Schemes Using Fault Attacks",
++      "authors": ["Damian Poddebniak", "Juraj Somorovsky", "Sebastian Schinzel", "Manfred Lochter", "Paul Rösler"],
++      "year": 2018,
++      "venue": "IEEE European Symposium on Security and Privacy",
++      "publisher": "Institute of Electrical and Electronics Engineers",
++      "pages": "338-352",
++      "catalogId": "EP2017-1014",
++      "citation": "Damian Poddebniak, Juraj Somorovsky, Sebastian Schinzel, Manfred Lochter and Paul Rösler, “Attacking Deterministic Signature Schemes Using Fault Attacks,” IEEE European Symposium on Security and Privacy, 2018, pp. 338–352.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp.2018.00031",
++      "catalogNote": "The Master Catalog row gives 2017, the year of ePrint 2017/1014; OpenAlex gives 2018 for this published version.",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 1d7443a..4fb95c0 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -1,6 +1,13 @@
+ import { expect, test } from '@playwright/test';
+ 
+-const dois = ['10.6028/nist.fips.186-5', '10.17487/rfc6979', '10.48550/arXiv.2611.18449'];
++const dois = [
++  '10.1007/s102070100002',
++  '10.6028/nist.fips.186-5',
++  '10.17487/rfc6979',
++  '10.1109/icbc67748.2026.11575555',
++  '10.48550/arXiv.2611.18449',
++  '10.1109/eurosp.2018.00031',
++];
+ const official = [
+   'https://www.secg.org/SEC1-Ver-1.0.pdf',
+   'https://eprint.iacr.org/2025/705',
+@@ -12,7 +19,7 @@ test('Further reading is initially visible outside main with pinned links in ord
+   await expect(section).toBeVisible();
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+   expect(await section.evaluate((node) => node.closest('main'))).toBeNull();
+-  await expect(section.locator('li')).toHaveCount(5);
++  await expect(section.locator('li')).toHaveCount(8);
+   const links = section.locator('a[href^="https://doi.org/"]');
+   await expect(links).toHaveCount(dois.length);
+   expect(await links.evaluateAll((nodes) => nodes.map((node) => ({ text: node.textContent, href: (node as HTMLAnchorElement).href })))).toEqual(
+diff --git a/index.html b/index.html
+index aed7b54..dde713a 100644
+--- a/index.html
++++ b/index.html
+@@ -151,10 +151,13 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>ECDSA specification (SEC 1).</strong> Certicom Research, “SEC 1: Elliptic Curve Cryptography,” Version 1.0, Standards for Efficient Cryptography, 2000, pp. 37–39. <a href="https://www.secg.org/SEC1-Ver-1.0.pdf" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. What Is ECDSA?: Sections 4.1.3 and 4.1.4 give the signing and verification equations, including the nonzero component and range checks. The Math You Can See: The mathematical conventions connect scalar multiplication and public-key validation to the signature scheme used by the lab. The Nonce-Reuse Attack: The standard signing equation supplies the two equations eliminated by the exact-reuse and related-nonce attacks. Challenge: It defines ECDSA key pairs and signatures. A win needs your 32-byte number d to give the published public key Q = d·G.</li>
++      <li><strong>The ECDSA journal paper.</strong> Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63. <a href="https://doi.org/10.1007/s102070100002" target="_blank" rel="noopener noreferrer">doi:10.1007/s102070100002</a>. What Is ECDSA?: A journal paper on ECDSA itself, the signature scheme whose key generation, signing and verification this exhibit runs and whose nonce the later exhibits attack.</li>
+       <li><strong>Digital Signature Standard.</strong> National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS PUB 186-5, 2023, pp. 24–25. <a href="https://doi.org/10.6028/nist.fips.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.fips.186-5</a>. What Is ECDSA?: Section 6.4.1 states the current deterministic ECDSA generation procedure and its exceptional failure rule. RFC 6979 Deterministic Nonces: Step 11 differs from the RFC erratum path when deterministic signing produces a zero signature component; the page states that distinction.</li>
+       <li><strong>Deterministic nonce derivation (RFC 6979).</strong> T. Pornin, “Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA),” RFC 6979, RFC Editor, 2013, pp. 10–12 and 33. <a href="https://doi.org/10.17487/rfc6979" target="_blank" rel="noopener noreferrer">doi:10.17487/rfc6979</a>. RFC 6979 Deterministic Nonces: Section 3.2 defines the HMAC-DRBG sequence, while Appendix A.2.5 supplies the P-256 known-answer vector used by the tests. Challenge: Its section “Generation of k” gives the way the control’s signer makes each nonce from the private key and the message hash.</li>
+       <li><strong>Key recovery from two related nonces.</strong> Jamie Gilchrist, William J. Buchanan and Keir Finlow-Bates, “Breaking ECDSA with Two Affinely Related Nonces,” Cryptology ePrint Archive, Report 2025/705, 2025, pp. 6–7. <a href="https://eprint.iacr.org/2025/705" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. The Nonce-Reuse Attack: Section 4 derives private-key recovery for two known affinely related nonces and states the required invertible denominator. Challenge: The related-nonce exercise is the affine case k2 = a·k1 + b with a = 1 and b = 1. The attack needs the denominator s2·r1 − s1·r2 to be nonzero modulo n.</li>
++      <li><strong>Nonce reuse on a production blockchain.</strong> Yash Madhwal, Andrey Seoev, Raffaele Della Pietra, Anastasiia Smirnova and Yury Yanovich, “Chain Reactions: How Nonce Collisions in ECDSA Compromise Polygon MEV Searchers,” IEEE International Conference on Blockchain and Cryptocurrency (ICBC), 2026, pp. 1–3. <a href="https://doi.org/10.1109/icbc67748.2026.11575555" target="_blank" rel="noopener noreferrer">doi:10.1109/icbc67748.2026.11575555</a>. The Nonce-Reuse Attack: Reports systematic nonce reuse and predictable nonce patterns in the on-chain ECDSA signatures of Polygon MEV searchers, and shows that the linear relations between those signatures let a passive attacker recover the private keys with elementary algebra, the same kind of algebra this exhibit uses on a reused nonce.</li>
+       <li><strong>What the security of RFC 6979 nonces assumes.</strong> Ilia Prosianoi, “Deterministic ECDSA on secp256k1: the RFC 6979 assumption, a counterexample, and the state of deployed implementations,” arXiv:2611.18449v1, 2026, pp. 1–3 and 16–21. <a href="https://doi.org/10.48550/arXiv.2611.18449" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2611.18449</a>. RFC 6979 Deterministic Nonces: Sections 1–3 isolate the transcript-security assumption, and Appendix B supplies the secp256k1 digest-at-least-order vector.</li>
++      <li><strong>Fault attacks on deterministic signatures.</strong> Damian Poddebniak, Juraj Somorovsky, Sebastian Schinzel, Manfred Lochter and Paul Rösler, “Attacking Deterministic Signature Schemes Using Fault Attacks,” IEEE European Symposium on Security and Privacy, 2018, pp. 338–352. <a href="https://doi.org/10.1109/eurosp.2018.00031" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp.2018.00031</a>. RFC 6979 Deterministic Nonces: Shows that removing the random number generator from deterministic ECDSA and EdDSA enables new kinds of fault attacks, describes practical Rowhammer attack scenarios against EdDSA, and states what a protocol must allow before it is vulnerable: the risk behind this exhibit’s warning that determinism does not protect against fault injection.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index bab2e56..8e6e0cb 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -10,6 +10,14 @@
+     "checkedUtc": "2026-12-11",
+     "note": "What Is ECDSA?: Sections 4.1.3 and 4.1.4 give the signing and verification equations, including the nonzero component and range checks. The Math You Can See: The mathematical conventions connect scalar multiplication and public-key validation to the signature scheme used by the lab. The Nonce-Reuse Attack: The standard signing equation supplies the two equations eliminated by the exact-reuse and related-nonce attacks. Challenge: It defines ECDSA key pairs and signatures. A win needs your 32-byte number d to give the published public key Q = d·G."
+   },
++  {
++    "label": "The ECDSA journal paper",
++    "citation": "Don B. Johnson, Alfred Menezes and Scott A. Vanstone, “The Elliptic Curve Digital Signature Algorithm (ECDSA),” International Journal of Information Security, vol. 1, no. 1, 2001, pp. 36–63.",
++    "doi": "10.1007/s102070100002",
++    "catalogId": "CL29222",
++    "checkedUtc": "2026-12-23",
++    "note": "What Is ECDSA?: A journal paper on ECDSA itself, the signature scheme whose key generation, signing and verification this exhibit runs and whose nonce the later exhibits attack."
++  },
+   {
+     "label": "Digital Signature Standard",
+     "citation": "National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS PUB 186-5, 2023, pp. 24–25.",
+@@ -37,6 +45,14 @@
+     "checkedUtc": "2026-12-11",
+     "note": "The Nonce-Reuse Attack: Section 4 derives private-key recovery for two known affinely related nonces and states the required invertible denominator. Challenge: The related-nonce exercise is the affine case k2 = a·k1 + b with a = 1 and b = 1. The attack needs the denominator s2·r1 − s1·r2 to be nonzero modulo n."
+   },
++  {
++    "label": "Nonce reuse on a production blockchain",
++    "citation": "Yash Madhwal, Andrey Seoev, Raffaele Della Pietra, Anastasiia Smirnova and Yury Yanovich, “Chain Reactions: How Nonce Collisions in ECDSA Compromise Polygon MEV Searchers,” IEEE International Conference on Blockchain and Cryptocurrency (ICBC), 2026, pp. 1–3.",
++    "doi": "10.1109/icbc67748.2026.11575555",
++    "catalogId": "ARX-2605.21498v1",
++    "checkedUtc": "2026-12-23",
++    "note": "The Nonce-Reuse Attack: Reports systematic nonce reuse and predictable nonce patterns in the on-chain ECDSA signatures of Polygon MEV searchers, and shows that the linear relations between those signatures let a passive attacker recover the private keys with elementary algebra, the same kind of algebra this exhibit uses on a reused nonce."
++  },
+   {
+     "label": "What the security of RFC 6979 nonces assumes",
+     "citation": "Ilia Prosianoi, “Deterministic ECDSA on secp256k1: the RFC 6979 assumption, a counterexample, and the state of deployed implementations,” arXiv:2611.18449v1, 2026, pp. 1–3 and 16–21.",
+@@ -44,5 +60,13 @@
+     "catalogId": "CL11015",
+     "checkedUtc": "2026-12-11",
+     "note": "RFC 6979 Deterministic Nonces: Sections 1–3 isolate the transcript-security assumption, and Appendix B supplies the secp256k1 digest-at-least-order vector."
++  },
++  {
++    "label": "Fault attacks on deterministic signatures",
++    "citation": "Damian Poddebniak, Juraj Somorovsky, Sebastian Schinzel, Manfred Lochter and Paul Rösler, “Attacking Deterministic Signature Schemes Using Fault Attacks,” IEEE European Symposium on Security and Privacy, 2018, pp. 338–352.",
++    "doi": "10.1109/eurosp.2018.00031",
++    "catalogId": "EP2017-1014",
++    "checkedUtc": "2026-12-23",
++    "note": "RFC 6979 Deterministic Nonces: Shows that removing the random number generator from deterministic ECDSA and EdDSA enables new kinds of fault attacks, describes practical Rowhammer attack scenarios against EdDSA, and states what a protocol must allow before it is vulnerable: the risk behind this exhibit’s warning that determinism does not protect against fault injection."
+   }
+ ]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index c476b74..5998f63 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -14,9 +14,12 @@ const generatedSection = page.slice(
+ describe('Further reading data', () => {
+   it('pins every reviewed DOI and official source in rendered order', () => {
+     expect(READING_LIST.flatMap((paper) => paper.doi ? [paper.doi] : [])).toEqual([
++      '10.1007/s102070100002',
+       '10.6028/nist.fips.186-5',
+       '10.17487/rfc6979',
++      '10.1109/icbc67748.2026.11575555',
+       '10.48550/arXiv.2611.18449',
++      '10.1109/eurosp.2018.00031',
+     ]);
+     expect(READING_LIST.flatMap((paper) => paper.officialSource ? [paper.officialSource] : [])).toEqual([
+       'https://www.secg.org/SEC1-Ver-1.0.pdf',
+-- 
+2.43.0
+

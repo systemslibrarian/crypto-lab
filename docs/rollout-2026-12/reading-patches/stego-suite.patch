@@ -1,0 +1,247 @@
+From 79db908f32870f56190dde7fd7ea59f23e30db28 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:52:48 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked on OpenAlex for title, year and first author;
+notes written from the rebuilt abstracts):
+- 10.1117/12.465263 Fridrich and Goljan, Practical steganalysis of
+  digital images (2002): review of LSB steganalysis, from histogram
+  analysis to RS steganalysis (Exhibits 2 and 3, Challenge).
+- 10.1109/5.771065 Petitcolas, Anderson and Kuhn, Information hiding,
+  a survey (1999): survey of the field (Exhibits 1 and 6).
+- 10.1186/1687-417x-2014-1 Holub, Fridrich and Denemark, Universal
+  distortion function (2014): original UNIWARD paper, the distortion
+  behind Exhibit 5's adaptive embedding.
+
+Entries removed: none; the five existing entries are kept unchanged.
+docs/doi-verification.json gains one OpenAlex-sourced record per new DOI.
+src/reading.test.ts and e2e/reading.spec.ts pin the exact list and order,
+so they are updated to the new list (DOIs, catalog ids, check dates).
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries; README.md and index.html
+match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 52 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 +++
+ index.html                 |  3 +++
+ src/reading.json           | 24 ++++++++++++++++++
+ src/reading.test.ts        | 12 ++++++---
+ 6 files changed, 93 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index 725d3d6..036b84a 100644
+--- a/README.md
++++ b/README.md
+@@ -116,9 +116,12 @@ npm run test:mutations # existing rendered-verdict mutation suite
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Exhibit 2 — LSB Substitution, Exhibit 3 — Chi-Squared Steganalysis, Challenge.** Andreas Westfeld and Andreas Pfitzmann, “Attacks on Steganographic Systems,” Lecture Notes in Computer Science, 2000, pp. 61–76. [doi:10.1007/10719724_5](https://doi.org/10.1007/10719724_5). Exhibit 2 — LSB Substitution: Sections four point one and four point two explain how replacement changes adjacent value-pair counts and motivates the LSB walkthrough. Exhibit 3 — Chi-Squared Steganalysis: Section four point two gives the pair-count chi-square attack that this exhibit implements as a deliberately narrow classroom detector. Challenge: The pair-count attack gives the statistic that the worked program uses to tell a cover from a full LSB fill.
++- **Exhibit 2 — LSB Substitution, Exhibit 3 — Chi-Squared Steganalysis, Challenge.** Jessica Fridrich and Miroslav Goljan, “Practical Steganalysis of Digital Images: State of the Art,” Security and Watermarking of Multimedia Contents IV, Proceedings of SPIE, vol. 4675, 2002, pp. 1–13. [doi:10.1117/12.465263](https://doi.org/10.1117/12.465263). Exhibit 2 — LSB Substitution: The review concludes from recent detectors that bit replacement, the method this exhibit uses, is inherently insecure, with safe capacities far smaller than previously thought. Exhibit 3 — Chi-Squared Steganalysis: It classifies practical detectors, among them histogram analysis, the family of this exhibit’s pair-count test, and RS steganalysis, which uses spatial correlations in the image and is one of the stronger detectors the exhibit’s callout names. Challenge: Besides histogram analysis it reviews detectors that use spatial correlations in the image, another kind of evidence a Challenge program can look for.
+ - **Exhibit 4 — DCT-Domain Embedding.** Andreas Westfeld, “F5—A Steganographic Algorithm,” Lecture Notes in Computer Science, 2001, pp. 289–302. [doi:10.1007/3-540-45496-9_21](https://doi.org/10.1007/3-540-45496-9_21). Exhibit 4 — DCT-Domain Embedding: The F5 construction introduces coefficient-domain embedding, matrix encoding and shrinkage handling behind this inspired teaching model.
+ - **Exhibit 1 — Steganography vs Cryptography, Exhibit 6 — Steganography in the Real World.** Gustavus J. Simmons, “The Prisoners’ Problem and the Subliminal Channel,” Advances in Cryptology, 1984, pp. 51–67. [doi:10.1007/978-1-4684-4730-9_5](https://doi.org/10.1007/978-1-4684-4730-9_5). Exhibit 1 — Steganography vs Cryptography: The prisoners-and-warden model separates covert communication from ordinary secrecy and supplies the threat vocabulary used here. Exhibit 6 — Steganography in the Real World: The active warden and authentication discussion frames the real-world distinction between hiding, detecting and disrupting a channel.
++- **Exhibit 1 — Steganography vs Cryptography, Exhibit 6 — Steganography in the Real World.** Fabien A. P. Petitcolas, Ross J. Anderson and Markus G. Kuhn, “Information Hiding—A Survey,” Proceedings of the IEEE, vol. 87, no. 7, 1999, pp. 1062–1078. [doi:10.1109/5.771065](https://doi.org/10.1109/5.771065). Exhibit 1 — Steganography vs Cryptography: The survey sets encryption, which conceals the content of a message, beside techniques that conceal its sender, its receiver or its very existence. Exhibit 6 — Steganography in the Real World: It covers imperceptible marks that carry a copyright notice or serial number in audio, video and pictures, and warns that many hiding techniques are surprisingly easy to circumvent.
+ - **Exhibit 5 — Adaptive Embedding.** Jessica Fridrich and Jan Kodovsky, “Rich Models for Steganalysis of Digital Images,” IEEE Transactions on Information Forensics and Security, vol. 7, no. 3, 2012, pp. 868–882. [doi:10.1109/TIFS.2012.2190402](https://doi.org/10.1109/TIFS.2012.2190402). Exhibit 5 — Adaptive Embedding: The residual filters, quantization and ensemble model show how modern steganalysis uses many local residual features rather than one global statistic.
++- **Exhibit 5 — Adaptive Embedding.** Vojtěch Holub, Jessica Fridrich and Tomáš Denemark, “Universal Distortion Function for Steganography in an Arbitrary Domain,” EURASIP Journal on Information Security, vol. 2014, 2014, article 1. [doi:10.1186/1687-417x-2014-1](https://doi.org/10.1186/1687-417x-2014-1). Exhibit 5 — Adaptive Embedding: UNIWARD computes the embedding distortion as a sum of relative changes in a directional filter bank decomposition, which pushes changes into textures and noisy regions and away from smooth regions and clean edges; its spatial-domain form, S-UNIWARD, is the richer distortion model that this exhibit’s Sobel texture map simplifies.
+ - **Exhibit 3 — Chi-Squared Steganalysis, Exhibit 5 — Adaptive Embedding, Challenge.** Benedikt Boehm, “StegExpose - A Tool for Detecting LSB Steganography,” arXiv, 2014. [doi:10.48550/arXiv.1410.6656](https://doi.org/10.48550/arXiv.1410.6656). Exhibit 3 — Chi-Squared Steganalysis: The detector construction, threshold sweep and ROC evaluation show why a score must be interpreted against a stated operating point. Exhibit 5 — Adaptive Embedding: The combined-detector evaluation supplies a practical contrast to the single pair-count score shown on this page. Challenge: It measures LSB detectors at many thresholds on many images, which is why the Challenge measures a success rate instead of trusting one score.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 5bce131..a2b7ccb 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 metadata check already recorded in this repository (Crossref, with DataCite for the arXiv DOI). No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json. The first five were taken from the citations and the 12 December 2026 metadata check already recorded in this repository (Crossref, with DataCite for the arXiv DOI); no new lookup was made for them. The three records checked on 23 December 2026 (10.1117/12.465263, 10.1109/5.771065 and 10.1186/1687-417x-2014-1) were taken from OpenAlex, as their metadataSource fields say.",
+   "records": [
+     {
+       "doi": "10.1007/10719724_5",
+@@ -74,6 +74,56 @@
+       "citation": "Benedikt Boehm, “StegExpose - A Tool for Detecting LSB Steganography,” arXiv, 2014.",
+       "metadataSource": "DataCite, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
++    },
++    {
++      "doi": "10.1117/12.465263",
++      "title": "Practical steganalysis of digital images: state of the art",
++      "authors": [
++        "Jessica Fridrich",
++        "Miroslav Goljan"
++      ],
++      "year": 2002,
++      "venue": "Proceedings of SPIE",
++      "volume": "4675",
++      "pages": "1-13",
++      "catalogId": "CL27425",
++      "citation": "Jessica Fridrich and Miroslav Goljan, “Practical Steganalysis of Digital Images: State of the Art,” Security and Watermarking of Multimedia Contents IV, Proceedings of SPIE, vol. 4675, 2002, pp. 1–13.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1117/12.465263",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/5.771065",
++      "title": "Information hiding-a survey",
++      "authors": [
++        "Fabien A. P. Petitcolas",
++        "Ross J. Anderson",
++        "Markus G. Kuhn"
++      ],
++      "year": 1999,
++      "venue": "Proceedings of the IEEE",
++      "volume": "87",
++      "issue": "7",
++      "pages": "1062-1078",
++      "catalogId": "CL18600",
++      "citation": "Fabien A. P. Petitcolas, Ross J. Anderson and Markus G. Kuhn, “Information Hiding—A Survey,” Proceedings of the IEEE, vol. 87, no. 7, 1999, pp. 1062–1078.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/5.771065",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1186/1687-417x-2014-1",
++      "title": "Universal distortion function for steganography in an arbitrary domain",
++      "authors": [
++        "Vojtěch Holub",
++        "Jessica Fridrich",
++        "Tomáš Denemark"
++      ],
++      "year": 2014,
++      "venue": "EURASIP Journal on Information Security",
++      "volume": "2014",
++      "catalogId": "CL18596",
++      "citation": "Vojtěch Holub, Jessica Fridrich and Tomáš Denemark, “Universal Distortion Function for Steganography in an Arbitrary Domain,” EURASIP Journal on Information Security, vol. 2014, 2014, article 1.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1186/1687-417x-2014-1",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 1349d80..d254cff 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,9 +2,12 @@ import { expect, test } from '@playwright/test';
+ 
+ const expected = [
+   ['doi:10.1007/10719724_5', 'https://doi.org/10.1007/10719724_5'],
++  ['doi:10.1117/12.465263', 'https://doi.org/10.1117/12.465263'],
+   ['doi:10.1007/3-540-45496-9_21', 'https://doi.org/10.1007/3-540-45496-9_21'],
+   ['doi:10.1007/978-1-4684-4730-9_5', 'https://doi.org/10.1007/978-1-4684-4730-9_5'],
++  ['doi:10.1109/5.771065', 'https://doi.org/10.1109/5.771065'],
+   ['doi:10.1109/TIFS.2012.2190402', 'https://doi.org/10.1109/TIFS.2012.2190402'],
++  ['doi:10.1186/1687-417x-2014-1', 'https://doi.org/10.1186/1687-417x-2014-1'],
+   ['doi:10.48550/arXiv.1410.6656', 'https://doi.org/10.48550/arXiv.1410.6656'],
+ ] as const;
+ 
+diff --git a/index.html b/index.html
+index 03261ed..7fd7aff 100644
+--- a/index.html
++++ b/index.html
+@@ -148,9 +148,12 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Exhibit 2 — LSB Substitution, Exhibit 3 — Chi-Squared Steganalysis, Challenge.</strong> Andreas Westfeld and Andreas Pfitzmann, “Attacks on Steganographic Systems,” Lecture Notes in Computer Science, 2000, pp. 61–76. <a href="https://doi.org/10.1007/10719724_5" target="_blank" rel="noopener noreferrer">doi:10.1007/10719724_5</a>. Exhibit 2 — LSB Substitution: Sections four point one and four point two explain how replacement changes adjacent value-pair counts and motivates the LSB walkthrough. Exhibit 3 — Chi-Squared Steganalysis: Section four point two gives the pair-count chi-square attack that this exhibit implements as a deliberately narrow classroom detector. Challenge: The pair-count attack gives the statistic that the worked program uses to tell a cover from a full LSB fill.</li>
++      <li><strong>Exhibit 2 — LSB Substitution, Exhibit 3 — Chi-Squared Steganalysis, Challenge.</strong> Jessica Fridrich and Miroslav Goljan, “Practical Steganalysis of Digital Images: State of the Art,” Security and Watermarking of Multimedia Contents IV, Proceedings of SPIE, vol. 4675, 2002, pp. 1–13. <a href="https://doi.org/10.1117/12.465263" target="_blank" rel="noopener noreferrer">doi:10.1117/12.465263</a>. Exhibit 2 — LSB Substitution: The review concludes from recent detectors that bit replacement, the method this exhibit uses, is inherently insecure, with safe capacities far smaller than previously thought. Exhibit 3 — Chi-Squared Steganalysis: It classifies practical detectors, among them histogram analysis, the family of this exhibit’s pair-count test, and RS steganalysis, which uses spatial correlations in the image and is one of the stronger detectors the exhibit’s callout names. Challenge: Besides histogram analysis it reviews detectors that use spatial correlations in the image, another kind of evidence a Challenge program can look for.</li>
+       <li><strong>Exhibit 4 — DCT-Domain Embedding.</strong> Andreas Westfeld, “F5—A Steganographic Algorithm,” Lecture Notes in Computer Science, 2001, pp. 289–302. <a href="https://doi.org/10.1007/3-540-45496-9_21" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45496-9_21</a>. Exhibit 4 — DCT-Domain Embedding: The F5 construction introduces coefficient-domain embedding, matrix encoding and shrinkage handling behind this inspired teaching model.</li>
+       <li><strong>Exhibit 1 — Steganography vs Cryptography, Exhibit 6 — Steganography in the Real World.</strong> Gustavus J. Simmons, “The Prisoners’ Problem and the Subliminal Channel,” Advances in Cryptology, 1984, pp. 51–67. <a href="https://doi.org/10.1007/978-1-4684-4730-9_5" target="_blank" rel="noopener noreferrer">doi:10.1007/978-1-4684-4730-9_5</a>. Exhibit 1 — Steganography vs Cryptography: The prisoners-and-warden model separates covert communication from ordinary secrecy and supplies the threat vocabulary used here. Exhibit 6 — Steganography in the Real World: The active warden and authentication discussion frames the real-world distinction between hiding, detecting and disrupting a channel.</li>
++      <li><strong>Exhibit 1 — Steganography vs Cryptography, Exhibit 6 — Steganography in the Real World.</strong> Fabien A. P. Petitcolas, Ross J. Anderson and Markus G. Kuhn, “Information Hiding—A Survey,” Proceedings of the IEEE, vol. 87, no. 7, 1999, pp. 1062–1078. <a href="https://doi.org/10.1109/5.771065" target="_blank" rel="noopener noreferrer">doi:10.1109/5.771065</a>. Exhibit 1 — Steganography vs Cryptography: The survey sets encryption, which conceals the content of a message, beside techniques that conceal its sender, its receiver or its very existence. Exhibit 6 — Steganography in the Real World: It covers imperceptible marks that carry a copyright notice or serial number in audio, video and pictures, and warns that many hiding techniques are surprisingly easy to circumvent.</li>
+       <li><strong>Exhibit 5 — Adaptive Embedding.</strong> Jessica Fridrich and Jan Kodovsky, “Rich Models for Steganalysis of Digital Images,” IEEE Transactions on Information Forensics and Security, vol. 7, no. 3, 2012, pp. 868–882. <a href="https://doi.org/10.1109/TIFS.2012.2190402" target="_blank" rel="noopener noreferrer">doi:10.1109/TIFS.2012.2190402</a>. Exhibit 5 — Adaptive Embedding: The residual filters, quantization and ensemble model show how modern steganalysis uses many local residual features rather than one global statistic.</li>
++      <li><strong>Exhibit 5 — Adaptive Embedding.</strong> Vojtěch Holub, Jessica Fridrich and Tomáš Denemark, “Universal Distortion Function for Steganography in an Arbitrary Domain,” EURASIP Journal on Information Security, vol. 2014, 2014, article 1. <a href="https://doi.org/10.1186/1687-417x-2014-1" target="_blank" rel="noopener noreferrer">doi:10.1186/1687-417x-2014-1</a>. Exhibit 5 — Adaptive Embedding: UNIWARD computes the embedding distortion as a sum of relative changes in a directional filter bank decomposition, which pushes changes into textures and noisy regions and away from smooth regions and clean edges; its spatial-domain form, S-UNIWARD, is the richer distortion model that this exhibit’s Sobel texture map simplifies.</li>
+       <li><strong>Exhibit 3 — Chi-Squared Steganalysis, Exhibit 5 — Adaptive Embedding, Challenge.</strong> Benedikt Boehm, “StegExpose - A Tool for Detecting LSB Steganography,” arXiv, 2014. <a href="https://doi.org/10.48550/arXiv.1410.6656" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.1410.6656</a>. Exhibit 3 — Chi-Squared Steganalysis: The detector construction, threshold sweep and ROC evaluation show why a score must be interpreted against a stated operating point. Exhibit 5 — Adaptive Embedding: The combined-detector evaluation supplies a practical contrast to the single pair-count score shown on this page. Challenge: It measures LSB detectors at many thresholds on many images, which is why the Challenge measures a success rate instead of trusting one score.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index e27a897..99c5de2 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Exhibit 2 — LSB Substitution: Sections four point one and four point two explain how replacement changes adjacent value-pair counts and motivates the LSB walkthrough. Exhibit 3 — Chi-Squared Steganalysis: Section four point two gives the pair-count chi-square attack that this exhibit implements as a deliberately narrow classroom detector. Challenge: The pair-count attack gives the statistic that the worked program uses to tell a cover from a full LSB fill."
+   },
++  {
++    "label": "Exhibit 2 — LSB Substitution, Exhibit 3 — Chi-Squared Steganalysis, Challenge",
++    "citation": "Jessica Fridrich and Miroslav Goljan, “Practical Steganalysis of Digital Images: State of the Art,” Security and Watermarking of Multimedia Contents IV, Proceedings of SPIE, vol. 4675, 2002, pp. 1–13.",
++    "doi": "10.1117/12.465263",
++    "catalogId": "CL27425",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 2 — LSB Substitution: The review concludes from recent detectors that bit replacement, the method this exhibit uses, is inherently insecure, with safe capacities far smaller than previously thought. Exhibit 3 — Chi-Squared Steganalysis: It classifies practical detectors, among them histogram analysis, the family of this exhibit’s pair-count test, and RS steganalysis, which uses spatial correlations in the image and is one of the stronger detectors the exhibit’s callout names. Challenge: Besides histogram analysis it reviews detectors that use spatial correlations in the image, another kind of evidence a Challenge program can look for."
++  },
+   {
+     "label": "Exhibit 4 — DCT-Domain Embedding",
+     "citation": "Andreas Westfeld, “F5—A Steganographic Algorithm,” Lecture Notes in Computer Science, 2001, pp. 289–302.",
+@@ -23,6 +31,14 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Exhibit 1 — Steganography vs Cryptography: The prisoners-and-warden model separates covert communication from ordinary secrecy and supplies the threat vocabulary used here. Exhibit 6 — Steganography in the Real World: The active warden and authentication discussion frames the real-world distinction between hiding, detecting and disrupting a channel."
+   },
++  {
++    "label": "Exhibit 1 — Steganography vs Cryptography, Exhibit 6 — Steganography in the Real World",
++    "citation": "Fabien A. P. Petitcolas, Ross J. Anderson and Markus G. Kuhn, “Information Hiding—A Survey,” Proceedings of the IEEE, vol. 87, no. 7, 1999, pp. 1062–1078.",
++    "doi": "10.1109/5.771065",
++    "catalogId": "CL18600",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 1 — Steganography vs Cryptography: The survey sets encryption, which conceals the content of a message, beside techniques that conceal its sender, its receiver or its very existence. Exhibit 6 — Steganography in the Real World: It covers imperceptible marks that carry a copyright notice or serial number in audio, video and pictures, and warns that many hiding techniques are surprisingly easy to circumvent."
++  },
+   {
+     "label": "Exhibit 5 — Adaptive Embedding",
+     "citation": "Jessica Fridrich and Jan Kodovsky, “Rich Models for Steganalysis of Digital Images,” IEEE Transactions on Information Forensics and Security, vol. 7, no. 3, 2012, pp. 868–882.",
+@@ -31,6 +47,14 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Exhibit 5 — Adaptive Embedding: The residual filters, quantization and ensemble model show how modern steganalysis uses many local residual features rather than one global statistic."
+   },
++  {
++    "label": "Exhibit 5 — Adaptive Embedding",
++    "citation": "Vojtěch Holub, Jessica Fridrich and Tomáš Denemark, “Universal Distortion Function for Steganography in an Arbitrary Domain,” EURASIP Journal on Information Security, vol. 2014, 2014, article 1.",
++    "doi": "10.1186/1687-417x-2014-1",
++    "catalogId": "CL18596",
++    "checkedUtc": "2026-12-23",
++    "note": "Exhibit 5 — Adaptive Embedding: UNIWARD computes the embedding distortion as a sum of relative changes in a directional filter bank decomposition, which pushes changes into textures and noisy regions and away from smooth regions and clean edges; its spatial-domain form, S-UNIWARD, is the richer distortion model that this exhibit’s Sobel texture map simplifies."
++  },
+   {
+     "label": "Exhibit 3 — Chi-Squared Steganalysis, Exhibit 5 — Adaptive Embedding, Challenge",
+     "citation": "Benedikt Boehm, “StegExpose - A Tool for Detecting LSB Steganography,” arXiv, 2014.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 34d39b7..02b7ade 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -4,12 +4,18 @@ import { EXHIBIT_NOTES, READING_LIST, withReading } from "./reading";
+ 
+ const expected = [
+   "10.1007/10719724_5",
++  "10.1117/12.465263",
+   "10.1007/3-540-45496-9_21",
+   "10.1007/978-1-4684-4730-9_5",
++  "10.1109/5.771065",
+   "10.1109/TIFS.2012.2190402",
++  "10.1186/1687-417x-2014-1",
+   "10.48550/arXiv.1410.6656",
+ ] as const;
+ 
++/** The first five sources were checked on 12 December 2026; the three added later on 23 December 2026. */
++const added = new Set<string>(["10.1117/12.465263", "10.1109/5.771065", "10.1186/1687-417x-2014-1"]);
++
+ /** The exhibits the notes name, with the element id of each on the page. */
+ const exhibitIds: Readonly<Record<string, string>> = {
+   "Exhibit 1 — Steganography vs Cryptography": "exhibit-1",
+@@ -22,12 +28,12 @@ const exhibitIds: Readonly<Record<string, string>> = {
+ };
+ 
+ describe("Further reading data", () => {
+-  it("pins the five selected catalog sources and registry check date", () => {
++  it("pins the eight selected catalog sources and registry check dates", () => {
+     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
+-      "CL18608", "CL18616", "CL29764", "CL27600", "ARX-1410.6656v1",
++      "CL18608", "CL27425", "CL18616", "CL29764", "CL18600", "CL27600", "CL18596", "ARX-1410.6656v1",
+     ]);
+-    expect(READING_LIST.every((record) => record.checkedUtc === "2026-12-12")).toBe(true);
++    expect(READING_LIST.every((record) => record.checkedUtc === (added.has(record.doi) ? "2026-12-23" : "2026-12-12"))).toBe(true);
+     const page = readFileSync("index.html", "utf8");
+     const markup = page.slice(
+       page.indexOf("<!-- BEGIN GENERATED FURTHER READING -->"),
+-- 
+2.43.0
+

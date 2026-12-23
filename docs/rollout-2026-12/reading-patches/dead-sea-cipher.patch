@@ -1,0 +1,261 @@
+From af25a954a489ef03bc1a64724b13019f13b87762 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:44:47 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Papers added (OpenAlex-checked title, year, first author and abstract):
+- 10.1080/0161-118691861001 Carroll and Martin (1986), automated
+  frequency-based cryptanalysis of simple substitution ciphers
+  (Caesar and affine cipher, Challenge).
+- 10.1145/1180405.1180435 Mason, Watkins, Eisner and Stubblefield (2006),
+  automated two-time-pad attack on keystream reuse (One-time pad).
+- 10.1080/01611190600803819 Pommerening (2006), Kasiski's test and the
+  odds of accidental repetitions (Vigenère).
+
+No entries removed. Added DOI records to docs/doi-verification.json
+(metadataSource: the OpenAlex work URL). Updated the pinned DOI and
+catalog-id lists in src/reading.test.ts and e2e/reading.spec.ts and the
+Primary Sources rows of the repository README, which src/reading.test.ts
+requires to match src/reading.json.
+
+Check run: node scripts/reading-sync.mjs write, then
+node scripts/reading-sync.mjs check (8 entries, 4 related labs, README.md
+and index.html match the data). npm test, the build and browser specs
+were not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                     |  3 ++
+ demos/dead-sea-cipher/README.md               |  3 ++
+ .../docs/doi-verification.json                | 48 ++++++++++++++++++-
+ demos/dead-sea-cipher/e2e/reading.spec.ts     |  3 ++
+ demos/dead-sea-cipher/index.html              |  3 ++
+ demos/dead-sea-cipher/src/reading.json        | 24 ++++++++++
+ demos/dead-sea-cipher/src/reading.test.ts     |  7 ++-
+ 7 files changed, 88 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 1883e46..74b300d 100644
+--- a/README.md
++++ b/README.md
+@@ -53,8 +53,11 @@ The Challenge asks for a Python program that finds the affine key (a, b) of a fr
+ The list with full citations and a note on each source is under Further reading in the [app README](demos/dead-sea-cipher/README.md#further-reading) and on the live page. It covers:
+ 
+ - Atbash, Caesar and affine cipher, One-time pad, Full Arc, Challenge: C. E. Shannon (1949), [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x)
++- Caesar and affine cipher, Challenge: John M. Carroll and Steve Martin (1986), [doi:10.1080/0161-118691861001](https://doi.org/10.1080/0161-118691861001)
+ - One-time pad: Steven M. Bellovin (2011), [doi:10.1080/01611194.2011.583711](https://doi.org/10.1080/01611194.2011.583711)
++- One-time pad: Joshua Mason and others (2006), [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435)
+ - Vigenère: April Lia Hananto and others (2019), [doi:10.48550/arXiv.1912.04519](https://doi.org/10.48550/arXiv.1912.04519)
++- Vigenère: Klaus Pommerening (2006), [doi:10.1080/01611190600803819](https://doi.org/10.1080/01611190600803819)
+ - AES-256-GCM: NIST FIPS 197 Update 1 (2023), [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1)
+ - AES-256-GCM: M J Dworkin, NIST SP 800-38D (2007), [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D)
+ 
+diff --git a/demos/dead-sea-cipher/README.md b/demos/dead-sea-cipher/README.md
+index 3f871e8..185c3a0 100644
+--- a/demos/dead-sea-cipher/README.md
++++ b/demos/dead-sea-cipher/README.md
+@@ -56,8 +56,11 @@ Run the native kit with `python3 run_game.py solutions/chi_square.py --trials 20
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Atbash, Caesar and affine cipher, One-time pad, Full Arc, Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x). Atbash: Pages twenty-four through twenty-nine explain why language statistics and small key uncertainty matter to classical secrecy systems. Caesar and affine cipher: The cryptanalysis discussion distinguishes key counting from the statistical structure that a monoalphabetic substitution preserves. One-time pad: Pages forty-four through forty-six state the perfect-secrecy condition and pages fifty-nine through sixty treat key reuse and language redundancy. Full Arc: The secrecy-system framework supplies the boundary between historical frequency attacks, perfect secrecy and computational constructions. Challenge: Background: Shannon’s theory of secrecy systems explains why the statistics of a language help an attacker who can try the keys.
++- **Caesar and affine cipher, Challenge.** John M. Carroll and Steve Martin, “The Automated Cryptanalysis of Substitution Ciphers,” Cryptologia, vol. 10, no. 4, 1986, pp. 193–209. [doi:10.1080/0161-118691861001](https://doi.org/10.1080/0161-118691861001). Caesar and affine cipher: An expert-system program breaks simple substitution ciphers from the relative frequencies of single letters and of letter combinations, the statistics that the Break It ranking compares with English. Challenge: An early example of a program that breaks a substitution cipher from letter statistics, the approach that the worked chi-square solution applies to the affine cipher.
+ - **One-time pad.** Steven M. Bellovin, “Frank Miller: Inventor of the One-Time Pad,” Cryptologia, vol. 35, no. 3, 2011, pp. 203–222. [doi:10.1080/01611194.2011.583711](https://doi.org/10.1080/01611194.2011.583711). One-time pad: The historical reconstruction identifies Miller’s surviving 1882 record while separating provenance from later Vernam–Mauborgne influence.
++- **One-time pad.** Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244. [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435). One-time pad: Recovers messages encrypted under the same keystream automatically, using a statistical language model and knowing only the type of each message, where earlier attacks, like the crib-dragging of the key-reuse panel, needed guessed words and phrases.
+ - **Vigenère.** April Lia Hananto, Arip Solehudin, Agung Susilo Yuda Irawan and Bayu Priyatna, “Analyzing the Kasiski Method Against Vigenere Cipher,” arXiv, 2019. [doi:10.48550/arXiv.1912.04519](https://doi.org/10.48550/arXiv.1912.04519). Vigenère: Pages two through eight work through repeated sequences, distances and candidate keyword lengths rather than treating the first factor as proof.
++- **Vigenère.** Klaus Pommerening, “Kasiski's Test: Couldn't the Repetitions be by Accident?” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. [doi:10.1080/01611190600803819](https://doi.org/10.1080/01611190600803819). Vigenère: Separates the true repetitions whose distances reveal the period from accidental ones at unrelated distances, and gives a simple formula showing that such accidents are rather unlikely, the question behind the Kasiski panel’s bracketed gaps.
+ - **AES-256-GCM.** National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197 Update 1, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). AES-256-GCM: Sections three through six define the AES block cipher, its parameters and transformations without turning AES itself into an application protocol.
+ - **AES-256-GCM.** M J Dworkin, “Recommendation for block cipher modes of operation :,” NIST Special Publication 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). AES-256-GCM: The authenticated-encryption definition and IV requirements separate GCM’s tag guarantee from a generic checksum claim.
+ 
+diff --git a/demos/dead-sea-cipher/docs/doi-verification.json b/demos/dead-sea-cipher/docs/doi-verification.json
+index 42fd4ea..c6cf905 100644
+--- a/demos/dead-sea-cipher/docs/doi-verification.json
++++ b/demos/dead-sea-cipher/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-13",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref or DataCite check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 13 December 2026 Crossref or DataCite check already recorded in this repository. No new lookup was made when this file was written. The records whose metadataSource is an OpenAlex URL were added on 23 December 2026 from that OpenAlex lookup.",
+   "records": [
+     {
+       "doi": "10.1002/j.1538-7305.1949.tb00928.x",
+@@ -16,6 +16,21 @@
+       "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.1080/0161-118691861001",
++      "title": "THE AUTOMATED CRYPTANALYSIS OF SUBSTITUTION CIPHERS",
++      "authors": [
++        "JOHN M. CARROLL",
++        "STEVE MARTIN"
++      ],
++      "year": 1986,
++      "venue": "Cryptologia, vol. 10, no. 4",
++      "pages": "193-209",
++      "catalogId": "CL24852",
++      "citation": "John M. Carroll and Steve Martin, “The Automated Cryptanalysis of Substitution Ciphers,” Cryptologia, vol. 10, no. 4, 1986, pp. 193–209.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-118691861001",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.1080/01611194.2011.583711",
+       "title": "Frank Miller: Inventor of the One-Time Pad",
+@@ -30,6 +45,23 @@
+       "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.1145/1180405.1180435",
++      "title": "A natural language approach to automated cryptanalysis of two-time pads",
++      "authors": [
++        "Joshua Mason",
++        "Kathryn Watkins",
++        "Jason M. Eisner",
++        "Adam Stubblefield"
++      ],
++      "year": 2006,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "235-244",
++      "catalogId": "TP067",
++      "citation": "Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1180405.1180435",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.48550/arXiv.1912.04519",
+       "title": "Analyzing the Kasiski Method Against Vigenere Cipher",
+@@ -46,6 +78,20 @@
+       "metadataSource": "Crossref or DataCite, as recorded in this repository on 13 December 2026",
+       "checkedUtc": "2026-12-13"
+     },
++    {
++      "doi": "10.1080/01611190600803819",
++      "title": "Kasiski's Test: Couldn't the Repetitions be by Accident?",
++      "authors": [
++        "Klaus Pommerening"
++      ],
++      "year": 2006,
++      "venue": "Cryptologia, vol. 30, no. 4",
++      "pages": "346-352",
++      "catalogId": "CL22171",
++      "citation": "Klaus Pommerening, “Kasiski's Test: Couldn't the Repetitions be by Accident?” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1080/01611190600803819",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/NIST.FIPS.197-upd1",
+       "title": "Advanced Encryption Standard (AES)",
+diff --git a/demos/dead-sea-cipher/e2e/reading.spec.ts b/demos/dead-sea-cipher/e2e/reading.spec.ts
+index 03c6b4b..90f5d35 100644
+--- a/demos/dead-sea-cipher/e2e/reading.spec.ts
++++ b/demos/dead-sea-cipher/e2e/reading.spec.ts
+@@ -2,8 +2,11 @@ import { expect, test } from '@playwright/test';
+ 
+ const DOIS = [
+   '10.1002/j.1538-7305.1949.tb00928.x',
++  '10.1080/0161-118691861001',
+   '10.1080/01611194.2011.583711',
++  '10.1145/1180405.1180435',
+   '10.48550/arXiv.1912.04519',
++  '10.1080/01611190600803819',
+   '10.6028/NIST.FIPS.197-upd1',
+   '10.6028/NIST.SP.800-38D',
+ ];
+diff --git a/demos/dead-sea-cipher/index.html b/demos/dead-sea-cipher/index.html
+index 0de9763..e5d3314 100644
+--- a/demos/dead-sea-cipher/index.html
++++ b/demos/dead-sea-cipher/index.html
+@@ -182,8 +182,11 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Atbash, Caesar and affine cipher, One-time pad, Full Arc, Challenge.</strong> C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x" target="_blank" rel="noopener noreferrer">doi:10.1002/j.1538-7305.1949.tb00928.x</a>. Atbash: Pages twenty-four through twenty-nine explain why language statistics and small key uncertainty matter to classical secrecy systems. Caesar and affine cipher: The cryptanalysis discussion distinguishes key counting from the statistical structure that a monoalphabetic substitution preserves. One-time pad: Pages forty-four through forty-six state the perfect-secrecy condition and pages fifty-nine through sixty treat key reuse and language redundancy. Full Arc: The secrecy-system framework supplies the boundary between historical frequency attacks, perfect secrecy and computational constructions. Challenge: Background: Shannon’s theory of secrecy systems explains why the statistics of a language help an attacker who can try the keys.</li>
++      <li><strong>Caesar and affine cipher, Challenge.</strong> John M. Carroll and Steve Martin, “The Automated Cryptanalysis of Substitution Ciphers,” Cryptologia, vol. 10, no. 4, 1986, pp. 193–209. <a href="https://doi.org/10.1080/0161-118691861001" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-118691861001</a>. Caesar and affine cipher: An expert-system program breaks simple substitution ciphers from the relative frequencies of single letters and of letter combinations, the statistics that the Break It ranking compares with English. Challenge: An early example of a program that breaks a substitution cipher from letter statistics, the approach that the worked chi-square solution applies to the affine cipher.</li>
+       <li><strong>One-time pad.</strong> Steven M. Bellovin, “Frank Miller: Inventor of the One-Time Pad,” Cryptologia, vol. 35, no. 3, 2011, pp. 203–222. <a href="https://doi.org/10.1080/01611194.2011.583711" target="_blank" rel="noopener noreferrer">doi:10.1080/01611194.2011.583711</a>. One-time pad: The historical reconstruction identifies Miller’s surviving 1882 record while separating provenance from later Vernam–Mauborgne influence.</li>
++      <li><strong>One-time pad.</strong> Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244. <a href="https://doi.org/10.1145/1180405.1180435" target="_blank" rel="noopener noreferrer">doi:10.1145/1180405.1180435</a>. One-time pad: Recovers messages encrypted under the same keystream automatically, using a statistical language model and knowing only the type of each message, where earlier attacks, like the crib-dragging of the key-reuse panel, needed guessed words and phrases.</li>
+       <li><strong>Vigenère.</strong> April Lia Hananto, Arip Solehudin, Agung Susilo Yuda Irawan and Bayu Priyatna, “Analyzing the Kasiski Method Against Vigenere Cipher,” arXiv, 2019. <a href="https://doi.org/10.48550/arXiv.1912.04519" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.1912.04519</a>. Vigenère: Pages two through eight work through repeated sequences, distances and candidate keyword lengths rather than treating the first factor as proof.</li>
++      <li><strong>Vigenère.</strong> Klaus Pommerening, “Kasiski&#39;s Test: Couldn&#39;t the Repetitions be by Accident?” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. <a href="https://doi.org/10.1080/01611190600803819" target="_blank" rel="noopener noreferrer">doi:10.1080/01611190600803819</a>. Vigenère: Separates the true repetitions whose distances reveal the period from accidental ones at unrelated distances, and gives a simple formula showing that such accidents are rather unlikely, the question behind the Kasiski panel’s bracketed gaps.</li>
+       <li><strong>AES-256-GCM.</strong> National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197 Update 1, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. AES-256-GCM: Sections three through six define the AES block cipher, its parameters and transformations without turning AES itself into an application protocol.</li>
+       <li><strong>AES-256-GCM.</strong> M J Dworkin, “Recommendation for block cipher modes of operation :,” NIST Special Publication 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. AES-256-GCM: The authenticated-encryption definition and IV requirements separate GCM’s tag guarantee from a generic checksum claim.</li>
+     </ul>
+diff --git a/demos/dead-sea-cipher/src/reading.json b/demos/dead-sea-cipher/src/reading.json
+index ab52458..82d5166 100644
+--- a/demos/dead-sea-cipher/src/reading.json
++++ b/demos/dead-sea-cipher/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Atbash: Pages twenty-four through twenty-nine explain why language statistics and small key uncertainty matter to classical secrecy systems. Caesar and affine cipher: The cryptanalysis discussion distinguishes key counting from the statistical structure that a monoalphabetic substitution preserves. One-time pad: Pages forty-four through forty-six state the perfect-secrecy condition and pages fifty-nine through sixty treat key reuse and language redundancy. Full Arc: The secrecy-system framework supplies the boundary between historical frequency attacks, perfect secrecy and computational constructions. Challenge: Background: Shannon’s theory of secrecy systems explains why the statistics of a language help an attacker who can try the keys."
+   },
++  {
++    "label": "Caesar and affine cipher, Challenge",
++    "citation": "John M. Carroll and Steve Martin, “The Automated Cryptanalysis of Substitution Ciphers,” Cryptologia, vol. 10, no. 4, 1986, pp. 193–209.",
++    "doi": "10.1080/0161-118691861001",
++    "catalogId": "CL24852",
++    "checkedUtc": "2026-12-23",
++    "note": "Caesar and affine cipher: An expert-system program breaks simple substitution ciphers from the relative frequencies of single letters and of letter combinations, the statistics that the Break It ranking compares with English. Challenge: An early example of a program that breaks a substitution cipher from letter statistics, the approach that the worked chi-square solution applies to the affine cipher."
++  },
+   {
+     "label": "One-time pad",
+     "citation": "Steven M. Bellovin, “Frank Miller: Inventor of the One-Time Pad,” Cryptologia, vol. 35, no. 3, 2011, pp. 203–222.",
+@@ -15,6 +23,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "One-time pad: The historical reconstruction identifies Miller’s surviving 1882 record while separating provenance from later Vernam–Mauborgne influence."
+   },
++  {
++    "label": "One-time pad",
++    "citation": "Joshua Mason, Kathryn Watkins, Jason M. Eisner and Adam Stubblefield, “A Natural Language Approach to Automated Cryptanalysis of Two-time Pads,” Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006, pp. 235–244.",
++    "doi": "10.1145/1180405.1180435",
++    "catalogId": "TP067",
++    "checkedUtc": "2026-12-23",
++    "note": "One-time pad: Recovers messages encrypted under the same keystream automatically, using a statistical language model and knowing only the type of each message, where earlier attacks, like the crib-dragging of the key-reuse panel, needed guessed words and phrases."
++  },
+   {
+     "label": "Vigenère",
+     "citation": "April Lia Hananto, Arip Solehudin, Agung Susilo Yuda Irawan and Bayu Priyatna, “Analyzing the Kasiski Method Against Vigenere Cipher,” arXiv, 2019.",
+@@ -23,6 +39,14 @@
+     "checkedUtc": "2026-12-13",
+     "note": "Vigenère: Pages two through eight work through repeated sequences, distances and candidate keyword lengths rather than treating the first factor as proof."
+   },
++  {
++    "label": "Vigenère",
++    "citation": "Klaus Pommerening, “Kasiski's Test: Couldn't the Repetitions be by Accident?” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352.",
++    "doi": "10.1080/01611190600803819",
++    "catalogId": "CL22171",
++    "checkedUtc": "2026-12-23",
++    "note": "Vigenère: Separates the true repetitions whose distances reveal the period from accidental ones at unrelated distances, and gives a simple formula showing that such accidents are rather unlikely, the question behind the Kasiski panel’s bracketed gaps."
++  },
+   {
+     "label": "AES-256-GCM",
+     "citation": "National Institute of Standards and Technology (US), “Advanced Encryption Standard (AES),” Federal Information Processing Standards Publication 197 Update 1, 2023.",
+diff --git a/demos/dead-sea-cipher/src/reading.test.ts b/demos/dead-sea-cipher/src/reading.test.ts
+index f26afdc..6f34b89 100644
+--- a/demos/dead-sea-cipher/src/reading.test.ts
++++ b/demos/dead-sea-cipher/src/reading.test.ts
+@@ -25,16 +25,19 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+ };
+ 
+ describe('Further reading data', () => {
+-  it('pins the five registry-verified DOI records in exhibit order', () => {
++  it('pins the eight registry-verified DOI records in exhibit order', () => {
+     expect(READING_LIST.map((record) => record.doi)).toEqual([
+       '10.1002/j.1538-7305.1949.tb00928.x',
++      '10.1080/0161-118691861001',
+       '10.1080/01611194.2011.583711',
++      '10.1145/1180405.1180435',
+       '10.48550/arXiv.1912.04519',
++      '10.1080/01611190600803819',
+       '10.6028/NIST.FIPS.197-upd1',
+       '10.6028/NIST.SP.800-38D',
+     ]);
+     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
+-      'TP021', 'TP023', 'ARX-1912.04519v1', 'CL11485', 'CL11469',
++      'TP021', 'CL24852', 'TP023', 'TP067', 'ARX-1912.04519v1', 'CL22171', 'CL11485', 'CL11469',
+     ]);
+   });
+ 
+-- 
+2.43.0
+

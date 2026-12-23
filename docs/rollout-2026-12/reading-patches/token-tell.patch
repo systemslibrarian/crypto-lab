@@ -1,0 +1,232 @@
+From 1552d6eb9e92740105aaeccc937dc31ca1b7921a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 20:54:41 +0000
+Subject: [PATCH] Add research and attack papers to Further reading
+
+Papers added (each checked in OpenAlex: title, year, first author, abstract):
+- 10.48550/arXiv.2603.03410 (Omidi, Dong, Wang 2026): layer inflation attack on
+  SynthID-Text's mean score; Act I and Act II.
+- 10.1109/trustcom66490.2025.00109 (Han, Li, Ni, Zulkernine, TrustCom 2025):
+  paraphrase and back-translation attacks on SynthID-Text; Act IV.
+- 10.48550/arXiv.2402.19361 (Jovanovic, Staab, Vechev, ICML 2024): watermark
+  stealing through API queries, enabling spoofing and scrubbing; Act VII.
+
+No entry removed. docs/doi-verification.json gains one OpenAlex-sourced record
+per new DOI. src/reading.test.ts and e2e/reading.spec.ts pin the list (DOIs,
+catalog ids, check dates, link order) and are updated to the eight entries.
+
+Check run: node scripts/reading-sync.mjs write, then node scripts/reading-sync.mjs check
+(Further reading: 8 entries; README.md and index.html match the data).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  3 +++
+ docs/doi-verification.json | 50 +++++++++++++++++++++++++++++++++++++-
+ e2e/reading.spec.ts        |  3 +++
+ index.html                 |  3 +++
+ src/reading.json           | 24 ++++++++++++++++++
+ src/reading.test.ts        | 11 ++++++---
+ 6 files changed, 90 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index e2e8f1e..93f6faa 100644
+--- a/README.md
++++ b/README.md
+@@ -387,8 +387,11 @@ pip install -r tools/requirements-transformers.txt  # capture_sampling_table.py
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **Opening experiment, Act I — The hidden choice, Act II — Find the signal, Act VII — What each proves, Reference, Challenge.** Sumanth Dathathri, Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani, Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, Jamie Hayes, Nidhi Vyas, Majd Al Merey, Jonah Brown-Cohen, Rudy Bunel, Borja Balle, Taylan Cemgil, Zahra Ahmed, Kitty Stacpoole, Ilia Shumailov, Ciprian Baetu, Sven Gowal, Demis Hassabis, Pushmeet Kohli, “Scalable watermarking for identifying large language model outputs,” Nature, 634(8035), 2024, pp. 818–823. [doi:10.1038/s41586-024-08025-4](https://doi.org/10.1038/s41586-024-08025-4). Opening experiment: The detector and tournament-sampling sections define the keyed g-value evidence reproduced by the opening experiment. Act I — The hidden choice: The methods and supplementary construction describe the tournament choice and its distortion boundary. Act II — Find the signal: The scoring section defines the mean g-value statistic and its unwatermarked expectation. Act VII — What each proves: The paper scopes its detector to the configured watermark and evaluates identification rather than general authorship. Reference: The primary construction and evaluation are the source for the lab’s terminology and pinned implementation comparison. Challenge: It describes the mean g-value score that this lab’s detector computes and that your program receives.
++- **Act I — The hidden choice, Act II — Find the signal.** Romina Omidi, Yun Dong, Binghui Wang, “On Google's SynthID-Text LLM Watermarking System: Theoretical Analysis and Empirical Validation,” arXiv, 2026. [doi:10.48550/arXiv.2603.03410](https://doi.org/10.48550/arXiv.2603.03410). Act I — The hidden choice: Proves that the mean score is inherently vulnerable to an increased number of tournament layers, the depth this act lets you raise from 1 to 30, and designs a layer inflation attack to break SynthID-Text. Act II — Find the signal: It also proves that the Bayesian score offers better watermark robustness with respect to layers; this lab scores with the plain mean instead of the learned Bayesian detector.
+ - **Act III — Entropy.** Miranda Christ, Sam Gunn, Or Zamir, “Undetectable Watermarks for Language Models,” Cryptology ePrint Archive, Report 2023/763, 2023. [Official source (no DOI)](https://eprint.iacr.org/2023/763). Act III — Entropy: The definitions distinguish computational undetectability from the empirical detector score shown by the lab.
+ - **Opening experiment, Act IV — Attack it, Act VIII — Measure a population, Challenge.** John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha, Micah Goldblum, Tom Goldstein, “On the Reliability of Watermarks for Large Language Models,” arXiv, 2023. [doi:10.48550/arXiv.2306.04634](https://doi.org/10.48550/arXiv.2306.04634). Opening experiment: The threat-model and removal sections explain why detector reliability depends on the watermark, attack and evaluation setting. Act IV — Attack it: The attack evaluation identifies edits and paraphrasing as explicit robustness questions rather than universal guarantees. Act VIII — Measure a population: The reliability study motivates measuring false-positive and true-positive behavior over populations rather than one score. Challenge: It shows that detection depends on the edits made to a text and on how much text is checked. That is why this result holds only for these unedited stored passages.
++- **Act IV — Attack it.** Xia Han, Qi Li, Jianbing Ni, Mohammad Zulkernine, “Robustness Assessment and Enhancement of Text Watermarking for Google’s SynthID,” IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom), 2025, pp. 942–949. [doi:10.1109/trustcom66490.2025.00109](https://doi.org/10.1109/trustcom66490.2025.00109). Act IV — Attack it: Finds that meaning-preserving attacks, among them paraphrasing and back-translation, the two rewrites this act pins from real models, can significantly degrade SynthID-Text’s detectability, and proposes SynGuard, which embeds the mark at both the lexical and the semantic level.
++- **Act VII — What each proves.** Nikola M. Jovanović, Robin Staab, Martin T. Vechev, “Watermark Stealing in Large Language Models,” International Conference on Machine Learning (ICML), 2024, pp. 22570–22593. [doi:10.48550/arXiv.2402.19361](https://doi.org/10.48550/arXiv.2402.19361). Act VII — What each proves: Shows that querying a watermarked model’s API to approximately reverse-engineer its watermark makes spoofing practical and greatly boosts scrubbing, for under 50 US dollars against schemes previously considered safe, so the secret this act says only the issuer holds can be approximated by anyone who can query the model.
+ - **Act V — Sign it, Act VI — Sign a lie, Act VII — What each proves.** Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar, Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman, Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of C2PA and its Implementation,” Cryptology ePrint Archive, Report 2026/804, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/804). Act V — Sign it: The system analysis separates a valid signed claim from the trust and binding questions a verifier still has to answer. Act VI — Sign a lie: The attack analysis shows why signature validity alone does not establish that every signed assertion is true. Act VII — What each proves: The provenance analysis supplies the contrasting signed-claim model and its implementation limits.
+ - **Act V — Sign it, Reference.** National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Act V — Sign it: Sections 6 and 6.4 specify ECDSA signature generation and verification. Reference: The governing standard is the source for the P-256 ECDSA comparison.
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index c89d16f..6a646b6 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-12",
+-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 registry check already recorded in this repository. No new lookup was made when this file was written.",
++  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citations and the 12 December 2026 registry check already recorded in this repository. No new lookup was made when this file was written. The records checked on 23 December 2026 were added later from an OpenAlex lookup, as their metadataSource says.",
+   "records": [
+     {
+       "doi": "10.1038/s41586-024-08025-4",
+@@ -39,6 +39,21 @@
+       "metadataSource": "Crossref, with DataCite fallback where applicable, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
+     },
++    {
++      "doi": "10.48550/arXiv.2603.03410",
++      "title": "On Google's SynthID-Text LLM Watermarking System: Theoretical Analysis and Empirical Validation",
++      "authors": [
++        "Romina Omidi",
++        "Yun Dong",
++        "Binghui Wang"
++      ],
++      "year": 2026,
++      "venue": "arXiv",
++      "catalogId": "ARX-2603.03410v2",
++      "citation": "Romina Omidi, Yun Dong, Binghui Wang, “On Google's SynthID-Text LLM Watermarking System: Theoretical Analysis and Empirical Validation,” arXiv, 2026.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2603.03410",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.48550/arXiv.2306.04634",
+       "title": "On the Reliability of Watermarks for Large Language Models",
+@@ -61,6 +76,39 @@
+       "metadataSource": "Crossref, with DataCite fallback where applicable, as recorded in this repository on 12 December 2026",
+       "checkedUtc": "2026-12-12"
+     },
++    {
++      "doi": "10.1109/trustcom66490.2025.00109",
++      "title": "Robustness Assessment and Enhancement of Text Watermarking for Google’s SynthID",
++      "authors": [
++        "Xia Han",
++        "Qi Li",
++        "Jianbing Ni",
++        "Mohammad Zulkernine"
++      ],
++      "year": 2025,
++      "venue": "IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)",
++      "pages": "942-949",
++      "catalogId": "ARX-2508.20228v2",
++      "citation": "Xia Han, Qi Li, Jianbing Ni, Mohammad Zulkernine, “Robustness Assessment and Enhancement of Text Watermarking for Google’s SynthID,” IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom), 2025, pp. 942–949.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/trustcom66490.2025.00109",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.48550/arXiv.2402.19361",
++      "title": "Watermark Stealing in Large Language Models",
++      "authors": [
++        "Nikola M. Jovanović",
++        "Robin Staab",
++        "Martin T. Vechev"
++      ],
++      "year": 2024,
++      "venue": "International Conference on Machine Learning (ICML)",
++      "pages": "22570-22593",
++      "catalogId": "ARX-2402.19361v2",
++      "citation": "Nikola M. Jovanović, Robin Staab, Martin T. Vechev, “Watermark Stealing in Large Language Models,” International Conference on Machine Learning (ICML), 2024, pp. 22570–22593.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2402.19361",
++      "checkedUtc": "2026-12-23"
++    },
+     {
+       "doi": "10.6028/NIST.FIPS.186-5",
+       "title": "Digital Signature Standard (DSS)",
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 9678181..5c5201b 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,8 +2,11 @@ import { expect, test } from '@playwright/test';
+ 
+ const expected = [
+   ['doi:10.1038/s41586-024-08025-4', 'https://doi.org/10.1038/s41586-024-08025-4'],
++  ['doi:10.48550/arXiv.2603.03410', 'https://doi.org/10.48550/arXiv.2603.03410'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2023/763'],
+   ['doi:10.48550/arXiv.2306.04634', 'https://doi.org/10.48550/arXiv.2306.04634'],
++  ['doi:10.1109/trustcom66490.2025.00109', 'https://doi.org/10.1109/trustcom66490.2025.00109'],
++  ['doi:10.48550/arXiv.2402.19361', 'https://doi.org/10.48550/arXiv.2402.19361'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2026/804'],
+   ['doi:10.6028/NIST.FIPS.186-5', 'https://doi.org/10.6028/NIST.FIPS.186-5'],
+ ] as const;
+diff --git a/index.html b/index.html
+index 7f980cf..3c68ab9 100644
+--- a/index.html
++++ b/index.html
+@@ -297,8 +297,11 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>Opening experiment, Act I — The hidden choice, Act II — Find the signal, Act VII — What each proves, Reference, Challenge.</strong> Sumanth Dathathri, Abigail See, Sumedh Ghaisas, Po-Sen Huang, Rob McAdam, Johannes Welbl, Vandana Bachani, Alex Kaskasoli, Robert Stanforth, Tatiana Matejovicova, Jamie Hayes, Nidhi Vyas, Majd Al Merey, Jonah Brown-Cohen, Rudy Bunel, Borja Balle, Taylan Cemgil, Zahra Ahmed, Kitty Stacpoole, Ilia Shumailov, Ciprian Baetu, Sven Gowal, Demis Hassabis, Pushmeet Kohli, “Scalable watermarking for identifying large language model outputs,” Nature, 634(8035), 2024, pp. 818–823. <a href="https://doi.org/10.1038/s41586-024-08025-4" target="_blank" rel="noopener noreferrer">doi:10.1038/s41586-024-08025-4</a>. Opening experiment: The detector and tournament-sampling sections define the keyed g-value evidence reproduced by the opening experiment. Act I — The hidden choice: The methods and supplementary construction describe the tournament choice and its distortion boundary. Act II — Find the signal: The scoring section defines the mean g-value statistic and its unwatermarked expectation. Act VII — What each proves: The paper scopes its detector to the configured watermark and evaluates identification rather than general authorship. Reference: The primary construction and evaluation are the source for the lab’s terminology and pinned implementation comparison. Challenge: It describes the mean g-value score that this lab’s detector computes and that your program receives.</li>
++      <li><strong>Act I — The hidden choice, Act II — Find the signal.</strong> Romina Omidi, Yun Dong, Binghui Wang, “On Google&#39;s SynthID-Text LLM Watermarking System: Theoretical Analysis and Empirical Validation,” arXiv, 2026. <a href="https://doi.org/10.48550/arXiv.2603.03410" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2603.03410</a>. Act I — The hidden choice: Proves that the mean score is inherently vulnerable to an increased number of tournament layers, the depth this act lets you raise from 1 to 30, and designs a layer inflation attack to break SynthID-Text. Act II — Find the signal: It also proves that the Bayesian score offers better watermark robustness with respect to layers; this lab scores with the plain mean instead of the learned Bayesian detector.</li>
+       <li><strong>Act III — Entropy.</strong> Miranda Christ, Sam Gunn, Or Zamir, “Undetectable Watermarks for Language Models,” Cryptology ePrint Archive, Report 2023/763, 2023. <a href="https://eprint.iacr.org/2023/763" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Act III — Entropy: The definitions distinguish computational undetectability from the empirical detector score shown by the lab.</li>
+       <li><strong>Opening experiment, Act IV — Attack it, Act VIII — Measure a population, Challenge.</strong> John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun Fernando, Aniruddha Saha, Micah Goldblum, Tom Goldstein, “On the Reliability of Watermarks for Large Language Models,” arXiv, 2023. <a href="https://doi.org/10.48550/arXiv.2306.04634" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2306.04634</a>. Opening experiment: The threat-model and removal sections explain why detector reliability depends on the watermark, attack and evaluation setting. Act IV — Attack it: The attack evaluation identifies edits and paraphrasing as explicit robustness questions rather than universal guarantees. Act VIII — Measure a population: The reliability study motivates measuring false-positive and true-positive behavior over populations rather than one score. Challenge: It shows that detection depends on the edits made to a text and on how much text is checked. That is why this result holds only for these unedited stored passages.</li>
++      <li><strong>Act IV — Attack it.</strong> Xia Han, Qi Li, Jianbing Ni, Mohammad Zulkernine, “Robustness Assessment and Enhancement of Text Watermarking for Google’s SynthID,” IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom), 2025, pp. 942–949. <a href="https://doi.org/10.1109/trustcom66490.2025.00109" target="_blank" rel="noopener noreferrer">doi:10.1109/trustcom66490.2025.00109</a>. Act IV — Attack it: Finds that meaning-preserving attacks, among them paraphrasing and back-translation, the two rewrites this act pins from real models, can significantly degrade SynthID-Text’s detectability, and proposes SynGuard, which embeds the mark at both the lexical and the semantic level.</li>
++      <li><strong>Act VII — What each proves.</strong> Nikola M. Jovanović, Robin Staab, Martin T. Vechev, “Watermark Stealing in Large Language Models,” International Conference on Machine Learning (ICML), 2024, pp. 22570–22593. <a href="https://doi.org/10.48550/arXiv.2402.19361" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2402.19361</a>. Act VII — What each proves: Shows that querying a watermarked model’s API to approximately reverse-engineer its watermark makes spoofing practical and greatly boosts scrubbing, for under 50 US dollars against schemes previously considered safe, so the secret this act says only the issuer holds can be approximated by anyone who can query the model.</li>
+       <li><strong>Act V — Sign it, Act VI — Sign a lie, Act VII — What each proves.</strong> Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar, Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman, Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of C2PA and its Implementation,” Cryptology ePrint Archive, Report 2026/804, 2026. <a href="https://eprint.iacr.org/2026/804" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Act V — Sign it: The system analysis separates a valid signed claim from the trust and binding questions a verifier still has to answer. Act VI — Sign a lie: The attack analysis shows why signature validity alone does not establish that every signed assertion is true. Act VII — What each proves: The provenance analysis supplies the contrasting signed-claim model and its implementation limits.</li>
+       <li><strong>Act V — Sign it, Reference.</strong> National Institute of Standards and Technology (US), “Digital Signature Standard (DSS),” FIPS 186-5, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Act V — Sign it: Sections 6 and 6.4 specify ECDSA signature generation and verification. Reference: The governing standard is the source for the P-256 ECDSA comparison.</li>
+     </ul>
+diff --git a/src/reading.json b/src/reading.json
+index 7cc96a9..af4dba5 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Opening experiment: The detector and tournament-sampling sections define the keyed g-value evidence reproduced by the opening experiment. Act I — The hidden choice: The methods and supplementary construction describe the tournament choice and its distortion boundary. Act II — Find the signal: The scoring section defines the mean g-value statistic and its unwatermarked expectation. Act VII — What each proves: The paper scopes its detector to the configured watermark and evaluates identification rather than general authorship. Reference: The primary construction and evaluation are the source for the lab’s terminology and pinned implementation comparison. Challenge: It describes the mean g-value score that this lab’s detector computes and that your program receives."
+   },
++  {
++    "label": "Act I — The hidden choice, Act II — Find the signal",
++    "citation": "Romina Omidi, Yun Dong, Binghui Wang, “On Google's SynthID-Text LLM Watermarking System: Theoretical Analysis and Empirical Validation,” arXiv, 2026.",
++    "doi": "10.48550/arXiv.2603.03410",
++    "catalogId": "ARX-2603.03410v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Act I — The hidden choice: Proves that the mean score is inherently vulnerable to an increased number of tournament layers, the depth this act lets you raise from 1 to 30, and designs a layer inflation attack to break SynthID-Text. Act II — Find the signal: It also proves that the Bayesian score offers better watermark robustness with respect to layers; this lab scores with the plain mean instead of the learned Bayesian detector."
++  },
+   {
+     "label": "Act III — Entropy",
+     "citation": "Miranda Christ, Sam Gunn, Or Zamir, “Undetectable Watermarks for Language Models,” Cryptology ePrint Archive, Report 2023/763, 2023.",
+@@ -26,6 +34,22 @@
+     "checkedUtc": "2026-12-12",
+     "note": "Opening experiment: The threat-model and removal sections explain why detector reliability depends on the watermark, attack and evaluation setting. Act IV — Attack it: The attack evaluation identifies edits and paraphrasing as explicit robustness questions rather than universal guarantees. Act VIII — Measure a population: The reliability study motivates measuring false-positive and true-positive behavior over populations rather than one score. Challenge: It shows that detection depends on the edits made to a text and on how much text is checked. That is why this result holds only for these unedited stored passages."
+   },
++  {
++    "label": "Act IV — Attack it",
++    "citation": "Xia Han, Qi Li, Jianbing Ni, Mohammad Zulkernine, “Robustness Assessment and Enhancement of Text Watermarking for Google’s SynthID,” IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom), 2025, pp. 942–949.",
++    "doi": "10.1109/trustcom66490.2025.00109",
++    "catalogId": "ARX-2508.20228v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Act IV — Attack it: Finds that meaning-preserving attacks, among them paraphrasing and back-translation, the two rewrites this act pins from real models, can significantly degrade SynthID-Text’s detectability, and proposes SynGuard, which embeds the mark at both the lexical and the semantic level."
++  },
++  {
++    "label": "Act VII — What each proves",
++    "citation": "Nikola M. Jovanović, Robin Staab, Martin T. Vechev, “Watermark Stealing in Large Language Models,” International Conference on Machine Learning (ICML), 2024, pp. 22570–22593.",
++    "doi": "10.48550/arXiv.2402.19361",
++    "catalogId": "ARX-2402.19361v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Act VII — What each proves: Shows that querying a watermarked model’s API to approximately reverse-engineer its watermark makes spoofing practical and greatly boosts scrubbing, for under 50 US dollars against schemes previously considered safe, so the secret this act says only the issuer holds can be approximated by anyone who can query the model."
++  },
+   {
+     "label": "Act V — Sign it, Act VI — Sign a lie, Act VII — What each proves",
+     "citation": "Enis Golaszewski, Neal Krawetz, Alan T. Sherman, Edward Zieglar, Sai K. Matukumalli, Roberto Yus, Carson L. Kegley, Michael Barthel, William Bowman, Bharg Barot, Kaur Kullman, “Verifying Provenance of Digital Media: Security Analysis of C2PA and its Implementation,” Cryptology ePrint Archive, Report 2026/804, 2026.",
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 0f116aa..f8152f8 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -5,8 +5,11 @@ import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading.ts';
+ 
+ const expected = [
+   '10.1038/s41586-024-08025-4',
++  '10.48550/arXiv.2603.03410',
+   null,
+   '10.48550/arXiv.2306.04634',
++  '10.1109/trustcom66490.2025.00109',
++  '10.48550/arXiv.2402.19361',
+   null,
+   '10.6028/NIST.FIPS.186-5',
+ ] as const;
+@@ -29,12 +32,14 @@ const EXHIBIT_IDS: Readonly<Record<string, string>> = {
+ const index = readFileSync('index.html', 'utf8');
+ 
+ describe('Further reading data', () => {
+-  it('pins the five selected catalog sources and registry check date', () => {
++  it('pins the eight selected catalog sources and their registry check dates', () => {
+     expect(READING_LIST.map((record) => record.doi)).toEqual(expected);
+     expect(READING_LIST.map((record) => record.catalogId)).toEqual([
+-      'CL18617', 'CL9590', 'ARX-2306.04634v4', 'CL178', 'CL11487',
++      'CL18617', 'ARX-2603.03410v2', 'CL9590', 'ARX-2306.04634v4', 'ARX-2508.20228v2', 'ARX-2402.19361v2', 'CL178', 'CL11487',
++    ]);
++    expect(READING_LIST.map((record) => record.checkedUtc)).toEqual([
++      '2026-12-12', '2026-12-23', '2026-12-12', '2026-12-12', '2026-12-23', '2026-12-23', '2026-12-12', '2026-12-12',
+     ]);
+-    expect(READING_LIST.every((record) => record.checkedUtc === '2026-12-12')).toBe(true);
+     const markup = index.slice(
+       index.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
+       index.indexOf('<!-- END GENERATED FURTHER READING -->'),
+-- 
+2.43.0
+

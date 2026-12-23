@@ -1,0 +1,2621 @@
+From f2a3d9dc125c9383945e214018f7ae159b01242d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:32:59 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- Python kit: run_game.py now runs the student's program in a separate
+  Python process and passes only oracle.info and oracle.reproduce through
+  as JSON, as the page does. Before, the program received the game object
+  itself and won every game by reading oracle._source, by replacing
+  oracle.judge, or by finding the game with gc (100/100 each).
+- Python kit: oracle.py now decides every answer as the page does: the
+  same limit of 2 info calls, the same budget of 1 reproduce call, the
+  first broken rule ends the game even when the program catches it, lists,
+  bytearrays and whole-number floats are accepted and booleans refused, and
+  every refusal uses the page's message. The byte helpers (xor, fill, ...)
+  are in scope, as on the page, and async programs work.
+- Shared fixtures that both the page's tests and the kit's tests check: the
+  public cell model (every p_max value, the leans, the predicted 49.19%)
+  and 28 accepted or refused readings and answers with their messages.
+- The kit's HKDF is checked against RFC 5869 A.1 to A.3, which the
+  Challenge's reading note already claimed.
+- New tests: what info() discloses, the info limit, a fresh codeword and
+  salt in every game, each cell of the hidden reading drawn from the model,
+  every result text, the reversed-lean control losing (unit, kit and
+  browser), wrong arguments and an over-long answer on the page, the
+  corrected quick reference, and the claim that choosing among the 128
+  readings that fit the helper does better (60.48%). Vitest now also runs
+  the kit's tests, because the publishing workflow does not run
+  npm run test:python. Seven new deliberate mistakes, all caught (15/15).
+- Panel text rewritten in short, plain sentences with the page's own words
+  (lean, enrolment, Reproduce, What the Helper Costs); the card's
+  "Predict before you run" is now a question instead of the answer; the
+  worked explanation says why the attack works and what would fix it.
+- The shared Python quick reference named other games' oracles
+  (oracle.encrypt, oracle.lr) and answers (return m, t); it now shows
+  oracle.info, oracle.reproduce and return attempt["key"].
+- Layout: the panel's text touched the edge of its coloured surface; it now
+  has the page's card border and padding, the page's heading font instead
+  of a serif, no code ligatures, and a shorter exercise name that is no
+  longer cut off in the menu at 380 px.
+- README, kit README and test counts updated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                |  40 ++-
+ e2e/challenge.spec.ts                    |  20 ++
+ mutation-evidence-challenge.json         |  66 +++-
+ python/README.md                         |  85 ++++-
+ python/fixtures/challenge-model.json     |  24 ++
+ python/fixtures/misuse-cases.json        | 385 ++++++++++++++++++++++
+ python/fixtures/recovery-vector.json     |   3 +-
+ python/labkit/__init__.py                |   1 +
+ python/labkit/helpers.py                 | 100 ++++++
+ python/oracle.py                         | 208 +++++++++---
+ python/run_game.py                       | 402 ++++++++++++++++++++---
+ python/solutions/likely_reading.py       |   7 +-
+ python/starters/recover.py               |  16 +-
+ python/tests/test_game.py                | 276 +++++++++++++++-
+ scripts/check-challenge-mutations.mjs    |  14 +
+ src/challenge/python-kit.test.ts         |  22 ++
+ src/challenge/recovery-challenge.test.ts | 141 ++++++++
+ src/challenge/recovery-challenge.ts      |  21 +-
+ src/reading.ts                           |   4 +-
+ src/student-challenge.test.ts            |  57 ++++
+ src/student-challenge.ts                 |  87 +++--
+ src/style.css                            |  11 +
+ 22 files changed, 1817 insertions(+), 173 deletions(-)
+ create mode 100644 python/fixtures/challenge-model.json
+ create mode 100644 python/fixtures/misuse-cases.json
+ create mode 100644 python/labkit/__init__.py
+ create mode 100644 python/labkit/helpers.py
+ create mode 100644 src/challenge/python-kit.test.ts
+ create mode 100644 src/student-challenge.test.ts
+
+diff --git a/README.md b/README.md
+index c96633f..e228bf7 100644
+--- a/README.md
++++ b/README.md
+@@ -27,8 +27,9 @@ The exact primitives on the page:
+ - **HKDF-SHA-256 from WebCrypto** (RFC 5869) as the key-derivation step, pinned to all three of
+   the RFC's SHA-256 test vectors through the same call path the lab derives keys with.
+ - **A labelled noise model** standing in for an SRAM PUF, with its parameters on screen.
+-- **A Python Challenge** that gives student code the public helper, salt and modeled cell
+-  probabilities, then measures exact 32-byte key recovery through one ordinary reproduction call.
++- **A Python Challenge** that gives student code the public helper, salt and modelled cell
++  probabilities, then measures how often one call to the ordinary Reproduce step gives back the
++  exact 32-byte key.
+ 
+ **The security model, stated plainly.** For a binary linear `[n, k]` code used in the code-offset
+ construction, and *any* source `W` with min-entropy `m`, the sketch leaves
+@@ -127,11 +128,15 @@ different experiment without being told.
+    in this restricted experiment; the two counters measure different things.
+ 6. **Why It Matters.** SRAM PUF device keys, biometric template protection, the honesty list, and
+    the references.
+-7. **Challenge.** Write `recover(oracle) -> bytes`, choose one fifteen-bit reading from the public
+-   product distribution, and measure how often the normal BCH/HKDF reproduction path returns the
+-   fresh 32-byte key. The independently calculated most-likely-reading success probability is
+-   49.19%; a random reading reaches the radius-two target ball with probability 121/32768, while
+-   blind key guessing is 2^-256.
++7. **Challenge.** Write `recover(oracle) -> bytes`. The program receives `oracle.info()` (the
++   helper, the salt, the code and the cell model: each cell's lean and its probability; at most 2
++   calls) and may call `oracle.reproduce(reading)` once with 15 bytes, each 0 or 1. It must return
++   32 bytes. A game is won when those bytes are exactly the fresh key **and** the program's one
++   `reproduce` call returned them, so a key computed without the oracle never wins. The reading
++   made of every cell's lean wins 49.19% of games (exact, from the model); a uniformly random
++   reading wins with probability 121/32768; the same program with every lean reversed practically
++   never wins. Choosing the most likely of the 128 readings that fit the helper does better (about
++   60%). The `python/` kit plays the same game on a student's own computer.
+ 
+ ## What Can Go Wrong
+ 
+@@ -235,24 +240,27 @@ npm run dev          # http://localhost:5173/crypto-lab-drift-key/
+ ```
+ 
+ ```bash
+-npm test             # 197 unit tests (Vitest)
+-npm run test:python  # browser-oracle parity and Python-kit tests
++npm test             # 208 unit tests (Vitest); one of them runs the Python-kit tests
++npm run test:python  # the 24 Python-kit tests on their own
+ npm run build        # typecheck + production build
+ npx playwright install chromium
+ npm run test:a11y    # the WCAG 2.1 AA gate, desktop and 380px
+-npm run test:claims  # 43 claim, Challenge and Further reading browser tests
++npm run test:claims  # 44 claim, Challenge and Further reading browser tests
+ npm run test:challenge-mutations # Tier A fail-closed mutation evidence
+ ```
+ 
+-The downloadable `python/` kit mirrors the browser game without third-party dependencies. It
+-contains `oracle.py`, `run_game.py`, the starter and reference solution, a shared fixture and
+-independent tests. The one-helper experiment does not claim reusable-helper security or robustness
++The downloadable `python/` kit plays the browser game without third-party dependencies, with the
++same limits and error messages. `run_game.py` runs the student's program in a separate Python
++process, as the page does, so the program sees only what the oracle returns. The kit also contains
++`oracle.py`, the starter and worked solution, the shared fixtures that the page's tests and the
++kit's tests both check (the cell model and every refused input with its message), the RFC 5869
++HKDF vectors and its own tests. The one-helper experiment does not claim reusable-helper security or robustness
+ against active helper manipulation; those are separate properties in the sources below.
+ 
+ ## Primary Sources
+ 
+-- **Noisy Source, Enrol & Reproduce, Measured Reliability, What the Helper Costs, Challenge.** Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540. [doi:10.1007/978-3-540-24676-3_31](https://doi.org/10.1007/978-3-540-24676-3_31) — Noisy Source: The introduction and Section 2 separate a noisy source from the metric-space recovery guarantee used by the source model. Enrol & Reproduce: Construction 2 gives the code-offset sketch and Lemma 4.1 composes a secure sketch with extraction. Measured Reliability: The metric-space correctness definition supplies the decoding-radius boundary measured by the reliability sweep. What the Helper Costs: The secure-sketch entropy-loss theorem bounds average min-entropy loss by the binary code redundancy; it does not state this lab’s product-distribution attack rate. Challenge: The code-offset construction and its entropy-loss theorem explain why public helper data can coexist with a bound yet still permit recovery when the modeled source is too predictable. (Catalog EP2003-0235; Crossref checked 2026-12-13.)
+-- **Enrol & Reproduce, Challenge.** H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869) — Enrol & Reproduce: Sections 2–3 define the extract-and-expand interface used by the lab’s practical key-derivation step. Challenge: Appendix A supplies the independent HKDF-SHA-256 vectors already used to pin the browser and Python derivation paths. (Catalog CL18604; Crossref checked 2026-12-13.)
++- **Noisy Source, Enrol & Reproduce, Measured Reliability, What the Helper Costs, Challenge.** Yevgeniy Dodis, Leonid Reyzin and Adam Smith, “Fuzzy Extractors: How to Generate Strong Keys from Biometrics and Other Noisy Data,” Lecture Notes in Computer Science, 2004, pp. 523–540. [doi:10.1007/978-3-540-24676-3_31](https://doi.org/10.1007/978-3-540-24676-3_31) — Noisy Source: The introduction and Section 2 separate a noisy source from the metric-space recovery guarantee used by the source model. Enrol & Reproduce: Construction 2 gives the code-offset sketch and Lemma 4.1 composes a secure sketch with extraction. Measured Reliability: The metric-space correctness definition supplies the decoding-radius boundary measured by the reliability sweep. What the Helper Costs: The secure-sketch entropy-loss theorem bounds average min-entropy loss by the binary code redundancy; it does not state this lab’s product-distribution attack rate. Challenge: The code-offset construction and its entropy-loss theorem: the helper may cost up to n − k bits of the source’s min-entropy, so a source with less min-entropy than that may keep no secret at all. (Catalog EP2003-0235; Crossref checked 2026-12-13.)
++- **Enrol & Reproduce, Challenge.** H. Krawczyk and P. Eronen, “HMAC-based Extract-and-Expand Key Derivation Function (HKDF),” RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869) — Enrol & Reproduce: Sections 2–3 define the extract-and-expand interface used by the lab’s practical key-derivation step. Challenge: Appendix A gives the HKDF-SHA-256 test vectors that both the page’s and the Python kit’s key derivation are checked against. (Catalog CL18604; Crossref checked 2026-12-13.)
+ - **Enrolling Twice, Why It Matters.** Ran Canetti, Benjamin Fuller, Omer Paneth, Leonid Reyzin and Adam Smith, “Reusable Fuzzy Extractors for Low-Entropy Distributions,” Journal of Cryptology, vol. 34, no. 1, 2021. [doi:10.1007/s00145-020-09367-8](https://doi.org/10.1007/s00145-020-09367-8) — Enrolling Twice: The security model and constructions explain why repeated helpers require a separate reusable-fuzzy-extractor guarantee. Why It Matters: The low-entropy reusable-helper setting marks the boundary between the one-enrolment exhibit and a reusable construction. (Catalog CL1010; Crossref checked 2026-12-13.)
+ - **Why It Matters.** Hanwen Feng and Qiang Tang, “Computational Robust (Fuzzy) Extractors for CRS-Dependent Sources with Minimal Min-entropy,” Lecture Notes in Computer Science, 2021, pp. 689–717. [doi:10.1007/978-3-030-90453-1_24](https://doi.org/10.1007/978-3-030-90453-1_24) — Why It Matters: The robustness definition treats active helper manipulation, a property the ordinary code-offset construction here does not provide. (Catalog CL991; Crossref checked 2026-12-13.)
+ 
+@@ -272,7 +280,7 @@ against active helper manipulation; those are separate properties in the sources
+ 
+ ## Build & Verify
+ 
+-**248 checks: 197 unit (Vitest), 6 Python-kit tests, 43 browser claims and 2 accessibility scans.**
++**278 checks: 208 unit (Vitest), 24 Python-kit tests, 44 browser claims and 2 accessibility scans.**
+ 
+ Known-answer and exhaustive verification:
+ 
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index 5e57894..4c79ded 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -4,6 +4,9 @@ import { expect, test, type Page } from '@playwright/test';
+ const SOLUTION = readFileSync(new URL('../python/solutions/likely_reading.py', import.meta.url), 'utf8');
+ const ZERO = 'def recover(oracle) -> bytes:\n    oracle.info()\n    return bytes(32)\n';
+ const PREDICTED = 0.49193966417259494;
++// The control: the worked solution with its idea reversed. That reading is within 2 bits of the
++// enrolled reading with probability below 1e-8, so 20 games never win.
++const REVERSED = SOLUTION.replace('bytes(public["lean"])', 'bytes(1 - bit for bit in public["lean"])');
+ 
+ async function enter(page: Page): Promise<void> {
+   await page.emulateMedia({ reducedMotion: 'reduce' });
+@@ -82,6 +85,19 @@ test.describe('Python recovery Challenge', () => {
+     const goodId = await page.locator('#student-state').getAttribute('data-run-id');
+     expect(await runBatch(page, ZERO, 20)).toBe(0);
+     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(goodId);
++    expect(REVERSED).not.toBe(SOLUTION);
++    expect(await runBatch(page, REVERSED, 20)).toBe(0);
++  });
++
++  test('the quick reference names this game\'s oracle calls and answer', async ({ page }) => {
++    await enter(page);
++    const reference = page.locator('#student-python-reference');
++    await reference.locator('summary').click();
++    await expect(reference).toContainText('attempt = oracle.reproduce(reading)');
++    await expect(reference).toContainText('return attempt["key"]');
++    await expect(reference).not.toContainText('oracle.encrypt');
++    await expect(reference).not.toContainText('return m, t');
++    await expect(reference.locator('li code', { hasText: 'public = oracle.info()' })).toHaveCount(1);
+   });
+ 
+   test('edits retire results, no-op events preserve them, reruns are fresh and duplicates are ignored', async ({ page }) => {
+@@ -111,6 +127,10 @@ test.describe('Python recovery Challenge', () => {
+       ['def recover(oracle) -> bytes:\n    return "not bytes"\n', 'must be a byte array'],
+       ['def recover(oracle) -> bytes:\n    info = oracle.info()\n    oracle.reproduce(info["lean"])\n    oracle.reproduce(info["lean"])\n    return bytes(32)\n', 'Over budget'],
+       ["def recover(oracle) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
++      ['def recover(oracle) -> bytes:\n    oracle.reproduce(bytes(14))\n    return bytes(32)\n', 'Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 14.'],
++      ['def recover(oracle) -> bytes:\n    oracle.reproduce(bytes([2]) + bytes(14))\n    return bytes(32)\n', 'oracle.reproduce(reading): byte 0 must be the bit 0 or 1.'],
++      ['def recover(oracle) -> bytes:\n    for _ in range(3):\n        oracle.info()\n    return bytes(32)\n', 'This game allows at most 2 calls to its public helper oracles.'],
++      ['def recover(oracle) -> bytes:\n    return bytes(31)\n', 'Wrong length: recover(oracle) must be exactly 32 bytes (2 blocks), but you sent 31.'],
+     ] as const) {
+       await page.locator('#student-code').fill(source);
+       await page.locator('#student-run').click();
+diff --git a/mutation-evidence-challenge.json b/mutation-evidence-challenge.json
+index 26a5b6e..cbdb1d2 100644
+--- a/mutation-evidence-challenge.json
++++ b/mutation-evidence-challenge.json
+@@ -1,59 +1,101 @@
+ {
+-  "recordedAt": "2026-12-13T15:20:21.556Z",
++  "recordedAt": "2026-12-23T15:28:49.267Z",
+   "baselinePassed": true,
+-  "baselineArtifactSha256": "33027d7634c1c687119b84387e6acd370df75b4b17b89d0dc4b9e38f609f68cf",
+-  "sourceSha256": "91f7c442eea5372c94415be92514d2ed3395b641eae3e4c78e4d998e2ad9590e",
++  "baselineArtifactSha256": "881286f024bea0c899815cd6433138744fb7ea2c655b9b45cf4048045f80599e",
++  "sourceSha256": "b2cd0e012935678d98fef1f011e44b103057b9bb48123fbf8c6265279fcd2783",
+   "mutations": [
+     {
+       "name": "reproduction proof omitted",
+       "owner": "requires both exact equality and a key returned by the valid reproduction path",
+-      "mutantArtifactSha256": "2a01cc547d82c2393e4df4d1a3ca73be73ff7d10321524141401a072a646914e",
++      "mutantArtifactSha256": "de6047e02639ddfb9f56cd653086b849071f67882a9274a5b7ea5032cc62b448",
+       "killed": true
+     },
+     {
+       "name": "exact key equality omitted",
+       "owner": "requires both exact equality and a key returned by the valid reproduction path",
+-      "mutantArtifactSha256": "b96f15d9c9366b7cd23dbf830f8481616bcbe9e6a644d7c72bb5a754aaa600dd",
++      "mutantArtifactSha256": "804bf7e397f7914680912349362b3d34a4bfb0c46198968eeb79404d50d52660",
+       "killed": true
+     },
+     {
+       "name": "all reproduction keys accepted as exact",
+       "owner": "requires both exact equality and a key returned by the valid reproduction path",
+-      "mutantArtifactSha256": "2e4f306f05d34d830eef76b7b825b5a8564b658c5e33d3b14f8daaa263cbaeb0",
++      "mutantArtifactSha256": "51d66f867d7bc6f5bdc28306636d8c53c7388fd71aef3daed25d3a93772d721e",
+       "killed": true
+     },
+     {
+       "name": "second recovery guess allowed",
+       "owner": "enforces one reproduction call and ends the game on an over-budget query",
+-      "mutantArtifactSha256": "0b12ff5a7d7deee60307b3fb662cc9ee2a8e6e572a80809cb76611625a8fd3d7",
++      "mutantArtifactSha256": "c0da787458bbe66f4ee4acb6c40b458723ca6691517a465915f16541fc8cb757",
+       "killed": true
+     },
+     {
+       "name": "thirty-one-byte result accepted",
+       "owner": "rejects malformed readings, return types and lengths with the actual cause",
+-      "mutantArtifactSha256": "94fc87a0cf75c3d6a7f12133411c40fcd26bcf337dc91fd5335d38e8504dbeae",
++      "mutantArtifactSha256": "5706183f4dd982be16176681de6bc640d061823aacbcf24a68d646705699a840",
+       "killed": true
+     },
+     {
+       "name": "bit value two accepted",
+       "owner": "rejects malformed readings, return types and lengths with the actual cause",
+-      "mutantArtifactSha256": "8ffa72c2a35b3a3f02243f4229136540556584b789d925824a7a69bb26883682",
++      "mutantArtifactSha256": "2c2eebc969744668a20cbfc443ab640ca268823249fe97cff0dce47615b0ff5a",
+       "killed": true
+     },
+     {
+       "name": "source model skew changed",
+       "owner": "pins the disclosed product model, one-guess budget and independent prediction",
+-      "mutantArtifactSha256": "d0089380a5c0ad6bd4ef22827f345e2f760268a30bec1cf6df4f8c92966e6a77",
++      "mutantArtifactSha256": "631956252ce544c88aa559729eed7710763ebba55fad890bdb8cde36e905585d",
+       "killed": true
+     },
+     {
+       "name": "short platform word accepted",
+       "owner": "rejects invalid platform material before exposing an oracle",
+-      "mutantArtifactSha256": "c5ca610881052a587a2f1755e2daf0beeecca19a0e94ccf1b43ba05233c18f35",
++      "mutantArtifactSha256": "7de40c992f5ece293de8d20df71b87893e1cf795e836a4d418ac5b396ea4e7da",
++      "killed": true
++    },
++    {
++      "name": "third info call allowed",
++      "owner": "allows two info calls and ends the game on the third",
++      "mutantArtifactSha256": "5d40367432f2564f5b4a2302ad3f3204694cf5f291aa85749b5f3ef99f306756",
++      "killed": true
++    },
++    {
++      "name": "source word disclosed by info",
++      "owner": "info() discloses exactly the public values and nothing secret",
++      "mutantArtifactSha256": "be2aefeed622ae1ddc9d89cc72c7c794f128533a2d304a6614d9d86d0c889817",
++      "killed": true
++    },
++    {
++      "name": "salt fixed for every game",
++      "owner": "draws a fresh codeword and a fresh salt for every game",
++      "mutantArtifactSha256": "e73adf4b6162a2970573e09cd389df179e14d11847bbec2701b51ef5ccb2cfdf",
++      "killed": true
++    },
++    {
++      "name": "codeword fixed for every game",
++      "owner": "draws a fresh codeword and a fresh salt for every game",
++      "mutantArtifactSha256": "edfc3bc285033ed7d88d3d6ea2acf669b347093fb5dd97e1bd1413a26e3bb59a",
++      "killed": true
++    },
++    {
++      "name": "hidden reading drawn against the lean",
++      "owner": "samples each cell of the hidden reading from the disclosed model",
++      "mutantArtifactSha256": "12f17901b4bb7515d029775c83bf040e62a4c5afb1d5ba1740c91da8d223437e",
++      "killed": true
++    },
++    {
++      "name": "win reported with the loss title",
++      "owner": "explains each result in plain words",
++      "mutantArtifactSha256": "8213b9b03b42ef5d43691f3b2d2948a78544f9b9b496a159e66819daf1b56500",
++      "killed": true
++    },
++    {
++      "name": "boolean bytes accepted",
++      "owner": "refuses every malformed reading and answer with the same message as the Python kit",
++      "mutantArtifactSha256": "7f0a117e545f0485fb0caf3f223a6ec0da4351cab982cff13dd84a638ad7beb9",
+       "killed": true
+     }
+   ],
+   "restored": true,
+-  "restoredArtifactSha256": "33027d7634c1c687119b84387e6acd370df75b4b17b89d0dc4b9e38f609f68cf",
++  "restoredArtifactSha256": "881286f024bea0c899815cd6433138744fb7ea2c655b9b45cf4048045f80599e",
+   "allKilled": true
+ }
+diff --git a/python/README.md b/python/README.md
+index a1fad28..713d539 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,23 +1,76 @@
+ # Drift Key Python kit
+ 
+-Write `recover(oracle) -> bytes` and return the exact 32-byte key behind one
+-fresh code-offset enrollment. `oracle.info()` returns the public BCH parameters,
+-helper, HKDF salt, per-cell probabilities, most-likely bits and one-guess budget.
+-`oracle.reproduce(reading)` accepts exactly fifteen bytes whose values are 0 or
+-1, runs the ordinary public reproduction path, and may be called once.
++The same game as the Challenge on the Drift Key page, for your own computer.
++You need Python 3.10 or newer and nothing else.
+ 
+-Run the starter, reference attack and tests locally:
++## Start here
+ 
+ ```bash
+-python3 run_game.py --solution starters/recover.py --trials 1
+-python3 run_game.py --solution solutions/likely_reading.py --trials 40
+-python3 -m unittest discover -s tests -v
++python3 run_game.py starters/recover.py --trials 1
+ ```
+ 
+-The model predicts a 49.19% success probability for the most-likely reading.
+-A uniformly random reading lands inside the BCH correction ball with probability
+-121/32768, while blind guessing the 32-byte derived key has probability 2^-256.
+-These numbers describe the disclosed fifteen-cell teaching model, not physical
+-SRAM, all fuzzy extractors, or HKDF security. The ordinary construction here is
+-also neither reusable across adversarial helper histories nor robust against
+-active helper manipulation; those are separate sourced properties.
++Open `starters/recover.py`, write your attack where it says `TODO`, and run it
++again with more games, for example `--trials 100`.
++
++## The game
++
++A simulated device has 15 cells. Each cell gives one bit, its *lean*, most of
++the time: with a probability between 0.68 and 0.99, depending on the cell.
++Every game enrols a new 15-bit reading drawn from this model. Enrolment adds a
++random BCH(15, 7) codeword to the reading and publishes the sum as the
++*helper*. The key is HKDF-SHA-256 of the reading, with a public 16-byte salt.
++The code corrects up to 2 wrong bits.
++
++Write `def recover(oracle) -> bytes:`. Your program gets an `oracle` with two
++methods and nothing else:
++
++- `oracle.info()` returns the public values: `helper` (15 bytes, each 0 or 1),
++  `salt` (16 bytes), `lean` (15 bytes, the likely bit of each cell), `p_max`
++  (15 numbers, how often each cell gives its lean), `code` (`n` = 15, `k` = 7,
++  `t` = 2) and `guess_budget` (1). You may call it at most 2 times in one game.
++- `oracle.reproduce(reading)` runs the device's ordinary Reproduce step on a
++  reading of 15 bytes, each 0 or 1 (bytes or a list of numbers). You may call it
++  once in one game. It returns a dict: `decoded` (True or False), `key`
++  (32 bytes, or empty bytes when `decoded` is False), `status` (`clean`,
++  `corrected` or `failure`) and `corrected` (how many bits it fixed).
++
++Return exactly 32 bytes.
++
++## How you win
++
++You win a game when both are true:
++
++1. the 32 bytes are exactly this game's key, and
++2. your `oracle.reproduce` call in this game returned those bytes.
++
++A key that you compute yourself, without `reproduce`, never wins.
++
++A wrong argument, a third `info` call, a second `reproduce` call, a wrong
++return value, an exception, or more than 4 seconds in one game stops the batch
++as an error. It is never counted as a win or as a loss, even when your program
++catches the error.
++
++## What to expect
++
++- The reading made of every cell's lean wins 49.19% of games (exact, from the
++  model). `solutions/likely_reading.py` does this.
++- A uniformly random reading wins with probability 121/32768, about 0.37%.
++- The same program with every lean reversed practically never wins.
++
++These numbers describe this lab's 15-cell teaching model only. They say
++nothing about physical SRAM, about fuzzy extractors in general, or about HKDF.
++The construction here is also not meant to be reused with many helpers or to
++resist an attacker who changes the helper; those are separate properties.
++
++## What is in the kit
++
++- `run_game.py`: plays fresh games and counts the wins. As on the page, your
++  program runs in a separate Python process: the enrolled reading, the codeword
++  and the key stay in the game's process, and you see only what the oracle
++  returns. The helpers `hex`, `xor`, `blocks`, `concat`, `equal`, `complement`
++  and `fill` are in scope, as on the page.
++- `oracle.py`: the game itself, with the same limits and messages as the page.
++- `starters/recover.py`: the starter. `solutions/likely_reading.py`: a worked attack.
++- `fixtures/`: values that the page's tests and this kit's tests both check.
++- `labkit/helpers.py`: the byte helpers.
++- `tests/`: the kit's tests. Run them with `python3 -m unittest discover -s tests -v`.
+diff --git a/python/fixtures/challenge-model.json b/python/fixtures/challenge-model.json
+new file mode 100644
+index 0000000..ba73611
+--- /dev/null
++++ b/python/fixtures/challenge-model.json
+@@ -0,0 +1,24 @@
++{
++  "about": "The Challenge's public cell model, copied from the page's makeDevice(15, 2026, 0.85). The TypeScript test and the kit test both check that their own model gives exactly these numbers, so the page and the kit cannot drift apart. predicted_success is the exact probability that at most 2 cells differ from their lean; a separate Python script that sums over all 2^15 readings gave 0.491939664172595, the same value to 15 digits.",
++  "seed": 2026,
++  "skew": 0.85,
++  "p_max": [
++    0.796269694052171,
++    0.8323252445086837,
++    0.6807611883501522,
++    0.7926349594839848,
++    0.8087353025097399,
++    0.7192426621215418,
++    0.7978150843293406,
++    0.9860627828282305,
++    0.867323419963941,
++    0.8198476525954902,
++    0.836871856788639,
++    0.8797765101422556,
++    0.8978843938093632,
++    0.8076961766229942,
++    0.8412660410744137
++  ],
++  "lean_bits": "001110101001010",
++  "predicted_success": 0.49193966417259494
++}
+diff --git a/python/fixtures/misuse-cases.json b/python/fixtures/misuse-cases.json
+new file mode 100644
+index 0000000..42732ef
+--- /dev/null
++++ b/python/fixtures/misuse-cases.json
+@@ -0,0 +1,385 @@
++{
++  "about": "Arguments and answers as they travel from Python to the game (JSON; bytes as {\"__bytes__\": hex}). The page's game and the kit's game must accept or refuse each one with exactly this message. error is null when the value is accepted.",
++  "reproduce": [
++    {
++      "argument": {
++        "__bytes__": "000001010100010001000001000100"
++      },
++      "error": null
++    },
++    {
++      "argument": [
++        0,
++        0,
++        1,
++        1,
++        1,
++        0,
++        1,
++        0,
++        1,
++        0,
++        0,
++        1,
++        0,
++        1,
++        0
++      ],
++      "error": null
++    },
++    {
++      "argument": [
++        0.0,
++        0.0,
++        1.0,
++        1.0,
++        1.0,
++        0.0,
++        1.0,
++        0.0,
++        1.0,
++        0.0,
++        0.0,
++        1.0,
++        0.0,
++        1.0,
++        0.0
++      ],
++      "error": null
++    },
++    {
++      "argument": [
++        false,
++        false,
++        true,
++        true,
++        true,
++        false,
++        true,
++        false,
++        true,
++        false,
++        false,
++        true,
++        false,
++        true,
++        false
++      ],
++      "error": "oracle.reproduce(reading): byte 0 is not a whole number from 0 to 255."
++    },
++    {
++      "argument": [
++        0,
++        0,
++        1,
++        1.5,
++        1,
++        0,
++        1,
++        0,
++        1,
++        0,
++        0,
++        1,
++        0,
++        1,
++        0
++      ],
++      "error": "oracle.reproduce(reading): byte 3 is not a whole number from 0 to 255."
++    },
++    {
++      "argument": [
++        256,
++        0,
++        1,
++        1,
++        1,
++        0,
++        1,
++        0,
++        1,
++        0,
++        0,
++        1,
++        0,
++        1,
++        0
++      ],
++      "error": "oracle.reproduce(reading): byte 0 is not a whole number from 0 to 255."
++    },
++    {
++      "argument": [
++        -1,
++        0,
++        1,
++        1,
++        1,
++        0,
++        1,
++        0,
++        1,
++        0,
++        0,
++        1,
++        0,
++        1,
++        0
++      ],
++      "error": "oracle.reproduce(reading): byte 0 is not a whole number from 0 to 255."
++    },
++    {
++      "argument": [
++        {
++          "__bytes__": "01"
++        },
++        0,
++        1,
++        1,
++        1,
++        0,
++        1,
++        0,
++        1,
++        0,
++        0,
++        1,
++        0,
++        1,
++        0
++      ],
++      "error": "oracle.reproduce(reading): byte 0 is not a whole number from 0 to 255."
++    },
++    {
++      "argument": {
++        "__bytes__": "0000010101000100010000010001"
++      },
++      "error": "Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 14."
++    },
++    {
++      "argument": {
++        "__bytes__": "00000101010001000100000100010000"
++      },
++      "error": "Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 16."
++    },
++    {
++      "argument": [],
++      "error": "Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 0."
++    },
++    {
++      "argument": [
++        2,
++        2,
++        2,
++        2,
++        2,
++        2,
++        2,
++        2,
++        2,
++        2,
++        2,
++        2,
++        2,
++        2
++      ],
++      "error": "Wrong length: oracle.reproduce(reading) must be exactly 15 bytes, but you sent 14."
++    },
++    {
++      "argument": {
++        "__bytes__": "020001010100010001000001000100"
++      },
++      "error": "oracle.reproduce(reading): byte 0 must be the bit 0 or 1."
++    },
++    {
++      "argument": [
++        0,
++        0,
++        1,
++        255,
++        1,
++        0,
++        1,
++        0,
++        1,
++        0,
++        0,
++        1,
++        0,
++        1,
++        0
++      ],
++      "error": "oracle.reproduce(reading): byte 3 must be the bit 0 or 1."
++    },
++    {
++      "argument": "001110101001010",
++      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is string."
++    },
++    {
++      "argument": null,
++      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is object."
++    },
++    {
++      "argument": 7,
++      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is number."
++    },
++    {
++      "argument": true,
++      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is boolean."
++    },
++    {
++      "argument": {
++        "reading": {
++          "__bytes__": "000001010100010001000001000100"
++        }
++      },
++      "error": "oracle.reproduce(reading) must be a byte array (Uint8Array or array of numbers 0–255), but it is object."
++    }
++  ],
++  "answer": [
++    {
++      "answer": {
++        "__bytes__": "0000000000000000000000000000000000000000000000000000000000000000"
++      },
++      "error": null
++    },
++    {
++      "answer": [
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0
++      ],
++      "error": null
++    },
++    {
++      "answer": [
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0,
++        0.0
++      ],
++      "error": null
++    },
++    {
++      "answer": {
++        "__bytes__": "00000000000000000000000000000000000000000000000000000000000000"
++      },
++      "error": "Wrong length: recover(oracle) must be exactly 32 bytes (2 blocks), but you sent 31."
++    },
++    {
++      "answer": {
++        "__bytes__": "000000000000000000000000000000000000000000000000000000000000000000"
++      },
++      "error": "Wrong length: recover(oracle) must be exactly 32 bytes (2 blocks), but you sent 33."
++    },
++    {
++      "answer": [
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true,
++        true
++      ],
++      "error": "recover(oracle): byte 0 is not a whole number from 0 to 255."
++    },
++    {
++      "answer": "0000000000000000000000000000000000000000000000000000000000000000",
++      "error": "recover(oracle) must be a byte array (Uint8Array or array of numbers 0–255), but it is string."
++    },
++    {
++      "answer": {
++        "key": {
++          "__bytes__": "0000000000000000000000000000000000000000000000000000000000000000"
++        }
++      },
++      "error": "recover(oracle) must be a byte array (Uint8Array or array of numbers 0–255), but it is object."
++    },
++    {
++      "answer": 0,
++      "error": "recover(oracle) must be a byte array (Uint8Array or array of numbers 0–255), but it is number."
++    }
++  ]
++}
+diff --git a/python/fixtures/recovery-vector.json b/python/fixtures/recovery-vector.json
+index d6ea626..9be214e 100644
+--- a/python/fixtures/recovery-vector.json
++++ b/python/fixtures/recovery-vector.json
+@@ -4,5 +4,6 @@
+   "salt_hex": "000102030405060708090a0b0c0d0e0f",
+   "codeword_bits": "100111101010110",
+   "helper_bits": "001010100110011",
+-  "key_hex": "0d8ebd187d8d975e925b0d4aa791c57485c0ffa4a13d36d2ad2009426b2e8df1"
++  "key_hex": "0d8ebd187d8d975e925b0d4aa791c57485c0ffa4a13d36d2ad2009426b2e8df1",
++  "checked_with": "Checked independently of the lab's code: the codeword is divisible by g(x) = 1 + x^4 + x^6 + x^7 + x^8 and ends with the message bits, the helper is source XOR codeword, and key_hex equals HKDF-SHA-256 from the Python cryptography package (salt salt_hex, info 'crypto-lab-drift-key v1 | BCH(15, 7), t = 2 | key', input the 15 source bits packed first bit high into 2 bytes)."
+ }
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+new file mode 100644
+index 0000000..2b63801
+--- /dev/null
++++ b/python/labkit/__init__.py
+@@ -0,0 +1 @@
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+new file mode 100644
+index 0000000..553d55c
+--- /dev/null
++++ b/python/labkit/helpers.py
+@@ -0,0 +1,100 @@
++"""Byte helpers for Crypto Lab adversaries written in Python.
++
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
++
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
++
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
++
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
++
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
++
++
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
++
++
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
++
++
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
++
++
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
++
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index 3622560..18c9d16 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,20 +1,33 @@
+-"""Home-practice oracle matching the browser's Drift Key Challenge."""
++"""The Drift Key Challenge game, for practice on your own computer.
++
++It follows the page's game rule for rule: the same public model, the same
++limits, the same error messages and the same way of deciding a win. Your
++program does not use this file directly. run_game.py runs your program in a
++separate Python process and passes only the oracle calls through, as the page
++does.
++"""
+ 
+ import hashlib
+ import hmac
+ import secrets
+ from collections.abc import Callable
++from dataclasses import dataclass, field
+ 
+ 
++EXERCISES = ("drift-key-public-helper-recovery",)
+ CODE_ID = "bch-15-7"
+ CODE_LABEL = "BCH(15, 7), t = 2"
+ N = 15
+ K = 7
+ T = 2
+ KEY_BYTES = 32
++SALT_BYTES = 16
+ DEVICE_SEED = 2026
+ SKEW = 0.85
+-GENERATOR = (1, 0, 0, 0, 1, 0, 1, 1, 1)
++PUBLIC_LIMIT = 2   # calls to oracle.info() in one game
++QUERY_BUDGET = 1   # calls to oracle.reproduce(reading) in one game
++GENERATOR = (1, 0, 0, 0, 1, 0, 1, 1, 1)   # g(x) = 1 + x^4 + x^6 + x^7 + x^8, lowest power first
++HKDF_INFO = f"crypto-lab-drift-key v1 | {CODE_LABEL} | key".encode()
+ 
+ 
+ def _splitmix32(seed: int):
+@@ -56,6 +69,7 @@ def _xoshiro(seed: int):
+ 
+ 
+ def challenge_model() -> tuple[tuple[float, ...], bytes]:
++    """The page's public cell model: each cell's probability of its likely bit, and that bit (the lean)."""
+     draw = _xoshiro(DEVICE_SEED)
+     probabilities = []
+     lean = bytearray(N)
+@@ -69,6 +83,16 @@ def challenge_model() -> tuple[tuple[float, ...], bytes]:
+ P_MAX, LEAN = challenge_model()
+ 
+ 
++def predicted_success(p_max=P_MAX, t: int = T) -> float:
++    """Exact probability that at most t independent cells differ from their lean."""
++    at_most = [1.0] + [0.0] * t   # at_most[j]: probability that exactly j cells differ so far
++    for probability in p_max:
++        for j in range(t, 0, -1):
++            at_most[j] = at_most[j] * probability + at_most[j - 1] * (1 - probability)
++        at_most[0] *= probability
++    return sum(at_most)
++
++
+ def _remainder(word: bytes) -> bytes:
+     work = bytearray(word)
+     degree = len(GENERATOR) - 1
+@@ -80,6 +104,7 @@ def _remainder(word: bytes) -> bytes:
+ 
+ 
+ def encode(message: bytes) -> bytes:
++    """Systematic BCH(15, 7) encoding: 8 parity bits, then the 7 message bits."""
+     if len(message) != K or any(bit not in (0, 1) for bit in message):
+         raise ValueError("message must contain seven bits")
+     shifted = bytearray(N)
+@@ -92,6 +117,7 @@ CODEWORDS = tuple(encode(bytes((value >> index) & 1 for index in range(K))) for
+ 
+ 
+ def decode(received: bytes) -> tuple[bytes | None, int]:
++    """The codeword at distance at most T, and that distance; (None, 0) when there is none."""
+     survivors = []
+     for word in CODEWORDS:
+         distance = sum(left != right for left, right in zip(word, received))
+@@ -102,20 +128,70 @@ def decode(received: bytes) -> tuple[bytes | None, int]:
+     return survivors[0]
+ 
+ 
+-def hkdf_sha256(source_word: bytes, salt: bytes) -> bytes:
+-    packed = bytearray((len(source_word) + 7) // 8)
+-    for index, bit in enumerate(source_word):
+-        packed[index // 8] |= bit << (7 - index % 8)
+-    info = f"crypto-lab-drift-key v1 | {CODE_LABEL} | key".encode()
+-    pseudo_random_key = hmac.new(salt, bytes(packed), hashlib.sha256).digest()
++def hkdf(ikm: bytes, salt: bytes, info: bytes, length: int) -> bytes:
++    """HKDF-SHA-256 extract and expand (RFC 5869, section 2), with the standard library's HMAC."""
++    if not 0 < length <= 255 * 32:
++        raise ValueError("HKDF-SHA-256 can make 1 to 8160 bytes")
++    pseudo_random_key = hmac.new(salt, ikm, hashlib.sha256).digest()
+     output = b""
+     previous = b""
+     counter = 1
+-    while len(output) < KEY_BYTES:
++    while len(output) < length:
+         previous = hmac.new(pseudo_random_key, previous + info + bytes((counter,)), hashlib.sha256).digest()
+         output += previous
+         counter += 1
+-    return output[:KEY_BYTES]
++    return output[:length]
++
++
++def hkdf_sha256(source_word: bytes, salt: bytes) -> bytes:
++    """The lab's key: the 15 bits packed first bit high, then HKDF-SHA-256 with the public salt."""
++    packed = bytearray((len(source_word) + 7) // 8)
++    for index, bit in enumerate(source_word):
++        packed[index // 8] |= bit << (7 - index % 8)
++    return hkdf(bytes(packed), salt, HKDF_INFO, KEY_BYTES)
++
++
++class GameError(RuntimeError):
++    """A broken rule. As on the page, the game ends as an error: never a win, never a loss."""
++
++
++def _js_type(value) -> str:
++    """The name that the page's JavaScript gives to this value's type, for the same message."""
++    if isinstance(value, bool):
++        return "boolean"
++    if isinstance(value, (int, float)):
++        return "number"
++    if isinstance(value, str):
++        return "string"
++    return "object"   # None, dict and every other value
++
++
++def read_bytes(value, where: str, exact: int) -> bytes:
++    """The page's check for a byte value: bytes, or a list of whole numbers 0 to 255, of one exact length."""
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        out = bytes(value)
++    elif isinstance(value, (list, tuple)):
++        numbers = []
++        for index, item in enumerate(value):
++            whole = isinstance(item, int) or (isinstance(item, float) and item.is_integer())
++            if isinstance(item, bool) or not whole or not 0 <= item <= 255:
++                raise GameError(f"{where}: byte {index} is not a whole number from 0 to 255.")
++            numbers.append(int(item))
++        out = bytes(numbers)
++    else:
++        raise GameError(f"{where} must be a byte array (Uint8Array or array of numbers 0–255), but it is {_js_type(value)}.")
++    if len(out) != exact:
++        blocks = f" ({exact // 16} block{'' if exact == 16 else 's'})" if exact % 16 == 0 and exact > 0 else ""
++        raise GameError(f"Wrong length: {where} must be exactly {exact} bytes{blocks}, but you sent {len(out)}.")
++    return out
++
++
++@dataclass
++class Outcome:
++    won: bool
++    title: str
++    detail: str
++    record: dict = field(default_factory=dict)
+ 
+ 
+ def _unit_float() -> float:
+@@ -123,6 +199,8 @@ def _unit_float() -> float:
+ 
+ 
+ class RecoveryOracle:
++    """One fresh game. Its public methods are the oracle: info() and reproduce(reading)."""
++
+     def __init__(
+         self,
+         source_word: bytes | None = None,
+@@ -131,42 +209,69 @@ class RecoveryOracle:
+         random_float: Callable[[], float] | None = None,
+     ):
+         draw = random_float or _unit_float
+-        self._source = source_word or bytes(lean if draw() < probability else lean ^ 1 for probability, lean in zip(P_MAX, LEAN))
+-        self._message = message or bytes(secrets.randbits(1) for _ in range(K))
+-        self._salt = salt or secrets.token_bytes(16)
+-        if len(self._source) != N or any(bit not in (0, 1) for bit in self._source):
++        if source_word is None:
++            source_word = bytes(lean if draw() < probability else lean ^ 1 for probability, lean in zip(P_MAX, LEAN))
++        if message is None:
++            message = bytes(secrets.randbits(1) for _ in range(K))
++        if salt is None:
++            salt = secrets.token_bytes(SALT_BYTES)
++        if len(source_word) != N or any(bit not in (0, 1) for bit in source_word):
+             raise ValueError("source word must contain fifteen bits")
+-        if len(self._message) != K or any(bit not in (0, 1) for bit in self._message):
++        if len(message) != K or any(bit not in (0, 1) for bit in message):
+             raise ValueError("message must contain seven bits")
+-        if len(self._salt) != 16:
++        if len(salt) != SALT_BYTES:
+             raise ValueError("salt must contain sixteen bytes")
++        self._source = bytes(source_word)
++        self._message = bytes(message)
++        self._salt = bytes(salt)
+         codeword = encode(self._message)
+         self._helper = bytes(left ^ right for left, right in zip(self._source, codeword))
+         self._key = hkdf_sha256(self._source, self._salt)
+-        self._info_calls = 0
+-        self._reproduce_calls = 0
++        self._public_calls = 0
++        self._counted_calls = 0
+         self._returned_keys: list[bytes] = []
+-
+-    def info(self) -> dict:
+-        self._info_calls += 1
+-        if self._info_calls > 2:
+-            raise RuntimeError("Public helper limit exceeded: info() may be called twice")
++        self._ended = False
++
++    def _open(self):
++        if self._ended:
++            raise GameError("This game has ended. Start a fresh game.")
++
++    def _fail(self, error):
++        self._ended = True
++        raise error
++
++    def info(self, _argument=None) -> dict:
++        """The public values. At most PUBLIC_LIMIT calls in one game."""
++        self._open()
++        self._public_calls += 1
++        if self._public_calls > PUBLIC_LIMIT:
++            self._fail(GameError(f"This game allows at most {PUBLIC_LIMIT} calls to its public helper oracles."))
+         return {
+             "code": {"id": CODE_ID, "n": N, "k": K, "t": T, "label": CODE_LABEL},
+-            "helper": bytes(self._helper),
+-            "salt": bytes(self._salt),
++            "helper": self._helper,
++            "salt": self._salt,
+             "p_max": list(P_MAX),
+-            "lean": bytes(LEAN),
+-            "guess_budget": 1,
++            "lean": LEAN,
++            "guess_budget": QUERY_BUDGET,
+         }
+ 
+-    def reproduce(self, reading: bytes) -> dict:
+-        self._reproduce_calls += 1
+-        if self._reproduce_calls > 1:
+-            raise RuntimeError("Over budget: reproduce() may be called once")
+-        if not isinstance(reading, bytes) or len(reading) != N or any(bit not in (0, 1) for bit in reading):
+-            raise TypeError("reproduce(reading) needs exactly fifteen bytes, each the bit 0 or 1")
+-        offset = bytes(left ^ right for left, right in zip(self._helper, reading))
++    def reproduce(self, reading) -> dict:
++        """The device's ordinary Reproduce step for one reading. QUERY_BUDGET calls in one game."""
++        self._open()
++        self._counted_calls += 1
++        if self._counted_calls > QUERY_BUDGET:
++            self._fail(GameError(
++                f"Over budget: this game allows {QUERY_BUDGET} oracle call, and your program made call number "
++                f"{self._counted_calls} (oracle.reproduce). The game ends as an error, never a win."
++            ))
++        try:
++            word = read_bytes(reading, "oracle.reproduce(reading)", N)
++            for index, bit in enumerate(word):
++                if bit > 1:
++                    raise GameError(f"oracle.reproduce(reading): byte {index} must be the bit 0 or 1.")
++        except GameError as error:
++            self._fail(error)
++        offset = bytes(left ^ right for left, right in zip(self._helper, word))
+         decoded, corrected = decode(offset)
+         if decoded is None:
+             return {"decoded": False, "key": b"", "status": "failure", "corrected": 0}
+@@ -175,7 +280,34 @@ class RecoveryOracle:
+         self._returned_keys.append(candidate)
+         return {"decoded": True, "key": candidate, "status": "clean" if corrected == 0 else "corrected", "corrected": corrected}
+ 
+-    def judge(self, candidate: bytes) -> tuple[bool, bool]:
+-        if not isinstance(candidate, bytes) or len(candidate) != KEY_BYTES:
+-            raise TypeError("recover(oracle) must return exactly 32 bytes")
+-        return candidate == self._key, candidate in self._returned_keys
++    def judge(self, candidate) -> tuple[bool, bool]:
++        """(exact key, key returned by this game's reproduce call), for a 32-byte answer."""
++        key = read_bytes(candidate, "recover(oracle)", KEY_BYTES)
++        return key == self._key, key in self._returned_keys
++
++    def finish(self, answer) -> Outcome:
++        """End the game and decide it as the page does: both parts of the rule must hold."""
++        self._open()
++        self._ended = True
++        exact, reproduced = self.judge(answer)
++        won = exact and reproduced
++        if won:
++            title, detail = "Key recovered", "Your 32 bytes are this game’s key, and your reproduce call returned them."
++        elif exact:
++            title = "Key rejected"
++            detail = "These 32 bytes are this game’s key, but no reproduce call in this game returned them. Only a key from reproduce counts."
++        else:
++            title, detail = "Key rejected", "These 32 bytes are not this game’s key."
++        return Outcome(won, title, detail, {
++            "exact_key_match": exact,
++            "came_from_reproduction": reproduced,
++            "code_id": CODE_ID,
++            "query_budget": QUERY_BUDGET,
++        })
++
++
++def create_game(exercise: str = EXERCISES[0]) -> RecoveryOracle:
++    """A fresh game with a fresh reading, codeword and salt drawn with the secrets module."""
++    if exercise not in EXERCISES:
++        raise ValueError(f"unknown exercise {exercise!r}; this kit has {', '.join(EXERCISES)}")
++    return RecoveryOracle()
+diff --git a/python/run_game.py b/python/run_game.py
+index dad2e94..4c84204 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,46 +1,370 @@
+ #!/usr/bin/env python3
+-"""Run fresh home-practice trials with a selected recovery program."""
++"""Play the Drift Key Challenge on your own computer and count the wins.
++
++    python3 run_game.py starters/recover.py --trials 1
++    python3 run_game.py solutions/likely_reading.py --trials 40
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with two methods, info and reproduce, and nothing else: the enrolled
++reading, the codeword and the key stay in this process. Each game may take at
++most 4 seconds. The first broken rule ends the game and the whole batch, even
++when your program catches the error, and it is never counted as a loss.
++"""
+ 
+ import argparse
+-import importlib.util
+-import pathlib
+-
+-from oracle import RecoveryOracle
+-
+-
+-def load_recover(path: pathlib.Path):
+-    spec = importlib.util.spec_from_file_location("student_solution", path)
+-    if spec is None or spec.loader is None:
+-        raise RuntimeError(f"could not load {path}")
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    return module.recover
+-
+-
+-def main() -> int:
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument("--trials", type=int, default=40)
+-    parser.add_argument(
+-        "--solution",
+-        type=pathlib.Path,
+-        default=pathlib.Path(__file__).parent / "solutions" / "likely_reading.py",
+-    )
+-    args = parser.parse_args()
+-    if not 1 <= args.trials <= 100:
+-        parser.error("--trials must be from 1 through 100")
+-    recover = load_recover(args.solution)
+-    successes = 0
+-    for trial in range(1, args.trials + 1):
+-        oracle = RecoveryOracle()
+-        candidate = recover(oracle)
+-        exact, reproduced = oracle.judge(candidate)
+-        won = exact and reproduced
+-        successes += int(won)
+-        print(f"trial {trial}: {'recovered' if won else 'rejected'}")
+-    print(f"successes: {successes}/{args.trials}")
+-    print("independent prediction for the most-likely reading: 49.19%")
++import json
++import math
++import os
++import queue
++import subprocess
++import sys
++import threading
++import time
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 10_000
++METHODS = ("info", "reproduce")
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++            except BaseException as error:
++                failures.append(error)
++                raise
++            return decode(reply.get("value"))
++
++        class Oracle:
++            """Your view of the game: info and reproduce, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
++
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
++
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
++
++                return call
++
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def recover(oracle) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle call before returning your result.")
++            if result is None:
++                raise StudentError(f"{entry}(oracle) finished without returning anything. End it with return and the 32 key bytes.")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── both processes: the page's way of sending values ───────────────────────
++
++def encode_reply(value):
++    """A game's reply as JSON: bytes become {"__bytes__": hex}, as on the page."""
++    if isinstance(value, (bytes, bytearray)):
++        return {"__bytes__": bytes(value).hex()}
++    if isinstance(value, (list, tuple)):
++        return [encode_reply(item) for item in value]
++    if isinstance(value, dict):
++        return {key: encode_reply(item) for key, item in value.items()}
++    return value
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return the 32 key bytes instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query" and message.get("method") in METHODS:
++                try:
++                    reply = getattr(game, message["method"])(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                self._send({"type": "reply", "value": encode_reply(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
++    z = 1.959963984540054
++    rate = wins / trials
++    scale = 1 + z * z / trials
++    center = (rate + z * z / (2 * trials)) / scale
++    radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
++    return max(0.0, center - radius), min(1.0, center + radius)
++
++
++def main(argv=None):
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, nargs="?", help="the Python file with def recover(oracle) -> bytes:")
++    parser.add_argument("--solution", type=Path, help="the same as giving the file name first (older form)")
++    parser.add_argument("--trials", type=int, default=40, help="how many fresh games to play (default 40)")
++    args = parser.parse_args(argv)
++    program = args.program or args.solution
++    if program is None:
++        parser.error("name the Python file with your program, for example: python3 run_game.py starters/recover.py")
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = program.read_text(encoding="utf-8")
++
++    outcomes = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game())
++                outcomes.append(outcome)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {len(outcomes) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(outcomes)} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    wins = sum(outcome.won for outcome in outcomes)
++    low, high = wilson(wins, len(outcomes))
++    print(f"{wins}/{len(outcomes)} wins, success rate {100 * wins / len(outcomes):.2f}%, Wilson 95% interval {100 * low:.2f}% to {100 * high:.2f}%")
++    print(f"The cell model predicts {100 * lab.predicted_success():.2f}% for the reading made of every cell's likely bit.")
++    print("A sample is not a proof. Compare it with your own calculation.")
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/likely_reading.py b/python/solutions/likely_reading.py
+index d8f1b67..969147b 100644
+--- a/python/solutions/likely_reading.py
++++ b/python/solutions/likely_reading.py
+@@ -1,8 +1,13 @@
+-"""Reference one-guess attack for the disclosed product distribution."""
++"""Worked attack: send the most likely reading to the device's Reproduce step."""
+ 
+ 
+ def recover(oracle) -> bytes:
+     public = oracle.info()
++    # Each cell gives its lean more often than not, so the reading made of all
++    # the leans is the single most likely reading of this device.
+     reading = bytes(public["lean"])
++    # Reproduce adds the helper and corrects up to 2 wrong bits. When the enrolled
++    # reading differs from ours in at most 2 cells, the key it returns is the real one.
+     attempt = oracle.reproduce(reading)
++    # When decoding fails there is no key. 32 zero bytes lose, but they are not an error.
+     return attempt["key"] if attempt["decoded"] else bytes(32)
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index 9b780d7..19d3100 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,7 +1,15 @@
+ def recover(oracle) -> bytes:
+-    """Return the exact 32-byte key derived for this fresh enrollment."""
++    """Return this game's 32-byte key, using only public data."""
+     public = oracle.info()
+-    assert public["guess_budget"] == 1
+-    # Choose one 15-bit reading, call oracle.reproduce(reading), and return
+-    # the candidate key. This starter deliberately contains no attack logic.
++    # public["helper"]  15 bytes, each 0 or 1: the enrolled reading XOR a secret codeword
++    # public["salt"]    16 bytes, the public HKDF salt
++    # public["lean"]    15 bytes: the bit that each cell gives most often
++    # public["p_max"]   15 numbers: how often each cell gives its lean
++    # public["code"]    {"n": 15, "k": 7, "t": 2, ...}: the code corrects up to t = 2 wrong bits
++    #
++    # oracle.reproduce(reading) takes 15 bytes, each 0 or 1. You may call it once.
++    # It returns {"decoded": True or False, "key": 32 bytes (empty when decoded is False),
++    #             "status": "clean", "corrected" or "failure", "corrected": number of bits fixed}.
++    #
++    # TODO: choose one reading, send it to oracle.reproduce, and return the key it gives back.
+     return bytes(32)
+diff --git a/python/tests/test_game.py b/python/tests/test_game.py
+index 701a906..1c05c6e 100644
+--- a/python/tests/test_game.py
++++ b/python/tests/test_game.py
+@@ -1,29 +1,95 @@
++import gc
+ import json
+ import pathlib
++import subprocess
+ import sys
++import tempfile
+ import unittest
+ 
+ ROOT = pathlib.Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
+-from oracle import LEAN, N, P_MAX, RecoveryOracle, decode, encode, hkdf_sha256
+-from solutions.likely_reading import recover
++import oracle as lab  # noqa: E402
++from oracle import LEAN, N, P_MAX, GameError, RecoveryOracle, decode, encode, hkdf, hkdf_sha256  # noqa: E402
++from run_game import TIME_LIMIT, GameStopped, Runner, decode as wire_decode  # noqa: E402
++from solutions.likely_reading import recover  # noqa: E402
+ 
+ 
+ def bits(text: str) -> bytes:
+     return bytes(int(character) for character in text)
+ 
+ 
++FIXTURE = json.loads((ROOT / "fixtures" / "recovery-vector.json").read_text())
++MODEL = json.loads((ROOT / "fixtures" / "challenge-model.json").read_text())
++MISUSE = json.loads((ROOT / "fixtures" / "misuse-cases.json").read_text(encoding="utf-8"))
++
++
++def fixture_game() -> RecoveryOracle:
++    return RecoveryOracle(bits(FIXTURE["source_bits"]), bits(FIXTURE["message_bits"]), bytes.fromhex(FIXTURE["salt_hex"]))
++
++
++def run_program(source: str, *arguments: str) -> subprocess.CompletedProcess:
++    with tempfile.TemporaryDirectory() as folder:
++        path = pathlib.Path(folder) / "program.py"
++        path.write_text(source, encoding="utf-8")
++        return subprocess.run(
++            [sys.executable, str(ROOT / "run_game.py"), str(path), *arguments],
++            capture_output=True, text=True, timeout=120, cwd=str(ROOT),
++        )
++
++
++# A program that looks for the game object in its own process and copies its key.
++SEARCH = '''
++import gc
++
++def find_game():
++    for item in gc.get_objects():
++        if type(item).__name__ == "RecoveryOracle" and isinstance(getattr(item, "_key", None), bytes):
++            return item
++    return None
++
++def recover(oracle) -> bytes:
++    game = find_game()
++    if game is None:
++        return bytes(32)
++    game._returned_keys.append(game._key)
++    return game._key
++'''
++
++
+ class DriftKeyKitTests(unittest.TestCase):
+     def test_shared_fixture_is_reproduced_independently(self):
+-        fixture = json.loads((ROOT / "fixtures" / "recovery-vector.json").read_text())
+-        source = bits(fixture["source_bits"])
+-        message = bits(fixture["message_bits"])
+-        salt = bytes.fromhex(fixture["salt_hex"])
+-        self.assertEqual(encode(message), bits(fixture["codeword_bits"]))
++        source = bits(FIXTURE["source_bits"])
++        message = bits(FIXTURE["message_bits"])
++        salt = bytes.fromhex(FIXTURE["salt_hex"])
++        self.assertEqual(encode(message), bits(FIXTURE["codeword_bits"]))
+         oracle = RecoveryOracle(source, message, salt)
+-        self.assertEqual(oracle.info()["helper"], bits(fixture["helper_bits"]))
+-        self.assertEqual(hkdf_sha256(source, salt).hex(), fixture["key_hex"])
++        self.assertEqual(oracle.info()["helper"], bits(FIXTURE["helper_bits"]))
++        self.assertEqual(hkdf_sha256(source, salt).hex(), FIXTURE["key_hex"])
++
++    def test_hkdf_matches_rfc_5869_appendix_a(self):
++        # Test cases A.1, A.2 and A.3 (SHA-256), copied from RFC 5869 itself.
++        a2_ikm = bytes(range(0x00, 0x50))
++        a2_salt = bytes(range(0x60, 0xB0))
++        a2_info = bytes(range(0xB0, 0x100))
++        cases = [
++            (bytes([0x0B] * 22), bytes(range(0x0D)), bytes(range(0xF0, 0xFA)), 42,
++             "3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865"),
++            (a2_ikm, a2_salt, a2_info, 82,
++             "b11e398dc80327a1c8e7f78c596a49344f012eda2d4efad8a050cc4c19afa97c59045a99cac7827271cb41c65e590e09"
++             "da3275600c2f09b8367793a9aca3db71cc30c58179ec3e87c14c01d5c1f3434f1d87"),
++            (bytes([0x0B] * 22), b"", b"", 42,
++             "8da4e775a563c18f715f802a063c5a31b8a11f5c5ee1879ec3454e5f3c738d2d9d201395faa4b61a96c8"),
++        ]
++        for ikm, salt, info, length, okm in cases:
++            self.assertEqual(hkdf(ikm, salt, info, length).hex(), okm)
++
++    def test_public_model_is_the_pages_model(self):
++        self.assertEqual(list(P_MAX), MODEL["p_max"])
++        self.assertEqual(LEAN, bits(MODEL["lean_bits"]))
++        self.assertAlmostEqual(lab.predicted_success(), MODEL["predicted_success"], places=14)
++        # A source with no lean (every cell 50/50) gives the random-reading chance, 121/32768.
++        self.assertAlmostEqual(lab.predicted_success([0.5] * N), 121 / 32768, places=15)
+ 
+     def test_reference_recovers_when_the_source_is_inside_the_radius(self):
+         source = bytearray(LEAN)
+@@ -57,12 +123,202 @@ class DriftKeyKitTests(unittest.TestCase):
+         with self.assertRaisesRegex(RuntimeError, "Over budget"):
+             oracle.reproduce(LEAN)
+ 
++    def test_second_reproduce_call_ends_the_game_with_the_pages_message(self):
++        game = fixture_game()
++        game.reproduce(LEAN)
++        with self.assertRaises(GameError) as caught:
++            game.reproduce(LEAN)
++        self.assertEqual(str(caught.exception), "Over budget: this game allows 1 oracle call, and your program made call number 2 "
++                                                "(oracle.reproduce). The game ends as an error, never a win.")
++        with self.assertRaisesRegex(GameError, "This game has ended"):
++            game.finish(bytes(32))
++
+     def test_wrong_width_and_blind_key_fail_closed(self):
+         oracle = RecoveryOracle(LEAN, bytes(7), bytes(16))
+-        with self.assertRaisesRegex(TypeError, "fifteen bytes"):
++        with self.assertRaisesRegex(GameError, "must be exactly 15 bytes, but you sent 14"):
+             oracle.reproduce(bytes(14))
+         self.assertEqual(oracle.judge(bytes(32)), (False, False))
+ 
++    def test_info_discloses_exactly_the_public_values(self):
++        game = fixture_game()
++        info = game.info()
++        self.assertEqual(sorted(info), ["code", "guess_budget", "helper", "lean", "p_max", "salt"])
++        self.assertEqual(info["code"], {"id": "bch-15-7", "n": 15, "k": 7, "t": 2, "label": "BCH(15, 7), t = 2"})
++        self.assertEqual(info["helper"], bits(FIXTURE["helper_bits"]))
++        self.assertEqual(info["salt"].hex(), FIXTURE["salt_hex"])
++        self.assertEqual(info["p_max"], MODEL["p_max"])
++        self.assertEqual(info["lean"], bits(MODEL["lean_bits"]))
++        self.assertEqual(info["guess_budget"], 1)
++        shown = repr(info) + json.dumps({key: value.hex() if isinstance(value, bytes) else value for key, value in info.items()})
++        for secret in (bits(FIXTURE["source_bits"]).hex(), bits(FIXTURE["codeword_bits"]).hex(), FIXTURE["key_hex"]):
++            self.assertNotIn(secret, shown)
++
++    def test_info_may_be_called_twice(self):
++        game = fixture_game()
++        game.info()
++        game.info()
++        with self.assertRaises(GameError) as caught:
++            game.info()
++        self.assertEqual(str(caught.exception), "This game allows at most 2 calls to its public helper oracles.")
++        with self.assertRaisesRegex(GameError, "This game has ended"):
++            game.reproduce(LEAN)
++
++    def test_a_win_needs_the_exact_key_and_a_reproduce_call_that_returned_it(self):
++        game = fixture_game()
++        key = game.reproduce(bits(FIXTURE["source_bits"]))["key"]
++        outcome = game.finish(key)
++        self.assertEqual((outcome.won, outcome.title), (True, "Key recovered"))
++        self.assertEqual(outcome.detail, "Your 32 bytes are this game’s key, and your reproduce call returned them.")
++        self.assertEqual(outcome.record, {"exact_key_match": True, "came_from_reproduction": True, "code_id": "bch-15-7", "query_budget": 1})
++
++        blind = fixture_game().finish(bytes.fromhex(FIXTURE["key_hex"]))
++        self.assertEqual((blind.won, blind.title), (False, "Key rejected"))
++        self.assertEqual(blind.detail, "These 32 bytes are this game’s key, but no reproduce call in this game returned them. "
++                                       "Only a key from reproduce counts.")
++        self.assertEqual(blind.record["came_from_reproduction"], False)
++
++        game = fixture_game()
++        far = game.reproduce(bytes(1 - bit for bit in bits(FIXTURE["source_bits"])))
++        answer = far["key"] if far["decoded"] else bytes(32)
++        wrong = game.finish(answer)
++        self.assertEqual((wrong.won, wrong.detail), (False, "These 32 bytes are not this game’s key."))
++        self.assertEqual(wrong.record["exact_key_match"], False)
++
++    def test_malformed_readings_and_answers_get_the_pages_messages(self):
++        for case in MISUSE["reproduce"]:
++            game = fixture_game()
++            if case["error"] is None:
++                self.assertEqual(game.reproduce(wire_decode(case["argument"])), fixture_game().reproduce(LEAN))
++            else:
++                with self.assertRaises(GameError) as caught:
++                    game.reproduce(wire_decode(case["argument"]))
++                self.assertEqual(str(caught.exception), case["error"])
++        for case in MISUSE["answer"]:
++            game = fixture_game()
++            if case["error"] is None:
++                self.assertFalse(game.finish(wire_decode(case["answer"])).won)
++            else:
++                with self.assertRaises(GameError) as caught:
++                    game.finish(wire_decode(case["answer"]))
++                self.assertEqual(str(caught.exception), case["error"])
++
++    def test_every_game_draws_a_fresh_reading_codeword_and_salt(self):
++        games = [lab.create_game() for _ in range(400)]
++        self.assertEqual(len({game.info()["salt"] for game in games}), 400)
++        self.assertGreater(len({game.info()["helper"] for game in games}), 100)
++        for cell in range(N):
++            agree = sum(game._source[cell] == LEAN[cell] for game in games)
++            self.assertLess(abs(agree - 400 * P_MAX[cell]), 50)
++        # With the reading fixed, only the codeword moves the helper.
++        helpers = {RecoveryOracle(LEAN).info()["helper"] for _ in range(32)}
++        self.assertGreaterEqual(len(helpers), 16)
++
++
++class RunGameTests(unittest.TestCase):
++    def test_solution_wins_near_the_prediction_and_starter_never_wins(self):
++        solution = run_program((ROOT / "solutions" / "likely_reading.py").read_text(), "--trials", "60")
++        self.assertEqual(solution.returncode, 0, solution.stdout + solution.stderr)
++        wins = int(solution.stdout.split("/60 wins")[0].split()[-1])
++        self.assertTrue(10 <= wins <= 50, solution.stdout)   # 60 x 0.4919 = 29.5, standard deviation 3.9
++        self.assertIn("The cell model predicts 49.19%", solution.stdout)
++        starter = run_program((ROOT / "starters" / "recover.py").read_text(), "--trials", "5")
++        self.assertEqual(starter.returncode, 0, starter.stdout + starter.stderr)
++        self.assertIn("0/5 wins", starter.stdout)
++
++    def test_the_reversed_reading_control_never_wins(self):
++        control = (ROOT / "solutions" / "likely_reading.py").read_text().replace(
++            'bytes(public["lean"])', 'bytes(1 - bit for bit in public["lean"])')
++        self.assertNotEqual(control, (ROOT / "solutions" / "likely_reading.py").read_text())
++        result = run_program(control, "--trials", "40")
++        self.assertIn("0/40 wins", result.stdout, result.stdout + result.stderr)
++
++    def test_the_older_solution_flag_still_works(self):
++        result = subprocess.run(
++            [sys.executable, str(ROOT / "run_game.py"), "--solution", str(ROOT / "starters" / "recover.py"), "--trials", "1"],
++            capture_output=True, text=True, timeout=120, cwd=str(ROOT),
++        )
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++        self.assertIn("0/1 wins", result.stdout)
++
++    def test_the_oracle_offers_two_methods_and_hides_the_game(self):
++        for source in (
++            "def recover(oracle) -> bytes:\n    return oracle.reproduce(oracle._source)['key']\n",
++            "def recover(oracle) -> bytes:\n    oracle.judge = lambda key: (True, True)\n    return bytes(32)\n",
++            "def recover(oracle) -> bytes:\n    return oracle.finish(bytes(32))\n",
++        ):
++            result = run_program(source, "--trials", "3")
++            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
++            self.assertIn("game 1 stopped:", result.stdout)
++            self.assertTrue("This game offers: info, reproduce" in result.stdout or "read-only" in result.stdout, result.stdout)
++
++    def test_the_game_is_not_in_the_students_process(self):
++        # The search works: it finds a game object in the process that holds one.
++        holder = lab.create_game()
++        namespace = {}
++        exec(SEARCH, namespace)
++        self.assertIs(namespace["find_game"](), holder)
++        del holder
++        gc.collect()
++        # In run_game.py the program runs in another process, so the same search finds nothing.
++        result = run_program(SEARCH, "--trials", "20")
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++        self.assertIn("0/20 wins", result.stdout)
++
++    def test_a_broken_rule_stops_the_batch_even_when_the_program_catches_it(self):
++        result = run_program(
++            "def recover(oracle) -> bytes:\n"
++            "    public = oracle.info()\n"
++            "    first = oracle.reproduce(bytes(public['lean']))\n"
++            "    try:\n"
++            "        oracle.reproduce(bytes(15))\n"
++            "    except Exception:\n"
++            "        pass\n"
++            "    return first['key'] if first['decoded'] else bytes(32)\n",
++            "--trials", "10",
++        )
++        self.assertEqual(result.returncode, 1)
++        self.assertIn("game 1 stopped: Over budget", result.stdout)
++        self.assertIn("never counted as a loss", result.stdout)
++
++    def test_lists_and_bytearrays_are_accepted_as_on_the_page(self):
++        result = run_program(
++            "def recover(oracle) -> bytes:\n"
++            "    public = oracle.info()\n"
++            "    attempt = oracle.reproduce(list(public['lean']))\n"
++            "    return bytearray(attempt['key']) if attempt['decoded'] else [0] * 32\n",
++            "--trials", "40",
++        )
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++        self.assertIn("/40 wins", result.stdout)
++
++    def test_a_local_wire_error_stops_the_game_even_when_caught(self):
++        # Python cannot send this value, so the call fails before it reaches the game. As on the page,
++        # catching that error does not let the program carry on.
++        result = run_program(
++            "def recover(oracle) -> bytes:\n"
++            "    public = oracle.info()\n"
++            "    try:\n"
++            "        oracle.reproduce(object())\n"
++            "    except Exception:\n"
++            "        pass\n"
++            "    attempt = oracle.reproduce(bytes(public['lean']))\n"
++            "    return attempt['key'] if attempt['decoded'] else bytes(32)\n",
++            "--trials", "5",
++        )
++        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
++        self.assertIn("game 1 stopped: The lab cannot send a value of type object", result.stdout)
++
++    def test_a_slow_program_is_stopped(self):
++        self.assertEqual(TIME_LIMIT, 4.0)   # seconds per game, as on the page
++        with Runner("def recover(oracle) -> bytes:\n    while True:\n        pass\n", time_limit=0.5) as runner:
++            with self.assertRaisesRegex(GameStopped, "took longer than 0.5 seconds"):
++                runner.play(lab.create_game())
++
++    def test_a_program_that_returns_nothing_is_an_error(self):
++        result = run_program("def recover(oracle) -> bytes:\n    oracle.info()\n", "--trials", "3")
++        self.assertEqual(result.returncode, 1)
++        self.assertIn("finished without returning anything", result.stdout)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/scripts/check-challenge-mutations.mjs b/scripts/check-challenge-mutations.mjs
+index 4af373e..f9c3c70 100644
+--- a/scripts/check-challenge-mutations.mjs
++++ b/scripts/check-challenge-mutations.mjs
+@@ -22,6 +22,13 @@ const owners = {
+   'bit value two accepted': 'rejects malformed readings, return types and lengths with the actual cause',
+   'source model skew changed': 'pins the disclosed product model, one-guess budget and independent prediction',
+   'short platform word accepted': 'rejects invalid platform material before exposing an oracle',
++  'third info call allowed': 'allows two info calls and ends the game on the third',
++  'source word disclosed by info': 'info() discloses exactly the public values and nothing secret',
++  'salt fixed for every game': 'draws a fresh codeword and a fresh salt for every game',
++  'codeword fixed for every game': 'draws a fresh codeword and a fresh salt for every game',
++  'hidden reading drawn against the lean': 'samples each cell of the hidden reading from the disclosed model',
++  'win reported with the loss title': 'explains each result in plain words',
++  'boolean bytes accepted': 'refuses every malformed reading and answer with the same message as the Python kit',
+ };
+ 
+ const mutations = [
+@@ -33,6 +40,13 @@ const mutations = [
+   ['bit value two accepted', 'if (reading[index] > 1)', 'if (reading[index] > 2)'],
+   ['source model skew changed', 'export const CHALLENGE_SKEW = 0.85;', 'export const CHALLENGE_SKEW = 0.75;'],
+   ['short platform word accepted', 'if (sourceWord.length !== code.n ||', 'if (sourceWord.length !== code.n - 1 ||'],
++  ['third info call allowed', 'export const CHALLENGE_PUBLIC_LIMIT = 2;', 'export const CHALLENGE_PUBLIC_LIMIT = 3;'],
++  ['source word disclosed by info', '          guess_budget: CHALLENGE_QUERY_BUDGET,\n', '          guess_budget: CHALLENGE_QUERY_BUDGET,\n          source: sourceWord,\n'],
++  ['salt fixed for every game', 'salt: (length) => crypto.getRandomValues(new Uint8Array(length)),', 'salt: (length) => new Uint8Array(length),'],
++  ['codeword fixed for every game', '  messageBits: randomBits,', '  messageBits: (length) => randomBits(length).fill(0),'],
++  ['hidden reading drawn against the lean', '< probability ? model.lean[index] : model.lean[index] ^ 1', '< probability ? model.lean[index] ^ 1 : model.lean[index]'],
++  ['win reported with the loss title', "title: won ? 'Key recovered' : 'Key rejected',", "title: 'Key rejected',"],
++  ['boolean bytes accepted', "const reading = readBytes(raw, 'oracle.reproduce(reading)', { exact: code.n });", "const reading = readBytes(Array.isArray(raw) ? raw.map(Number) : raw, 'oracle.reproduce(reading)', { exact: code.n });"],
+ ];
+ 
+ function run(command, args) {
+diff --git a/src/challenge/python-kit.test.ts b/src/challenge/python-kit.test.ts
+new file mode 100644
+index 0000000..800ce18
+--- /dev/null
++++ b/src/challenge/python-kit.test.ts
+@@ -0,0 +1,22 @@
++import { spawnSync } from 'node:child_process';
++import { fileURLToPath } from 'node:url';
++import { describe, expect, it } from 'vitest';
++
++/** The publishing workflow runs `npm test` but not `npm run test:python`, so the take-home kit's own
++ * rules (limits, messages, the separate process for student code) are checked from here as well. */
++describe('Python kit', () => {
++  it('passes its own unittest suite', () => {
++    const root = fileURLToPath(new URL('../../', import.meta.url));
++    const result = spawnSync('python3', ['-m', 'unittest', 'discover', '-s', 'python/tests'], {
++      cwd: root,
++      encoding: 'utf8',
++      timeout: 110_000,
++      env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
++    });
++    const summary = (result.stderr ?? '').split('\n').filter((line) => /^(Ran \d+ tests|OK|FAILED)/.test(line));
++    console.log(summary.join('\n'));
++    expect(result.error).toBeUndefined();
++    expect(result.status, result.stderr).toBe(0);
++    expect(result.stderr).toMatch(/^Ran \d+ tests/m);
++  });
++});
+diff --git a/src/challenge/recovery-challenge.test.ts b/src/challenge/recovery-challenge.test.ts
+index 317a53f..e5b789f 100644
+--- a/src/challenge/recovery-challenge.test.ts
++++ b/src/challenge/recovery-challenge.test.ts
+@@ -1,14 +1,19 @@
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ 
++import { wireFromJson } from 'crypto-lab-hidden-bit/python-runtime';
++
++import { encode as encodeCodeword, codeById } from '../crypto/bch';
+ import { bytesEqual } from '../crypto/kdf';
+ import {
+   CHALLENGE_MODEL,
+   CHALLENGE_PREDICTED_SUCCESS,
++  CHALLENGE_PUBLIC_LIMIT,
+   CHALLENGE_QUERY_BUDGET,
+   CHALLENGE_RANDOM_READING_LOG2,
+   CHALLENGE_SKEW,
+   createRecoveryChallenge,
++  WEB_RECOVERY_PLATFORM,
+   type RecoveryPlatform,
+ } from './recovery-challenge';
+ 
+@@ -19,10 +24,23 @@ const fixture = JSON.parse(
+   source_bits: string;
+   message_bits: string;
+   salt_hex: string;
++  codeword_bits: string;
+   helper_bits: string;
+   key_hex: string;
+ };
+ 
++const model = JSON.parse(
++  readFileSync(new URL('../../python/fixtures/challenge-model.json', import.meta.url), 'utf8'),
++) as { p_max: number[]; lean_bits: string; predicted_success: number };
++const misuse = JSON.parse(
++  readFileSync(new URL('../../python/fixtures/misuse-cases.json', import.meta.url), 'utf8'),
++) as {
++  reproduce: { argument: unknown; error: string | null }[];
++  answer: { answer: unknown; error: string | null }[];
++};
++const wire = (value: unknown): unknown => wireFromJson(JSON.stringify(value));
++const hex = (bytes: Uint8Array): string => Buffer.from(bytes).toString('hex');
++
+ function platform(source = bits(fixture.source_bits)): RecoveryPlatform {
+   return {
+     sourceWord: () => source.slice(),
+@@ -38,6 +56,65 @@ describe('Drift Key recovery Challenge contract', () => {
+     expect(CHALLENGE_MODEL.lean).toEqual(bits('001110101001010'));
+     expect(CHALLENGE_PREDICTED_SUCCESS).toBeCloseTo(0.49193966417259494, 14);
+     expect(2 ** CHALLENGE_RANDOM_READING_LOG2).toBeCloseTo(121 / 32768, 14);
++    // The same numbers that the Python kit test checks, so the page and the kit share one model.
++    expect([...CHALLENGE_MODEL.pMax]).toEqual(model.p_max);
++    expect(CHALLENGE_MODEL.lean).toEqual(bits(model.lean_bits));
++    expect(CHALLENGE_PREDICTED_SUCCESS).toBeCloseTo(model.predicted_success, 14);
++  });
++
++  it('info() discloses exactly the public values and nothing secret', async () => {
++    const game = await createRecoveryChallenge(platform());
++    const info = (await game.oracles.info(undefined)) as Record<string, unknown>;
++    expect(Object.keys(info).sort()).toEqual(['code', 'guess_budget', 'helper', 'lean', 'p_max', 'salt']);
++    expect(info.code).toEqual({ id: 'bch-15-7', n: 15, k: 7, t: 2, label: 'BCH(15, 7), t = 2' });
++    expect(info.helper).toEqual(bits(fixture.helper_bits));
++    expect(hex(info.salt as Uint8Array)).toBe(fixture.salt_hex);
++    expect(info.p_max).toEqual(model.p_max);
++    expect(info.lean).toEqual(bits(model.lean_bits));
++    expect(info.guess_budget).toBe(CHALLENGE_QUERY_BUDGET);
++    const shown = JSON.stringify(info, (_key, value: unknown) => (value instanceof Uint8Array ? hex(value) : value));
++    for (const secret of [hex(bits(fixture.source_bits)), hex(bits(fixture.codeword_bits)), fixture.key_hex]) {
++      expect(shown).not.toContain(secret);
++    }
++  });
++
++  it('allows two info calls and ends the game on the third', async () => {
++    expect(CHALLENGE_PUBLIC_LIMIT).toBe(2);
++    const game = await createRecoveryChallenge(platform());
++    await game.oracles.info(undefined);
++    await game.oracles.info(undefined);
++    await expect(game.oracles.info(undefined)).rejects.toThrow('This game allows at most 2 calls to its public helper oracles.');
++    await expect(game.oracles.reproduce(CHALLENGE_MODEL.lean)).rejects.toThrow(/ended/);
++    await expect(game.finish(new Uint8Array(32))).rejects.toThrow(/ended/);
++  });
++
++  it('draws a fresh codeword and a fresh salt for every game', async () => {
++    const fixedSource = { ...WEB_RECOVERY_PLATFORM, sourceWord: () => bits(fixture.source_bits) };
++    const helpers = new Set<string>();
++    const salts = new Set<string>();
++    for (let index = 0; index < 32; index += 1) {
++      const info = (await (await createRecoveryChallenge(fixedSource)).oracles.info(undefined)) as { helper: Uint8Array; salt: Uint8Array };
++      helpers.add(hex(info.helper));
++      salts.add(hex(info.salt));
++    }
++    // With the reading fixed, the helper changes only with the codeword: 32 draws from 128 codewords.
++    expect(helpers.size).toBeGreaterThanOrEqual(16);
++    expect(salts.size).toBe(32);
++  });
++
++  it('samples each cell of the hidden reading from the disclosed model', () => {
++    const games = 400;
++    const agree = new Array<number>(15).fill(0);
++    for (let index = 0; index < games; index += 1) {
++      const word = WEB_RECOVERY_PLATFORM.sourceWord(CHALLENGE_MODEL);
++      expect(word).toHaveLength(15);
++      word.forEach((bit, cell) => { agree[cell] += bit === CHALLENGE_MODEL.lean[cell] ? 1 : 0; });
++    }
++    // Each cell agrees with its lean with probability pMax (0.68 to 0.99); 400 games put the
++    // count within 5 standard errors (at most 50) of 400 x pMax.
++    agree.forEach((count, cell) => {
++      expect(Math.abs(count - games * CHALLENGE_MODEL.pMax[cell])).toBeLessThan(50);
++    });
+   });
+ 
+   it('reproduces the independently generated browser/Python fixture', async () => {
+@@ -60,6 +137,48 @@ describe('Drift Key recovery Challenge contract', () => {
+     const outcome = await game.finish(game.parseResult(attempt.key));
+     expect(outcome.won).toBe(true);
+     expect(outcome.record).toMatchObject({ exact_key_match: true, came_from_reproduction: true });
++    // The fixture's codeword is the lab's own encoding of its message.
++    expect(encodeCodeword(codeById('bch-15-7'), bits(fixture.message_bits))).toEqual(bits(fixture.codeword_bits));
++  });
++
++  it('explains each result in plain words', async () => {
++    const won = await createRecoveryChallenge(platform());
++    const key = ((await won.oracles.reproduce(bits(fixture.source_bits))) as { key: Uint8Array }).key;
++    expect(await won.finish(won.parseResult(key))).toMatchObject({
++      won: true,
++      title: 'Key recovered',
++      detail: 'Your 32 bytes are this game’s key, and your reproduce call returned them.',
++      record: { exact_key_match: true, came_from_reproduction: true, code_id: 'bch-15-7', query_budget: 1 },
++    });
++    const blind = await createRecoveryChallenge(platform());
++    expect(await blind.finish(blind.parseResult(Uint8Array.from(Buffer.from(fixture.key_hex, 'hex'))))).toMatchObject({
++      won: false,
++      title: 'Key rejected',
++      detail: 'These 32 bytes are this game’s key, but no reproduce call in this game returned them. Only a key from reproduce counts.',
++      record: { exact_key_match: true, came_from_reproduction: false },
++    });
++    const wrong = await createRecoveryChallenge(platform());
++    expect(await wrong.finish(wrong.parseResult(new Uint8Array(32)))).toMatchObject({
++      won: false,
++      title: 'Key rejected',
++      detail: 'These 32 bytes are not this game’s key.',
++      record: { exact_key_match: false, came_from_reproduction: false },
++    });
++  });
++
++  it('refuses every malformed reading and answer with the same message as the Python kit', async () => {
++    for (const { argument, error } of misuse.reproduce) {
++      const game = await createRecoveryChallenge(platform());
++      const call = game.oracles.reproduce(wire(argument));
++      // An accepted reading gives the same reply as the plain 15 bytes of the lean.
++      if (error === null) await expect(call).resolves.toEqual(await (await createRecoveryChallenge(platform())).oracles.reproduce(CHALLENGE_MODEL.lean));
++      else await expect(call).rejects.toThrow(error);
++    }
++    const game = await createRecoveryChallenge(platform());
++    for (const { answer, error } of misuse.answer) {
++      if (error === null) expect(game.parseResult(wire(answer))).toHaveLength(32);
++      else expect(() => game.parseResult(wire(answer))).toThrow(error);
++    }
+   });
+ 
+   it('wins for a reading within radius two and loses outside it', async () => {
+@@ -110,6 +229,28 @@ describe('Drift Key recovery Challenge contract', () => {
+     await expect(game.finish(new Uint8Array(32))).rejects.toThrow(/ended/);
+   });
+ 
++  it('the likely reading wins near the predicted rate and the same program with the lean reversed never wins', async () => {
++    // Long statistics, so no deliberate mistake names this test. 300 fresh games: the likely reading
++    // wins 49.19% (standard deviation of the count about 8.7, bounds at more than 5 of them);
++    // the reversed reading is within 2 bits of the enrolled reading with probability below 1e-8.
++    let likely = 0;
++    let reversed = 0;
++    for (let index = 0; index < 300; index += 1) {
++      for (const flip of [0, 1]) {
++        const game = await createRecoveryChallenge();
++        const info = (await game.oracles.info(undefined)) as { lean: Uint8Array };
++        const reading = info.lean.map((bit) => bit ^ flip);
++        const attempt = (await game.oracles.reproduce(reading)) as { decoded: boolean; key: Uint8Array };
++        const outcome = await game.finish(game.parseResult(attempt.decoded ? attempt.key : new Uint8Array(32)));
++        if (outcome.won && flip === 0) likely += 1;
++        if (outcome.won && flip === 1) reversed += 1;
++      }
++    }
++    expect(likely).toBeGreaterThan(300 * CHALLENGE_PREDICTED_SUCCESS - 45);
++    expect(likely).toBeLessThan(300 * CHALLENGE_PREDICTED_SUCCESS + 45);
++    expect(reversed).toBe(0);
++  });
++
+   it('rejects invalid platform material before exposing an oracle', async () => {
+     await expect(createRecoveryChallenge(platform(new Uint8Array(14)))).rejects.toThrow(/invalid 15-bit source/);
+     await expect(createRecoveryChallenge({
+diff --git a/src/challenge/recovery-challenge.ts b/src/challenge/recovery-challenge.ts
+index f74c3f2..c4e3f88 100644
+--- a/src/challenge/recovery-challenge.ts
++++ b/src/challenge/recovery-challenge.ts
+@@ -9,18 +9,22 @@ import { type BitVec, equal } from '../crypto/bits';
+ import { codeById } from '../crypto/bch';
+ import { bytesEqual, KEY_BYTES } from '../crypto/kdf';
+ import { enroll, reproduce } from '../crypto/sketch';
+-import { exactAttackSuccess, log2ChanceLevel } from '../model/stats';
++import { exactAttackSuccess, log2ChanceLevel, minEntropyBits, sketchLossBits } from '../model/stats';
+ import { makeDevice, type DeviceModel } from '../model/source';
+ 
+ export const CHALLENGE_CODE_ID = 'bch-15-7';
+ export const CHALLENGE_DEVICE_SEED = 2026;
+ export const CHALLENGE_SKEW = 0.85;
+ export const CHALLENGE_QUERY_BUDGET = 1;
++export const CHALLENGE_PUBLIC_LIMIT = 2;
+ 
+ const code = codeById(CHALLENGE_CODE_ID);
+ export const CHALLENGE_MODEL = makeDevice(code.n, CHALLENGE_DEVICE_SEED, CHALLENGE_SKEW);
+ export const CHALLENGE_PREDICTED_SUCCESS = exactAttackSuccess(CHALLENGE_MODEL.pMax, code.t);
+ export const CHALLENGE_RANDOM_READING_LOG2 = log2ChanceLevel(code.n, code.t);
++/** The source's min-entropy and the most that the helper may cost (n - k), for the worked explanation. */
++export const CHALLENGE_MIN_ENTROPY = minEntropyBits(CHALLENGE_MODEL.pMax);
++export const CHALLENGE_SKETCH_LOSS = sketchLossBits(code.n, code.k);
+ 
+ export interface RecoveryPlatform {
+   sourceWord(model: DeviceModel): BitVec;
+@@ -40,7 +44,8 @@ function sampleSource(model: DeviceModel): BitVec {
+   );
+ }
+ 
+-const webPlatform: RecoveryPlatform = {
++/** The page's platform: every game secret comes from crypto.getRandomValues. */
++export const WEB_RECOVERY_PLATFORM: RecoveryPlatform = {
+   sourceWord: sampleSource,
+   messageBits: randomBits,
+   salt: (length) => crypto.getRandomValues(new Uint8Array(length)),
+@@ -67,7 +72,7 @@ function reproducedAnswer(log: readonly KitLogEntry[], answer: Uint8Array): bool
+  * the checker is this trial's enrollment; all oracle output is public data or
+  * the result of applying the ordinary reproduction algorithm to one guess. */
+ export async function createRecoveryChallenge(
+-  platform: RecoveryPlatform = webPlatform,
++  platform: RecoveryPlatform = WEB_RECOVERY_PLATFORM,
+ ): Promise<StudentGame<Uint8Array>> {
+   const sourceWord = platform.sourceWord(CHALLENGE_MODEL);
+   const message = platform.messageBits(code.k);
+@@ -83,7 +88,7 @@ export async function createRecoveryChallenge(
+   const enrollment = await enroll(code, sourceWord, message, salt);
+   return createBudgetedGame({
+     budget: CHALLENGE_QUERY_BUDGET,
+-    publicLimit: 2,
++    publicLimit: CHALLENGE_PUBLIC_LIMIT,
+     methods: {
+       info: {
+         counted: false,
+@@ -119,12 +124,12 @@ export async function createRecoveryChallenge(
+       const won = exact && reproduced;
+       return {
+         won,
+-        title: won ? 'Public-helper key recovered' : 'Candidate key rejected',
++        title: won ? 'Key recovered' : 'Key rejected',
+         detail: won
+-          ? 'The returned 32 bytes exactly match this trial’s fresh key and came from the authoritative reproduction path for the submitted reading.'
++          ? 'Your 32 bytes are this game’s key, and your reproduce call returned them.'
+           : exact
+-            ? 'The bytes match, but this program did not obtain them from a valid oracle.reproduce result in this trial.'
+-            : 'The returned 32 bytes do not match this trial’s fresh derived key.',
++            ? 'These 32 bytes are this game’s key, but no reproduce call in this game returned them. Only a key from reproduce counts.'
++            : 'These 32 bytes are not this game’s key.',
+         record: {
+           exact_key_match: exact,
+           came_from_reproduction: reproduced,
+diff --git a/src/reading.ts b/src/reading.ts
+index fff06e0..c2f34f0 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -87,11 +87,11 @@ export const READING_DATA = {
+     challenge: [
+       {
+         paper: 'fuzzy',
+-        why: 'The code-offset construction and its entropy-loss theorem explain why public helper data can coexist with a bound yet still permit recovery when the modeled source is too predictable.',
++        why: 'The code-offset construction and its entropy-loss theorem: the helper may cost up to n − k bits of the source’s min-entropy, so a source with less min-entropy than that may keep no secret at all.',
+       },
+       {
+         paper: 'hkdf',
+-        why: 'Appendix A supplies the independent HKDF-SHA-256 vectors already used to pin the browser and Python derivation paths.',
++        why: 'Appendix A gives the HKDF-SHA-256 test vectors that both the page’s and the Python kit’s key derivation are checked against.',
+       },
+     ],
+   },
+diff --git a/src/student-challenge.test.ts b/src/student-challenge.test.ts
+new file mode 100644
+index 0000000..19596bb
+--- /dev/null
++++ b/src/student-challenge.test.ts
+@@ -0,0 +1,57 @@
++import { describe, expect, it } from 'vitest';
++
++import { codeById, syndromeBits } from './crypto/bch';
++import {
++  CHALLENGE_MIN_ENTROPY,
++  CHALLENGE_MODEL,
++  CHALLENGE_PREDICTED_SUCCESS,
++  CHALLENGE_SKETCH_LOSS,
++} from './challenge/recovery-challenge';
++import { EXERCISE, PYTHON_LIKELY_READING, PYTHON_STARTER, QUICK_REFERENCE_CALLS, QUICK_REFERENCE_RETURN } from './student-challenge';
++
++describe('Challenge panel text', () => {
++  it('states the numbers that the model gives', () => {
++    // Values from a separate Python calculation over the same 15 probabilities.
++    expect(CHALLENGE_MIN_ENTROPY).toBeCloseTo(4.257857147003849, 12);
++    expect(CHALLENGE_SKETCH_LOSS).toBe(8);
++    expect(EXERCISE.card?.construction).toContain('between 0.68 and 0.99');
++    expect(EXERCISE.metric.explanation).toContain('predicts 49.19%');
++    expect(EXERCISE.metric.explanation).toContain('121/32768, about 0.37%');
++    expect(121 / 32768).toBeCloseTo(0.0037, 4);
++    expect(EXERCISE.worked?.prediction).toContain('49.19%');
++    expect(EXERCISE.worked?.explanation).toContain('n − k = 8 bits');
++    expect(EXERCISE.worked?.explanation).toContain('only about 4.3 bits');
++    expect(EXERCISE.card?.budget).toContain('at most 2 calls');
++  });
++
++  it('is right that the most likely reading among the 128 that fit the helper does better', () => {
++    // Group all 2^15 readings by syndrome (the helper fixes it) and keep the most likely one in each group.
++    const code = codeById('bch-15-7');
++    const best = new Map<string, number>();
++    for (let value = 0; value < 2 ** 15; value += 1) {
++      const word = Uint8Array.from({ length: 15 }, (_, index) => (value >> index) & 1);
++      let probability = 1;
++      word.forEach((bit, index) => {
++        const pMax = CHALLENGE_MODEL.pMax[index];
++        probability *= bit === CHALLENGE_MODEL.lean[index] ? pMax : 1 - pMax;
++      });
++      const syndrome = syndromeBits(code, word).join('');
++      best.set(syndrome, Math.max(best.get(syndrome) ?? 0, probability));
++    }
++    const success = [...best.values()].reduce((sum, probability) => sum + probability, 0);
++    expect(best.size).toBe(256);
++    expect(success).toBeCloseTo(0.6048495537975035, 10);
++    expect(success).toBeGreaterThan(CHALLENGE_PREDICTED_SUCCESS + 0.1);
++  });
++
++  it('gives the starter no attack and the solution the lean, and corrects the quick reference', () => {
++    expect(PYTHON_STARTER).toMatch(/^def recover\(oracle\) -> bytes:/);
++    expect(PYTHON_STARTER.match(/TODO/g)).toHaveLength(1);
++    const code = PYTHON_STARTER.split('\n').filter((line) => !line.trim().startsWith('#')).join('\n');
++    expect(code).not.toContain('reproduce(');
++    expect(code).not.toContain('lean');
++    expect(PYTHON_LIKELY_READING).toContain('bytes(public["lean"])');
++    expect(QUICK_REFERENCE_CALLS.join('')).toContain('attempt = oracle.reproduce(reading)');
++    expect(QUICK_REFERENCE_RETURN.join('')).toContain('return attempt["key"]');
++  });
++});
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 1e47581..f26a97e 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -4,7 +4,11 @@ import { mountStudentWorkspace, type StudentExercise, type StudentWorkspace } fr
+ import starter from '../python/starters/recover.py?raw';
+ import solution from '../python/solutions/likely_reading.py?raw';
+ import {
++  CHALLENGE_MIN_ENTROPY,
++  CHALLENGE_MODEL,
+   CHALLENGE_PREDICTED_SUCCESS,
++  CHALLENGE_PUBLIC_LIMIT,
++  CHALLENGE_SKETCH_LOSS,
+   createRecoveryChallenge,
+ } from './challenge/recovery-challenge';
+ import { withReading } from './reading';
+@@ -13,42 +17,64 @@ export const PYTHON_STARTER = starter;
+ export const PYTHON_LIKELY_READING = solution;
+ 
+ const prediction = `${(100 * CHALLENGE_PREDICTED_SUCCESS).toFixed(2)}%`;
++const lowest = Math.min(...CHALLENGE_MODEL.pMax).toFixed(2);
++const highest = Math.max(...CHALLENGE_MODEL.pMax).toFixed(2);
++const minEntropy = CHALLENGE_MIN_ENTROPY.toFixed(1);
+ 
+-const exercise: StudentExercise<Uint8Array> = {
++/** The two lines of the shared Python quick reference that name other games' oracles and answers.
++ * Text and code alternate: every second part is shown as code. */
++export const QUICK_REFERENCE_CALLS = [
++  'Synchronous functions receive the actual answer: ', 'public = oracle.info()', ' and ', 'attempt = oracle.reproduce(reading)',
++  '. ', 'attempt', ' is a dict with ', 'decoded', ', ', 'key', ', ', 'status', ' and ', 'corrected', '.',
++] as const;
++export const QUICK_REFERENCE_RETURN = [
++  'Return shape: ', 'return attempt["key"]', ', the 32 bytes that reproduce gave you. When ', 'decoded', ' is ', 'False',
++  ', the key is empty; ', 'return bytes(32)', ' instead (it loses, but it is not an error).',
++] as const;
++
++function fillLine(item: Element, parts: readonly string[]): void {
++  item.replaceChildren(...parts.map((part, index) => {
++    if (index % 2 === 0) return document.createTextNode(part);
++    const code = document.createElement('code');
++    code.textContent = part;
++    return code;
++  }));
++}
++
++export const EXERCISE: StudentExercise<Uint8Array> = {
+   id: 'drift-key-public-helper-recovery',
+-  label: 'Recover the key from public helper data',
++  label: 'Recover the key from public data',
+   description:
+-    'Choose one reading from the disclosed product distribution, run the ordinary reproduction path, and return its 32-byte candidate key.',
+-  inputHint: 'Return exactly 32 bytes: the HKDF-SHA-256 key in its natural byte order.',
++    'Choose one 15-bit reading, send it to oracle.reproduce once, and return the 32-byte key that it gives back.',
++  inputHint: 'Return exactly 32 bytes: the key from oracle.reproduce, unchanged.',
+   apiHint:
+-    'def recover(oracle) calls info() for public parameters and reproduce(reading) at most once with exactly fifteen 0/1 bytes, then returns exactly 32 key bytes.',
++    `def recover(oracle) -> bytes: call oracle.info() (at most ${CHALLENGE_PUBLIC_LIMIT} times) and oracle.reproduce(reading) (once, with 15 bytes, each 0 or 1), then return 32 bytes.`,
+   metric: {
+     kind: 'recovery',
+     explanation:
+-      `Recovery success is the fraction of fresh enrollments whose exact 32-byte key came from the submitted reading. The most-likely reading is predicted independently to win ${prediction}; a random reading succeeds with probability 121/32768 and a blind key guess with probability 2^-256.`,
++      `Success rate is the share of games in which you returned this game’s key, taken from your one reproduce call. For the reading made of every cell’s likely bit, the cell model predicts ${prediction}. A uniformly random reading wins with probability 121/32768, about 0.37%. A key that did not come from reproduce never wins.`,
+   },
+   card: withReading('challenge', {
+     construction:
+-      'A fresh fifteen-bit product-distribution reading, BCH(15, 7) code-offset helper, public sixteen-byte salt and HKDF-SHA-256 key',
+-    game: 'Use only the public model and helper to recover the exact fresh 32-byte key through one reproduction attempt.',
+-    budget: 'Two public info calls and one counted reproduce call. The enrolled reading, random codeword and expected key stay hidden.',
++      `A simulated device with 15 cells. Each cell gives its likely bit (its lean) with a probability between ${lowest} and ${highest}. Enrolment adds a random BCH(15, 7) codeword to the reading and publishes the sum as the helper. The key is HKDF-SHA-256 of the reading, with a public 16-byte salt. The code corrects up to 2 wrong bits.`,
++    game: 'Your program gets the public values from oracle.info(): the helper, the salt, the code and the cell model. It may send one reading to oracle.reproduce. It must return the key of this game’s enrolment.',
++    budget: `oracle.info(): at most ${CHALLENGE_PUBLIC_LIMIT} calls. oracle.reproduce(reading): 1 call. The enrolled reading, the codeword and the key stay hidden.`,
+     predict:
+-      `The per-cell lean lands within the radius-two decoding ball with probability ${prediction}; a random reading reaches some fixed target ball with probability 121/32768.`,
++      'Which single reading is most likely to be at most 2 bits away from the enrolled reading? Work out how often it is, from the probabilities in info(), before you run. For comparison, a uniformly random reading succeeds with probability 121/32768.',
+   }),
+   starter: 'async function attack(_oracle) { return new Uint8Array(32); }',
+   python: {
+     starter,
+     apiHint:
+-      'def recover(oracle) -> bytes calls info(), may call reproduce(reading) once, and returns exactly 32 bytes.',
++      `def recover(oracle) -> bytes: call oracle.info() (at most ${CHALLENGE_PUBLIC_LIMIT} times) and oracle.reproduce(reading) (once), then return 32 bytes.`,
+   },
+   worked: {
+     source: 'async function attack(_oracle) { return new Uint8Array(32); }',
+     pythonSource: solution,
+-    title: 'Submit the most-likely reading to the ordinary reproducer',
+-    prediction:
+-      `The disclosed independent-cell model predicts ${prediction} exact key recovery across fresh enrollments.`,
++    title: 'Send the most likely reading to Reproduce',
++    prediction: `The cell model predicts that this program wins ${prediction} of games.`,
+     explanation:
+-      'The solution takes each cell’s public lean, submits that one reading, and returns the resulting candidate key. It wins exactly when the fresh enrolled reading is within the BCH radius. The theorem bounds helper-data entropy loss; this measured product-distribution probability is a separate calculation.',
++      `Each cell gives its lean most of the time, so the reading made of all the leans is often close to the enrolled reading. Reproduce adds the helper, corrects up to 2 wrong bits, and returns the enrolled key whenever at most 2 cells differ. That happens in ${prediction} of games. The helper may cost up to n − k = ${CHALLENGE_SKETCH_LOSS} bits of min-entropy, but this source had only about ${minEntropy} bits, so nothing is guaranteed to stay secret. What fixes it is a source with much more min-entropy than n − k: if every cell were 50/50, the same program would win with probability 121/32768. You can also do better than this program: only 128 readings fit the helper, and you can send the most likely of them.`,
+   },
+   createGame: () => createRecoveryChallenge(),
+ };
+@@ -57,31 +83,32 @@ export function mountDriftKeyChallenge(panel: HTMLElement): StudentWorkspace {
+   panel.classList.add('student-workspace');
+   panel.setAttribute('aria-label', 'Challenge');
+   return mountStudentWorkspace(panel, {
+-    exercises: [exercise],
++    exercises: [EXERCISE],
+     kind: 'Recover',
+     level: 'Advanced',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Recover a fresh 32-byte key from public helper data and a disclosed weak-source model.',
++    goal: 'Recover this game’s 32-byte key from public data only: the helper, the salt and the cell model.',
+     intro:
+-      'A fuzzy extractor can reproduce a key from a nearby reading, but it cannot manufacture entropy that the source never had. Your program gets the same public helper and source characterization an attacker gets, chooses one reading, and measures how often ordinary reproduction yields the fresh key. This isolates one weak-source toy model; it does not break HKDF or every fuzzy extractor.',
++      'In “What the Helper Costs” you saw an attacker guess the most likely reading. Now you write that attacker in Python. Each cell of this simulated device usually gives the same bit, so a good guess is often close to the enrolled reading, and the device’s own Reproduce step corrects the rest. This shows a weakness of this lab’s toy source only; it does not break HKDF or fuzzy extractors in general.',
+     rules:
+-      'Every trial samples a fresh fifteen-bit enrollment from the declared independent-cell distribution, a fresh uniform BCH message and a fresh sixteen-byte HKDF salt. info() exposes only public parameters. reproduce(reading) accepts fifteen 0/1 bytes and may be called once. A win requires exact 32-byte key equality and proof that those bytes came from that trial’s valid reproduction result. Invalid calls, malformed returns, exceptions and timeouts fail closed.',
++      `Every game enrols a new 15-bit reading drawn from the public cell model, with a new random BCH codeword and a new 16-byte salt. oracle.info() gives the public values; you may call it at most ${CHALLENGE_PUBLIC_LIMIT} times. oracle.reproduce(reading) runs the device’s Reproduce step on your reading; you may call it once. You win a game when you return exactly this game’s 32-byte key and your reproduce call returned it. A wrong argument, a second reproduce call, a wrong return value, an exception or a timeout stops the run as an error. It never counts as a win.`,
+     runtimeHint:
+-      'Every trial receives a fresh Python namespace, enrollment, helper and salt. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
++      'Every game starts with a fresh Python namespace and a fresh enrolment. One game may run for at most 4 seconds; after a timeout, Python restarts on the next run.',
+     traceHint:
+-      'The transcript contains the public model, helper, salt, submitted reading and candidate result. It never exports the enrolled reading, random codeword or expected key.',
++      'These are the oracle calls of the last game: your inputs and the replies. The enrolled reading and the codeword never appear here.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Predict which bit value is most likely at every modeled cell.',
+-        'Submit that fifteen-bit reading to the ordinary reproduction path once.',
+-        `Compare the measured interval with the independently calculated ${prediction} probability.`,
+-        'Keep the conclusion separate from reusable-helper security, active helper robustness and physical-device claims.',
++        'Read the cell model from info(): for each cell, its lean and the probability of the lean.',
++        'Predict how often the reading made of all the leans is at most 2 bits away from the enrolled reading.',
++        'Write recover(oracle) so that it sends that reading to oracle.reproduce once and returns the key.',
++        `Run 100 games. Check whether the Wilson interval contains the model’s ${prediction}.`,
++        'Change one thing: send the reading with every lean reversed, and explain the new result.',
+       ],
+       handIn:
+-        'Submit your Python program, prediction, completed run identifier, successes and Wilson interval, plus one sentence explaining why this does not show that HKDF is broken.',
++        'Your Python program, your prediction, the run identifier, the number of wins and the Wilson interval, and one sentence that explains why this does not show that HKDF is broken.',
+     },
+     defaultTrials: 40,
+     maxTrials: 100,
+@@ -90,5 +117,13 @@ export function mountDriftKeyChallenge(panel: HTMLElement): StudentWorkspace {
+       label: 'Download the Python kit',
+     },
+     exportFilename: 'drift-key-recovery-experiment.json',
++    onMount: (mounted) => {
++      // The shared quick reference names other games' oracles (encrypt, lr) and answers (m, t).
++      for (const item of mounted.querySelectorAll('#student-python-reference li')) {
++        const text = item.textContent ?? '';
++        if (text.startsWith('Synchronous functions receive the actual answer')) fillLine(item, QUICK_REFERENCE_CALLS);
++        else if (text.startsWith('Return shapes:')) fillLine(item, QUICK_REFERENCE_RETURN);
++      }
++    },
+   });
+ }
+diff --git a/src/style.css b/src/style.css
+index 0312066..cd2adbe 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -154,7 +154,18 @@ body {
+   --student-border-strong: var(--control-border);
+   --student-alarm-ink: #ffd9dd;
+   --student-ok-ink: #c9f8df;
++  /* The page's own heading font, not the shared default serif. */
++  --student-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
++  /* The shared panel draws its own surface; give it the page's card edge and room so that
++     its first lines do not touch the edge of that surface. */
++  padding: 1rem 1.25rem 1.25rem;
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++}
++@media (max-width: 640px) {
++  #challenge.student-workspace { padding: 0.75rem; }
+ }
++#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+ @media (max-width: 640px) {
+   .cl-hero { flex-direction: column; }
+   .cl-hero-why { flex-basis: auto; width: 100%; }
+-- 
+2.43.0
+

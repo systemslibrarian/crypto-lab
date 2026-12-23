@@ -1,0 +1,2204 @@
+From c2baca35b638536b72b641e3b748d7e5b3deb58d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:00:55 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- Kit: run_game.py gave the student program the game object itself, so
+  oracle._session_key, oracle._secret_index, a frame walk or a gc search
+  won every game, and overwriting oracle._session_key won with a constant
+  answer. The program now runs in a separate Python process and gets an
+  oracle with info() and confirm(index) only; the game stays in the runner.
+- Kit: the first broken rule now ends the game and the batch even when the
+  program catches the error, as on the page; each game has the page's
+  4-second limit; values are converted as the page converts them.
+- Kit: oracle.py now decides every answer as the page does: a whole float
+  index and a list of 32 byte values are accepted, info() ignores an
+  argument, a confirm call is counted before its index is checked, and the
+  refusal messages and result texts are the page's. The page's helpers
+  (labkit/helpers.py) are in scope in the kit too.
+- Kit tests (22, now run by npm test and so by the publishing workflow):
+  isolation, refusals that end the game even when caught, page conversions,
+  controls, time limit, fresh games, what info() discloses.
+- Page: a reader who scrolled down to the Challenge found a placeholder
+  that never loaded; the panel now loads when the Challenge, Further reading
+  or the footer comes near, and a failed load shows an alert.
+- Page: the rules now give the exact boot-material encoding and candidate
+  split that a program needs; all panel texts rewritten in plain words; the
+  card asks a question to predict instead of giving the answer; the budget
+  names the 4-second limit; the worked explanation says what the fix is
+  (a 32-byte CSPRNG seed); "may call confirm" corrected to "must".
+- Page: the shared Python quick reference spoke of encrypt() and forgeries;
+  it now names recover, info() and confirm(index).
+- Page: headings in the lab's sans-serif; code ligatures switched off.
+- Page: the "Run experiment" button had dark text on the lab's accent at
+  3.9:1 (axe color-contrast, found once the panel is scanned before a run);
+  it now has the lab's white ink on the accent (4.9:1) and a darker hover.
+- Starter: gives the boot model and HMAC_DRBG as helpers with one TODO for
+  the search; the worked solution is commented step by step.
+- Unit tests for what info() discloses, the info() limit, confirm returning
+  the named candidate's nonce, the result explanations and fresh random
+  values in every game; 10 new deliberate mistakes (19, all caught).
+- Browser tests: two real controls (no confirm call; no search), a caught
+  error still ends the game, page conversions, the corrected quick
+  reference, loading on scroll and on a failed load, the Run button's
+  contrast at rest and on hover.
+- READMEs: a Challenge section, the kit's facts, corrected test counts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                  |  55 ++-
+ e2e/challenge.spec.ts                      |  76 ++++
+ mutation-evidence-challenge.json           |  86 ++++-
+ package.json                               |   4 +-
+ python/README.md                           |  72 +++-
+ python/labkit/__init__.py                  |   1 +
+ python/labkit/helpers.py                   | 100 +++++
+ python/oracle.py                           | 176 ++++++++-
+ python/run_game.py                         | 414 +++++++++++++++++++--
+ python/solutions/seed_search.py            |  83 ++---
+ python/starters/recover.py                 |  56 ++-
+ python/tests/test_kit.py                   | 249 +++++++++++++
+ python/tests/test_oracle.py                |   2 +-
+ scripts/check-challenge-mutations.mjs      |  20 +
+ src/challenge/session-key-recovery.test.ts | 100 ++++-
+ src/challenge/session-key-recovery.ts      |  21 +-
+ src/main.ts                                |  34 +-
+ src/student-challenge.ts                   |  67 ++--
+ src/style.css                              |  20 +
+ 19 files changed, 1466 insertions(+), 170 deletions(-)
+ create mode 100644 python/labkit/__init__.py
+ create mode 100644 python/labkit/helpers.py
+ create mode 100644 python/tests/test_kit.py
+
+diff --git a/README.md b/README.md
+index d2d34f8..6af1152 100644
+--- a/README.md
++++ b/README.md
+@@ -24,8 +24,9 @@ input distribution and the output can become guessable.
+   generated per session, in memory, and never stored or transmitted. The recoveries you
+   run are genuine brute force against the real generator — they are only feasible because
+   the *seed space* is modelled as small, never because a primitive is weak.
+-- **Challenge:** write `recover(oracle) -> bytes` in Python, run it against fresh
+-  twelve-bit boot-seed trials, and measure exact recovery of the next 32-byte session key.
++- **Challenge:** write `recover(oracle) -> bytes` in Python, run it against fresh machines
++  whose boot seed has only 12 unknown bits, and measure how often it returns the exact
++  32-byte session key.
+ - **Verdict separation:** every panel shows two independent indicators — the
+   **cryptographic result** (the DRBG is correct) and the **security verdict** (the system
+   is compromised). Color tracks system integrity, so a byte-identical "match" renders as an
+@@ -52,8 +53,29 @@ input distribution and the output can become guessable.
+    keeps predicting, because no fresh entropy went in.
+ 5. **This already happened** — the Debian OpenSSL PRNG (CVE-2008-0166) and the 2012 "Mining
+    Your Ps and Qs" survey, stated with exact numbers.
+-6. **Challenge** — enumerate the same declared boot-material model in student-written Python,
+-   confirm one matching seed candidate, and return the next HMAC_DRBG session key exactly.
++6. **Challenge** — search the same boot-material model in your own Python program, confirm the
++   one matching seed candidate, and return the next HMAC_DRBG session key exactly.
++
++## Challenge: recover the next session key
++
++Every game makes a new machine with a random MAC address, a random boot window in the last
++24 hours and a hidden candidate index from 0 to 4,095 (11 bits of PID and 1 bit of boot time).
++The seed is SHA-256 of MAC ‖ boot time (4 bytes, big-endian) ‖ PID (2 bytes, big-endian), and
++the lab's real HMAC_DRBG starts from it alone.
++
++- **Your program receives** an `oracle` with `info()` (the MAC, the start of the boot window,
++  the 12 unknown bits, the 16-byte public nonce, the key length and the budget; at most 2 calls)
++  and `confirm(index)` (the 16-byte nonce of one candidate; 1 call).
++- **It returns** the 32-byte session key: the generator's next output after the public nonce.
++- **It wins** when the key is exact and it called `confirm` with the hidden index. A broken rule,
++  an error or more than 4 seconds ends the game as an error, never as a win.
++- **Predicted results:** the worked search of all 4,096 candidates wins 10 of 10 games. The
++  starter wins none. Without the search, a program that confirms one random index wins with a
++  chance of 1/4,096, and a guessed key with a chance of 2^-256. With the 32-byte CSPRNG seed of
++  Chapter 3, the same search would have 2^256 candidates.
++- **The Python kit** (`python/`, also a download on the page) plays the same games offline with
++  `python3 run_game.py <your program>`. Your program runs in a separate process and gets only
++  `info()` and `confirm(index)`; the kit's rules, limits and messages are the page's.
+ 
+ ## When to Use It
+ 
+@@ -99,14 +121,14 @@ correct and the system is broken — which is the entire lesson.
+ ```bash
+ npm install
+ npm run dev        # http://localhost:5173
+-npm test           # unit tests + KATs
++npm test           # unit tests + KATs, then the Python kit's tests
+ npm run build      # type-check + production bundle
+ npm run test:a11y  # browser gates against the built site: functional claims + axe WCAG A/AA
+-npm run test:python # offline oracle and reference-solution tests
++npm run test:python # the Python kit's tests only
+ ```
+ 
+-The downloadable `python/` kit contains the browser-equivalent oracle, fixture, starter,
+-reference solution and local game runner. It uses only Python's standard library.
++The downloadable `python/` kit contains the same game as the page, a fixture, the starter,
++the worked solution and a local game runner. It uses only Python's standard library.
+ The deployed workspace pins shared component release `2026.12.10.1` at immutable commit
+ `b70969fc88ded0ca8c983a9d1874f720072fbbd8` and self-hosts Pyodide `314.0.8`.
+ 
+@@ -126,7 +148,7 @@ The deployed workspace pins shared component release `2026.12.10.1` at immutable
+ 
+ The eight HMAC_DRBG known-answer tests supply fixed inputs and compare the generator’s output against published bytes. There are two cases for each combination of personalization and additional input. These tests check the deterministic mechanism under the covered conditions. Assessing the unpredictability of the original noise source requires evidence about the source itself. [Generator tests](https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/random-number-generators) and [NIST SP 800-90B](https://csrc.nist.gov/pubs/sp/800/90/b/final).
+ 
+-- **45 unit tests (Vitest), all passing**, including:
++- **51 unit tests (Vitest), all passing**, including:
+   - **8 NIST CAVP HMAC_DRBG (SHA-256) known-answer vectors** — all four
+     personalization × additional-input option groups, each with reseed
+     (`src/crypto/nist_drbg_vectors.ts`, run by `src/crypto/hmac_drbg.test.ts`).
+@@ -135,9 +157,12 @@ The eight HMAC_DRBG known-answer tests supply fixed inputs and compare the gener
+     inheritance, public reseed rejection with unchanged state, failed-source raw-mechanism
+     predictability, and live seed recovery against the real DRBG.
+   - The Challenge contract, independent browser/Python fixture, exact key and confirmation
+-    checks, query budget, malformed returns and invalid platform samples.
+-- **5 Python tests**, plus fresh known-good and negative-control runs against the offline kit.
+-- **Production browser gate (21 Playwright specs):** drives the built
++    checks, what `info()` discloses, the call limits, fresh random values in every game, the
++    result explanations, malformed returns and invalid platform samples.
++- **22 Python tests** of the kit (run by `npm test`): the fixture, the solution, the starter and two
++  controls, every refusal of the page, the separate process that keeps the game out of the
++  student's reach, the time limit and fresh games.
++- **Production browser gate (25 Playwright specs):** drives the built
+   page in Chromium and asserts what it claims — that both restored servers log byte-identical
+   output and that the "N of M IDENTICAL" tally is that comparison; that Server B's fresh
+   entropy diverges every field; that each fork child's "N of M bytes match" tally equals the
+@@ -146,8 +171,10 @@ The eight HMAC_DRBG known-answer tests supply fixed inputs and compare the gener
+   meter and sweep-time agree at the quoted 10,000 candidates/second; and that the seed the
+   brute force recovers is **SHA-256 of the boot material the page published**, found at the
+   guess index its own boot-time/PID readout implies. The Challenge specs add real Pyodide
+-  recovery, the negative control, result lifecycle, timeout recovery, runtime-load failure,
+-  code-only sharing, standard placement and legacy deep links.
++  recovery, the negative control and two controls with one part of the idea removed, refusals
++  that end the game even when caught, result lifecycle, timeout recovery, runtime-load failure,
++  loading the panel when a reader scrolls to it, the Run button's text contrast, code-only
++  sharing, standard placement and legacy deep links.
+ - **Accessibility gate:** `@axe-core/playwright` scans the production build in the lab's
+   reachable dark theme at desktop and phone widths, including a Challenge result and error,
+   for zero WCAG 2.1 A/AA violations; the GitHub Pages deploy is blocked if the gate fails.
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index 5e99ad6..b2c613f 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -1,4 +1,5 @@
+ import { readFileSync } from 'node:fs'
++import AxeBuilder from '@axe-core/playwright'
+ import { expect, test, type Page } from '@playwright/test'
+ 
+ const SOLUTION = readFileSync(new URL('../python/solutions/seed_search.py', import.meta.url), 'utf8')
+@@ -7,6 +8,18 @@ const NEGATIVE = `def recover(oracle) -> bytes:
+     oracle.confirm(0)
+     return bytes(32)
+ `
++// Controls: the worked solution with one part of the idea removed.
++const CONTROL_NO_CONFIRM = SOLUTION.replace('oracle.confirm(index)  #', '#')
++const CONTROL_NO_SEARCH = SOLUTION.replace('range(1 << public["unknown_bits"])', 'range(1)')
++// The page reads a whole float as an integer and a list of 32 numbers as bytes; python/oracle.py does the same.
++const PAGE_CONVERSIONS = SOLUTION
++  .replace('oracle.confirm(index)  #', 'oracle.confirm(float(index))  #')
++  .replace('            return key', '            return list(key)')
++// A broken rule ends the game, even when the program catches the error and then plays well.
++const CAUGHT_ERROR = SOLUTION.replace(
++  '    public = oracle.info()',
++  '    public = oracle.info()\n    try:\n        oracle.confirm(-1)\n    except Exception:\n        pass',
++)
+ 
+ async function enter(page: Page): Promise<void> {
+   await page.emulateMedia({ reducedMotion: 'reduce' })
+@@ -60,9 +73,38 @@ test.describe('Python session-key recovery Challenge', () => {
+       ),
+     ).toEqual(['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit'])
+     await expect(page.locator('#student-python-kit a')).toHaveAttribute('href', 'entropy-collapse-python-kit.zip')
++    const reference = page.locator('#student-python-reference')
++    await expect(reference).toContainText('def recover(oracle) -> bytes:')
++    await expect(reference).toContainText('public = oracle.info()')
++    await expect(reference).toContainText('nonce = oracle.confirm(index)')
++    await expect(reference).not.toContainText('oracle.encrypt')
++    await expect(reference).not.toContainText('forge')
+     expect(pyodideRequests).toEqual([])
+   })
+ 
++  test('the Challenge loads when a reader scrolls to it or jumps to the end, and a failed load says so', async ({ page, context }) => {
++    await page.goto('.')
++    await expect(page.locator('#student-code')).toHaveCount(0)
++    await page.locator('#challenge').scrollIntoViewIfNeeded()
++    await expect(page.locator('#student-code')).toBeVisible({ timeout: 60_000 })
++
++    const end = await context.newPage()
++    await end.goto('.')
++    await expect(end.locator('#student-code')).toHaveCount(0)
++    await end.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
++    await expect(end.locator('#student-code')).toBeAttached({ timeout: 60_000 })
++    await end.close()
++
++    const broken = await context.newPage()
++    await broken.route('**/assets/student-challenge-*.js', (route) => route.fulfill({ status: 404, body: 'gone' }))
++    await broken.goto('./#challenge')
++    await expect(broken.locator('#challenge [role="alert"]')).toHaveText(
++      'The Challenge workspace could not be loaded. Check your connection and reload the page.',
++    )
++    await expect(broken.locator('#challenge .challenge-loading')).toHaveCount(0)
++    await broken.close()
++  })
++
+   test('the bounded seed search recovers every sampled key and the negative control never wins', async ({ page }) => {
+     await enter(page)
+     expect(await runBatch(page, SOLUTION, 10)).toBe(10)
+@@ -73,6 +115,40 @@ test.describe('Python session-key recovery Challenge', () => {
+     await expect(page.locator('#student-stat-explanation')).toContainText('2^-256')
+   })
+ 
++  test('the Run experiment button keeps 4.5:1 text contrast at rest and on hover', async ({ page }) => {
++    await enter(page)
++    await page.mouse.move(0, 0)
++    for (const state of ['rest', 'hover']) {
++      if (state === 'hover') await page.locator('#student-run').hover()
++      const result = await new AxeBuilder({ page }).include('#student-run').withRules(['color-contrast']).analyze()
++      expect(result.violations, state).toEqual([])
++      expect(result.passes.map((rule) => rule.id), state).toContain('color-contrast')
++    }
++  })
++
++  test('controls: without the confirm call or without the search, the same program loses', async ({ page }) => {
++    expect(CONTROL_NO_CONFIRM).not.toBe(SOLUTION)
++    expect(CONTROL_NO_SEARCH).not.toBe(SOLUTION)
++    await enter(page)
++    expect(await runBatch(page, CONTROL_NO_CONFIRM, 10)).toBe(0)
++    await expect(page.locator('#student-trial')).toContainText('did not call oracle.confirm with the matching candidate index')
++    // Searching candidate 0 only wins when the hidden index is 0: 1 game in 4,096. Two or more
++    // wins in 10 games has a probability below 3 in a million.
++    expect(await runBatch(page, CONTROL_NO_SEARCH, 10)).toBeLessThanOrEqual(1)
++  })
++
++  test('a caught error still ends the game, and whole floats and byte lists count as the kit counts them', async ({ page }) => {
++    expect(CAUGHT_ERROR).not.toBe(SOLUTION)
++    expect(PAGE_CONVERSIONS).not.toBe(SOLUTION)
++    await enter(page)
++    await page.locator('#student-code').fill(CAUGHT_ERROR)
++    await page.locator('#student-run').click()
++    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 })
++    await expect(page.locator('#student-state')).toContainText('candidate index must be from 0 through 4095')
++    await expect(page.locator('#student-completed')).toHaveText('0')
++    expect(await runBatch(page, PAGE_CONVERSIONS, 10)).toBe(10)
++  })
++
+   test('edits retire results, no-op events preserve them, reruns are fresh and duplicates are ignored', async ({ page }) => {
+     await enter(page)
+     await page.locator('#student-code').fill(NEGATIVE)
+diff --git a/mutation-evidence-challenge.json b/mutation-evidence-challenge.json
+index 986a83e..3782382 100644
+--- a/mutation-evidence-challenge.json
++++ b/mutation-evidence-challenge.json
+@@ -1,65 +1,125 @@
+ {
+-  "recordedAt": "2026-12-13T22:45:23.375Z",
++  "recordedAt": "2026-12-23T15:57:16.270Z",
+   "baselinePassed": true,
+-  "baselineArtifactSha256": "53abe62ba2e5235f7524d50cfa24dbdb6fc271687ef5be23020c23f867e266be",
+-  "sourceSha256": "f097bb1587bd97208f366cf596384931bb344945ccc893ed5b932e31ebe46caf",
++  "baselineArtifactSha256": "fbf5688740d73ef0e87ed2baf7e2771af38eda6edccd619982576c5e32dacbd0",
++  "sourceSha256": "bafc54aa591fbeec422215c866b9d801e2ca914397e0eda44096bb36cd12737a",
+   "mutations": [
+     {
+       "name": "oracle confirmation omitted from win",
+       "owner": "wins only for the exact key after the matching candidate is confirmed",
+-      "mutantArtifactSha256": "fb07f8cc8d47f8ce254874f16c824511fbf255018f7e124a801fd83dce17cda4",
++      "mutantArtifactSha256": "959fa3fd2cf99e019cddbbd603371911f232b22ec00168a0004b8c1c98d3b363",
+       "killed": true
+     },
+     {
+       "name": "wrong key marked exact",
+       "owner": "rejects a wrong key and malformed results with their actual cause",
+-      "mutantArtifactSha256": "12e4d457e6e46ee1fa27c5dc43629662a4a8baff59711b910b0864f99ac327b2",
++      "mutantArtifactSha256": "6368d42e3cf2ba22ea08f447ed81aeb6913cac0b63faa709b69a3fabd88925a4",
+       "killed": true
+     },
+     {
+       "name": "wrong candidate accepted as confirmed",
+       "owner": "wins only for the exact key after the matching candidate is confirmed",
+-      "mutantArtifactSha256": "7f6894a64787aa7d96292a43a68829533dc4177160fe593def53988e8de9ef89",
++      "mutantArtifactSha256": "c1e90b6246dd8febb56ee282e9f15ace2fed9357f900acc3d99fffe704ff678e",
+       "killed": true
+     },
+     {
+       "name": "last key byte ignored",
+       "owner": "rejects a wrong key and malformed results with their actual cause",
+-      "mutantArtifactSha256": "b8fe392d2b1051701b96b3fc7267b3a87b50fa10aaa9518869ca9f4a9ab1ad35",
++      "mutantArtifactSha256": "0ed550bbf453f54cf4f0733f87094a0f5a2b0473cbd340a5a728a2cd999300e9",
+       "killed": true
+     },
+     {
+       "name": "second confirmation query allowed",
+       "owner": "enforces one confirmation call and ends the game on an over-budget query",
+-      "mutantArtifactSha256": "cc0e66bbb6595d3f2afceaf9fa4e010f3d691dfa4271e63b1068baaec92bd0cf",
++      "mutantArtifactSha256": "3938bcc43e51365c8a4e0e67b53807004706283cf702397ade89beb63f7a021f",
+       "killed": true
+     },
+     {
+       "name": "thirty-one-byte result accepted",
+       "owner": "rejects a wrong key and malformed results with their actual cause",
+-      "mutantArtifactSha256": "b59ffd2d95fc5efc12a6583a101fdcac2e9c772143e43a0e602d91b3ff8c75ab",
++      "mutantArtifactSha256": "5a84c55665974bc3e240e13cbaeb87ee35bab5c35366929e5a6062ac71827c6c",
+       "killed": true
+     },
+     {
+       "name": "candidate 4096 accepted",
+       "owner": "rejects a wrong key and malformed results with their actual cause",
+-      "mutantArtifactSha256": "c3a231a3df0c543643b7e8c63aac808a844780301a8d1301d4bcaec52244e57c",
++      "mutantArtifactSha256": "fec54f823eccfcf2bb04735274d4515e25f7379638d7398005d18a07429e7c9f",
+       "killed": true
+     },
+     {
+       "name": "five-byte MAC platform accepted",
+       "owner": "rejects invalid platform samples before exposing an oracle",
+-      "mutantArtifactSha256": "1621bb709b329fa4bb1261a1b35ad311416e8bdf71061f58bb98566b744c3d6a",
++      "mutantArtifactSha256": "a642369cc85ed328934632fbfac3b0db9bdc705eb0c6cd9b357886faae6eddc0",
+       "killed": true
+     },
+     {
+       "name": "candidate 4096 platform sample accepted",
+       "owner": "rejects invalid platform samples before exposing an oracle",
+-      "mutantArtifactSha256": "320e203e1864ae4349cc4f257ce02253bd7b1d43e024f58424e293f2e0ca4763",
++      "mutantArtifactSha256": "b5014126b9767866225d085df67b9947100606c7197b8401ca2ba37f04492de6",
++      "killed": true
++    },
++    {
++      "name": "hidden index fixed at zero",
++      "owner": "draws fresh machine values and a uniform hidden index for every game",
++      "mutantArtifactSha256": "ce9779cb905741e5b2ff4355ba7366409e2a46d45436bf8ae7afff121627804c",
++      "killed": true
++    },
++    {
++      "name": "hidden index drawn from half the space",
++      "owner": "draws fresh machine values and a uniform hidden index for every game",
++      "mutantArtifactSha256": "149261886f0980f106b7680779b72a6778862767ed4d38fbe312f7b6feb3c0c6",
++      "killed": true
++    },
++    {
++      "name": "MAC address not drawn fresh",
++      "owner": "draws fresh machine values and a uniform hidden index for every game",
++      "mutantArtifactSha256": "2f4544cb7a1a3da823c1f6f1e584536f31f5267cdcce858486c98cadee252c9e",
++      "killed": true
++    },
++    {
++      "name": "MAC address not locally administered",
++      "owner": "draws fresh machine values and a uniform hidden index for every game",
++      "mutantArtifactSha256": "c7eccce8d406270f590c324a244992c67a84b857e8273da7b8adbac8ea9f2d44",
++      "killed": true
++    },
++    {
++      "name": "boot window not drawn fresh",
++      "owner": "draws fresh machine values and a uniform hidden index for every game",
++      "mutantArtifactSha256": "c36d7c0d75bfc216821a6a91176dee6b066c25ca7f7d820979a639d2b5316f2c",
++      "killed": true
++    },
++    {
++      "name": "third info call allowed",
++      "owner": "allows two public info calls and ends the game on a third",
++      "mutantArtifactSha256": "fad21fde5e9937ad6673f2fda8d4a6183684d6ee368743c9a0aae45a90ac4f2b",
++      "killed": true
++    },
++    {
++      "name": "info reveals the hidden index",
++      "owner": "info discloses exactly the public machine values and nothing secret",
++      "mutantArtifactSha256": "01b5c590747e56132c3645593ef353a3cf8a0bf66ae606bcc9ea8818eaacd053",
++      "killed": true
++    },
++    {
++      "name": "info reports a wrong unknown-bit count",
++      "owner": "info discloses exactly the public machine values and nothing secret",
++      "mutantArtifactSha256": "017c3dea706545872be867f87bb214b76bac60d83977805aa72565b39952c99e",
++      "killed": true
++    },
++    {
++      "name": "confirm returns the hidden nonce for any index",
++      "owner": "confirm returns the nonce of the named candidate, not the hidden one",
++      "mutantArtifactSha256": "611e8d3d19b598a259cab3cdd6043f6da78951d909485a3decab921aa23bbc4b",
++      "killed": true
++    },
++    {
++      "name": "unconfirmed key explained as a wrong key",
++      "owner": "explains the first failed condition of each result in plain words",
++      "mutantArtifactSha256": "28ba17ae2c552a017117c28d61088d979edbe9dbff90e567046fba6f27db5163",
+       "killed": true
+     }
+   ],
+   "restored": true,
+-  "restoredArtifactSha256": "53abe62ba2e5235f7524d50cfa24dbdb6fc271687ef5be23020c23f867e266be",
++  "restoredArtifactSha256": "fbf5688740d73ef0e87ed2baf7e2771af38eda6edccd619982576c5e32dacbd0",
+   "allKilled": true
+ }
+diff --git a/package.json b/package.json
+index f025e38..c7d62c8 100644
+--- a/package.json
++++ b/package.json
+@@ -8,11 +8,11 @@
+     "dev": "vite",
+     "build": "tsc --noEmit && vite build",
+     "preview": "vite preview",
+-    "test": "vitest run",
++    "test": "vitest run && npm run test:python",
+     "test:watch": "vitest",
+     "test:a11y": "playwright test",
+     "test:e2e": "playwright test",
+-    "test:python": "python3 -m unittest discover -s python/tests -v",
++    "test:python": "python3 -B -m unittest discover -s python/tests -v",
+     "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs"
+   },
+   "dependencies": {
+diff --git a/python/README.md b/python/README.md
+index ea3238c..d6f35c0 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,17 +1,73 @@
+ # Entropy Collapse Python kit
+ 
+-Write `recover(oracle) -> bytes` and run it against the same bounded game as the browser:
++The same Challenge as on the page, on your own computer. You need Python 3.10 or newer and
++nothing else.
++
++## Start here
+ 
+ ```bash
+-python3 run_game.py --trials 6 --solution starters/recover.py
+-python3 run_game.py --trials 6 --solution solutions/seed_search.py
+-python3 -m unittest discover -s tests -v
++python3 run_game.py starters/recover.py               # the starter: it loses every game
++python3 run_game.py solutions/seed_search.py          # the worked solution: it wins every game
++python3 run_game.py my_attack.py --trials 20          # your own program, 1 to 20 games
++python3 -m unittest discover -s tests -v              # the kit's own tests
+ ```
+ 
+-`oracle.info()` returns a six-byte public MAC address, the public start of a boot-time window, the `12` unknown bits, a 16-byte public nonce, the required 32-byte key width and the one-call query budget. Candidate `i` maps to an early-boot PID in its low eleven bits and a boot-time offset in its remaining bit. The seed is SHA-256 of `MAC || big-endian uint32 boot time || big-endian uint16 PID`.
++Write your program in a copy of `starters/recover.py`. Its entry point is
++`def recover(oracle) -> bytes:`.
++
++## The game
++
++A machine starts its HMAC_DRBG generator (SHA-256, NIST SP 800-90A) from a seed made of its MAC
++address, its boot time and its process ID (PID). Only 12 bits of this seed are unknown. The machine
++prints 16 bytes as a public nonce, and then it makes a 32-byte session key that it keeps secret.
++Your program must find that session key.
++
++Every game makes a new machine: a new random locally administered MAC address, a new boot window
++that starts at some second in the last 24 hours, and a new hidden candidate index from 0 to 4095.
++
++- `oracle.info()` returns a dictionary with the public values: `mac` (6 bytes), `base_time_sec`
++  (the start of the boot window), `unknown_bits` (12), `public_nonce` (16 bytes), `key_bytes` (32)
++  and `query_budget` (1). You may call it at most 2 times in a game.
++- Candidate index `i` means PID = `i % 2048` (the low 11 bits) and boot time =
++  `base_time_sec + i // 2048` (the remaining bit: 0 or 1 second later).
++- The seed is SHA-256 of the 12 bytes MAC (6 bytes) ‖ boot time (4 bytes, big-endian) ‖ PID
++  (2 bytes, big-endian). HMAC_DRBG starts from this seed alone, with no nonce and no
++  personalization string. Its first output (16 bytes) is the public nonce. Its second output
++  (32 bytes) is the session key. The starter has both steps as the functions `boot_seed` and
++  `first_outputs`.
++- `oracle.confirm(index)` returns the 16-byte nonce of candidate `index`. You may call it once
++  in a game, with an integer from 0 to 4095.
++
++## How to win
++
++You win a game when both are true:
++
++1. you return the exact 32-byte session key (as `bytes`; a list of 32 numbers from 0 to 255 also
++   works), and
++2. your program called `oracle.confirm(index)` with the hidden candidate index.
++
++A wrong call (a third `info()`, a second `confirm`, an index that is not an integer from 0 to 4095),
++a wrong return value, an error in your program or more than 4 seconds in one game ends the game as
++an error, never as a win. This happens even when your program catches the error, and the batch stops
++there, as on the page.
++
++Without the idea, a program that confirms one random index wins about 1 game in 4,096, and a program
++that guesses the 32 bytes wins 1 game in 2^256. A search of all 4,096 candidates wins every game.
+ 
+-`oracle.confirm(index)` accepts one integer from `0` through `4095` and returns the authoritative candidate's first 16 HMAC_DRBG output bytes. `recover` must return the following 32-byte HMAC_DRBG output and wins only when both the key and confirmed candidate are exact.
++## What is in the kit
+ 
+-Every trial samples a fresh locally administered MAC address, public boot window and uniform hidden candidate. Blind candidate selection succeeds with probability `1 / 4096`; blindly returning the correct 32-byte key succeeds with probability `2^-256`. The exhaustive reference solution should recover every declared trial. This is a deliberately bounded low-entropy teaching construction, not an attack on HMAC_DRBG.
++- `run_game.py` plays fresh games and counts the wins. As on the page, your program runs in a
++  separate Python process and gets an `oracle` with `info()` and `confirm(index)` only. The hidden
++  index and the session key stay in the other process.
++- `oracle.py` is the game: the same rules, limits, refusals and results as the page.
++- `starters/recover.py` is the starter, with the boot model and the generator already written.
++- `solutions/seed_search.py` is the worked solution, with comments.
++- `labkit/helpers.py` has the helpers that the page also has: `hex`, `xor`, `blocks`, `concat`,
++  `equal`, `complement` and `fill`.
++- `fixtures/oracle-fixtures.json` is one game with known values. The page's tests and the kit's
++  tests both reproduce it.
++- `tests/` has the kit's tests.
+ 
+-The fixture in `fixtures/oracle-fixtures.json` is shared with the browser tests. The Python implementation uses only the standard library and independently reproduces the browser lab's boot-material encoding and SP 800-90A HMAC_DRBG mechanism.
++This is a deliberately small teaching model of a starved boot seed. It is not an attack on
++HMAC_DRBG: with a 32-byte seed from a real random source, there are 2^256 possible seeds and the
++same search could never finish in practice.
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+new file mode 100644
+index 0000000..2b63801
+--- /dev/null
++++ b/python/labkit/__init__.py
+@@ -0,0 +1 @@
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+new file mode 100644
+index 0000000..553d55c
+--- /dev/null
++++ b/python/labkit/helpers.py
+@@ -0,0 +1,100 @@
++"""Byte helpers for Crypto Lab adversaries written in Python.
++
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
++
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
++
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
++
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
++
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
++
++
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
++
++
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
++
++
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
++
++
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
++
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index 9399ee3..c860885 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,4 +1,10 @@
+-"""Offline oracle for Entropy Collapse's bounded boot-seed recovery game."""
++"""Offline game for Entropy Collapse's boot-seed recovery Challenge.
++
++run_game.py makes one fresh game with create_game() and keeps it in its own
++process. Your program runs in a second process and only gets an `oracle` with
++the two methods info() and confirm(index). The rules, limits, messages and
++results here are the same as on the page.
++"""
+ 
+ from __future__ import annotations
+ 
+@@ -7,11 +13,28 @@ import hmac
+ import secrets
+ import struct
+ import time
++from dataclasses import dataclass, field
+ 
+ UNKNOWN_BITS = 12
+ CANDIDATE_SPACE = 1 << UNKNOWN_BITS
+ KEY_BYTES = 32
+ QUERY_BUDGET = 1
++PUBLIC_LIMIT = 2
++EXERCISES = ("session-key-recovery",)
++
++# The page's explanations of a result (src/challenge/session-key-recovery.ts), word for word.
++WIN_DETAIL = (
++    "Your 32 bytes are the session key of this game, and you confirmed the candidate index "
++    "that printed the public nonce."
++)
++UNCONFIRMED_DETAIL = (
++    "Your 32 bytes are the right session key, but your program did not call oracle.confirm "
++    "with the matching candidate index in this game."
++)
++WRONG_KEY_DETAIL = (
++    "Your 32 bytes are not the session key of this game. The session key is the next 32 bytes "
++    "that the generator makes after the public nonce."
++)
+ 
+ 
+ class HmacDrbg:
+@@ -66,18 +89,85 @@ def outputs_for_candidate(
+     return public_nonce, session_key
+ 
+ 
++class GameError(RuntimeError):
++    """A broken rule. As on the page, it ends the game as an error, never as a win or a loss."""
++
++
++@dataclass(frozen=True)
++class Outcome:
++    won: bool
++    title: str
++    detail: str
++    record: dict = field(default_factory=dict)
++
++
++def _js_type(value) -> str:
++    """The JavaScript name of a returned value's type, as the page's message gives it."""
++    if isinstance(value, bool):
++        return "boolean"
++    if isinstance(value, (int, float)):
++        return "number"
++    if isinstance(value, str):
++        return "string"
++    if value is None:
++        return "undefined"
++    return "object"
++
++
++def _is_whole_number(value) -> bool:
++    """True for what JavaScript's Number.isInteger accepts after the page's conversion.
++
++    The page cannot tell 5 from 5.0, so both count as the integer 5. True and False stay
++    booleans and are refused.
++    """
++    if isinstance(value, bool):
++        return False
++    if isinstance(value, int):
++        return True
++    return isinstance(value, float) and value.is_integer()
++
++
++def read_key(value) -> bytes:
++    """Check a returned answer as the page does: exactly 32 bytes, or a list of 32 numbers 0 to 255."""
++    where = "recover(oracle)"
++    if not isinstance(value, (bytes, bytearray, list, tuple)):
++        raise TypeError(
++            f"{where} must be a byte array (Uint8Array or array of numbers 0\u2013255), but it is {_js_type(value)}."
++        )
++    out = bytearray()
++    for index, item in enumerate(value):
++        if isinstance(value, (bytes, bytearray)):
++            out.append(item)
++            continue
++        if not _is_whole_number(item) or not 0 <= item <= 255:
++            raise TypeError(f"{where}: byte {index} is not a whole number from 0 to 255.")
++        out.append(int(item))
++    if len(out) != KEY_BYTES:
++        raise TypeError(
++            f"Wrong length: {where} must be exactly {KEY_BYTES} bytes ({KEY_BYTES // 16} blocks), but you sent {len(out)}."
++        )
++    return bytes(out)
++
++
+ class SessionKeyRecoveryOracle:
++    """One fresh game. Only info() and confirm(index) are given to your program."""
++
+     def __init__(
+         self,
+         mac: bytes | None = None,
+         base_time_sec: int | None = None,
+         secret_index: int | None = None,
+     ) -> None:
++        # Fresh values from the operating system's cryptographic generator, as the page uses
++        # crypto.getRandomValues: a locally administered unicast MAC address, a boot window
++        # that starts at some second within the last day, and a uniform candidate index.
+         self._mac = mac if mac is not None else bytes([(secrets.randbits(8) & 0xFE) | 0x02]) + secrets.token_bytes(5)
+         self._base_time_sec = base_time_sec if base_time_sec is not None else int(time.time()) - secrets.randbelow(86_400)
+         self._secret_index = secret_index if secret_index is not None else secrets.randbelow(CANDIDATE_SPACE)
+         if len(self._mac) != 6:
+             raise ValueError("mac must contain exactly six bytes")
++        if not 0 <= self._base_time_sec < 0xFFFF_FFFF:
++            raise ValueError("base_time_sec is outside the boot-window range")
+         if not 0 <= self._secret_index < CANDIDATE_SPACE:
+             raise ValueError("secret_index is outside the declared candidate space")
+         self._public_nonce, self._session_key = outputs_for_candidate(
+@@ -86,11 +176,23 @@ class SessionKeyRecoveryOracle:
+         self._public_calls = 0
+         self._confirm_calls = 0
+         self._confirmed_index: int | None = None
++        self._confirmed_nonce: bytes | None = None
++        self._ended = False
+ 
+-    def info(self) -> dict:
++    def _check_open(self) -> None:
++        if self._ended:
++            raise GameError("This game has ended. Start a fresh game.")
++
++    def _fail(self, error: Exception):
++        self._ended = True
++        return error
++
++    def info(self, argument=None) -> dict:
++        """The public values of this game. Any argument is ignored, as on the page."""
++        self._check_open()
+         self._public_calls += 1
+-        if self._public_calls > 2:
+-            raise RuntimeError("Over public-call limit: info may be called twice")
++        if self._public_calls > PUBLIC_LIMIT:
++            raise self._fail(GameError(f"This game allows at most {PUBLIC_LIMIT} calls to its public helper oracles."))
+         return {
+             "mac": self._mac,
+             "base_time_sec": self._base_time_sec,
+@@ -100,20 +202,64 @@ class SessionKeyRecoveryOracle:
+             "query_budget": QUERY_BUDGET,
+         }
+ 
+-    def confirm(self, index: int) -> bytes:
+-        if type(index) is not int:
+-            raise TypeError("candidate index must be an integer")
+-        if not 0 <= index < CANDIDATE_SPACE:
+-            raise ValueError(f"candidate index must be from 0 through {CANDIDATE_SPACE - 1}")
++    def confirm(self, index) -> bytes:
++        """The 16-byte public nonce that candidate `index` would print first. One call per game."""
++        self._check_open()
++        # The page counts the call first and checks the index second.
+         self._confirm_calls += 1
+         if self._confirm_calls > QUERY_BUDGET:
+-            raise RuntimeError("Over budget: confirm may be called once")
+-        self._confirmed_index = index
++            raise self._fail(GameError(
++                f"Over budget: this game allows {QUERY_BUDGET} oracle call, and your program made call number "
++                f"{self._confirm_calls} (oracle.confirm). The game ends as an error, never a win."
++            ))
++        if not _is_whole_number(index):
++            raise self._fail(TypeError("oracle.confirm(index): candidate index must be an integer."))
++        if not 0 <= index < CANDIDATE_SPACE:
++            raise self._fail(ValueError(f"oracle.confirm(index): candidate index must be from 0 through {CANDIDATE_SPACE - 1}."))
++        index = int(index)
+         nonce, _ = outputs_for_candidate(self._mac, self._base_time_sec, index)
++        self._confirmed_index = index
++        self._confirmed_nonce = nonce
+         return nonce
+ 
+-    def judge(self, answer: bytes) -> tuple[bool, bool]:
+-        if not isinstance(answer, bytes) or len(answer) != KEY_BYTES:
+-            raise TypeError("recover must return exactly 32 bytes")
+-        return hmac.compare_digest(answer, self._session_key), self._confirmed_index == self._secret_index
++    def judge(self, answer) -> tuple[bool, bool]:
++        """(exact session key, matching candidate confirmed), without ending the game."""
++        key = read_key(answer)
++        exact = hmac.compare_digest(key, self._session_key)
++        confirmed = self._confirmed_index == self._secret_index and self._confirmed_nonce == self._public_nonce
++        return exact, confirmed
++
++    def finish(self, answer) -> Outcome:
++        """Judge the returned answer once, with the page's titles and explanations."""
++        self._check_open()
++        try:
++            exact, confirmed = self.judge(answer)
++        except Exception as error:
++            raise self._fail(error) from None
++        self._ended = True
++        won = exact and confirmed
++        if won:
++            detail = WIN_DETAIL
++        elif exact:
++            detail = UNCONFIRMED_DETAIL
++        else:
++            detail = WRONG_KEY_DETAIL
++        return Outcome(
++            won=won,
++            title="Session key recovered" if won else "Session key rejected",
++            detail=detail,
++            record={
++                "exact_session_key": exact,
++                "confirmed_candidate": confirmed,
++                "candidate_space": CANDIDATE_SPACE,
++                "key_bytes": KEY_BYTES,
++                "query_budget": QUERY_BUDGET,
++            },
++        )
++
+ 
++def create_game(exercise: str = EXERCISES[0]) -> SessionKeyRecoveryOracle:
++    """A fresh game, as the page makes one for every trial."""
++    if exercise not in EXERCISES:
++        raise ValueError(f"unknown exercise {exercise!r}; this kit has {', '.join(EXERCISES)}")
++    return SessionKeyRecoveryOracle()
+diff --git a/python/run_game.py b/python/run_game.py
+index 1aec280..3ce3d95 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,47 +1,385 @@
+-"""Run a student's recover function against fresh local trials."""
++#!/usr/bin/env python3
++"""Play the Entropy Collapse Challenge on your own computer and count the wins.
+ 
+-from __future__ import annotations
++    python3 run_game.py starters/recover.py
++    python3 run_game.py solutions/seed_search.py --trials 20
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with two methods, info() and confirm(index), and nothing else: the
++hidden candidate index and the session key stay in this process. Each game may
++take at most 4 seconds. The first broken rule ends the game and the whole batch,
++even when your program catches the error, and it is never counted as a loss.
++"""
+ 
+ import argparse
+-import importlib.util
++import json
++import math
++import os
++import queue
++import subprocess
++import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from oracle import SessionKeyRecoveryOracle
+-
+-
+-def load_recover(path: Path):
+-    spec = importlib.util.spec_from_file_location("student_solution", path)
+-    if spec is None or spec.loader is None:
+-        raise RuntimeError(f"could not load {path}")
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    recover = getattr(module, "recover", None)
+-    if not callable(recover):
+-        raise TypeError("solution must define recover(oracle) -> bytes")
+-    return recover
+-
+-
+-def main() -> int:
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument("--trials", type=int, default=6)
+-    parser.add_argument("--solution", type=Path, default=Path("starters/recover.py"))
+-    args = parser.parse_args()
+-    if not 1 <= args.trials <= 20:
+-        parser.error("--trials must be from 1 through 20")
+-    recover = load_recover(args.solution)
+-    successes = 0
+-    for trial in range(1, args.trials + 1):
+-        oracle = SessionKeyRecoveryOracle()
+-        answer = recover(oracle)
+-        exact, confirmed = oracle.judge(answer)
+-        won = exact and confirmed
+-        successes += int(won)
+-        print(f"trial {trial}: {'recovered' if won else 'rejected'}")
+-    print(f"successes: {successes}/{args.trials}")
+-    print("blind candidate-index baseline: 1/4096; blind 32-byte key baseline: 2^-256")
++HERE = Path(__file__).resolve().parent
++if str(HERE) not in sys.path:  # also with python -I, which leaves the script's folder out
++    sys.path.insert(0, str(HERE))
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 20           # as on the page
++METHODS = ("info", "confirm")
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++
++
++# --- the separate process that runs your program -----------------------------
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def decode(value):
++        if isinstance(value, list):
++            return [decode(item) for item in value]
++        if isinstance(value, dict):
++            if set(value) == {"__bytes__"}:
++                return bytes.fromhex(value["__bytes__"])
++            return {key: decode(item) for key, item in value.items()}
++        return value
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++            except BaseException as error:
++                failures.append(error)
++                raise
++            if not reply.get("ok"):
++                # The game has ended in the other process. Catching this error does not help.
++                error = RuntimeError(str(reply.get("message", "The game has ended.")))
++                failures.append(error)
++                raise error
++            return decode(reply["value"])
++
++        class Oracle:
++            """Your view of the game: info() and confirm(index), and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
++
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
++
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
++
++                return call
++
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def recover(oracle) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle call before returning your result.")
++            if result is None:
++                raise StudentError(f"{entry}(oracle) finished without returning anything. End it with return key, where key is 32 bytes.")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(failures[0] if failures else error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# --- this process: it holds every game ----------------------------------------
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def encode_reply(value):
++    if isinstance(value, bytes):
++        return {"__bytes__": value.hex()}
++    if isinstance(value, dict):
++        return {key: encode_reply(item) for key, item in value.items()}
++    return value
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return 32 bytes instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        stopped = None
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            kind = message.get("type")
++            if kind == "query" and message.get("method") in METHODS:
++                if stopped is None:
++                    try:
++                        reply = getattr(game, message["method"])(decode(message.get("argument")))
++                        self._send({"type": "reply", "ok": True, "value": encode_reply(reply)})
++                        continue
++                    except Exception as error:  # the game is over at the first broken rule
++                        stopped = str(error)
++                self._send({"type": "reply", "ok": False, "message": stopped})
++            elif kind == "done":
++                if stopped is not None:
++                    self.close()
++                    raise GameStopped(stopped)
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
++    z = 1.959963984540054
++    rate = wins / trials
++    scale = 1 + z * z / trials
++    center = (rate + z * z / (2 * trials)) / scale
++    radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
++    return max(0.0, center - radius), min(1.0, center + radius)
++
++
++def main(argv=None):
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, nargs="?", help="the Python file with def recover(oracle) -> bytes:")
++    parser.add_argument("--solution", type=Path, help=argparse.SUPPRESS)  # the older name of the same argument
++    parser.add_argument("--trials", type=int, default=10, help=f"how many fresh games to play, 1 to {MAX_TRIALS} (default 10)")
++    args = parser.parse_args(argv)
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 through {MAX_TRIALS}")
++    path = args.program or args.solution or HERE / "starters" / "recover.py"
++    source = Path(path).read_text(encoding="utf-8")
++
++    wins = 0
++    played = 0
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game())
++                played += 1
++                wins += bool(outcome.won)
++                print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {played + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {played} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    low, high = wilson(wins, played)
++    print(f"{wins}/{played} wins, success rate {wins / played:.2f}, Wilson 95% interval {low:.2f} to {high:.2f}")
++    print("Without the idea: guessing the candidate index wins 1 game in 4,096; guessing the 32-byte key wins 1 in 2^256.")
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
+-
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/seed_search.py b/python/solutions/seed_search.py
+index 4704969..8873c95 100644
+--- a/python/solutions/seed_search.py
++++ b/python/solutions/seed_search.py
+@@ -1,53 +1,52 @@
+-"""Reference exhaustive search over the declared boot-seed candidate space."""
++def recover(oracle) -> bytes:
++    """Search every possible boot of the machine and keep the one that printed the public nonce."""
++    public = oracle.info()
++    # The seed has only 12 unknown bits, so there are only 2**12 = 4,096 possible boots.
++    for index in range(1 << public["unknown_bits"]):
++        # Rebuild this candidate's seed and run the real generator from it, as the machine did.
++        nonce, key = first_outputs(boot_seed(public["mac"], public["base_time_sec"], index))
++        # The generator is deterministic: the right seed prints exactly the public nonce.
++        # A wrong seed matches 16 bytes only by chance, about 4,096 / 2**128 of the time.
++        if nonce == public["public_nonce"]:
++            oracle.confirm(index)  # the one allowed call, spent on the index we found
++            # The same generator makes the session key right after the nonce.
++            return key
++    return bytes(public["key_bytes"])
+ 
+-import hashlib
+-import hmac
+-import struct
+ 
++# The machine's boot model and its generator, the same as in the starter.
+ 
+-class _HmacDrbg:
+-    def __init__(self, seed: bytes):
+-        self.key = bytes(32)
+-        self.value = bytes([1]) * 32
+-        self._update(seed)
++import hashlib
++import hmac
+ 
+-    def _mac(self, data: bytes) -> bytes:
+-        return hmac.new(self.key, data, hashlib.sha256).digest()
+ 
+-    def _update(self, data: bytes) -> None:
+-        self.key = self._mac(self.value + b"\x00" + data)
+-        self.value = self._mac(self.value)
+-        if data:
+-            self.key = self._mac(self.value + b"\x01" + data)
+-            self.value = self._mac(self.value)
++def boot_seed(mac: bytes, base_time_sec: int, index: int) -> bytes:
++    """The seed of candidate `index`: SHA-256 of MAC || boot time || PID (12 bytes)."""
++    pid = index % 2048                          # low 11 bits: the process ID
++    boot_time = base_time_sec + index // 2048   # high bit: 0 or 1 second after the window start
++    material = mac + boot_time.to_bytes(4, "big") + pid.to_bytes(2, "big")
++    return hashlib.sha256(material).digest()
+ 
+-    def generate(self, length: int) -> bytes:
+-        output = bytearray()
+-        while len(output) < length:
+-            self.value = self._mac(self.value)
+-            output.extend(self.value)
+-        self._update(b"")
+-        return bytes(output[:length])
+ 
++def _hmac(key: bytes, data: bytes) -> bytes:
++    return hmac.new(key, data, hashlib.sha256).digest()
+ 
+-def _outputs(mac: bytes, base_time_sec: int, index: int, unknown_bits: int) -> tuple[bytes, bytes]:
+-    pid_bits = min(11, unknown_bits)
+-    pid_mask = (1 << pid_bits) - 1
+-    pid = index & pid_mask
+-    time_offset = index // (pid_mask + 1)
+-    material = mac + struct.pack(">IH", (base_time_sec + time_offset) & 0xFFFF_FFFF, pid)
+-    drbg = _HmacDrbg(hashlib.sha256(material).digest())
+-    return drbg.generate(16), drbg.generate(32)
+ 
++def _update(K: bytes, V: bytes, data: bytes) -> tuple:
++    """HMAC_DRBG's update step (NIST SP 800-90A, HMAC_DRBG with SHA-256)."""
++    K = _hmac(K, V + b"\x00" + data)
++    V = _hmac(K, V)
++    if data:
++        K = _hmac(K, V + b"\x01" + data)
++        V = _hmac(K, V)
++    return K, V
+ 
+-def recover(oracle) -> bytes:
+-    public = oracle.info()
+-    for index in range(1 << public["unknown_bits"]):
+-        nonce, key = _outputs(
+-            public["mac"], public["base_time_sec"], index, public["unknown_bits"]
+-        )
+-        if hmac.compare_digest(nonce, public["public_nonce"]):
+-            if hmac.compare_digest(oracle.confirm(index), public["public_nonce"]):
+-                return key
+-    return bytes(public["key_bytes"])
+ 
++def first_outputs(seed: bytes) -> tuple:
++    """Start HMAC_DRBG from the seed alone and return (16-byte nonce, 32-byte key)."""
++    K, V = _update(bytes(32), bytes([1]) * 32, seed)  # instantiate
++    V = _hmac(K, V)                                   # first generate call: 16 bytes
++    nonce = V[:16]
++    K, V = _update(K, V, b"")
++    V = _hmac(K, V)                                   # second generate call: 32 bytes
++    return nonce, V
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index 33e3bc1..3c38030 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,9 +1,55 @@
+ def recover(oracle) -> bytes:
+-    """Inspect the public trial data, then replace the placeholder."""
++    """Return the 32-byte session key of this game."""
+     public = oracle.info()
+-    _mac = public["mac"]
+-    _base_time_sec = public["base_time_sec"]
+-    _unknown_bits = public["unknown_bits"]
+-    _public_nonce = public["public_nonce"]
++    mac = public["mac"]                      # 6 bytes, public
++    base_time_sec = public["base_time_sec"]  # start of the boot window, public
++    public_nonce = public["public_nonce"]    # the first 16 bytes the machine printed
++    print(public)
++
++    # Every candidate index from 0 to 4095 is one possible boot of the machine.
++    # For one index you can compute what that boot would print:
++    #     nonce, key = first_outputs(boot_seed(mac, base_time_sec, index))
++    # oracle.confirm(index) returns the nonce of one candidate. You may call it
++    # only once, and you win only if you call it with the right index.
++
++    # TODO: find the index whose nonce equals public_nonce, call
++    # oracle.confirm(index), and return that candidate's 32-byte key.
+     return bytes(32)
+ 
++
++# The machine's boot model and its generator, the same as on the page.
++
++import hashlib
++import hmac
++
++
++def boot_seed(mac: bytes, base_time_sec: int, index: int) -> bytes:
++    """The seed of candidate `index`: SHA-256 of MAC || boot time || PID (12 bytes)."""
++    pid = index % 2048                          # low 11 bits: the process ID
++    boot_time = base_time_sec + index // 2048   # high bit: 0 or 1 second after the window start
++    material = mac + boot_time.to_bytes(4, "big") + pid.to_bytes(2, "big")
++    return hashlib.sha256(material).digest()
++
++
++def _hmac(key: bytes, data: bytes) -> bytes:
++    return hmac.new(key, data, hashlib.sha256).digest()
++
++
++def _update(K: bytes, V: bytes, data: bytes) -> tuple:
++    """HMAC_DRBG's update step (NIST SP 800-90A, HMAC_DRBG with SHA-256)."""
++    K = _hmac(K, V + b"\x00" + data)
++    V = _hmac(K, V)
++    if data:
++        K = _hmac(K, V + b"\x01" + data)
++        V = _hmac(K, V)
++    return K, V
++
++
++def first_outputs(seed: bytes) -> tuple:
++    """Start HMAC_DRBG from the seed alone and return (16-byte nonce, 32-byte key)."""
++    K, V = _update(bytes(32), bytes([1]) * 32, seed)  # instantiate
++    V = _hmac(K, V)                                   # first generate call: 16 bytes
++    nonce = V[:16]
++    K, V = _update(K, V, b"")
++    V = _hmac(K, V)                                   # second generate call: 32 bytes
++    return nonce, V
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+new file mode 100644
+index 0000000..9034c35
+--- /dev/null
++++ b/python/tests/test_kit.py
+@@ -0,0 +1,249 @@
++"""The kit's runner and rules: the same decisions as the page, and no way around the game."""
++
++import gc
++import json
++import re
++import subprocess
++import sys
++import tempfile
++import textwrap
++import unittest
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++
++import oracle  # noqa: E402
++from oracle import SessionKeyRecoveryOracle  # noqa: E402
++from run_game import GameStopped, Runner  # noqa: E402
++
++FIXTURE = json.loads((ROOT / "fixtures" / "oracle-fixtures.json").read_text())
++SOLUTION = (ROOT / "solutions" / "seed_search.py").read_text()
++STARTER = (ROOT / "starters" / "recover.py").read_text()
++KEY = bytes.fromhex(FIXTURE["session_key_hex"])
++SECRET = FIXTURE["secret_index"]
++PAGE_GAME = ROOT.parent / "src" / "challenge" / "session-key-recovery.ts"
++
++
++def fixture_game():
++    return SessionKeyRecoveryOracle(bytes.fromhex(FIXTURE["mac_hex"]), FIXTURE["base_time_sec"], SECRET)
++
++
++def body(code):
++    """A recover function around `code`."""
++    return "def recover(oracle):\n" + textwrap.indent(textwrap.dedent(code).strip("\n"), "    ") + "\n"
++
++
++def play(source, game=None, time_limit=4.0):
++    with Runner(source, time_limit=time_limit) as runner:
++        return runner.play(game or fixture_game())
++
++
++def stopped(test, source, pattern, game=None):
++    with test.assertRaisesRegex(GameStopped, pattern):
++        play(source, game)
++
++
++class CommandTests(unittest.TestCase):
++    def run_kit(self, program, trials):
++        return subprocess.run(
++            [sys.executable, "-B", "run_game.py", program, "--trials", str(trials)],
++            cwd=ROOT, capture_output=True, text=True, timeout=120,
++        )
++
++    def test_solution_wins_every_game_and_starter_none(self):
++        result = self.run_kit("solutions/seed_search.py", 5)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertIn("5/5 wins", result.stdout)
++        result = self.run_kit("starters/recover.py", 3)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertIn("0/3 wins", result.stdout)
++        self.assertIn(oracle.WRONG_KEY_DETAIL, result.stdout)
++
++    def test_a_broken_rule_stops_the_batch(self):
++        with tempfile.TemporaryDirectory() as folder:
++            program = Path(folder) / "two_confirms.py"
++            program.write_text(body("oracle.confirm(0)\noracle.confirm(1)\nreturn bytes(32)"), encoding="utf-8")
++            result = self.run_kit(str(program), 3)
++        self.assertEqual(result.returncode, 1)
++        self.assertIn("game 1 stopped: Over budget", result.stdout)
++        self.assertIn("0 games were completed", result.stdout)
++
++
++class WinRuleTests(unittest.TestCase):
++    def test_solution_wins_the_fixture_game(self):
++        outcome = play(SOLUTION)
++        self.assertTrue(outcome.won)
++        self.assertEqual(outcome.detail, oracle.WIN_DETAIL)
++
++    def test_control_without_the_confirm_call_loses(self):
++        control = SOLUTION.replace("oracle.confirm(index)  #", "#")
++        self.assertNotEqual(control, SOLUTION)
++        outcome = play(control)
++        self.assertFalse(outcome.won)
++        self.assertEqual(outcome.record["exact_session_key"], True)
++        self.assertEqual(outcome.detail, oracle.UNCONFIRMED_DETAIL)
++
++    def test_control_without_the_search_loses(self):
++        control = SOLUTION.replace('range(1 << public["unknown_bits"])', "range(1)")
++        self.assertNotEqual(control, SOLUTION)
++        outcome = play(control)
++        self.assertFalse(outcome.won)
++        self.assertEqual(outcome.detail, oracle.WRONG_KEY_DETAIL)
++
++    def test_confirming_a_wrong_index_loses_with_the_right_key(self):
++        outcome = play(body(f"oracle.confirm({SECRET - 1})\nreturn bytes.fromhex('{KEY.hex()}')"))
++        self.assertFalse(outcome.won)
++        self.assertEqual(outcome.detail, oracle.UNCONFIRMED_DETAIL)
++
++    def test_right_index_with_a_wrong_key_loses(self):
++        wrong = bytearray(KEY)
++        wrong[-1] ^= 1
++        outcome = play(body(f"oracle.confirm({SECRET})\nreturn bytes.fromhex('{bytes(wrong).hex()}')"))
++        self.assertFalse(outcome.won)
++        self.assertEqual(outcome.detail, oracle.WRONG_KEY_DETAIL)
++
++    @unittest.skipUnless(PAGE_GAME.exists(), "the page's source is not part of the downloaded kit")
++    def test_result_texts_are_the_pages_texts(self):
++        source = PAGE_GAME.read_text(encoding="utf-8")
++        for name, text in (("won", oracle.WIN_DETAIL), ("unconfirmed", oracle.UNCONFIRMED_DETAIL), ("wrongKey", oracle.WRONG_KEY_DETAIL)):
++            match = re.search(rf"\b{name}: '([^']*)'", source)
++            self.assertIsNotNone(match, name)
++            self.assertEqual(match.group(1), text)
++
++
++class IsolationTests(unittest.TestCase):
++    def test_the_oracle_offers_info_and_confirm_only(self):
++        self.assertFalse(play(body("assert sorted(dir(oracle)) == ['confirm', 'info'], dir(oracle)\nreturn bytes(32)")).won)
++        for code in (
++            "oracle.confirm(oracle._secret_index)\nreturn oracle._session_key",
++            "oracle._confirmed_index = 0\nreturn bytes(32)",
++            "return oracle.finish(bytes(32))",
++            "return oracle.judge(bytes(32))",
++        ):
++            stopped(self, body(code), "AttributeError")
++
++    def test_the_game_is_not_in_the_programs_process(self):
++        search = body(
++            """
++            import gc, sys
++            for value in gc.get_objects():
++                if type(value).__name__ == 'SessionKeyRecoveryOracle' or (
++                    isinstance(value, dict)
++                    and isinstance(value.get('_session_key'), bytes)
++                    and isinstance(value.get('_secret_index'), int)
++                ):
++                    raise RuntimeError('found the game')
++            frame = sys._getframe()
++            while frame is not None:
++                if any(type(v).__name__ == 'SessionKeyRecoveryOracle' for v in frame.f_locals.values()):
++                    raise RuntimeError('found the game')
++                frame = frame.f_back
++            return bytes(32)
++            """
++        )
++        self.assertFalse(play(search).won)
++        # The same search finds a game that lives in its own process.
++        game = fixture_game()
++        namespace = {}
++        exec(search, namespace)
++        with self.assertRaisesRegex(RuntimeError, "found the game"):
++            namespace["recover"](None)
++        self.assertTrue(any(value is game for value in gc.get_objects()))
++
++
++class RefusalTests(unittest.TestCase):
++    def test_first_broken_rule_ends_the_game_even_when_caught(self):
++        # After the caught error, the program makes the winning call and returns the right key.
++        recover_after = f"    oracle.confirm({SECRET})\n    return bytes.fromhex('{KEY.hex()}')\n"
++        for code, message in (
++            ("try:\n    oracle.confirm(-1)\nexcept Exception:\n    pass", "0 through 4095"),
++            ("try:\n    oracle.confirm(4096)\nexcept Exception:\n    pass", "0 through 4095"),
++            ("for _ in range(3):\n    try:\n        oracle.info()\n    except Exception:\n        pass", "at most 2 calls to its public helper oracles"),
++            ("try:\n    oracle.confirm(True)\nexcept Exception:\n    pass", "must be an integer"),
++            ("try:\n    oracle.confirm('5')\nexcept Exception:\n    pass", "must be an integer"),
++            ("try:\n    oracle.confirm(1.5)\nexcept Exception:\n    pass", "must be an integer"),
++            ("try:\n    oracle.confirm()\nexcept Exception:\n    pass", "must be an integer"),
++            ("try:\n    oracle.confirm(2 ** 60)\nexcept Exception:\n    pass", "too large to send"),
++            ("try:\n    oracle.confirm(float('nan'))\nexcept Exception:\n    pass", "must be finite"),
++        ):
++            with self.subTest(code=code):
++                stopped(self, body(code) + recover_after, message)
++
++    def test_one_confirm_call_per_game(self):
++        stopped(self, body(f"oracle.confirm({SECRET})\ntry:\n    oracle.confirm({SECRET})\nexcept Exception:\n    pass\nreturn bytes.fromhex('{KEY.hex()}')"), "Over budget: this game allows 1 oracle call")
++        # As on the page, the call is counted before its index is checked.
++        stopped(self, body("oracle.confirm(0)\noracle.confirm(-1)\nreturn bytes(32)"), "Over budget")
++
++    def test_return_values_are_checked_like_the_page(self):
++        for code, message in (
++            ("return '00' * 32", r"must be a byte array .* but it is string"),
++            ("return 7", r"must be a byte array .* but it is number"),
++            ("return {'key': bytes(32)}", r"must be a byte array .* but it is object"),
++            ("return bytes(31)", r"Wrong length: recover\(oracle\) must be exactly 32 bytes .* you sent 31"),
++            ("return bytes(33)", r"you sent 33"),
++            ("return [256] * 32", r"byte 0 is not a whole number from 0 to 255"),
++            ("return [0.5] * 32", r"byte 0 is not a whole number from 0 to 255"),
++            ("return None", r"finished without returning anything"),
++            ("raise ValueError('student boom')", r"student boom"),
++        ):
++            with self.subTest(code=code):
++                stopped(self, body(code), message)
++
++    def test_answers_the_page_accepts_are_accepted(self):
++        key = KEY.hex()
++        for code in (
++            f"oracle.confirm({SECRET}.0)\nreturn bytes.fromhex('{key}')",
++            f"oracle.confirm({SECRET})\nreturn list(bytes.fromhex('{key}'))",
++            f"oracle.confirm({SECRET})\nreturn tuple(bytes.fromhex('{key}'))",
++            f"oracle.confirm({SECRET})\nreturn bytearray.fromhex('{key}')",
++            f"oracle.confirm({SECRET})\nreturn [float(b) for b in bytes.fromhex('{key}')]",
++            f"oracle.info(1)\noracle.info([4095])\noracle.confirm({SECRET})\nreturn bytes.fromhex('{key}')",
++            f"oracle.confirm({SECRET})\nreturn xor(bytes.fromhex('{key}'), bytes(32))",
++        ):
++            with self.subTest(code=code):
++                self.assertTrue(play(body(code)).won)
++        asynchronous = f"async def recover(oracle):\n    await oracle.info()\n    await oracle.confirm({SECRET})\n    return bytes.fromhex('{key}')\n"
++        self.assertTrue(play(asynchronous).won)
++
++    def test_time_limit_stops_the_game(self):
++        import run_game
++        self.assertEqual(run_game.TIME_LIMIT, 4.0)  # seconds per game, as on the page
++        with Runner(body("return bytes(32)")) as runner:
++            self.assertEqual(runner.time_limit, 4.0)
++        with self.assertRaisesRegex(GameStopped, "longer than 0.5 seconds"):
++            play(body("while True:\n    pass"), time_limit=0.5)
++
++
++class GameTests(unittest.TestCase):
++    def test_info_discloses_exactly_the_public_values(self):
++        info = fixture_game().info()
++        self.assertEqual(sorted(info), ["base_time_sec", "key_bytes", "mac", "public_nonce", "query_budget", "unknown_bits"])
++        self.assertEqual(info["mac"].hex(), FIXTURE["mac_hex"])
++        self.assertEqual(info["base_time_sec"], FIXTURE["base_time_sec"])
++        self.assertEqual(info["unknown_bits"], 12)
++        self.assertEqual(info["public_nonce"].hex(), FIXTURE["public_nonce_hex"])
++        self.assertEqual(info["key_bytes"], 32)
++        self.assertEqual(info["query_budget"], 1)
++        self.assertNotIn(SECRET, info.values())
++        self.assertNotIn(KEY, info.values())
++
++    def test_every_game_is_fresh(self):
++        games = [oracle.create_game() for _ in range(400)]
++        indices = [game._secret_index for game in games]
++        self.assertTrue(all(0 <= index < 4096 for index in indices))
++        self.assertGreater(len(set(indices)), 300)
++        self.assertGreater(sum(index >= 2048 for index in indices), 120)
++        self.assertGreater(sum(index < 2048 for index in indices), 120)
++        macs = [game.info()["mac"] for game in games]
++        self.assertTrue(all(len(mac) == 6 and mac[0] & 0x03 == 0x02 for mac in macs))
++        self.assertEqual(len(set(macs)), len(macs))
++        import time
++        now = int(time.time())
++        times = [game.info()["base_time_sec"] for game in games]
++        self.assertTrue(all(now - 86_400 <= value <= now for value in times))
++        self.assertGreater(len(set(times)), 300)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/python/tests/test_oracle.py b/python/tests/test_oracle.py
+index db608a2..72411a4 100644
+--- a/python/tests/test_oracle.py
++++ b/python/tests/test_oracle.py
+@@ -58,7 +58,7 @@ class SessionKeyRecoveryTests(unittest.TestCase):
+         oracle = self.oracle()
+         oracle.info()
+         oracle.info()
+-        with self.assertRaisesRegex(RuntimeError, "public-call limit"):
++        with self.assertRaisesRegex(RuntimeError, "at most 2 calls to its public helper oracles"):
+             oracle.info()
+ 
+ 
+diff --git a/scripts/check-challenge-mutations.mjs b/scripts/check-challenge-mutations.mjs
+index cff1cbd..15a2d95 100644
+--- a/scripts/check-challenge-mutations.mjs
++++ b/scripts/check-challenge-mutations.mjs
+@@ -23,6 +23,16 @@ const owners = {
+   'candidate 4096 accepted': 'rejects a wrong key and malformed results with their actual cause',
+   'five-byte MAC platform accepted': 'rejects invalid platform samples before exposing an oracle',
+   'candidate 4096 platform sample accepted': 'rejects invalid platform samples before exposing an oracle',
++  'hidden index fixed at zero': 'draws fresh machine values and a uniform hidden index for every game',
++  'hidden index drawn from half the space': 'draws fresh machine values and a uniform hidden index for every game',
++  'MAC address not drawn fresh': 'draws fresh machine values and a uniform hidden index for every game',
++  'MAC address not locally administered': 'draws fresh machine values and a uniform hidden index for every game',
++  'boot window not drawn fresh': 'draws fresh machine values and a uniform hidden index for every game',
++  'third info call allowed': 'allows two public info calls and ends the game on a third',
++  'info reveals the hidden index': 'info discloses exactly the public machine values and nothing secret',
++  'info reports a wrong unknown-bit count': 'info discloses exactly the public machine values and nothing secret',
++  'confirm returns the hidden nonce for any index': 'confirm returns the nonce of the named candidate, not the hidden one',
++  'unconfirmed key explained as a wrong key': 'explains the first failed condition of each result in plain words',
+ }
+ 
+ const mutations = [
+@@ -35,6 +45,16 @@ const mutations = [
+   ['candidate 4096 accepted', 'raw >= CHALLENGE_SPACE', 'raw > CHALLENGE_SPACE'],
+   ['five-byte MAC platform accepted', 'if (mac.length !== 6)', 'if (mac.length !== 5)'],
+   ['candidate 4096 platform sample accepted', 'secretIndex >= CHALLENGE_SPACE', 'secretIndex > CHALLENGE_SPACE'],
++  ['hidden index fixed at zero', 'secretIndex: () => randomBelow(CHALLENGE_SPACE),', 'secretIndex: () => 0,'],
++  ['hidden index drawn from half the space', 'secretIndex: () => randomBelow(CHALLENGE_SPACE),', 'secretIndex: () => randomBelow(CHALLENGE_SPACE / 2),'],
++  ['MAC address not drawn fresh', 'crypto.getRandomValues(mac)', 'void mac'],
++  ['MAC address not locally administered', 'mac[0] = (mac[0] & 0xfe) | 0x02', 'mac[0] = mac[0] | 0'],
++  ['boot window not drawn fresh', 'Math.floor(Date.now() / 1000) - randomBelow(86_400)', 'Math.floor(Date.now() / 1000) - 86_400'],
++  ['third info call allowed', 'publicLimit: CHALLENGE_PUBLIC_LIMIT,', 'publicLimit: CHALLENGE_PUBLIC_LIMIT + 1,'],
++  ['info reveals the hidden index', 'public_nonce: observedNonce.slice(),', 'public_nonce: observedNonce.slice(),\n          secret_index: secretIndex,'],
++  ['info reports a wrong unknown-bit count', 'unknown_bits: CHALLENGE_UNKNOWN_BITS,', 'unknown_bits: CHALLENGE_UNKNOWN_BITS - 1,'],
++  ['confirm returns the hidden nonce for any index', 'return candidateNonce(candidateSeed).slice()', 'return (candidate === secretIndex ? candidateNonce(candidateSeed) : observedNonce).slice()'],
++  ['unconfirmed key explained as a wrong key', '? CHALLENGE_DETAILS.unconfirmed', '? CHALLENGE_DETAILS.wrongKey'],
+ ]
+ 
+ function run(command, args) {
+diff --git a/src/challenge/session-key-recovery.test.ts b/src/challenge/session-key-recovery.test.ts
+index 842164f..5bc4485 100644
+--- a/src/challenge/session-key-recovery.test.ts
++++ b/src/challenge/session-key-recovery.test.ts
+@@ -1,19 +1,23 @@
+ import { readFileSync } from 'node:fs'
+ import { describe, expect, it } from 'vitest'
+ 
+-import { bytesToHex } from '../crypto/hex'
++import { bytesEqual, bytesToHex } from '../crypto/hex'
+ import {
+   bootMaterial,
++  candidateNonce,
+   publicNonceFromSeed,
+   seedFromMaterial,
+   sessionKeyFromSeed,
+ } from '../entropy/boot'
+ import {
++  CHALLENGE_DETAILS,
+   CHALLENGE_KEY_BYTES,
++  CHALLENGE_PUBLIC_LIMIT,
+   CHALLENGE_QUERY_BUDGET,
+   CHALLENGE_SPACE,
+   CHALLENGE_UNKNOWN_BITS,
+   createSessionKeyRecoveryChallenge,
++  webPlatform,
+   type SessionKeyRecoveryPlatform,
+ } from './session-key-recovery'
+ 
+@@ -44,6 +48,7 @@ describe('Entropy Collapse session-key-recovery Challenge contract', () => {
+     expect(CHALLENGE_SPACE).toBe(4096)
+     expect(CHALLENGE_KEY_BYTES).toBe(32)
+     expect(CHALLENGE_QUERY_BUDGET).toBe(1)
++    expect(CHALLENGE_PUBLIC_LIMIT).toBe(2)
+     expect(1 / CHALLENGE_SPACE).toBeCloseTo(1 / 4096, 16)
+   })
+ 
+@@ -115,6 +120,99 @@ describe('Entropy Collapse session-key-recovery Challenge contract', () => {
+     await expect(game.finish(fromHex(fixture.session_key_hex))).rejects.toThrow(/ended/)
+   })
+ 
++  it('info discloses exactly the public machine values and nothing secret', async () => {
++    const game = createSessionKeyRecoveryChallenge(platform())
++    const info = await game.oracles.info([]) as Record<string, unknown>
++    expect(Object.keys(info).sort()).toEqual(
++      ['base_time_sec', 'key_bytes', 'mac', 'public_nonce', 'query_budget', 'unknown_bits'],
++    )
++    expect(bytesToHex(info.mac as Uint8Array)).toBe(fixture.mac_hex)
++    expect(info.base_time_sec).toBe(fixture.base_time_sec)
++    expect(info.unknown_bits).toBe(12)
++    expect(bytesToHex(info.public_nonce as Uint8Array)).toBe(fixture.public_nonce_hex)
++    expect(info.key_bytes).toBe(32)
++    expect(info.query_budget).toBe(1)
++    const shown = JSON.stringify(info, (_key, value: unknown) => value instanceof Uint8Array ? bytesToHex(value) : value)
++    expect(shown).not.toContain(fixture.session_key_hex)
++    expect(Object.values(info)).not.toContain(fixture.secret_index)
++  })
++
++  it('allows two public info calls and ends the game on a third', async () => {
++    const game = createSessionKeyRecoveryChallenge(platform())
++    await game.oracles.info([])
++    await game.oracles.info([])
++    await expect(game.oracles.info([])).rejects.toThrow(/at most 2 calls to its public helper oracles/)
++    await expect(game.oracles.confirm(fixture.secret_index)).rejects.toThrow(/ended/)
++    await expect(game.finish(fromHex(fixture.session_key_hex))).rejects.toThrow(/ended/)
++  })
++
++  it('confirm returns the nonce of the named candidate, not the hidden one', async () => {
++    const model = { mac: fromHex(fixture.mac_hex), baseTimeSec: fixture.base_time_sec, unknownBits: 12 }
++    for (const index of [0, fixture.secret_index - 1, 2048, 4095]) {
++      const game = createSessionKeyRecoveryChallenge(platform())
++      const nonce = await game.oracles.confirm(index) as Uint8Array
++      expect(bytesToHex(nonce)).toBe(bytesToHex(publicNonceFromSeed(seedFromMaterial(bootMaterial(model, index)))))
++      expect(bytesToHex(nonce)).not.toBe(fixture.public_nonce_hex)
++    }
++  })
++
++  it('explains the first failed condition of each result in plain words', async () => {
++    const key = fromHex(fixture.session_key_hex)
++    const cases: Array<[number | undefined, Uint8Array, boolean, string]> = [
++      [fixture.secret_index, key, true, CHALLENGE_DETAILS.won],
++      [undefined, key, false, CHALLENGE_DETAILS.unconfirmed],
++      [0, key, false, CHALLENGE_DETAILS.unconfirmed],
++      [fixture.secret_index, new Uint8Array(32), false, CHALLENGE_DETAILS.wrongKey],
++      [0, new Uint8Array(32), false, CHALLENGE_DETAILS.wrongKey],
++    ]
++    for (const [confirmed, answer, won, detail] of cases) {
++      const game = createSessionKeyRecoveryChallenge(platform())
++      if (confirmed !== undefined) await game.oracles.confirm(confirmed)
++      const outcome = await game.finish(game.parseResult(answer))
++      expect(outcome.won).toBe(won)
++      expect(outcome.title).toBe(won ? 'Session key recovered' : 'Session key rejected')
++      expect(outcome.detail).toBe(detail)
++    }
++    expect(CHALLENGE_DETAILS.unconfirmed).toContain('oracle.confirm')
++  })
++
++  it('draws fresh machine values and a uniform hidden index for every game', async () => {
++    const indices = Array.from({ length: 4000 }, () => webPlatform.secretIndex())
++    expect(indices.every((index) => Number.isInteger(index) && index >= 0 && index < CHALLENGE_SPACE)).toBe(true)
++    expect(new Set(indices).size).toBeGreaterThan(2000)
++    const upperHalf = indices.filter((index) => index >= CHALLENGE_SPACE / 2).length
++    expect(upperHalf).toBeGreaterThan(1700)
++    expect(upperHalf).toBeLessThan(2300)
++
++    const macs = Array.from({ length: 200 }, () => webPlatform.mac())
++    expect(macs.every((mac) => mac.length === 6 && (mac[0] & 0x03) === 0x02)).toBe(true)
++    expect(new Set(macs.map(bytesToHex)).size).toBe(200)
++
++    const now = Math.floor(Date.now() / 1000)
++    const times = Array.from({ length: 200 }, () => webPlatform.baseTimeSec())
++    expect(times.every((time) => time <= now + 1 && time >= now - 86_400)).toBe(true)
++    expect(new Set(times).size).toBeGreaterThan(150)
++
++    const first = await createSessionKeyRecoveryChallenge().oracles.info([]) as { mac: Uint8Array; public_nonce: Uint8Array }
++    const second = await createSessionKeyRecoveryChallenge().oracles.info([]) as { mac: Uint8Array; public_nonce: Uint8Array }
++    expect(bytesToHex(first.mac)).not.toBe(bytesToHex(second.mac))
++    expect(bytesToHex(first.public_nonce)).not.toBe(bytesToHex(second.public_nonce))
++  })
++
++  it('a default game is won by a full search of its 4,096 candidates', async () => {
++    const game = createSessionKeyRecoveryChallenge()
++    const info = await game.oracles.info([]) as { mac: Uint8Array; base_time_sec: number; public_nonce: Uint8Array }
++    const model = { mac: info.mac, baseTimeSec: info.base_time_sec, unknownBits: CHALLENGE_UNKNOWN_BITS }
++    let found = -1
++    for (let index = 0; index < CHALLENGE_SPACE && found < 0; index += 1) {
++      if (bytesEqual(candidateNonce(seedFromMaterial(bootMaterial(model, index))), info.public_nonce)) found = index
++    }
++    expect(found).toBeGreaterThanOrEqual(0)
++    await game.oracles.confirm(found)
++    const outcome = await game.finish(game.parseResult(sessionKeyFromSeed(seedFromMaterial(bootMaterial(model, found)))))
++    expect(outcome.won).toBe(true)
++  })
++
+   it('rejects invalid platform samples before exposing an oracle', () => {
+     expect(() => createSessionKeyRecoveryChallenge(platform({ mac: new Uint8Array(5) }))).toThrow(/six bytes/)
+     expect(() => createSessionKeyRecoveryChallenge(platform({ baseTimeSec: -1 }))).toThrow(/timestamp/)
+diff --git a/src/challenge/session-key-recovery.ts b/src/challenge/session-key-recovery.ts
+index 3bbff15..ee90630 100644
+--- a/src/challenge/session-key-recovery.ts
++++ b/src/challenge/session-key-recovery.ts
+@@ -19,6 +19,14 @@ export const CHALLENGE_UNKNOWN_BITS = 12
+ export const CHALLENGE_SPACE = 2 ** CHALLENGE_UNKNOWN_BITS
+ export const CHALLENGE_QUERY_BUDGET = 1
+ export const CHALLENGE_KEY_BYTES = 32
++export const CHALLENGE_PUBLIC_LIMIT = 2
++
++/** The explanation of each result. python/oracle.py repeats them word for word. */
++export const CHALLENGE_DETAILS = {
++  won: 'Your 32 bytes are the session key of this game, and you confirmed the candidate index that printed the public nonce.',
++  unconfirmed: 'Your 32 bytes are the right session key, but your program did not call oracle.confirm with the matching candidate index in this game.',
++  wrongKey: 'Your 32 bytes are not the session key of this game. The session key is the next 32 bytes that the generator makes after the public nonce.',
++} as const
+ 
+ export interface SessionKeyRecoveryPlatform {
+   mac(): Uint8Array
+@@ -34,7 +42,8 @@ function randomBelow(limit: number): number {
+   return draw[0] % limit
+ }
+ 
+-const webPlatform: SessionKeyRecoveryPlatform = {
++/** Every game draws its public machine values and its hidden index here, with crypto.getRandomValues. */
++export const webPlatform: SessionKeyRecoveryPlatform = {
+   mac: () => {
+     const mac = new Uint8Array(6)
+     crypto.getRandomValues(mac)
+@@ -89,7 +98,7 @@ export function createSessionKeyRecoveryChallenge(
+ 
+   return createBudgetedGame({
+     budget: CHALLENGE_QUERY_BUDGET,
+-    publicLimit: 2,
++    publicLimit: CHALLENGE_PUBLIC_LIMIT,
+     methods: {
+       info: {
+         counted: false,
+@@ -122,10 +131,10 @@ export function createSessionKeyRecoveryChallenge(
+         won,
+         title: won ? 'Session key recovered' : 'Session key rejected',
+         detail: won
+-          ? 'The returned 32 bytes are the fresh trial’s next HMAC_DRBG output, and the authoritative oracle confirmed the candidate that reproduced its public nonce.'
+-          : exactKey && !confirmedCandidate
+-            ? 'The key is exact, but this program did not confirm the matching seed candidate through oracle.confirm in this trial.'
+-            : 'The returned bytes do not equal the next session key from this trial’s hidden boot-seed candidate.',
++          ? CHALLENGE_DETAILS.won
++          : exactKey
++            ? CHALLENGE_DETAILS.unconfirmed
++            : CHALLENGE_DETAILS.wrongKey,
+         record: {
+           exact_session_key: exactKey,
+           confirmed_candidate: confirmedCandidate,
+diff --git a/src/main.ts b/src/main.ts
+index 0e3cd2c..6c40a7f 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -22,7 +22,7 @@ const challengeShell = el('section', {
+   tabindex: '0',
+ }, [
+   el('h2', { id: 'challenge-shell-title' }, ['Challenge']),
+-  el('p', { class: 'challenge-loading' }, ['The shared Python workspace loads when you open this section.']),
++  el('p', { class: 'challenge-loading' }, ['Loading the Python workspace…']),
+ ])
+ 
+ // Render order matches the chapter numbering and the through-line: 1..5.
+@@ -56,21 +56,49 @@ const reading = document.getElementById('lecture-reading')
+ if (!reading) throw new Error('#lecture-reading mount point missing')
+ reading.innerHTML = readingSectionMarkup()
+ 
+-let challengeMount: Promise<void> | undefined
+-function mountChallenge(): Promise<void> {
++// The workspace loads when a Challenge link is used or when a reader scrolls near the
++// Challenge, Further reading or the footer: a reader who scrolls down must never meet a
++// placeholder that does not load.
++let nearChallenge: IntersectionObserver | undefined
++let challengeMount: Promise<boolean> | undefined
++function mountChallenge(): Promise<boolean> {
+   if (challengeMount) return challengeMount
+   challengeMount = import('./student-challenge').then(({ mountEntropyCollapseChallenge }) => {
++    nearChallenge?.disconnect()
+     challengeShell.replaceChildren()
+     challengeShell.removeAttribute('aria-labelledby')
+     mountEntropyCollapseChallenge(challengeShell)
++    return true
++  }, () => {
++    challengeMount = undefined
++    let alert = challengeShell.querySelector<HTMLElement>('.challenge-load-error')
++    if (!alert) {
++      alert = el('p', { class: 'challenge-load-error', role: 'alert' }, [])
++      challengeShell.querySelector('.challenge-loading')?.remove()
++      challengeShell.append(alert)
++    }
++    alert.textContent = 'The Challenge workspace could not be loaded. Check your connection and reload the page.'
++    return false
+   })
+   return challengeMount
+ }
+ 
++if ('IntersectionObserver' in window) {
++  nearChallenge = new IntersectionObserver((entries) => {
++    if (entries.some((entry) => entry.isIntersecting)) void mountChallenge()
++  }, { rootMargin: '600px 0px' })
++  for (const target of [challengeShell, reading, document.querySelector('footer')]) {
++    if (target) nearChallenge.observe(target)
++  }
++} else {
++  void mountChallenge()
++}
++
+ function routeChallengeHash(): void {
+   const legacy = location.hash === '#student-adversary' || location.hash === '#attack-challenge'
+   if (legacy) history.replaceState(null, '', `${location.pathname}${location.search}#challenge`)
+   if (legacy || location.hash === '#challenge' || location.hash.startsWith('#share=')) {
++    // Scroll after mounting, so the page has its final height; on a failed load the alert is shown.
+     void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }))
+     return
+   }
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 49d662a..1d87689 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -8,6 +8,8 @@ import {
+ import starter from '../python/starters/recover.py?raw'
+ import solution from '../python/solutions/seed_search.py?raw'
+ import {
++  CHALLENGE_PUBLIC_LIMIT,
++  CHALLENGE_QUERY_BUDGET,
+   CHALLENGE_SPACE,
+   createSessionKeyRecoveryChallenge,
+ } from './challenge/session-key-recovery'
+@@ -16,46 +18,65 @@ import { withReading } from './reading'
+ export const PYTHON_STARTER = starter
+ export const PYTHON_SEED_SEARCH = solution
+ 
++const SPACE = CHALLENGE_SPACE.toLocaleString('en-US')
++const times = (count: number): string => (count === 1 ? 'once' : `${count} times`)
++
+ const exercise: StudentExercise<Uint8Array> = {
+   id: 'entropy-collapse-session-key-recovery',
+   label: 'Recover the next session key',
+   description:
+-    'Enumerate the declared boot-seed candidates, identify the one that emitted the public nonce, and return the next 32 output bytes.',
++    'Try every possible seed, find the one whose generator prints the public nonce, and return the next 32 bytes that this generator makes.',
+   inputHint:
+-    'Return exactly 32 bytes: the session key emitted immediately after the disclosed 16-byte public nonce.',
++    'Return exactly 32 bytes: the session key that the generator makes right after the 16-byte public nonce.',
+   apiHint:
+-    'def recover(oracle) calls info() for the public machine data and nonce; it may call confirm(index) once, then returns exactly 32 bytes.',
++    'recover(oracle) calls oracle.info() for the public values, must call oracle.confirm(index) once with the right index, and returns 32 bytes.',
+   metric: {
+     kind: 'recovery',
+     explanation:
+-      `Recovery success is the fraction of fresh machines whose next session key is returned exactly after the matching seed candidate is confirmed. The hidden candidate is uniform over ${CHALLENGE_SPACE.toLocaleString('en-US')} values, so its blind baseline is 1/${CHALLENGE_SPACE.toLocaleString('en-US')}; a blind 32-byte key succeeds with probability 2^-256. Exhaustive search should recover every declared trial.`,
++      `Success rate = the share of games in which your program returned the exact session key and confirmed the right candidate index. The hidden index has ${SPACE} equally likely values, so a program that confirms one random index wins with a chance of 1/${SPACE}, and a program that guesses the 32 bytes wins with a chance of 2^-256. A search of all ${SPACE} candidates wins every game.`,
+   },
+   card: withReading('challenge', {
+     construction:
+-      'The lab’s existing SHA-256 and HMAC_DRBG process a seed derived from a public MAC address, a public boot-window start and one uniformly sampled hidden candidate in a twelve-bit teaching space.',
++      'This lab’s boot model and its real HMAC_DRBG with SHA-256. The seed is SHA-256 of MAC ‖ boot time ‖ PID. The MAC address and the start of the boot window are public. Only 12 bits are unknown: 11 bits of the PID and 1 bit of the boot time.',
+     game:
+-      'Reproduce the public nonce under each candidate, confirm the matching index once, and return the next 32-byte session key.',
++      'Find the candidate whose generator prints the public nonce, confirm its index once, and return the 32-byte session key that the generator makes next.',
+     budget:
+-      'Two public info calls and one counted confirm call. Local computation across all 4,096 declared candidates is unrestricted.',
++      `oracle.info() at most ${CHALLENGE_PUBLIC_LIMIT} times and oracle.confirm(index) ${times(CHALLENGE_QUERY_BUDGET)} in each game. Your program may compute as much as it likes on its own, within 4 seconds per game.`,
+     predict:
+-      'The reference search predicts exact recovery on every trial. A blind candidate has probability 1/4,096; a blind key has probability 2^-256.',
++      `How many of 10 games will a search of all ${SPACE} candidates win? How many will a program win that confirms one random index? What would change with the 32-byte CSPRNG seed at the left end of the slider in Chapter 3, “Starve the seed, enumerate the key”?`,
+   }),
+   starter: 'async function attack(_oracle) { return new Uint8Array(32); }',
+   python: {
+     starter,
+-    apiHint: 'def recover(oracle) -> bytes returns exactly 32 bytes in generation order.',
++    apiHint: 'def recover(oracle) -> bytes returns exactly 32 bytes: the session key.',
+   },
+   worked: {
+     source: 'async function attack(_oracle) { return new Uint8Array(32); }',
+     pythonSource: solution,
+-    title: 'Enumerate the declared boot candidates',
+-    prediction: 'The public nonce selects one candidate; the same reconstructed HMAC_DRBG then emits the exact next key.',
++    title: `Search all ${SPACE} boot candidates`,
++    prediction:
++      'Only the right seed prints the public nonce, so the search finds it in every game. The same generator then makes the exact session key: 10 wins in 10 games.',
+     explanation:
+-      'The solution independently implements the declared boot-material encoding and HMAC_DRBG mechanism, searches the complete bounded candidate space, and spends its one oracle call on the matching index. This illustrates an intentionally starved teaching source, not a weakness in HMAC_DRBG or a claim about a well-seeded deployment.',
++      `HMAC_DRBG is deterministic: the same seed always gives the same output. Here the seed has only ${SPACE} possible values, so a program can try them all in less than a second and keep the one that prints the public nonce. The fix is a better seed, not a different generator: with a 32-byte seed from the browser’s cryptographic random generator (the CSPRNG at the left end of the slider in Chapter 3) there are 2^256 possible seeds, and this search could never finish in practice. The attack shows a starved seed in this lab’s model. It is not a weakness of HMAC_DRBG.`,
+   },
+   createGame: () => createSessionKeyRecoveryChallenge(),
+ }
+ 
++/** The shared quick reference speaks of encrypt() and forgeries. This game has info() and confirm(index). */
++export const QUICK_REFERENCE = {
++  entry: 'Your entry point is <code>def recover(oracle) -&gt; bytes:</code>. It returns the 32-byte session key as <code>bytes</code> (a list of 32 numbers from 0 to 255 also works).',
++  calls: 'Call the oracle like a normal function: <code>public = oracle.info()</code> gives a dictionary, and <code>nonce = oracle.confirm(index)</code> gives 16 bytes. An <code>async def recover</code> must <code>await</code> each call.',
++} as const
++
++function correctQuickReference(panel: HTMLElement): void {
++  for (const item of panel.querySelectorAll('#student-python-reference li')) {
++    const text = item.textContent ?? ''
++    if (text.startsWith('Follow the starter')) item.innerHTML = QUICK_REFERENCE.entry
++    else if (text.startsWith('Synchronous functions')) item.innerHTML = QUICK_REFERENCE.calls
++    else if (text.startsWith('Return shapes')) item.remove()
++  }
++}
++
+ export function mountEntropyCollapseChallenge(panel: HTMLElement): StudentWorkspace {
+   panel.classList.add('student-workspace')
+   panel.setAttribute('aria-label', 'Challenge')
+@@ -65,26 +86,27 @@ export function mountEntropyCollapseChallenge(panel: HTMLElement): StudentWorksp
+     level: 'Intermediate',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Recover the next session key from a public nonce and a deliberately small boot-seed space.',
++    goal: `Find the next session key of a machine whose boot seed has only ${SPACE} possible values.`,
+     intro:
+-      'The generator is behaving correctly, but its starting uncertainty has been deliberately starved. Your program searches the declared possibilities and measures whether it recovers the fresh machine’s next secret exactly. The result isolates the seed-provenance failure without treating deterministic generation itself as a flaw.',
++      'A machine starts its HMAC_DRBG generator from a seed made of its MAC address, its boot time and its process ID (PID). The generator works correctly, but only 12 bits of this seed are unknown. The machine prints 16 bytes as a public nonce and then makes a 32-byte session key that it keeps secret. Your program finds that key, and the page measures how often it succeeds.',
+     rules:
+-      'Each trial samples a fresh public locally administered MAC address, public boot-window start and uniform hidden candidate in a twelve-bit space. info() exposes those public values, the public nonce, key width and query budget. confirm(index) accepts one integer from 0 through 4,095 and returns that candidate’s authoritative nonce. A win requires the exact 32-byte next session key and confirmation of the candidate that emitted the observed nonce. Invalid calls, malformed returns, exceptions and timeouts fail closed.',
++      'Every game makes a new machine: a new random MAC address, a new boot window and a new hidden candidate index from 0 to 4,095. oracle.info() returns the public values mac, base_time_sec, unknown_bits, public_nonce, key_bytes and query_budget. Candidate index i means PID = i % 2048 and boot time = base_time_sec + i // 2048. The seed is SHA-256 of the 12 bytes MAC (6 bytes) ‖ boot time (4 bytes, big-endian) ‖ PID (2 bytes, big-endian), and HMAC_DRBG starts from this seed alone. oracle.confirm(index) returns the 16-byte nonce of one candidate, and you may call it once. You win when you return the exact 32-byte session key and you called oracle.confirm with the right index. A wrong call, a wrong return value, an error or more than 4 seconds ends the game as an error, never as a win.',
+     runtimeHint:
+-      'Every trial receives a fresh Python namespace, machine data and hidden candidate. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
++      'Every game starts your program again, with new machine values and a new hidden index. Python runs in a separate sandbox. A game that takes more than 4 seconds is stopped, and the next Run starts Python again.',
+     traceHint:
+-      'The transcript contains the public machine values, public nonce and candidate confirmation. It never reveals the sampled index or session key unless your program derives them.',
++      'The record shows each oracle call: the public values from info(), and the index and nonce of your confirm call. It does not show the hidden index or the session key.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Predict the candidate-index and blind-key baselines.',
+-        'Reproduce the declared boot-material encoding and generator mechanism.',
+-        'Search for the candidate that emits the public nonce, then confirm it once.',
+-        'Keep the conclusion scoped to this deliberately bounded source model.',
++        `Before you run anything, predict the success rate of a search of all ${SPACE} candidates and of a program that confirms one random index.`,
++        'Run the starter once with Step one and read what oracle.info() returns.',
++        'Write the search: compute the nonce of every candidate and keep the one that equals the public nonce.',
++        'Confirm that index once, return its key, and run 10 games.',
++        'Discuss: how many unknown bits would make this search too slow, and why does the 32-byte CSPRNG seed stop it?',
+       ],
+       handIn:
+-        'Submit your Python program, completed run identifier, successes and Wilson interval, plus one sentence naming the source assumption that makes enumeration feasible.',
++        'Hand in your Python program, the exported experiment JSON, and one sentence that says why 12 unknown bits make the search possible.',
+     },
+     defaultTrials: 10,
+     maxTrials: 20,
+@@ -93,5 +115,6 @@ export function mountEntropyCollapseChallenge(panel: HTMLElement): StudentWorksp
+       label: 'Download the Python kit',
+     },
+     exportFilename: 'entropy-collapse-session-key-recovery.json',
++    onMount: correctQuickReference,
+   })
+ }
+diff --git a/src/style.css b/src/style.css
+index fe61508..760e3d4 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -685,6 +685,26 @@ details.disclosure li {
+   --student-border: var(--control-border);
+   --student-text: var(--text);
+   --student-muted: var(--text-dim);
++  /* Headings in the lab's own sans-serif, as everywhere else on the page. */
++  --student-display: var(--sans);
++  /* "Run experiment": white on the lab's accent, as the lab's own action buttons (4.9:1).
++     The shared default ink (#160b07) measured 3.9:1 on this accent. */
++  --student-accent-ink: var(--ink-on-accent);
++}
++/* On hover the shared style switches to the light amber, where white text measures 2.1:1.
++   Darken the accent instead. */
++#challenge .action-btn.primary:hover {
++  background-color: color-mix(in oklab, var(--accent) 82%, #000);
++}
++/* Many code fonts join -> <= == into one sign that a beginner cannot type. */
++#challenge,
++#challenge :is(#student-code, input, select, pre, code) {
++  font-variant-ligatures: none;
++}
++.challenge-load-error {
++  margin: 0.5rem 0 0;
++  color: var(--text);
++  font-weight: 700;
+ }
+ .reading-section {
+   max-width: 1120px;
+-- 
+2.43.0
+

@@ -1,0 +1,2355 @@
+From daf88e2b64c8284999b11032a6104e3ceb24b067 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:23:47 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- Kit: run_game.py gave the student program the game object itself, so
+  `return oracle.target`, resetting `oracle._test_calls`, a gc or frame
+  search, or `import oracle` won 40 of 40 games in both modes. The program
+  now runs in a separate Python process that gets an oracle with only info
+  and test; the game stays in the run_game.py process, as the page keeps it
+  outside the Python worker.
+- Kit and page now decide every answer alike: bytearray and memoryview
+  arguments and answers work in the kit as on the page (the kit refused
+  them); info() without None and refused calls end the game even when the
+  program catches the error (the kit let it continue); the kit has the
+  page's fill helper (the exact helpers file the page loads), the page's
+  4-second limit per game, the page's order of checks, and the first broken
+  rule stops the batch. All refusal and result texts are kept once in
+  python/fixtures/messages.json, read by the page game and the kit and
+  checked by both test suites.
+- Results now say why a game was lost: empty bytes, a wrong dictionary
+  file, or 32 bytes outside the dictionary.
+- Panel text rewritten in plain English: goal, introduction, rules, time
+  limit, both cards (the "predict" rows now ask a question), worked
+  explanation (what the server-aided version changes), classroom steps.
+  The intro no longer says that the program uses message-locked
+  encryption itself; the card says that test(candidate) does the
+  encryption and comparison. The server-aided text no longer implies that
+  3 in 8 is the best possible: one blind guess after three misses wins
+  4 in 8, which is optimal with three equality answers.
+- Starter and worked solution: shorter lines that fit the editor at
+  380 px, comments that explain the shape of the answer and why a match
+  is proof; the starter no longer spells out the attack in its TODO.
+- Challenge notes in the reading data (shown on the cards) in plainer
+  words; the README source list is regenerated from the same data.
+- Tests: unit tests for what info discloses, info once and only with
+  None, a ninth local call, arrays, text and non-members, every result
+  explanation, and a fresh uniform target from crypto.getRandomValues;
+  src/python-kit.test.ts runs the kit's 18 tests (was 5) inside npm test,
+  so CI runs them; a browser test for misuse of the oracle on the page and
+  for bytearray. package.json: test:claims now also runs
+  e2e/student-challenge.spec.ts, which the publishing workflow never ran.
+- Deliberate mistakes: 6 -> 16 (local and server call limits, info limit
+  and argument, info disclosure, array arguments and answers, answer
+  length, fixed target, loss explanation); all caught, evidence
+  re-recorded in challenge-mutation-evidence.json.
+- e2e/gate.ts: the disclosure step of the accessibility gate now names
+  Exhibit 5's details. Scrolling there mounts the lazy Challenge panel on
+  this machine, and the page-wide "details > summary" then matched four
+  elements (fails the same way on the untouched lab here).
+- Page: the panel has its own padding and border, and no empty band above
+  its title (flush at 380 px so the exercise menu is not cut off);
+  ligatures off in the editor; a role="alert" sentence when the panel's
+  file cannot be loaded; the placeholder says it loads on scroll.
+- README: the kit command was wrong (`--mode local`, no program file);
+  new Challenge section with the win rule, budgets and predicted results;
+  test counts; kit README rewritten (start here, rules, contents).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                 |  27 +-
+ challenge-mutation-evidence.json          | 174 +++++++++-
+ e2e/gate.ts                               |  11 +-
+ e2e/student-challenge.spec.ts             |  59 +++-
+ package.json                              |   4 +-
+ python/README.md                          |  50 ++-
+ python/fixtures/messages.json             |  17 +
+ python/labkit/__init__.py                 |   4 +-
+ python/labkit/helpers.py                  | 106 ++++--
+ python/oracle.py                          | 151 ++++++---
+ python/run_game.py                        | 392 ++++++++++++++++++++--
+ python/solutions/enumerate.py             |  13 +-
+ python/starters/recover.py                |   8 +-
+ python/tests/test_kit.py                  | 341 ++++++++++++++++---
+ scripts/challenge-mutations.mjs           |  73 ++++
+ src/challenge/dictionary-recovery.test.ts | 125 ++++++-
+ src/challenge/dictionary-recovery.ts      |  31 +-
+ src/main.ts                               |  11 +-
+ src/python-kit.test.ts                    |  68 ++++
+ src/reading.ts                            |   6 +-
+ src/student-challenge.ts                  |  67 ++--
+ src/style.css                             |  17 +
+ 22 files changed, 1499 insertions(+), 256 deletions(-)
+ create mode 100644 python/fixtures/messages.json
+ create mode 100644 src/python-kit.test.ts
+
+diff --git a/README.md b/README.md
+index f82e41e..7a22df6 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ ## What It Is
+ 
+-Dedup Vault is an executable lesson about encrypted deduplication, message-locked encryption (MLE), and server-aided key derivation. Two synthetic users upload the same bytes in three modes, and the page computes which encrypted objects become equal, what storage is saved, and when a dictionary attacker can confirm a guess. Its Challenge lets a learner write Python that searches the same public dictionary under the local and server-aided budgets, and its visible Further reading section ties each exercise to the primary literature. The implementation uses real AES-128-CTR, AES-SIV-CMAC-256, SHA-256, and RFC 9497 P256-SHA256 VOPRF operations in the browser. Its storage, authentication, quota, and role boundaries are explicit teaching models, not hardened operational controls; this is not production storage software.
++Dedup Vault is an executable lesson about encrypted deduplication, message-locked encryption (MLE), and server-aided key derivation. Two synthetic users upload the same bytes in three modes, and the page computes which encrypted objects become equal, what storage is saved, and when a dictionary attacker can confirm a guess. Its Challenge lets a learner write Python that finds which file of a short public list the vault stored, first with local keys (every guess can be tested) and then with a key server that answers only three times, and its visible Further reading section ties each exercise to the primary literature. The implementation uses real AES-128-CTR, AES-SIV-CMAC-256, SHA-256, and RFC 9497 P256-SHA256 VOPRF operations in the browser. Its storage, authentication, quota, and role boundaries are explicit teaching models, not hardened operational controls; this is not production storage software.
+ 
+ The page derives every displayed result from the TypeScript implementation in `src/`; it does not substitute hardcoded attack outcomes or storage totals.
+ 
+@@ -58,7 +58,7 @@ The displayed “stored bytes” deliberately counts unique data-ciphertext byte
+ 3. **Who learns what?** separates client, key-server, storage-server, storage-only-attacker, allowlisted guessing-client, and combined key-server-plus-ciphertext-compromise views.
+ 4. **Boundaries: possession, authorization, deletion, revocation, rotation** executes possession, authorization, replay, reference-count deletion, prospective revocation, and key rotation.
+ 5. **Construction, adaptation, and limits** keeps the adaptation, primitive choices, primary sources, and nonclaims visible.
+-6. **Challenge** runs learner-written Python against a fresh uniformly selected dictionary target, first with all eight local equality checks and then with three server-aided evaluations.
++6. **Challenge** runs learner-written Python against a fresh, uniformly chosen stored file from an eight-file public dictionary, first with all eight local checks and then with three server-aided checks (see below).
+ 
+ The uncollapsed **Further reading** section follows the exhibits and Challenge. Its per-exhibit notes, citations, catalog identifiers, and DOI or official-source links come from the same typed data module used by the Challenge cards.
+ 
+@@ -96,17 +96,28 @@ Encrypted backup and object-storage designs may seek deduplication so repeated c
+ 
+ ## Primary Sources
+ 
+-- **Equal-file comparison, Challenge: local MLE.** Mihir Bellare, Sriram Keelveedhi and Thomas Ristenpart, “Message-Locked Encryption and Secure Deduplication,” IACR Cryptology ePrint Archive, Report 2012/631, 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/631) — Equal-file comparison: Definitions one through four and the security discussion separate message equality from the broader side information a deduplicating service exposes. Challenge: local MLE: The deterministic MLE formulation explains why every member of a public low-entropy dictionary can be checked offline. (Catalog CL541; Crossref checked 2026-12-13.)
+-- **Dictionary pressure, Challenge: server-aided.** Mihir Bellare, Sriram Keelveedhi and Thomas Ristenpart, “DupLESS: Server-Aided Encryption for Deduplicated Storage,” IACR Cryptology ePrint Archive, Report 2013/429, 2013. [Official source (no DOI)](https://eprint.iacr.org/2013/429) — Dictionary pressure: Sections three through five introduce the server-aided dictionary boundary and its rate-limiting assumptions. Challenge: server-aided: The server-aided construction motivates moving guesses online without claiming that a finite budget proves secrecy. (Catalog CL317; Crossref checked 2026-12-13.)
++- **Equal-file comparison, Challenge: local MLE.** Mihir Bellare, Sriram Keelveedhi and Thomas Ristenpart, “Message-Locked Encryption and Secure Deduplication,” IACR Cryptology ePrint Archive, Report 2012/631, 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/631) — Equal-file comparison: Definitions one through four and the security discussion separate message equality from the broader side information a deduplicating service exposes. Challenge: local MLE: Defines message-locked encryption, where the key is computed from the message itself. So anyone can check each file of a short public list offline. (Catalog CL541; Crossref checked 2026-12-13.)
++- **Dictionary pressure, Challenge: server-aided.** Mihir Bellare, Sriram Keelveedhi and Thomas Ristenpart, “DupLESS: Server-Aided Encryption for Deduplicated Storage,” IACR Cryptology ePrint Archive, Report 2013/429, 2013. [Official source (no DOI)](https://eprint.iacr.org/2013/429) — Dictionary pressure: Sections three through five introduce the server-aided dictionary boundary and its rate-limiting assumptions. Challenge: server-aided: Gets each file key from a key server through an oblivious PRF, so every guess needs the server's help. (Catalog CL317; Crossref checked 2026-12-13.)
+ - **Possession and lifecycle boundaries.** Shai Halevi, Danny Harnik, Benny Pinkas and Alexandra Shulman-Peleg, “Proofs of ownership in remote storage systems,” Proceedings of the 18th ACM Conference on Computer and Communications Security, 2011, pp. 491–500. [doi:10.1145/2046707.2046765](https://doi.org/10.1145/2046707.2046765) — Possession and lifecycle boundaries: Sections three through five distinguish a proof-of-ownership protocol from a short identifier or an authorization grant. (Catalog EP2011-0207; Crossref checked 2026-12-13.)
+-- **Dictionary pressure, Challenge: server-aided.** A. Davidson, A. Faz-Hernandez, N. Sullivan and C. A. Wood, “Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups,” RFC 9497, 2023. [doi:10.17487/RFC9497](https://doi.org/10.17487/RFC9497) — Dictionary pressure: Sections two, three and four define the VOPRF messages and proof verification used by this lab’s modern adaptation. Challenge: server-aided: The VOPRF core supplies the authoritative browser evaluation while the exercise measures the surrounding request budget. (Catalog CL18902; Crossref checked 2026-12-13.)
++- **Dictionary pressure, Challenge: server-aided.** A. Davidson, A. Faz-Hernandez, N. Sullivan and C. A. Wood, “Oblivious Pseudorandom Functions (OPRFs) Using Prime-Order Groups,” RFC 9497, 2023. [doi:10.17487/RFC9497](https://doi.org/10.17487/RFC9497) — Dictionary pressure: Sections two, three and four define the VOPRF messages and proof verification used by this lab’s modern adaptation. Challenge: server-aided: Defines the VOPRF that the key server runs in this game. The game limits how many VOPRF answers you get. (Catalog CL18902; Crossref checked 2026-12-13.)
+ - **Construction and limits.** Yitao Duan, “Distributed Key Generation for Encrypted Deduplication,” Proceedings of the 6th ACM Workshop on Cloud Computing Security, 2014, pp. 57–68. [doi:10.1145/2664168.2664169](https://doi.org/10.1145/2664168.2664169) — Construction and limits: Sections three through five move trust across multiple key servers while retaining a stated threshold and compromise model. (Catalog CL9749; Crossref checked 2026-12-13.)
+ 
+ Additional governing standards retained by the existing exhibits are [RFC 5297: Synthetic Initialization Vector (SIV) Authenticated Encryption](https://www.rfc-editor.org/rfc/rfc5297) and [NIST SP 800-38A: Block Cipher Modes of Operation](https://csrc.nist.gov/pubs/sp/800/38/a/final).
+ 
++## Challenge: find the stored file
++
++The program `def recover(oracle) -> bytes:` plays one game at a time. In each game the vault stores one of eight public 32-byte files, chosen with `crypto.getRandomValues`, each with the same chance. `oracle.info(None)` (once) returns the mode, the eight files, the budget and the calls remaining. `oracle.test(candidate)` takes one file from that list, encrypts it with the lab's own functions (`deriveLocalDataKey` or `deriveServerDataKey`, then `encryptData`) and says `match` or `no-match` by comparing with the stored ciphertext. The program wins when it returns the exact stored file; it returns `b""` when it did not find it.
++
++| Exercise                           | Test calls                                                    | Worked loop  | One blind guess |
++| ---------------------------------- | ------------------------------------------------------------- | ------------ | --------------- |
++| Local MLE: offline dictionary      | 8                                                             | 8 of 8 games | 1 in 8          |
++| Server-aided: three online guesses | 3 answered; the 4th returns `rate-limited`, a 5th is an error | 3 in 8       | 1 in 8          |
++
++In server-aided mode a new VOPRF key is made for every game. Testing three files and then making one blind guess among the other five wins 4 games in 8 (3/8 + 5/8 × 1/5); no program can do better with three answers. A file outside the dictionary, a value that is not bytes, a second `info` call, an extra call, an error or more than 4 seconds ends the game as an error, never as a win.
++
+ ## Python Kit
+ 
+-Download `dedup-vault-python-kit.zip` from the Challenge panel, unzip it, and run `python run_game.py --mode local --trials 20`. The kit mirrors the browser contract with `oracle.py`, starters, solutions, independent fixtures, and standard-library tests. The browser remains authoritative for the real AES and VOPRF implementation; the kit reproduces the same dictionary, budgets, fresh sampling, returned-value schema, and exact success rules without exporting a runtime key or hidden target.
++Download `dedup-vault-python-kit.zip` from the Challenge panel, unzip it, and run `python3 run_game.py starters/recover.py` (add `--mode server-aided` for the second exercise, `--trials 200` for more games). The kit's `oracle.py` keeps the same eight files, budgets, checks, order of checks and texts (`fixtures/messages.json`, read by the page too); it compares files instead of ciphertexts, which gives the same answers because equal files give equal ciphertexts. `run_game.py` runs the program in a separate Python process that gets only `info` and `test`, with 4 seconds per game. `python3 -m unittest discover -s tests` runs the kit's 18 tests; `npm test` runs them too when Python 3.10 or newer is installed.
+ 
+ ## How to Run Locally
+ 
+@@ -127,9 +138,9 @@ The application is a static browser lesson with no backend, accounts, or persist
+ 
+ ## Build & Verify
+ 
+-The unit suite contains 48 tests, plus five standard-library Python-kit tests. It anchors RFC 9497 Appendix A.3.2.1 P256-SHA256 VOPRF key derivation/proof/output, RFC 5297 Appendix A.1 deterministic and Appendix A.2 nonce-based AES-SIV, and NIST SP 800-38A Appendix F.5 AES-128-CTR. Negative tests cover proof, evaluated-element, public-key, associated-data, ciphertext, capsule, and key tampering; quota and allowlist boundaries; retrieval and collision handling; deletion, replay, authorization, revocation, rotation, and dictionary cases. Challenge tests prove exact eight-of-eight local recovery, exact three-of-eight fixed-order server recovery, the one-of-eight blind baseline, strict returned-value parsing, budget enforcement, and independent fixture reproduction.
++The unit suite contains 56 tests, one of which runs the 18 standard-library Python-kit tests. It anchors RFC 9497 Appendix A.3.2.1 P256-SHA256 VOPRF key derivation/proof/output, RFC 5297 Appendix A.1 deterministic and Appendix A.2 nonce-based AES-SIV, and NIST SP 800-38A Appendix F.5 AES-128-CTR. Negative tests cover proof, evaluated-element, public-key, associated-data, ciphertext, capsule, and key tampering; quota and allowlist boundaries; retrieval and collision handling; deletion, replay, authorization, revocation, rotation, and dictionary cases. Challenge tests prove exact eight-of-eight local recovery, exact three-of-eight fixed-order server recovery, the one-of-eight blind baseline, a fresh uniform target, what `info` discloses, every refusal and its text, strict returned-value parsing, budget enforcement, and independent fixture reproduction.
+ 
+-The browser suite contains 27 learner-claim, Challenge, Further reading, and accessibility/reflow tests. Claim tests independently recalculate visible byte counts and decrypt displayed AES-CTR ciphertext with WebCrypto. Challenge tests exercise the real self-hosted Python runtime, both oracle modes, lifecycle and duplicate-run rules, sharing, timeout recovery, load failure, and fail-closed schema errors. Accessibility tests cover axe violations and incomplete results, arithmetic text and non-text contrast, generated content, keyboard navigation, fleet chrome, the dark-only theme under both operating-system color preferences, reduced motion, and 320/380/390/768/1440-pixel reflow. The existing mutation runner starts from a clean committed baseline and requires all 24 concrete source mutations to move the built bundle and fail their named owning test; the Tier A Challenge runner additionally mutates each recovery win-condition boundary.
++The browser suite contains 28 learner-claim, Challenge, Further reading, and accessibility/reflow tests. Claim tests independently recalculate visible byte counts and decrypt displayed AES-CTR ciphertext with WebCrypto. Challenge tests exercise the real self-hosted Python runtime, both oracle modes, lifecycle and duplicate-run rules, sharing, timeout recovery, load failure, misuse of the oracle (a file outside the dictionary, text instead of bytes, a second `info` call, a fifth server call, a wrong answer length) with the same words as the kit, and fail-closed schema errors; `npm run test:claims` runs them. Accessibility tests cover axe violations and incomplete results, arithmetic text and non-text contrast, generated content, keyboard navigation, fleet chrome, the dark-only theme under both operating-system color preferences, reduced motion, and 320/380/390/768/1440-pixel reflow. The existing mutation runner starts from a clean committed baseline and requires all 24 concrete source mutations to move the built bundle and fail their named owning test; the Challenge runner (`npm run test:challenge-mutation`) makes 16 deliberate mistakes in the game, one for each win condition, limit, refusal, random draw and disclosed value, and requires each to fail its named test.
+ 
+ ```sh
+ npm run format:check
+diff --git a/challenge-mutation-evidence.json b/challenge-mutation-evidence.json
+index 713e6c1..1f725ae 100644
+--- a/challenge-mutation-evidence.json
++++ b/challenge-mutation-evidence.json
+@@ -3,8 +3,8 @@
+     "name": "non-dictionary candidates reach the equality oracle",
+     "sourceFile": "src/challenge/dictionary-recovery.ts",
+     "owningTest": "fails closed on nonmembers, wrong return schemas and excess server queries",
+-    "baselineHash": "257f588a49a23ef37a61854d338f7537cc388efd1a5cb3129abef3f229393b51",
+-    "mutantHash": "fadcfef22aaeed21561b9c63208e936dde1e2282f9827305137a385530c1a9fb",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "1f6ae0ff15c255337931af60e46c5b86929f0a0610ebcde58b6d71b09866909c",
+     "sourceDiffNonEmpty": true,
+     "artifactHashMoved": true,
+     "owningTestFailed": true,
+@@ -18,8 +18,8 @@
+     "name": "local ciphertext mismatch is reported as a match",
+     "sourceFile": "src/challenge/dictionary-recovery.ts",
+     "owningTest": "lets the complete local enumerator recover every one of eight targets",
+-    "baselineHash": "257f588a49a23ef37a61854d338f7537cc388efd1a5cb3129abef3f229393b51",
+-    "mutantHash": "449fb17e44f6c2aef5a9d7abccf580944e32887764e5b9c46208d463016fb6e4",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "954a724936955d41eb19ef7fea0229e630ffeb4b559f96602c105a14494a6408",
+     "sourceDiffNonEmpty": true,
+     "artifactHashMoved": true,
+     "owningTestFailed": true,
+@@ -33,8 +33,8 @@
+     "name": "server ciphertext mismatch is reported as a match",
+     "sourceFile": "src/challenge/dictionary-recovery.ts",
+     "owningTest": "makes the fixed-order server enumerator succeed on exactly three of eight targets",
+-    "baselineHash": "257f588a49a23ef37a61854d338f7537cc388efd1a5cb3129abef3f229393b51",
+-    "mutantHash": "e091227952bcf462514b9e48b25f0e56c58345b80270bbbc9d0b1c1730bf3313",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "8cd64814718d313674bb3da9bd0c3c24504ea4571905f8cd33a0f3b166816441",
+     "sourceDiffNonEmpty": true,
+     "artifactHashMoved": true,
+     "owningTestFailed": true,
+@@ -48,8 +48,8 @@
+     "name": "server evaluates a fourth online guess",
+     "sourceFile": "src/challenge/dictionary-recovery.ts",
+     "owningTest": "fails closed on nonmembers, wrong return schemas and excess server queries",
+-    "baselineHash": "257f588a49a23ef37a61854d338f7537cc388efd1a5cb3129abef3f229393b51",
+-    "mutantHash": "a54aa213d0e4ca218ee41384c640f8cdf8464a6de3fe9e9de494ea7082139e56",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "aefd756b21e70f679a3ccdaf79b0556e40d7c21d6ab3f63218c5e349fcd14695",
+     "sourceDiffNonEmpty": true,
+     "artifactHashMoved": true,
+     "owningTestFailed": true,
+@@ -63,8 +63,8 @@
+     "name": "wrong returned candidate is treated as the exact target",
+     "sourceFile": "src/challenge/dictionary-recovery.ts",
+     "owningTest": "accepts only the exact returned dictionary bytes",
+-    "baselineHash": "257f588a49a23ef37a61854d338f7537cc388efd1a5cb3129abef3f229393b51",
+-    "mutantHash": "df20dbae564f7d5d9ed6bd3edf017585e85eaeecd2dc6f8b6bb2526397c07554",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "1c550dacf7f5151872787a5557b703f0ecaf1cb5dd88a56bccce5079313e51d7",
+     "sourceDiffNonEmpty": true,
+     "artifactHashMoved": true,
+     "owningTestFailed": true,
+@@ -78,8 +78,8 @@
+     "name": "dictionary membership alone is treated as a recovery win",
+     "sourceFile": "src/challenge/dictionary-recovery.ts",
+     "owningTest": "accepts only the exact returned dictionary bytes",
+-    "baselineHash": "257f588a49a23ef37a61854d338f7537cc388efd1a5cb3129abef3f229393b51",
+-    "mutantHash": "7ede009b119b5b2448dcf322a7d2abb4c697359f7cfc7e0a458b8b5d151e7075",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "08bad4b0e96032d617356da9d20b0b990ed9890a373b9d19560f7312bc3c4d74",
+     "sourceDiffNonEmpty": true,
+     "artifactHashMoved": true,
+     "owningTestFailed": true,
+@@ -88,5 +88,155 @@
+       "AssertionError: expected { won: true, …(4) } to match object { won: false }"
+     ],
+     "restoredGreen": true
++  },
++  {
++    "name": "local game answers a ninth test call",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "refuses a ninth local test call as an error, never a win",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "c7c012c3699f1d457a64f655ed6de76a4555292fcc762d3cca4e42cc8596d6eb",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > refuses a ninth local test call as an error, never a win",
++      "AssertionError: promise resolved \"{ status: 'match', remaining: +0 }\" instead of rejecting"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "server game answers a fifth test call",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "fails closed on nonmembers, wrong return schemas and excess server queries",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "05f8122ac012839037717aca77a1425e0ca21ddfcd5657121e1fb925d843a2fa",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > fails closed on nonmembers, wrong return schemas and excess server queries",
++      "AssertionError: promise resolved \"{ status: 'rate-limited', …(1) }\" instead of rejecting"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "info may be called twice",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "info answers once, only to None, and discloses only public values",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "5b2a22f3a877b5b0d2fee7f425b710eb44748a27a06b373b6e3c6c9fa01fb5e5",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > info answers once, only to None, and discloses only public values",
++      "AssertionError: promise resolved \"{ mode: 'local-mle', …(3) }\" instead of rejecting"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "info accepts an argument other than None",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "info answers once, only to None, and discloses only public values",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "15f7814c5bdcf8193c27f8c3e7da0d4d05686ff5ef6723eb8cbca41ebbb5c65c",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > info answers once, only to None, and discloses only public values",
++      "AssertionError: promise resolved \"{ mode: 'local-mle', …(3) }\" instead of rejecting"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "info discloses the stored file",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "info answers once, only to None, and discloses only public values",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "029fa57156569734236afa79d61671cc613ea28d9f5bd7098138441a780b8775",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > info answers once, only to None, and discloses only public values",
++      "AssertionError: expected { mode: 'local-mle', …(4) } to deeply equal { mode: 'local-mle', …(3) }"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "test accepts a plain array of byte values",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "refuses arrays, text and non-members before any evaluation",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "bd46e119c3171c970500f3d56da14a17efd63588c5dde27c3105683e7052f267",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > refuses arrays, text and non-members before any evaluation",
++      "AssertionError: promise resolved \"{ status: 'match', remaining: 7 }\" instead of rejecting"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "returned arrays are judged as bytes",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "fails closed on nonmembers, wrong return schemas and excess server queries",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "599aa122defb33937b1a34314d844ed41fca710aaf29d06b47213f6f8c20bb8d",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > fails closed on nonmembers, wrong return schemas and excess server queries",
++      "AssertionError: expected [Function] to throw an error"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "returned bytes of any short length are judged",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "fails closed on nonmembers, wrong return schemas and excess server queries",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "bcafc166f1d699e23d29fea69a06edf848b523da6d7b96220942fa8ff1de1aca",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > fails closed on nonmembers, wrong return schemas and excess server queries",
++      "AssertionError: expected [Function] to throw an error"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "the stored file is always the first one",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "draws a fresh uniform target with crypto.getRandomValues in every game",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "0db9401a49c53185e4697c9561360e526e87e313b0ab6f076c5234c104486c90",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > draws a fresh uniform target with crypto.getRandomValues in every game",
++      "AssertionError: expected 400 to be less than or equal to 80"
++    ],
++    "restoredGreen": true
++  },
++  {
++    "name": "a wrong dictionary file gets the wrong explanation",
++    "sourceFile": "src/challenge/dictionary-recovery.ts",
++    "owningTest": "explains every result in its own words",
++    "baselineHash": "54ce18478d2aced0531a9741c053f5e02df15969f4383301fe7ebd56e5067928",
++    "mutantHash": "2902a1063a445edd5edf4458bc61e9ddb53d6f88e64231498a50ea7e2fa05f70",
++    "sourceDiffNonEmpty": true,
++    "artifactHashMoved": true,
++    "owningTestFailed": true,
++    "failureExcerpt": [
++      " FAIL  src/challenge/dictionary-recovery.test.ts > Dedup Vault dictionary recovery Challenge > explains every result in its own words",
++      "AssertionError: expected { won: false, …(4) } to match object { won: false, …(2) }"
++    ],
++    "restoredGreen": true
+   }
+ ]
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index cd90afc..7bac834 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -575,8 +575,11 @@ export async function driveAllStates(
+   await expect(page.locator("#run-status")).not.toBeEmpty();
+   await scanAt("maximum-length input recomputed into fresh evidence");
+ 
+-  await page.locator("details > summary").click();
+-  await expect(page.locator("details[open]")).toHaveCount(1);
++  // Scoped to Exhibit 5: scrolling to it can mount the Challenge panel below,
++  // which brings its own disclosures.
++  const sources = page.locator('section[aria-labelledby="exhibit-5-heading"]');
++  await sources.locator("details > summary").click();
++  await expect(sources.locator("details[open]")).toHaveCount(1);
+   await scanAt("primary-source disclosure opened through its summary");
+ 
+   await runButton.hover();
+@@ -585,8 +588,8 @@ export async function driveAllStates(
+   await page.locator(".cl-topbar .cl-btn").first().hover();
+   await scanAt("top-bar control hovered");
+ 
+-  await page.locator("details > summary").focus();
+-  await expect(page.locator("details > summary")).toBeFocused();
++  await sources.locator("details > summary").focus();
++  await expect(sources.locator("details > summary")).toBeFocused();
+   await scanAt("open disclosure summary focused");
+ 
+   await page.locator('.challenge-callout a[href="#challenge"]').click();
+diff --git a/e2e/student-challenge.spec.ts b/e2e/student-challenge.spec.ts
+index 1fe4d96..4e6ac95 100644
+--- a/e2e/student-challenge.spec.ts
++++ b/e2e/student-challenge.spec.ts
+@@ -1,5 +1,7 @@
+ import { expect, test, type Page } from "@playwright/test";
+ 
++import messages from "../python/fixtures/messages.json" with { type: "json" };
++
+ async function enter(page: Page): Promise<void> {
+   await page.emulateMedia({ reducedMotion: "reduce" });
+   await page.goto("./#challenge");
+@@ -110,7 +112,7 @@ test.describe("Python Challenge", () => {
+       /exact stored file recovered/i,
+     );
+     await expect(page.locator("#student-stat-explanation")).toContainText(
+-      "all eight checks",
++      "a program that tests every file finds it in every game",
+     );
+   });
+ 
+@@ -124,7 +126,7 @@ test.describe("Python Challenge", () => {
+     expect(wins).toBeGreaterThanOrEqual(3);
+     expect(wins).toBeLessThanOrEqual(27);
+     await expect(page.locator("#student-stat-explanation")).toContainText(
+-      "three in eight",
++      "Testing 3 files and then giving up wins 3 games in 8",
+     );
+     await expect(page.locator("#student-trial")).toContainText(
+       /stored file (not )?recovered/i,
+@@ -226,6 +228,59 @@ test.describe("Python Challenge", () => {
+     );
+   });
+ 
++  test("misuse of the oracle ends the game with the kit's words, and bytearray works as in the kit", async ({
++    page,
++  }) => {
++    await enter(page);
++    const errorCases = [
++      [
++        "challenge-local",
++        'def recover(oracle) -> bytes:\n    oracle.test(b"x" * 32)\n    return b""\n',
++        messages.testNotMember,
++      ],
++      [
++        "challenge-local",
++        'def recover(oracle) -> bytes:\n    oracle.test("payroll")\n    return b""\n',
++        messages.testNotBytes,
++      ],
++      [
++        "challenge-local",
++        'def recover(oracle) -> bytes:\n    oracle.info(None)\n    oracle.info(None)\n    return b""\n',
++        messages.publicLimit,
++      ],
++      [
++        "challenge-server",
++        'def recover(oracle) -> bytes:\n    files = oracle.info(None)["dictionary"]\n    for c in files:\n        try:\n            oracle.test(c)\n        except Exception:\n            pass\n    return files[0]\n',
++        messages.overBudget.replace("{budget}", "4").replace("{call}", "5"),
++      ],
++      [
++        "challenge-local",
++        'def recover(oracle) -> bytes:\n    return b"x"\n',
++        messages.returnLength,
++      ],
++    ] as const;
++    for (const [exercise, source, message] of errorCases) {
++      await page.locator("#student-exercise").selectOption(exercise);
++      await page.locator("#student-code").fill(source);
++      await page.locator("#student-run").click();
++      await expect(page.locator("#student-state")).toHaveAttribute(
++        "data-state",
++        "error",
++        { timeout: 180_000 },
++      );
++      await expect(page.locator("#student-state")).toContainText(message);
++      await expect(page.locator("#student-completed")).toHaveText("0");
++      await expect(page.locator("#student-wins")).toHaveText("0");
++    }
++    await page.locator("#student-exercise").selectOption("challenge-local");
++    await page
++      .locator("#student-code")
++      .fill(
++        'def recover(oracle) -> bytes:\n    for c in oracle.info(None)["dictionary"]:\n        if oracle.test(bytearray(c))["status"] == "match":\n            return bytearray(c)\n    return b""\n',
++      );
++    expect(await runBatch(page, 10)).toBe(10);
++  });
++
+   test("runtime-load failure names the cause, links the kit, and recovers", async ({
+     page,
+   }) => {
+diff --git a/package.json b/package.json
+index 8dba889..eb0f141 100644
+--- a/package.json
++++ b/package.json
+@@ -16,10 +16,10 @@
+     "build": "tsc --noEmit && vite build && node scripts/verify-build.mjs",
+     "test:e2e": "playwright test",
+     "test:a11y": "playwright test e2e/a11y.spec.ts",
+-    "test:claims": "playwright test e2e/claims.spec.ts",
++    "test:claims": "playwright test e2e/claims.spec.ts e2e/student-challenge.spec.ts",
+     "test:mutations": "node scripts/claim-mutations.mjs",
+     "test:challenge-mutation": "node scripts/challenge-mutations.mjs",
+-    "test:python": "python3 -m unittest discover -s python/tests -v",
++    "test:python": "cd python && python3 -m unittest discover -s tests -v",
+     "derive:challenge-fixture": "node scripts/derive-challenge-fixture.mjs",
+     "ci": "npm run format:check && npm run typecheck && npm run lint && npm run test:coverage && npm run build"
+   },
+diff --git a/python/README.md b/python/README.md
+index 4bdb19e..b5b89f4 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,18 +1,46 @@
+-# Dedup Vault Python kit
++# Dedup Vault: Python kit
+ 
+-Write `def recover(oracle) -> bytes:`. Each trial uniformly samples one exact 32-byte target from the committed eight-file public dictionary.
++This kit is the Dedup Vault Challenge on your own computer. You need Python 3.10 or newer and nothing else. Run every command below from this folder.
+ 
+-- `oracle.info(None)` may be called once and returns copied dictionary bytes, the mode and the logical evaluation budget.
+-- `oracle.test(candidate)` accepts exact dictionary members only and returns `match`, `no-match`, or the server mode’s explicit `rate-limited` refusal.
+-- Return the matched candidate bytes. Return `b""` when the budget ends without recovery.
+-- A blind candidate succeeds with probability `1/8`. Complete local enumeration succeeds with probability one; the fixed-order server solution succeeds on exactly `3/8` uniformly selected targets.
++## Start here
+ 
+-Run both modes and the tests from this directory:
++1. Open `starters/recover.py` in your editor. It is the same starter as on the page.
++2. Run it: `python3 run_game.py starters/recover.py`. It wins no game, because it always returns `b""`.
++3. Complete the `# TODO` and run it again, in both modes:
+ 
+ ```bash
+-python3 run_game.py solutions/enumerate.py --mode local-mle --trials 20
+-python3 run_game.py solutions/enumerate.py --mode server-aided --trials 80
+-python3 -m unittest discover -s tests -v
++python3 run_game.py starters/recover.py --mode local-mle
++python3 run_game.py starters/recover.py --mode server-aided --trials 200
+ ```
+ 
+-The native oracle mirrors the browser game’s public dictionary, budgets, status replies, exact checker and fresh uniform target sampling using only the Python standard library. The browser remains authoritative for the existing AES and RFC 9497 VOPRF computations; their secret values never cross the challenge bridge. The fixture independently reproduces the local MLE key derivation with Python `hashlib` over a 32-byte input, while the lab’s existing JavaScript vector tests cover AES-CTR and VOPRF internals.
++`--mode local-mle` (the default) is the page's "Local MLE: offline dictionary". `--mode server-aided` is the page's "Server-aided: three online guesses". `--trials` is the number of games, from 1 to 200 (default 20).
++
++## The game
++
++In message-locked encryption, the key is made from the file itself. So the same file always gives the same ciphertext, and a guess can be tested: encrypt it and compare.
++
++In each game the vault stores one of eight public files. Each file is exactly 32 bytes, and each has the same chance. Your program is `def recover(oracle) -> bytes:`. It may use:
++
++- `oracle.info(None)`: call it once. It returns `{"mode": ..., "dictionary": [8 files as bytes], "budget": n, "remaining": n}`.
++- `oracle.test(candidate)`: give it one file from the dictionary. It returns `{"status": "match" or "no-match", "remaining": n}`.
++
++Return the stored file (32 bytes) to win. Return `b""` if you did not find it.
++
++| Mode           | Keys                                                                    | Test calls                                                                      |
++| -------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
++| `local-mle`    | first128(SHA-256(P ∥ file)), where P is public: anyone can compute them | 8                                                                               |
++| `server-aided` | from a key server with a secret key (an RFC 9497 VOPRF on the page)     | 3 are answered; the 4th returns `"status": "rate-limited"`; a 5th ends the game |
++
++These things end the game as an error, never as a win, and stop the whole batch, even when your program catches the error: a second `info` call, `info` without `None`, a test call over the limit, a candidate that is not bytes or not in the dictionary, a return value that is not bytes or not 0 or 32 bytes long, an error in your program, or more than 4 seconds for one game.
++
++One blind guess wins 1 game in 8 in both modes. Work out before you run: how often does your program win in each mode? Can a program win more often than 3 in 8 in server-aided mode?
++
++## What is in the kit
++
++- `starters/recover.py`: the starter from the page.
++- `solutions/enumerate.py`: the worked solution from the page. Try it after your own attempt.
++- `run_game.py`: plays fresh games and prints the wins, the success rate and its Wilson 95% interval, as the page does. Your program runs in a separate Python process and gets an `oracle` with only `info` and `test`; the stored file stays in the `run_game.py` process.
++- `oracle.py`: the game, with the same rules, order of checks and texts (`fixtures/messages.json`) as the page. On the page, `test` really encrypts your guess (AES-128-CTR under the local key or the VOPRF key) and compares it with the stored ciphertext. The kit compares the files themselves. This gives the same answers, because equal files give equal ciphertexts.
++- `labkit/helpers.py`: the helpers that the page also gives you: `hex`, `xor`, `blocks`, `concat`, `equal`, `complement` and `fill`.
++- `fixtures/`: the eight files, the public value P, and one local key computed independently with Python's `hashlib`.
++- `tests/`: `python3 -m unittest discover -s tests` checks the kit against the page's rules.
+diff --git a/python/fixtures/messages.json b/python/fixtures/messages.json
+new file mode 100644
+index 0000000..da43383
+--- /dev/null
++++ b/python/fixtures/messages.json
+@@ -0,0 +1,17 @@
++{
++  "source": "Every text a student can see from this game. The page game (src/challenge/dictionary-recovery.ts) and the kit (python/oracle.py) both read this file; the last three texts are the shared game kit's own and are checked against the page by src/challenge/dictionary-recovery.test.ts.",
++  "infoArgument": "Call info(None).",
++  "testNotBytes": "test(candidate) requires bytes from the public dictionary.",
++  "testNotMember": "test(candidate) accepts only an exact member of the public dictionary.",
++  "returnNotBytes": "recover(oracle) must return bytes, not a list, text or number.",
++  "returnLength": "recover(oracle) must return one exact 32-byte dictionary value, or empty bytes when no value was recovered.",
++  "wonTitle": "Exact stored file recovered",
++  "lostTitle": "Stored file not recovered",
++  "wonDetail": "You returned the exact file that the vault stored in this game.",
++  "emptyDetail": "You returned empty bytes, so no file was recovered in this game.",
++  "wrongDetail": "You returned a file from the dictionary, but not the one that the vault stored in this game.",
++  "outsideDetail": "The 32 bytes that you returned are not one of the dictionary files.",
++  "ended": "This game has ended. Start a fresh game.",
++  "publicLimit": "This game allows at most 1 calls to its public helper oracles.",
++  "overBudget": "Over budget: this game allows {budget} oracle calls, and your program made call number {call} (oracle.test). The game ends as an error, never a win."
++}
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+index 53588e8..2b63801 100644
+--- a/python/labkit/__init__.py
++++ b/python/labkit/__init__.py
+@@ -1,3 +1 @@
+-from .helpers import blocks, complement, concat, equal, hex, xor
+-
+-__all__ = ["hex", "bytes", "xor", "blocks", "concat", "equal", "complement"]
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+index cbf15eb..553d55c 100644
+--- a/python/labkit/helpers.py
++++ b/python/labkit/helpers.py
+@@ -1,34 +1,100 @@
+-"""Small byte helpers kept in scope for every Crypto Lab starter."""
++"""Byte helpers for Crypto Lab adversaries written in Python.
+ 
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
+ 
+-def hex(value):
+-    return bytes(value).hex()
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
+ 
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
+ 
+-def xor(left, right):
+-    left, right = bytes(left), bytes(right)
+-    if len(left) != len(right):
+-        raise ValueError("xor inputs must have equal length")
+-    return bytes(a ^ b for a, b in zip(left, right))
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
+ 
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
+ 
+-def blocks(value, width):
+-    value = bytes(value)
+-    if not isinstance(width, int) or width <= 0:
+-        raise ValueError("block width must be a positive integer")
+-    return [value[index:index + width] for index in range(0, len(value), width)]
+ 
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
+ 
+-def concat(*values):
+-    return b"".join(bytes(value) for value in values)
+ 
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
+ 
+-def equal(left, right):
+-    return bytes(left) == bytes(right)
+ 
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
+ 
+-def complement(value):
+-    return bytes(byte ^ 0xFF for byte in bytes(value))
+ 
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
+ 
+-__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement"]
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index 4355149..b9bb72e 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,86 +1,135 @@
+-"""Native mirror of the Dedup Vault dictionary-recovery oracle."""
++"""The Dedup Vault Challenge game, in plain Python, for the take-home kit.
++
++It follows the page game (src/challenge/dictionary-recovery.ts) rule by rule:
++the same eight public files, the same budgets, the same checks in the same
++order and the same texts (fixtures/messages.json). Only the encryption is not
++repeated here. On the page, test(candidate) really encrypts your guess with
++AES-128-CTR under the local key or the VOPRF key and compares it with the
++stored ciphertext. The kit gives the same answer by comparing the files
++themselves, because equal files give equal ciphertexts and different files
++give different ones. The kit's test computes the local key with hashlib only
++to show the formula; see tests/test_kit.py for the fixture that checks it.
++
++You do not need to read this file to do the exercises. run_game.py keeps the
++game in its own process; your program never sees this object.
++"""
+ 
+ import hashlib
+ import json
+ import secrets
++from dataclasses import dataclass
+ from pathlib import Path
+ 
+-FIXTURE = json.loads((Path(__file__).parent / "fixtures/dictionary-game.json").read_text(encoding="utf-8"))
++HERE = Path(__file__).resolve().parent
++FIXTURE = json.loads((HERE / "fixtures" / "dictionary-game.json").read_text(encoding="utf-8"))
++MESSAGES = json.loads((HERE / "fixtures" / "messages.json").read_text(encoding="utf-8"))
++
++EXERCISES = ("local-mle", "server-aided")
+ DICTIONARY = tuple(candidate.encode("utf-8") for candidate in FIXTURE["dictionary"])
+ PUBLIC_PARAMETER = bytes.fromhex(FIXTURE["publicParameterHex"])
+-LOCAL_BUDGET = len(DICTIONARY)
+-SERVER_BUDGET = FIXTURE["serverBudget"]
++FILE_BYTES = 32
++LOCAL_BUDGET = len(DICTIONARY)          # 8 test calls in local mode
++SERVER_BUDGET = FIXTURE["serverBudget"]  # 3 answered test calls in server-aided mode
++SERVER_CALLS = SERVER_BUDGET + 1        # the 4th call is answered "rate-limited"
++PUBLIC_LIMIT = 1                        # info(None) may be called once
+ 
+ 
+ class GameError(Exception):
+-    pass
++    """A broken rule. The game ends as an error, never as a win or a loss."""
++
++
++@dataclass(frozen=True)
++class Outcome:
++    won: bool
++    title: str
++    detail: str
+ 
+ 
+ def local_data_key(file_bytes):
++    """first128(SHA-256(P || file)): the local message-locked key."""
+     return hashlib.sha256(PUBLIC_PARAMETER + bytes(file_bytes)).digest()[:16]
+ 
+ 
+ class RecoveryGame:
++    """One game: a fresh stored file, drawn with the secrets module."""
++
+     def __init__(self, mode="local-mle", target_index=None):
+-        if mode not in ("local-mle", "server-aided"):
+-            raise GameError("mode must be local-mle or server-aided")
+-        self.mode = mode
+-        self.target_index = secrets.randbelow(len(DICTIONARY)) if target_index is None else target_index
+-        if type(self.target_index) is not int or not 0 <= self.target_index < len(DICTIONARY):
+-            raise GameError("invalid target index")
+-        self.target = DICTIONARY[self.target_index]
+-        self.budget = LOCAL_BUDGET if mode == "local-mle" else SERVER_BUDGET
+-        self._info_calls = 0
+-        self._test_calls = 0
+-        self._closed = False
+-        self._failure = None
+-
+-    def _check(self):
+-        if self._failure is not None:
+-            raise self._failure
+-        if self._closed:
+-            raise GameError("this game has ended")
+-
+-    def _fail(self, message):
+-        self._failure = GameError(message)
+-        raise self._failure
++        if mode not in EXERCISES:
++            raise ValueError(f"mode must be one of {', '.join(EXERCISES)}")
++        self._mode = mode
++        self._target_index = secrets.randbelow(len(DICTIONARY)) if target_index is None else target_index
++        if type(self._target_index) is not int or not 0 <= self._target_index < len(DICTIONARY):
++            raise ValueError("invalid target index")
++        self._target = DICTIONARY[self._target_index]
++        self._budget = LOCAL_BUDGET if mode == "local-mle" else SERVER_BUDGET
++        self._calls = SERVER_CALLS if mode == "server-aided" else LOCAL_BUDGET
++        self._counted = 0
++        self._uncounted = 0
++        self._evaluated = 0
++        self._ended = False
++
++    # The two oracle methods, in the page's order of checks: an ended game,
++    # then the call limit, then the argument.
+ 
+     def info(self, argument):
+-        self._check()
++        self._open()
++        self._uncounted += 1
++        if self._uncounted > PUBLIC_LIMIT:
++            self._stop(MESSAGES["publicLimit"])
+         if argument is not None:
+-            self._fail("call info(None)")
+-        self._info_calls += 1
+-        if self._info_calls > 1:
+-            self._fail("info may be called once")
+-        return {"mode": self.mode, "dictionary": list(DICTIONARY), "budget": self.budget, "remaining": self.budget}
++            self._stop(MESSAGES["infoArgument"])
++        return {
++            "mode": self._mode,
++            "dictionary": list(DICTIONARY),
++            "budget": self._budget,
++            "remaining": self._budget,
++        }
+ 
+     def test(self, candidate):
+-        self._check()
++        self._open()
++        self._counted += 1
++        if self._counted > self._calls:
++            self._stop(MESSAGES["overBudget"].format(budget=self._calls, call=self._counted))
+         if type(candidate) is not bytes:
+-            self._fail("test(candidate) requires bytes from the public dictionary")
++            self._stop(MESSAGES["testNotBytes"])
+         if candidate not in DICTIONARY:
+-            self._fail("test(candidate) accepts only a public dictionary member")
+-        self._test_calls += 1
+-        if self.mode == "server-aided" and self._test_calls > SERVER_BUDGET:
+-            if self._test_calls == SERVER_BUDGET + 1:
+-                return {"status": "rate-limited", "remaining": 0}
+-            self._fail("server test call exceeds the refusal boundary")
+-        if self.mode == "local-mle" and self._test_calls > LOCAL_BUDGET:
+-            self._fail("local test call exceeds the dictionary budget")
++            self._stop(MESSAGES["testNotMember"])
++        if self._mode == "server-aided" and self._evaluated >= SERVER_BUDGET:
++            # The key server refuses before it evaluates anything.
++            return {"status": "rate-limited", "remaining": 0}
++        self._evaluated += 1
+         return {
+-            "status": "match" if candidate == self.target else "no-match",
+-            "remaining": max(0, self.budget - self._test_calls),
++            "status": "match" if candidate == self._target else "no-match",
++            "remaining": max(0, self._budget - self._evaluated),
+         }
+ 
+     def finish(self, answer):
+-        self._check()
++        """Judge the returned value. A wrong type or length is an error, not a loss."""
++        self._open()
+         if type(answer) is not bytes:
+-            self._fail("recover(oracle) must return bytes")
+-        if len(answer) not in (0, 32):
+-            self._fail("return one 32-byte dictionary value or empty bytes")
+-        self._closed = True
+-        return answer in DICTIONARY and answer == self.target
++            self._stop(MESSAGES["returnNotBytes"])
++        if len(answer) not in (0, FILE_BYTES):
++            self._stop(MESSAGES["returnLength"])
++        self._ended = True
++        if answer == self._target:
++            return Outcome(True, MESSAGES["wonTitle"], MESSAGES["wonDetail"])
++        if len(answer) == 0:
++            detail = MESSAGES["emptyDetail"]
++        elif answer in DICTIONARY:
++            detail = MESSAGES["wrongDetail"]
++        else:
++            detail = MESSAGES["outsideDetail"]
++        return Outcome(False, MESSAGES["lostTitle"], detail)
++
++    def _open(self):
++        if self._ended:
++            raise GameError(MESSAGES["ended"])
++
++    def _stop(self, message):
++        self._ended = True
++        raise GameError(message)
+ 
+ 
+ def create_game(mode="local-mle", target_index=None):
++    """A fresh game. target_index is only for tests; leave it out to draw the file at random."""
+     return RecoveryGame(mode, target_index)
+diff --git a/python/run_game.py b/python/run_game.py
+index 7f2ce18..5d9455f 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,59 +1,383 @@
+ #!/usr/bin/env python3
+-"""Run a Python dictionary-recovery program against fresh teaching games."""
++"""Play the Dedup Vault Challenge on your own computer and count the wins.
+ 
+-import argparse
++    python run_game.py starters/recover.py
++    python run_game.py solutions/enumerate.py --mode local-mle --trials 20
++    python run_game.py solutions/enumerate.py --mode server-aided --trials 200
++
++--mode local-mle (the default) is the page's "Local MLE: offline dictionary".
++--mode server-aided is the page's "Server-aided: three online guesses".
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with two methods, info and test, and nothing else: the stored file
++stays in this process. Each game may take at most 4 seconds. The first broken
++rule ends the game and the whole batch, even when your program catches the
++error, and it is never counted as a loss.
++"""
++
++import json
+ import math
++import os
+ import sys
++import time
+ from pathlib import Path
+ 
+-from labkit import helpers
+-from oracle import create_game
++if sys.argv[1:] != ["--child"]:  # only this process needs them; your program's process starts faster
++    import queue
++    import subprocess
++    import threading
++
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 200          # as on the page
++METHODS = ("info", "test")
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++            except BaseException as error:
++                # A value that cannot be sent ends the game, even when your program catches it.
++                failures.append(error)
++                raise
++            return decode(reply["value"])
++
++        class Oracle:
++            """Your view of the game: info and test, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
+ 
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
+ 
+-def load_program(path):
+-    source = Path(path).read_text(encoding="utf-8")
+-    code = compile(source, str(path), "exec")
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
+ 
+-    def instantiate(game):
+-        namespace = {"__name__": "__student__"}
+-        namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
+-        exec(code, namespace)
+-        program = namespace.get("recover")
+-        if not callable(program):
+-            raise SystemExit(f"{path}: define def recover(oracle) -> bytes:")
+-        return lambda: program(game)
++                return call
+ 
+-    return instantiate
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def recover(oracle) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                import asyncio
+ 
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle call before returning your result.")
++            if result is None:
++                raise StudentError(f"{entry}(oracle) finished without returning anything. End it with return candidate or return b\"\".")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
+ 
+-def wilson(successes, trials):
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++def encode_reply(value):
++    if isinstance(value, bytes):
++        return {"__bytes__": value.hex()}
++    if isinstance(value, list):
++        return [encode_reply(item) for item in value]
++    if isinstance(value, dict):
++        return {key: encode_reply(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return candidate or b\"\" instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query" and message.get("method") in METHODS:
++                try:
++                    reply = getattr(game, message["method"])(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                self._send({"type": "reply", "value": encode_reply(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
+     z = 1.959963984540054
+-    rate = successes / trials
++    rate = wins / trials
+     scale = 1 + z * z / trials
+     center = (rate + z * z / (2 * trials)) / scale
+     radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
+     return center - radius, center + radius
+ 
+ 
++def summary(mode, outcomes):
++    """The page's numbers for one complete batch, as lines of text."""
++    trials = len(outcomes)
++    wins = sum(outcome.won for outcome in outcomes)
++    low, high = wilson(wins, trials)
++    return [
++        f"{mode}: {wins}/{trials} wins, success rate {100 * wins / trials:.2f}%",
++        f"Wilson 95% interval for the success rate: {100 * low:.2f}% to {100 * high:.2f}%",
++        "A sample is not a proof. Compare it with your own calculation.",
++    ]
++
++
+ def main(argv=None):
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("program")
+-    parser.add_argument("--mode", choices=("local-mle", "server-aided"), default="local-mle")
+-    parser.add_argument("--trials", type=int, default=20)
++    import argparse
++
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, help="the Python file with def recover(oracle) -> bytes:")
++    parser.add_argument("--mode", choices=lab.EXERCISES, default="local-mle",
++                        help="local-mle (default) or server-aided")
++    parser.add_argument("--trials", type=int, default=20, help="how many fresh games to play (default 20)")
+     args = parser.parse_args(argv)
+-    if not 1 <= args.trials <= 200:
+-        raise SystemExit("--trials must be between 1 and 200")
+-    instantiate = load_program(args.program)
+-    wins = 0
+-    for _ in range(args.trials):
+-        game = create_game(args.mode)
+-        wins += int(game.finish(instantiate(game)()))
+-    low, high = wilson(wins, args.trials)
+-    print(f"{wins}/{args.trials} exact file recoveries; success {wins / args.trials:.4f}")
+-    print(f"Wilson 95% success interval {low:.4f} to {high:.4f}")
+-    print("Blind-candidate baseline is 1/8; fixed-order server enumeration predicts 3/8.")
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = args.program.read_text(encoding="utf-8")
++
++    outcomes = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game(args.mode))
++                outcomes.append(outcome)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {len(outcomes) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(outcomes)} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    for line in summary(args.mode, outcomes):
++        print(line)
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/enumerate.py b/python/solutions/enumerate.py
+index 000c93c..30518bd 100644
+--- a/python/solutions/enumerate.py
++++ b/python/solutions/enumerate.py
+@@ -1,9 +1,12 @@
+ def recover(oracle) -> bytes:
+     info = oracle.info(None)
+-    for candidate in info["dictionary"][:info["budget"]]:
+-        result = oracle.test(candidate)
+-        if result["status"] == "match":
++    files = info["dictionary"]
++    budget = info["budget"]
++    # Equal files give equal ciphertexts,
++    # so "match" means: this is the file.
++    for candidate in files[:budget]:
++        reply = oracle.test(candidate)
++        if reply["status"] == "match":
+             return candidate
+-        if result["status"] == "rate-limited":
+-            break
++    # Every allowed test said "no-match".
+     return b""
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index 75b4375..e70b478 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,7 +1,9 @@
+ def recover(oracle) -> bytes:
+     info = oracle.info(None)
++    # 8 public files, 32 bytes each
+     dictionary = info["dictionary"]
++    # how many test calls you may make
+     budget = info["budget"]
+-    # TODO: test candidates from the public dictionary within the budget.
+-    _ = (dictionary, budget)
+-    return b""
++    # TODO: find the stored file with
++    # oracle.test(candidate).
++    return b""  # b"" means: not found
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index bf121ee..e6c873d 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -1,56 +1,309 @@
++"""Tests of the take-home kit: the same game, rules, refusals and results as the page.
++
++Run them from the kit folder with:  python -m unittest discover -s tests
++"""
++
++import collections
++import hashlib
+ import json
++import os
++import subprocess
+ import sys
++import tempfile
+ import unittest
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
+-from oracle import DICTIONARY, GameError, PUBLIC_PARAMETER, SERVER_BUDGET, create_game, local_data_key
+-from run_game import load_program
+-
+-
+-class KitTests(unittest.TestCase):
+-    @classmethod
+-    def setUpClass(cls):
+-        cls.fixture = json.loads((ROOT / "fixtures/dictionary-game.json").read_text(encoding="utf-8"))
+-        cls.solution = staticmethod(load_program(ROOT / "solutions/enumerate.py"))
+-
+-    def test_standard_library_hash_reproduces_the_local_fixture(self):
+-        target = DICTIONARY[self.fixture["localTargetIndex"]]
+-        self.assertEqual(PUBLIC_PARAMETER.hex(), self.fixture["publicParameterHex"])
+-        self.assertEqual(local_data_key(target).hex(), self.fixture["localDataKeyHex"])
+-        self.assertEqual([candidate.decode("utf-8") for candidate in DICTIONARY], self.fixture["dictionary"])
+-
+-    def test_solution_recovers_every_local_target(self):
+-        wins = 0
+-        for index in range(len(DICTIONARY)):
+-            game = create_game("local-mle", index)
+-            wins += int(game.finish(self.solution(game)()))
+-        self.assertEqual(wins, 8)
+-
+-    def test_solution_recovers_exactly_three_server_targets(self):
+-        wins = 0
+-        for index in range(len(DICTIONARY)):
+-            game = create_game("server-aided", index)
+-            wins += int(game.finish(self.solution(game)()))
+-        self.assertEqual(wins, SERVER_BUDGET)
+-
+-    def test_starter_returns_the_explicit_no_recovery_sentinel(self):
+-        starter = load_program(ROOT / "starters/recover.py")
++import oracle as lab  # noqa: E402
++import run_game  # noqa: E402
++from oracle import DICTIONARY, GameError, RecoveryGame, create_game  # noqa: E402
++
++FIXTURE = json.loads((ROOT / "fixtures" / "dictionary-game.json").read_text(encoding="utf-8"))
++MESSAGES = json.loads((ROOT / "fixtures" / "messages.json").read_text(encoding="utf-8"))
++SOLUTION = (ROOT / "solutions" / "enumerate.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters" / "recover.py").read_text(encoding="utf-8")
++
++
++def program(body):
++    return "def recover(oracle) -> bytes:\n" + "".join(f"    {line}\n" for line in body.splitlines())
++
++
++def play(source, game, time_limit=run_game.TIME_LIMIT):
++    with run_game.Runner(source, time_limit) as runner:
++        return runner.play(game)
++
++
++def stopped(source, game, time_limit=run_game.TIME_LIMIT):
++    try:
++        play(source, game, time_limit)
++    except run_game.GameStopped as stop:
++        return str(stop)
++    raise AssertionError("the game should have stopped")
++
++
++def refused(call):
++    try:
++        call()
++    except GameError as error:
++        return str(error)
++    raise AssertionError("the call should have been refused")
++
++
++def wins(source, mode):
++    """Wins over the eight possible stored files, one game each, in one batch."""
++    with run_game.Runner(source) as runner:
++        return sum(runner.play(create_game(mode, index)).won for index in range(len(DICTIONARY)))
++
++
++BLIND = program('return oracle.info(None)["dictionary"][0]')
++GUESS_AFTER_THREE = program(
++    'files = oracle.info(None)["dictionary"]\n'
++    "for candidate in files[:3]:\n"
++    '    if oracle.test(candidate)["status"] == "match":\n'
++    "        return candidate\n"
++    "return files[3]"
++)
++
++
++class GameRules(unittest.TestCase):
++    def test_constants_match_the_page(self):
++        self.assertEqual(lab.EXERCISES, ("local-mle", "server-aided"))
++        self.assertEqual((lab.LOCAL_BUDGET, lab.SERVER_BUDGET, lab.SERVER_CALLS, lab.PUBLIC_LIMIT), (8, 3, 4, 1))
++        self.assertEqual(len(set(DICTIONARY)), 8)
++        self.assertTrue(all(type(item) is bytes and len(item) == 32 for item in DICTIONARY))
++        self.assertEqual(run_game.TIME_LIMIT, 4.0)
++        self.assertEqual(run_game.MAX_TRIALS, 200)
++
++    def test_fixture_is_reproduced_with_hashlib(self):
++        self.assertEqual([item.decode("utf-8") for item in DICTIONARY], FIXTURE["dictionary"])
++        self.assertEqual(lab.PUBLIC_PARAMETER, b"Dedup Vault v1\x00\x01")
++        target = DICTIONARY[FIXTURE["localTargetIndex"]]
++        expected = hashlib.sha256(bytes.fromhex(FIXTURE["publicParameterHex"]) + target).hexdigest()[:32]
++        self.assertEqual(expected, FIXTURE["localDataKeyHex"])
++        self.assertEqual(lab.local_data_key(target).hex(), FIXTURE["localDataKeyHex"])
++        game = create_game("local-mle", FIXTURE["localTargetIndex"])
++        game.info(None)
++        self.assertEqual([game.test(item)["status"] for item in DICTIONARY], FIXTURE["localStatuses"])
++
++    def test_info_discloses_only_public_values(self):
++        for mode, budget in (("local-mle", 8), ("server-aided", 3)):
++            info = create_game(mode, 4).info(None)
++            self.assertEqual(info, {"mode": mode, "dictionary": list(DICTIONARY), "budget": budget, "remaining": budget})
++
++    def test_info_once_and_only_with_none(self):
++        twice = create_game("local-mle", 0)
++        twice.info(None)
++        self.assertEqual(refused(lambda: twice.info(None)), MESSAGES["publicLimit"])
++        self.assertEqual(refused(lambda: twice.test(DICTIONARY[0])), MESSAGES["ended"])
++        for argument in ([], "None", 0, b""):
++            game = create_game("local-mle", 0)
++            self.assertEqual(refused(lambda: game.info(argument)), MESSAGES["infoArgument"], argument)
++
++    def test_local_mode_answers_eight_tests_then_refuses(self):
+         game = create_game("local-mle", 5)
+-        self.assertFalse(game.finish(starter(game)()))
+-
+-    def test_limits_schema_and_sticky_errors_fail_closed(self):
+-        bad = create_game("local-mle", 0)
+-        with self.assertRaisesRegex(GameError, "public dictionary"):
+-            bad.test(b"x" * 32)
+-        with self.assertRaises(GameError):
+-            bad.finish(DICTIONARY[0])
+-        for answer in ([1, 2], bytearray(DICTIONARY[0]), b"x", b"x" * 31):
+-            fresh = create_game("local-mle", 0)
+-            with self.assertRaises(GameError):
+-                fresh.finish(answer)
++        replies = [game.test(item) for item in DICTIONARY]
++        self.assertEqual([reply["status"] for reply in replies], FIXTURE["localStatuses"])
++        self.assertEqual([reply["remaining"] for reply in replies], [7, 6, 5, 4, 3, 2, 1, 0])
++        self.assertEqual(refused(lambda: game.test(DICTIONARY[5])), MESSAGES["overBudget"].format(budget=8, call=9))
++        self.assertEqual(
++            MESSAGES["overBudget"].format(budget=8, call=9),
++            "Over budget: this game allows 8 oracle calls, and your program made call number 9 (oracle.test). The game ends as an error, never a win.",
++        )
++
++    def test_server_mode_answers_three_then_rate_limited_then_refuses(self):
++        game = create_game("server-aided", 7)
++        self.assertEqual([game.test(item) for item in DICTIONARY[:3]], [
++            {"status": "no-match", "remaining": 2},
++            {"status": "no-match", "remaining": 1},
++            {"status": "no-match", "remaining": 0},
++        ])
++        self.assertEqual(game.test(DICTIONARY[7]), {"status": "rate-limited", "remaining": 0})
++        self.assertEqual(refused(lambda: game.test(DICTIONARY[7])), MESSAGES["overBudget"].format(budget=4, call=5))
++        early = create_game("server-aided", 1)
++        self.assertEqual(early.test(DICTIONARY[1]), {"status": "match", "remaining": 2})
++
++    def test_argument_rules_in_the_page_order(self):
++        for argument in ("text", list(DICTIONARY[0]), bytearray(DICTIONARY[0]), True, None, [DICTIONARY[0]]):
++            game = create_game("local-mle", 0)
++            self.assertEqual(refused(lambda: game.test(argument)), MESSAGES["testNotBytes"], argument)
++        for argument in (b"x" * 32, DICTIONARY[0][:31], DICTIONARY[0] + b" ", b""):
++            game = create_game("server-aided", 0)
++            self.assertEqual(refused(lambda: game.test(argument)), MESSAGES["testNotMember"], argument)
++        late = create_game("local-mle", 0)
++        for item in DICTIONARY:
++            late.test(item)
++        self.assertEqual(refused(lambda: late.test("text")), MESSAGES["overBudget"].format(budget=8, call=9))
++        refused_server = create_game("server-aided", 0)
++        for item in DICTIONARY[:3]:
++            refused_server.test(item)
++        self.assertEqual(refused(lambda: refused_server.test(b"x" * 32)), MESSAGES["testNotMember"])
++
++    def test_answers(self):
++        target = DICTIONARY[2]
++        cases = [
++            (target, True, "wonTitle", "wonDetail"),
++            (b"", False, "lostTitle", "emptyDetail"),
++            (DICTIONARY[3], False, "lostTitle", "wrongDetail"),
++            (b"y" * 32, False, "lostTitle", "outsideDetail"),
++        ]
++        for answer, won, title, detail in cases:
++            outcome = create_game("local-mle", 2).finish(answer)
++            self.assertEqual((outcome.won, outcome.title, outcome.detail), (won, MESSAGES[title], MESSAGES[detail]))
++        for answer in ("text", [target], bytearray(target), 1, None, True, (target,)):
++            self.assertEqual(refused(lambda: create_game("local-mle", 2).finish(answer)), MESSAGES["returnNotBytes"], answer)
++        for answer in (b"x", target[:31], target + b" "):
++            self.assertEqual(refused(lambda: create_game("local-mle", 2).finish(answer)), MESSAGES["returnLength"], answer)
++        done = create_game("local-mle", 2)
++        done.finish(target)
++        self.assertEqual(refused(lambda: done.finish(target)), MESSAGES["ended"])
++        self.assertEqual(refused(lambda: done.test(target)), MESSAGES["ended"])
++
++    def test_fresh_uniform_target_in_every_game(self):
++        counts = collections.Counter(create_game("local-mle")._target_index for _ in range(800))
++        self.assertEqual(set(counts), set(range(8)))
++        self.assertTrue(all(60 <= count <= 140 for count in counts.values()), counts)
++        with self.assertRaises(ValueError):
++            create_game("local", 0)
++        with self.assertRaises(ValueError):
++            create_game("local-mle", 8)
++
++
++class ProgramRuns(unittest.TestCase):
++    def test_solution_starter_and_baselines(self):
++        self.assertEqual(wins(SOLUTION, "local-mle"), 8)
++        self.assertEqual(wins(SOLUTION, "server-aided"), 3)
++        self.assertIn("# TODO", STARTER)
++        self.assertNotIn("oracle.test(", STARTER.replace("# oracle.test(candidate).", ""))
++        self.assertEqual(wins(STARTER, "local-mle"), 0)
++        self.assertEqual(wins(STARTER, "server-aided"), 0)
++        self.assertEqual(wins(BLIND, "local-mle"), 1)
++        self.assertEqual(wins(BLIND, "server-aided"), 1)
++        self.assertEqual(wins(GUESS_AFTER_THREE, "server-aided"), 4)
++
++    def test_the_program_gets_only_info_and_test(self):
++        for body, message in [
++            ("return oracle._target", "The oracle has no method '_target'. This game offers: info, test."),
++            ("return oracle.finish(b'')", "The oracle has no method 'finish'. This game offers: info, test."),
++            ("oracle._evaluated = 0\nreturn b''", "The oracle is read-only."),
++        ]:
++            self.assertTrue(stopped(program(body), create_game("server-aided", 0)).endswith(message))
++
++    def test_the_game_is_not_in_the_program_process(self):
++        search = (
++            "import gc, sys\n"
++            "def game_like(value):\n"
++            "    if type(value).__name__ == 'RecoveryGame':\n"
++            "        return True\n"
++            "    return isinstance(value, dict) and isinstance(value.get('_target'), bytes) and isinstance(value.get('_target_index'), int)\n"
++            "def recover(oracle) -> bytes:\n"
++            "    for value in gc.get_objects():\n"
++            "        if game_like(value):\n"
++            "            return value['_target'] if isinstance(value, dict) else value._target\n"
++            "    frame = sys._getframe()\n"
++            "    while frame is not None:\n"
++            "        for value in frame.f_locals.values():\n"
++            "            if game_like(value) or game_like(getattr(value, '__dict__', None)):\n"
++            "                return value._target\n"
++            "        frame = frame.f_back\n"
++            "    return b''\n"
++        )
++        with run_game.Runner(search) as runner:
++            for index in range(8):
++                outcome = runner.play(create_game("server-aided", index))
++                self.assertEqual(outcome.detail, MESSAGES["emptyDetail"])
++        # The same search does find a game that lives in its own process.
++        namespace = {}
++        exec(compile(search, "<search>", "exec"), namespace)
++        here = RecoveryGame("local-mle", 6)
++        self.assertIn(namespace["recover"](None), DICTIONARY)
++        del here
++
++    def test_page_conversions(self):
++        found = (
++            "for candidate in oracle.info(None)['dictionary']:\n"
++            "    if oracle.test({wrap}(candidate))['status'] == 'match':\n"
++            "        return {wrap}(candidate)\n"
++            "return b''"
++        )
++        for wrap in ("bytearray", "memoryview", "bytes"):
++            self.assertTrue(play(program(found.format(wrap=wrap)), create_game("local-mle", 6)).won, wrap)
++        self.assertEqual(stopped(program("oracle.info(None)\noracle.test(tuple(b'abc'))"), create_game("local-mle", 0)), MESSAGES["testNotBytes"])
++        self.assertEqual(stopped(program("return (b'', b'')"), create_game("local-mle", 0)), MESSAGES["returnNotBytes"])
++        self.assertEqual(stopped(program("return True"), create_game("local-mle", 0)), MESSAGES["returnNotBytes"])
++
++    def test_refusals_end_the_game_even_when_caught(self):
++        cases = [
++            ("try:\n    oracle.test(b'x' * 32)\nexcept Exception:\n    pass\n", MESSAGES["testNotMember"]),
++            ("try:\n    oracle.info()\nexcept Exception:\n    pass\n", MESSAGES["infoArgument"]),
++            ("oracle.info(None)\ntry:\n    oracle.info(None)\nexcept Exception:\n    pass\n", MESSAGES["publicLimit"]),
++            ("for c in DICT * 2:\n    try:\n        oracle.test(c)\n    except Exception:\n        pass\n", MESSAGES["overBudget"].format(budget=8, call=9)),
++            ("oracle.test(DICT[0], DICT[1])\n", MESSAGES["testNotBytes"]),
++            ("try:\n    oracle.test([2 ** 60])\nexcept Exception:\n    pass\n", "is too large to send"),
++        ]
++        prefix = "DICT = " + repr(list(DICTIONARY)) + "\n"
++        for body, message in cases:
++            source = prefix + program(body + "return DICT[3]")
++            self.assertIn(message, stopped(source, create_game("local-mle", 3)), body)
++        for body, message in [
++            ("pass", "finished without returning anything"),
++            ("return 'text'", MESSAGES["returnNotBytes"]),
++            ("return b'x'", MESSAGES["returnLength"]),
++            ("raise ValueError('student test failure')", "Line 2: ValueError: student test failure"),
++            ("raise SystemExit(0)", "SystemExit"),
++        ]:
++            self.assertIn(message, stopped(program(body), create_game("local-mle", 0)), body)
++
++    def test_async_programs_must_await(self):
++        awaited = (
++            "async def recover(oracle) -> bytes:\n"
++            "    info = await oracle.info(None)\n"
++            "    for candidate in info['dictionary']:\n"
++            "        if (await oracle.test(candidate))['status'] == 'match':\n"
++            "            return candidate\n"
++        )
++        self.assertTrue(play(awaited, create_game("local-mle", 4)).won)
++        forgot = "async def recover(oracle) -> bytes:\n    oracle.info(None)\n    return b''\n"
++        self.assertIn("Await every oracle call", stopped(forgot, create_game("local-mle", 4)))
++
++    def test_time_limit(self):
++        self.assertIn("took longer than 0.5 seconds", stopped(program("while True:\n    pass"), create_game(), time_limit=0.5))
++
++    def test_summary(self):
++        outcomes = [create_game("local-mle", 0).finish(answer) for answer in (DICTIONARY[0], DICTIONARY[0], b"", DICTIONARY[1])]
++        lines = run_game.summary("local-mle", outcomes)
++        self.assertEqual(lines[0], "local-mle: 2/4 wins, success rate 50.00%")
++        self.assertEqual(lines[1], "Wilson 95% interval for the success rate: 15.00% to 85.00%")
++
++    def test_run_game_as_a_command(self):
++        def command(*arguments):
++            return subprocess.run(
++                [sys.executable, str(ROOT / "run_game.py"), *arguments],
++                capture_output=True, text=True, cwd=tempfile.gettempdir(), timeout=120,
++                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
++            )
++
++        solution = str(ROOT / "solutions" / "enumerate.py")
++        local = command(solution, "--trials", "12")
++        self.assertEqual(local.returncode, 0, local.stderr)
++        self.assertIn("local-mle: 12/12 wins, success rate 100.00%", local.stdout)
++        self.assertEqual(local.stdout.count("WIN "), 12)
++        server = command(solution, "--mode", "server-aided", "--trials", "200")
++        self.assertEqual(server.returncode, 0, server.stderr)
++        self.assertRegex(server.stdout, r"server-aided: \d+/200 wins")
++        starter = command(str(ROOT / "starters" / "recover.py"), "--mode", "server-aided", "--trials", "5")
++        self.assertIn("server-aided: 0/5 wins, success rate 0.00%", starter.stdout)
++        with tempfile.TemporaryDirectory() as folder:
++            cheat = Path(folder) / "cheat.py"
++            cheat.write_text(program("return oracle._target"), encoding="utf-8")
++            refused_run = command(str(cheat), "--trials", "3")
++        self.assertEqual(refused_run.returncode, 1)
++        self.assertIn("game 1 stopped: Line 2: AttributeError: The oracle has no method '_target'", refused_run.stdout)
++        self.assertIn("never counted as a loss", refused_run.stdout)
++        self.assertNotEqual(command(solution, "--trials", "0").returncode, 0)
++        self.assertNotEqual(command(solution, "--trials", "201").returncode, 0)
++        self.assertNotEqual(command(solution, "--mode", "local").returncode, 0)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/scripts/challenge-mutations.mjs b/scripts/challenge-mutations.mjs
+index a469a74..86e40cc 100644
+--- a/scripts/challenge-mutations.mjs
++++ b/scripts/challenge-mutations.mjs
+@@ -53,6 +53,79 @@ const cases = [
+     after: "const won = returnedCandidate || exactTarget;",
+     owner: "accepts only the exact returned dictionary bytes",
+   },
++  {
++    name: "local game answers a ninth test call",
++    before:
++      'budget: mode === "local-mle" ? LOCAL_BUDGET : SERVER_REFUSAL_CALL,',
++    after:
++      'budget: mode === "local-mle" ? LOCAL_BUDGET + 1 : SERVER_REFUSAL_CALL,',
++    owner: "refuses a ninth local test call as an error, never a win",
++  },
++  {
++    name: "server game answers a fifth test call",
++    before: "const SERVER_REFUSAL_CALL = SERVER_BUDGET + 1;",
++    after: "const SERVER_REFUSAL_CALL = SERVER_BUDGET + 2;",
++    owner:
++      "fails closed on nonmembers, wrong return schemas and excess server queries",
++  },
++  {
++    name: "info may be called twice",
++    before: "publicLimit: 1,",
++    after: "publicLimit: 2,",
++    owner: "info answers once, only to None, and discloses only public values",
++  },
++  {
++    name: "info accepts an argument other than None",
++    before:
++      "if (argument !== null) throw new TypeError(messages.infoArgument);",
++    after:
++      "if (argument === undefined) throw new TypeError(messages.infoArgument);",
++    owner: "info answers once, only to None, and discloses only public values",
++  },
++  {
++    name: "info discloses the stored file",
++    before: "mode,\n            dictionary: CANDIDATE_BYTES.map(copyBytes),",
++    after:
++      "mode,\n            stored: copyBytes(target),\n            dictionary: CANDIDATE_BYTES.map(copyBytes),",
++    owner: "info answers once, only to None, and discloses only public values",
++  },
++  {
++    name: "test accepts a plain array of byte values",
++    before:
++      "if (!(argument instanceof Uint8Array)) {\n            throw new TypeError(messages.testNotBytes);",
++    after:
++      "if (Array.isArray(argument)) argument = Uint8Array.from(argument);\n          if (!(argument instanceof Uint8Array)) {\n            throw new TypeError(messages.testNotBytes);",
++    owner: "refuses arrays, text and non-members before any evaluation",
++  },
++  {
++    name: "returned arrays are judged as bytes",
++    before:
++      "if (!(raw instanceof Uint8Array)) {\n    throw new TypeError(messages.returnNotBytes);\n  }\n  if (raw.length !== 0 && raw.length !== 32) {\n    throw new TypeError(messages.returnLength);\n  }\n  return raw.slice();",
++    after:
++      "if (!(raw instanceof Uint8Array) && !Array.isArray(raw)) {\n    throw new TypeError(messages.returnNotBytes);\n  }\n  if (raw.length !== 0 && raw.length !== 32) {\n    throw new TypeError(messages.returnLength);\n  }\n  return Uint8Array.from(raw as ArrayLike<number>);",
++    owner:
++      "fails closed on nonmembers, wrong return schemas and excess server queries",
++  },
++  {
++    name: "returned bytes of any short length are judged",
++    before: "if (raw.length !== 0 && raw.length !== 32) {",
++    after: "if (raw.length > 32) {",
++    owner:
++      "fails closed on nonmembers, wrong return schemas and excess server queries",
++  },
++  {
++    name: "the stored file is always the first one",
++    before: "if (word < ceiling) return word % limit;",
++    after: "if (word < ceiling) return 0;",
++    owner:
++      "draws a fresh uniform target with crypto.getRandomValues in every game",
++  },
++  {
++    name: "a wrong dictionary file gets the wrong explanation",
++    before: "? messages.wrongDetail",
++    after: "? messages.outsideDetail",
++    owner: "explains every result in its own words",
++  },
+ ];
+ 
+ function run(command, args, timeout = 300_000) {
+diff --git a/src/challenge/dictionary-recovery.test.ts b/src/challenge/dictionary-recovery.test.ts
+index 440bf44..1331981 100644
+--- a/src/challenge/dictionary-recovery.test.ts
++++ b/src/challenge/dictionary-recovery.test.ts
+@@ -1,6 +1,7 @@
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
+ 
+ import fixture from "../../python/fixtures/dictionary-game.json";
++import messages from "../../python/fixtures/messages.json";
+ import starterFile from "../../python/starters/recover.py?raw";
+ import solutionFile from "../../python/solutions/enumerate.py?raw";
+ import { deriveLocalDataKey, publicParameter } from "../crypto/aes";
+@@ -38,6 +39,19 @@ async function enumerate(mode: "local-mle" | "server-aided", target: number) {
+   return game.finish(game.parseResult(answer));
+ }
+ 
++/** The index of the stored file in one game made with the page's own random source. */
++async function enumerateFresh(): Promise<number> {
++  const game = createDictionaryRecoveryGame("local-mle");
++  for (const [index, candidate] of dictionaryCandidates().entries()) {
++    const reply = (await game.oracles.test(candidate)) as { status: string };
++    if (reply.status === "match") {
++      await game.finish(game.parseResult(candidate));
++      return index;
++    }
++  }
++  throw new Error("no file matched");
++}
++
+ describe("Dedup Vault dictionary recovery Challenge", () => {
+   it("reproduces the independent local-MLE fixture and public dictionary", () => {
+     expect(bytesToHex(publicParameter())).toBe(fixture.publicParameterHex);
+@@ -51,6 +65,7 @@ describe("Dedup Vault dictionary recovery Challenge", () => {
+       fixture.localDataKeyHex,
+     );
+     expect(target).toHaveLength(32);
++    expect(fixture.serverBudget).toBe(SERVER_QUERY_BUDGET);
+   });
+ 
+   it("lets the complete local enumerator recover every one of eight targets", async () => {
+@@ -130,6 +145,114 @@ describe("Dedup Vault dictionary recovery Challenge", () => {
+     );
+   });
+ 
++  it("info answers once, only to None, and discloses only public values", async () => {
++    for (const [mode, budget] of [
++      ["local-mle", 8],
++      ["server-aided", 3],
++    ] as const) {
++      const game = createDictionaryRecoveryGame(mode, platform(4));
++      expect(await game.oracles.info(null)).toEqual({
++        mode,
++        dictionary: dictionaryCandidates(),
++        budget,
++        remaining: budget,
++      });
++      await expect(game.oracles.info(null)).rejects.toThrow(
++        messages.publicLimit,
++      );
++      await expect(
++        game.oracles.test(dictionaryCandidates()[4]!),
++      ).rejects.toThrow(messages.ended);
++    }
++    for (const argument of [undefined, [], "None", 0]) {
++      const game = createDictionaryRecoveryGame("local-mle", platform(0));
++      await expect(game.oracles.info(argument)).rejects.toThrow(
++        messages.infoArgument,
++      );
++    }
++  });
++
++  it("refuses a ninth local test call as an error, never a win", async () => {
++    const game = createDictionaryRecoveryGame("local-mle", platform(7));
++    const replies = [];
++    for (const candidate of dictionaryCandidates()) {
++      replies.push(await game.oracles.test(candidate));
++    }
++    expect(replies).toEqual(
++      [7, 6, 5, 4, 3, 2, 1, 0].map((remaining, index) => ({
++        status: index === 7 ? "match" : "no-match",
++        remaining,
++      })),
++    );
++    await expect(game.oracles.test(dictionaryCandidates()[7]!)).rejects.toThrow(
++      messages.overBudget.replace("{budget}", "8").replace("{call}", "9"),
++    );
++    await expect(
++      game.finish(game.parseResult(dictionaryCandidates()[7]!)),
++    ).rejects.toThrow(messages.ended);
++  });
++
++  it("refuses arrays, text and non-members before any evaluation", async () => {
++    const member = dictionaryCandidates()[2]!;
++    for (const argument of [[...member], "text", null, [member]]) {
++      const game = createDictionaryRecoveryGame("local-mle", platform(2));
++      await expect(game.oracles.test(argument)).rejects.toThrow(
++        messages.testNotBytes,
++      );
++    }
++    for (const argument of [
++      new Uint8Array(32),
++      member.slice(0, 31),
++      new Uint8Array([...member, 32]),
++    ]) {
++      const game = createDictionaryRecoveryGame("server-aided", platform(2));
++      await expect(game.oracles.test(argument)).rejects.toThrow(
++        messages.testNotMember,
++      );
++    }
++  });
++
++  it("explains every result in its own words", async () => {
++    const candidates = dictionaryCandidates();
++    for (const [answer, won, title, detail] of [
++      [candidates[2]!, true, messages.wonTitle, messages.wonDetail],
++      [new Uint8Array(), false, messages.lostTitle, messages.emptyDetail],
++      [candidates[3]!, false, messages.lostTitle, messages.wrongDetail],
++      [new Uint8Array(32), false, messages.lostTitle, messages.outsideDetail],
++    ] as const) {
++      const game = createDictionaryRecoveryGame("local-mle", platform(2));
++      expect(await game.finish(game.parseResult(answer))).toMatchObject({
++        won,
++        title,
++        detail,
++      });
++    }
++    const schema = createDictionaryRecoveryGame("local-mle", platform(2));
++    expect(() => schema.parseResult("text")).toThrow(messages.returnNotBytes);
++    expect(() => schema.parseResult(new Uint8Array(33))).toThrow(
++      messages.returnLength,
++    );
++  });
++
++  it("draws a fresh uniform target with crypto.getRandomValues in every game", async () => {
++    const spy = vi.spyOn(globalThis.crypto, "getRandomValues");
++    const counts = new Array<number>(DICTIONARY_SIZE).fill(0);
++    try {
++      for (let game = 0; game < 400; game += 1) {
++        const outcome = await enumerateFresh();
++        counts[outcome] = (counts[outcome] ?? 0) + 1;
++      }
++      expect(spy).toHaveBeenCalled();
++    } finally {
++      spy.mockRestore();
++    }
++    // Expected 50 per file; 20 and 80 are 4.5 standard deviations away.
++    for (const count of counts) {
++      expect(count).toBeGreaterThanOrEqual(20);
++      expect(count).toBeLessThanOrEqual(80);
++    }
++  });
++
+   it("copies public dictionary bytes and keeps browser sources identical to the kit", async () => {
+     const game = createDictionaryRecoveryGame("local-mle", platform(0));
+     const info = (await game.oracles.info(null)) as {
+diff --git a/src/challenge/dictionary-recovery.ts b/src/challenge/dictionary-recovery.ts
+index 381bb6b..3936501 100644
+--- a/src/challenge/dictionary-recovery.ts
++++ b/src/challenge/dictionary-recovery.ts
+@@ -4,6 +4,7 @@ import {
+   type WireValue,
+ } from "crypto-lab-hidden-bit/experiments";
+ 
++import messages from "../../python/fixtures/messages.json";
+ import { deriveLocalDataKey, encryptData } from "../crypto/aes";
+ import { copyBytes, equalBytes, utf8 } from "../crypto/bytes";
+ import { deriveServerDataKey, VoprfKeyServer } from "../crypto/voprf";
+@@ -53,14 +54,10 @@ function candidateIndex(value: Uint8Array): number {
+ 
+ function parseRecovery(raw: unknown): Uint8Array {
+   if (!(raw instanceof Uint8Array)) {
+-    throw new TypeError(
+-      "recover(oracle) must return bytes, not a list, text or number.",
+-    );
++    throw new TypeError(messages.returnNotBytes);
+   }
+   if (raw.length !== 0 && raw.length !== 32) {
+-    throw new TypeError(
+-      "recover(oracle) must return one exact 32-byte dictionary value, or empty bytes when no value was recovered.",
+-    );
++    throw new TypeError(messages.returnLength);
+   }
+   return raw.slice();
+ }
+@@ -109,7 +106,7 @@ export function createDictionaryRecoveryGame(
+       info: {
+         counted: false,
+         run(argument): WireValue {
+-          if (argument !== null) throw new TypeError("Call info(None).");
++          if (argument !== null) throw new TypeError(messages.infoArgument);
+           return {
+             mode,
+             dictionary: CANDIDATE_BYTES.map(copyBytes),
+@@ -122,15 +119,11 @@ export function createDictionaryRecoveryGame(
+         counted: true,
+         run(argument): WireValue {
+           if (!(argument instanceof Uint8Array)) {
+-            throw new TypeError(
+-              "test(candidate) requires bytes from the public dictionary.",
+-            );
++            throw new TypeError(messages.testNotBytes);
+           }
+           const guessIndex = candidateIndex(argument);
+           if (guessIndex < 0) {
+-            throw new TypeError(
+-              "test(candidate) accepts only an exact member of the public dictionary.",
+-            );
++            throw new TypeError(messages.testNotMember);
+           }
+           testCalls += 1;
+           if (mode === "local-mle") {
+@@ -178,12 +171,14 @@ export function createDictionaryRecoveryGame(
+       const won = returnedCandidate && exactTarget;
+       return {
+         won,
+-        title: won
+-          ? "Exact stored file recovered"
+-          : "Stored file not recovered",
++        title: won ? messages.wonTitle : messages.lostTitle,
+         detail: won
+-          ? "The returned bytes are the exact target selected for this fresh trial."
+-          : "Return the exact target dictionary bytes; empty bytes record that this trial was not recovered.",
++          ? messages.wonDetail
++          : candidate.length === 0
++            ? messages.emptyDetail
++            : returnedCandidate
++              ? messages.wrongDetail
++              : messages.outsideDetail,
+         record: {
+           mode,
+           returned_index: returnedCandidate ? candidateIndex(candidate) : -1,
+diff --git a/src/main.ts b/src/main.ts
+index d926b53..764b44b 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -126,7 +126,7 @@ app.innerHTML = `
+     </section>
+ 
+     <section id="challenge" class="exhibit challenge-shell" aria-label="Challenge">
+-      <p class="challenge-loading">Open this section to load the Python Challenge.</p>
++      <p class="challenge-loading">The Python Challenge loads when you scroll here.</p>
+     </section>
+   </main>
+   <section id="lecture-reading" class="reading-section" aria-labelledby="lecture-reading-title">
+@@ -618,6 +618,15 @@ function mountChallenge(): Promise<void> {
+       challenge.replaceChildren();
+       mountDedupVaultChallenge(challenge);
+     },
++    () => {
++      challengeMount = undefined;
++      const alert = document.createElement("p");
++      alert.className = "challenge-loading";
++      alert.setAttribute("role", "alert");
++      alert.textContent =
++        "The Challenge could not be loaded. Check your connection, then reload the page.";
++      challenge.replaceChildren(alert);
++    },
+   );
+   return challengeMount;
+ }
+diff --git a/src/python-kit.test.ts b/src/python-kit.test.ts
+new file mode 100644
+index 0000000..54eb176
+--- /dev/null
++++ b/src/python-kit.test.ts
+@@ -0,0 +1,68 @@
++/// <reference types="node" />
++import { spawnSync } from "node:child_process";
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++import { describe, expect, it } from "vitest";
++
++import {
++  LOCAL_QUERY_BUDGET,
++  SERVER_QUERY_BUDGET,
++} from "./challenge/dictionary-recovery";
++import { PYTHON_SOLUTION, PYTHON_STARTER } from "./student-challenge";
++
++const kit = resolve("python");
++const read = (path: string): string => readFileSync(resolve(kit, path), "utf8");
++
++// The kit needs Python 3.10 or newer and nothing else. Where it is missing,
++// the last test below is reported as skipped.
++const python = spawnSync(
++  "python3",
++  ["-c", "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"],
++  { encoding: "utf8" },
++);
++const pythonReady = !python.error && python.status === 0;
++
++describe("take-home Python kit", () => {
++  it("ships the same starter, worked solution and helpers as the page", () => {
++    expect(read("starters/recover.py")).toBe(PYTHON_STARTER);
++    expect(read("solutions/enumerate.py")).toBe(PYTHON_SOLUTION);
++    expect(read("labkit/helpers.py")).toBe(
++      readFileSync(
++        resolve("node_modules/crypto-lab-hidden-bit/python/labkit/helpers.py"),
++        "utf8",
++      ),
++    );
++  });
++
++  it("states the same budgets and time limit as the page game", () => {
++    const oracle = read("oracle.py");
++    expect(LOCAL_QUERY_BUDGET).toBe(8);
++    expect(oracle).toContain(
++      "LOCAL_BUDGET = len(DICTIONARY)          # 8 test calls in local mode",
++    );
++    expect(oracle).toContain(
++      `SERVER_BUDGET = FIXTURE["serverBudget"]  # ${SERVER_QUERY_BUDGET} answered test calls`,
++    );
++    expect(read("run_game.py")).toContain("TIME_LIMIT = 4.0 ");
++  });
++
++  it.skipIf(!pythonReady)(
++    "passes its own tests (python3 -m unittest)",
++    () => {
++      const run = spawnSync(
++        "python3",
++        ["-m", "unittest", "discover", "-s", "tests"],
++        {
++          cwd: kit,
++          encoding: "utf8",
++          timeout: 120_000,
++          env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" },
++        },
++      );
++      const summary = run.stderr.trim().split("\n").slice(-3).join(" | ");
++      console.info(`python kit: ${summary}`);
++      expect(run.status, run.stderr.slice(-3000)).toBe(0);
++    },
++    150_000,
++  );
++});
+diff --git a/src/reading.ts b/src/reading.ts
+index f518c5a..1ec62f7 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -77,17 +77,17 @@ export const READING_DATA = {
+     "challenge-local": [
+       {
+         paper: "mle",
+-        why: "The deterministic MLE formulation explains why every member of a public low-entropy dictionary can be checked offline.",
++        why: "Defines message-locked encryption, where the key is computed from the message itself. So anyone can check each file of a short public list offline.",
+       },
+     ],
+     "challenge-server": [
+       {
+         paper: "dupless",
+-        why: "The server-aided construction motivates moving guesses online without claiming that a finite budget proves secrecy.",
++        why: "Gets each file key from a key server through an oblivious PRF, so every guess needs the server's help.",
+       },
+       {
+         paper: "voprf",
+-        why: "The VOPRF core supplies the authoritative browser evaluation while the exercise measures the surrounding request budget.",
++        why: "Defines the VOPRF that the key server runs in this game. The game limits how many VOPRF answers you get.",
+       },
+     ],
+   },
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index c76dd74..2f813ec 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -19,23 +19,22 @@ export const PYTHON_SOLUTION = solution;
+ 
+ const shared = {
+   inputHint:
+-    "Return the exact 32-byte target candidate, or empty bytes when the budget ends without recovery.",
++    'Return the stored file as 32 bytes, or b"" (empty bytes) if you did not find it.',
+   apiHint:
+-    "Call info(None) once for the copied public dictionary, mode and budget. test(candidate) accepts exact dictionary bytes and returns a status plus remaining budget.",
++    'oracle.info(None) returns the mode, the dictionary (8 files, 32 bytes each), your budget and the calls remaining; call it once. oracle.test(candidate) takes one file from the dictionary and returns {"status": ..., "remaining": ...}. The status is "match" or "no-match"; in server-aided mode a 4th call returns "rate-limited".',
+   starter: "function recover() { return new Uint8Array(); }",
+   python: {
+     starter: PYTHON_STARTER,
+     apiHint:
+-      'def recover(oracle) -> bytes calls oracle.info(None), tests public candidate bytes and returns the matched candidate or b"".',
++      'def recover(oracle) -> bytes: call oracle.info(None) once, test files with oracle.test(candidate), and return the stored file or b"".',
+   },
+   worked: {
+     source: "function recover() { return new Uint8Array(); }",
+     pythonSource: PYTHON_SOLUTION,
+-    title: "Enumerate within the declared budget",
+-    prediction:
+-      "Local MLE recovers every target; the fixed-order server strategy recovers exactly three of eight uniformly selected targets.",
++    title: "Test the dictionary files in order",
++    prediction: `Local MLE: wins every game (100%), because all ${DICTIONARY_SIZE} files can be tested. Server-aided: wins 3 of 8 games (37.5%), because only the first ${SERVER_QUERY_BUDGET} files can be tested.`,
+     explanation:
+-      "The same loop has two outcomes because local deterministic equality is available for the whole dictionary, while the server-aided oracle evaluates only the first three guesses in an epoch.",
++      "The ciphertext depends only on the file. So if you encrypt a guess and get the stored ciphertext, the guess is the stored file. With local keys, anyone can compute the key from a guess, so every file in a short public list can be tested, and the loop always finds the stored file. With server-aided keys, the same test needs the key server, which answers only three times. The same loop now finds the file only when it is one of the first three files. One blind guess among the other five after three misses raises this to 4 games in 8 (3/8 + 5/8 × 1/5), and no program can do better with three answers. This slows guessing down. It does not make a file from a short public list secret.",
+   },
+ } as const;
+ 
+@@ -44,23 +43,22 @@ const exercises: StudentExercise<Uint8Array>[] = [
+     id: "challenge-local",
+     label: "Local MLE: offline dictionary",
+     description:
+-      "Enumerate all eight public files against deterministic local message-locked encryption.",
++      "Local message-locked encryption: the key is computed from the file itself, with no secret. Anyone can encrypt a guess and compare, so every guess can be tested without asking anyone.",
+     ...shared,
+     metric: {
+       kind: "recovery",
+-      explanation:
+-        "Each trial uniformly samples a fresh target from eight same-length public files. Local MLE permits all eight checks, so complete enumeration has exact success probability one.",
++      explanation: `Each game picks the stored file at random from ${DICTIONARY_SIZE} public files, each with the same chance. With ${LOCAL_QUERY_BUDGET} test calls, a program that tests every file finds it in every game. One blind guess wins 1 game in 8.`,
+     },
+     card: withReading("challenge-local", {
+       construction:
+-        "The lab’s existing first128(SHA-256(P ∥ file)) key derivation and AES-128-CTR data ciphertext",
+-      game: "Identify the exact stored file from a copied eight-file same-length dictionary.",
+-      budget: `${LOCAL_QUERY_BUDGET} candidate checks; nonmembers, malformed bytes and extra calls fail closed.`,
++        "key = first128(SHA-256(P ∥ file)), where P is a public 16-byte value; ciphertext = AES-128-CTR(key, counter 0, file). The same file always gives the same ciphertext.",
++      game: `The vault stores one of ${DICTIONARY_SIZE} public 32-byte files. test(candidate) encrypts your guess in the same way and tells you whether the result equals the stored ciphertext. Each call stands for a check that an attacker can do alone, offline.`,
++      budget: `${LOCAL_QUERY_BUDGET} test calls, one for each file. A 9th call, a file that is not in the dictionary, or a value that is not bytes ends the game as an error.`,
+       predict:
+-        "Complete enumeration succeeds on every target. One uniformly random blind candidate succeeds with probability one in eight.",
++        "How often does a program that tests every file win? How often does one blind guess, with no test call, win?",
+       notes: [
+-        "This is a conditional result for the disclosed low-entropy dictionary, not a claim that every file is guessable.",
+-        "Upload timing, reference counts and deletion events can reveal metadata beyond ciphertext equality and length.",
++        "This works because the list of possible files is short and public. A file that an attacker cannot guess is not found this way.",
++        "A storage service also sees file length, upload time, reference counts and deletions. This game does not use them.",
+       ],
+     }),
+     createGame: () => createDictionaryRecoveryGame("local-mle"),
+@@ -69,22 +67,22 @@ const exercises: StudentExercise<Uint8Array>[] = [
+     id: "challenge-server",
+     label: "Server-aided: three online guesses",
+     description:
+-      "Use the same attack under a fresh VOPRF server key and a three-evaluation principal/epoch budget.",
++      "Server-aided encryption: the key comes from a key server that holds a secret key. Every test of a guess needs one answer from the server, and the server answers only three times.",
+     ...shared,
+     metric: {
+       kind: "recovery",
+-      explanation: `Each trial uniformly samples a fresh target from ${DICTIONARY_SIZE} files and a fresh VOPRF server key. A fixed-order three-guess strategy has exact success probability three in eight.`,
++      explanation: `Each game picks the stored file at random from ${DICTIONARY_SIZE} public files and makes a new server key. Testing ${SERVER_QUERY_BUDGET} files and then giving up wins 3 games in 8.`,
+     },
+     card: withReading("challenge-server", {
+       construction:
+-        "The lab’s existing RFC 9497 P256-SHA256 VOPRF adaptation and deterministic AES-128-CTR equality check",
+-      game: "Recover the exact target before the modeled principal’s epoch budget is exhausted.",
+-      budget: `${SERVER_QUERY_BUDGET} evaluated guesses; a fourth test call returns rate-limited without an evaluation.`,
++        "key = first128(VOPRF output for the file), from the RFC 9497 P256-SHA256 VOPRF with the server's secret key; ciphertext = AES-128-CTR(key, counter 0, file).",
++      game: `The same ${DICTIONARY_SIZE} files and the same test(candidate). Now each test call needs one VOPRF answer from the key server, and the server answers ${SERVER_QUERY_BUDGET} times for you in this game.`,
++      budget: `${SERVER_QUERY_BUDGET} test calls are answered. The 4th call returns "rate-limited" and tests nothing. A 5th call ends the game as an error.`,
+       predict:
+-        "The fixed-order enumerator succeeds on exactly three of eight uniformly selected targets. A blind candidate succeeds with probability one in eight.",
++        "What success rate do you expect for the same program now? Can a program do better than testing three files and then giving up?",
+       notes: [
+-        "The browser creates a fresh authoritative VOPRF key and epoch for every trial; no secret server key crosses the Worker bridge.",
+-        "The per-principal budget delays online guessing only while identity and epoch enforcement hold. It is not a secrecy proof.",
++        "Every game has a new VOPRF secret key. It stays in the page, outside your Python program.",
++        "The limit holds only while the server can tell users and time periods apart. More accounts, a later time period or a stolen server key give more guesses. The limit slows guessing down; it does not make the file secret.",
+       ],
+     }),
+     createGame: () => createDictionaryRecoveryGame("server-aided"),
+@@ -100,26 +98,27 @@ export function mountDedupVaultChallenge(panel: HTMLElement): void {
+     level: "Advanced",
+     heading: "Challenge",
+     kicker: "STUDENT-WRITTEN PYTHON",
+-    goal: "Write Python that confirms which public candidate file the vault stored, then measure what the online budget changes.",
++    goal: "Write a Python program that finds which file from a short public list the vault stored, and measure how a key server's limit on guesses changes your success.",
+     intro:
+-      "Deterministic encrypted deduplication turns equality into a way to confirm low-entropy guesses. Your program searches the same public files first with local message-locked encryption and then behind a server-aided request budget. The measured difference shows how moving guesses online can slow recovery without turning a small dictionary into a secret.",
++      "In message-locked encryption, the key is made from the file itself. So the same file always gives the same ciphertext, and a guess can be tested: encrypt it and compare. Your program gets a public list of eight possible files, and the vault stores one of them. First the keys are local, so every guess can be tested. Then the keys come from a key server that answers only three times.",
+     rules:
+-      "Each trial uniformly selects one of eight same-length public byte strings. Call info(None) once, submit only exact dictionary members to test(candidate), and return the matched 32-byte value. Return empty bytes if the available checks end without a match. Local mode allows eight evaluations; server-aided mode permits three and returns rate-limited on a fourth call.",
++      'Each game picks one of the eight files at random. All eight are public, and each is exactly 32 bytes. Call oracle.info(None) once. Call oracle.test(candidate) only with a file from the dictionary. Return the stored file, or b"" if you did not find it. Local MLE answers 8 test calls. Server-aided answers 3 test calls; the 4th returns "rate-limited", and a 5th ends the game. A second info call, a file that is not in the dictionary, or an error in your program also ends the game as an error, never as a win.',
+     runtimeHint:
+-      "Python runs in an isolated Worker with an external deadline. The target ciphertext and fresh VOPRF server key remain in the browser; only the public dictionary and match, no-match or rate-limited replies cross the bridge.",
++      "Your Python runs in a separate sandbox in this page, with 4 seconds for each game. The stored file, its ciphertext and the server key stay outside it. Your program sees only the dictionary and the replies of test.",
+     traceHint:
+-      "The transcript records public candidate bytes and status replies. It never records the hidden target index or VOPRF secret key.",
++      "After a run, the calls of the last game are listed: the files that you tested and the replies. The stored file and the server key are never shown.",
+     languages: ["python"],
+     classroom: {
+       title: "A classroom experiment",
+       steps: [
+-        "Derive the one-in-eight blind-candidate baseline.",
+-        "Run complete local enumeration and explain its exact success.",
+-        "Run the same fixed ordering with three server evaluations.",
+-        "Explain which identity, epoch and compromise assumptions the budget needs.",
++        "Before you run anything, compute how often one blind guess wins (1 in 8).",
++        "Run the worked loop in Local MLE mode and explain why it wins every game.",
++        "Run the same loop in Server-aided mode and compare the result with 3 in 8.",
++        "Change the program so that it makes one blind guess after three misses. Predict the new success rate, then measure it.",
++        "Name one way an attacker could get more than three guesses: more accounts, a later time period, or a stolen server key.",
+       ],
+       handIn:
+-        "Submit the Python source, run identifier, successes and interval for both modes, plus one sentence explaining why three online guesses delay recovery but do not prove secrecy.",
++        "Your Python program, the wins, games and interval for both modes, and one sentence on why three online guesses slow the attack down but do not make the file secret.",
+     },
+     defaultTrials: 20,
+     maxTrials: 200,
+diff --git a/src/style.css b/src/style.css
+index a391508..f15b924 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -350,6 +350,23 @@ summary {
+ .challenge-loading {
+   color: var(--muted);
+ }
++#challenge.student-workspace {
++  margin-block: clamp(2.8rem, 7vw, 5.5rem);
++  padding: clamp(0.85rem, 2.5vw, 1.5rem);
++  border: 1px solid var(--line);
++  border-radius: 0.75rem;
++}
++@media (max-width: 480px) {
++  #challenge.student-workspace {
++    padding-inline: 0;
++    border-inline: 0;
++    border-radius: 0;
++  }
++}
++#challenge,
++#challenge :is(#student-code, input, select, pre, code) {
++  font-variant-ligatures: none;
++}
+ .student-workspace {
+   --surface: var(--panel);
+   --surface-2: var(--background);
+-- 
+2.43.0
+

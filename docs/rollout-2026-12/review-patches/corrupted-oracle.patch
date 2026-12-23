@@ -1,0 +1,2782 @@
+From 216e0d44f14908039eca08a0414b57b68a5c6c26 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:19:13 +0000
+Subject: [PATCH 1/2] Review fixes for the Python Challenge
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- The game no longer does the attack for the student. The old oracle
+  method scan_prefixes ran the whole trapdoor search in the browser and
+  returned the answer, so sending 16 lists of consecutive integers and
+  returning the reply won every game. Now scenario.info() gives blocks 1
+  and 2, P, Q and d, and the student's own Python must complete the
+  missing bits, lift to a point, compute d·R, check block 2 and run one
+  more round. A win means the trapdoor attack was done by the program.
+- Fresh crypto randomness in every game. Games came from a fixed public
+  pool of 64 seeds, and a 64-entry lookup table won 10/10 with no
+  cryptography. Each game now draws its first output point with
+  crypto.getRandomValues (kit: secrets); a test shows the blocks are
+  exactly the lab's own dualEcGenerate rounds.
+- Kit: the program runs in a separate Python process and sees only
+  scenario.info(); before, the game object itself was passed in and
+  "return scenario._next" won every game.
+- Kit helpers are now the page's helpers: bytes(30) and bytes.fromhex
+  failed only in the kit, and fill was missing. The kit now converts
+  bytearray and tuples as the page does.
+- Plain explanations for losing answers (block 1 or 2 returned, one
+  round too many); quick reference names scenario.info() instead of
+  oracle.encrypt; shorter, plainer panel, card and README text; the
+  Challenge reading notes no longer claim what was not checked.
+- The code font no longer joins -> and != into one sign in the panel.
+- Tests: each win-rule part and limit has its own unit, kit and browser
+  test; the control without d is tested; 13 deliberate mistakes in the
+  game are all caught (mutation-evidence-challenge.json); npm test now
+  runs the Python kit tests, so CI runs them.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                  |  22 +-
+ e2e/student-challenge.spec.ts              |  68 +++-
+ mutation-evidence-challenge.json           |  96 +++++-
+ package.json                               |   2 +-
+ python/README.md                           |  62 +++-
+ python/labkit/__init__.py                  |   6 +-
+ python/labkit/helpers.py                   | 103 ++++--
+ python/oracle.py                           | 219 ++++++------
+ python/run_game.py                         | 384 +++++++++++++++++++--
+ python/solutions/enumerate_prefixes.py     |   9 -
+ python/solutions/trapdoor_prediction.py    |  74 ++++
+ python/starters/predict.py                 |  71 +++-
+ python/tests/test_kit.py                   | 200 ++++++++---
+ scripts/check-challenge-mutation.mjs       | 187 +++++++---
+ src/challenge/prediction-challenge.test.ts | 264 +++++++++++---
+ src/challenge/prediction-challenge.ts      | 212 ++++++------
+ src/reading.ts                             |   4 +-
+ src/student-challenge.ts                   |  63 ++--
+ src/style.css                              |   2 +
+ 19 files changed, 1541 insertions(+), 507 deletions(-)
+ delete mode 100644 python/solutions/enumerate_prefixes.py
+ create mode 100644 python/solutions/trapdoor_prediction.py
+
+diff --git a/README.md b/README.md
+index 2ac2d5e..d624de5 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ ## What It Is
+ 
+-Corrupted Oracle compares **HMAC-DRBG** (NIST SP 800-90A §10.1.2) and an educational **ChaCha20-based generator** (using the RFC 8439 primitive) with a **simplified Dual_EC-style educational model**. The model uses real P-256 elliptic curve arithmetic and a live trapdoor attack inspired by the historical Dual_EC_DRBG construction. It is not an implementation of the complete January 2012 SP 800-90A §10.3.1 lifecycle. It shows why passing statistical tests does not establish unpredictability: knowledge of the secret relationship between P and Q can recover the model's internal state and predict subsequent output until reseeding. Its **Challenge** runs student-written Python against fresh teaching scenarios, requiring an exhaustive 16-bit completion search in bounded chunks and measuring exact next-block predictions.
++Corrupted Oracle compares **HMAC-DRBG** (NIST SP 800-90A §10.1.2) and an educational **ChaCha20-based generator** (using the RFC 8439 primitive) with a **simplified Dual_EC-style educational model**. The model uses real P-256 elliptic curve arithmetic and a live trapdoor attack inspired by the historical Dual_EC_DRBG construction. It is not an implementation of the complete January 2012 SP 800-90A §10.3.1 lifecycle. It shows why passing statistical tests does not establish unpredictability: knowledge of the secret relationship between P and Q can recover the model's internal state and predict subsequent output until reseeding. Its **Challenge** asks you to write the trapdoor attack yourself in Python: from two blocks of a generator started in a fresh random state, and the trapdoor d, predict the third block exactly.
+ 
+ ## Model Scope
+ 
+@@ -36,7 +36,7 @@ The exhibits are:
+ 2. **Trapdoor attack theater** — intercept two consecutive truncated blocks, complete the missing coordinate bits with real P-256 arithmetic and compare ten predicted future outputs with the generator's continuation.
+ 3. **Statistical tests** — run four illustrated SP 800-22 tests while keeping their sample-level results separate from a construction-level security claim.
+ 4. **KAT and model scope** — inspect selected known-answer checks, the demonstration points and the exact differences from the historical DRBG lifecycle.
+-5. **Challenge** — implement `predict(scenario) -> bytes` in Python. Sixteen ordered 4,096-prefix oracle calls cover all 65,536 candidates; the known solution predicts every eligible next block, while a uniformly random blind 30-byte return has probability 2<sup>-240</sup>.
++5. **Challenge** — write `predict(scenario) -> bytes` in Python. `scenario.info()` gives blocks 1 and 2, P, the demo Q and the trapdoor d (d·Q = P); you return block 3 (30 bytes). Your program completes the 16 missing bits of block 1, lifts each candidate to a curve point R, computes d·R to get the generator's next state, keeps the state that reproduces block 2, and runs one more round. To keep each game inside the 4-second limit, the 16 missing bits of block 1 are always a number below 16 (the page says so). The worked solution should win every game; without d, a random 30-byte answer wins with probability 2<sup>-240</sup>. The downloadable `python/` kit plays the same game on your own computer.
+ 6. **Further reading** — five primary sources connect the comparison, trapdoor mechanism, lifecycle boundary and robustness claims to the literature.
+ 
+ ## What Can Go Wrong
+@@ -65,7 +65,10 @@ npm run dev
+ The pinned Pyodide runtime is self-hosted under this lab's Pages base path and is fetched only on the first Challenge Run. The downloadable dependency-free `python/` kit mirrors the browser contract:
+ 
+ ```bash
+-python3 python/run_game.py python/solutions/enumerate_prefixes.py --trials 10
++cd python
++python3 run_game.py starters/predict.py
++python3 run_game.py solutions/trapdoor_prediction.py --trials 10
++cd ..
+ npm run test:python
+ ```
+ 
+@@ -87,11 +90,12 @@ Use Node 22.13 or later (CI uses Node 22). The independent Node controls erase
+ TypeScript types in an isolated temporary directory; they add no dependency or
+ browser debug interface. `npm run build` checks types and builds the site;
+ `npm run test:a11y -- --retries=0` runs all configured functional and accessibility
+-browser checks, including desktop/mobile model disclosures. The unit gate contains
+-43 Vitest assertions and seven independent Node controls; the native kit adds five
+-Python tests, and Playwright lists 25 production-browser tests. `npm run test:challenge-mutation` independently inverts the Tier B
+-prediction win/lose condition, proves the production artifact changes, observes its
+-named owner fail, and verifies exact restoration.
++browser checks, including desktop/mobile model disclosures. `npm test` runs
++50 Vitest tests, seven independent Node controls and the Python kit's 12 tests;
++Playwright lists 29 production-browser tests. `npm run test:challenge-mutation` makes 13
++deliberate mistakes in the Challenge game (each part of the win rule, each limit, the fresh
++randomness and what `info()` discloses), proves that each one changes the production artifact
++and makes its named test fail, and verifies exact restoration.
+ 
+ The suite verifies, against authoritative sources:
+ 
+@@ -105,7 +109,7 @@ The suite verifies, against authoritative sources:
+ - **Sample outcomes are retained rather than retried until green.** Fixed predictable synthetic fixtures cover a passing battery and a failing Runs result. Browser checks compare every measured badge with its p-value and confirm that Run Tests on unchanged state repeats the same sample: it samples copies so it cannot consume the learner's next-click prediction. Use Generate or Reseed to change the sampled state.
+ - **The bit heatmap is a function of the bytes only.** Identical bytes render identical markup whichever generator supplied them, and the grid is sized to the data rather than zero-padded to a fixed 16×16 (which gave the 30-byte Dual_EC block a permanent all-dark bottom row).
+ - **The attack verdict is the match tally.** "TOTAL COMPROMISE" appears only when every prediction compared equal; a mismatch prints the measured count and says the recovery did not fully succeed.
+-- **The Python Challenge mirrors the game independently.** Browser TypeScript and native Python reproduce one pinned P-256 fixture, enforce the same ordered 16-chunk oracle contract and reject malformed chunks, return types and widths. Browser tests also cover lazy runtime loading, external timeout recovery, stale-result retirement, duplicate runs, fragment sharing and both legacy anchors.
++- **The Python Challenge mirrors the game independently.** Browser TypeScript and native Python reproduce one pinned P-256 fixture, show that each game's blocks are exactly the generator's own rounds, and refuse the same wrong answers and calls (not bytes, not 30 bytes, an argument to `info()`, a ninth `info()` call). The worked solution wins fresh games and the same program without d never does. Browser tests also cover lazy runtime loading, time-outs, stale-result retirement, duplicate runs, fragment sharing and both legacy anchors.
+ 
+ A note on speed: the backdoor search is genuinely cheap — in optimized native code it finishes in well under a second. This project runs the same elliptic-curve math from scratch in the browser with plain `BigInt` (written for clarity, not speed), so the live attack takes tens of seconds and you can watch every candidate fall in real time. The cost to an attacker who holds the secret is trivial either way.
+ 
+diff --git a/e2e/student-challenge.spec.ts b/e2e/student-challenge.spec.ts
+index f01273a..6d7df63 100644
+--- a/e2e/student-challenge.spec.ts
++++ b/e2e/student-challenge.spec.ts
+@@ -49,14 +49,31 @@ test.describe('Python Challenge', () => {
+     expect(pythonRequests).toEqual([]);
+   });
+ 
+-  test('worked full-prefix enumeration wins while the unchanged blind starter loses', async ({ page }) => {
++  test('the worked trapdoor solution wins, the blind starter loses, and the control without d never wins', async ({ page }) => {
+     await enter(page);
+     expect(await runBatch(page)).toBe(0);
+-    await expect(page.locator('#student-trial')).toContainText(/did not match/i);
++    await expect(page.locator('#student-trial')).toContainText('Prediction did not match');
++    await expect(page.locator('#student-trial')).toContainText('Your 30 bytes are not the third block.');
+     await loadWorked(page);
++    const worked = await page.locator('#student-code').inputValue();
+     expect(await runBatch(page, 10)).toBe(10);
+-    await expect(page.locator('#student-trial')).toContainText(/block predicted/i);
+-    await expect(page.locator('#student-stat-explanation')).toContainText('fresh state from the disclosed fast teaching distribution');
++    await expect(page.locator('#student-trial')).toContainText('Third block predicted');
++    await expect(page.locator('#student-stat-explanation')).toContainText('fresh random state');
++    // Control: the same program without the trapdoor step (it uses x(R) itself as the next state).
++    const control = worked.replace('mul(d, R)[0]', 'R[0]');
++    expect(control).not.toBe(worked);
++    await page.locator('#student-code').fill(control);
++    await page.locator('#student-run').click();
++    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
++    await expect(page.locator('#student-state')).toContainText('no value of the missing bits gave block 2');
++    await expect(page.locator('#student-wins')).toHaveText('0');
++  });
++
++  test('a returned block that the game showed loses with its own explanation', async ({ page }) => {
++    await enter(page);
++    await page.locator('#student-code').fill('def predict(scenario) -> bytes:\n    return scenario.info()["output_2"]\n');
++    expect(await runBatch(page)).toBe(0);
++    await expect(page.locator('#student-trial')).toContainText('You returned block 2, which the game showed you.');
+   });
+ 
+   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate submissions are ignored', async ({ page }) => {
+@@ -80,18 +97,38 @@ test.describe('Python Challenge', () => {
+     await expect(page.locator('#student-state')).toContainText('Run again');
+   });
+ 
+-  test('fail-closed errors identify wrong types, exceptions, timeout and oversized sharing', async ({ page }) => {
+-    await enter(page);
+-    for (const [source, message] of [
+-      ['def predict(scenario) -> bytes:\n    return "not bytes"\n', 'must return bytes'],
+-      ["def predict(scenario) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
+-    ] as const) {
++  async function expectErrors(page: Page, cases: readonly (readonly [string, string])[]): Promise<void> {
++    for (const [source, message] of cases) {
+       await page.locator('#student-code').fill(source);
+       await page.locator('#student-run').click();
+       await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+       await expect(page.locator('#student-state')).toContainText(message);
+       await expect(page.locator('#student-completed')).toHaveText('0');
+     }
++  }
++
++  test('wrong return types and sizes end the game as an error', async ({ page }) => {
++    await enter(page);
++    await expectErrors(page, [
++      ['def predict(scenario) -> bytes:\n    return "not bytes"\n', 'must return bytes'],
++      ['def predict(scenario) -> bytes:\n    return list(bytes(30))\n', 'must return bytes'],
++      ['def predict(scenario) -> bytes:\n    return bytes(29)\n', 'must return exactly 30 bytes, but it returned 29.'],
++    ]);
++  });
++
++  test('wrong info arguments, a ninth info call, unknown methods and exceptions end the game as an error', async ({ page }) => {
++    await enter(page);
++    await expectErrors(page, [
++      ['def predict(scenario) -> bytes:\n    scenario.info(None)\n    return bytes(30)\n', 'Call scenario.info() with no arguments.'],
++      ['def predict(scenario) -> bytes:\n    try:\n        scenario.info(1)\n    except Exception:\n        pass\n    return bytes(30)\n', 'Call scenario.info() with no arguments.'],
++      ['def predict(scenario) -> bytes:\n    for _ in range(9):\n        scenario.info()\n    return bytes(30)\n', 'This game allows at most 8 calls'],
++      ['def predict(scenario) -> bytes:\n    scenario.scan_prefixes(list(range(4096)))\n    return bytes(30)\n', "has no method 'scan_prefixes'"],
++      ["def predict(scenario) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
++    ]);
++  });
++
++  test('a time-out ends the game, and an oversized program is not shared', async ({ page }) => {
++    await enter(page);
+     await page.locator('#student-code').fill('def predict(scenario) -> bytes:\n    while True:\n        pass\n');
+     await page.locator('#student-run').click();
+     await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+@@ -103,6 +140,17 @@ test.describe('Python Challenge', () => {
+     await expect(page.locator('#student-share-status')).toContainText('too long to share as a link');
+   });
+ 
++  test('the quick reference names scenario.info() and the 30-byte answer, and the code shows no ligatures', async ({ page }) => {
++    await enter(page);
++    const reference = page.locator('#student-python-reference');
++    await expect(reference).toContainText('info = scenario.info()');
++    await expect(reference).toContainText('Return exactly 30 bytes');
++    await expect(reference).not.toContainText('oracle.encrypt');
++    for (const selector of ['#student-code', '#student-worked-code', '#challenge']) {
++      await expect(page.locator(selector)).toHaveCSS('font-variant-ligatures', 'none');
++    }
++  });
++
+   test('runtime-load failure names the cause, links the kit, and recovers', async ({ page }) => {
+     await page.route('**/pyodide/**', (route) => route.fulfill({ status: 404, body: 'gone' }));
+     await enter(page);
+diff --git a/mutation-evidence-challenge.json b/mutation-evidence-challenge.json
+index c3fb9ce..46f3f30 100644
+--- a/mutation-evidence-challenge.json
++++ b/mutation-evidence-challenge.json
+@@ -1,15 +1,89 @@
+ {
+-  "recordedAt": "2026-12-13T11:36:16.983Z",
+-  "tier": "B",
++  "recordedAt": "2026-12-23T14:12:38.132Z",
+   "baselinePassed": true,
+-  "baselineArtifactSha256": "ec82e6c6f627af2a9097cc2eb476681d2e891915fa690ac6d6cea71a4a199c5b",
+-  "sourceSha256": "88d839edba8b1c8a148dcc64defc786677a27f4490a1ced7dfa6ded62689d6cd",
+-  "mutation": {
+-    "name": "Predict win/lose condition inverted",
+-    "owner": "accepts the complete authoritative prediction and rejects a blind block",
+-    "mutantArtifactSha256": "7cf6123d6c1efa7f3c1253232278ca0e2d0b3e72905ed912e85de6ca91aef910",
+-    "killed": true
+-  },
++  "baselineArtifactSha256": "9832da762f28f7629b39c1d19b5d87dd88ed3493f48f547145dddaa09b478b3f",
++  "sourceSha256": "4c3afcbd3ed99723749fcd6b7993faee57a6bcdd751ed31765b02456cb17f36b",
++  "mutations": [
++    {
++      "name": "win rule inverted",
++      "owner": "judges the third block as the only win",
++      "mutantArtifactSha256": "0f32997632d80ecf7303e87e41c756bff1b995661984dfc995593003d80f0d6b",
++      "killed": true
++    },
++    {
++      "name": "answers that are not bytes accepted",
++      "owner": "refuses answers that are not bytes",
++      "mutantArtifactSha256": "9b1c8f67cfc6aae58e9bb5f72be9ddcfb4869159f0bcc3baec94e5e1d224786e",
++      "killed": true
++    },
++    {
++      "name": "short answers accepted",
++      "owner": "refuses answers that are not exactly 30 bytes",
++      "mutantArtifactSha256": "8bdc74a56c1f1d69e520f4cbb142bed8eb8fcaf6320952d0a576ec56e508cb6e",
++      "killed": true
++    },
++    {
++      "name": "info accepts an argument",
++      "owner": "info takes no arguments, and a refused call ends the game",
++      "mutantArtifactSha256": "75db6453bfb5d54258164dfcb5256f0cb73285bc3b54f5db6e5cc7714aa41c59",
++      "killed": true
++    },
++    {
++      "name": "a ninth info call allowed",
++      "owner": "allows at most 8 info calls in one game",
++      "mutantArtifactSha256": "3a224577268c5a9a81aa5788f26c65571c929e232a4fbf215e0a09ed789e4cc1",
++      "killed": true
++    },
++    {
++      "name": "info discloses a wrong d",
++      "owner": "info discloses exactly the public values: two blocks, P, Q, d and the two sizes",
++      "mutantArtifactSha256": "16fd630272169a242171a00b26af6ecbc4453fe13f2ca7e2de2553c4b7c441cb",
++      "killed": true
++    },
++    {
++      "name": "info leaks the third block",
++      "owner": "info discloses exactly the public values: two blocks, P, Q, d and the two sizes",
++      "mutantArtifactSha256": "a7b93bee936f27820c6f4af492363dea56f4024fcbd32071c3a78ca1cf4bb348",
++      "killed": true
++    },
++    {
++      "name": "the same output point in every game",
++      "owner": "draws a fresh output point for every game from the platform randomness",
++      "mutantArtifactSha256": "de2ee7a65dc7f10a9254a5de5df1d23dd65375307c172833d179cff806b78642",
++      "killed": true
++    },
++    {
++      "name": "Math.random instead of crypto randomness",
++      "owner": "draws a fresh output point for every game from the platform randomness",
++      "mutantArtifactSha256": "ab7bb4fd861d55f60fb350357d8018e090260f4292e12492cc33dc9c52903083",
++      "killed": true
++    },
++    {
++      "name": "hidden bits up to 31",
++      "owner": "keeps the hidden bits of block 1 below 16 in every game",
++      "mutantArtifactSha256": "e435898b38100261b3d357696e2d36b301541334ec2cd7d64317f350dcca507d",
++      "killed": true
++    },
++    {
++      "name": "a hidden value of 16 accepted",
++      "owner": "keeps the hidden bits of block 1 below 16 in every game",
++      "mutantArtifactSha256": "e097f1edb82f7451747e15dd2bbc9eb02d69429d661eea4c877fdfe6f37b9c91",
++      "killed": true
++    },
++    {
++      "name": "block 2 from the wrong state",
++      "owner": "reproduces the pinned fixture and the real generator from its first output point",
++      "mutantArtifactSha256": "5edbd5d7e440e57125887dfee8a10c2df0658a3089316530114bcb35b21249a7",
++      "killed": true
++    },
++    {
++      "name": "block 1 explained as block 2",
++      "owner": "explains every losing answer in plain words",
++      "mutantArtifactSha256": "93fa69a5d563edcf34504d223451972acb0aff7cf4f5c956455091eacc8f22dd",
++      "killed": true
++    }
++  ],
++  "allKilled": true,
+   "restored": true,
+-  "restoredArtifactSha256": "ec82e6c6f627af2a9097cc2eb476681d2e891915fa690ac6d6cea71a4a199c5b"
++  "restoredArtifactSha256": "9832da762f28f7629b39c1d19b5d87dd88ed3493f48f547145dddaa09b478b3f"
+ }
+diff --git a/package.json b/package.json
+index 7796edb..da1956a 100644
+--- a/package.json
++++ b/package.json
+@@ -7,7 +7,7 @@
+     "dev": "vite",
+     "build": "npm run test:publish-request && tsc && vite build",
+     "preview": "vite preview",
+-    "test": "vitest run && node --test tests/dual-ec-boundary.node.mjs",
++    "test": "vitest run && node --test tests/dual-ec-boundary.node.mjs && npm run test:python",
+     "test:watch": "vitest",
+     "test:a11y": "playwright test",
+     "test:challenge-mutation": "node scripts/check-challenge-mutation.mjs",
+diff --git a/python/README.md b/python/README.md
+index 33a2236..328f856 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,21 +1,67 @@
+ # Corrupted Oracle Python Challenge kit
+ 
+-This dependency-free kit mirrors the browser’s continuous Dual_EC-style Predict game. It is a classroom model, not a conforming DRBG and not production cryptography.
++This kit runs the page's Challenge on your own computer, with the same rules, limits and messages.
++It needs Python 3.10 or newer and nothing else. It is a classroom model, not a conforming DRBG and not
++production cryptography.
+ 
+-Run the worked solution:
++## Start here
+ 
+ ```bash
+-python3 run_game.py solutions/enumerate_prefixes.py --trials 10
++python3 run_game.py starters/predict.py
++python3 run_game.py solutions/trapdoor_prediction.py --trials 20
+ ```
+ 
+-Then copy `starters/predict.py` and implement `def predict(scenario) -> bytes:`. Each trial offers:
++Copy `starters/predict.py`, fill in the `# TODO` part, and run your copy the same way.
+ 
+-- `scenario.info(None)` once, returning two consecutive 30-byte outputs, P, the demonstration Q, the declared inverse trapdoor and the 16-bit completion count;
+-- `scenario.scan_prefixes(prefixes)` sixteen times, accepting consecutive 4,096-prefix chunks that cover `range(1 << 16)` and executing the independent native P-256 lift, trapdoor multiplication and second-output check.
++## The generator
+ 
+-Return exactly 30 bytes. The worked program succeeds in every eligible scenario; a uniformly random blind 30-byte return has probability 2^-240. To keep the unoptimized browser arithmetic inside the shared external deadline, both kits sample from 64 checked states whose matching high prefix lies among the first sixteen candidates. The complete 65,536-prefix enumeration is still required in sixteen chunks. This timing condition is part of the teaching distribution, not a claim about the historical DRBG.
++This lab's Dual_EC-style generator works on the P-256 curve with two points: P (the curve's usual
++generator) and the demo point Q = e·P. One round, from the state s:
+ 
+-Run the kit tests with:
++1. the new state is s = x(s·P), the x-coordinate of the point s·P;
++2. the block is x(s·Q) as 32 bytes, without its first 2 bytes (16 bits): 30 bytes.
++
++The trapdoor is d = e⁻¹ mod n (n is the number of points that P generates), so d·Q = P. If you know a point R = s·Q, then d·R = s·(d·Q) = s·P,
++and x(s·P) is the generator's next state. Without d, this step needs an elliptic-curve discrete
++logarithm.
++
++## The game
++
++Write `def predict(scenario) -> bytes:`. Every game starts the generator from a fresh random state and
++gives out blocks 1 and 2. Block 3 stays hidden.
++
++- `scenario.info()` takes no arguments and returns a dict with
++  - `output_1`, `output_2`: blocks 1 and 2 (30 bytes each);
++  - `p_x`, `p_y`, `q_x`, `q_y`: the points P and Q (32 bytes each, big-endian);
++  - `d`: the trapdoor (32 bytes, big-endian), with d·Q = P;
++  - `missing_bits`: 16, the bits cut off each block;
++  - `prefix_below`: 16. To keep each game short, the 16 missing bits of block 1 are always a number
++    below 16. A real attacker tries all 65,536 values; the idea is the same.
++- You may call `scenario.info()` at most 8 times in one game. It always returns the same values.
++  There is no other method.
++- Return exactly 30 bytes. You win when they are equal to block 3.
++- Each game may take at most 4 seconds.
++
++A broken rule ends the game and the whole batch as an error, never as a win or a loss: an argument to
++`info`, a ninth `info` call, an answer that is not bytes (for example a list or a hex text), an answer
++that is not 30 bytes long, an exception, or more than 4 seconds.
++
++How often should the worked solution win? How often does a random 30-byte answer win? Decide before
++you run. (Without d, a random answer is right with probability 2^-240.)
++
++The starter gives you P-256 helpers: `lift_x(x)` (a point with this x-coordinate, or None), `add(A, B)`,
++`mul(k, A)` (k·A) and `block(A)` (the 30 bytes for the point A). The helpers `hex`, `xor`, `blocks`,
++`concat`, `equal`, `complement` and `fill` are in scope as on the page.
++
++## What is in the kit
++
++- `run_game.py`: plays fresh games and prints each result and the success rate with its Wilson 95%
++  interval. As on the page, your program runs in a separate Python process and sees only `scenario.info()`.
++- `oracle.py`: the game, an independent Python copy of the page's game.
++- `starters/predict.py`: the starter (it returns 30 zero bytes and loses).
++- `solutions/trapdoor_prediction.py`: the worked solution.
++- `fixtures/prediction-game.json`: one pinned game that the page's tests and this kit's tests both reproduce.
++- `tests/test_kit.py`: the kit's tests. Run them with
+ 
+ ```bash
+ python3 -m unittest discover -s tests -v
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+index 723c37b..2b63801 100644
+--- a/python/labkit/__init__.py
++++ b/python/labkit/__init__.py
+@@ -1,5 +1 @@
+-"""Helpers shared by the browser runner and native kit."""
+-
+-from .helpers import blocks, bytes, complement, concat, equal, hex, xor
+-
+-__all__ = ["hex", "bytes", "xor", "blocks", "concat", "equal", "complement"]
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+index 442a222..553d55c 100644
+--- a/python/labkit/helpers.py
++++ b/python/labkit/helpers.py
+@@ -1,55 +1,100 @@
+-"""Byte helpers available in both the browser and native Challenge kit."""
++"""Byte helpers for Crypto Lab adversaries written in Python.
+ 
+-import builtins as _builtins
+-import functools
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
+ 
+-__all__ = ["hex", "bytes", "xor", "blocks", "concat", "equal", "complement"]
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
++
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
++
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
++
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
+ 
+ 
+ def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
+     if not isinstance(text, str):
+-        raise TypeError("hex expects hexadecimal text")
+-    return _builtins.bytes.fromhex(text)
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
+ 
+ 
+-def bytes(value=b""):
+-    if isinstance(value, (_builtins.bytes, bytearray, memoryview)):
+-        return _builtins.bytes(value)
+-    if isinstance(value, (list, tuple)) and all(type(item) is int and 0 <= item <= 255 for item in value):
+-        return _builtins.bytes(value)
+-    raise TypeError("bytes expects byte-like data or numbers from 0 to 255")
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
+ 
+ 
+-def _coerce(value, name):
+-    try:
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
+         return bytes(value)
+-    except TypeError as cause:
+-        raise TypeError(f"{name} must be bytes or numbers from 0 to 255") from cause
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
+ 
+ 
+ def xor(*parts):
++    """XOR two or more byte strings of the same length."""
+     if len(parts) < 2:
+-        raise TypeError("xor needs at least two byte strings")
+-    values = [_coerce(part, f"argument {index + 1}") for index, part in enumerate(parts)]
+-    if any(len(value) != len(values[0]) for value in values):
+-        raise ValueError("xor inputs must have equal lengths")
+-    return _builtins.bytes(functools.reduce(int.__xor__, column) for column in zip(*values))
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
+ 
+ 
+ def blocks(data, size=16):
+-    value = _coerce(data, "data")
+-    if type(size) is not int or size < 1 or len(value) % size:
+-        raise ValueError("blocks needs a positive size that divides the input length")
+-    return [value[start:start + size] for start in range(0, len(value), size)]
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
+ 
+ 
+ def concat(*parts):
+-    return b"".join(_coerce(part, "part") for part in parts)
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
+ 
+ 
+-def equal(left, right):
+-    return _coerce(left, "left") == _coerce(right, "right")
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
+ 
+ 
+ def complement(data):
+-    return _builtins.bytes(value ^ 0xFF for value in _coerce(data, "data"))
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index b14a1f9..f2ac04a 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,9 +1,25 @@
+-"""Native mirror of Corrupted Oracle's continuous Dual_EC-style Predict game."""
++"""The Corrupted Oracle Challenge game, for your own computer.
++
++This is an independent Python copy of the page's game. It has the same rules,
++limits and messages. It is a classroom model of a Dual_EC-style generator on
++P-256 with a demonstration point Q whose trapdoor d is known. It is not a
++conforming DRBG and not production cryptography.
++
++One round of the generator, from state s:
++    s = x(s·P)                       the new state
++    block = x(s·Q) without its top 16 bits (30 bytes)
++"""
+ 
+ import secrets
+ 
+-P = 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF
+-A = 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC
++EXERCISES = ("dual-ec-next-block",)
++BLOCK_BYTES = 30
++MISSING_BITS = 16
++PREFIX_BELOW = 16  # every game's first block has its 16 missing bits below 16
++INFO_LIMIT = 8
++
++FIELD = 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF
++A = FIELD - 3
+ B = 0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B
+ N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
+ G = (
+@@ -13,24 +29,17 @@ G = (
+ E = 0xDEADBEEFCAFEBABE0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+ D = pow(E, -1, N)
+ 
+-FAST_SCENARIO_SEEDS = (
+-    4312, 6700, 9659, 10549, 16854, 20611, 23504, 25483,
+-    25830, 28613, 33888, 38891, 44457, 56112, 61155, 77738,
+-    79673, 82317, 82760, 94748, 97369, 105576, 109890, 110661,
+-    119825, 122147, 128501, 131703, 135019, 145885, 149076, 149858,
+-    151891, 158353, 159461, 163768, 165431, 169880, 176088, 178644,
+-    188400, 195808, 211875, 216660, 218821, 228648, 232657, 232789,
+-    239013, 239439, 250167, 251641, 254933, 258078, 261285, 264600,
+-    266039, 274969, 279150, 280828, 281244, 281678, 282499, 286010,
+-)
+-
+ 
+ class GameError(Exception):
+-    pass
++    """A broken rule. The game ends as an error, never as a win."""
+ 
+ 
+-def _inverse(value):
+-    return pow(value % P, P - 2, P)
++class Outcome:
++    def __init__(self, won, title, detail, record):
++        self.won = won
++        self.title = title
++        self.detail = detail
++        self.record = record
+ 
+ 
+ def point_add(left, right):
+@@ -40,14 +49,14 @@ def point_add(left, right):
+         return left
+     x1, y1 = left
+     x2, y2 = right
+-    if x1 == x2 and (y1 + y2) % P == 0:
++    if x1 == x2 and (y1 + y2) % FIELD == 0:
+         return None
+     if left == right:
+-        slope = (3 * x1 * x1 + A) * _inverse(2 * y1) % P
++        slope = (3 * x1 * x1 + A) * pow(2 * y1, -1, FIELD) % FIELD
+     else:
+-        slope = (y2 - y1) * _inverse(x2 - x1) % P
+-    x3 = (slope * slope - x1 - x2) % P
+-    return x3, (slope * (x1 - x3) - y1) % P
++        slope = (y2 - y1) * pow(x2 - x1, -1, FIELD) % FIELD
++    x3 = (slope * slope - x1 - x2) % FIELD
++    return x3, (slope * (x1 - x3) - y1) % FIELD
+ 
+ 
+ def scalar_mult(scalar, point):
+@@ -65,112 +74,118 @@ def scalar_mult(scalar, point):
+ Q = scalar_mult(E, G)
+ 
+ 
+-def _recover_y(x):
+-    if not 0 <= x < P:
++def recover_y(x):
++    if not 0 <= x < FIELD:
+         return None
+-    rhs = (pow(x, 3, P) + A * x + B) % P
+-    y = pow(rhs, (P + 1) // 4, P)
+-    return y if y * y % P == rhs else None
++    rhs = (pow(x, 3, FIELD) + A * x + B) % FIELD
++    y = pow(rhs, (FIELD + 1) // 4, FIELD)
++    return y if y * y % FIELD == rhs else None
++
++
++def truncated(x):
++    return x.to_bytes(32, "big")[2:]
+ 
+ 
+ def output_round(state):
+-    state_point = scalar_mult(state, G)
+-    if state_point is None:
+-        raise GameError("state reached infinity")
+-    next_state = state_point[0]
+-    output_point = scalar_mult(next_state, Q)
+-    if output_point is None:
+-        raise GameError("output reached infinity")
+-    full = output_point[0].to_bytes(32, "big")
+-    return full[2:], next_state, output_point[0] >> 240
++    """One round: (block, new state)."""
++    new_state = scalar_mult(state, G)[0]
++    return truncated(scalar_mult(new_state, Q)[0]), new_state
++
++
++def scenario_from_point(r1):
++    """Blocks 1 to 4 when the first block comes from the output point r1 = s1·Q.
++    The next state is x(s1·P) = x(D·r1), because D·Q = P."""
++    state_2 = scalar_mult(D, r1)[0]
++    third, state_3 = output_round(state_2)
++    fourth, _ = output_round(state_3)
++    return {
++        "output_1": truncated(r1[0]),
++        "output_2": truncated(scalar_mult(state_2, Q)[0]),
++        "next": third,
++        "after": fourth,
++        "hidden_prefix": r1[0] >> 240,
++    }
++
++
++def draw_output_point(random_bytes=secrets.token_bytes):
++    """A random point whose 16 hidden bits are below 16, with a random y."""
++    for _ in range(256):
++        data = bytearray(random_bytes(33))
++        data[0] = 0
++        data[1] &= 0x0F
++        x = int.from_bytes(data[:32], "big")
++        y = recover_y(x)
++        if y is not None:
++            return (x, FIELD - y if data[32] & 1 else y)
++    raise GameError("no random x-coordinate was on the curve in 256 tries")
+ 
+ 
+ class PredictionGame:
+-    def __init__(self, seed=None):
+-        if seed is None:
+-            seed = secrets.choice(FAST_SCENARIO_SEEDS)
+-        if type(seed) is not int or seed not in FAST_SCENARIO_SEEDS:
+-            raise GameError("seed must name an eligible teaching scenario")
+-        self._first, state_1, self.hidden_prefix = output_round(seed)
+-        self._second, state_2, _ = output_round(state_1)
+-        self._next, _, _ = output_round(state_2)
+-        if self.hidden_prefix >= 16:
+-            raise GameError("eligible teaching scenario has an invalid prefix")
+-        self._public_calls = 0
+-        self._scan_calls = 0
+-        self._next_prefix = 0
+-        self._prediction = None
++    def __init__(self, output_point=None):
++        self._scenario = scenario_from_point(output_point or draw_output_point())
++        if not 0 <= self._scenario["hidden_prefix"] < PREFIX_BELOW:
++            raise GameError("the first block's hidden bits are not below 16")
++        self._info_calls = 0
+         self._failure = None
+         self._closed = False
+ 
+     def _check(self):
+-        if self._failure is not None:
+-            raise self._failure
+-        if self._closed:
+-            raise GameError("this game has ended")
++        if self._failure is not None or self._closed:
++            raise GameError("This game has ended. Start a fresh game.")
+ 
+     def _fail(self, message):
+         self._failure = GameError(message)
+         raise self._failure
+ 
+     def info(self, argument):
++        """The public values of this game. Call it as scenario.info() with no arguments."""
+         self._check()
+-        if argument is not None:
+-            self._fail("call info(None)")
+-        self._public_calls += 1
+-        if self._public_calls > 1:
+-            self._fail("info may be called once")
++        self._info_calls += 1
++        if self._info_calls > INFO_LIMIT:
++            self._fail(f"This game allows at most {INFO_LIMIT} calls to its public helper oracles.")
++        if type(argument) is not list or argument:
++            self._fail("Call scenario.info() with no arguments.")
+         return {
+-            "output_1": self._first,
+-            "output_2": self._second,
+-            "missing_prefix_bits": 16,
+-            "candidate_count": 1 << 16,
+-            "prefix_chunk_size": 1 << 12,
++            "output_1": self._scenario["output_1"],
++            "output_2": self._scenario["output_2"],
+             "p_x": G[0].to_bytes(32, "big"),
+             "p_y": G[1].to_bytes(32, "big"),
+             "q_x": Q[0].to_bytes(32, "big"),
+             "q_y": Q[1].to_bytes(32, "big"),
+-            "inverse_trapdoor_d": D.to_bytes(32, "big"),
++            "d": D.to_bytes(32, "big"),
++            "missing_bits": MISSING_BITS,
++            "prefix_below": PREFIX_BELOW,
+         }
+ 
+-    def scan_prefixes(self, prefixes):
+-        self._check()
+-        self._scan_calls += 1
+-        if self._scan_calls > 16:
+-            self._fail("scan_prefixes may be called sixteen times")
+-        if type(prefixes) is not list or len(prefixes) != 1 << 12:
+-            self._fail("scan_prefixes requires the next 4,096-prefix chunk")
+-        if any(type(value) is not int or value != self._next_prefix + index for index, value in enumerate(prefixes)):
+-            self._fail("scan_prefixes requires consecutive chunks covering zero through 65,535 in order")
+-        if self._next_prefix == 0:
+-            observed = int.from_bytes(self._first, "big")
+-            for prefix in prefixes:
+-                x = (prefix << 240) | observed
+-                y = _recover_y(x)
+-                if y is None:
+-                    continue
+-                recovered_point = scalar_mult(D, (x, y))
+-                if recovered_point is None:
+-                    continue
+-                candidate_state = recovered_point[0]
+-                check_point = scalar_mult(candidate_state, Q)
+-                if check_point is not None and check_point[0].to_bytes(32, "big")[2:] == self._second:
+-                    self._prediction, _, _ = output_round(candidate_state)
+-                    break
+-            if self._prediction is None:
+-                self._fail("the authoritative completion scan found no matching state")
+-        self._next_prefix += 1 << 12
+-        return self._prediction if self._next_prefix == 1 << 16 else None
+-
+     def finish(self, answer):
+         self._check()
+         if type(answer) is not bytes:
+-            self._fail("predict(scenario) must return bytes")
+-        if len(answer) != 30:
+-            self._fail("predict(scenario) must return exactly 30 bytes")
++            self._fail("predict(scenario) must return bytes (30 of them), not a list, text or number.")
++        if len(answer) != BLOCK_BYTES:
++            self._fail(f"predict(scenario) must return exactly 30 bytes, but it returned {len(answer)}.")
+         self._closed = True
+-        return answer == self._next
+-
+-
+-def create_game(seed=None):
+-    return PredictionGame(seed)
++        scenario = self._scenario
++        won = answer == scenario["next"]
++        if won:
++            detail = "Your 30 bytes are the hidden third block. You used d to turn block 1 into the generator\u2019s next state."
++        elif answer == scenario["output_2"]:
++            detail = "You returned block 2, which the game showed you. Return the block that comes after it."
++        elif answer == scenario["output_1"]:
++            detail = "You returned block 1, which the game showed you. Return the third block."
++        elif answer == scenario["after"]:
++            detail = "You returned the block after the third one: your program ran the generator one round too many."
++        else:
++            detail = ("Your 30 bytes are not the third block. Check each step: the 16 missing bits, "
++                      "the point on the curve, d\u00b7R, the check against block 2, and one more round.")
++        return Outcome(
++            won,
++            "Third block predicted" if won else "Prediction did not match",
++            detail,
++            {"hidden_prefix": scenario["hidden_prefix"], "matched": won},
++        )
++
++
++def create_game(exercise=EXERCISES[0], output_point=None):
++    if exercise not in EXERCISES:
++        raise GameError(f"unknown exercise {exercise!r}")
++    return PredictionGame(output_point)
+diff --git a/python/run_game.py b/python/run_game.py
+index e938f47..7955500 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,58 +1,378 @@
+ #!/usr/bin/env python3
+-"""Run a Python next-block predictor against fresh Corrupted Oracle games."""
++"""Play the Corrupted Oracle Challenge on your own computer and count the wins.
++
++    python3 run_game.py starters/predict.py
++    python3 run_game.py solutions/trapdoor_prediction.py --trials 20
++
++As on the page, your program runs in a separate Python process. It gets a
++`scenario` with one method, info(), and nothing else: the generator's state and
++the third block stay in this process. Each game may take at most 4 seconds.
++The first broken rule ends the game and the whole batch, even when your program
++catches the error, and it is never counted as a loss.
++"""
+ 
+ import argparse
++import json
+ import math
++import os
++import queue
++import subprocess
+ import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from labkit import helpers
+-from oracle import create_game
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 50           # as on the page
++METHODS = ("info",)
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def decode(value):
++        if isinstance(value, list):
++            return [decode(item) for item in value]
++        if isinstance(value, dict):
++            if set(value) == {"__bytes__"}:
++                return bytes.fromhex(value["__bytes__"])
++            return {key: decode(item) for key, item in value.items()}
++        return value
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++                if reply.get("type") != "reply":
++                    raise SystemExit(0)
++            except BaseException as error:
++                failures.append(error)
++                raise
++            return decode(reply["value"])
++
++        class Oracle:
++            """Your view of the game: the method info() and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
+ 
++        class AsyncOracle(Oracle):
++            __slots__ = ()
+ 
+-def load_program(path):
+-    source = Path(path).read_text(encoding="utf-8")
+-    code = compile(source, str(path), "exec")
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
+ 
+-    def instantiate(game):
+-        namespace = {"__name__": "__student__"}
+-        namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
+-        exec(code, namespace)
+-        program = namespace.get("predict")
+-        if not callable(program):
+-            raise SystemExit(f"{path}: define def predict(scenario) -> bytes:")
+-        return lambda: program(game)
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
+ 
+-    return instantiate
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
+ 
++                return call
+ 
+-def wilson(successes, trials):
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def predict(scenario) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle.info call before returning your result.")
++            if result is None:
++                raise StudentError(f"{entry}(scenario) finished without returning anything. End it with return and your 30 bytes.")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++def encode(value):
++    """A game's reply as JSON: bytes as hex, as on the page."""
++    if isinstance(value, bytes):
++        return {"__bytes__": value.hex()}
++    if isinstance(value, list):
++        return [encode(item) for item in value]
++    if isinstance(value, dict):
++        return {key: encode(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return your 30 bytes instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query":
++                if message.get("method") not in METHODS:
++                    self.close()
++                    raise GameStopped("Your program asked for an oracle method this game does not have.")
++                try:
++                    reply = getattr(game, message["method"])(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                self._send({"type": "reply", "value": encode(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
+     z = 1.959963984540054
+-    rate = successes / trials
++    rate = wins / trials
+     scale = 1 + z * z / trials
+     center = (rate + z * z / (2 * trials)) / scale
+     radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
+-    return center - radius, center + radius
++    return max(0.0, center - radius), min(1.0, center + radius)
+ 
+ 
+ def main(argv=None):
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("program")
+-    parser.add_argument("--trials", type=int, default=10)
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, help="the Python file with def predict(scenario) -> bytes:")
++    parser.add_argument("--trials", type=int, default=10, help="how many fresh games to play (default 10)")
+     args = parser.parse_args(argv)
+-    if not 1 <= args.trials <= 50:
+-        raise SystemExit("--trials must be between 1 and 50")
+-    instantiate = load_program(args.program)
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = args.program.read_text(encoding="utf-8")
++
+     wins = 0
+-    for _ in range(args.trials):
+-        game = create_game()
+-        wins += int(game.finish(instantiate(game)()))
+-    low, high = wilson(wins, args.trials)
+-    print(f"{wins}/{args.trials} exact next-block predictions; success {wins / args.trials:.4f}")
+-    print(f"Wilson 95% success interval {low:.4f} to {high:.4f}")
+-    print("Each trial used the disclosed fast P-256 teaching distribution; uniformly random blind 30-byte baseline is 2^-240.")
++    played = 0
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game())
++                played += 1
++                wins += bool(outcome.won)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {played + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {played} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    low, high = wilson(wins, played)
++    print(f"{wins}/{played} wins, success rate {100 * wins / played:.2f}%, Wilson 95% interval {100 * low:.2f}% to {100 * high:.2f}%")
++    print("Without d, a random 30-byte answer wins with probability 2^-240. A sample is not a proof.")
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/enumerate_prefixes.py b/python/solutions/enumerate_prefixes.py
+deleted file mode 100644
+index d6ddca7..0000000
+--- a/python/solutions/enumerate_prefixes.py
++++ /dev/null
+@@ -1,9 +0,0 @@
+-def predict(scenario) -> bytes:
+-    public = scenario.info(None)
+-    if public["missing_prefix_bits"] != 16 or public["candidate_count"] != 1 << 16:
+-        raise ValueError("unexpected Dual_EC-style teaching scenario")
+-    chunk_size = public["prefix_chunk_size"]
+-    prediction = None
+-    for start in range(0, 1 << 16, chunk_size):
+-        prediction = scenario.scan_prefixes(list(range(start, start + chunk_size)))
+-    return prediction
+diff --git a/python/solutions/trapdoor_prediction.py b/python/solutions/trapdoor_prediction.py
+new file mode 100644
+index 0000000..40a6cea
+--- /dev/null
++++ b/python/solutions/trapdoor_prediction.py
+@@ -0,0 +1,74 @@
++def predict(scenario) -> bytes:
++    info = scenario.info()
++    seen_bits = int.from_bytes(info["output_1"], "big")  # the 240 bits of x(R) that block 1 shows
++    P = point(info["p_x"], info["p_y"])
++    Q = point(info["q_x"], info["q_y"])
++    d = int.from_bytes(info["d"], "big")
++    # Try each value of the 16 missing bits. A real attacker tries all 65,536.
++    # This game promises that the right value is below 16, so 16 tries are enough.
++    for top in range(info["prefix_below"]):
++        R = lift_x((top << 240) | seen_bits)
++        if R is None:
++            continue  # no curve point has this x-coordinate
++        # The trapdoor: R = s·Q and d·Q = P, so d·R = s·P.
++        # The x-coordinate of s·P is the generator's next state.
++        state = mul(d, R)[0]
++        if block(mul(state, Q)) != info["output_2"]:
++            continue  # a wrong guess: this state does not give block 2
++        # The right state. One more round gives the third block.
++        state = mul(state, P)[0]
++        return block(mul(state, Q))
++    raise ValueError("no value of the missing bits gave block 2")
++
++
++# ---- P-256 helpers. You can use them as they are. ----------------------------
++
++prime = 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF  # the field prime p
++curve_b = 0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B  # y^2 = x^3 - 3x + b
++
++
++def point(x_bytes, y_bytes):
++    """A curve point from its two 32-byte coordinates."""
++    return (int.from_bytes(x_bytes, "big"), int.from_bytes(y_bytes, "big"))
++
++
++def lift_x(x):
++    """A point (x, y) on P-256 with this x-coordinate, or None if no point has it."""
++    if not 0 <= x < prime:
++        return None
++    right_side = (x * x * x - 3 * x + curve_b) % prime
++    y = pow(right_side, (prime + 1) // 4, prime)  # a square root, because prime % 4 == 3
++    return (x, y) if y * y % prime == right_side else None
++
++
++def add(A, B):
++    """A + B on the curve. None stands for the point at infinity."""
++    if A is None:
++        return B
++    if B is None:
++        return A
++    (x1, y1), (x2, y2) = A, B
++    if x1 == x2 and (y1 + y2) % prime == 0:
++        return None
++    if A == B:
++        slope = (3 * x1 * x1 - 3) * pow(2 * y1, -1, prime) % prime
++    else:
++        slope = (y2 - y1) * pow(x2 - x1, -1, prime) % prime
++    x3 = (slope * slope - x1 - x2) % prime
++    return (x3, (slope * (x1 - x3) - y1) % prime)
++
++
++def mul(k, A):
++    """k·A: the point A added to itself k times (double-and-add)."""
++    result = None
++    for bit in bin(k)[2:]:
++        result = add(result, result)
++        if bit == "1":
++            result = add(result, A)
++    return result
++
++
++def block(A):
++    """The 30-byte block that the generator gives out for the point A:
++    the x-coordinate as 32 bytes, without its first 2 bytes (16 bits)."""
++    return A[0].to_bytes(32, "big")[2:]
+diff --git a/python/starters/predict.py b/python/starters/predict.py
+index a2f7885..88518ff 100644
+--- a/python/starters/predict.py
++++ b/python/starters/predict.py
+@@ -1,8 +1,65 @@
+ def predict(scenario) -> bytes:
+-    public = scenario.info(None)
+-    output_1 = public["output_1"]
+-    output_2 = public["output_2"]
+-    # TODO: enumerate every missing 16-bit prefix in ordered chunks of 4,096
+-    # and ask the authoritative P-256 helper to identify and advance the match.
+-    _ = (output_1, output_2)
+-    return b"\x00" * 30
++    info = scenario.info()
++    block_1 = info["output_1"]  # 30 bytes: the x-coordinate of R = s·Q without its top 16 bits
++    block_2 = info["output_2"]  # 30 bytes: the next block
++    P = point(info["p_x"], info["p_y"])
++    Q = point(info["q_x"], info["q_y"])
++    d = int.from_bytes(info["d"], "big")  # the trapdoor: d·Q = P
++    # The 16 missing bits of block 1 are a number below info["prefix_below"] (16).
++    # One round of the generator: state = mul(state, P)[0], then its block is block(mul(state, Q)).
++    # TODO: find the generator's state after block 1, check it with block 2,
++    # and return the third block (30 bytes).
++    return bytes(30)
++
++
++# ---- P-256 helpers. You can use them as they are. ----------------------------
++
++prime = 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF  # the field prime p
++curve_b = 0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B  # y^2 = x^3 - 3x + b
++
++
++def point(x_bytes, y_bytes):
++    """A curve point from its two 32-byte coordinates."""
++    return (int.from_bytes(x_bytes, "big"), int.from_bytes(y_bytes, "big"))
++
++
++def lift_x(x):
++    """A point (x, y) on P-256 with this x-coordinate, or None if no point has it."""
++    if not 0 <= x < prime:
++        return None
++    right_side = (x * x * x - 3 * x + curve_b) % prime
++    y = pow(right_side, (prime + 1) // 4, prime)  # a square root, because prime % 4 == 3
++    return (x, y) if y * y % prime == right_side else None
++
++
++def add(A, B):
++    """A + B on the curve. None stands for the point at infinity."""
++    if A is None:
++        return B
++    if B is None:
++        return A
++    (x1, y1), (x2, y2) = A, B
++    if x1 == x2 and (y1 + y2) % prime == 0:
++        return None
++    if A == B:
++        slope = (3 * x1 * x1 - 3) * pow(2 * y1, -1, prime) % prime
++    else:
++        slope = (y2 - y1) * pow(x2 - x1, -1, prime) % prime
++    x3 = (slope * slope - x1 - x2) % prime
++    return (x3, (slope * (x1 - x3) - y1) % prime)
++
++
++def mul(k, A):
++    """k·A: the point A added to itself k times (double-and-add)."""
++    result = None
++    for bit in bin(k)[2:]:
++        result = add(result, result)
++        if bit == "1":
++            result = add(result, A)
++    return result
++
++
++def block(A):
++    """The 30-byte block that the generator gives out for the point A:
++    the x-coordinate as 32 bytes, without its first 2 bytes (16 bits)."""
++    return A[0].to_bytes(32, "big")[2:]
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index 811b12c..90103f0 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -1,4 +1,7 @@
++import gc
+ import json
++import secrets
++import subprocess
+ import sys
+ import unittest
+ from pathlib import Path
+@@ -6,55 +9,168 @@ from pathlib import Path
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
+-from oracle import FAST_SCENARIO_SEEDS, GameError, create_game
+-from run_game import load_program
++import oracle  # noqa: E402
++from oracle import BLOCK_BYTES, INFO_LIMIT, MISSING_BITS, PREFIX_BELOW, GameError, create_game  # noqa: E402
++from run_game import GameStopped, Runner  # noqa: E402
++
++SOLUTION = (ROOT / "solutions/trapdoor_prediction.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters/predict.py").read_text(encoding="utf-8")
++CONTROL = SOLUTION.replace("mul(d, R)[0]", "R[0]")
++
++
++def program(body):
++    return "def predict(scenario) -> bytes:\n" + "".join(f"    {line}\n" for line in body.splitlines())
+ 
+ 
+ class KitTests(unittest.TestCase):
+     @classmethod
+     def setUpClass(cls):
+         cls.fixture = json.loads((ROOT / "fixtures/prediction-game.json").read_text(encoding="utf-8"))
++        seed = cls.fixture["seed"]
++        state_1 = oracle.scalar_mult(seed, oracle.G)[0]
++        cls.point = oracle.scalar_mult(state_1, oracle.Q)  # the first round's output point R1 = s1·Q
++        cls.right = bytes.fromhex(cls.fixture["next_output_hex"])
++
++    def game(self):
++        return create_game(output_point=self.point)
++
++    def play(self, source, games=None, time_limit=4.0):
++        with Runner(source, time_limit=time_limit) as runner:
++            return [runner.play(game) for game in (games or [create_game()])]
++
++    def test_fixture_and_real_generator_are_reproduced(self):
++        scenario = oracle.scenario_from_point(self.point)
++        self.assertEqual(scenario["output_1"].hex(), self.fixture["output_1_hex"])
++        self.assertEqual(scenario["output_2"].hex(), self.fixture["output_2_hex"])
++        self.assertEqual(scenario["next"].hex(), self.fixture["next_output_hex"])
++        self.assertEqual(scenario["hidden_prefix"], self.fixture["hidden_prefix"])
++        # The generator itself, round by round, gives the same blocks.
++        out_1, state = oracle.output_round(self.fixture["seed"])
++        out_2, state = oracle.output_round(state)
++        out_3, state = oracle.output_round(state)
++        out_4, _ = oracle.output_round(state)
++        self.assertEqual([out_1, out_2, out_3, out_4],
++                         [scenario["output_1"], scenario["output_2"], scenario["next"], scenario["after"]])
++        public = self.game().info([])
++        for name in ("p_x", "p_y", "q_x", "q_y"):
++            self.assertEqual(public[name].hex(), self.fixture[f"{name}_hex"])
++        self.assertEqual(public["d"].hex(), self.fixture["inverse_trapdoor_d_hex"])
++        self.assertEqual(oracle.scalar_mult(oracle.D, oracle.Q), oracle.G)  # d·Q = P
++
++    def test_info_discloses_exactly_the_public_values(self):
++        public = self.game().info([])
++        self.assertEqual(sorted(public), ["d", "missing_bits", "output_1", "output_2", "p_x", "p_y", "prefix_below", "q_x", "q_y"])
++        self.assertEqual((public["missing_bits"], public["prefix_below"]), (MISSING_BITS, PREFIX_BELOW))
++        self.assertEqual((MISSING_BITS, PREFIX_BELOW, BLOCK_BYTES, INFO_LIMIT), (16, 16, 30, 8))
++        self.assertEqual([len(public[name]) for name in ("output_1", "output_2", "d")], [30, 30, 32])
++
++    def test_only_the_third_block_wins_and_losses_are_explained(self):
++        scenario = oracle.scenario_from_point(self.point)
++        outcome = self.game().finish(self.right)
++        self.assertTrue(outcome.won)
++        self.assertEqual(outcome.title, "Third block predicted")
++        self.assertEqual(outcome.record, {"hidden_prefix": 0, "matched": True})
++        details = {
++            scenario["output_2"]: "You returned block 2, which the game showed you. Return the block that comes after it.",
++            scenario["output_1"]: "You returned block 1, which the game showed you. Return the third block.",
++            scenario["after"]: "You returned the block after the third one: your program ran the generator one round too many.",
++            bytes(30): "Your 30 bytes are not the third block. Check each step: the 16 missing bits, the point on the curve, d\u00b7R, the check against block 2, and one more round.",
++        }
++        for answer, detail in details.items():
++            outcome = self.game().finish(answer)
++            self.assertFalse(outcome.won)
++            self.assertEqual((outcome.title, outcome.detail), ("Prediction did not match", detail))
++
++    def test_answers_must_be_exactly_30_bytes(self):
++        for answer in (list(self.right), self.right.hex(), 30, None, True, {"block": self.right}):
++            with self.assertRaisesRegex(GameError, r"^predict\(scenario\) must return bytes \(30 of them\), not a list, text or number\.$"):
++                self.game().finish(answer)
++        for answer, size in ((self.right[:29], 29), (self.right + b"\x00", 31), (b"", 0)):
++            with self.assertRaisesRegex(GameError, rf"exactly 30 bytes, but it returned {size}\.$"):
++                self.game().finish(answer)
++
++    def test_info_takes_no_arguments_and_a_refused_call_ends_the_game(self):
++        for argument in (None, 1, [0], "info", b""):
++            game = self.game()
++            with self.assertRaisesRegex(GameError, r"^Call scenario\.info\(\) with no arguments\.$"):
++                game.info(argument)
++            with self.assertRaisesRegex(GameError, "game has ended"):
++                game.finish(self.right)
++
++    def test_at_most_8_info_calls(self):
++        game = self.game()
++        for _ in range(INFO_LIMIT):
++            game.info([])
++        with self.assertRaisesRegex(GameError, "at most 8 calls"):
++            game.info([])
++        with self.assertRaisesRegex(GameError, "game has ended"):
++            game.finish(self.right)
++
++    def test_fresh_games_draw_fresh_points_with_hidden_bits_below_16(self):
++        points = [oracle.draw_output_point() for _ in range(20)]
++        self.assertEqual(len({x for x, _ in points}), 20)
++        self.assertTrue(all(x >> 240 < PREFIX_BELOW and oracle.recover_y(x) in (y, oracle.FIELD - y) for x, y in points))
++        self.assertGreaterEqual(len({x >> 240 for x, _ in points}), 4)
++        for _ in range(6):  # whatever the top two random bytes are, the hidden bits stay below 16
++            high = oracle.draw_output_point(lambda size: b"\xff\xff" + secrets.token_bytes(size - 2))
++            self.assertEqual(high[0] >> 240, 15)
++        self.assertNotEqual(create_game().info([])["output_1"], create_game().info([])["output_1"])
++        for prefix in (16, 255):  # a point whose hidden bits are 16 or more is refused
++            low = next(low for low in range(1, 1000) if oracle.recover_y((prefix << 240) | low) is not None)
++            x = (prefix << 240) | low
++            with self.assertRaisesRegex(GameError, "not below 16"):
++                create_game(output_point=(x, oracle.recover_y(x)))
++
++    def test_solution_wins_starter_and_control_do_not(self):
++        outcomes = self.play(SOLUTION, [create_game(), create_game(), self.game()])
++        self.assertTrue(all(outcome.won for outcome in outcomes))
++        self.assertFalse(self.play(STARTER)[0].won)
++        self.assertNotEqual(CONTROL, SOLUTION)
++        with self.assertRaisesRegex(GameStopped, "no value of the missing bits gave block 2"):
++            self.play(CONTROL)
++
++    def test_page_rules_for_returned_values_and_calls(self):
++        # bytearray is sent as bytes, as on the page; a tuple argument is sent as a list.
++        self.assertFalse(self.play(program('return bytearray(scenario.info()["output_2"])'))[0].won)
++        cases = {
++            program("return list(bytes(30))"): "must return bytes",
++            program("return bytes(29)"): "exactly 30 bytes, but it returned 29",
++            program("scenario.info(None)\nreturn bytes(30)"): "no arguments",
++            program("for _ in range(9):\n    scenario.info()\nreturn bytes(30)"): "at most 8 calls",
++            program("try:\n    scenario.info(1)\nexcept Exception:\n    pass\nreturn bytes(30)"): "no arguments",
++            program("scenario.scan_prefixes(list(range(4096)))\nreturn bytes(30)"): "has no method 'scan_prefixes'",
++            program("return 2 ** 240"): "too large to send",
++            program("pass"): "finished without returning anything",
++        }
++        for source, message in cases.items():
++            with self.assertRaisesRegex(GameStopped, message):
++                self.play(source)
++
++    def test_the_program_cannot_reach_the_game(self):
++        search = program(
++            'import gc\n'
++            'games = [o for o in gc.get_objects() if type(o).__name__ == "PredictionGame"]\n'
++            'print(len(games))\n'
++            'return games[0]._scenario["next"] if games else bytes(30)'
++        )
++        game = self.game()
++        self.assertGreaterEqual(sum(type(o).__name__ == "PredictionGame" for o in gc.get_objects()), 1)  # the search works here
++        self.assertFalse(self.play(search, [game])[0].won)
++        self.assertFalse(self.play(program("return getattr(scenario, '_scenario', {}).get('next', bytes(30))"))[0].won)
++
++    def test_time_limit_stops_the_game(self):
++        with self.assertRaisesRegex(GameStopped, "longer than 0.5 seconds"):
++            self.play(program("while True:\n    pass"), time_limit=0.5)
+ 
+-    def test_independent_fixture_matches_native_oracle(self):
+-        game = create_game(self.fixture["seed"])
+-        public = game.info(None)
+-        self.assertEqual(public["output_1"].hex(), self.fixture["output_1_hex"])
+-        self.assertEqual(public["output_2"].hex(), self.fixture["output_2_hex"])
+-        self.assertEqual(public["p_x"].hex(), self.fixture["p_x_hex"])
+-        self.assertEqual(public["p_y"].hex(), self.fixture["p_y_hex"])
+-        self.assertEqual(public["q_x"].hex(), self.fixture["q_x_hex"])
+-        self.assertEqual(public["q_y"].hex(), self.fixture["q_y_hex"])
+-        self.assertEqual(public["inverse_trapdoor_d"].hex(), self.fixture["inverse_trapdoor_d_hex"])
+-
+-    def test_solution_predicts_the_fixture_exactly(self):
+-        game = create_game(self.fixture["seed"])
+-        program = load_program(ROOT / "solutions/enumerate_prefixes.py")(game)
+-        answer = program()
+-        self.assertEqual(answer.hex(), self.fixture["next_output_hex"])
+-        self.assertTrue(game.finish(answer))
+-
+-    def test_starter_and_blind_answer_lose(self):
+-        game = create_game(self.fixture["seed"])
+-        program = load_program(ROOT / "starters/predict.py")(game)
+-        self.assertFalse(game.finish(program()))
+-
+-    def test_all_fast_seeds_have_a_matching_prefix_below_sixteen(self):
+-        self.assertEqual(len(FAST_SCENARIO_SEEDS), 64)
+-        self.assertEqual(len(set(FAST_SCENARIO_SEEDS)), 64)
+-        for seed in FAST_SCENARIO_SEEDS:
+-            self.assertLess(create_game(seed).hidden_prefix, 16)
+-
+-    def test_limits_schema_and_sticky_errors_fail_closed(self):
+-        partial = create_game(self.fixture["seed"])
+-        partial.info(None)
+-        with self.assertRaisesRegex(GameError, "4,096"):
+-            partial.scan_prefixes(list(range(10)))
+-        with self.assertRaises(GameError):
+-            partial.finish(bytes.fromhex(self.fixture["next_output_hex"]))
+-        for answer in (self.fixture["next_output_hex"], bytearray(30), b"", b"\x00" * 31):
+-            fresh = create_game(self.fixture["seed"])
+-            with self.assertRaises(GameError):
+-                fresh.finish(answer)
++    def test_run_game_as_a_command(self):
++        result = subprocess.run([sys.executable, "run_game.py", "solutions/trapdoor_prediction.py", "--trials", "2"],
++                                cwd=ROOT, capture_output=True, text=True, timeout=120)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertIn("2/2 wins", result.stdout)
++        result = subprocess.run([sys.executable, "run_game.py", "starters/predict.py", "--trials", "51"],
++                                cwd=ROOT, capture_output=True, text=True, timeout=120)
++        self.assertNotEqual(result.returncode, 0)
++        self.assertIn("--trials must be from 1 to 50", result.stderr)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/scripts/check-challenge-mutation.mjs b/scripts/check-challenge-mutation.mjs
+index 437ffe3..8af214a 100644
+--- a/scripts/check-challenge-mutation.mjs
++++ b/scripts/check-challenge-mutation.mjs
+@@ -1,6 +1,6 @@
+-/** Tier B mutation: invert the authoritative Predict win/lose condition. The
+- * mutant must build, change the production artifact, fail its named owner and
+- * restore the exact clean source and artifact in an isolated copy. */
++/** Deliberate mistakes in the Challenge game. Each mutant must build, change the
++ * production artifact and make its named owner test fail; afterwards the exact
++ * clean source and artifact are restored. Everything runs in an isolated copy. */
+ import { createHash } from 'node:crypto';
+ import { spawnSync } from 'node:child_process';
+ import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+@@ -10,12 +10,89 @@ import { fileURLToPath } from 'node:url';
+ 
+ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+ const temporary = mkdtempSync(join(tmpdir(), 'corrupted-oracle-challenge-mutation-'));
+-const sourceFile = 'src/challenge/prediction-challenge.ts';
++export const sourceFile = 'src/challenge/prediction-challenge.ts';
+ const testFile = 'src/challenge/prediction-challenge.test.ts';
+-const owner = 'accepts the complete authoritative prediction and rejects a blind block';
+-const original = readFileSync(join(root, sourceFile), 'utf8');
+-const before = 'const won = equalBytes(candidate, next.output);';
+-const after = 'const won = !equalBytes(candidate, next.output);';
++
++export const mutations = [
++  {
++    name: 'win rule inverted',
++    owner: 'judges the third block as the only win',
++    before: 'const won = equalBytes(candidate, scenario.next);',
++    after: 'const won = !equalBytes(candidate, scenario.next);',
++  },
++  {
++    name: 'answers that are not bytes accepted',
++    owner: 'refuses answers that are not bytes',
++    before: 'if (!(raw instanceof Uint8Array)) {',
++    after: 'if (!(raw instanceof Uint8Array) && !Array.isArray(raw)) {',
++  },
++  {
++    name: 'short answers accepted',
++    owner: 'refuses answers that are not exactly 30 bytes',
++    before: 'if (raw.length !== BLOCK_BYTES) {',
++    after: 'if (raw.length > BLOCK_BYTES) {',
++  },
++  {
++    name: 'info accepts an argument',
++    owner: 'info takes no arguments, and a refused call ends the game',
++    before: 'if (!Array.isArray(argument) || argument.length !== 0) {',
++    after: 'if (!Array.isArray(argument)) {',
++  },
++  {
++    name: 'a ninth info call allowed',
++    owner: 'allows at most 8 info calls in one game',
++    before: 'publicLimit: INFO_LIMIT,',
++    after: 'publicLimit: INFO_LIMIT + 1,',
++  },
++  {
++    name: 'info discloses a wrong d',
++    owner: 'info discloses exactly the public values: two blocks, P, Q, d and the two sizes',
++    before: 'd: bigintToBytes(DEMO_BACKDOOR_D, 32),',
++    after: 'd: bigintToBytes(DEMO_BACKDOOR_D + 1n, 32),',
++  },
++  {
++    name: 'info leaks the third block',
++    owner: 'info discloses exactly the public values: two blocks, P, Q, d and the two sizes',
++    before: 'missing_bits: MISSING_BITS,',
++    after: 'missing_bits: MISSING_BITS, next_block: scenario.next.slice(),',
++  },
++  {
++    name: 'the same output point in every game',
++    owner: 'draws a fresh output point for every game from the platform randomness',
++    before: 'const data = platform.randomBytes(33);',
++    after: 'const data = platform.randomBytes(33).fill(attempt);',
++  },
++  {
++    name: 'Math.random instead of crypto randomness',
++    owner: 'draws a fresh output point for every game from the platform randomness',
++    before: 'randomBytes: (length) => crypto.getRandomValues(new Uint8Array(length)),',
++    after: 'randomBytes: (length) => Uint8Array.from({ length }, () => Math.floor(Math.random() * 256)),',
++  },
++  {
++    name: 'hidden bits up to 31',
++    owner: 'keeps the hidden bits of block 1 below 16 in every game',
++    before: 'data[1] &= 0x0f;',
++    after: 'data[1] &= 0x1f;',
++  },
++  {
++    name: 'a hidden value of 16 accepted',
++    owner: 'keeps the hidden bits of block 1 below 16 in every game',
++    before: 'scenario.hiddenPrefix >= PREFIX_BELOW) {',
++    after: 'scenario.hiddenPrefix > PREFIX_BELOW) {',
++  },
++  {
++    name: 'block 2 from the wrong state',
++    owner: 'reproduces the pinned fixture and the real generator from its first output point',
++    before: 'output2: truncated(scalarMultQ(s2, DEMO_Q).x),',
++    after: 'output2: truncated(scalarMultQ(s2 + 1n, DEMO_Q).x),',
++  },
++  {
++    name: 'block 1 explained as block 2',
++    owner: 'explains every losing answer in plain words',
++    before: 'if (equalBytes(candidate, scenario.output2)) return',
++    after: 'if (equalBytes(candidate, scenario.output1)) return',
++  },
++];
+ 
+ function run(command, args) {
+   return spawnSync(command, args, { cwd: temporary, encoding: 'utf8', timeout: 600_000, maxBuffer: 32 * 1024 * 1024 });
+@@ -50,52 +127,56 @@ const build = () => {
+   requirePass('npm', ['run', 'build'], 'production build failed');
+   return artifactHash();
+ };
+-const focusedTest = () => run('npx', ['vitest', 'run', testFile]);
+-const restore = () => writeFileSync(join(temporary, sourceFile), original);
+-const skipped = new Set(['.git', 'node_modules', 'dist', 'test-results', 'playwright-report', 'mutation-logs']);
+-const evidence = {
+-  recordedAt: new Date().toISOString(),
+-  tier: 'B',
+-  baselinePassed: false,
+-  baselineArtifactSha256: '',
+-  sourceSha256: createHash('sha256').update(original).digest('hex'),
+-  mutation: { name: 'Predict win/lose condition inverted', owner, mutantArtifactSha256: '', killed: false },
+-  restored: false,
+-  restoredArtifactSha256: '',
+-};
++const focusedTest = (owner) => run('npx', ['vitest', 'run', testFile, ...(owner ? ['-t', owner] : [])]);
+ 
+-try {
+-  cpSync(root, temporary, { recursive: true, filter: (path) => !skipped.has(relative(root, path).split(/[\\/]/)[0]) });
+-  symlinkSync(join(root, 'node_modules'), join(temporary, 'node_modules'), 'dir');
+-  const baselineTest = focusedTest();
+-  if (baselineTest.status !== 0) throw new Error(`baseline focused test failed\n${baselineTest.stdout}\n${baselineTest.stderr}`);
+-  evidence.baselinePassed = true;
+-  evidence.baselineArtifactSha256 = build();
++if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const original = readFileSync(join(root, sourceFile), 'utf8');
++  const restore = () => writeFileSync(join(temporary, sourceFile), original);
++  const skipped = new Set(['.git', 'node_modules', 'dist', 'test-results', 'playwright-report', 'mutation-logs']);
++  const evidence = {
++    recordedAt: new Date().toISOString(),
++    baselinePassed: false,
++    baselineArtifactSha256: '',
++    sourceSha256: createHash('sha256').update(original).digest('hex'),
++    mutations: [],
++    allKilled: false,
++    restored: false,
++    restoredArtifactSha256: '',
++  };
++  try {
++    cpSync(root, temporary, { recursive: true, filter: (path) => !skipped.has(relative(root, path).split(/[\\/]/)[0]) });
++    symlinkSync(join(root, 'node_modules'), join(temporary, 'node_modules'), 'dir');
++    const baselineTest = focusedTest();
++    if (baselineTest.status !== 0) throw new Error(`baseline focused test failed\n${baselineTest.stdout}\n${baselineTest.stderr}`);
++    evidence.baselinePassed = true;
++    evidence.baselineArtifactSha256 = build();
+ 
+-  const current = readFileSync(join(temporary, sourceFile), 'utf8');
+-  if (current.split(before).length !== 2) throw new Error('the win/lose mutation anchor must occur exactly once');
+-  writeFileSync(join(temporary, sourceFile), current.replace(before, after));
+-  evidence.mutation.mutantArtifactSha256 = build();
+-  if (evidence.mutation.mutantArtifactSha256 === evidence.baselineArtifactSha256) {
+-    throw new Error('the win/lose mutation did not change the production artifact');
+-  }
+-  const mutantTest = focusedTest();
+-  const output = mutantTest.stdout + mutantTest.stderr;
+-  if (mutantTest.status === 0 || !output.includes(owner) || !/AssertionError|expected .* to/.test(output)) {
+-    throw new Error(`the named owner did not kill the win/lose mutant\n${output}`);
+-  }
+-  evidence.mutation.killed = true;
++    for (const mutation of mutations) {
++      if (original.split(mutation.before).length !== 2) throw new Error(`the anchor of "${mutation.name}" must occur exactly once`);
++      writeFileSync(join(temporary, sourceFile), original.replace(mutation.before, mutation.after));
++      const mutantArtifactSha256 = build();
++      if (mutantArtifactSha256 === evidence.baselineArtifactSha256) throw new Error(`"${mutation.name}" did not change the production artifact`);
++      const mutantTest = focusedTest(mutation.owner);
++      const output = mutantTest.stdout + mutantTest.stderr;
++      const killed = mutantTest.status !== 0 && output.includes(mutation.owner) && /AssertionError|expected .* to|Error:/.test(output) && !/No test found|no tests/i.test(output);
++      evidence.mutations.push({ name: mutation.name, owner: mutation.owner, mutantArtifactSha256, killed });
++      console.log(`${killed ? 'KILLED' : 'MISSED'}: ${mutation.name} (${mutation.owner})`);
++      restore();
++    }
++    evidence.allKilled = evidence.mutations.length === mutations.length && evidence.mutations.every((entry) => entry.killed);
+ 
+-  restore();
+-  const restoredTest = focusedTest();
+-  evidence.restoredArtifactSha256 = build();
+-  evidence.restored = restoredTest.status === 0
+-    && evidence.restoredArtifactSha256 === evidence.baselineArtifactSha256
+-    && readFileSync(join(temporary, sourceFile), 'utf8') === original
+-    && readFileSync(join(root, sourceFile), 'utf8') === original;
+-  if (!evidence.restored) throw new Error('restoration did not return the exact source, artifact and passing owner');
+-  writeFileSync(join(root, 'mutation-evidence-challenge.json'), JSON.stringify(evidence, null, 2) + '\n');
+-  console.log(`KILLED: Predict win/lose condition inverted (${owner}); exact artifact restored.`);
+-} finally {
+-  rmSync(temporary, { recursive: true, force: true });
++    restore();
++    const restoredTest = focusedTest();
++    evidence.restoredArtifactSha256 = build();
++    evidence.restored = restoredTest.status === 0
++      && evidence.restoredArtifactSha256 === evidence.baselineArtifactSha256
++      && readFileSync(join(temporary, sourceFile), 'utf8') === original
++      && readFileSync(join(root, sourceFile), 'utf8') === original;
++    if (!evidence.restored) throw new Error('restoration did not return the exact source, artifact and passing tests');
++    writeFileSync(join(root, 'mutation-evidence-challenge.json'), JSON.stringify(evidence, null, 2) + '\n');
++    if (!evidence.allKilled) throw new Error('at least one deliberate mistake was not caught');
++    console.log(`${mutations.length} deliberate mistakes caught; exact artifact restored.`);
++  } finally {
++    rmSync(temporary, { recursive: true, force: true });
++  }
+ }
+diff --git a/src/challenge/prediction-challenge.test.ts b/src/challenge/prediction-challenge.test.ts
+index d72e995..afff373 100644
+--- a/src/challenge/prediction-challenge.test.ts
++++ b/src/challenge/prediction-challenge.test.ts
+@@ -1,85 +1,243 @@
+-import { describe, expect, it } from 'vitest';
++import { describe, expect, it, vi } from 'vitest';
+ 
+ import fixture from '../../python/fixtures/prediction-game.json';
+ import starterFile from '../../python/starters/predict.py?raw';
+-import solutionFile from '../../python/solutions/enumerate_prefixes.py?raw';
+-import { createPredictionChallenge, FAST_SCENARIO_SEEDS } from './prediction-challenge';
++import solutionFile from '../../python/solutions/trapdoor_prediction.py?raw';
++import {
++  BLOCK_BYTES,
++  INFO_LIMIT,
++  MISSING_BITS,
++  PREFIX_BELOW,
++  WIN_DETAIL,
++  createPredictionChallenge,
++  drawOutputPoint,
++  explainLoss,
++  scenarioFromOutputPoint,
++  type PredictionPlatform,
++} from './prediction-challenge';
+ import { PYTHON_SOLUTION, PYTHON_STARTER } from '../student-challenge';
+-import { DEMO_Q, NIST_P, bigintToBytes, dualEcGenerate } from '../algorithms/dual-ec-drbg';
++import {
++  DEMO_BACKDOOR_D,
++  DEMO_Q,
++  NIST_P,
++  bigintToBytes,
++  bytesToBigint,
++  dualEcGenerate,
++  recoverY,
++  scalarMult,
++  scalarMultQ,
++} from '../algorithms/dual-ec-drbg';
+ 
+-const fullPrefixes = (): number[] => Array.from({ length: 65_536 }, (_value, index) => index);
++type Info = Record<string, Uint8Array | number>;
+ const asHex = (value: Uint8Array): string => Array.from(value, (byte) => byte.toString(16).padStart(2, '0')).join('');
++const fromHex = (hex: string): Uint8Array => Uint8Array.from(hex.match(/../g) ?? [], (pair) => Number.parseInt(pair, 16));
++const fixturePoint = () => dualEcGenerate(BigInt(fixture.seed), NIST_P, DEMO_Q).rPoint;
++const block = (x: bigint): Uint8Array => bigintToBytes(x, 32).slice(2);
+ 
+-async function scanAll(game: ReturnType<typeof createPredictionChallenge>): Promise<Uint8Array> {
+-  let prediction: unknown = null;
+-  for (let start = 0; start < 65_536; start += 4_096) {
+-    prediction = await game.oracles.scan_prefixes(fullPrefixes().slice(start, start + 4_096));
++/** The worked solution's steps in TypeScript, with the lab's own curve functions. */
++function trapdoorPrediction(info: Info, useTrapdoor = true): Uint8Array | null {
++  const seen = bytesToBigint(info.output_1 as Uint8Array);
++  const d = bytesToBigint(info.d as Uint8Array);
++  for (let top = 0; top < (info.prefix_below as number); top += 1) {
++    const x = (BigInt(top) << 240n) | seen;
++    const ys = recoverY(x);
++    if (!ys) continue;
++    const state = useTrapdoor ? scalarMult(d, { x, y: ys[0] }).x : x;
++    if (asHex(block(scalarMultQ(state, DEMO_Q).x)) !== asHex(info.output_2 as Uint8Array)) continue;
++    return dualEcGenerate(state, NIST_P, DEMO_Q).output;
+   }
+-  return prediction as Uint8Array;
++  return null;
+ }
+ 
+-describe('Corrupted Oracle next-block Predict challenger', () => {
+-  const platform = { nextSeed: () => BigInt(fixture.seed) };
++/** 33 fixed bytes whose x-coordinate (after the game's mask) is on the curve. */
++function liftingBytes(): number[] {
++  for (let shift = 0; ; shift += 1) {
++    const bytes = Array.from({ length: 33 }, (_value, index) => (index * 37 + 11 + shift) & 0xff);
++    bytes[0] = 0;
++    bytes[1]! &= 0x0f;
++    if (recoverY(bytesToBigint(Uint8Array.from(bytes.slice(0, 32))))) return bytes;
++  }
++}
+ 
+-  it('keeps browser starter and solution identical to the Python kit', () => {
++/** A curve point whose x-coordinate has this number in its top 16 bits. */
++function pointWithPrefix(prefix: number): { x: bigint; y: bigint } {
++  for (let low = 1n; ; low += 1n) {
++    const x = (BigInt(prefix) << 240n) | low;
++    const ys = recoverY(x);
++    if (ys) return { x, y: ys[0] };
++  }
++}
++
++/** Fixed random bytes for one draw, for tests that need to know them. */
++const fixedPlatform = (bytes: number[]): PredictionPlatform => ({ randomBytes: () => Uint8Array.from(bytes) });
++
++describe('Corrupted Oracle next-block Predict game', () => {
++  it('keeps the browser starter and solution identical to the Python kit', () => {
+     expect(PYTHON_STARTER).toBe(starterFile);
+     expect(PYTHON_SOLUTION).toBe(solutionFile);
++    expect(PYTHON_STARTER).toMatch(/^def predict\(scenario\) -> bytes:/);
++    expect(PYTHON_STARTER).toContain('# TODO');
++    expect(PYTHON_STARTER).not.toContain('mul(d,');
+   });
+ 
+-  it('independently reproduces the native fixture with the authoritative TypeScript model', async () => {
+-    const game = createPredictionChallenge(platform);
+-    const info = await game.oracles.info(null) as Record<string, Uint8Array | number>;
+-    expect(asHex(info.output_1 as Uint8Array)).toBe(fixture.output_1_hex);
+-    expect(asHex(info.output_2 as Uint8Array)).toBe(fixture.output_2_hex);
++  it('reproduces the pinned fixture and the real generator from its first output point', async () => {
++    const scenario = scenarioFromOutputPoint(fixturePoint());
++    expect(asHex(scenario.output1)).toBe(fixture.output_1_hex);
++    expect(asHex(scenario.output2)).toBe(fixture.output_2_hex);
++    expect(asHex(scenario.next)).toBe(fixture.next_output_hex);
++    expect(scenario.hiddenPrefix).toBe(fixture.hidden_prefix);
++    // The same holds for any state: the trapdoor construction gives exactly the generator's blocks.
++    for (const seed of [7n, 123456789n, 2n ** 200n + 12345n]) {
++      const first = dualEcGenerate(seed, NIST_P, DEMO_Q);
++      const second = dualEcGenerate(first.nextState, NIST_P, DEMO_Q);
++      const third = dualEcGenerate(second.nextState, NIST_P, DEMO_Q);
++      const fourth = dualEcGenerate(third.nextState, NIST_P, DEMO_Q);
++      const built = scenarioFromOutputPoint(first.rPoint);
++      expect([built.output1, built.output2, built.next, built.after].map(asHex))
++        .toEqual([first.output, second.output, third.output, fourth.output].map(asHex));
++    }
++    const game = createPredictionChallenge({ outputPoint: fixturePoint() });
++    const info = await game.oracles.info([]) as Info;
+     expect(asHex(info.p_x as Uint8Array)).toBe(fixture.p_x_hex);
+     expect(asHex(info.p_y as Uint8Array)).toBe(fixture.p_y_hex);
+     expect(asHex(info.q_x as Uint8Array)).toBe(fixture.q_x_hex);
+     expect(asHex(info.q_y as Uint8Array)).toBe(fixture.q_y_hex);
+-    expect(asHex(bigintToBytes(DEMO_Q.x, 32))).toBe(fixture.q_x_hex);
+-    expect(asHex(bigintToBytes(NIST_P.x, 32))).toBe(fixture.p_x_hex);
++    expect(asHex(info.d as Uint8Array)).toBe(fixture.inverse_trapdoor_d_hex);
+   });
+ 
+-  it('accepts the complete authoritative prediction and rejects a blind block', async () => {
+-    const accepted = createPredictionChallenge(platform);
+-    await accepted.oracles.info(null);
+-    const prediction = await scanAll(accepted);
+-    expect(asHex(prediction)).toBe(fixture.next_output_hex);
+-    await expect(accepted.finish(accepted.parseResult(prediction))).resolves.toMatchObject({
+-      won: true,
+-      title: 'Next Dual_EC-style block predicted',
+-      record: { enumerated_prefixes: 65_536, returned_bytes: 30 },
+-    });
+-
+-    const blind = createPredictionChallenge(platform);
+-    await expect(blind.finish(blind.parseResult(new Uint8Array(30))))
+-      .resolves.toMatchObject({ won: false, title: 'Prediction did not match' });
++  it('info discloses exactly the public values: two blocks, P, Q, d and the two sizes', async () => {
++    const game = createPredictionChallenge({ outputPoint: fixturePoint() });
++    const info = await game.oracles.info([]) as Info;
++    expect(Object.keys(info).sort()).toEqual(['d', 'missing_bits', 'output_1', 'output_2', 'p_x', 'p_y', 'prefix_below', 'q_x', 'q_y']);
++    expect([info.missing_bits, info.prefix_below]).toEqual([MISSING_BITS, PREFIX_BELOW]);
++    expect([MISSING_BITS, PREFIX_BELOW, BLOCK_BYTES, INFO_LIMIT]).toEqual([16, 16, 30, 8]);
++    expect((info.output_1 as Uint8Array).length).toBe(30);
++    expect((info.output_2 as Uint8Array).length).toBe(30);
++    const Q = { x: bytesToBigint(info.q_x as Uint8Array), y: bytesToBigint(info.q_y as Uint8Array) };
++    expect(Q).toEqual(DEMO_Q);
++    expect({ x: bytesToBigint(info.p_x as Uint8Array), y: bytesToBigint(info.p_y as Uint8Array) }).toEqual(NIST_P);
++    // d is the trapdoor of the demo Q: d·Q = P.
++    expect(scalarMult(bytesToBigint(info.d as Uint8Array), Q)).toEqual(NIST_P);
++    expect(bytesToBigint(info.d as Uint8Array)).toBe(DEMO_BACKDOOR_D);
+   });
+ 
+-  it('requires the exact full prefix list and fails closed after a refused call', async () => {
+-    const game = createPredictionChallenge(platform);
+-    await expect(game.oracles.info(1)).rejects.toThrow(/info\(None\)/);
+-    await expect(game.oracles.scan_prefixes(fullPrefixes().slice(0, 4_096))).rejects.toThrow(/game has ended/);
++  it('judges the third block as the only win', async () => {
++    const won = createPredictionChallenge({ outputPoint: fixturePoint() });
++    const outcome = await won.finish(won.parseResult(fromHex(fixture.next_output_hex)));
++    expect(outcome).toMatchObject({ won: true, title: 'Third block predicted', detail: WIN_DETAIL, record: { hidden_prefix: 0, matched: true } });
+ 
+-    const partial = createPredictionChallenge(platform);
+-    await expect(partial.oracles.scan_prefixes([0, 1, 2])).rejects.toThrow(/4,096 prefixes/);
+-    await expect(partial.finish(partial.parseResult(new Uint8Array(30)))).rejects.toThrow(/game has ended/);
++    const scenario = scenarioFromOutputPoint(fixturePoint());
++    for (const wrong of [scenario.output1, scenario.output2, scenario.after, new Uint8Array(30)]) {
++      const game = createPredictionChallenge({ outputPoint: fixturePoint() });
++      await expect(game.finish(game.parseResult(wrong.slice())))
++        .resolves.toMatchObject({ won: false, title: 'Prediction did not match', record: { hidden_prefix: 0, matched: false } });
++    }
++  });
+ 
+-    const outOfOrder = createPredictionChallenge(platform);
+-    await expect(outOfOrder.oracles.scan_prefixes(fullPrefixes().slice(1, 4_097))).rejects.toThrow(/expects prefix 0/);
++  it('explains every losing answer in plain words', () => {
++    const scenario = scenarioFromOutputPoint(fixturePoint());
++    expect(explainLoss(scenario.output2, scenario)).toBe('You returned block 2, which the game showed you. Return the block that comes after it.');
++    expect(explainLoss(scenario.output1, scenario)).toBe('You returned block 1, which the game showed you. Return the third block.');
++    expect(explainLoss(scenario.after, scenario)).toBe('You returned the block after the third one: your program ran the generator one round too many.');
++    expect(explainLoss(new Uint8Array(30), scenario)).toBe('Your 30 bytes are not the third block. Check each step: the 16 missing bits, the point on the curve, d·R, the check against block 2, and one more round.');
++    expect(WIN_DETAIL).toBe('Your 30 bytes are the hidden third block. You used d to turn block 1 into the generator’s next state.');
+   });
+ 
+-  it('fails closed on the wrong result type or width', () => {
+-    const game = createPredictionChallenge(platform);
+-    expect(() => game.parseResult([0, 1, 2])).toThrow(/must return bytes/);
+-    expect(() => game.parseResult(new Uint8Array(29))).toThrow(/exactly 30 bytes/);
+-    expect(() => game.parseResult(new Uint8Array(31))).toThrow(/exactly 30 bytes/);
++  it('refuses answers that are not bytes', () => {
++    const game = createPredictionChallenge({ outputPoint: fixturePoint() });
++    for (const raw of [Array.from(new Uint8Array(30)), fixture.next_output_hex, 30, null, true, { block: new Uint8Array(30) }]) {
++      expect(() => game.parseResult(raw)).toThrow(/^predict\(scenario\) must return bytes \(30 of them\), not a list, text or number\.$/);
++    }
+   });
+ 
+-  it('pins 64 distinct fast states and independently checks their prefix condition', () => {
+-    expect(new Set(FAST_SCENARIO_SEEDS).size).toBe(64);
+-    for (const seed of FAST_SCENARIO_SEEDS) {
+-      const first = dualEcGenerate(seed, NIST_P, DEMO_Q);
+-      expect(Number(first.rPoint.x >> 240n)).toBeLessThan(16);
++  it('refuses answers that are not exactly 30 bytes', () => {
++    const game = createPredictionChallenge({ outputPoint: fixturePoint() });
++    const right = fromHex(fixture.next_output_hex);
++    expect(() => game.parseResult(right.slice(0, 29))).toThrow('predict(scenario) must return exactly 30 bytes, but it returned 29.');
++    expect(() => game.parseResult(new Uint8Array([...right, 0]))).toThrow('predict(scenario) must return exactly 30 bytes, but it returned 31.');
++    expect(() => game.parseResult(new Uint8Array(0))).toThrow(/returned 0\./);
++    expect(game.parseResult(right)).toEqual(right);
++  });
++
++  it('info takes no arguments, and a refused call ends the game', async () => {
++    for (const argument of [null, 1, [0], 'info', new Uint8Array(0)]) {
++      const game = createPredictionChallenge({ outputPoint: fixturePoint() });
++      await expect(game.oracles.info(argument)).rejects.toThrow('Call scenario.info() with no arguments.');
++      await expect(game.oracles.info([])).rejects.toThrow(/game has ended/);
++      await expect(game.finish(game.parseResult(fromHex(fixture.next_output_hex)))).rejects.toThrow(/game has ended/);
++    }
++  });
++
++  it('allows at most 8 info calls in one game', async () => {
++    const game = createPredictionChallenge({ outputPoint: fixturePoint() });
++    for (let call = 0; call < INFO_LIMIT; call += 1) await game.oracles.info([]);
++    await expect(game.oracles.info([])).rejects.toThrow('This game allows at most 8 calls to its public helper oracles.');
++    await expect(game.finish(game.parseResult(fromHex(fixture.next_output_hex)))).rejects.toThrow(/game has ended/);
++  });
++
++  it('has no oracle method other than info', () => {
++    const game = createPredictionChallenge({ outputPoint: fixturePoint() });
++    expect(Object.keys(game.oracles)).toEqual(['info']);
++  });
++
++  it('draws a fresh output point for every game from the platform randomness', async () => {
++    const firsts = new Set<string>();
++    const prefixes = new Set<number>();
++    for (let game = 0; game < 24; game += 1) {
++      const point = drawOutputPoint();
++      expect(point.x >> 240n).toBeLessThan(16n);
++      expect(recoverY(point.x)).toContain(point.y);
++      firsts.add(asHex(block(point.x)));
++      prefixes.add(Number(point.x >> 240n));
++    }
++    expect(firsts.size).toBe(24);
++    expect(prefixes.size).toBeGreaterThanOrEqual(4);
++    // Both y values occur: the sign bit comes from the random bytes too.
++    const bytes = liftingBytes();
++    const even = drawOutputPoint(fixedPlatform(bytes.map((value, index) => (index === 32 ? 0 : value))));
++    const odd = drawOutputPoint(fixedPlatform(bytes.map((value, index) => (index === 32 ? 1 : value))));
++    expect(even.x).toBe(odd.x);
++    expect(even.y).not.toBe(odd.y);
++    // Two games in a row show different blocks, and the page draws them with crypto.getRandomValues.
++    const spy = vi.spyOn(crypto, 'getRandomValues');
++    try {
++      const one = await createPredictionChallenge().oracles.info([]) as Info;
++      const two = await createPredictionChallenge().oracles.info([]) as Info;
++      expect(asHex(one.output_1 as Uint8Array)).not.toBe(asHex(two.output_1 as Uint8Array));
++      expect(spy.mock.calls.length).toBeGreaterThanOrEqual(2);
++      expect(spy.mock.calls.every(([array]) => (array as Uint8Array).length === 33)).toBe(true);
++    } finally {
++      spy.mockRestore();
++    }
++  });
++
++  it('keeps the hidden bits of block 1 below 16 in every game', () => {
++    // The top 16 bits become a number below 16 whatever the platform gives.
++    const high: PredictionPlatform = {
++      randomBytes: (length) => {
++        const data = crypto.getRandomValues(new Uint8Array(length));
++        data[0] = 0xff;
++        data[1] = 0xff;
++        return data;
++      },
++    };
++    for (let game = 0; game < 12; game += 1) expect(Number(drawOutputPoint(high).x >> 240n)).toBe(15);
++    for (let game = 0; game < 12; game += 1) expect(scenarioFromOutputPoint(drawOutputPoint()).hiddenPrefix).toBeLessThan(PREFIX_BELOW);
++    // A game that was handed a point whose hidden bits are 16 or more refuses to start.
++    for (const prefix of [16, 255]) {
++      expect(() => createPredictionChallenge({ outputPoint: pointWithPrefix(prefix) })).toThrow('The first block’s hidden bits are not below 16.');
++    }
++    expect(() => createPredictionChallenge({ outputPoint: pointWithPrefix(15) })).not.toThrow();
++  });
++
++  it('the trapdoor solution wins fresh games and the control without d does not', async () => {
++    for (let round = 0; round < 6; round += 1) {
++      const game = createPredictionChallenge();
++      const info = await game.oracles.info([]) as Info;
++      expect(trapdoorPrediction(info, false)).toBeNull();
++      const prediction = trapdoorPrediction(info);
++      expect(prediction).not.toBeNull();
++      await expect(game.finish(game.parseResult(prediction))).resolves.toMatchObject({ won: true });
+     }
+   });
+ });
+diff --git a/src/challenge/prediction-challenge.ts b/src/challenge/prediction-challenge.ts
+index 7189700..59e05b7 100644
+--- a/src/challenge/prediction-challenge.ts
++++ b/src/challenge/prediction-challenge.ts
+@@ -9,158 +9,154 @@ import {
+   DEMO_Q,
+   NIST_P,
+   bigintToBytes,
++  bytesToBigint,
+   dualEcGenerate,
++  recoverY,
++  scalarMult,
++  scalarMultQ,
++  type ECPoint,
+ } from '../algorithms/dual-ec-drbg';
+-import { recoverState } from '../attack/state-recovery';
+ 
++/** One block of the model: an x-coordinate without its top 16 bits. */
++export const BLOCK_BYTES = 30;
++/** The bits that the generator cuts off each x-coordinate. */
++export const MISSING_BITS = 16;
+ /**
+- * The shared runner enforces a four-second deadline outside its Worker. These
+- * independently generated states preserve the full 16-bit completion game but
+- * place the unique matching prefix in the first sixteen candidates, so the
+- * existing educational P-256 implementation—not a replacement cipher—can be
+- * called inside that deadline. The page discloses this conditional teaching
+- * distribution. Consecutive trials walk the shuffled pool without replacement.
++ * Every game picks a state whose first block has its 16 missing bits below this
++ * number, so a program finds the right value within 16 tries and stays far
++ * inside the four-second limit. The page and the kit say so.
+  */
+-export const FAST_SCENARIO_SEEDS = [
+-  4312n, 6700n, 9659n, 10549n, 16854n, 20611n, 23504n, 25483n,
+-  25830n, 28613n, 33888n, 38891n, 44457n, 56112n, 61155n, 77738n,
+-  79673n, 82317n, 82760n, 94748n, 97369n, 105576n, 109890n, 110661n,
+-  119825n, 122147n, 128501n, 131703n, 135019n, 145885n, 149076n, 149858n,
+-  151891n, 158353n, 159461n, 163768n, 165431n, 169880n, 176088n, 178644n,
+-  188400n, 195808n, 211875n, 216660n, 218821n, 228648n, 232657n, 232789n,
+-  239013n, 239439n, 250167n, 251641n, 254933n, 258078n, 261285n, 264600n,
+-  266039n, 274969n, 279150n, 280828n, 281244n, 281678n, 282499n, 286010n,
+-] as const;
++export const PREFIX_BELOW = 16;
++/** scenario.info() may be called this many times in one game. */
++export const INFO_LIMIT = 8;
+ 
+ export interface PredictionPlatform {
+-  nextSeed(): bigint;
++  randomBytes(length: number): Uint8Array;
+ }
+ 
+-let poolPosition = -1;
+-let poolStep = 17;
++const webPlatform: PredictionPlatform = {
++  randomBytes: (length) => crypto.getRandomValues(new Uint8Array(length)),
++};
+ 
+-function randomWord(): number {
+-  return crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
++/** Three blocks in a row of the model, and the block after them. */
++export interface PredictionScenario {
++  readonly output1: Uint8Array;
++  readonly output2: Uint8Array;
++  readonly next: Uint8Array;
++  readonly after: Uint8Array;
++  readonly hiddenPrefix: number;
+ }
+ 
+-const webPlatform: PredictionPlatform = {
+-  nextSeed(): bigint {
+-    if (poolPosition < 0) {
+-      poolPosition = randomWord() % FAST_SCENARIO_SEEDS.length;
+-      const oddSteps = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31];
+-      poolStep = oddSteps[randomWord() % oddSteps.length] ?? 17;
+-    } else {
+-      poolPosition = (poolPosition + poolStep) % FAST_SCENARIO_SEEDS.length;
+-    }
+-    return FAST_SCENARIO_SEEDS[poolPosition] ?? FAST_SCENARIO_SEEDS[0];
+-  },
+-};
++/** The model's own truncation (see dualEcGenerate): drop the top two bytes. */
++const truncated = (x: bigint): Uint8Array => bigintToBytes(x, 32).slice(2);
+ 
+-function strictPrediction(raw: unknown): Uint8Array {
+-  if (!(raw instanceof Uint8Array)) {
+-    throw new TypeError('predict(scenario) must return bytes, not a list, text or number.');
+-  }
+-  if (raw.length !== 30) {
+-    throw new TypeError(`predict(scenario) must return exactly 30 bytes; received ${raw.length}.`);
+-  }
+-  return raw.slice();
++/**
++ * The scenario whose first block comes from the output point R1 = s1·Q.
++ * The state after it is s2 = x(s1·P) = x(d·R1), because d·Q = P. Blocks 2 and 3
++ * are then exactly what dualEcGenerate gives from that state (a unit test
++ * checks this against real generator runs).
++ */
++export function scenarioFromOutputPoint(r1: ECPoint): PredictionScenario {
++  const s2 = scalarMult(DEMO_BACKDOOR_D, r1).x;
++  const third = dualEcGenerate(s2, NIST_P, DEMO_Q);
++  const fourth = dualEcGenerate(third.nextState, NIST_P, DEMO_Q);
++  return {
++    output1: truncated(r1.x),
++    output2: truncated(scalarMultQ(s2, DEMO_Q).x),
++    next: third.output,
++    after: fourth.output,
++    hiddenPrefix: Number(r1.x >> 240n),
++  };
+ }
+ 
+-const PREFIX_CHUNK_SIZE = 4_096;
++/**
++ * A fresh random output point R1 whose 16 hidden bits are below 16: an
++ * x-coordinate from crypto randomness, kept only when it is on the curve, and a
++ * random choice between its two y values. Each try succeeds about half the time.
++ */
++export function drawOutputPoint(platform: PredictionPlatform = webPlatform): ECPoint {
++  for (let attempt = 0; attempt < 256; attempt += 1) {
++    const data = platform.randomBytes(33);
++    data[0] = 0;
++    data[1] &= 0x0f;
++    const x = bytesToBigint(data.slice(0, 32));
++    const ys = recoverY(x);
++    if (ys) return { x, y: ys[data[32]! & 1]! };
++  }
++  throw new Error('No random x-coordinate was on the curve in 256 tries.');
++}
+ 
+-function exactPrefixChunk(argument: unknown, start: number): readonly number[] {
+-  if (!Array.isArray(argument) || argument.length !== PREFIX_CHUNK_SIZE) {
+-    throw new TypeError('Call scan_prefixes with the next ordered chunk of exactly 4,096 prefixes.');
++function readPrediction(raw: unknown): Uint8Array {
++  if (!(raw instanceof Uint8Array)) {
++    throw new TypeError('predict(scenario) must return bytes (30 of them), not a list, text or number.');
+   }
+-  for (let index = 0; index < argument.length; index += 1) {
+-    const prefix = start + index;
+-    if (argument[index] !== prefix) {
+-      throw new TypeError(`scan_prefixes expects prefix ${prefix} at position ${index} of this chunk.`);
+-    }
++  if (raw.length !== BLOCK_BYTES) {
++    throw new TypeError(`predict(scenario) must return exactly 30 bytes, but it returned ${raw.length}.`);
+   }
+-  return argument as number[];
++  return Uint8Array.from(raw);
+ }
+ 
+ function equalBytes(left: Uint8Array, right: Uint8Array): boolean {
+   return left.length === right.length && left.every((byte, index) => byte === right[index]);
+ }
+ 
+-/** A fresh two-output prediction game over the lab's authoritative model. */
+-export function createPredictionChallenge(
+-  platform: PredictionPlatform = webPlatform,
+-): StudentGame<Uint8Array> {
+-  const seed = platform.nextSeed();
+-  if (typeof seed !== 'bigint' || seed <= 0n) throw new Error('Prediction platform returned an invalid state.');
+-  const first = dualEcGenerate(seed, NIST_P, DEMO_Q);
+-  const second = dualEcGenerate(first.nextState, NIST_P, DEMO_Q);
+-  const next = dualEcGenerate(second.nextState, NIST_P, DEMO_Q);
+-  const hiddenPrefix = Number(first.rPoint.x >> 240n);
+-  if (!Number.isInteger(hiddenPrefix) || hiddenPrefix < 0 || hiddenPrefix >= 16) {
+-    throw new Error('The fast teaching state does not satisfy its declared prefix condition.');
++export const WIN_DETAIL = 'Your 30 bytes are the hidden third block. You used d to turn block 1 into the generator’s next state.';
++
++/** Why an answer of the right shape lost, in plain words. */
++export function explainLoss(candidate: Uint8Array, scenario: PredictionScenario): string {
++  if (equalBytes(candidate, scenario.output2)) return 'You returned block 2, which the game showed you. Return the block that comes after it.';
++  if (equalBytes(candidate, scenario.output1)) return 'You returned block 1, which the game showed you. Return the third block.';
++  if (equalBytes(candidate, scenario.after)) return 'You returned the block after the third one: your program ran the generator one round too many.';
++  return 'Your 30 bytes are not the third block. Check each step: the 16 missing bits, the point on the curve, d·R, the check against block 2, and one more round.';
++}
++
++export interface PredictionOptions {
++  readonly platform?: PredictionPlatform;
++  /** Tests only: start from this output point instead of a random one. */
++  readonly outputPoint?: ECPoint;
++}
++
++/** A fresh prediction game over the lab's Dual_EC-style model. */
++export function createPredictionChallenge(options: PredictionOptions = {}): StudentGame<Uint8Array> {
++  const scenario = scenarioFromOutputPoint(options.outputPoint ?? drawOutputPoint(options.platform));
++  if (!Number.isInteger(scenario.hiddenPrefix) || scenario.hiddenPrefix < 0 || scenario.hiddenPrefix >= PREFIX_BELOW) {
++    throw new Error('The first block’s hidden bits are not below 16.');
+   }
+-  let nextPrefix = 0;
+-  let savedPrediction: Uint8Array | undefined;
+ 
+   return createBudgetedGame({
+-    budget: 16,
+-    publicLimit: 1,
++    budget: 0,
++    publicLimit: INFO_LIMIT,
+     methods: {
+       info: {
+         counted: false,
+         run(argument): WireValue {
+-          if (argument !== null) throw new TypeError('Call info(None).');
++          if (!Array.isArray(argument) || argument.length !== 0) {
++            throw new TypeError('Call scenario.info() with no arguments.');
++          }
+           return {
+-            output_1: first.output.slice(),
+-            output_2: second.output.slice(),
+-            missing_prefix_bits: 16,
+-            candidate_count: 65_536,
+-            prefix_chunk_size: PREFIX_CHUNK_SIZE,
++            output_1: scenario.output1.slice(),
++            output_2: scenario.output2.slice(),
+             p_x: bigintToBytes(NIST_P.x, 32),
+             p_y: bigintToBytes(NIST_P.y, 32),
+             q_x: bigintToBytes(DEMO_Q.x, 32),
+             q_y: bigintToBytes(DEMO_Q.y, 32),
+-            inverse_trapdoor_d: bigintToBytes(DEMO_BACKDOOR_D, 32),
++            d: bigintToBytes(DEMO_BACKDOOR_D, 32),
++            missing_bits: MISSING_BITS,
++            prefix_below: PREFIX_BELOW,
+           };
+         },
+       },
+-      scan_prefixes: {
+-        counted: true,
+-        async run(argument): Promise<WireValue> {
+-          exactPrefixChunk(argument, nextPrefix);
+-          if (nextPrefix === 0) {
+-            const recovered = await recoverState(
+-              first.output,
+-              second.output,
+-              DEMO_BACKDOOR_D,
+-              NIST_P,
+-              DEMO_Q,
+-              undefined,
+-              1,
+-            );
+-            if (!recovered.success || recovered.predictedOutputs.length !== 1) {
+-              throw new Error('The authoritative P-256 completion scan found no unique prediction.');
+-            }
+-            savedPrediction = recovered.predictedOutputs[0]!.slice();
+-          }
+-          nextPrefix += PREFIX_CHUNK_SIZE;
+-          if (nextPrefix < 65_536) return null;
+-          if (!savedPrediction) throw new Error('The authoritative P-256 completion scan produced no prediction.');
+-          return savedPrediction.slice();
+-        },
+-      },
+     },
+-    parseResult: strictPrediction,
++    parseResult: readPrediction,
+     judge(candidate) {
+-      const won = equalBytes(candidate, next.output);
++      const won = equalBytes(candidate, scenario.next);
+       return {
+         won,
+-        title: won ? 'Next Dual_EC-style block predicted' : 'Prediction did not match',
+-        detail: won
+-          ? 'The returned 30 bytes match the next output of this fresh continuous-state teaching scenario.'
+-          : 'The returned bytes do not match the next output. Enumerate every missing prefix and return the authoritative scan result.',
++        title: won ? 'Third block predicted' : 'Prediction did not match',
++        detail: won ? WIN_DETAIL : explainLoss(candidate, scenario),
+         record: {
+-          enumerated_prefixes: 65_536,
+-          returned_bytes: candidate.length,
++          hidden_prefix: scenario.hiddenPrefix,
++          matched: won,
+         },
+       };
+     },
+diff --git a/src/reading.ts b/src/reading.ts
+index 16055d7..17303f3 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -61,8 +61,8 @@ export const READING_DATA = {
+       { paper: 'robustDrbg', why: 'The security model asks recovery and preservation questions that sample-level statistical tests cannot answer.' },
+     ],
+     challenge: [
+-      { paper: 'dualEcAnalysis', why: 'Its truncated-coordinate analysis explains the exhaustive missing-prefix scan and the second output’s candidate check.' },
+-      { paper: 'standard', why: 'The standard’s state-machine boundary is why the Challenge is explicitly limited to this page’s continuous teaching recurrence.' },
++      { paper: 'dualEcAnalysis', why: 'A security analysis of the elliptic-curve generator that this Challenge models.' },
++      { paper: 'standard', why: 'The 2015 revision of the standard no longer contains Dual_EC_DRBG; read it for the generators that remain.' },
+     ],
+   },
+   labels: {
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 0e1ea8b..19967d9 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -2,44 +2,48 @@ import 'crypto-lab-hidden-bit/experiments/style.css';
+ import { mountStudentWorkspace, type StudentExercise } from 'crypto-lab-hidden-bit/experiments';
+ 
+ import starter from '../python/starters/predict.py?raw';
+-import solution from '../python/solutions/enumerate_prefixes.py?raw';
++import solution from '../python/solutions/trapdoor_prediction.py?raw';
+ import { createPredictionChallenge } from './challenge/prediction-challenge';
+ import { withReading } from './reading';
+ 
+ export const PYTHON_STARTER = starter;
+ export const PYTHON_SOLUTION = solution;
+ 
++/** The shared quick reference speaks of oracle.encrypt; this game has scenario.info() only. */
++export const QUICK_REFERENCE_CALLS = 'Your function receives <code>scenario</code>. Call <code>info = scenario.info()</code> with no arguments; it returns a dict, for example <code>info["output_1"]</code> is 30 bytes. There are no other oracle methods.';
++export const QUICK_REFERENCE_RETURN = 'Return exactly 30 bytes, for example <code>return block(mul(state, Q))</code>. A list of numbers or a hex text is refused.';
++
+ const exercise: StudentExercise<Uint8Array> = {
+   id: 'dual-ec-next-block',
+-  label: 'Predict the next truncated block',
+-  description: 'Enumerate every missing high-bit prefix and use the real P-256 helper to predict the next block in the continuous teaching model.',
+-  inputHint: 'Return exactly 30 bytes: the next truncated output block.',
+-  apiHint: 'The scenario offers info(None) once and scan_prefixes(prefixes) sixteen times. Supply every integer from zero through 65,535 in ordered chunks of 4,096.',
++  label: 'Predict the third block',
++  description: 'Rebuild the cut-off x-coordinate of block 1, use d to find the generator’s next state, check it with block 2, and compute block 3.',
++  inputHint: 'Return exactly 30 bytes: the third block.',
++  apiHint: 'scenario.info() takes no arguments and returns a dict: output_1 and output_2 (30 bytes each), p_x, p_y, q_x, q_y and d (32 bytes each, big-endian), missing_bits (16) and prefix_below (16).',
+   metric: {
+     kind: 'prediction',
+-    explanation: 'Each trial selects a fresh state from the disclosed fast teaching distribution. Success means the returned 30 bytes equal that scenario’s next continuous-state output.',
++    explanation: 'Each game starts this lab’s Dual_EC-style generator from a fresh random state. Success means your 30 bytes equal the hidden third block. Without d, a random answer is right with probability 2^-240.',
+   },
+   card: withReading('challenge', {
+-    construction: 'The lab’s simplified Dual_EC-style P-256 output round with a declared demonstration trapdoor',
+-    game: 'Use two consecutive truncated outputs to identify the missing high prefix and predict the next output block.',
+-    budget: 'One public info call and sixteen ordered 4,096-prefix scan calls; malformed, missing or repeated chunks fail closed.',
+-    predict: 'The complete enumeration succeeds in every eligible teaching scenario. A uniformly random blind 30-byte return has probability two to the minus 240.',
++    construction: 'This lab’s Dual_EC-style generator on the P-256 curve, with the demo point Q = e·P. The game gives you the trapdoor d: the number with d·Q = P.',
++    game: 'One round: the state s becomes x(s·P), and the block is x(s·Q) without its top 16 bits. You see blocks 1 and 2. Predict block 3.',
++    budget: 'scenario.info() at most 8 times (it always returns the same values). There are no other calls. Each game has 4 seconds.',
++    predict: 'How often does a program that uses d win? How often does a random 30-byte answer win? Decide before you run.',
+     notes: [
+-      'The browser helper executes the lab’s existing P-256 lift, trapdoor multiplication and verification path; Python supplies the enumeration, not replacement curve arithmetic.',
+-      'To stay inside the externally enforced Worker deadline, trials sample from 64 independently checked states whose matching prefix is among the first sixteen candidates. The required sixteen chunks still enumerate all 65,536 prefixes.',
++      'To keep each game short, the game picks a state where the 16 missing bits of block 1 are a number below 16 (prefix_below). A real attacker tries all 65,536 values; the idea is the same.',
++      'The starter gives you P-256 helpers: lift_x (a point from its x-coordinate), add, mul (k·A) and block (the 30 bytes for a point). The browser has no elliptic-curve library for Python.',
+     ],
+   }),
+   starter: 'function predict() { return new Uint8Array(30); }',
+   python: {
+     starter: PYTHON_STARTER,
+-    apiHint: 'def predict(scenario) -> bytes calls scenario.info(None), sends sixteen ordered 4,096-prefix lists to scenario.scan_prefixes, and returns exactly 30 bytes.',
++    apiHint: 'def predict(scenario) -> bytes: info = scenario.info() (no arguments) is a dict with output_1 and output_2 (blocks 1 and 2, 30 bytes each), p_x, p_y, q_x, q_y and d (32 bytes each, big-endian), missing_bits (16) and prefix_below (16). Return exactly 30 bytes: block 3.',
+   },
+   worked: {
+     source: 'function predict() { return new Uint8Array(30); }',
+     pythonSource: PYTHON_SOLUTION,
+-    title: 'Enumerate all missing prefixes',
+-    prediction: 'Every eligible continuous-state teaching scenario is predicted exactly.',
+-    explanation: 'Each observed block omits sixteen high bits of an x-coordinate. The sixteen supplied chunks exhaust those possibilities; the authoritative helper lifts curve points, applies the declared inverse trapdoor and uses the second block to keep the matching state before advancing once more.',
++    title: 'Use d to jump from block 1 to the next state',
++    prediction: 'It wins every game. A random answer wins with probability 2^-240.',
++    explanation: 'Block 1 is the x-coordinate of a point R = s·Q without its top 16 bits. Each value of those bits that gives a point on the curve is a candidate for R. Because d·Q = P, d·R = s·(d·Q) = s·P, and the x-coordinate of s·P is the generator’s next state. Only the right candidate gives block 2 again, and one more round from that state gives block 3. Without d, going from R to s·P needs an elliptic-curve discrete logarithm, and no known method computes one on P-256 in a reasonable time. So the defence is a point Q for which nobody knows such a d, or a generator such as the lab’s HMAC-DRBG that has no such point.',
+   },
+   createGame: () => createPredictionChallenge(),
+ };
+@@ -53,25 +57,32 @@ export function mountCorruptedOracleChallenge(panel: HTMLElement): void {
+     level: 'Advanced',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Write Python that predicts the next output of the lab’s continuous Dual_EC-style teaching model.',
+-    intro: 'The first two outputs leave a small, structured uncertainty that a trapdoor holder can resolve. Your program supplies the complete prefix search while the browser performs the same elliptic-curve operations as the main exhibit. A successful prediction shows why output that looks random can still be predictable to whoever chose the constants.',
+-    rules: 'Each trial selects a fresh eligible teaching state, produces two consecutive 30-byte outputs, and keeps the next output private. Call info(None) once, then call scan_prefixes sixteen times with consecutive 4,096-prefix chunks that cover zero through 65,535 in order. Return the final 30-byte reply. The conditional fast-state distribution affects running time, not the checked P-256 relation or the exact next-block equality.',
+-    runtimeHint: 'Python runs in an isolated Worker with an external deadline. The P-256 state and next block remain in the browser; only the declared outputs, points, inverse trapdoor and helper reply cross the bridge.',
+-    traceHint: 'The transcript records the public scenario and a condensed description of the full prefix list. It never stores the hidden state or next block before the submitted answer is committed.',
++    goal: 'Write Python that uses the trapdoor d to predict the next 30-byte block of the lab’s Dual_EC-style generator.',
++    intro: 'The game shows you two blocks that the generator gave out, one after the other. Each block is the x-coordinate of a curve point with its top 16 bits cut off. Whoever knows the trapdoor d can turn such a point into the generator’s next secret state. Your program does this, checks the state with the second block, and runs the generator one more round.',
++    rules: 'Every game starts the generator from a fresh random state and shows you blocks 1 and 2. Block 3 stays hidden. Call scenario.info() (at most 8 times) and return exactly 30 bytes. You win when they are equal to block 3. To keep games short, the 16 missing bits of block 1 are always a number below 16. Your program has 4 seconds per game.',
++    runtimeHint: 'Python runs in a separate worker on this page. The generator’s state and block 3 stay outside it: your program sees only what scenario.info() returns.',
++    traceHint: 'The record of the last game shows each scenario.info() call and its reply. It never shows the generator’s state or block 3.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Explain why omitting sixteen high bits leaves 65,536 candidate completions.',
+-        'Run the complete enumerator on several fresh eligible scenarios.',
+-        'Replace the answer with 30 zero bytes and compare the measured result.',
+-        'Explain why the same samples can pass statistical checks while a trapdoor holder predicts them.',
++        'Before running: explain why block 1 leaves 65,536 possible x-coordinates, and why only about half of them belong to a point on the curve.',
++        'Run the worked solution for 10 games and write down the success rate.',
++        'In the worked solution, change mul(d, R)[0] to R[0], so that the program does not use d. Run it and explain the message.',
++        'Explain why the generator’s blocks can pass the lab’s statistical tests and still be predictable to whoever knows d.',
+       ],
+-      handIn: 'Submit the Python source, prediction, completed run identifier, successes and interval, plus one sentence separating this continuous teaching model from the complete historical DRBG lifecycle.',
++      handIn: 'Your Python program, the exported experiment JSON, and two sentences: why d makes the prediction possible, and how this lab’s model differs from the complete 2012 standard.',
+     },
+     defaultTrials: 10,
+     maxTrials: 50,
+     pythonKit: { href: 'corrupted-oracle-python-kit.zip', label: 'Download the Python kit' },
+     exportFilename: 'corrupted-oracle-prediction-experiment.json',
++    onMount: (mounted) => {
++      for (const item of mounted.querySelectorAll('#student-python-reference li')) {
++        const text = item.textContent ?? '';
++        if (text.includes('oracle.encrypt(m)')) item.innerHTML = QUICK_REFERENCE_CALLS;
++        else if (text.includes('Return shapes')) item.innerHTML = QUICK_REFERENCE_RETURN;
++      }
++    },
+   });
+ }
+diff --git a/src/style.css b/src/style.css
+index 9cd2f2e..9226856 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -302,6 +302,8 @@ button, [role="button"], a {
+      against the panel; keep the distinction while meeting the small-text bar. */
+   --text-muted: #aaaac0;
+ }
++/* The lab's code font joins -> and != into one sign that a beginner cannot type. */
++#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+ .reading-section {
+   width: min(1180px, calc(100% - 3rem));
+   margin: 0 auto 2rem;
+-- 
+2.43.0
+
+
+From 6eac385bc51461d7007ff67f7e95953c831b67e4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:56:04 +0000
+Subject: [PATCH 2/2] Verification fixes for the Python Challenge review
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- The deliberate-mistake check again counts a mistake as caught only when
+  its named test fails with an assertion, as before the review; the review
+  had also accepted any "Error:" text. All 13 mistakes are still caught
+  (mutation-evidence-challenge.json recorded again).
+- Kit test: a bytearray passed straight to finish() is refused again, as
+  the test asserted before the review. Without it, a game that accepted a
+  bytearray answer passed every kit test.
+- Student text (worked explanation and kit README): without d, the only
+  known way from R to s·P is an elliptic-curve discrete logarithm; the
+  text no longer says that this step needs one.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ mutation-evidence-challenge.json     | 32 ++++++++++++++--------------
+ python/README.md                     |  4 ++--
+ python/tests/test_kit.py             |  2 +-
+ scripts/check-challenge-mutation.mjs |  2 +-
+ src/student-challenge.ts             |  2 +-
+ 5 files changed, 21 insertions(+), 21 deletions(-)
+
+diff --git a/mutation-evidence-challenge.json b/mutation-evidence-challenge.json
+index 46f3f30..2e03842 100644
+--- a/mutation-evidence-challenge.json
++++ b/mutation-evidence-challenge.json
+@@ -1,89 +1,89 @@
+ {
+-  "recordedAt": "2026-12-23T14:12:38.132Z",
++  "recordedAt": "2026-12-23T17:52:00.724Z",
+   "baselinePassed": true,
+-  "baselineArtifactSha256": "9832da762f28f7629b39c1d19b5d87dd88ed3493f48f547145dddaa09b478b3f",
++  "baselineArtifactSha256": "138b7eaf39840328b179f92fbd8ef17ec191cf4d7895f92d9b28c5be6faa7f97",
+   "sourceSha256": "4c3afcbd3ed99723749fcd6b7993faee57a6bcdd751ed31765b02456cb17f36b",
+   "mutations": [
+     {
+       "name": "win rule inverted",
+       "owner": "judges the third block as the only win",
+-      "mutantArtifactSha256": "0f32997632d80ecf7303e87e41c756bff1b995661984dfc995593003d80f0d6b",
++      "mutantArtifactSha256": "62c8d2162b9c1933309ff54da4c4411a0baa53ea3025d24c76847a46f1fc6ee0",
+       "killed": true
+     },
+     {
+       "name": "answers that are not bytes accepted",
+       "owner": "refuses answers that are not bytes",
+-      "mutantArtifactSha256": "9b1c8f67cfc6aae58e9bb5f72be9ddcfb4869159f0bcc3baec94e5e1d224786e",
++      "mutantArtifactSha256": "8105030f7e0877a55f1d86e11554f4ee5a1c3c6d6c4684606bb38bfd41112aa3",
+       "killed": true
+     },
+     {
+       "name": "short answers accepted",
+       "owner": "refuses answers that are not exactly 30 bytes",
+-      "mutantArtifactSha256": "8bdc74a56c1f1d69e520f4cbb142bed8eb8fcaf6320952d0a576ec56e508cb6e",
++      "mutantArtifactSha256": "2680d2a7b6a34ad1b27ff40f54248222478c14aebaea382a132b470c1b754a28",
+       "killed": true
+     },
+     {
+       "name": "info accepts an argument",
+       "owner": "info takes no arguments, and a refused call ends the game",
+-      "mutantArtifactSha256": "75db6453bfb5d54258164dfcb5256f0cb73285bc3b54f5db6e5cc7714aa41c59",
++      "mutantArtifactSha256": "a723e31c5d632907bea9e304eaf820a6e921697055eef36ab8bbe5bc7bc32b4c",
+       "killed": true
+     },
+     {
+       "name": "a ninth info call allowed",
+       "owner": "allows at most 8 info calls in one game",
+-      "mutantArtifactSha256": "3a224577268c5a9a81aa5788f26c65571c929e232a4fbf215e0a09ed789e4cc1",
++      "mutantArtifactSha256": "42b567a958c9c5dea0746cd721d48316e6b0b55a50d205fec0542199f7e87d6a",
+       "killed": true
+     },
+     {
+       "name": "info discloses a wrong d",
+       "owner": "info discloses exactly the public values: two blocks, P, Q, d and the two sizes",
+-      "mutantArtifactSha256": "16fd630272169a242171a00b26af6ecbc4453fe13f2ca7e2de2553c4b7c441cb",
++      "mutantArtifactSha256": "1a2be88a812e398939050e8a979bacacd85b62e84118e196063d847f3974b3f7",
+       "killed": true
+     },
+     {
+       "name": "info leaks the third block",
+       "owner": "info discloses exactly the public values: two blocks, P, Q, d and the two sizes",
+-      "mutantArtifactSha256": "a7b93bee936f27820c6f4af492363dea56f4024fcbd32071c3a78ca1cf4bb348",
++      "mutantArtifactSha256": "ece0488e6de327b43e8c47b2048b9a0490190031f79f0d64e35cc20312828574",
+       "killed": true
+     },
+     {
+       "name": "the same output point in every game",
+       "owner": "draws a fresh output point for every game from the platform randomness",
+-      "mutantArtifactSha256": "de2ee7a65dc7f10a9254a5de5df1d23dd65375307c172833d179cff806b78642",
++      "mutantArtifactSha256": "ad0081c79d35adb9bed94230ca7b65a4d78974e1786b0e19d392917542414a74",
+       "killed": true
+     },
+     {
+       "name": "Math.random instead of crypto randomness",
+       "owner": "draws a fresh output point for every game from the platform randomness",
+-      "mutantArtifactSha256": "ab7bb4fd861d55f60fb350357d8018e090260f4292e12492cc33dc9c52903083",
++      "mutantArtifactSha256": "062a54bea3f79d473434274bf7360433d798db8b6514a0314705ce260ad5355e",
+       "killed": true
+     },
+     {
+       "name": "hidden bits up to 31",
+       "owner": "keeps the hidden bits of block 1 below 16 in every game",
+-      "mutantArtifactSha256": "e435898b38100261b3d357696e2d36b301541334ec2cd7d64317f350dcca507d",
++      "mutantArtifactSha256": "42bfe951437696c7d0011385f7013c056e1eeb542f5b1cc6629ea7636a17a206",
+       "killed": true
+     },
+     {
+       "name": "a hidden value of 16 accepted",
+       "owner": "keeps the hidden bits of block 1 below 16 in every game",
+-      "mutantArtifactSha256": "e097f1edb82f7451747e15dd2bbc9eb02d69429d661eea4c877fdfe6f37b9c91",
++      "mutantArtifactSha256": "0b580a85d2af63413364d394cdbd0fd63331d89060dcbfbad2cc3d57dafe7c16",
+       "killed": true
+     },
+     {
+       "name": "block 2 from the wrong state",
+       "owner": "reproduces the pinned fixture and the real generator from its first output point",
+-      "mutantArtifactSha256": "5edbd5d7e440e57125887dfee8a10c2df0658a3089316530114bcb35b21249a7",
++      "mutantArtifactSha256": "bda6185ee846dffef8783902af3926a36ac95d12b58f7ce4052cd3a1400495c2",
+       "killed": true
+     },
+     {
+       "name": "block 1 explained as block 2",
+       "owner": "explains every losing answer in plain words",
+-      "mutantArtifactSha256": "93fa69a5d563edcf34504d223451972acb0aff7cf4f5c956455091eacc8f22dd",
++      "mutantArtifactSha256": "d5a695d52dcbf0adb0b66e4b2a3789f75df56dcf84bd2d772ba3835475af5081",
+       "killed": true
+     }
+   ],
+   "allKilled": true,
+   "restored": true,
+-  "restoredArtifactSha256": "9832da762f28f7629b39c1d19b5d87dd88ed3493f48f547145dddaa09b478b3f"
++  "restoredArtifactSha256": "138b7eaf39840328b179f92fbd8ef17ec191cf4d7895f92d9b28c5be6faa7f97"
+ }
+diff --git a/python/README.md b/python/README.md
+index 328f856..9aaa3a6 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -22,8 +22,8 @@ generator) and the demo point Q = e·P. One round, from the state s:
+ 2. the block is x(s·Q) as 32 bytes, without its first 2 bytes (16 bits): 30 bytes.
+ 
+ The trapdoor is d = e⁻¹ mod n (n is the number of points that P generates), so d·Q = P. If you know a point R = s·Q, then d·R = s·(d·Q) = s·P,
+-and x(s·P) is the generator's next state. Without d, this step needs an elliptic-curve discrete
+-logarithm.
++and x(s·P) is the generator's next state. Without d, the only known way to do this step is to compute
++an elliptic-curve discrete logarithm.
+ 
+ ## The game
+ 
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index 90103f0..c9cf5e0 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -82,7 +82,7 @@ class KitTests(unittest.TestCase):
+             self.assertEqual((outcome.title, outcome.detail), ("Prediction did not match", detail))
+ 
+     def test_answers_must_be_exactly_30_bytes(self):
+-        for answer in (list(self.right), self.right.hex(), 30, None, True, {"block": self.right}):
++        for answer in (list(self.right), bytearray(self.right), self.right.hex(), 30, None, True, {"block": self.right}):
+             with self.assertRaisesRegex(GameError, r"^predict\(scenario\) must return bytes \(30 of them\), not a list, text or number\.$"):
+                 self.game().finish(answer)
+         for answer, size in ((self.right[:29], 29), (self.right + b"\x00", 31), (b"", 0)):
+diff --git a/scripts/check-challenge-mutation.mjs b/scripts/check-challenge-mutation.mjs
+index 8af214a..9f5a9a0 100644
+--- a/scripts/check-challenge-mutation.mjs
++++ b/scripts/check-challenge-mutation.mjs
+@@ -158,7 +158,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
+       if (mutantArtifactSha256 === evidence.baselineArtifactSha256) throw new Error(`"${mutation.name}" did not change the production artifact`);
+       const mutantTest = focusedTest(mutation.owner);
+       const output = mutantTest.stdout + mutantTest.stderr;
+-      const killed = mutantTest.status !== 0 && output.includes(mutation.owner) && /AssertionError|expected .* to|Error:/.test(output) && !/No test found|no tests/i.test(output);
++      const killed = mutantTest.status !== 0 && output.includes(mutation.owner) && /AssertionError|expected .* to/.test(output) && !/No test found|no tests/i.test(output);
+       evidence.mutations.push({ name: mutation.name, owner: mutation.owner, mutantArtifactSha256, killed });
+       console.log(`${killed ? 'KILLED' : 'MISSED'}: ${mutation.name} (${mutation.owner})`);
+       restore();
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 19967d9..4d0e7a1 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -43,7 +43,7 @@ const exercise: StudentExercise<Uint8Array> = {
+     pythonSource: PYTHON_SOLUTION,
+     title: 'Use d to jump from block 1 to the next state',
+     prediction: 'It wins every game. A random answer wins with probability 2^-240.',
+-    explanation: 'Block 1 is the x-coordinate of a point R = s·Q without its top 16 bits. Each value of those bits that gives a point on the curve is a candidate for R. Because d·Q = P, d·R = s·(d·Q) = s·P, and the x-coordinate of s·P is the generator’s next state. Only the right candidate gives block 2 again, and one more round from that state gives block 3. Without d, going from R to s·P needs an elliptic-curve discrete logarithm, and no known method computes one on P-256 in a reasonable time. So the defence is a point Q for which nobody knows such a d, or a generator such as the lab’s HMAC-DRBG that has no such point.',
++    explanation: 'Block 1 is the x-coordinate of a point R = s·Q without its top 16 bits. Each value of those bits that gives a point on the curve is a candidate for R. Because d·Q = P, d·R = s·(d·Q) = s·P, and the x-coordinate of s·P is the generator’s next state. Only the right candidate gives block 2 again, and one more round from that state gives block 3. Without d, the only known way from R to s·P is to compute an elliptic-curve discrete logarithm, and no known method does that on P-256 in a reasonable time. So the defence is a point Q for which nobody knows such a d, or a generator such as the lab’s HMAC-DRBG that has no such point.',
+   },
+   createGame: () => createPredictionChallenge(),
+ };
+-- 
+2.43.0
+

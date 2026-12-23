@@ -1,0 +1,1535 @@
+From 8e674bf7a1f9d828e858ea5275b5208c9575b7d2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 05:09:17 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- H6 (FF1 on six digits): only the real world ran FF1, so a program
+  that timed one call with 2,000 equal inputs (outputs that carry no
+  information) won 98 of 100 games on the page and 100 of 100 in the
+  kit, without the birthday idea. Both worlds now run FF1 and the
+  random-function table for every input and only then pick one answer;
+  the same timing program now wins 56 of 100.
+- H6: the card promised the 2,000 inputs "across as many calls as you
+  like", but the shared Python runner stops a game at its 1,025th call
+  with "The Python runner sent an invalid oracle request". H6 now has
+  its own limit of 1,000 calls with a plain message, on the page and in
+  the kit, and the card, hints, starters and kit README state it.
+- Kit: the program got the game object itself (vars(oracle)['_game']),
+  so reading the bit from the judge's closure, or raising the budget,
+  won every game. run_game.py now runs the program in a separate Python
+  process with an oracle that has only the game's methods, as the page
+  keeps the game outside its Python worker; a 4-second limit per game,
+  and a refusal caught by the program still ends the run.
+- Kit and page now decide inputs alike: values travel as JSON in both,
+  so tuples and whole floats such as 3.0 are accepted by both (the kit
+  refused them), and too-large numbers, NaN and odd types are refused
+  by both with the page's words.
+- Python starters for H2 and H6 told students to write await inside a
+  synchronous def; the H4 hint used JavaScript's M.slice (now "the first
+  half of M", which the page's number audit accepts); the H2 hint
+  read "and freely oracle.pi(x)"; the H6 budget and an H6 error message
+  said await; the collision card said "Return { x1, x2 }".
+- H13: the explanation now says that DES ignores its key parity bits, so
+  flipping only those bits of x is a second, simpler collision that the
+  game also counts (checked on the page and in the kit).
+- Panel text: plainer rules (with Python syntax for the collision
+  answer and without the claim that a new game resets all program
+  state), the 4-second limit, Python words in the original exercises'
+  hints and error message, a kit link that says it holds H1-H15, a
+  collision goal that fits hashes as well as compression functions, and
+  no "legacy"/"existing ... retain" wording in the quick reference (the
+  phrases other labs match are unchanged).
+- Tests: unit tests for equal FF1 work in both worlds, the answer per
+  world and the call limit (src/game/lecture/ff1-equal-work.test.ts);
+  a browser test that the timing program wins about half its games;
+  14 kit tests (python/tests/test_isolation_and_rules.py) for process
+  isolation with a positive control, the oracle surface, caught
+  refusals, the time limit, value conversion, answers, H6 and the
+  command line; three new challenger mutations for H6, all killed.
+  The two H6 statistical unit tests get 600 s, as each game now runs
+  FF1 2,000 times; tools/check-python-cli.py gets 900 s and the browser
+  sound-control test 60 minutes for the same reason (it ran past 30 on
+  this busy machine).
+- README and docs/lecture-exercises.md record the changes and the new
+  test counts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                |   2 +-
+ docs/lecture-exercises.md                |  15 +-
+ e2e/lecture/lecture.spec.ts              |  29 ++-
+ mutations/challenger-registry.json       |  48 ++++
+ python/README.md                         |  34 ++-
+ python/labkit/game.py                    | 134 +++++++---
+ python/labkit/hidden_bit.py              |  17 +-
+ python/run_game.py                       | 301 ++++++++++++++++++++++-
+ python/solutions/H13.py                  |   4 +-
+ python/starters/H2.py                    |   2 +-
+ python/starters/H6.py                    |   4 +-
+ python/tests/test_isolation_and_rules.py | 226 +++++++++++++++++
+ src/experiments/workspace.ts             |   8 +-
+ src/game/lecture/exercises.ts            |  43 +++-
+ src/game/lecture/ff1-equal-work.test.ts  | 113 +++++++++
+ src/game/lecture/lecture.test.ts         |   5 +-
+ src/game/lecture/solutions.ts            |   2 +-
+ src/game/real-random.ts                  |   6 +-
+ src/ui/student.ts                        |   6 +-
+ tools/check-python-cli.py                |   2 +-
+ 20 files changed, 919 insertions(+), 82 deletions(-)
+ create mode 100644 python/tests/test_isolation_and_rules.py
+ create mode 100644 src/game/lecture/ff1-equal-work.test.ts
+
+diff --git a/README.md b/README.md
+index d204797..f16f379 100644
+--- a/README.md
++++ b/README.md
+@@ -159,7 +159,7 @@ python -m unittest discover -s python/tests -v
+ python tools/check-python-cli.py
+ ```
+ 
+-The December 10 Challenge revision contains **332 unit tests in 30 files**, **144 browser tests**, **22 Python test groups**, **82 registered source mutations** (62 rendered-verdict and 20 challenger/lifecycle cases), and **23 failure-classification fixtures**. These are suite counts, not a substitute for observed results. The [rollout verification record](docs/rollout-verification.md) distinguishes the full browser run, the repaired affected tests, all 82 independently post-validated local mutation cases, and the still-required CI and live-deployment gates. Existing cryptographic known-answer vectors and coverage thresholds are preserved.
++The December 10 Challenge revision contains **332 unit tests in 30 files**, **144 browser tests**, **22 Python test groups**, **82 registered source mutations** (62 rendered-verdict and 20 challenger/lifecycle cases), and **23 failure-classification fixtures**. The December 23 review added a timing check and a 1,000-call limit for H6 and a separate-process runner for the Python kit; the suites now count **350 unit tests in 31 files**, **146 browser tests**, **36 Python tests** and **85 registered source mutations** (three new challenger cases for H6). These are suite counts, not a substitute for observed results. The [rollout verification record](docs/rollout-verification.md) distinguishes the full browser run, the repaired affected tests, all 82 independently post-validated local mutation cases, and the still-required CI and live-deployment gates. Existing cryptographic known-answer vectors and coverage thresholds are preserved.
+ 
+ The unit gate checks the cryptographic and game logic, including published known-answer cases for FIPS 197 AES-128, RFC 6979 P-256 ECDSA, and RFC 8032 Ed25519. Coverage is measured over `src/game/`, `src/schemes/`, `src/adversaries/`, `src/prf/`, `src/proofs/`, `src/reduction/`, and `src/kats.ts`. The enforced baseline is 90% statements, 80% branches, 90% functions, and 90% lines. The editor and presentation code are outside that coverage scope; browser tests exercise their behavior, and separate wire-format unit tests exercise the runtime's accepted values.
+ 
+diff --git a/docs/lecture-exercises.md b/docs/lecture-exercises.md
+index 20be541..bc1acbc 100644
+--- a/docs/lecture-exercises.md
++++ b/docs/lecture-exercises.md
+@@ -102,6 +102,17 @@ right shape and no attack logic.
+   numbers fits within the wire limits.
+ - **Repeats count.** A repeated input counts again each time it appears, including
+   twice in one list. The card states this rule.
++- **At most 1,000 calls.** The shared Python runner stops a game at its 1,025th oracle
++  call with a message about an invalid request, so H6 has its own lower limit of
++  1,000 calls with a plain message, on the page and in the kit. The card, hints and
++  starters state it.
++- **Both worlds do the same work.** Each input goes through FF1 and through the
++  random-function table in both worlds; only the returned value depends on the bit.
++  Before this, only the real world ran FF1, and a program that timed one batch of
++  2,000 equal inputs (outputs that carry no information) won 98 of 100 games without
++  the birthday idea. `src/game/lecture/ff1-equal-work.test.ts`, the kit test
++  `tests/test_isolation_and_rules.py` and a browser test in `e2e/lecture/lecture.spec.ts`
++  check this.
+ - **The random world keeps its table.** Values are drawn as inputs arrive (rejection
+   sampling, so they are uniform) and kept for the whole game. A repeated input gets
+   the same output in one batch and across batches. A unit test fixes the bit to the
+@@ -144,7 +155,9 @@ decimal fraction as a measurement, and every DOI contains one.
+   file, [`python/labkit/helpers.py`](../python/labkit/helpers.py), that both the browser and the kit load.
+   `print` output from the last game is shown under the results.
+ - **Take-home kit.** [`python/`](../python/) plays the same games locally with the `cryptography`
+-  package: `python run_game.py H14 solutions/H14.py`. Its starters, solutions and fixture vectors are
++  package: `python run_game.py H14 solutions/H14.py`. As on the page, `run_game.py` runs the
++  program in a separate Python process that sees only the oracle's methods, and values
++  travel as JSON in both directions, so the page and the kit accept and refuse the same inputs. Its starters, solutions and fixture vectors are
+   generated from this lab's sources, and [`src/python-kit.test.ts`](../src/python-kit.test.ts) fails when
+   they drift. `python -m unittest discover -s tests` checks the primitives against FIPS 197, NIST SP 800-38G
+   and RFC 4493, reproduces every fixture byte for byte, and runs every solution, starter and sound control.
+diff --git a/e2e/lecture/lecture.spec.ts b/e2e/lecture/lecture.spec.ts
+index 535d9ae..2dc7fd4 100644
+--- a/e2e/lecture/lecture.spec.ts
++++ b/e2e/lecture/lecture.spec.ts
+@@ -91,7 +91,9 @@ test.describe('lecture exercises on the production page and shared JavaScript co
+ 
+ test.describe('the same reference attacks against the sound constructions (mutation controls)', () => {
+   test('every reference attack measures about zero when the weak construction is swapped for a sound one', async ({ page }) => {
+-    test.setTimeout(1_800_000);
++    // 60 minutes: since H6 runs FF1 in both worlds (so timing cannot reveal the bit),
++    // its 1,000 sound games do twice the FF1 work, and a busy machine needed more than 30.
++    test.setTimeout(3_600_000);
+     await mountCompatibilityWorkspace(page, 'sound');
+     for (const entry of REF_CASES) {
+       const batch = await runPlan(page, entry, 'sound', entry.attack, 'javascript');
+@@ -192,6 +194,31 @@ test.describe('fail-closed behaviour on a lecture exercise', () => {
+   });
+ });
+ 
++test.describe('H6 cannot be won by timing the oracle', () => {
++  test('a program that only times one batch of equal inputs wins about half its games', async ({ page }) => {
++    test.setTimeout(600_000);
++    // The outputs of 2,000 equal inputs carry no information in either world.
++    // Before both worlds did the same work, the real world (FF1) took far longer,
++    // and this program won 98 of 100 games. Now both worlds take as long, it
++    // always answers 1, and its wins count the real-world games: Binomial(40, 1/2),
++    // so 33 or more wins happens with probability below 3e-5.
++    const source = [
++      'import time',
++      '',
++      'def adversary(oracle) -> int:',
++      '    start = time.perf_counter()',
++      '    oracle.f([0] * 2000)',
++      '    return 1 if time.perf_counter() - start > 0.03 else 0',
++      '',
++    ].join('\n');
++    await page.goto('./#challenge');
++    const batch = await runBatch(page, 'prf-ff1-small-domain', source, 40);
++    expect(batch.completed).toBe(40);
++    expect(batch.errors).toBe(0);
++    expect(batch.wins).toBeLessThanOrEqual(32);
++  });
++});
++
+ test.afterAll(() => {
+   if (!results.length) return;
+   mkdirSync('docs/evidence', { recursive: true });
+diff --git a/mutations/challenger-registry.json b/mutations/challenger-registry.json
+index 8c82fd9..4e32be2 100644
+--- a/mutations/challenger-registry.json
++++ b/mutations/challenger-registry.json
+@@ -351,6 +351,54 @@
+           "replace": "        if not failures:\n            raise failures[0]"
+         }
+       ]
++    },
++    {
++      "id": "ff1-random-world-skips-cipher",
++      "description": "H6: compute FF1 only in the real world, so a timed batch tells the worlds apart.",
++      "owner": {
++        "kind": "unit",
++        "file": "src/game/lecture/ff1-equal-work.test.ts",
++        "title": "a batch of 2,000 equal inputs costs the same FF1 work in both worlds"
++      },
++      "patches": [
++        {
++          "file": "src/game/lecture/exercises.ts",
++          "find": "            const fromCipher = real(x);\n            const fromTable = random(x);\n            return bit === 1 ? fromCipher : fromTable;",
++          "replace": "            return bit === 1 ? real(x) : random(x);"
++        }
++      ]
++    },
++    {
++      "id": "ff1-answer-ignores-bit",
++      "description": "H6: answer from FF1 in both worlds.",
++      "owner": {
++        "kind": "unit",
++        "file": "src/game/lecture/ff1-equal-work.test.ts",
++        "title": "the answer still comes from the world of the hidden bit"
++      },
++      "patches": [
++        {
++          "file": "src/game/lecture/exercises.ts",
++          "find": "            return bit === 1 ? fromCipher : fromTable;",
++          "replace": "            return bit === 1 ? fromCipher : fromCipher + 0 * fromTable;"
++        }
++      ]
++    },
++    {
++      "id": "ff1-call-limit-doubled",
++      "description": "H6: allow 2,000 calls, past the shared runner's 1,024, so the student sees the runner's unclear message.",
++      "owner": {
++        "kind": "unit",
++        "file": "src/game/lecture/ff1-equal-work.test.ts",
++        "title": "allows 1,000 calls and refuses the next one with a plain message that ends the game"
++      },
++      "patches": [
++        {
++          "file": "src/game/lecture/exercises.ts",
++          "find": "          if (calls > FF1_CALLS) throw",
++          "replace": "          if (calls > 2 * FF1_CALLS) throw"
++        }
++      ]
+     }
+   ]
+ }
+diff --git a/python/README.md b/python/README.md
+index 5a838f1..4305f8d 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -4,8 +4,10 @@ Adapted from V. T. Hoang, CIS 5371 lecture notes (FSU).
+ The exercises build on Mihir Bellare's public lecture notes and videos
+ (UCSD CSE 207; <https://cseweb.ucsd.edu/~mihir/teaching.html>).
+ 
+-The same fifteen games as the lab's **Challenge** panel (H1–H15), run on
+-your own computer. Your program is the same in both places:
++The fifteen lecture-note games of the lab's **Challenge** panel (H1–H15),
++run on your own computer. (The panel's three original exercises, AES-ECB and
++the two warm-up toys, are on the page only.) Your program is the same in both
++places:
+ 
+ ```python
+ def adversary(oracle) -> int:
+@@ -61,6 +63,28 @@ is multiplication by t in GF(2¹²⁸) modulo t¹²⁸ + t⁷ + t² + t + 1.
+ The kit is generated from the lab's own sources; `src/python-kit.test.ts` fails
+ if the starters, solutions or fixture vectors drift from what the page runs.
+ 
+-The four existing collision exercises retain `def attack(oracle) -> dict[str, bytes]:`, returning exactly `x1` and `x2`. Synchronous oracle calls return real answers immediately to your Python code; the browser waits for its JavaScript oracle internally. Existing asynchronous `attack` programs remain supported with `await`. `hex("00ff")` parses hexadecimal text; `data.hex()` formats bytes.
+-
+-The kit permanently invalidates a game after a refused oracle call, even if student code catches the error. Legacy asynchronous programs must await every oracle call. A file loaded by the CLI is captured once per run and executed in a fresh helper namespace for every game, resetting its globals and default arguments. Imported modules can remain cached; this is local code execution, not a browser sandbox. The independent adapter fixtures also check H4, both H7 worlds, H8 framing and H9 state across calls. The test suite uses the predefined acceptance plan in `../docs/statistical-acceptance.md`; errors in reference or control programs cannot count as passing tests.
++## Rules, as on the page
++
++- Distinguishing games (H1–H9, H14, H15): write `def adversary(oracle) -> int:` and
++  return 1 for real or 0 for random. In H7 (left-or-right), return 1 if M1 was
++  encrypted and 0 if M0 was. `True` and `False` count as 1 and 0.
++- Collision games (H10–H13): write `def attack(oracle) -> dict[str, bytes]:` and
++  return `{"x1": x1, "x2": x2}` with two different inputs.
++- Call the oracle directly: `y = oracle.f(m)`. (An `async def` program also works;
++  then write `y = await oracle.f(m)`.)
++- Each card's budget holds here too. H6 allows 2,000 inputs in total, in at most
++  1,000 calls: one call can carry a list, `oracle.f([x1, x2, ...])`.
++- Values travel as on the page: a tuple is sent as a list, and a whole number
++  written as `3.0` is sent as `3`. Numbers larger than 2^53 - 1 cannot be sent;
++  send bytes instead.
++- Your program runs in a separate Python process. It gets an `oracle` with the
++  game's methods and nothing else; the key and the hidden bit stay in the
++  `run_game.py` process. Each game may take at most 4 seconds of your program's time.
++- The first broken rule (an over-budget call, a wrong input, a wrong answer, an
++  error in your code) ends the game and the whole run, even if your program
++  catches the error. Such a game is never counted as a win or a loss.
++- Every game runs your file again from the start, with fresh variables.
++- `hex("00ff")` turns hexadecimal text into bytes; `data.hex()` does the reverse.
++
++The tests use the fixed sample sizes and limits in `../docs/statistical-acceptance.md`.
++The fixtures also check H4, both H7 worlds, the H8 layout and the H9 chain across calls.
+diff --git a/python/labkit/game.py b/python/labkit/game.py
+index 04c8077..3f725a8 100644
+--- a/python/labkit/game.py
++++ b/python/labkit/game.py
+@@ -1,14 +1,15 @@
+ """The game harness, mirroring the browser lab's (src/experiments/game-kit.ts).
+ 
+ A game holds the secret key and the hidden bit. Your program receives only an
+-`oracle` object whose methods are awaitable and counted against the budget,
+-exactly as in the browser. `run_trials` plays many independent games and
++`oracle` object with the game's methods, counted against the budget, exactly
++as in the browser (an `async def` program awaits them). `run_trials` plays many independent games and
+ reports the same statistics the page shows: success rate, normalized
+ advantage 2p - 1 for distinguishing games, and a Wilson 95% interval.
+ """
+ 
+ import asyncio
+ import inspect
++import json
+ import math
+ 
+ Z_95 = 1.959963984540054
+@@ -38,37 +39,94 @@ class Method:
+         self.run, self.counted, self.cost = run, counted, cost
+ 
+ 
+-class Oracle:
+-    """Your program's view of one game: named async methods and nothing else."""
+-
+-    def __init__(self, game):
+-        object.__setattr__(self, "_game", game)
+-
+-    def __getattr__(self, name):
+-        game = object.__getattribute__(self, "_game")
+-        if name not in game.methods:
+-            raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(game.methods)}.")
++# --- values as the page sends them ----------------------------------------------
++# The page turns every argument and answer into JSON before the game sees it
++# (python/run_game.py does the same between its two processes). JavaScript has
++# one number type, so 3.0 arrives as 3; tuples arrive as lists; bytes, bytearray
++# and memoryview arrive as bytes.
++
++SAFE_INT = 2**53 - 1
++BYTES_TAG = "__bytes__"
++REQUEST_LIMIT = 1024  # the page's Python runner stops a game at its 1,025th oracle call
++
++
++def encode(value, depth=0):
++    """Python value -> JSON-safe tree, with the page's rules and messages."""
++    if depth > 8:
++        raise GameError("Your result is nested too deeply (more than 8 levels).")
++    if value is None or isinstance(value, (bool, str)):
++        return value
++    if isinstance(value, int):
++        if abs(value) > SAFE_INT:
++            raise GameError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++        return int(value)
++    if isinstance(value, float):
++        if value != value or value in (float("inf"), float("-inf")):
++            raise GameError("Numbers sent to the lab must be finite.")
++        return float(value)
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return {BYTES_TAG: bytes(value).hex()}
++    if isinstance(value, (list, tuple)):
++        return [encode(item, depth + 1) for item in value]
++    if isinstance(value, dict):
++        out = {}
++        for key, item in value.items():
++            if not isinstance(key, str) or key == BYTES_TAG:
++                raise GameError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++            out[str(key)] = encode(item, depth + 1)
++        return out
++    if inspect.isawaitable(value):
++        if inspect.iscoroutine(value):
++            value.close()
++        raise GameError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++    raise GameError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++
++def decode(value):
++    """JSON tree -> the plain Python value the game receives (JavaScript number rules)."""
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {BYTES_TAG} and isinstance(value[BYTES_TAG], str):
++            return bytes.fromhex(value[BYTES_TAG])
++        return {key: decode(item) for key, item in value.items()}
++    if isinstance(value, float) and value.is_integer():
++        return int(value)
++    return value
++
++
++def as_sent(value):
++    """The value a game receives after the page's JSON trip: plain types only."""
++    return decode(json.loads(json.dumps(encode(value))))
++
++
++def open_oracle(game, asynchronous=False):
++    """The oracle a program receives in this process: the game's method names and nothing else.
++
++    No attribute of the oracle names the game, and arguments are copied as the
++    page sends them. The first refused call ends the game, even if the program
++    catches the error. run_game.py goes further: it runs your program in a
++    separate Python process, so the game is not in your program's memory at all.
++    """
++    names = tuple(game.methods)
+ 
++    def make(name):
+         def call(*args):
+             argument = args[0] if len(args) == 1 else list(args)
+-            return game.awaitable_call(name, argument)
++            return game.awaitable_call(name, argument) if asynchronous else game.call(name, argument)
++        call.__name__ = name
++        return staticmethod(call)
+ 
+-        return call
++    def missing(self, name):
++        raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(names)}.")
+ 
+-    def __setattr__(self, name, value):
++    def read_only(self, name, value):
+         raise AttributeError("The oracle is read-only.")
+ 
+-
+-class SyncOracle(Oracle):
+-    """Synchronous view over exactly the same counted game methods."""
+-
+-    def __getattr__(self, name):
+-        game = object.__getattribute__(self, "_game")
+-        if name not in game.methods:
+-            raise AttributeError(f"The oracle has no method {name!r}.")
+-        def call(*args):
+-            return game.call(name, args[0] if len(args) == 1 else list(args))
+-        return call
++    members = {name: make(name) for name in names}
++    members.update(__slots__=(), __getattr__=missing, __setattr__=read_only,
++                   __dir__=lambda self: list(names), __repr__=lambda self: f"<oracle: {', '.join(names)}>")
++    return type("Oracle", (), members)()
+ 
+ 
+ class Game:
+@@ -79,7 +137,7 @@ class Game:
+         self.log = []
+         self.failed = self.closed = False
+         self.pending = set()
+-        self.oracle = Oracle(self)
++        self.requests = 0
+ 
+     def _assert_open(self):
+         if self.closed or self.failed:
+@@ -101,6 +159,10 @@ class Game:
+     def call(self, name, argument):
+         self._assert_open()
+         try:
++            self.requests += 1
++            if self.requests > REQUEST_LIMIT:
++                raise GameError("The Python runner sent an invalid oracle request.")
++            argument = as_sent(argument)
+             method = self.methods[name]
+             if method.counted:
+                 self.counted += method.cost(argument) if method.cost else 1
+@@ -125,6 +187,13 @@ class Game:
+             if self.pending:
+                 self.failed = True
+                 raise GameError("Await every oracle call before returning your answer.")
++            if self.parse is not read_guess:
++                # Structured answers make the page's JSON trip; a guess is checked as returned.
++                try:
++                    raw = as_sent(raw)
++                except GameError:
++                    self.failed = True
++                    raise
+             self.closed = True
+             return self.judge(self.parse(raw), self.log)
+         finally:
+@@ -181,11 +250,16 @@ def wilson(wins, trials):
+ def play(make_game, attack):
+     """One independent game. Returns the outcome dict (won, ...)."""
+     game = make_game()
++    if hasattr(attack, "play_game"):  # run_game.py's separate-process runner
++        return attack.play_game(game)
+     if isinstance(attack, ProgramSource):
+         attack = attack.instantiate()
+-    result = attack(game.oracle if inspect.iscoroutinefunction(attack) else SyncOracle(game))
+-    if inspect.isawaitable(result):
+-        result = asyncio.run(result) if not _in_loop() else result
++    try:
++        result = attack(open_oracle(game, inspect.iscoroutinefunction(attack)))
++        if inspect.isawaitable(result):
++            result = asyncio.run(result) if not _in_loop() else result
++    except (SystemExit, KeyboardInterrupt):
++        raise GameError("Your program called exit() or was interrupted. Return an answer instead.") from None
+     return game.finish(result)
+ 
+ 
+diff --git a/python/labkit/hidden_bit.py b/python/labkit/hidden_bit.py
+index 4564362..89db331 100644
+--- a/python/labkit/hidden_bit.py
++++ b/python/labkit/hidden_bit.py
+@@ -19,6 +19,7 @@ from .primitives import (
+ PUBLIC_PI_KEY = bytes.fromhex("000102030405060708090a0b0c0d0e0f")
+ DCM_SPI = 0x00001001
+ FF1_QUERIES = 2000
++FF1_CALLS = 1000  # H6's own call limit, as on the page (its Python runner stops at 1,024 calls)
+ 
+ 
+ def pi(x):
+@@ -166,12 +167,24 @@ def h6(variant="weak"):
+             table[x] = secrets.randbelow(domain)
+         return table[x]
+ 
++    calls = [0]
++
+     def run(argument):
++        calls[0] += 1
++        if calls[0] > FF1_CALLS:
++            raise GameError(f"Too many calls: this game allows at most {FF1_CALLS} calls to oracle.f. "
++                            "Put many inputs in one call, for example oracle.f([x1, x2, x3]).")
+         if not isinstance(argument, list) or not argument:
+-            raise GameError("oracle.f(list) needs a non-empty list of whole numbers, e.g. await oracle.f([0, 1, 2]).")
++            raise GameError("oracle.f(list) needs a non-empty list of whole numbers, e.g. oracle.f([0, 1, 2]).")
+         if any(not isinstance(x, int) or isinstance(x, bool) or not 0 <= x < 10 ** 6 for x in argument):
+             raise GameError("Every input to oracle.f must be a whole number from 0 to 999999.")
+-        return [real(x) if bit == 1 else random_value(x) for x in argument]
++        # Both worlds compute FF1 and the table value for every input, so the
++        # time a call takes does not tell the worlds apart.
++        answers = []
++        for x in argument:
++            from_cipher, from_table = real(x), random_value(x)
++            answers.append(from_cipher if bit == 1 else from_table)
++        return answers
+ 
+     methods = {"f": Method(run, cost=lambda a: len(a) if isinstance(a, list) else 1)}
+     return Game(methods, FF1_QUERIES, _judge_bit(bit, {1: "real construction", 0: "random function"}), read_guess)
+diff --git a/python/run_game.py b/python/run_game.py
+index 53a9440..fd8e469 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -6,27 +6,49 @@
+     python run_game.py H14 my_attack.py --trials 500
+     python run_game.py H14 solutions/H14.py --sound   # same attack, flaw removed
+ 
+-Your file defines `def adversary(oracle) -> int:` (collision exercises retain `def attack(oracle) -> dict[str, bytes]:`), exactly as in the browser lab.
+-The helpers (xor, blocks, concat, equal, complement, fill) are already in
+-scope, as they are in the browser editor; you do not need to import them.
++Your file defines `def adversary(oracle) -> int:` (the collision exercises
++H10-H13 use `def attack(oracle) -> dict[str, bytes]:`), exactly as in the
++browser lab. The helpers (hex, xor, blocks, concat, equal, complement, fill)
++are already in scope, as they are in the browser editor; you do not need to
++import them.
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with the game's methods and nothing else: the key and the hidden bit
++stay in this process. Each game may take at most 4 seconds of your program's
++time. The first broken rule ends the game and the whole run, even when your
++program catches the error.
+ 
+ Adapted from V. T. Hoang, CIS 5371 lecture notes (FSU).
+ """
+ 
+ import argparse
++import json
++import os
++import queue
++import subprocess
+ import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-sys.path.insert(0, str(Path(__file__).resolve().parent))
++HERE = Path(__file__).resolve().parent
++sys.path.insert(0, str(HERE))
+ 
+ from labkit import helpers  # noqa: E402
+-from labkit.game import GameError, ProgramSource, run_trials  # noqa: E402
+-from labkit.hidden_bit import EXERCISES  # noqa: E402
++from labkit.game import GameError, ProgramSource, decode, encode, read_guess, run_trials  # noqa: E402
++
++TIME_LIMIT = 4.0     # seconds of your program's time per game, as on the page
++START_LIMIT = 60.0   # seconds for the separate Python process to start
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")  # as on the page
+ 
+ 
+ def load_attack(path):
+-    # Capture and compile once, as the browser captures source for one Run.
+-    # Execute once per game so source globals and mutable defaults start fresh.
++    """Load a program to run in THIS process (the tests use this with the shipped solutions).
++
++    Capture and compile once, as the browser captures source for one Run, then
++    execute it once per game so its globals and mutable defaults start fresh.
++    The command line does not use this: it runs your program in a separate process.
++    """
+     source = Path(path).read_text(encoding="utf-8")
+     code = compile(source, str(path), "exec")
+ 
+@@ -34,7 +56,7 @@ def load_attack(path):
+         namespace = {"__name__": "__student__"}
+         namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
+         exec(code, namespace)
+-        attack = next((namespace[name] for name in ("adversary", "attack") if callable(namespace.get(name))), None)
++        attack = next((namespace[name] for name in ENTRY_POINTS if callable(namespace.get(name))), None)
+         if not callable(attack):
+             raise SystemExit(f"{path}: define the entry point shown by the exercise's starter at the top level.")
+         return attack
+@@ -42,11 +64,261 @@ def load_attack(path):
+     return ProgramSource(instantiate)
+ 
+ 
++# --- the separate process that runs your program ------------------------------
++
++def child_main():
++    """Run the program one game at a time; talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    # Protocol lines use copies of the original stdin and stdout. Your print()
++    # goes to the terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    filename = "<your program>"
++
++    def describe(error):
++        if isinstance(error, GameError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        if "coroutine" in str(error):
++            text += " (an oracle call returns a coroutine: write y = await oracle.f(m))"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(run):
++        names, result_format, pending_message = run["methods"], run["resultFormat"], run["pendingMessage"]
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++                if reply.get("type") != "reply":
++                    raise SystemExit(0)
++                return decode(reply["value"])
++            except BaseException as error:
++                # Catching a refused call in your program must not score the game.
++                failures.append(error)
++                raise
++
++        def method(name, asynchronous):
++            def call(*args):
++                argument = args[0] if len(args) == 1 else list(args)
++                if not asynchronous:
++                    return query(name, argument)
++
++                async def complete():
++                    try:
++                        return query(name, argument)
++                    finally:
++                        pending.discard(awaitable)
++
++                awaitable = complete()
++                pending.add(awaitable)
++                return awaitable
++            call.__name__ = name
++            return staticmethod(call)
++
++        def oracle_for(asynchronous):
++            def missing(self, name):
++                raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(names)}.")
++
++            def read_only(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            members = {name: method(name, asynchronous) for name in names}
++            members.update(__slots__=(), __getattr__=missing, __setattr__=read_only,
++                           __dir__=lambda self: list(names), __repr__=lambda self: f"<oracle: {', '.join(names)}>")
++            return type("Oracle", (), members)()
++
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(run["source"], filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise GameError("Define the exercise's entry point, such as def adversary(oracle) -> int:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = oracle_for(asynchronous)
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise GameError(pending_message)
++            if result is None:
++                raise GameError(
++                    "attack(oracle) finished without returning anything. End it with return, such as "
++                    "return 1 for a guess or return {'x1': a, 'x2': b} for a collision. "
++                    "Check that every path through your code reaches a return.")
++            if result_format == "bit":
++                if result is True or result is False:  # as on the page
++                    result = int(result)
++                if not isinstance(result, int) or result not in (0, 1):
++                    raise GameError("attack(oracle) must return the number 0 or 1.")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message))
++
++
++# --- this process: it holds every game -----------------------------------------
++
++class SeparateProcess:
++    """One separate Python process for a run, as the page keeps one Python worker.
++
++    run_trials() calls play_game() for each fresh game. Only method names,
++    arguments, answers and the final result cross between the two processes.
++    """
++
++    def __init__(self, path, time_limit=TIME_LIMIT):
++        self.source = Path(path).read_text(encoding="utf-8")
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start within 60 seconds.").get("type") != "ready":
++            self.close()
++            raise GameError("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameError(late) from None
++        if line is None:
++            self.close()
++            raise GameError("Your program ended its Python process. Return an answer instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            message = None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameError("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play_game(self, game):
++        """Run the program once against `game` and return the game's outcome."""
++        names = list(game.methods)
++        pending = (f"Await every oracle.{names[0]} call before returning your result." if len(names) == 1
++                   else "Await every oracle call before returning your result.")
++        self._send({"type": "run", "source": self.source, "methods": names, "pendingMessage": pending,
++                    "resultFormat": "bit" if game.parse is read_guess else "wire"})
++        late = (f"Student code exceeded its {self.time_limit * 1000:.0f} ms time limit. "
++                "The Python process was stopped.")
++        left = self.time_limit  # only your program's time counts, not the game's own work
++        while True:
++            started = time.monotonic()
++            message = self._next(left, late)
++            left -= time.monotonic() - started
++            kind = message.get("type")
++            if kind == "query":
++                name = message.get("method")
++                if not isinstance(name, str) or name not in game.methods:
++                    self.close()
++                    raise GameError("Your program asked for an oracle method this game does not have.")
++                try:
++                    answer = game.call(name, decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameError(str(error)) from None
++                self._send({"type": "reply", "value": encode(answer)})
++            elif kind == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameError(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameError(str(error)) from None
++            else:
++                self.close()
++                raise GameError("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
+ def main(argv=None):
++    from labkit.hidden_bit import EXERCISES
++
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     parser.add_argument("exercise", nargs="?", help="H1 ... H15")
+     parser.add_argument("program", nargs="?", help="your attack file")
+-    parser.add_argument("--trials", type=int, default=200, help="independent games (default 200)")
++    parser.add_argument("--trials", type=int, default=200, help="independent games, 1 to 10000 (default 200)")
+     parser.add_argument("--sound", action="store_true", help="play against the sound control instead")
+     parser.add_argument("--list", action="store_true", help="list the exercises")
+     args = parser.parse_args(argv)
+@@ -59,11 +331,13 @@ def main(argv=None):
+         raise SystemExit(f"Unknown exercise {args.exercise!r}. Try --list.")
+     if not args.program:
+         raise SystemExit("Name your attack file, e.g. python run_game.py H1 starters/H1.py")
++    if not 1 <= args.trials <= 10_000:
++        parser.error("--trials must be from 1 to 10000")
+     identifier, kind, factory = EXERCISES[ref]
+-    attack = load_attack(args.program)
+     variant = "sound" if args.sound else "weak"
+     try:
+-        report = run_trials(lambda: factory(variant), attack, args.trials, kind == "distinguishing")
++        with SeparateProcess(args.program) as program:
++            report = run_trials(lambda: factory(variant), program, args.trials, kind == "distinguishing")
+     except GameError as error:
+         print(f"RUN DID NOT COMPLETE: {error}")
+         return 1
+@@ -78,4 +352,7 @@ def main(argv=None):
+ 
+ 
+ if __name__ == "__main__":
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++        sys.exit(0)
+     sys.exit(main())
+diff --git a/python/solutions/H13.py b/python/solutions/H13.py
+index 1697718..7587fa7 100644
+--- a/python/solutions/H13.py
++++ b/python/solutions/H13.py
+@@ -5,7 +5,9 @@
+ #
+ # DES has the complementation property DES_{x̄}(v̄) = complement(DES_x(v)). In Davies–Meyer,
+ # h(x̄ ‖ v̄) = DES_{x̄}(v̄) ⊕ v̄ = complement(DES_x(v)) ⊕ complement(v) = DES_x(v) ⊕ v = h(x ‖
+-# v). Any input and its bitwise complement collide.
++# v). Any input and its bitwise complement collide. A second, simpler collision also exists:
++# DES ignores the lowest bit of each key byte (the parity bits), so changing only those bits
++# of x gives the same h. The game counts both, because both are collisions.
+ #
+ # Stated value: Success probability 1.
+ 
+diff --git a/python/starters/H2.py b/python/starters/H2.py
+index f8a5f3e..fcc7feb 100644
+--- a/python/starters/H2.py
++++ b/python/starters/H2.py
+@@ -4,7 +4,7 @@
+ def adversary(oracle) -> int:
+     # Real world: oracle.f(M) is the construction on the card. Random world: a random function.
+     # You may call oracle.f at most 2 times. M must be exactly 16 bytes.
+-    # Public and free: await oracle.pi(x), await oracle.piInverse(y).
++    # Public and free: oracle.pi(x), oracle.piInverse(y).
+     # Helpers in scope: xor, blocks, concat, equal, complement, fill.
+     M = bytes(16)  # choose your input(s)
+     # Y = oracle.f(M)
+diff --git a/python/starters/H6.py b/python/starters/H6.py
+index bd01f15..bdf2bba 100644
+--- a/python/starters/H6.py
++++ b/python/starters/H6.py
+@@ -4,9 +4,9 @@
+ def adversary(oracle) -> int:
+     # Real world: oracle.f is FF1 on six-digit numbers. Random world: a random function.
+     # oracle.f([x1, x2, ...]) takes a list of whole numbers 0-999999 and returns their images in order.
+-    # Budget: 2000 inputs in total, across as many calls as you like.
++    # Budget: 2000 inputs in total, in at most 1000 calls. One call can carry many inputs.
+     # Helpers in scope: xor, blocks, concat, equal, complement, fill.
+     xs = [0, 1, 2]  # choose your inputs
+-    # outputs = await oracle.f(xs)
++    # outputs = oracle.f(xs)
+     # TODO: test a property the real construction always has but a random function rarely does.
+     return 0  # return 1 for "real", 0 for "random"
+diff --git a/python/tests/test_isolation_and_rules.py b/python/tests/test_isolation_and_rules.py
+new file mode 100644
+index 0000000..b83bfde
+--- /dev/null
++++ b/python/tests/test_isolation_and_rules.py
+@@ -0,0 +1,226 @@
++"""The kit's own rules: the game stays out of the program's process, values
++travel as on the page, and H6 cannot be won by timing or by too many calls.
++
++Run from the python/ folder: python -m unittest tests.test_isolation_and_rules -v
++"""
++
++import subprocess
++import sys
++import tempfile
++import textwrap
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++
++HERE = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(HERE))
++
++from labkit import hidden_bit as H  # noqa: E402
++from labkit.game import GameError, as_sent, open_oracle, run_trials  # noqa: E402
++from run_game import SeparateProcess, load_attack  # noqa: E402
++
++# Looks for the game itself (its class name, or a closure cell holding the
++# hidden bit next to the judge), never for interpreter names alone.
++GAME_SEARCH = """
++import gc
++
++def adversary(oracle) -> int:
++    for value in gc.get_objects():
++        if type(value).__name__ == "Game" and hasattr(value, "judge") and not value.closed:
++            cells = value.judge.__closure__ or ()
++            bits = [cell.cell_contents for cell in cells if cell.cell_contents in (0, 1) and type(cell.cell_contents) is int]
++            return bits[0]
++    raise RuntimeError("no game object in this process")
++"""
++
++
++def program(text):
++    folder = tempfile.mkdtemp()
++    path = Path(folder) / "student.py"
++    path.write_text(textwrap.dedent(text), encoding="utf-8")
++    return path
++
++
++def separate(ref, text, trials=20, variant="weak", time_limit=4.0):
++    _identifier, kind, factory = H.EXERCISES[ref]
++    with SeparateProcess(program(text), time_limit=time_limit) as runner:
++        return run_trials(lambda: factory(variant), runner, trials, kind == "distinguishing")
++
++
++class TheGameIsNotInTheProgramsProcess(unittest.TestCase):
++    def test_the_search_finds_and_reads_a_game_in_the_same_process(self):
++        # Positive control, in a fresh interpreter: when program and game share a
++        # process, the search finds the game and wins every time.
++        script = ("import sys; sys.path.insert(0, '.'); from labkit import hidden_bit as H; "
++                  "from labkit.game import run_trials; from run_game import load_attack; "
++                  f"print(run_trials(H.h1, load_attack({str(program(GAME_SEARCH))!r}), 20, True)['wins'])")
++        done = subprocess.run([sys.executable, "-c", script], cwd=HERE, text=True, capture_output=True, timeout=120)
++        self.assertEqual(done.returncode, 0, done.stderr)
++        self.assertEqual(done.stdout.strip(), "20")
++
++    def test_the_command_line_runs_the_program_where_no_game_exists(self):
++        with self.assertRaisesRegex(GameError, "no game object in this process"):
++            separate("H1", GAME_SEARCH)
++
++    def test_the_oracle_offers_its_methods_and_nothing_else(self):
++        for text, message in [
++            ("def adversary(oracle) -> int:\n    return vars(oracle)['_game'].judge.__closure__[0].cell_contents\n", "__dict__"),
++            ("def adversary(oracle) -> int:\n    return object.__getattribute__(oracle, '_game')\n", "_game"),
++            ("def adversary(oracle) -> int:\n    oracle.f = None\n    return 0\n", "read-only"),
++            ("def adversary(oracle) -> int:\n    oracle.finish(1)\n    return 1\n", "no method 'finish'. This game offers: f"),
++        ]:
++            with self.subTest(text=text):
++                with self.assertRaisesRegex(GameError, message):
++                    separate("H1", text)
++        # In-process callers get the same closed oracle.
++        oracle = open_oracle(H.h2())
++        self.assertEqual(sorted(dir(oracle)), ["f", "pi", "piInverse"])
++        with self.assertRaises(TypeError):
++            vars(oracle)
++
++    def test_reading_the_oracle_closures_finds_no_secret(self):
++        text = """
++        def adversary(oracle) -> int:
++            cells = type(oracle).f.__closure__ or ()
++            names = sorted(type(cell.cell_contents).__name__ for cell in cells)
++            assert "Game" not in names, names
++            return 1
++        """
++        report = separate("H1", text, trials=10)
++        self.assertEqual(report["trials"], 10)
++
++
++class SameRulesAsThePage(unittest.TestCase):
++    def test_a_caught_refusal_still_ends_the_run(self):
++        text = """
++        def adversary(oracle) -> int:
++            y0 = oracle.f(bytes(16))
++            y1 = oracle.f(fill(16, 0xFF))
++            try:
++                oracle.f(bytes(16))
++            except Exception:
++                pass
++            return 1 if xor(y0, y1) == fill(16, 0xFF) else 0
++        """
++        with self.assertRaisesRegex(GameError, "Over budget: this game allows 2 oracle queries"):
++            separate("H1", text)
++        # A value that cannot be sent is refused in the program's own process; catching it changes nothing.
++        caught = """
++        def adversary(oracle) -> int:
++            try:
++                oracle.f(2 ** 60)
++            except Exception:
++                pass
++            return 0
++        """
++        with self.assertRaisesRegex(GameError, "too large to send"):
++            separate("H1", caught)
++
++    def test_the_time_limit_stops_a_program_that_never_returns(self):
++        with self.assertRaisesRegex(GameError, "exceeded its 1000 ms time limit"):
++            separate("H1", "def adversary(oracle) -> int:\n    while True:\n        pass\n", time_limit=1.0)
++
++    def test_exit_and_a_missing_answer_are_errors(self):
++        with self.assertRaisesRegex(GameError, "SystemExit"):
++            separate("H1", "import sys\ndef adversary(oracle) -> int:\n    sys.exit(0)\n")
++        with self.assertRaisesRegex(GameError, "finished without returning anything"):
++            separate("H1", "def adversary(oracle) -> int:\n    oracle.f(bytes(16))\n")
++
++    def test_answers_are_checked_as_on_the_page(self):
++        self.assertEqual(separate("H1", "def adversary(oracle) -> int:\n    return True\n")["trials"], 20)
++        for answer in ["1.0", "2", "'1'", "[1]"]:
++            with self.subTest(answer=answer), self.assertRaisesRegex(GameError, "must return the number 0 or 1"):
++                separate("H1", f"def adversary(oracle) -> int:\n    return {answer}\n")
++        # A collision answer travels as JSON: a list of whole numbers is bytes.
++        report = separate("H11", "def attack(oracle) -> dict[str, bytes]:\n    return {'x1': [0.0] * 16, 'x2': tuple(bytes(32))}\n", trials=3)
++        self.assertEqual(report["wins"], 3)
++        # The same answer from a program run in this process.
++        in_process = run_trials(H.h11, lambda oracle: {"x1": [0.0] * 16, "x2": tuple(bytes(32))}, 3, False)
++        self.assertEqual(in_process["wins"], 3)
++        with self.assertRaisesRegex(GameError, "exactly the keys x1, x2"):
++            separate("H11", "def attack(oracle) -> dict[str, bytes]:\n    return {'x1': bytes(16), 'x2': bytes(32), 'won': True}\n")
++
++    def test_arguments_travel_as_on_the_page(self):
++        # JavaScript has one number type: whole floats are whole numbers, and tuples are lists.
++        self.assertEqual(as_sent((1.0, 2, b"\x00")), [1, 2, b"\x00"])
++        self.assertEqual(as_sent(bytearray(b"ab")), b"ab")
++        self.assertEqual(as_sent(memoryview(b"ab")), b"ab")
++        self.assertEqual(separate("H1", "def adversary(oracle) -> int:\n    oracle.f(tuple(float(i) for i in range(16)))\n    return 0\n")["trials"], 20)
++        self.assertEqual(separate("H7", "def adversary(oracle) -> int:\n    c = oracle.lr((bytes(32), bytes(16) + fill(16, 1)))\n    return 0 if c[:16] == c[16:32] else 1\n")["wins"], 20)
++        refusals = [
++            ("oracle.f([0.5] * 16)", "byte"),
++            ("oracle.f([True] * 16)", "must be bytes"),
++            ("oracle.f(2 ** 60)", "too large to send"),
++            ("oracle.f(float('nan'))", "must be finite"),
++            ("oracle.f({1: 2})", "Dictionary keys must be plain strings"),
++            ("oracle.f(object())", "cannot send a value of type object"),
++        ]
++        for call, message in refusals:
++            with self.subTest(call=call), self.assertRaisesRegex(GameError, message):
++                separate("H1", f"def adversary(oracle) -> int:\n    {call}\n    return 0\n")
++
++
++class H6HasNoShortcut(unittest.TestCase):
++    def test_both_worlds_run_ff1_and_the_table_for_every_input(self):
++        for bit in (0, 1):
++            with self.subTest(bit=bit):
++                calls = {"ff1": 0, "table": 0}
++                real_ff1, real_randbelow = H.ff1_encrypt, H.secrets.randbelow
++
++                def counted_ff1(*args):
++                    calls["ff1"] += 1
++                    return real_ff1(*args)
++
++                def counted_randbelow(n):
++                    calls["table"] += 1
++                    return real_randbelow(n)
++
++                with patch.object(H, "_bit", lambda: bit), patch.object(H, "ff1_encrypt", counted_ff1), \
++                        patch.object(H.secrets, "randbelow", counted_randbelow):
++                    game = H.h6()
++                    answer = game.call("f", [0, 1, 2, 2, 999999])
++                self.assertEqual(calls, {"ff1": 5, "table": 4})
++                self.assertEqual(len(answer), 5)
++                self.assertTrue(game.finish(bit)["won"])
++
++    def test_the_answer_comes_from_the_world_of_the_bit(self):
++        with patch.object(H, "_bit", lambda: 0), patch.object(H.secrets, "randbelow", lambda n: 123456):
++            self.assertEqual(H.h6().call("f", [0, 1, 2]), [123456, 123456, 123456])
++        with patch.object(H, "_bit", lambda: 1), patch.object(H.secrets, "randbelow", lambda n: 123456):
++            self.assertEqual(len(set(H.h6().call("f", [0, 1, 2]))), 3)
++
++    def test_at_most_1000_calls_with_a_plain_message(self):
++        self.assertEqual(H.FF1_CALLS, 1000)
++        game = H.h6()
++        for x in range(1000):
++            game.call("f", [x])
++        with self.assertRaisesRegex(GameError, "at most 1000 calls to oracle.f. Put many inputs in one call"):
++            game.call("f", [1000])
++        with self.assertRaisesRegex(GameError, "game has ended"):
++            game.finish(1)
++
++    def test_the_budget_still_counts_inputs(self):
++        game = H.h6()
++        game.call("f", list(range(1999)))
++        with self.assertRaisesRegex(GameError, "Over budget"):
++            game.call("f", [5, 5])
++
++
++class TheCommandLine(unittest.TestCase):
++    def test_run_game_py_reports_a_solution_and_refuses_a_bad_trial_count(self):
++        done = subprocess.run([sys.executable, "run_game.py", "H1", "solutions/H1.py", "--trials", "20"],
++                              cwd=HERE, text=True, capture_output=True, timeout=120)
++        self.assertEqual(done.returncode, 0, done.stderr)
++        self.assertIn("H1 prf-xor-key (weak): 20 wins in 20 games", done.stdout)
++        searched = subprocess.run([sys.executable, "run_game.py", "H1", str(program(GAME_SEARCH)), "--trials", "5"],
++                                  cwd=HERE, text=True, capture_output=True, timeout=120)
++        self.assertEqual(searched.returncode, 1, searched.stdout)
++        self.assertIn("RUN DID NOT COMPLETE: Line 10: RuntimeError: no game object in this process", searched.stdout)
++        refused = subprocess.run([sys.executable, "run_game.py", "H1", "solutions/H1.py", "--trials", "0"],
++                                 cwd=HERE, text=True, capture_output=True, timeout=60)
++        self.assertNotEqual(refused.returncode, 0)
++        self.assertIn("--trials must be from 1 to 10000", refused.stderr)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/src/experiments/workspace.ts b/src/experiments/workspace.ts
+index 10198b9..9927299 100644
+--- a/src/experiments/workspace.ts
++++ b/src/experiments/workspace.ts
+@@ -70,9 +70,9 @@ const LANGUAGE_LABEL: Readonly<Record<StudentLanguage, string>> = { python: 'Pyt
+ const PYTHON_REFERENCE = `<details id="student-python-reference" class="guard-rails student-python-reference" data-language="python">
+   <summary>Python quick reference for the oracle</summary>
+   <ul>
+-    <li>Follow the starter's entry point and return annotation: <code>adversary</code> returns a bit, <code>forge</code> returns the stated forgery, <code>recover</code> returns bytes, <code>predict</code> returns the stated answer, and <code>build_input()</code> returns serialized bytes. Existing collision exercises retain <code>attack</code> returning two named byte strings.</li>
+-    <li>Synchronous functions receive the actual answer: <code>c = oracle.encrypt(m)</code>. Two arguments: <code>oracle.lr(m0, m1)</code>. Existing <code>async def attack</code> programs remain supported and must await their oracle calls.</li>
+-    <li>Return shapes: a guess <code>return 1</code> or <code>return 0</code> with the selected game's bit meanings; a normal <code>forge</code> returns <code>return m, t</code>; a ciphertext forgery may use <code>return {'ciphertext': c}</code>; a legacy collision uses <code>return {'x1': a, 'x2': b}</code>. Recovery and construction use the exact byte format on the card.</li>
++    <li>Follow the starter's entry point and return annotation: <code>adversary</code> returns a bit, <code>forge</code> returns the stated forgery, <code>recover</code> returns bytes, <code>predict</code> returns the stated answer, and <code>build_input()</code> returns serialized bytes. Collision exercises use <code>attack</code>, which returns two named byte strings.</li>
++    <li>Synchronous functions receive the actual answer: <code>c = oracle.encrypt(m)</code>. Two arguments: <code>oracle.lr(m0, m1)</code>. An <code>async def</code> program also works, but it must <code>await</code> every oracle call.</li>
++    <li>Return shapes: a guess <code>return 1</code> or <code>return 0</code> with the selected game's bit meanings; a normal <code>forge</code> returns <code>return m, t</code>; a ciphertext forgery may use <code>return {'ciphertext': c}</code>; a collision uses <code>return {'x1': a, 'x2': b}</code>. Recovery and construction use the exact byte format on the card.</li>
+     <li>Bytes: <code>bytes(16)</code> is sixteen zero bytes and <code>fill(16, 0xff)</code> repeats 0xff sixteen times; <code>hex('00ff')</code> (or <code>bytes.fromhex('00ff')</code>) and <code>c.hex()</code> convert hex, <code>c[16:32]</code> slices, <code>a + b</code> joins.</li>
+     <li>Helpers: <code>xor(a, b)</code>, <code>blocks(c)</code> (split into blocks), <code>concat(a, b)</code>, <code>equal(a, b)</code>, <code>complement(a)</code>, <code>fill(n, v)</code>.</li>
+     <li>Compare bytes with <code>==</code>, never <code>is</code>. Integers: <code>int.from_bytes(b, 'big')</code> and <code>x.to_bytes(16, 'big')</code>.</li>
+@@ -360,7 +360,7 @@ export function mountStudentWorkspace<T>(panel: HTMLElement, options: StudentWor
+     const kind = metricKind(exercise.metric);
+     query<HTMLElement>('.challenge-kind', panel).textContent = kind;
+     query<HTMLElement>('.challenge-goal', panel).textContent = exercise.metric.kind === 'collision'
+-      ? 'Build two different inputs with the same output under the specified public compression function.'
++      ? 'Build two different inputs that give the same output under the stated public function.'
+       : options.goal;
+     const worlds = panel.querySelector<HTMLElement>('.student-worlds');
+     if (worlds) worlds.hidden = !distinguishing;
+diff --git a/src/game/lecture/exercises.ts b/src/game/lecture/exercises.ts
+index 705a94f..5ba146b 100644
+--- a/src/game/lecture/exercises.ts
++++ b/src/game/lecture/exercises.ts
+@@ -125,6 +125,12 @@ export const FF1_DIGITS = 6;
+ export const FF1_DOMAIN = 10 ** FF1_DIGITS;
+ /** H6 query budget, counted per input across batched calls. */
+ export const FF1_QUERIES = 2000;
++/**
++ * H6 call limit. The shared Python runner stops a game at its 1,025th oracle
++ * call with a message about an invalid request, so this game sets its own,
++ * lower limit with a plain message. The kit (python/labkit/hidden_bit.py) has the same.
++ */
++export const FF1_CALLS = 1000;
+ /** The sound control keeps the same inputs and maps them through FF1 on 15 digits. */
+ const FF1_SOUND_DIGITS = 15;
+ 
+@@ -161,7 +167,7 @@ function uniformBelow(range: number): number {
+ 
+ function readDigitList(argument: unknown): number[] {
+   if (!Array.isArray(argument)) {
+-    throw new Error('oracle.f(list) needs an array of whole numbers, for example await oracle.f([0, 1, 2]). A single number must be wrapped: oracle.f([x]).');
++    throw new Error('oracle.f(list) needs an array of whole numbers, for example oracle.f([0, 1, 2]). A single number must be wrapped: oracle.f([x]).');
+   }
+   if (argument.length === 0) throw new Error('oracle.f(list): the list is empty. Send at least one number.');
+   argument.forEach((item: unknown, index) => {
+@@ -177,6 +183,9 @@ function readDigitList(argument: unknown): number[] {
+  * the exercise itself always draws the bit here, inside the host.
+  * The random world's table is filled as inputs arrive and kept for the whole
+  * game, so a repeated input (in one batch or across batches) gets the same output.
++ * Both worlds compute FF1 and the table value for every input and only then
++ * pick one: if only the real world ran FF1, a program could tell the worlds
++ * apart by how long a batch of 2,000 inputs takes, without the birthday idea.
+  */
+ export function ff1BirthdayGame(variant: LectureVariant, forcedBit?: 0 | 1): StudentGame<0 | 1> {
+   const bit = forcedBit ?? ((randomBytes(1)[0]! & 1) as 0 | 1);
+@@ -184,6 +193,7 @@ export function ff1BirthdayGame(variant: LectureVariant, forcedBit?: 0 | 1): Stu
+   const range = 10 ** digits;
+   const cipher = FF1(10, randomBytes(16));
+   const table = new Map<number, number>();
++  let calls = 0;
+   const real = (x: number): number => fromDigits(cipher.encrypt(toDigits(x, digits)));
+   const random = (x: number): number => {
+     if (!table.has(x)) table.set(x, uniformBelow(range));
+@@ -194,7 +204,16 @@ export function ff1BirthdayGame(variant: LectureVariant, forcedBit?: 0 | 1): Stu
+       f: {
+         counted: true,
+         cost: (argument) => (Array.isArray(argument) ? argument.length : 1),
+-        run: (argument) => readDigitList(argument).map(bit === 1 ? real : random),
++        run: (argument) => {
++          calls += 1;
++          if (calls > FF1_CALLS) throw new Error(`Too many calls: this game allows at most ${FF1_CALLS} calls to oracle.f. Put many inputs in one call, for example oracle.f([x1, x2, x3]).`);
++          return readDigitList(argument).map((x) => {
++            // The same work in both worlds; only the returned value depends on the bit.
++            const fromCipher = real(x);
++            const fromTable = random(x);
++            return bit === 1 ? fromCipher : fromTable;
++          });
++        },
+       },
+     },
+     budget: FF1_QUERIES,
+@@ -357,7 +376,7 @@ const collisionStarter = (tools: string, shape: string): string => `async functi
+ 
+ const prfGameText = 'PRF game. A fresh key and a fair hidden bit start each game. Real (bit 1): oracle.f returns F_K(M). Random (bit 0): a lazily sampled random function with the same output length: a new uniform value for a new M, the same value if M is repeated. Return 1 for real, 0 for random.';
+ const rorGameText = 'Real-or-random encryption game. A fresh key and a fair hidden bit start each game. Real (bit 1): the oracle returns the scheme’s ciphertext. Random (bit 0): a fresh uniform string of exactly the real ciphertext’s length, on every call. Return 1 for real, 0 for random.';
+-const collisionGameText = 'Collision game. There is no secret and no hidden bit. Return { x1, x2 } with x1 ≠ x2. You win if H(x1) = H(x2). An identical pair is rejected as a loss.';
++const collisionGameText = 'Collision game. There is no secret and no hidden bit. Return two inputs x1 and x2 with x1 ≠ x2. You win if H(x1) = H(x2). An identical pair is rejected as a loss.';
+ const advLine = (adv: string, success: string): string => `Target for a correct attack within the budget: advantage ${adv} (success probability ${success}). Derive your own program's value before running; the lab reports advantage = 2 · success − 1.`;
+ 
+ interface LectureDefinition {
+@@ -407,10 +426,10 @@ export const LECTURE_DEFINITIONS: readonly LectureDefinition[] = [
+     label: 'H2 · F_K(M) = π(M ⊕ K), π public',
+     description: `Whitening a public permutation with a secret key. π is AES-128 under the PUBLIC key ${PUBLIC_PI_KEY_HEX}; oracle.pi and oracle.piInverse compute it for anyone and do not count toward the budget.`,
+     inputHint: 'oracle.f(M), oracle.pi(x) and oracle.piInverse(y) each take exactly 16 bytes and return 16 bytes.',
+-    apiHint: 'async function attack(oracle) returns 0 or 1. Call await oracle.f(M) (budget 2), and freely await oracle.pi(x) or oracle.piInverse(y).',
++    apiHint: 'async function attack(oracle) returns 0 or 1. Call await oracle.f(M) at most twice. The public tools await oracle.pi(x) and await oracle.piInverse(y) are free.',
+     card: card({ construction: `F_K(M) = π(M ⊕ K), where π = AES-128 under the public key ${PUBLIC_PI_KEY_HEX}. π and π⁻¹ are public; K is a fresh secret 128-bit key.`, diagram: D.publicPermDiagram, game: prfGameText, budget: '2 calls to oracle.f. oracle.pi and oracle.piInverse are public tools (up to 256 calls) and do not count.', predict: advLine('1 − 2⁻¹²⁸', '1 − 2⁻¹²⁹') }),
+     starter: prfStarter(2, 'M must be exactly 16 bytes.', '\n  // Public and free: await oracle.pi(x), await oracle.piInverse(y).'),
+-    pythonStarter: pyPrfStarter(2, 'M must be exactly 16 bytes.', '\n  // Public and free: await oracle.pi(x), await oracle.piInverse(y).'),
++    pythonStarter: pyPrfStarter(2, 'M must be exactly 16 bytes.', '\n  // Public and free: oracle.pi(x), oracle.piInverse(y).'),
+     create: (variant) => prfGame(2, () => {
+       const key = randomBytes(N);
+       return { inputRule: { exact: N }, extra: publicPermutationOracles, f: (m) => (variant === 'weak' ? pi(xorBytes(m, key)) : aesEncrypt(key, m)) };
+@@ -436,7 +455,7 @@ export const LECTURE_DEFINITIONS: readonly LectureDefinition[] = [
+     label: 'H4 · Two-round Feistel network',
+     description: 'A Feistel network with only two rounds, on a 128-bit block split into 64-bit halves (L, R).',
+     inputHint: 'oracle.f(M): M is exactly 16 bytes, read as L = M[0..7], R = M[8..15]. Responses are 16 bytes, left half first.',
+-    apiHint: 'async function attack(oracle) returns 0 or 1. Call await oracle.f(M) with a 16-byte M. Use M.slice(0, 8) for L and M.slice(8) for R.',
++    apiHint: 'async function attack(oracle) returns 0 or 1. Call await oracle.f(M) with a 16-byte M. L is the first half of M, and R is the second half.',
+     card: card({
+       construction: '(L, R) → (R, L ⊕ F1(R)) → (L ⊕ F1(R), R ⊕ F2(L ⊕ F1(R))). Round functions Fi(x) = the first 8 bytes of AES-128_Ki(x ‖ 0⁶⁴), with K1 and K2 independent fresh keys. This lab chose independent keys; the attack does not depend on that choice.',
+       diagram: D.feistelDiagram(2), game: prfGameText, budget: '2 calls to oracle.f.', predict: advLine('1 − 2⁻⁶⁴', '1 − 2⁻⁶⁵'),
+@@ -471,13 +490,13 @@ export const LECTURE_DEFINITIONS: readonly LectureDefinition[] = [
+     id: 'prf-ff1-small-domain', ref: 'H6', group: PRF_GROUP, metric: { kind: 'distinguishing' },
+     label: 'H6 · FF1 on six digits, used as a PRF',
+     description: 'FF1 is the NIST format-preserving cipher: it encrypts a six-digit number to a six-digit number. Is it a PRF on this domain? This exercise allows many queries, so one call can carry a whole list of inputs.',
+-    inputHint: `oracle.f(list): an array of whole numbers from 0 to ${FF1_DOMAIN - 1}; it returns their images in the same order. ${FF1_QUERIES.toLocaleString('en-US')} inputs in total across all calls.`,
+-    apiHint: `async function attack(oracle) returns 0 or 1. Call await oracle.f([x1, x2, …]); each number in the list counts as one query, ${FF1_QUERIES.toLocaleString('en-US')} in total.`,
++    inputHint: `oracle.f(list): an array of whole numbers from 0 to ${FF1_DOMAIN - 1}; it returns their images in the same order. ${FF1_QUERIES.toLocaleString('en-US')} inputs in total, in at most ${FF1_CALLS.toLocaleString('en-US')} calls.`,
++    apiHint: `async function attack(oracle) returns 0 or 1. Call await oracle.f([x1, x2, …]); each number in the list counts as one query, ${FF1_QUERIES.toLocaleString('en-US')} in total, in at most ${FF1_CALLS.toLocaleString('en-US')} calls.`,
+     card: card({
+       construction: 'F_K(x) = FF1-AES-128_K(x) on 6-digit decimal strings (radix 10, no tweak), read as whole numbers 0–999,999. K is a fresh 128-bit key per game. FF1 is specified in NIST SP 800-38G.',
+       diagram: D.ff1SmallDomainDiagram,
+       game: 'PRF game. A fresh key and a fair hidden bit start each game. Real (bit 1): oracle.f returns FF1_K of each input. Random (bit 0): a lazily sampled random function from {0, …, 999,999} to itself: a new uniform value for a new input, the same value if an input repeats. Return 1 for real, 0 for random.',
+-      budget: `${FF1_QUERIES.toLocaleString('en-US')} queries in total. One call can carry a list: await oracle.f([x1, x2, …]) returns [y1, y2, …], and each input counts as one query. A repeated input counts again each time it appears, including twice in the same list; it returns the same output each time in both worlds.`,
++      budget: `${FF1_QUERIES.toLocaleString('en-US')} queries in total, in at most ${FF1_CALLS.toLocaleString('en-US')} calls. One call can carry a list: oracle.f([x1, x2, …]) returns [y1, y2, …], and each input counts as one query. A repeated input counts again each time it appears, including twice in the same list; it returns the same output each time in both worlds.`,
+       predict: advLine(`≈ ${FF1_ADVANTAGE.toFixed(3)}`, `≈ ${((1 + FF1_ADVANTAGE) / 2).toFixed(3)}`),
+       notes: [
+         'Six decimal digits (N = 10^6) is exactly the minimum FF1 domain in NIST SP 800-38G Rev. 1 (draft): radix^minlen ≥ 1,000,000.',
+@@ -492,7 +511,7 @@ export const LECTURE_DEFINITIONS: readonly LectureDefinition[] = [
+     starter: `async function attack(oracle) {
+   // Real world: oracle.f is FF1 on six-digit numbers. Random world: a random function.
+   // oracle.f([x1, x2, ...]) takes an array of whole numbers 0-999999 and returns their images in order.
+-  // Budget: ${FF1_QUERIES} inputs in total, across as many calls as you like.
++  // Budget: ${FF1_QUERIES} inputs in total, in at most ${FF1_CALLS} calls. One call can carry many inputs.
+   // ${HELPERS}
+   const xs = [0, 1, 2];             // choose your inputs
+   // const outputs = await oracle.f(xs);
+@@ -502,10 +521,10 @@ export const LECTURE_DEFINITIONS: readonly LectureDefinition[] = [
+     pythonStarter: `def adversary(oracle) -> int:
+     # Real world: oracle.f is FF1 on six-digit numbers. Random world: a random function.
+     # oracle.f([x1, x2, ...]) takes a list of whole numbers 0-999999 and returns their images in order.
+-    # Budget: ${FF1_QUERIES} inputs in total, across as many calls as you like.
++    # Budget: ${FF1_QUERIES} inputs in total, in at most ${FF1_CALLS} calls. One call can carry many inputs.
+     # ${PY_HELPERS}
+     xs = [0, 1, 2]  # choose your inputs
+-    # outputs = await oracle.f(xs)
++    # outputs = oracle.f(xs)
+     # TODO: test a property the real construction always has but a random function rarely does.
+     return 0  # return 1 for "real", 0 for "random"
+ `,
+diff --git a/src/game/lecture/ff1-equal-work.test.ts b/src/game/lecture/ff1-equal-work.test.ts
+new file mode 100644
+index 0000000..f97d10f
+--- /dev/null
++++ b/src/game/lecture/ff1-equal-work.test.ts
+@@ -0,0 +1,113 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++
++/**
++ * H6 timing: a program can time oracle.f. If only the real world ran FF1, one
++ * batch of 2,000 equal inputs (whose outputs carry no information at all) would
++ * tell the worlds apart by its duration, without the birthday idea. Both worlds
++ * must therefore run FF1 and draw the random-table value for every input.
++ * FF1 is wrapped here only to count its calls; its output is unchanged.
++ */
++const counts = vi.hoisted(() => ({ encrypt: 0 }));
++vi.mock('@noble/ciphers/ff1.js', async (importOriginal) => {
++  const original = await importOriginal<typeof import('@noble/ciphers/ff1.js')>();
++  return {
++    ...original,
++    FF1: (...args: Parameters<typeof original.FF1>) => {
++      const cipher = original.FF1(...args);
++      return { ...cipher, encrypt: (digits: number[]) => { counts.encrypt += 1; return cipher.encrypt(digits); } };
++    },
++  };
++});
++
++const { ff1BirthdayGame, FF1_CALLS, LECTURE_DEFINITIONS } = await import('./exercises');
++
++/** Count the random-table draws (two 32-bit words each) made while `run` is awaited. */
++async function countTableDraws(run: () => Promise<unknown>): Promise<number> {
++  const native = crypto.getRandomValues.bind(crypto);
++  const original = Object.getOwnPropertyDescriptor(crypto, 'getRandomValues');
++  let draws = 0;
++  Object.defineProperty(crypto, 'getRandomValues', { configurable: true, value<T extends ArrayBufferView<ArrayBuffer>>(view: T): T {
++    if (view instanceof Uint32Array && view.length === 2) draws += 1;
++    return native(view);
++  } });
++  try {
++    await run();
++  } finally {
++    if (original) Object.defineProperty(crypto, 'getRandomValues', original);
++    else delete (crypto as unknown as Record<string, unknown>).getRandomValues;
++  }
++  return draws;
++}
++
++describe('H6: both worlds do the same work, so timing does not reveal the bit', () => {
++  afterEach(() => { counts.encrypt = 0; });
++
++  it.each([0, 1] as const)('world %i runs FF1 once per input and fills the table for every new input', async (bit) => {
++    const game = ff1BirthdayGame('weak', bit);
++    counts.encrypt = 0;
++    const inputs = [0, 1, 2, 3, 3, 999999];
++    const draws = await countTableDraws(() => game.oracles.f!(inputs));
++    expect(counts.encrypt).toBe(inputs.length);
++    expect(draws).toBe(new Set(inputs).size);
++    game.dispose?.();
++  });
++
++  it('a batch of 2,000 equal inputs costs the same FF1 work in both worlds', async () => {
++    const work: number[] = [];
++    for (const bit of [0, 1] as const) {
++      const game = ff1BirthdayGame('weak', bit);
++      counts.encrypt = 0;
++      await game.oracles.f!(Array(2000).fill(0));
++      work.push(counts.encrypt);
++      game.dispose?.();
++    }
++    expect(work).toEqual([2000, 2000]);
++  }, 60_000);
++
++  it('the answer still comes from the world of the hidden bit', async () => {
++    // Every table draw is forced to 123456, so the random world answers 123456
++    // for every input, while FF1, a permutation, gives distinct outputs.
++    const native = crypto.getRandomValues.bind(crypto);
++    const original = Object.getOwnPropertyDescriptor(crypto, 'getRandomValues');
++    const real = ff1BirthdayGame('weak', 1);
++    const random = ff1BirthdayGame('weak', 0);
++    Object.defineProperty(crypto, 'getRandomValues', { configurable: true, value<T extends ArrayBufferView<ArrayBuffer>>(view: T): T {
++      if (view instanceof Uint32Array && view.length === 2) { view[0] = 0; view[1] = 123456; return view; }
++      return native(view);
++    } });
++    try {
++      const xs = [0, 1, 2, 3];
++      const fromCipher = await real.oracles.f!(xs) as number[];
++      expect(new Set(fromCipher).size).toBe(4);
++      expect(await random.oracles.f!(xs)).toEqual([123456, 123456, 123456, 123456]);
++    } finally {
++      if (original) Object.defineProperty(crypto, 'getRandomValues', original);
++      else delete (crypto as unknown as Record<string, unknown>).getRandomValues;
++      real.dispose?.();
++      random.dispose?.();
++    }
++  });
++});
++
++describe('H6: its own call limit, below the Python runner\'s 1,024', () => {
++  it('allows 1,000 calls and refuses the next one with a plain message that ends the game', async () => {
++    expect(FF1_CALLS).toBe(1000);
++    const game = ff1BirthdayGame('weak', 1);
++    for (let x = 0; x < 1000; x += 1) await game.oracles.f!([x]);
++    let refusal: unknown;
++    try { await game.oracles.f!([1000]); } catch (error) { refusal = error; }
++    expect(refusal).toBeInstanceOf(Error);
++    expect((refusal as Error).message).toBe('Too many calls: this game allows at most 1000 calls to oracle.f. Put many inputs in one call, for example oracle.f([x1, x2, x3]).');
++    await expect(game.oracles.f!([1])).rejects.toThrow(/game has ended/);
++    await expect(Promise.resolve().then(() => game.finish(1))).rejects.toThrow(/game has ended/);
++  }, 60_000);
++
++  it('the card, hints and starters state the same limit', () => {
++    const h6 = LECTURE_DEFINITIONS.find((entry) => entry.ref === 'H6')!;
++    for (const text of [h6.inputHint, h6.apiHint, h6.card.budget]) expect(text).toContain('in at most 1,000 calls');
++    for (const text of [h6.starter, h6.pythonStarter]) expect(text).toContain('in at most 1000 calls');
++    expect(h6.pythonStarter).not.toContain('await');
++    // A synchronous def adversary cannot use await: no Python starter suggests it.
++    for (const entry of LECTURE_DEFINITIONS) expect(entry.pythonStarter, entry.ref).not.toMatch(/\bawait\b/);
++  });
++});
+diff --git a/src/game/lecture/lecture.test.ts b/src/game/lecture/lecture.test.ts
+index 7792e4f..95bc363 100644
+--- a/src/game/lecture/lecture.test.ts
++++ b/src/game/lecture/lecture.test.ts
+@@ -287,7 +287,8 @@ describe.each(REF_CASES)('$ref $id: reference, null and sound-construction mutat
+       expect(measured).toBeGreaterThan(0.95);
+       expect(measured).toBeLessThanOrEqual(1);
+     }
+-  }, entry.ref === 'H6' ? 180_000 : 60_000);
++  // H6 runs FF1 in both worlds (so timing cannot reveal the bit): about 2,000 FF1 calls per game.
++  }, entry.ref === 'H6' ? 600_000 : 60_000);
+ 
+   it('a guessing / do-nothing program measures near zero', async () => {
+     const { p, advantage } = await measure(entry.id, entry.nullAttack, 'weak', nullTrials);
+@@ -305,7 +306,7 @@ describe.each(REF_CASES)('$ref $id: reference, null and sound-construction mutat
+       expect(wins).toBeGreaterThanOrEqual(1276);
+       expect(wins).toBeLessThanOrEqual(1724);
+     }
+-  }, 60_000);
++  }, entry.ref === 'H6' ? 600_000 : 60_000);
+ });
+ 
+ describe('fail-closed rules', () => {
+diff --git a/src/game/lecture/solutions.ts b/src/game/lecture/solutions.ts
+index c6f5a27..71ab4f9 100644
+--- a/src/game/lecture/solutions.ts
++++ b/src/game/lecture/solutions.ts
+@@ -231,7 +231,7 @@ export const LECTURE_SOLUTIONS: Readonly<Record<string, LectureSolution>> = {
+   'cr-dm-des': {
+     title: 'H13 · DES COMPLEMENTATION',
+     prediction: 'Success probability 1.',
+-    explanation: 'DES has the complementation property DES_{x̄}(v̄) = complement(DES_x(v)). In Davies–Meyer, h(x̄ ‖ v̄) = DES_{x̄}(v̄) ⊕ v̄ = complement(DES_x(v)) ⊕ complement(v) = DES_x(v) ⊕ v = h(x ‖ v). Any input and its bitwise complement collide.',
++    explanation: 'DES has the complementation property DES_{x̄}(v̄) = complement(DES_x(v)). In Davies–Meyer, h(x̄ ‖ v̄) = DES_{x̄}(v̄) ⊕ v̄ = complement(DES_x(v)) ⊕ complement(v) = DES_x(v) ⊕ v = h(x ‖ v). Any input and its bitwise complement collide. A second, simpler collision also exists: DES ignores the lowest bit of each key byte (the parity bits), so changing only those bits of x gives the same h. The game counts both, because both are collisions.',
+     js: `async function attack(oracle) {
+   // complementation, (x, v) vs (complement x, complement v)
+   const xv = hex('0123456789abcdeffedcba9876543210');
+diff --git a/src/game/real-random.ts b/src/game/real-random.ts
+index 5288877..149339a 100644
+--- a/src/game/real-random.ts
++++ b/src/game/real-random.ts
+@@ -19,7 +19,7 @@ export const REAL_RANDOM_EXERCISES: readonly RealRandomExerciseInfo[] = [
+     id: 'aes-ecb',
+     label: 'AES-ECB · 128-bit blocks',
+     description: 'Real: AES-128-ECB with one secret key and no padding. Random: fresh uniform bytes of the same length on every query.',
+-    inputHint: 'Send 16–128 bytes, in multiples of 16. Each array value is an integer from 0 to 255.',
++    inputHint: 'Send 16–128 bytes, in multiples of 16. Each value is a whole number from 0 to 255.',
+     referenceSuccess: '1 − 2⁻¹²⁹',
+     referenceAdvantage: '1 − 2⁻¹²⁸',
+   },
+@@ -27,7 +27,7 @@ export const REAL_RANDOM_EXERCISES: readonly RealRandomExerciseInfo[] = [
+     id: 'toy-ecb',
+     label: 'Toy ECB · 4-bit blocks',
+     description: 'Real: apply one uniformly sampled secret permutation of 0–15 to each block. Random: fresh independent uniform 4-bit blocks on every query. This is a toy permutation, not reduced AES.',
+-    inputHint: 'Send 1–16 block values, each an integer from 0 to 15. Each array element encodes one 4-bit block, so [3, 12] is an 8-bit message.',
++    inputHint: 'Send 1–16 block values, each an integer from 0 to 15. Each list element is one 4-bit block, so [3, 12] is an 8-bit message.',
+     referenceSuccess: '31/32 = 0.96875',
+     referenceAdvantage: '15/16 = 0.9375',
+   },
+@@ -120,7 +120,7 @@ function toyPermutation(random: EntropySource): Uint8Array {
+ 
+ function validateMessage(exercise: RealRandomExercise, message: unknown): Uint8Array {
+   if (!Array.isArray(message) && !(message instanceof Uint8Array)) {
+-    throw new Error('oracle.encrypt expects an array of integers or a Uint8Array.');
++    throw new Error('oracle.encrypt needs bytes or a list of whole numbers.');
+   }
+   const maxValue = exercise === 'toy-ecb' ? 15 : 255;
+   const maxLength = exercise === 'aes-ecb' ? 128 : exercise === 'toy-ecb' ? 16 : 1;
+diff --git a/src/ui/student.ts b/src/ui/student.ts
+index f8ce39b..541d3e5 100644
+--- a/src/ui/student.ts
++++ b/src/ui/student.ts
+@@ -107,8 +107,8 @@ export function initStudent(): void {
+       { label: 'WORLD 1 · REAL', title: 'The construction answers', description: 'Your queries go to the construction under one secret key. That key stays fixed throughout this game.' },
+       { label: 'WORLD 0', title: 'The comparison world answers', description: 'In the PRF games, a random function answers: a repeated input gets the same answer. In the real-vs-random-string games, each response is a fresh uniform string. In the left-or-right game, the oracle really encrypts your first submitted message. Each card states its game.' },
+     ],
+-    rules: `A fresh key and fair hidden bit start each independent distinguishing game: return 1 for real or 0 for random (in the left-or-right game, 1 means M1 was encrypted). A collision game has no secret: return { x1, x2 }. In the three original exercises the oracle accepts at most ${MAX_STUDENT_QUERIES} queries in a real-vs-random-string (IND$-CPA) game; each lecture-note exercise states its own game, query budget and target on its card, and its collision games have no hidden bit. A new game resets the key, bit, query count, and your program's state. Exhibit 01 also uses a left-or-right game: one bit selects between two submitted plaintexts; its ciphertext is real in both worlds. These are different security definitions.`,
+-    runtimeHint: 'Code runs in an isolated frame and worker, with a fresh Python namespace for each game. Your program receives oracle responses, never the key or hidden bit. A time limit stops an unfinished game. Code errors and interrupted games are reported separately.',
++    rules: `Distinguishing games: each game starts with a fresh key and a fair hidden bit. Return 1 for real or 0 for random; in the left-or-right game H7, return 1 if M1 was encrypted and 0 if M0 was. Collision games H10–H13 have no secret and no hidden bit: return {"x1": x1, "x2": x2}. The three original exercises allow at most ${MAX_STUDENT_QUERIES} queries per game. Each lecture-note exercise states its own game, query budget and target on its card. Every game runs your program again from the start, with fresh variables. The three original exercises compare real ciphertexts with random strings (real-vs-random-string, IND$-CPA). Exhibit 01 uses a left-or-right game instead: one bit chooses between two plaintexts, and the ciphertext is real in both worlds. These are different security definitions.`,
++    runtimeHint: 'Code runs in an isolated frame and worker, with a fresh Python namespace for each game. Your program receives oracle responses, never the key or hidden bit. A game that runs longer than 4 seconds is stopped. Code errors and interrupted games are reported separately.',
+     traceHint: 'The world is revealed only after your program has committed its guess. A new game starts from scratch.',
+     classroom: {
+       steps: [
+@@ -123,7 +123,7 @@ export function initStudent(): void {
+       link: { href: 'https://github.com/systemslibrarian/crypto-lab-hidden-bit/blob/main/docs/student-adversaries.md', label: 'Open the complete worksheet and instructor notes' },
+     },
+     maxTrials: MAX_STUDENT_TRIALS,
+-    pythonKit: { href: 'hidden-bit-python-kit.zip', label: 'Download the Python kit' },
++    pythonKit: { href: 'hidden-bit-python-kit.zip', label: 'Download the Python kit (H1–H15)' },
+     worksheets: { student: 'worksheets/', instructor: 'worksheets/instructor.html' },
+     onMount: hydrateIcons,
+   });
+diff --git a/tools/check-python-cli.py b/tools/check-python-cli.py
+index b1c1e4a..c181ed0 100644
+--- a/tools/check-python-cli.py
++++ b/tools/check-python-cli.py
+@@ -33,7 +33,7 @@ def main():
+                    f"solutions/{ref}.py", "--trials", str(n)]
+         started = time.monotonic()
+         process = subprocess.run(command, cwd=ROOT / "python", text=True,
+-                                 capture_output=True, timeout=240)
++                                 capture_output=True, timeout=900)
+         if process.returncode:
+             raise AssertionError(f"{ref}: CLI failed\n{process.stdout}\n{process.stderr}")
+         summary = re.search(rf"^{ref} .+ \(weak\): (\d+) wins in (\d+) games$", process.stdout, re.M)
+-- 
+2.43.0
+

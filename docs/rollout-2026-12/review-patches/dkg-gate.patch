@@ -1,0 +1,2758 @@
+From 42367089d9dfc1ce6f362b55b2676f48bc5ecf81 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:16:06 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- Kit: every game is now a fresh ceremony made with the secrets module and a
+  small ristretto255 implementation (labkit/ristretto.py, checked against the
+  RFC 9496 vectors and against the page's four pinned ceremonies). Before, the
+  kit drew from 64 fixed scenarios (4 ceremonies) whose keys ship in the kit,
+  so a program could look up the hidden keys and win about 65% of hiding-view
+  games.
+- Kit: run_game.py runs the student program in a separate process and gives it
+  only scenario.view. Before, it received the game object itself
+  (scenario.scenario held the hidden keys) and could also reach it by a frame walk.
+- Kit: the first broken rule now ends the game even when the program catches
+  the error (view() with no argument could be caught and ignored), a
+  whole-number float counts as on the page, and errors print a plain line
+  instead of a traceback.
+- Kit: helpers.py is now the page's own helpers (hex() parsed and printed hex
+  the opposite way in the kit; fill was missing).
+- Page: plain messages for each refusal, shared with the kit through
+  python/fixtures/messages.json; the game now says "call view(None) only once"
+  instead of "at most 1 calls to its public helper oracles"; the result line
+  names the mask, the key's last hex digit and the target.
+- Panel text: says which bit keeps which dealer, that candidate_keys[m] is the
+  key for mask m, what a nibble and QUAL are, and drops jargon; the trace
+  hint no longer promises the returned mask; the card questions ask instead of
+  answering; about 64% (checked over 2,759 ceremonies) replaces the vague
+  "independence heuristic".
+- Further reading notes for the Challenge now say only what the abstract of
+  ePrint 2026/042 says (its full text could not be opened); README source list
+  rendered again from the same data.
+- Styles: no code chips inside the solution and the game record, no
+  ligatures in the panel; the callout has its aria-label.
+- Tests: a unit test for each win rule and limit (view argument, one view
+  call, every mask judged by its own key, record, crypto randomness of target
+  and scalars, the view's values); 20 more deliberate mistakes in
+  scripts/challenge-mutations.mjs; browser cases for mask 16, view(0) and a
+  second view call; time limits for the slow game loops; npm test now also
+  runs the 19 kit tests.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                             |  16 +-
+ challenge-mutation-evidence.json      | 228 ++++++++++++++-
+ e2e/student-challenge.spec.ts         |   9 +-
+ index.html                            |   2 +-
+ package.json                          |   4 +-
+ python/README.md                      |  64 ++++-
+ python/fixtures/messages.json         |  16 ++
+ python/fixtures/rfc9496-vectors.json  |  98 +++++++
+ python/labkit/__init__.py             |   4 +-
+ python/labkit/helpers.py              | 106 +++++--
+ python/labkit/ristretto.py            | 219 +++++++++++++++
+ python/oracle.py                      | 182 +++++++++---
+ python/run_game.py                    | 387 +++++++++++++++++++++++---
+ python/solutions/choose_mask.py       |  12 +-
+ python/starters/predict.py            |  19 +-
+ python/tests/test_kit.py              | 343 +++++++++++++++++++----
+ scripts/challenge-mutations.mjs       | 278 +++++++++++++-----
+ src/challenge/bias-prediction.test.ts | 110 +++++++-
+ src/challenge/bias-prediction.ts      |  37 ++-
+ src/reading.ts                        |   4 +-
+ src/student-challenge.ts              |  60 ++--
+ src/styles.css                        |  22 ++
+ 22 files changed, 1911 insertions(+), 309 deletions(-)
+ create mode 100644 python/fixtures/messages.json
+ create mode 100644 python/fixtures/rfc9496-vectors.json
+ create mode 100644 python/labkit/ristretto.py
+
+diff --git a/README.md b/README.md
+index a126226..b767efe 100644
+--- a/README.md
++++ b/README.md
+@@ -25,7 +25,7 @@ Group arithmetic is **ristretto255** (RFC 9496) via [`@noble/curves`](https://gi
+ 1. **The ceremony (with break-it cheating)** — step Pedersen's DKG round by round for your choice of `n` and `t`: round 1 (every party deals), round 2 (everyone verifies against public commitments), complaints & reveals, the qualified set, and key assembly. The share-delivery matrix shows every dealt share; the assembly panel shows `PK` built as a live sum of contributions. Arm one dealer to send a corrupted share and watch the victim raise a public **complaint**: the dealer either **doubles down** (its reveal fails the same public check → disqualified, entire contribution discarded) or **backs down** (reveals the correct share → stays qualified, victim adopts it). With `t = n`, one disqualification drops `QUAL` below `t` and the ceremony **aborts with no key** — fail closed.
+ 2. **Prove the threshold** — pick any subset of the real final shares, Lagrange-reconstruct, and **compare `reconstructed·G` against the ceremony's `PK` byte for byte.** `t` shares regenerate the key; `t−1` land on a wrong secret — shown, not asserted.
+ 3. **Bias the key — the GJKR attack & fix** — run the real rushing-adversary attack against naive commitments: all `2ᵏ` candidate keys are enumerated as genuine subset sums, and the adversary steers the final key to a target. Flip on the GJKR hiding commitments and the same lever produces only blind `1/16` luck. A ×20 batch counts the empirical success rate against theory.
+-4. **Challenge** — write Python that returns a qualification bitmask. In the naive view the program sees all sixteen real subset-sum keys; in the hiding view it sees only Pedersen commitments. Each run measures the selected key’s target-nibble success with a Wilson interval.
++4. **Challenge** — write Python that plays the rushing adversary of Exhibit 3 with four corrupted dealers (P4 to P7). It gets a fresh target nibble (one hex digit) and returns a mask from 0 to 15 that says which corrupted dealers stay in QUAL; it wins a game when the final public key for that mask ends in the target nibble. In the naive view it sees all sixteen possible final keys (`candidate_keys[m]` is the key for mask `m`); in the hiding view it sees only the seven hiding Pedersen commitments. Each run reports the success rate with a Wilson interval. The worked search wins about 64% of naive games (1 − (15/16)^16 ≈ 64% is a close guide); in the hiding view every program wins exactly 1 in 16.
+ 
+ The visible **Further reading** section follows the Challenge and stays outside `<main>`. Its exhibit labels, citations, catalog identifiers, DOI or official-source links, and “what to look for” notes render from the same typed data module used by the Challenge cards.
+ 
+@@ -67,7 +67,7 @@ DKG underpins production threshold systems: FROST and GG20 threshold signatures
+ 
+ ## Primary Sources
+ 
+-- **Exhibit 3: bias and hiding, Challenge: visible subset keys, Challenge: hiding commitments.** Karim Baghery and Hossein Moghaddas, “Fully Secure DKG Protocols for Discrete Logarithm Revisited,” IACR Cryptology ePrint Archive, Report 2026/042, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/042) — Exhibit 3: bias and hiding: The introduction revisits the GJKR bias in robust discrete-log DKG and separates statistically uniform output from more efficient protocol variants. Challenge: visible subset keys: The revised analysis motivates measuring the visible subset-choice lever without treating the candidate suffixes as independent samples. Challenge: hiding commitments: The statistically unbiased GJKR goal explains why hiding the contributions before qualification removes information used to aim the mask. (Catalog CL5039; Crossref checked 2026-12-13.)
++- **Exhibit 3: bias and hiding, Challenge: visible subset keys, Challenge: hiding commitments.** Karim Baghery and Hossein Moghaddas, “Fully Secure DKG Protocols for Discrete Logarithm Revisited,” IACR Cryptology ePrint Archive, Report 2026/042, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/042) — Exhibit 3: bias and hiding: The introduction revisits the GJKR bias in robust discrete-log DKG and separates statistically uniform output from more efficient protocol variants. Challenge: visible subset keys: The abstract restates the GJKR result that this exercise measures: in the Pedersen robust DKG, an adversary can bias the distribution of the final public key. Challenge: hiding commitments: The abstract describes the GJKR variant as fully secure and statistically unbiased: its final public key is statistically uniform, which is why no mask does better than chance here. (Catalog CL5039; Crossref checked 2026-12-13.)
+ - **Exhibit 1: synchronous ceremony.** Aniket Kate, Yizhou Huang and Ian Goldberg, “Distributed Key Generation in the Wild,” IACR Cryptology ePrint Archive, Report 2012/377, 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/377) — Exhibit 1: synchronous ceremony: The system model and protocol discussion show why an Internet deployment needs agreement and network assumptions absent from this one-tab synchronous ceremony. (Catalog EP2012-0377; Crossref checked 2026-12-13.)
+ - **Security-model boundaries.** Douglas Wikström, “Universally Composable DKG with Linear Number of Exponentiations,” Lecture Notes in Computer Science, 2005, pp. 263–277. [doi:10.1007/978-3-540-30598-9_19](https://doi.org/10.1007/978-3-540-30598-9_19) — Security-model boundaries: The construction and proof make the ideal functionality and composition model explicit rather than deriving universal composability from a classroom transcript. (Catalog EP2004-0124; Crossref checked 2026-12-13.)
+ - **Security-model boundaries.** Hanwen Feng, Yuan Lu, Tiancheng Mai and Qiang Tang, “Circular Dragon: Optimal Adaptively Secure Distributed Randomness/Key Generation and Parallel Broadcast,” IACR Cryptology ePrint Archive, Report 2026/2534, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/2534) — Security-model boundaries: The abstract and introduction state a strongly adaptive model with resilience, setup and network conditions beyond this lab’s static adversary. (Catalog CL5901; Crossref checked 2026-12-13.)
+@@ -75,18 +75,18 @@ DKG underpins production threshold systems: FROST and GG20 threshold signatures
+ 
+ ## Python Kit
+ 
+-Download `dkg-gate-python-kit.zip` from the Challenge panel, unzip it, and run `python run_game.py solutions/choose_mask.py --mode naive --trials 40`. The dependency-free kit includes the oracle, starter, solution, helpers, tests, and a pinned pool of scenarios generated by the lab’s RFC 9496-tested Ristretto implementation. The browser remains authoritative and samples fresh group scalars on every trial; the kit mirrors the public view, returned mask, sampling target, and exact checker over its fixture pool.
++Download `dkg-gate-python-kit.zip` from the Challenge panel, unzip it, and run `python run_game.py solutions/choose_mask.py --mode naive --trials 200` (or `--mode gjkr`). The kit needs only the Python standard library (3.10 or newer). It plays the same game as the page: every game is a fresh ceremony made with Python's `secrets` module and a small ristretto255 implementation (`labkit/ristretto.py`, checked against the RFC 9496 test vectors and against the page's pinned ceremonies in `fixtures/bias-scenarios.json`). Your program runs in a separate Python process and gets only `scenario.view(None)`, so it cannot read the hidden keys; the rules, refusals and messages are the page's.
+ 
+ ## How to Run Locally
+ 
+ ```bash
+ npm install
+ npm run dev        # serve at the Vite dev URL
+-npm test           # Vitest unit tests + spec KATs
++npm test           # Vitest unit tests + spec KATs, then the Python-kit tests
+ npm run build      # typecheck (tsc --noEmit) + production build
+ npm run test:a11y  # axe-core WCAG gate on the production build (needs: npx playwright install chromium)
+-npm run test:python
+-npm run test:challenge-mutation
++npm run test:python                # the Python-kit tests alone
++npm run test:challenge-mutation    # the deliberate mistakes in the Challenge game
+ ```
+ 
+ ## Related Demos
+@@ -99,11 +99,11 @@ npm run test:challenge-mutation
+ 
+ ## Build & Verify
+ 
+-- **104 unit tests** (Vitest), colocated under `src/**/*.test.ts`, plus five standard-library Python-kit tests. The Challenge tests reproduce its pinned Ristretto fixture, derive visible-mode success from authoritative candidate suffixes, prove the hidden fixed-mask baseline exactly across every target nibble, and reject malformed masks and repeated view calls.
++- **110 unit tests** (Vitest), colocated under `src/**/*.test.ts`, and **19 Python-kit tests** (`npm run test:python`; `npm test` runs both). The Challenge tests reproduce its pinned Ristretto fixture, check each win rule on its own (the key of the returned mask, the target nibble, the mask range and type, one `view(None)` call), check the fresh crypto randomness of every game, and prove the hidden fixed-mask baseline exactly across every target nibble. The kit tests check its ristretto255 code against RFC 9496, reproduce the page's pinned ceremonies, and play cheating programs that must not reach the game.
+ - **52 spec KATs** from **RFC 9496** (ristretto255): 16 generator multiples, 29 rejected invalid encodings, 7 one-way-map vectors — in `src/dkg/rfc9496.test.ts`. The scalar field constant `L` is pinned to the library's group order in `src/dkg/field.test.ts`.
+ - Correctness suites prove: every honest share verifies and every bad one is rejected (`feldman.test.ts`, `pedersen.test.ts`); any `t` final shares reconstruct `PK` while `t−1` do not (`dkg.test.ts`); a doubling-down cheater is disqualified and a backing-down one is absorbed; `|QUAL| < t` aborts fail-closed; and the rushing-adversary bias is real against naive commitments and neutralized under the GJKR fix (`bias.test.ts`).
+ - **13 browser tests:** the original exhibit/reflow suite plus the Python runtime, both Challenge views, result lifecycle, timeout and load recovery, source-only sharing, and visible Further reading. The accessibility gate scans the production build for zero WCAG 2.1 A/AA violations in the lab’s configured dark theme at desktop and narrow widths; the Tier B Challenge’s completed and fail-closed states are included in one complete configuration.
+-- **Mutation gate:** the Tier B Challenge mutation inverts its authoritative final-nibble win check, requires the production artifact hash to move and the named owner test to fail, then restores the source and original hash exactly.
++- **Mutation gate:** `npm run test:challenge-mutation` makes one deliberate mistake at a time in the Challenge game (each part of the win rule, each limit, the fresh randomness and each value of the view), requires the production artifact hash to move and the named owner test to fail, then restores the source and the original hash exactly.
+ 
+ ## Performance
+ 
+diff --git a/challenge-mutation-evidence.json b/challenge-mutation-evidence.json
+index d370ee4..58b63e3 100644
+--- a/challenge-mutation-evidence.json
++++ b/challenge-mutation-evidence.json
+@@ -1,15 +1,219 @@
+ {
+-  "name": "authoritative final-nibble win check inverted",
+   "sourceFile": "src/challenge/bias-prediction.ts",
+-  "owningTest": "accepts only integer masks in range and judges the selected authoritative key",
+-  "baselineHash": "4fa356f24fca38955e0a052506f2b2d6d6411497ecdbd04e86c92d9e2f727ec7",
+-  "mutantHash": "93196967d37f2b66b695f8a4abcb4bf78cf6fa856f856ca6acef79060d1a2b71",
+-  "sourceDiffNonEmpty": true,
+-  "artifactHashMoved": true,
+-  "owningTestFailed": true,
+-  "failureExcerpt": [
+-    " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > accepts only integer masks in range and judges the selected authoritative key",
+-    "AssertionError: expected true to be false // Object.is equality"
+-  ],
+-  "restoredGreen": true
++  "sourceSha256": "ff55584c15529db3106edd9c1e381afb034fca311e23a7537342757e187c2516",
++  "baselineHash": "8a5ec9fb0d8f2356d51b35df7e88304d9547eb3f9dddb311dcac7627dfba241d",
++  "allKilled": true,
++  "restoredGreen": true,
++  "mutations": [
++    {
++      "name": "authoritative final-nibble win check inverted",
++      "owningTest": "accepts only integer masks in range and judges the selected authoritative key",
++      "mutantHash": "a30b93c7f3d1859862a7650675f497102378709d7c3e4b63635702fbef8107e0",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > accepts only integer masks in range and judges the selected authoritative key",
++        "AssertionError: expected true to be false // Object.is equality"
++      ]
++    },
++    {
++      "name": "judges the key of mask 0 instead of the returned mask",
++      "owningTest": "judges every mask by its own key and records the result",
++      "mutantHash": "40d3fc7a0500296bfbe03c6ccdae51a7de01b6b55c60db789006fba1f0d03040",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
++        "AssertionError: expected 'The final public key for mask 1 ends …' to be 'The final public key for mask 1 ends …' // Object.is equality"
++      ]
++    },
++    {
++      "name": "a fractional mask is accepted",
++      "owningTest": "refuses wrong masks with the exact words",
++      "mutantHash": "b862ac4f2082929f4588445be863728b864af002bb715d0aac0c5a4f2c62a02c",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
++        "AssertionError: expected [Function] to throw an error"
++      ]
++    },
++    {
++      "name": "mask -1 is accepted",
++      "owningTest": "refuses wrong masks with the exact words",
++      "mutantHash": "30e06b74a9886d369013f2efd3aa138e32d312a6c444a27964448c0f16ffffb6",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
++        "AssertionError: expected [Function] to throw an error"
++      ]
++    },
++    {
++      "name": "mask 16 is accepted",
++      "owningTest": "refuses wrong masks with the exact words",
++      "mutantHash": "59f243c2fad51dd16375c88862aeb08f46a53ef9372a323191fb89979afebbdc",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
++        "AssertionError: expected [Function] to throw an error"
++      ]
++    },
++    {
++      "name": "a second view call is allowed",
++      "owningTest": "takes only view(None), only once, and ends the game at the first broken rule",
++      "mutantHash": "4f1b14481d90dba50a3c7035d44456940ca99bf1c26e873a647ff27d5bfa6ce4",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > takes only view(None), only once, and ends the game at the first broken rule",
++        "AssertionError: promise resolved \"{ mode: 'gjkr', …(4) }\" instead of rejecting"
++      ]
++    },
++    {
++      "name": "view accepts an argument other than None",
++      "owningTest": "takes only view(None), only once, and ends the game at the first broken rule",
++      "mutantHash": "ded52e5cfbde26d8fb3f16967e11437d326de4f90672c840dc083c5392f4ad13",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > takes only view(None), only once, and ends the game at the first broken rule",
++        "AssertionError: promise resolved \"{ mode: 'naive', …(4) }\" instead of rejecting"
++      ]
++    },
++    {
++      "name": "the target nibble takes only eight values",
++      "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
++      "mutantHash": "5a61c708a34175e967456d988f14d7435e07b0719913d9262523212037a952f3",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
++        "AssertionError: expected '01234567' to be '0123456789abcdef' // Object.is equality"
++      ]
++    },
++    {
++      "name": "the target nibble comes from Math.random",
++      "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
++      "mutantHash": "ed6dd998c30223f7b94b9bbd1ca4b7ee8772e00cc793816bf2768d0d2ac925f5",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
++        "AssertionError: expected \"getRandomValues\" to be called 1600 times, but got 0 times"
++      ]
++    },
++    {
++      "name": "every page game uses the same scalars",
++      "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
++      "mutantHash": "063c19d70b06d2fe6e51390adc137fc51bae61dbd85d67b9dbb77c7cf92012f3",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
++        "AssertionError: expected 5 to be 32 // Object.is equality"
++      ]
++    },
++    {
++      "name": "the platform target is not checked",
++      "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
++      "mutantHash": "7b81c5877b6dac3f97c9cdce5566bc570c782011e94320d23bfa8917f1a2b76d",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
++        "AssertionError: expected [Function] to throw error matching /invalid target nibble/ but got 'target must be one hex nibble'"
++      ]
++    },
++    {
++      "name": "the hiding view also shows the candidate keys",
++      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
++      "mutantHash": "9fd7db5b0673e739d401a64228fa8e831f1c2c7b349d9617de41dbf5ef619e0f",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
++        "AssertionError: expected { mode: 'gjkr', …(4) } to deeply equal { mode: 'gjkr', …(4) }"
++      ]
++    },
++    {
++      "name": "the commitments go to the wrong view",
++      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
++      "mutantHash": "4afced9cb92161929eaec4770eb00762f92c145a8248c9b125aa501007c6cbaa",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
++        "AssertionError: expected { mode: 'naive', …(4) } to deeply equal { mode: 'naive', …(4) }"
++      ]
++    },
++    {
++      "name": "the view shows a fixed target nibble",
++      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
++      "mutantHash": "9890f2dab391cf283d8f653ad4a144f2b1c833241f4c2872d8fc9ca310bf9bfe",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
++        "AssertionError: expected { mode: 'naive', …(4) } to deeply equal { mode: 'naive', …(4) }"
++      ]
++    },
++    {
++      "name": "the view shows the wrong number of corrupted dealers",
++      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
++      "mutantHash": "d4689930add81e358bc593aacd3648f61f5d4b040fd11e94b1ecb05f50f175d2",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
++        "AssertionError: expected { mode: 'naive', …(4) } to deeply equal { mode: 'naive', …(4) }"
++      ]
++    },
++    {
++      "name": "the view shows the wrong mode",
++      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
++      "mutantHash": "5ce9afa0471b9a31bc39227ae682bb98031976a64b31cb09b9177841f32a5ea9",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
++        "AssertionError: expected { mode: 'naive', …(4) } to deeply equal { mode: 'gjkr', …(4) }"
++      ]
++    },
++    {
++      "name": "three corrupted dealers instead of four",
++      "owningTest": "shows the student the same sentences as the Python kit",
++      "mutantHash": "db6a2345c953f84aa2da93fbf59673173736ab156b1ea5f9aee3774039f6f8ff",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the student the same sentences as the Python kit",
++        "AssertionError: expected 8 to be 16 // Object.is equality"
++      ]
++    },
++    {
++      "name": "a refusal says something else than the kit",
++      "owningTest": "shows the student the same sentences as the Python kit",
++      "mutantHash": "8105f30449d94e0fdeb36052e97b4dd356635552360e83790ca105fbec9f3ae5",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the student the same sentences as the Python kit",
++        "AssertionError: expected 'predict(scenario) must return a mask …' to be 'predict(scenario) must return a mask …' // Object.is equality"
++      ]
++    },
++    {
++      "name": "the result title does not follow the result",
++      "owningTest": "judges every mask by its own key and records the result",
++      "mutantHash": "6f2d2d79a47844c9f029981d1be14995480e0bcfacf0e34dac0b32005ff825eb",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
++        "AssertionError: expected 'Your mask hits the target nibble' to be 'Your mask misses the target nibble' // Object.is equality"
++      ]
++    },
++    {
++      "name": "the result line shows the target as the key digit",
++      "owningTest": "judges every mask by its own key and records the result",
++      "mutantHash": "657fe804392870fd2e6795dfd5cae3aa8783ec1f2be8ef921e2f5c6a2e539b64",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
++        "AssertionError: expected 'The final public key for mask 0 ends …' to be 'The final public key for mask 0 ends …' // Object.is equality"
++      ]
++    },
++    {
++      "name": "the record shows the target as the key digit",
++      "owningTest": "judges every mask by its own key and records the result",
++      "mutantHash": "34a8b9f6c8b82a809454c0f2ba4dc84a9f2b23ba51275d7646fa286aa27d5312",
++      "caught": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
++        "AssertionError: expected { mode: 'gjkr', …(3) } to deeply equal { mode: 'gjkr', …(3) }"
++      ]
++    }
++  ]
+ }
+diff --git a/e2e/student-challenge.spec.ts b/e2e/student-challenge.spec.ts
+index 0833861..5ed2b6a 100644
+--- a/e2e/student-challenge.spec.ts
++++ b/e2e/student-challenge.spec.ts
+@@ -61,13 +61,13 @@ test.describe('Python Challenge', () => {
+     const naiveWins = await runBatch(page, 64)
+     expect(naiveWins).toBeGreaterThanOrEqual(20)
+     expect(naiveWins).toBeLessThanOrEqual(60)
+-    await expect(page.locator('#student-stat-explanation')).toContainText('independence heuristic')
++    await expect(page.locator('#student-stat-explanation')).toContainText('use it as a guide, not as an exact value')
+     await page.locator('#student-exercise').selectOption('challenge-gjkr')
+     const hiddenWins = await runBatch(page, 64)
+     expect(hiddenWins).toBeGreaterThanOrEqual(0)
+     expect(hiddenWins).toBeLessThanOrEqual(12)
+     expect(naiveWins).toBeGreaterThan(hiddenWins)
+-    await expect(page.locator('#student-stat-explanation')).toContainText('exact probability one in sixteen')
++    await expect(page.locator('#student-stat-explanation')).toContainText('exactly 1 in 16')
+   })
+ 
+   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate submissions are ignored', async ({ page }) => {
+@@ -94,7 +94,10 @@ test.describe('Python Challenge', () => {
+   test('fail-closed errors identify wrong types, exceptions, timeout and oversized sharing', async ({ page }) => {
+     await enter(page)
+     for (const [source, message] of [
+-      ['def predict(scenario) -> int:\n    return "15"\n', 'integer bitmask'],
++      ['def predict(scenario) -> int:\n    return "15"\n', 'must return an integer mask from 0 to 15, not text'],
++      ['def predict(scenario) -> int:\n    scenario.view(None)\n    return 16\n', 'must return a mask from 0 to 15.'],
++      ['def predict(scenario) -> int:\n    try:\n        scenario.view(0)\n    except Exception:\n        pass\n    return 15\n', 'The view method takes one argument, and it must be None.'],
++      ['def predict(scenario) -> int:\n    scenario.view(None)\n    try:\n        scenario.view(None)\n    except Exception:\n        pass\n    return 15\n', 'only once in a game'],
+       ["def predict(scenario) -> int:\n    raise ValueError('student boom')\n", 'student boom'],
+     ] as const) {
+       await page.locator('#student-code').fill(source)
+diff --git a/index.html b/index.html
+index be05961..c0b7696 100644
+--- a/index.html
++++ b/index.html
+@@ -175,7 +175,7 @@
+         </aside>
+       </header>
+ 
+-      <aside class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
++      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+ 
+       <section class="card intro" aria-labelledby="intro-h">
+         <h2 id="intro-h">What is distributed key generation?</h2>
+diff --git a/package.json b/package.json
+index ceb0013..1a10bac 100644
+--- a/package.json
++++ b/package.json
+@@ -10,9 +10,9 @@
+     "dev": "vite",
+     "build": "tsc --noEmit && vite build",
+     "preview": "vite preview",
+-    "test": "vitest run",
++    "test": "vitest run && npm run -s test:python",
+     "test:a11y": "playwright test",
+-    "test:python": "python3 -m unittest discover -s python/tests -v",
++    "test:python": "python3 -B -m unittest discover -s python/tests",
+     "test:challenge-mutation": "node scripts/challenge-mutations.mjs",
+     "derive:challenge-fixture": "node scripts/derive-challenge-fixture.mjs"
+   },
+diff --git a/python/README.md b/python/README.md
+index 027dde1..8a0ac56 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,14 +1,66 @@
+ # DKG Gate Python kit
+ 
+-The browser remains authoritative for the fresh Ristretto ceremony. This dependency-free kit mirrors the public `view(None)` call, the integer-mask schema, the visible-versus-hiding views, and the exact final-nibble checker with a pinned pool of scenarios generated by the lab’s RFC 9496-tested group implementation.
++The same Challenge as on the page, on your own computer. You need Python 3.10
++or newer and nothing else.
+ 
+-Run the worked program in both modes:
++## Start here
+ 
+ ```sh
+-python run_game.py solutions/choose_mask.py --mode naive --trials 40
+-python run_game.py solutions/choose_mask.py --mode gjkr --trials 64
++python run_game.py starters/predict.py
++python run_game.py solutions/choose_mask.py --mode naive --trials 200
++python run_game.py solutions/choose_mask.py --mode gjkr --trials 200
+ ```
+ 
+-`starters/predict.py` is the attack-free scaffold. `solutions/choose_mask.py` searches the public candidate list only when it is present. Each game samples a scenario afresh from `fixtures/bias-scenarios.json`; the browser instead creates fresh scalars and commitments for every trial.
++`--mode naive` (the default) is the page's "Naive view: final-key candidates
++visible". `--mode gjkr` is the page's "Hiding view: candidate keys withheld".
++`--trials` sets the number of fresh games (default 40). With 20 games or fewer,
++every game is printed.
+ 
+-The helpers `hex`, `bytes`, `xor`, `blocks`, `concat`, `equal`, and `complement` are available to student programs. They convert bytes to hexadecimal, construct bytes, XOR equal-width byte strings, split blocks, concatenate values, compare bytes, and flip every bit.
++## The game
++
++You play the rushing adversary of Exhibit 3. Every game is a fresh ceremony:
++three honest dealers (P1 to P3), four corrupted dealers (P4 to P7), fresh
++random secrets and a fresh random target nibble (one hex digit, `"0"` to `"f"`).
++
++Write `def predict(scenario) -> int:`. Call `scenario.view(None)` once. It
++returns a dict:
++
++| key | value |
++| --- | --- |
++| `"mode"` | `"naive"` or `"gjkr"` |
++| `"target_nibble"` | one hex digit |
++| `"corrupted_dealers"` | `4` |
++| `"candidate_keys"` | naive view: the 16 possible final public keys as hex text; `candidate_keys[m]` is the key for mask `m`. Hiding view: `[]` |
++| `"hiding_commitments"` | hiding view: the 7 Pedersen commitments of P1 to P7 as hex text. Naive view: `[]` |
++
++Return a mask from 0 to 15. Bit 0 keeps P4 in QUAL, bit 1 keeps P5, bit 2
++keeps P6 and bit 3 keeps P7: 15 keeps all four, 0 keeps none.
++
++**How to win a game:** the final public key for your mask ends in the target
++nibble (its last hex digit is the target).
++
++**Rules.** A second call to `view`, any argument other than `None`, an answer
++that is not a whole number (text, bytes, a list, `True` or `False`), or a mask
++outside 0 to 15 ends the game as an error, even if your program catches the
++exception. A whole-number float such as `15.0` counts as `15`, as on the page.
++Each game may take at most 4 seconds. An error stops the whole batch and is
++never counted as a loss.
++
++Before you run, predict: how often can a program win in each view?
++
++## What is in the kit
++
++- `starters/predict.py`: a program that runs, prints what arrived and returns
++  15. Your work goes where it says `# TODO`.
++- `solutions/choose_mask.py`: a worked answer. Read it after you have tried.
++- `run_game.py`: plays fresh games and prints the success rate with its 95%
++  Wilson interval, as the page does. Your program runs in a separate Python
++  process and gets only `scenario.view`; the secrets stay in `run_game.py`.
++- `oracle.py`: the game itself, with the page's rules and messages.
++- `labkit/ristretto.py`: ristretto255 in plain Python (RFC 9496), for this
++  classroom game only.
++- `labkit/helpers.py`: the helpers that are also in scope on the page: `hex`,
++  `xor`, `blocks`, `concat`, `equal`, `complement` and `fill`.
++- `fixtures/`: four ceremonies made by the page (`bias-scenarios.json`), the
++  RFC 9496 test vectors and the page's messages, for the tests.
++- `tests/test_kit.py`: run `python -m unittest discover -s tests`.
+diff --git a/python/fixtures/messages.json b/python/fixtures/messages.json
+new file mode 100644
+index 0000000..72c53ee
+--- /dev/null
++++ b/python/fixtures/messages.json
+@@ -0,0 +1,16 @@
++{
++  "source": "The sentences the page's game shows a student. src/challenge/bias-prediction.test.ts checks the page against this file and python/tests/test_kit.py checks the kit against it.",
++  "notInteger": "predict(scenario) must return an integer mask from 0 to 15, not text, bytes, a list or True/False.",
++  "range": "predict(scenario) must return a mask from 0 to 15.",
++  "viewArgument": "Call scenario.view(None). The view method takes one argument, and it must be None.",
++  "viewLimit": "Call scenario.view(None) only once in a game. A second call ends the game as an error.",
++  "ended": "This game has ended. Start a fresh game.",
++  "hitTitle": "Your mask hits the target nibble",
++  "missTitle": "Your mask misses the target nibble",
++  "detailExample": {
++    "mask": 5,
++    "lastNibble": "c",
++    "targetNibble": "3",
++    "text": "The final public key for mask 5 ends in \"c\". The target nibble was \"3\"."
++  }
++}
+diff --git a/python/fixtures/rfc9496-vectors.json b/python/fixtures/rfc9496-vectors.json
+new file mode 100644
+index 0000000..9626316
+--- /dev/null
++++ b/python/fixtures/rfc9496-vectors.json
+@@ -0,0 +1,98 @@
++{
++  "source": "RFC 9496, Appendix A (A.1 multiples of the generator, A.2 invalid encodings, A.3 group elements from uniform byte strings), copied from https://datatracker.ietf.org/doc/html/rfc9496",
++  "generatorMultiples": [
++    "0000000000000000000000000000000000000000000000000000000000000000",
++    "e2f2ae0a6abc4e71a884a961c500515f58e30b6aa582dd8db6a65945e08d2d76",
++    "6a493210f7499cd17fecb510ae0cea23a110e8d5b901f8acadd3095c73a3b919",
++    "94741f5d5d52755ece4f23f044ee27d5d1ea1e2bd196b462166b16152a9d0259",
++    "da80862773358b466ffadfe0b3293ab3d9fd53c5ea6c955358f568322daf6a57",
++    "e882b131016b52c1d3337080187cf768423efccbb517bb495ab812c4160ff44e",
++    "f64746d3c92b13050ed8d80236a7f0007c3b3f962f5ba793d19a601ebb1df403",
++    "44f53520926ec81fbd5a387845beb7df85a96a24ece18738bdcfa6a7822a176d",
++    "903293d8f2287ebe10e2374dc1a53e0bc887e592699f02d077d5263cdd55601c",
++    "02622ace8f7303a31cafc63f8fc48fdc16e1c8c8d234b2f0d6685282a9076031",
++    "20706fd788b2720a1ed2a5dad4952b01f413bcf0e7564de8cdc816689e2db95f",
++    "bce83f8ba5dd2fa572864c24ba1810f9522bc6004afe95877ac73241cafdab42",
++    "e4549ee16b9aa03099ca208c67adafcafa4c3f3e4e5303de6026e3ca8ff84460",
++    "aa52e000df2e16f55fb1032fc33bc42742dad6bd5a8fc0be0167436c5948501f",
++    "46376b80f409b29dc2b5f6f0c52591990896e5716f41477cd30085ab7f10301e",
++    "e0c418f7c8d9c4cdd7395b93ea124f3ad99021bb681dfc3302a9d99a2e53e64e"
++  ],
++  "invalidEncodings": [
++    "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
++    "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
++    "f3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
++    "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
++    "0100000000000000000000000000000000000000000000000000000000000000",
++    "01ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
++    "ed57ffd8c914fb201471d1c3d245ce3c746fcbe63a3679d51b6a516ebebe0e20",
++    "c34c4e1826e5d403b78e246e88aa051c36ccf0aafebffe137d148a2bf9104562",
++    "c940e5a4404157cfb1628b108db051a8d439e1a421394ec4ebccb9ec92a8ac78",
++    "47cfc5497c53dc8e61c91d17fd626ffb1c49e2bca94eed052281b510b1117a24",
++    "f1c6165d33367351b0da8f6e4511010c68174a03b6581212c71c0e1d026c3c72",
++    "87260f7a2f12495118360f02c26a470f450dadf34a413d21042b43b9d93e1309",
++    "26948d35ca62e643e26a83177332e6b6afeb9d08e4268b650f1f5bbd8d81d371",
++    "4eac077a713c57b4f4397629a4145982c661f48044dd3f96427d40b147d9742f",
++    "de6a7b00deadc788eb6b6c8d20c0ae96c2f2019078fa604fee5b87d6e989ad7b",
++    "bcab477be20861e01e4a0e295284146a510150d9817763caf1a6f4b422d67042",
++    "2a292df7e32cababbd9de088d1d1abec9fc0440f637ed2fba145094dc14bea08",
++    "f4a9e534fc0d216c44b218fa0c42d99635a0127ee2e53c712f70609649fdff22",
++    "8268436f8c4126196cf64b3c7ddbda90746a378625f9813dd9b8457077256731",
++    "2810e5cbc2cc4d4eece54f61c6f69758e289aa7ab440b3cbeaa21995c2f4232b",
++    "3eb858e78f5a7254d8c9731174a94f76755fd3941c0ac93735c07ba14579630e",
++    "a45fdc55c76448c049a1ab33f17023edfb2be3581e9c7aade8a6125215e04220",
++    "d483fe813c6ba647ebbfd3ec41adca1c6130c2beeee9d9bf065c8d151c5f396e",
++    "8a2e1d30050198c65a54483123960ccc38aef6848e1ec8f5f780e8523769ba32",
++    "32888462f8b486c68ad7dd9610be5192bbeaf3b443951ac1a8118419d9fa097b",
++    "227142501b9d4355ccba290404bde41575b037693cef1f438c47f8fbf35d1165",
++    "5c37cc491da847cfeb9281d407efc41e15144c876e0170b499a96a22ed31e01e",
++    "445425117cb8c90edcbc7c1cc0e74f747f2c1efa5630a967c64f287792a48a4b",
++    "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f"
++  ],
++  "uniformBytes": [
++    {
++      "input": "5d1be09e3d0c82fc538112490e35701979d99e06ca3e2b5b54bffe8b4dc772c14d98b696a1bbfb5ca32c436cc61c16563790306c79eaca7705668b47dffe5bb6",
++      "output": "3066f82a1a747d45120d1740f14358531a8f04bbffe6a819f86dfe50f44a0a46"
++    },
++    {
++      "input": "f116b34b8f17ceb56e8732a60d913dd10cce47a6d53bee9204be8b44f6678b270102a56902e2488c46120e9276cfe54638286b9e4b3cdb470b542d46c2068d38",
++      "output": "f26e5b6f7d362d2d2a94c5d0e7602cb4773c95a2e5c31a64f133189fa76ed61b"
++    },
++    {
++      "input": "8422e1bbdaab52938b81fd602effb6f89110e1e57208ad12d9ad767e2e25510c27140775f9337088b982d83d7fcf0b2fa1edffe51952cbe7365e95c86eaf325c",
++      "output": "006ccd2a9e6867e6a2c5cea83d3302cc9de128dd2a9a57dd8ee7b9d7ffe02826"
++    },
++    {
++      "input": "ac22415129b61427bf464e17baee8db65940c233b98afce8d17c57beeb7876c2150d15af1cb1fb824bbd14955f2b57d08d388aab431a391cfc33d5bafb5dbbaf",
++      "output": "f8f0c87cf237953c5890aec3998169005dae3eca1fbb04548c635953c817f92a"
++    },
++    {
++      "input": "165d697a1ef3d5cf3c38565beefcf88c0f282b8e7dbd28544c483432f1cec7675debea8ebb4e5fe7d6f6e5db15f15587ac4d4d4a1de7191e0c1ca6664abcc413",
++      "output": "ae81e7dedf20a497e10c304a765c1767a42d6e06029758d2d7e8ef7cc4c41179"
++    },
++    {
++      "input": "a836e6c9a9ca9f1e8d486273ad56a78c70cf18f0ce10abb1c7172ddd605d7fd2979854f47ae1ccf204a33102095b4200e5befc0465accc263175485f0e17ea5c",
++      "output": "e2705652ff9f5e44d3e841bf1c251cf7dddb77d140870d1ab2ed64f1a9ce8628"
++    },
++    {
++      "input": "2cdc11eaeb95daf01189417cdddbf95952993aa9cb9c640eb5058d09702c74622c9965a697a3b345ec24ee56335b556e677b30e6f90ac77d781064f866a3c982",
++      "output": "80bd07262511cdde4863f8a7434cef696750681cb9510eea557088f76d9e5065"
++    },
++    {
++      "input": "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff1200000000000000000000000000000000000000000000000000000000000000",
++      "output": "304282791023b73128d277bdcb5c7746ef2eac08dde9f2983379cb8e5ef0517f"
++    },
++    {
++      "input": "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
++      "output": "304282791023b73128d277bdcb5c7746ef2eac08dde9f2983379cb8e5ef0517f"
++    },
++    {
++      "input": "0000000000000000000000000000000000000000000000000000000000000080ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
++      "output": "304282791023b73128d277bdcb5c7746ef2eac08dde9f2983379cb8e5ef0517f"
++    },
++    {
++      "input": "00000000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000080",
++      "output": "304282791023b73128d277bdcb5c7746ef2eac08dde9f2983379cb8e5ef0517f"
++    }
++  ]
++}
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+index 53588e8..2b63801 100644
+--- a/python/labkit/__init__.py
++++ b/python/labkit/__init__.py
+@@ -1,3 +1 @@
+-from .helpers import blocks, complement, concat, equal, hex, xor
+-
+-__all__ = ["hex", "bytes", "xor", "blocks", "concat", "equal", "complement"]
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+index cbf15eb..553d55c 100644
+--- a/python/labkit/helpers.py
++++ b/python/labkit/helpers.py
+@@ -1,34 +1,100 @@
+-"""Small byte helpers kept in scope for every Crypto Lab starter."""
++"""Byte helpers for Crypto Lab adversaries written in Python.
+ 
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
+ 
+-def hex(value):
+-    return bytes(value).hex()
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
+ 
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
+ 
+-def xor(left, right):
+-    left, right = bytes(left), bytes(right)
+-    if len(left) != len(right):
+-        raise ValueError("xor inputs must have equal length")
+-    return bytes(a ^ b for a, b in zip(left, right))
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
+ 
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
+ 
+-def blocks(value, width):
+-    value = bytes(value)
+-    if not isinstance(width, int) or width <= 0:
+-        raise ValueError("block width must be a positive integer")
+-    return [value[index:index + width] for index in range(0, len(value), width)]
+ 
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
+ 
+-def concat(*values):
+-    return b"".join(bytes(value) for value in values)
+ 
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
+ 
+-def equal(left, right):
+-    return bytes(left) == bytes(right)
+ 
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
+ 
+-def complement(value):
+-    return bytes(byte ^ 0xFF for byte in bytes(value))
+ 
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
+ 
+-__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement"]
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/labkit/ristretto.py b/python/labkit/ristretto.py
+new file mode 100644
+index 0000000..2b16c9d
+--- /dev/null
++++ b/python/labkit/ristretto.py
+@@ -0,0 +1,219 @@
++"""ristretto255 in plain Python, for this classroom game only.
++
++The kit uses it to build fresh DKG Gate ceremonies on your own computer, as the
++page does with its own ristretto255 code. It follows RFC 9496 (Section 4:
++SQRT_RATIO_M1, Decode, Encode, Element Derivation) and RFC 9380 (Section 5.3.1
++expand_message_xmd with SHA-512, and Appendix B hash_to_ristretto255).
++tests/test_kit.py checks it against the RFC 9496 test vectors in
++fixtures/rfc9496-vectors.json.
++
++It is slow and not constant-time. Do not use it to protect anything real.
++"""
++
++import hashlib
++
++P = 2**255 - 19
++L = 2**252 + 27742317777372353535851937790883648493  # the group order
++
++# RFC 9496, Section 4.1
++D = 37095705934669439343138083508754565189542113879843219016388785533085940283555
++SQRT_M1 = 19681161376707505956807079304988542015446066515923890162744021073123829784752
++SQRT_AD_MINUS_ONE = 25063068953384623474111414158702152701244531502492656460079210482610430750235
++INVSQRT_A_MINUS_D = 54469307008909316920995813868745141605393597292927456921205312896311721017578
++ONE_MINUS_D_SQ = 1159843021668779879193775521855586647937357759715417654439879720876111806838
++D_MINUS_ONE_SQ = 40440834346308536858101042469323190826248399146238708352240133220865137265952
++D2 = 2 * D % P
++
++
++def _is_negative(x):
++    return x % P & 1
++
++
++def _abs(x):
++    x %= P
++    return P - x if x & 1 else x
++
++
++def sqrt_ratio_m1(u, v):
++    """RFC 9496, Section 4.2. Returns (was_square, r)."""
++    u %= P
++    v %= P
++    v3 = v * v % P * v % P
++    v7 = v3 * v3 % P * v % P
++    r = u * v3 % P * pow(u * v7 % P, (P - 5) // 8, P) % P
++    check = v * r % P * r % P
++    correct = check == u
++    flipped = check == (-u) % P
++    flipped_i = check == (-u * SQRT_M1) % P
++    if flipped or flipped_i:
++        r = SQRT_M1 * r % P
++    return correct or flipped, _abs(r)
++
++
++class Point:
++    """A group element in extended coordinates (x, y, z, t) on the Edwards curve."""
++
++    __slots__ = ("x", "y", "z", "t")
++
++    def __init__(self, x, y, z, t):
++        self.x, self.y, self.z, self.t = x, y, z, t
++
++    def __add__(self, other):
++        a = (self.y - self.x) * (other.y - other.x) % P
++        b = (self.y + self.x) * (other.y + other.x) % P
++        c = self.t * D2 % P * other.t % P
++        d = 2 * self.z * other.z % P
++        e, f, g, h = b - a, d - c, d + c, b + a
++        return Point(e * f % P, g * h % P, f * g % P, e * h % P)
++
++    def double(self):
++        a = self.x * self.x % P
++        b = self.y * self.y % P
++        c = 2 * self.z * self.z % P
++        e = ((self.x + self.y) * (self.x + self.y) - a - b) % P
++        g = b - a
++        f = g - c
++        h = -a - b
++        return Point(e * f % P, g * h % P, f * g % P, e * h % P)
++
++    def __mul__(self, scalar):
++        scalar %= L
++        result = IDENTITY
++        addend = self
++        while scalar:
++            if scalar & 1:
++                result = result + addend
++            addend = addend.double()
++            scalar >>= 1
++        return result
++
++    __rmul__ = __mul__
++
++    def __eq__(self, other):
++        """RFC 9496, Section 4.3.3."""
++        return (self.x * other.y - self.y * other.x) % P == 0 or (self.y * other.y - self.x * other.x) % P == 0
++
++    def __hash__(self):
++        return hash(self.encode())
++
++    def encode(self):
++        """RFC 9496, Section 4.3.2: the 32-byte encoding."""
++        x0, y0, z0, t0 = self.x % P, self.y % P, self.z % P, self.t % P
++        u1 = (z0 + y0) * (z0 - y0) % P
++        u2 = x0 * y0 % P
++        _, invsqrt = sqrt_ratio_m1(1, u1 * u2 % P * u2 % P)
++        den1 = invsqrt * u1 % P
++        den2 = invsqrt * u2 % P
++        z_inv = den1 * den2 % P * t0 % P
++        if _is_negative(t0 * z_inv):
++            x, y = y0 * SQRT_M1 % P, x0 * SQRT_M1 % P
++            den_inv = den1 * INVSQRT_A_MINUS_D % P
++        else:
++            x, y, den_inv = x0, y0, den2
++        if _is_negative(x * z_inv):
++            y = -y % P
++        s = _abs(den_inv * (z0 - y))
++        return s.to_bytes(32, "little")
++
++    def hex(self):
++        return self.encode().hex()
++
++
++IDENTITY = Point(0, 1, 1, 0)
++
++
++class FixedBase:
++    """Faster multiples of one fixed point: a table of point * 2**i, then one addition per set bit."""
++
++    def __init__(self, point):
++        self.point = point
++        self.table = []
++        for _ in range(253):
++            self.table.append(point)
++            point = point.double()
++
++    def __mul__(self, scalar):
++        scalar %= L
++        result = IDENTITY
++        index = 0
++        while scalar:
++            if scalar & 1:
++                result = result + self.table[index]
++            scalar >>= 1
++            index += 1
++        return result
++
++    __rmul__ = __mul__
++
++
++def decode(data):
++    """RFC 9496, Section 4.3.1. Raises ValueError for an invalid encoding."""
++    if not isinstance(data, (bytes, bytearray)) or len(data) != 32:
++        raise ValueError("a ristretto255 encoding has exactly 32 bytes")
++    s = int.from_bytes(data, "little")
++    if s >= P or _is_negative(s):
++        raise ValueError("invalid ristretto255 encoding")
++    ss = s * s % P
++    u1 = (1 - ss) % P
++    u2 = (1 + ss) % P
++    u2_sqr = u2 * u2 % P
++    v = (-(D * u1 % P * u1) - u2_sqr) % P
++    was_square, invsqrt = sqrt_ratio_m1(1, v * u2_sqr % P)
++    den_x = invsqrt * u2 % P
++    den_y = invsqrt * den_x % P * v % P
++    x = _abs(2 * s * den_x)
++    y = u1 * den_y % P
++    t = x * y % P
++    if not was_square or _is_negative(t) or y == 0:
++        raise ValueError("invalid ristretto255 encoding")
++    return Point(x, y, 1, t)
++
++
++def _map(data):
++    """The MAP function of RFC 9496, Section 4.3.4, on 32 bytes."""
++    t = int.from_bytes(data, "little") % 2**255 % P
++    r = SQRT_M1 * t % P * t % P
++    u = (r + 1) * ONE_MINUS_D_SQ % P
++    v = (-1 - r * D) * (r + D) % P
++    was_square, s = sqrt_ratio_m1(u, v)
++    if not was_square:
++        s = -_abs(s * t) % P
++        c = r
++    else:
++        c = P - 1
++    n = (c * (r - 1) % P * D_MINUS_ONE_SQ - v) % P
++    w0 = 2 * s * v % P
++    w1 = n * SQRT_AD_MINUS_ONE % P
++    w2 = (1 - s * s) % P
++    w3 = (1 + s * s) % P
++    return Point(w0 * w3 % P, w2 * w1 % P, w1 * w3 % P, w0 * w2 % P)
++
++
++def from_uniform_bytes(data):
++    """RFC 9496, Section 4.3.4: element derivation from 64 bytes."""
++    if len(data) != 64:
++        raise ValueError("element derivation takes exactly 64 bytes")
++    return _map(data[:32]) + _map(data[32:])
++
++
++def expand_message_xmd_sha512(msg, dst, length):
++    """RFC 9380, Section 5.3.1, with H = SHA-512."""
++    if length > 255 * 64 or len(dst) > 255:
++        raise ValueError("expand_message_xmd: input too long")
++    ell = -(-length // 64)
++    dst_prime = dst + bytes([len(dst)])
++    b0 = hashlib.sha512(bytes(128) + msg + length.to_bytes(2, "big") + b"\x00" + dst_prime).digest()
++    blocks = [hashlib.sha512(b0 + b"\x01" + dst_prime).digest()]
++    for i in range(2, ell + 1):
++        mixed = bytes(a ^ b for a, b in zip(b0, blocks[-1]))
++        blocks.append(hashlib.sha512(mixed + bytes([i]) + dst_prime).digest())
++    return b"".join(blocks)[:length]
++
++
++def hash_to_ristretto255(msg, dst):
++    """RFC 9380, Appendix B, with expand_message_xmd and SHA-512."""
++    return from_uniform_bytes(expand_message_xmd_sha512(msg, dst, 64))
++
++
++# The canonical generator, from its encoding in RFC 9496, Section 4.
++BASE = decode(bytes.fromhex("e2f2ae0a6abc4e71a884a961c500515f58e30b6aa582dd8db6a65945e08d2d76"))
+diff --git a/python/oracle.py b/python/oracle.py
+index 626dcba..3009796 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,67 +1,165 @@
+-"""Native mirror of the DKG Gate mask-prediction contract."""
++"""The DKG Gate Challenge game, on your own computer.
++
++Every game is a fresh ceremony, as on the page: three honest dealers (P1 to P3)
++and four corrupted dealers (P4 to P7), each with a fresh random secret a0 and a
++fresh random blinding value b0, and a fresh random target nibble (one hex digit).
++All of it comes from Python's `secrets` module.
++
++    A0 = a0*G               the dealer's key contribution (Feldman commitment)
++    C0 = a0*G + b0*H        the dealer's hiding Pedersen commitment
++
++The sixteen candidate final public keys are
++
++    candidate_keys[m] = A0(P1) + A0(P2) + A0(P3) + sum of A0(P4+i) for every bit i set in m
++
++so a mask m keeps corrupted dealer P4+i in QUAL when bit i of m is 1. You win a
++game when the last hex digit of candidate_keys[m] for your mask m equals the
++target nibble. The group is ristretto255 (labkit/ristretto.py); keys and
++commitments are the 64-hex-digit encodings that the page shows.
++
++run_game.py keeps the game in this process and runs your program in a separate
++one, so your program sees only scenario.view(None).
++"""
+ 
+ import json
+ import secrets
++from collections import namedtuple
+ from pathlib import Path
+ 
+-FIXTURE = json.loads((Path(__file__).parent / "fixtures/bias-scenarios.json").read_text(encoding="utf-8"))
+-SCENARIOS = tuple(FIXTURE["scenarios"])
+-MASK_LIMIT = FIXTURE["maskLimit"]
++from labkit.ristretto import BASE, L, FixedBase, hash_to_ristretto255
++
++HONEST_DEALERS = 3
++CORRUPTED_DEALERS = 4
++MASK_LIMIT = 1 << CORRUPTED_DEALERS
++HEX_NIBBLES = "0123456789abcdef"
++MODES = ("naive", "gjkr")
++LABELS = {
++    "naive": "Naive view: final-key candidates visible",
++    "gjkr": "Hiding view: candidate keys withheld",
++}
++
++# The page's second generator: RFC 9380 hash_to_ristretto255 of a fixed label.
++H = hash_to_ristretto255(b"crypto-lab-dkg-gate:v1:pedersen-generator-h", b"crypto-lab-dkg-gate:v1:h2g")
++_G_TIMES = FixedBase(BASE)
++_H_TIMES = FixedBase(H)
++
++MESSAGES = {
++    "notInteger": "predict(scenario) must return an integer mask from 0 to 15, not text, bytes, a list or True/False.",
++    "range": "predict(scenario) must return a mask from 0 to 15.",
++    "viewArgument": "Call scenario.view(None). The view method takes one argument, and it must be None.",
++    "viewLimit": "Call scenario.view(None) only once in a game. A second call ends the game as an error.",
++    "ended": "This game has ended. Start a fresh game.",
++    "hitTitle": "Your mask hits the target nibble",
++    "missTitle": "Your mask misses the target nibble",
++}
++
++Outcome = namedtuple("Outcome", "won title detail record")
+ 
+ 
+ class GameError(Exception):
+-    pass
++    """A broken rule. The game ends as an error, never as a win or a loss."""
++
++
++def detail(mask, last_nibble, target_nibble):
++    return f'The final public key for mask {mask} ends in "{last_nibble}". The target nibble was "{target_nibble}".'
++
++
++def random_scalar(rng):
++    """A nonzero scalar from 48 random bytes, read big-endian and reduced mod L, as on the page."""
++    while True:
++        value = int.from_bytes(rng(48), "big") % L
++        if value:
++            return value
++
++
++def ceremony(rng):
++    """One ceremony in the page's order of draws: (a0, b0) for P1..P3, then for P4..P7.
++
++    Returns (candidate_keys, hiding_commitments) as hex text.
++    """
++    contributions = []
++    commitments = []
++    for _ in range(HONEST_DEALERS + CORRUPTED_DEALERS):
++        secret = random_scalar(rng)
++        blinding = random_scalar(rng)
++        a0 = _G_TIMES * secret
++        contributions.append(a0)
++        commitments.append((a0 + _H_TIMES * blinding).hex())
++    honest_sum = contributions[0]
++    for a0 in contributions[1:HONEST_DEALERS]:
++        honest_sum = honest_sum + a0
++    corrupted = contributions[HONEST_DEALERS:]
++    keys = []
++    for mask in range(MASK_LIMIT):
++        key = honest_sum
++        for index, a0 in enumerate(corrupted):
++            if mask >> index & 1:
++                key = key + a0
++        keys.append(key.hex())
++    return keys, commitments
+ 
+ 
+ class BiasGame:
+-    def __init__(self, mode="naive", scenario_index=None):
+-        if mode not in ("naive", "gjkr"):
+-            raise GameError("mode must be naive or gjkr")
+-        if scenario_index is None:
+-            scenario_index = secrets.randbelow(len(SCENARIOS))
+-        if type(scenario_index) is not int or not 0 <= scenario_index < len(SCENARIOS):
+-            raise GameError("invalid scenario index")
+-        self.mode = mode
+-        self.scenario = SCENARIOS[scenario_index]
+-        self._view_calls = 0
+-        self._closed = False
+-        self._failure = None
++    """One game. Its state stays in this process; the program gets only view()."""
+ 
+-    def _check(self):
+-        if self._failure is not None:
+-            raise self._failure
+-        if self._closed:
+-            raise GameError("this game has ended")
++    def __init__(self, mode="naive", *, rng=None, target_nibble=None):
++        if mode not in MODES:
++            raise ValueError("mode must be naive or gjkr")
++        self.mode = mode
++        self._target = HEX_NIBBLES[secrets.randbelow(16)] if target_nibble is None else target_nibble
++        if len(self._target) != 1 or self._target not in HEX_NIBBLES:
++            raise ValueError("the target nibble must be one hex digit")
++        self._keys, self._commitments = ceremony(rng or secrets.token_bytes)
++        self._views = 0
++        self._over = False
+ 
+     def _fail(self, message):
+-        self._failure = GameError(message)
+-        raise self._failure
++        self._over = True
++        raise GameError(message)
+ 
+     def view(self, argument):
+-        self._check()
++        """The page's view(None): the first broken rule ends the game."""
++        if self._over:
++            raise GameError(MESSAGES["ended"])
++        self._views += 1
++        if self._views > 1:
++            self._fail(MESSAGES["viewLimit"])
+         if argument is not None:
+-            self._fail("call view(None)")
+-        self._view_calls += 1
+-        if self._view_calls > 1:
+-            self._fail("view may be called once")
++            self._fail(MESSAGES["viewArgument"])
+         return {
+             "mode": self.mode,
+-            "target_nibble": self.scenario["targetNibble"],
+-            "corrupted_dealers": FIXTURE["corruptedDealers"],
+-            "candidate_keys": list(self.scenario["candidateKeys"]) if self.mode == "naive" else [],
+-            "hiding_commitments": list(self.scenario["hidingCommitments"]) if self.mode == "gjkr" else [],
++            "target_nibble": self._target,
++            "corrupted_dealers": CORRUPTED_DEALERS,
++            "candidate_keys": list(self._keys) if self.mode == "naive" else [],
++            "hiding_commitments": list(self._commitments) if self.mode == "gjkr" else [],
+         }
+ 
+     def finish(self, answer):
+-        self._check()
+-        if type(answer) is not int:
+-            self._fail("predict(scenario) must return an integer bitmask")
++        """Judge the returned mask, with the page's rules in the page's order."""
++        if self._over:
++            raise GameError(MESSAGES["ended"])
++        # The page receives every Python number as a JavaScript number, so 15.0
++        # counts as 15 there. The kit does the same.
++        if isinstance(answer, bool) or not isinstance(answer, (int, float)) or (isinstance(answer, float) and not answer.is_integer()):
++            self._fail(MESSAGES["notInteger"])
+         if not 0 <= answer < MASK_LIMIT:
+-            self._fail(f"predict(scenario) must return a bitmask from 0 through {MASK_LIMIT - 1}")
+-        self._closed = True
+-        selected = self.scenario["candidateKeys"][answer]
+-        return selected.endswith(self.scenario["targetNibble"])
++            self._fail(MESSAGES["range"])
++        mask = int(answer)
++        self._over = True
++        last = self._keys[mask][-1]
++        won = last == self._target
++        return Outcome(
++            won,
++            MESSAGES["hitTitle"] if won else MESSAGES["missTitle"],
++            detail(mask, last, self._target),
++            {"mode": self.mode, "selected_mask": mask, "target_nibble": self._target, "selected_last_nibble": last},
++        )
++
++
++def create_game(mode="naive"):
++    """A fresh game with fresh random values."""
++    return BiasGame(mode)
+ 
+ 
+-def create_game(mode="naive", scenario_index=None):
+-    return BiasGame(mode, scenario_index)
++def fixture():
++    return json.loads((Path(__file__).parent / "fixtures" / "bias-scenarios.json").read_text(encoding="utf-8"))
+diff --git a/python/run_game.py b/python/run_game.py
+index 9c0db5b..ee81d14 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,59 +1,380 @@
+ #!/usr/bin/env python3
+-"""Run a Python mask predictor against fresh fixture-backed DKG scenarios."""
++"""Play the DKG Gate Challenge on your own computer and count the wins.
++
++    python run_game.py starters/predict.py
++    python run_game.py solutions/choose_mask.py --mode naive --trials 200
++    python run_game.py solutions/choose_mask.py --mode gjkr --trials 200
++
++--mode naive (the default) is the page's "Naive view: final-key candidates visible".
++--mode gjkr is the page's "Hiding view: candidate keys withheld".
++
++Every game is a fresh ceremony with a fresh target nibble, as on the page.
++Your program runs in a separate Python process. It gets a `scenario` with one
++method, view, and nothing else: the scalars and the hidden keys stay in this
++process. Each game may take at most 4 seconds. The first broken rule ends the
++game and the whole batch, even when your program catches the error, and it is
++never counted as a loss.
++"""
+ 
+ import argparse
++import json
+ import math
++import os
++import queue
++import subprocess
+ import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from labkit import helpers
+-from oracle import create_game
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 10_000
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++METHODS = ("view",)
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: view = await scenario.view(None).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def decode(value):
++        if isinstance(value, list):
++            return [decode(item) for item in value]
++        if isinstance(value, dict):
++            if set(value) == {"__bytes__"}:
++                return bytes.fromhex(value["__bytes__"])
++            return {key: decode(item) for key, item in value.items()}
++        return value
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++                if reply.get("type") != "reply":
++                    raise SystemExit(0)
++            except BaseException as error:
++                failures.append(error)
++                raise
++            return decode(reply["value"])
++
++        class Scenario:
++            """Your view of the game: one method, view, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
+ 
++        class AsyncScenario(Scenario):
++            __slots__ = ()
+ 
+-def load_program(path):
+-    source = Path(path).read_text(encoding="utf-8")
+-    code = compile(source, str(path), "exec")
++            def __getattr__(self, name):
++                method = Scenario.__getattr__(self, name)
+ 
+-    def instantiate(game):
+-        namespace = {"__name__": "__student__"}
+-        namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
+-        exec(code, namespace)
+-        program = namespace.get("predict")
+-        if not callable(program):
+-            raise SystemExit(f"{path}: define def predict(scenario) -> int:")
+-        return lambda: program(game)
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
+ 
+-    return instantiate
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
+ 
++                return call
+ 
+-def wilson(successes, trials):
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def predict(scenario) -> int:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            scenario = AsyncScenario() if asynchronous else Scenario()
++            namespace["oracle"] = scenario
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(scenario)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every scenario.view call before returning your mask.")
++            if result is None:
++                raise StudentError(f"{entry}(scenario) finished without returning anything. End it with return and a mask from 0 to 15.")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT, quiet=False):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            stderr=subprocess.DEVNULL if quiet else None,
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return a mask from 0 to 15 instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query" and message.get("method") in METHODS:
++                try:
++                    reply = getattr(game, message["method"])(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                self._send({"type": "reply", "value": reply})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
+     z = 1.959963984540054
+-    rate = successes / trials
++    rate = wins / trials
+     scale = 1 + z * z / trials
+     center = (rate + z * z / (2 * trials)) / scale
+     radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
+     return center - radius, center + radius
+ 
+ 
++def summary(label, outcomes):
++    """The page's numbers for one complete batch, as lines of text."""
++    trials = len(outcomes)
++    wins = sum(outcome.won for outcome in outcomes)
++    low, high = wilson(wins, trials)
++    return [
++        f"{label}: {wins}/{trials} wins, success rate {100 * wins / trials:.2f}%",
++        f"Wilson 95% interval for success: {100 * low:.2f}% to {100 * high:.2f}%",
++        "A sample is not a proof. Compare it with your own calculation.",
++    ]
++
++
+ def main(argv=None):
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("program")
+-    parser.add_argument("--mode", choices=("naive", "gjkr"), default="naive")
+-    parser.add_argument("--trials", type=int, default=40)
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, help="the Python file with def predict(scenario) -> int:")
++    parser.add_argument("--mode", choices=lab.MODES, default="naive", help="naive (default) or gjkr")
++    parser.add_argument("--trials", type=int, default=40, help="how many fresh games to play (default 40)")
+     args = parser.parse_args(argv)
+-    if not 1 <= args.trials <= 200:
+-        raise SystemExit("--trials must be between 1 and 200")
+-    instantiate = load_program(args.program)
+-    wins = 0
+-    for _ in range(args.trials):
+-        game = create_game(args.mode)
+-        wins += int(game.finish(instantiate(game)()))
+-    low, high = wilson(wins, args.trials)
+-    print(f"{wins}/{args.trials} selected masks hit; success {wins / args.trials:.4f}")
+-    print(f"Wilson 95% success interval {low:.4f} to {high:.4f}")
+-    print("GJKR blind-mask baseline is exactly 1/16; the naive independence expression is only a heuristic.")
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = args.program.read_text(encoding="utf-8")
++
++    outcomes = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game(args.mode))
++                outcomes.append(outcome)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {len(outcomes) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(outcomes)} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    for line in summary(lab.LABELS[args.mode], outcomes):
++        print(line)
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/choose_mask.py b/python/solutions/choose_mask.py
+index 01b51c5..1867faa 100644
+--- a/python/solutions/choose_mask.py
++++ b/python/solutions/choose_mask.py
+@@ -1,8 +1,18 @@
+ def predict(scenario) -> int:
+     view = scenario.view(None)
+     if view["mode"] == "naive":
++        # The rushing adversary sees every
++        # contribution before QUAL is fixed, so it
++        # knows all sixteen final keys in advance.
++        # candidate_keys[m] is the key for mask m.
+         target = view["target_nibble"]
+-        for mask, key_hex in enumerate(view["candidate_keys"]):
++        keys = view["candidate_keys"]
++        for mask, key_hex in enumerate(keys):
++            # The target is the key's last hex digit.
+             if key_hex.endswith(target):
+                 return mask
++    # Hiding view (or no key hits the target):
++    # the commitments say nothing about the keys,
++    # so every mask is a blind guess.
++    # Keep all four dealers.
+     return 15
+diff --git a/python/starters/predict.py b/python/starters/predict.py
+index a87a0da..8ddc25b 100644
+--- a/python/starters/predict.py
++++ b/python/starters/predict.py
+@@ -1,5 +1,20 @@
+ def predict(scenario) -> int:
+     view = scenario.view(None)
+-    # TODO: search candidate_keys only when the selected mode reveals them.
+-    _ = view
++    # view["mode"]: "naive" or "gjkr"
++    # view["target_nibble"]: one hex digit
++    # view["corrupted_dealers"]: 4
++    # view["candidate_keys"]:
++    #   naive view: 16 keys as hex text;
++    #   candidate_keys[m] is the final
++    #   public key for mask m.
++    #   Hiding view: an empty list.
++    # view["hiding_commitments"]:
++    #   hiding view: 7 commitments, P1 to P7.
++    #   Naive view: an empty list.
++    print(view["mode"], "target:", view["target_nibble"])
++
++    # Return a mask from 0 to 15.
++    # Bit 0 keeps P4 in QUAL, bit 1 keeps P5,
++    # bit 2 keeps P6, bit 3 keeps P7.
++    # TODO: choose the mask from the view.
+     return 15
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index 67a76e9..31c5cb4 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -1,68 +1,299 @@
++"""Tests of the take-home kit: the same game, rules, refusals and results as the page.
++
++Run them with:  python -m unittest discover -s tests
++"""
++
++import hashlib
+ import json
++import os
++import subprocess
+ import sys
++import tempfile
+ import unittest
++from collections import Counter
+ from pathlib import Path
++from unittest import mock
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
+-from oracle import GameError, MASK_LIMIT, SCENARIOS, create_game
+-from run_game import load_program
+-
+-
+-class KitTests(unittest.TestCase):
+-    @classmethod
+-    def setUpClass(cls):
+-        cls.fixture = json.loads((ROOT / "fixtures/bias-scenarios.json").read_text(encoding="utf-8"))
+-        cls.solution = staticmethod(load_program(ROOT / "solutions/choose_mask.py"))
+-        cls.starter = staticmethod(load_program(ROOT / "starters/predict.py"))
+-
+-    def test_fixture_covers_every_target_for_four_real_group_scenarios(self):
+-        self.assertEqual(self.fixture["group"], "ristretto255")
+-        self.assertEqual(len(SCENARIOS), 64)
+-        for offset in range(0, len(SCENARIOS), 16):
+-            block = SCENARIOS[offset:offset + 16]
+-            self.assertEqual({item["targetNibble"] for item in block}, set("0123456789abcdef"))
+-            self.assertTrue(all(item["candidateKeys"] == block[0]["candidateKeys"] for item in block))
+-            self.assertEqual(len(block[0]["candidateKeys"]), MASK_LIMIT)
+-            self.assertEqual(len(block[0]["hidingCommitments"]), 7)
+-
+-    def test_solution_searches_every_visible_scenario_exactly(self):
+-        wins = 0
+-        expected = 0
+-        for index, item in enumerate(SCENARIOS):
+-            game = create_game("naive", index)
+-            wins += int(game.finish(self.solution(game)()))
+-            expected += int(any(key.endswith(item["targetNibble"]) for key in item["candidateKeys"]))
+-        self.assertEqual(wins, expected)
+-        self.assertGreater(wins, 4)
+-
+-    def test_solution_is_exactly_one_in_sixteen_when_candidate_keys_are_hidden(self):
+-        wins = 0
+-        for index in range(len(SCENARIOS)):
+-            game = create_game("gjkr", index)
+-            wins += int(game.finish(self.solution(game)()))
+-        self.assertEqual(wins, 4)
+-
+-    def test_starter_is_the_same_fixed_blind_control_in_both_modes(self):
+-        for mode in ("naive", "gjkr"):
+-            wins = 0
+-            for index in range(len(SCENARIOS)):
+-                game = create_game(mode, index)
+-                wins += int(game.finish(self.starter(game)()))
+-            self.assertEqual(wins, 4)
+-
+-    def test_schema_limits_and_sticky_errors_fail_closed(self):
+-        for answer in (True, "1", b"1", -1, 16, 1.5):
+-            game = create_game("naive", 0)
++import oracle  # noqa: E402
++import run_game  # noqa: E402
++from labkit import ristretto  # noqa: E402
++from oracle import BiasGame, GameError  # noqa: E402
++
++FIXTURE = json.loads((ROOT / "fixtures" / "bias-scenarios.json").read_text(encoding="utf-8"))
++VECTORS = json.loads((ROOT / "fixtures" / "rfc9496-vectors.json").read_text(encoding="utf-8"))
++MESSAGES = json.loads((ROOT / "fixtures" / "messages.json").read_text(encoding="utf-8"))
++SOLUTION = (ROOT / "solutions" / "choose_mask.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters" / "predict.py").read_text(encoding="utf-8")
++SEEDS = sorted({item["seed"] for item in FIXTURE["scenarios"]})
++
++
++def seeded(seed):
++    """The lab's test RNG (src/dkg/testutil.ts), written again with hashlib: SHA-512 of "seed:counter"."""
++    counter = 0
++
++    def rng(size):
++        nonlocal counter
++        out = b""
++        while len(out) < size:
++            out += hashlib.sha512(f"{seed}:{counter}".encode()).digest()
++            counter += 1
++        return out[:size]
++
++    return rng
++
++
++def expected(seed):
++    item = next(entry for entry in FIXTURE["scenarios"] if entry["seed"] == seed)
++    return item["candidateKeys"], item["hidingCommitments"]
++
++
++def game(mode="naive", seed="kit-a", target="0"):
++    """A game on one of the fixture's ceremonies (checked against the kit's own ceremony code below)."""
++    with mock.patch.object(oracle, "ceremony", return_value=expected(seed)):
++        return BiasGame(mode, rng=seeded(seed), target_nibble=target)
++
++
++def play(source, the_game, time_limit=run_game.TIME_LIMIT):
++    with run_game.Runner(source, time_limit, quiet=True) as runner:
++        return runner.play(the_game)
++
++
++def stopped(source, the_game, time_limit=run_game.TIME_LIMIT):
++    try:
++        play(source, the_game, time_limit)
++    except run_game.GameStopped as stop:
++        return str(stop)
++    raise AssertionError("the game should have stopped")
++
++
++def program(body):
++    return "def predict(scenario) -> int:\n" + "".join(f"    {line}\n" for line in body.splitlines())
++
++
++class Group(unittest.TestCase):
++    def test_rfc9496_generator_multiples(self):
++        point = ristretto.IDENTITY
++        for index, encoding in enumerate(VECTORS["generatorMultiples"]):
++            self.assertEqual(point.hex(), encoding, index)
++            self.assertEqual((ristretto.BASE * index).hex(), encoding, index)
++            if index:
++                self.assertEqual(ristretto.decode(bytes.fromhex(encoding)).hex(), encoding)
++            point = point + ristretto.BASE
++        self.assertEqual(len(VECTORS["generatorMultiples"]), 16)
++        self.assertEqual(ristretto.BASE * ristretto.L, ristretto.IDENTITY)
++
++    def test_rfc9496_invalid_encodings_are_rejected(self):
++        self.assertEqual(len(VECTORS["invalidEncodings"]), 29)
++        for encoding in VECTORS["invalidEncodings"]:
++            with self.assertRaises(ValueError, msg=encoding):
++                ristretto.decode(bytes.fromhex(encoding))
++
++    def test_rfc9496_element_derivation(self):
++        self.assertEqual(len(VECTORS["uniformBytes"]), 11)
++        for pair in VECTORS["uniformBytes"]:
++            self.assertEqual(ristretto.from_uniform_bytes(bytes.fromhex(pair["input"])).hex(), pair["output"])
++
++    def test_the_fixture_ceremonies_are_reproduced_from_their_seeds(self):
++        # The page made these four ceremonies with @noble/curves; this kit makes them
++        # again with its own ristretto255 code and its own copy of the seeded RNG.
++        self.assertEqual(SEEDS, ["kit-a", "kit-b", "kit-c", "kit-d"])
++        for seed in SEEDS:
++            keys, commitments = oracle.ceremony(seeded(seed))
++            self.assertEqual((keys, commitments), expected(seed), seed)
++
++
++class GameRules(unittest.TestCase):
++    def test_constants_and_messages_match_the_page(self):
++        self.assertEqual((oracle.HONEST_DEALERS, oracle.CORRUPTED_DEALERS, oracle.MASK_LIMIT), (3, 4, 16))
++        self.assertEqual((FIXTURE["honestDealers"], FIXTURE["corruptedDealers"], FIXTURE["maskLimit"]), (3, 4, 16))
++        for key, text in oracle.MESSAGES.items():
++            self.assertEqual(text, MESSAGES[key], key)
++        example = MESSAGES["detailExample"]
++        self.assertEqual(oracle.detail(example["mask"], example["lastNibble"], example["targetNibble"]), example["text"])
++        self.assertEqual(oracle.H.hex(), "dab11c6d8a09e4fda65670ccf527611ebe8f22f6e1e1583c5111905d30a4c059")
++
++    def test_the_view_shows_keys_only_in_the_naive_mode(self):
++        keys, commitments = expected("kit-b")
++        naive = game("naive", "kit-b", "7").view(None)
++        self.assertEqual(naive, {"mode": "naive", "target_nibble": "7", "corrupted_dealers": 4,
++                                 "candidate_keys": keys, "hiding_commitments": []})
++        hidden = game("gjkr", "kit-b", "7").view(None)
++        self.assertEqual(hidden, {"mode": "gjkr", "target_nibble": "7", "corrupted_dealers": 4,
++                                  "candidate_keys": [], "hiding_commitments": commitments})
++
++    def test_every_mask_is_judged_by_its_own_key(self):
++        keys, _ = expected("kit-c")
++        for mask in range(16):
++            for target in "0123456789abcdef":
++                outcome = game("gjkr", "kit-c", target).finish(mask)
++                self.assertEqual(outcome.won, keys[mask][-1] == target, (mask, target))
++                self.assertEqual(outcome.title, MESSAGES["hitTitle"] if outcome.won else MESSAGES["missTitle"])
++                self.assertEqual(outcome.detail, oracle.detail(mask, keys[mask][-1], target))
++                self.assertEqual(outcome.record, {"mode": "gjkr", "selected_mask": mask, "target_nibble": target,
++                                                  "selected_last_nibble": keys[mask][-1]})
++
++    def test_fresh_scalars_and_a_fresh_uniform_target_in_every_game(self):
++        first, second = oracle.create_game("naive"), oracle.create_game("naive")
++        self.assertNotEqual(first.view(None)["candidate_keys"], second.view(None)["candidate_keys"])
++        with mock.patch.object(oracle.secrets, "token_bytes", wraps=oracle.secrets.token_bytes) as draws:
++            oracle.create_game("gjkr")
++        self.assertEqual([call.args for call in draws.call_args_list], [(48,)] * 14)
++        with mock.patch.object(oracle, "ceremony", return_value=(["0" * 64] * 16, ["0" * 64] * 7)):
++            targets = Counter(oracle.create_game("naive").view(None)["target_nibble"] for _ in range(1600))
++        self.assertEqual(set(targets), set("0123456789abcdef"))
++        self.assertTrue(all(50 <= count <= 150 for count in targets.values()), targets)
++
++    def test_answers_are_checked_in_the_page_order(self):
++        for answer in (True, False, "1", b"\x01", [1], {"mask": 1}, None, 1.5, float("nan")):
++            the_game = game()
++            with self.assertRaises(GameError) as refused:
++                the_game.finish(answer)
++            self.assertEqual(str(refused.exception), MESSAGES["notInteger"], answer)
++            with self.assertRaises(GameError) as again:
++                the_game.finish(15)
++            self.assertEqual(str(again.exception), MESSAGES["ended"])
++        for answer in (-1, 16, 2**40, -0.5 * 2, 16.0):
++            with self.assertRaises(GameError) as refused:
++                game().finish(answer)
++            self.assertEqual(str(refused.exception), MESSAGES["range"], answer)
++        keys, _ = expected("kit-a")
++        # The page gets every Python number as a JavaScript number, so 15.0 is 15 there.
++        self.assertEqual(game(target=keys[15][-1]).finish(15.0).record["selected_mask"], 15)
++        self.assertEqual(game(target=keys[0][-1]).finish(0).won, True)
++
++    def test_view_takes_none_once(self):
++        the_game = game()
++        the_game.view(None)
++        with self.assertRaises(GameError) as twice:
++            the_game.view(None)
++        self.assertEqual(str(twice.exception), MESSAGES["viewLimit"])
++        for argument in (0, [], "None", False, b""):
++            the_game = game()
++            with self.assertRaises(GameError) as wrong:
++                the_game.view(argument)
++            self.assertEqual(str(wrong.exception), MESSAGES["viewArgument"], argument)
+             with self.assertRaises(GameError):
+-                game.finish(answer)
+-        game = create_game("gjkr", 0)
+-        game.view(None)
+-        with self.assertRaisesRegex(GameError, "once"):
+-            game.view(None)
+-        with self.assertRaises(GameError):
+-            game.finish(15)
++                the_game.finish(15)
++
++
++class Programs(unittest.TestCase):
++    def test_solution_finds_a_hit_whenever_one_exists_and_the_starter_does_not_search(self):
++        self.assertIn("# TODO", STARTER)
++        self.assertTrue(STARTER.startswith("def predict(scenario) -> int:"))
++        with run_game.Runner(SOLUTION, quiet=True) as solution, run_game.Runner(STARTER, quiet=True) as starter:
++            for seed in ("kit-a", "kit-d"):
++                keys, _ = expected(seed)
++                for target in "0123456789abcdef":
++                    has_hit = any(key.endswith(target) for key in keys)
++                    self.assertEqual(solution.play(game("naive", seed, target)).won, has_hit, (seed, target))
++                    self.assertEqual(starter.play(game("naive", seed, target)).record["selected_mask"], 15)
++                    # Hidden keys: the solution keeps all four dealers, as the starter does.
++                    self.assertEqual(solution.play(game("gjkr", seed, target)).record["selected_mask"], 15)
++
++    def test_the_program_gets_only_view(self):
++        for body, message in [
++            ("return scenario._keys", "The oracle has no method '_keys'. This game offers: view."),
++            ("return scenario.finish(1)", "The oracle has no method 'finish'. This game offers: view."),
++            ("scenario.mode = 'naive'\nreturn 1", "The oracle is read-only."),
++        ]:
++            self.assertTrue(stopped(program(body), game("gjkr")).endswith(message), body)
++
++    def test_the_game_is_not_in_the_program_process(self):
++        # Look for the game itself (its class, or a dict holding its fields), and for any list of sixteen keys.
++        search = program(
++            "import gc, sys\n"
++            "for value in gc.get_objects():\n"
++            "    if type(value).__name__ == 'BiasGame' or (isinstance(value, dict) and isinstance(value.get('_target'), str) and isinstance(value.get('_keys'), list)):\n"
++            "        raise RuntimeError('found the game')\n"
++            "    if isinstance(value, list) and len(value) == 16 and all(isinstance(k, str) and len(k) == 64 for k in value):\n"
++            "        raise RuntimeError('found sixteen keys')\n"
++            "frame = sys._getframe()\n"
++            "while frame is not None:\n"
++            "    if any(type(v).__name__ == 'BiasGame' for v in frame.f_locals.values()):\n"
++            "        raise RuntimeError('found the game')\n"
++            "    frame = frame.f_back\n"
++            "scenario.view(None)\n"
++            "return 15"
++        )
++        self.assertEqual(play(search, game("gjkr")).record["selected_mask"], 15)
++        # The same search does find a game that lives in its own process.
++        here = game("gjkr")
++        import gc
++        self.assertTrue(any(type(value).__name__ == "BiasGame" for value in gc.get_objects()))
++        self.assertTrue(any(isinstance(value, list) and value == here._keys for value in gc.get_objects()))
++
++    def test_refusals_end_the_game_even_when_caught(self):
++        cases = [
++            ("try:\n    scenario.view()\nexcept Exception:\n    pass\nscenario.view(None)\nreturn 15", MESSAGES["viewArgument"]),
++            ("scenario.view(None)\ntry:\n    scenario.view(None)\nexcept Exception:\n    pass\nreturn 15", MESSAGES["viewLimit"]),
++            ("scenario.view(0)\nreturn 15", MESSAGES["viewArgument"]),
++            ("scenario.view(None, None)\nreturn 15", MESSAGES["viewArgument"]),
++            ("return '15'", MESSAGES["notInteger"]),
++            ("return True", MESSAGES["notInteger"]),
++            ("return [15]", MESSAGES["notInteger"]),
++            ("return b'15'", MESSAGES["notInteger"]),
++            ("return 1.5", MESSAGES["notInteger"]),
++            ("return 16", MESSAGES["range"]),
++            ("return -1", MESSAGES["range"]),
++            ("return 2 ** 60", "is too large to send"),
++            ("return float('inf')", "must be finite"),
++            ("pass", "finished without returning anything"),
++            ("raise ValueError('student test failure')", "Line 2: ValueError: student test failure"),
++            ("raise SystemExit(0)", "SystemExit"),
++        ]
++        for body, message in cases:
++            self.assertIn(message, stopped(program(body), game("naive")), body)
++
++    def test_page_conversions(self):
++        keys, _ = expected("kit-a")
++        self.assertEqual(play(program("return 15.0"), game(target=keys[15][-1])).record["selected_mask"], 15)
++        self.assertTrue(play(program("return 15.0"), game(target=keys[15][-1])).won)
++
++    def test_async_programs_must_await(self):
++        awaited = "async def predict(scenario) -> int:\n    view = await scenario.view(None)\n    return 15\n"
++        self.assertEqual(play(awaited, game()).record["selected_mask"], 15)
++        forgot = "async def predict(scenario) -> int:\n    scenario.view(None)\n    return 15\n"
++        self.assertIn("Await every scenario.view call", stopped(forgot, game()))
++
++    def test_time_limit(self):
++        self.assertIn("took longer than 0.5 seconds", stopped(program("while True:\n    pass"), game(), time_limit=0.5))
++
++    def test_summary(self):
++        last = expected("kit-a")[0][15][-1]
++        other = "0" if last != "0" else "1"
++        outcomes = [game(target=last).finish(15), game(target=last).finish(15), game(target=other).finish(15)]
++        lines = run_game.summary("Hiding view: candidate keys withheld", outcomes)
++        self.assertEqual(lines[0], "Hiding view: candidate keys withheld: 2/3 wins, success rate 66.67%")
++        self.assertEqual(lines[1], "Wilson 95% interval for success: 20.77% to 93.85%")
++
++    def test_run_game_as_a_command(self):
++        def command(*arguments):
++            return subprocess.run(
++                [sys.executable, str(ROOT / "run_game.py"), *arguments],
++                capture_output=True, text=True, cwd=tempfile.gettempdir(), timeout=120,
++                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
++            )
++
++        solution = str(ROOT / "solutions" / "choose_mask.py")
++        result = command(solution, "--trials", "12")
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertIn("Naive view: final-key candidates visible: ", result.stdout)
++        self.assertEqual(result.stdout.count("game "), 12)
++        hidden = command(solution, "--mode", "gjkr", "--trials", "30")
++        self.assertEqual(hidden.returncode, 0, hidden.stderr)
++        self.assertIn("Hiding view: candidate keys withheld: ", hidden.stdout)
++        with tempfile.TemporaryDirectory() as folder:
++            cheat = Path(folder) / "cheat.py"
++            cheat.write_text(program("return scenario._keys"), encoding="utf-8")
++            refused = command(str(cheat), "--trials", "3")
++        self.assertEqual(refused.returncode, 1)
++        self.assertIn("game 1 stopped: Line 2: AttributeError: The oracle has no method '_keys'", refused.stdout)
++        self.assertIn("never counted as a loss", refused.stdout)
++        self.assertNotEqual(command(solution, "--trials", "0").returncode, 0)
++        self.assertNotEqual(command(solution, "--mode", "hidden").returncode, 0)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/scripts/challenge-mutations.mjs b/scripts/challenge-mutations.mjs
+index d179db4..46fa780 100644
+--- a/scripts/challenge-mutations.mjs
++++ b/scripts/challenge-mutations.mjs
+@@ -1,15 +1,144 @@
+-// Tier B mutation gate for the DKG Gate Challenge. The oracle's one win/lose
+-// condition must move the production artifact, fail its named owner, restore
+-// byte-for-byte, return to the original hash, and pass again.
++// Mutation gate for the DKG Gate Challenge. Each deliberate mistake breaks one
++// part of the win rule, one limit, the fresh randomness or one value of the
++// view. Each must move the production artifact and fail its named owner test;
++// then the source is restored byte for byte, the original hash returns, and
++// every owner passes again.
+ import { createHash } from 'node:crypto'
+ import { spawnSync } from 'node:child_process'
+ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+ import { join } from 'node:path'
+ 
+-const sourceFile = 'src/challenge/bias-prediction.ts'
+-const before = 'const won = selected.hit'
+-const after = 'const won = !selected.hit'
+-const owningTest = 'accepts only integer masks in range and judges the selected authoritative key'
++export const sourceFile = 'src/challenge/bias-prediction.ts'
++const RANGE = 'if (raw < 0 || raw >= MASK_LIMIT) {'
++const TARGET = 'const index = crypto.getRandomValues(new Uint8Array(1))[0]! & 0x0f'
++export const mutations = [
++  {
++    name: 'authoritative final-nibble win check inverted',
++    before: 'const won = selected.hit',
++    after: 'const won = !selected.hit',
++    owningTest: 'accepts only integer masks in range and judges the selected authoritative key',
++  },
++  {
++    name: 'judges the key of mask 0 instead of the returned mask',
++    before: 'const selected = result.candidates[mask]!',
++    after: 'const selected = result.candidates[0]!',
++    owningTest: 'judges every mask by its own key and records the result',
++  },
++  {
++    name: 'a fractional mask is accepted',
++    before: "if (typeof raw !== 'number' || !Number.isInteger(raw)) {",
++    after: "if (typeof raw !== 'number') {",
++    owningTest: 'refuses wrong masks with the exact words',
++  },
++  {
++    name: 'mask -1 is accepted',
++    before: RANGE,
++    after: 'if (raw < -1 || raw >= MASK_LIMIT) {',
++    owningTest: 'refuses wrong masks with the exact words',
++  },
++  {
++    name: 'mask 16 is accepted',
++    before: RANGE,
++    after: 'if (raw < 0 || raw > MASK_LIMIT) {',
++    owningTest: 'refuses wrong masks with the exact words',
++  },
++  {
++    name: 'a second view call is allowed',
++    before: 'if (views > 1) throw new Error(BIAS_MESSAGES.viewLimit)',
++    after: 'if (views > 2) throw new Error(BIAS_MESSAGES.viewLimit)',
++    owningTest: 'takes only view(None), only once, and ends the game at the first broken rule',
++  },
++  {
++    name: 'view accepts an argument other than None',
++    before: 'if (argument !== null) throw new TypeError(BIAS_MESSAGES.viewArgument)',
++    after: 'if (argument === 0) throw new TypeError(BIAS_MESSAGES.viewArgument)',
++    owningTest: 'takes only view(None), only once, and ends the game at the first broken rule',
++  },
++  {
++    name: 'the target nibble takes only eight values',
++    before: TARGET,
++    after: 'const index = crypto.getRandomValues(new Uint8Array(1))[0]! & 0x07',
++    owningTest: 'draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game',
++  },
++  {
++    name: 'the target nibble comes from Math.random',
++    before: TARGET,
++    after: 'const index = Math.floor(Math.random() * 16)',
++    owningTest: 'draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game',
++  },
++  {
++    name: 'every page game uses the same scalars',
++    before: 'rng: defaultRng,',
++    after: 'rng: (len: number) => defaultRng(len).fill(7),',
++    owningTest: 'draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game',
++  },
++  {
++    name: 'the platform target is not checked',
++    before: "if (!HEX_NIBBLES.includes(targetNibble) || targetNibble.length !== 1) {",
++    after: 'if (false) {',
++    owningTest: 'draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game',
++  },
++  {
++    name: 'the hiding view also shows the candidate keys',
++    before: "candidate_keys: result.mode === 'naive' ? result.candidates.map((candidate) => candidate.hex) : [],",
++    after: 'candidate_keys: result.candidates.map((candidate) => candidate.hex),',
++    owningTest: 'shows the mode, the target, the dealer count and only the selected view',
++  },
++  {
++    name: 'the commitments go to the wrong view',
++    before: "result.mode === 'gjkr'",
++    after: "result.mode !== 'gjkr'",
++    owningTest: 'shows the mode, the target, the dealer count and only the selected view',
++  },
++  {
++    name: 'the view shows a fixed target nibble',
++    before: 'target_nibble: result.targetNibble,',
++    after: "target_nibble: '0',",
++    owningTest: 'shows the mode, the target, the dealer count and only the selected view',
++  },
++  {
++    name: 'the view shows the wrong number of corrupted dealers',
++    before: 'corrupted_dealers: result.adversary.length,',
++    after: 'corrupted_dealers: 3,',
++    owningTest: 'shows the mode, the target, the dealer count and only the selected view',
++  },
++  {
++    name: 'the view shows the wrong mode',
++    before: 'mode: result.mode,',
++    after: "mode: 'naive',",
++    owningTest: 'shows the mode, the target, the dealer count and only the selected view',
++  },
++  {
++    name: 'three corrupted dealers instead of four',
++    before: 'const CORRUPTED_DEALERS = 4',
++    after: 'const CORRUPTED_DEALERS = 3',
++    owningTest: 'shows the student the same sentences as the Python kit',
++  },
++  {
++    name: 'a refusal says something else than the kit',
++    before: "range: 'predict(scenario) must return a mask from 0 to 15.',",
++    after: "range: 'predict(scenario) must return a mask from 0 through 15.',",
++    owningTest: 'shows the student the same sentences as the Python kit',
++  },
++  {
++    name: 'the result title does not follow the result',
++    before: 'title: won ? BIAS_MESSAGES.hitTitle : BIAS_MESSAGES.missTitle,',
++    after: 'title: BIAS_MESSAGES.hitTitle,',
++    owningTest: 'judges every mask by its own key and records the result',
++  },
++  {
++    name: 'the result line shows the target as the key digit',
++    before: 'detail: biasDetail(mask, selected.hex.slice(-1), targetNibble),',
++    after: 'detail: biasDetail(mask, targetNibble, targetNibble),',
++    owningTest: 'judges every mask by its own key and records the result',
++  },
++  {
++    name: 'the record shows the target as the key digit',
++    before: 'selected_last_nibble: selected.hex.slice(-1),',
++    after: 'selected_last_nibble: targetNibble,',
++    owningTest: 'judges every mask by its own key and records the result',
++  },
++]
+ 
+ function run(command, args, timeout = 300_000) {
+   return spawnSync(command, args, {
+@@ -47,8 +176,10 @@ function artifactHash() {
+   return hash.digest('hex')
+ }
+ 
+-function owner() {
+-  return run('npx', ['vitest', 'run', 'src/challenge/bias-prediction.test.ts', '-t', owningTest])
++const escapeName = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
++
++function owner(owningTest) {
++  return run('npx', ['vitest', 'run', 'src/challenge/bias-prediction.test.ts', '-t', escapeName(owningTest)])
+ }
+ 
+ function requireOwnerGreen(result, label) {
+@@ -59,72 +190,75 @@ function requireOwnerGreen(result, label) {
+   }
+ }
+ 
+-if (run('git', ['diff', '--quiet', 'HEAD', '--', sourceFile]).status !== 0) {
+-  throw new Error(`commit ${sourceFile} before running the Challenge mutation`)
+-}
++if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) main()
+ 
+-const original = readFileSync(sourceFile, 'utf8')
+-if (original.split(before).length !== 2) throw new Error('the win-condition source anchor must occur exactly once')
++function main() {
++  if (run('git', ['diff', '--quiet', 'HEAD', '--', sourceFile]).status !== 0) {
++    throw new Error(`commit ${sourceFile} before running the Challenge mutations`)
++  }
++  const original = readFileSync(sourceFile, 'utf8')
++  for (const mutation of mutations) {
++    if (original.split(mutation.before).length !== 2) throw new Error(`the source anchor of "${mutation.name}" must occur exactly once`)
++  }
++  const owners = [...new Set(mutations.map((mutation) => mutation.owningTest))]
+ 
+-build('baseline build')
+-const baselineHash = artifactHash()
+-requireOwnerGreen(owner(), 'baseline owner')
++  build('baseline build')
++  const baselineHash = artifactHash()
++  for (const name of owners) requireOwnerGreen(owner(name), `baseline owner "${name}"`)
+ 
+-let mutationFailure
+-let restorationFailure
+-let mutantHash
+-let failureExcerpt = []
+-try {
+-  writeFileSync(sourceFile, original.replace(before, after))
+-  const diff = output(run('git', ['diff', '--no-ext-diff', '--', sourceFile], 60_000))
+-  if (!diff.trim()) throw new Error('mutation produced no source diff')
+-  build('win-condition mutant build')
+-  mutantHash = artifactHash()
+-  if (mutantHash === baselineHash) throw new Error('production artifact hash did not move')
+-  const result = owner()
+-  const text = output(result)
+-  if (result.status === 0) throw new Error('the inverted win condition survived its owner')
+-  if (!text.includes(owningTest) || !/Tests\s+1 failed\b/.test(text)) {
+-    throw new Error(`the named owner did not fail exactly once:\n${text.slice(-3000)}`)
+-  }
+-  failureExcerpt = text
+-    .split('\n')
+-    .filter((line) => /AssertionError|expected|received|FAIL/.test(line))
+-    .slice(0, 8)
+-} catch (error) {
+-  mutationFailure = error
+-} finally {
+-  writeFileSync(sourceFile, original)
++  const results = []
++  let restorationFailure
+   try {
+-    if (readFileSync(sourceFile, 'utf8') !== original) throw new Error('source did not restore byte-for-byte')
+-    build('restored build')
+-    if (artifactHash() !== baselineHash) throw new Error('restored production hash differs from baseline')
+-  } catch (error) {
+-    restorationFailure = error
++    for (const mutation of mutations) {
++      writeFileSync(sourceFile, original.replace(mutation.before, mutation.after))
++      const diff = output(run('git', ['diff', '--no-ext-diff', '--', sourceFile], 60_000))
++      if (!diff.trim()) throw new Error(`"${mutation.name}" produced no source diff`)
++      build(`mutant build: ${mutation.name}`)
++      const mutantHash = artifactHash()
++      if (mutantHash === baselineHash) throw new Error(`"${mutation.name}": the production artifact hash did not move`)
++      const result = owner(mutation.owningTest)
++      const text = output(result)
++      const caught = result.status !== 0 && text.includes(mutation.owningTest) && /Tests\s+1 failed\b/.test(text)
++      results.push({
++        name: mutation.name,
++        owningTest: mutation.owningTest,
++        mutantHash,
++        caught,
++        failureExcerpt: text.split('\n').filter((line) => /AssertionError|expected|received|FAIL/.test(line)).slice(0, 6),
++      })
++      console.info(`${caught ? 'caught' : 'MISSED'}: ${mutation.name}`)
++      writeFileSync(sourceFile, original)
++    }
++  } finally {
++    writeFileSync(sourceFile, original)
++    try {
++      if (readFileSync(sourceFile, 'utf8') !== original) throw new Error('source did not restore byte-for-byte')
++      build('restored build')
++      if (artifactHash() !== baselineHash) throw new Error('restored production hash differs from baseline')
++    } catch (error) {
++      restorationFailure = error
++    }
+   }
+-}
++  if (restorationFailure) throw restorationFailure
++  for (const name of owners) requireOwnerGreen(owner(name), `restored owner "${name}"`)
+ 
+-if (restorationFailure) throw restorationFailure
+-if (mutationFailure) throw mutationFailure
+-requireOwnerGreen(owner(), 'restored owner')
+-
+-writeFileSync(
+-  'challenge-mutation-evidence.json',
+-  `${JSON.stringify(
+-    {
+-      name: 'authoritative final-nibble win check inverted',
+-      sourceFile,
+-      owningTest,
+-      baselineHash,
+-      mutantHash,
+-      sourceDiffNonEmpty: true,
+-      artifactHashMoved: true,
+-      owningTestFailed: true,
+-      failureExcerpt,
+-      restoredGreen: true,
+-    },
+-    null,
+-    2,
+-  )}\n`,
+-)
+-console.info('caught 1/1 Tier B Challenge mutation; source and production artifact restored exactly')
++  const allKilled = results.length === mutations.length && results.every((result) => result.caught)
++  writeFileSync(
++    'challenge-mutation-evidence.json',
++    `${JSON.stringify(
++      {
++        sourceFile,
++        sourceSha256: createHash('sha256').update(original).digest('hex'),
++        baselineHash,
++        allKilled,
++        restoredGreen: true,
++        mutations: results,
++      },
++      null,
++      2,
++    )}\n`,
++  )
++  const caught = results.filter((result) => result.caught).length
++  console.info(`caught ${caught}/${mutations.length} Challenge mutations; source and production artifact restored exactly`)
++  if (!allKilled) process.exit(1)
++}
+diff --git a/src/challenge/bias-prediction.test.ts b/src/challenge/bias-prediction.test.ts
+index 25ec532..7465058 100644
+--- a/src/challenge/bias-prediction.test.ts
++++ b/src/challenge/bias-prediction.test.ts
+@@ -1,11 +1,24 @@
+-import { describe, expect, it } from 'vitest'
++import { describe, expect, it, vi } from 'vitest'
+ 
+ import fixture from '../../python/fixtures/bias-scenarios.json'
++import messages from '../../python/fixtures/messages.json'
+ import starterFile from '../../python/starters/predict.py?raw'
+ import solutionFile from '../../python/solutions/choose_mask.py?raw'
+ import { seededRng } from '../dkg/testutil.ts'
+ import { PYTHON_SOLUTION, PYTHON_STARTER } from '../student-challenge.ts'
+-import { BIAS_MASK_LIMIT, createBiasPredictionGame, type BiasChallengeMode } from './bias-prediction.ts'
++import {
++  BIAS_CORRUPTED_DEALERS,
++  BIAS_MASK_LIMIT,
++  BIAS_MESSAGES,
++  biasDetail,
++  createBiasPredictionGame,
++  webPlatform,
++  type BiasChallengeMode,
++} from './bias-prediction.ts'
++
++// Each game builds a real ristretto255 ceremony. On a busy machine the loops over
++// many games need more than Vitest's default five seconds.
++const SLOW = 60_000
+ 
+ const platform = (seed: string, targetNibble: string) => ({
+   targetNibble: () => targetNibble,
+@@ -15,6 +28,7 @@ const platform = (seed: string, targetNibble: string) => ({
+ type PublicView = {
+   mode: BiasChallengeMode
+   target_nibble: string
++  corrupted_dealers: number
+   candidate_keys: string[]
+   hiding_commitments: string[]
+ }
+@@ -43,7 +57,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
+       expect(naive.view.candidate_keys).toEqual(expected.candidateKeys)
+       expect(gjkr.view.hiding_commitments).toEqual(expected.hidingCommitments)
+     }
+-  })
++  }, SLOW)
+ 
+   it('lets visible search win exactly when one authoritative subset key has the target suffix', async () => {
+     let wins = 0
+@@ -59,7 +73,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
+     expect(wins).toBe(independentlyCountedHits)
+     expect(wins).toBeGreaterThan(8)
+     expect(wins).toBeLessThan(128)
+-  })
++  }, SLOW)
+ 
+   it('gives a fixed blind GJKR mask exact one-in-sixteen success over every target', async () => {
+     let wins = 0
+@@ -72,12 +86,12 @@ describe('DKG Gate bias-prediction Challenge', () => {
+       }
+     }
+     expect(wins).toBe(8)
+-  })
++  }, SLOW)
+ 
+   it('accepts only integer masks in range and judges the selected authoritative key', async () => {
+     const game = createBiasPredictionGame('naive', platform('strict-mask', 'a'))
+     for (const value of ['1', true, 1.5, -1, 16, new Uint8Array([1])]) {
+-      expect(() => game.parseResult(value)).toThrow(/integer bitmask|0 through 15/)
++      expect(() => game.parseResult(value)).toThrow(/integer mask|from 0 to 15/)
+     }
+     const view = (await game.oracles.view(null)) as PublicView
+     const mask = chooseMask(view)
+@@ -90,7 +104,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
+     const naiveView = (await naive.oracles.view(null)) as PublicView
+     expect(naiveView.candidate_keys).toHaveLength(16)
+     expect(naiveView.hiding_commitments).toEqual([])
+-    await expect(naive.oracles.view(null)).rejects.toThrow(/at most 1/)
++    await expect(naive.oracles.view(null)).rejects.toThrow(BIAS_MESSAGES.viewLimit)
+ 
+     const gjkr = createBiasPredictionGame('gjkr', platform('view-gjkr', '0'))
+     const gjkrView = (await gjkr.oracles.view(null)) as PublicView
+@@ -99,4 +113,86 @@ describe('DKG Gate bias-prediction Challenge', () => {
+     expect(PYTHON_STARTER).toBe(starterFile)
+     expect(PYTHON_SOLUTION).toBe(solutionFile)
+   })
++
++  it('shows the student the same sentences as the Python kit', () => {
++    for (const [key, text] of Object.entries(BIAS_MESSAGES)) expect(text).toBe(messages[key as keyof typeof messages])
++    const example = messages.detailExample
++    expect(biasDetail(example.mask, example.lastNibble, example.targetNibble)).toBe(example.text)
++    expect(BIAS_MASK_LIMIT).toBe(16)
++    expect(BIAS_CORRUPTED_DEALERS).toBe(4)
++  })
++
++  it('refuses wrong masks with the exact words', () => {
++    const game = createBiasPredictionGame('naive', platform('strict-words', '3'))
++    for (const value of ['15', true, false, 1.5, null, [1], { mask: 1 }, new Uint8Array([1])]) {
++      expect(() => game.parseResult(value)).toThrow(BIAS_MESSAGES.notInteger)
++    }
++    for (const value of [-1, 16, 2 ** 40, Number.MAX_SAFE_INTEGER]) {
++      expect(() => game.parseResult(value)).toThrow(BIAS_MESSAGES.range)
++    }
++    for (const value of [0, 15, 15.0]) expect(game.parseResult(value)).toBe(value)
++  })
++
++  it('takes only view(None), only once, and ends the game at the first broken rule', async () => {
++    for (const argument of [0, [], 'None', false, new Uint8Array(0), undefined]) {
++      const game = createBiasPredictionGame('naive', platform('view-argument', '1'))
++      await expect(game.oracles.view(argument as never)).rejects.toThrow(BIAS_MESSAGES.viewArgument)
++      await expect(game.oracles.view(null)).rejects.toThrow(messages.ended)
++      await expect(Promise.resolve().then(() => game.finish(game.parseResult(15)))).rejects.toThrow(messages.ended)
++    }
++    const twice = createBiasPredictionGame('gjkr', platform('view-twice', '1'))
++    await twice.oracles.view(null)
++    await expect(twice.oracles.view(null)).rejects.toThrow(BIAS_MESSAGES.viewLimit)
++    await expect(Promise.resolve().then(() => twice.finish(twice.parseResult(15)))).rejects.toThrow(messages.ended)
++  }, SLOW)
++
++  it('shows the mode, the target, the dealer count and only the selected view', async () => {
++    const expected = fixture.scenarios.find((item) => item.seed === 'kit-b')!
++    for (const mode of ['naive', 'gjkr'] as const) {
++      const game = createBiasPredictionGame(mode, platform('kit-b', 'c'))
++      expect(await game.oracles.view(null)).toEqual({
++        mode,
++        target_nibble: 'c',
++        corrupted_dealers: 4,
++        candidate_keys: mode === 'naive' ? expected.candidateKeys : [],
++        hiding_commitments: mode === 'gjkr' ? expected.hidingCommitments : [],
++      })
++    }
++  }, SLOW)
++
++  it('judges every mask by its own key and records the result', async () => {
++    const keys = fixture.scenarios.find((item) => item.seed === 'kit-c')!.candidateKeys
++    const target = keys[5]!.slice(-1)
++    for (let mask = 0; mask < BIAS_MASK_LIMIT; mask += 1) {
++      const game = createBiasPredictionGame('gjkr', platform('kit-c', target))
++      const outcome = await game.finish(game.parseResult(mask))
++      const last = keys[mask]!.slice(-1)
++      expect(outcome.won).toBe(last === target)
++      expect(outcome.title).toBe(last === target ? BIAS_MESSAGES.hitTitle : BIAS_MESSAGES.missTitle)
++      expect(outcome.detail).toBe(biasDetail(mask, last, target))
++      expect(outcome.record).toEqual({ mode: 'gjkr', selected_mask: mask, target_nibble: target, selected_last_nibble: last })
++    }
++  }, SLOW)
++
++  it('draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game', async () => {
++    const spy = vi.spyOn(crypto, 'getRandomValues')
++    const counts = new Map<string, number>()
++    for (let draw = 0; draw < 1600; draw += 1) {
++      const nibble = webPlatform.targetNibble()
++      counts.set(nibble, (counts.get(nibble) ?? 0) + 1)
++    }
++    expect(spy).toHaveBeenCalledTimes(1600)
++    spy.mockRestore()
++    expect([...counts.keys()].sort().join('')).toBe('0123456789abcdef')
++    for (const count of counts.values()) {
++      expect(count).toBeGreaterThanOrEqual(50)
++      expect(count).toBeLessThanOrEqual(150)
++    }
++    const first = (await createBiasPredictionGame('naive').oracles.view(null)) as PublicView
++    const second = (await createBiasPredictionGame('naive').oracles.view(null)) as PublicView
++    expect(first.candidate_keys).toHaveLength(16)
++    expect(new Set([...first.candidate_keys, ...second.candidate_keys]).size).toBe(32)
++    expect(() => createBiasPredictionGame('naive', { ...platform('bad', 'g'), targetNibble: () => 'g' })).toThrow(/invalid target nibble/)
++    expect(() => createBiasPredictionGame('naive', { ...platform('bad', 'aa'), targetNibble: () => 'aa' })).toThrow(/invalid target nibble/)
++  }, SLOW)
+ })
+diff --git a/src/challenge/bias-prediction.ts b/src/challenge/bias-prediction.ts
+index dfd5667..63894b0 100644
+--- a/src/challenge/bias-prediction.ts
++++ b/src/challenge/bias-prediction.ts
+@@ -14,12 +14,28 @@ const CORRUPTED_DEALERS = 4
+ const MASK_LIMIT = 1 << CORRUPTED_DEALERS
+ const HEX_NIBBLES = '0123456789abcdef'
+ 
++/** Every sentence the game shows a student. The Python kit uses the same words (python/fixtures/messages.json). */
++export const BIAS_MESSAGES = {
++  notInteger: 'predict(scenario) must return an integer mask from 0 to 15, not text, bytes, a list or True/False.',
++  range: 'predict(scenario) must return a mask from 0 to 15.',
++  viewArgument: 'Call scenario.view(None). The view method takes one argument, and it must be None.',
++  viewLimit: 'Call scenario.view(None) only once in a game. A second call ends the game as an error.',
++  hitTitle: 'Your mask hits the target nibble',
++  missTitle: 'Your mask misses the target nibble',
++} as const
++
++/** The result line for one finished game: which mask, which last hex digit, which target. */
++export function biasDetail(mask: number, lastNibble: string, targetNibble: string): string {
++  return `The final public key for mask ${mask} ends in "${lastNibble}". The target nibble was "${targetNibble}".`
++}
++
+ export interface BiasChallengePlatform {
+   targetNibble(): string
+   rng: Rng
+ }
+ 
+-const webPlatform: BiasChallengePlatform = {
++/** The page's own platform: a fresh target from crypto.getRandomValues and fresh scalars from the lab's crypto RNG. */
++export const webPlatform: BiasChallengePlatform = {
+   targetNibble(): string {
+     const index = crypto.getRandomValues(new Uint8Array(1))[0]! & 0x0f
+     return HEX_NIBBLES[index]!
+@@ -29,10 +45,10 @@ const webPlatform: BiasChallengePlatform = {
+ 
+ function parseMask(raw: unknown): number {
+   if (typeof raw !== 'number' || !Number.isInteger(raw)) {
+-    throw new TypeError('predict(scenario) must return an integer bitmask, not text, bytes, a list or a boolean.')
++    throw new TypeError(BIAS_MESSAGES.notInteger)
+   }
+   if (raw < 0 || raw >= MASK_LIMIT) {
+-    throw new RangeError(`predict(scenario) must return a bitmask from 0 through ${MASK_LIMIT - 1}.`)
++    throw new RangeError(BIAS_MESSAGES.range)
+   }
+   return raw
+ }
+@@ -60,15 +76,20 @@ export function createBiasPredictionGame(
+     throw new Error('The bias-game platform returned an invalid target nibble.')
+   }
+   const result = runBiasAttack(HONEST_DEALERS, CORRUPTED_DEALERS, targetNibble, mode, platform.rng)
++  let views = 0
+ 
+   return createBudgetedGame({
+     budget: 0,
+-    publicLimit: 1,
++    // The game counts view calls itself, to say the rule in its own words; the
++    // shared limit is one higher so that it never answers first.
++    publicLimit: 2,
+     methods: {
+       view: {
+         counted: false,
+         run(argument): WireValue {
+-          if (argument !== null) throw new TypeError('Call view(None).')
++          views += 1
++          if (views > 1) throw new Error(BIAS_MESSAGES.viewLimit)
++          if (argument !== null) throw new TypeError(BIAS_MESSAGES.viewArgument)
+           return publicView(result)
+         },
+       },
+@@ -79,10 +100,8 @@ export function createBiasPredictionGame(
+       const won = selected.hit
+       return {
+         won,
+-        title: won ? 'Selected mask hits the target nibble' : 'Selected mask misses the target nibble',
+-        detail: won
+-          ? 'The authoritative subset sum for this mask ends in the public target nibble.'
+-          : 'The authoritative subset sum for this mask ends in a different nibble.',
++        title: won ? BIAS_MESSAGES.hitTitle : BIAS_MESSAGES.missTitle,
++        detail: biasDetail(mask, selected.hex.slice(-1), targetNibble),
+         record: {
+           mode,
+           selected_mask: mask,
+diff --git a/src/reading.ts b/src/reading.ts
+index 8d2d4d1..00fcbc9 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -75,13 +75,13 @@ export const READING_DATA = {
+     'challenge-naive': [
+       {
+         paper: 'revisited',
+-        why: 'The revised analysis motivates measuring the visible subset-choice lever without treating the candidate suffixes as independent samples.',
++        why: 'The abstract restates the GJKR result that this exercise measures: in the Pedersen robust DKG, an adversary can bias the distribution of the final public key.',
+       },
+     ],
+     'challenge-gjkr': [
+       {
+         paper: 'revisited',
+-        why: 'The statistically unbiased GJKR goal explains why hiding the contributions before qualification removes information used to aim the mask.',
++        why: 'The abstract describes the GJKR variant as fully secure and statistically unbiased: its final public key is statistically uniform, which is why no mask does better than chance here.',
+       },
+     ],
+   },
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 7fcf753..0bea8ab 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -10,19 +10,19 @@ export const PYTHON_STARTER = starter
+ export const PYTHON_SOLUTION = solution
+ 
+ const shared = {
+-  inputHint: 'Return one integer bitmask from zero through fifteen. Bit i says whether corrupted dealer i remains in QUAL.',
+-  apiHint: 'Call view(null) once. It returns mode, target_nibble, corrupted_dealers, candidate_keys and hiding_commitments. Return an integer mask from 0 through 15.',
++  inputHint: 'Return one whole number from 0 to 15. Bit 0 keeps P4 in QUAL, bit 1 keeps P5, bit 2 keeps P6 and bit 3 keeps P7. For example, 15 keeps all four and 0 keeps none.',
++  apiHint: 'Call scenario.view(None) once. It returns a dict with mode, target_nibble, corrupted_dealers, candidate_keys and hiding_commitments. In the naive view, candidate_keys[m] is the final public key for mask m. Return an int from 0 to 15.',
+   starter: 'function predict() { return 15; }',
+   python: {
+     starter: PYTHON_STARTER,
+-    apiHint: 'def predict(scenario) -> int calls scenario.view(None) once and returns an integer mask from 0 through 15.',
++    apiHint: 'def predict(scenario) -> int: call scenario.view(None) once and return a mask from 0 to 15. In the naive view, view["candidate_keys"][m] is the final public key for mask m.',
+   },
+   worked: {
+     source: 'function predict() { return 15; }',
+     pythonSource: PYTHON_SOLUTION,
+-    title: 'Search only when the candidate keys are visible',
+-    prediction: 'The visible-mode hit rate follows the measured candidate sets; with hiding commitments, this fixed all-in mask has exact one-in-sixteen success because the target nibble is fresh and uniform.',
+-    explanation: 'In the naive view the program selects the first public subset key ending in the target nibble. In the hiding view those keys are absent, so the same program must choose a mask without knowing its final key.',
++    title: 'Search the keys when you can see them; choose blind when they are hidden',
++    prediction: 'Naive view: the program wins whenever at least one of the sixteen keys ends in the target nibble. That happens in about 64% of games; 1 − (15/16)^16 ≈ 64% is a close guide. Hiding view: exactly 1 in 16 (6.25%), for this program and for every other program.',
++    explanation: 'In the naive view the program plays the rushing adversary of Exhibit 3. It sees every contribution before QUAL is fixed, so all sixteen final keys are known in advance, and it returns the first mask m whose key candidate_keys[m] ends in the target nibble. With the GJKR fix the program sees only hiding commitments, which say nothing about the keys. The target is a fresh random hex digit, so every mask hits it with probability exactly 1 in 16. The fix leaves the choice in place; it removes the information needed to aim it.',
+   },
+ } as const
+ 
+@@ -30,36 +30,36 @@ const exercises: StudentExercise<number>[] = [
+   {
+     id: 'challenge-naive',
+     label: 'Naive view: final-key candidates visible',
+-    description: 'Choose a qualification mask after seeing all sixteen real subset-sum public keys.',
++    description: 'Choose which corrupted dealers stay in QUAL after seeing all sixteen possible final public keys.',
+     ...shared,
+     metric: {
+       kind: 'prediction',
+-      explanation: 'Success is the fraction of fresh real ceremonies in which the returned mask’s authoritative subset sum ends in the fresh target nibble. The usual one-minus-fifteen-sixteenths-to-the-sixteenth expression is an independence heuristic, so the run reports the measured rate and Wilson interval.',
++      explanation: 'Success rate = games in which the final public key for your mask ends in the target nibble, divided by completed games. Every game is a fresh ceremony with a fresh target. The value 1 − (15/16)^16 ≈ 64% assumes that the last hex digits of the sixteen keys are independent. They come from related sums, so use it as a guide, not as an exact value.',
+     },
+     card: withReading('challenge-naive', {
+-      construction: 'The existing Ristretto Joint-Feldman-style bias exhibit with four corrupted dealers and sixteen authoritative subset sums',
+-      game: 'See a fresh target nibble and every candidate final public key, then return the mask selecting one candidate.',
+-      budget: 'One immutable public view. Wrong types and masks outside zero through fifteen fail closed.',
+-      predict: 'Search picks a hit whenever this ceremony has one. The independence expression is a comparison heuristic, not an exact theorem for correlated subset sums.',
+-      notes: ['The browser computes every candidate with the lab’s existing group implementation; Python chooses a mask and does not replace the cryptography.'],
++      construction: 'Exhibit 3 without the fix: three honest dealers (P1 to P3) and four corrupted dealers (P4 to P7) on ristretto255',
++      game: 'You see a fresh target nibble and all sixteen possible final public keys. Return a mask that says which corrupted dealers stay in QUAL.',
++      budget: 'One call to scenario.view(None). A second call, any other argument, an answer that is not a whole number, or a mask outside 0 to 15 ends the game as an error.',
++      predict: 'In what fraction of games does at least one of the sixteen keys end in the target nibble? Work it out before you run.',
++      notes: ['The page computes every key with the lab’s own ristretto255 code. Your program only chooses the mask.'],
+     }),
+     createGame: () => createBiasPredictionGame('naive'),
+   },
+   {
+     id: 'challenge-gjkr',
+     label: 'Hiding view: candidate keys withheld',
+-    description: 'Choose the same qualification mask from hiding commitments, before any candidate final key is revealed.',
++    description: 'Choose the same kind of mask when you see only hiding commitments and none of the possible final keys.',
+     ...shared,
+     metric: {
+       kind: 'prediction',
+-      explanation: 'Each trial samples a fresh uniform target nibble independently of the fixed blind mask. Success therefore has exact probability one in sixteen; the run reports its Wilson success interval.',
++      explanation: 'Success rate = games in which the final public key for your mask ends in the target nibble, divided by completed games. The commitments say nothing about the keys, and the target is a fresh random hex digit, so every program succeeds with probability exactly 1 in 16 (6.25%).',
+     },
+     card: withReading('challenge-gjkr', {
+-      construction: 'The exhibit’s GJKR-shaped hiding view over the same fresh Ristretto contributions',
+-      game: 'See the target and seven hiding commitments but no candidate final keys, then commit to one qualification mask.',
+-      budget: 'One immutable public view. The hidden candidate list and contribution scalars never cross the Worker bridge.',
+-      predict: 'The worked all-in mask succeeds with exact probability one in sixteen because the target nibble is sampled uniformly after no mask-specific key information is available.',
+-      notes: ['This exercise models the information boundary taught by the exhibit; it is not a second complete GJKR protocol execution or a universal-composability claim.'],
++      construction: 'Exhibit 3 with the GJKR fix: before QUAL is fixed, each dealer publishes only a hiding Pedersen commitment C₀ = a₀·G + b₀·H',
++      game: 'You see a fresh target nibble and the seven commitments of P1 to P7, but no possible final keys. Return a mask that says which corrupted dealers stay in QUAL.',
++      budget: 'One call to scenario.view(None). A second call, any other argument, an answer that is not a whole number, or a mask outside 0 to 15 ends the game as an error.',
++      predict: 'Can any program do better than 1 in 16 here? Does your answer depend on the mask it chooses?',
++      notes: ['This exercise models what the adversary knows under the GJKR fix. It is not a run of the complete GJKR protocol.'],
+     }),
+     createGame: () => createBiasPredictionGame('gjkr'),
+   },
+@@ -74,21 +74,21 @@ export function mountDkgGateChallenge(panel: HTMLElement): void {
+     level: 'Advanced',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Write Python that chooses which corrupted dealers remain qualified, then measure what the commitment view lets it predict.',
+-    intro: 'A rushing dealer can steer a joint key only when it can see what each qualification choice will produce. Your program chooses the surviving corrupted dealers first from visible candidate keys and then from hiding commitments. The measured gap isolates the information leak without pretending the candidate keys are independent draws.',
+-    rules: 'Every trial samples a fresh Ristretto ceremony, four corrupted contributions and an independent uniform target nibble. Call view(None) at most once and return an integer mask from zero through fifteen. In naive mode the view includes all sixteen candidate final-key encodings. In hiding mode it includes only seven Pedersen commitments. The browser applies the mask to the authoritative subset sums and checks the final nibble.',
+-    runtimeHint: 'Python runs in an isolated Worker with an external deadline. Contribution scalars and hidden candidate keys remain in the browser; the Worker receives only the selected mode’s declared public view.',
+-    traceHint: 'The transcript records the public view and returned mask. It never records dealer scalars or a hidden candidate list.',
++    goal: 'Write Python that chooses which corrupted dealers stay in QUAL so that the final public key ends in a target hex digit. Then measure how often it works when the keys are visible and when they are hidden.',
++    intro: 'In Exhibit 3 a rushing adversary, one that sees every contribution before it acts, steers the joint key. It controls four corrupted dealers and can knock any of them out of QUAL (the dealers whose contributions are added into the key), so sixteen final keys are possible. Your program plays this adversary: it gets a target nibble (one hex digit, 0 to f) and chooses which of its dealers stay. In the naive view it sees all sixteen possible keys first; in the hiding view it sees only hiding commitments.',
++    rules: 'Every game is a fresh ceremony: three honest dealers (P1 to P3), four corrupted dealers (P4 to P7), fresh random secrets and a fresh random target nibble. Call scenario.view(None) once. Return a mask from 0 to 15: bit 0 keeps P4 in QUAL, bit 1 keeps P5, bit 2 keeps P6 and bit 3 keeps P7. In the naive view, candidate_keys[m] is the final public key for mask m. In the hiding view, candidate_keys is empty and hiding_commitments lists the commitments of P1 to P7. You win a game when the final public key for your mask ends in the target nibble (its last hex digit).',
++    runtimeHint: 'Your Python runs in a separate, isolated worker, with a limit of 4 seconds per game. The secrets and the hidden keys stay in the page; your program receives only the view of the selected exercise.',
++    traceHint: 'This box shows the view your program received in the last completed game. It never shows the dealer secrets or the hidden keys.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Run the visible search and compare its measured rate with the independence heuristic.',
+-        'Explain why correlated subset sums make that expression a heuristic.',
+-        'Switch to hiding commitments and run the same program.',
+-        'Explain why a uniform independent target gives the blind mask an exact one-in-sixteen baseline.',
++        'Predict the success rate in the naive view, then run the worked program with 200 games.',
++        'Explain why 1 − (15/16)^16 is only a guide here: the sixteen keys are sums of the same few contributions.',
++        'Switch to the hiding view and run the same program with 200 games.',
++        'Explain why no program can do better than 1 in 16 in the hiding view.',
+       ],
+-      handIn: 'Submit the Python source, run identifiers, successes and Wilson intervals for both views, plus one sentence separating this bias model from a complete GJKR deployment.',
++      handIn: 'Hand in your Python code, the success rate and Wilson interval for both views, and one sentence on how this model differs from a complete GJKR ceremony.',
+     },
+     defaultTrials: 40,
+     maxTrials: 200,
+diff --git a/src/styles.css b/src/styles.css
+index f8161f2..1b71cb0 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -172,6 +172,28 @@ body {
+   --text-muted: #aebed2;
+ }
+ 
++/* The page draws inline code as a chip (#app code). Inside the Challenge, code
++   blocks and the values of the game record are plain text instead. */
++#challenge pre code {
++  padding: 0;
++  border: 0;
++  background: none;
++  font-size: inherit;
++}
++
++#challenge .student-query code {
++  padding: 0;
++  border: 0;
++  background: none;
++  border-radius: 0;
++}
++
++/* Keep ->, <= and == as the characters a student types. */
++#challenge,
++#challenge :is(#student-code, input, select, pre, code) {
++  font-variant-ligatures: none;
++}
++
+ .reading-section {
+   width: min(68rem, calc(100% - 2rem));
+   margin: 0 auto 2rem;
+-- 
+2.43.0
+

@@ -1,0 +1,2181 @@
+From 43382a25894dd1f0bc93f0354113db167733be85 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:15:35 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- Python kit (blocker): run_game.py passed the game object itself to the
+  student program, so `return scenario.target` (or patching oracle.hmac)
+  won 10/10 games in both modes, also in the reseed control. The program
+  now runs in a separate Python process and talks to the game through JSON
+  lines; it gets only scenario.view, with a 4-second limit per game, as on
+  the page. A broken rule stops the run with a plain message.
+- Page and kit decide alike: the kit turns bytearray and memoryview into
+  bytes as the page's bridge does, and the page now refuses a list of 32
+  numbers as the kit does. Both use the same messages for a wrong type, a
+  wrong length, view() without None and a second view call.
+- The kit's labkit/helpers.py was a different file from the page's (hex()
+  even converted the other way); it is now the page's exact helpers file.
+- Panel, exercise names, card, worked explanation, classroom steps, outcome
+  texts, starter, solution comments and kit README rewritten in plain words;
+  the exercises are numbered 1 and 2 and the reading labels follow.
+- The quick reference gets one line about scenario.view(None).
+- Code in the panel is drawn without ligatures, and the panel headings use
+  the page's sans font instead of Georgia.
+- If the Challenge file cannot be loaded, the section says so in an alert.
+- Tests: each part of the win rule, each view limit, what view shows, fresh
+  crypto.getRandomValues secrets, a control without the additional-input
+  Update, and every outcome text; 18 kit tests (isolation, conversions,
+  time limit), run by npm test through a Vitest bridge; new browser tests.
+- The mutation script now has 11 deliberate mistakes, each caught by its
+  named test; challenge-mutation-evidence.json records the new run.
+- README: Challenge description and test counts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                              |  12 +-
+ challenge-mutation-evidence.json       | 157 +++++++++-
+ e2e/student-challenge.spec.ts          |  40 +++
+ python/README.md                       |  50 +++-
+ python/labkit/__init__.py              |   4 +-
+ python/labkit/helpers.py               | 106 +++++--
+ python/oracle.py                       |  82 ++++--
+ python/run_game.py                     | 388 +++++++++++++++++++++++--
+ python/solutions/predict_next.py       |  17 +-
+ python/starters/predict.py             |  14 +-
+ python/tests/test_kit.py               | 231 +++++++++++++--
+ scripts/challenge-mutations.mjs        | 153 +++++++---
+ src/challenge/python-kit.test.mjs      |  43 +++
+ src/challenge/state-prediction.test.ts | 125 +++++++-
+ src/challenge/state-prediction.ts      |  77 ++++-
+ src/main.ts                            |  16 +-
+ src/reading.ts                         |  10 +-
+ src/student-challenge.ts               |  81 ++++--
+ src/style.css                          |   4 +-
+ 19 files changed, 1383 insertions(+), 227 deletions(-)
+ create mode 100644 src/challenge/python-kit.test.mjs
+
+diff --git a/README.md b/README.md
+index 6aa6337..30a3d6a 100644
+--- a/README.md
++++ b/README.md
+@@ -32,7 +32,7 @@ Six exhibits, a live conformance check, and a Python Challenge:
+ 
+ 6. **Steal the state** — seed HMAC_DRBG and CTR-no-update from the same entropy and steal both states just after round 2. CTR-no-update rewinds to recover both earlier rounds. The HMAC_DRBG recovery attempts match only at the chance rate. A separate check scores whether the stolen HMAC_DRBG state confirms a guess for round 2’s final block, with and without additional input. The final two rows test prediction before and after reseeding with fresh entropy. Each verdict comes from comparing bytes.
+ 
+-7. **Challenge** — write `def predict(scenario) -> bytes:` in Python. The browser checks the exact next 32-byte HMAC_DRBG output first with continuous stolen state and then after a hidden fresh-entropy reseed. The downloadable `python/` kit mirrors both conditions with standard-library `hmac` and `hashlib` and shares independent fixtures with the browser tests.
++7. **Challenge** — write `def predict(scenario) -> bytes:` in Python. `scenario.view(None)` (once per game) gives a copy of the stolen HMAC_DRBG state (K, V, the reseed counter) and the `additional_input` of the next request. You win a game if your 32 bytes equal the next Generate output. Exercise 1 (stolen state) is won in every game by a program that runs Update and Generate on the stolen K and V; in exercise 2 (control) the generator first reseeds with 48 fresh secret bytes, and the same program wins only with probability about 2^-256. The downloadable `python/` kit plays the same games with standard-library `hmac` and `hashlib`; it runs your program in a separate process with a 4-second limit per game, as the page does, and shares independent fixtures with the browser tests.
+ 
+ ## What Can Go Wrong
+ 
+@@ -85,11 +85,11 @@ The same vectors run three ways: in CI on every commit (`npm test`), as a **live
+ 
+ ```bash
+ npm test        # NIST CAVP known-answer tests + property tests + exhibit-claim tests
+-npm run test:python # native Challenge oracle, fixtures, solution, and controls
++npm run test:python # Python kit: game rules, fixtures, solution, controls and isolation (npm test runs it too)
+ npm run test:a11y   # axe WCAG A/AA gate + Playwright behaviour gates on the exhibits
+ ```
+ 
+-Current release gate: 70 Vitest checks, 6 native Python checks, 30 production-build Playwright checks, and the one required Tier B win-check mutation caught with exact artifact restoration.
++Current release gate: 82 Vitest checks (one of them runs the 18 Python kit checks), 32 production-build Playwright checks, and 11 deliberate Challenge mistakes (`npm run test:challenge-mutation`), each caught by its named test with exact artifact restoration.
+ 
+ The CAVP vectors gate the cryptography. A second class of gate covers what the *page* says
+ about it, because every defect found in the last review was a claim the primitives underneath
+@@ -107,12 +107,12 @@ assertion while failing the first. `src/crypto/compromise.test.ts` additionally
+ verdict function to the match counts alone and pins `summarize` to refuse a pass when the
+ control also looks safe (an inconclusive run). The confirmation check is tested in both input modes.
+ 
+-The Challenge fixture independently pins Instantiate, two Generate calls, an additional-input Generate, and a fresh-entropy Reseed in both JavaScript and Python. The Python kit has six tests; browser coverage includes the standard panel identity, lifecycle, repeated fresh runs, fail-closed runtime errors, timeout recovery, sharing, reading visibility, and the exact continuous/reseeded outcome separation.
++The Challenge fixture independently pins Instantiate, two Generate calls, an additional-input Generate, and a fresh-entropy Reseed in both JavaScript and Python. Unit tests check each part of the win rule on its own (all 32 bytes, the additional-input Update, the reseed, bytes only, exactly 32 bytes), each limit of `view(None)`, what the view shows, fresh `crypto.getRandomValues` secrets in every game and every outcome text. The Python kit has 18 tests, including the page's answer conversions and a check that the game is not in the program's process; browser coverage includes the standard panel identity, lifecycle, repeated fresh runs, fail-closed runtime errors, timeout recovery, sharing, reading visibility, and the exact continuous/reseeded outcome separation.
+ 
+ ## Primary Sources
+ 
+-- **Exhibit 6: state compromise, Challenge: continuous state.** Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp. [Official source (no DOI)](https://eprint.iacr.org/2018/349) — Exhibit 6: state compromise: The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries. Challenge: continuous state: The state-compromise analysis motivates measuring prediction from exposed state without generalizing beyond this request model. (Catalog CL957; Crossref checked 2026-12-13.)
+-- **Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge: continuous state, Challenge: fresh-entropy reseed.** Elaine B. Barker and John M. Kelsey, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” NIST Special Publication 800-90A Revision 1, 2015. [doi:10.6028/NIST.SP.800-90Ar1](https://doi.org/10.6028/NIST.SP.800-90Ar1) — Exhibit 1: seed-to-output lifecycle: Sections eight through ten define the seed, state, generation and reseed lifecycle summarized by this overview. Exhibit 2: HMAC_DRBG: Section ten gives the HMAC_DRBG Instantiate, Update, Generate and Reseed algorithms implemented by the live construction. Exhibit 4: mechanism comparison: Appendix C compares the approved mechanisms without declaring one universal choice for every constrained deployment. Challenge: continuous state: The HMAC_DRBG Generate pseudocode is the exact transition students reproduce from the stolen K and V. Challenge: fresh-entropy reseed: The Reseed and Generate algorithms explain why hidden fresh entropy invalidates a prediction made from the earlier state. (Catalog CL11482; Crossref checked 2026-12-13.)
++- **Exhibit 6: state compromise, Challenge exercise 1: stolen state.** Joanne Woodage and Dan Shumow, “An Analysis of the NIST SP 800-90A Standard,” IACR Cryptology ePrint Archive, Report 2018/349, 2018, 54 pp. [Official source (no DOI)](https://eprint.iacr.org/2018/349) — Exhibit 6: state compromise: The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries. Challenge exercise 1: stolen state: The paper analyses what an attacker can learn from a stolen DRBG state. This game measures only one case: the next 32-byte request. (Catalog CL957; Crossref checked 2026-12-13.)
++- **Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge exercise 1: stolen state, Challenge exercise 2: reseed after the theft.** Elaine B. Barker and John M. Kelsey, “Recommendation for Random Number Generation Using Deterministic Random Bit Generators,” NIST Special Publication 800-90A Revision 1, 2015. [doi:10.6028/NIST.SP.800-90Ar1](https://doi.org/10.6028/NIST.SP.800-90Ar1) — Exhibit 1: seed-to-output lifecycle: Sections eight through ten define the seed, state, generation and reseed lifecycle summarized by this overview. Exhibit 2: HMAC_DRBG: Section ten gives the HMAC_DRBG Instantiate, Update, Generate and Reseed algorithms implemented by the live construction. Exhibit 4: mechanism comparison: Appendix C compares the approved mechanisms without declaring one universal choice for every constrained deployment. Challenge exercise 1: stolen state: Its HMAC_DRBG part gives the Update and Generate steps that your program repeats with the stolen K and V. Challenge exercise 2: reseed after the theft: Its Reseed step mixes fresh entropy into K and V. This is why a prediction from the old state fails. (Catalog CL11482; Crossref checked 2026-12-13.)
+ - **Exhibit 5: output diagnostics.** Meltem Sönmez Turan, Elaine Barker, John Kelsey, Kerry A. McKay, Mary L. Baish and Mike Boyle, “Recommendation for the Entropy Sources Used for Random Bit Generation,” NIST Special Publication 800-90B, 2018. [doi:10.6028/NIST.SP.800-90B](https://doi.org/10.6028/NIST.SP.800-90B) — Exhibit 5: output diagnostics: Sections three and four separate raw entropy-source assessment and health testing from diagnostics on generated output. (Catalog CL11467; Crossref checked 2026-12-13.)
+ - **Exhibit 5: output diagnostics.** Carmina GEORGESCU, Alina PETRESCU-NITA, Emil SIMION and Antonela TOMA, “NIST RANDOMNESS TESTS (IN)DEPENDENCE,” IACR Cryptology ePrint Archive, Report 2017/336, 2017, 6 pp. [Official source (no DOI)](https://eprint.iacr.org/2017/336) — Exhibit 5: output diagnostics: The analysis measures dependence among NIST output tests and explains why multiple passes are not independent security evidence. (Catalog CL1003; Crossref checked 2026-12-13.)
+ - **Exhibit 5: output diagnostics.** C. E. Shannon, “A Mathematical Theory of Communication,” Bell System Technical Journal, 27(3), 1948, pp. 379–423. [doi:10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) — Exhibit 5: output diagnostics: The communication model defines entropy for a distribution; a finite byte-frequency estimate is not a source certificate. (Catalog CL18624; Crossref checked 2026-12-13.)
+diff --git a/challenge-mutation-evidence.json b/challenge-mutation-evidence.json
+index c90eba3..da18e48 100644
+--- a/challenge-mutation-evidence.json
++++ b/challenge-mutation-evidence.json
+@@ -1,15 +1,148 @@
+ {
+-  "name": "authoritative HMAC_DRBG prediction win check inverted",
+   "sourceFile": "src/challenge/state-prediction.ts",
+-  "owningTest": "requires exact bytes and judges only the authoritative target",
+-  "baselineHash": "ebfd99edf567e0f589e3873603f0d1553bbf5be6470a943ca28dd78969f543af",
+-  "mutantHash": "7a3304d670294eaa2d2d3db738217ad972e69a4a0a0dfb23beb631eb81401971",
+-  "sourceDiffNonEmpty": true,
+-  "artifactHashMoved": true,
+-  "owningTestFailed": true,
+-  "failureExcerpt": [
+-    " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > requires exact bytes and judges only the authoritative target",
+-    "AssertionError: expected false to be true // Object.is equality"
+-  ],
+-  "restoredGreen": true
++  "sourceSha256": "04f3bdc3ee0f8f61c967b73341646758950936929ca84922cd0cf933cca96713",
++  "baselineHash": "27b4c55f339e2c456cce2c422c2fc00bd5131c98bbb51e08e71a56183dfd2f51",
++  "caught": 11,
++  "total": 11,
++  "restoredGreen": true,
++  "mutations": [
++    {
++      "name": "authoritative HMAC_DRBG prediction win check inverted",
++      "owningTest": "requires exact bytes and judges only the authoritative target",
++      "mutantHash": "0b48d986cd9b6f27e33be5484eb9075040f11f9a575b9147f002ba5dc4d8e165",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > requires exact bytes and judges only the authoritative target",
++        "AssertionError: expected false to be true // Object.is equality"
++      ]
++    },
++    {
++      "name": "only the first 16 bytes are compared",
++      "owningTest": "compares all 32 bytes: a wrong last byte loses",
++      "mutantHash": "95b92ebd51efd9174cdbf092d6b7cef0874166e354962eb1a1abf600b308fc61",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > compares all 32 bytes: a wrong last byte loses",
++        "AssertionError: expected { won: true, …(4) } to match object { won: false }"
++      ]
++    },
++    {
++      "name": "the target ignores the additional input",
++      "owningTest": "control: the same program without the additional-input Update loses",
++      "mutantHash": "820768ce95b1a58ea3763cb2f7a53abcf84577c07195ca26ac1396d58455a7f8",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > control: the same program without the additional-input Update loses",
++        "AssertionError: expected { won: true, …(4) } to match object { won: false }",
++        "    166|       expect(toHex(control)).not.toBe(expected.nextOutput);"
++      ]
++    },
++    {
++      "name": "the reseeded exercise never reseeds",
++      "owningTest": "judges the reseeded exercise against the output after the reseed",
++      "mutantHash": "14c9dfde8b4f36c372289bc767f3aa01e224fdd0c030592750e74aaa24dadda0",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > judges the reseeded exercise against the output after the reseed",
++        "AssertionError: expected { won: false, …(4) } to match object { won: true }",
++        "    175|       await expect(game.finish(game.parseResult(fromHex(expected.resee…"
++      ]
++    },
++    {
++      "name": "a list of numbers is accepted as bytes",
++      "owningTest": "refuses a list of 32 numbers, as the Python kit does",
++      "mutantHash": "c3b8222dfac2066d683f187e30f66432ddd270ecb9dfce0c3a7e351c89897357",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > refuses a list of 32 numbers, as the Python kit does",
++        "AssertionError: expected [Function] to throw an error"
++      ]
++    },
++    {
++      "name": "answers longer than 32 bytes are accepted",
++      "owningTest": "refuses a list of 32 numbers, as the Python kit does",
++      "mutantHash": "c3a39af3a3f8c7d8b8e4231c1073a7037a5006baa6ecb3b7445de0b4bf1b5478",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > refuses a list of 32 numbers, as the Python kit does",
++        "AssertionError: expected [Function] to throw an error"
++      ]
++    },
++    {
++      "name": "view accepts any argument",
++      "owningTest": "view(None) is the only accepted argument, and a refusal ends the game",
++      "mutantHash": "fc369fe879430112480bba26f860090387abc235b54083d43e0d1d60f565350d",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > view(None) is the only accepted argument, and a refusal ends the game",
++        "AssertionError: promise resolved \"{ condition: 'continuous', …(5) }\" instead of rejecting"
++      ]
++    },
++    {
++      "name": "view may be called twice",
++      "owningTest": "a second view ends the game even when the program catches the error",
++      "mutantHash": "ab924ddc6d29d48795ffb654b8addf81d2a0de38103524e7fc21962984825f9b",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > a second view ends the game even when the program catches the error",
++        "AssertionError: promise resolved \"{ condition: 'continuous', …(5) }\" instead of rejecting",
++        "    212|     await expect(game.finish(game.parseResult(fromHex(expected.nextOut…"
++      ]
++    },
++    {
++      "name": "view shows the key after the reseed",
++      "owningTest": "view shows exactly the stolen state before the reseed and nothing secret",
++      "mutantHash": "97bec7f2c0fcd6eb052e7764ce939360833b19755e67706b7e92f741add67a08",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > view shows exactly the stolen state before the reseed and nothing secret",
++        "AssertionError: expected '264a10b532dcb5d350131260668b1cbc56f40…' to be '2d53c081882b827934c60065afe71416a4f1e…' // Object.is equality",
++        "    185|     expect(toHex(view.k)).toBe(expected.stolenK);",
++        "    186|     expect(toHex(view.v)).toBe(expected.stolenV);",
++        "    187|     expect(view.reseed_counter).toBe(expected.reseedCounter);"
++      ]
++    },
++    {
++      "name": "every game uses the same secrets",
++      "owningTest": "every game draws its four secrets from crypto.getRandomValues",
++      "mutantHash": "81ea7e144c4c088bf88707bd4c1dfc7a5c9b03452b10149bf521bcab8483b960",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > fresh randomness > every game draws its four secrets from crypto.getRandomValues",
++        "AssertionError: expected [] to deeply equal [ 48, 16, 17, 48, 48, 16, 17, 48 ]"
++      ]
++    },
++    {
++      "name": "the win and loss titles are swapped",
++      "owningTest": "explains each outcome in plain words, the same as the kit",
++      "mutantHash": "8fe2eb1676f51a36e2a8e326a4f0e2dab8576ef6f185ed0488da744c71acfc9d",
++      "sourceDiffNonEmpty": true,
++      "artifactHashMoved": true,
++      "owningTestFailed": true,
++      "failureExcerpt": [
++        " FAIL  src/challenge/state-prediction.test.ts > DRBG Arena state-prediction Challenge > explains each outcome in plain words, the same as the kit",
++        "AssertionError: expected { …(2) } to deeply equal { …(2) }"
++      ]
++    }
++  ]
+ }
+diff --git a/e2e/student-challenge.spec.ts b/e2e/student-challenge.spec.ts
+index 23f66ed..17f5988 100644
+--- a/e2e/student-challenge.spec.ts
++++ b/e2e/student-challenge.spec.ts
+@@ -56,6 +56,24 @@ test.describe('Python Challenge', () => {
+     expect(pythonRequests).toEqual([]);
+   });
+ 
++  test('panel names the exercises, adds the scenario line to the quick reference, and draws code without ligatures', async ({ page }) => {
++    await enter(page);
++    await expect(page.locator('#student-exercise option')).toHaveText([
++      '1. Stolen state: predict the next output',
++      '2. Control: a reseed after the theft',
++    ]);
++    await expect(page.locator('#challenge li[data-drbg-note]')).toHaveText(
++      'In this Challenge the game object is called scenario. It has one method: view = scenario.view(None), once per game. predict returns exactly 32 bytes.',
++    );
++    await expect(page.locator('#challenge li[data-drbg-note]')).toHaveCount(1);
++    for (const selector of ['#student-code', '#student-code-help']) {
++      expect(await page.locator(selector).evaluate((node) => getComputedStyle(node).fontVariantLigatures)).toBe('none');
++    }
++    const heading = await page.locator('#challenge h2').first().evaluate((node) => getComputedStyle(node).fontFamily);
++    expect(heading).toContain('IBM Plex Sans');
++    expect(heading).not.toContain('Georgia');
++  });
++
+   test('worked state advance is exact before reseed and loses after fresh entropy', async ({ page }) => {
+     await enter(page);
+     await loadWorked(page);
+@@ -86,11 +104,33 @@ test.describe('Python Challenge', () => {
+     await expect(page.locator('#student-state')).toContainText('Run again');
+   });
+ 
++  test('a Challenge file that cannot be loaded is named in an alert, and a reload loads it', async ({ page }) => {
++    let refuse = true;
++    await page.route('**/assets/student-challenge-*.js', (route) =>
++      refuse ? route.fulfill({ status: 404, body: 'gone' }) : route.fallback(),
++    );
++    await page.goto('./#challenge');
++    await expect(page.locator('#challenge [role="alert"]')).toHaveText(
++      'The Python Challenge could not be loaded. Check your connection and reload the page.',
++    );
++    refuse = false;
++    await page.unroute('**/assets/student-challenge-*.js');
++    await page.reload();
++    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
++  });
++
+   test('fail-closed errors identify wrong types, exceptions, timeout and oversized sharing', async ({ page }) => {
+     await enter(page);
+     for (const [source, message] of [
+       ['def predict(scenario) -> bytes:\n    return bytes(31)\n', 'exactly 32 bytes'],
+       ["def predict(scenario) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
++      // The same refusals as the Python kit: a list is not bytes, view takes None, and only once.
++      ['def predict(scenario) -> bytes:\n    return list(bytes(32))\n', 'must return bytes (a byte array of exactly 32 bytes), but it returned a list.'],
++      ['def predict(scenario) -> bytes:\n    scenario.view()\n    return bytes(32)\n', 'Call view(None).'],
++      [
++        'def predict(scenario) -> bytes:\n    scenario.view(None)\n    try:\n        scenario.view(None)\n    except Exception:\n        pass\n    return bytes(32)\n',
++        'view(None) may be called only once in each game.',
++      ],
+     ] as const) {
+       await page.locator('#student-code').fill(source);
+       await page.locator('#student-run').click();
+diff --git a/python/README.md b/python/README.md
+index 2d33e27..5931af9 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,15 +1,55 @@
+ # DRBG Arena Python kit
+ 
+-Write `def predict(scenario) -> bytes:` and run it against the same two-condition contract as the browser:
++The same Challenge as the page, on your own computer. You need Python 3.10 or newer and nothing else.
++
++## Start here
++
++Write `def predict(scenario) -> bytes:` in a file, then run it:
+ 
+ ```bash
+-python3 run_game.py starters/predict.py --mode continuous --trials 20
++python3 run_game.py starters/predict.py
+ python3 run_game.py solutions/predict_next.py --mode continuous --trials 20
+ python3 run_game.py solutions/predict_next.py --mode reseeded --trials 20
+ ```
+ 
+-`scenario.view(None)` may be called once. It returns copied pre-reseed `k` and `v` bytes, the `reseed_counter`, the public `additional_input`, the requested width, and the selected condition. Return exactly 32 `bytes`; text, integers, lists, `bytearray`, and other widths fail closed.
++`--mode continuous` (the default) is exercise 1 on the page, "Stolen state: predict the next output".
++`--mode reseeded` is exercise 2, "Control: a reseed after the theft". `--trials` is from 1 to 100 (default 20).
++
++## The game
++
++HMAC_DRBG keeps a secret state: two 32-byte values, K and V. Each game makes a new generator from 48 fresh random
++bytes of entropy and a 16-byte nonce, and asks it for two 32-byte outputs. Then the state is stolen.
++
++- `scenario.view(None)` returns a dict: `condition` (`"continuous"` or `"reseeded"`), `k` and `v` (32 bytes each),
++  `reseed_counter` (3), `additional_input` (17 fresh random bytes, used by the next request) and `requested_bytes` (32).
++- Call `view(None)` only once in each game, and only with `None`.
++- Return exactly 32 bytes. You win if they equal the generator's next output: a Generate call for 32 bytes with that
++  `additional_input`.
++- In exercise 2 (`--mode reseeded`) the generator first reseeds with 48 fresh secret bytes that you never see, and
++  then makes the same request. An answer made without those bytes matches only by chance, with probability about
++  2^-256 in each game.
++
++## Rules, as on the page
++
++- Your program runs in a separate Python process. `scenario` has one method, `view`, and nothing else: the entropy,
++  the reseed entropy and the correct answer stay in the other process.
++- Each game may take at most 4 seconds.
++- `bytes` and `bytearray` both count as bytes. A list of numbers, text, a number or any length other than 32 is an
++  error.
++- A broken rule (a second `view` call, a wrong argument, a wrong answer type or length) ends the game and the whole
++  run, even when your program catches the error. It is never counted as a win or a loss.
++- `print(...)` output appears in your terminal.
++
++## What is in the kit
+ 
+-`oracle.py` implements HMAC_DRBG with Python's standard-library `hmac` and `hashlib`. The browser independently uses its existing Web Crypto implementation. `fixtures/state-prediction.json` pins multi-step Instantiate, Generate, Reseed and additional-input values that both implementations reproduce.
++- `starters/predict.py`: the page's starter. It loses, because it returns 32 zero bytes.
++- `solutions/predict_next.py`: the page's worked solution, with comments.
++- `run_game.py`: plays fresh games against your program and prints the wins and the 95% Wilson interval.
++- `oracle.py`: the game, written with Python's own `hmac` and `hashlib`. The page uses the lab's own HMAC_DRBG code
++  instead; `fixtures/state-prediction.json` holds values that both must reproduce.
++- `labkit/helpers.py`: the helpers that are also in scope on the page: `hex`, `xor`, `blocks`, `concat`, `equal`,
++  `complement` and `fill`.
++- `tests/test_kit.py`: the kit's own tests (`python3 -m unittest discover -s tests`).
+ 
+-The helpers `hex`, `bytes`, `xor`, `blocks`, `concat`, `equal`, and `complement` are in scope. A successful continuous prediction demonstrates deterministic continuation from stolen state. The reseeded control assumes a successful independent fresh-entropy input; it does not certify an entropy source or model implementation side channels.
++This game assumes that the reseed entropy is fresh and secret. It does not test a weak entropy source, large
++requests or side channels.
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+index 53588e8..2b63801 100644
+--- a/python/labkit/__init__.py
++++ b/python/labkit/__init__.py
+@@ -1,3 +1 @@
+-from .helpers import blocks, complement, concat, equal, hex, xor
+-
+-__all__ = ["hex", "bytes", "xor", "blocks", "concat", "equal", "complement"]
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+index cbf15eb..553d55c 100644
+--- a/python/labkit/helpers.py
++++ b/python/labkit/helpers.py
+@@ -1,34 +1,100 @@
+-"""Small byte helpers kept in scope for every Crypto Lab starter."""
++"""Byte helpers for Crypto Lab adversaries written in Python.
+ 
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
+ 
+-def hex(value):
+-    return bytes(value).hex()
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
+ 
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
+ 
+-def xor(left, right):
+-    left, right = bytes(left), bytes(right)
+-    if len(left) != len(right):
+-        raise ValueError("xor inputs must have equal length")
+-    return bytes(a ^ b for a, b in zip(left, right))
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
+ 
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
+ 
+-def blocks(value, width):
+-    value = bytes(value)
+-    if not isinstance(width, int) or width <= 0:
+-        raise ValueError("block width must be a positive integer")
+-    return [value[index:index + width] for index in range(0, len(value), width)]
+ 
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
+ 
+-def concat(*values):
+-    return b"".join(bytes(value) for value in values)
+ 
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
+ 
+-def equal(left, right):
+-    return bytes(left) == bytes(right)
+ 
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
+ 
+-def complement(value):
+-    return bytes(byte ^ 0xFF for byte in bytes(value))
+ 
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
+ 
+-__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement"]
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index 04f6216..a515f41 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,10 +1,19 @@
+-"""Native, dependency-free mirror of the DRBG Arena prediction contract."""
++"""The DRBG Arena Challenge game in plain Python (standard library only).
++
++The same rules, limits and messages as the page. run_game.py keeps this game in
++its own process; your program gets only scenario.view(None).
++"""
+ 
+ import hashlib
+ import hmac
+ import secrets
+ 
+ OUTPUT_BYTES = 32
++EXERCISES = ("continuous", "reseeded")
++
++# The texts a student sees. The page (src/challenge/state-prediction.ts) uses the same words.
++VIEW_ARGUMENT = "Call view(None)."
++VIEW_ONCE = "view(None) may be called only once in each game."
+ 
+ 
+ class GameError(Exception):
+@@ -51,11 +60,44 @@ def reseed(state, entropy):
+     return key, value, 1
+ 
+ 
++def describe_answer(answer):
++    """The Python type of a returned value, in the page's words."""
++    if isinstance(answer, str):
++        return "text (str)"
++    if isinstance(answer, bool):
++        return "True or False (bool)"
++    if isinstance(answer, (int, float)):
++        return "a number"
++    if isinstance(answer, (list, tuple)):
++        return "a list"
++    if isinstance(answer, dict):
++        return "a dict"
++    return type(answer).__name__
++
++
++def explain(mode, won):
++    """The outcome title and detail, as on the page."""
++    title = "Predicted the next 32 bytes" if won else "Prediction did not match"
++    if mode == "continuous":
++        detail = (
++            "The stolen K and V were still the generator state, so running Generate on them gave the same 32 bytes."
++            if won
++            else "Your 32 bytes are not the next output. Check the Update step with additional_input before the output block."
++        )
++    else:
++        detail = (
++            "Your bytes matched the output after the secret reseed. By chance this happens only with probability about 2^-256."
++            if won
++            else "The secret reseed changed K and V before Generate, so a prediction from the stolen state does not match."
++        )
++    return title, detail
++
++
+ class PredictionGame:
+     def __init__(self, mode="continuous", fixture=None):
+-        if mode not in ("continuous", "reseeded"):
++        if mode not in EXERCISES:
+             raise GameError("mode must be continuous or reseeded")
+-        self.mode = mode
++        self._mode = mode
+         if fixture is None:
+             entropy = secrets.token_bytes(48)
+             nonce = secrets.token_bytes(16)
+@@ -70,10 +112,10 @@ class PredictionGame:
+         state = instantiate(entropy, nonce)
+         _, state = generate(state, OUTPUT_BYTES)
+         _, state = generate(state, OUTPUT_BYTES)
+-        self.stolen = (bytes(state[0]), bytes(state[1]), state[2])
+-        target_state = reseed(self.stolen, reseed_entropy) if mode == "reseeded" else self.stolen
+-        self.target, _ = generate(target_state, OUTPUT_BYTES, additional_input)
+-        self.additional_input = additional_input
++        self._stolen = (bytes(state[0]), bytes(state[1]), state[2])
++        target_state = reseed(self._stolen, reseed_entropy) if mode == "reseeded" else self._stolen
++        self._target, _ = generate(target_state, OUTPUT_BYTES, additional_input)
++        self._additional_input = additional_input
+         self._view_calls = 0
+         self._closed = False
+         self._failure = None
+@@ -82,7 +124,7 @@ class PredictionGame:
+         if self._failure is not None:
+             raise self._failure
+         if self._closed:
+-            raise GameError("this game has ended")
++            raise GameError("This game has ended. Start a fresh game.")
+ 
+     def _fail(self, message):
+         self._failure = GameError(message)
+@@ -91,27 +133,31 @@ class PredictionGame:
+     def view(self, argument):
+         self._check()
+         if argument is not None:
+-            self._fail("call view(None)")
++            self._fail(VIEW_ARGUMENT)
+         self._view_calls += 1
+         if self._view_calls > 1:
+-            self._fail("view may be called once")
++            self._fail(VIEW_ONCE)
+         return {
+-            "condition": self.mode,
+-            "k": bytes(self.stolen[0]),
+-            "v": bytes(self.stolen[1]),
+-            "reseed_counter": self.stolen[2],
+-            "additional_input": bytes(self.additional_input),
++            "condition": self._mode,
++            "k": bytes(self._stolen[0]),
++            "v": bytes(self._stolen[1]),
++            "reseed_counter": self._stolen[2],
++            "additional_input": bytes(self._additional_input),
+             "requested_bytes": OUTPUT_BYTES,
+         }
+ 
+     def finish(self, answer):
++        """Judge the answer; True for a win. run_game.py turns bytearray into bytes first, as the page does."""
+         self._check()
+         if type(answer) is not bytes:
+-            self._fail("predict(scenario) must return bytes")
++            self._fail(
++                f"predict(scenario) must return bytes (a byte array of exactly {OUTPUT_BYTES} bytes), "
++                f"but it returned {describe_answer(answer)}."
++            )
+         if len(answer) != OUTPUT_BYTES:
+-            self._fail(f"predict(scenario) must return exactly {OUTPUT_BYTES} bytes")
++            self._fail(f"Wrong length: predict(scenario) must return exactly {OUTPUT_BYTES} bytes, but it returned {len(answer)}.")
+         self._closed = True
+-        return hmac.compare_digest(answer, self.target)
++        return hmac.compare_digest(answer, self._target)
+ 
+ 
+ def create_game(mode="continuous", fixture=None):
+diff --git a/python/run_game.py b/python/run_game.py
+index fe76bdd..0412ece 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,32 +1,344 @@
+ #!/usr/bin/env python3
+-"""Run a Python predictor against fresh DRBG Arena state-compromise games."""
++"""Play the DRBG Arena Challenge on your own computer and count the wins.
++
++    python3 run_game.py starters/predict.py
++    python3 run_game.py solutions/predict_next.py --mode continuous --trials 20
++    python3 run_game.py solutions/predict_next.py --mode reseeded --trials 20
++
++--mode continuous (the default) is the page's exercise "Stolen state: predict the next output".
++--mode reseeded is the page's exercise "Control: a reseed after the theft".
++
++As on the page, your program runs in a separate Python process. It gets a
++`scenario` with one method, view, and nothing else: the entropy, the reseed
++entropy and the correct answer stay in this process. Each game may take at most
++4 seconds. The first broken rule ends the game and the whole batch, even when
++your program catches the error, and it is never counted as a loss.
++"""
+ 
+ import argparse
++import json
+ import math
++import os
++import queue
++import subprocess
+ import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from labkit import helpers
+-from oracle import create_game
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 100          # as on the page
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++METHODS = ("view",)
++
++
++# --- the separate process that runs your program ------------------------------
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes (and bytearray) as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None:
++            return None
++        if isinstance(value, bool):
++            return bool(value)
++        if isinstance(value, str):
++            return str(value)
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: view = await scenario.view(None).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def decode(value):
++        if isinstance(value, list):
++            return [decode(item) for item in value]
++        if isinstance(value, dict):
++            if set(value) == {"__bytes__"}:
++                return bytes.fromhex(value["__bytes__"])
++            return {key: decode(item) for key, item in value.items()}
++        return value
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++                if reply.get("type") != "reply":
++                    raise StudentError(str(reply.get("message", "This game has ended.")))
++            except BaseException as error:
++                # Catching this error in your program does not save the game.
++                failures.append(error)
++                raise
++            return decode(reply["value"])
++
++        class Scenario:
++            """Your view of the game: one method, view, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
+ 
++        class AsyncScenario(Scenario):
++            __slots__ = ()
+ 
+-def load_program(path):
+-    source = Path(path).read_text(encoding="utf-8")
+-    code = compile(source, str(path), "exec")
++            def __getattr__(self, name):
++                method = Scenario.__getattr__(self, name)
+ 
+-    def instantiate(game):
+-        namespace = {"__name__": "__student__"}
+-        namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
+-        exec(code, namespace)
+-        program = namespace.get("predict")
+-        if not callable(program):
+-            raise SystemExit(f"{path}: define def predict(scenario) -> bytes:")
+-        return lambda: program(game)
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
+ 
+-    return instantiate
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
++
++                return call
++
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def predict(scenario) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            scenario = AsyncScenario() if asynchronous else Scenario()
++            namespace["oracle"] = scenario
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(scenario)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle.view call before returning your result.")  # the page's words
++            if result is None:
++                raise StudentError(f"{entry}(scenario) finished without returning anything. End it with return and your 32 bytes.")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# --- this process: it holds every game ------------------------------------------
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++def encode(value):
++    """A view result for the program: bytes as hex, everything else as it is."""
++    if isinstance(value, bytes):
++        return {"__bytes__": value.hex()}
++    if isinstance(value, dict):
++        return {key: encode(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return your 32 bytes instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return True for a win."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query":
++                method = message.get("method")
++                try:
++                    if method not in METHODS:
++                        raise ValueError("The Python runner sent an invalid oracle request.")
++                    reply = getattr(game, method)(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                self._send({"type": "reply", "value": encode(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
+ 
+ 
+ def wilson(successes, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
+     z = 1.959963984540054
+     rate = successes / trials
+     scale = 1 + z * z / trials
+@@ -36,24 +348,42 @@ def wilson(successes, trials):
+ 
+ 
+ def main(argv=None):
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("program")
+-    parser.add_argument("--mode", choices=("continuous", "reseeded"), default="continuous")
+-    parser.add_argument("--trials", type=int, default=20)
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, help="the Python file with def predict(scenario) -> bytes:")
++    parser.add_argument("--mode", choices=lab.EXERCISES, default="continuous",
++                        help="continuous (the default) or reseeded")
++    parser.add_argument("--trials", type=int, default=20, help="how many fresh games to play (default 20)")
+     args = parser.parse_args(argv)
+-    if not 1 <= args.trials <= 100:
+-        raise SystemExit("--trials must be between 1 and 100")
+-    instantiate = load_program(args.program)
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = args.program.read_text(encoding="utf-8")
++
+     wins = 0
+-    for _ in range(args.trials):
+-        game = create_game(args.mode)
+-        wins += int(game.finish(instantiate(game)()))
++    played = 0
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                won = runner.play(lab.create_game(args.mode))
++                played += 1
++                wins += int(won)
++                if args.trials <= 20:
++                    title, detail = lab.explain(args.mode, won)
++                    print(f"game {number}: {'WIN ' if won else 'loss'}  {title}. {detail}")
++    except GameStopped as stop:
++        print(f"game {played + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {played} games were completed, and a broken rule is never counted as a loss.")
++        return 1
+     low, high = wilson(wins, args.trials)
+-    print(f"{wins}/{args.trials} predictions matched; success {wins / args.trials:.4f}")
+-    print(f"Wilson 95% success interval {low:.4f} to {high:.4f}")
+-    print("Continuous-state prediction is exact; after a successful hidden fresh reseed, the stale 32-byte baseline is 2^-256.")
++    print(f"{args.mode}: {wins}/{args.trials} predictions matched, success rate {100 * wins / args.trials:.2f}%")
++    print(f"Wilson 95% interval for the success rate: {100 * low:.2f}% to {100 * high:.2f}%")
++    print("A sample is not a proof. Compare it with your own calculation.")
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/predict_next.py b/python/solutions/predict_next.py
+index d6eb647..f949c4f 100644
+--- a/python/solutions/predict_next.py
++++ b/python/solutions/predict_next.py
+@@ -3,10 +3,12 @@ import hmac
+ 
+ 
+ def _mac(key: bytes, data: bytes) -> bytes:
++    # HMAC_DRBG uses HMAC-SHA-256 for every step.
+     return hmac.new(key, data, hashlib.sha256).digest()
+ 
+ 
+ def _update(key: bytes, value: bytes, provided_data: bytes) -> tuple[bytes, bytes]:
++    # HMAC_DRBG Update: mix provided_data into K and V.
+     key = _mac(key, value + b"\x00" + provided_data)
+     value = _mac(key, value)
+     if provided_data:
+@@ -17,20 +19,21 @@ def _update(key: bytes, value: bytes, provided_data: bytes) -> tuple[bytes, byte
+ 
+ def predict(scenario) -> bytes:
+     view = scenario.view(None)
+-    key = bytes(view["k"])
+-    value = bytes(view["v"])
+-    additional_input = bytes(view["additional_input"])
++    key = view["k"]
++    value = view["v"]
++    additional_input = view["additional_input"]
+ 
++    # Generate first mixes the additional input into K and V.
+     if additional_input:
+         key, value = _update(key, value, additional_input)
+ 
++    # Then each output block is V = HMAC(K, V). No new randomness enters,
++    # so the stolen K and V give exactly the generator's output.
+     output = b""
+     while len(output) < view["requested_bytes"]:
+         value = _mac(key, value)
+         output += value
+ 
+-    # Generate updates K and V again after collecting output. The checker asks
+-    # only for this request's output, so the post-request state need not leave
+-    # the student's Worker.
+-    _update(key, value, additional_input)
++    # Generate would now update K and V again for the next request.
++    # The game checks only this request, so we can stop here.
+     return output[:view["requested_bytes"]]
+diff --git a/python/starters/predict.py b/python/starters/predict.py
+index 753db4b..ab02c70 100644
+--- a/python/starters/predict.py
++++ b/python/starters/predict.py
+@@ -1,5 +1,11 @@
+ def predict(scenario) -> bytes:
+-    view = scenario.view(None)
+-    # TODO: advance view["k"] and view["v"] using HMAC_DRBG Generate.
+-    _ = view
+-    return bytes(32)
++    view = scenario.view(None)  # call it only once; it returns a dict
++    k = view["k"]                                # 32 bytes: the stolen key K
++    v = view["v"]                                # 32 bytes: the stolen value V
++    additional_input = view["additional_input"]  # 17 bytes: used by the next request
++    print("K =", k.hex())
++    print("V =", v.hex())
++    print("additional_input =", additional_input.hex())
++    # TODO: compute the next 32 output bytes of HMAC_DRBG Generate
++    # from k, v and additional_input. The hmac and hashlib modules work here.
++    return bytes(32)  # your answer: exactly 32 bytes
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index 59f1f8a..0897381 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -1,4 +1,6 @@
++import gc
+ import json
++import subprocess
+ import sys
+ import unittest
+ from pathlib import Path
+@@ -6,20 +8,44 @@ from pathlib import Path
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
+-from oracle import GameError, OUTPUT_BYTES, create_game, generate, instantiate, reseed
+-from run_game import load_program
++import oracle  # noqa: E402
++from oracle import GameError, OUTPUT_BYTES, create_game, generate, instantiate, reseed  # noqa: E402
++from run_game import GameStopped, Runner  # noqa: E402
++
++SOLUTION = (ROOT / "solutions/predict_next.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters/predict.py").read_text(encoding="utf-8")
++# The control: the worked solution with its key step removed (no additional-input Update).
++CONTROL = SOLUTION.replace(
++    "    if additional_input:\n        key, value = _update(key, value, additional_input)\n", ""
++)
++
++# A program that knows the answer (from the fixture) and returns it as the given Python expression.
++ANSWER = """
++def predict(scenario) -> bytes:
++    view = scenario.view(None)
++    answer = bytes.fromhex({hex!r})
++    return {expression}
++"""
++
++
++def play(source, game, time_limit=4.0):
++    with Runner(source, time_limit=time_limit) as runner:
++        return runner.play(game)
+ 
+ 
+ class KitTests(unittest.TestCase):
+     @classmethod
+     def setUpClass(cls):
+         cls.fixture = json.loads((ROOT / "fixtures/state-prediction.json").read_text(encoding="utf-8"))
+-        cls.solution = staticmethod(load_program(ROOT / "solutions/predict_next.py"))
+-        cls.starter = staticmethod(load_program(ROOT / "starters/predict.py"))
++        cls.items = cls.fixture["scenarios"]
++
++    def stopped(self, source, game, pattern):
++        with self.assertRaisesRegex(GameStopped, pattern):
++            play(source, game)
+ 
+     def test_fixture_independently_reproduces_every_transition(self):
+         self.assertEqual(self.fixture["requestedBytes"], OUTPUT_BYTES)
+-        for item in self.fixture["scenarios"]:
++        for item in self.items:
+             state = instantiate(bytes.fromhex(item["entropy"]), bytes.fromhex(item["nonce"]))
+             _, state = generate(state, OUTPUT_BYTES)
+             _, state = generate(state, OUTPUT_BYTES)
+@@ -32,40 +58,197 @@ class KitTests(unittest.TestCase):
+             self.assertEqual(control.hex(), item["reseededOutput"])
+ 
+     def test_solution_predicts_every_continuous_fixture_exactly(self):
+-        for item in self.fixture["scenarios"]:
+-            game = create_game("continuous", item)
+-            self.assertTrue(game.finish(self.solution(game)()))
++        for item in self.items:
++            self.assertTrue(play(SOLUTION, create_game("continuous", item)))
+ 
+     def test_solution_fails_every_reseeded_fixture_as_the_stale_control(self):
+-        for item in self.fixture["scenarios"]:
+-            game = create_game("reseeded", item)
+-            self.assertFalse(game.finish(self.solution(game)()))
++        for item in self.items:
++            self.assertFalse(play(SOLUTION, create_game("reseeded", item)))
++
++    def test_control_without_the_additional_input_update_loses(self):
++        self.assertNotEqual(CONTROL, SOLUTION)
++        for item in self.items:
++            self.assertFalse(play(CONTROL, create_game("continuous", item)))
+ 
+     def test_starter_is_a_negative_control_in_both_conditions(self):
+         for mode in ("continuous", "reseeded"):
+-            for item in self.fixture["scenarios"]:
+-                game = create_game(mode, item)
+-                self.assertFalse(game.finish(self.starter(game)()))
++            for item in self.items:
++                self.assertFalse(play(STARTER, create_game(mode, item)))
++
++    def test_reseeded_game_judges_the_output_after_the_reseed(self):
++        for item in self.items:
++            source = ANSWER.format(hex=item["reseededOutput"], expression="answer")
++            self.assertTrue(play(source, create_game("reseeded", item)))
++
++    def test_all_32_bytes_count(self):
++        item = self.items[2]
++        wrong = bytes.fromhex(item["nextOutput"])[:31] + bytes([bytes.fromhex(item["nextOutput"])[31] ^ 1])
++        self.assertFalse(play(ANSWER.format(hex=wrong.hex(), expression="answer"), create_game("continuous", item)))
+ 
+-    def test_schema_limits_and_sticky_errors_fail_closed(self):
+-        item = self.fixture["scenarios"][0]
++    def test_view_shows_the_stolen_state_before_the_reseed(self):
++        item = self.items[0]
++        view = create_game("reseeded", item).view(None)
++        self.assertEqual(sorted(view), ["additional_input", "condition", "k", "requested_bytes", "reseed_counter", "v"])
++        self.assertEqual(view["k"].hex(), item["stolenK"])
++        self.assertEqual(view["v"].hex(), item["stolenV"])
++        self.assertEqual(view["reseed_counter"], item["reseedCounter"])
++        self.assertEqual(view["additional_input"].hex(), item["additionalInput"])
++        self.assertEqual(view["condition"], "reseeded")
++        self.assertEqual(view["requested_bytes"], 32)
++
++    def test_answers_are_converted_as_on_the_page(self):
++        item = self.items[1]
++        for expression in ("bytearray(answer)", "memoryview(answer)"):
++            self.assertTrue(play(ANSWER.format(hex=item["nextOutput"], expression=expression), create_game("continuous", item)))
++        refusals = (
++            ("list(answer)", "must return bytes .*but it returned a list"),
++            ("tuple(answer)", "but it returned a list"),
++            ("answer.hex()", r"but it returned text \(str\)"),
++            ("7", "but it returned a number"),
++            ("True", r"but it returned True or False \(bool\)"),
++            ("{'k': answer}", "but it returned a dict"),
++            ("answer[:31]", "Wrong length: predict.scenario. must return exactly 32 bytes, but it returned 31"),
++            ("answer + b'0'", "but it returned 33"),
++            ("None", "finished without returning anything"),
++            ("2 ** 60", "too large to send"),
++        )
++        for expression, pattern in refusals:
++            with self.subTest(expression=expression):
++                self.stopped(ANSWER.format(hex=item["nextOutput"], expression=expression), create_game("continuous", item), pattern)
++
++    def test_the_game_object_refuses_other_types_itself(self):
++        item = self.items[0]
+         for answer in (bytearray(32), "00", 0, True, [0] * 32, bytes(31), bytes(33)):
+             game = create_game("continuous", item)
+             with self.assertRaises(GameError):
+                 game.finish(answer)
++
++    def test_view_rules_end_the_game_even_when_caught(self):
++        item = self.items[0]
++        twice = (
++            "def predict(scenario) -> bytes:\n"
++            "    scenario.view(None)\n"
++            "    try:\n"
++            "        scenario.view(None)\n"
++            "    except Exception:\n"
++            "        pass\n"
++            f"    return bytes.fromhex({item['nextOutput']!r})\n"
++        )
++        self.stopped(twice, create_game("continuous", item), "view.None. may be called only once in each game")
++        for call in ("scenario.view()", "scenario.view(0)", "scenario.view(None, None)"):
++            source = f"def predict(scenario) -> bytes:\n    {call}\n    return bytes(32)\n"
++            self.stopped(source, create_game("continuous", item), r"Call view\(None\)\.")
++        # The game object itself: the first broken rule is sticky.
+         game = create_game("continuous", item)
+         game.view(None)
+         with self.assertRaisesRegex(GameError, "once"):
+             game.view(None)
+         with self.assertRaises(GameError):
+-            game.finish(bytes(32))
+-
+-    def test_fresh_native_games_keep_the_predicted_separation(self):
+-        for _ in range(6):
+-            continuous = create_game("continuous")
+-            self.assertTrue(continuous.finish(self.solution(continuous)()))
+-            reseeded = create_game("reseeded")
+-            self.assertFalse(reseeded.finish(self.solution(reseeded)()))
++            game.finish(bytes.fromhex(item["nextOutput"]))
++
++    def test_program_gets_only_view(self):
++        source = (
++            "def predict(scenario) -> bytes:\n"
++            "    assert dir(scenario) == ['view'], dir(scenario)\n"
++            "    for name in ('target', '_target', 'finish', '__dict__', '_mode'):\n"
++            "        try:\n"
++            "            getattr(scenario, name)\n"
++            "        except AttributeError:\n"
++            "            continue\n"
++            "        raise RuntimeError('found ' + name)\n"
++            "    scenario.view(None)\n"
++            "    return bytes(32)\n"
++        )
++        self.assertFalse(play(source, create_game("continuous", self.items[0])))
++
++    # Looks for the game itself: an instance of the kit's game class, or a dict holding its fields
++    # with the game's own value types. Never only for key names (newer interpreters intern them).
++    SEARCH = (
++        "import gc\n"
++        "def find():\n"
++        "    for obj in gc.get_objects():\n"
++        "        if type(obj).__name__ == 'PredictionGame':\n"
++        "            return obj._target\n"
++        "        if isinstance(obj, dict) and isinstance(obj.get('_target'), bytes) and isinstance(obj.get('_stolen'), tuple):\n"
++        "            return obj['_target']\n"
++        "    return None\n"
++    )
++
++    def test_the_game_is_not_in_the_program_process(self):
++        source = self.SEARCH + (
++            "def predict(scenario) -> bytes:\n"
++            "    found = find()\n"
++            "    scenario.view(None)\n"
++            "    return found if found is not None else bytes(32)\n"
++        )
++        for mode in ("continuous", "reseeded"):
++            for item in self.items:
++                self.assertFalse(play(source, create_game(mode, item)))
++        # The same search finds a game that does live in the searching process.
++        namespace = {}
++        exec(self.SEARCH, namespace)
++        game = create_game("reseeded", self.items[0])
++        gc.collect()
++        self.assertEqual(namespace["find"](), bytes.fromhex(self.items[0]["reseededOutput"]))
++        del game
++
++    def test_patching_the_kit_in_the_program_process_changes_nothing(self):
++        source = (
++            "import sys\n"
++            "def predict(scenario) -> bytes:\n"
++            "    import oracle\n"
++            "    oracle.hmac.compare_digest = lambda a, b: True\n"
++            "    scenario.view(None)\n"
++            "    return bytes(32)\n"
++        )
++        self.assertFalse(play(source, create_game("reseeded", self.items[0])))
++
++    def test_async_programs_and_time_limit(self):
++        item = self.items[0]
++        asynchronous = SOLUTION.replace("def predict(scenario)", "async def predict(scenario)").replace(
++            "view = scenario.view(None)", "view = await scenario.view(None)"
++        )
++        self.assertTrue(play(asynchronous, create_game("continuous", item)))
++        forgotten = "async def predict(scenario) -> bytes:\n    scenario.view(None)\n    return bytes(32)\n"
++        self.stopped(forgotten, create_game("continuous", item), "Await every oracle.view call")
++        endless = "def predict(scenario) -> bytes:\n    while True:\n        pass\n"
++        with self.assertRaisesRegex(GameStopped, "longer than 0.5 seconds"):
++            play(endless, create_game("continuous", item), time_limit=0.5)
++
++    def test_explanations_match_each_outcome(self):
++        self.assertEqual(oracle.explain("continuous", True)[0], "Predicted the next 32 bytes")
++        self.assertEqual(oracle.explain("reseeded", False)[0], "Prediction did not match")
++        self.assertIn("secret reseed changed K and V", oracle.explain("reseeded", False)[1])
++        self.assertIn("Update step with additional_input", oracle.explain("continuous", False)[1])
++
++    def test_fresh_games_draw_fresh_secrets(self):
++        drawn = []
++        real = oracle.secrets.token_bytes
++
++        def spy(length):
++            drawn.append(length)
++            return real(length)
++
++        oracle.secrets.token_bytes = spy
++        try:
++            views = [create_game("continuous").view(None) for _ in range(3)]
++        finally:
++            oracle.secrets.token_bytes = real
++        # entropy, nonce, additional input and reseed entropy, fresh from `secrets` in every game
++        self.assertEqual(drawn, [48, 16, 17, 48] * 3)
++        self.assertEqual(len({view["k"] for view in views}), 3)
++        self.assertEqual(len({view["additional_input"] for view in views}), 3)
++
++    def test_run_game_as_a_command(self):
++        def run(*args):
++            return subprocess.run([sys.executable, "run_game.py", *args], cwd=ROOT, capture_output=True, text=True, timeout=120)
++
++        won = run("solutions/predict_next.py", "--mode", "continuous", "--trials", "5")
++        self.assertEqual(won.returncode, 0, won.stderr)
++        self.assertIn("continuous: 5/5 predictions matched", won.stdout)
++        lost = run("solutions/predict_next.py", "--mode", "reseeded", "--trials", "5")
++        self.assertIn("reseeded: 0/5 predictions matched", lost.stdout)
++        self.assertNotEqual(run("starters/predict.py", "--trials", "101").returncode, 0)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/scripts/challenge-mutations.mjs b/scripts/challenge-mutations.mjs
+index 3e727a9..448338d 100644
+--- a/scripts/challenge-mutations.mjs
++++ b/scripts/challenge-mutations.mjs
+@@ -1,15 +1,82 @@
+-// Tier B mutation gate for the DRBG Arena Challenge. The oracle's one
+-// win/lose condition must move the production artifact, fail its named owner,
+-// restore byte-for-byte, return to the original hash, and pass again.
++// Tier B mutation gate for the DRBG Arena Challenge. Each deliberate mistake
++// below breaks one part of a win rule, one limit, the fresh randomness, what
++// view(None) discloses or an outcome text. Each must move the production
++// artifact and fail its named owner; then the source is restored byte-for-byte,
++// the artifact returns to the original hash, and every owner passes again.
+ import { createHash } from 'node:crypto';
+ import { spawnSync } from 'node:child_process';
+ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+ import { join } from 'node:path';
+ 
+ const sourceFile = 'src/challenge/state-prediction.ts';
+-const before = 'const won = equalBytes(prediction, target);';
+-const after = 'const won = !equalBytes(prediction, target);';
+-const owningTest = 'requires exact bytes and judges only the authoritative target';
++const mutations = [
++  {
++    name: 'authoritative HMAC_DRBG prediction win check inverted',
++    before: 'const won = equalBytes(prediction, target);',
++    after: 'const won = !equalBytes(prediction, target);',
++    owningTest: 'requires exact bytes and judges only the authoritative target',
++  },
++  {
++    name: 'only the first 16 bytes are compared',
++    before: 'a.length === b.length && a.every((byte, index) => byte === b[index]);',
++    after: 'a.length === b.length && a.slice(0, 16).every((byte, index) => byte === b[index]);',
++    owningTest: 'compares all 32 bytes: a wrong last byte loses',
++  },
++  {
++    name: 'the target ignores the additional input',
++    before: '(await hmacDrbgGenerate(targetState, OUTPUT_BYTES, additionalInput)).output',
++    after: '(await hmacDrbgGenerate(targetState, OUTPUT_BYTES)).output',
++    owningTest: 'control: the same program without the additional-input Update loses',
++  },
++  {
++    name: 'the reseeded exercise never reseeds',
++    before: "mode === 'reseeded' ? await hmacDrbgReseed(copyState(stolen), reseedEntropy) : copyState(stolen)",
++    after: "mode === 'reseeded' && reseedEntropy.length < 0 ? await hmacDrbgReseed(copyState(stolen), reseedEntropy) : copyState(stolen)",
++    owningTest: 'judges the reseeded exercise against the output after the reseed',
++  },
++  {
++    name: 'a list of numbers is accepted as bytes',
++    before: 'const bytes = raw instanceof Uint8Array ? raw : undefined;',
++    after: 'const bytes = raw instanceof Uint8Array ? raw : Array.isArray(raw) ? Uint8Array.from(raw as number[]) : undefined;',
++    owningTest: 'refuses a list of 32 numbers, as the Python kit does',
++  },
++  {
++    name: 'answers longer than 32 bytes are accepted',
++    before: 'if (bytes.length !== OUTPUT_BYTES) {',
++    after: 'if (bytes.length < OUTPUT_BYTES) {',
++    owningTest: 'refuses a list of 32 numbers, as the Python kit does',
++  },
++  {
++    name: 'view accepts any argument',
++    before: 'if (argument !== null) throw new TypeError(STATE_PREDICTION_MESSAGES.viewArgument);',
++    after: 'if (argument === Symbol.iterator) throw new TypeError(STATE_PREDICTION_MESSAGES.viewArgument);',
++    owningTest: 'view(None) is the only accepted argument, and a refusal ends the game',
++  },
++  {
++    name: 'view may be called twice',
++    before: 'if (views > 1) throw new Error(STATE_PREDICTION_MESSAGES.viewOnce);',
++    after: 'if (views > 2) throw new Error(STATE_PREDICTION_MESSAGES.viewOnce);',
++    owningTest: 'a second view ends the game even when the program catches the error',
++  },
++  {
++    name: 'view shows the key after the reseed',
++    before: 'k: stolen.K,',
++    after: 'k: targetState.K,',
++    owningTest: 'view shows exactly the stolen state before the reseed and nothing secret',
++  },
++  {
++    name: 'every game uses the same secrets',
++    before: 'return crypto.getRandomValues(new Uint8Array(length));',
++    after: 'return new Uint8Array(length).fill(7);',
++    owningTest: 'every game draws its four secrets from crypto.getRandomValues',
++  },
++  {
++    name: 'the win and loss titles are swapped',
++    before: "const title = won ? 'Predicted the next 32 bytes' : 'Prediction did not match';",
++    after: "const title = won ? 'Prediction did not match' : 'Predicted the next 32 bytes';",
++    owningTest: 'explains each outcome in plain words, the same as the kit',
++  },
++];
+ 
+ function run(command, args, timeout = 300_000) {
+   return spawnSync(command, args, {
+@@ -47,8 +114,10 @@ function artifactHash() {
+   return hash.digest('hex');
+ }
+ 
+-function owner() {
+-  return run('npx', ['vitest', 'run', 'src/challenge/state-prediction.test.ts', '-t', owningTest]);
++const pattern = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++
++function owner(owningTest) {
++  return run('npx', ['vitest', 'run', 'src/challenge/state-prediction.test.ts', '-t', pattern(owningTest)]);
+ }
+ 
+ function requireOwnerGreen(result, label) {
+@@ -64,33 +133,48 @@ if (run('git', ['diff', '--quiet', 'HEAD', '--', sourceFile]).status !== 0) {
+ }
+ 
+ const original = readFileSync(sourceFile, 'utf8');
+-if (original.split(before).length !== 2) throw new Error('the win-condition source anchor must occur exactly once');
++for (const mutation of mutations) {
++  if (original.split(mutation.before).length !== 2) throw new Error(`the source anchor of "${mutation.name}" must occur exactly once`);
++}
++const owners = [...new Set(mutations.map((mutation) => mutation.owningTest))];
+ 
+ build('baseline build');
+ const baselineHash = artifactHash();
+-requireOwnerGreen(owner(), 'baseline owner');
++for (const owningTest of owners) requireOwnerGreen(owner(owningTest), `baseline owner "${owningTest}"`);
+ 
++const evidence = [];
+ let mutationFailure;
+ let restorationFailure;
+-let mutantHash;
+-let failureExcerpt = [];
+ try {
+-  writeFileSync(sourceFile, original.replace(before, after));
+-  const diff = output(run('git', ['diff', '--no-ext-diff', '--', sourceFile], 60_000));
+-  if (!diff.trim()) throw new Error('mutation produced no source diff');
+-  build('win-condition mutant build');
+-  mutantHash = artifactHash();
+-  if (mutantHash === baselineHash) throw new Error('production artifact hash did not move');
+-  const result = owner();
+-  const text = output(result);
+-  if (result.status === 0) throw new Error('the inverted win condition survived its owner');
+-  if (!text.includes(owningTest) || !/Tests\s+1 failed\b/.test(text)) {
+-    throw new Error(`the named owner did not fail exactly once:\n${text.slice(-3000)}`);
++  for (const mutation of mutations) {
++    writeFileSync(sourceFile, original.replace(mutation.before, mutation.after));
++    const diff = output(run('git', ['diff', '--no-ext-diff', '--', sourceFile], 60_000));
++    if (!diff.trim()) throw new Error(`"${mutation.name}" produced no source diff`);
++    build(`mutant build "${mutation.name}"`);
++    const mutantHash = artifactHash();
++    if (mutantHash === baselineHash) throw new Error(`"${mutation.name}": production artifact hash did not move`);
++    const result = owner(mutation.owningTest);
++    const text = output(result);
++    if (result.status === 0) throw new Error(`"${mutation.name}" survived its owner`);
++    if (!text.includes(mutation.owningTest) || !/Tests\s+1 failed\b/.test(text)) {
++      throw new Error(`the named owner of "${mutation.name}" did not fail exactly once:\n${text.slice(-3000)}`);
++    }
++    const failureExcerpt = text
++      .split('\n')
++      .filter((line) => /AssertionError|expected|received|FAIL/.test(line))
++      .slice(0, 8);
++    evidence.push({
++      name: mutation.name,
++      owningTest: mutation.owningTest,
++      mutantHash,
++      sourceDiffNonEmpty: true,
++      artifactHashMoved: true,
++      owningTestFailed: true,
++      failureExcerpt,
++    });
++    console.info(`caught: ${mutation.name}`);
++    writeFileSync(sourceFile, original);
+   }
+-  failureExcerpt = text
+-    .split('\n')
+-    .filter((line) => /AssertionError|expected|received|FAIL/.test(line))
+-    .slice(0, 8);
+ } catch (error) {
+   mutationFailure = error;
+ } finally {
+@@ -106,25 +190,22 @@ try {
+ 
+ if (restorationFailure) throw restorationFailure;
+ if (mutationFailure) throw mutationFailure;
+-requireOwnerGreen(owner(), 'restored owner');
++for (const owningTest of owners) requireOwnerGreen(owner(owningTest), `restored owner "${owningTest}"`);
+ 
+ writeFileSync(
+   'challenge-mutation-evidence.json',
+   `${JSON.stringify(
+     {
+-      name: 'authoritative HMAC_DRBG prediction win check inverted',
+       sourceFile,
+-      owningTest,
++      sourceSha256: createHash('sha256').update(original).digest('hex'),
+       baselineHash,
+-      mutantHash,
+-      sourceDiffNonEmpty: true,
+-      artifactHashMoved: true,
+-      owningTestFailed: true,
+-      failureExcerpt,
++      caught: evidence.length,
++      total: mutations.length,
+       restoredGreen: true,
++      mutations: evidence,
+     },
+     null,
+     2,
+   )}\n`,
+ );
+-console.info('caught 1/1 Tier B Challenge mutation; source and production artifact restored exactly');
++console.info(`caught ${evidence.length}/${mutations.length} Tier B Challenge mutations; source and production artifact restored exactly`);
+diff --git a/src/challenge/python-kit.test.mjs b/src/challenge/python-kit.test.mjs
+new file mode 100644
+index 0000000..65ad52c
+--- /dev/null
++++ b/src/challenge/python-kit.test.mjs
+@@ -0,0 +1,43 @@
++import { spawnSync } from 'node:child_process';
++import { readFileSync } from 'node:fs';
++import { resolve } from 'node:path';
++import { describe, expect, it } from 'vitest';
++
++import { STATE_PREDICTION_BYTES, STATE_PREDICTION_MESSAGES, explainPrediction } from './state-prediction';
++
++const kit = resolve('python');
++const read = (path) => readFileSync(resolve(kit, path), 'utf8');
++
++// The kit needs Python 3.10 or newer and nothing else. Where that is missing,
++// the last test below is reported as skipped.
++const python = spawnSync('python3', ['-c', 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'], { encoding: 'utf8' });
++const pythonReady = !python.error && python.status === 0;
++
++describe('take-home Python kit', () => {
++  it('uses the same helpers file as the page', () => {
++    expect(read('labkit/helpers.py')).toBe(readFileSync(resolve('node_modules/crypto-lab-hidden-bit/python/labkit/helpers.py'), 'utf8'));
++  });
++
++  it('states the same size and messages as the page game', () => {
++    const oracle = read('oracle.py');
++    expect(oracle).toContain(`OUTPUT_BYTES = ${STATE_PREDICTION_BYTES}\n`);
++    expect(oracle).toContain(`VIEW_ARGUMENT = "${STATE_PREDICTION_MESSAGES.viewArgument}"`);
++    expect(oracle).toContain(`VIEW_ONCE = "${STATE_PREDICTION_MESSAGES.viewOnce}"`);
++    for (const mode of ['continuous', 'reseeded']) {
++      for (const won of [true, false]) {
++        const { title, detail } = explainPrediction(mode, won);
++        expect(oracle).toContain(title);
++        expect(oracle).toContain(detail);
++      }
++    }
++  });
++
++  it.skipIf(!pythonReady)('passes its own tests (python3 -m unittest)', () => {
++    const run = spawnSync('python3', ['-m', 'unittest', 'discover', '-s', 'tests'], {
++      cwd: kit, encoding: 'utf8', timeout: 240_000, env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
++    });
++    const summary = run.stderr.trim().split('\n').slice(-3).join(' | ');
++    console.log(`python kit: ${summary}`);
++    expect(run.status, run.stderr.slice(-3000)).toBe(0);
++  }, 300_000);
++});
+diff --git a/src/challenge/state-prediction.test.ts b/src/challenge/state-prediction.test.ts
+index ed1af55..9dc3421 100644
+--- a/src/challenge/state-prediction.test.ts
++++ b/src/challenge/state-prediction.test.ts
+@@ -1,4 +1,4 @@
+-import { describe, expect, it } from 'vitest';
++import { afterEach, describe, expect, it, vi } from 'vitest';
+ 
+ import fixture from '../../python/fixtures/state-prediction.json';
+ import starterFile from '../../python/starters/predict.py?raw';
+@@ -6,7 +6,12 @@ import solutionFile from '../../python/solutions/predict_next.py?raw';
+ import { hmacDrbgGenerate, hmacDrbgInstantiate, hmacDrbgReseed } from '../crypto/hmac-drbg';
+ import { fromHex, toHex } from '../crypto/utils';
+ import { PYTHON_SOLUTION, PYTHON_STARTER } from '../student-challenge';
+-import { createStatePredictionGame, type StatePredictionMode } from './state-prediction';
++import {
++  createStatePredictionGame,
++  explainPrediction,
++  STATE_PREDICTION_MESSAGES,
++  type StatePredictionMode,
++} from './state-prediction';
+ 
+ type PublicView = {
+   condition: StatePredictionMode;
+@@ -59,10 +64,10 @@ async function update(key: Uint8Array, value: Uint8Array, data: Uint8Array): Pro
+   return [key, value];
+ }
+ 
+-async function independentPrediction(view: PublicView): Promise<Uint8Array> {
++async function independentPrediction(view: PublicView, skipAdditionalInput = false): Promise<Uint8Array> {
+   let key: Uint8Array = new Uint8Array(view.k);
+   let value: Uint8Array = new Uint8Array(view.v);
+-  if (view.additional_input.length) [key, value] = await update(key, value, view.additional_input);
++  if (view.additional_input.length && !skipAdditionalInput) [key, value] = await update(key, value, view.additional_input);
+   const blocks: Uint8Array[] = [];
+   let length = 0;
+   while (length < view.requested_bytes) {
+@@ -127,8 +132,118 @@ describe('DRBG Arena state-prediction Challenge', () => {
+     expect(view.v).toHaveLength(32);
+     expect(view.additional_input).toHaveLength(17);
+     expect(view.reseed_counter).toBe(3);
+-    await expect(game.oracles.view(null)).rejects.toThrow(/at most 1/);
++    await expect(game.oracles.view(null)).rejects.toThrow(/only once/);
+     expect(PYTHON_STARTER).toBe(starterFile);
+     expect(PYTHON_SOLUTION).toBe(solutionFile);
+   });
++  it('refuses a list of 32 numbers, as the Python kit does', async () => {
++    const game = await createStatePredictionGame('continuous', platform(fixture.scenarios[0]!));
++    expect(() => game.parseResult(Array.from({ length: 32 }, () => 0))).toThrow(
++      'predict(scenario) must return bytes (a byte array of exactly 32 bytes), but it returned a list.',
++    );
++    expect(() => game.parseResult('00')).toThrow('but it returned text (str).');
++    expect(() => game.parseResult(7)).toThrow('but it returned a number.');
++    expect(() => game.parseResult(true)).toThrow('but it returned True or False (bool).');
++    expect(() => game.parseResult({ k: new Uint8Array(32) })).toThrow('but it returned a dict.');
++    expect(() => game.parseResult(new Uint8Array(33))).toThrow(
++      'Wrong length: predict(scenario) must return exactly 32 bytes, but it returned 33.',
++    );
++  });
++
++  it('compares all 32 bytes: a wrong last byte loses', async () => {
++    const game = await createStatePredictionGame('continuous', platform(fixture.scenarios[2]!));
++    const prediction = fromHex(fixture.scenarios[2]!.nextOutput);
++    prediction[31] ^= 1;
++    await game.oracles.view(null);
++    await expect(game.finish(game.parseResult(prediction))).resolves.toMatchObject({ won: false });
++  });
++
++  it('control: the same program without the additional-input Update loses', async () => {
++    for (const expected of fixture.scenarios) {
++      const game = await createStatePredictionGame('continuous', platform(expected));
++      const view = (await game.oracles.view(null)) as unknown as PublicView;
++      const control = await independentPrediction(view, true);
++      expect(toHex(control)).not.toBe(expected.nextOutput);
++      await expect(game.finish(game.parseResult(control))).resolves.toMatchObject({ won: false });
++    }
++  });
++
++  it('judges the reseeded exercise against the output after the reseed', async () => {
++    for (const expected of fixture.scenarios) {
++      const game = await createStatePredictionGame('reseeded', platform(expected));
++      await game.oracles.view(null);
++      await expect(game.finish(game.parseResult(fromHex(expected.reseededOutput)))).resolves.toMatchObject({ won: true });
++    }
++  });
++
++  it('view shows exactly the stolen state before the reseed and nothing secret', async () => {
++    const expected = fixture.scenarios[0]!;
++    const game = await createStatePredictionGame('reseeded', platform(expected));
++    const view = (await game.oracles.view(null)) as unknown as PublicView;
++    expect(Object.keys(view).sort()).toEqual(['additional_input', 'condition', 'k', 'requested_bytes', 'reseed_counter', 'v']);
++    expect(view.condition).toBe('reseeded');
++    expect(toHex(view.k)).toBe(expected.stolenK);
++    expect(toHex(view.v)).toBe(expected.stolenV);
++    expect(view.reseed_counter).toBe(expected.reseedCounter);
++    expect(toHex(view.additional_input)).toBe(expected.additionalInput);
++    expect(view.requested_bytes).toBe(32);
++    const outcome = await game.finish(game.parseResult(new Uint8Array(32)));
++    expect(Object.keys(outcome.record as object).sort()).toEqual([
++      'additional_input_bytes',
++      'condition',
++      'returned_bytes',
++      'stolen_reseed_counter',
++    ]);
++  });
++
++  it('view(None) is the only accepted argument, and a refusal ends the game', async () => {
++    for (const argument of [[], 0, '', [null, null]]) {
++      const game = await createStatePredictionGame('continuous', platform(fixture.scenarios[0]!));
++      await expect(game.oracles.view(argument)).rejects.toThrow(STATE_PREDICTION_MESSAGES.viewArgument);
++      await expect(game.oracles.view(null)).rejects.toThrow(/game has ended/);
++    }
++  });
++
++  it('a second view ends the game even when the program catches the error', async () => {
++    const expected = fixture.scenarios[1]!;
++    const game = await createStatePredictionGame('continuous', platform(expected));
++    await game.oracles.view(null);
++    await expect(game.oracles.view(null)).rejects.toThrow(STATE_PREDICTION_MESSAGES.viewOnce);
++    await expect(game.finish(game.parseResult(fromHex(expected.nextOutput)))).rejects.toThrow(/game has ended/);
++  });
++
++  describe('fresh randomness', () => {
++    afterEach(() => vi.restoreAllMocks());
++
++    it('every game draws its four secrets from crypto.getRandomValues', async () => {
++      const draw = vi.spyOn(crypto, 'getRandomValues');
++      const first = (await (await createStatePredictionGame('reseeded')).oracles.view(null)) as unknown as PublicView;
++      const second = (await (await createStatePredictionGame('reseeded')).oracles.view(null)) as unknown as PublicView;
++      expect(draw.mock.calls.map(([array]) => (array as Uint8Array).length)).toEqual([48, 16, 17, 48, 48, 16, 17, 48]);
++      expect(toHex(first.k)).not.toBe(toHex(second.k));
++      expect(toHex(first.v)).not.toBe(toHex(second.v));
++      expect(toHex(first.additional_input)).not.toBe(toHex(second.additional_input));
++    });
++  });
++
++  it('explains each outcome in plain words, the same as the kit', async () => {
++    expect(explainPrediction('continuous', true)).toEqual({
++      title: 'Predicted the next 32 bytes',
++      detail: 'The stolen K and V were still the generator state, so running Generate on them gave the same 32 bytes.',
++    });
++    expect(explainPrediction('continuous', false)).toEqual({
++      title: 'Prediction did not match',
++      detail: 'Your 32 bytes are not the next output. Check the Update step with additional_input before the output block.',
++    });
++    expect(explainPrediction('reseeded', true).detail).toBe(
++      'Your bytes matched the output after the secret reseed. By chance this happens only with probability about 2^-256.',
++    );
++    expect(explainPrediction('reseeded', false).detail).toBe(
++      'The secret reseed changed K and V before Generate, so a prediction from the stolen state does not match.',
++    );
++    const expected = fixture.scenarios[0]!;
++    const game = await createStatePredictionGame('reseeded', platform(expected));
++    await game.oracles.view(null);
++    await expect(game.finish(game.parseResult(fromHex(expected.nextOutput)))).resolves.toMatchObject(explainPrediction('reseeded', false));
++  });
+ });
+diff --git a/src/challenge/state-prediction.ts b/src/challenge/state-prediction.ts
+index 027bd0c..d17873f 100644
+--- a/src/challenge/state-prediction.ts
++++ b/src/challenge/state-prediction.ts
+@@ -1,6 +1,5 @@
+ import {
+   createBudgetedGame,
+-  readBytes,
+   type StudentGame,
+   type WireValue,
+ } from 'crypto-lab-hidden-bit/experiments';
+@@ -16,6 +15,12 @@ export type StatePredictionMode = 'continuous' | 'reseeded';
+ 
+ const OUTPUT_BYTES = 32;
+ 
++/** The texts a student sees when a rule is broken. python/oracle.py uses the same words. */
++export const STATE_PREDICTION_MESSAGES = {
++  viewArgument: 'Call view(None).',
++  viewOnce: 'view(None) may be called only once in each game.',
++} as const;
++
+ export interface StatePredictionPlatform {
+   bytes(length: number, purpose: 'entropy' | 'nonce' | 'additional-input' | 'reseed-entropy'): Uint8Array;
+ }
+@@ -35,7 +40,53 @@ const copyState = (state: HmacDrbgState): HmacDrbgState => ({
+   reseedCounter: state.reseedCounter,
+ });
+ 
+-/** A fresh HMAC_DRBG state-prediction game backed by the lab's authoritative implementation. */
++/** The Python type of a returned value, in the words the kit uses too. */
++function describeAnswer(raw: unknown): string {
++  if (typeof raw === 'string') return 'text (str)';
++  if (typeof raw === 'boolean') return 'True or False (bool)';
++  if (typeof raw === 'number') return 'a number';
++  if (Array.isArray(raw)) return 'a list';
++  if (raw && typeof raw === 'object') return 'a dict';
++  return typeof raw;
++}
++
++/**
++ * The answer must be Python bytes (bytearray also arrives as bytes) of exactly
++ * 32 bytes. A list of numbers is refused, as in the Python kit.
++ */
++export function parsePrediction(raw: unknown): Uint8Array {
++  const bytes = raw instanceof Uint8Array ? raw : undefined;
++  if (!bytes) {
++    throw new Error(
++      `predict(scenario) must return bytes (a byte array of exactly ${OUTPUT_BYTES} bytes), but it returned ${describeAnswer(raw)}.`,
++    );
++  }
++  if (bytes.length !== OUTPUT_BYTES) {
++    throw new Error(`Wrong length: predict(scenario) must return exactly ${OUTPUT_BYTES} bytes, but it returned ${bytes.length}.`);
++  }
++  return bytes.slice();
++}
++
++/** The outcome texts. python/oracle.py uses the same words. */
++export function explainPrediction(mode: StatePredictionMode, won: boolean): { title: string; detail: string } {
++  const title = won ? 'Predicted the next 32 bytes' : 'Prediction did not match';
++  if (mode === 'continuous') {
++    return {
++      title,
++      detail: won
++        ? 'The stolen K and V were still the generator state, so running Generate on them gave the same 32 bytes.'
++        : 'Your 32 bytes are not the next output. Check the Update step with additional_input before the output block.',
++    };
++  }
++  return {
++    title,
++    detail: won
++      ? 'Your bytes matched the output after the secret reseed. By chance this happens only with probability about 2^-256.'
++      : 'The secret reseed changed K and V before Generate, so a prediction from the stolen state does not match.',
++  };
++}
++
++/** A fresh HMAC_DRBG state-prediction game backed by the lab's own HMAC_DRBG code. */
+ export async function createStatePredictionGame(
+   mode: StatePredictionMode,
+   platform: StatePredictionPlatform = webPlatform,
+@@ -64,34 +115,28 @@ export async function createStatePredictionGame(
+     requested_bytes: OUTPUT_BYTES,
+   };
+ 
++  let views = 0;
+   return createBudgetedGame({
+     budget: 0,
+-    publicLimit: 1,
++    // view(None) checks its own once-only rule, so a second call gets a plain message.
++    publicLimit: 2,
+     methods: {
+       view: {
+         counted: false,
+         run(argument): WireValue {
+-          if (argument !== null) throw new TypeError('Call view(None).');
++          if (argument !== null) throw new TypeError(STATE_PREDICTION_MESSAGES.viewArgument);
++          views += 1;
++          if (views > 1) throw new Error(STATE_PREDICTION_MESSAGES.viewOnce);
+           return publicView;
+         },
+       },
+     },
+-    parseResult(raw) {
+-      return readBytes(raw, 'predict(scenario)', { exact: OUTPUT_BYTES });
+-    },
++    parseResult: parsePrediction,
+     judge(prediction) {
+       const won = equalBytes(prediction, target);
+       return {
+         won,
+-        title: won ? 'Predicted the next 32 bytes' : 'Prediction did not match',
+-        detail:
+-          mode === 'continuous'
+-            ? won
+-              ? 'The stolen K and V were still the active state, so the exact SP 800-90A transition reproduced the next output.'
+-              : 'The returned bytes did not match the authoritative HMAC_DRBG Generate result from the stolen state.'
+-            : won
+-              ? 'The stale-state prediction happened to match after a hidden fresh-entropy reseed.'
+-              : 'The hidden fresh-entropy reseed replaced the stolen state before Generate, so this stale-state prediction did not match.',
++        ...explainPrediction(mode, won),
+         record: {
+           condition: mode,
+           returned_bytes: prediction.length,
+diff --git a/src/main.ts b/src/main.ts
+index a06e01a..13fc323 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -111,10 +111,18 @@ function initUI(): void {
+   let challengeMount: Promise<void> | undefined;
+   const mountChallenge = (): Promise<void> => {
+     if (challengeMount) return challengeMount;
+-    challengeMount = import('./student-challenge').then(({ mountDrbgArenaChallenge }) => {
+-      challenge.replaceChildren();
+-      mountDrbgArenaChallenge(challenge);
+-    });
++    challengeMount = import('./student-challenge').then(
++      ({ mountDrbgArenaChallenge }) => {
++        challenge.replaceChildren();
++        mountDrbgArenaChallenge(challenge);
++      },
++      () => {
++        // Let the next visit try again, and say what happened instead of waiting silently.
++        challengeMount = undefined;
++        challenge.innerHTML =
++          '<p class="challenge-loading" role="alert">The Python Challenge could not be loaded. Check your connection and reload the page.</p>';
++      },
++    );
+     return challengeMount;
+   };
+   const routeChallenge = (): void => {
+diff --git a/src/reading.ts b/src/reading.ts
+index f28cd50..412b21c 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -64,11 +64,11 @@ export const READING_DATA = {
+       { paper: 'analysis', why: 'The partial-state and large-request discussion shows why state exposure, batching choices and side channels need explicit boundaries.' },
+     ],
+     'challenge-continuous': [
+-      { paper: 'standard', why: 'The HMAC_DRBG Generate pseudocode is the exact transition students reproduce from the stolen K and V.' },
+-      { paper: 'analysis', why: 'The state-compromise analysis motivates measuring prediction from exposed state without generalizing beyond this request model.' },
++      { paper: 'standard', why: 'Its HMAC_DRBG part gives the Update and Generate steps that your program repeats with the stolen K and V.' },
++      { paper: 'analysis', why: 'The paper analyses what an attacker can learn from a stolen DRBG state. This game measures only one case: the next 32-byte request.' },
+     ],
+     'challenge-reseeded': [
+-      { paper: 'standard', why: 'The Reseed and Generate algorithms explain why hidden fresh entropy invalidates a prediction made from the earlier state.' },
++      { paper: 'standard', why: 'Its Reseed step mixes fresh entropy into K and V. This is why a prediction from the old state fails.' },
+     ],
+   },
+   labels: {
+@@ -77,8 +77,8 @@ export const READING_DATA = {
+     'exhibit4-title': 'Exhibit 4: mechanism comparison',
+     'exhibit5-title': 'Exhibit 5: output diagnostics',
+     'exhibit6-title': 'Exhibit 6: state compromise',
+-    'challenge-continuous': 'Challenge: continuous state',
+-    'challenge-reseeded': 'Challenge: fresh-entropy reseed',
++    'challenge-continuous': 'Challenge exercise 1: stolen state',
++    'challenge-reseeded': 'Challenge exercise 2: reseed after the theft',
+   },
+ } as const satisfies ReadingData;
+ 
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index fcc3909..e4a9ec2 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -9,62 +9,78 @@ import { withReading } from './reading';
+ export const PYTHON_STARTER = starter;
+ export const PYTHON_SOLUTION = solution;
+ 
++/** One line added to the shared Python quick reference: this game's object and its one method. */
++export const QUICK_REFERENCE_NOTE =
++  'In this Challenge the game object is called scenario. It has one method: view = scenario.view(None), once per game. predict returns exactly 32 bytes.';
++
+ const shared = {
+-  inputHint: 'Return exactly 32 bytes: the next HMAC_DRBG output for the public additional_input value.',
+-  apiHint: 'Call view(null) once. It returns condition, k, v, reseed_counter, additional_input and requested_bytes. Return a Uint8Array of exactly 32 bytes.',
++  inputHint: 'Return exactly 32 bytes: the next HMAC_DRBG output, made with the given additional_input.',
++  apiHint: 'Call view(null) once. It returns condition, k, v, reseed_counter, additional_input and requested_bytes. Return exactly 32 bytes.',
+   starter: 'function predict() { return new Uint8Array(32); }',
+   python: {
+     starter: PYTHON_STARTER,
+-    apiHint: 'def predict(scenario) -> bytes calls scenario.view(None) once and returns exactly 32 bytes.',
++    apiHint: 'def predict(scenario) -> bytes: call scenario.view(None) once. It returns a dict with condition, k, v, reseed_counter, additional_input and requested_bytes. Return exactly 32 bytes.',
+   },
+   worked: {
+     source: 'function predict() { return new Uint8Array(32); }',
+     pythonSource: PYTHON_SOLUTION,
+-    title: 'Advance the stolen HMAC_DRBG state',
+-    prediction: 'The program succeeds on every continuous-state trial. After a hidden fresh-entropy reseed, the same stale-state prediction has probability one in two to the power of 256 of matching by chance.',
+-    explanation: 'The program implements HMAC_DRBG Update and Generate from the exposed K and V. It never sees the reseed entropy, so the control deliberately runs the same prediction against a state it cannot reconstruct.',
++    title: 'Run HMAC_DRBG Generate on the stolen state',
++    prediction: 'It wins every game in exercise 1. In exercise 2 it loses every game: after the secret reseed, 32 bytes made without the reseed entropy match only by chance, with probability about 2^-256.',
++    explanation: 'HMAC_DRBG Generate uses only K, V and the additional input. It adds no new randomness. So the program does the same steps as the generator: it mixes the additional input into K and V (the Update step), and then V = HMAC(K, V) is the 32-byte output. In exercise 2 the generator first reseeds: it mixes 48 fresh secret bytes into K and V. The program never sees these bytes, so it cannot compute the new K and V, and its prediction fails. A reseed with fresh, secret entropy is what protects the output after a state theft.',
+   },
+ } as const;
+ 
+ const exercises: StudentExercise<Uint8Array>[] = [
+   {
+     id: 'challenge-continuous',
+-    label: 'Continuous state: predict after theft',
+-    description: 'Advance the exact stolen state and return the next 32 output bytes.',
++    label: '1. Stolen state: predict the next output',
++    description: 'Use the stolen K and V to compute the next 32 output bytes.',
+     ...shared,
+     metric: {
+       kind: 'prediction',
+-      explanation: 'Every trial samples fresh initial entropy and a public additional input. Exact state simulation should succeed on every trial; the run reports the measured success rate and Wilson interval.',
++      explanation: 'Each game uses fresh random entropy, a fresh nonce and a fresh additional input. A correct program wins every game. The page shows the share of games won and its 95% Wilson interval.',
+     },
+     card: withReading('challenge-continuous', {
+-      construction: 'The existing browser HMAC_DRBG implementation after two 32-byte Generate calls',
+-      game: 'Receive copied K, V, reseed counter and the next public additional input, then predict the next 32 bytes.',
+-      budget: 'One immutable public view. Wrong return types or any width other than 32 bytes fail closed.',
+-      predict: 'The worked program should succeed exactly because the stolen state remains active and the transition is deterministic.',
+-      notes: ['The browser remains the authoritative oracle; Python reproduces one transition and never replaces the lab’s cryptographic implementation.'],
++      construction: 'This lab’s HMAC_DRBG with HMAC-SHA-256 (the code of Exhibit 2), after two 32-byte Generate calls.',
++      game: 'You get a copy of the state: K, V and the reseed counter. You also get the additional_input of the next request. Predict the 32 output bytes of that request.',
++      budget: 'One call to view(None) in each game. A second call, or an answer that is not exactly 32 bytes, ends the run with an error (never a win).',
++      predict: 'What share of games should a correct program win? Does Generate add any new randomness?',
++      notes: ['Your program only computes. The page checks every answer with the lab’s own HMAC_DRBG code.'],
+     }),
+     createGame: () => createStatePredictionGame('continuous'),
+   },
+   {
+     id: 'challenge-reseeded',
+-    label: 'Fresh reseed: stale prediction control',
+-    description: 'Run the same prediction after the browser secretly reseeds from fresh entropy.',
++    label: '2. Control: a reseed after the theft',
++    description: 'Run the same program. Now the generator reseeds with fresh secret entropy after the theft.',
+     ...shared,
+     metric: {
+       kind: 'prediction',
+-      explanation: 'Every trial uses an independent hidden 48-byte reseed input. A fixed 32-byte stale-state prediction matches the fresh output with baseline probability 2^-256; the run reports its Wilson success interval.',
++      explanation: 'Each game reseeds with 48 new secret bytes. An answer made without them matches the new output only by chance: probability about 2^-256 in each game. So expect 0 wins.',
+     },
+     card: withReading('challenge-reseeded', {
+-      construction: 'The same stolen HMAC_DRBG state, followed by the existing Reseed and Generate implementations',
+-      game: 'Receive only the pre-reseed public view; the browser adds hidden fresh entropy before checking the 32-byte prediction.',
+-      budget: 'One immutable public view. Reseed entropy and post-reseed K and V never cross the Worker bridge.',
+-      predict: 'The stale-state program should record zero successes at classroom trial counts; its exact random-match baseline is 2^-256.',
+-      notes: ['This tests one successful fresh-entropy reseed. It does not model entropy-source failure, request batching, or implementation side channels.'],
++      construction: 'The same HMAC_DRBG. After the theft it calls Reseed with 48 fresh secret bytes, then Generate.',
++      game: 'You get the same view as in exercise 1: the state before the reseed. The page then reseeds with entropy that you never see, and checks your 32 bytes against the next output.',
++      budget: 'One call to view(None) in each game. The reseed entropy and the new K and V stay in the page. Your program never receives them.',
++      predict: 'How many games will your exercise 1 program win now? What is the chance that one 32-byte guess is right?',
++      notes: ['This game assumes that the reseed entropy is fresh and secret. It does not test a weak entropy source, large requests or side channels.'],
+     }),
+     createGame: () => createStatePredictionGame('reseeded'),
+   },
+ ];
+ 
++/** Add this game's own line to the shared Python quick reference. */
++function addQuickReferenceNote(panel: HTMLElement): void {
++  const list = [...panel.querySelectorAll('details')]
++    .find((details) => details.querySelector('summary')?.textContent?.includes('Python quick reference'))
++    ?.querySelector('ul');
++  if (!list) return;
++  const item = document.createElement('li');
++  item.dataset.drbgNote = '';
++  item.textContent = QUICK_REFERENCE_NOTE;
++  list.prepend(item);
++}
++
+ export function mountDrbgArenaChallenge(panel: HTMLElement): void {
+   panel.classList.add('student-workspace');
+   panel.setAttribute('aria-label', 'Challenge');
+@@ -74,25 +90,26 @@ export function mountDrbgArenaChallenge(panel: HTMLElement): void {
+     level: 'Advanced',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Write Python that predicts HMAC_DRBG output from stolen state, then measure what a fresh reseed changes.',
+-    intro: 'A stolen generator state reveals future output until fresh hidden entropy changes that state. Your program advances the exposed HMAC_DRBG state to predict one request. Running the same code after a reseed shows the precise boundary between deterministic state continuation and recovery from compromise.',
+-    rules: 'Every trial samples fresh initial entropy, nonce, public additional input and hidden reseed entropy. The state is copied immediately after two 32-byte Generate calls. Call view(None) once and return exactly 32 bytes. Continuous mode checks the next Generate result from that state. Reseeded mode first applies the hidden fresh entropy and then checks the same request.',
+-    runtimeHint: 'Python runs in an isolated Worker with an external deadline. Only copied pre-reseed state and public request fields cross the bridge; hidden reseed entropy and target output stay in the browser.',
+-    traceHint: 'The transcript records only the public copied view and the checker decision. Exported records omit entropy, post-reseed state and target output.',
++    goal: 'Write a Python program that uses a stolen HMAC_DRBG state to predict the next output. Then see how a reseed with fresh entropy stops it.',
++    intro: 'HMAC_DRBG keeps a secret state: two 32-byte values, K and V. Its next output is computed from this state alone, with no new randomness. So an attacker who steals K and V can compute the next output too. A reseed mixes new secret entropy into the state, and then the stolen copy no longer helps.',
++    rules: 'Each game makes a new generator from fresh random entropy and a nonce, and asks it for two 32-byte outputs. Then the state is stolen. scenario.view(None) gives you K, V, the reseed counter and the additional_input of the next request. Call view(None) only once. Return exactly 32 bytes. You win if they equal the next output: a Generate call for 32 bytes with that additional_input. In exercise 2 the generator first reseeds with 48 secret bytes that you never see, and then makes the same request.',
++    runtimeHint: 'Your program runs in a separate, isolated Python worker, with a limit of 4 seconds for each game. It receives only what view(None) returns. The entropy, the reseed entropy and the correct answer stay in the page.',
++    traceHint: 'The last game below shows your view(None) call and the result. It never shows the entropy, the reseed entropy or the correct answer.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Derive the HMAC_DRBG Update and Generate steps before loading the worked program.',
+-        'Run the continuous-state condition and explain the measured exact prediction.',
+-        'Switch to the fresh-reseed control without changing the program.',
+-        'Explain why zero observed successes is consistent with the 2^-256 baseline but is not a measured proof of entropy quality.',
++        'Write down the HMAC_DRBG Update and Generate steps from SP 800-90A before you open the worked solution.',
++        'Run your program on exercise 1 and explain why it wins every game.',
++        'Switch to exercise 2 and run the same program without changes.',
++        'Explain why 0 wins fits the chance of about 2^-256, and why 0 wins does not prove that a real entropy source is good.',
+       ],
+-      handIn: 'Submit the Python source, both run identifiers, successes and Wilson intervals, plus one sentence naming the successful fresh-reseed assumption.',
++      handIn: 'Hand in your Python program, the wins and Wilson intervals for both exercises, and one sentence on what the reseed entropy must be for exercise 2 to hold.',
+     },
+     defaultTrials: 20,
+     maxTrials: 100,
+     pythonKit: { href: 'drbg-arena-python-kit.zip', label: 'Download the Python kit' },
+     exportFilename: 'drbg-arena-state-prediction.json',
++    onMount: addQuickReferenceNote,
+   });
+ }
+diff --git a/src/style.css b/src/style.css
+index 9fd8df2..9da2508 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -108,7 +108,9 @@
+ .challenge-callout a:hover { color: var(--accent); }
+ .challenge-callout a:focus-visible { outline: 3px solid var(--warning); outline-offset: 3px; }
+ #challenge { padding: 1rem; border: 1px solid var(--border-color); border-radius: 6px; }
+-#challenge.student-workspace { --student-text-muted: #9696b0; }
++#challenge.student-workspace { --student-text-muted: #9696b0; --student-display: var(--font-sans); }
++/* Code fonts draw ->, <= and == as one sign that a beginner cannot type. */
++#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+ .challenge-loading { color: var(--text-secondary); }
+ .reading-section {
+   max-width: 960px;
+-- 
+2.43.0
+

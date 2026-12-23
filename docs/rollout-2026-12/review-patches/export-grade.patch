@@ -1,0 +1,1814 @@
+From 892550357e7d0a512cb156e262718901e48ee48f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:15:45 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- Kit runner: run_game.py now runs the student's program in a separate
+  Python process that offers only info() and keystream(). Before, the
+  program received the game object itself: reading oracle._register won
+  10 of 10 games, replacing the referee's judge method won 9 of 10, and
+  catching a broken rule and then searching won 10 of 10, where the page
+  ends the game as an error.
+- Kit game: the first broken rule ends the game and the batch, as on the
+  page. A keystream call is counted before its argument is checked,
+  info() ignores its argument, whole-number floats and list answers are
+  read as the page reads them, with the page's messages. The game has
+  finish() and no public judge(). The byte helpers are in scope as on
+  the page. A game may use 4 seconds of the program's own time. The
+  uniqueness check at game creation rules out candidates after one byte
+  (same result, faster).
+- Kit tests: 5 -> 15 (fixture, solution, control, each win condition,
+  every query shape, limits, page parity, run_game.py as a command,
+  memory search and monkeypatching, caught errors, time limit). 16
+  deliberate mistakes in the kit are each caught.
+- Panel text: removed the wrong claim that the two withheld bytes are
+  upstream KAT bytes and says plainly that they always match for the
+  exact register; corrected the transcript note (the hidden register
+  appears there when the program asks for it); goal, intro, rules, card,
+  worked notes, classroom steps and the reading note rewritten in plain
+  words; the prediction is now a question.
+- Quick reference: this game's calls and return shape replace the
+  shared encrypt and forge examples.
+- Starter: comments on the info() fields and keystream(), a print of
+  what arrived and one TODO. Solution: comments on why the search works.
+- Unit tests: info() discloses only public facts, a fresh frame and
+  register per game, each outcome text, every other query shape. 7 new
+  deliberate mistakes; all 17 are caught.
+- Browser tests: a control made from the solution with .replace (it
+  compares one byte and never wins), misuse cases for a 3-byte answer
+  and an out-of-window register, and the quick reference.
+- Kit README rewritten with every fact the card gives; main README
+  Challenge text, kit section, test counts and coverage updated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                               |   8 +-
+ e2e/challenge.spec.ts                   |  20 ++
+ mutation-evidence-challenge.json        |  68 +++-
+ python/README.md                        |  85 ++++-
+ python/labkit/__init__.py               |   1 +
+ python/labkit/helpers.py                | 100 ++++++
+ python/oracle.py                        | 202 ++++++++++--
+ python/run_game.py                      | 415 ++++++++++++++++++++++--
+ python/solutions/window_search.py       |  21 +-
+ python/starters/recover.py              |  24 +-
+ python/tests/test_oracle.py             | 291 +++++++++++++++--
+ scripts/check-challenge-mutations.mjs   |  14 +
+ src/challenge/register-recovery.test.ts |  59 ++++
+ src/reading.ts                          |   2 +-
+ src/student-challenge.ts                |  60 ++--
+ 15 files changed, 1221 insertions(+), 149 deletions(-)
+ create mode 100644 python/labkit/__init__.py
+ create mode 100644 python/labkit/helpers.py
+
+diff --git a/README.md b/README.md
+index a283399..39bb36c 100644
+--- a/README.md
++++ b/README.md
+@@ -14,7 +14,7 @@ The cryptography and search are real. For tractability, the page selects the $2^
+ 4. **The Record** - compare TCCA's Wassenaar export-compliance explanation with Midnight Blue's intentional-weakness characterization, then follow the 2023 and 2025 disclosure record.
+ 5. **The Wall** - read the candidates-per-second your own Exhibit 3 run measured, with the division visible, and extrapolate that one rate to $2^{32}$, $2^{40}$, $2^{56}$, $2^{80}$, $2^{128}$, and $2^{256}$ on a log2 scale. A scale-up control carries three editable multipliers, each labeled as your assumption rather than a fact, and the chart marks the keyspace your own machine clears in one second and in one year. Nothing renders until you have run Exhibit 3.
+ 6. **Paper vs Practice** - thirteen published key-recovery attacks on *full-round* AES, each figure read from the cited paper's own summary table, plotted as log2 time against the $2^{128}$, $2^{192}$, and $2^{256}$ brute-force lines with data and memory beside it. The biclique results sit a couple of bits under the line; the related-key results sit far below it and require access under specially related keys, beyond ordinary single-key access. The six 2014 rows use the paper's without-SIM columns; its higher-memory sieve-in-the-middle variants are disclosed separately.
+-7. **Challenge** - write Python that searches a fresh 256-candidate TEA1 register window, return the unique four-byte register in big-endian order, and measure recovery success. A win also requires a matching full-length oracle query and reproduction of two withheld upstream-KAT bytes.
++7. **Challenge** - write Python that searches a fresh 256-candidate TEA1 register window, return the unique four-byte register in big-endian order, and measure recovery success. A win requires the exact register and a `keystream` call that asked for all eight known bytes of that register. The game also checks the next two keystream bytes, which the program never sees; with the exact register they always match.
+ 
+ ## When to Use It
+ 
+@@ -60,7 +60,7 @@ Vite serves the project under `/crypto-lab-export-grade/`. No backend or persist
+ 
+ ## Python Kit
+ 
+-The Challenge panel downloads `export-grade-python-kit.zip`. It contains `oracle.py`, `run_game.py`, starters, the worked solution, shared fixture JSON, tests, and a README. It has no third-party Python dependencies and mirrors the browser's frame, window, query-budget, big-endian return, and withheld-stream checks.
++The Challenge panel downloads `export-grade-python-kit.zip`. It contains `oracle.py`, `run_game.py`, the starter, the worked solution, the byte helpers, shared fixture JSON, tests, and a README. It has no third-party Python dependencies. As on the page, `run_game.py` runs the student's program in a separate Python process that sees only `info` and `keystream`, ends the game and the batch at the first broken rule, and stops a game after 4 seconds of the program's own time. The game in `oracle.py` checks calls and answers in the same order and with the same limits as the page.
+ 
+ ## Related Demos
+ 
+@@ -81,9 +81,9 @@ npm run test:a11y
+ npm run test:challenge-mutations
+ ```
+ 
+-The suite contains **98 tests**: 46 Vitest unit tests, five standard-library Python-kit tests, and 47 Playwright browser tests (45 claims/Challenge/reading checks and two complete accessibility gates). The unit suite pins both TEA1 vectors from Midnight Blue's `tests.c`, the register-recovery contract, the shared reading data, the rate and extrapolation arithmetic, and the sourced attack table. The browser suite adds real Pyodide recovery and negative controls, lifecycle guards, timeout termination and recovery, runtime-load failure, share-size failure, legacy deep links, and the visible Further reading section. It also preserves the existing worker-ordering, KAT, reduction, collision, timing-bound, extrapolation, and attack-table checks. The accessibility gate scans reachable desktop and 380px states, including a Challenge result and error, with axe WCAG A/AA rules plus arithmetic text contrast, non-text contrast, reflow, focus, motion, and keyboard-scroller checks.
++The suite contains **112 tests**: 50 Vitest unit tests, 15 standard-library Python-kit tests, and 47 Playwright browser tests (45 claims/Challenge/reading checks and two complete accessibility gates). The unit suite pins both TEA1 vectors from Midnight Blue's `tests.c`, the register-recovery contract, the shared reading data, the rate and extrapolation arithmetic, and the sourced attack table. The browser suite adds real Pyodide recovery and negative controls, lifecycle guards, timeout termination and recovery, runtime-load failure, share-size failure, legacy deep links, and the visible Further reading section. It also preserves the existing worker-ordering, KAT, reduction, collision, timing-bound, extrapolation, and attack-table checks. The accessibility gate scans reachable desktop and 380px states, including a Challenge result and error, with axe WCAG A/AA rules plus arithmetic text contrast, non-text contrast, reflow, focus, motion, and keyboard-scroller checks.
+ 
+-Measured unit coverage: **94.22% statements**, **93.07% branches**, **92.10% functions**, and **94.60% lines**.
++Measured unit coverage: **96.88% statements**, **95.38% branches**, **94.73% functions**, and **97.54% lines**.
+ 
+ Every row in `src/data/attacks.ts` was read from the primary paper's own summary table, and the file records which table. The claims suite fails if a row loses its citation or if a plotted bar stops matching its row.
+ 
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index 6608cd0..71858ba 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -2,6 +2,11 @@ import { readFileSync } from 'node:fs';
+ import { expect, test, type Page } from '@playwright/test';
+ 
+ const SOLUTION = readFileSync(new URL('../python/solutions/window_search.py', import.meta.url), 'utf8');
++// The worked solution with its key idea removed: it compares only the first keystream
++// byte, so the transcript never holds the full 8-byte stream of its answer. It cannot win.
++const CONTROL = SOLUTION
++  .replace('"count": public["known_bytes"]', '"count": 1')
++  .replace('stream == public["target_stream"]', 'stream == public["target_stream"][:1]');
+ const NEGATIVE = `def recover(oracle) -> bytes:
+     public = oracle.info()
+     oracle.keystream({"register": public["window_start"], "count": public["known_bytes"]})
+@@ -59,6 +64,11 @@ test.describe('Python TEA1 register-recovery Challenge', () => {
+     ).toEqual(['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit']);
+     await expect(page.locator('#student-python-kit a')).toHaveAttribute('href', 'export-grade-python-kit.zip');
+     await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
++    const reference = page.locator('#student-python-reference');
++    await expect(reference).toContainText('oracle.keystream({"register": r, "count": 8})');
++    await expect(reference).toContainText("return r.to_bytes(4, 'big')");
++    await expect(reference).not.toContainText('oracle.encrypt');
++    await expect(reference).not.toContainText('return m, t');
+     expect(pyodideRequests).toEqual([]);
+   });
+ 
+@@ -66,6 +76,10 @@ test.describe('Python TEA1 register-recovery Challenge', () => {
+     await enter(page);
+     expect(await runBatch(page, SOLUTION, 10)).toBe(10);
+     const firstId = await page.locator('#student-state').getAttribute('data-run-id');
++    expect(CONTROL).not.toBe(SOLUTION);
++    expect(CONTROL).toContain('"count": 1');
++    expect(CONTROL).toContain('public["target_stream"][:1]');
++    expect(await runBatch(page, CONTROL, 10)).toBe(0);
+     expect(await runBatch(page, NEGATIVE, 10)).toBe(0);
+     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
+     await expect(page.locator('#student-stat-explanation')).toContainText('1/256');
+@@ -96,6 +110,12 @@ test.describe('Python TEA1 register-recovery Challenge', () => {
+     await enter(page);
+     const sources: readonly [string, string][] = [
+       ['def recover(oracle) -> bytes:\n    return "not bytes"\n', 'must be a byte array'],
++      ['def recover(oracle) -> bytes:\n    oracle.info()\n    return bytes(3)\n', 'exactly 4 bytes'],
++      [`def recover(oracle) -> bytes:
++    public = oracle.info()
++    oracle.keystream({"register": public["window_start"] + public["window_size"], "count": 8})
++    return bytes(4)
++`, 'outside this trial’s declared window'],
+       [`def recover(oracle) -> bytes:
+     public = oracle.info()
+     query = {"register": public["window_start"], "count": 1}
+diff --git a/mutation-evidence-challenge.json b/mutation-evidence-challenge.json
+index 40a5112..2be31a4 100644
+--- a/mutation-evidence-challenge.json
++++ b/mutation-evidence-challenge.json
+@@ -1,71 +1,113 @@
+ {
+-  "recordedAt": "2026-12-14T00:59:10.559Z",
++  "recordedAt": "2026-12-23T16:08:22.512Z",
+   "baselinePassed": true,
+-  "baselineArtifactSha256": "e79899543e4b3ae8edcc0906bffcf4ce6fbfd2a2ab42b825892d76fdea71869d",
++  "baselineArtifactSha256": "071abe2e12923b12af540fa403cbd85a50f670fd35438c32cde7d4f66fa49f0e",
+   "sourceSha256": "39995ae0d67d393292875fb4fcf580cce9379b1be5b045a7b8c0cd43ae7bcc72",
+   "mutations": [
+     {
+       "name": "transcript condition omitted from win",
+       "owner": "wins only for the exact big-endian register after its full known stream was queried",
+-      "mutantArtifactSha256": "ea3a9e1fc9b717fe9e344aac8e431269dc3f731d5cce0ece6c513e20ea69f4b8",
++      "mutantArtifactSha256": "46451528557427f69b70a96551c2464592d520307719823884328b035e2b1c7b",
+       "killed": true
+     },
+     {
+       "name": "wrong register marked exact",
+       "owner": "wins only for the exact big-endian register after its full known stream was queried",
+-      "mutantArtifactSha256": "a596c0346fcccabf86c8a42bb3e17d1869434686013d937802a8334841f83167",
++      "mutantArtifactSha256": "585bde4f78db0740be6d2bbd65a26306fd0039813a5b2bb2e794189053846c3b",
+       "killed": true
+     },
+     {
+       "name": "last register byte ignored",
+       "owner": "wins only for the exact big-endian register after its full known stream was queried",
+-      "mutantArtifactSha256": "b8ccbd97de9f8f09e621de90b815812b6f38af936903372884991ff44036f39d",
++      "mutantArtifactSha256": "cefea0d7f3f4459766c9d49e46d96fa49b3011405b884ed0e129112ab2f863c5",
+       "killed": true
+     },
+     {
+       "name": "withheld comparison forced true",
+       "owner": "wins only for the exact big-endian register after its full known stream was queried",
+-      "mutantArtifactSha256": "e3c20f134c8fb12020c3deb8714b2f77edf20dc79b9dd2218c48cd9a69d25f79",
++      "mutantArtifactSha256": "022f2e7b053305bc1826631cc81b7950246fa57f978eac59ceb0b3e58f55f7e0",
+       "killed": true
+     },
+     {
+       "name": "one-byte query accepted as full evidence",
+       "owner": "wins only for the exact big-endian register after its full known stream was queried",
+-      "mutantArtifactSha256": "ac34b19eea7dea485106d86132f3577eb4e5da90635bc9e465330d9a2a87b887",
++      "mutantArtifactSha256": "05c85d48655f868cee8b78f89902e77653a76e792b854c44821c3f4a74f94848",
+       "killed": true
+     },
+     {
+       "name": "big-endian high byte decoded from the tail",
+       "owner": "wins only for the exact big-endian register after its full known stream was queried",
+-      "mutantArtifactSha256": "366db7491c9ce2597935003a1d016d08c9fa4e920ac79fbcada774f3d4f9ca43",
++      "mutantArtifactSha256": "6ebf8cdccb12f2f3cc69ac104db2351b2b300d34e24fc4f9332c82c8bc3eb497",
+       "killed": true
+     },
+     {
+       "name": "two-hundred-fifty-seventh query allowed",
+       "owner": "enforces the query and public-call budgets",
+-      "mutantArtifactSha256": "1811f5d6f28996ed15a4c61b75436b1cde160456818330af2572f3be8d8bd32d",
++      "mutantArtifactSha256": "4ed2fdc23819e141c2c5d544b35e0882422099ced992f4f5d54d319cc0416ab0",
+       "killed": true
+     },
+     {
+       "name": "three-byte return accepted",
+       "owner": "rejects malformed results and oracle inputs with their actual cause",
+-      "mutantArtifactSha256": "e5fdd0d9793ceb3b5d9a233d3a274c075d1fab856a41cbf1cccb6c104feb687c",
++      "mutantArtifactSha256": "12d96b83db35de072c8d95158b5d76fe1559c6c3015c716dc2289b0b3d310fa5",
+       "killed": true
+     },
+     {
+       "name": "upper window endpoint accepted",
+       "owner": "rejects malformed results and oracle inputs with their actual cause",
+-      "mutantArtifactSha256": "72810bdf8ede61d8d34f6c87c852755d8b4ac4ad54b8d0065b1e1344056c8bcd",
++      "mutantArtifactSha256": "87688b39b317638a6da849504cf63f1a36e007884883520e3d563c56ed0e46eb",
+       "killed": true
+     },
+     {
+       "name": "out-of-range platform register accepted",
+       "owner": "rejects invalid platform samples before exposing an oracle",
+-      "mutantArtifactSha256": "02f403fb60b416411e265af1877a3b6929994b0dc56273e0768b297be88a186d",
++      "mutantArtifactSha256": "c25dfda2f988203d242b0352e01d6c8ab4a47bf248b28ce756444f0fa3ea414d",
++      "killed": true
++    },
++    {
++      "name": "fixed frame for every game",
++      "owner": "draws a fresh frame and register for every game",
++      "mutantArtifactSha256": "e7541d7f7a71fb164998372e11e4b2ae6a1e5373980c0c3b7355dc95d72f0060",
++      "killed": true
++    },
++    {
++      "name": "fixed register for every game",
++      "owner": "draws a fresh frame and register for every game",
++      "mutantArtifactSha256": "0bb25d3f8e237dc4055815657bf565d567c7ba89caa2053ab7055995e6255e8c",
++      "killed": true
++    },
++    {
++      "name": "info discloses the register",
++      "owner": "discloses only the public facts of a game",
++      "mutantArtifactSha256": "bada2cb9d6f06126497f3302c8d5551e14ef2cc3e308f99703b610011b8f1334",
++      "killed": true
++    },
++    {
++      "name": "third info call allowed",
++      "owner": "enforces the query and public-call budgets",
++      "mutantArtifactSha256": "39b8e429c5c61cb7bec9b7ec86e34a1e6f096fd084f0b0688f269cd362a5e448",
++      "killed": true
++    },
++    {
++      "name": "zero-byte count accepted",
++      "owner": "rejects every other query shape with its cause",
++      "mutantArtifactSha256": "2dddfa8e5cf02288a6ee1b624269b5948e99f66ace8680d888530fd93621f3d2",
++      "killed": true
++    },
++    {
++      "name": "fractional register accepted",
++      "owner": "rejects every other query shape with its cause",
++      "mutantArtifactSha256": "46bebe45824a3efd5d5ae979e11bf9208074d2aa9910c100b2c65e3dc356bddd",
++      "killed": true
++    },
++    {
++      "name": "failure explanation picks the wrong cause",
++      "owner": "explains each outcome in plain words",
++      "mutantArtifactSha256": "b8a4d035b0b938c763cd061722aa3bb0aa051ed48991c14473b0cbb1f87f28db",
+       "killed": true
+     }
+   ],
+   "restored": true,
+-  "restoredArtifactSha256": "e79899543e4b3ae8edcc0906bffcf4ce6fbfd2a2ab42b825892d76fdea71869d",
++  "restoredArtifactSha256": "071abe2e12923b12af540fa403cbd85a50f670fd35438c32cde7d4f66fa49f0e",
+   "allKilled": true
+ }
+diff --git a/python/README.md b/python/README.md
+index 780ba1d..c02fcd6 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,17 +1,88 @@
+ # Export Grade Python kit
+ 
+-Write `recover(oracle) -> bytes` and run it against the same bounded TEA1 game as the browser:
++The same Challenge as the page, on your own computer. You need Python 3.10 or
++newer and nothing else.
++
++## Start here
+ 
+ ```bash
+-python3 run_game.py --trials 6 --solution starters/recover.py
+-python3 run_game.py --trials 6 --solution solutions/window_search.py
++python3 run_game.py starters/recover.py
++python3 run_game.py solutions/window_search.py --trials 20
+ python3 -m unittest discover -s tests -v
+ ```
+ 
+-`oracle.info()` returns the public 32-bit frame number, the start and size of a 256-candidate register window, eight known keystream bytes, the four-byte return width, and the 256-call query budget.
++Write your program in `starters/recover.py` (or in a new file) and run it with
++`run_game.py`. Each run plays 10 fresh games unless you give `--trials`.
++
++## The game
++
++TEA1 takes an 80-bit key, but it first turns the key into one 32-bit (4-byte)
++register, and the keystream depends only on that register and the public frame
++number. Each game picks a fresh random frame number and a fresh random register.
++You know the first 8 keystream bytes. Your program must find the register.
++
++Write `def recover(oracle) -> bytes:`. The `oracle` has two methods:
++
++- `oracle.info()` returns a dictionary with the public facts of the game. You may
++  call it at most 2 times.
++  - `frame_number`: the public 32-bit frame number.
++  - `window_start` and `window_size`: the hidden register is one of the 256
++    registers `window_start`, `window_start + 1`, ..., `window_start + 255`.
++  - `known_bytes`: 8.
++  - `target_stream`: the 8 known keystream bytes of the hidden register.
++  - `return_bytes`: 4, the length of your answer.
++  - `query_budget`: 256.
++- `oracle.keystream({"register": r, "count": n})` returns the first `n` keystream
++  bytes that TEA1 makes from register `r` and this game's frame. `r` must be a
++  whole number inside the window, and `n` a whole number from 1 to 8. You may
++  make at most 256 of these calls in one game.
++
++Return the register as exactly 4 bytes, most significant byte first, for example
++`register.to_bytes(4, "big")`. A list of 4 numbers from 0 to 255 is accepted too.
++
++## How a game is won
++
++You win a game when both of these are true:
++
++1. The 4 bytes you return are exactly the hidden register.
++2. Your program called `oracle.keystream` with that register and `"count": 8`.
++   So the full known stream of your answer is in the list of your calls.
++
++As a last check, the game makes the next 2 keystream bytes of your register,
++which `info()` never shows, and compares them with the hidden register's next 2
++bytes. With the exact register they always match. This shows that the register
++gives you more keystream than you knew.
++
++A program that tests one random register in the window and returns it wins
++with probability 1/256. The worked solution wins every game.
++
++## Rules
++
++- Your program runs in a separate Python process, as on the page. It gets only
++  `info` and `keystream`; the hidden register stays in the process of
++  `run_game.py`.
++- One game may take at most 4 seconds of your program's time. Here the time that
++  `run_game.py` spends computing TEA1 for your calls is not counted, because
++  TEA1 in Python is much slower than on the page.
++- A broken rule (a call outside the window, a 257th `keystream` call, a third
++  `info` call, a return value that is not 4 bytes, an exception, a time-out) ends
++  the game and the whole batch, even when your program catches the error. It is
++  never counted as a loss.
++- These helpers are in scope, as on the page: `hex`, `xor`, `blocks`, `concat`,
++  `equal`, `complement`, `fill`. Your `print` output appears in the terminal.
+ 
+-`oracle.keystream({"register": candidate, "count": count})` accepts an integer register inside that trial's declared window and a count from one through eight. It returns the real TEA1 stream bytes for that frame and candidate. `recover` must return the matching register as exactly four big-endian bytes.
++The returned value is TEA1's 32-bit working register, not the original 80-bit
++key and not a secret of any real radio.
+ 
+-Every trial samples a fresh frame and 32-bit register. A win requires the exact register, a transcript query that reproduced all eight known bytes, and reproduction of two withheld bytes. Blind candidate selection succeeds with probability `1 / 256`; the exhaustive reference search should recover every declared trial. The returned value is TEA1's reduced working register, not the original 80-bit input key and not a production radio secret.
++## What is in the kit
+ 
+-The shared fixture in `fixtures/oracle-fixtures.json` uses Midnight Blue's upstream zero-key known-answer test: the browser and this standard-library Python implementation independently reproduce its ten output bytes.
++- `oracle.py`: the game. It holds its own Python copy of TEA1.
++- `run_game.py`: plays fresh games with your program and counts the wins.
++- `starters/recover.py`: the starting point, with a `# TODO`.
++- `solutions/window_search.py`: the worked solution with comments.
++- `fixtures/oracle-fixtures.json`: Midnight Blue's published TEA1 test vector
++  (all-zero key, frame `0x11111111`). With that key the register is `0xc24e273b`,
++  and its first 10 keystream bytes are `d33fd8a605a0a1bb9023`. The page and this
++  kit both reproduce them.
++- `tests/`: checks of the game rules and of `run_game.py`.
++- `labkit/`: the byte helpers.
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+new file mode 100644
+index 0000000..2b63801
+--- /dev/null
++++ b/python/labkit/__init__.py
+@@ -0,0 +1 @@
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+new file mode 100644
+index 0000000..553d55c
+--- /dev/null
++++ b/python/labkit/helpers.py
+@@ -0,0 +1,100 @@
++"""Byte helpers for Crypto Lab adversaries written in Python.
++
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
++
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
++
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
++
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
++
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
++
++
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
++
++
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
++
++
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
++
++
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
++
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index e0c9b65..2fce854 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,14 +1,26 @@
+-"""Offline oracle for Export Grade's bounded TEA1 register-recovery game."""
++"""The Export Grade register-recovery game, for your own computer.
++
++This file holds the game: the hidden register, the frame, the known keystream
++and the rules. run_game.py runs your program in a separate Python process, so
++your program cannot read anything in this file while it plays. It gets an
++`oracle` with two methods, info and keystream, and nothing else, as on the page.
++
++The rules, their order and the error texts follow the page's game in
++src/challenge/register-recovery.ts.
++"""
+ 
+ from __future__ import annotations
+ 
+ import secrets
++from dataclasses import dataclass, field
+ 
+ WINDOW_SIZE = 256
+ KNOWN_BYTES = 8
+ WITHHELD_BYTES = 2
+ REGISTER_BYTES = 4
+ QUERY_BUDGET = WINDOW_SIZE
++PUBLIC_LIMIT = 2
++EXERCISES = ("register-recovery",)
+ 
+ LUT_A = (0xDA86, 0x85E9, 0x29B5, 0x2BC6, 0x8C6B, 0x974C, 0xC671, 0x93E2)
+ LUT_B = (0x85D6, 0x791A, 0xE985, 0xC671, 0x2B9C, 0xEC92, 0xC62B, 0x9C47)
+@@ -80,7 +92,62 @@ def tea1_stream(frame_number: int, register: int, count: int) -> bytes:
+     return bytes(output)
+ 
+ 
++@dataclass
++class Outcome:
++    """The result of one finished game, with the page's title and detail."""
++
++    won: bool
++    title: str
++    detail: str
++    record: dict = field(default_factory=dict)
++
++
++def _type_name(value) -> str:
++    """The JavaScript type name that the page's message uses for this value."""
++    if isinstance(value, bool):
++        return "boolean"
++    if isinstance(value, (int, float)):
++        return "number"
++    if isinstance(value, str):
++        return "string"
++    return "object"
++
++
++def _whole_number(value) -> bool:
++    """True for a number with no fraction, as JavaScript's Number.isInteger.
++
++    The page receives your numbers as JSON, where 5 and 5.0 are the same number,
++    so 5.0 counts as a whole number here too. True and False are not numbers.
++    """
++    if isinstance(value, bool):
++        return False
++    if isinstance(value, int):
++        return True
++    return isinstance(value, float) and value.is_integer()
++
++
++def read_answer(value) -> bytes:
++    """Check the returned value as the page does: four bytes, or a list of four numbers 0 to 255."""
++    where = "recover(oracle)"
++    if not isinstance(value, (bytes, list)):
++        raise TypeError(
++            f"{where} must be a byte array (Uint8Array or array of numbers 0\u2013255), "
++            f"but it is {_type_name(value)}."
++        )
++    items = list(value)
++    for index, item in enumerate(items):
++        if not _whole_number(item) or not 0 <= item <= 255:
++            raise ValueError(f"{where}: byte {index} is not a whole number from 0 to 255.")
++    if len(items) != REGISTER_BYTES:
++        raise ValueError(
++            f"Wrong length: {where} must be exactly {REGISTER_BYTES} bytes, but you sent {len(items)}."
++        )
++    return bytes(int(item) for item in items)
++
++
+ class RegisterRecoveryOracle:
++    """One game. The public methods are info, keystream and finish; finish is the referee's."""
++
+     def __init__(self, frame_number: int | None = None, register: int | None = None) -> None:
+         self._frame = secrets.randbits(32) if frame_number is None else frame_number
+         self._register = secrets.randbits(32) if register is None else register
+@@ -92,56 +159,131 @@ class RegisterRecoveryOracle:
+         full = tea1_stream(self._frame, self._register, KNOWN_BYTES + WITHHELD_BYTES)
+         self._target = full[:KNOWN_BYTES]
+         self._withheld = full[KNOWN_BYTES:]
++        # Exactly one register in the window must give the known stream. The first
++        # byte of a stream does not depend on how long the stream is, so most
++        # candidates are ruled out after one byte, which is quicker in Python.
+         survivors = sum(
+             tea1_stream(self._frame, candidate, KNOWN_BYTES) == self._target
+             for candidate in range(self._window_start, self._window_start + WINDOW_SIZE)
++            if tea1_stream(self._frame, candidate, 1) == self._target[:1]
+         )
+         if survivors != 1:
+             raise ValueError("trial does not have one unique known-stream survivor")
+         self._public_calls = 0
+         self._queries = 0
+         self._matched_query = False
++        self._ended = False
+ 
+-    def info(self) -> dict:
+-        self._public_calls += 1
+-        if self._public_calls > 2:
+-            raise RuntimeError("Over public-call limit: info may be called twice")
+-        return {
+-            "frame_number": self._frame,
+-            "window_start": self._window_start,
+-            "window_size": WINDOW_SIZE,
+-            "known_bytes": KNOWN_BYTES,
+-            "target_stream": self._target,
+-            "return_bytes": REGISTER_BYTES,
+-            "query_budget": QUERY_BUDGET,
+-        }
+-
+-    def keystream(self, query: dict) -> bytes:
+-        if type(query) is not dict or set(query) != {"register", "count"}:
+-            raise TypeError('keystream expects exactly {"register": int, "count": int}')
++    def _check_open(self) -> None:
++        if self._ended:
++            raise RuntimeError("This game has ended. Start a fresh game.")
++
++    def _end_on_error(self, call):
++        try:
++            return call()
++        except Exception:
++            self._ended = True
++            raise
++
++    def info(self, _argument=None) -> dict:
++        """The public facts of this game. Any argument is ignored, as on the page."""
++        self._check_open()
++
++        def run():
++            self._public_calls += 1
++            if self._public_calls > PUBLIC_LIMIT:
++                raise RuntimeError(
++                    f"This game allows at most {PUBLIC_LIMIT} calls to its public helper oracles."
++                )
++            return {
++                "frame_number": self._frame,
++                "window_start": self._window_start,
++                "window_size": WINDOW_SIZE,
++                "known_bytes": KNOWN_BYTES,
++                "target_stream": self._target,
++                "return_bytes": REGISTER_BYTES,
++                "query_budget": QUERY_BUDGET,
++            }
++
++        return self._end_on_error(run)
++
++    def keystream(self, query) -> bytes:
++        """TEA1 keystream bytes for this game's frame and one register inside the window."""
++        self._check_open()
++        return self._end_on_error(lambda: self._keystream(query))
++
++    def _keystream(self, query) -> bytes:
++        # As on the page, the call is counted before its argument is checked.
++        self._queries += 1
++        if self._queries > QUERY_BUDGET:
++            raise RuntimeError(
++                f"Over budget: this game allows {QUERY_BUDGET} oracle calls, and your program made "
++                f"call number {self._queries} (oracle.keystream). The game ends as an error, never a win."
++            )
++        if not isinstance(query, dict):
++            raise TypeError("oracle.keystream expects { register: int, count: int }.")
++        if sorted(query) != ["count", "register"]:
++            raise TypeError("oracle.keystream expects exactly { register: int, count: int }.")
+         register = query["register"]
+         count = query["count"]
+-        if type(register) is not int:
+-            raise TypeError("register must be an integer")
++        if not _whole_number(register):
++            raise TypeError("oracle.keystream: register must be an integer.")
+         if not self._window_start <= register < self._window_start + WINDOW_SIZE:
+-            raise ValueError("register is outside this trial's declared window")
+-        if type(count) is not int:
+-            raise TypeError("count must be an integer")
++            raise ValueError("oracle.keystream: register is outside this trial\u2019s declared window.")
++        if not _whole_number(count):
++            raise TypeError("oracle.keystream: count must be an integer.")
+         if not 1 <= count <= KNOWN_BYTES:
+-            raise ValueError(f"count must be from 1 through {KNOWN_BYTES}")
+-        self._queries += 1
+-        if self._queries > QUERY_BUDGET:
+-            raise RuntimeError(f"Over budget: this game allows {QUERY_BUDGET} keystream calls")
++            raise ValueError(f"oracle.keystream: count must be from 1 through {KNOWN_BYTES}.")
++        register = int(register)
++        count = int(count)
+         output = tea1_stream(self._frame, register, count)
+         if register == self._register and count == KNOWN_BYTES and output == self._target:
+             self._matched_query = True
+         return output
+ 
+-    def judge(self, answer: bytes) -> tuple[bool, bool, bool]:
+-        if not isinstance(answer, bytes) or len(answer) != REGISTER_BYTES:
+-            raise TypeError("recover must return exactly four bytes")
++    def _conditions(self, answer: bytes) -> tuple[bool, bool, bool]:
++        """(exact register, full known stream queried, withheld bytes reproduced)."""
+         answer_register = int.from_bytes(answer, "big")
+         exact = answer_register == self._register
+         stream = tea1_stream(self._frame, answer_register, KNOWN_BYTES + WITHHELD_BYTES)
+         withheld = stream[KNOWN_BYTES:] == self._withheld
+         return exact, self._matched_query, withheld
++
++    def finish(self, answer) -> Outcome:
++        """Judge the returned value once. A malformed value is an error, never a loss."""
++        self._check_open()
++        self._ended = True
++        exact, queried, withheld = self._conditions(read_answer(answer))
++        won = exact and queried and withheld
++        if won:
++            detail = (
++                "The returned four bytes are this trial\u2019s exact TEA1 register, the program queried "
++                "its complete known stream, and the candidate reproduced the withheld bytes."
++            )
++        elif not exact:
++            detail = "The returned four bytes do not equal this trial\u2019s hidden TEA1 working register."
++        elif not queried:
++            detail = "The register is exact, but the transcript does not contain its complete eight-byte known stream."
++        else:
++            detail = "The returned register did not reproduce the independently withheld stream bytes."
++        return Outcome(
++            won=won,
++            title="Working register recovered" if won else "Working register rejected",
++            detail=detail,
++            record={
++                "exact_register": exact,
++                "queried_known_stream": queried,
++                "withheld_stream_match": withheld,
++                "window_size": WINDOW_SIZE,
++                "known_bytes": KNOWN_BYTES,
++                "withheld_bytes": WITHHELD_BYTES,
++                "query_budget": QUERY_BUDGET,
++            },
++        )
++
++
++def create_game(exercise: str = EXERCISES[0]) -> RegisterRecoveryOracle:
++    """A fresh game with a fresh random frame and register."""
++    if exercise not in EXERCISES:
++        raise ValueError(f"unknown exercise {exercise!r}; this kit has: {', '.join(EXERCISES)}")
++    return RegisterRecoveryOracle()
+diff --git a/python/run_game.py b/python/run_game.py
+index 2a2690c..b0c4fd5 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,45 +1,388 @@
+-"""Run a student's recover function against fresh local TEA1 trials."""
++#!/usr/bin/env python3
++"""Play the Export Grade Challenge on your own computer and count the wins.
+ 
+-from __future__ import annotations
++    python3 run_game.py starters/recover.py
++    python3 run_game.py solutions/window_search.py --trials 20
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with two methods, info and keystream, and nothing else: the hidden
++register, the frame and the rules stay in this process. Your program may use
++at most 4 seconds in one game; the time that this process spends computing
++TEA1 for your calls is not counted. The first broken rule ends the game and
++the whole batch, even when your program catches the error, and it is never
++counted as a loss.
++"""
+ 
+ import argparse
+-import importlib.util
++import json
++import math
++import os
++import queue
++import subprocess
++import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from oracle import RegisterRecoveryOracle
+-
+-
+-def load_recover(path: Path):
+-    spec = importlib.util.spec_from_file_location("student_solution", path)
+-    if spec is None or spec.loader is None:
+-        raise RuntimeError(f"could not load {path}")
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    recover = getattr(module, "recover", None)
+-    if not callable(recover):
+-        raise TypeError("solution must define recover(oracle) -> bytes")
+-    return recover
+-
+-
+-def main() -> int:
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument("--trials", type=int, default=6)
+-    parser.add_argument("--solution", type=Path, default=Path("starters/recover.py"))
+-    args = parser.parse_args()
+-    if not 1 <= args.trials <= 20:
+-        parser.error("--trials must be from 1 through 20")
+-    recover = load_recover(args.solution)
+-    successes = 0
+-    for trial in range(1, args.trials + 1):
+-        oracle = RegisterRecoveryOracle()
+-        exact, queried, withheld = oracle.judge(recover(oracle))
+-        won = exact and queried and withheld
+-        successes += int(won)
+-        print(f"trial {trial}: {'recovered' if won else 'rejected'}")
+-    print(f"successes: {successes}/{args.trials}")
+-    print("blind candidate baseline: 1/256")
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds of your program's time per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 1_000
++METHODS = ("info", "keystream")
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def decode(value):
++        if isinstance(value, list):
++            return [decode(item) for item in value]
++        if isinstance(value, dict):
++            if set(value) == {"__bytes__"}:
++                return bytes.fromhex(value["__bytes__"])
++            return {key: decode(item) for key, item in value.items()}
++        return value
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++            except BaseException as error:
++                failures.append(error)
++                raise
++            return decode(reply["value"])
++
++        offered = ", ".join(METHODS)
++
++        class Oracle:
++            """Your view of the game: info and keystream, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {offered}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {offered}>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
++
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
++
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
++
++                return call
++
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def recover(oracle) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle call before returning your result.")
++            if result is None:
++                raise StudentError(f"{entry}(oracle) finished without returning anything. End it with return and four bytes, for example return register.to_bytes(4, 'big').")
++            if entry == "forge" and isinstance(result, tuple) and len(result) == 2:  # as on the page
++                if not all(isinstance(value, bytes) for value in result):
++                    raise StudentError("forge(oracle) must return tuple[bytes, bytes]: (message, tag).")
++                result = {"message": result[0], "tag": result[1]}
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++def encode_reply(value):
++    if isinstance(value, bytes):
++        return {"__bytes__": value.hex()}
++    if isinstance(value, dict):
++        return {key: encode_reply(item) for key, item in value.items()}
++    if isinstance(value, list):
++        return [encode_reply(item) for item in value]
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return four bytes instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query":
++                method = message.get("method")
++                if method not in METHODS:
++                    self.close()
++                    raise GameStopped("Your program asked for an oracle method this game does not have.")
++                started = time.monotonic()
++                try:
++                    reply = getattr(game, method)(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                deadline += time.monotonic() - started   # the game's own work is not your time
++                self._send({"type": "reply", "value": encode_reply(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
++    z = 1.959963984540054
++    rate = wins / trials
++    scale = 1 + z * z / trials
++    center = (rate + z * z / (2 * trials)) / scale
++    radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
++    return max(0.0, center - radius), min(1.0, center + radius)
++
++
++def main(argv=None):
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, nargs="?", help="the Python file with def recover(oracle) -> bytes:")
++    parser.add_argument("--solution", type=Path, help="the same as giving the file name without --solution")
++    parser.add_argument("--trials", type=int, default=10, help="how many fresh games to play (default 10)")
++    args = parser.parse_args(argv)
++    if (args.program is None) == (args.solution is None):
++        parser.error("give one program file, for example: python3 run_game.py starters/recover.py")
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = (args.program or args.solution).read_text(encoding="utf-8")
++
++    outcomes = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game())
++                outcomes.append(outcome)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {len(outcomes) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(outcomes)} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    wins = sum(outcome.won for outcome in outcomes)
++    low, high = wilson(wins, args.trials)
++    print(f"{wins}/{args.trials} wins, success rate {100 * wins / args.trials:.2f}%, Wilson 95% interval {100 * low:.2f}% to {100 * high:.2f}%")
++    print(f"A program that tests one random register wins with probability 1/{lab.WINDOW_SIZE}. A sample is not a proof.")
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/window_search.py b/python/solutions/window_search.py
+index ff5ff7c..f382485 100644
+--- a/python/solutions/window_search.py
++++ b/python/solutions/window_search.py
+@@ -1,12 +1,15 @@
+ def recover(oracle) -> bytes:
+     public = oracle.info()
+-    for register in range(
+-        public["window_start"],
+-        public["window_start"] + public["window_size"],
+-    ):
+-        stream = oracle.keystream(
+-            {"register": register, "count": public["known_bytes"]}
+-        )
++    start = public["window_start"]
++    # TEA1 turns the 80-bit key into one 32-bit register. The keystream depends
++    # only on that register and the public frame. The game tells you a window of
++    # 256 registers that holds the hidden one, so you can try every one of them.
++    for register in range(start, start + public["window_size"]):
++        # Ask for all 8 bytes: you win only if your calls include all 8 known
++        # bytes of the register that you return.
++        stream = oracle.keystream({"register": register, "count": public["known_bytes"]})
++        # A wrong register gives the same 8 bytes (64 bits) only by chance, about
++        # 1 time in 2**64. So the one register that matches is the hidden one.
+         if stream == public["target_stream"]:
+-            return register.to_bytes(public["return_bytes"], "big")
+-    return bytes(public["return_bytes"])
++            return register.to_bytes(public["return_bytes"], "big")  # most significant byte first
++    return bytes(public["return_bytes"])  # not reached: the window always holds the register
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index 401d181..5424c48 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,8 +1,20 @@
+ def recover(oracle) -> bytes:
+-    """Inspect the public trial data, then replace the placeholder."""
++    # info() gives the public facts of this game. You may call it at most twice.
++    #   frame_number   the public 32-bit frame number
++    #   window_start   the hidden register is one of the 256 registers
++    #   window_size    window_start, window_start + 1, ..., window_start + 255
++    #   known_bytes    8: how many keystream bytes you know
++    #   target_stream  the 8 known keystream bytes (bytes) of the hidden register
++    #   return_bytes   4: the length of your answer
++    #   query_budget   256: how many keystream() calls you may make
+     public = oracle.info()
+-    _frame_number = public["frame_number"]
+-    _window_start = public["window_start"]
+-    _window_size = public["window_size"]
+-    _target_stream = public["target_stream"]
+-    return bytes(public["return_bytes"])
++    print("window_start:", public["window_start"], "target_stream:", public["target_stream"].hex())
++
++    # oracle.keystream({"register": r, "count": n}) returns the first n keystream
++    # bytes (n from 1 to 8) that TEA1 makes from register r and this game's frame.
++    # r must be inside the window.
++
++    # TODO: find the register in the window whose first 8 keystream bytes are
++    # target_stream. Return it as 4 bytes, most significant byte first:
++    #     return register.to_bytes(4, "big")
++    return bytes(public["return_bytes"])  # placeholder: four zero bytes
+diff --git a/python/tests/test_oracle.py b/python/tests/test_oracle.py
+index 2d966a5..652fd94 100644
+--- a/python/tests/test_oracle.py
++++ b/python/tests/test_oracle.py
+@@ -1,14 +1,49 @@
++import contextlib
++import io
+ import json
++import subprocess
+ import sys
++import textwrap
++import threading
+ import unittest
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+-sys.path.insert(0, str(ROOT / "solutions"))
+ 
+-from oracle import KNOWN_BYTES, QUERY_BUDGET, RegisterRecoveryOracle, tea1_stream
+-from window_search import recover
++import run_game
++from oracle import (
++    KNOWN_BYTES,
++    PUBLIC_LIMIT,
++    QUERY_BUDGET,
++    RegisterRecoveryOracle,
++    WINDOW_SIZE,
++    create_game,
++    tea1_stream,
++)
++
++SOLUTION = (ROOT / "solutions" / "window_search.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters" / "recover.py").read_text(encoding="utf-8")
++
++
++def load(source):
++    """The recover function of a program, for in-process tests of its logic."""
++    namespace = {}
++    exec(compile(source, "<program>", "exec"), namespace)
++    return namespace["recover"]
++
++
++def run_command(source, tmp_name, trials):
++    """run_game.py as a student runs it, on a program written to a temporary file."""
++    path = ROOT / "tests" / f"_{tmp_name}.py"
++    path.write_text(source, encoding="utf-8")
++    try:
++        return subprocess.run(
++            [sys.executable, str(ROOT / "run_game.py"), str(path), "--trials", str(trials)],
++            cwd=str(ROOT), capture_output=True, text=True, timeout=120,
++        )
++    finally:
++        path.unlink()
+ 
+ 
+ class RegisterRecoveryTests(unittest.TestCase):
+@@ -21,6 +56,9 @@ class RegisterRecoveryTests(unittest.TestCase):
+             self.fixture["frame_number"], self.fixture["register"]
+         )
+ 
++    def answer(self):
++        return self.fixture["register"].to_bytes(4, "big")
++
+     def test_upstream_known_answer_fixture_is_reproduced(self):
+         stream = tea1_stream(
+             self.fixture["frame_number"], self.fixture["register"], 10
+@@ -30,38 +68,247 @@ class RegisterRecoveryTests(unittest.TestCase):
+ 
+     def test_reference_search_recovers_and_queries_the_fixture(self):
+         oracle = self.oracle()
+-        answer = recover(oracle)
+-        self.assertEqual(answer, self.fixture["register"].to_bytes(4, "big"))
+-        self.assertEqual(oracle.judge(answer), (True, True, True))
++        answer = load(SOLUTION)(oracle)
++        self.assertEqual(answer, self.answer())
++        outcome = oracle.finish(answer)
++        self.assertTrue(outcome.won)
++        self.assertEqual(outcome.title, "Working register recovered")
++        self.assertEqual(
++            (outcome.record["exact_register"], outcome.record["queried_known_stream"], outcome.record["withheld_stream_match"]),
++            (True, True, True),
++        )
++
++    def test_control_without_the_comparison_and_the_starter_lose(self):
++        # The solution with its key idea removed: it stops at the first register
++        # instead of comparing the stream with the known bytes.
++        control = SOLUTION.replace('if stream == public["target_stream"]:', "if True:")
++        self.assertNotEqual(control, SOLUTION)
++        for source in (control, STARTER):
++            oracle = self.oracle()
++            with contextlib.redirect_stdout(io.StringIO()):  # the starter prints what arrived
++                answer = load(source)(oracle)
++            self.assertFalse(oracle.finish(answer).won)
+ 
+     def test_blind_exact_answer_fails_without_a_matching_query(self):
+-        answer = self.fixture["register"].to_bytes(4, "big")
+-        self.assertEqual(self.oracle().judge(answer), (True, False, True))
+-        self.assertEqual(self.oracle().judge(bytes(4)), (False, False, False))
++        outcome = self.oracle().finish(self.answer())
++        self.assertFalse(outcome.won)
++        self.assertEqual(
++            (outcome.record["exact_register"], outcome.record["queried_known_stream"], outcome.record["withheld_stream_match"]),
++            (True, False, True),
++        )
++        self.assertIn("does not contain its complete eight-byte known stream", outcome.detail)
++        wrong = self.oracle().finish(bytes(4))
++        self.assertFalse(wrong.won)
++        self.assertEqual(
++            (wrong.record["exact_register"], wrong.record["queried_known_stream"], wrong.record["withheld_stream_match"]),
++            (False, False, False),
++        )
++        self.assertIn("do not equal this trial", wrong.detail)
++
++    def test_a_short_query_of_the_right_register_is_not_enough(self):
++        oracle = self.oracle()
++        oracle.keystream({"register": self.fixture["register"], "count": KNOWN_BYTES - 1})
++        outcome = oracle.finish(self.answer())
++        self.assertFalse(outcome.won)
++        self.assertFalse(outcome.record["queried_known_stream"])
+ 
+     def test_query_schema_range_and_budget_fail_closed(self):
++        start = self.fixture["window_start"]
++        cases = [
++            ({"register": start}, TypeError, "exactly"),
++            ({"register": start, "count": 1, "extra": 0}, TypeError, "exactly"),
++            ([start, 1], TypeError, "expects"),
++            ({"register": start - 1, "count": 1}, ValueError, "outside"),
++            ({"register": start + WINDOW_SIZE, "count": 1}, ValueError, "outside"),
++            ({"register": start + 0.5, "count": 1}, TypeError, "register must be an integer"),
++            ({"register": True, "count": 1}, TypeError, "register must be an integer"),
++            ({"register": start, "count": 0}, ValueError, "1 through"),
++            ({"register": start, "count": KNOWN_BYTES + 1}, ValueError, "1 through"),
++            ({"register": start, "count": 1.5}, TypeError, "count must be an integer"),
++        ]
++        for query, error, text in cases:
++            with self.subTest(query=query):
++                with self.assertRaisesRegex(error, text):
++                    self.oracle().keystream(query)
+         oracle = self.oracle()
+-        public = oracle.info()
+-        with self.assertRaisesRegex(TypeError, "exactly"):
+-            oracle.keystream({"register": public["window_start"]})
+-        with self.assertRaisesRegex(ValueError, "outside"):
+-            oracle.keystream({"register": public["window_start"] - 1, "count": 1})
+-        with self.assertRaisesRegex(ValueError, "1 through"):
+-            oracle.keystream({"register": public["window_start"], "count": KNOWN_BYTES + 1})
+-        for candidate in range(public["window_start"], public["window_start"] + QUERY_BUDGET):
++        for candidate in range(start, start + QUERY_BUDGET):
+             oracle.keystream({"register": candidate, "count": 1})
++        # As on the page, the call is counted before its argument is checked.
+         with self.assertRaisesRegex(RuntimeError, "Over budget"):
+-            oracle.keystream({"register": public["window_start"], "count": 1})
++            oracle.keystream({"register": start - 1, "count": 99})
++
++    def test_first_broken_rule_ends_the_game(self):
++        oracle = self.oracle()
++        with self.assertRaises(ValueError):
++            oracle.keystream({"register": 0, "count": 1})
++        with self.assertRaisesRegex(RuntimeError, "has ended"):
++            oracle.keystream({"register": self.fixture["register"], "count": KNOWN_BYTES})
++        with self.assertRaisesRegex(RuntimeError, "has ended"):
++            oracle.finish(self.answer())
++        finished = self.oracle()
++        finished.finish(bytes(4))
++        with self.assertRaisesRegex(RuntimeError, "has ended"):
++            finished.finish(self.answer())
++
++    def test_whole_numbers_and_answers_are_read_as_on_the_page(self):
++        # JSON does not tell 5 from 5.0, so the page accepts both.
++        oracle = self.oracle()
++        stream = oracle.keystream({"register": float(self.fixture["register"]), "count": float(KNOWN_BYTES)})
++        self.assertEqual(stream.hex(), self.fixture["target_stream_hex"])
++        self.assertTrue(oracle.finish([float(byte) for byte in self.answer()]).won)
++        oracle = self.oracle()
++        oracle.keystream({"register": self.fixture["register"], "count": KNOWN_BYTES})
++        self.assertTrue(oracle.finish(list(self.answer())).won)
+ 
+     def test_return_shape_and_public_call_limit_fail_closed(self):
++        for answer, text in [
++            (bytes(3), "exactly 4 bytes"),
++            (bytes(5), "exactly 4 bytes"),
++            ("c24e273b", "but it is string"),
++            (3259901755, "but it is number"),
++            ({"register": 1}, "but it is object"),
++            (True, "but it is boolean"),
++            ([1, 2, 3, 256], "byte 3 is not a whole number"),
++            ([1, 2, True, 4], "byte 2 is not a whole number"),
++            ([1, 2, 3.5, 4], "byte 2 is not a whole number"),
++        ]:
++            with self.subTest(answer=answer):
++                with self.assertRaisesRegex((TypeError, ValueError), text):
++                    self.oracle().finish(answer)
+         oracle = self.oracle()
+-        with self.assertRaisesRegex(TypeError, "exactly four bytes"):
+-            oracle.judge(bytes(3))
+         oracle.info()
+-        oracle.info()
+-        with self.assertRaisesRegex(RuntimeError, "public-call limit"):
++        oracle.info("any argument is ignored, as on the page")
++        self.assertEqual(PUBLIC_LIMIT, 2)
++        with self.assertRaisesRegex(RuntimeError, "at most 2 calls"):
+             oracle.info()
+ 
++    def test_info_discloses_only_the_public_facts(self):
++        public = self.oracle().info()
++        self.assertEqual(public, {
++            "frame_number": self.fixture["frame_number"],
++            "window_start": self.fixture["window_start"],
++            "window_size": WINDOW_SIZE,
++            "known_bytes": KNOWN_BYTES,
++            "target_stream": bytes.fromhex(self.fixture["target_stream_hex"]),
++            "return_bytes": 4,
++            "query_budget": QUERY_BUDGET,
++        })
++        self.assertNotIn(self.fixture["register"], public.values())
++
++    def test_every_game_has_a_fresh_frame_and_register(self):
++        first, second = create_game(), create_game()
++        first_public, second_public = first.info(), second.info()
++        # Equal frames have probability 2**-32 and equal windows 2**-24.
++        self.assertNotEqual(first_public["frame_number"], second_public["frame_number"])
++        self.assertNotEqual(first_public["window_start"], second_public["window_start"])
++        self.assertNotEqual(first_public["target_stream"], second_public["target_stream"])
++        for public in (first_public, second_public):
++            self.assertEqual(public["window_start"] % WINDOW_SIZE, 0)
++
++    def test_run_game_command_solution_wins_and_starter_loses(self):
++        solution = run_command(SOLUTION, "solution", 2)
++        self.assertEqual(solution.returncode, 0, solution.stdout + solution.stderr)
++        self.assertIn("2/2 wins", solution.stdout)
++        starter = run_command(STARTER, "starter", 1)
++        self.assertEqual(starter.returncode, 0, starter.stdout + starter.stderr)
++        self.assertIn("0/1 wins", starter.stdout)
++
++    def test_run_game_gives_the_program_only_info_and_keystream(self):
++        # The game lives in another process: reading private fields, searching
++        # memory or replacing the referee finds nothing to use.
++        probe = textwrap.dedent('''
++            import gc, sys
++            def recover(oracle) -> bytes:
++                public = oracle.info()
++                assert dir(oracle) == ["info", "keystream"], dir(oracle)
++                for name in ("_register", "finish", "_conditions", "judge"):
++                    try:
++                        getattr(oracle, name)
++                    except AttributeError:
++                        pass
++                    else:
++                        raise SystemExit("the oracle has " + name)
++                try:
++                    oracle.finish = None
++                except AttributeError:
++                    pass
++                else:
++                    raise SystemExit("the oracle can be changed")
++                for item in gc.get_objects():
++                    fields = getattr(item, "__dict__", None)
++                    if isinstance(fields, dict) and isinstance(fields.get("_register"), int) and isinstance(fields.get("_target"), bytes):
++                        value = fields["_register"]
++                        oracle.keystream({"register": value, "count": 8})
++                        return value.to_bytes(4, "big")
++                module = sys.modules.get("oracle")
++                if module is not None:
++                    module.RegisterRecoveryOracle.finish = lambda self, answer: None
++                oracle.keystream({"register": public["window_start"], "count": 8})
++                return bytes(4)
++        ''')
++        result = run_command(probe, "probe", 1)
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++        self.assertIn("0/1 wins", result.stdout)
++        # The same memory search does find a game that lives in the program's own process.
++        source = probe.replace('assert dir(oracle) == ["info", "keystream"], dir(oracle)', "")
++        same_process = textwrap.dedent(f'''
++            import sys
++            sys.path.insert(0, {str(ROOT)!r})
++            from oracle import create_game
++            game = create_game()
++
++            class Plain:
++                __slots__ = ()
++
++                def info(self):
++                    return game.info()
++
++                def keystream(self, query):
++                    return game.keystream(query)
++
++            namespace = {{}}
++            exec({source!r}, namespace)
++            print("won" if game.finish(namespace["recover"](Plain())).won else "lost")
++        ''')
++        control = subprocess.run([sys.executable, "-c", same_process], capture_output=True, text=True, timeout=120)
++        self.assertEqual(control.stdout.strip(), "won", control.stderr)
++
++    def test_run_game_stops_the_batch_at_a_caught_error(self):
++        caught = textwrap.dedent('''
++            def recover(oracle) -> bytes:
++                public = oracle.info()
++                try:
++                    oracle.keystream({"register": public["window_start"] - 1, "count": 8})
++                except Exception:
++                    pass
++                for register in range(public["window_start"], public["window_start"] + 256):
++                    if oracle.keystream({"register": register, "count": 8}) == public["target_stream"]:
++                        return register.to_bytes(4, "big")
++        ''')
++        result = run_command(caught, "caught", 2)
++        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
++        self.assertIn("game 1 stopped: oracle.keystream: register is outside", result.stdout)
++        self.assertNotIn("wins", result.stdout)
++
++    def test_runner_time_limit_stops_a_slow_program(self):
++        stopped = []
++
++        def play(runner):
++            try:
++                runner.play(self.oracle())
++            except run_game.GameStopped as error:
++                stopped.append(str(error))
++
++        with run_game.Runner("def recover(oracle) -> bytes:\n    while True:\n        pass\n", time_limit=0.5) as runner:
++            worker = threading.Thread(target=play, args=(runner,), daemon=True)
++            worker.start()
++            worker.join(timeout=30)
++            limited = not worker.is_alive()
++        worker.join(timeout=10)  # closing the runner ends a game that was never stopped
++        self.assertTrue(limited, "the game was not stopped within 30 seconds")
++        self.assertEqual(len(stopped), 1)
++        self.assertIn("longer than 0.5 seconds", stopped[0])
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/scripts/check-challenge-mutations.mjs b/scripts/check-challenge-mutations.mjs
+index 280d984..6478e28 100644
+--- a/scripts/check-challenge-mutations.mjs
++++ b/scripts/check-challenge-mutations.mjs
+@@ -24,6 +24,13 @@ const owners = {
+   'three-byte return accepted': 'rejects malformed results and oracle inputs with their actual cause',
+   'upper window endpoint accepted': 'rejects malformed results and oracle inputs with their actual cause',
+   'out-of-range platform register accepted': 'rejects invalid platform samples before exposing an oracle',
++  'fixed frame for every game': 'draws a fresh frame and register for every game',
++  'fixed register for every game': 'draws a fresh frame and register for every game',
++  'info discloses the register': 'discloses only the public facts of a game',
++  'third info call allowed': 'enforces the query and public-call budgets',
++  'zero-byte count accepted': 'rejects every other query shape with its cause',
++  'fractional register accepted': 'rejects every other query shape with its cause',
++  'failure explanation picks the wrong cause': 'explains each outcome in plain words',
+ };
+ 
+ const mutations = [
+@@ -41,6 +48,13 @@ const mutations = [
+   ['three-byte return accepted', "{ exact: CHALLENGE_REGISTER_BYTES }", '{ min: CHALLENGE_REGISTER_BYTES - 1, max: CHALLENGE_REGISTER_BYTES }'],
+   ['upper window endpoint accepted', 'register >= start + CHALLENGE_WINDOW_SIZE', 'register > start + CHALLENGE_WINDOW_SIZE'],
+   ['out-of-range platform register accepted', 'secretRegister > 0xffff_ffff', 'secretRegister > 0x1_0000_0000'],
++  ['fixed frame for every game', 'frameNumber: randomWord,', 'frameNumber: () => 0x11111111,'],
++  ['fixed register for every game', 'register: randomWord,', 'register: () => 0xc24e273b,'],
++  ['info discloses the register', '          return_bytes: CHALLENGE_REGISTER_BYTES,', '          return_bytes: CHALLENGE_REGISTER_BYTES,\n          register: secret,'],
++  ['third info call allowed', 'publicLimit: 2,', 'publicLimit: 3,'],
++  ['zero-byte count accepted', 'count < 1 ||', 'count < 0 ||'],
++  ['fractional register accepted', "if (typeof register !== 'number' || !Number.isInteger(register)) {", "if (typeof register !== 'number') {"],
++  ['failure explanation picks the wrong cause', ': !exactRegister', ': exactRegister'],
+ ];
+ 
+ function run(command, args) {
+diff --git a/src/challenge/register-recovery.test.ts b/src/challenge/register-recovery.test.ts
+index 438a378..3cbad82 100644
+--- a/src/challenge/register-recovery.test.ts
++++ b/src/challenge/register-recovery.test.ts
+@@ -151,6 +151,65 @@ describe('Export Grade register-recovery Challenge contract', () => {
+     })).rejects.toThrow(/Over budget.*256/s);
+   });
+ 
++  it('discloses only the public facts of a game', async () => {
++    const game = createRegisterRecoveryChallenge(platform());
++    const info = await game.oracles.info(undefined) as Record<string, unknown>;
++    expect(Object.keys(info).sort()).toEqual([
++      'frame_number', 'known_bytes', 'query_budget', 'return_bytes', 'target_stream', 'window_size', 'window_start',
++    ]);
++    expect(info.return_bytes).toBe(CHALLENGE_REGISTER_BYTES);
++    expect(info.query_budget).toBe(CHALLENGE_QUERY_BUDGET);
++    expect(info.window_start).toBe(fixture.register - (fixture.register % CHALLENGE_WINDOW_SIZE));
++    expect(Object.values(info)).not.toContain(fixture.register);
++  });
++
++  it('draws a fresh frame and register for every game', async () => {
++    const first = await createRegisterRecoveryChallenge().oracles.info(undefined) as Record<string, number>;
++    const second = await createRegisterRecoveryChallenge().oracles.info(undefined) as Record<string, number>;
++    // Equal frames have probability 2^-32 and equal windows 2^-24.
++    expect(first.frame_number).not.toBe(second.frame_number);
++    expect(first.window_start).not.toBe(second.window_start);
++    for (const info of [first, second]) expect(info.window_start % CHALLENGE_WINDOW_SIZE).toBe(0);
++  });
++
++  it('explains each outcome in plain words', async () => {
++    const answer = bytes(fixture.register.toString(16).padStart(8, '0'));
++    const won = createRegisterRecoveryChallenge(platform());
++    await won.oracles.keystream({ register: fixture.register, count: CHALLENGE_KNOWN_BYTES });
++    const win = await won.finish(won.parseResult(answer));
++    expect(win.title).toBe('Working register recovered');
++    expect(win.detail).toContain('queried its complete known stream');
++
++    const wrong = createRegisterRecoveryChallenge(platform());
++    await wrong.oracles.keystream({ register: fixture.register, count: CHALLENGE_KNOWN_BYTES });
++    const loss = await wrong.finish(wrong.parseResult(new Uint8Array(4)));
++    expect(loss.title).toBe('Working register rejected');
++    expect(loss.detail).toContain('do not equal this trial');
++
++    const unqueried = createRegisterRecoveryChallenge(platform());
++    const blind = await unqueried.finish(unqueried.parseResult(answer));
++    expect(blind.title).toBe('Working register rejected');
++    expect(blind.detail).toContain('does not contain its complete eight-byte known stream');
++  });
++
++  it('rejects every other query shape with its cause', async () => {
++    const start = fixture.window_start;
++    const cases: readonly [unknown, RegExp][] = [
++      [null, /expects \{ register/],
++      [[start, 1], /expects \{ register/],
++      [new Uint8Array(2), /expects \{ register/],
++      [{ register: start, count: 1, extra: 0 }, /exactly/],
++      [{ register: start + 0.5, count: 1 }, /register must be an integer/],
++      [{ register: String(start), count: 1 }, /register must be an integer/],
++      [{ register: start, count: 0 }, /1 through 8/],
++      [{ register: start, count: 1.5 }, /count must be an integer/],
++      [{ register: start, count: true }, /count must be an integer/],
++    ];
++    for (const [query, cause] of cases) {
++      await expect(createRegisterRecoveryChallenge(platform()).oracles.keystream(query)).rejects.toThrow(cause);
++    }
++  });
++
+   it('rejects invalid platform samples before exposing an oracle', () => {
+     expect(() => createRegisterRecoveryChallenge(platform({ frameNumber: -1 }))).toThrow(/frame number/);
+     expect(() => createRegisterRecoveryChallenge(platform({ frameNumber: 0x1_0000_0000 }))).toThrow(/frame number/);
+diff --git a/src/reading.ts b/src/reading.ts
+index 021c752..d043a52 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -62,7 +62,7 @@ export const READING_DATA = {
+       { paper: 'related', why: 'The attack model requires related keys and supplies the full-round AES-192 and AES-256 complexities shown here.' },
+     ],
+     challenge: [
+-      { paper: 'tetra', why: 'The key-register reduction motivates recovering the working register from known keystream rather than pretending to recover the original eighty-bit key.' },
++      { paper: 'tetra', why: 'The paper describes how TEA1 turns the 80-bit key into a 32-bit register. This Challenge recovers that register from known keystream; it does not recover the 80-bit key.' },
+     ],
+   },
+   labels: {
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 3e1897d..69a6cac 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -12,6 +12,7 @@ import {
+   CHALLENGE_QUERY_BUDGET,
+   CHALLENGE_REGISTER_BYTES,
+   CHALLENGE_WINDOW_SIZE,
++  CHALLENGE_WITHHELD_BYTES,
+   createRegisterRecoveryChallenge,
+ } from './challenge/register-recovery';
+ import { withReading } from './reading';
+@@ -19,28 +20,37 @@ import { withReading } from './reading';
+ export const PYTHON_STARTER = starter;
+ export const PYTHON_WINDOW_SEARCH = solution;
+ 
++/** This game's calls and answer, in place of the shared reference's encrypt and forge examples. */
++export const QUICK_REFERENCE_CALLS =
++  'Synchronous functions receive the actual answer: <code>public = oracle.info()</code> and '
++  + `<code>stream = oracle.keystream({"register": r, "count": ${CHALLENGE_KNOWN_BYTES}})</code>. `
++  + 'An <code>async def recover</code> program must await every oracle call.';
++export const QUICK_REFERENCE_RETURN =
++  `Return shape: ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first, for example `
++  + `<code>return r.to_bytes(${CHALLENGE_REGISTER_BYTES}, 'big')</code>.`;
++
+ const exercise: StudentExercise<Uint8Array> = {
+   id: 'export-grade-register-recovery',
+   label: 'Recover the TEA1 working register',
+   description:
+-    'Search the declared candidate window, match the known keystream, and return the unique four-byte TEA1 working register.',
+-  inputHint: 'Return exactly four bytes in big-endian order: most significant register byte first.',
++    `Test the registers in the given window, find the one whose keystream matches the ${CHALLENGE_KNOWN_BYTES} known bytes, and return it as ${CHALLENGE_REGISTER_BYTES} bytes.`,
++  inputHint: `Return exactly ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first (big-endian), for example register.to_bytes(${CHALLENGE_REGISTER_BYTES}, "big").`,
+   apiHint:
+-    'def recover(oracle) calls info() for the public frame, window and target; keystream({"register": int, "count": int}) tests a candidate.',
++    `oracle.info() gives the frame, the window and the ${CHALLENGE_KNOWN_BYTES} known bytes; oracle.keystream({"register": r, "count": n}) returns the first n keystream bytes of register r.`,
+   metric: {
+     kind: 'recovery',
+     explanation:
+-      `Recovery success is the fraction of fresh ${CHALLENGE_WINDOW_SIZE}-candidate windows for which the exact four-byte register is returned after its complete known stream is queried. A blind candidate succeeds with probability 1/${CHALLENGE_WINDOW_SIZE}; exhaustive search should recover every declared trial.`,
++      `Success rate: the share of fresh games in which your program returned the exact register and had asked keystream() for all ${CHALLENGE_KNOWN_BYTES} bytes of that register. A program that tests one random register in the window wins with probability 1/${CHALLENGE_WINDOW_SIZE}. A program that tests every register in the window should win every game.`,
+   },
+   card: withReading('challenge', {
+     construction:
+-      'TEA1 accepts an eighty-bit key, but its generator runs from the four-byte register produced by the published key-loading step.',
++      `TEA1 takes an 80-bit key, but its key-loading step turns the key into one ${CHALLENGE_REGISTER_BYTES}-byte (32-bit) register. The keystream depends only on that register and the public frame number.`,
+     game:
+-      'A fresh frame and register are sampled. The oracle gives the containing window and known keystream; return the unique matching register in big-endian bytes.',
++      `Each game picks a fresh random frame and register. info() gives the frame, a window of ${CHALLENGE_WINDOW_SIZE} registers that holds the hidden one, and the first ${CHALLENGE_KNOWN_BYTES} keystream bytes. Return the hidden register as ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first.`,
+     budget:
+-      `${CHALLENGE_QUERY_BUDGET} counted keystream calls and two public info calls. A keystream call takes one register inside the declared window and from one through ${CHALLENGE_KNOWN_BYTES} output bytes.`,
++      `${CHALLENGE_QUERY_BUDGET} keystream calls and 2 info calls in one game. One keystream call takes one register inside the window and a count from 1 to ${CHALLENGE_KNOWN_BYTES}.`,
+     predict:
+-      `The reference search predicts exact recovery on every trial. Blind selection has probability 1/${CHALLENGE_WINDOW_SIZE}; the checker also compares withheld bytes.`,
++      'In how many of 10 games does a program win that tests every register in the window? And a program that tests one random register?',
+   }),
+   starter: 'async function attack(_oracle) { return new Uint8Array(4); }',
+   python: {
+@@ -50,10 +60,10 @@ const exercise: StudentExercise<Uint8Array> = {
+   worked: {
+     source: 'async function attack(_oracle) { return new Uint8Array(4); }',
+     pythonSource: solution,
+-    title: 'Search the declared register window',
+-    prediction: 'Exactly one candidate reproduces the eight public bytes; the returned register then reproduces the withheld bytes.',
++    title: 'Test every register in the window',
++    prediction: `Exactly one register in the window gives the ${CHALLENGE_KNOWN_BYTES} known bytes, so this program wins every game.`,
+     explanation:
+-      'The solution enumerates only the declared teaching window and asks the authoritative TEA1 oracle for each candidate’s stream. It recovers the generator’s reduced working register, not the original eighty-bit input key and not a production TETRA secret.',
++      `The program asks the oracle for the ${CHALLENGE_KNOWN_BYTES}-byte keystream of each of the ${CHALLENGE_WINDOW_SIZE} registers in the window and returns the one that matches the known bytes. A wrong register matches only by chance, about 1 time in 2^64. On real traffic the same search must cover all 2^32 registers; the tab The Wall uses your own measured speed to estimate how long that takes. A cipher that kept all 80 key bits would need up to 2^80 tries. The result is the 32-bit working register, not the original 80-bit key and not a secret of any real radio.`,
+   },
+   createGame: () => createRegisterRecoveryChallenge(),
+ };
+@@ -67,26 +77,27 @@ export function mountExportGradeChallenge(panel: HTMLElement): StudentWorkspace
+     level: 'Intermediate',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Recover TEA1’s four-byte working register from a bounded known-keystream search.',
++    goal: 'Find TEA1’s hidden 4-byte working register by testing the registers in a small window against known keystream.',
+     intro:
+-      'The cipher accepts a longer input key than the generator actually retains. Your program searches the declared working-register window and measures whether it finds the exact hidden value. The experiment demonstrates the cost of the reduction without treating the original key or a deployed radio as recovered.',
++      `TEA1 takes an 80-bit key, but its keystream depends only on a 32-bit register made from that key. So an attacker who knows some keystream has to search only 2^32 registers, not 2^80 keys. In this Challenge the search is cut down to a window of ${CHALLENGE_WINDOW_SIZE} registers, so that it fits in the browser. Your program finds the one register that gives the known keystream.`,
+     rules:
+-      `Each trial samples a fresh frame and uniformly positioned register inside a ${CHALLENGE_WINDOW_SIZE}-candidate window. info() exposes the public frame, window start and size, eight known keystream bytes, return width and query budget. keystream({ register, count }) accepts a candidate inside that window and a count from one through eight. A win requires the exact four-byte big-endian register, a transcript query that reproduced all eight known bytes, and a match on two withheld upstream-KAT bytes. Invalid calls, malformed returns, exceptions and timeouts fail closed.`,
++      `Each game picks a fresh random frame number and a fresh random register. The register is one of the ${CHALLENGE_WINDOW_SIZE} registers in a window. info() gives the frame number, the window start and size, the first ${CHALLENGE_KNOWN_BYTES} keystream bytes (target_stream), the answer length and the call budget; you may call it at most 2 times. keystream({"register": r, "count": n}) returns the first n keystream bytes of register r, for r inside the window and n from 1 to ${CHALLENGE_KNOWN_BYTES}; you may call it at most ${CHALLENGE_QUERY_BUDGET} times. You win when you return the exact register as ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first, and your program asked keystream() for all ${CHALLENGE_KNOWN_BYTES} bytes of that register. The game also checks the next ${CHALLENGE_WITHHELD_BYTES} keystream bytes of your register, which you never see; with the exact register they always match. A call outside these rules, a return value that is not ${CHALLENGE_REGISTER_BYTES} bytes, an exception or a time-out (4 seconds) ends the game as an error, never as a win.`,
+     runtimeHint:
+-      'Every trial receives a fresh Python namespace, frame and register. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
++      'Every game starts your program again, with a fresh frame and register. Python runs in a separate worker. If one game takes longer than 4 seconds, the worker is stopped, and the next run starts a new one.',
+     traceHint:
+-      'The transcript contains only public trial data and the candidate streams your program requested. It never prints the hidden register unless your program returns it.',
++      'The transcript lists every call of the last game: what your program sent and what came back. The hidden register appears there only if your program sent it in a keystream() call.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Predict the blind one-in-window baseline.',
+-        'Read the public frame, candidate window and known stream.',
+-        'Search candidates and return the unique match as four big-endian bytes.',
+-        'Keep the conclusion scoped to the reduced register and bounded teaching window.',
++        'Predict: what share of games does a program win that tests one random register in the window?',
++        'Run the starter and read what info() gives: the frame, the window and the known bytes.',
++        `Write the search: test the registers in the window and return the one that matches, as ${CHALLENGE_REGISTER_BYTES} bytes, most significant byte first.`,
++        'Run 20 games and compare the success rate with your prediction.',
++        `Discuss: a real attack must search all 2^32 registers, not a window of ${CHALLENGE_WINDOW_SIZE}. Why does the 80-bit key not give 80-bit security here?`,
+       ],
+       handIn:
+-        'Submit your Python program, completed run identifier, successes and Wilson interval, plus one sentence distinguishing the working register from the original input key.',
++        'Hand in your Python program and the exported experiment JSON of one complete batch, with one sentence on the difference between the 32-bit working register and the 80-bit key.',
+     },
+     defaultTrials: 10,
+     maxTrials: 20,
+@@ -95,5 +106,12 @@ export function mountExportGradeChallenge(panel: HTMLElement): StudentWorkspace
+       label: 'Download the Python kit',
+     },
+     exportFilename: 'export-grade-register-recovery.json',
++    onMount: (mounted) => {
++      for (const item of mounted.querySelectorAll('#student-python-reference li')) {
++        const text = item.textContent ?? '';
++        if (text.includes('oracle.encrypt(m)')) item.innerHTML = QUICK_REFERENCE_CALLS;
++        else if (text.startsWith('Return shapes:')) item.innerHTML = QUICK_REFERENCE_RETURN;
++      }
++    },
+   });
+ }
+-- 
+2.43.0
+

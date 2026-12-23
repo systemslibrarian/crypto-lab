@@ -1,0 +1,1813 @@
+From 2db8cf11e0fab3cd47a22a8ade73b2e960d132ba Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 06:28:46 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- Game: only the hidden world built a container (Argon2id), so a program
+  that timed the gap between games won about 19 of 20 honest games. Both
+  worlds now draw the filler and build the real container, and the bit only
+  chooses which one is returned; unit test, browser test and deliberate
+  mistakes check that both worlds do the same work.
+- Kit: run_game.py gave the program the whole game object (return
+  oracle.bit won every game), and the honest game returned two fixed byte
+  strings (the first byte gave the answer). The kit now runs the program in
+  a separate process that sees only container(), plays fresh games with a
+  standard-library stand-in container of the page's layout, and decides
+  every answer as the page does (no argument, None or [] accepted, True and
+  False as 1 and 0, a caught refusal still ends the game, 4-second limit).
+  The README no longer promises helpers that were not in scope.
+- Kit starters and solutions are the page's own text; the leaky starter no
+  longer gives the answer, and a unit test keeps kit and page in step.
+- Panel: the leaky exercise's Python hint and prediction gave the solution;
+  all panel text is rewritten in plain words, with a worked program and
+  explanation for the honest game.
+- Page: leaving the browser tab for 5 minutes erased the student's program;
+  the idle clean-up now skips the Challenge. The Challenge heading was
+  hidden under the sticky top bar after the callout link, and the panel had
+  no inner padding.
+- Reading notes for the Challenge are reworded to what the sources support.
+- README: Challenge section and current test counts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                     |  15 +-
+ mutations/check-student-challenge.mjs         |  12 +-
+ python/README.md                              |  40 +-
+ python/labkit/game.py                         | 222 +++++++--
+ python/oracle.py                              |  22 +-
+ python/run_game.py                            | 429 ++++++++++++++++--
+ python/solutions/honest.py                    |   5 +
+ python/solutions/leaky_length.py              |   7 +
+ python/solutions/spot_length_marker.py        |   3 -
+ python/starters/honest.py                     |  11 +-
+ python/starters/leaky_length.py               |   9 +-
+ python/tests/test_kit.py                      | 346 ++++++++++++--
+ src/main.ts                                   |   7 +-
+ src/reading.ts                                |  10 +-
+ src/shadow-challenge.test.ts                  |  72 ++-
+ src/shadow-challenge.ts                       |  35 +-
+ src/student-challenge.ts                      |  99 ++--
+ src/style.css                                 |  13 +-
+ .../browser/student-challenge.claims.spec.ts  |  69 +++
+ 19 files changed, 1234 insertions(+), 192 deletions(-)
+ create mode 100644 python/solutions/honest.py
+ create mode 100644 python/solutions/leaky_length.py
+ delete mode 100644 python/solutions/spot_length_marker.py
+
+diff --git a/README.md b/README.md
+index 5430200..a0b2e7a 100644
+--- a/README.md
++++ b/README.md
+@@ -23,7 +23,16 @@ Several exhibits demonstrate the mechanics and their limits:
+ 2. **Coercion-scenario walkthrough** — after creating a vault, one click re-decrypts the same container with the decoy passphrase (the plausible message an adversary can force out) and then the real passphrase, side by side, through the real Rust/WASM open path — showing that the disclosed password authenticates its decoy role while the second opening uses a separately supplied real password. It does not establish deniability against a format-aware adversary.
+ 3. **Measured Argon2id cost** — the Worker times a dedicated single Argon2id role/counter derivation. One warm-up is excluded; the median of three samples is reported. It includes salt hashing and material zeroization, but excludes container/RNG/AEAD/collision retry work and main-thread queue time. The cost display is a hypothetical single-machine keyspace model, not measured attacker throughput or a deniability guarantee; shared precomputation remains a separate limitation. Invalid, incomplete or wrong-parameter samples produce “measurement unavailable” and no cost claim.
+ 4. **Deliberate redaction** — the decrypt view shows the recovered slot offset as a filled bar with the number withheld, and returns an identical failure message for wrong passphrases and errors alike, as a presentation choice. The bar intentionally reveals approximate position, and an offline reader can authenticate a disclosed password's configured role regardless of UI redaction.
+-5. **Challenge** — students implement `def adversary(oracle) -> int:` in Python. The honest exercise gives only fixed-size copied bytes from random filler or a fresh real Rust/WASM container; the leaky exercise appends one explicit payload-length byte outside the authenticated format. The panel reports run-scoped success, signed distinguishing advantage and Wilson intervals.
++5. **Challenge** — students implement `def adversary(oracle) -> int:` in Python. The honest exercise gives only 4,096 copied bytes from random filler or a fresh real Rust/WASM container; the leaky exercise appends one explicit payload-length byte outside the authenticated format. The panel reports run-scoped success, signed distinguishing advantage and Wilson intervals.
++
++## Challenge: filler or hidden container
++
++In every game a fair coin picks a hidden bit. For 0 the program gets 4,096 fresh random bytes; for 1 it gets a fresh 4,096-byte container built by the lab's own Rust/WASM `create_container` with new random messages and passphrases. `oracle.container()` returns `{"data": bytes, "fixed_size": 4096}` once; the program returns 0 or 1, and a game is won when the answer equals the hidden bit. A second call, an argument, or another answer ends the run as an error, never as a loss.
++
++- **Honest game.** Both worlds have exactly 4,096 bytes that look random, so every program is expected to win about half of the games (advantage about 0). Both worlds draw the filler and build a real container, and the bit only chooses which one is returned, so the time between games does not reveal the bit.
++- **Leaky game.** The hidden container gets one extra byte, its message length, after the 4,096 bytes. Comparing `len(data)` with `fixed_size` wins every game (success rate 1, advantage 1). The honest game is the fixed version.
++
++The take-home kit in `python/` plays the same games with the standard library only. Its hidden world is a stand-in container with the same layout (filler, two non-overlapping sealed slots); `run_game.py` runs the student's program in a separate process that sees only `container`.
+ 
+ ## What Can Go Wrong
+ 
+@@ -59,9 +68,9 @@ npm run test:a11y           # production-build accessibility drive at desktop an
+ npm run build               # typecheck and Vite production bundle
+ ```
+ 
+-The current gates cover 81 Rust tests, 15 colocated TypeScript tests, 4 Python-kit tests, 40 production-browser tests, 2 production accessibility configurations, and 16 Tier A source mutations of the Challenge win path. The mutation script works in a temporary copy and verifies both the changed bundle hash and surgical restoration.
++The current gates cover 81 Rust tests, 18 colocated TypeScript tests, 24 Python-kit tests, 44 production-browser tests, 2 production accessibility configurations, and 19 Tier A source mutations of the Challenge win path. The mutation script works in a temporary copy and verifies both the changed bundle hash and surgical restoration.
+ 
+-The Challenge lazy-loads the exact shared runner release and Pyodide only on the first Run. `python/` contains the dependency-free take-home kit: `oracle.py`, `run_game.py`, starters, a worked solution, frozen cross-runtime adapter fixtures and tests. The browser remains authoritative for live Argon2id and ChaCha20-Poly1305 construction.
++The Challenge lazy-loads the exact shared runner release and Pyodide only on the first Run. `python/` contains the dependency-free take-home kit: `oracle.py`, `run_game.py`, starters, worked programs, a standard-library stand-in for the container, shared fixtures and tests. The browser remains authoritative for live Argon2id and ChaCha20-Poly1305 construction.
+ 
+ ## Independent Role-Disclosure Check
+ 
+diff --git a/mutations/check-student-challenge.mjs b/mutations/check-student-challenge.mjs
+index 391209b..1ed56b4 100644
+--- a/mutations/check-student-challenge.mjs
++++ b/mutations/check-student-challenge.mjs
+@@ -30,7 +30,10 @@ const owners = {
+   'inverted scorer': 'appends the one-byte marker only in the hidden leaky class',
+   'fixed hidden bit': 'samples fresh production inputs and uses the existing hidden-container platform',
+   'reversed production class': 'samples fresh production inputs and uses the existing hidden-container platform',
+-  'constant random filler': 'fills the production random world from fresh CSPRNG bytes without constructing a vault',
++  'constant random filler': 'fills the production random world from fresh CSPRNG bytes, not from the container',
++  'random world skips the construction': 'prepares both worlds with the same random draws and the same construction work',
++  'hidden world skips the filler draw': 'prepares both worlds with the same random draws and the same construction work',
++  'outcome titles swapped': 'reports the outcome words, the guess, the hidden class and only the public query',
+   'collision retry disabled': 'retries only the construction collision with fresh passphrases',
+   'marker added to random class': 'appends the one-byte marker only in the hidden leaky class',
+   'marker byte omitted': 'appends the one-byte marker only in the hidden leaky class',
+@@ -48,8 +51,11 @@ const owners = {
+ const mutations = [
+   ['inverted scorer', [[challenge, 'const won = guess === bit;', 'const won = guess !== bit;']]],
+   ['fixed hidden bit', [[challenge, "return (sample[0]! & 1) as 0 | 1;", 'return 0;']]],
+-  ['reversed production class', [[challenge, 'if (bit === 0) return { bytes: platform.randomBytes(PRODUCTION_SIZE), messageLength };', 'if (bit === 1) return { bytes: platform.randomBytes(PRODUCTION_SIZE), messageLength };']]],
+-  ['constant random filler', [[challenge, 'bytes: platform.randomBytes(PRODUCTION_SIZE)', 'bytes: new Uint8Array(PRODUCTION_SIZE)']]],
++  ['reversed production class', [[challenge, 'const bytes = bit === 0 ? filler : container;', 'const bytes = bit === 1 ? filler : container;']]],
++  ['constant random filler', [[challenge, 'const filler = platform.randomBytes(PRODUCTION_SIZE);', 'const filler = new Uint8Array(PRODUCTION_SIZE);']]],
++  ['random world skips the construction', [[challenge, 'const container = await hiddenContainerWithRetries(realMessage, decoyMessage, platform);', 'const container = bit === 1 ? await hiddenContainerWithRetries(realMessage, decoyMessage, platform) : new Uint8Array(PRODUCTION_SIZE);']]],
++  ['hidden world skips the filler draw', [[challenge, 'const filler = platform.randomBytes(PRODUCTION_SIZE);', 'const filler = bit === 0 ? platform.randomBytes(PRODUCTION_SIZE) : new Uint8Array(PRODUCTION_SIZE);']]],
++  ['outcome titles swapped', [[challenge, "title: won ? 'Correct class' : 'Incorrect class',", "title: won ? 'Incorrect class' : 'Correct class',"]]],
+   ['collision retry disabled', [[challenge, 'attempt < 8', 'attempt < 1']]],
+   ['marker added to random class', [[challenge, "if (mode === 'honest' || bit === 0) return base;", "if (mode === 'honest' || bit === 1) return base;"]]],
+   ['marker byte omitted', [[challenge, 'const exposed = new Uint8Array(base.length + 1);', 'const exposed = new Uint8Array(base.length);']]],
+diff --git a/python/README.md b/python/README.md
+index 9468686..edff62d 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,12 +1,42 @@
+ # Shadow Vault Python kit
+ 
+-Write `def adversary(oracle) -> int:` and run it with:
++The same Challenge as on the page, on your own computer. You need Python 3.10 or newer and nothing else.
++
++## Start here
+ 
+ ```sh
+-python3 run_game.py solutions/spot_length_marker.py --exercise leaky-length --trials 20
+-python3 run_game.py starters/honest.py --exercise honest --trials 100
++python3 run_game.py starters/honest.py
++python3 run_game.py solutions/leaky_length.py --trials 20
++python3 run_game.py my_program.py --exercise honest --trials 200
+ ```
+ 
+-Both exercises offer `oracle.container()` once. It returns `data` as bytes and `fixed_size` as an integer. Return `0` for random filler or `1` for the hidden-container class. Calls after failure or completion are refused. The browser and kit also keep the shared `hex`, `bytes`, `xor`, `blocks`, `concat`, `equal`, `complement`, and `fill` byte helpers in scope.
++`run_game.py` reads the exercise from the file name (`honest.py` or `leaky_length.py`). For any other file name, add `--exercise honest` or `--exercise leaky-length`. It plays fresh games (100 by default), prints every game when there are 20 or fewer, and then prints the success rate, the signed advantage `2 x success - 1` with its Wilson 95% interval, and your guesses in each world.
++
++## The game
++
++Write `def adversary(oracle) -> int:`. In every game a fair coin picks a hidden bit:
++
++- **0, random filler:** 4,096 fresh random bytes.
++- **1, hidden container:** a fresh 4,096-byte container with a real and a decoy message.
++
++`oracle.container()` returns `{"data": bytes, "fixed_size": 4096}`. You may call it once, with no argument. Return `0` for random filler or `1` for a hidden container (`True` and `False` count as `1` and `0`, as on the page).
++
++- **honest:** both worlds give exactly 4,096 bytes that look random.
++- **leaky-length:** the hidden container also writes its message length into one extra byte after the 4,096 bytes. Random filler gets no extra byte.
++
++A game ends as an error, and the whole batch stops, when your program calls `container()` a second time, calls it with an argument, returns anything other than 0 or 1, raises an error, or takes longer than 4 seconds. This happens even when your program catches the error. An error is never counted as a loss.
++
++Both worlds take the same work to prepare, so the time between two games tells your program nothing. As on the page, the helpers `hex`, `xor`, `blocks`, `concat`, `equal`, `complement` and `fill` are already in scope.
++
++## How the kit differs from the page
++
++The page builds the hidden container with this lab's Rust/WASM code (Argon2id and ChaCha20-Poly1305). This kit uses only the Python standard library, so `labkit/game.py` builds a stand-in with the same layout: random filler, and two slots at random positions that do not overlap. Each slot holds a 4-byte length, the message and random padding (1,365 bytes), encrypted with a SHAKE-256 keystream under a fresh random key, and a 16-byte HMAC-SHA256 tag. The stand-in is for this classroom game only; it is not Shadow Vault's cryptography. Like the real container, it looks like random bytes to anyone without a key. The extra length byte of the leaky game is 43, the length of the real message, as on the page.
++
++## What is in the kit
+ 
+-The browser is the authoritative live construction: hidden-world trials invoke the existing Rust/WASM Argon2id and ChaCha20-Poly1305 container constructor with fresh messages and passphrases. This dependency-free kit uses the frozen adapter cases in `fixtures/vectors.json` so the public schema, length-marker variant, query budget and scoring remain reproducible without claiming to reimplement Shadow Vault cryptography. No production passphrase, key, nonce, message, offset or result is stored in the kit or in a shared URL.
++- `run_game.py`: plays the games. Your program runs in a separate Python process and gets an oracle with one method, `container`; the hidden bit stays in the other process.
++- `oracle.py` and `labkit/game.py`: the game, its rules and its error messages, the same as on the page.
++- `starters/`: the page's starter for each exercise. It runs and returns 0.
++- `solutions/`: the worked programs. `leaky_length.py` wins every game. `honest.py` shows that guessing is the best you can do there.
++- `fixtures/vectors.json`: small fixed inputs that the page's tests and the kit's tests both check.
++- `tests/test_kit.py`: run `python3 -m unittest discover -s tests` in this folder.
+diff --git a/python/labkit/game.py b/python/labkit/game.py
+index 8f091f4..637521a 100644
+--- a/python/labkit/game.py
++++ b/python/labkit/game.py
+@@ -1,47 +1,193 @@
+-import json
++"""The Shadow Vault byte game of this kit, for this classroom game only.
++
++The page builds the hidden container with this lab's Rust/WASM code (Argon2id and
++ChaCha20-Poly1305). This kit uses only the Python standard library, so it builds
++a stand-in with the same layout:
++
++* 4,096 random bytes of filler;
++* two slots (a real one and a decoy) at random positions that do not overlap;
++* each slot holds a 4-byte message length, the message and random padding
++  (1,365 bytes), encrypted with a SHAKE-256 keystream under a fresh random key,
++  followed by a 16-byte HMAC-SHA256 tag (1,381 bytes in all).
++
++The stand-in is not Shadow Vault's cryptography. Like the real container, it
++looks like random bytes to anyone without a key, which is what the honest game
++is about.
++
++Your program never gets this object: run_game.py keeps it in its own process
++and gives your program an oracle with one method, container.
++"""
++
++import hashlib
++import hmac
+ import secrets
+-from pathlib import Path
+ 
++EXERCISES = ("honest", "leaky-length")
+ 
+-_VECTORS = json.loads((Path(__file__).parent.parent / "fixtures" / "vectors.json").read_text())
++FIXED_SIZE = 4096                        # the page's container size
++SLOT_SIZE = FIXED_SIZE // 3              # 1365 bytes: length, message, padding
++TAG_SIZE = 16
++SEALED_SIZE = SLOT_SIZE + TAG_SIZE       # 1381 bytes written into the container
++OFFSET_RANGE = FIXED_SIZE - SEALED_SIZE  # 2715 possible start positions
++MAX_FIXED_SIZE = 16_384                  # the page's limit for one bytes value
+ 
++# The same words as the page (src/shadow-challenge.ts).
++NO_ARGUMENT = "container takes no argument."
++ONCE = "container may be called once."
++CLOSED = "This game is already closed."
++ANSWER = "Return exactly integer 0 or 1."
++MARKER = "The leaky teaching marker must fit in one byte."
++SIZE = "Challenge construction did not return its declared fixed size."
+ 
+-class ShadowGame:
+-    def __init__(self, exercise="leaky-length", bit=None):
+-        if exercise not in ("honest", "leaky-length"):
+-            raise ValueError("exercise must be honest or leaky-length")
+-        if bit is None:
+-            bit = secrets.randbelow(2)
+-        if type(bit) is not int or bit not in (0, 1):
+-            raise TypeError("bit must be exact integer 0 or 1")
+-        self.exercise = exercise
++
++class GameError(Exception):
++    """The program broke a rule of the game. The game ends as an error, never as a win or a loss."""
++
++
++class Outcome:
++    """The result of one finished game, as the page shows it."""
++
++    def __init__(self, bit, guess):
+         self.bit = bit
+-        self.calls = 0
+-        self.closed = False
+-        self.failure = None
+-
+-    def _check(self):
+-        if self.failure is not None:
+-            raise self.failure
+-        if self.closed:
+-            raise RuntimeError("This game is already closed.")
+-
+-    def container(self):
+-        self._check()
+-        if self.calls >= 1:
+-            self.failure = RuntimeError("container may be called once.")
+-            raise self.failure
+-        self.calls += 1
+-        source = _VECTORS["random_hex" if self.bit == 0 else "hidden_hex"]
+-        data = bytes.fromhex(source)
+-        if self.exercise == "leaky-length" and self.bit == 1:
+-            data += bytes([_VECTORS["message_length"]])
+-        return {"data": data, "fixed_size": _VECTORS["fixed_size"]}
++        self.guess = guess
++        self.won = guess == bit
++        self.title = "Correct class" if self.won else "Incorrect class"
++        self.detail = f"Your guess was {guess}; the hidden class was {bit}."
++
++
++def _draw(random_bytes, size):
++    value = random_bytes(size)
++    if not isinstance(value, bytes) or len(value) != size:
++        raise GameError("The random source returned the wrong number of bytes.")
++    return value
++
++
++def _below(limit, random_bytes):
++    """A uniform number from 0 to limit - 1 (rejection sampling on 32-bit draws)."""
++    accept = 2**32 - (2**32 % limit)
++    while True:
++        value = int.from_bytes(_draw(random_bytes, 4), "little")
++        if value < accept:
++            return value % limit
++
++
++def random_label(label, random_bytes=secrets.token_bytes):
++    """A message or passphrase as the page makes it: the label, a dash and 36 hex digits."""
++    return f"{label}-{_draw(random_bytes, 18).hex()}"
++
++
++def encode_slot(message, random_bytes=secrets.token_bytes):
++    """4-byte little-endian length, the UTF-8 message, then random padding up to SLOT_SIZE."""
++    raw = message.encode("utf-8")
++    if len(raw) > SLOT_SIZE - 4:
++        raise GameError("The message does not fit in one slot.")
++    return len(raw).to_bytes(4, "little") + raw + _draw(random_bytes, SLOT_SIZE - 4 - len(raw))
++
++
++def _keystream(key, length):
++    return hashlib.shake_256(b"shadow-vault kit stand-in " + key).digest(length)
++
++
++def seal(key, slot):
++    """Encrypt one slot with the stand-in cipher and append its 16-byte tag."""
++    body = bytes(a ^ b for a, b in zip(slot, _keystream(key, len(slot))))
++    return body + hmac.new(key, body, hashlib.sha256).digest()[:TAG_SIZE]
++
++
++def unseal(key, sealed):
++    """Check the tag and decrypt one sealed slot (used by the tests)."""
++    body, tag = sealed[:-TAG_SIZE], sealed[-TAG_SIZE:]
++    if not hmac.compare_digest(tag, hmac.new(key, body, hashlib.sha256).digest()[:TAG_SIZE]):
++        raise GameError("The slot tag does not match.")
++    return bytes(a ^ b for a, b in zip(body, _keystream(key, len(body))))
++
++
++def build_container(real_message, decoy_message, random_bytes=secrets.token_bytes):
++    """Return the stand-in container and its layout [(offset, key), ...] (the layout is for the tests)."""
++    container = bytearray(_draw(random_bytes, FIXED_SIZE))
++    while True:
++        offsets = (_below(OFFSET_RANGE, random_bytes), _below(OFFSET_RANGE, random_bytes))
++        if abs(offsets[0] - offsets[1]) >= SEALED_SIZE:
++            break
++    layout = []
++    for offset, message in zip(offsets, (real_message, decoy_message)):
++        key = _draw(random_bytes, 32)
++        container[offset:offset + SEALED_SIZE] = seal(key, encode_slot(message, random_bytes))
++        layout.append((offset, key))
++    return bytes(container), layout
++
++
++def expose(exercise, bit, base, fixed_size, message_length):
++    """What the program receives, with the page's checks: exposeChallengeBytes in src/shadow-challenge.ts."""
++    if not isinstance(base, bytes):
++        raise GameError("Challenge construction returned an invalid byte string.")
++    if type(fixed_size) is not int or not 1 <= fixed_size <= MAX_FIXED_SIZE or len(base) != fixed_size:
++        raise GameError(SIZE)
++    if exercise == "honest" or bit == 0:
++        return base
++    if type(message_length) is not int or not 1 <= message_length <= 255:
++        raise GameError(MARKER)
++    return base + bytes([message_length])
++
++
++class ShadowGame:
++    """One game: a fresh fair bit, fresh random filler and a fresh stand-in container.
++
++    Both worlds draw the filler and build the container; the bit only chooses
++    which one the program receives. So both worlds take the same work to prepare.
++    `fixture` (for the tests) gives bit, base_bytes, fixed_size and message_length.
++    """
++
++    def __init__(self, exercise="leaky-length", random_bytes=secrets.token_bytes, fixture=None):
++        if exercise not in EXERCISES:
++            raise GameError(f"Unknown exercise {exercise!r}. Choose one of: {', '.join(EXERCISES)}.")
++        if fixture is not None:
++            bit = fixture["bit"]
++            base = fixture["base_bytes"]
++            fixed_size = fixture["fixed_size"]
++            message_length = fixture.get("message_length", 32)
++        else:
++            bit = _draw(random_bytes, 1)[0] & 1
++            real_message = random_label("hidden", random_bytes)
++            decoy_message = random_label("cover", random_bytes)
++            message_length = len(real_message.encode("utf-8"))
++            filler = _draw(random_bytes, FIXED_SIZE)
++            container, _layout = build_container(real_message, decoy_message, random_bytes)
++            base = filler if bit == 0 else container
++            fixed_size = FIXED_SIZE
++        self._exercise = exercise
++        self._bit = bit
++        self._data = expose(exercise, bit, base, fixed_size, message_length)
++        self._fixed_size = fixed_size
++        self._calls = 0
++        self._closed = False
++        self._failure = None
++
++    def _check_open(self):
++        if self._failure is not None:
++            raise self._failure
++        if self._closed:
++            raise GameError(CLOSED)
++
++    def _fail(self, message):
++        self._failure = GameError(message)
++        raise self._failure
++
++    def container(self, argument=None):
++        """Return {"data": bytes, "fixed_size": int}. You may call it once, with no argument."""
++        self._check_open()
++        # As on the page: no argument arrives as [] (or None); anything else is refused.
++        if not (argument is None or (isinstance(argument, list) and not argument)):
++            self._fail(NO_ARGUMENT)
++        if self._calls >= 1:
++            self._fail(ONCE)
++        self._calls += 1
++        return {"data": self._data, "fixed_size": self._fixed_size}
+ 
+     def finish(self, answer):
+-        self._check()
++        """Score the committed answer: exactly the integer 0 or 1."""
++        self._check_open()
+         if type(answer) is not int or answer not in (0, 1):
+-            self.failure = TypeError("Return exactly integer 0 or 1.")
+-            raise self.failure
+-        self.closed = True
+-        return answer == self.bit
++            self._fail(ANSWER)
++        self._closed = True
++        return Outcome(self._bit, answer)
+diff --git a/python/oracle.py b/python/oracle.py
+index 038770d..8f225f1 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,6 +1,20 @@
+-from labkit.game import ShadowGame
++"""The game of this kit: create_game() makes one fresh game, as the page does for every game.
+ 
++run_game.py calls create_game() and keeps the game in its own process. Your
++program only gets an oracle with one method, container.
++"""
+ 
+-def new_game(exercise="leaky-length", bit=None):
+-    """Create the same public byte-game contract used by the browser Challenge."""
+-    return ShadowGame(exercise=exercise, bit=bit)
++from labkit.game import EXERCISES, GameError, ShadowGame
++
++
++def create_game(exercise="leaky-length"):
++    """A fresh game: new fair bit, new random filler and a new stand-in container."""
++    return ShadowGame(exercise)
++
++
++def new_game(exercise="leaky-length"):
++    """The earlier name of create_game()."""
++    return create_game(exercise)
++
++
++__all__ = ["EXERCISES", "GameError", "ShadowGame", "create_game", "new_game"]
+diff --git a/python/run_game.py b/python/run_game.py
+index 32b0d72..672d206 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,51 +1,406 @@
++#!/usr/bin/env python3
++"""Play the Shadow Vault Challenge on your own computer and count the wins.
++
++    python3 run_game.py starters/honest.py
++    python3 run_game.py solutions/leaky_length.py --trials 20
++    python3 run_game.py my_program.py --exercise honest --trials 200
++
++The exercise is read from the file name (honest.py or leaky_length.py).
++Add --exercise honest or --exercise leaky-length to choose it yourself.
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with one method, container, and nothing else: the hidden bit stays in
++this process. Each game may take at most 4 seconds. The first broken rule ends
++the game and the whole batch, even when your program catches the error, and it
++is never counted as a loss.
++"""
++
+ import argparse
+-import importlib.util
++import json
+ import math
++import os
++import queue
++import subprocess
++import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from labkit.game import ShadowGame
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 10_000
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++HELPERS = ("hex", "xor", "blocks", "concat", "equal", "complement", "fill")   # in scope on the page too
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(argument):
++            try:
++                send({"type": "query", "argument": encode(argument)})
++                reply = receive()
++                if reply.get("type") != "reply":
++                    raise StudentError("This game has ended.")
++            except BaseException as error:
++                failures.append(error)
++                raise
++            return decode(reply["value"])
++
++        class Oracle:
++            """Your view of the game: one method, container, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name != "container":
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: container.")
++                # As on the page: no argument is sent as [], one argument as itself, several as a list.
++                return lambda *args: query(args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return ["container"]
++
++            def __repr__(self):
++                return "<oracle: container>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
++
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
++
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
+ 
++                return call
+ 
+-def load_adversary(path):
+-    spec = importlib.util.spec_from_file_location("student_program", path)
+-    if spec is None or spec.loader is None:
+-        raise RuntimeError("Could not load the student program.")
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    adversary = getattr(module, "adversary", None)
+-    if not callable(adversary):
+-        raise TypeError("Define def adversary(oracle) -> int:")
+-    return adversary
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in HELPERS})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def adversary(oracle) -> int:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle.container call before returning your result.")
++            if result is None:
++                raise StudentError(f"{entry}(oracle) finished without returning anything. End it with return 1 (hidden container) or return 0 (random filler).")
++            if result is True or result is False:  # as on the page
++                result = int(result)
++            if not isinstance(result, int) or result not in (0, 1):
++                raise StudentError(f"{entry}(oracle) must return the number 0 or 1.")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def encode_reply(value):
++    if isinstance(value, bytes):
++        return {"__bytes__": value.hex()}
++    if isinstance(value, dict):
++        return {key: encode_reply(item) for key, item in value.items()}
++    if isinstance(value, list):
++        return [encode_reply(item) for item in value]
++    return value
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return 0 or 1 instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        queries = 0
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query":
++                queries += 1
++                if queries > 1_024:
++                    self.close()
++                    raise GameStopped("The Python runner sent an invalid oracle request.")
++                try:
++                    reply = game.container(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                self._send({"type": "reply", "value": encode_reply(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
+ 
+ 
+ def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
+     z = 1.959963984540054
+     rate = wins / trials
+-    denominator = 1 + z * z / trials
+-    center = (rate + z * z / (2 * trials)) / denominator
+-    margin = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / denominator
+-    return center - margin, center + margin
+-
+-
+-def main():
+-    parser = argparse.ArgumentParser(description="Run a Shadow Vault Challenge program.")
+-    parser.add_argument("program", type=Path)
+-    parser.add_argument("--exercise", choices=("honest", "leaky-length"), default="leaky-length")
+-    parser.add_argument("--trials", type=int, default=20)
+-    args = parser.parse_args()
+-    if args.trials < 1 or args.trials > 500:
+-        raise SystemExit("trials must be between 1 and 500")
+-    adversary = load_adversary(args.program)
+-    wins = 0
+-    for _ in range(args.trials):
+-        game = ShadowGame(args.exercise)
+-        wins += int(game.finish(adversary(game)))
+-    rate = wins / args.trials
+-    low, high = wilson(wins, args.trials)
+-    print(f"{wins}/{args.trials} correct classes; success {rate:.4f}; signed advantage {2 * rate - 1:.4f}")
+-    print(f"Wilson 95% success interval {low:.4f} to {high:.4f}; transformed advantage interval {2 * low - 1:.4f} to {2 * high - 1:.4f}")
+-    print("The home kit uses frozen cross-runtime adapter fixtures; the browser hidden world constructs fresh real Rust/WASM containers.")
++    scale = 1 + z * z / trials
++    center = (rate + z * z / (2 * trials)) / scale
++    radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
++    return center - radius, center + radius
++
++
++def summary(exercise, outcomes):
++    """The page's numbers for one complete batch, as lines of text."""
++    trials = len(outcomes)
++    wins = sum(outcome.won for outcome in outcomes)
++    rate = wins / trials
++    low, high = wilson(wins, trials)
++    lines = [
++        f"{exercise}: {wins}/{trials} wins, success rate {100 * rate:.2f}%",
++        f"signed advantage 2 x success - 1 = {2 * rate - 1:+.4f}, "
++        f"Wilson 95% interval for advantage {max(-1.0, 2 * low - 1):+.4f} to {min(1.0, 2 * high - 1):+.4f}",
++    ]
++    worlds = {bit: [outcome.guess for outcome in outcomes if outcome.bit == bit] for bit in (0, 1)}
++    for bit in (1, 0):
++        guesses = worlds[bit]
++        lines.append(f"bit {bit}: {len(guesses)} games, guess 0 in {guesses.count(0)}, guess 1 in {guesses.count(1)}")
++    lines.append("A sample is not a proof. Compare it with your own calculation.")
++    return lines
++
++
++def choose_exercise(path, wanted, exercises):
++    if wanted:
++        return wanted
++    name = Path(path).stem.replace("_", "-")
++    if name in exercises:
++        return name
++    raise SystemExit(f"Which exercise is this? Add --exercise with one of: {', '.join(exercises)}")
++
++
++def main(argv=None):
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, help="the Python file with def adversary(oracle) -> int:")
++    parser.add_argument("--exercise", choices=lab.EXERCISES, help="honest or leaky-length (default: from the file name)")
++    parser.add_argument("--trials", type=int, default=100, help="how many fresh games to play (default 100)")
++    args = parser.parse_args(argv)
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    exercise = choose_exercise(args.program, args.exercise, lab.EXERCISES)
++    source = args.program.read_text(encoding="utf-8")
++
++    outcomes = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game(exercise))
++                outcomes.append(outcome)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {len(outcomes) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(outcomes)} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    for line in summary(exercise, outcomes):
++        print(line)
++    return 0
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/honest.py b/python/solutions/honest.py
+new file mode 100644
+index 0000000..031b27e
+--- /dev/null
++++ b/python/solutions/honest.py
+@@ -0,0 +1,5 @@
++def adversary(oracle) -> int:
++    oracle.container()
++    # Both worlds give 4096 bytes that look random. Without a passphrase
++    # nothing in the bytes points to one world, so every rule is a coin flip.
++    return 0
+diff --git a/python/solutions/leaky_length.py b/python/solutions/leaky_length.py
+new file mode 100644
+index 0000000..5d44ff8
+--- /dev/null
++++ b/python/solutions/leaky_length.py
+@@ -0,0 +1,7 @@
++def adversary(oracle) -> int:
++    sample = oracle.container()
++    # Random filler has exactly fixed_size bytes. The leaky container adds
++    # one more byte (its message length) after them.
++    if len(sample["data"]) > sample["fixed_size"]:
++        return 1  # the extra byte is there: hidden container
++    return 0      # exactly fixed_size bytes: random filler
+diff --git a/python/solutions/spot_length_marker.py b/python/solutions/spot_length_marker.py
+deleted file mode 100644
+index 1db1335..0000000
+--- a/python/solutions/spot_length_marker.py
++++ /dev/null
+@@ -1,3 +0,0 @@
+-def adversary(oracle) -> int:
+-    sample = oracle.container()
+-    return 1 if len(sample["data"]) > sample["fixed_size"] else 0
+diff --git a/python/starters/honest.py b/python/starters/honest.py
+index cd9e386..98e8091 100644
+--- a/python/starters/honest.py
++++ b/python/starters/honest.py
+@@ -1,7 +1,8 @@
+ def adversary(oracle) -> int:
+-    sample = oracle.container()
+-    data = sample["data"]
+-    fixed_size = sample["fixed_size"]
+-    # TODO: guess 0 for random filler or 1 for a hidden container.
+-    _ = (data, fixed_size)
++    sample = oracle.container()        # you may call this once
++    data = sample["data"]              # bytes
++    fixed_size = sample["fixed_size"]  # int: the public size, 4096
++    print(fixed_size, data[:16].hex())
++    # TODO: look at what you received and decide.
++    # Return 0 for random filler or 1 for a hidden Shadow Vault container.
+     return 0
+diff --git a/python/starters/leaky_length.py b/python/starters/leaky_length.py
+index ceb9b38..98e8091 100644
+--- a/python/starters/leaky_length.py
++++ b/python/starters/leaky_length.py
+@@ -1,5 +1,8 @@
+ def adversary(oracle) -> int:
+-    sample = oracle.container()
+-    # TODO: compare the observed data length with the public fixed size.
+-    _ = sample
++    sample = oracle.container()        # you may call this once
++    data = sample["data"]              # bytes
++    fixed_size = sample["fixed_size"]  # int: the public size, 4096
++    print(fixed_size, data[:16].hex())
++    # TODO: look at what you received and decide.
++    # Return 0 for random filler or 1 for a hidden Shadow Vault container.
+     return 0
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index 92825bd..2c6e892 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -1,48 +1,334 @@
++"""Tests of the take-home kit: the same game, rules, refusals and results as the page.
++
++Run them with:  python3 -m unittest discover -s tests
++"""
++
+ import json
++import os
++import subprocess
+ import sys
++import tempfile
++import time
+ import unittest
+ from pathlib import Path
+ 
+-ROOT = Path(__file__).parents[1]
++ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
+-from labkit.game import ShadowGame
++import run_game  # noqa: E402
++from labkit import game as kit  # noqa: E402
++from labkit.game import GameError, ShadowGame  # noqa: E402
++from oracle import EXERCISES, create_game  # noqa: E402
++
++VECTORS = json.loads((ROOT / "fixtures" / "vectors.json").read_text(encoding="utf-8"))
++STARTER = (ROOT / "starters" / "honest.py").read_text(encoding="utf-8")
++LEAKY_SOLUTION = (ROOT / "solutions" / "leaky_length.py").read_text(encoding="utf-8")
++HONEST_SOLUTION = (ROOT / "solutions" / "honest.py").read_text(encoding="utf-8")
++
++
++class Entropy:
++    """Deterministic draws: the first byte is the hidden bit, every later draw is a counter pattern."""
++
++    def __init__(self, bit):
++        self.bit = bit
++        self.sizes = []
++
++    def __call__(self, size):
++        self.sizes.append(size)
++        if len(self.sizes) == 1:
++            return bytes([self.bit])
++        return bytes([len(self.sizes) % 256]) * size
++
++
++def fixture_game(exercise, bit):
++    base = bytes.fromhex(VECTORS["random_hex" if bit == 0 else "hidden_hex"])
++    return ShadowGame(exercise, fixture={
++        "bit": bit, "base_bytes": base, "fixed_size": VECTORS["fixed_size"], "message_length": VECTORS["message_length"],
++    })
++
++
++def play(source, game, time_limit=run_game.TIME_LIMIT):
++    with run_game.Runner(source, time_limit) as runner:
++        return runner.play(game)
+ 
+ 
+-class KitTests(unittest.TestCase):
+-    def test_fixture_schema_and_lengths(self):
+-        vectors = json.loads((ROOT / "fixtures" / "vectors.json").read_text())
+-        self.assertEqual(len(bytes.fromhex(vectors["random_hex"])), vectors["fixed_size"])
+-        self.assertEqual(len(bytes.fromhex(vectors["hidden_hex"])), vectors["fixed_size"])
+-        self.assertGreater(vectors["message_length"], 0)
+-        self.assertLessEqual(vectors["message_length"], 255)
++def stopped(source, game, time_limit=run_game.TIME_LIMIT):
++    try:
++        play(source, game, time_limit)
++    except run_game.GameStopped as stop:
++        return str(stop)
++    raise AssertionError("the game should have stopped")
+ 
+-    def test_leaky_length_attack_is_exact(self):
++
++def program(body):
++    return "def adversary(oracle) -> int:\n" + "".join(f"    {line}\n" for line in body.splitlines())
++
++
++class GameRules(unittest.TestCase):
++    def test_constants_match_the_page(self):
++        self.assertEqual(EXERCISES, ("honest", "leaky-length"))
++        self.assertEqual((kit.FIXED_SIZE, kit.SLOT_SIZE, kit.SEALED_SIZE, kit.OFFSET_RANGE), (4096, 1365, 1381, 2715))
++        self.assertEqual(len(kit.random_label("hidden").encode()), 43)
++        self.assertEqual(run_game.TIME_LIMIT, 4.0)
++
++    def test_fixture_reproduces_the_page_exposure(self):
+         for bit in (0, 1):
+-            game = ShadowGame("leaky-length", bit)
+-            sample = game.container()
+-            guess = 1 if len(sample["data"]) > sample["fixed_size"] else 0
+-            self.assertTrue(game.finish(guess))
++            data = fixture_game("honest", bit).container()
++            self.assertEqual(data["fixed_size"], VECTORS["fixed_size"])
++            self.assertEqual(data["data"], bytes.fromhex(VECTORS["random_hex" if bit == 0 else "hidden_hex"]))
++        self.assertEqual(len(fixture_game("leaky-length", 0).container()["data"]), VECTORS["fixed_size"])
++        leaky = fixture_game("leaky-length", 1).container()["data"]
++        self.assertEqual(leaky, bytes.fromhex(VECTORS["hidden_hex"]) + bytes([VECTORS["message_length"]]))
++
++    def test_expose_refuses_wrong_sizes_and_markers(self):
++        with self.assertRaisesRegex(GameError, "declared fixed size"):
++            kit.expose("honest", 0, bytes(2), 3, 1)
++        for marker in (0, 256, True):
++            with self.assertRaisesRegex(GameError, "fit in one byte"):
++                kit.expose("leaky-length", 1, bytes(2), 2, marker)
++        self.assertEqual(kit.expose("leaky-length", 0, bytes(2), 2, 0), bytes(2))
++
++    def test_stand_in_container_layout(self):
++        real, decoy = kit.random_label("hidden"), kit.random_label("cover")
++        draws = []
++
++        def recording(size):
++            value = os.urandom(size)
++            draws.append(value)
++            return value
++
++        container, layout = kit.build_container(real, decoy, recording)
++        self.assertEqual(len(container), kit.FIXED_SIZE)
++        (real_offset, real_key), (decoy_offset, decoy_key) = layout
++        self.assertGreaterEqual(abs(real_offset - decoy_offset), kit.SEALED_SIZE)
++        for offset, key, message in ((real_offset, real_key, real), (decoy_offset, decoy_key, decoy)):
++            self.assertLess(offset, kit.OFFSET_RANGE)
++            slot = kit.unseal(key, container[offset:offset + kit.SEALED_SIZE])
++            self.assertEqual(int.from_bytes(slot[:4], "little"), len(message))
++            self.assertEqual(slot[4:4 + len(message)].decode(), message)
++        filler = draws[0]
++        covered = set(range(real_offset, real_offset + kit.SEALED_SIZE)) | set(range(decoy_offset, decoy_offset + kit.SEALED_SIZE))
++        self.assertTrue(all(container[i] == filler[i] for i in range(kit.FIXED_SIZE) if i not in covered))
++        with self.assertRaises(GameError):
++            kit.unseal(real_key, bytes(kit.SEALED_SIZE))
++
++    def test_both_worlds_make_the_same_draws(self):
++        # A program could time the gap between games; both worlds must do the same work.
++        sizes = {}
++        for bit in (0, 1):
++            entropy = Entropy(bit)
++            game = ShadowGame("honest", entropy)
++            self.assertEqual(game.finish(bit).won, True)
++            sizes[bit] = entropy.sizes
++        self.assertEqual(sizes[0], sizes[1])
++        self.assertEqual(sizes[0].count(kit.FIXED_SIZE), 2)  # the filler and the container's own filler
++
++    def test_random_world_gets_the_filler_and_hidden_world_the_container(self):
++        zero = ShadowGame("honest", Entropy(0)).container()["data"]
++        one = ShadowGame("honest", Entropy(1)).container()["data"]
++        self.assertNotEqual(zero, one)
++        self.assertEqual(len(zero), len(one))
++        self.assertEqual(len(set(zero)), 1)  # Entropy's filler is one repeated byte; the container is not
++        self.assertGreater(len(set(one)), 1)
+ 
+-    def test_honest_constant_control_is_exact_half_on_paired_prior(self):
+-        wins = sum(ShadowGame("honest", bit).finish(0) for bit in (0, 1))
+-        self.assertEqual(wins, 1)
++    def test_fresh_bit_filler_and_container_in_every_game(self):
++        games = [create_game("honest") for _ in range(64)]
++        self.assertEqual({game._bit for game in games}, {0, 1})  # fails with chance 2^-63
++        self.assertEqual(len({game.container()["data"] for game in games}), 64)
+ 
+-    def test_budgets_types_and_closed_state_fail_closed(self):
+-        game = ShadowGame("honest", 0)
++    def test_marker_only_in_the_leaky_hidden_world(self):
++        for bit in (0, 1):
++            honest = ShadowGame("honest", Entropy(bit)).container()
++            self.assertEqual(len(honest["data"]), honest["fixed_size"])
++            leaky = ShadowGame("leaky-length", Entropy(bit)).container()
++            self.assertEqual(len(leaky["data"]), kit.FIXED_SIZE + bit)
++            if bit:
++                self.assertEqual(leaky["data"][-1], 43)
++
++    def test_outcome_words_match_the_page(self):
++        game = fixture_game("honest", 1)
+         game.container()
+-        with self.assertRaisesRegex(RuntimeError, "may be called once"):
+-            game.container()
+-        with self.assertRaisesRegex(RuntimeError, "may be called once"):
+-            game.finish(0)
+-        for bad in (True, False, 2, -1, "0", None):
+-            candidate = ShadowGame("honest", 0)
+-            with self.assertRaisesRegex(TypeError, "exactly integer"):
+-                candidate.finish(bad)
+-        closed = ShadowGame("honest", 0)
+-        self.assertTrue(closed.finish(0))
+-        with self.assertRaisesRegex(RuntimeError, "already closed"):
++        loss = game.finish(0)
++        self.assertEqual((loss.won, loss.title, loss.detail), (False, "Incorrect class", "Your guess was 0; the hidden class was 1."))
++        win = fixture_game("leaky-length", 0).finish(0)
++        self.assertEqual((win.won, win.title, win.detail), (True, "Correct class", "Your guess was 0; the hidden class was 0."))
++
++    def test_one_call_without_argument_and_sticky_refusals(self):
++        for empty in (None, []):
++            self.assertIn("data", fixture_game("honest", 0).container(empty))
++        for argument in ("x", 0, False, [[]], {}, [1]):
++            game = fixture_game("honest", 0)
++            with self.assertRaisesRegex(GameError, "takes no argument"):
++                game.container(argument)
++            with self.assertRaisesRegex(GameError, "takes no argument"):
++                game.container()
++            with self.assertRaisesRegex(GameError, "takes no argument"):
++                game.finish(0)
++        twice = fixture_game("honest", 0)
++        twice.container()
++        with self.assertRaisesRegex(GameError, "may be called once"):
++            twice.container()
++        with self.assertRaisesRegex(GameError, "may be called once"):
++            twice.finish(0)
++
++    def test_answers_and_closed_games(self):
++        for bad in (True, False, 2, -1, "0", None, 1.0):
++            with self.assertRaisesRegex(GameError, "exactly integer 0 or 1"):
++                fixture_game("honest", 0).finish(bad)
++        closed = fixture_game("honest", 0)
++        self.assertTrue(closed.finish(0).won)
++        with self.assertRaisesRegex(GameError, "already closed"):
+             closed.container()
++        with self.assertRaisesRegex(GameError, "already closed"):
++            closed.finish(0)
++
++
++class Runner(unittest.TestCase):
++    def test_kit_files_match_the_page(self):
++        self.assertEqual((ROOT / "starters" / "leaky_length.py").read_text(encoding="utf-8"), STARTER)
++        self.assertIn("# TODO", STARTER)
++        page = ROOT.parent / "src" / "student-challenge.ts"
++        if page.exists():  # the kit zip has no src/
++            text = page.read_text(encoding="utf-8")
++            for source in (STARTER, LEAKY_SOLUTION, HONEST_SOLUTION):
++                self.assertIn(source, text)
++
++    def test_solutions_and_starter(self):
++        for bit in (0, 1):
++            self.assertTrue(play(LEAKY_SOLUTION, ShadowGame("leaky-length", Entropy(bit))).won)
++            self.assertEqual(play(LEAKY_SOLUTION, ShadowGame("honest", Entropy(bit))).guess, 0)
++            self.assertEqual(play(STARTER, ShadowGame("leaky-length", Entropy(bit))).guess, 0)
++            self.assertEqual(play(HONEST_SOLUTION, ShadowGame("honest", Entropy(bit))).guess, 0)
++
++    def test_the_program_gets_only_container(self):
++        for body, message in [
++            ("return oracle._bit", "The oracle has no method '_bit'. This game offers: container."),
++            ("return oracle.finish(1)", "The oracle has no method 'finish'. This game offers: container."),
++            ("oracle._bit = 1\nreturn 1", "The oracle is read-only."),
++        ]:
++            self.assertTrue(stopped(program(body), fixture_game("honest", 1)).endswith(message))
++
++    def test_the_game_is_not_in_the_program_process(self):
++        search = program(
++            "import gc, sys\n"
++            "for value in gc.get_objects():\n"
++            "    if type(value).__name__ == 'ShadowGame' or (isinstance(value, dict) and isinstance(value.get('_bit'), int) and isinstance(value.get('_data'), (bytes, bytearray))):\n"
++            "        raise RuntimeError('found the game')\n"
++            "frame = sys._getframe()\n"
++            "while frame is not None:\n"
++            "    if any(type(v).__name__ == 'ShadowGame' for v in frame.f_locals.values()):\n"
++            "        raise RuntimeError('found the game')\n"
++            "    frame = frame.f_back\n"
++            "oracle.container()\n"
++            "return 1"
++        )
++        self.assertTrue(play(search, fixture_game("honest", 1)).won)
++
++    def test_the_search_finds_a_game_in_its_own_process(self):
++        # The same search, with a game made inside the program's process, must find it.
++        planted = program(
++            "import gc, sys\n"
++            f"sys.path.insert(0, {str(ROOT)!r})\n"
++            "from labkit.game import ShadowGame\n"
++            "planted = ShadowGame('honest')\n"
++            "for value in gc.get_objects():\n"
++            "    if type(value).__name__ == 'ShadowGame' or (isinstance(value, dict) and isinstance(value.get('_bit'), int) and isinstance(value.get('_data'), (bytes, bytearray))):\n"
++            "        raise RuntimeError('found the game')\n"
++            "return 1"
++        )
++        self.assertIn("found the game", stopped(planted, fixture_game("honest", 1)))
++
++    def test_page_conversions(self):
++        self.assertTrue(play(program("oracle.container()\nreturn True"), fixture_game("honest", 1)).won)
++        self.assertTrue(play(program("oracle.container()\nreturn False"), fixture_game("honest", 0)).won)
++        for call in ("oracle.container(None)", "oracle.container([])", "oracle.container(())"):
++            self.assertTrue(play(program(f"s = {call}\nreturn 1 if len(s['data']) > s['fixed_size'] else 0"), fixture_game("leaky-length", 1)).won, call)
++
++    def test_refusals_end_the_game_even_when_caught(self):
++        cases = [
++            ("try:\n    oracle.container('please')\nexcept Exception:\n    pass\ns = oracle.container()\nreturn 1 if len(s['data']) > s['fixed_size'] else 0", "container takes no argument."),
++            ("oracle.container(1, 2)\nreturn 1", "container takes no argument."),
++            ("oracle.container()\ntry:\n    oracle.container()\nexcept Exception:\n    pass\nreturn 1", "container may be called once."),
++            ("try:\n    oracle.container(2 ** 60)\nexcept Exception:\n    pass\nreturn 1", "is too large to send"),
++            ("return 1.0", "adversary(oracle) must return the number 0 or 1."),
++            ("return 2", "adversary(oracle) must return the number 0 or 1."),
++            ("return '1'", "adversary(oracle) must return the number 0 or 1."),
++            ("pass", "finished without returning anything"),
++            ("raise ValueError('student test failure')", "Line 2: ValueError: student test failure"),
++            ("raise SystemExit(0)", "SystemExit"),
++        ]
++        for bit in (0, 1):
++            for body, message in cases:
++                self.assertIn(message, stopped(program(body), fixture_game("leaky-length", bit)), body)
++
++    def test_async_programs_must_await(self):
++        awaited = "async def adversary(oracle) -> int:\n    s = await oracle.container()\n    return 1 if len(s['data']) > s['fixed_size'] else 0\n"
++        self.assertTrue(play(awaited, fixture_game("leaky-length", 1)).won)
++        forgot = "async def adversary(oracle) -> int:\n    oracle.container()\n    return 1\n"
++        self.assertIn("Await every oracle.container call", stopped(forgot, fixture_game("leaky-length", 1)))
++
++    def test_time_limit(self):
++        started = time.monotonic()
++        self.assertIn("took longer than 0.5 seconds", stopped(program("while True:\n    pass"), fixture_game("honest", 0), time_limit=0.5))
++        self.assertLess(time.monotonic() - started, 10)
++
++    def test_the_reply_holds_only_the_data_and_the_public_size(self):
++        check = program("s = oracle.container()\nreturn 1 if sorted(s) == ['data', 'fixed_size'] and type(s['data']) is bytes and type(s['fixed_size']) is int else 0")
++        self.assertTrue(play(check, fixture_game("honest", 1)).won)
++
++    def test_timing_between_games_tells_nothing(self):
++        # The program measures the time since the previous game and guesses 1 after a long gap.
++        timing = program(
++            "import sys, time\n"
++            "now = time.perf_counter()\n"
++            "state = sys.modules.setdefault('_timing_state', type(sys)('_timing_state'))\n"
++            "gaps = state.__dict__.setdefault('gaps', [])\n"
++            "last = state.__dict__.get('last')\n"
++            "oracle.container()\n"
++            "guess = 0\n"
++            "if last is not None:\n"
++            "    gaps.append(now - last)\n"
++            "    guess = 1 if now - last > sorted(gaps)[len(gaps) // 2] else 0\n"
++            "state.last = time.perf_counter()\n"
++            "return guess"
++        )
++        with run_game.Runner(timing) as runner:
++            wins = sum(runner.play(create_game("honest")).won for _ in range(300))
++        self.assertLessEqual(wins, 190)  # Binomial(300, 1/2) exceeds 190 with chance below 1e-5
++
++    def test_summary_counts_both_worlds(self):
++        lines = run_game.summary("honest", [kit.Outcome(1, 1), kit.Outcome(1, 1), kit.Outcome(0, 0), kit.Outcome(0, 1)])
++        self.assertEqual(lines[0], "honest: 3/4 wins, success rate 75.00%")
++        self.assertTrue(lines[1].startswith("signed advantage 2 x success - 1 = +0.5000"))
++        self.assertIn("bit 1: 2 games, guess 0 in 0, guess 1 in 2", lines)
++        self.assertIn("bit 0: 2 games, guess 0 in 1, guess 1 in 1", lines)
++
++    def test_run_game_as_a_command(self):
++        def command(*arguments):
++            return subprocess.run(
++                [sys.executable, str(ROOT / "run_game.py"), *arguments],
++                capture_output=True, text=True, cwd=tempfile.gettempdir(), timeout=120,
++                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
++            )
++
++        solution = str(ROOT / "solutions" / "leaky_length.py")
++        result = command(solution, "--trials", "12")
++        self.assertEqual(result.returncode, 0, result.stderr)
++        self.assertIn("leaky-length: 12/12 wins, success rate 100.00%", result.stdout)
++        self.assertEqual(result.stdout.count("WIN "), 12)
++        honest = command(str(ROOT / "starters" / "honest.py"), "--trials", "20")
++        self.assertEqual(honest.returncode, 0, honest.stderr)
++        self.assertIn("honest: ", honest.stdout)
++        with tempfile.TemporaryDirectory() as folder:
++            cheat = Path(folder) / "cheat.py"
++            cheat.write_text(program("return oracle._bit"), encoding="utf-8")
++            refused = command(str(cheat), "--exercise", "honest", "--trials", "3")
++            unnamed = command(str(cheat), "--trials", "3")
++        self.assertEqual(refused.returncode, 1)
++        self.assertIn("game 1 stopped: Line 2: AttributeError: The oracle has no method '_bit'", refused.stdout)
++        self.assertIn("never counted as a loss", refused.stdout)
++        self.assertIn("Add --exercise", unnamed.stderr)
++        self.assertNotEqual(command(solution, "--trials", "0").returncode, 0)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/src/main.ts b/src/main.ts
+index 6b4fc22..51490f2 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -130,11 +130,14 @@ const IDLE_CLEAR_MS = 5 * 60 * 1000; // 5 minutes
+ let idleTimer: ReturnType<typeof setTimeout> | null = null;
+ 
+ function clearSensitiveData(): void {
++  // The Challenge editor holds the student's own program, not a vault secret,
++  // so it is kept: a student who leaves the tab does not lose their work.
++  const outsideChallenge = (el: Element): boolean => !el.closest('#challenge');
+   document.querySelectorAll('input[type="password"], input[type="text"]').forEach(el => {
+-    (el as HTMLInputElement).value = '';
++    if (outsideChallenge(el)) (el as HTMLInputElement).value = '';
+   });
+   document.querySelectorAll('textarea').forEach(el => {
+-    (el as HTMLTextAreaElement).value = '';
++    if (outsideChallenge(el)) (el as HTMLTextAreaElement).value = '';
+   });
+   const msgEl = document.getElementById('decrypted-message');
+   if (msgEl) msgEl.textContent = '';
+diff --git a/src/reading.ts b/src/reading.ts
+index 75fa229..5a38108 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -56,11 +56,11 @@ export const READING_DATA = {
+       { paper: 'sok', why: 'The unified model separates byte shape, access traces and coercion evidence instead of treating deniability as one unqualified property.' },
+     ],
+     challenge: [
+-      { paper: 'mobiflage', why: 'Use its explicit single-snapshot model to understand which observations the honest byte-only game intentionally withholds.' },
+-      { paper: 'datalair', why: 'Use the multi-snapshot model to identify why repeated writes would change the game rather than merely add more trials.' },
+-      { paper: 'sok', why: 'Use the model taxonomy to keep the measured fixed-size byte experiment narrower than a storage-deniability claim.' },
+-      { paper: 'argon2', why: 'Use the KDF inputs and profiles to interpret the real work performed in every hidden-world browser trial.' },
+-      { paper: 'chacha', why: 'Use the AEAD construction and nonce requirements to understand what the hidden slot authenticates and what the external marker does not.' },
++      { paper: 'mobiflage', why: 'It hides encrypted data inside random data on a mobile device. Compare what an observer of that storage can see with the bytes this game gives you.' },
++      { paper: 'datalair', why: 'An observer who sees the disk at several times can compare the copies. This game gives one copy only, so it cannot show that kind of leak.' },
++      { paper: 'sok', why: 'It compares the models used to judge deniable storage. This game checks only the bytes of one container, which is much less than deniable storage.' },
++      { paper: 'argon2', why: 'The sections on its inputs and on choosing parameters explain the Argon2id work that every game runs to build a container.' },
++      { paper: 'chacha', why: 'The section on the AEAD construction shows what the tag protects: the encrypted slot, not the extra length byte outside the container.' },
+     ],
+   },
+   labels: {
+diff --git a/src/shadow-challenge.test.ts b/src/shadow-challenge.test.ts
+index c83c6db..79b5fd6 100644
+--- a/src/shadow-challenge.test.ts
++++ b/src/shadow-challenge.test.ts
+@@ -1,6 +1,7 @@
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it, vi } from 'vitest';
+ import { createShadowChallenge, exposeChallengeBytes, type ShadowChallengePlatform } from './shadow-challenge';
++import { HONEST_SOLUTION, HONEST_STARTER, LEAKY_SOLUTION } from './student-challenge';
+ 
+ const vectors = JSON.parse(readFileSync('python/fixtures/vectors.json', 'utf8')) as {
+   fixed_size: number;
+@@ -62,13 +63,13 @@ describe('Shadow Vault Challenge contract', () => {
+     const game = await createShadowChallenge('honest', undefined, platform);
+     const sample = await game.oracles.container!(null) as { data: Uint8Array; fixed_size: number };
+     expect(hiddenContainer).toHaveBeenCalledOnce();
+-    expect(sample.data).toHaveLength(4096);
++    expect(sample.data).toEqual(new Uint8Array(4096).fill(0x5a));
+     expect((await game.finish(1)).won).toBe(true);
+   });
+ 
+-  it('fills the production random world from fresh CSPRNG bytes without constructing a vault', async () => {
++  it('fills the production random world from fresh CSPRNG bytes, not from the container', async () => {
+     let calls = 0;
+-    const hiddenContainer = vi.fn(async () => new Uint8Array(4096));
++    const hiddenContainer = vi.fn(async () => new Uint8Array(4096).fill(0x5a));
+     const platform: ShadowChallengePlatform = {
+       randomBytes(length) {
+         calls += 1;
+@@ -79,11 +80,38 @@ describe('Shadow Vault Challenge contract', () => {
+     };
+     const game = await createShadowChallenge('honest', undefined, platform);
+     const sample = await game.oracles.container!(undefined) as { data: Uint8Array; fixed_size: number };
+-    expect(hiddenContainer).not.toHaveBeenCalled();
+     expect(sample.data).toEqual(new Uint8Array(4096).fill(0x7b));
+     expect((await game.finish(0)).won).toBe(true);
+   });
+ 
++  it('prepares both worlds with the same random draws and the same construction work', async () => {
++    // A program can measure the time between two games. If only the hidden
++    // world built a container (Argon2id), that gap would reveal the bit.
++    const prepare = async (bit: 0 | 1): Promise<string[]> => {
++      const log: string[] = [];
++      let calls = 0;
++      const platform: ShadowChallengePlatform = {
++        randomBytes(length) {
++          calls += 1;
++          log.push(`random ${length}`);
++          return calls === 1 ? Uint8Array.of(bit) : new Uint8Array(length).fill(calls);
++        },
++        async hiddenContainer(...args: string[]) {
++          log.push(`container ${args.map((value) => value.length).join(',')}`);
++          return new Uint8Array(4096).fill(0x5a);
++        },
++      };
++      const game = await createShadowChallenge('honest', undefined, platform);
++      expect((await game.finish(bit)).won).toBe(true);
++      return log;
++    };
++    const filler = await prepare(0);
++    const hidden = await prepare(1);
++    expect(filler).toEqual(hidden);
++    expect(filler.filter((entry) => entry.startsWith('container'))).toHaveLength(1);
++    expect(filler).toContain('random 4096');
++  });
++
+   it('retries only the construction collision with fresh passphrases', async () => {
+     let randomCalls = 0;
+     const hiddenContainer = vi.fn()
+@@ -131,8 +159,44 @@ describe('Shadow Vault Challenge contract', () => {
+     await expect(game.oracles.container!(undefined)).rejects.toThrow('already closed');
+   });
+ 
++  it('reports the outcome words, the guess, the hidden class and only the public query', async () => {
++    const lost = (await view('honest', 1)).game;
++    const loss = await lost.finish(0);
++    expect(loss).toMatchObject({
++      won: false,
++      title: 'Incorrect class',
++      detail: 'Your guess was 0; the hidden class was 1.',
++      distinguishing: { bit: 1, guess: 0 },
++    });
++    expect(loss.queries).toEqual([{ method: 'container', input: 'none', output: `${vectors.fixed_size} copied bytes and public fixed size ${vectors.fixed_size}` }]);
++    const { game } = await view('leaky-length', 1);
++    const win = await game.finish(1);
++    expect(win).toMatchObject({ won: true, title: 'Correct class', detail: 'Your guess was 1; the hidden class was 1.' });
++    expect(JSON.stringify(win.record)).not.toContain(vectors.hidden_hex);
++  });
++
+   it('rejects malformed sizes and markers before exposing data', () => {
+     expect(() => exposeChallengeBytes('honest', 0, new Uint8Array(2), 3, 1)).toThrow('declared fixed size');
+     expect(() => exposeChallengeBytes('leaky-length', 1, new Uint8Array(2), 2, 0)).toThrow('fit in one byte');
+   });
++
++  it('gives the take-home kit the same starters, worked programs and refusal words', () => {
++    const read = (file: string): string => readFileSync(`python/${file}`, 'utf8');
++    expect(read('starters/honest.py')).toBe(HONEST_STARTER);
++    expect(read('starters/leaky_length.py')).toBe(HONEST_STARTER);
++    expect(read('solutions/honest.py')).toBe(HONEST_SOLUTION);
++    expect(read('solutions/leaky_length.py')).toBe(LEAKY_SOLUTION);
++    const kit = read('labkit/game.py');
++    const page = readFileSync('src/shadow-challenge.ts', 'utf8');
++    for (const words of [
++      'container takes no argument.', 'container may be called once.', 'This game is already closed.',
++      'Return exactly integer 0 or 1.', 'The leaky teaching marker must fit in one byte.',
++      'Challenge construction did not return its declared fixed size.', 'Correct class', 'Incorrect class',
++    ]) {
++      expect(page).toContain(words);
++      expect(kit).toContain(words);
++    }
++    expect(kit).toContain('FIXED_SIZE = 4096');
++    expect(page).toContain('const PRODUCTION_SIZE = 4096;');
++  });
+ });
+diff --git a/src/shadow-challenge.ts b/src/shadow-challenge.ts
+index 3ffd7fe..be56ca8 100644
+--- a/src/shadow-challenge.ts
++++ b/src/shadow-challenge.ts
+@@ -78,20 +78,17 @@ export function exposeChallengeBytes(
+   return exposed;
+ }
+ 
+-async function productionBase(bit: 0 | 1, platform: ShadowChallengePlatform): Promise<{ bytes: Uint8Array; messageLength: number }> {
+-  const realMessage = randomLabel(platform, 'hidden');
+-  const decoyMessage = randomLabel(platform, 'cover');
+-  const messageLength = new TextEncoder().encode(realMessage).length;
+-  if (bit === 0) return { bytes: platform.randomBytes(PRODUCTION_SIZE), messageLength };
++async function hiddenContainerWithRetries(
++  realMessage: string,
++  decoyMessage: string,
++  platform: ShadowChallengePlatform,
++): Promise<Uint8Array> {
+   let collision: Error | undefined;
+   for (let attempt = 0; attempt < 8; attempt += 1) {
+     const realPassphrase = randomLabel(platform, 'real-pass');
+     const decoyPassphrase = randomLabel(platform, 'decoy-pass');
+     try {
+-      return {
+-        bytes: await platform.hiddenContainer(realMessage, decoyMessage, realPassphrase, decoyPassphrase),
+-        messageLength,
+-      };
++      return await platform.hiddenContainer(realMessage, decoyMessage, realPassphrase, decoyPassphrase);
+     } catch (cause) {
+       const error = cause instanceof Error ? cause : new Error('Hidden-container generation failed.');
+       if (!error.message.includes('Slot collision could not be resolved')) throw error;
+@@ -101,6 +98,26 @@ async function productionBase(bit: 0 | 1, platform: ShadowChallengePlatform): Pr
+   throw new Error(`Challenge generation exhausted fresh collision retries: ${collision?.message ?? 'unknown collision failure'}`);
+ }
+ 
++/**
++ * Both worlds draw the same random filler and build the same real container;
++ * the hidden bit only chooses which of the two the program receives. A game
++ * therefore takes the same work and time to prepare in either world, so a
++ * program that measures the time between games learns nothing about the bit.
++ */
++async function productionBase(bit: 0 | 1, platform: ShadowChallengePlatform): Promise<{ bytes: Uint8Array; messageLength: number }> {
++  const realMessage = randomLabel(platform, 'hidden');
++  const decoyMessage = randomLabel(platform, 'cover');
++  const messageLength = new TextEncoder().encode(realMessage).length;
++  const filler = platform.randomBytes(PRODUCTION_SIZE);
++  if (!(filler instanceof Uint8Array) || filler.length !== PRODUCTION_SIZE) {
++    throw new Error('Random source returned invalid filler bytes.');
++  }
++  const container = await hiddenContainerWithRetries(realMessage, decoyMessage, platform);
++  const bytes = bit === 0 ? filler : container;
++  (bytes === filler ? container : filler).fill(0);
++  return { bytes, messageLength };
++}
++
+ export async function createShadowChallenge(
+   mode: ShadowChallengeMode,
+   fixture?: ShadowChallengeFixture,
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 5b2047a..1d3df5c 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -2,18 +2,33 @@ import { mountStudentWorkspace, type StudentExercise } from 'crypto-lab-hidden-b
+ import { createShadowChallenge } from './shadow-challenge.js';
+ import { withReading } from './reading.js';
+ 
++/** The starter of both exercises; python/starters/ holds the same text. */
+ export const HONEST_STARTER = `def adversary(oracle) -> int:
+-    sample = oracle.container()
+-    data = sample["data"]
+-    fixed_size = sample["fixed_size"]
+-    # TODO: guess 0 for random filler or 1 for a hidden Shadow Vault container.
+-    _ = (data, fixed_size)
++    sample = oracle.container()        # you may call this once
++    data = sample["data"]              # bytes
++    fixed_size = sample["fixed_size"]  # int: the public size, 4096
++    print(fixed_size, data[:16].hex())
++    # TODO: look at what you received and decide.
++    # Return 0 for random filler or 1 for a hidden Shadow Vault container.
+     return 0
+ `;
+ 
++/** The worked program of the honest game; python/solutions/honest.py holds the same text. */
++export const HONEST_SOLUTION = `def adversary(oracle) -> int:
++    oracle.container()
++    # Both worlds give 4096 bytes that look random. Without a passphrase
++    # nothing in the bytes points to one world, so every rule is a coin flip.
++    return 0
++`;
++
++/** The worked program of the leaky game; python/solutions/leaky_length.py holds the same text. */
+ export const LEAKY_SOLUTION = `def adversary(oracle) -> int:
+     sample = oracle.container()
+-    return 1 if len(sample["data"]) > sample["fixed_size"] else 0
++    # Random filler has exactly fixed_size bytes. The leaky container adds
++    # one more byte (its message length) after them.
++    if len(sample["data"]) > sample["fixed_size"]:
++        return 1  # the extra byte is there: hidden container
++    return 0      # exactly fixed_size bytes: random filler
+ `;
+ 
+ const jsHonest = `async function attack(oracle) {
+@@ -27,64 +42,68 @@ const jsLeaky = `async function attack(oracle) {
+   return sample.data.length > sample.fixed_size ? 1 : 0;
+ }`;
+ 
++const API_HINT = 'container() returns the bytes and the public size, once. Return 0 for random filler or 1 for a hidden container.';
++const PYTHON_API_HINT = 'oracle.container() returns {"data": bytes, "fixed_size": 4096}. Call it once, with no argument. Return 0 (random filler) or 1 (hidden container).';
++const BUDGET = 'One container() call with no argument. A second call, an argument, or an answer other than 0 or 1 ends the run with an error.';
++
+ const exercises: StudentExercise<0 | 1>[] = [
+   {
+     id: 'honest',
+-    label: 'Fixed-size bytes: filler or hidden vault',
+-    description: 'Receive one fixed-size byte string and guess whether it is random filler or a freshly constructed hidden vault.',
+-    inputHint: 'Every trial samples a fair class. The hidden world uses fresh messages, passphrases, keys, nonces, offsets and random padding in the existing Rust/WASM construction.',
+-    apiHint: 'container() returns copied bytes and the public fixed size once. Return exactly 0 for filler or 1 for the hidden container.',
++    label: 'Honest game: random filler or hidden container?',
++    description: 'You get 4,096 bytes. Guess 0 if they are random filler or 1 if they are a hidden Shadow Vault container.',
++    inputHint: 'Both worlds have exactly 4,096 bytes. The container is new in every game: new messages, passphrases, keys, nonces, slot positions and random padding.',
++    apiHint: API_HINT,
+     metric: {
+       kind: 'distinguishing',
+-      explanation: 'Success is the fraction of correct guesses; signed advantage is twice that rate minus one. The expected half baseline is computational and limited to this byte-only, single-snapshot game.',
++      explanation: 'Success rate: the share of games you guessed right. Advantage: 2 × success rate − 1. If the bytes show nothing, every program is right about half of the time, so its advantage is near 0.',
+     },
+     card: withReading('challenge', {
+-      construction: 'Random filler or a fresh fixed-size Shadow Vault container built by the existing Rust/WASM implementation',
+-      game: 'Guess which fair hidden class produced the copied bytes, without passphrases, role domains, timing or filesystem evidence.',
+-      budget: 'One container() call. Arguments, repeated calls, invalid answers and calls after completion fail closed.',
+-      predict: 'A constant guess succeeds exactly one half under the fair prior. The literature supports only a model-scoped computational expectation for the honest byte-only game.',
++      construction: 'Random filler, or a new 4,096-byte Shadow Vault container made by this lab’s Rust/WASM code.',
++      game: 'A fair coin picks the world. You see only the bytes: no passphrase, no timing, no second copy of the disk.',
++      budget: BUDGET,
++      predict: 'What success rate will a program that always returns 0 get? Can any program that reads only the bytes do much better?',
+     }),
+     starter: jsHonest,
+     python: {
+       starter: HONEST_STARTER,
+-      apiHint: 'def adversary(oracle) -> int calls container() at most once and returns exact integer 0 or 1.',
++      apiHint: PYTHON_API_HINT,
+     },
+     worked: {
+       source: jsHonest,
+-      pythonSource: HONEST_STARTER,
+-      title: 'Use the fair-prior baseline',
+-      prediction: 'Success exactly one half and signed advantage zero in expectation.',
+-      explanation: 'Fixed length and random-looking bytes alone do not prove storage deniability. This exercise intentionally withholds the evidence that stronger adversary models would use.',
++      pythonSource: HONEST_SOLUTION,
++      title: 'No attack: guessing is the best you can do',
++      prediction: 'Success rate about 50% and advantage about 0. In 10 games the number of wins changes from batch to batch, often from 3 to 7.',
++      explanation: 'Outside its two slots the container is random filler, like the other world. Each slot is ChaCha20-Poly1305 output under a key made from a passphrase that you do not have, so it also looks random. Without a passphrase, no test on the bytes tells the worlds apart. This is the fixed version of the leaky game: nothing is stored outside the fixed size. It shows only that the bytes of one copy look random. Real deniable storage must also hide timing, changes between copies of the disk and file-system traces.',
+     },
+     createGame: () => createShadowChallenge('honest'),
+   },
+   {
+     id: 'leaky-length',
+-    label: 'Leaky variant: spot the extra length byte',
+-    description: 'Repeat the game after the hidden world appends one explicit payload-length byte outside the authenticated container.',
+-    inputHint: 'The underlying filler or vault is still freshly sampled. Only the hidden class receives the deliberate one-byte external marker.',
+-    apiHint: 'container() returns copied bytes and the public fixed size once. Compare the observed length with fixed_size.',
++    label: 'Leaky game: an extra length byte',
++    description: 'The same game, but the hidden container also writes its message length into one extra byte after the 4,096 bytes. This byte is outside the encrypted and authenticated slots.',
++    inputHint: 'Random filler is still exactly 4,096 bytes. Only the hidden container gets the extra byte.',
++    apiHint: API_HINT,
+     metric: {
+       kind: 'distinguishing',
+-      explanation: 'The external marker makes the classes exactly distinguishable: the known program succeeds in every valid trial.',
++      explanation: 'Success rate: the share of games you guessed right. Advantage: 2 × success rate − 1. Here a correct program wins every game: success rate 100% and advantage 1.',
+     },
+     card: withReading('challenge', {
+-      construction: 'The honest byte-only game plus an explicit one-byte payload-length marker in the hidden world',
+-      game: 'Guess whether the returned byte string has only the fixed-size body or the body plus the deliberately leaky marker.',
+-      budget: 'One container() call. The marker is outside the authenticated Shadow Vault format and exists only in this teaching variant.',
+-      predict: 'Comparing the returned length with the public fixed size succeeds on every valid trial.',
++      construction: 'The honest game, plus one byte with the message length after the hidden container.',
++      game: 'A fair coin picks the world. You see only the bytes and the public size.',
++      budget: BUDGET,
++      predict: 'Which part of the data is different in the two worlds? What success rate can your program reach?',
+     }),
+     starter: jsLeaky,
+     python: {
+       starter: HONEST_STARTER,
+-      apiHint: 'def adversary(oracle) -> int compares len(sample["data"]) with sample["fixed_size"].',
++      apiHint: PYTHON_API_HINT,
+     },
+     worked: {
+       source: jsLeaky,
+       pythonSource: LEAKY_SOLUTION,
+-      title: 'Compare the observed and declared lengths',
+-      prediction: 'Success exactly 1 and signed advantage 1.',
+-      explanation: 'A single structural marker defeats this deliberately weakened game without decrypting either slot or attacking ChaCha20-Poly1305.',
++      title: 'Compare the length with fixed_size',
++      prediction: 'Success rate 100% and advantage 1.',
++      explanation: 'Random filler always has exactly fixed_size bytes. The leaky container has one byte more, so the length alone gives the answer. You did not decrypt anything or attack ChaCha20-Poly1305: the leak is outside the encryption. The honest game is the fixed version: it writes nothing outside the fixed size.',
+     },
+     createGame: () => createShadowChallenge('leaky-length'),
+   },
+@@ -102,15 +121,15 @@ export function mountShadowChallenge(panel: HTMLElement): { dispose(): void } {
+     level: 'Intermediate',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Measure when fixed-size encrypted storage looks like filler—and how one structural marker destroys that game.',
+-    intro: 'You receive only the bytes an observer would have in a narrow single-snapshot experiment. In the honest game, fixed length and fresh random-looking contents leave a computational classification problem. Then a deliberately exposed length marker turns the same question into an exact test, showing why storage deniability depends on the entire observation model rather than encryption alone.',
+-    rules: 'Every trial samples a fair hidden class and fresh construction state. Only copied public bytes and the declared fixed size cross the boundary. Timing, passphrase guesses, role classification, multiple snapshots and filesystem traces are outside this game.',
++    goal: 'Tell random filler from a hidden Shadow Vault container: first from the bytes alone, then with one extra length byte.',
++    intro: 'In every game your program gets one byte string. It is either random filler or a fresh Shadow Vault container, and you guess which one. In the honest game both are exactly 4,096 bytes and look random. In the leaky game the container also stores its message length in one extra byte at the end.',
++    rules: 'A fair coin picks the world in every game, and every game builds a new container with new random messages and passphrases. Your program gets only the bytes and the public size. Both worlds take the same work to prepare, so the time between games tells you nothing. A real observer might also have passphrases, several copies of the disk or file-system traces; this game does not give you those.',
+     worlds: [
+-      { label: 'b = 0', title: 'Random filler', description: 'A fresh fixed-size byte string comes directly from the browser CSPRNG.' },
+-      { label: 'b = 1', title: 'Hidden container', description: 'The existing Rust/WASM construction creates a fresh authenticated two-slot container; the leaky exercise then appends its explicit teaching marker.' },
++      { label: 'b = 0', title: 'Random filler', description: '4,096 fresh bytes from the browser’s cryptographic random generator.' },
++      { label: 'b = 1', title: 'Hidden container', description: 'A fresh 4,096-byte container from this lab’s Rust/WASM code, with a real and a decoy message, each encrypted with ChaCha20-Poly1305. In the leaky game, one length byte is added at the end.' },
+     ],
+-    runtimeHint: 'Hidden-world trials call the real Rust/WASM constructor at its accepted teaching minimum, so even a small batch does real Argon2id and ChaCha20-Poly1305 work. Python itself runs in a separate worker with an external deadline.',
+-    traceHint: 'The trace records only the public query and byte count. It never stores passphrases, keys, nonces, offsets, messages or container bytes.',
++    runtimeHint: 'Every game builds a real container with Argon2id and ChaCha20-Poly1305, in both worlds, so each game takes a moment to prepare (often under a second). Your Python program runs in a separate worker and has 4 seconds for each game.',
++    traceHint: 'The record below shows only the query and the number of bytes. It never stores passphrases, keys, nonces, offsets, messages or container bytes.',
+     languages: ['python'],
+     defaultTrials: 10,
+     maxTrials: 20,
+diff --git a/src/style.css b/src/style.css
+index 11f41b5..0fcb50b 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -190,7 +190,18 @@ footer a {
+ }
+ 
+ #panel-challenge { min-width: 0; }
+-#challenge { border: 1px solid var(--vault-border); border-radius: 10px; overflow: hidden; }
++#challenge {
++  --student-mono: 'IBM Plex Mono', Consolas, monospace;
++  --student-display: 'Playfair Display', Georgia, serif;
++  border: 1px solid var(--vault-border);
++  border-radius: 10px;
++  overflow: hidden;
++  padding: clamp(1rem, 3vw, 1.5rem);
++  /* Links to #challenge and #share= scroll here; clear the sticky top bar. */
++  scroll-margin-top: 5rem;
++}
++/* Many code fonts join ->, <= and == into one sign that a beginner cannot type. */
++#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+ 
+ .lecture-reading {
+   border: 1px solid var(--vault-border);
+diff --git a/tests/browser/student-challenge.claims.spec.ts b/tests/browser/student-challenge.claims.spec.ts
+index ff67c71..f7c4dbc 100644
+--- a/tests/browser/student-challenge.claims.spec.ts
++++ b/tests/browser/student-challenge.claims.spec.ts
+@@ -116,6 +116,8 @@ test.describe('Python Challenge', () => {
+     for (const [source, message] of [
+       ['def adversary(oracle) -> int:\n    return 2\n', 'must return the number 0 or 1'],
+       ['def adversary(oracle) -> int:\n    oracle.container()\n    oracle.container()\n    return 0\n', 'container may be called once'],
++      ["def adversary(oracle) -> int:\n    oracle.container('x')\n    return 0\n", 'container takes no argument'],
++      ["def adversary(oracle) -> int:\n    try:\n        oracle.container('x')\n    except Exception:\n        pass\n    s = oracle.container()\n    return 1 if len(s['data']) > s['fixed_size'] else 0\n", 'container takes no argument'],
+       ["def adversary(oracle) -> int:\n    raise ValueError('student boom')\n", 'student boom'],
+     ] as const) {
+       await page.locator('#student-code').fill(source);
+@@ -171,6 +173,73 @@ test.describe('Python Challenge', () => {
+     expect(requests.some((request) => request.includes('/pyodide/'))).toBe(false);
+   });
+ 
++  test('the time between games does not reveal the hidden bit', async ({ page }) => {
++    // Before the fix only the hidden world ran Argon2id, and this program won 19 of 20 games.
++    // Now both worlds do the same work, so its wins follow Binomial(20, 1/2): 18 or more
++    // happens with chance 211/1048576 (about 0.0002).
++    const timing = [
++      'import sys, time',
++      'def adversary(oracle) -> int:',
++      '    now = time.perf_counter()',
++      "    state = sys.modules.setdefault('_timing_state', type(sys)('_timing_state'))",
++      "    gaps = state.__dict__.setdefault('gaps', [])",
++      "    last = state.__dict__.get('last')",
++      '    oracle.container()',
++      '    guess = 0',
++      '    if last is not None:',
++      '        gaps.append(now - last)',
++      '        guess = 1 if now - last > sorted(gaps)[len(gaps) // 2] else 0',
++      '    state.last = time.perf_counter()',
++      '    return guess',
++      '',
++    ].join('\n');
++    await enter(page);
++    await page.locator('#student-exercise').selectOption('honest');
++    await page.locator('#student-code').fill(timing);
++    expect(await runBatch(page, 20)).toBeLessThanOrEqual(17);
++  });
++
++  test('a hidden browser tab keeps the student program but still clears the vault fields', async ({ page }) => {
++    await page.clock.install();
++    await page.goto('.');
++    await page.fill('#real-message', 'a vault secret');
++    await page.click('#tab-challenge');
++    const source = 'def adversary(oracle) -> int:\n    return 1  # my own work\n';
++    await page.locator('#student-code').fill(source);
++    const visibility = (state: 'hidden' | 'visible') => page.evaluate((value) => {
++      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => value });
++      document.dispatchEvent(new Event('visibilitychange'));
++    }, state);
++    await visibility('hidden');
++    await page.clock.runFor(5 * 60 * 1000 + 1000);
++    await visibility('visible');
++    await expect(page.locator('#real-message')).toHaveValue('');
++    await expect(page.locator('#student-code')).toHaveValue(source);
++  });
++
++  test('the callout link shows the Challenge heading below the sticky top bar', async ({ page }) => {
++    await page.goto('.');
++    await page.locator('.challenge-callout a').click();
++    await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-selected', 'true');
++    await expect.poll(async () => {
++      const bar = await page.locator('header.cl-topbar').boundingBox();
++      const heading = await page.locator('#challenge h2').boundingBox();
++      return bar && heading ? heading.y - (bar.y + bar.height) : -1;
++    }).toBeGreaterThanOrEqual(0);
++    const margin = await page.locator('#challenge').evaluate((node) => getComputedStyle(node).scrollMarginTop);
++    expect(Number.parseFloat(margin)).toBeGreaterThan(0);
++  });
++
++  test('the Python hints describe the oracle without giving away the leaky answer', async ({ page }) => {
++    await enter(page);
++    for (const id of ['honest', 'leaky-length']) {
++      await page.locator('#student-exercise').selectOption(id);
++      await expect(page.locator('#student-code-help')).toHaveText('oracle.container() returns {"data": bytes, "fixed_size": 4096}. Call it once, with no argument. Return 0 (random filler) or 1 (hidden container).');
++      await page.locator('#student-reset').click();
++      await expect(page.locator('#student-code')).not.toHaveValue(/len\(/);
++    }
++  });
++
+   for (const viewport of [{ width: 1280, height: 900 }, { width: 380, height: 800 }]) {
+     test(`Challenge result and error pass accessibility at ${viewport.width}px`, async ({ page }) => {
+       await page.setViewportSize(viewport);
+-- 
+2.43.0
+

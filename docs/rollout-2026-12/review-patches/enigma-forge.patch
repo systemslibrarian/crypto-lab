@@ -1,0 +1,1902 @@
+From 1c791f7939543819407000479c310a27ebae2b9c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:43:56 +0000
+Subject: [PATCH] Review fixes for the Python Challenge
+
+- Worked solution: it decrypted the whole ciphertext for all 17,576
+  start positions and ran past the page's 4-second limit (the page
+  stopped the batch on game 2). It now tests the first letter before the
+  whole crib and wins 10 of 10 games in about 1.5 s for the batch.
+- Starter: the page gave no rotor wiring, so a Beginner could not write
+  the search. The starter now holds this game's public machine,
+  enigma(text, start), and one TODO for the search; the worked solution
+  shares the same machine.
+- Page game: a Python list passed to decrypt_window was accepted, but the
+  win rule then said the program "did not confirm" its answer; a list
+  answer won on the page and crashed the kit. Both now accept only bytes
+  and name the wrong value in plain words.
+- Kit: run_game.py handed the real game object to the program, so
+  oracle._positions, a frame walk, a gc search or a patched judge won
+  5 of 5 games. The program now runs in a separate Python process with
+  only info and decrypt_window, the page's 4-second limit, and the first
+  broken rule ends the batch even when caught; oracle.py uses the page's
+  checks, order and texts.
+- Page: scrolling down to the Challenge never loaded the panel (only the
+  top link or a #challenge address did). It now loads when the Challenge
+  or a block after it comes near the screen, and a failed download shows
+  an alert.
+- Panel, results, kit README and README: plain-English rewrite, a real
+  prediction question, the 4-second limit, why E and F are excluded with
+  an example pair (A E B and B F B, checked with py-enigma), a hand-in
+  that names what the page can export, and a shorter exercise label that
+  fits a 380 px screen.
+- Further reading notes for the Challenge: the Thimbleby note described a
+  crib-position filter this game does not use; both notes now say only
+  what the papers' abstracts state and how the game differs.
+- Tests: unit tests for list refusal, the info() limit, what info()
+  discloses, fresh draws (every value, never E or F, all four messages),
+  each result text and the 650 converging pairs; 7 new deliberate
+  mistakes (16 caught, evidence file regenerated); 12 kit tests including
+  the four ways to reach the game; a Vitest file that runs the kit tests
+  so CI runs them; browser tests for the crib-free control, list and
+  range misuse, the info() limit, loading on scroll, the top bar and the
+  failed download.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                               |  50 ++-
+ e2e/challenge.spec.ts                   |  39 +++
+ mutation-evidence-challenge.json        |  68 ++++-
+ python/README.md                        |  49 ++-
+ python/oracle.py                        |  95 +++++-
+ python/run_game.py                      | 391 +++++++++++++++++++++---
+ python/solutions/crib_search.py         | 129 ++++----
+ python/starters/recover.py              |  79 ++++-
+ python/tests/test_kit.py                | 228 ++++++++++++++
+ scripts/check-challenge-mutations.mjs   |  14 +
+ src/challenge/position-recovery.test.ts | 122 ++++++++
+ src/challenge/position-recovery.ts      |  25 +-
+ src/main.ts                             |  25 +-
+ src/python-kit.test.ts                  |  51 ++++
+ src/reading.ts                          |   4 +-
+ src/student-challenge.ts                |  49 +--
+ 16 files changed, 1242 insertions(+), 176 deletions(-)
+ create mode 100644 python/tests/test_kit.py
+ create mode 100644 src/python-kit.test.ts
+
+diff --git a/README.md b/README.md
+index 5dca596..4138748 100644
+--- a/README.md
++++ b/README.md
+@@ -10,14 +10,9 @@ UKW-C), back through the rotors, and out the plugboard — the right rotor advan
+ secure by any modern standard: a structural flaw (no letter ever encrypts to
+ itself) helps rule out settings that contradict a crib.
+ 
+-The final **Challenge** asks students to write `recover(oracle) -> bytes` in Python. Each trial
+-samples a fresh eligible three-letter start position and a message, while disclosing the fixed I–II–III,
+-ring AAA, UKW-B, no-plugboard configuration, ciphertext and an eighteen-letter crib. The answer
+-must be three bytes from 0 through 25 in left/middle/right order and must be confirmed once through
+-the authoritative browser machine. The middle start excludes E and F because 650 pairs in the full
+-pre-step space converge on the first step and cannot be distinguished by any later ciphertext. The
+-remaining 16,224 starts give a blind baseline of `1 / 16,224`;
+-it is not a claim that every Enigma setting or message is recoverable under those conditions.
++The final **Challenge** asks students to write `recover(oracle) -> bytes` in Python: find the secret
++start position of the three rotors from a ciphertext and an 18-letter crib, when every other setting is
++public. See [Challenge: recover the rotor start position](#challenge-recover-the-rotor-start-position).
+ 
+ ## Exhibits
+ 
+@@ -26,7 +21,7 @@ it is not a claim that every Enigma setting or message is recoverable under thos
+ 3. **The Flaw.** Observe the empty self-encryption diagonal, separately from the reciprocity property.
+ 4. **The Break.** Place a crib, build its menu and run a teaching-scale British-Bombe-style search.
+ 5. **Comparison, limits and appendix.** Scope the claims and reproduce the engine’s vectors and invariants.
+-6. **Challenge.** Write and measure a Python start-position recovery against fresh bounded trials.
++6. **Challenge.** Write a Python program that finds the secret rotor start position with a crib, and measure how often it wins.
+ 7. **Further reading.** Read the five primary sources that support the named exhibits and Challenge.
+ 
+ ## When to Use It
+@@ -77,6 +72,31 @@ hand — the bundled challenge is deliberately one of those cases.
+ - Polish cryptanalysts built the bomba before the British Bombe was developed. The two machines used different methods. [GCHQ’s account of the Pyry Forest meeting](https://www.gchq.gov.uk/sites/default/files/pdfs/publication/the-pyry-forest-meeting.pdf)
+ - Today purely a teaching and museum artifact, not used for any real protection.
+ 
++## Challenge: recover the rotor start position
++
++- **What your program gets.** `oracle.info()` returns the public settings (rotors I, II, III from left
++  to right, ring settings A A A, reflector B, no plugboard), the ciphertext and the crib: the first
++  18 letters of the message. `oracle.decrypt_window(positions)` takes three bytes, decrypts the
++  ciphertext from those start positions and returns its first 18 letters. You may call
++  `decrypt_window` once and `info` at most twice in each game.
++- **What it returns.** `bytes([left, middle, right])`, each number from 0 (A) to 25 (Z). A list is
++  not accepted.
++- **How a game is won.** The three bytes are the secret start positions, your one `decrypt_window`
++  call used the same three bytes, and the whole ciphertext decrypts to the message with the lab's own
++  `Machine`. A second `decrypt_window` call, a third `info` call, a malformed value, an error or a
++  game longer than 4 seconds stops the run with an error, never a win.
++- **What is random.** Each game draws a fresh start position with `crypto.getRandomValues` and one
++  of four fixed messages. The middle rotor never starts at E or F: the rotors move once before the
++  first letter, so pairs such as A E B and B F B give exactly the same ciphertext (650 such pairs),
++  and no program could tell them apart. That leaves 26 × 24 × 26 = 16,224 secret start positions.
++- **Predicted results.** A blind guess wins a game with probability 1/16,224. The worked solution
++  tries all 26 × 26 × 26 = 17,576 start positions against the crib and wins every game, in well
++  under a second. The same search without the crib comparison returns the first start position it
++  tries and wins only when that is the secret one (1/16,224).
++- **The Python kit** (`python/`, also a download on the page): `oracle.py` holds the same game,
++  `run_game.py` runs your program in a separate Python process with the page's rules, `starters/`
++  and `solutions/` hold the page's starter and worked solution, and `tests/` checks the kit.
++
+ ## How to Run Locally
+ 
+ ```bash
+@@ -87,20 +107,22 @@ npm run dev
+ ```
+ 
+ ```bash
+-npm test             # 71 unit tests (Vitest)
+-npm run test:python  # browser/Python fixture parity and kit contract tests
++npm test             # 80 unit tests (Vitest); one of them runs the Python kit's 17 tests
++npm run test:python  # the Python kit's 17 tests on their own
+ npm run build        # tsc --noEmit + production Vite build
+ npm run test:e2e     # claims, Challenge, Further reading and accessibility gates
++npm run test:challenge-mutations  # 16 deliberate mistakes in the Challenge game, each caught by its test
+ ```
+ 
+ The downloadable `python/` kit contains `oracle.py`, `run_game.py`, `starters/`, `solutions/`, a
+-shared fixture and independent standard-library tests. The kit mirrors the browser game’s fresh
+-sampling, one-query budget, exact three-byte checker and full-cipher verification.
++shared fixture and standard-library tests. The kit has the browser game's fresh draws, call limits,
++three-byte checks, win rule and 4-second limit, and runs the student's program in a separate
++Python process, as the page runs it in a separate worker.
+ 
+ ## Primary Sources
+ 
+ - **The Machine and Signal Path.** David H. Hamer, “ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor,” Cryptologia, vol. 21, no. 1, 1997, pp. 47–50. [doi:10.1080/0161-119791885779](https://doi.org/10.1080/0161-119791885779) — The mechanism and diagrams distinguish the middle rotor’s two consecutive advances, the anomaly reproduced by the live ADU sequence. (Catalog CM316; Crossref checked 2026-12-13.)
+-- **The Flaw, Challenge.** Harold Thimbleby, “Human factors and missed solutions to Enigma design weaknesses,” Cryptologia, vol. 40, no. 2, 2016, pp. 177–202. [doi:10.1080/01611194.2015.1028680](https://doi.org/10.1080/01611194.2015.1028680) — The analysis treats reciprocity and no self-encryption as distinct properties and supports the crib rejection rule used here. (Catalog CL13138; Crossref checked 2026-12-13.)
++- **The Flaw, Challenge.** Harold Thimbleby, “Human factors and missed solutions to Enigma design weaknesses,” Cryptologia, vol. 40, no. 2, 2016, pp. 177–202. [doi:10.1080/01611194.2015.1028680](https://doi.org/10.1080/01611194.2015.1028680) — The analysis treats reciprocity and no self-encryption as distinct properties and supports the crib rejection rule used in The Break; the Challenge decrypts by reciprocity. (Catalog CL13138; Crossref checked 2026-12-13.)
+ - **The Break.** M. Rejewski, “An application of the theory of permutations in breaking the Enigma cipher,” Applicationes Mathematicae, vol. 16, no. 4, 1980, pp. 543–559. [doi:10.4064/am-16-4-543-559](https://doi.org/10.4064/am-16-4-543-559) — Sections 1–3 describe the doubled-indicator permutations behind the Polish method, which is historical context rather than the crib search implemented here. (Catalog CM351; Crossref checked 2026-12-13.)
+ - **The Break.** Jennifer Wilcox, “Solving the Enigma: History of the Cryptanalytic Bombe,” Center for Cryptologic History, National Security Agency, revised 2006. [Official source (no DOI)](https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/) — The Polish, British and U.S. chapters distinguish the bomba, the Turing–Welchman Bombe and the later U.S. Navy systems. (Catalog CM387; official record checked 2026-12-13.)
+ - **The Break, Challenge.** Olaf Ostwald and Frode Weierud, “Modern breaking of Enigma ciphertexts,” Cryptologia, vol. 41, no. 5, 2017, pp. 395–421. [doi:10.1080/01611194.2016.1238423](https://doi.org/10.1080/01611194.2016.1238423) — The search conditions and short-message limits motivate declaring the known settings, bounded position space and exact acceptance rule. (Catalog CM312; Crossref checked 2026-12-13.)
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index e82911d..52cc2a0 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -2,6 +2,14 @@ import { readFileSync } from 'node:fs';
+ import { expect, test, type Page } from '@playwright/test';
+ 
+ const SOLUTION = readFileSync(new URL('../python/solutions/crib_search.py', import.meta.url), 'utf8');
++// The worked solution with its key idea removed: it no longer compares with the crib, so it
++// checks and returns the first start position it tries, A A A.
++const CRIB_CHECK = `                if enigma(ciphertext[:1], start) != crib[:1]:
++                    continue
++                if enigma(ciphertext[:len(crib)], start) != crib:
++                    continue
++`;
++const CONTROL = SOLUTION.replace(CRIB_CHECK, '');
+ const NEGATIVE = `def recover(oracle) -> bytes:
+     oracle.info()
+     oracle.decrypt_window(bytes([0, 0, 0]))
+@@ -69,6 +77,11 @@ test.describe('Python rotor-position recovery Challenge', () => {
+     expect(await runBatch(page, NEGATIVE, 10)).toBe(0);
+     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
+     await expect(page.locator('#student-stat-explanation')).toContainText('1/16,224');
++    // The control wins a game only when the secret start is A A A: 1 in 16,224, so 10 games
++    // contain a win with probability below 0.07%.
++    expect(CONTROL).not.toBe(SOLUTION);
++    expect(await runBatch(page, CONTROL, 10)).toBe(0);
++    await expect(page.locator('#student-trial')).toContainText('not the secret start positions');
+   });
+ 
+   test('edits retire results, no-op events preserve them, reruns are fresh and duplicates are ignored', async ({ page }) => {
+@@ -98,6 +111,10 @@ test.describe('Python rotor-position recovery Challenge', () => {
+       ['def recover(oracle) -> bytes:\n    return "HCT"\n', 'must be a byte array'],
+       ['def recover(oracle) -> bytes:\n    oracle.decrypt_window(bytes([0, 0, 0]))\n    oracle.decrypt_window(bytes([0, 0, 0]))\n    return bytes([0, 0, 0])\n', 'Over budget'],
+       ["def recover(oracle) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
++      ['def recover(oracle) -> bytes:\n    oracle.decrypt_window([7, 2, 19])\n    return bytes([7, 2, 19])\n', 'must be a byte array of 3 bytes'],
++      ['def recover(oracle) -> bytes:\n    oracle.decrypt_window(bytes([7, 2, 19]))\n    return [7, 2, 19]\n', 'It is a list'],
++      ['def recover(oracle) -> bytes:\n    oracle.decrypt_window(bytes([7, 26, 19]))\n    return bytes([7, 2, 19])\n', 'from 0 through 25'],
++      ['def recover(oracle) -> bytes:\n    for _ in range(3):\n        oracle.info()\n    return bytes([7, 2, 19])\n', 'at most 2 calls'],
+     ] as const) {
+       await page.locator('#student-code').fill(source);
+       await page.locator('#student-run').click();
+@@ -115,6 +132,28 @@ test.describe('Python rotor-position recovery Challenge', () => {
+     await expect(page.locator('#student-share-status')).toContainText('too long to share as a link');
+   });
+ 
++  test('the panel loads near the screen and below the top bar, and a failed download is named', async ({ page }) => {
++    await page.goto('.');
++    await expect(page.locator('#student-code')).toHaveCount(0);
++    await page.locator('#lecture-reading').scrollIntoViewIfNeeded();
++    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
++
++    await page.goto('./#challenge');
++    await page.reload();
++    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
++    await expect.poll(async () => {
++      const bar = await page.locator('.cl-topbar').boundingBox();
++      const panel = await page.locator('#challenge').boundingBox();
++      return bar && panel ? panel.y - (bar.y + bar.height) : -1;
++    }).toBeGreaterThanOrEqual(0);
++
++    const broken = await page.context().newPage();
++    await broken.route('**/assets/student-challenge-*.js', (route) => route.fulfill({ status: 404, body: 'gone' }));
++    await broken.goto('./#challenge');
++    await expect(broken.locator('#challenge [role="alert"]')).toContainText('The Challenge could not be loaded');
++    await broken.close();
++  });
++
+   test('runtime-load failure names the cause, links the kit, and later recovers', async ({ page }) => {
+     await page.route('**/pyodide/**', (route) => route.fulfill({ status: 404, body: 'gone' }));
+     await enter(page);
+diff --git a/mutation-evidence-challenge.json b/mutation-evidence-challenge.json
+index bc60801..4369d3f 100644
+--- a/mutation-evidence-challenge.json
++++ b/mutation-evidence-challenge.json
+@@ -1,65 +1,107 @@
+ {
+-  "recordedAt": "2026-12-13T16:07:36.838Z",
++  "recordedAt": "2026-12-23T15:22:24.988Z",
+   "baselinePassed": true,
+-  "baselineArtifactSha256": "1f46c988c91f4bee68a45b0972ae320856de199e5cdbcbdfa3f482a5c6015f35",
+-  "sourceSha256": "2937b4bbc6f614f6ae8d0c731ab023617fc1ac57c0ee32ecd507c446fdb94fc7",
++  "baselineArtifactSha256": "5b73e89b12b3d6e35e81ce402bc8a2e60fa930e18eeea02da121444fba52bf03",
++  "sourceSha256": "68227cc7bbc14b76f437cc271d417d34e6ed1c42a8df9e5debda298424f74b46",
+   "mutations": [
+     {
+       "name": "oracle confirmation omitted from win",
+       "owner": "wins only for the exact positions confirmed by the authoritative oracle",
+-      "mutantArtifactSha256": "2c38fd3c4bcac460e5a584a7b916255509e2795c1c8df73c6407f50ebfddb5fe",
++      "mutantArtifactSha256": "ccf3c04fb8869917f6bcce0cb64ea63388579f47e9ed9bc821afd88208e8ed4d",
+       "killed": true
+     },
+     {
+       "name": "full-cipher verification condition inverted",
+       "owner": "wins only for the exact positions confirmed by the authoritative oracle",
+-      "mutantArtifactSha256": "690fecf5ac855e8187124e0b6a01a311babb1b071a09afa7651ebfb84a395178",
++      "mutantArtifactSha256": "a5a616a85d3b3b4599d00a68e5da92748a1605fd490bf92656383e7037b83db8",
+       "killed": true
+     },
+     {
+       "name": "wrong candidate marked exact",
+       "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
+-      "mutantArtifactSha256": "de91c1b51f9e165b9748cb5b027bc9768b4d45dd09338bf3caa4fded4000233f",
++      "mutantArtifactSha256": "945219174c35cc548f0520bf293b2ec18dee1fd3da4ab6a9b56a01d4654b8d02",
+       "killed": true
+     },
+     {
+       "name": "unconfirmed candidate marked confirmed",
+       "owner": "wins only for the exact positions confirmed by the authoritative oracle",
+-      "mutantArtifactSha256": "39c2e059a26607122ff108f8a74cc0885d24d762c0a69e448f2a33860a673920",
++      "mutantArtifactSha256": "d985fbaa2570b0b0ea43517f5505fe7d8264b1012159e7a847e34c704d2ef04f",
+       "killed": true
+     },
+     {
+       "name": "right rotor ignored by exact comparison",
+       "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
+-      "mutantArtifactSha256": "ecec08ea2c46a713d7b3262dce0f25671d61e38face09362920443d2dbeb52b6",
++      "mutantArtifactSha256": "67835569a693a5a96781e6ccf4b87e4941f7eaf8b7475c5e2e230ebec21162b1",
+       "killed": true
+     },
+     {
+       "name": "second decrypt query allowed",
+       "owner": "enforces one decrypt call and ends the game on an over-budget query",
+-      "mutantArtifactSha256": "fab49a8b7865115bfb9278d1574b6a56d39cc84b2a2fb53d7640e25d36819c3c",
++      "mutantArtifactSha256": "c4af0a16ffc518af07d5dbbcb485e5d62c769497ca8d575c9a75334ac1c8729c",
+       "killed": true
+     },
+     {
+       "name": "four-byte result accepted",
+       "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
+-      "mutantArtifactSha256": "e8bd643e75883cf247160bbd0933fd7a413b4db18e739f8155ad7ed863c6cc8a",
++      "mutantArtifactSha256": "b86073dcd685fc32164307098f7675584dcd8c9cb6858cbd3b2a312b7db48ad2",
+       "killed": true
+     },
+     {
+       "name": "position byte twenty-six accepted",
+       "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
+-      "mutantArtifactSha256": "78de3460a83f45d8779c371acd3e538704e513823e04844148696398573225ac",
++      "mutantArtifactSha256": "1c7ef78f93c0d6634bf6894f0b753fd1e6fb97ac9e5f40954db9628807397ba1",
+       "killed": true
+     },
+     {
+       "name": "two-byte platform position accepted",
+       "owner": "rejects invalid platform samples before exposing an oracle",
+-      "mutantArtifactSha256": "5b3f6b54755590821e6ece6005e429cadb975d3b1eda748fa892b79415e7e100",
++      "mutantArtifactSha256": "360393b92da2df3b2119d4696487013b19e2c7a026bcd2e5b78f00f317ad1490",
++      "killed": true
++    },
++    {
++      "name": "Python list accepted as positions",
++      "owner": "refuses a Python list as positions, in the oracle call and in the answer, as the kit does",
++      "mutantArtifactSha256": "936708d0d81a69d863b8a89c4eafd05802b7003d37adcc27d1a2c7b62c3afcca",
++      "killed": true
++    },
++    {
++      "name": "third info call allowed",
++      "owner": "allows two info calls and ends the game on the third",
++      "mutantArtifactSha256": "3005bd525e0f7a97e0168745d30332810eec33780ee181f707aa7e7e4812e6e1",
++      "killed": true
++    },
++    {
++      "name": "info discloses the secret positions",
++      "owner": "discloses only the public settings, ciphertext and crib in info()",
++      "mutantArtifactSha256": "9b5ee1bbd3970c2089975a7d10aae60747b994d1e104af574b8e906a179531b8",
++      "killed": true
++    },
++    {
++      "name": "middle start E can be drawn",
++      "owner": "pins the bounded position space, crib width and one-query budget",
++      "mutantArtifactSha256": "f04e7b54f3bfef2e1cd04a53cb3452e18a3e1dd13f13a6ce094ef870dbeb009e",
++      "killed": true
++    },
++    {
++      "name": "secret draw is not random",
++      "owner": "draws a fresh secret start position and message for every game",
++      "mutantArtifactSha256": "f0b4cd18592b2e9f40fc6d0325a1ca70d9993c432894bd92727ff1a7cc778a7f",
++      "killed": true
++    },
++    {
++      "name": "one message for every game",
++      "owner": "draws a fresh secret start position and message for every game",
++      "mutantArtifactSha256": "e5942af4ae68926009785754a5e6c4664ed7aa170dcfea17519b7ec084af6bd3",
++      "killed": true
++    },
++    {
++      "name": "wrong answer told it is exact",
++      "owner": "explains each result in its own words",
++      "mutantArtifactSha256": "b3792e0c6aabc513f762d796a5cbd512d48b6f888c252e1a5e7cc3c6bd2368d6",
+       "killed": true
+     }
+   ],
+   "restored": true,
+-  "restoredArtifactSha256": "1f46c988c91f4bee68a45b0972ae320856de199e5cdbcbdfa3f482a5c6015f35",
++  "restoredArtifactSha256": "5b73e89b12b3d6e35e81ce402bc8a2e60fa930e18eeea02da121444fba52bf03",
+   "allKilled": true
+ }
+diff --git a/python/README.md b/python/README.md
+index 54f9dd2..23401f4 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,16 +1,51 @@
+ # Enigma Forge Python kit
+ 
+-Write `recover(oracle) -> bytes` and run it against the same bounded game as the browser:
++Practise the page's Challenge on your own computer. You need Python 3.10 or newer and nothing else.
+ 
+ ```bash
+-python3 run_game.py --trials 6 --solution starters/recover.py
+-python3 run_game.py --trials 6 --solution solutions/crib_search.py
+-python3 -m unittest discover -s tests -v
++python3 run_game.py starters/recover.py               # the starter: it loses
++python3 run_game.py solutions/crib_search.py --trials 20  # the worked solution: it wins
++python3 -m unittest discover -s tests -v              # the kit's own tests
+ ```
+ 
+-`oracle.info()` returns the public rotor order, ring settings, reflector, empty plugboard, ciphertext, eighteen-letter crib and crib offset. `oracle.decrypt_window(positions)` accepts exactly three bytes, one value from 0 through 25 for each left/middle/right start position, and may be called once. `recover` must return the same three-byte format.
++## The game
+ 
+-Every trial samples fresh left and right starts, a middle start other than E or F, and one message from the pinned corpus. E and F are excluded because Enigma steps before the first letter: 650 pairs of the full 17,576 pre-step states converge, so ciphertext cannot identify which member of such a pair was used. The eligible set has `26 × 24 × 26 = 16,224` states, giving a blind baseline of `1 / 16,224`. A win requires exact positions, a matching crib through the authoritative oracle and a full ciphertext re-decryption. The kit uses only Python’s standard library.
++Write `def recover(oracle) -> bytes:`. Everything about this game's Enigma I is public except where
++its three rotors start: rotors I, II, III (left to right), ring settings A A A, reflector B and no
++plugboard. Your program must find the secret start position.
+ 
+-The fixture in `fixtures/position-vector.json` is shared with the browser tests. The browser uses the lab’s established TypeScript `Machine`; `oracle.py` independently reproduces that fixture and the classic `AAAAA -> BDZGO` Enigma I vector.
++- `oracle.info()` returns the public settings, the `ciphertext` and the `crib`: the first 18 letters
++  of the message (`crib_offset` is 0). You may call it at most twice in a game.
++- `oracle.decrypt_window(positions)` takes three bytes, decrypts the ciphertext from those start
++  positions and returns its first 18 letters. You may call it **once** in a game.
++- Return `bytes([left, middle, right])`, each number from 0 (A) to 25 (Z). For example,
++  `bytes([7, 2, 19])` means H C T. A list such as `[7, 2, 19]` is not accepted.
+ 
++You **win** a game when the three bytes you return are the secret start positions, your one
++`decrypt_window` call used the same three bytes, and the whole ciphertext decrypts to the message.
++
++A second `decrypt_window` call, a third `info()` call, a value that is not three bytes from 0 to 25,
++an error in your program or a game longer than 4 seconds ends the game and the whole batch with an
++error, even when your program catches the error. It is never counted as a win or a loss. As on the
++page, your program runs in a separate Python process and sees only the two oracle methods.
++
++## What is random
++
++Each game draws a fresh secret start position with Python's `secrets` module and one of four fixed
++messages. The secret middle rotor never starts at E or F. The rotors move once before the first
++letter, so some pairs of start positions give exactly the same ciphertext, for example A E B and
++B F B (650 such pairs). No program could tell them apart, so the game never uses them. That leaves
++26 × 24 × 26 = 16,224 secret start positions: a blind guess wins a game with probability 1/16,224.
++
++## What is in the kit
++
++- `starters/recover.py`: the page's starter. It contains `enigma(text, start)`, this game's machine,
++  and a `# TODO` for your search. Decrypting one letter takes much less time than decrypting 18.
++- `solutions/crib_search.py`: the page's worked solution. It tries all 26 × 26 × 26 = 17,576 start
++  positions against the crib and wins every game in well under a second.
++- `oracle.py`: the game, written again in plain Python. The page judges with the lab's TypeScript
++  `Machine`; `oracle.py` has its own Enigma code, checked against the shared fixture and the classic
++  `AAAAA -> BDZGO` vector.
++- `run_game.py`: plays fresh games with your program and prints the wins and the 95% Wilson interval.
++- `fixtures/position-vector.json`: one game with known values, shared with the page's tests.
++- `tests/`: the kit's own tests.
+diff --git a/python/oracle.py b/python/oracle.py
+index 0ec7498..731fe30 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,6 +1,11 @@
+-"""Home-practice oracle matching the browser's Enigma Forge Challenge."""
++"""Home-practice oracle matching the browser's Enigma Forge Challenge.
++
++run_game.py keeps this object in its own process. Your program gets only the
++two methods info() and decrypt_window(), as on the page.
++"""
+ 
+ import secrets
++from dataclasses import dataclass
+ 
+ 
+ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+@@ -8,7 +13,10 @@ ROTOR_ORDER = ("I", "II", "III")
+ RING_SETTINGS = (0, 0, 0)
+ REFLECTOR = "B"
+ QUERY_BUDGET = 1
++PUBLIC_LIMIT = 2
++EXERCISES = ("enigma-forge-position-recovery",)
+ ALLOWED_MIDDLE_POSITIONS = tuple(position for position in range(26) if position not in (4, 5))
++POSITION_SPACE = 26 * len(ALLOWED_MIDDLE_POSITIONS) * 26  # 16,224 possible secret start positions
+ CRIB_OFFSET = 0
+ CRIB_LENGTH = 18
+ CORPUS = (
+@@ -90,6 +98,45 @@ class EnigmaMachine:
+         return "".join(output)
+ 
+ 
++def _describe(value) -> str:
++    """Name a wrong value in the page's words."""
++    if isinstance(value, (list, tuple)):
++        return "a list"
++    if isinstance(value, str):
++        return "a text"
++    if value is None:
++        return "None"
++    if isinstance(value, bool):
++        return "True or False"
++    if isinstance(value, (int, float)):
++        return "a number"
++    if isinstance(value, dict):
++        return "a dict"
++    return f"a value of type {type(value).__name__}"
++
++
++def parse_positions(value, where: str) -> bytes:
++    """The page's rule for three start positions, in the page's order of checks."""
++    if not isinstance(value, bytes):
++        raise TypeError(
++            f"{where} must be a byte array of 3 bytes, written in Python as bytes([left, middle, right]), "
++            f"for example bytes([7, 2, 19]). It is {_describe(value)}."
++        )
++    if len(value) != 3:
++        raise TypeError(f"Wrong length: {where} must be exactly three bytes, but you sent {len(value)}.")
++    for index, position in enumerate(value):
++        if position > 25:
++            raise ValueError(f"{where}: byte {index} must be a rotor position from 0 through 25.")
++    return bytes(value)
++
++
++@dataclass(frozen=True)
++class Outcome:
++    won: bool
++    title: str
++    detail: str
++
++
+ class PositionRecoveryOracle:
+     def __init__(self, positions: bytes | None = None, corpus_index: int | None = None):
+         self._positions = positions if positions is not None else bytes((
+@@ -110,11 +157,17 @@ class PositionRecoveryOracle:
+         self._info_calls = 0
+         self._decrypt_calls = 0
+         self._confirmed: list[bytes] = []
++        self._ended = False
++
++    def _check_open(self) -> None:
++        if self._ended:
++            raise RuntimeError("This game has ended. Start a fresh game.")
+ 
+     def info(self) -> dict:
++        self._check_open()
+         self._info_calls += 1
+-        if self._info_calls > 2:
+-            raise RuntimeError("Public helper limit exceeded: info() may be called twice")
++        if self._info_calls > PUBLIC_LIMIT:
++            raise RuntimeError(f"This game allows at most {PUBLIC_LIMIT} calls to its public helper oracles.")
+         return {
+             "rotor_order": list(ROTOR_ORDER),
+             "ring_settings": list(RING_SETTINGS),
+@@ -129,11 +182,14 @@ class PositionRecoveryOracle:
+         }
+ 
+     def decrypt_window(self, positions: bytes) -> str:
++        self._check_open()
+         self._decrypt_calls += 1
+         if self._decrypt_calls > QUERY_BUDGET:
+-            raise RuntimeError("Over budget: decrypt_window() may be called once")
+-        if not isinstance(positions, bytes) or len(positions) != 3 or any(position > 25 for position in positions):
+-            raise TypeError("decrypt_window(positions) needs exactly three bytes from 0 through 25")
++            raise RuntimeError(
++                f"Over budget: this game allows {QUERY_BUDGET} oracle call, and your program made call number "
++                f"{self._decrypt_calls} (oracle.decrypt_window). The game ends as an error, never a win."
++            )
++        positions = parse_positions(positions, "oracle.decrypt_window(positions)")
+         plaintext = EnigmaMachine(positions).encrypt(self._ciphertext)
+         window = plaintext[CRIB_OFFSET : CRIB_OFFSET + CRIB_LENGTH]
+         if window == self._crib:
+@@ -141,10 +197,33 @@ class PositionRecoveryOracle:
+         return window
+ 
+     def judge(self, candidate: bytes) -> tuple[bool, bool, bool]:
+-        if not isinstance(candidate, bytes) or len(candidate) != 3 or any(position > 25 for position in candidate):
+-            raise TypeError("recover(oracle) must return exactly three bytes from 0 through 25")
++        """The three parts of the win rule: exact, confirmed, full decryption."""
++        candidate = parse_positions(candidate, "recover(oracle)")
+         exact = candidate == self._positions
+         confirmed = candidate in self._confirmed
+         full = EnigmaMachine(candidate).encrypt(self._ciphertext) == self._plaintext
+         return exact, confirmed, full
+ 
++    def finish(self, answer) -> Outcome:
++        """Judge the returned answer once, with the page's titles and texts."""
++        self._check_open()
++        exact, confirmed, full = self.judge(answer)
++        self._ended = True
++        won = exact and confirmed and full
++        if won:
++            detail = ("Your three bytes are the secret left, middle and right start positions. Your decrypt_window "
++                      "call with these bytes gave the crib, and the whole ciphertext decrypts to the message.")
++        elif exact and not confirmed:
++            detail = ("Your three bytes are the secret start positions, but your one decrypt_window call did not "
++                      "use these same bytes. Call decrypt_window with your answer before you return it.")
++        else:
++            detail = ("Your three bytes are not the secret start positions: they do not decrypt this game\u2019s "
++                      "ciphertext to its message.")
++        return Outcome(won, "Rotor positions recovered" if won else "Candidate positions rejected", detail)
++
++
++def create_game(exercise: str = EXERCISES[0]) -> PositionRecoveryOracle:
++    """A fresh game with secret start positions drawn by the secrets module."""
++    if exercise not in EXERCISES:
++        raise ValueError(f"unknown exercise {exercise!r}; this kit has {', '.join(EXERCISES)}")
++    return PositionRecoveryOracle()
+diff --git a/python/run_game.py b/python/run_game.py
+index 04a701b..9339841 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,47 +1,358 @@
+ #!/usr/bin/env python3
+-"""Run fresh home-practice trials with a selected recovery program."""
++"""Play the Enigma Forge Challenge on your own computer and count the wins.
++
++    python3 run_game.py starters/recover.py
++    python3 run_game.py solutions/crib_search.py --trials 20
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with two methods, info and decrypt_window, and nothing else: the
++secret start position stays in this process. Each game may take at most
++4 seconds. The first broken rule (a second decrypt_window call, a third info
++call, a value that is not three bytes from 0 to 25, an error) ends the game
++and the whole batch, even when your program catches the error, and it is
++never counted as a loss or a win.
++"""
+ 
+ import argparse
+-import importlib.util
+-import pathlib
+-
+-from oracle import PositionRecoveryOracle
+-
+-
+-def load_recover(path: pathlib.Path):
+-    spec = importlib.util.spec_from_file_location("student_solution", path)
+-    if spec is None or spec.loader is None:
+-        raise RuntimeError(f"could not load {path}")
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    return module.recover
+-
+-
+-def main() -> int:
+-    parser = argparse.ArgumentParser()
+-    parser.add_argument("--trials", type=int, default=6)
+-    parser.add_argument(
+-        "--solution",
+-        type=pathlib.Path,
+-        default=pathlib.Path(__file__).parent / "solutions" / "crib_search.py",
+-    )
+-    args = parser.parse_args()
+-    if not 1 <= args.trials <= 20:
+-        parser.error("--trials must be from 1 through 20")
+-    recover = load_recover(args.solution)
+-    successes = 0
+-    for trial in range(1, args.trials + 1):
+-        oracle = PositionRecoveryOracle()
+-        candidate = recover(oracle)
+-        exact, confirmed, full = oracle.judge(candidate)
+-        won = exact and confirmed and full
+-        successes += int(won)
+-        print(f"trial {trial}: {'recovered' if won else 'rejected'}")
+-    print(f"successes: {successes}/{args.trials}")
+-    print("blind eligible-position baseline: 1/16224")
++import json
++import math
++import os
++import queue
++import subprocess
++import sys
++import threading
++import time
++from pathlib import Path
++
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 20           # as on the page
++METHODS = ("info", "decrypt_window")
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, bool):
++            return value
++        if isinstance(value, str):
++            return str.__str__(value)
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int.__int__(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float.__float__(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(memoryview(value)).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings; got {key!r}.")
++                out[str.__str__(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++                if reply.get("type") != "reply":
++                    raise StudentError(str(reply.get("message", "The game ended.")))
++            except BaseException as error:
++                failures.append(error)
++                raise
++            return reply["value"]
++
++        class Oracle:
++            """Your view of the game: info and decrypt_window, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
++
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
++
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
++
++                return call
++
++        try:
++            namespace = {"__name__": "__student__"}
++            exec(compile(source, filename, "exec"), namespace)
++            program = namespace.get("recover")
++            if not callable(program):
++                raise StudentError("Define the entry point def recover(oracle) -> bytes: at the top level of your program.")
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle call before returning your result.")
++            if result is None:
++                raise StudentError("recover(oracle) finished without returning anything. End it with return bytes([left, middle, right]).")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return bytes([left, middle, right]) instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query" and message.get("method") in METHODS:
++                try:
++                    if message["method"] == "info":  # as on the page, info() ignores any argument
++                        reply = game.info()
++                    else:
++                        reply = game.decrypt_window(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                self._send({"type": "reply", "value": reply})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
++    z = 1.959963984540054
++    rate = wins / trials
++    scale = 1 + z * z / trials
++    center = (rate + z * z / (2 * trials)) / scale
++    radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
++    return max(0.0, center - radius), min(1.0, center + radius)
++
++
++def main(argv=None):
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, nargs="?", help="the Python file with def recover(oracle) -> bytes:")
++    parser.add_argument("--solution", type=Path, help="the same as giving the file name without --solution")
++    parser.add_argument("--trials", type=int, default=10, help=f"how many fresh games to play (1 to {MAX_TRIALS}, default 10)")
++    args = parser.parse_args(argv)
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 through {MAX_TRIALS}")
++    path = args.program or args.solution or HERE / "solutions" / "crib_search.py"
++    source = Path(path).read_text(encoding="utf-8")
++
++    wins = 0
++    completed = 0
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game())
++                completed += 1
++                wins += bool(outcome.won)
++                print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {completed + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {completed} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    low, high = wilson(wins, args.trials)
++    print(f"{wins}/{args.trials} wins, success rate {wins / args.trials:.2f}, 95% interval {low:.2f} to {high:.2f}")
++    print(f"A blind guess wins one game with probability 1/{lab.POSITION_SPACE:,}.")
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
+-
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/crib_search.py b/python/solutions/crib_search.py
+index 4051668..2a37d04 100644
+--- a/python/solutions/crib_search.py
++++ b/python/solutions/crib_search.py
+@@ -1,68 +1,77 @@
+-"""Reference bounded crib search for fixed public Enigma settings."""
+-
+-ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+-ROTORS = {
+-    "I": ("EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q"),
+-    "II": ("AJDKSIRUXBLHWTMCQGZNPYFVOE", "E"),
+-    "III": ("BDFHJLCPRTXVZNYEIWGAKMUSQO", "V"),
+-    "IV": ("ESOVPZJAYQUIRHXLNFTGKDCMWB", "J"),
+-    "V": ("VZBRGITYUPSDNHLXAWMJQOFECK", "Z"),
+-}
+-REFLECTORS = {
+-    "B": "YRUHQSLDPXNGOKMIEBFZCWVJAT",
+-    "C": "FVPJIAOYEDRZXWGCTKUQSBNMHL",
+-}
++def recover(oracle) -> bytes:
++    """Worked solution: try every start position against the crib.
+ 
++    Only the start position is secret: 26 x 26 x 26 = 17,576 possibilities.
++    Decrypt the start of the ciphertext from each one and keep the one that
++    gives the crib. The middle rotor of the secret start is never E or F, but
++    trying those too does no harm.
++    """
++    public = oracle.info()
++    ciphertext = public["ciphertext"]
++    crib = public["crib"]
++    for left in range(26):
++        for middle in range(26):
++            for right in range(26):
++                start = bytes([left, middle, right])
++                # Most wrong starts already fail on the first letter, so test
++                # one letter first: the search then takes well under a second.
++                if enigma(ciphertext[:1], start) != crib[:1]:
++                    continue
++                if enigma(ciphertext[:len(crib)], start) != crib:
++                    continue
++                # All 18 letters match: in practice only the secret start does
++                # this. Spend the one oracle call on it, then return it.
++                oracle.decrypt_window(start)
++                return start
++    # Not reached in this game: the secret start always matches the crib.
++    return bytes([0, 0, 0])
+ 
+-def _permutation(text: str) -> list[int]:
+-    return [ord(character) - 65 for character in text]
+ 
++# ---- This game's public Enigma machine. You do not need to change it. ----
+ 
+-def _decrypt(text: str, public: dict, start: bytes) -> str:
+-    positions = list(start)
+-    rings = list(public["ring_settings"])
+-    specs = [ROTORS[name] for name in public["rotor_order"]]
+-    forward = [_permutation(spec[0]) for spec in specs]
+-    inverse = []
+-    for wiring in forward:
+-        back = [0] * 26
+-        for index, output in enumerate(wiring):
+-            back[output] = index
+-        inverse.append(back)
+-    notches = [ord(spec[1]) - 65 for spec in specs]
+-    reflector = _permutation(REFLECTORS[public["reflector"]])
+-    output = []
+-    for character in text:
+-        right_at_notch = positions[2] == notches[2]
+-        middle_at_notch = positions[1] == notches[1]
+-        if middle_at_notch:
+-            positions[0] = (positions[0] + 1) % 26
+-        if right_at_notch or middle_at_notch:
+-            positions[1] = (positions[1] + 1) % 26
+-        positions[2] = (positions[2] + 1) % 26
++ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+ 
+-        value = ord(character) - 65
+-        for index in (2, 1, 0):
+-            shift = positions[index] - rings[index]
+-            value = (forward[index][(value + shift) % 26] - shift) % 26
+-        value = reflector[value]
+-        for index in (0, 1, 2):
+-            shift = positions[index] - rings[index]
+-            value = (inverse[index][(value + shift) % 26] - shift) % 26
+-        output.append(ALPHABET[value])
+-    return "".join(output)
++# The public wiring, as numbers 0 to 25 (A to Z).
++ROTOR_WIRING = [  # left, middle, right
++    [ord(c) - 65 for c in "EKMFLGDQVZNTOWYHXUSPAIBRCJ"],  # rotor I
++    [ord(c) - 65 for c in "AJDKSIRUXBLHWTMCQGZNPYFVOE"],  # rotor II
++    [ord(c) - 65 for c in "BDFHJLCPRTXVZNYEIWGAKMUSQO"],  # rotor III
++]
++ROTOR_BACK = []  # the same rotors, for the signal on its way back
++for wiring in ROTOR_WIRING:
++    back = [0] * 26
++    for contact, out in enumerate(wiring):
++        back[out] = contact
++    ROTOR_BACK.append(back)
++REFLECTOR = [ord(c) - 65 for c in "YRUHQSLDPXNGOKMIEBFZCWVJAT"]  # reflector B
++MIDDLE_NOTCH = 4   # middle rotor shows E: the next key press moves it AND the left rotor
++RIGHT_NOTCH = 21   # right rotor shows V: the next key press also moves the middle rotor
+ 
+ 
+-def recover(oracle) -> bytes:
+-    public = oracle.info()
+-    ciphertext = public["ciphertext"]
+-    crib = public["crib"]
+-    offset = public["crib_offset"]
+-    for value in range(26**3):
+-        candidate = bytes([value // 676, (value // 26) % 26, value % 26])
+-        plaintext = _decrypt(ciphertext, public, candidate)
+-        if plaintext[offset : offset + len(crib)] == crib:
+-            if oracle.decrypt_window(candidate) == crib:
+-                return candidate
+-    return bytes([0, 0, 0])
++def enigma(text, start):
++    """Run capital letters through this game's machine from a start position.
+ 
++    The machine is its own inverse: when `start` is the right start position,
++    enigma(ciphertext, start) gives the plaintext back.
++    """
++    left, middle, right = start
++    out = []
++    for letter in text:
++        # The rotors move BEFORE each letter is encrypted.
++        if middle == MIDDLE_NOTCH:  # the "double step" of the middle rotor
++            middle = (middle + 1) % 26
++            left = (left + 1) % 26
++        elif right == RIGHT_NOTCH:
++            middle = (middle + 1) % 26
++        right = (right + 1) % 26
++        positions = (left, middle, right)
++        signal = ord(letter) - 65
++        for rotor in (2, 1, 0):  # right, middle, left
++            shift = positions[rotor]
++            signal = (ROTOR_WIRING[rotor][(signal + shift) % 26] - shift) % 26
++        signal = REFLECTOR[signal]
++        for rotor in (0, 1, 2):  # left, middle, right
++            shift = positions[rotor]
++            signal = (ROTOR_BACK[rotor][(signal + shift) % 26] - shift) % 26
++        out.append(ALPHABET[signal])
++    return "".join(out)
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index 8c2b4a6..a0775af 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,7 +1,82 @@
+ def recover(oracle) -> bytes:
++    """Find the secret start position of this game's three Enigma rotors.
++
++    Everything about the machine is public except where the three rotors
++    start: rotors I, II, III (left to right), ring settings A A A,
++    reflector B and no plugboard. A start position is three numbers, left,
++    middle, right, each from 0 (A) to 25 (Z). Return bytes([left, middle, right]).
++
++    oracle.info() returns the public settings, the ciphertext and the crib
++        (the first 18 letters of the message).
++    oracle.decrypt_window(start) decrypts the ciphertext from `start` and
++        returns its first 18 letters. You may call it only ONCE.
++
++    You win when you return the secret start position AND your one
++    decrypt_window call used the same three bytes. A game may take at most
++    4 seconds. The function enigma() below is this game's machine.
++    Tip: decrypting one letter takes much less time than decrypting 18.
++    """
+     public = oracle.info()
++    ciphertext = public["ciphertext"]
++    crib = public["crib"]
++    print("ciphertext:", ciphertext)
++    print("crib:      ", crib)
++    print("from A A A:", enigma(ciphertext, bytes([0, 0, 0])))
++
++    # TODO: find the start position whose decryption begins with the crib.
+     candidate = bytes([0, 0, 0])
+-    _window = oracle.decrypt_window(candidate)
+-    # Replace the fixed candidate after using the public ciphertext and crib.
++
++    # Your one decrypt_window call: check your answer before you return it.
++    window = oracle.decrypt_window(candidate)
++    print("decrypt_window gave:", window)
+     return candidate
+ 
++
++# ---- This game's public Enigma machine. You do not need to change it. ----
++
++ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
++
++# The public wiring, as numbers 0 to 25 (A to Z).
++ROTOR_WIRING = [  # left, middle, right
++    [ord(c) - 65 for c in "EKMFLGDQVZNTOWYHXUSPAIBRCJ"],  # rotor I
++    [ord(c) - 65 for c in "AJDKSIRUXBLHWTMCQGZNPYFVOE"],  # rotor II
++    [ord(c) - 65 for c in "BDFHJLCPRTXVZNYEIWGAKMUSQO"],  # rotor III
++]
++ROTOR_BACK = []  # the same rotors, for the signal on its way back
++for wiring in ROTOR_WIRING:
++    back = [0] * 26
++    for contact, out in enumerate(wiring):
++        back[out] = contact
++    ROTOR_BACK.append(back)
++REFLECTOR = [ord(c) - 65 for c in "YRUHQSLDPXNGOKMIEBFZCWVJAT"]  # reflector B
++MIDDLE_NOTCH = 4   # middle rotor shows E: the next key press moves it AND the left rotor
++RIGHT_NOTCH = 21   # right rotor shows V: the next key press also moves the middle rotor
++
++
++def enigma(text, start):
++    """Run capital letters through this game's machine from a start position.
++
++    The machine is its own inverse: when `start` is the right start position,
++    enigma(ciphertext, start) gives the plaintext back.
++    """
++    left, middle, right = start
++    out = []
++    for letter in text:
++        # The rotors move BEFORE each letter is encrypted.
++        if middle == MIDDLE_NOTCH:  # the "double step" of the middle rotor
++            middle = (middle + 1) % 26
++            left = (left + 1) % 26
++        elif right == RIGHT_NOTCH:
++            middle = (middle + 1) % 26
++        right = (right + 1) % 26
++        positions = (left, middle, right)
++        signal = ord(letter) - 65
++        for rotor in (2, 1, 0):  # right, middle, left
++            shift = positions[rotor]
++            signal = (ROTOR_WIRING[rotor][(signal + shift) % 26] - shift) % 26
++        signal = REFLECTOR[signal]
++        for rotor in (0, 1, 2):  # left, middle, right
++            shift = positions[rotor]
++            signal = (ROTOR_BACK[rotor][(signal + shift) % 26] - shift) % 26
++        out.append(ALPHABET[signal])
++    return "".join(out)
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+new file mode 100644
+index 0000000..43f4b6d
+--- /dev/null
++++ b/python/tests/test_kit.py
+@@ -0,0 +1,228 @@
++"""The kit's rules, its runner and its parity with the page."""
++
++import itertools
++import pathlib
++import subprocess
++import sys
++import unittest
++
++ROOT = pathlib.Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT))
++
++import oracle as lab  # noqa: E402
++import run_game  # noqa: E402
++from oracle import ALLOWED_MIDDLE_POSITIONS, CORPUS, EnigmaMachine, PositionRecoveryOracle  # noqa: E402
++
++SOLUTION = (ROOT / "solutions" / "crib_search.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters" / "recover.py").read_text(encoding="utf-8")
++CRIB_CHECK = """                if enigma(ciphertext[:1], start) != crib[:1]:
++                    continue
++                if enigma(ciphertext[:len(crib)], start) != crib:
++                    continue
++"""
++# The worked solution with its key idea removed: it no longer compares with the crib,
++# so it checks and returns the first start position it tries, A A A.
++CONTROL = SOLUTION.replace(CRIB_CHECK, "")
++FIXTURE_START = bytes([7, 2, 19])
++
++
++def program(body):
++    return "def recover(oracle) -> bytes:\n" + "".join(f"    {line}\n" for line in body.splitlines())
++
++
++def play(source, game, time_limit=run_game.TIME_LIMIT):
++    with run_game.Runner(source, time_limit=time_limit) as runner:
++        return runner.play(game)
++
++
++class GameRulesTests(unittest.TestCase):
++    def test_each_win_condition_and_its_explanation(self):
++        game = PositionRecoveryOracle(FIXTURE_START, 0)
++        game.decrypt_window(FIXTURE_START)
++        outcome = game.finish(FIXTURE_START)
++        self.assertTrue(outcome.won)
++        self.assertEqual(outcome.title, "Rotor positions recovered")
++
++        unconfirmed = PositionRecoveryOracle(FIXTURE_START, 0)
++        unconfirmed.decrypt_window(bytes([0, 0, 0]))
++        outcome = unconfirmed.finish(FIXTURE_START)
++        self.assertFalse(outcome.won)
++        self.assertIn("did not use these same bytes", outcome.detail)
++
++        blind = PositionRecoveryOracle(bytes([0, 0, 0]), 0)
++        self.assertFalse(blind.finish(bytes([0, 0, 0])).won)
++        other_call = PositionRecoveryOracle(bytes([0, 0, 0]), 0)
++        other_call.decrypt_window(bytes([1, 0, 0]))
++        self.assertFalse(other_call.finish(bytes([0, 0, 0])).won)
++
++        wrong = PositionRecoveryOracle(FIXTURE_START, 0)
++        wrong.decrypt_window(bytes([7, 2, 18]))
++        outcome = wrong.finish(bytes([7, 2, 18]))
++        self.assertFalse(outcome.won)
++        self.assertTrue(outcome.detail.startswith("Your three bytes are not the secret start positions"))
++        with self.assertRaisesRegex(RuntimeError, "ended"):
++            wrong.info()
++
++    def test_limits_and_refusals_match_the_page(self):
++        game = PositionRecoveryOracle(FIXTURE_START, 0)
++        game.info()
++        game.info()
++        with self.assertRaisesRegex(RuntimeError, "at most 2 calls"):
++            game.info()
++        for value, words in (
++            ([7, 2, 19], "It is a list"),
++            ("HCT", "It is a text"),
++            (7, "It is a number"),
++            (None, "It is None"),
++            ({"left": 7}, "It is a dict"),
++            (bytes([7, 2]), "Wrong length"),
++            (bytes([7, 2, 19, 0]), "Wrong length"),
++        ):
++            with self.assertRaisesRegex(TypeError, words):
++                PositionRecoveryOracle(FIXTURE_START, 0).decrypt_window(value)
++            with self.assertRaisesRegex(TypeError, words):
++                PositionRecoveryOracle(FIXTURE_START, 0).finish(value)
++        with self.assertRaisesRegex(ValueError, "byte 1 must be a rotor position from 0 through 25"):
++            PositionRecoveryOracle(FIXTURE_START, 0).decrypt_window(bytes([0, 26, 0]))
++        with self.assertRaisesRegex(ValueError, "byte 2 must be a rotor position from 0 through 25"):
++            PositionRecoveryOracle(FIXTURE_START, 0).finish(bytes([0, 0, 26]))
++        budget = PositionRecoveryOracle(FIXTURE_START, 0)
++        budget.decrypt_window(FIXTURE_START)
++        with self.assertRaisesRegex(RuntimeError, "Over budget: this game allows 1 oracle call"):
++            budget.decrypt_window(FIXTURE_START)
++
++    def test_fresh_secrets_never_use_a_middle_e_or_f(self):
++        lefts, middles, rights, messages = set(), set(), set(), set()
++        for _ in range(3000):
++            game = lab.create_game()
++            left, middle, right = game._positions
++            lefts.add(left)
++            middles.add(middle)
++            rights.add(right)
++            messages.add(game._corpus_index)
++        self.assertEqual(lefts, set(range(26)))
++        self.assertEqual(rights, set(range(26)))
++        self.assertEqual(middles, set(ALLOWED_MIDDLE_POSITIONS))
++        self.assertNotIn(4, middles)
++        self.assertNotIn(5, middles)
++        self.assertEqual(messages, set(range(len(CORPUS))))
++        self.assertEqual(lab.POSITION_SPACE, 16_224)
++
++    def test_converging_pairs_are_why_e_and_f_are_excluded(self):
++        # A E B and B F B give the same ciphertext (also checked with the py-enigma package).
++        self.assertEqual(EnigmaMachine(bytes([0, 4, 1])).encrypt(CORPUS[0]), "ICIXWVIYDSKKKMDLESCTWNAJL")
++        self.assertEqual(EnigmaMachine(bytes([1, 5, 1])).encrypt(CORPUS[0]), "ICIXWVIYDSKKKMDLESCTWNAJL")
++        after_step = {}
++        for start in itertools.product(range(26), repeat=3):
++            machine = EnigmaMachine(bytes(start))
++            machine._step()
++            after_step.setdefault(tuple(machine.positions), []).append(start)
++        pairs = [starts for starts in after_step.values() if len(starts) > 1]
++        self.assertEqual(len(pairs), 650)
++        self.assertTrue(all(sorted(start[1] for start in starts) == [4, 5] for starts in pairs))
++
++    def test_the_starter_machine_is_this_game_machine(self):
++        namespace = {}
++        exec(compile(STARTER, "starter", "exec"), namespace)
++        for start in itertools.product(range(0, 26, 3), (0, 3, 4, 5, 6, 21, 25), range(0, 26, 5)):
++            for message in CORPUS:
++                self.assertEqual(namespace["enigma"](message, bytes(start)), EnigmaMachine(bytes(start)).encrypt(message))
++
++
++class RunnerTests(unittest.TestCase):
++    def test_solution_wins_fresh_games_and_starter_and_control_lose(self):
++        self.assertNotEqual(CONTROL, SOLUTION)
++        with run_game.Runner(SOLUTION) as runner:
++            for _ in range(5):
++                self.assertTrue(runner.play(lab.create_game()).won)
++        with run_game.Runner(STARTER) as runner:
++            self.assertFalse(runner.play(PositionRecoveryOracle(FIXTURE_START, 0)).won)
++        with run_game.Runner(CONTROL) as runner:
++            for index in range(len(CORPUS)):
++                self.assertFalse(runner.play(PositionRecoveryOracle(FIXTURE_START, index)).won)
++
++    def test_the_program_cannot_reach_the_game(self):
++        reach = {
++            "private attribute": "secret = oracle._positions\noracle.decrypt_window(secret)\nreturn secret",
++            "frame walk": (
++                "import sys\nframe = sys._getframe(1)\nwhile frame is not None:\n"
++                "    for value in list(frame.f_locals.values()):\n"
++                "        if isinstance(getattr(value, '_positions', None), bytes):\n"
++                "            oracle.decrypt_window(value._positions)\n            return value._positions\n"
++                "    frame = frame.f_back\noracle.decrypt_window(bytes(3))\nreturn bytes(3)"
++            ),
++            "gc search": (
++                "import gc\nfor item in gc.get_objects():\n"
++                "    if type(item).__name__ == 'PositionRecoveryOracle':\n"
++                "        oracle.decrypt_window(item._positions)\n        return item._positions\n"
++                "oracle.decrypt_window(bytes(3))\nreturn bytes(3)"
++            ),
++            "patched judge": (
++                "import oracle as lab\nlab.PositionRecoveryOracle.judge = lambda self, c: (True, True, True)\n"
++                "lab.PositionRecoveryOracle.finish = lambda self, a: lab.Outcome(True, 'won', 'patched')\n"
++                "oracle.decrypt_window(bytes(3))\nreturn bytes(3)"
++            ),
++        }
++        for name, body in reach.items():
++            with self.subTest(name):
++                try:
++                    outcome = play(program(body), PositionRecoveryOracle(FIXTURE_START, 0))
++                except run_game.GameStopped as stop:
++                    self.assertIn("The oracle has no method '_positions'", str(stop))
++                else:
++                    self.assertFalse(outcome.won)
++
++    def test_a_game_object_in_the_same_process_would_be_found(self):
++        # The gc search above is a real search: in one process it finds the game.
++        import gc
++
++        game = PositionRecoveryOracle(FIXTURE_START, 0)
++        self.assertTrue(any(item is game for item in gc.get_objects() if type(item).__name__ == "PositionRecoveryOracle"))
++
++    def test_first_broken_rule_ends_the_batch_even_when_caught(self):
++        cases = {
++            "second decrypt_window": ("for _ in range(2):\n    try:\n        oracle.decrypt_window(bytes(3))\n"
++                                      "    except Exception:\n        pass\nreturn bytes(3)", "Over budget"),
++            "third info": ("for _ in range(3):\n    try:\n        oracle.info()\n    except Exception:\n        pass\n"
++                           "oracle.decrypt_window(bytes(3))\nreturn bytes(3)", "at most 2 calls"),
++            "list argument": ("try:\n    oracle.decrypt_window([7, 2, 19])\nexcept Exception:\n    pass\n"
++                              "return bytes([7, 2, 19])", "It is a list"),
++            "list answer": ("oracle.decrypt_window(bytes([7, 2, 19]))\nreturn [7, 2, 19]", "It is a list"),
++            "no answer": ("oracle.decrypt_window(bytes(3))", "finished without returning anything"),
++            "error": ("raise ValueError('student boom')", "student boom"),
++            "no method": ("return oracle.judge(bytes(3))", "has no method 'judge'"),
++            "unsendable argument": ("try:\n    oracle.decrypt_window(object())\nexcept Exception:\n    pass\n"
++                                    "oracle.decrypt_window(bytes([7, 2, 19]))\nreturn bytes([7, 2, 19])",
++                                    "cannot send a value of type object"),
++        }
++        for name, (body, words) in cases.items():
++            with self.subTest(name):
++                with self.assertRaisesRegex(run_game.GameStopped, words):
++                    play(program(body), PositionRecoveryOracle(FIXTURE_START, 0))
++
++    def test_bytearray_is_sent_as_bytes_as_on_the_page(self):
++        body = "oracle.decrypt_window(bytearray([7, 2, 19]))\nreturn bytearray([7, 2, 19])"
++        self.assertTrue(play(program(body), PositionRecoveryOracle(FIXTURE_START, 0)).won)
++
++    def test_time_limit_stops_the_game(self):
++        with self.assertRaisesRegex(run_game.GameStopped, "longer than 0.5 seconds"):
++            play(program("while True:\n    pass"), PositionRecoveryOracle(FIXTURE_START, 0), time_limit=0.5)
++        self.assertEqual(run_game.TIME_LIMIT, 4.0)
++
++    def test_run_game_as_a_command(self):
++        command = [sys.executable, str(ROOT / "run_game.py")]
++        won = subprocess.run(command + ["solutions/crib_search.py", "--trials", "3"], cwd=ROOT,
++                             capture_output=True, text=True, timeout=120)
++        self.assertEqual(won.returncode, 0, won.stderr)
++        self.assertIn("3/3 wins", won.stdout)
++        self.assertIn("1/16,224", won.stdout)
++        lost = subprocess.run(command + ["--solution", "starters/recover.py", "--trials", "3"], cwd=ROOT,
++                              capture_output=True, text=True, timeout=120)
++        self.assertEqual(lost.returncode, 0, lost.stderr)
++        self.assertIn("0/3 wins", lost.stdout)
++        too_many = subprocess.run(command + ["--trials", "21"], cwd=ROOT, capture_output=True, text=True, timeout=120)
++        self.assertNotEqual(too_many.returncode, 0)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/scripts/check-challenge-mutations.mjs b/scripts/check-challenge-mutations.mjs
+index 4896f47..e717442 100644
+--- a/scripts/check-challenge-mutations.mjs
++++ b/scripts/check-challenge-mutations.mjs
+@@ -23,6 +23,13 @@ const owners = {
+   'four-byte result accepted': 'rejects wrong positions, malformed returns and invalid bytes with their actual cause',
+   'position byte twenty-six accepted': 'rejects wrong positions, malformed returns and invalid bytes with their actual cause',
+   'two-byte platform position accepted': 'rejects invalid platform samples before exposing an oracle',
++  'Python list accepted as positions': 'refuses a Python list as positions, in the oracle call and in the answer, as the kit does',
++  'third info call allowed': 'allows two info calls and ends the game on the third',
++  'info discloses the secret positions': 'discloses only the public settings, ciphertext and crib in info()',
++  'middle start E can be drawn': 'pins the bounded position space, crib width and one-query budget',
++  'secret draw is not random': 'draws a fresh secret start position and message for every game',
++  'one message for every game': 'draws a fresh secret start position and message for every game',
++  'wrong answer told it is exact': 'explains each result in its own words',
+ };
+ 
+ const mutations = [
+@@ -35,6 +42,13 @@ const mutations = [
+   ['four-byte result accepted', "const positions = readBytes(raw, where, { exact: 3 });", "const positions = readBytes(raw, where, { min: 3, max: 4 });"],
+   ['position byte twenty-six accepted', 'if (position > 25)', 'if (position > 26)'],
+   ['two-byte platform position accepted', 'if (positions.length !== 3 ||', 'if (positions.length !== 2 ||'],
++  ['Python list accepted as positions', '  if (!(raw instanceof Uint8Array)) {', '  if (false) {'],
++  ['third info call allowed', '    publicLimit: 2,', '    publicLimit: 3,'],
++  ['info discloses the secret positions', '          crib_offset: CHALLENGE_CRIB_OFFSET,', '          crib_offset: CHALLENGE_CRIB_OFFSET, start: [...positions],'],
++  ['middle start E can be drawn', '  0, 1, 2, 3, 6, 7,', '  0, 1, 2, 3, 4, 6, 7,'],
++  ['secret draw is not random', '  do crypto.getRandomValues(draw); while (draw[0] >= ceiling);', '  draw[0] = ceiling - limit;'],
++  ['one message for every game', '  corpusIndex: () => randomBelow(CHALLENGE_CORPUS.length),', '  corpusIndex: () => 0,'],
++  ['wrong answer told it is exact', '          : exact && !confirmed', '          : !confirmed'],
+ ];
+ 
+ function run(command, args) {
+diff --git a/src/challenge/position-recovery.test.ts b/src/challenge/position-recovery.test.ts
+index af53f69..35e429a 100644
+--- a/src/challenge/position-recovery.test.ts
++++ b/src/challenge/position-recovery.test.ts
+@@ -7,7 +7,9 @@ import {
+   CHALLENGE_CRIB_LENGTH,
+   CHALLENGE_POSITION_SPACE,
+   CHALLENGE_QUERY_BUDGET,
++  CHALLENGE_TIME_LIMIT_SECONDS,
+   createPositionRecoveryChallenge,
++  webPlatform,
+   type PositionRecoveryPlatform,
+ } from './position-recovery';
+ import { Machine } from '../enigma/machine';
+@@ -116,4 +118,124 @@ describe('Enigma Forge position-recovery Challenge contract', () => {
+     expect(() => createPositionRecoveryChallenge(platform([0, 5, 0]))).toThrow(/invalid three-byte/);
+     expect(() => createPositionRecoveryChallenge(platform([0, 0, 0], 4))).toThrow(/invalid corpus index/);
+   });
++
++  it('refuses a Python list as positions, in the oracle call and in the answer, as the kit does', async () => {
++    const answer = [...fixture.positions];
++    const game = createPositionRecoveryChallenge(platform());
++    expect(() => game.parseResult(answer)).toThrow(/recover\(oracle\) must be a byte array of 3 bytes, written in Python as bytes\(\[left, middle, right\]\).*It is a list\./);
++    await expect(game.oracles.decrypt_window(answer)).rejects.toThrow(/oracle\.decrypt_window\(positions\) must be a byte array of 3 bytes.*It is a list\./);
++    await expect(game.oracles.info(undefined)).rejects.toThrow(/ended/);
++    expect(() => game.parseResult('HCT')).toThrow(/It is a text\./);
++    expect(() => game.parseResult(7)).toThrow(/It is a number\./);
++    expect(() => game.parseResult(null)).toThrow(/It is None\./);
++    expect(() => game.parseResult({ left: 7 })).toThrow(/It is a dict\./);
++  });
++
++  it('allows two info calls and ends the game on the third', async () => {
++    const game = createPositionRecoveryChallenge(platform());
++    await game.oracles.info(undefined);
++    await game.oracles.info(undefined);
++    await expect(game.oracles.info(undefined)).rejects.toThrow(/at most 2 calls/);
++    await expect(game.oracles.decrypt_window(Uint8Array.from(fixture.positions))).rejects.toThrow(/ended/);
++  });
++
++  it('discloses only the public settings, ciphertext and crib in info()', async () => {
++    const game = createPositionRecoveryChallenge(platform());
++    expect(await game.oracles.info(undefined)).toEqual({
++      rotor_order: ['I', 'II', 'III'],
++      ring_settings: [0, 0, 0],
++      reflector: 'B',
++      plugboard: [],
++      ciphertext: fixture.ciphertext,
++      crib: fixture.crib,
++      crib_offset: 0,
++      position_width: 3,
++      alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
++      query_budget: 1,
++    });
++    expect(CHALLENGE_TIME_LIMIT_SECONDS).toBe(4);
++  });
++
++  it('draws a fresh secret start position and message for every game', async () => {
++    const lefts = new Set<number>();
++    const middles = new Set<number>();
++    const rights = new Set<number>();
++    const messages = new Set<number>();
++    for (let draw = 0; draw < 3000; draw += 1) {
++      const [left, middle, right] = webPlatform.positions();
++      lefts.add(left);
++      middles.add(middle);
++      rights.add(right);
++      messages.add(webPlatform.corpusIndex());
++    }
++    expect(lefts.size).toBe(26);
++    expect(rights.size).toBe(26);
++    expect([...middles].sort((a, b) => a - b)).toEqual([...CHALLENGE_ALLOWED_MIDDLE_POSITIONS]);
++    expect(messages.size).toBe(CHALLENGE_CORPUS.length);
++
++    const ciphertexts = new Set<string>();
++    const cribs = new Set<string>();
++    for (let game = 0; game < 200; game += 1) {
++      const info = (await createPositionRecoveryChallenge().oracles.info(undefined)) as { ciphertext: string; crib: string };
++      ciphertexts.add(info.ciphertext);
++      cribs.add(info.crib);
++    }
++    // 200 draws from 16,224 x 4 games: a repeat is possible but rare.
++    expect(ciphertexts.size).toBeGreaterThan(190);
++    expect(cribs.size).toBe(CHALLENGE_CORPUS.length);
++  }, 60_000);
++
++  it('explains each result in its own words', async () => {
++    const answer = Uint8Array.from(fixture.positions);
++    const won = createPositionRecoveryChallenge(platform());
++    await won.oracles.decrypt_window(answer);
++    const win = await won.finish(won.parseResult(answer));
++    expect(win.title).toBe('Rotor positions recovered');
++    expect(win.detail).toMatch(/^Your three bytes are the secret left, middle and right start positions\./);
++
++    const unconfirmed = createPositionRecoveryChallenge(platform());
++    await unconfirmed.oracles.decrypt_window(Uint8Array.of(0, 0, 0));
++    const unchecked = await unconfirmed.finish(unconfirmed.parseResult(answer));
++    expect(unchecked.title).toBe('Candidate positions rejected');
++    expect(unchecked.detail).toMatch(/your one decrypt_window call did not use these same bytes/);
++
++    const wrong = createPositionRecoveryChallenge(platform());
++    await wrong.oracles.decrypt_window(Uint8Array.of(7, 2, 18));
++    const miss = await wrong.finish(wrong.parseResult(Uint8Array.of(7, 2, 18)));
++    expect(miss.title).toBe('Candidate positions rejected');
++    expect(miss.detail).toMatch(/^Your three bytes are not the secret start positions/);
++    expect(miss.record).toMatchObject({ exact_position_match: false, confirmed_crib: false, full_decrypt_matches: false });
++  });
++
++  it('excludes middle starts E and F because 650 pairs of start positions give the same ciphertext', () => {
++    const machine = (positions: number[]) => new Machine({
++      rotorOrder: ['I', 'II', 'III'], ringSettings: [0, 0, 0], positions, reflector: 'B', plugboard: [],
++    });
++    // A E B and B F B: the same ciphertext (checked with the independent py-enigma package).
++    expect(machine([0, 4, 1]).encrypt(fixture.plaintext)).toBe('ICIXWVIYDSKKKMDLESCTWNAJL');
++    expect(machine([1, 5, 1]).encrypt(fixture.plaintext)).toBe('ICIXWVIYDSKKKMDLESCTWNAJL');
++    expect(machine([0, 4, 21]).encrypt(fixture.plaintext)).not.toBe(machine([1, 5, 21]).encrypt(fixture.plaintext));
++
++    const seen = new Map<string, number[][]>();
++    for (let start = 0; start < 26 ** 3; start += 1) {
++      const positions = [Math.floor(start / 676), Math.floor(start / 26) % 26, start % 26];
++      const stepped = machine(positions);
++      stepped.advance();
++      const key = stepped.getPositions().join(',');
++      seen.set(key, [...(seen.get(key) ?? []), positions]);
++    }
++    const pairs = [...seen.values()].filter((starts) => starts.length > 1);
++    expect(pairs).toHaveLength(650);
++    for (const starts of pairs) {
++      expect(starts).toHaveLength(2);
++      expect(starts.map((start) => start[1]).sort()).toEqual([4, 5]);
++    }
++    const eligible = [...seen.values()].flat().filter((start) => CHALLENGE_ALLOWED_MIDDLE_POSITIONS.includes(start[1] as never));
++    expect(eligible).toHaveLength(CHALLENGE_POSITION_SPACE);
++    expect(new Set(eligible.map((start) => {
++      const stepped = machine(start);
++      stepped.advance();
++      return stepped.getPositions().join(',');
++    })).size).toBe(CHALLENGE_POSITION_SPACE);
++  }, 120_000);
+ });
+diff --git a/src/challenge/position-recovery.ts b/src/challenge/position-recovery.ts
+index 1a5e380..fc28f83 100644
+--- a/src/challenge/position-recovery.ts
++++ b/src/challenge/position-recovery.ts
+@@ -23,6 +23,8 @@ export const CHALLENGE_CORPUS = [
+ ] as const;
+ 
+ export const CHALLENGE_CRIB_LENGTH = 18;
++/** The shared Python runner stops a game after 4,000 ms; the kit uses the same limit. */
++export const CHALLENGE_TIME_LIMIT_SECONDS = 4;
+ 
+ const PUBLIC_SETTINGS = {
+   rotorOrder: ['I', 'II', 'III'],
+@@ -43,7 +45,8 @@ function randomBelow(limit: number): number {
+   return draw[0] % limit;
+ }
+ 
+-const webPlatform: PositionRecoveryPlatform = {
++/** The page's secret draws: crypto.getRandomValues with rejection sampling. */
++export const webPlatform: PositionRecoveryPlatform = {
+   positions: () => Uint8Array.of(
+     randomBelow(26),
+     CHALLENGE_ALLOWED_MIDDLE_POSITIONS[randomBelow(CHALLENGE_ALLOWED_MIDDLE_POSITIONS.length)],
+@@ -62,7 +65,21 @@ function settings(positions: Uint8Array): MachineSettings {
+   };
+ }
+ 
++function describeValue(raw: unknown): string {
++  if (Array.isArray(raw)) return 'a list';
++  if (typeof raw === 'string') return 'a text';
++  if (raw === null || raw === undefined) return 'None';
++  if (typeof raw === 'number') return 'a number';
++  if (typeof raw === 'boolean') return 'True or False';
++  return 'a dict';
++}
++
++/** Only bytes count as positions, on the page and in the kit alike. A Python
++ * list arrives here as an array, which readBytes alone would accept. */
+ function parsePositions(raw: unknown, where: string): Uint8Array {
++  if (!(raw instanceof Uint8Array)) {
++    throw new Error(`${where} must be a byte array of 3 bytes, written in Python as bytes([left, middle, right]), for example bytes([7, 2, 19]). It is ${describeValue(raw)}.`);
++  }
+   const positions = readBytes(raw, where, { exact: 3 });
+   positions.forEach((position, index) => {
+     if (position > 25) throw new Error(`${where}: byte ${index} must be a rotor position from 0 through 25.`);
+@@ -141,10 +158,10 @@ export function createPositionRecoveryChallenge(
+         won,
+         title: won ? 'Rotor positions recovered' : 'Candidate positions rejected',
+         detail: won
+-          ? 'The three returned bytes are the fresh left, middle and right start positions, and the authoritative Enigma path confirmed the crib and full ciphertext.'
++          ? 'Your three bytes are the secret left, middle and right start positions. Your decrypt_window call with these bytes gave the crib, and the whole ciphertext decrypts to the message.'
+           : exact && !confirmed
+-            ? 'The positions are exact, but this program did not confirm them through oracle.decrypt_window in this trial.'
+-            : 'The returned positions do not reproduce this trial’s crib and full plaintext under the public settings.',
++            ? 'Your three bytes are the secret start positions, but your one decrypt_window call did not use these same bytes. Call decrypt_window with your answer before you return it.'
++            : 'Your three bytes are not the secret start positions: they do not decrypt this game’s ciphertext to its message.',
+         record: {
+           exact_position_match: exact,
+           confirmed_crib: confirmed,
+diff --git a/src/main.ts b/src/main.ts
+index 9657811..d28fe96 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -97,7 +97,7 @@ const challengeShell = el('section', {
+   tabindex: '0',
+ }, [
+   el('h2', { id: 'challenge-shell-title' }, ['Challenge']),
+-  el('p', { class: 'challenge-loading' }, ['The shared Python workspace loads when you open this section.']),
++  el('p', { class: 'challenge-loading' }, ['The Python workspace loads when this section comes near the screen.']),
+ ]);
+ 
+ panels = [controls, machine, path, flaw, brk, comparison, limits, appendix];
+@@ -126,19 +126,38 @@ function mountChallenge(): Promise<void> {
+   challengeMount = import('./student-challenge').then(({ mountEnigmaForgeChallenge }) => {
+     challengeShell.replaceChildren();
+     mountEnigmaForgeChallenge(challengeShell);
++  }, (error: unknown) => {
++    // A failed download must not leave the section silently empty; the next attempt tries again.
++    challengeMount = undefined;
++    challengeShell.querySelector('.challenge-load-error')?.remove();
++    challengeShell.append(el('p', { class: 'challenge-load-error', role: 'alert' }, [
++      'The Challenge could not be loaded. Check your connection, then reload the page or open the Challenge link again.',
++    ]));
++    throw error;
+   });
+   return challengeMount;
+ }
+ 
++// The panel loads when the Challenge, or any block after it (Further reading, the verse), comes
++// near the screen: an observer only reports changes, so a reader who jumps past the Challenge
++// would otherwise never get it.
++const nearChallenge = new IntersectionObserver((entries) => {
++  if (!entries.some((entry) => entry.isIntersecting)) return;
++  nearChallenge.disconnect();
++  void mountChallenge().catch(() => undefined);
++}, { rootMargin: '600px' });
++nearChallenge.observe(challengeShell);
++for (let block = app.nextElementSibling; block; block = block.nextElementSibling) nearChallenge.observe(block);
++
+ function routeChallengeHash(): void {
+   const legacy = location.hash === '#student-adversary' || location.hash === '#attack-challenge';
+   if (legacy) history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+   if (legacy || location.hash === '#challenge' || location.hash.startsWith('#share=')) {
+-    void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }));
++    void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }), () => challengeShell.scrollIntoView({ block: 'start' }));
+   }
+ }
+ 
+-challengeCallout.querySelector('a')?.addEventListener('click', () => { void mountChallenge(); });
++challengeCallout.querySelector('a')?.addEventListener('click', () => { void mountChallenge().catch(() => undefined); });
+ window.addEventListener('hashchange', routeChallengeHash);
+ 
+ // A scenario in the URL hash reproduces a shared state on load.
+diff --git a/src/python-kit.test.ts b/src/python-kit.test.ts
+new file mode 100644
+index 0000000..cdcf2d6
+--- /dev/null
++++ b/src/python-kit.test.ts
+@@ -0,0 +1,51 @@
++import { spawnSync } from 'node:child_process';
++import { readFileSync } from 'node:fs';
++import { resolve } from 'node:path';
++import { describe, expect, it } from 'vitest';
++
++import { PYTHON_CRIB_SEARCH, PYTHON_STARTER } from './student-challenge';
++import {
++  CHALLENGE_ALLOWED_MIDDLE_POSITIONS,
++  CHALLENGE_CORPUS,
++  CHALLENGE_CRIB_LENGTH,
++  CHALLENGE_CRIB_OFFSET,
++  CHALLENGE_QUERY_BUDGET,
++  CHALLENGE_TIME_LIMIT_SECONDS,
++} from './challenge/position-recovery';
++
++const kit = resolve('python');
++const read = (path: string): string => readFileSync(resolve(kit, path), 'utf8');
++
++// The kit's tests need Python 3.10 or newer. Where that is missing, the last test is reported as skipped.
++const python = spawnSync('python3', ['-c', 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'], { encoding: 'utf8' });
++const pythonReady = !python.error && python.status === 0;
++
++describe('take-home Python kit', () => {
++  it('ships the same starter and worked solution as the page', () => {
++    expect(read('starters/recover.py')).toBe(PYTHON_STARTER);
++    expect(read('solutions/crib_search.py')).toBe(PYTHON_CRIB_SEARCH);
++    expect(PYTHON_STARTER).toMatch(/^def recover\(oracle\) -> bytes:/);
++    expect(PYTHON_STARTER).toContain('# TODO');
++  });
++
++  it('states the same rules as the page game', () => {
++    const oracle = read('oracle.py');
++    expect(oracle).toContain(`QUERY_BUDGET = ${CHALLENGE_QUERY_BUDGET}\n`);
++    expect(oracle).toContain('PUBLIC_LIMIT = 2\n');
++    expect(oracle).toContain(`CRIB_OFFSET = ${CHALLENGE_CRIB_OFFSET}\n`);
++    expect(oracle).toContain(`CRIB_LENGTH = ${CHALLENGE_CRIB_LENGTH}\n`);
++    expect(oracle).toContain('if position not in (4, 5))');
++    expect((CHALLENGE_ALLOWED_MIDDLE_POSITIONS as readonly number[]).filter((position) => position === 4 || position === 5)).toEqual([]);
++    for (const message of CHALLENGE_CORPUS) expect(oracle).toContain(`"${message}",`);
++    expect(read('run_game.py')).toContain(`TIME_LIMIT = ${CHALLENGE_TIME_LIMIT_SECONDS}.0 `);
++  });
++
++  it.skipIf(!pythonReady)('passes its own tests (python -m unittest)', () => {
++    const run = spawnSync('python3', ['-B', '-m', 'unittest', 'discover', '-s', 'tests'], {
++      cwd: kit, encoding: 'utf8', timeout: 240_000, env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
++    });
++    const summary = run.stderr.trim().split('\n').slice(-3).join(' | ');
++    console.log(`python kit: ${summary}`);
++    expect(run.status, run.stderr.slice(-3000)).toBe(0);
++  }, 300_000);
++});
+diff --git a/src/reading.ts b/src/reading.ts
+index c99cd53..addb533 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -76,11 +76,11 @@ export const READING_DATA = {
+     challenge: [
+       {
+         paper: 'weaknesses',
+-        why: 'The self-encryption prohibition supplies the safe crib-position rejection rule; reciprocity alone is not used as that filter.',
++        why: 'It names self-coding (no letter encrypts to itself) and reciprocal coding as the main technical weaknesses of Enigma. Reciprocal coding is why your program can decrypt by running the ciphertext through the same machine from a guessed start position.',
+       },
+       {
+         paper: 'modern',
+-        why: 'The experimental method motivates stating the known settings, bounded start-position space and exact acceptance rule instead of claiming a general Enigma break.',
++        why: 'It improves a computer attack on real Enigma messages that has no crib (ciphertext only) and searches plugboard settings by hill climbing. In this game only the start position is unknown, and you have a crib.',
+       },
+     ],
+   },
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index d97a2a7..0855d58 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -8,7 +8,9 @@ import {
+ import starter from '../python/starters/recover.py?raw';
+ import solution from '../python/solutions/crib_search.py?raw';
+ import {
++  CHALLENGE_CRIB_LENGTH,
+   CHALLENGE_POSITION_SPACE,
++  CHALLENGE_TIME_LIMIT_SECONDS,
+   createPositionRecoveryChallenge,
+ } from './challenge/position-recovery';
+ import { withReading } from './reading';
+@@ -20,41 +22,41 @@ const blindChance = `1/${CHALLENGE_POSITION_SPACE.toLocaleString('en-US')}`;
+ 
+ const exercise: StudentExercise<Uint8Array> = {
+   id: 'enigma-forge-position-recovery',
+-  label: 'Recover the three start positions',
++  label: 'Recover the start position',
+   description:
+-    'Search the disclosed Enigma I start-position space, use the known plaintext window to select a candidate, and confirm it with the authoritative machine oracle.',
++    'Try every start position, use the crib to find the right one, and check it once with decrypt_window.',
+   inputHint:
+-    'Return exactly three bytes in left, middle, right order. Each byte is an integer from 0 for A through 25 for Z.',
++    'Return bytes([left, middle, right]): three numbers, each from 0 (A) to 25 (Z). For example, bytes([7, 2, 19]) means H C T.',
+   apiHint:
+-    'def recover(oracle) calls info() for the public settings, ciphertext, crib and offset; it may call decrypt_window(positions) once, then returns exactly three position bytes.',
++    `info() returns the public settings, the ciphertext and the ${CHALLENGE_CRIB_LENGTH}-letter crib. decrypt_window(positions) takes three bytes, decrypts the ciphertext from those start positions and returns its first ${CHALLENGE_CRIB_LENGTH} letters. You may call decrypt_window once and info() at most twice.`,
+   metric: {
+     kind: 'recovery',
+     explanation:
+-      `Recovery success is the fraction of fresh messages and uniformly sampled eligible start positions recovered exactly. The game excludes middle starts E and F because those pre-step states can converge; a blind eligible guess succeeds with probability ${blindChance}. Exhaustive search with the declared crib should recover every sampled trial.`,
++      `Success rate: the share of games in which your program returned the exact secret start position and checked it with decrypt_window. The middle rotor never starts at E or F, so there are 26 × 24 × 26 = ${CHALLENGE_POSITION_SPACE.toLocaleString('en-US')} possible secret start positions, and a blind guess wins a game with probability ${blindChance}. A search over all start positions with the crib should win every game.`,
+   },
+   card: withReading('challenge', {
+     construction:
+-      'Enigma I with public rotors I–II–III, ring AAA, reflector B and no plugboard; each trial samples a fresh eligible three-letter start position and a message from the pinned teaching corpus',
++      'Enigma I with rotors I, II, III (left to right), ring settings A A A, reflector B and no plugboard. Each game picks a fresh secret start position and one of four fixed German messages.',
+     game:
+-      'Use the public ciphertext and eighteen-letter crib to recover the exact left, middle and right start positions.',
++      `Use the ciphertext and the ${CHALLENGE_CRIB_LENGTH}-letter crib (the first ${CHALLENGE_CRIB_LENGTH} letters of the message) to find the exact left, middle and right start positions.`,
+     budget:
+-      'Two public info calls and one counted decrypt_window call. Local computation over all 17,576 candidates is unrestricted; the sampled middle start is not E or F so the exact pre-step state is identifiable.',
++      `info() at most twice and decrypt_window() once per game. Your own computation has no limit on calls: your program may try all 26 × 26 × 26 = 17,576 start positions itself, within ${CHALLENGE_TIME_LIMIT_SECONDS} seconds per game.`,
+     predict:
+-      `The reference search predicts exact recovery on every declared trial. A blind return has probability ${blindChance}.`,
++      `How many of 10 games will a search over all start positions win? How likely is a blind guess to win one game? (There are ${CHALLENGE_POSITION_SPACE.toLocaleString('en-US')} possible secret start positions.)`,
+   }),
+   starter: 'async function attack(_oracle) { return new Uint8Array([0, 0, 0]); }',
+   python: {
+     starter,
+     apiHint:
+-      'def recover(oracle) -> bytes returns exactly three bytes, each from 0 through 25, ordered left, middle, right.',
++      'def recover(oracle) -> bytes must return bytes([left, middle, right]), each number from 0 (A) to 25 (Z). A list such as [7, 2, 19] is not accepted.',
+   },
+   worked: {
+     source: 'async function attack(_oracle) { return new Uint8Array([0, 0, 0]); }',
+     pythonSource: solution,
+-    title: 'Enumerate the public start-position space',
+-    prediction: 'The first candidate whose local decryption contains the declared crib is confirmed once by the authoritative oracle.',
++    title: 'Try every start position against the crib',
++    prediction: 'It wins every game: only the secret start position turns the ciphertext back into the crib, and the program checks that one start position with decrypt_window.',
+     explanation:
+-      'The solution independently implements the public Enigma transformations, tests all 26³ start positions against the crib, and spends its single oracle call only on the surviving candidate. The checker then re-decrypts the entire ciphertext with the lab’s existing machine. This is a bounded toy setting with fixed public configuration, not a claim that every Enigma message is this easy to recover.',
++      `The rotor order, ring settings, reflector and plugboard are public, so the only secret is the start position: 17,576 possibilities. The program decrypts the start of the ciphertext from each one and keeps the one that gives the crib. Most wrong start positions already fail on the first letter, so the search takes well under a second. With ${CHALLENGE_CRIB_LENGTH} letters, in practice only the secret start position gives the whole crib. The game then decrypts the whole ciphertext again with the lab’s own Enigma code. In real use, the rotor order, ring settings and plugboard were secret too, so the search was very much larger; The Break above shows how a crib helped there. This game is a small, fixed case, not a break of every Enigma setting.`,
+   },
+   createGame: () => createPositionRecoveryChallenge(),
+ };
+@@ -68,26 +70,27 @@ export function mountEnigmaForgeChallenge(panel: HTMLElement): StudentWorkspace
+     level: 'Beginner',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Recover the fresh three-letter Enigma start position from a ciphertext and known plaintext window.',
++    goal: 'Find the secret start position of the three Enigma rotors from a ciphertext and a crib.',
+     intro:
+-      'A crib gives you a small piece of expected plaintext, while the daily machine configuration is already public in this exercise. Your program searches the remaining start positions and measures whether it recovers the fresh one exactly. The result demonstrates a bounded known-plaintext search, not a universal break of every Enigma configuration.',
++      `In this game, everything about the Enigma machine is public except where its three rotors start. You get a ciphertext and the first ${CHALLENGE_CRIB_LENGTH} letters of its message, called a crib (known plaintext). Your program tries the possible start positions and keeps the one that turns the ciphertext back into the crib. This shows a search with known plaintext in one small, fixed setting; it does not break every Enigma setting.`,
+     rules:
+-      'Each trial uniformly samples fresh left and right starts plus a middle start other than E or F, then selects a message from the pinned teaching corpus. E/F are excluded because Enigma’s pre-keypress step makes 650 pairs of full-space states converge, so ciphertext cannot identify which pre-step member was used. info() exposes the fixed rotor order, rings, reflector, empty plugboard, ciphertext, crib and offset. decrypt_window(positions) accepts exactly three bytes from 0 through 25 and may be called once. A win requires exact position equality, a matching crib from that oracle call and a full re-decryption through the authoritative browser Machine. Invalid calls, malformed returns, exceptions and timeouts fail closed.',
++      `Each game picks a fresh secret start position at random and one of four fixed messages. info() gives the public settings (rotors I, II, III, ring settings A A A, reflector B, no plugboard), the ciphertext and the crib, which starts at the first letter. decrypt_window(positions) takes three bytes, decrypts the ciphertext from those start positions and returns its first ${CHALLENGE_CRIB_LENGTH} letters. You may call it once. You win when the three bytes you return are the secret start positions and your one decrypt_window call used the same three bytes. A second decrypt_window call, a third info() call, a value that is not three bytes from 0 to 25, an error in your program or a game longer than ${CHALLENGE_TIME_LIMIT_SECONDS} seconds stops the run with an error, never a win. The secret middle rotor never starts at E or F. The rotors move once before the first letter, so some pairs of start positions give exactly the same ciphertext: for example A E B and B F B. No program could tell such a pair apart, so the game never uses them.`,
+     runtimeHint:
+-      'Every trial receives a fresh Python namespace, message and start position. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
++      `Every game starts your program fresh, with a new message and a new secret start position. Python runs in a separate worker. A game that takes longer than ${CHALLENGE_TIME_LIMIT_SECONDS} seconds is stopped, and the next Run starts clean.`,
+     traceHint:
+-      'The transcript contains the public settings, ciphertext, crib and the candidate confirmation. It does not expose the sampled start positions unless your program recovers them.',
++      'The last completed game shows the calls your program made: the public values from info() and the input and output of your decrypt_window call. The game itself never shows the secret start position.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Predict the blind baseline for the declared eligible rotor positions.',
+-        'Reproduce the public Enigma stepping and signal path in Python.',
+-        'Use the crib to search all start positions, then confirm one survivor.',
+-        'Keep the conclusion scoped to this fixed, no-plugboard teaching game.',
++        `Predict: how likely is a blind guess to win one game? There are ${CHALLENGE_POSITION_SPACE.toLocaleString('en-US')} possible secret start positions.`,
++        'Read the enigma() function in the starter. Check that decrypting with the right start position gives the message back.',
++        'Write the search: try every start position and keep the one whose decryption begins with the crib. Check it once with decrypt_window.',
++        'Run 10 to 20 games and compare the success rate with your prediction.',
++        'Discuss: which settings does this game make public that a real Enigma operator kept secret?',
+       ],
+       handIn:
+-        'Submit your Python program, completed run identifier, successes and Wilson interval, plus one sentence naming a condition this game fixes in advance.',
++        'Hand in your Python program, the file from Export experiment JSON, the number of wins with the Wilson interval shown on the page, and one sentence that names a setting this game makes public.',
+     },
+     defaultTrials: 10,
+     maxTrials: 20,
+-- 
+2.43.0
+

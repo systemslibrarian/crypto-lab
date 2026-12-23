@@ -1,0 +1,813 @@
+From fd99c992c19b6f41a2779438ce00fe3be677fbdd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:05:32 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (metadata, title, year and first author checked on OpenAlex;
+abstracts read there):
+- 10.1109/sp63933.2026.00120 - Cheval, Jacomme, Richards, IEEE S&P 2026:
+  three attacks that weakened or broke Signal's forward secrecy, two in the
+  implementation, with partial results for PQXDH composition (attack).
+- 10.1109/csf.2016.19 - Cohn-Gordon, Cremers, Garratt, CSF 2016: the
+  definition of post-compromise security that the reduced ratchet exhibit
+  tests (origin of the notion; the catalog row drops the title's "On").
+- No DOI: Bhargavan, Jacomme, Kiefer, Schmidt, USENIX Security 2024 (catalog
+  CL1527, OpenAlex W4403362997): formal ProVerif/CryptoVerif analysis of
+  PQXDH that found flaws in the specification (analysis and attacks); linked
+  to its official USENIX page.
+
+No entry removed; the five existing specification entries are unchanged.
+
+One format: scripts/reading-sync.mjs is the standard copy; src/related.json
+(X3DH Wire, Ratchet Wire, KEM Trap, Hybrid Wire, Harvest Vault, PQ TLS
+Handshake) feeds the new generated Related demos block in README.md and
+index.html. The README's hand-written Related Demos list held no labs: its
+three Signal specification links move to Real-World Usage, its Crypto Lab
+link was already in the suite line, which now ends the README after
+Further reading and Related demos. docs/doi-verification.json has a record
+for each new DOI and an otherReferences entry for the USENIX paper.
+
+Tests: no test pins the reading list. Run: npm run reading:check (8
+entries, 6 related labs), npm run build.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 43 ++++++++++++++------
+ docs/doi-verification.json | 59 +++++++++++++++++++++++++++
+ index.html                 | 30 +++++++++++---
+ scripts/reading-sync.mjs   | 83 +++++++++++++++++++++++++++++---------
+ src/reading.json           | 27 +++++++++++++
+ src/related.json           |  8 ++++
+ 6 files changed, 212 insertions(+), 38 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 6e7aca4..ddd2ce4 100644
+--- a/README.md
++++ b/README.md
+@@ -51,6 +51,12 @@ Signal introduced PQXDH to resist harvest-now-decrypt-later attacks against asyn
+ 
+ Signal announced SPQR and the Triple Ratchet on 2025-10-02 to add post-quantum forward secrecy and post-compromise security after session setup.
+ 
++The specifications on either side of this handshake:
++
++- [Signal X3DH specification](https://signal.org/docs/specifications/x3dh/) — the classical handshake PQXDH extends.
++- [Signal Double Ratchet specification](https://signal.org/docs/specifications/doubleratchet/) — the post-handshake ratchet modeled here only at one reduced boundary.
++- [Signal Protocol and Post-Quantum Ratchets](https://signal.org/blog/spqr/) — where SPQR and the Triple Ratchet take the story next.
++
+ ## Research update — 15 November 2026
+ 
+ [Cheval, Jacomme and Richards, ePrint 2026/727](https://eprint.iacr.org/2026/727) (full version of an IEEE S&P 2026 paper, posted 14 April 2026) analysed the Double Ratchet composed with PQXDH in ProVerif and reported two forward-secrecy weaknesses in libsignal's handling of the PQXDH initial message, both of which they say Signal fixed in libsignal within a week of the report: a PQXDH initial message for a session with no one-time curve prekey could be replayed by mangling Alice's X25519 ephemeral public key with a small-order component, so Bob derived two sessions with the same SK (closed by a torsion-free key check); and an unconfirmed initial state holding Bob's signed-prekey private key could be committed to memory when the confirmation ciphertext was tried against other sessions (closed by no longer trying them). Both need a later compromise of stored state to matter — the authors stress the weak-state issue does not affect secrecy or authentication without one — and the replay hit sessions that had no one-time curve prekey and used the signed last-resort PQ prekey. The weak-state issue additionally requires the ML-KEM/Kyber component to be broken: the paper frames it, under the assumption that Kyber is insecure and X25519 is secure, as a loss of PQXDH's hybrid forward secrecy. Exhibit 4 here reuses that last-resort key but measures only the reuse itself; this single-session lab has no Sesame layer, no replay handling and no torsion-free check, so neither attack nor its fix is demonstrated, and the paper does not change what exhibits 1 and 2 show about a modeled curve break.
+@@ -89,13 +95,6 @@ is what the runtime coverage rule in `globalTeardown` reads. A narrowed run that
+ leaves that file out cannot answer the rule and says so rather than passing
+ quietly.
+ 
+-## Related Demos
+-
+-- [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) — the full browser-demo catalog.
+-- [Signal X3DH specification](https://signal.org/docs/specifications/x3dh/) — the classical handshake PQXDH extends.
+-- [Signal Double Ratchet specification](https://signal.org/docs/specifications/doubleratchet/) — the post-handshake ratchet modeled here only at one reduced boundary.
+-- [Signal Protocol and Post-Quantum Ratchets](https://signal.org/blog/spqr/) — where SPQR and the Triple Ratchet take the story next.
+-
+ ## Build & Verify
+ 
+ The repository has **51 executable tests**: 25 Vitest unit/correctness tests and 26 Playwright tests (2 accessibility, 8 claims, 12 per-marker, 4 verdict-coverage), plus one run-scoped coverage rule checked in `globalTeardown` rather than as a test.
+@@ -219,17 +218,16 @@ Primary sources: [PQXDH Revision 3](https://signal.org/docs/specifications/pqxdh
+ 
+ All operations run on the main browser thread for inspectability. A handshake performs four X25519 agreements per party, one ML-KEM-1024 encapsulation and decapsulation, two HKDF derivations, and one AES-GCM round trip. This is intentionally a single-session teaching workload, not a throughput benchmark; JavaScript timing is not constant-time and must not be treated as side-channel evidence.
+ 
+----
+-
+-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **PQXDH specification.** Ehren Kret, Rolfe Schmidt. The PQXDH Key Agreement Protocol. Revision 3, 2023-05-24. [Official specification](https://signal.org/docs/specifications/pqxdh/). Protocol reference; the lab separately documents its signature and KEM implementation choices.
++- **Formal analysis of PQXDH.** Karthikeyan Bhargavan, Charlie Jacomme, Franziskus Kiefer, Rolfe Schmidt. Formal verification of the PQXDH Post-Quantum key agreement protocol for end-to-end secure messaging. USENIX Security Symposium, 2024. [USENIX Security 2024 paper](https://www.usenix.org/conference/usenixsecurity24/presentation/bhargavan). Specifies PQXDH formally and checks with ProVerif and CryptoVerif whether it keeps X3DH’s guarantees and resists harvest-now-decrypt-later attacks, the threat behind this lab’s curve-break model; it found flaws in the specification that were fixed with the designers in an updated version.
++- **Forward-secrecy attacks on Signal’s ratchet and PQXDH setup.** Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&P), 2026. [doi:10.1109/sp63933.2026.00120](https://doi.org/10.1109/sp63933.2026.00120). Analyses the Double Ratchet, with partial results for its composition with PQXDH, and reports three attacks that weakened or broke forward secrecy, two of them in Signal’s implementation, all since fixed; this lab’s research update explains the two that touch the PQXDH initial message, including a replay in sessions that used the last-resort PQ prekey of the reuse exhibit.
++- **Post-compromise security, defined.** Katriel Cohn-Gordon, Cas Cremers, Luke Garratt. On Post-Compromise Security. IEEE Computer Security Foundations Symposium (CSF), 2016. [doi:10.1109/csf.2016.19](https://doi.org/10.1109/csf.2016.19). Gives the first definitions of security for a party whose secrets have already been compromised and shows when it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model.
+ - **X25519 primitive.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The function and encoding specification used by the handshake.
+ - **ML-KEM primitive.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The algorithm standard for the lab’s selected KEM instance.
+ - **HKDF primitive.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF used for the shared-secret derivation.
+@@ -238,3 +236,22 @@ All operations run on the main browser thread for inspectability. A handshake pe
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
++- [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/)
++- [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/)
++- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
++- [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/)
++- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 157b232..7573d1d 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -77,6 +77,42 @@
+       "editionNote": "January 2017 Informational IRTF RFC. The lab explicitly uses Ed25519 in place of the PQXDH Revision 3 XEdDSA choice; this reference does not erase that documented substitution.",
+       "catalogRowAtCheck": 43656,
+       "catalogIdentityStatus": "Previously verified exact-DOI catalog identity retained; the catalog was not independently re-reviewed in this batch."
++    },
++    {
++      "catalogId": "CL091",
++      "doi": "10.1109/sp63933.2026.00120",
++      "title": "Automated Formal Analysis of Signal's Double Ratchet: Attacks, Fixes and Security Proofs",
++      "authors": [
++        "Vincent Cheval",
++        "Charlie Jacomme",
++        "Jessica Richards"
++      ],
++      "year": 2026,
++      "venue": "IEEE Symposium on Security and Privacy (S&P)",
++      "pages": "1522-1538",
++      "citation": "Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal\u2019s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&P), 2026.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp63933.2026.00120",
++      "abstractChecked": "OpenAlex abstract read: first formal analysis of the whole Double Ratchet, partial results for its composition with PQXDH, three attacks that weakened or broke forward secrecy (two confirmed in the main implementation, one in the specification), all reported and fixed. Which two touch the PQXDH initial message is this lab's own research update, not a claim of the abstract.",
++      "catalogIdentityStatus": "Exact DOI, title, year and first author matched against Master Catalog row CL091 on 2026-12-23."
++    },
++    {
++      "catalogId": "EP2016-0221",
++      "doi": "10.1109/csf.2016.19",
++      "title": "On Post-compromise Security",
++      "authors": [
++        "Katriel Cohn-Gordon",
++        "Cas J. F. Cremers",
++        "Luke Garratt"
++      ],
++      "year": 2016,
++      "venue": "IEEE Computer Security Foundations Symposium (CSF)",
++      "pages": "164-178",
++      "citation": "Katriel Cohn-Gordon, Cas Cremers, Luke Garratt. On Post-Compromise Security. IEEE Computer Security Foundations Symposium (CSF), 2016.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/csf.2016.19",
++      "abstractChecked": "OpenAlex abstract read: first informal and formal definitions of post-compromise security for communication with a party whose secrets are already compromised, with constructions and insights on how it can and cannot be achieved. The link to the reduced ratchet exhibit is this lab's own.",
++      "catalogIdentityStatus": "Exact DOI, year and first author matched against Master Catalog row EP2016-0221 on 2026-12-23. The catalog title is 'Post-Compromise Security'; OpenAlex and the ePrint (2016/221) give 'On Post-Compromise Security', which the citation uses."
+     }
+   ],
+   "otherReferences": [
+@@ -100,6 +136,29 @@
+       "version": 3,
+       "catalogRowAtCheck": 43947,
+       "lastUpdated": "2024-01-23"
++    },
++    {
++      "label": "Formal analysis of PQXDH",
++      "citation": "Karthikeyan Bhargavan, Charlie Jacomme, Franziskus Kiefer, Rolfe Schmidt. Formal verification of the PQXDH Post-Quantum key agreement protocol for end-to-end secure messaging. USENIX Security Symposium, 2024.",
++      "doi": null,
++      "catalogId": "CL1527",
++      "checkedUtc": "2026-12-23",
++      "officialSource": "https://www.usenix.org/conference/usenixsecurity24/presentation/bhargavan",
++      "linkLabel": "USENIX Security 2024 paper",
++      "noDoiReason": "USENIX Security proceedings papers carry no DOI; OpenAlex W4403362997 lists this paper without one, so the link is the official USENIX page.",
++      "title": "Formal verification of the PQXDH Post-Quantum key agreement protocol for end-to-end secure messaging",
++      "authors": [
++        "Karthikeyan Bhargavan",
++        "Charlie Jacomme",
++        "Franziskus Kiefer",
++        "Rolfe Schmidt"
++      ],
++      "year": 2024,
++      "venue": "USENIX Security Symposium",
++      "pages": "469-486",
++      "metadataSource": "https://api.openalex.org/works/W4403362997",
++      "abstractChecked": "OpenAlex abstract read: formal specification of PQXDH analysed with ProVerif and CryptoVerif for X3DH's guarantees, post-quantum forward secrecy against harvest-now-decrypt-later attacks and deployment alongside X3DH; several flaws found in the specification, none exploitable in the Signal application, and an updated specification developed with the designers.",
++      "catalogIdentityStatus": "Title, year and first author matched against Master Catalog row CL1527 (no DOI) on 2026-12-23."
+     }
+   ],
+   "enrichmentScope": "Add directly relevant implementation references for existing message encryption and signature verification; preserve prior citations, protocol implementation choices and rollout acceptance states."
+diff --git a/index.html b/index.html
+index eab64e3..a8ef5d6 100644
+--- a/index.html
++++ b/index.html
+@@ -45,17 +45,35 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>PQXDH specification.</strong> Ehren Kret, Rolfe Schmidt. The PQXDH Key Agreement Protocol. Revision 3, 2023-05-24. <a href="https://signal.org/docs/specifications/pqxdh/" target="_blank" rel="noopener noreferrer">Official specification</a>. Protocol reference; the lab separately documents its signature and KEM implementation choices.</li>
+-      <li role="listitem"><strong>X25519 primitive.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The function and encoding specification used by the handshake.</li>
+-      <li role="listitem"><strong>ML-KEM primitive.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The algorithm standard for the lab’s selected KEM instance.</li>
+-      <li role="listitem"><strong>HKDF primitive.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand KDF used for the shared-secret derivation.</li>
+-      <li role="listitem"><strong>Ed25519 prekey signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The signature specification for this lab’s Ed25519 prekey checks. Its documented Ed25519 substitution for PQXDH Revision 3’s XEdDSA remains a teaching-model difference.</li>
++      <li><strong>PQXDH specification.</strong> Ehren Kret, Rolfe Schmidt. The PQXDH Key Agreement Protocol. Revision 3, 2023-05-24. <a href="https://signal.org/docs/specifications/pqxdh/" target="_blank" rel="noopener noreferrer">Official specification</a>. Protocol reference; the lab separately documents its signature and KEM implementation choices.</li>
++      <li><strong>Formal analysis of PQXDH.</strong> Karthikeyan Bhargavan, Charlie Jacomme, Franziskus Kiefer, Rolfe Schmidt. Formal verification of the PQXDH Post-Quantum key agreement protocol for end-to-end secure messaging. USENIX Security Symposium, 2024. <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/bhargavan" target="_blank" rel="noopener noreferrer">USENIX Security 2024 paper</a>. Specifies PQXDH formally and checks with ProVerif and CryptoVerif whether it keeps X3DH’s guarantees and resists harvest-now-decrypt-later attacks, the threat behind this lab’s curve-break model; it found flaws in the specification that were fixed with the designers in an updated version.</li>
++      <li><strong>Forward-secrecy attacks on Signal’s ratchet and PQXDH setup.</strong> Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&amp;P), 2026. <a href="https://doi.org/10.1109/sp63933.2026.00120" target="_blank" rel="noopener noreferrer">doi:10.1109/sp63933.2026.00120</a>. Analyses the Double Ratchet, with partial results for its composition with PQXDH, and reports three attacks that weakened or broke forward secrecy, two of them in Signal’s implementation, all since fixed; this lab’s research update explains the two that touch the PQXDH initial message, including a replay in sessions that used the last-resort PQ prekey of the reuse exhibit.</li>
++      <li><strong>Post-compromise security, defined.</strong> Katriel Cohn-Gordon, Cas Cremers, Luke Garratt. On Post-Compromise Security. IEEE Computer Security Foundations Symposium (CSF), 2016. <a href="https://doi.org/10.1109/csf.2016.19" target="_blank" rel="noopener noreferrer">doi:10.1109/csf.2016.19</a>. Gives the first definitions of security for a party whose secrets have already been compromised and shows when it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model.</li>
++      <li><strong>X25519 primitive.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The function and encoding specification used by the handshake.</li>
++      <li><strong>ML-KEM primitive.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The algorithm standard for the lab’s selected KEM instance.</li>
++      <li><strong>HKDF primitive.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand KDF used for the shared-secret derivation.</li>
++      <li><strong>Ed25519 prekey signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The signature specification for this lab’s Ed25519 prekey checks. Its documented Ed25519 substitution for PQXDH Revision 3’s XEdDSA remains a teaching-model difference.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">X3DH Wire</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/">Ratchet Wire</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kem-trap/">KEM Trap</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/">Hybrid Wire</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/">Harvest Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">PQ TLS Handshake</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ 
+     <script type="module" src="/src/main.ts"></script>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index f52ab60..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index c28a617..dc8aae3 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -10,6 +10,33 @@
+     "noDoiReason": "No DOI is displayed for the cited specification; its official source and revision metadata are retained.",
+     "note": "Protocol reference; the lab separately documents its signature and KEM implementation choices."
+   },
++  {
++    "label": "Formal analysis of PQXDH",
++    "citation": "Karthikeyan Bhargavan, Charlie Jacomme, Franziskus Kiefer, Rolfe Schmidt. Formal verification of the PQXDH Post-Quantum key agreement protocol for end-to-end secure messaging. USENIX Security Symposium, 2024.",
++    "doi": null,
++    "catalogId": "CL1527",
++    "checkedUtc": "2026-12-23",
++    "officialSource": "https://www.usenix.org/conference/usenixsecurity24/presentation/bhargavan",
++    "linkLabel": "USENIX Security 2024 paper",
++    "noDoiReason": "USENIX Security proceedings papers carry no DOI; OpenAlex W4403362997 lists this paper without one, so the link is the official USENIX page.",
++    "note": "Specifies PQXDH formally and checks with ProVerif and CryptoVerif whether it keeps X3DH’s guarantees and resists harvest-now-decrypt-later attacks, the threat behind this lab’s curve-break model; it found flaws in the specification that were fixed with the designers in an updated version."
++  },
++  {
++    "label": "Forward-secrecy attacks on Signal’s ratchet and PQXDH setup",
++    "citation": "Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&P), 2026.",
++    "doi": "10.1109/sp63933.2026.00120",
++    "catalogId": "CL091",
++    "checkedUtc": "2026-12-23",
++    "note": "Analyses the Double Ratchet, with partial results for its composition with PQXDH, and reports three attacks that weakened or broke forward secrecy, two of them in Signal’s implementation, all since fixed; this lab’s research update explains the two that touch the PQXDH initial message, including a replay in sessions that used the last-resort PQ prekey of the reuse exhibit."
++  },
++  {
++    "label": "Post-compromise security, defined",
++    "citation": "Katriel Cohn-Gordon, Cas Cremers, Luke Garratt. On Post-Compromise Security. IEEE Computer Security Foundations Symposium (CSF), 2016.",
++    "doi": "10.1109/csf.2016.19",
++    "catalogId": "EP2016-0221",
++    "checkedUtc": "2026-12-23",
++    "note": "Gives the first definitions of security for a party whose secrets have already been compromised and shows when it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model."
++  },
+   {
+     "label": "X25519 primitive",
+     "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..a591cb5
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,8 @@
++[
++  { "id": "x3dh-wire", "title": "X3DH Wire" },
++  { "id": "ratchet-wire", "title": "Ratchet Wire" },
++  { "id": "kem-trap", "title": "KEM Trap" },
++  { "id": "hybrid-wire", "title": "Hybrid Wire" },
++  { "id": "harvest-vault", "title": "Harvest Vault" },
++  { "id": "pq-tls-handshake", "title": "PQ TLS Handshake" }
++]
+-- 
+2.43.0
+
+
+From aac7caab233212776dc4a169052fdfe27cb47456 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:08:10 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero is followed directly by the exhibit strip, a numbered jump
+menu (nav.exhibit-strip, aria-label "Exhibits") with five equal cells named
+after the sections' own labels: 01 Live handshake, 02 Adversary workbench,
+03 Break it yourself, 04 What PQXDH does not buy, 05 Byte-level
+difference. The lab has no Challenge, so no callout and no Challenge cell.
+The five exhibit sections get ids exhibit-1 to exhibit-5 and
+scroll-margin-top; the exhibit in view gets aria-current and its
+underline, and a shared #exhibit-N link lands once main.ts has drawn the
+page. One row on a desktop, two columns at 760px and below with the odd
+last cell across the row; cell lines use --border-strong. The item rules
+carry #app so the lab's #app link colour does not reach the cells. The
+intro and every exhibit follow the strip unchanged.
+
+Bottom: index.html wraps <main id="app">, Further reading, Related demos
+and a static footer.scripture-footer in one .page-column, which takes the
+1180px column rule that sat on .shell, so all three share the exhibit
+bands' edges. The footer leaves main.ts (it held only the verse, nothing
+else to move); the verse is the standard wording and the last visible
+text. The standard end-of-page CSS replaces the old #further-reading and
+.scripture-footer rules; Further reading keeps its accent link colour,
+which the standard block does not set.
+
+Reading format: unchanged from the previous commit (src/reading.json and
+src/related.json through the standard scripts/reading-sync.mjs).
+
+Tests changed: e2e/drive-every-state.ts, comment only: its table of every
+control on the page now lists the strip links under "deliberately not
+walked" (in-page jumps that render no claim and change no marker). No
+test pinned the old footer, hero, nav or reading markup; .shell, #app,
+.skip-link and #sources are kept.
+
+Checks: npm run reading:check (8 entries, 6 related labs); npm run build;
+npm test (25 of 25); align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/drive-every-state.ts |  2 +
+ index.html               | 10 +++-
+ src/main.ts              | 46 +++++++++++++++----
+ src/styles.css           | 98 ++++++++++++++++++++++++++++++++++------
+ 4 files changed, 131 insertions(+), 25 deletions(-)
+
+diff --git a/e2e/drive-every-state.ts b/e2e/drive-every-state.ts
+index 0f212c7..42b884a 100644
+--- a/e2e/drive-every-state.ts
++++ b/e2e/drive-every-state.ts
+@@ -38,6 +38,8 @@ import { expect, type Page } from '@playwright/test'
+  *
+  * - `.skip-link` — focusing it moves focus and paints an outline; it renders no
+  *   claim and changes no marker. The a11y gate drives it instead.
++ * - the `.exhibit-strip` links — in-page jumps to the five exhibit sections; they
++ *   scroll and underline the exhibit in view, render no claim and change no marker.
+  * - the `DID NOT HEAL` branch of `#ratchet-button` — not reachable through any
+  *   control, only under the `ratchet-grant-is-not-a-recovery` mutation, which is
+  *   exactly where it is exercised.
+diff --git a/index.html b/index.html
+index a8ef5d6..81c37e4 100644
+--- a/index.html
++++ b/index.html
+@@ -41,7 +41,10 @@
+         <a href="#sources">SOURCES</a>
+       </nav>
+     </header>
+-    <main id="app" tabindex="-1"></main><!-- BEGIN GENERATED FURTHER READING -->
++    <!-- One content column: the lab (<main>, drawn into #app), then Further reading, Related demos and the verse. -->
++    <div class="page-column">
++    <main id="app" tabindex="-1"></main>
++<!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+@@ -74,7 +77,10 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+-
++    <footer class="scripture-footer">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++    </footer>
++    </div>
+ 
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/src/main.ts b/src/main.ts
+index 764cdad..bb11b67 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -43,6 +43,16 @@ app.innerHTML = `
+       </aside>
+     </header>
+ 
++    <nav class="exhibit-strip" aria-label="Exhibits">
++      <ol role="list">
++        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Live handshake</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Adversary workbench</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Break it yourself</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> What PQXDH does not buy</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Byte-level difference</a></li>
++      </ol>
++    </nav>
++
+     <section class="intro-band" aria-labelledby="intro-title">
+       <p class="eyebrow">THE IDEA</p>
+       <h2 id="intro-title">Five secrets enter. Breaking only four is not enough.</h2>
+@@ -52,7 +62,7 @@ app.innerHTML = `
+       </div>
+     </section>
+ 
+-    <section class="workbench-band" aria-labelledby="workbench-title">
++    <section class="workbench-band" id="exhibit-1" aria-labelledby="workbench-title">
+       <div class="section-heading">
+         <div>
+           <p class="eyebrow">LIVE HANDSHAKE</p>
+@@ -136,7 +146,7 @@ app.innerHTML = `
+       </section>
+     </section>
+ 
+-    <section class="threat-band" aria-labelledby="threat-title">
++    <section class="threat-band" id="exhibit-2" aria-labelledby="threat-title">
+       <div class="section-heading">
+         <div>
+           <p class="eyebrow">ADVERSARY WORKBENCH</p>
+@@ -163,7 +173,7 @@ app.innerHTML = `
+       <p class="what-this-isnt"><strong>What this isn't:</strong> the browser does not run Shor's algorithm or break ML-KEM. Private values are deliberately handed to a recomputation module so its inputs can be inspected and tested.</p>
+     </section>
+ 
+-    <section class="break-band" aria-labelledby="break-title">
++    <section class="break-band" id="exhibit-3" aria-labelledby="break-title">
+       <div class="section-heading">
+         <div>
+           <p class="eyebrow">BREAK IT YOURSELF</p>
+@@ -199,7 +209,7 @@ app.innerHTML = `
+       </div>
+     </section>
+ 
+-    <section class="limits-band" aria-labelledby="limits-title">
++    <section class="limits-band" id="exhibit-4" aria-labelledby="limits-title">
+       <div class="section-heading">
+         <div>
+           <p class="eyebrow">WHAT PQXDH DOES NOT BUY</p>
+@@ -225,7 +235,7 @@ app.innerHTML = `
+       <p class="what-this-isnt"><strong>What this isn't:</strong> this is one DH-root update, not the Double Ratchet message-key schedule, skipped-key handling, or full protocol. SPQR and the Triple Ratchet add post-quantum healing; deniability proofs and prekey-server behavior are also out of scope.</p>
+     </section>
+ 
+-    <section class="detail-band" aria-labelledby="detail-title">
++    <section class="detail-band" id="exhibit-5" aria-labelledby="detail-title">
+       <p class="eyebrow">BYTE-LEVEL DIFFERENCE</p>
+       <h2 id="detail-title">X3DH becomes PQXDH at one boundary</h2>
+       <details>
+@@ -264,11 +274,31 @@ app.innerHTML = `
+       </ul>
+     </section>
+   </div>
+-  <footer class="scripture-footer">
+-    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-  </footer>
+ `
+ 
++// The exhibit strip: underline the exhibit in view, and land a shared
++// #exhibit-N link once the page above has been drawn into #app.
++const stripLinks = [...app.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item')]
++const stripTargets = stripLinks
++  .map((link) => document.getElementById(link.hash.slice(1)))
++  .filter((section): section is HTMLElement => section !== null)
++if ('IntersectionObserver' in window) {
++  const inView = new Map<Element, boolean>()
++  const observer = new IntersectionObserver(
++    (entries) => {
++      for (const entry of entries) inView.set(entry.target, entry.isIntersecting)
++      const current = stripTargets.find((section) => inView.get(section))
++      for (const link of stripLinks) {
++        if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true')
++        else link.removeAttribute('aria-current')
++      }
++    },
++    { rootMargin: '0px 0px -60% 0px' },
++  )
++  for (const section of stripTargets) observer.observe(section)
++}
++if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView()
++
+ function materialBox(name: string, detail: string, testId: string): string {
+   return `
+     <div class="material-box" data-material="${name}" role="listitem">
+diff --git a/src/styles.css b/src/styles.css
+index 4160854..60c5b85 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -81,7 +81,7 @@ body {
+ .cl-nav a { padding: .75rem .1rem; border-bottom: 2px solid transparent; }
+ .cl-nav a:hover, .cl-nav a:focus-visible { border-bottom-color: var(--accent); }
+ 
+-.shell { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; }
++.page-column { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; }
+ 
+ .cl-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: clamp(1rem,4vw,3rem); flex-wrap: wrap; margin: clamp(1rem,3vw,2rem) 0 1.5rem; padding: clamp(1rem, 3vw, 2rem) 0 1.5rem; }
+ .cl-hero-main { flex: 1 1 22rem; min-width: min(100%,20rem); }
+@@ -100,6 +100,58 @@ body {
+ #app a { color: var(--cyan); text-decoration: underline; text-underline-offset: .2em; }
+ #app code, #app output, #app dd { font-family: 'DM Mono', monospace; }
+ 
++/* The exhibit strip, a jump menu to the five exhibit sections. --strip-line is the cell boundary (the lab's
++   --border-strong, 3:1 against the page and a cell). Each cell draws its own top and left line; the list draws the
++   right and bottom edge. The item rules carry #app so the lab's `#app a` link colour does not reach the cells. */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li { display: flex; }
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++#app .exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++[id^="exhibit-"] { scroll-margin-top: 1rem; }
++
+ .intro-band, .workbench-band, .threat-band, .break-band, .limits-band, .detail-band, .sources-band { padding: clamp(2.5rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--border); }
+ .intro-band { display: grid; grid-template-columns: minmax(16rem, .8fr) minmax(20rem, 1.2fr); gap: 1.5rem 4rem; }
+ .intro-band .eyebrow { grid-column: 1 / -1; }
+@@ -238,8 +290,6 @@ td { color: var(--text-dim); font: .72rem/1.45 'DM Mono', monospace; }
+ .source-list { margin: 1.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+ .source-list li { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(12rem, .7fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+ .source-list span { color: var(--text-muted); font: .7rem/1.5 'DM Mono', monospace; }
+-.scripture-footer { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; border-top: 1px solid var(--border); padding: 2rem 0 3rem; color: var(--text-muted); text-align: center; font-size: .8rem; }
+-.scripture-footer p { margin: 0; }
+ 
+ .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+ :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+@@ -296,19 +346,37 @@ td { color: var(--text-dim); font: .72rem/1.45 'DM Mono', monospace; }
+ .verdict-alarm .verdict-icon { border-color: var(--alarm); }
+ .verdict-alarm strong { color: var(--alarm); }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* The end of the page: Further reading, Related demos and the verse, in the content column after <main>. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--surface);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: .12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+
+
+From 3e2f4d03eb50196c663b79b96fc52806edd022e2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:12:58 +0000
+Subject: [PATCH 3/3] Fix the strip's current-exhibit underline and tighten one
+ reading note
+
+Review repair: after a jump from the exhibit strip, the underline marked the
+previous exhibit, because the scroll margin left that section's last pixels in
+the observed band and the observer took the first section in view. It now takes
+the last section in view, so the clicked exhibit is the one underlined.
+The On Post-Compromise Security note now says the paper "explains how" post-compromise
+security can and cannot be achieved, as its abstract says, instead of "shows when".
+Ran npm run reading:check, npm test (25 passed), npm run build and align.cjs (ok at 1280 and 380).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 2 +-
+ index.html       | 2 +-
+ src/main.ts      | 4 +++-
+ src/reading.json | 2 +-
+ 4 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index ddd2ce4..41a5691 100644
+--- a/README.md
++++ b/README.md
+@@ -227,7 +227,7 @@ The research papers and specifications behind this lab: where each construction
+ - **PQXDH specification.** Ehren Kret, Rolfe Schmidt. The PQXDH Key Agreement Protocol. Revision 3, 2023-05-24. [Official specification](https://signal.org/docs/specifications/pqxdh/). Protocol reference; the lab separately documents its signature and KEM implementation choices.
+ - **Formal analysis of PQXDH.** Karthikeyan Bhargavan, Charlie Jacomme, Franziskus Kiefer, Rolfe Schmidt. Formal verification of the PQXDH Post-Quantum key agreement protocol for end-to-end secure messaging. USENIX Security Symposium, 2024. [USENIX Security 2024 paper](https://www.usenix.org/conference/usenixsecurity24/presentation/bhargavan). Specifies PQXDH formally and checks with ProVerif and CryptoVerif whether it keeps X3DH’s guarantees and resists harvest-now-decrypt-later attacks, the threat behind this lab’s curve-break model; it found flaws in the specification that were fixed with the designers in an updated version.
+ - **Forward-secrecy attacks on Signal’s ratchet and PQXDH setup.** Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&P), 2026. [doi:10.1109/sp63933.2026.00120](https://doi.org/10.1109/sp63933.2026.00120). Analyses the Double Ratchet, with partial results for its composition with PQXDH, and reports three attacks that weakened or broke forward secrecy, two of them in Signal’s implementation, all since fixed; this lab’s research update explains the two that touch the PQXDH initial message, including a replay in sessions that used the last-resort PQ prekey of the reuse exhibit.
+-- **Post-compromise security, defined.** Katriel Cohn-Gordon, Cas Cremers, Luke Garratt. On Post-Compromise Security. IEEE Computer Security Foundations Symposium (CSF), 2016. [doi:10.1109/csf.2016.19](https://doi.org/10.1109/csf.2016.19). Gives the first definitions of security for a party whose secrets have already been compromised and shows when it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model.
++- **Post-compromise security, defined.** Katriel Cohn-Gordon, Cas Cremers, Luke Garratt. On Post-Compromise Security. IEEE Computer Security Foundations Symposium (CSF), 2016. [doi:10.1109/csf.2016.19](https://doi.org/10.1109/csf.2016.19). Gives the first definitions of security for a party whose secrets have already been compromised and explains how it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model.
+ - **X25519 primitive.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The function and encoding specification used by the handshake.
+ - **ML-KEM primitive.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The algorithm standard for the lab’s selected KEM instance.
+ - **HKDF primitive.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF used for the shared-secret derivation.
+diff --git a/index.html b/index.html
+index 81c37e4..45138f0 100644
+--- a/index.html
++++ b/index.html
+@@ -53,7 +53,7 @@
+       <li><strong>PQXDH specification.</strong> Ehren Kret, Rolfe Schmidt. The PQXDH Key Agreement Protocol. Revision 3, 2023-05-24. <a href="https://signal.org/docs/specifications/pqxdh/" target="_blank" rel="noopener noreferrer">Official specification</a>. Protocol reference; the lab separately documents its signature and KEM implementation choices.</li>
+       <li><strong>Formal analysis of PQXDH.</strong> Karthikeyan Bhargavan, Charlie Jacomme, Franziskus Kiefer, Rolfe Schmidt. Formal verification of the PQXDH Post-Quantum key agreement protocol for end-to-end secure messaging. USENIX Security Symposium, 2024. <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/bhargavan" target="_blank" rel="noopener noreferrer">USENIX Security 2024 paper</a>. Specifies PQXDH formally and checks with ProVerif and CryptoVerif whether it keeps X3DH’s guarantees and resists harvest-now-decrypt-later attacks, the threat behind this lab’s curve-break model; it found flaws in the specification that were fixed with the designers in an updated version.</li>
+       <li><strong>Forward-secrecy attacks on Signal’s ratchet and PQXDH setup.</strong> Vincent Cheval, Charlie Jacomme, Jessica Richards. Automated Formal Analysis of Signal’s Double Ratchet: Attacks, Fixes and Security Proofs. IEEE Symposium on Security and Privacy (S&amp;P), 2026. <a href="https://doi.org/10.1109/sp63933.2026.00120" target="_blank" rel="noopener noreferrer">doi:10.1109/sp63933.2026.00120</a>. Analyses the Double Ratchet, with partial results for its composition with PQXDH, and reports three attacks that weakened or broke forward secrecy, two of them in Signal’s implementation, all since fixed; this lab’s research update explains the two that touch the PQXDH initial message, including a replay in sessions that used the last-resort PQ prekey of the reuse exhibit.</li>
+-      <li><strong>Post-compromise security, defined.</strong> Katriel Cohn-Gordon, Cas Cremers, Luke Garratt. On Post-Compromise Security. IEEE Computer Security Foundations Symposium (CSF), 2016. <a href="https://doi.org/10.1109/csf.2016.19" target="_blank" rel="noopener noreferrer">doi:10.1109/csf.2016.19</a>. Gives the first definitions of security for a party whose secrets have already been compromised and shows when it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model.</li>
++      <li><strong>Post-compromise security, defined.</strong> Katriel Cohn-Gordon, Cas Cremers, Luke Garratt. On Post-Compromise Security. IEEE Computer Security Foundations Symposium (CSF), 2016. <a href="https://doi.org/10.1109/csf.2016.19" target="_blank" rel="noopener noreferrer">doi:10.1109/csf.2016.19</a>. Gives the first definitions of security for a party whose secrets have already been compromised and explains how it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model.</li>
+       <li><strong>X25519 primitive.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The function and encoding specification used by the handshake.</li>
+       <li><strong>ML-KEM primitive.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The algorithm standard for the lab’s selected KEM instance.</li>
+       <li><strong>HKDF primitive.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand KDF used for the shared-secret derivation.</li>
+diff --git a/src/main.ts b/src/main.ts
+index bb11b67..15f05f0 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -287,7 +287,9 @@ if ('IntersectionObserver' in window) {
+   const observer = new IntersectionObserver(
+     (entries) => {
+       for (const entry of entries) inView.set(entry.target, entry.isIntersecting)
+-      const current = stripTargets.find((section) => inView.get(section))
++      // The last section in the top band, not the first: after a jump the previous section's
++      // last pixels (the scroll margin) are still in view above the target.
++      const current = stripTargets.filter((section) => inView.get(section)).at(-1)
+       for (const link of stripLinks) {
+         if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true')
+         else link.removeAttribute('aria-current')
+diff --git a/src/reading.json b/src/reading.json
+index dc8aae3..9fe163b 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -35,7 +35,7 @@
+     "doi": "10.1109/csf.2016.19",
+     "catalogId": "EP2016-0221",
+     "checkedUtc": "2026-12-23",
+-    "note": "Gives the first definitions of security for a party whose secrets have already been compromised and shows when it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model."
++    "note": "Gives the first definitions of security for a party whose secrets have already been compromised and explains how it can and cannot be achieved; the reduced ratchet exhibit tests that healing, which a classical X25519 step gives against a classical observer but not against the curve-break model."
+   },
+   {
+     "label": "X25519 primitive",
+-- 
+2.43.0
+

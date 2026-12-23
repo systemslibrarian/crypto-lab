@@ -1,0 +1,1148 @@
+From 597e96c41025bb661ca0a4ad325e7e64b68ebf71 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:20:24 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: DOI, title and first author
+against the Master Catalog row, abstract read where OpenAlex has one):
+- 10.1007/3-540-46885-4_23: den Boer, More Efficient Match-Making and
+  Satisfiability: The Five Card Trick (EUROCRYPT '89), the original
+  protocol this lab performs, checks and attacks (catalog CL22010).
+- 10.4230/LIPIcs.FUN.2021.17: Koch and Walzer, Foundations for Actively
+  Secure Card-Based Cryptography (FUN 2021), players who deviate from the
+  protocol and actively secure uniform closed shuffles, beyond the honest
+  dealer that Break it relies on (catalog EP2017-0423, the ePrint 2017/423
+  version, hence the year 2017 in the row).
+- 10.1145/28395.28420: Goldreich, Micali and Wigderson, How to Play ANY
+  Mental Game (STOC '87), the general computational result the Compare
+  exhibit sets the cards against (catalog CL10435).
+
+No entry removed. The four existing entries (Mizuki et al. 2012, Koch et
+al. 2015, Kim and Cetinkaya 2025, Koch ePrint 2018/951) keep their
+citation, note and check date; OpenAlex lists no published version of the
+two preprints.
+
+Reading format: the list moves from TypeScript (READING_DATA in
+src/reading.ts, drawn at run time into #lecture-reading by the shared
+Hidden Bit renderer) to src/reading.json, written into index.html and
+README.md by the standard scripts/reading-sync.mjs (reading:write,
+reading:check; build runs the check first). Each entry keeps the label
+and note text the page showed. src/related.json holds the four labs of
+the old footer and README Related Demos list; the Cipher Museum link,
+not a lab, stays in the footer above the verse and in the README.
+src/reading.ts keeps only the Challenge card note and the Compare link,
+both now read from src/reading.json; their text is unchanged.
+docs/doi-verification.json is new, one OpenAlex record per DOI.
+
+Tests: src/reading.test.ts and e2e/reading.spec.ts pinned the old four
+sources and the #lecture-reading section; they now pin the seven entries
+in order, the generated blocks in index.html and README.md, and
+#further-reading, keeping every check they made. Run: npm run
+reading:check, tsc --noEmit, vitest on src/reading.test.ts (3 passed);
+the full checks run with the layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  55 ++++++++-------
+ docs/doi-verification.json | 114 +++++++++++++++++++++++++++++++
+ e2e/reading.spec.ts        |   7 +-
+ index.html                 |  38 +++++++++--
+ package.json               |   6 +-
+ scripts/reading-sync.mjs   |  84 +++++++++++++++++++++++
+ src/main.ts                |   7 --
+ src/reading.json           |  61 +++++++++++++++++
+ src/reading.test.ts        |  88 +++++++++++++++++-------
+ src/reading.ts             | 135 ++++++++++++++++++-------------------
+ src/related.json           |  18 +++++
+ 11 files changed, 475 insertions(+), 138 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index fd5f5dc..3a58410 100644
+--- a/README.md
++++ b/README.md
+@@ -228,37 +228,40 @@ Wilson interval, and the guesses for each of Alice's bits.
+ 
+ ## Primary Sources
+ 
+-- **Perform and Correctness:** Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone,
+-  “The Five-Card Trick Can Be Done with Four Cards,” *Lecture Notes in Computer
+-  Science*, 2012, pp. 598–606 —
+-  [doi:10.1007/978-3-642-34961-4_36](https://doi.org/10.1007/978-3-642-34961-4_36).
+-- **Perform and Correctness:** Alexander Koch, Stefan Walzer and Kevin Härtel,
+-  “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” *Lecture
+-  Notes in Computer Science*, 2015, pp. 783–807 —
+-  [doi:10.1007/978-3-662-48797-6_32](https://doi.org/10.1007/978-3-662-48797-6_32).
+-- **Break it and Challenge:** Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a
+-  Card-Based Protocol Under Repeated Biased Shuffles,” *arXiv*, 2025 —
+-  [doi:10.48550/arxiv.2511.05111](https://doi.org/10.48550/arxiv.2511.05111).
+-- **Compare:** Alexander Koch, “The Landscape of Optimal Card-based Protocols,”
+-  *Cryptology ePrint Archive*, Report 2018/951, 2018 —
+-  [official source (no DOI)](https://eprint.iacr.org/2018/951).
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Perform and Correctness — the original protocol.** Bert den Boer, “More Efficient Match-Making and Satisfiability The Five Card Trick,” Lecture Notes in Computer Science (EUROCRYPT ’89), 1990, pp. 208–217. [doi:10.1007/3-540-46885-4_23](https://doi.org/10.1007/3-540-46885-4_23). Perform and Correctness: The EUROCRYPT ’89 paper that introduced the five-card trick, in which two players learn the AND of their secret bits from five cards with identical backs and one random cut; Perform runs that protocol, Correctness and Privacy check it, and Break it attacks the cut.
++- **Perform and Correctness.** Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606. [doi:10.1007/978-3-642-34961-4_36](https://doi.org/10.1007/978-3-642-34961-4_36). Perform and Correctness: Section 1.1 and the protocol show how the later four-card construction changes both the shuffle and read-off rather than merely shrinking this five-card cut.
++- **Perform and Correctness.** Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807. [doi:10.1007/978-3-662-48797-6_32](https://doi.org/10.1007/978-3-662-48797-6_32). Perform and Correctness: The construction and lower-bound sections distinguish committed-format protocols from this open-reveal five-card procedure.
++- **Break it, Challenge.** Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025. [doi:10.48550/arxiv.2511.05111](https://doi.org/10.48550/arxiv.2511.05111). Break it: Sections 2–4 state the fair-input, fixed-player and repeated biased-shuffle model needed to interpret biased-cut leakage. Challenge: The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.
++- **Break it — players who deviate.** Alexander Koch and Stefan Walzer, “Foundations for Actively Secure Card-Based Cryptography,” 10th International Conference on Fun with Algorithms (FUN 2021), LIPIcs 157, 2020, pp. 17:1–17:23. [doi:10.4230/LIPIcs.FUN.2021.17](https://doi.org/10.4230/LIPIcs.FUN.2021.17). Break it: This page assumes honest-but-curious players and a dealer both trust to cut fairly; the paper drops that disclaimer for players who deviate from the protocol, and shows how uniform closed shuffles, the class a uniform random cut belongs to, can be carried out in an actively secure way with a linear number of helping cards.
++- **Compare — the computational route.** Oded Goldreich, Silvio Micali and Avi Wigderson, “How to Play ANY Mental Game,” Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC ’87), 1987, pp. 218–229. [doi:10.1145/28395.28420](https://doi.org/10.1145/28395.28420). Compare: Where the cards compute one AND gate for two players, this paper gives a polynomial-time way to turn any game with any number of players into a protocol that leaks no partial information provided most players are honest, the general result on the computational side of the Compare table.
++- **Compare.** Alexander Koch, “The Landscape of Optimal Card-based Protocols,” Cryptology ePrint Archive, Report 2018/951, 2018. [Official source (no DOI)](https://eprint.iacr.org/2018/951). Compare: The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols.
++
++<!-- END GENERATED FURTHER READING -->
++
++The list lives in `src/reading.json` and is written here and into the page by
++`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic
++record per DOI.
+ 
+ ---
+ 
+ ## Related Demos
+ 
+-- [crypto-lab-garbled-gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/) —
+-  the same job done computationally: an encrypted truth table, gate by gate.
+-- [crypto-lab-ot-gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/) — oblivious
+-  transfer, the piece a garbled circuit needs to hand over the right wire label.
+-- [crypto-lab-otp-vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) — the
+-  other information-theoretically secure primitive, and the other one with an awkward key.
+-- [crypto-lab-shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) —
+-  secret sharing, where below the threshold the shares are again *equally* consistent with
+-  every secret.
+-- [Cipher Museum: Solitaire](https://ciphermuseum.com/ciphers/solitaire.html) — a deck of
+-  cards used the other way round, as a hand cipher. Computationally secure, and with
+-  measurable biases found since.
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Garbled Gate](https://systemslibrarian.github.io/crypto-lab-garbled-gate/)
++- [OT Gate](https://systemslibrarian.github.io/crypto-lab-ot-gate/)
++- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
++- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
++Also: [Cipher Museum: Solitaire](https://ciphermuseum.com/ciphers/solitaire.html) — a deck of
++cards used the other way round, as a hand cipher. Computationally secure, and with
++measurable biases found since.
+ 
+ ---
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..49cc16c
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,114 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title and first author match the Master Catalog row (a row that holds an ePrint version gives the ePrint year). No change to cryptographic code, attack exercises or research claims.",
++  "records": [
++    {
++      "doi": "10.1007/3-540-46885-4_23",
++      "title": "More Efficient Match-Making and Satisfiability The Five Card Trick",
++      "authors": [
++        "Bert den Boer"
++      ],
++      "year": 1990,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "208-217",
++      "catalogId": "CL22010",
++      "catalogNote": "Title, year 1990 and first author Bert den Boer match Master Catalog row CL22010 (EUROCRYPT ’89, proceedings published 1990).",
++      "abstractNote": "OpenAlex has no abstract for this paper. The note keeps to its title and to the protocol as this page builds it; the arXiv paper by Kim and Cetinkaya (in this list) describes den Boer’s original trick the same way: two players, cards with identical backs, the AND of their bits, one random cut.",
++      "citation": "Bert den Boer, “More Efficient Match-Making and Satisfiability The Five Card Trick,” Lecture Notes in Computer Science (EUROCRYPT ’89), 1990, pp. 208–217.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46885-4_23",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-642-34961-4_36",
++      "title": "The Five-Card Trick Can Be Done with Four Cards",
++      "authors": [
++        "Takaaki Mizuki",
++        "Michihito Kumamoto",
++        "Hideaki Sone"
++      ],
++      "year": 2012,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "598-606",
++      "catalogId": "CL16053",
++      "catalogNote": "Title, year 2012 and first author Takaaki Mizuki match Master Catalog row CL16053.",
++      "abstractNote": "Existing entry (checked 2026-12-12); OpenAlex has no abstract. Citation and note unchanged.",
++      "citation": "Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-34961-4_36",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-662-48797-6_32",
++      "title": "Card-Based Cryptographic Protocols Using a Minimal Number of Cards",
++      "authors": [
++        "Alexander Koch",
++        "Stefan Walzer",
++        "Kevin Härtel"
++      ],
++      "year": 2015,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "783-807",
++      "catalogId": "EP2015-0865",
++      "catalogNote": "Title, year 2015 and first author Alexander Koch match Master Catalog row EP2015-0865.",
++      "abstractNote": "Existing entry (checked 2026-12-12); OpenAlex has no abstract. Citation and note unchanged.",
++      "citation": "Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-48797-6_32",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.48550/arxiv.2511.05111",
++      "title": "Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles",
++      "authors": [
++        "Do Hyun Kim",
++        "Ahmet Cetinkaya"
++      ],
++      "year": 2025,
++      "venue": "arXiv",
++      "publisher": "arXiv",
++      "catalogId": "ARX-2511.05111v1",
++      "catalogNote": "Title, year 2025 and first author Do Hyun Kim match Master Catalog row ARX-2511.05111v1. OpenAlex lists no published version, so the arXiv DOI stays.",
++      "abstractNote": "Existing entry (checked 2026-12-12). The OpenAlex abstract analyses den Boer’s five-card trick under a biased random cut and gives the conditional probabilities of one player’s guess of the other’s bit, which is what the Break it and Challenge notes say.",
++      "citation": "Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2511.05111",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.4230/LIPIcs.FUN.2021.17",
++      "title": "Foundations for Actively Secure Card-Based Cryptography",
++      "authors": [
++        "Alexander Koch",
++        "Stefan Walzer"
++      ],
++      "year": 2020,
++      "venue": "Leibniz international proceedings in informatics",
++      "pages": "17:1-17:23",
++      "catalogId": "EP2017-0423",
++      "catalogNote": "Title and first author Alexander Koch match Master Catalog row EP2017-0423, which holds the IACR ePrint 2017/423 version (no DOI) and so gives the ePrint year 2017; OpenAlex gives this DOI for the published FUN 2021 version, LIPIcs volume 157, dated 2020.",
++      "abstractNote": "The OpenAlex abstract: card-based protocols usually carry an honest-but-curious disclaimer; the paper treats active attackers who deviate from the protocol and shows that uniform closed shuffles, which pick a permutation uniformly from a permutation group, can be implemented with a linear number of helping cards in an actively secure way.",
++      "citation": "Alexander Koch and Stefan Walzer, “Foundations for Actively Secure Card-Based Cryptography,” 10th International Conference on Fun with Algorithms (FUN 2021), LIPIcs 157, 2020, pp. 17:1–17:23.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.4230/LIPIcs.FUN.2021.17",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/28395.28420",
++      "title": "How to play ANY mental game",
++      "authors": [
++        "Oded Goldreich",
++        "Silvio Micali",
++        "Avi Wigderson"
++      ],
++      "year": 1987,
++      "venue": "ACM Symposium on Theory of Computing (STOC)",
++      "publisher": "Association for Computing Machinery",
++      "pages": "218-229",
++      "catalogId": "CL10435",
++      "catalogNote": "Title, year 1987 and first author Oded Goldreich match Master Catalog row CL10435.",
++      "abstractNote": "The OpenAlex abstract: a polynomial-time algorithm that turns the description of any game with incomplete information and any number of players into a protocol that leaks no partial information, provided the majority of the players is honest, in complexity-based cryptography.",
++      "citation": "Oded Goldreich, Silvio Micali and Avi Wigderson, “How to Play ANY Mental Game,” Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC ’87), 1987, pp. 218–229.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/28395.28420",
++      "checkedUtc": "2026-12-23"
++    }
++  ]
++}
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 36fe654..f8727ff 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,18 +2,21 @@ import { expect, test } from '@playwright/test';
+ import { assertThisLab } from './identity';
+ 
+ const expected = [
++  ['doi:10.1007/3-540-46885-4_23', 'https://doi.org/10.1007/3-540-46885-4_23'],
+   ['doi:10.1007/978-3-642-34961-4_36', 'https://doi.org/10.1007/978-3-642-34961-4_36'],
+   ['doi:10.1007/978-3-662-48797-6_32', 'https://doi.org/10.1007/978-3-662-48797-6_32'],
+   ['doi:10.48550/arxiv.2511.05111', 'https://doi.org/10.48550/arxiv.2511.05111'],
++  ['doi:10.4230/LIPIcs.FUN.2021.17', 'https://doi.org/10.4230/LIPIcs.FUN.2021.17'],
++  ['doi:10.1145/28395.28420', 'https://doi.org/10.1145/28395.28420'],
+   ['Official source (no DOI)', 'https://eprint.iacr.org/2018/951'],
+ ] as const;
+ 
+ test('Further reading is visible on initial load outside main in pinned order', async ({ page }) => {
+   await assertThisLab(page, '.');
+-  const section = page.locator('#lecture-reading');
++  const section = page.locator('#further-reading');
+   await expect(section).toBeVisible();
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
++  await expect(page.locator('main #further-reading')).toHaveCount(0);
+   const links = section.locator('a');
+   await expect(links).toHaveCount(expected.length);
+   for (let index = 0; index < expected.length; index += 1) {
+diff --git a/index.html b/index.html
+index 6b7b842..54cb25b 100644
+--- a/index.html
++++ b/index.html
+@@ -218,15 +218,41 @@
+         <section id="challenge" class="panel challenge-host" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden></section>
+       </main>
+ 
+-      <section id="lecture-reading" aria-label="Further reading"></section>
++      <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Perform and Correctness — the original protocol.</strong> Bert den Boer, “More Efficient Match-Making and Satisfiability The Five Card Trick,” Lecture Notes in Computer Science (EUROCRYPT ’89), 1990, pp. 208–217. <a href="https://doi.org/10.1007/3-540-46885-4_23" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46885-4_23</a>. Perform and Correctness: The EUROCRYPT ’89 paper that introduced the five-card trick, in which two players learn the AND of their secret bits from five cards with identical backs and one random cut; Perform runs that protocol, Correctness and Privacy check it, and Break it attacks the cut.</li>
++      <li><strong>Perform and Correctness.</strong> Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606. <a href="https://doi.org/10.1007/978-3-642-34961-4_36" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-34961-4_36</a>. Perform and Correctness: Section 1.1 and the protocol show how the later four-card construction changes both the shuffle and read-off rather than merely shrinking this five-card cut.</li>
++      <li><strong>Perform and Correctness.</strong> Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807. <a href="https://doi.org/10.1007/978-3-662-48797-6_32" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-48797-6_32</a>. Perform and Correctness: The construction and lower-bound sections distinguish committed-format protocols from this open-reveal five-card procedure.</li>
++      <li><strong>Break it, Challenge.</strong> Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025. <a href="https://doi.org/10.48550/arxiv.2511.05111" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2511.05111</a>. Break it: Sections 2–4 state the fair-input, fixed-player and repeated biased-shuffle model needed to interpret biased-cut leakage. Challenge: The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.</li>
++      <li><strong>Break it — players who deviate.</strong> Alexander Koch and Stefan Walzer, “Foundations for Actively Secure Card-Based Cryptography,” 10th International Conference on Fun with Algorithms (FUN 2021), LIPIcs 157, 2020, pp. 17:1–17:23. <a href="https://doi.org/10.4230/LIPIcs.FUN.2021.17" target="_blank" rel="noopener noreferrer">doi:10.4230/LIPIcs.FUN.2021.17</a>. Break it: This page assumes honest-but-curious players and a dealer both trust to cut fairly; the paper drops that disclaimer for players who deviate from the protocol, and shows how uniform closed shuffles, the class a uniform random cut belongs to, can be carried out in an actively secure way with a linear number of helping cards.</li>
++      <li><strong>Compare — the computational route.</strong> Oded Goldreich, Silvio Micali and Avi Wigderson, “How to Play ANY Mental Game,” Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC ’87), 1987, pp. 218–229. <a href="https://doi.org/10.1145/28395.28420" target="_blank" rel="noopener noreferrer">doi:10.1145/28395.28420</a>. Compare: Where the cards compute one AND gate for two players, this paper gives a polynomial-time way to turn any game with any number of players into a protocol that leaks no partial information provided most players are honest, the general result on the computational side of the Compare table.</li>
++      <li><strong>Compare.</strong> Alexander Koch, “The Landscape of Optimal Card-based Protocols,” Cryptology ePrint Archive, Report 2018/951, 2018. <a href="https://eprint.iacr.org/2018/951" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Compare: The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++
++      <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-garbled-gate/">Garbled Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ot-gate/">OT Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">Shamir Gate</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+       <footer class="scripture-footer">
+         <p class="footer-links">
+-          Related demos:
+-          <a href="https://systemslibrarian.github.io/crypto-lab-garbled-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-garbled-gate</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-ot-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-ot-gate</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/" target="_blank" rel="noopener noreferrer">crypto-lab-otp-vault</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-shamir-gate</a> ·
++          Cards the other way round, as a hand cipher:
+           <a href="https://ciphermuseum.com/ciphers/solitaire.html" target="_blank" rel="noopener noreferrer">Cipher Museum: Solitaire</a>
+         </p>
+         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+diff --git a/package.json b/package.json
+index 512feab..8e6f90c 100644
+--- a/package.json
++++ b/package.json
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
+     "preview": "vite preview",
+     "test": "vitest run",
+     "test:python": "python3 -m unittest discover -s python/tests -v",
+@@ -14,7 +14,9 @@
+     "test:e2e": "playwright test --project=flows-desktop --project=flows-mobile",
+     "test:axe": "playwright test --project=a11y",
+     "test:e2e:all": "playwright test",
+-    "test:student-mutations": "node mutations/check-student-challenge.mjs"
++    "test:student-mutations": "node mutations/check-student-challenge.mjs",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check"
+   },
+   "devDependencies": {
+     "@axe-core/playwright": "^4.14.1",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index 126148f..f36cf55 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -8,7 +8,6 @@ import { renderLeakPanel } from './ui/leakPanel.js';
+ import { renderBreakPanel } from './ui/breakPanel.js';
+ import { renderComparePanel } from './ui/comparePanel.js';
+ import { mountCardTrickChallenge } from './student-challenge.js';
+-import { readingSectionMarkup } from './reading.js';
+ 
+ const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
+   protocol: renderProtocolPanel,
+@@ -95,12 +94,6 @@ function start(): void {
+   const host = document.getElementById('tour-host');
+   if (host) tour.mount(host);
+ 
+-  const reading = document.getElementById('lecture-reading');
+-  if (reading) {
+-    const documentFragment = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
+-    reading.replaceChildren(...Array.from(documentFragment.body.childNodes));
+-  }
+-
+   activateChallengeHash();
+ }
+ 
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..13bc899
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,61 @@
++[
++  {
++    "label": "Perform and Correctness — the original protocol",
++    "citation": "Bert den Boer, “More Efficient Match-Making and Satisfiability The Five Card Trick,” Lecture Notes in Computer Science (EUROCRYPT ’89), 1990, pp. 208–217.",
++    "doi": "10.1007/3-540-46885-4_23",
++    "catalogId": "CL22010",
++    "checkedUtc": "2026-12-23",
++    "note": "Perform and Correctness: The EUROCRYPT ’89 paper that introduced the five-card trick, in which two players learn the AND of their secret bits from five cards with identical backs and one random cut; Perform runs that protocol, Correctness and Privacy check it, and Break it attacks the cut."
++  },
++  {
++    "label": "Perform and Correctness",
++    "citation": "Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606.",
++    "doi": "10.1007/978-3-642-34961-4_36",
++    "catalogId": "CL16053",
++    "checkedUtc": "2026-12-12",
++    "note": "Perform and Correctness: Section 1.1 and the protocol show how the later four-card construction changes both the shuffle and read-off rather than merely shrinking this five-card cut."
++  },
++  {
++    "label": "Perform and Correctness",
++    "citation": "Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807.",
++    "doi": "10.1007/978-3-662-48797-6_32",
++    "catalogId": "EP2015-0865",
++    "checkedUtc": "2026-12-12",
++    "note": "Perform and Correctness: The construction and lower-bound sections distinguish committed-format protocols from this open-reveal five-card procedure."
++  },
++  {
++    "label": "Break it, Challenge",
++    "citation": "Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025.",
++    "doi": "10.48550/arxiv.2511.05111",
++    "catalogId": "ARX-2511.05111v1",
++    "checkedUtc": "2026-12-12",
++    "note": "Break it: Sections 2–4 state the fair-input, fixed-player and repeated biased-shuffle model needed to interpret biased-cut leakage. Challenge: The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers."
++  },
++  {
++    "label": "Break it — players who deviate",
++    "citation": "Alexander Koch and Stefan Walzer, “Foundations for Actively Secure Card-Based Cryptography,” 10th International Conference on Fun with Algorithms (FUN 2021), LIPIcs 157, 2020, pp. 17:1–17:23.",
++    "doi": "10.4230/LIPIcs.FUN.2021.17",
++    "catalogId": "EP2017-0423",
++    "checkedUtc": "2026-12-23",
++    "note": "Break it: This page assumes honest-but-curious players and a dealer both trust to cut fairly; the paper drops that disclaimer for players who deviate from the protocol, and shows how uniform closed shuffles, the class a uniform random cut belongs to, can be carried out in an actively secure way with a linear number of helping cards."
++  },
++  {
++    "label": "Compare — the computational route",
++    "citation": "Oded Goldreich, Silvio Micali and Avi Wigderson, “How to Play ANY Mental Game,” Proceedings of the 19th Annual ACM Symposium on Theory of Computing (STOC ’87), 1987, pp. 218–229.",
++    "doi": "10.1145/28395.28420",
++    "catalogId": "CL10435",
++    "checkedUtc": "2026-12-23",
++    "note": "Compare: Where the cards compute one AND gate for two players, this paper gives a polynomial-time way to turn any game with any number of players into a protocol that leaks no partial information provided most players are honest, the general result on the computational side of the Compare table."
++  },
++  {
++    "label": "Compare",
++    "citation": "Alexander Koch, “The Landscape of Optimal Card-based Protocols,” Cryptology ePrint Archive, Report 2018/951, 2018.",
++    "doi": null,
++    "officialSource": "https://eprint.iacr.org/2018/951",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "Cryptology ePrint Archive reports carry no DOI, and OpenAlex lists no DOI for this paper.",
++    "catalogId": "EP2018-0951",
++    "checkedUtc": "2026-12-12",
++    "note": "Compare: The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index a122ebd..823d68c 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,47 +1,87 @@
+-import { readFileSync, readdirSync } from 'node:fs';
++import { readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { readingEntries, renderReadingSection } from 'crypto-lab-hidden-bit/experiments';
+-import { READING_DATA } from './reading.js';
++import { EXHIBIT_NOTES, READING_LIST, readingHref, withReading } from './reading.js';
+ 
+-const sourceText = readdirSync(resolve('src/ui'))
+-  .filter((name) => name.endsWith('.ts'))
+-  .map((name) => readFileSync(resolve('src/ui', name), 'utf8'))
+-  .concat(readFileSync(resolve('src/main.ts'), 'utf8'), readFileSync(resolve('index.html'), 'utf8'))
+-  .join('\n');
++const indexHtml = readFileSync(resolve('index.html'), 'utf8');
+ const readme = readFileSync(resolve('README.md'), 'utf8');
+ const expectedDois = [
++  '10.1007/3-540-46885-4_23',
+   '10.1007/978-3-642-34961-4_36',
+   '10.1007/978-3-662-48797-6_32',
+   '10.48550/arxiv.2511.05111',
++  '10.4230/LIPIcs.FUN.2021.17',
++  '10.1145/28395.28420',
+ ];
++/** The exhibit names a Further reading label may use, and the tabs on the page they stand for. */
++const exhibitTabs: Readonly<Record<string, readonly string[]>> = {
++  'Perform and Correctness': ['tab-protocol', 'tab-why'],
++  'Break it': ['tab-break'],
++  Compare: ['tab-compare'],
++  Challenge: ['tab-challenge'],
++};
++
++/** The generated Further reading block of a file, between its two markers. */
++function generatedBlock(text: string): string {
++  const start = text.indexOf('<!-- BEGIN GENERATED FURTHER READING -->');
++  const end = text.indexOf('<!-- END GENERATED FURTHER READING -->');
++  expect(start).toBeGreaterThan(-1);
++  expect(end).toBeGreaterThan(start);
++  return text.slice(start, end);
++}
++
++function expectInOrder(block: string): void {
++  let previous = -1;
++  for (const paper of READING_LIST) {
++    const marker = paper.doi ? `doi:${paper.doi}` : paper.officialSource!;
++    const at = block.indexOf(marker);
++    expect(at).toBeGreaterThan(previous);
++    previous = at;
++  }
++}
+ 
+ describe('Further reading data', () => {
+   it('pins the reviewed DOI and official-source set in rendered order', () => {
+-    const papers = readingEntries(READING_DATA).map((entry) => entry.paper);
+-    expect(papers.flatMap((paper) => (paper.doi ? [paper.doi] : []))).toEqual(expectedDois);
+-    expect(papers.flatMap((paper) => (paper.url ? [paper.url] : []))).toEqual([
++    expect(READING_LIST.flatMap((paper) => (paper.doi ? [paper.doi] : []))).toEqual(expectedDois);
++    expect(READING_LIST.flatMap((paper) => (paper.doi ? [] : [paper.officialSource]))).toEqual([
+       'https://eprint.iacr.org/2018/951',
+     ]);
+-    const markup = renderReadingSection(READING_DATA);
+-    let previous = -1;
+-    for (const paper of papers) {
+-      const marker = paper.doi ? `doi:${paper.doi}` : paper.url!;
+-      const at = markup.indexOf(marker);
+-      expect(at).toBeGreaterThan(previous);
+-      previous = at;
+-    }
++    expect(readingHref('landscape')).toBe('https://eprint.iacr.org/2018/951');
++    const block = generatedBlock(indexHtml);
++    expect(block).toContain('<section id="further-reading"');
++    expectInOrder(block);
+   });
+ 
+   it('maps every note to a real exhibit and keeps Challenge notes free of decimal fractions', () => {
+-    for (const id of Object.keys(READING_DATA.exhibits)) expect(sourceText).toContain(`id="${id}"`);
+-    for (const entry of READING_DATA.exhibits.challenge) expect(entry.why).not.toMatch(/\b\d+\.\d+\b/);
++    for (const id of Object.keys(EXHIBIT_NOTES)) expect(indexHtml).toContain(`id="${id}"`);
++    for (const paper of READING_LIST) {
++      const names = paper.label.split(' — ')[0]!.split(', ');
++      for (const name of names) {
++        expect(Object.keys(exhibitTabs)).toContain(name);
++        for (const tab of exhibitTabs[name]!) expect(indexHtml).toContain(`id="${tab}"`);
++        expect(paper.note).toContain(`${name}: `);
++      }
++    }
++    for (const entry of EXHIBIT_NOTES.challenge) {
++      expect(entry.why).not.toMatch(/\b\d+\.\d+\b/);
++      const record = READING_LIST.find((paper) => paper.doi === '10.48550/arxiv.2511.05111')!;
++      expect(record.note).toContain(`Challenge: ${entry.why}`);
++    }
++    const card = withReading('challenge', { construction: 'c', game: 'g', budget: 'b', predict: 'p' });
++    expect(card.notes).toEqual([
++      `Read: Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025. ${EXHIBIT_NOTES.challenge[0].why}`,
++    ]);
++    expect(card.links).toEqual([
++      { href: 'https://doi.org/10.48550/arxiv.2511.05111', label: 'Kim and Cetinkaya (2025), via its DOI' },
++    ]);
+   });
+ 
+   it('keeps the README source list synchronized with the data module', () => {
+-    for (const entry of readingEntries(READING_DATA)) {
+-      const marker = entry.paper.doi ? `doi:${entry.paper.doi}` : entry.paper.url!;
+-      expect(readme).toContain(marker);
++    const block = generatedBlock(readme);
++    for (const paper of READING_LIST) {
++      const marker = paper.doi ? `doi:${paper.doi}` : paper.officialSource!;
++      expect(block).toContain(marker);
+     }
++    expectInOrder(block);
+   });
+ });
+diff --git a/src/reading.ts b/src/reading.ts
+index 7c23007..5712a94 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -1,85 +1,78 @@
+ import {
+-  readingEntries,
+-  renderReadingSection,
+   withReadingNotes,
+   type ReadingData,
++  type ReadingPaper,
+   type StudentExerciseCard,
+ } from 'crypto-lab-hidden-bit/experiments';
++import readingList from './reading.json';
+ 
+-/** Relevant library sections were read before these notes were written.
+- * DOI metadata was verified on 12 December 2026, using DataCite after Crossref
+- * returned 404 for the arXiv DOI. */
+-export const READING_DATA = {
+-  papers: {
+-    fourCard: {
+-      doi: '10.1007/978-3-642-34961-4_36',
+-      cite:
+-        'Takaaki Mizuki, Michihito Kumamoto and Hideaki Sone, “The Five-Card Trick Can Be Done with Four Cards,” Lecture Notes in Computer Science, 2012, pp. 598–606',
+-      short: 'Mizuki, Kumamoto and Sone (2012)',
+-      library: 'CL16053',
+-      checkedUtc: '2026-12-12',
+-    },
+-    minimal: {
+-      doi: '10.1007/978-3-662-48797-6_32',
+-      cite:
+-        'Alexander Koch, Stefan Walzer and Kevin Härtel, “Card-Based Cryptographic Protocols Using a Minimal Number of Cards,” Lecture Notes in Computer Science, 2015, pp. 783–807',
+-      short: 'Koch, Walzer and Härtel (2015)',
+-      library: 'EP2015-0865',
+-      checkedUtc: '2026-12-12',
+-    },
+-    repeated: {
+-      doi: '10.48550/arxiv.2511.05111',
+-      cite:
+-        'Do Hyun Kim and Ahmet Cetinkaya, “Confidentiality in a Card-Based Protocol Under Repeated Biased Shuffles,” arXiv, 2025',
+-      short: 'Kim and Cetinkaya (2025)',
+-      library: 'ARX-2511.05111v1',
+-      checkedUtc: '2026-12-12',
+-    },
+-    landscape: {
+-      url: 'https://eprint.iacr.org/2018/951',
+-      cite:
+-        'Alexander Koch, “The Landscape of Optimal Card-based Protocols,” Cryptology ePrint Archive, Report 2018/951, 2018',
+-      short: 'Koch (IACR ePrint 2018/951)',
+-      library: 'EP2018-0951',
+-      checkedUtc: '2026-12-12',
+-    },
+-  },
+-  exhibits: {
+-    'panel-protocol': [
+-      { paper: 'fourCard', why: 'Section 1.1 and the protocol show how the later four-card construction changes both the shuffle and read-off rather than merely shrinking this five-card cut.' },
+-      { paper: 'minimal', why: 'The construction and lower-bound sections distinguish committed-format protocols from this open-reveal five-card procedure.' },
+-    ],
+-    'panel-break': [
+-      { paper: 'repeated', why: 'Sections 2–4 state the fair-input, fixed-player and repeated biased-shuffle model needed to interpret biased-cut leakage.' },
+-    ],
+-    'panel-compare': [
+-      { paper: 'landscape', why: 'The introduction and Table 1 compare card count, runtime and shuffle restrictions across optimal committed-format protocols.' },
+-    ],
+-    challenge: [
+-      { paper: 'repeated', why: 'The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.' },
+-    ],
+-  },
+-  labels: {
+-    'panel-protocol': 'Perform and Correctness',
+-    'panel-break': 'Break it',
+-    'panel-compare': 'Compare',
+-    challenge: 'Challenge',
+-  },
+-} as const satisfies ReadingData;
++/** One record of src/reading.json, the page's Further reading list. That list is written into
++ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). */
++export interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly note: string;
++}
++
++export const READING_LIST: readonly ReadingRecord[] = readingList;
+ 
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
++/** Further reading entries that the page also cites from inside an exhibit, by the names the
++ * exhibits use, and the short name each card link shows. */
++const SOURCES = {
++  repeated: { key: '10.48550/arxiv.2511.05111', short: 'Kim and Cetinkaya (2025)' },
++  landscape: { key: 'https://eprint.iacr.org/2018/951', short: 'Koch (IACR ePrint 2018/951)' },
++} as const;
++type SourceName = keyof typeof SOURCES;
++
++const keyOf = (record: ReadingRecord): string => record.doi ?? record.officialSource ?? '';
++
++function recordFor(name: SourceName): ReadingRecord {
++  const { key } = SOURCES[name];
++  const record = READING_LIST.find((entry) => keyOf(entry) === key);
++  if (!record) throw new Error(`An exhibit cites ${key}, which is not in src/reading.json.`);
++  return record;
+ }
+ 
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA);
++function paperFromList(name: SourceName): ReadingPaper {
++  const record = recordFor(name);
++  return {
++    ...(record.doi ? { doi: record.doi } : { url: record.officialSource }),
++    cite: record.citation.replace(/\.$/, ''),
++    short: SOURCES[name].short,
++    library: record.catalogId ?? SOURCES[name].key,
++    checkedUtc: record.checkedUtc,
++  };
+ }
+ 
+-export function readingSources() {
+-  return readingEntries(READING_DATA);
++/** Exhibit id (an element id on the page) to the Further reading entries its panel cites. Each
++ * sentence is also the "Challenge:" part of that entry's note in src/reading.json. */
++export const EXHIBIT_NOTES = {
++  challenge: [
++    {
++      paper: 'repeated',
++      why: 'The paper studies den Boer’s five-card trick when the cut is biased, and gives the chance that one player guesses the other player’s bit correctly. This Challenge measures that chance for three fixed dealers.',
++    },
++  ],
++} as const;
++
++const EXHIBIT_READING: ReadingData = {
++  papers: { repeated: paperFromList('repeated') },
++  exhibits: EXHIBIT_NOTES,
++  labels: {},
++};
++
++export function withReading(id: keyof typeof EXHIBIT_NOTES, card: StudentExerciseCard): StudentExerciseCard {
++  return withReadingNotes(EXHIBIT_READING, id, card);
+ }
+ 
+-export function readingHref(id: keyof typeof READING_DATA.papers): string {
+-  const paper = READING_DATA.papers[id];
+-  return 'doi' in paper ? `https://doi.org/${paper.doi}` : paper.url;
++/** The link an exhibit uses for a Further reading entry: its DOI, or its official source. */
++export function readingHref(name: SourceName): string {
++  const record = recordFor(name);
++  return record.doi ? `https://doi.org/${record.doi}` : record.officialSource!;
+ }
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..4968b16
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,18 @@
++[
++  {
++    "id": "garbled-gate",
++    "title": "Garbled Gate"
++  },
++  {
++    "id": "ot-gate",
++    "title": "OT Gate"
++  },
++  {
++    "id": "otp-vault",
++    "title": "OTP Vault"
++  },
++  {
++    "id": "shamir-gate",
++    "title": "Shamir Gate"
++  }
++]
+-- 
+2.43.0
+
+
+From eedfce37a5d9311f64c39942b435a58b36221755 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:34:01 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: the hero (title, sub-line, one-sentence description, Why it
+matters) and the Challenge callout are unchanged. The tab list becomes
+the exhibit strip: div.tab-list.exhibit-strip[role=tablist] inside the
+same "Exhibits" nav, each tab a button.tab-btn.exhibit-strip-item with a
+two-digit number in an aria-hidden span (01 Perform ... 05 Compare, 06
+Challenge); the full-title aria-labels, ids, data-panel, the tab-btn
+class main.ts and tour.ts read, roving tabindex, arrow keys, Home and
+End are kept. One row of six on a desktop, three columns by two rows on
+a phone, no sideways scrolling. Cell lines are real top and left
+borders (e2e/nontext.ts measures borders, not box-shadows) in #7d706a:
+the lab's --control-border reached only 2.99:1 against a hovered cell,
+this grey 3.96:1 on the page, 3.64:1 on a cell and 3.36:1 hovered. The
+selected cell is underlined in the accent. A pointer click on a tab
+scrolls the opened panel's top to 12 px under the top bar; keyboard
+activation and the arrow keys do not scroll. The guided-tour tick sits
+in the cell's corner. The old .tabs, .tab-list and .tab-btn rules are
+removed. On a phone the strip's cells and margins, the hero's top margin
+and gap and the callout's padding are tighter, so the first card row
+(bottom at 784 px) and the reveal button (837 px) stay inside the
+844 px fold guard of e2e/flows.spec.ts on a Pixel 5 with its font stack.
+
+Bottom: <main>, the generated Further reading, the generated Related
+demos and the footer all sit in #app, so they share the exhibits'
+column. The standard CSS for the three end blocks replaces the old
+.scripture-footer rules (the Related demos pills are scoped under #app
+so the lab's #app a rule does not underline them). The footer keeps the
+Cipher Museum: Solitaire link, which is not a lab, as p.footer-links
+above the verse.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests changed: e2e/flows.spec.ts "the tabs read as a lesson path"
+pinned the old tab text ("Perform", "Break it"); each tab now shows its
+strip number, so it expects "01 Perform" and "04 Break it" and also
+checks that the number is aria-hidden; the full accessible-name check is
+unchanged. No other test reads the strip, the footer or the old classes.
+
+Checks: npm run reading:check (7 entries, 4 labs), npm run build,
+npm test (8 files, 154 passed), align.cjs ok at 1280 and 380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/flows.spec.ts |   7 ++-
+ index.html        |  14 ++---
+ src/main.ts       |  16 +++++-
+ src/style.css     | 138 ++++++++++++++++++++++++++++++++++------------
+ 4 files changed, 130 insertions(+), 45 deletions(-)
+
+diff --git a/e2e/flows.spec.ts b/e2e/flows.spec.ts
+index 9f8fac4..2a05986 100644
+--- a/e2e/flows.spec.ts
++++ b/e2e/flows.spec.ts
+@@ -396,12 +396,15 @@ test.describe('the page as a whole', () => {
+ 
+   test('the tabs read as a lesson path but keep their full accessible names', async ({ page }) => {
+     await page.goto('.');
+-    await expect(page.locator('#tab-protocol')).toHaveText('Perform');
++    // The exhibit strip numbers each cell; the number is aria-hidden, so the
++    // accessible name is still the full title alone.
++    await expect(page.locator('#tab-protocol')).toHaveText('01 Perform');
++    await expect(page.locator('#tab-protocol .exhibit-strip-num')).toHaveAttribute('aria-hidden', 'true');
+     await expect(page.locator('#tab-protocol')).toHaveAttribute(
+       'aria-label',
+       /Perform it .* protocol/,
+     );
+-    await expect(page.locator('#tab-break')).toHaveText('Break it');
++    await expect(page.locator('#tab-break')).toHaveText('04 Break it');
+   });
+ 
+   test('guided mode is a control, walks the path, and focuses the first action', async ({ page }) => {
+diff --git a/index.html b/index.html
+index 54cb25b..defd07a 100644
+--- a/index.html
++++ b/index.html
+@@ -198,13 +198,13 @@
+            label is the short verb; the accessible name carries the full title, and it
+            contains the visible word so the name never contradicts the label. -->
+       <nav class="tabs" aria-label="Exhibits">
+-        <div class="tab-list" role="tablist" aria-label="Card Trick exhibits">
+-          <button class="tab-btn" role="tab" id="tab-protocol" aria-selected="true" aria-controls="panel-protocol" data-panel="protocol" aria-label="Perform it — the five-card protocol">Perform</button>
+-          <button class="tab-btn" role="tab" id="tab-why" aria-selected="false" aria-controls="panel-why" data-panel="why" tabindex="-1" aria-label="Correctness — why the cut cannot change the answer">Correctness</button>
+-          <button class="tab-btn" role="tab" id="tab-leak" aria-selected="false" aria-controls="panel-leak" data-panel="leak" tabindex="-1" aria-label="Privacy — what the revealed row gives away">Privacy</button>
+-          <button class="tab-btn" role="tab" id="tab-break" aria-selected="false" aria-controls="panel-break" data-panel="break" tabindex="-1" aria-label="Break it — make the dealer sloppy">Break it</button>
+-          <button class="tab-btn" role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare" data-panel="compare" tabindex="-1" aria-label="Compare — cards against circuits">Compare</button>
+-          <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-panel="challenge" tabindex="-1" aria-label="Challenge — write and measure a Python distinguisher">Challenge</button>
++        <div class="tab-list exhibit-strip" role="tablist" aria-label="Card Trick exhibits">
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-protocol" aria-selected="true" aria-controls="panel-protocol" data-panel="protocol" aria-label="Perform it — the five-card protocol"><span class="exhibit-strip-num" aria-hidden="true">01</span> Perform</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-why" aria-selected="false" aria-controls="panel-why" data-panel="why" tabindex="-1" aria-label="Correctness — why the cut cannot change the answer"><span class="exhibit-strip-num" aria-hidden="true">02</span> Correctness</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-leak" aria-selected="false" aria-controls="panel-leak" data-panel="leak" tabindex="-1" aria-label="Privacy — what the revealed row gives away"><span class="exhibit-strip-num" aria-hidden="true">03</span> Privacy</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-break" aria-selected="false" aria-controls="panel-break" data-panel="break" tabindex="-1" aria-label="Break it — make the dealer sloppy"><span class="exhibit-strip-num" aria-hidden="true">04</span> Break it</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare" data-panel="compare" tabindex="-1" aria-label="Compare — cards against circuits"><span class="exhibit-strip-num" aria-hidden="true">05</span> Compare</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-panel="challenge" tabindex="-1" aria-label="Challenge — write and measure a Python distinguisher"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</button>
+         </div>
+         <div id="tour-host"></div>
+       </nav>
+diff --git a/src/main.ts b/src/main.ts
+index f36cf55..f081823 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -68,10 +68,24 @@ function selectTab(key: PanelKey, notifyTour = true): void {
+   if (notifyTour) tour.onPanelShown(key);
+ }
+ 
++/**
++ * A pointer click on a cell of the exhibit strip brings the top of the panel it opened
++ * to just under the sticky top bar. Keyboard activation (Enter or Space, a click with
++ * `detail` 0) and the arrow keys do not scroll, so the focused tab stays in view.
++ */
++function showPanelTop(key: PanelKey): void {
++  const bar = document.querySelector<HTMLElement>('.cl-topbar')?.offsetHeight ?? 0;
++  const top = panelEl(key).getBoundingClientRect().top + window.scrollY - bar - 12;
++  window.scrollTo({ top: Math.max(0, top) });
++}
++
+ function wireTabs(): void {
+   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
+   tabs.forEach((tab, i) => {
+-    tab.addEventListener('click', () => selectTab(tab.dataset.panel as PanelKey));
++    tab.addEventListener('click', (e) => {
++      selectTab(tab.dataset.panel as PanelKey);
++      if (e.detail > 0) showPanelTop(tab.dataset.panel as PanelKey);
++    });
+     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA pattern).
+     tab.addEventListener('keydown', (e) => {
+       let next = -1;
+diff --git a/src/style.css b/src/style.css
+index 738cc88..bcab555 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -222,32 +222,75 @@ body {
+ .tour-dot-done { background: var(--accent-text); }
+ .tour-dot-now { background: var(--accent); box-shadow: 0 0 0 2px var(--accent-tint); }
+ 
+-/* ---------- tabs ---------- */
+-.tabs { margin: 0.5rem 0 1.25rem; }
+-.tab-list {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.4rem;
+-  border-bottom: 1px solid var(--border);
+-  padding-bottom: 0.5rem;
++/* ---------- exhibit strip (the tab list) ----------
++   The shared strip every lab uses. --strip-line is the cell boundary. The lab's
++   --control-border (#756862) reaches only 2.99:1 against a hovered cell, so the strip
++   takes a slightly lighter grey: #7d706a is 3.96:1 on the page, 3.64:1 on a cell and
++   3.36:1 on a hovered cell. Each cell draws its own top and left line as a real
++   border (the non-text gate in e2e/nontext.ts measures borders, not box-shadows);
++   the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: #7d706a; margin: 1.25rem 0; }
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-.tab-btn {
++.exhibit-strip-item {
++  position: relative;
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-top: 1px solid var(--strip-line);
++  border-left: 1px solid var(--strip-line);
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  background: var(--surface);
++  color: var(--text);
+   font: inherit;
+-  font-size: 0.9rem;
+-  font-weight: 600;
+-  color: var(--text-dim);
+-  background: transparent;
+-  border: 1px solid transparent;
+-  border-radius: var(--radius);
+-  padding: 0.45rem 0.8rem;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
+   cursor: pointer;
+ }
+-.tab-btn:hover { color: var(--text); background: var(--surface-2); }
+-.tab-btn:hover { border-color: var(--text-dim); }
+-.tab-btn.active { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+-.tab-btn.tab-done { color: var(--ok-text); }
+-.tab-btn.tab-done.active { color: var(--accent-ink); }
+-.tab-tick { font-weight: 700; }
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++/* Inside the cell: the list clips its children (overflow: hidden), so the page-wide
++   #app focus ring, drawn 2px outside, would be cut off on the outer cells. */
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-text); }
++/* While the guided tour runs, the strip doubles as the lesson map: a visited stop
++   turns green and carries a tick in the cell's top-right corner. */
++.exhibit-strip-item.tab-done { color: var(--ok-text); }
++.exhibit-strip-item .tab-tick { position: absolute; top: .55rem; right: .6rem; font-weight: 700; }
++@media (max-width: 760px) {
++  /* Three columns on a phone: six cells in two rows. The cells and the strip's margins
++     are tighter here so the first complete card row and the reveal button stay inside
++     the first 844px of a 390px screen (the guard in e2e/flows.spec.ts); each cell is
++     still a 44px touch target. */
++  .exhibit-strip { margin: .5rem 0 .35rem; }
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
++  .exhibit-strip-item { min-height: 2.75rem; padding: .3rem .55rem; }
++  .exhibit-strip-num { margin-bottom: .1rem; line-height: 1.1; }
++}
++@media (forced-colors: active) {
++  .exhibit-strip-item[aria-selected="true"] { border-bottom-color: Highlight; }
++}
+ 
+ /* The fleet entry is deliberately slim: this lab's first complete card row and
+    primary action are both guarded to remain inside a 390×844 first viewport. */
+@@ -1018,16 +1061,43 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
+ .glossary-body dd { margin: 0; font-size: 0.88rem; color: var(--text-dim); }
+ .glossary-formal { color: var(--accent-text); }
+ 
+-/* ---------- footer ---------- */
+-.scripture-footer {
+-  margin-top: 2.5rem;
+-  padding-top: 1.2rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-dim);
+-  font-size: 0.85rem;
++/* ---------- the end of the page: Further reading, Related demos, the verse ----------
++   The shared rules every lab uses. All three sit in #app after <main>, so they share the
++   exhibits' column. #app a would otherwise underline the Related demos pills and repaint
++   them; the pill rules are scoped under #app to win. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
+ }
+-.scripture-footer p { margin: 0.4rem 0; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++#app .related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-text);
++  text-decoration: none;
++}
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+ .footer-links a { color: var(--accent-text); }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+ 
+ /* ---------- motion: tied to an action, never idle ---------- */
+ .reveal { animation: reveal 0.22s ease; }
+@@ -1061,17 +1131,15 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
+   .tour-actions { margin-left: 0; }
+   /* Every rule below buys vertical space on the first screen, which is the whole
+      point of the stage. The 44px touch targets are deliberately NOT among them. */
+-  .tabs { margin: 0.2rem 0 0.5rem; }
+-  .tab-btn { font-size: 0.84rem; padding: 0.4rem 0.6rem; }
+-  .tab-list { flex-wrap: nowrap; gap: 0.3rem; padding-bottom: 0.35rem; overflow-x: auto; }
+-  .tab-btn { flex: 0 0 auto; }
+   .tour-invite { margin-top: 0.35rem; gap: 0.5rem; }
+   .tour-invite-hint { display: none; }
+   .stage-bit-label { font-size: 0.84rem; }
+   .stage { gap: 0.55rem; margin-top: 0.2rem; }
+   .stage-bits { padding: 0.5rem 0.7rem; gap: 0.5rem 1.1rem; }
+   .stage-lead { font-size: 1rem; }
+-  .cl-hero { margin-bottom: 0.5rem; }
++  .cl-hero { margin-top: 0.25rem; margin-bottom: 0.5rem; gap: 0.6rem; }
++  /* The two-row exhibit strip costs height the old one-line tab row did not. */
++  #app > .challenge-callout { padding: 0.3rem 0.75rem; }
+   .weight-row { grid-template-columns: 3.6rem 1fr auto; }
+   .card { width: 40px; height: 56px; }
+   .card-pip { font-size: 1.4rem; }
+-- 
+2.43.0
+

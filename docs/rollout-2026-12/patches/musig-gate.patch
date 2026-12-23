@@ -1,0 +1,1368 @@
+From 3cde256d0b30f6ce4f7b834e095da6637d0b092d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 06:05:27 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row; OpenAlex has an abstract only for
+MuSig-DN, so the other two notes stay at what the title states):
+- 10.1007/bf00196725 (CL17487): Schnorr, Efficient Signature Generation
+  by Smart Cards, J. Cryptology 1991. Original Schnorr signature, the
+  signature every session ends in (Signing Session).
+- 10.1007/978-3-540-72540-4_13 (EP2007-0264): Ristenpart, Yilek, The
+  Power of Proofs-of-Possession, EUROCRYPT 2007. Rogue-key attacks and
+  the proof-of-possession defence that BIP-327 does without (Rogue Key
+  Attack and the Challenge).
+- 10.1145/3372297.3417236 (EP2020-1057): Nick, Ruffing, Seurin, Wuille,
+  MuSig-DN, CCS 2020. Why a reused or derandomized nonce leaks a
+  multi-signer's key (Signing Session's single-use nonce rule).
+
+No entry removed. The five existing papers (MuSig, MuSig2, Drijvers et
+al., Wagner, ROS) keep their text.
+
+One format: the list moves from src/reading.ts into src/reading.json
+(labels are the exhibit names the old list showed; notes unchanged), and
+src/reading.ts is deleted. scripts/reading-sync.mjs is the standard copy;
+package.json gains reading:write and reading:check, and build runs
+reading:check first. The new src/related.json keeps the five labs of the
+old footer and README Related Demos list, now the generated block after
+Further reading. New docs/doi-verification.json holds one record per DOI
+(eight) with an OpenAlex metadata source. src/style.css: the
+.further-reading, .reading-list, .reading-refs, .reading-why and
+.footer-links rules give way to rules for #further-reading and
+.related-demos with the same look.
+
+Tests changed: src/reading.test.ts now reads src/reading.json and keeps
+every check (exhibit names are tabs on the page with a note each, one
+entry per DOI, DOI, catalog ID and check date present, both copies
+current, every link a DOI link). e2e/flows.spec.ts: the two Further
+reading tests pinned five entries under the old .reading-list class; they
+now count eight list items in #further-reading.
+
+Tests run: npm run reading:check (8 entries, 5 labs); npm test (8 Python;
+Vitest 288 of 292 passed, the 4 others timed out at 5 s on a loaded
+machine and pass when session.test.ts and vectors.test.ts are rerun with
+a longer timeout, 107 passed); npm run build; through labrun,
+e2e/flows.spec.ts further reading, footer and overflow tests on
+flows-desktop and flows-mobile (8 passed) and e2e/challenge.spec.ts (15
+passed); align.cjs ok at 1280 and 380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  43 ++++++----
+ docs/doi-verification.json | 138 ++++++++++++++++++++++++++++++
+ e2e/flows.spec.ts          |   6 +-
+ index.html                 |  54 +++++++-----
+ package.json               |   4 +-
+ scripts/reading-sync.mjs   |  84 ++++++++++++++++++
+ src/reading.json           |  66 ++++++++++++++
+ src/reading.test.ts        | 126 +++++++++++++--------------
+ src/reading.ts             | 171 -------------------------------------
+ src/related.json           |   7 ++
+ src/style.css              |  20 +++--
+ 11 files changed, 435 insertions(+), 284 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ delete mode 100644 src/reading.ts
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index b468826..53c1db0 100644
+--- a/README.md
++++ b/README.md
+@@ -133,15 +133,34 @@ BIP-327 supersedes the original MuSig2 paper's parameterisation for Bitcoin use
+ 
+ ## Further Reading
+ 
+-The papers behind the exhibits, also shown at the foot of the live page. Each entry names the exhibits that draw on it and what to look for. Every citation was checked against Crossref; the catalog ID is the paper's row in the Crypto Papers Master Catalog.
++<!-- BEGIN GENERATED FURTHER READING -->
+ 
+-<!-- reading:start (generated from src/reading.ts — do not edit by hand) -->
+-- **Key Aggregation, Rogue Key Attack, Why Two Nonces.** Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164. [doi:10.1007/s10623-019-00608-x](https://doi.org/10.1007/s10623-019-00608-x) — Key Aggregation: Where the key-aggregation coefficients come from: each key is weighted by a hash of the whole key list and that key, and the aggregate key is the weighted sum. BIP-327’s KeyAgg keeps this rule. Rogue Key Attack: Why naive aggregation (adding the keys) falls to a rogue-key attack, and the plain public-key model, in which signers never have to prove they know their secret keys. Why Two Nonces: The published scheme signs in three rounds. The note on its ePrint page (2018/068) explains that the two-round version first proposed was replaced after a flaw was found in its security proof. (Catalog CL563; Crossref checked 2026-12-17.)
+-- **Signing Session, Why Two Nonces.** Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221. [doi:10.1007/978-3-030-84242-0_8](https://doi.org/10.1007/978-3-030-84242-0_8) — Signing Session: The two-round protocol this exhibit steps through: the first round (nonces) can run before the message is known, and the partial signatures sum to one ordinary Schnorr signature. BIP-327 fixes the exact hash tags, encodings and tweaking rules the lab implements. Why Two Nonces: The fix: each signer sends several nonces, combined with a coefficient computed from all of them. The main theorem is stated for four nonces in the random oracle model; the two-nonce version BIP-327 uses is proven with the algebraic group model added. (Catalog CL265; Crossref checked 2026-12-17.)
+-- **Why Two Nonces.** Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101. [doi:10.1109/sp.2019.00050](https://doi.org/10.1109/sp.2019.00050) — Why Two Nonces: Finds flaws in the security proofs of the two-round, pairing-free schemes BCJ, MWLD and two-round MuSig, and gives sub-exponential attacks on them and on CoSi when sessions run concurrently. The four-session forgery here follows its generalised-birthday route. (Catalog EP2018-0417; Crossref checked 2026-12-17.)
+-- **Why Two Nonces.** David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304. [doi:10.1007/3-540-45708-9_19](https://doi.org/10.1007/3-540-45708-9_19) — Why Two Nonces: The k-tree algorithm the four-session forgery runs. With four lists it finds an n-bit sum in roughly 2^(n/3) work, which is why the lab narrows the challenge so the search finishes in a browser tab. (Catalog CL16180; Crossref checked 2026-12-17.)
+-- **Why Two Nonces.** Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25. [doi:10.1007/s00145-022-09436-0](https://doi.org/10.1007/s00145-022-09436-0) — Why Two Nonces: Solves the ROS problem in polynomial time once more than log p sessions run concurrently, breaking two-round MuSig, CoSi and blind Schnorr signatures, among others. The 256-session forgery here is this attack at the full 256-bit width. (Catalog EP2020-0945; Crossref checked 2026-12-17.)
+-<!-- reading:end -->
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Signing Session.** Claus-Peter Schnorr, “Efficient Signature Generation by Smart Cards,” Journal of Cryptology 4(3), 1991, pp. 161–174. [doi:10.1007/bf00196725](https://doi.org/10.1007/bf00196725). Signing Session: The original Schnorr signature scheme. Every session here ends in one ordinary Schnorr signature, in the BIP-340 form over secp256k1, which is why a plain single-signer verifier accepts it.
++- **Key Aggregation, Rogue Key Attack, Why Two Nonces.** Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164. [doi:10.1007/s10623-019-00608-x](https://doi.org/10.1007/s10623-019-00608-x). Key Aggregation: Where the key-aggregation coefficients come from: each key is weighted by a hash of the whole key list and that key, and the aggregate key is the weighted sum. BIP-327’s KeyAgg keeps this rule. Rogue Key Attack: Why naive aggregation (adding the keys) falls to a rogue-key attack, and the plain public-key model, in which signers never have to prove they know their secret keys. Why Two Nonces: The published scheme signs in three rounds. The note on its ePrint page (2018/068) explains that the two-round version first proposed was replaced after a flaw was found in its security proof.
++- **Rogue Key Attack, Challenge.** Thomas Ristenpart and Scott Yilek, “The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks,” Advances in Cryptology — EUROCRYPT 2007, 2007, pp. 228–245. [doi:10.1007/978-3-540-72540-4_13](https://doi.org/10.1007/978-3-540-72540-4_13). Rogue Key Attack: Rogue-key attacks on multiparty signatures and the defence by proofs of possession, in which each signer proves it knows the secret key of the public key it registers. BIP-327 works in the plain public-key model and needs no such proof; its key-aggregation coefficients stop the attack instead. Challenge: The key you publish, t·G − (P_1 + P_2), is one whose secret key nobody knows, so it could not pass a proof of possession.
++- **Signing Session, Why Two Nonces.** Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221. [doi:10.1007/978-3-030-84242-0_8](https://doi.org/10.1007/978-3-030-84242-0_8). Signing Session: The two-round protocol this exhibit steps through: the first round (nonces) can run before the message is known, and the partial signatures sum to one ordinary Schnorr signature. BIP-327 fixes the exact hash tags, encodings and tweaking rules the lab implements. Why Two Nonces: The fix: each signer sends several nonces, combined with a coefficient computed from all of them. The main theorem is stated for four nonces in the random oracle model; the two-nonce version BIP-327 uses is proven with the algebraic group model added.
++- **Signing Session.** Jonas Nick, Tim Ruffing, Yannick Seurin and Pieter Wuille, “MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces,” Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1717–1731. [doi:10.1145/3372297.3417236](https://doi.org/10.1145/3372297.3417236). Signing Session: Why a multi-signature signer must never use one nonce twice, and why the deterministic nonces of single-signer schemes (RFC 6979) do not save it: an attacker can make an honest signer produce two different partial signatures with the same nonce and so learn its secret key. The session enforces the rule by zeroing each secret nonce once it is used; MuSig-DN instead derives the nonce from the message and all signers’ public keys and proves this with a zero-knowledge proof.
++- **Why Two Nonces.** Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101. [doi:10.1109/sp.2019.00050](https://doi.org/10.1109/sp.2019.00050). Why Two Nonces: Finds flaws in the security proofs of the two-round, pairing-free schemes BCJ, MWLD and two-round MuSig, and gives sub-exponential attacks on them and on CoSi when sessions run concurrently. The four-session forgery here follows its generalised-birthday route.
++- **Why Two Nonces.** David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304. [doi:10.1007/3-540-45708-9_19](https://doi.org/10.1007/3-540-45708-9_19). Why Two Nonces: The k-tree algorithm the four-session forgery runs. With four lists it finds an n-bit sum in roughly 2^(n/3) work, which is why the lab narrows the challenge so the search finishes in a browser tab.
++- **Why Two Nonces.** Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25. [doi:10.1007/s00145-022-09436-0](https://doi.org/10.1007/s00145-022-09436-0). Why Two Nonces: Solves the ROS problem in polynomial time once more than log p sessions run concurrently, breaking two-round MuSig, CoSi and blind Schnorr signatures, among others. The 256-session forgery here is this attack at the full 256-bit width.
++
++<!-- END GENERATED FURTHER READING -->
++
++The page and this list share `src/reading.json`, and Related Demos below comes from `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) lists each DOI with its metadata source.
++
++## Related Demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
++- [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/)
++- [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/)
++- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
++- [Bitcoin Script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/)
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ## How to Run Locally
+ 
+@@ -161,14 +180,6 @@ npm run test:e2e:all  # every engine: Chromium, mobile viewport, Firefox, WebKit
+ 
+ Requires Node 22+. `npm run test:a11y` needs the Playwright Chromium browser once (`npx playwright install chromium`); `npm run test:e2e:all` additionally needs `firefox webkit`.
+ 
+-## Related Demos
+-
+-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — MuSig2 is n-of-n; **the quorum case IS frost-threshold**. If you need t-of-n, you need FROST, not this.
+-- [crypto-lab-schnorr-forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) — plain BIP-340 Schnorr keygen, signing and the nonce-reuse key-recovery attack. This lab builds on it and does not re-teach it.
+-- [crypto-lab-dkg-gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/) — distributed key generation. Here each signer generates its own key independently; no DKG is involved.
+-- [crypto-lab-pairing-gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/) — BLS signature aggregation. A different primitive over pairing-friendly curves, with different trade-offs.
+-- [crypto-lab-bitcoin-script](https://systemslibrarian.github.io/crypto-lab-bitcoin-script/) — Taproot transaction assembly and spending paths. Key tweaking is implemented here for spec-vector coverage but is not an exhibit.
+-
+ ## Build & Verify
+ 
+ The Vitest suite includes **70 official BIP-327 known-answer cases** — 39 that must be accepted and 31 that must be rejected — plus one separately labelled internal consistency check. The Playwright suite covers the lesson on three browser engines in four functional projects (six clipboard checks run on Chromium only, which is the engine Playwright grants clipboard permission for here, and are skipped elsewhere rather than silently asserted).
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..44cc294
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,138 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row (catalog rows that hold an ePrint version give the ePrint year). The papers added on 2026-12-23 (Schnorr 1991, Ristenpart and Yilek 2007, MuSig-DN 2020) were also checked against their OpenAlex abstracts where OpenAlex has one. No change to cryptographic code, attack exercises or research claims.",
++  "records": [
++    {
++      "doi": "10.1007/bf00196725",
++      "title": "Efficient signature generation by smart cards",
++      "authors": [
++        "Claus Peter Schnorr"
++      ],
++      "year": 1991,
++      "venue": "Journal of Cryptology",
++      "pages": "161-174",
++      "catalogId": "CL17487",
++      "citation": "Claus-Peter Schnorr, “Efficient Signature Generation by Smart Cards,” Journal of Cryptology 4(3), 1991, pp. 161–174.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bf00196725"
++    },
++    {
++      "doi": "10.1007/s10623-019-00608-x",
++      "title": "Simple Schnorr multi-signatures with applications to Bitcoin",
++      "authors": [
++        "Gregory Maxwell",
++        "Andrew Poelstra",
++        "Yannick Seurin",
++        "Pieter Wuille"
++      ],
++      "year": 2019,
++      "venue": "Designs, Codes and Cryptography",
++      "pages": "2139-2164",
++      "catalogId": "CL563",
++      "catalogNote": "The catalog row CL563 is the IACR ePrint version (2018); the DOI is the published version's.",
++      "citation": "Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-019-00608-x"
++    },
++    {
++      "doi": "10.1007/978-3-540-72540-4_13",
++      "title": "The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks",
++      "authors": [
++        "Thomas Ristenpart",
++        "Scott Yilek"
++      ],
++      "year": 2007,
++      "venue": "Advances in Cryptology - EUROCRYPT 2007",
++      "pages": "228-245",
++      "catalogId": "EP2007-0264",
++      "citation": "Thomas Ristenpart and Scott Yilek, “The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks,” Advances in Cryptology — EUROCRYPT 2007, 2007, pp. 228–245.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-72540-4_13"
++    },
++    {
++      "doi": "10.1007/978-3-030-84242-0_8",
++      "title": "MuSig2: Simple Two-Round Schnorr Multi-signatures",
++      "authors": [
++        "Jonas Nick",
++        "Tim Ruffing",
++        "Yannick Seurin"
++      ],
++      "year": 2021,
++      "venue": "Advances in Cryptology — CRYPTO 2021",
++      "pages": "189-221",
++      "catalogId": "CL265",
++      "catalogNote": "The catalog row CL265 is the IACR ePrint version (2020); the DOI is the published version's.",
++      "citation": "Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-84242-0_8"
++    },
++    {
++      "doi": "10.1145/3372297.3417236",
++      "title": "MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces",
++      "authors": [
++        "Jonas Nick",
++        "Tim Ruffing",
++        "Yannick Seurin",
++        "Pieter Wuille"
++      ],
++      "year": 2020,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "1717-1731",
++      "catalogId": "EP2020-1057",
++      "citation": "Jonas Nick, Tim Ruffing, Yannick Seurin and Pieter Wuille, “MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces,” Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1717–1731.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3417236"
++    },
++    {
++      "doi": "10.1109/sp.2019.00050",
++      "title": "On the Security of Two-Round Multi-Signatures",
++      "authors": [
++        "Manu Drijvers",
++        "Kasra EdalatNejad",
++        "Bryan Ford",
++        "Eike Kiltz",
++        "Julian Loss",
++        "Gregory Neven",
++        "Igors Stepanovs"
++      ],
++      "year": 2019,
++      "venue": "IEEE Symposium on Security and Privacy (S&P)",
++      "pages": "1084-1101",
++      "catalogId": "EP2018-0417",
++      "citation": "Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2019.00050"
++    },
++    {
++      "doi": "10.1007/3-540-45708-9_19",
++      "title": "A Generalized Birthday Problem",
++      "authors": [
++        "David A. Wagner"
++      ],
++      "year": 2002,
++      "venue": "Advances in Cryptology – CRYPTO 2002",
++      "pages": "288-304",
++      "catalogId": "CL16180",
++      "citation": "David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45708-9_19"
++    },
++    {
++      "doi": "10.1007/s00145-022-09436-0",
++      "title": "On the (in)Security of ROS",
++      "authors": [
++        "Fabrice Benhamouda",
++        "Tancrède Lepoint",
++        "Julian Loss",
++        "Michele Orrù",
++        "Mariana Raykova"
++      ],
++      "year": 2022,
++      "venue": "Journal of Cryptology",
++      "catalogId": "EP2020-0945",
++      "citation": "Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-022-09436-0"
++    }
++  ]
++}
+diff --git a/e2e/flows.spec.ts b/e2e/flows.spec.ts
+index c45d5b2..6242219 100644
+--- a/e2e/flows.spec.ts
++++ b/e2e/flows.spec.ts
+@@ -1046,11 +1046,11 @@ test.describe('chrome and navigation', () => {
+     const section = page.getByRole('region', { name: 'Further reading' });
+     await expect(section).toBeVisible();
+     await expect(section.getByRole('heading', { name: 'Further reading', exact: true })).toBeVisible();
+-    await expect(section.locator('.reading-list > li')).toHaveCount(5);
++    await expect(section.locator('ul > li')).toHaveCount(8);
+     // A CSS locator, not getByRole('link'): on this exhibit, Firefox crashes the page when the
+     // role engine's match is passed to evaluateAll. The page itself is fine (see the test below).
+     const links = page.locator('#further-reading a');
+-    await expect(links).toHaveCount(5);
++    await expect(links).toHaveCount(8);
+     for (const href of await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
+       expect(href).toMatch(/^https:\/\/doi\.org\/10\./);
+     }
+@@ -1063,7 +1063,7 @@ test.describe('chrome and navigation', () => {
+     const context = await browser.newContext({ javaScriptEnabled: false });
+     const page = await context.newPage();
+     await page.goto('.');
+-    await expect(page.locator('#further-reading .reading-list > li')).toHaveCount(5);
++    await expect(page.locator('#further-reading ul > li')).toHaveCount(8);
+     await expect(page.locator('#further-reading')).toContainText('On the (in)Security of ROS');
+     await context.close();
+   });
+diff --git a/index.html b/index.html
+index fac9496..1203f4c 100644
+--- a/index.html
++++ b/index.html
+@@ -217,29 +217,41 @@
+       </main>
+ 
+       <!-- Static, so the sources read without JavaScript and survive a panel that fails to render. -->
+-      <section id="further-reading" class="further-reading" aria-labelledby="further-reading-title">
+-        <!-- reading:start (generated from src/reading.ts — do not edit by hand) -->
+-        <h2 id="further-reading-title">Further reading</h2>
+-        <p>The papers behind the exhibits above. Each note says which exhibit draws on the paper and what to look for in it.</p>
+-        <ul class="reading-list">
+-        <li data-paper-id="CL563"><span class="reading-refs">Key Aggregation, Rogue Key Attack, Why Two Nonces</span> Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164. <a href="https://doi.org/10.1007/s10623-019-00608-x">doi:10.1007/s10623-019-00608-x</a><p class="reading-why">Key Aggregation: Where the key-aggregation coefficients come from: each key is weighted by a hash of the whole key list and that key, and the aggregate key is the weighted sum. BIP-327’s KeyAgg keeps this rule. Rogue Key Attack: Why naive aggregation (adding the keys) falls to a rogue-key attack, and the plain public-key model, in which signers never have to prove they know their secret keys. Why Two Nonces: The published scheme signs in three rounds. The note on its ePrint page (2018/068) explains that the two-round version first proposed was replaced after a flaw was found in its security proof.</p></li>
+-        <li data-paper-id="CL265"><span class="reading-refs">Signing Session, Why Two Nonces</span> Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221. <a href="https://doi.org/10.1007/978-3-030-84242-0_8">doi:10.1007/978-3-030-84242-0_8</a><p class="reading-why">Signing Session: The two-round protocol this exhibit steps through: the first round (nonces) can run before the message is known, and the partial signatures sum to one ordinary Schnorr signature. BIP-327 fixes the exact hash tags, encodings and tweaking rules the lab implements. Why Two Nonces: The fix: each signer sends several nonces, combined with a coefficient computed from all of them. The main theorem is stated for four nonces in the random oracle model; the two-nonce version BIP-327 uses is proven with the algebraic group model added.</p></li>
+-        <li data-paper-id="EP2018-0417"><span class="reading-refs">Why Two Nonces</span> Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101. <a href="https://doi.org/10.1109/sp.2019.00050">doi:10.1109/sp.2019.00050</a><p class="reading-why">Why Two Nonces: Finds flaws in the security proofs of the two-round, pairing-free schemes BCJ, MWLD and two-round MuSig, and gives sub-exponential attacks on them and on CoSi when sessions run concurrently. The four-session forgery here follows its generalised-birthday route.</p></li>
+-        <li data-paper-id="CL16180"><span class="reading-refs">Why Two Nonces</span> David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304. <a href="https://doi.org/10.1007/3-540-45708-9_19">doi:10.1007/3-540-45708-9_19</a><p class="reading-why">Why Two Nonces: The k-tree algorithm the four-session forgery runs. With four lists it finds an n-bit sum in roughly 2^(n/3) work, which is why the lab narrows the challenge so the search finishes in a browser tab.</p></li>
+-        <li data-paper-id="EP2020-0945"><span class="reading-refs">Why Two Nonces</span> Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25. <a href="https://doi.org/10.1007/s00145-022-09436-0">doi:10.1007/s00145-022-09436-0</a><p class="reading-why">Why Two Nonces: Solves the ROS problem in polynomial time once more than log p sessions run concurrently, breaking two-round MuSig, CoSi and blind Schnorr signatures, among others. The 256-session forgery here is this attack at the full 256-bit width.</p></li>
+-        </ul>
+-        <!-- reading:end -->
+-      </section>
++      <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Signing Session.</strong> Claus-Peter Schnorr, “Efficient Signature Generation by Smart Cards,” Journal of Cryptology 4(3), 1991, pp. 161–174. <a href="https://doi.org/10.1007/bf00196725" target="_blank" rel="noopener noreferrer">doi:10.1007/bf00196725</a>. Signing Session: The original Schnorr signature scheme. Every session here ends in one ordinary Schnorr signature, in the BIP-340 form over secp256k1, which is why a plain single-signer verifier accepts it.</li>
++      <li><strong>Key Aggregation, Rogue Key Attack, Why Two Nonces.</strong> Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164. <a href="https://doi.org/10.1007/s10623-019-00608-x" target="_blank" rel="noopener noreferrer">doi:10.1007/s10623-019-00608-x</a>. Key Aggregation: Where the key-aggregation coefficients come from: each key is weighted by a hash of the whole key list and that key, and the aggregate key is the weighted sum. BIP-327’s KeyAgg keeps this rule. Rogue Key Attack: Why naive aggregation (adding the keys) falls to a rogue-key attack, and the plain public-key model, in which signers never have to prove they know their secret keys. Why Two Nonces: The published scheme signs in three rounds. The note on its ePrint page (2018/068) explains that the two-round version first proposed was replaced after a flaw was found in its security proof.</li>
++      <li><strong>Rogue Key Attack, Challenge.</strong> Thomas Ristenpart and Scott Yilek, “The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks,” Advances in Cryptology — EUROCRYPT 2007, 2007, pp. 228–245. <a href="https://doi.org/10.1007/978-3-540-72540-4_13" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-72540-4_13</a>. Rogue Key Attack: Rogue-key attacks on multiparty signatures and the defence by proofs of possession, in which each signer proves it knows the secret key of the public key it registers. BIP-327 works in the plain public-key model and needs no such proof; its key-aggregation coefficients stop the attack instead. Challenge: The key you publish, t·G − (P_1 + P_2), is one whose secret key nobody knows, so it could not pass a proof of possession.</li>
++      <li><strong>Signing Session, Why Two Nonces.</strong> Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221. <a href="https://doi.org/10.1007/978-3-030-84242-0_8" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-84242-0_8</a>. Signing Session: The two-round protocol this exhibit steps through: the first round (nonces) can run before the message is known, and the partial signatures sum to one ordinary Schnorr signature. BIP-327 fixes the exact hash tags, encodings and tweaking rules the lab implements. Why Two Nonces: The fix: each signer sends several nonces, combined with a coefficient computed from all of them. The main theorem is stated for four nonces in the random oracle model; the two-nonce version BIP-327 uses is proven with the algebraic group model added.</li>
++      <li><strong>Signing Session.</strong> Jonas Nick, Tim Ruffing, Yannick Seurin and Pieter Wuille, “MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces,” Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1717–1731. <a href="https://doi.org/10.1145/3372297.3417236" target="_blank" rel="noopener noreferrer">doi:10.1145/3372297.3417236</a>. Signing Session: Why a multi-signature signer must never use one nonce twice, and why the deterministic nonces of single-signer schemes (RFC 6979) do not save it: an attacker can make an honest signer produce two different partial signatures with the same nonce and so learn its secret key. The session enforces the rule by zeroing each secret nonce once it is used; MuSig-DN instead derives the nonce from the message and all signers’ public keys and proves this with a zero-knowledge proof.</li>
++      <li><strong>Why Two Nonces.</strong> Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101. <a href="https://doi.org/10.1109/sp.2019.00050" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2019.00050</a>. Why Two Nonces: Finds flaws in the security proofs of the two-round, pairing-free schemes BCJ, MWLD and two-round MuSig, and gives sub-exponential attacks on them and on CoSi when sessions run concurrently. The four-session forgery here follows its generalised-birthday route.</li>
++      <li><strong>Why Two Nonces.</strong> David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304. <a href="https://doi.org/10.1007/3-540-45708-9_19" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45708-9_19</a>. Why Two Nonces: The k-tree algorithm the four-session forgery runs. With four lists it finds an n-bit sum in roughly 2^(n/3) work, which is why the lab narrows the challenge so the search finishes in a browser tab.</li>
++      <li><strong>Why Two Nonces.</strong> Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25. <a href="https://doi.org/10.1007/s00145-022-09436-0" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-022-09436-0</a>. Why Two Nonces: Solves the ROS problem in polynomial time once more than log p sessions run concurrently, breaking two-round MuSig, CoSi and blind Schnorr signatures, among others. The 256-session forgery here is this attack at the full 256-bit width.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++
++      <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-schnorr-forge/">Schnorr Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-dkg-gate/">DKG Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/">Pairing Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-bitcoin-script/">Bitcoin Script</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+       <footer class="scripture-footer">
+-        <p class="footer-links">
+-          Related demos:
+-          <a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/" target="_blank" rel="noopener noreferrer">crypto-lab-frost-threshold</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-schnorr-forge/" target="_blank" rel="noopener noreferrer">crypto-lab-schnorr-forge</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-dkg-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-dkg-gate</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-pairing-gate</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-bitcoin-script/" target="_blank" rel="noopener noreferrer">crypto-lab-bitcoin-script</a>
+-        </p>
+         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+       </footer>
+     </div>
+diff --git a/package.json b/package.json
+index 664631f..dcc6947 100644
+--- a/package.json
++++ b/package.json
+@@ -5,8 +5,10 @@
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
+     "preview": "vite preview",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
+     "test": "npm run test:python && npm run test:unit --",
+     "test:unit": "vitest run",
+     "test:python": "python3 -B -m unittest discover -s python/tests",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..0030b19
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,66 @@
++[
++  {
++    "label": "Signing Session",
++    "citation": "Claus-Peter Schnorr, “Efficient Signature Generation by Smart Cards,” Journal of Cryptology 4(3), 1991, pp. 161–174.",
++    "doi": "10.1007/bf00196725",
++    "catalogId": "CL17487",
++    "checkedUtc": "2026-12-23",
++    "note": "Signing Session: The original Schnorr signature scheme. Every session here ends in one ordinary Schnorr signature, in the BIP-340 form over secp256k1, which is why a plain single-signer verifier accepts it."
++  },
++  {
++    "label": "Key Aggregation, Rogue Key Attack, Why Two Nonces",
++    "citation": "Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164.",
++    "doi": "10.1007/s10623-019-00608-x",
++    "catalogId": "CL563",
++    "checkedUtc": "2026-12-17",
++    "note": "Key Aggregation: Where the key-aggregation coefficients come from: each key is weighted by a hash of the whole key list and that key, and the aggregate key is the weighted sum. BIP-327’s KeyAgg keeps this rule. Rogue Key Attack: Why naive aggregation (adding the keys) falls to a rogue-key attack, and the plain public-key model, in which signers never have to prove they know their secret keys. Why Two Nonces: The published scheme signs in three rounds. The note on its ePrint page (2018/068) explains that the two-round version first proposed was replaced after a flaw was found in its security proof."
++  },
++  {
++    "label": "Rogue Key Attack, Challenge",
++    "citation": "Thomas Ristenpart and Scott Yilek, “The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks,” Advances in Cryptology — EUROCRYPT 2007, 2007, pp. 228–245.",
++    "doi": "10.1007/978-3-540-72540-4_13",
++    "catalogId": "EP2007-0264",
++    "checkedUtc": "2026-12-23",
++    "note": "Rogue Key Attack: Rogue-key attacks on multiparty signatures and the defence by proofs of possession, in which each signer proves it knows the secret key of the public key it registers. BIP-327 works in the plain public-key model and needs no such proof; its key-aggregation coefficients stop the attack instead. Challenge: The key you publish, t·G − (P_1 + P_2), is one whose secret key nobody knows, so it could not pass a proof of possession."
++  },
++  {
++    "label": "Signing Session, Why Two Nonces",
++    "citation": "Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221.",
++    "doi": "10.1007/978-3-030-84242-0_8",
++    "catalogId": "CL265",
++    "checkedUtc": "2026-12-17",
++    "note": "Signing Session: The two-round protocol this exhibit steps through: the first round (nonces) can run before the message is known, and the partial signatures sum to one ordinary Schnorr signature. BIP-327 fixes the exact hash tags, encodings and tweaking rules the lab implements. Why Two Nonces: The fix: each signer sends several nonces, combined with a coefficient computed from all of them. The main theorem is stated for four nonces in the random oracle model; the two-nonce version BIP-327 uses is proven with the algebraic group model added."
++  },
++  {
++    "label": "Signing Session",
++    "citation": "Jonas Nick, Tim Ruffing, Yannick Seurin and Pieter Wuille, “MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces,” Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1717–1731.",
++    "doi": "10.1145/3372297.3417236",
++    "catalogId": "EP2020-1057",
++    "checkedUtc": "2026-12-23",
++    "note": "Signing Session: Why a multi-signature signer must never use one nonce twice, and why the deterministic nonces of single-signer schemes (RFC 6979) do not save it: an attacker can make an honest signer produce two different partial signatures with the same nonce and so learn its secret key. The session enforces the rule by zeroing each secret nonce once it is used; MuSig-DN instead derives the nonce from the message and all signers’ public keys and proves this with a zero-knowledge proof."
++  },
++  {
++    "label": "Why Two Nonces",
++    "citation": "Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101.",
++    "doi": "10.1109/sp.2019.00050",
++    "catalogId": "EP2018-0417",
++    "checkedUtc": "2026-12-17",
++    "note": "Why Two Nonces: Finds flaws in the security proofs of the two-round, pairing-free schemes BCJ, MWLD and two-round MuSig, and gives sub-exponential attacks on them and on CoSi when sessions run concurrently. The four-session forgery here follows its generalised-birthday route."
++  },
++  {
++    "label": "Why Two Nonces",
++    "citation": "David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304.",
++    "doi": "10.1007/3-540-45708-9_19",
++    "catalogId": "CL16180",
++    "checkedUtc": "2026-12-17",
++    "note": "Why Two Nonces: The k-tree algorithm the four-session forgery runs. With four lists it finds an n-bit sum in roughly 2^(n/3) work, which is why the lab narrows the challenge so the search finishes in a browser tab."
++  },
++  {
++    "label": "Why Two Nonces",
++    "citation": "Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25.",
++    "doi": "10.1007/s00145-022-09436-0",
++    "catalogId": "EP2020-0945",
++    "checkedUtc": "2026-12-17",
++    "note": "Why Two Nonces: Solves the ROS problem in polynomial time once more than log p sessions run concurrently, breaking two-round MuSig, CoSi and blind Schnorr signatures, among others. The 256-session forgery here is this attack at the full 256-bit width."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 7e97737..2537432 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,91 +1,91 @@
+-import { readFileSync, writeFileSync } from 'node:fs';
++import { execFileSync } from 'node:child_process';
++import { readFileSync } from 'node:fs';
+ import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { READING_DATA, readingEntries, readingMarkdown, renderReadingSection } from './reading';
+ 
+ /**
+- * The Further reading list is generated from src/reading.ts into two places: the static
+- * section in index.html (so it reads without JavaScript) and the README. These tests
+- * fail when either copy drifts. UPDATE_READING=1 rewrites both from the data.
++ * The Further reading list lives in src/reading.json. scripts/reading-sync.mjs writes it into two places:
++ * the static section in index.html (so it reads without JavaScript) and the README. These tests fail when
++ * an entry breaks the lab's rules or either copy drifts; `npm run reading:write` rewrites both from the data.
++ *
++ * Each entry's label names the exhibits (tab names) that draw on the paper, and its note has one
++ * "Exhibit: why" part per exhibit, in the same order.
+  */
+ 
+-const root = resolve(__dirname, '..');
+-const HTML_START = '<!-- reading:start (generated from src/reading.ts — do not edit by hand) -->';
+-const HTML_END = '<!-- reading:end -->';
+-const MD_START = '<!-- reading:start (generated from src/reading.ts — do not edit by hand) -->';
+-const MD_END = '<!-- reading:end -->';
+-
+-function between(text: string, start: string, end: string): string {
+-  const a = text.indexOf(start);
+-  const b = text.indexOf(end);
+-  if (a < 0 || b < a) throw new Error(`markers ${start} … ${end} not found`);
+-  return text.slice(a + start.length, b).trim();
++interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly note: string;
+ }
+ 
+-function replaceBetween(text: string, start: string, end: string, body: string, indent = ''): string {
+-  const a = text.indexOf(start);
+-  const b = text.indexOf(end);
+-  if (a < 0 || b < a) throw new Error(`markers ${start} … ${end} not found`);
+-  const lines = body.split('\n').map((line) => (line ? indent + line : line));
+-  return `${text.slice(0, a + start.length)}\n${lines.join('\n')}\n${indent}${text.slice(b)}`;
+-}
++const root = resolve(__dirname, '..');
++const records = JSON.parse(readFileSync(resolve(root, 'src/reading.json'), 'utf8')) as ReadingRecord[];
++const html = readFileSync(resolve(root, 'index.html'), 'utf8');
++const exhibitsOf = (record: ReadingRecord): string[] => record.label.split(', ');
++const tabNames = new Set([...html.matchAll(/data-panel="([a-z]+)"[^>]*>([^<]+)<\/button>/g)].map((m) => m[2]));
+ 
+-if (process.env.UPDATE_READING === '1') {
+-  const htmlPath = resolve(root, 'index.html');
+-  writeFileSync(htmlPath, replaceBetween(readFileSync(htmlPath, 'utf8'), HTML_START, HTML_END, renderReadingSection(), '        '));
+-  const mdPath = resolve(root, 'README.md');
+-  writeFileSync(mdPath, replaceBetween(readFileSync(mdPath, 'utf8'), MD_START, MD_END, readingMarkdown().trimEnd()));
++const START = '<!-- BEGIN GENERATED FURTHER READING -->';
++const END = '<!-- END GENERATED FURTHER READING -->';
++function between(text: string): string {
++  const a = text.indexOf(START);
++  const b = text.indexOf(END);
++  if (a < 0 || b < a) throw new Error(`markers ${START} … ${END} not found`);
++  return text.slice(a + START.length, b);
+ }
++const escape = (value: string): string =>
++  value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+ 
+ describe('Further reading data', () => {
+-  it('cites only papers that exist, from exhibits that have labels', () => {
+-    for (const [exhibit, entries] of Object.entries(READING_DATA.exhibits)) {
+-      expect(READING_DATA.labels).toHaveProperty(exhibit);
+-      for (const { paper, why } of entries) {
+-        expect(READING_DATA.papers, `${exhibit} cites ${paper}`).toHaveProperty(paper);
+-        expect(why.length).toBeGreaterThan(40);
+-      }
++  it('cites papers only from exhibits that are tabs on the page, with a note for each', () => {
++    expect(tabNames.size).toBeGreaterThanOrEqual(5);
++    for (const record of records) {
++      const names = exhibitsOf(record);
++      expect(record.note.startsWith(`${names[0]}: `), record.label).toBe(true);
++      let from = 0;
++      names.forEach((name, i) => {
++        expect(tabNames, `${record.doi} names ${name}`).toContain(name);
++        const start = record.note.indexOf(`${name}: `, from);
++        expect(start, `${record.doi}: no note for ${name}`).toBeGreaterThanOrEqual(0);
++        const next = i + 1 < names.length ? record.note.indexOf(`${names[i + 1]}: `, start) : record.note.length;
++        expect(record.note.slice(start + name.length + 2, next).trim().length).toBeGreaterThan(40);
++        from = start + 1;
++      });
+     }
+   });
+ 
+-  it('lists every paper at least once, and nothing it does not teach from', () => {
+-    const used = new Set(Object.values(READING_DATA.exhibits).flatMap((entries) => entries.map((e) => e.paper)));
+-    expect([...used].sort()).toEqual(Object.keys(READING_DATA.papers).sort());
+-    expect(readingEntries(READING_DATA)).toHaveLength(Object.keys(READING_DATA.papers).length);
+-  });
+-
+-  it('gives every paper a DOI, a catalog ID and a Crossref check date', () => {
+-    for (const paper of Object.values(READING_DATA.papers)) {
+-      expect(paper.doi).toMatch(/^10\.\d{4,9}\/\S+$/);
+-      expect(paper.library).toMatch(/^(CL\d+|EP\d{4}-\d{4})$/);
+-      expect(paper.checkedUtc).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+-    }
++  it('lists every paper once, and every paper names at least one exhibit', () => {
++    expect(records.length).toBeGreaterThan(0);
++    const dois = records.map((r) => r.doi?.toLowerCase());
++    expect(new Set(dois).size).toBe(records.length);
++    for (const record of records) expect(exhibitsOf(record).length).toBeGreaterThanOrEqual(1);
+   });
+ 
+-  it('labels exhibits with the exact tab names on the page', () => {
+-    const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+-    for (const [key, label] of Object.entries(READING_DATA.labels)) {
+-      expect(html).toContain(`data-panel="${key}"`);
+-      expect(html).toMatch(new RegExp(`data-panel="${key}"[^>]*>${label}</button>`));
++  it('gives every paper a DOI, a catalog ID and a check date', () => {
++    for (const record of records) {
++      expect(record.doi).toMatch(/^10\.\d{4,9}\/\S+$/);
++      expect(record.catalogId).toMatch(/^(CL\d+|EP\d{4}-\d{4})$/);
++      expect(record.checkedUtc).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+     }
+   });
+ });
+ 
+ describe('Further reading copies', () => {
+-  it('index.html carries the generated section', () => {
+-    const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+-    const actual = between(html, HTML_START, HTML_END).split('\n').map((l) => l.trim()).join('\n');
+-    expect(actual).toBe(renderReadingSection());
+-  });
+-
+-  it('README carries the generated list', () => {
+-    const md = readFileSync(resolve(root, 'README.md'), 'utf8');
+-    expect(between(md, MD_START, MD_END)).toBe(readingMarkdown().trimEnd());
++  it('index.html and the README carry the generated list', () => {
++    expect(() => execFileSync('node', [resolve(root, 'scripts/reading-sync.mjs'), 'check'], { stdio: 'pipe' })).not.toThrow();
++    const section = between(html);
++    const readme = between(readFileSync(resolve(root, 'README.md'), 'utf8'));
++    for (const record of records) {
++      expect(section).toContain(escape(record.citation));
++      expect(readme).toContain(record.citation);
++    }
+   });
+ 
+   it('every link in the section is a DOI resolver link', () => {
+-    const hrefs = [...renderReadingSection().matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+-    expect(hrefs).toHaveLength(Object.keys(READING_DATA.papers).length);
++    const hrefs = [...between(html).matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
++    expect(hrefs).toHaveLength(records.length);
+     for (const h of hrefs) expect(h).toMatch(/^https:\/\/doi\.org\/10\./);
+   });
+ });
+diff --git a/src/reading.ts b/src/reading.ts
+deleted file mode 100644
+index b1456f3..0000000
+--- a/src/reading.ts
++++ /dev/null
+@@ -1,171 +0,0 @@
+-/**
+- * Further reading — the papers this lab teaches from, by exhibit.
+- *
+- * The data has the same shape as Hidden Bit's shared `ReadingData`
+- * (crypto-lab-hidden-bit/experiments, release 2026.12.10.1), and the markup uses the
+- * same list structure and class names, so the lab can switch to the shared renderer
+- * without changing this data. It is rendered here rather than imported because this
+- * lab has no Challenge workspace and does not otherwise depend on Hidden Bit.
+- *
+- * The section is static HTML in index.html and a list in README.md, both generated
+- * from this file. `src/reading.test.ts` fails if either drifts; run
+- * `UPDATE_READING=1 npx vitest run src/reading.test.ts` to rewrite them.
+- *
+- * Every citation was checked against Crossref on 17 Dec 2026 (title, authors, venue,
+- * volume, pages, year). `library` is the paper's ID in the Master Catalog.
+- */
+-
+-export interface ReadingPaper {
+-  readonly doi?: string;
+-  readonly url?: string;
+-  readonly cite: string;
+-  readonly short: string;
+-  readonly library: string;
+-  readonly checkedUtc: string;
+-}
+-
+-export interface ReadingData {
+-  readonly papers: Readonly<Record<string, ReadingPaper>>;
+-  readonly exhibits: Readonly<Record<string, readonly { readonly paper: string; readonly why: string }[]>>;
+-  readonly labels: Readonly<Record<string, string>>;
+-}
+-
+-const CHECKED = '2026-12-17T00:00:00Z';
+-
+-export const READING_DATA = {
+-  papers: {
+-    musig: {
+-      doi: '10.1007/s10623-019-00608-x',
+-      cite: 'Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164',
+-      short: 'Maxwell, Poelstra, Seurin and Wuille (Designs, Codes and Cryptography 2019)',
+-      library: 'CL563',
+-      checkedUtc: CHECKED,
+-    },
+-    musig2: {
+-      doi: '10.1007/978-3-030-84242-0_8',
+-      cite: 'Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221',
+-      short: 'Nick, Ruffing and Seurin (CRYPTO 2021)',
+-      library: 'CL265',
+-      checkedUtc: CHECKED,
+-    },
+-    drijvers: {
+-      doi: '10.1109/sp.2019.00050',
+-      cite: 'Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101',
+-      short: 'Drijvers et al. (IEEE S&P 2019)',
+-      library: 'EP2018-0417',
+-      checkedUtc: CHECKED,
+-    },
+-    wagner: {
+-      doi: '10.1007/3-540-45708-9_19',
+-      cite: 'David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304',
+-      short: 'Wagner (CRYPTO 2002)',
+-      library: 'CL16180',
+-      checkedUtc: CHECKED,
+-    },
+-    ros: {
+-      doi: '10.1007/s00145-022-09436-0',
+-      cite: 'Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25',
+-      short: 'Benhamouda, Lepoint, Loss, Orrù and Raykova (Journal of Cryptology 2022)',
+-      library: 'EP2020-0945',
+-      checkedUtc: CHECKED,
+-    },
+-  },
+-  exhibits: {
+-    session: [
+-      {
+-        paper: 'musig2',
+-        why: 'The two-round protocol this exhibit steps through: the first round (nonces) can run before the message is known, and the partial signatures sum to one ordinary Schnorr signature. BIP-327 fixes the exact hash tags, encodings and tweaking rules the lab implements.',
+-      },
+-    ],
+-    keyagg: [
+-      {
+-        paper: 'musig',
+-        why: 'Where the key-aggregation coefficients come from: each key is weighted by a hash of the whole key list and that key, and the aggregate key is the weighted sum. BIP-327’s KeyAgg keeps this rule.',
+-      },
+-    ],
+-    rogue: [
+-      {
+-        paper: 'musig',
+-        why: 'Why naive aggregation (adding the keys) falls to a rogue-key attack, and the plain public-key model, in which signers never have to prove they know their secret keys.',
+-      },
+-    ],
+-    nonce: [
+-      {
+-        paper: 'musig',
+-        why: 'The published scheme signs in three rounds. The note on its ePrint page (2018/068) explains that the two-round version first proposed was replaced after a flaw was found in its security proof.',
+-      },
+-      {
+-        paper: 'drijvers',
+-        why: 'Finds flaws in the security proofs of the two-round, pairing-free schemes BCJ, MWLD and two-round MuSig, and gives sub-exponential attacks on them and on CoSi when sessions run concurrently. The four-session forgery here follows its generalised-birthday route.',
+-      },
+-      {
+-        paper: 'wagner',
+-        why: 'The k-tree algorithm the four-session forgery runs. With four lists it finds an n-bit sum in roughly 2^(n/3) work, which is why the lab narrows the challenge so the search finishes in a browser tab.',
+-      },
+-      {
+-        paper: 'ros',
+-        why: 'Solves the ROS problem in polynomial time once more than log p sessions run concurrently, breaking two-round MuSig, CoSi and blind Schnorr signatures, among others. The 256-session forgery here is this attack at the full 256-bit width.',
+-      },
+-      {
+-        paper: 'musig2',
+-        why: 'The fix: each signer sends several nonces, combined with a coefficient computed from all of them. The main theorem is stated for four nonces in the random oracle model; the two-nonce version BIP-327 uses is proven with the algebraic group model added.',
+-      },
+-    ],
+-  },
+-  labels: {
+-    session: 'Signing Session',
+-    keyagg: 'Key Aggregation',
+-    rogue: 'Rogue Key Attack',
+-    nonce: 'Why Two Nonces',
+-  },
+-} as const satisfies ReadingData;
+-
+-const escape = (value: string): string =>
+-  value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+-
+-const href = (paper: ReadingPaper): string => (paper.doi ? `https://doi.org/${paper.doi}` : paper.url!);
+-
+-/** One entry per paper, in the papers' declared order, with every exhibit that cites it. */
+-export function readingEntries(data: ReadingData): { paper: ReadingPaper; exhibits: string[]; notes: string[] }[] {
+-  const ids = Object.keys(data.exhibits);
+-  return Object.keys(data.papers).flatMap((key) => {
+-    const exhibits = ids.filter((id) => data.exhibits[id]?.some((entry) => entry.paper === key));
+-    if (!exhibits.length) return [];
+-    return [
+-      {
+-        paper: data.papers[key]!,
+-        exhibits: exhibits.map((id) => data.labels[id] ?? id),
+-        notes: exhibits.flatMap((id) =>
+-          data.exhibits[id]!.filter((entry) => entry.paper === key).map((entry) => `${data.labels[id] ?? id}: ${entry.why}`),
+-        ),
+-      },
+-    ];
+-  });
+-}
+-
+-/** The inside of `<section id="further-reading">`, one list item per line. */
+-export function renderReadingSection(data: ReadingData = READING_DATA): string {
+-  const items = readingEntries(data).map(
+-    ({ paper, exhibits, notes }) =>
+-      `<li data-paper-id="${escape(paper.library)}"><span class="reading-refs">${escape(exhibits.join(', '))}</span> ${escape(paper.cite)}. <a href="${escape(href(paper))}">${paper.doi ? `doi:${escape(paper.doi)}` : 'Official source (no DOI)'}</a><p class="reading-why">${escape(notes.join(' '))}</p></li>`,
+-  );
+-  return [
+-    '<h2 id="further-reading-title">Further reading</h2>',
+-    '<p>The papers behind the exhibits above. Each note says which exhibit draws on the paper and what to look for in it.</p>',
+-    '<ul class="reading-list">',
+-    ...items,
+-    '</ul>',
+-  ].join('\n');
+-}
+-
+-/** The README list, generated from the same data. */
+-export function readingMarkdown(data: ReadingData = READING_DATA): string {
+-  return (
+-    readingEntries(data)
+-      .map(
+-        ({ paper, exhibits, notes }) =>
+-          `- **${exhibits.join(', ')}.** ${paper.cite}. [${paper.doi ? `doi:${paper.doi}` : 'Official source (no DOI)'}](${href(paper)}) — ${notes.join(' ')} (Catalog ${paper.library}; Crossref checked ${paper.checkedUtc.slice(0, 10)}.)`,
+-      )
+-      .join('\n') + '\n'
+-  );
+-}
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..bb19af3
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "frost-threshold", "title": "FROST Threshold" },
++  { "id": "schnorr-forge", "title": "Schnorr Forge" },
++  { "id": "dkg-gate", "title": "DKG Gate" },
++  { "id": "pairing-gate", "title": "Pairing Gate" },
++  { "id": "bitcoin-script", "title": "Bitcoin Script" }
++]
+diff --git a/src/style.css b/src/style.css
+index f1d6256..20a805c 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -935,18 +935,21 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
+ .msg-list { margin: 0; padding-left: 1.2rem; font-size: 0.88rem; display: grid; gap: 0.2rem; }
+ .msg-forged { color: var(--bad-text); font-weight: 700; }
+ 
+-/* ---------- further reading (same structure as Hidden Bit's shared list) ---------- */
+-.further-reading {
++/* ---------- further reading and related demos (written by scripts/reading-sync.mjs) ---------- */
++#further-reading {
+   margin-top: 2.5rem;
+   padding-top: 1.2rem;
+   border-top: 1px solid var(--border);
+ }
+-.further-reading h2 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+-.further-reading > p { margin: 0 0 0.8rem; color: var(--text-dim); font-size: 0.92rem; max-width: 70ch; }
+-.reading-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.9rem; font-size: 0.92rem; line-height: 1.5; }
+-.reading-list a { overflow-wrap: anywhere; }
+-.reading-refs { font-weight: 700; color: var(--accent-text); }
+-.reading-why { margin: 0.3rem 0 0; color: var(--text-dim); max-width: 75ch; }
++#further-reading h2,
++.related-demos h2 { font-size: 1.2rem; margin: 0 0 0.4rem; }
++#further-reading > p { margin: 0 0 0.8rem; color: var(--text-dim); font-size: 0.92rem; max-width: 70ch; }
++#further-reading ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.9rem; font-size: 0.92rem; line-height: 1.5; }
++#further-reading a { overflow-wrap: anywhere; }
++#further-reading li > strong { color: var(--accent-text); }
++.related-demos { margin-top: 2rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; }
++.related-demos a { color: var(--accent-text); }
+ 
+ /* ---------- Student Challenge (the shared panel brings its own stylesheet) ---------- */
+ /* The callout follows the hero; the panel is the last tab, #panel-challenge. */
+@@ -1004,7 +1007,6 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
+   font-size: 0.85rem;
+ }
+ .scripture-footer p { margin: 0.4rem 0; }
+-.footer-links a { color: var(--accent-text); }
+ 
+ /* ---------- motion: tied to an action, never idle ---------- */
+ .reveal { animation: reveal 0.22s ease; }
+-- 
+2.43.0
+
+
+From 5881366c9e6ed65c0ad36f90414a291071d4d1c3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 08:26:59 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: hero, then the Challenge callout as <p class="challenge-callout">
+as in Hidden Bit (it was an aside landmark), then the exhibit strip. The
+tablist keeps its tab semantics, ids, the tab-list and tab-btn classes,
+arrow keys, Home and End, and gains exhibit-strip / exhibit-strip-item,
+each tab numbered 01 to 06 in an aria-hidden span, Challenge last. One
+row of equal cells on a desktop, two columns on a phone. Cell lines are
+real borders in --control-border (the non-text gate measures borders);
+the number uses 0.78rem, this lab's smallest text size. The tour's done
+tick sits in the cell's top-right corner. A tab click now scrolls the
+panel's top to just under the site header (.panel scroll-margin-top).
+The guided-tour host moved from between the callout and the strip to the
+top of <main>, so nothing stands between the parts. The old tab CSS
+(accent fill, the vectors divider, the Challenge gap) is gone. The
+byte-display control stays under the strip in the same nav.
+
+Bottom: Further reading, Related demos and the verse use the standard
+CSS in #app's column; the old rules for them are removed. align.cjs: ok
+at 1280 and 380.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs); reading:check
+passes with 8 entries and 5 labs.
+
+Tests changed:
+- e2e/challenge.spec.ts: the last tab is checked with
+  toHaveAccessibleName('Challenge'), since its text now begins with the
+  aria-hidden number 06.
+- e2e/flows.spec.ts, guided tour: the tour's set of visited tabs drops
+  the two-digit strip number from the selected tab's innerText.
+- e2e/flows.spec.ts, vectors tab: the strip has equal cells, so the
+  divider and its border-left assertion are gone; the test still checks
+  the tablist holds only the six tabs with Challenge last (by accessible
+  name), names the vectors tab, and that no tour stop lands on it.
+- e2e/nontext-baseline.ts: the vectors-divider finding (1.47:1) no
+  longer occurs, so its entry is deleted, as the ratchet requires.
+- src/reading.test.ts: reads tab names after the aria-hidden number span.
+README: the sentence about the vectors divider now says only that no tour
+stop lands there.
+
+Checks: npm run reading:check; npm test (8 Python OK; Vitest 279 to 287
+of 292 at the default 5 s per test under a load average of 30 to 50, the
+rest timeouts in src/musig tests not touched here; 292 of 292 with
+--testTimeout=120000); npm run build; align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md               |   2 +-
+ e2e/challenge.spec.ts   |   3 +-
+ e2e/flows.spec.ts       |  18 ++---
+ e2e/nontext-baseline.ts |  17 -----
+ index.html              |  20 ++---
+ src/main.ts             |   8 +-
+ src/reading.test.ts     |   9 ++-
+ src/style.css           | 158 ++++++++++++++++++++++++----------------
+ 8 files changed, 130 insertions(+), 105 deletions(-)
+
+diff --git a/README.md b/README.md
+index 53c1db0..b49480c 100644
+--- a/README.md
++++ b/README.md
+@@ -46,7 +46,7 @@ The sixth stop exists because the tour previously showed coefficients defeating
+ 
+ Any stop can be linked to directly: `#step-6` opens the lesson on stop 6, the address bar follows along as you go — via `replaceState`, so ten Continues do not become ten back-button entries — and the bar carries a **Link to this step** button, because being able to send someone "read step 6" is most of what makes a guided lesson usable by a third party. The alternative instruction, "press Continue five times", is the kind that quietly does not get followed.
+ 
+-While the tour runs, the **tab strip becomes the lesson map**: exhibits whose stops are behind you are marked done — in a word as well as a colour, so the state survives greyscale and reaches a screen reader — and the marks clear when you leave, because outside the lesson there is no order to be ahead or behind of. The BIP-327 Vectors tab sits behind a divider rather than in the run of chapters: no tour stop lands there, because it is implementation evidence and not the fifth idea.
++While the tour runs, the **tab strip becomes the lesson map**: exhibits whose stops are behind you are marked done — in a word as well as a colour, so the state survives greyscale and reaches a screen reader — and the marks clear when you leave, because outside the lesson there is no order to be ahead or behind of. No tour stop lands on the BIP-327 Vectors tab, because it is implementation evidence and not the fifth idea.
+ 
+ The glossary stays collapsed, but each of the six session stages now shows **the one term it is the first to require** beside itself — `Coefficient` at the stage that introduces `a_i`, `Nonce` at the stage that commits two of them — so a newcomer never has to scroll back and search a ten-entry list to finish the sentence they are reading. Both come from the same array, so a definition cannot drift from the one shown inline.
+ 
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index c78c9a2..862301d 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -72,7 +72,8 @@ test.describe('Python Challenge, this lab', () => {
+ 
+   test('the Challenge is the last tab, arrow keys reach it, and a change of tab keeps the program', async ({ page }) => {
+     await page.goto('.');
+-    await expect(page.locator('[role="tab"]').last()).toHaveText('Challenge');
++    // By name: the tab's text begins with its strip number, which is aria-hidden.
++    await expect(page.locator('[role="tab"]').last()).toHaveAccessibleName('Challenge');
+     await expect(page.locator('#panel-challenge')).toBeHidden();
+     await expect(page.locator('#challenge')).toBeEmpty();
+     await page.locator('#tab-session').focus();
+diff --git a/e2e/flows.spec.ts b/e2e/flows.spec.ts
+index 6242219..fe8c6f9 100644
+--- a/e2e/flows.spec.ts
++++ b/e2e/flows.spec.ts
+@@ -590,7 +590,8 @@ test.describe('the guided tour', () => {
+     const seenTabs = new Set<string>();
+     for (let i = 1; i <= 10; i++) {
+       await expect(page.locator('.tour-label')).toContainText(`Step ${i} of 10`);
+-      seenTabs.add((await page.locator('.tab-btn[aria-selected="true"]').innerText()).trim());
++      // The tab's text begins with its two-digit strip number (aria-hidden); keep the title.
++      seenTabs.add((await page.locator('.tab-btn[aria-selected="true"]').innerText()).replace(/^\d{2}\s+/, '').trim());
+       // Progress is visible, not just internal state.
+       await expect(page.locator('.tour-dot-now')).toHaveCount(1);
+       await expect(page.locator('.tour-dot-done')).toHaveCount(i - 1);
+@@ -779,18 +780,15 @@ test.describe('the tab strip is the lesson map', () => {
+     await expect(page.locator('.tab-tick')).toHaveCount(0);
+   });
+ 
+-  test('the vectors tab is separated as evidence rather than a sixth chapter', async ({ page }) => {
++  test('the vectors tab is evidence the tour never visits', async ({ page }) => {
+     await page.goto('.');
+-    // A divider, not a reordering — the tablist still contains only tabs: the five exhibits
+-    // and, last, the Python Challenge.
++    // The tablist contains only tabs: the five exhibits and, last, the Python Challenge, each
++    // a numbered cell of the exhibit strip (the number is aria-hidden, so names are titles).
+     await expect(page.locator('.tab-list > *')).toHaveCount(6);
+-    await expect(page.locator('.tab-list > :last-child')).toHaveText('Challenge');
++    await expect(page.locator('.tab-list > :last-child')).toHaveAccessibleName('Challenge');
+     await expect(page.locator('.tab-list > :not([role="tab"])')).toHaveCount(0);
+-    const border = await page
+-      .locator('#tab-vectors')
+-      .evaluate((el) => getComputedStyle(el).borderLeftStyle);
+-    expect(border).toBe('solid');
+-    // And no tour stop lands there, which is what the divider is claiming.
++    await expect(page.locator('#tab-vectors')).toHaveAccessibleName('BIP-327 Vectors');
++    // No tour stop lands on the vectors tab.
+     await btn(page, '#tour-invite', 'Start the guided tour').click();
+     for (let i = 0; i < 9; i++) {
+       await expect(page.locator('#tab-vectors')).toHaveAttribute('aria-selected', 'false');
+diff --git a/e2e/nontext-baseline.ts b/e2e/nontext-baseline.ts
+index e9d51bb..a04c093 100644
+--- a/e2e/nontext-baseline.ts
++++ b/e2e/nontext-baseline.ts
+@@ -39,21 +39,4 @@ export const NONTEXT_BASELINE: Record<
+   // The shared bar's Menu and GitHub controls, `<a class="cl-btn">`.
+   'control-boundary|a.cl-btn': { ratio: 1.83, required: 3, unverified: false },
+   // The shared bar's theme toggle, the same `.cl-btn` edge on a <button>.
+-  // The vectors tab, and only that one. `.tab-btn` ships `border: 1px solid
+-  // transparent` as a layout spacer, so an unselected tab paints nothing and is
+-  // correctly exempt — except this one, which carries the deliberate divider
+-  // `.tab-btn[data-panel='vectors'] { border-left: 1px solid var(--border) }`
+-  // marking it as implementation evidence rather than a chapter of the tour.
+-  // That divider is the only paint on the control, so it IS its boundary, and
+-  // `var(--border)` against the tablist reads 1.47:1 in dark theme and 1.52:1
+-  // in light. The old oracle tested `borderTopColor` alone, found the
+-  // transparent spacer, and skipped the element entirely; walking every painted
+-  // side is what surfaced it. Raising it means recolouring the `--border`
+-  // hairline this lab uses everywhere, which is a visual decision, not a token
+-  // swap — the same reason the `.cl-btn` entries above are still here.
+-  'control-boundary|button#tab-vectors.tab-btn': {
+-    ratio: 1.47,
+-    required: 3,
+-    unverified: false,
+-  },
+ };
+diff --git a/index.html b/index.html
+index 1203f4c..04c26cc 100644
+--- a/index.html
++++ b/index.html
+@@ -189,23 +189,23 @@
+           </p>
+         </aside>
+       </div>
+-      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+-
+-      <div id="tour-host"></div>
++      <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
+ 
+       <nav class="tabs" aria-label="Exhibits">
+-        <div class="tab-list" role="tablist" aria-label="MuSig Gate exhibits">
+-          <button class="tab-btn" role="tab" id="tab-session" aria-selected="true" aria-controls="panel-session" data-panel="session">Signing Session</button>
+-          <button class="tab-btn" role="tab" id="tab-keyagg" aria-selected="false" aria-controls="panel-keyagg" data-panel="keyagg" tabindex="-1">Key Aggregation</button>
+-          <button class="tab-btn" role="tab" id="tab-rogue" aria-selected="false" aria-controls="panel-rogue" data-panel="rogue" tabindex="-1">Rogue Key Attack</button>
+-          <button class="tab-btn" role="tab" id="tab-nonce" aria-selected="false" aria-controls="panel-nonce" data-panel="nonce" tabindex="-1">Why Two Nonces</button>
+-          <button class="tab-btn" role="tab" id="tab-vectors" aria-selected="false" aria-controls="panel-vectors" data-panel="vectors" tabindex="-1">BIP-327 Vectors</button>
+-          <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1">Challenge</button>
++        <div class="tab-list exhibit-strip" role="tablist" aria-label="MuSig Gate exhibits">
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-session" aria-selected="true" aria-controls="panel-session" data-panel="session"><span class="exhibit-strip-num" aria-hidden="true">01</span> Signing Session</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-keyagg" aria-selected="false" aria-controls="panel-keyagg" data-panel="keyagg" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Key Aggregation</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-rogue" aria-selected="false" aria-controls="panel-rogue" data-panel="rogue" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Rogue Key Attack</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-nonce" aria-selected="false" aria-controls="panel-nonce" data-panel="nonce" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Why Two Nonces</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-vectors" aria-selected="false" aria-controls="panel-vectors" data-panel="vectors" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> BIP-327 Vectors</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</button>
+         </div>
+         <div id="byte-mode-host"></div>
+       </nav>
+ 
+       <main>
++        <!-- The guided tour walks the exhibits below; it opens them through the strip above. -->
++        <div id="tour-host"></div>
+         <section id="panel-session" class="panel" role="tabpanel" aria-labelledby="tab-session" tabindex="0"></section>
+         <section id="panel-keyagg" class="panel" role="tabpanel" aria-labelledby="tab-keyagg" tabindex="0" hidden></section>
+         <section id="panel-rogue" class="panel" role="tabpanel" aria-labelledby="tab-rogue" tabindex="0" hidden></section>
+diff --git a/src/main.ts b/src/main.ts
+index 1318a86..0c00b49 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -112,7 +112,13 @@ function openTabByHand(key: TabKey): void {
+ function wireTabs(): void {
+   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
+   tabs.forEach((tab, i) => {
+-    tab.addEventListener('click', () => openTabByHand(tab.dataset.panel as TabKey));
++    tab.addEventListener('click', () => {
++      openTabByHand(tab.dataset.panel as TabKey);
++      // A click shows the panel from its top, just under the site header (the panel's
++      // scroll-margin-top). Only on a click: arrow keys keep the focused tab in view, and
++      // the first load does not scroll at all.
++      panelEl(tab.dataset.panel as TabKey).scrollIntoView({ block: 'start' });
++    });
+     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA pattern).
+     tab.addEventListener('keydown', (e) => {
+       let next = -1;
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 2537432..8f1b165 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -25,7 +25,14 @@ const root = resolve(__dirname, '..');
+ const records = JSON.parse(readFileSync(resolve(root, 'src/reading.json'), 'utf8')) as ReadingRecord[];
+ const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+ const exhibitsOf = (record: ReadingRecord): string[] => record.label.split(', ');
+-const tabNames = new Set([...html.matchAll(/data-panel="([a-z]+)"[^>]*>([^<]+)<\/button>/g)].map((m) => m[2]));
++// Each tab is a cell of the exhibit strip: an aria-hidden two-digit number, then the exhibit's name.
++const tabNames = new Set(
++  [
++    ...html.matchAll(
++      /data-panel="([a-z]+)"[^>]*><span class="exhibit-strip-num" aria-hidden="true">\d{2}<\/span> ([^<]+)<\/button>/g,
++    ),
++  ].map((m) => m[2]),
++);
+ 
+ const START = '<!-- BEGIN GENERATED FURTHER READING -->';
+ const END = '<!-- END GENERATED FURTHER READING -->';
+diff --git a/src/style.css b/src/style.css
+index 20a805c..a15ad3b 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -375,51 +375,69 @@ body {
+ .loop-list { margin: 0.3rem 0; padding-left: 1.3rem; display: grid; gap: 0.25rem; font-size: 0.9rem; }
+ .cell-moving { background: color-mix(in oklab, var(--accent) 10%, transparent); }
+ 
+-/* ---------- tabs ---------- */
+-.tabs { margin: 0.5rem 0 1.25rem; }
+-.tab-list {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.4rem;
+-  border-bottom: 1px solid var(--border);
+-  padding-bottom: 0.5rem;
++/* ---------- exhibit strip (the tabs) ---------- */
++/* The nav holds the strip and, under it, the byte-display control. */
++.tabs { margin: 1.25rem 0; }
++/* The strip. --strip-line is the cell boundary: this lab's --control-border, which reaches
++   3:1 against the page background (4.03:1) and against a cell, hovered or not (3.76:1,
++   3.40:1). Each cell draws its own top and left line as a real border (the lab's non-text
++   contrast gate measures borders, not shadows); the list draws the right and bottom edge,
++   so every cell keeps a 3:1 edge. The number is 0.78rem, this lab's smallest text size. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 0; }
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-.tab-btn {
++.exhibit-strip-item {
++  position: relative;
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-top: 1px solid var(--strip-line);
++  border-left: 1px solid var(--strip-line);
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  background: var(--surface);
++  color: var(--text);
+   font: inherit;
+-  font-size: 0.9rem;
+-  font-weight: 600;
+-  color: var(--text-dim);
+-  background: transparent;
+-  border: 1px solid transparent;
+-  border-radius: var(--radius);
+-  padding: 0.45rem 0.8rem;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
+   cursor: pointer;
+ }
+-.tab-btn:hover { color: var(--text); background: var(--surface-2); }
+-.tab-btn.active {
+-  color: var(--accent-ink);
+-  background: var(--accent-strong);
+-  border-color: var(--accent-strong);
+-}
+-/* While the tour runs, the strip is the lesson map: stops behind you are marked. */
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .78rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++/* #app here so this beats the page's `#app button:focus-visible`, whose outside ring the
++   strip's rounded clip would cut off. */
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"] { border-bottom-color: var(--accent-strong); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-text); }
++@media (max-width: 760px) {
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++/* While the tour runs, the strip is the lesson map: stops behind you are marked, in green
++   and with a tick in the cell's corner (plus "done" for a screen reader). */
+ .tab-btn.tab-done { color: var(--ok); }
+-.tab-btn.tab-done.active { color: var(--accent-ink); }
+-.tab-tick { font-weight: 700; }
+-/*
+- * The vectors tab is implementation evidence, not the fifth chapter — the tour has no
+- * stop there. A divider says so without moving it out of the tablist, which must
+- * contain only tabs.
+- */
+-.tab-btn[data-panel='vectors'] {
+-  margin-left: 0.7rem;
+-  border-left: 1px solid var(--border);
+-  border-radius: 0 var(--radius) var(--radius) 0;
+-  padding-left: 1.1rem;
+-}
+-.tab-btn[data-panel='vectors'].active { border-left-color: var(--accent-strong); }
+-/* The Challenge, last, is an exercise and not a chapter either. A gap sets it apart: a painted
+-   divider would be its only edge, and --border cannot give that edge the 3:1 of SC 1.4.11. */
+-.tab-btn[data-panel='challenge'] { margin-left: 0.7rem; }
++.tab-tick { position: absolute; top: .6rem; right: .7rem; font-weight: 700; }
++/* A tab click scrolls its panel's top to just under the sticky site header. */
++.panel { scroll-margin-top: 5rem; }
+ 
+ /* ---------- the one term a stage needs ---------- */
+ .term-aside {
+@@ -935,21 +953,42 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
+ .msg-list { margin: 0; padding-left: 1.2rem; font-size: 0.88rem; display: grid; gap: 0.2rem; }
+ .msg-forged { color: var(--bad-text); font-weight: 700; }
+ 
+-/* ---------- further reading and related demos (written by scripts/reading-sync.mjs) ---------- */
++/* ---------- the end of the page: Further reading, Related demos, the verse ---------- */
++/* Further reading and Related demos are written by scripts/reading-sync.mjs. All three sit
++   after <main> in #app's column. `#app` on the Related demos links beats the page's
++   underlined `#app a`, so they keep the pill look. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  margin-top: 2.5rem;
+-  padding-top: 1.2rem;
+-  border-top: 1px solid var(--border);
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
+ }
+ #further-reading h2,
+-.related-demos h2 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+-#further-reading > p { margin: 0 0 0.8rem; color: var(--text-dim); font-size: 0.92rem; max-width: 70ch; }
+-#further-reading ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.9rem; font-size: 0.92rem; line-height: 1.5; }
+-#further-reading a { overflow-wrap: anywhere; }
+-#further-reading li > strong { color: var(--accent-text); }
+-.related-demos { margin-top: 2rem; }
+-.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; }
+-.related-demos a { color: var(--accent-text); }
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++#app .related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-text);
++  text-decoration: none;
++}
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible { border-color: var(--accent-text); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+ 
+ /* ---------- Student Challenge (the shared panel brings its own stylesheet) ---------- */
+ /* The callout follows the hero; the panel is the last tab, #panel-challenge. */
+@@ -995,18 +1034,9 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
+   border-radius: var(--radius);
+ }
+ /* The sticky site header must not cover the panel's title when a link opens it. A #challenge
+-   link scrolls to the tab panel, and a shared-program link scrolls to #challenge inside it. */
+-.challenge-shell, #challenge { scroll-margin-top: 5rem; }
+-
+-/* ---------- footer ---------- */
+-.scripture-footer {
+-  margin-top: 2.5rem;
+-  padding-top: 1.2rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-dim);
+-  font-size: 0.85rem;
+-}
+-.scripture-footer p { margin: 0.4rem 0; }
++   link scrolls to the tab panel (.panel above), and a shared-program link scrolls to
++   #challenge inside it. */
++#challenge { scroll-margin-top: 5rem; }
+ 
+ /* ---------- motion: tied to an action, never idle ---------- */
+ .reveal { animation: reveal 0.22s ease; }
+-- 
+2.43.0
+

@@ -1,0 +1,925 @@
+From 44055477033877b262e505fd5428bf3bb98b049e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 10:07:56 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row; notes kept to the OpenAlex
+abstract):
+- 10.1007/s13389-012-0027-1 (CL22865) Bernstein, Duif, Lange, Schwabe
+  and Yang, Journal of Cryptographic Engineering 2012: the original
+  Ed25519 paper, for the signature system the lab runs unchanged.
+- 10.1504/IJESDF.2010.032333 (EP2008-0419) Chen and Mitchell, IJESDF
+  2010: parsing ambiguity attacks, the attack class behind Stage 3 and
+  the second Challenge exercise. The catalog year 2008 is the ePrint
+  year; the DOI names the 2010 journal version.
+- 10.1145/3319535.3339812 (CL12294) Mladenov et al., ACM CCS 2019:
+  spoofing the content of signed PDFs in 21 of 22 viewers, a document
+  case of a valid signature beside the wrong meaning (Stage 3).
+- 10.48550/arXiv.2611.04461 (CL3940) Fujie and Suzuki, arXiv 2026: the
+  attack surface that RDFC canonicalization adds to W3C credential
+  verifiers, against formats that sign without canonicalization; the
+  trade-off of the Stage 5 boundary. A preprint; OpenAlex lists no
+  published version.
+
+No entry removed. Reading order: JCS, the Ed25519 paper and RFC 8032,
+the three attack and analysis papers, then FIPS 180-4 and FIPS 186-5.
+
+Format: src/reading.json (8 entries) and the new src/related.json (Ed25519
+Forge, JWT Forge and Hash Zoo from the README's old list, plus SAML
+Binding) feed the standard scripts/reading-sync.mjs, copied byte for
+byte. index.html and README.md gain the Related demos markers after
+Further reading; the README's hand-written Related Demos section becomes
+the generated block. docs/doi-verification.json gains a record and a
+catalog-selection record for each new DOI, with OpenAlex as the
+metadata source.
+
+Tests: none changed; e2e/challenge.spec.ts asks for at least 4 reading
+entries and still holds. npm run reading:check, npm test (Python kit
+tests, then 241 Vitest tests) and npm run build pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 23 ++++++---
+ docs/doi-verification.json | 96 ++++++++++++++++++++++++++++++++++++++
+ index.html                 | 28 +++++++++--
+ scripts/reading-sync.mjs   | 83 ++++++++++++++++++++++++--------
+ src/reading.json           | 32 +++++++++++++
+ src/related.json           | 18 +++++++
+ 6 files changed, 250 insertions(+), 30 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index ba9606b..ce06799 100644
+--- a/README.md
++++ b/README.md
+@@ -106,12 +106,6 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
+ npm run test:a11y  # axe-core WCAG 2.1 AA gate (both themes), needs the build
+ ```
+ 
+-## Related Demos
+-
+-- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) — the curve itself: keygen, determinism, cofactor/ZIP215 verifier malleability.
+-- [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) — token signing and algorithm-confusion failures.
+-- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — the digests underneath the byte-diff views.
+-
+ ## Build & Verify
+ 
+ `npm run ci` runs the entire local quality bar in one command: typecheck → unit tests → production build → browser suite.
+@@ -151,11 +145,28 @@ forgery. Noble Ed25519 v3 uses the synchronous SHA-512 provider and strict
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **JSON canonicalization.** A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. [doi:10.17487/RFC8785](https://doi.org/10.17487/RFC8785). The JCS specification for turning JSON values into a canonical byte representation.
++- **Original Ed25519 paper.** D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012. [doi:10.1007/s13389-012-0027-1](https://doi.org/10.1007/s13389-012-0027-1). Introduces Ed25519, the signature system this lab runs: 32-byte public keys, 64-byte signatures, and fast signing and verification with defences against software side channels. The lab uses it unchanged; its lesson is which bytes the signature covers.
+ - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The EdDSA function and encoding reference for the lab’s signatures.
++- **Parsing-ambiguity attacks.** L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010. [doi:10.1504/IJESDF.2010.032333](https://doi.org/10.1504/IJESDF.2010.032333). Describes parsing ambiguity attacks on authentication and key establishment protocols, including protocols in international standards, with countermeasures; Stage 3 and the second Challenge exercise build a JSON case of the same kind, one signed byte string that two parsers read differently.
++- **Spoofing the content of signed PDFs.** V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019. [doi:10.1145/3319535.3339812](https://doi.org/10.1145/3319535.3339812). Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers.
++- **Canonicalization as attack surface.** N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026. [doi:10.48550/arXiv.2611.04461](https://doi.org/10.48550/arXiv.2611.04461). Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5.
+ - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.
+ - **EdDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
++- [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/)
++- [SAML Binding](https://systemslibrarian.github.io/crypto-lab-saml-binding/)
++- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 24ece39..e2cc7ea 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -72,6 +72,78 @@
+       "errataSource": "https://csrc.nist.gov/pubs/fips/186-5/final",
+       "catalogRowAtCheck": 35053,
+       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
++    },
++    {
++      "doi": "10.1007/s13389-012-0027-1",
++      "title": "High-speed high-security signatures",
++      "authors": [
++        "Daniel J. Bernstein",
++        "Niels Duif",
++        "Tanja Lange",
++        "Peter Schwabe",
++        "Bo-Yin Yang"
++      ],
++      "year": 2012,
++      "venue": "Journal of Cryptographic Engineering",
++      "volume": "2",
++      "issue": "2",
++      "pages": "77–89",
++      "publisher": "Springer",
++      "catalogId": "CL22865",
++      "citation": "D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s13389-012-0027-1"
++    },
++    {
++      "doi": "10.1504/IJESDF.2010.032333",
++      "title": "Parsing ambiguities in authentication and key establishment protocols",
++      "authors": [
++        "Liqun Chen",
++        "Chris J. Mitchell"
++      ],
++      "year": 2010,
++      "venue": "International Journal of Electronic Security and Digital Forensics",
++      "volume": "3",
++      "issue": "1",
++      "publisher": "Inderscience Publishers",
++      "catalogId": "EP2008-0419",
++      "citation": "L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1504/IJESDF.2010.032333"
++    },
++    {
++      "doi": "10.1145/3319535.3339812",
++      "title": "1 Trillion Dollar Refund: How To Spoof PDF Signatures",
++      "authors": [
++        "Vladislav Mladenov",
++        "Christian Mainka",
++        "Karsten Meyer zu Selhausen",
++        "Martin Grothe",
++        "Jörg Schwenk"
++      ],
++      "year": 2019,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2019)",
++      "pages": "1–14",
++      "publisher": "Association for Computing Machinery",
++      "catalogId": "CL12294",
++      "citation": "V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3319535.3339812"
++    },
++    {
++      "doi": "10.48550/arXiv.2611.04461",
++      "title": "A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc",
++      "authors": [
++        "Naohiro Fujie",
++        "Shigeya Suzuki"
++      ],
++      "year": 2026,
++      "venue": "arXiv",
++      "publicationType": "preprint",
++      "catalogId": "CL3940",
++      "citation": "N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2611.04461"
+     }
+   ],
+   "catalogSelection": {
+@@ -109,6 +181,30 @@
+         "catalogReviewStatusAtCheck": "Not reviewed",
+         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+         "selectionReason": "Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes."
++      },
++      {
++        "doi": "10.1007/s13389-012-0027-1",
++        "catalogId": "CL22865",
++        "identityStatus": "OpenAlex title, year 2012 and first author Daniel J. Bernstein match the Master Catalog row. The note keeps to the OpenAlex abstract.",
++        "selectionReason": "The original Ed25519 paper, for the signature system the lab runs unchanged."
++      },
++      {
++        "doi": "10.1504/IJESDF.2010.032333",
++        "catalogId": "EP2008-0419",
++        "identityStatus": "OpenAlex title, DOI and first author Liqun Chen match the Master Catalog row (catalog year 2008 is the IACR ePrint 2008/419 year; OpenAlex gives 2010 for the journal version that the DOI names). The note keeps to the OpenAlex abstract.",
++        "selectionReason": "Parsing ambiguity attacks, the attack class behind the duplicate-key stage and the second Challenge exercise."
++      },
++      {
++        "doi": "10.1145/3319535.3339812",
++        "catalogId": "CL12294",
++        "identityStatus": "OpenAlex title, year 2019 and first author Vladislav Mladenov match the Master Catalog row. The note keeps to the OpenAlex abstract.",
++        "selectionReason": "Signed documents whose displayed content an attacker controls while verification differs between viewers; the gap between a signature check and recovered meaning that Stage 3 shows."
++      },
++      {
++        "doi": "10.48550/arXiv.2611.04461",
++        "catalogId": "CL3940",
++        "identityStatus": "OpenAlex title, year 2026 and first author Naohiro Fujie match the Master Catalog row. A preprint: OpenAlex lists no published version, so the arXiv DOI is used. The note keeps to the OpenAlex abstract.",
++        "selectionReason": "The attack surface that canonicalizing before signing adds to credential verification, the trade-off of the Stage 5 boundary."
+       }
+     ]
+   },
+diff --git a/index.html b/index.html
+index 3b90378..d9f4e46 100644
+--- a/index.html
++++ b/index.html
+@@ -408,17 +408,35 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>JSON canonicalization.</strong> A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. <a href="https://doi.org/10.17487/RFC8785" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8785</a>. The JCS specification for turning JSON values into a canonical byte representation.</li>
+-      <li role="listitem"><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The EdDSA function and encoding reference for the lab’s signatures.</li>
+-      <li role="listitem"><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.</li>
+-      <li role="listitem"><strong>EdDSA in the digital signature standard.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.</li>
++      <li><strong>JSON canonicalization.</strong> A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. <a href="https://doi.org/10.17487/RFC8785" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8785</a>. The JCS specification for turning JSON values into a canonical byte representation.</li>
++      <li><strong>Original Ed25519 paper.</strong> D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012. <a href="https://doi.org/10.1007/s13389-012-0027-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s13389-012-0027-1</a>. Introduces Ed25519, the signature system this lab runs: 32-byte public keys, 64-byte signatures, and fast signing and verification with defences against software side channels. The lab uses it unchanged; its lesson is which bytes the signature covers.</li>
++      <li><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The EdDSA function and encoding reference for the lab’s signatures.</li>
++      <li><strong>Parsing-ambiguity attacks.</strong> L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010. <a href="https://doi.org/10.1504/IJESDF.2010.032333" target="_blank" rel="noopener noreferrer">doi:10.1504/IJESDF.2010.032333</a>. Describes parsing ambiguity attacks on authentication and key establishment protocols, including protocols in international standards, with countermeasures; Stage 3 and the second Challenge exercise build a JSON case of the same kind, one signed byte string that two parsers read differently.</li>
++      <li><strong>Spoofing the content of signed PDFs.</strong> V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019. <a href="https://doi.org/10.1145/3319535.3339812" target="_blank" rel="noopener noreferrer">doi:10.1145/3319535.3339812</a>. Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers.</li>
++      <li><strong>Canonicalization as attack surface.</strong> N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026. <a href="https://doi.org/10.48550/arXiv.2611.04461" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2611.04461</a>. Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5.</li>
++      <li><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.</li>
++      <li><strong>EdDSA in the digital signature standard.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">Ed25519 Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-jwt-forge/">JWT Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-saml-binding/">SAML Binding</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/">Hash Zoo</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer class="scripture-footer">
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index c82cfc1..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index b93152d..7bb5251 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "label": "JSON canonicalization",
+     "note": "The JCS specification for turning JSON values into a canonical byte representation."
+   },
++  {
++    "label": "Original Ed25519 paper",
++    "citation": "D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012.",
++    "doi": "10.1007/s13389-012-0027-1",
++    "catalogId": "CL22865",
++    "checkedUtc": "2026-12-23",
++    "note": "Introduces Ed25519, the signature system this lab runs: 32-byte public keys, 64-byte signatures, and fast signing and verification with defences against software side channels. The lab uses it unchanged; its lesson is which bytes the signature covers."
++  },
+   {
+     "label": "Ed25519 signatures",
+     "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+@@ -15,6 +23,30 @@
+     "checkedUtc": "2026-12-21",
+     "note": "The EdDSA function and encoding reference for the lab’s signatures."
+   },
++  {
++    "label": "Parsing-ambiguity attacks",
++    "citation": "L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010.",
++    "doi": "10.1504/IJESDF.2010.032333",
++    "catalogId": "EP2008-0419",
++    "checkedUtc": "2026-12-23",
++    "note": "Describes parsing ambiguity attacks on authentication and key establishment protocols, including protocols in international standards, with countermeasures; Stage 3 and the second Challenge exercise build a JSON case of the same kind, one signed byte string that two parsers read differently."
++  },
++  {
++    "label": "Spoofing the content of signed PDFs",
++    "citation": "V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019.",
++    "doi": "10.1145/3319535.3339812",
++    "catalogId": "CL12294",
++    "checkedUtc": "2026-12-23",
++    "note": "Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers."
++  },
++  {
++    "label": "Canonicalization as attack surface",
++    "citation": "N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026.",
++    "doi": "10.48550/arXiv.2611.04461",
++    "catalogId": "CL3940",
++    "checkedUtc": "2026-12-23",
++    "note": "Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5."
++  },
+   {
+     "label": "SHA-256 function specification",
+     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..7354fc1
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,18 @@
++[
++  {
++    "id": "ed25519-forge",
++    "title": "Ed25519 Forge"
++  },
++  {
++    "id": "jwt-forge",
++    "title": "JWT Forge"
++  },
++  {
++    "id": "saml-binding",
++    "title": "SAML Binding"
++  },
++  {
++    "id": "hash-zoo",
++    "title": "Hash Zoo"
++  }
++]
+-- 
+2.43.0
+
+
+From 8c34215f366e9189a966b3bacc06901ca7dd65a7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 10:20:18 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: hero and Challenge callout as before, then a new exhibit strip
+(nav.exhibit-strip "Exhibits", an ol of in-page links): 01 One document,
+two byte strings, 02 Byte-diff sandbox, 03 Key order, 04 Unicode
+normalization, 05 Duplicate keys, 06 Number spellings, 07 The signature
+boundary, 08 The tally, 09 Challenge, the README's own exhibit order and
+names. The numbers are aria-hidden, so each link is named by its title.
+Every #app section with an id gets scroll-margin-top 5rem, so a jump lands
+just under the top bar. A small src/exhibit-strip.ts marks the link of
+the exhibit being read with aria-current. The "What is this?" intro stays
+right after the strip, at the head of the exhibits. One row of nine on a
+desktop; three rows of three from 761 to 1120 px, because nine cells clip
+"normalization" below about 1,000 px (0.7 px over at 990, 10 px at 900);
+two columns on a phone with Challenge across the last row. Cell lines use
+--control-border (3.63:1 on the page, 3.36:1 on a cell, 3.16:1 hovered).
+The lab's #app link rules skip the strip cells (:not(:where(...)), same
+specificity), so the strip keeps one copy of its CSS.
+
+Bottom: a .page-column now holds main#app, the Challenge panel, Further
+reading, Related demos and the verse-only footer, and carries the width
+rule #app had. The Challenge panel loses its own narrower width (1100 px,
+calc(100% - 2rem)); the standard CSS for the three end blocks replaces the
+old #further-reading and .scripture-footer rules (links keep the lab's
+--accent-text). align.cjs: 128-1152 at 1280 px and 14-366 at 380 px for
+the column, Further reading, Related demos and footer; verse last. The old
+footer held only the verse, so nothing moved out of it. README: the suite
+line and verse move to the end, after Related demos.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests: none changed. No spec pins the strip, footer, related demos or
+column width; e2e/challenge.spec.ts still finds .cl-hero +
+.challenge-callout and the panel before the footer and reading list,
+e2e/reading.spec.ts still finds #further-reading outside main, and
+e2e/gate.ts still finds main#app as the skip-link target with one banner.
+
+Checks: npm run reading:check (8 entries, 4 labs); npm test (14 Python
+kit tests OK, 241 Vitest tests passed); npm run build. The stock align.cjs
+prints "FAIL no server" for this lab: its port for this name is 6566,
+which Node's fetch refuses as a bad port. A copy with only the port
+changed (6567) prints ok at 1280 and 380 px. Browser specs not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md            |  13 ++--
+ index.html           |  16 +++++
+ src/exhibit-strip.ts |  40 ++++++++++++
+ src/main.ts          |   3 +
+ src/style.css        | 141 +++++++++++++++++++++++++++++++++----------
+ 5 files changed, 174 insertions(+), 39 deletions(-)
+ create mode 100644 src/exhibit-strip.ts
+
+diff --git a/README.md b/README.md
+index ce06799..7056b03 100644
+--- a/README.md
++++ b/README.md
+@@ -123,13 +123,6 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate (both themes), needs the build
+ - **Accessibility gate**: `@axe-core/playwright` scans the production build in **both** themes for WCAG 2.1 A/AA; violations block the GitHub Pages deploy (`.github/workflows/deploy.yml`).
+ - Hand-rolled teaching parts: `src/jcs/canonicalize.ts` (RFC 8785) and `src/json/parse.ts` (RFC 8259 + duplicate policies). Library crypto: `@noble/ed25519` + `@noble/hashes` — the signature scheme is not the lesson here, the bytes it binds are.
+ 
+----
+-
+-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+-
+ The JCS path rejects lone Unicode surrogates and Unicode noncharacters before signing, including
+ nested string values and object property names (RFC 8785 §3.1 and RFC 7493 §2.1). Valid surrogate pairs and the
+ intended NFC/NFD distinction are preserved. The JSON parser and NFC pipeline
+@@ -170,3 +163,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in
+ - [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/index.html b/index.html
+index d9f4e46..016fc0e 100644
+--- a/index.html
++++ b/index.html
+@@ -220,6 +220,7 @@
+       })()
+     </script>
+ 
++    <div class="page-column">
+     <main id="app">
+       <header class="cl-hero">
+         <div class="cl-hero-main">
+@@ -244,6 +245,20 @@
+         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+       </aside>
+ 
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#mechanism"><span class="exhibit-strip-num" aria-hidden="true">01</span> One document, two byte strings</a></li>
++          <li><a class="exhibit-strip-item" href="#sandbox"><span class="exhibit-strip-num" aria-hidden="true">02</span> Byte-diff sandbox</a></li>
++          <li><a class="exhibit-strip-item" href="#stage-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Key order</a></li>
++          <li><a class="exhibit-strip-item" href="#stage-2"><span class="exhibit-strip-num" aria-hidden="true">04</span> Unicode normalization</a></li>
++          <li><a class="exhibit-strip-item" href="#stage-3"><span class="exhibit-strip-num" aria-hidden="true">05</span> Duplicate keys</a></li>
++          <li><a class="exhibit-strip-item" href="#stage-4"><span class="exhibit-strip-num" aria-hidden="true">06</span> Number spellings</a></li>
++          <li><a class="exhibit-strip-item" href="#stage-5"><span class="exhibit-strip-num" aria-hidden="true">07</span> The signature boundary</a></li>
++          <li><a class="exhibit-strip-item" href="#scoreboard"><span class="exhibit-strip-num" aria-hidden="true">08</span> The tally</a></li>
++          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">09</span> Challenge</a></li>
++        </ol>
++      </nav>
++
+       <section id="what" aria-labelledby="what-h">
+         <p class="section-kicker">Start here</p>
+         <h2 id="what-h">What is this?</h2>
+@@ -440,6 +455,7 @@
+ <footer class="scripture-footer">
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/exhibit-strip.ts b/src/exhibit-strip.ts
+new file mode 100644
+index 0000000..32388dc
+--- /dev/null
++++ b/src/exhibit-strip.ts
+@@ -0,0 +1,40 @@
++/**
++ * The exhibit strip in index.html is a jump menu: one in-page link per exhibit,
++ * 01 to 09, Challenge last. This marks the link of the exhibit being read with
++ * aria-current="true": the exhibit whose top most recently passed a line just
++ * under the sticky top bar, where a strip link lands it (scroll-margin-top in
++ * style.css). Before the first exhibit is reached, no link is current.
++ */
++export function mountExhibitStrip(root: ParentNode = document): void {
++  const links = Array.from(
++    root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item[href^="#"]'),
++  )
++  if (links.length === 0) return
++
++  const update = (): void => {
++    const bar = document.querySelector('.cl-topbar')
++    const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32
++    let current: HTMLAnchorElement | null = null
++    let currentTop = -Infinity
++    for (const link of links) {
++      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)))
++      if (!target) continue
++      const top = target.getBoundingClientRect().top
++      if (top > line) continue
++      if (current === null || top > currentTop) {
++        current = link
++        currentTop = top
++      }
++    }
++    for (const link of links) {
++      if (link === current) link.setAttribute('aria-current', 'true')
++      else link.removeAttribute('aria-current')
++    }
++  }
++
++  // Browsers fire scroll at most once per frame, so update needs no throttle.
++  window.addEventListener('scroll', update, { passive: true })
++  window.addEventListener('resize', update)
++  window.addEventListener('hashchange', update)
++  update()
++}
+diff --git a/src/main.ts b/src/main.ts
+index a95b24a..cb459c5 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,6 +1,7 @@
+ import './style.css'
+ import { toHex } from './core/bytes'
+ import { generateKeypair } from './crypto/ed25519'
++import { mountExhibitStrip } from './exhibit-strip'
+ import { mountSignedBytesChallenge } from './student-challenge'
+ import type { LabCtx } from './ui/context'
+ import { h } from './ui/dom'
+@@ -69,3 +70,5 @@ if (challenge) {
+   openOldLinks()
+   window.addEventListener('hashchange', openOldLinks)
+ }
++
++mountExhibitStrip()
+diff --git a/src/style.css b/src/style.css
+index 2ebf8d2..d01355a 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -73,12 +73,19 @@ body {
+   line-height: 1.55;
+ }
+ 
+-/* Base element rules scoped to #app so they never fight the shared top bar. */
+-#app {
++/* The page's one content column: <main id="app">, the Challenge panel, Further
++   reading, Related demos and the footer all take its left and right edges. */
++.page-column {
+   max-width: 68rem;
+   margin: 0 auto;
+-  padding: 0 clamp(0.9rem, 3vw, 2rem) 2rem;
++  padding: 0 clamp(0.9rem, 3vw, 2rem);
++}
++/* Every exhibit a strip link lands on clears the sticky top bar. */
++#app section[id] {
++  scroll-margin-top: 5rem;
+ }
++
++/* Base element rules scoped to #app so they never fight the shared top bar. */
+ #app p {
+   margin: 0.5rem 0;
+ }
+@@ -126,7 +133,8 @@ body {
+   border-radius: 5px;
+   padding: 0 0.3em;
+ }
+-#app a {
++/* The exhibit strip's cells are links with their own look (below). */
++#app a:not(:where(.exhibit-strip-item)) {
+   color: var(--accent-text);
+   text-decoration: underline; /* persistent underline, never color alone */
+ }
+@@ -226,7 +234,7 @@ body {
+   background: color-mix(in oklab, var(--accent) 14%, var(--panel-soft));
+ }
+ #app button:focus-visible,
+-#app a:focus-visible,
++#app a:not(:where(.exhibit-strip-item)):focus-visible,
+ #app input:focus-visible,
+ #app textarea:focus-visible,
+ #app [tabindex='0']:focus-visible {
+@@ -763,13 +771,101 @@ body {
+   padding: 0.45rem 0.7rem;
+ }
+ 
+-.scripture-footer {
+-  border-top: 1px solid var(--border);
+-  margin-top: 2.5rem;
+-  padding: 1.1rem clamp(0.9rem, 3vw, 2rem) 1.6rem;
+-  color: var(--text-dim);
+-  font-size: 0.9rem;
+-  text-align: center;
++/* ------------------------------------------------------------ exhibit strip */
++/* The strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
++   against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
++   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge.
++   Here --control-border #796b5e: 3.63:1 on --bg, 3.36:1 on a cell (--panel), 3.16:1 on a hovered cell. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--panel);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-text); }
++/* Nine cells in one row leave "normalization" wider than its cell below about 1,000 px (measured: 0.7 px over at
++   990, 10 px over at 900). Between the phone layout and 1,120 px the nine cells take three rows of three. */
++@media (min-width: 761px) and (max-width: 1120px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
++}
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
++/* ------------------------------------------- the end of the page (standard) */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--panel);
++}
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-text);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+ 
+ 
+@@ -822,28 +918,9 @@ body {
+   --student-alarm-bg: color-mix(in srgb, var(--alarm) 14%, var(--panel));
+   --student-alarm-ink: var(--text);
+   --student-display: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
++  margin: 1.6rem 0;
+   padding: 1rem 1.15rem;
+   border: 1px solid var(--border);
+   border-radius: 12px;
+   scroll-margin-top: 5rem;
+ }
+-
+-#further-reading, #further-reading * { box-sizing: border-box; }
+-#further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
+-  border: 1px solid var(--border);
+-  border-radius: 12px;
+-  background: var(--panel);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+-}
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+-- 
+2.43.0
+
+
+From e44180fc11e7d91d748b77283a57c1b3d89ed248 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 10:29:01 +0000
+Subject: [PATCH 3/3] Keep two Further reading notes to their abstracts
+
+Review of the two local commits. Changed: the notes of two new papers,
+which said more than their OpenAlex abstracts support.
+- 10.1145/3319535.3339812 (Mladenov et al., CCS 2019): the abstract gives
+  "each client verifies signatures differently" as a possible explanation
+  of the 21-of-22 result, not as the cause; the note now says so.
+- 10.48550/arXiv.2611.04461 (Fujie and Suzuki, 2026): the abstract traces
+  denial of service to RDFC-1.0 canonicalization and context injection and
+  server-side request forgery to remote context loading, and says SD-JWT VC
+  and mdoc need neither canonicalization nor external references; the note
+  and its catalogSelection reason in docs/doi-verification.json now say
+  that instead of putting all three on canonicalization.
+README.md and index.html regenerated with npm run reading:write. No paper
+added or removed; the layout commit is unchanged.
+
+Checks: npm run reading:check (8 entries, 4 labs); npm test (14 Python
+kit tests OK, 241 Vitest tests passed); npm run build. align.cjs with
+only its port moved to 6567 prints ok at 1280 and 380 px; the stock tool
+cannot start for this lab (port 6566, refused by Node's fetch as a bad
+port).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 4 ++--
+ docs/doi-verification.json | 2 +-
+ index.html                 | 4 ++--
+ src/reading.json           | 4 ++--
+ 4 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/README.md b/README.md
+index 7056b03..1061d9c 100644
+--- a/README.md
++++ b/README.md
+@@ -144,8 +144,8 @@ The research papers and specifications behind this lab: where each construction
+ - **Original Ed25519 paper.** D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012. [doi:10.1007/s13389-012-0027-1](https://doi.org/10.1007/s13389-012-0027-1). Introduces Ed25519, the signature system this lab runs: 32-byte public keys, 64-byte signatures, and fast signing and verification with defences against software side channels. The lab uses it unchanged; its lesson is which bytes the signature covers.
+ - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The EdDSA function and encoding reference for the lab’s signatures.
+ - **Parsing-ambiguity attacks.** L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010. [doi:10.1504/IJESDF.2010.032333](https://doi.org/10.1504/IJESDF.2010.032333). Describes parsing ambiguity attacks on authentication and key establishment protocols, including protocols in international standards, with countermeasures; Stage 3 and the second Challenge exercise build a JSON case of the same kind, one signed byte string that two parsers read differently.
+-- **Spoofing the content of signed PDFs.** V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019. [doi:10.1145/3319535.3339812](https://doi.org/10.1145/3319535.3339812). Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers.
+-- **Canonicalization as attack surface.** N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026. [doi:10.48550/arXiv.2611.04461](https://doi.org/10.48550/arXiv.2611.04461). Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5.
++- **Spoofing the content of signed PDFs.** V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019. [doi:10.1145/3319535.3339812](https://doi.org/10.1145/3319535.3339812). Presents three attack classes that spoof the content of a signed PDF in 21 of 22 tested viewers and names a likely cause, that with no standard verification algorithm each viewer checks signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers.
++- **Canonicalization as attack surface.** N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026. [doi:10.48550/arXiv.2611.04461](https://doi.org/10.48550/arXiv.2611.04461). Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds at default settings denial of service through the canonicalization and context injection and server-side request forgery through remote context loading, while SD-JWT VC and mdoc, which need neither canonicalization nor external references, resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5.
+ - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.
+ - **EdDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index e2cc7ea..ff99a2f 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -204,7 +204,7 @@
+         "doi": "10.48550/arXiv.2611.04461",
+         "catalogId": "CL3940",
+         "identityStatus": "OpenAlex title, year 2026 and first author Naohiro Fujie match the Master Catalog row. A preprint: OpenAlex lists no published version, so the arXiv DOI is used. The note keeps to the OpenAlex abstract.",
+-        "selectionReason": "The attack surface that canonicalizing before signing adds to credential verification, the trade-off of the Stage 5 boundary."
++        "selectionReason": "The attack surface that RDFC-1.0 canonicalization and remote context loading add to credential verification, against formats that need neither; the trade-off of the Stage 5 boundary."
+       }
+     ]
+   },
+diff --git a/index.html b/index.html
+index 016fc0e..fb16864 100644
+--- a/index.html
++++ b/index.html
+@@ -429,8 +429,8 @@
+       <li><strong>Original Ed25519 paper.</strong> D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012. <a href="https://doi.org/10.1007/s13389-012-0027-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s13389-012-0027-1</a>. Introduces Ed25519, the signature system this lab runs: 32-byte public keys, 64-byte signatures, and fast signing and verification with defences against software side channels. The lab uses it unchanged; its lesson is which bytes the signature covers.</li>
+       <li><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The EdDSA function and encoding reference for the lab’s signatures.</li>
+       <li><strong>Parsing-ambiguity attacks.</strong> L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010. <a href="https://doi.org/10.1504/IJESDF.2010.032333" target="_blank" rel="noopener noreferrer">doi:10.1504/IJESDF.2010.032333</a>. Describes parsing ambiguity attacks on authentication and key establishment protocols, including protocols in international standards, with countermeasures; Stage 3 and the second Challenge exercise build a JSON case of the same kind, one signed byte string that two parsers read differently.</li>
+-      <li><strong>Spoofing the content of signed PDFs.</strong> V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019. <a href="https://doi.org/10.1145/3319535.3339812" target="_blank" rel="noopener noreferrer">doi:10.1145/3319535.3339812</a>. Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers.</li>
+-      <li><strong>Canonicalization as attack surface.</strong> N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026. <a href="https://doi.org/10.48550/arXiv.2611.04461" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2611.04461</a>. Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5.</li>
++      <li><strong>Spoofing the content of signed PDFs.</strong> V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019. <a href="https://doi.org/10.1145/3319535.3339812" target="_blank" rel="noopener noreferrer">doi:10.1145/3319535.3339812</a>. Presents three attack classes that spoof the content of a signed PDF in 21 of 22 tested viewers and names a likely cause, that with no standard verification algorithm each viewer checks signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers.</li>
++      <li><strong>Canonicalization as attack surface.</strong> N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026. <a href="https://doi.org/10.48550/arXiv.2611.04461" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2611.04461</a>. Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds at default settings denial of service through the canonicalization and context injection and server-side request forgery through remote context loading, while SD-JWT VC and mdoc, which need neither canonicalization nor external references, resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5.</li>
+       <li><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.</li>
+       <li><strong>EdDSA in the digital signature standard.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.</li>
+     </ul>
+diff --git a/src/reading.json b/src/reading.json
+index 7bb5251..9fc0c71 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -37,7 +37,7 @@
+     "doi": "10.1145/3319535.3339812",
+     "catalogId": "CL12294",
+     "checkedUtc": "2026-12-23",
+-    "note": "Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers."
++    "note": "Presents three attack classes that spoof the content of a signed PDF in 21 of 22 tested viewers and names a likely cause, that with no standard verification algorithm each viewer checks signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers."
+   },
+   {
+     "label": "Canonicalization as attack surface",
+@@ -45,7 +45,7 @@
+     "doi": "10.48550/arXiv.2611.04461",
+     "catalogId": "CL3940",
+     "checkedUtc": "2026-12-23",
+-    "note": "Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5."
++    "note": "Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds at default settings denial of service through the canonicalization and context injection and server-side request forgery through remote context loading, while SD-JWT VC and mdoc, which need neither canonicalization nor external references, resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5."
+   },
+   {
+     "label": "SHA-256 function specification",
+-- 
+2.43.0
+

@@ -1,0 +1,885 @@
+From 1df24052040037453f61887bf67af981f33be3c5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 10:20:35 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Five papers join the two existing entries (both kept unchanged, now after
+the papers), each checked against OpenAlex (title, year, first author,
+abstract) and the Master Catalog:
+
+- 10.1137/S0097539795293172 (ARX-quant-ph-9508027v2) Shor, SIAM J.
+  Comput. 1997: the original factoring and discrete-log algorithms (the
+  paper the Challenge card already links). The catalog row is the 1996
+  arXiv v2 record carrying this DOI; the 1997 journal year is cited.
+- 10.3390/appliedmath2030023 (ARX-2205.01925v2) Barzen, Leymann 2022:
+  the continued-fraction step and the probability that a convergent
+  gives the period, the step the Challenge asks for. The catalog row
+  holds the arXiv DOI; OpenAlex resolves it to this published article,
+  whose DOI and title are cited.
+- 10.22331/q-2021-04-15-433 (ARX-1905.09749v3) Gidney, Ekerå 2021: the
+  RSA-2048 resource estimate behind the RSA Impact panel's Toffoli count
+  and its 8-hour row.
+- 10.48550/arxiv.2505.15917 (ARX-2505.15917v1) Gidney 2025: the revised
+  RSA-2048 estimate, the panel's 2025 row; a preprint, as OpenAlex lists
+  no published version.
+- 10.62056/ayzojb0kr (CL195) Ekerå, Gärtner 2025: comparison of Regev's
+  algorithm with the Shor-type state of the art (survey role).
+
+Nothing removed. The lab now has the one reading format: the standard
+scripts/reading-sync.mjs (copied unchanged), src/related.json (the five
+labs of the old Related Demos list) and the RELATED DEMOS markers in
+index.html and README.md; the README's own Related Demos section is now
+the generated block. docs/doi-verification.json has a record for each
+new DOI.
+
+Tests: e2e/challenge.spec.ts readingItems 2 -> 7, the new length of the
+list it checks is kept. e2e/claims.spec.ts (e) also takes out the new
+generated .related-demos block before hashing, as it already takes out
+#further-reading; a build hashed the same way still gives both pinned
+baseline hashes. npm run reading:check, npm test (14 Python, 16 node,
+12 Vitest) and npm run build pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 27 +++++++++----
+ docs/doi-verification.json | 71 +++++++++++++++++++++++++++++++++
+ e2e/challenge.spec.ts      |  2 +-
+ e2e/claims.spec.ts         | 11 ++---
+ index.html                 | 24 ++++++++++-
+ scripts/reading-sync.mjs   | 82 ++++++++++++++++++++++++++++----------
+ src/reading.json           | 40 +++++++++++++++++++
+ src/related.json           | 22 ++++++++++
+ 8 files changed, 243 insertions(+), 36 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 3d51a7b..7f616d9 100644
+--- a/README.md
++++ b/README.md
+@@ -144,14 +144,6 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice each
+ `python/fixtures/measurement-readout.json` holds the games that the page and the kit must both judge
+ in the same way. Its values were computed with sympy, not with this lab's code.
+ 
+-## Related Demos
+-
+-- [crypto-lab-grover](https://systemslibrarian.github.io/crypto-lab-grover/) — the other landmark quantum attack, applying amplitude amplification to symmetric key search.
+-- [crypto-lab-rsa-forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) — the RSA primitive Shor would threaten on a large fault-tolerant quantum computer, shown with its classical attacks.
+-- [crypto-lab-harvest-vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) — harvest-now-decrypt-later and Q-Day timelines that follow directly from Shor.
+-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — the post-quantum families standardized to resist Shor.
+-- [crypto-lab-bb84](https://systemslibrarian.github.io/crypto-lab-bb84/) — quantum key distribution, the quantum side of the post-quantum story.
+-
+ ---
+ 
+ *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+@@ -195,9 +187,28 @@ The [neutral-atom experiment](https://www.nature.com/articles/s41586-025-09848-5
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Original Shor algorithm paper.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5):1484–1509, 1997. [doi:10.1137/S0097539795293172](https://doi.org/10.1137/S0097539795293172). Gives randomized polynomial-time quantum algorithms for factoring integers and for discrete logarithms; its factoring algorithm is the one this lab simulates classically for small N.
++- **Continued fractions and the chance of finding the period.** Johanna Barzen and Frank Leymann. Continued Fractions and Probability Estimations in Shor’s Algorithm: A Detailed and Self-Contained Treatise. AppliedMath 2(3):393–432, 2022. [doi:10.3390/appliedmath2030023](https://doi.org/10.3390/appliedmath2030023). Proves the continued-fraction results behind the classical part of Shor’s algorithm in full and estimates the probability that a convergent gives the period, the step that the convergents table shows and the Challenge asks you to write.
++- **RSA-2048 resource estimate, 2021.** Craig Gidney and Martin Ekerå. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. Quantum 5:433, 2021. [doi:10.22331/q-2021-04-15-433](https://doi.org/10.22331/q-2021-04-15-433). Estimates the cost of factoring 2048-bit RSA integers, and of discrete logarithms in finite fields, under stated surface-code assumptions; it is the source of the RSA Impact panel’s Toffoli count and of its 20-million-qubit, 8-hour row.
++- **RSA-2048 resource estimate, 2025.** Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025. [doi:10.48550/arxiv.2505.15917](https://doi.org/10.48550/arxiv.2505.15917). Cuts the 2021 estimate to less than a million noisy qubits and less than a week under the same hardware assumptions, the RSA Impact panel’s 2025 row; it is a preprint.
++- **Comparison of quantum factoring and discrete-log algorithms.** Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025. [doi:10.62056/ayzojb0kr](https://doi.org/10.62056/ayzojb0kr). Compares Regev’s newer factoring algorithm with the existing state-of-the-art quantum algorithms for factoring and discrete logarithms at cryptographically relevant sizes, and finds that it does not yet gain an overall advantage over them, the Shor-type algorithms this lab teaches.
+ - **Post-quantum KEM context.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining ML-KEM standard for the lab’s separate post-quantum migration context.
+ - **Post-quantum signature context.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The defining ML-DSA standard for the lab’s separate post-quantum migration context.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/)
++- [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)
++- [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/)
++- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
++- [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 5b37898..3527c47 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -33,6 +33,77 @@
+       "officialSource": "https://csrc.nist.gov/pubs/fips/204/final",
+       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.204",
+       "note": null
++    },
++    {
++      "catalogId": "ARX-quant-ph-9508027v2",
++      "doi": "10.1137/S0097539795293172",
++      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
++      "authors": [
++        "Peter W. Shor"
++      ],
++      "year": "1997",
++      "venue": "SIAM Journal on Computing 26(5):1484–1509",
++      "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5):1484–1509, 1997.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1137/S0097539795293172",
++      "note": "The catalog row is the arXiv quant-ph/9508027 v2 record (1996) carrying this DOI; OpenAlex gives the journal issue of October 1997, which is the year cited."
++    },
++    {
++      "catalogId": "ARX-2205.01925v2",
++      "doi": "10.3390/appliedmath2030023",
++      "title": "Continued Fractions and Probability Estimations in Shor’s Algorithm: A Detailed and Self-Contained Treatise",
++      "authors": [
++        "Johanna Barzen",
++        "Frank Leymann"
++      ],
++      "year": "2022",
++      "venue": "AppliedMath 2(3):393–432",
++      "citation": "Johanna Barzen and Frank Leymann. Continued Fractions and Probability Estimations in Shor’s Algorithm: A Detailed and Self-Contained Treatise. AppliedMath 2(3):393–432, 2022.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.3390/appliedmath2030023",
++      "note": "The catalog row is the arXiv 2205.01925 record (DOI 10.48550/arxiv.2205.01925, title “Continued Fractions and Probability Estimations in the Shor Algorithm -- A Detailed and Self-Contained Treatise”). OpenAlex resolves that arXiv DOI to this published article, which lists the arXiv version among its locations; the published DOI and title are cited."
++    },
++    {
++      "catalogId": "ARX-1905.09749v3",
++      "doi": "10.22331/q-2021-04-15-433",
++      "title": "How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits",
++      "authors": [
++        "Craig Gidney",
++        "Martin Ekerå"
++      ],
++      "year": "2021",
++      "venue": "Quantum 5:433",
++      "citation": "Craig Gidney and Martin Ekerå. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. Quantum 5:433, 2021.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.22331/q-2021-04-15-433"
++    },
++    {
++      "catalogId": "ARX-2505.15917v1",
++      "doi": "10.48550/arxiv.2505.15917",
++      "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
++      "authors": [
++        "Craig Gidney"
++      ],
++      "year": "2025",
++      "venue": "arXiv",
++      "citation": "Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2505.15917",
++      "note": "OpenAlex lists this work as a preprint with the arXiv location only, so the arXiv DOI is cited."
++    },
++    {
++      "catalogId": "CL195",
++      "doi": "10.62056/ayzojb0kr",
++      "title": "A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography",
++      "authors": [
++        "Martin Ekerå",
++        "Joel Gärtner"
++      ],
++      "year": "2025",
++      "venue": "IACR Communications in Cryptology 2(1)",
++      "citation": "Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.62056/ayzojb0kr"
+     }
+   ]
+ }
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index 523a39d..a6fbc0d 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -12,7 +12,7 @@ const LAB = {
+   level: 'Advanced',
+   kit: 'shor-python-kit.zip',
+   reading: '#further-reading',
+-  readingItems: 2,
++  readingItems: 7,
+   define: 'def recover(oracle) -> tuple[list[int], int]:',
+   /** Programs that break a rule of the game, and words the error must contain. */
+   misuse: [
+diff --git a/e2e/claims.spec.ts b/e2e/claims.spec.ts
+index 0d17fe0..369de91 100644
+--- a/e2e/claims.spec.ts
++++ b/e2e/claims.spec.ts
+@@ -975,11 +975,12 @@ test.describe('ECDLP resource estimates (ePrint 2026/106)', () => {
+     await page.goto('.');
+     await page.waitForLoadState('networkidle');
+     await page.waitForTimeout(800);
+-    // Two later additions are taken out, like the ECDLP block, so every word of the captured page is still
+-    // pinned: the Further reading list (added in 5c9f5e2, after this baseline was captured; the build checks
+-    // it against src/reading.json with npm run reading:check) and the Python Challenge, its callout and its
+-    // panel (tested in e2e/challenge.spec.ts).
+-    await page.evaluate(`document.querySelectorAll('#further-reading, .challenge-callout, #challenge').forEach((node) => node.remove())`);
++    // Later additions are taken out, like the ECDLP block, so every word of the captured page is still
++    // pinned: the Further reading list (added in 5c9f5e2, after this baseline was captured) and the Related
++    // demos block after it (the build checks both against src/reading.json and src/related.json with
++    // npm run reading:check), and the Python Challenge, its callout and its panel (tested in
++    // e2e/challenge.spec.ts).
++    await page.evaluate(`document.querySelectorAll('#further-reading, .related-demos, .challenge-callout, #challenge').forEach((node) => node.remove())`);
+     const visible = String(await page.evaluate(`['ecdlp-estimates-h','ecdlp-estimates'].forEach((id) => document.getElementById(id)?.remove()), document.body.innerText`));
+     const all = String(await page.evaluate(`document.body.textContent`));
+     // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.
+diff --git a/index.html b/index.html
+index 679007e..ae4fb22 100644
+--- a/index.html
++++ b/index.html
+@@ -451,8 +451,13 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components and comparisons named below.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Original Shor algorithm paper.</strong> Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5):1484–1509, 1997. <a href="https://doi.org/10.1137/S0097539795293172" target="_blank" rel="noopener noreferrer">doi:10.1137/S0097539795293172</a>. Gives randomized polynomial-time quantum algorithms for factoring integers and for discrete logarithms; its factoring algorithm is the one this lab simulates classically for small N.</li>
++      <li><strong>Continued fractions and the chance of finding the period.</strong> Johanna Barzen and Frank Leymann. Continued Fractions and Probability Estimations in Shor’s Algorithm: A Detailed and Self-Contained Treatise. AppliedMath 2(3):393–432, 2022. <a href="https://doi.org/10.3390/appliedmath2030023" target="_blank" rel="noopener noreferrer">doi:10.3390/appliedmath2030023</a>. Proves the continued-fraction results behind the classical part of Shor’s algorithm in full and estimates the probability that a convergent gives the period, the step that the convergents table shows and the Challenge asks you to write.</li>
++      <li><strong>RSA-2048 resource estimate, 2021.</strong> Craig Gidney and Martin Ekerå. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. Quantum 5:433, 2021. <a href="https://doi.org/10.22331/q-2021-04-15-433" target="_blank" rel="noopener noreferrer">doi:10.22331/q-2021-04-15-433</a>. Estimates the cost of factoring 2048-bit RSA integers, and of discrete logarithms in finite fields, under stated surface-code assumptions; it is the source of the RSA Impact panel’s Toffoli count and of its 20-million-qubit, 8-hour row.</li>
++      <li><strong>RSA-2048 resource estimate, 2025.</strong> Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025. <a href="https://doi.org/10.48550/arxiv.2505.15917" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2505.15917</a>. Cuts the 2021 estimate to less than a million noisy qubits and less than a week under the same hardware assumptions, the RSA Impact panel’s 2025 row; it is a preprint.</li>
++      <li><strong>Comparison of quantum factoring and discrete-log algorithms.</strong> Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025. <a href="https://doi.org/10.62056/ayzojb0kr" target="_blank" rel="noopener noreferrer">doi:10.62056/ayzojb0kr</a>. Compares Regev’s newer factoring algorithm with the existing state-of-the-art quantum algorithms for factoring and discrete logarithms at cryptographically relevant sizes, and finds that it does not yet gain an overall advantage over them, the Shor-type algorithms this lab teaches.</li>
+       <li><strong>Post-quantum KEM context.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The defining ML-KEM standard for the lab’s separate post-quantum migration context.</li>
+       <li><strong>Post-quantum signature context.</strong> National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. The defining ML-DSA standard for the lab’s separate post-quantum migration context.</li>
+     </ul>
+@@ -460,6 +465,21 @@
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-grover/">Grover</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/">RSA Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/">Harvest Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">PQ Families</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-bb84/">BB84</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer class="scripture-footer">
+       <p>Related demos:
+         <a href="https://systemslibrarian.github.io/crypto-lab-grover/">grover</a> ·
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 73e6132..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components and comparisons named below.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index e33b1b9..361b730 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,44 @@
+ [
++  {
++    "label": "Original Shor algorithm paper",
++    "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5):1484–1509, 1997.",
++    "doi": "10.1137/S0097539795293172",
++    "catalogId": "ARX-quant-ph-9508027v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Gives randomized polynomial-time quantum algorithms for factoring integers and for discrete logarithms; its factoring algorithm is the one this lab simulates classically for small N."
++  },
++  {
++    "label": "Continued fractions and the chance of finding the period",
++    "citation": "Johanna Barzen and Frank Leymann. Continued Fractions and Probability Estimations in Shor’s Algorithm: A Detailed and Self-Contained Treatise. AppliedMath 2(3):393–432, 2022.",
++    "doi": "10.3390/appliedmath2030023",
++    "catalogId": "ARX-2205.01925v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Proves the continued-fraction results behind the classical part of Shor’s algorithm in full and estimates the probability that a convergent gives the period, the step that the convergents table shows and the Challenge asks you to write."
++  },
++  {
++    "label": "RSA-2048 resource estimate, 2021",
++    "citation": "Craig Gidney and Martin Ekerå. How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits. Quantum 5:433, 2021.",
++    "doi": "10.22331/q-2021-04-15-433",
++    "catalogId": "ARX-1905.09749v3",
++    "checkedUtc": "2026-12-23",
++    "note": "Estimates the cost of factoring 2048-bit RSA integers, and of discrete logarithms in finite fields, under stated surface-code assumptions; it is the source of the RSA Impact panel’s Toffoli count and of its 20-million-qubit, 8-hour row."
++  },
++  {
++    "label": "RSA-2048 resource estimate, 2025",
++    "citation": "Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025.",
++    "doi": "10.48550/arxiv.2505.15917",
++    "catalogId": "ARX-2505.15917v1",
++    "checkedUtc": "2026-12-23",
++    "note": "Cuts the 2021 estimate to less than a million noisy qubits and less than a week under the same hardware assumptions, the RSA Impact panel’s 2025 row; it is a preprint."
++  },
++  {
++    "label": "Comparison of quantum factoring and discrete-log algorithms",
++    "citation": "Martin Ekerå and Joel Gärtner. A high-level comparison of state-of-the-art quantum algorithms for breaking asymmetric cryptography. IACR Communications in Cryptology 2(1), 2025.",
++    "doi": "10.62056/ayzojb0kr",
++    "catalogId": "CL195",
++    "checkedUtc": "2026-12-23",
++    "note": "Compares Regev’s newer factoring algorithm with the existing state-of-the-art quantum algorithms for factoring and discrete logarithms at cryptographically relevant sizes, and finds that it does not yet gain an overall advantage over them, the Shor-type algorithms this lab teaches."
++  },
+   {
+     "label": "Post-quantum KEM context",
+     "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..2f21f77
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,22 @@
++[
++  {
++    "id": "grover",
++    "title": "Grover"
++  },
++  {
++    "id": "rsa-forge",
++    "title": "RSA Forge"
++  },
++  {
++    "id": "harvest-vault",
++    "title": "Harvest Vault"
++  },
++  {
++    "id": "pq-families",
++    "title": "PQ Families"
++  },
++  {
++    "id": "bb84",
++    "title": "BB84"
++  }
++]
+-- 
+2.43.0
+
+
+From c2b38c4fdb0e7529e7d4ea887a336a9d81ecfb7f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 10:25:25 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Top: the hero and the Challenge callout stay as they were; right after
+them comes the numbered exhibit strip, a jump menu in the shared format:
+01 Why the algorithm works, 02 Algorithm steps, 03 Period table / QFT
+visualization, 04 RSA impact, 05 Challenge, named after the blocks' own
+labels and headers. The explainers and the three panels get the ids
+exhibit-why, exhibit-steps, exhibit-visualization and exhibit-rsa-impact;
+every existing id is kept. A strip link lands its exhibit just under the
+sticky top bar (scroll-margin-top), and src/exhibit-strip.ts (the same
+helper as BB84's) marks the link of the exhibit being read with
+aria-current. One row on a desktop, two columns on a phone, the
+Challenge cell across the last row. The Challenge panel moves from after
+<main> to the end of <main>, as the last exhibit.
+
+Bottom: index.html wraps <main id="app"> in one .page-column (the old
+1600 px width and 1rem side padding move from .app-layout to it), with
+Further reading, Related demos and the verse after <main>, outside it,
+with the same edges. The footer holds the verse only; its old "Related
+demos:" line is now the generated Related demos block (src/related.json).
+The shared CSS for the strip and the three end blocks replaces the old
+footer and #further-reading rules, mapped to the lab's variables
+(--bg-panel, --text-dim, --quantum, --border-strong for the strip line).
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests: e2e/claims.spec.ts (e) pins a hash of the whole page text. It now
+also takes out the exhibit strip, a jump menu that repeats the exhibits'
+names, and e2e/claims-baseline.json is recaptured because the pinned
+text held the old footer's "Related demos: grover · ... · bb84" line.
+Hashed the way the test hashes, the build before this change gave both
+old pinned hashes, and the new text differs from it by exactly that line.
+No other test names the old footer, #further-reading's box, the Challenge
+panel's place outside <main> or .app-layout; the Challenge spec's checks
+(callout right after the hero, panel before the footer and the reading
+list) still hold.
+
+Checks: npm run reading:check, npm test (14 Python, 16 node, 12 Vitest)
+and npm run build pass; align.cjs prints ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/claims-baseline.json |  12 ++--
+ e2e/claims.spec.ts       |  10 ++--
+ index.html               |  35 ++++++-----
+ src/exhibit-strip.ts     |  39 +++++++++++++
+ src/main.ts              |   4 ++
+ src/style.css            | 121 +++++++++++++++++++++++++++++----------
+ 6 files changed, 168 insertions(+), 53 deletions(-)
+ create mode 100644 src/exhibit-strip.ts
+
+diff --git a/e2e/claims-baseline.json b/e2e/claims-baseline.json
+index eb17dbc..93e62ec 100644
+--- a/e2e/claims-baseline.json
++++ b/e2e/claims-baseline.json
+@@ -1,8 +1,8 @@
+ {
+-  "capturedFrom": "main @ 289bef67ae6c56bacbe73019551a2b2cac86848c with the authorized 2026-12-12 explanation and citation review. The pre-edit production render matched both previous pinned hashes. Only #ecdlp-estimates-h and #ecdlp-estimates are excluded, as before. The cryptographic engine, logarithmic bar widths and dated resource-table values are unchanged.",
+-  "capturedAt": "2026-12-12",
+-  "sha256": "d3e8dbda9a20672cfbcb52a1f9ad8df08b4573ffa3d20532a1fc8a9da2146eb5",
+-  "length": 8556,
+-  "textContentSha256": "91389879460656f555a09b3e2e2b57b7afeab64a5b5089cb0819ae3df7f8ae0c",
+-  "textContentLength": 12519
++  "capturedFrom": "main @ 1df2405 with the shared page layout of 2026-12-23. The old footer's \"Related demos: grover · rsa-forge · harvest-vault · pq-families · bb84\" line moved into the generated Related demos block, which the test takes out like Further reading, as it does the new exhibit strip. Before the layout change the same render matched both previous pinned hashes (d3e8dbda…, 91389879…); after it, the normalized visible text and textContent differ from that render by exactly that one footer line and nothing else. Earlier capture: main @ 289bef67ae6c56bacbe73019551a2b2cac86848c with the authorized 2026-12-12 explanation and citation review. Only #ecdlp-estimates-h and #ecdlp-estimates are excluded, as before. The cryptographic engine, logarithmic bar widths and dated resource-table values are unchanged.",
++  "capturedAt": "2026-12-23",
++  "sha256": "f8e2e9abee0c3b6ecec45f0e7249c982692d65eef1c42bb354a2ce4db2199192",
++  "length": 8485,
++  "textContentSha256": "dac1967da36af7398d9b81886db22bef02ce58e1681ab696d2a653664af92e1e",
++  "textContentLength": 12448
+ }
+diff --git a/e2e/claims.spec.ts b/e2e/claims.spec.ts
+index 369de91..ef68733 100644
+--- a/e2e/claims.spec.ts
++++ b/e2e/claims.spec.ts
+@@ -976,11 +976,11 @@ test.describe('ECDLP resource estimates (ePrint 2026/106)', () => {
+     await page.waitForLoadState('networkidle');
+     await page.waitForTimeout(800);
+     // Later additions are taken out, like the ECDLP block, so every word of the captured page is still
+-    // pinned: the Further reading list (added in 5c9f5e2, after this baseline was captured) and the Related
+-    // demos block after it (the build checks both against src/reading.json and src/related.json with
+-    // npm run reading:check), and the Python Challenge, its callout and its panel (tested in
+-    // e2e/challenge.spec.ts).
+-    await page.evaluate(`document.querySelectorAll('#further-reading, .related-demos, .challenge-callout, #challenge').forEach((node) => node.remove())`);
++    // pinned: the Further reading list (added in 5c9f5e2) and the Related demos block after it (the build
++    // checks both against src/reading.json and src/related.json with npm run reading:check), the exhibit
++    // strip (a jump menu that repeats the exhibits' own names), and the Python Challenge, its callout and
++    // its panel (tested in e2e/challenge.spec.ts).
++    await page.evaluate(`document.querySelectorAll('#further-reading, .related-demos, .exhibit-strip, .challenge-callout, #challenge').forEach((node) => node.remove())`);
+     const visible = String(await page.evaluate(`['ecdlp-estimates-h','ecdlp-estimates'].forEach((id) => document.getElementById(id)?.remove()), document.body.innerText`));
+     const all = String(await page.evaluate(`document.body.textContent`));
+     // Check the Q-Day copy explicitly. Keep the original whole-page snapshot for every other word.
+diff --git a/index.html b/index.html
+index ae4fb22..795d471 100644
+--- a/index.html
++++ b/index.html
+@@ -135,6 +135,8 @@
+ </script>
+     <button id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">🌙</button>
+ 
++    <!-- One content column: <main>, then Further reading, Related demos and the verse share its edges. -->
++    <div class="page-column">
+     <main id="app" class="app-layout" tabindex="-1">
+ 
+       <!-- ── Hero — fleet-standard header ──────────────────────────── -->
+@@ -153,6 +155,17 @@
+         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+       </aside>
+ 
++      <!-- ── Exhibit strip: a jump menu to every exhibit, the Challenge last ── -->
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#exhibit-why"><span class="exhibit-strip-num" aria-hidden="true">01</span> Why the algorithm works</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-steps"><span class="exhibit-strip-num" aria-hidden="true">02</span> Algorithm steps</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-visualization"><span class="exhibit-strip-num" aria-hidden="true">03</span> Period table / QFT visualization</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-rsa-impact"><span class="exhibit-strip-num" aria-hidden="true">04</span> RSA impact</a></li>
++          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">05</span> Challenge</a></li>
++        </ol>
++      </nav>
++
+       <!-- ── Intro — what & why ────────────────────────────────────── -->
+       <section class="intro" aria-label="About Shor's algorithm">
+         <h2 class="intro__title">What is Shor's Algorithm?</h2>
+@@ -235,7 +248,7 @@
+       </section>
+ 
+       <!-- ── The two 'aha' explainers — always visible ─────────────── -->
+-      <section class="aha-grid" aria-label="Why the algorithm works">
++      <section class="aha-grid" id="exhibit-why" aria-label="Why the algorithm works">
+ 
+         <!-- Aha 1: why period-finding factors N -->
+         <details class="aha" id="aha-period" open>
+@@ -302,7 +315,7 @@
+       </section>
+ 
+       <!-- ── Panel A — Algorithm Steps ─────────────────────────────── -->
+-      <section class="panel panel-a" aria-label="Algorithm step log">
++      <section class="panel panel-a" id="exhibit-steps" aria-label="Algorithm step log">
+         <div class="panel__header">ALGORITHM STEPS</div>
+         <!-- role="log": a live-updating, scrollable console. Without a role
+              this is a generic div, and `aria-label` is PROHIBITED on generic —
+@@ -327,7 +340,7 @@
+       <div class="panels-bc">
+ 
+         <!-- Panel B — Visualization -->
+-        <section class="panel panel-b" aria-label="Period table and QFT visualization">
++        <section class="panel panel-b" id="exhibit-visualization" aria-label="Period table and QFT visualization">
+           <div class="panel__header">PERIOD TABLE / QFT VISUALIZATION</div>
+           <div id="viz-panel" class="viz-panel">
+             <p class="viz-panel__placeholder">Visualization will appear here after running the algorithm.</p>
+@@ -335,7 +348,7 @@
+         </section>
+ 
+         <!-- Panel C — RSA Impact -->
+-        <section class="panel panel-c" aria-label="RSA impact calculator">
++        <section class="panel panel-c" id="exhibit-rsa-impact" aria-label="RSA impact calculator">
+           <div class="panel__header">RSA IMPACT</div>
+           <div class="rsa-impact">
+ 
+@@ -444,9 +457,10 @@
+         </section>
+ 
+       </div><!-- /panels-bc -->
++
++      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+     </main>
+ 
+-    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+@@ -481,14 +495,9 @@
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+ <footer class="scripture-footer">
+-      <p>Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-grover/">grover</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/">rsa-forge</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/">harvest-vault</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">pq-families</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-bb84/">bb84</a></p>
+-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-    </footer>
++  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++</footer>
++    </div><!-- /page-column -->
+ 
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/src/exhibit-strip.ts b/src/exhibit-strip.ts
+new file mode 100644
+index 0000000..62930d0
+--- /dev/null
++++ b/src/exhibit-strip.ts
+@@ -0,0 +1,39 @@
++/**
++ * The exhibit strip in index.html is a jump menu: one in-page link per exhibit.
++ * This marks the link of the exhibit being read with aria-current="true": the
++ * exhibit whose top most recently passed a line just under the sticky top bar,
++ * where a strip link lands it (scroll-margin-top in style.css).
++ */
++export function mountExhibitStrip(root: ParentNode = document): void {
++  const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item[href^="#"]'));
++  if (links.length === 0) return;
++
++  const update = (): void => {
++    const bar = document.querySelector('.cl-topbar');
++    const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
++    // Exhibits that sit side by side in a grid share a top. Of those, the one the
++    // visitor jumped to (the URL hash) wins, otherwise the first in page order.
++    let current: HTMLAnchorElement | null = null;
++    let currentTop = -Infinity;
++    for (const link of links) {
++      const target = document.getElementById(link.hash.slice(1));
++      if (!target) continue;
++      const top = target.getBoundingClientRect().top;
++      if (top > line) continue;
++      if (current === null || top > currentTop + 1 || link.hash === location.hash) {
++        current = link;
++        currentTop = top;
++      }
++    }
++    for (const link of links) {
++      if (link === current) link.setAttribute('aria-current', 'true');
++      else link.removeAttribute('aria-current');
++    }
++  };
++
++  // Browsers fire scroll at most once per frame, so update needs no throttle.
++  window.addEventListener('scroll', update, { passive: true });
++  window.addEventListener('resize', update);
++  window.addEventListener('hashchange', update);
++  update();
++}
+diff --git a/src/main.ts b/src/main.ts
+index e0f8531..059abaf 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -2,6 +2,7 @@ import './style.css';
+ import { runShor, type ShorStep } from './shor.ts';
+ import { modPow } from './arithmetic.ts';
+ import { mountShorChallenge } from './student-challenge.ts';
++import { mountExhibitStrip } from './exhibit-strip.ts';
+ 
+ // ── Theme toggle ─────────────────────────────────────────────────────────
+ const themeBtn = document.getElementById('theme-toggle') as HTMLButtonElement;
+@@ -637,6 +638,9 @@ nInput.addEventListener('input', () => {
+ nInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleRun(); });
+ runBtn.addEventListener('click', handleRun);
+ 
++// ── Exhibit strip: mark the exhibit being read ───────────────────────────
++mountExhibitStrip();
++
+ // ── Student Challenge ────────────────────────────────────────────────────
+ const challenge = document.getElementById('challenge');
+ if (challenge) {
+diff --git a/src/style.css b/src/style.css
+index 706cbc2..6c1cfd1 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -127,15 +127,20 @@ a:hover { text-decoration: underline; }
+ @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+ 
+ /* ── Layout ────────────────────────────────────────────────────────────── */
++/* One content column holds <main> and, after it, Further reading, Related demos
++   and the verse, so all of them share the same left and right edges. */
++.page-column {
++  flex: 1 0 auto;
++  width: 100%;
++  max-width: 1600px;
++  margin: 0 auto;
++  padding: 0 1rem;
++}
+ .app-layout {
+-  flex: 1;
+   display: flex;
+   flex-direction: column;
+   gap: 1rem;
+-  padding: 1rem;
+-  max-width: 1600px;
+-  width: 100%;
+-  margin: 0 auto;
++  padding: 1rem 0;
+ }
+ 
+ .panels-bc {
+@@ -163,7 +168,6 @@ a:hover { text-decoration: underline; }
+ 
+ /* 1440px: full three-panel layout */
+ @media (min-width: 1440px) {
+-  .app-layout { max-width: 1600px; }
+   .panels-bc { gap: 1.5rem; }
+   .panel-b { flex: 1.3; }
+   .panel-c { flex: 1; }
+@@ -784,33 +788,95 @@ a:focus-visible {
+   .qft-bar--sampled { animation: none; }
+ }
+ 
+-/* ── Footer ────────────────────────────────────────────────────────────── */
+-.scripture-footer {
+-  text-align: center;
+-  padding: 2rem 1rem;
+-  font-size: 0.85rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-dim);
+-  margin-top: 2rem;
++/* ── Exhibit strip: one numbered cell per exhibit, the Challenge last ───── */
++/* --strip-line is the cell boundary: --border-strong reaches 3:1 against the
++   page background and against a cell, hovered or not. Each cell draws its own
++   top and left line; the list draws the right and bottom edge. */
++.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-
+-
+-#further-reading, #further-reading * { box-sizing: border-box; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--bg-panel);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--quantum) 8%, var(--bg-panel)); text-decoration: none; }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--quantum); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--quantum); }
++.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--quantum); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++/* A strip link lands its exhibit just under the sticky top bar. */
++#exhibit-why, #exhibit-steps, #exhibit-visualization, #exhibit-rsa-impact { scroll-margin-top: 5rem; }
++
++/* ── The end of the page: Further reading, Related demos, the verse ────── */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--bg-panel);
+   color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--quantum);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--quantum); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.85rem; text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+ 
+ /* ── Student Challenge (the shared panel brings its own stylesheet) ─────── */
+ /* The shared stylesheet draws the callout and the two badges with --accent, which this lab does not define. */
+@@ -851,9 +917,6 @@ aside.challenge-callout {
+   --student-alarm-ink: var(--text-bright);
+   --student-mono: var(--font);
+   --student-display: var(--font);
+-  width: calc(100% - 2rem);
+-  max-width: calc(1600px - 2rem);
+-  margin: 0 auto 1rem;
+   padding: 1rem 1.25rem;
+   background: var(--bg-panel);
+   border: 1px solid var(--border);
+-- 
+2.43.0
+

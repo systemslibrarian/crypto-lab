@@ -1,0 +1,740 @@
+From b148abfca0ed56ab11dac8c0281f4d58fca1da26 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 07:26:25 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (checked against OpenAlex: title, year, first author, abstract):
+- 10.62056/a3qj89n4e  Barbosa et al., X-Wing (IACR CiC 2024): original
+  paper of the X25519 + ML-KEM-768 hybrid KEM the handshake offers.
+- 10.1145/1180405.1180435  Mason, Watkins, Eisner, Stubblefield, two-time
+  pads (CCS 2006): attack on keystream reuse, behind experiment 4.
+
+No entry removed; the six existing standards are kept unchanged.
+
+One format: web/scripts/reading-sync.mjs is now the shared standard copy;
+web/package.json adds reading:write, reading:check and a build that runs
+reading:check before wasm-pack, and names the targets (../README.md and
+index.html) in readingTargets; web/src/related.json lists the related labs
+for the generated Related demos block (README and page markers added).
+.github/check-artifact.sh keeps calling the script by its old path.
+
+Tests run: npm run reading:check (8 entries, 6 related labs, both targets
+match); node .github/checks/links.mjs (0 broken). No reading test pinned
+the list, so no test changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                      | 19 +++++++-
+ web/docs/doi-verification.json | 36 +++++++++++++++
+ web/index.html                 | 22 ++++++++-
+ web/package.json               | 14 ++++++
+ web/scripts/reading-sync.mjs   | 82 +++++++++++++++++++++++++---------
+ web/src/reading.json           | 16 +++++++
+ web/src/related.json           |  8 ++++
+ 7 files changed, 174 insertions(+), 23 deletions(-)
+ create mode 100644 web/package.json
+ create mode 100644 web/src/related.json
+
+diff --git a/README.md b/README.md
+index 121ac3b..c83c1c1 100644
+--- a/README.md
++++ b/README.md
+@@ -499,13 +499,30 @@ never run is the same category of claim as the sentence it replaced.
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Original X-Wing hybrid KEM paper.** Manuel Barbosa, Deirdre Connolly, João Diogo Duarte, Aaron Kaiser, Peter Schwabe, Karolin Varner, Bas Westerbaan. X-Wing. IACR Communications in Cryptology, 2024. [doi:10.62056/a3qj89n4e](https://doi.org/10.62056/a3qj89n4e). Introduces the X25519 plus ML-KEM-768 hybrid that this lab offers for key encapsulation and proves it secure if either part is secure, which is why the recording adversary A4 must break both.
+ - **ML-KEM component.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The standardized key-encapsulation construction.
+ - **ML-DSA component.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The standardized digital-signature construction.
+ - **X25519 component.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The elliptic-curve key-agreement function specification.
+ - **Ed25519 component.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The Edwards-curve digital-signature specification.
+ - **HKDF component.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand key-derivation specification.
+ - **ChaCha20-Poly1305 component.** Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). The authenticated-encryption construction specification.
++- **Two-time pad attack on keystream reuse.** Joshua Mason, Kathryn Watkins, Jason Eisner, Adam Stubblefield. A Natural Language Approach to Automated Cryptanalysis of Two-time Pads. Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006. [doi:10.1145/1180405.1180435](https://doi.org/10.1145/1180405.1180435). Recovers messages sealed under one reused keystream with a language model and no known crib; the two-time pad in experiment 4 recovers only as far as its crib reaches.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+-The page and this list share `web/src/reading.json`. Run `node web/scripts/reading-sync.mjs write` from the repository root after editing it; artifact packaging checks `node web/scripts/reading-sync.mjs check`. [The verification record](web/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++The page and these lists share `web/src/reading.json` and `web/src/related.json`. Run `npm run reading:write` in `web/` (or `node web/scripts/reading-sync.mjs write` from the repository root) after editing either; artifact packaging checks `node web/scripts/reading-sync.mjs check`. [The verification record](web/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/)
++- [DH MITM](https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/)
++- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
++- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
++- [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/)
++- [AKE Ladder](https://systemslibrarian.github.io/crypto-lab-ake-ladder/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/web/docs/doi-verification.json b/web/docs/doi-verification.json
+index 35ea0ed..c1c0370 100644
+--- a/web/docs/doi-verification.json
++++ b/web/docs/doi-verification.json
+@@ -105,6 +105,42 @@
+       "catalogId": "CL18605",
+       "catalogRowAtCheck": 43638,
+       "citation": "Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, 2018."
++    },
++    {
++      "catalogId": "CL202",
++      "doi": "10.62056/a3qj89n4e",
++      "title": "X-Wing",
++      "authors": [
++        "Manuel Barbosa",
++        "Deirdre Connolly",
++        "João Diogo Duarte",
++        "Aaron Kaiser",
++        "Peter Schwabe",
++        "Karolin Varner",
++        "Bas Westerbaan"
++      ],
++      "year": "2024",
++      "venue": "IACR Communications in Cryptology",
++      "metadataSource": "https://api.openalex.org/works/doi:10.62056/a3qj89n4e",
++      "citation": "Manuel Barbosa, Deirdre Connolly, João Diogo Duarte, Aaron Kaiser, Peter Schwabe, Karolin Varner, Bas Westerbaan. X-Wing. IACR Communications in Cryptology, 2024.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "TP067",
++      "doi": "10.1145/1180405.1180435",
++      "title": "A Natural Language Approach to Automated Cryptanalysis of Two-time Pads",
++      "authors": [
++        "Joshua Mason",
++        "Kathryn Watkins",
++        "Jason Eisner",
++        "Adam Stubblefield"
++      ],
++      "year": "2006",
++      "venue": "Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS)",
++      "pages": "235-244",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1180405.1180435",
++      "citation": "Joshua Mason, Kathryn Watkins, Jason Eisner, Adam Stubblefield. A Natural Language Approach to Automated Cryptanalysis of Two-time Pads. Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006.",
++      "checkedUtc": "2026-12-23"
+     }
+   ],
+   "artifactProfile": "static-wasm",
+diff --git a/web/index.html b/web/index.html
+index 77b861b..ee2ece5 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -1348,19 +1348,37 @@ python3 -m http.server -d web 8080</pre>
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction and implementation specifications for the secure-channel components named below.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Original X-Wing hybrid KEM paper.</strong> Manuel Barbosa, Deirdre Connolly, João Diogo Duarte, Aaron Kaiser, Peter Schwabe, Karolin Varner, Bas Westerbaan. X-Wing. IACR Communications in Cryptology, 2024. <a href="https://doi.org/10.62056/a3qj89n4e" target="_blank" rel="noopener noreferrer">doi:10.62056/a3qj89n4e</a>. Introduces the X25519 plus ML-KEM-768 hybrid that this lab offers for key encapsulation and proves it secure if either part is secure, which is why the recording adversary A4 must break both.</li>
+       <li><strong>ML-KEM component.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The standardized key-encapsulation construction.</li>
+       <li><strong>ML-DSA component.</strong> National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. The standardized digital-signature construction.</li>
+       <li><strong>X25519 component.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The elliptic-curve key-agreement function specification.</li>
+       <li><strong>Ed25519 component.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The Edwards-curve digital-signature specification.</li>
+       <li><strong>HKDF component.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand key-derivation specification.</li>
+       <li><strong>ChaCha20-Poly1305 component.</strong> Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. The authenticated-encryption construction specification.</li>
++      <li><strong>Two-time pad attack on keystream reuse.</strong> Joshua Mason, Kathryn Watkins, Jason Eisner, Adam Stubblefield. A Natural Language Approach to Automated Cryptanalysis of Two-time Pads. Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006. <a href="https://doi.org/10.1145/1180405.1180435" target="_blank" rel="noopener noreferrer">doi:10.1145/1180405.1180435</a>. Recovers messages sealed under one reused keystream with a language model and no known crib; the two-time pad in experiment 4 recovers only as far as its crib reaches.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-collision/">Nonce Collision</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-diffie-hellman-mitm/">DH MITM</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/">Hybrid Wire</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/">Harvest Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ake-ladder/">AKE Ladder</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer class="foot">
+   <span>Every value on this page is computed by <code>codetalker-core</code> compiled to WebAssembly. The page renders; it decides nothing.</span>
+   <!-- Absolute, and pointing at the repository rather than at this origin. The
+diff --git a/web/package.json b/web/package.json
+new file mode 100644
+index 0000000..2d0b8c6
+--- /dev/null
++++ b/web/package.json
+@@ -0,0 +1,14 @@
++{
++  "name": "crypto-lab-ablation-wire-web",
++  "private": true,
++  "description": "The static page of Ablation Wire. The cryptography is the Rust crate codetalker-core, built into web/pkg with wasm-pack.",
++  "scripts": {
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
++    "build": "npm run reading:check && cd .. && wasm-pack build codetalker-wasm --target web --release --out-dir ../web/pkg"
++  },
++  "readingTargets": [
++    { "file": "../README.md", "format": "markdown" },
++    { "file": "index.html", "format": "html" }
++  ]
++}
+diff --git a/web/scripts/reading-sync.mjs b/web/scripts/reading-sync.mjs
+index 6052f8b..41287dc 100644
+--- a/web/scripts/reading-sync.mjs
++++ b/web/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction and implementation specifications for the secure-channel components named below.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["../README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run node web/scripts/reading-sync.mjs write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/web/src/reading.json b/web/src/reading.json
+index b6e08b8..aca4959 100644
+--- a/web/src/reading.json
++++ b/web/src/reading.json
+@@ -1,4 +1,12 @@
+ [
++  {
++    "label": "Original X-Wing hybrid KEM paper",
++    "citation": "Manuel Barbosa, Deirdre Connolly, João Diogo Duarte, Aaron Kaiser, Peter Schwabe, Karolin Varner, Bas Westerbaan. X-Wing. IACR Communications in Cryptology, 2024.",
++    "doi": "10.62056/a3qj89n4e",
++    "catalogId": "CL202",
++    "checkedUtc": "2026-12-23",
++    "note": "Introduces the X25519 plus ML-KEM-768 hybrid that this lab offers for key encapsulation and proves it secure if either part is secure, which is why the recording adversary A4 must break both."
++  },
+   {
+     "label": "ML-KEM component",
+     "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
+@@ -46,5 +54,13 @@
+     "checkedUtc": "2026-12-21",
+     "label": "ChaCha20-Poly1305 component",
+     "note": "The authenticated-encryption construction specification."
++  },
++  {
++    "label": "Two-time pad attack on keystream reuse",
++    "citation": "Joshua Mason, Kathryn Watkins, Jason Eisner, Adam Stubblefield. A Natural Language Approach to Automated Cryptanalysis of Two-time Pads. Proceedings of the 13th ACM Conference on Computer and Communications Security (CCS), 2006.",
++    "doi": "10.1145/1180405.1180435",
++    "catalogId": "TP067",
++    "checkedUtc": "2026-12-23",
++    "note": "Recovers messages sealed under one reused keystream with a language model and no known crib; the two-time pad in experiment 4 recovers only as far as its crib reaches."
+   }
+ ]
+diff --git a/web/src/related.json b/web/src/related.json
+new file mode 100644
+index 0000000..53dffa5
+--- /dev/null
++++ b/web/src/related.json
+@@ -0,0 +1,8 @@
++[
++  { "id": "nonce-collision", "title": "Nonce Collision" },
++  { "id": "diffie-hellman-mitm", "title": "DH MITM" },
++  { "id": "otp-vault", "title": "OTP Vault" },
++  { "id": "hybrid-wire", "title": "Hybrid Wire" },
++  { "id": "harvest-vault", "title": "Harvest Vault" },
++  { "id": "ake-ladder", "title": "AKE Ladder" }
++]
+-- 
+2.43.0
+
+
+From 311333e1220bb64106f345c5aff7178112dc44cb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 07:51:39 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: one page column (.page-column) now holds the whole page. The masthead
+becomes the standard hero: title Ablation Wire, a sub-line, the lab's
+existing thesis as the description, the build badges, and a Why it matters
+box. The lab has no Challenge of the fleet kind (its two transfer challenges
+live inside the guided lab), so there is no callout. An exhibit strip at the
+top of the console jumps to its eight panels (Guided lab to Handshake); a
+small script scrolls and moves focus without writing the fragment into the
+address bar, because a plain anchor's hashchange is read as a configuration
+and restarts the guided lab at experiment 1.
+
+Bottom: Further reading, Related demos and the scripture footer sit after
+<main> in the page column with the standard CSS; the old .foot and
+#further-reading rules are removed. The old footer's assurance sentence and
+README/Teaching guide/Threat model/Sources links move into footer-links
+paragraphs above the verse.
+
+Reading format: unchanged from the previous commit (web/src/reading.json,
+web/src/related.json, the standard reading-sync.mjs, web/package.json).
+
+Tests: the lab's browser checks live in .github/checks (not edited). They
+audit `.masthead *` and `.foot *`, so the hero keeps the class masthead and
+the footer keeps foot; #console, #fatal and every existing id are unchanged.
+No test needed changing. Ran: reading:check, node .github/checks/a11y.mjs
+(17/17), node .github/checks/links.mjs (0 broken), align.cjs (ok at 1280
+and 380).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ web/index.html | 248 +++++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 198 insertions(+), 50 deletions(-)
+
+diff --git a/web/index.html b/web/index.html
+index ee2ece5..37141b6 100644
+--- a/web/index.html
++++ b/web/index.html
+@@ -201,24 +201,51 @@ code, .mono { font-family: var(--mono); font-variant-ligatures: none; }
+   border-radius: 3px;
+ }
+ 
+-/* ---------------------------------------------------------------- masthead */
++/* ------------------------------------------------------------- page column */
+ 
+-.masthead {
++/* One column for the whole page: the hero, the console, Further reading,
++   Related demos and the footer share its left and right edges. */
++.page-column {
++  max-width: 1500px; margin: 0 auto;
++  padding: 0 clamp(1rem, 3vw, 2.25rem);
++}
++
++/* -------------------------------------------------------------------- hero */
++
++/* `masthead` stays on the hero as a hook: .github/checks/a11y.mjs audits the
++   contrast and spacing of `.masthead *`. */
++.cl-hero {
++  display: flex; align-items: flex-start; justify-content: space-between;
++  gap: clamp(1rem, 4vw, 3rem); flex-wrap: wrap;
++  margin: clamp(1rem, 3vw, 2rem) 0 0;
++  padding: 0 0 1.5rem;
+   border-bottom: 1px solid var(--line);
+-  background: var(--panel);
+-  padding: 1.5rem clamp(1rem, 3vw, 2.25rem) 1.25rem;
+ }
+-.masthead-inner {
+-  max-width: 1500px; margin: 0 auto;
+-  display: flex; flex-wrap: wrap; gap: 1.5rem;
+-  align-items: flex-start; justify-content: space-between;
++.cl-hero-main { flex: 1 1 22rem; min-width: min(100%, 20rem); }
++.cl-hero-title {
++  margin: 0; font-size: clamp(1.6rem, 3.8vw, 2.7rem); font-weight: 700;
++  line-height: 1.1; letter-spacing: .01em;
++}
++.cl-hero-sub {
++  margin: .4rem 0 0; color: var(--accent-ink);
++  font-size: clamp(.9rem, 1.6vw, 1.05rem); letter-spacing: .01em;
++}
++.cl-hero-desc { margin: .55rem 0 0; max-width: 64ch; color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
++.cl-hero-why {
++  flex: 0 1 min(40%, 26rem); min-width: min(100%, 15rem);
++  padding: .85rem 1.05rem;
++  border: 1px solid var(--border-strong); border-radius: 8px;
++  background: color-mix(in oklab, var(--accent) 8%, var(--panel));
+ }
+-.masthead h1 { font-size: var(--fs-xl); letter-spacing: -0.015em; }
+-.masthead .thesis {
+-  margin: 0.5rem 0 0; max-width: 62ch;
+-  color: var(--ink-2); font-size: var(--fs-base);
++.cl-hero-why-label { display: block; color: var(--accent-ink); font-size: .68rem; font-weight: 700; letter-spacing: .14em; }
++.cl-hero-why-text { margin: .35rem 0 0; color: var(--ink); font-size: .95rem; line-height: 1.5; }
++@media (max-width: 640px) {
++  .cl-hero { flex-direction: column; }
++  .cl-hero-main { min-width: 0; flex-basis: auto; }
++  .cl-hero-why { flex-basis: auto; width: 100%; }
+ }
+-.build-badges { display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-end; }
++.build-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.85rem; }
++.build-badges:empty { display: none; }
+ 
+ .badge {
+   display: inline-flex; align-items: center; gap: 0.45rem;
+@@ -232,9 +259,9 @@ code, .mono { font-family: var(--mono); font-variant-ligatures: none; }
+ 
+ /* ------------------------------------------------------------------ layout */
+ 
++/* The page column (.page-column) carries the width and the side padding. */
+ .console {
+-  max-width: 1500px; margin: 0 auto;
+-  padding: 1.5rem clamp(1rem, 3vw, 2.25rem) 4rem;
++  padding: 1.5rem 0 0;
+   display: grid; gap: 1.5rem;
+   grid-template-columns: minmax(320px, 370px) minmax(0, 1fr);
+   align-items: start;
+@@ -496,7 +523,60 @@ code, .mono { font-family: var(--mono); font-variant-ligatures: none; }
+ 
+ /* The bar and the lab card span both columns: the mode, the presets and the
+    current experiment are about the whole console, not about the rail. */
+-.labbar, .lab { grid-column: 1 / -1; }
++.exhibit-strip, .labbar, .lab { grid-column: 1 / -1; }
++
++/* The exhibit strip. --strip-line is the cell boundary: the control-border
++   colour, 3:1 against the page and against a cell, hovered or not. Each cell
++   draws its own top and left line; the list draws the right and bottom edge. */
++.exhibit-strip { --strip-line: var(--border-strong); margin: 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--panel);
++  color: var(--ink);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--ink-3); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++/* Each strip target clears the sticky top bar when the strip scrolls to it. */
++#console, #lab-card, #layers-card, #verdict, #threat-card, #metadata-card,
++#wire-card, #recipient-card, #handshake-card { scroll-margin-top: calc(var(--cl-bar-h) + 1rem); }
+ 
+ .labbar {
+   display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem;
+@@ -810,31 +890,48 @@ details.internals .facts { margin-top: 0.6rem; }
+    for [hidden], leaving a dead console on screen when the module is missing. */
+ [hidden] { display: none !important; }
+ 
+-.foot {
+-  max-width: 1500px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2.25rem) 3rem;
+-  font-size: var(--fs-xs); color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 1rem;
+-}
+-
+ @media (prefers-reduced-motion: reduce) {
+   * { transition: none !important; animation: none !important; }
+ }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* --------------------------------------------------------- end of the page */
++
++/* Further reading, Related demos and the scripture footer, in the page column.
++   `foot` stays on the footer as a hook: .github/checks/a11y.mjs audits the
++   contrast and spacing of `.foot *`. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--line);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--panel);
+-  color: var(--ink);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.12em; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--ink-2); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--line);
++  border-radius: 999px;
++  color: var(--accent-ink);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-3); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++.scripture-footer .footer-links { font-size: var(--fs-xs); }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+ 
+ </style>
+ <script>
+@@ -968,23 +1065,33 @@ details.internals .facts { margin-top: 0.6rem; }
+ 
+ 
+ 
++<div class="page-column">
++
+ <!-- `id="app"` is the shared header's skip-link target. The header ships
+      `<a class="cl-skip-link" href="#app">`, so without this the first focusable
+      element on the page points nowhere and the WCAG 2.4.1 bypass it exists to
+      provide silently does nothing. `tabindex="-1"` is what actually moves focus
+      here rather than only scrolling. -->
+-<header class="masthead" id="app" tabindex="-1">
+-  <div class="masthead-inner">
+-    <div>
+-      <h1>Layer ablation console</h1>
+-      <p class="thesis">
+-        The 1942 code-talker stack was three layers deep. Switch them off one at a time
+-        and watch what an adversary actually recovers — the point is to find out which
+-        layer was load-bearing, not to build a secure channel.
+-      </p>
+-    </div>
++<header class="cl-hero masthead" id="app" tabindex="-1">
++  <div class="cl-hero-main">
++    <h1 class="cl-hero-title">Ablation Wire</h1>
++    <p class="cl-hero-sub">Layer ablation console · key agreement · AEAD · peer authentication · ratchet</p>
++    <p class="cl-hero-desc">
++      The 1942 code-talker stack was three layers deep. Switch them off one at a time
++      and watch what an adversary actually recovers — the point is to find out which
++      layer was load-bearing, not to build a secure channel.
++    </p>
+     <div class="build-badges" id="build-badges"></div>
+   </div>
++  <aside class="cl-hero-why" aria-label="Why it matters">
++    <span class="cl-hero-why-label">WHY IT MATTERS</span>
++    <p class="cl-hero-why-text">
++      Real channels stack protections the same way, and a layer can look protective
++      while contributing nothing. Popular retellings credit the rare language; the
++      record credits the codebook. Asking what each protection contributes, and testing
++      what happens when it disappears, is how you find the layer a channel rests on.
++    </p>
++  </aside>
+ </header>
+ 
+ <div id="fatal" class="fatal hidden">
+@@ -1004,6 +1111,22 @@ python3 -m http.server -d web 8080</pre>
+ 
+ <main class="console" id="console" hidden>
+ 
++  <!-- The exhibit strip: one jump link per panel of the console. The script
++       below scrolls to the panel without touching the address bar, which
++       carries the console's configuration. -->
++  <nav class="exhibit-strip" aria-label="Exhibits">
++    <ol role="list">
++      <li><a class="exhibit-strip-item" href="#lab-card"><span class="exhibit-strip-num" aria-hidden="true">01</span> Guided lab</a></li>
++      <li><a class="exhibit-strip-item" href="#layers-card"><span class="exhibit-strip-num" aria-hidden="true">02</span> Layers</a></li>
++      <li><a class="exhibit-strip-item" href="#verdict"><span class="exhibit-strip-num" aria-hidden="true">03</span> What the adversary recovers</a></li>
++      <li><a class="exhibit-strip-item" href="#threat-card"><span class="exhibit-strip-num" aria-hidden="true">04</span> Which adversary</a></li>
++      <li><a class="exhibit-strip-item" href="#metadata-card"><span class="exhibit-strip-num" aria-hidden="true">05</span> What leaks regardless</a></li>
++      <li><a class="exhibit-strip-item" href="#wire-card"><span class="exhibit-strip-num" aria-hidden="true">06</span> On the wire</a></li>
++      <li><a class="exhibit-strip-item" href="#recipient-card"><span class="exhibit-strip-num" aria-hidden="true">07</span> The intended recipient</a></li>
++      <li><a class="exhibit-strip-item" href="#handshake-card"><span class="exhibit-strip-num" aria-hidden="true">08</span> Handshake</a></li>
++    </ol>
++  </nav>
++
+   <!-- ----------------------------------------------------------- lab bar -->
+   <div class="labbar">
+     <div class="modes" role="group" aria-label="Console mode">
+@@ -1133,7 +1256,7 @@ python3 -m http.server -d web 8080</pre>
+       </div>
+     </section>
+ 
+-    <section class="card">
++    <section class="card" id="layers-card">
+       <header><h2>Layers</h2><span class="note" id="layer-count"></span></header>
+       <div class="body">
+         <div class="switch-group" id="group-1942">
+@@ -1237,7 +1360,7 @@ python3 -m http.server -d web 8080</pre>
+       </div>
+     </section>
+ 
+-    <section class="card">
++    <section class="card" id="wire-card">
+       <header>
+         <h2>On the wire</h2>
+         <div class="frame-tabs" role="tablist" aria-label="Frame">
+@@ -1266,7 +1389,7 @@ python3 -m http.server -d web 8080</pre>
+       </div>
+     </section>
+ 
+-    <section class="card">
++    <section class="card" id="recipient-card">
+       <header><h2>The intended recipient</h2><span class="note" id="recv-note"></span></header>
+       <div class="body">
+         <div class="receiver">
+@@ -1279,7 +1402,7 @@ python3 -m http.server -d web 8080</pre>
+       </div>
+     </section>
+ 
+-    <section class="card">
++    <section class="card" id="handshake-card">
+       <header><h2>Handshake</h2><span class="note" id="seq-note"></span></header>
+       <div class="body">
+         <p class="hint" style="margin:0 0 0.75rem">
+@@ -1379,16 +1502,41 @@ python3 -m http.server -d web 8080</pre>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+-<footer class="foot">
+-  <span>Every value on this page is computed by <code>codetalker-core</code> compiled to WebAssembly. The page renders; it decides nothing.</span>
++<footer class="scripture-footer foot">
++  <p class="footer-links">Every value on this page is computed by <code>codetalker-core</code> compiled to WebAssembly. The page renders; it decides nothing.</p>
+   <!-- Absolute, and pointing at the repository rather than at this origin. The
+        deploy artifact is `web/`, so the repo-root documents are not part of the
+        published site at any path; `../README.md` resolved above the site root
+        and 404ed, and a relative `./README.md` would have quietly served the
+        one-paragraph README describing this directory instead. -->
+-  <span><a href="https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/main/README.md">README</a> · <a href="https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/main/TEACHING.md">Teaching guide</a> · <a href="https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/main/THREAT_MODEL.md">Threat model</a> · <a href="https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/main/SOURCES.md">Sources</a></span>
++  <p class="footer-links"><a href="https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/main/README.md">README</a> · <a href="https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/main/TEACHING.md">Teaching guide</a> · <a href="https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/main/THREAT_MODEL.md">Threat model</a> · <a href="https://github.com/systemslibrarian/crypto-lab-ablation-wire/blob/main/SOURCES.md">Sources</a></p>
++  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+ </footer>
+ 
++</div>
++
++<script>
++  // The exhibit strip scrolls to a panel and moves focus to it without writing
++  // the fragment into the address bar. The address bar carries the console's
++  // configuration (#m=g&s=3&st=r ...), and the hashchange a plain anchor fires
++  // would be read back as a configuration and restart the guided lab.
++  (function () {
++    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++    document.querySelectorAll('.exhibit-strip a[href^="#"]').forEach(function (link) {
++      link.addEventListener('click', function (event) {
++        var target = document.getElementById(link.getAttribute('href').slice(1));
++        if (!target) return;
++        event.preventDefault();
++        // The guided-lab card is hidden in Explore mode; land on the console instead.
++        if (!target.getClientRects().length) target = document.getElementById('console');
++        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
++        target.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
++        target.focus({ preventScroll: true });
++      });
++    });
++  })();
++</script>
++
+ <script type="module">
+ const LAYERS = [
+   { key: "keyAgreement", group: "group-1942", name: "Key agreement",
+-- 
+2.43.0
+

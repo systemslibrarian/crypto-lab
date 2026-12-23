@@ -1,0 +1,1178 @@
+From 139181005475272213752a7f08387c06a8ecb71a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:01:33 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: title, year and first author
+against the Master Catalog row; OpenAlex holds no abstract for either, so
+each note keeps to the paper's well-known subject, its title and its
+OpenAlex keywords):
+- 10.1007/3-540-45353-9_12: Abdalla, Bellare, Rogaway, The Oracle
+  Diffie-Hellman Assumptions and an Analysis of DHIES (CT-RSA 2001), the
+  origin of the ephemeral-DH, key-derivation and symmetric-encryption
+  hybrid that exhibit 1 runs as DHKEM, HKDF and an AEAD (catalog CL29754).
+- 10.1007/3-540-48892-8_26: Blake-Wilson, Menezes, Authenticated
+  Diffie-Hellman Key Agreement Protocols (SAC 1998), the survey of the
+  security attributes of DH key agreement, key-compromise impersonation
+  among them: the attack exhibit 5 and the Challenge run against RFC 9180
+  Auth (catalog CL23353).
+
+Entries corrected, not removed: the PSK-modes paper (10.1007/978-981-99-
+8736-8_11) appeared in ASIACRYPT 2023, pp. 329-360 (OpenAlex and catalog
+CL8849), not PKC 2024, pp. 331-365. IACR ePrint 2020/243 is Benjamin Lipp,
+An Analysis of Hybrid Public Key Encryption (catalog CL9655, OpenAlex
+W4285825956), not "Analyzing the HPKE Standard". Labels and notes of the
+five earlier entries are unchanged; the RFC 9180 entry joins its two old
+notes (pipeline and Challenge) into one.
+
+Reading format: the list moves from TypeScript (READING_DATA in
+src/reading.ts, drawn at run time into #lecture-reading by the shared
+Hidden Bit renderer) to src/reading.json, written into index.html and
+README.md by the standard scripts/reading-sync.mjs (reading:write,
+reading:check; build runs the check first). src/reading.ts keeps only the
+Challenge card note: its citation and link come from src/reading.json, its
+sentence is unchanged. The README's Related Demos list moves to
+src/related.json and the generated block after Further reading: six of its
+ten labs (Blind Hello, Blind Relay, Kyber Vault, KDF Chain, Hybrid Wire,
+Nonce Collision), as the block takes at most six; the pipeline and
+non-goal panels still link to the others. docs/doi-verification.json is
+new, one OpenAlex record per DOI.
+
+Tests: e2e/challenge.spec.ts pinned #lecture-reading with 5 items; it now
+checks #further-reading with 7 items (same checks, the axe scan and the
+reflow check included). Run: npm run reading:check and npm run build;
+npm test runs with the layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  35 +++++++---
+ docs/doi-verification.json | 121 ++++++++++++++++++++++++++++++++
+ e2e/challenge.spec.ts      |  12 ++--
+ index.html                 |  32 +++++++++
+ package.json               |   6 +-
+ scripts/reading-sync.mjs   |  84 ++++++++++++++++++++++
+ src/main.ts                |   9 ---
+ src/reading.json           |  61 ++++++++++++++++
+ src/reading.ts             | 139 ++++++++++++++++---------------------
+ src/related.json           |   8 +++
+ 10 files changed, 403 insertions(+), 104 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 56a3cff..aed2b8a 100644
+--- a/README.md
++++ b/README.md
+@@ -80,17 +80,34 @@ npm run build      # typecheck + production build
+ npm run test:a11y  # Playwright: claims, Challenge lifecycle and axe/reflow gates
+ ```
+ 
++## Further Reading
++
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **HPKE specification.** Richard Barnes et al., “Hybrid Public Key Encryption,” RFC 9180, February 2022. [doi:10.17487/RFC9180](https://doi.org/10.17487/RFC9180). Defines the implemented DHKEM, labeled key schedule, four RFC 9180 modes, nonce sequence and the §9.1.1 recipient-key KCI boundary. The Challenge executes RFC 9180 §9.1.1: compromised skR lets an attacker construct a ciphertext accepted as Auth mode for public pkS without learning skS.
++- **Origin of Diffie–Hellman hybrid encryption.** Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158. [doi:10.1007/3-540-45353-9_12](https://doi.org/10.1007/3-540-45353-9_12). Analyzes DHIES, which encrypts to a Diffie–Hellman public key by hashing an ephemeral shared secret into keys for a symmetric cipher and a MAC, and proves it secure against chosen-ciphertext attack under the oracle Diffie–Hellman assumptions the paper introduces: the same ephemeral-DH, key-derivation and symmetric-encryption pattern that exhibit 1 runs as DHKEM, HKDF and an AEAD.
++- **Formal analysis of HPKE.** Joël Alwen et al., “Analysing the HPKE Standard,” EUROCRYPT 2021, pp. 87–116. [doi:10.1007/978-3-030-77870-5_4](https://doi.org/10.1007/978-3-030-77870-5_4). Supplies the formal-analysis boundary behind the composition claims without turning this classroom implementation into a production assurance claim.
++- **PSK and AuthPSK modes.** Joël Alwen et al., “The Pre-Shared Key Modes of HPKE,” ASIACRYPT 2023, pp. 329–360. [doi:10.1007/978-981-99-8736-8_11](https://doi.org/10.1007/978-981-99-8736-8_11). Separately analyzes the PSK and AuthPSK modes rather than treating their guarantees as an automatic corollary of Base or Auth.
++- **One-message, export and compromise analysis.** Benjamin Lipp, “An Analysis of Hybrid Public Key Encryption,” IACR ePrint 2020/243. [IACR ePrint 2020/243](https://eprint.iacr.org/2020/243). Covers one-message security, export and compromise cases used to scope the page’s sender/recipient compromise statements.
++- **Key-compromise impersonation.** Simon Blake-Wilson and Alfred Menezes, “Authenticated Diffie-Hellman Key Agreement Protocols,” Selected Areas in Cryptography (SAC 1998), 1999, pp. 339–361. [doi:10.1007/3-540-48892-8_26](https://doi.org/10.1007/3-540-48892-8_26). Surveys standardized Diffie–Hellman authenticated key agreement protocols and the security attributes they are judged by, among them resistance to key-compromise impersonation: whether an attacker who holds one party’s long-term private key can impersonate other parties to that party. RFC 9180 Auth lacks that resistance (§9.1.1), which exhibit 5 and the Challenge exploit.
++- **Joint signature and encryption.** Jee Hea An, Yevgeniy Dodis and Tal Rabin, “On the Security of Joint Signature and Encryption,” EUROCRYPT 2002, pp. 83–107. [doi:10.1007/3-540-46035-7_6](https://doi.org/10.1007/3-540-46035-7_6). Provides the generic joint signature-and-encryption model; the page explicitly does not claim its proof transfers automatically to this bounded profile.
++
++<!-- END GENERATED FURTHER READING -->
++
+ ## Related Demos
+ 
+-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — the KEM stage as its own lab (ML-KEM).
+-- [crypto-lab-curve-lens](https://systemslibrarian.github.io/crypto-lab-curve-lens/) — the X25519 curve math this lab consumes.
+-- [crypto-lab-kdf-chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) — HKDF compared with the other KDFs.
+-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) / [crypto-lab-aegis-gate](https://systemslibrarian.github.io/crypto-lab-aegis-gate/) — AEAD internals.
+-- [crypto-lab-nonce-collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/) — what happens when the nonce counter fails.
+-- [crypto-lab-hybrid-wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) — X25519 + ML-KEM-768 hybrid key exchange.
+-- [crypto-lab-blind-hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/) — ECH, an HPKE envelope around the SNI.
+-- [crypto-lab-blind-relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/) — Oblivious HTTP, HPKE per request.
+-- [crypto-lab-entropy-collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) — bad randomness, §9.7.5 made visible.
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/)
++- [Blind Relay](https://systemslibrarian.github.io/crypto-lab-blind-relay/)
++- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
++- [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/)
++- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
++- [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/)
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ## Build & Verify
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..0fa9403
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,121 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row. The one entry without a DOI (Lipp, IACR ePrint 2020/243, catalog CL9655) was matched by title, year and author to OpenAlex W4285825956, its HAL deposit, whose abstract describes a mechanized CryptoVerif analysis of all four HPKE modes. No change to cryptographic code, attack exercises or research claims.",
++  "records": [
++    {
++      "doi": "10.17487/RFC9180",
++      "title": "Hybrid Public Key Encryption",
++      "authors": [
++        "Richard L. Barnes",
++        "Karthikeyan Bhargavan",
++        "Benjamin Lipp",
++        "C. Wood"
++      ],
++      "year": 2022,
++      "catalogId": "CL18597",
++      "catalogNote": "Title matches Master Catalog row CL18597; first author Richard L. Barnes (catalog: Richard Barnes); OpenAlex year 2022 (catalog: 2022).",
++      "abstractNote": "The note follows the OpenAlex abstract (hybrid public key encryption of arbitrary-sized plaintexts to a recipient public key, with authenticated variants) and the RFC sections the page itself implements and cites.",
++      "citation": "Richard Barnes et al., “Hybrid Public Key Encryption,” RFC 9180, February 2022.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC9180",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/3-540-45353-9_12",
++      "title": "The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES",
++      "authors": [
++        "Michel Ferreira Abdalla",
++        "Mihir Bellare",
++        "Phillip Rogaway"
++      ],
++      "year": 2001,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "143-158",
++      "catalogId": "CL29754",
++      "catalogNote": "Title matches Master Catalog row CL29754; first author Michel Ferreira Abdalla (catalog: Michel Abdalla); OpenAlex year 2001 (catalog: 2001).",
++      "abstractNote": "OpenAlex holds no abstract for this DOI, and a title search found no other OpenAlex record of the paper with one. The note keeps to the paper’s well-known subject, named in its title and in its OpenAlex keywords (Diffie-Hellman problem, public-key encryption, chosen ciphertext attack, symmetric encryption, message authentication codes, hash functions).",
++      "citation": "Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45353-9_12",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-030-77870-5_4",
++      "title": "Analysing the HPKE Standard",
++      "authors": [
++        "Joël Alwen",
++        "Bruno Blanchet",
++        "Eduard Hauck",
++        "Eike Kiltz",
++        "Benjamin Lipp",
++        "Doreen Riepel"
++      ],
++      "year": 2021,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "87-116",
++      "catalogId": "CL9674",
++      "catalogNote": "Title matches Master Catalog row CL9674; first author Joël Alwen (catalog: Joël Alwen); OpenAlex year 2021 (catalog: 2020).",
++      "abstractNote": "OpenAlex has no abstract for this work; the note is unchanged from the earlier reviewed list and keeps to the title and what this page itself builds and cites from the paper.",
++      "citation": "Joël Alwen et al., “Analysing the HPKE Standard,” EUROCRYPT 2021, pp. 87–116.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-77870-5_4",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-981-99-8736-8_11",
++      "title": "The Pre-Shared Key Modes of HPKE",
++      "authors": [
++        "Joël Alwen",
++        "Jonas Janneck",
++        "Eike Kiltz",
++        "Benjamin Lipp"
++      ],
++      "year": 2023,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "329-360",
++      "catalogId": "CL8849",
++      "catalogNote": "Title matches Master Catalog row CL8849; first author Joël Alwen (catalog: Joël Alwen); OpenAlex year 2023 (catalog: 2023).",
++      "abstractNote": "OpenAlex has no abstract for this work; the note is unchanged from the earlier reviewed list and keeps to the title. The citation’s venue and pages were corrected to the OpenAlex record (ASIACRYPT 2023 proceedings, pp. 329–360) and the Master Catalog row.",
++      "citation": "Joël Alwen et al., “The Pre-Shared Key Modes of HPKE,” ASIACRYPT 2023, pp. 329–360.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-981-99-8736-8_11",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/3-540-48892-8_26",
++      "title": "Authenticated Diffe-Hellman Key Agreement Protocols",
++      "authors": [
++        "Simon Blake-Wilson",
++        "Alfred Menezes"
++      ],
++      "year": 1999,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "339-361",
++      "catalogId": "CL23353",
++      "catalogNote": "Title matches Master Catalog row CL23353; first author Simon Blake-Wilson (catalog: Simon Blake-Wilson); OpenAlex year 1999 (catalog: 1999).",
++      "abstractNote": "OpenAlex holds no abstract for this DOI, and a title search found no other OpenAlex record of the paper with one. The note keeps to the paper’s well-known subject, a survey of standardized Diffie-Hellman authenticated key agreement protocols and their security attributes, as its title and OpenAlex keywords (authenticated key agreement, Diffie-Hellman problem, key exchange, protocol standardization, provable security) state. OpenAlex and the Master Catalog spell the title “Diffe-Hellman”; the citation uses the paper’s own spelling.",
++      "citation": "Simon Blake-Wilson and Alfred Menezes, “Authenticated Diffie-Hellman Key Agreement Protocols,” Selected Areas in Cryptography (SAC 1998), 1999, pp. 339–361.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48892-8_26",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/3-540-46035-7_6",
++      "title": "On the Security of Joint Signature and Encryption",
++      "authors": [
++        "Jee Hea An",
++        "Yevgeniy Dodis",
++        "Tal Rabin"
++      ],
++      "year": 2002,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "83-107",
++      "catalogId": "EP2002-0046",
++      "catalogNote": "Title matches Master Catalog row EP2002-0046; first author Jee Hea An (catalog: Jee Hea An); OpenAlex year 2002 (catalog: 2002).",
++      "abstractNote": "OpenAlex has no abstract for this DOI record; the note is unchanged from the earlier reviewed list and keeps to the title and what this page itself builds from the paper.",
++      "citation": "Jee Hea An, Yevgeniy Dodis and Tal Rabin, “On the Security of Joint Signature and Encryption,” EUROCRYPT 2002, pp. 83–107.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46035-7_6",
++      "checkedUtc": "2026-12-23"
++    }
++  ]
++}
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index 4e1df7d..9f2a526 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -54,10 +54,10 @@ test.describe('Python HPKE Auth KCI Challenge', () => {
+       '🎯 Challenge — write your own attack in Python and measure it →',
+     );
+     await expect(page.locator('main #challenge')).toHaveCount(0);
+-    await expect(page.locator('#lecture-reading')).toBeVisible();
+-    await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+-    await expect(page.locator('#lecture-reading h2')).toHaveText('Further reading');
+-    await expect(page.locator('#lecture-reading li')).toHaveCount(5);
++    await expect(page.locator('#further-reading')).toBeVisible();
++    await expect(page.locator('main #further-reading')).toHaveCount(0);
++    await expect(page.locator('#further-reading h2')).toHaveText('Further reading');
++    await expect(page.locator('#further-reading li')).toHaveCount(7);
+     await page.locator('.challenge-callout a').click();
+     await expect(page.locator('#challenge h2').first()).toHaveText('Challenge');
+     await expect(page.locator('.challenge-kind')).toHaveText('Forge');
+@@ -188,10 +188,10 @@ test.describe('Python HPKE Auth KCI Challenge', () => {
+       expect(await runBatch(page, SOLUTION, 10)).toBe(10);
+       const results = await new AxeBuilder({ page })
+         .include('#challenge')
+-        .include('#lecture-reading')
++        .include('#further-reading')
+         .analyze();
+       expect(results.violations).toEqual([]);
+-      const overflow = await page.locator('#challenge, #lecture-reading').evaluateAll((nodes) =>
++      const overflow = await page.locator('#challenge, #further-reading').evaluateAll((nodes) =>
+         nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.id),
+       );
+       expect(overflow).toEqual([]);
+diff --git a/index.html b/index.html
+index c9f1b81..57789fb 100644
+--- a/index.html
++++ b/index.html
+@@ -156,6 +156,38 @@
+         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+       </aside>
+     </div>
++    <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>HPKE specification.</strong> Richard Barnes et al., “Hybrid Public Key Encryption,” RFC 9180, February 2022. <a href="https://doi.org/10.17487/RFC9180" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9180</a>. Defines the implemented DHKEM, labeled key schedule, four RFC 9180 modes, nonce sequence and the §9.1.1 recipient-key KCI boundary. The Challenge executes RFC 9180 §9.1.1: compromised skR lets an attacker construct a ciphertext accepted as Auth mode for public pkS without learning skS.</li>
++      <li><strong>Origin of Diffie–Hellman hybrid encryption.</strong> Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158. <a href="https://doi.org/10.1007/3-540-45353-9_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45353-9_12</a>. Analyzes DHIES, which encrypts to a Diffie–Hellman public key by hashing an ephemeral shared secret into keys for a symmetric cipher and a MAC, and proves it secure against chosen-ciphertext attack under the oracle Diffie–Hellman assumptions the paper introduces: the same ephemeral-DH, key-derivation and symmetric-encryption pattern that exhibit 1 runs as DHKEM, HKDF and an AEAD.</li>
++      <li><strong>Formal analysis of HPKE.</strong> Joël Alwen et al., “Analysing the HPKE Standard,” EUROCRYPT 2021, pp. 87–116. <a href="https://doi.org/10.1007/978-3-030-77870-5_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-77870-5_4</a>. Supplies the formal-analysis boundary behind the composition claims without turning this classroom implementation into a production assurance claim.</li>
++      <li><strong>PSK and AuthPSK modes.</strong> Joël Alwen et al., “The Pre-Shared Key Modes of HPKE,” ASIACRYPT 2023, pp. 329–360. <a href="https://doi.org/10.1007/978-981-99-8736-8_11" target="_blank" rel="noopener noreferrer">doi:10.1007/978-981-99-8736-8_11</a>. Separately analyzes the PSK and AuthPSK modes rather than treating their guarantees as an automatic corollary of Base or Auth.</li>
++      <li><strong>One-message, export and compromise analysis.</strong> Benjamin Lipp, “An Analysis of Hybrid Public Key Encryption,” IACR ePrint 2020/243. <a href="https://eprint.iacr.org/2020/243" target="_blank" rel="noopener noreferrer">IACR ePrint 2020/243</a>. Covers one-message security, export and compromise cases used to scope the page’s sender/recipient compromise statements.</li>
++      <li><strong>Key-compromise impersonation.</strong> Simon Blake-Wilson and Alfred Menezes, “Authenticated Diffie-Hellman Key Agreement Protocols,” Selected Areas in Cryptography (SAC 1998), 1999, pp. 339–361. <a href="https://doi.org/10.1007/3-540-48892-8_26" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48892-8_26</a>. Surveys standardized Diffie–Hellman authenticated key agreement protocols and the security attributes they are judged by, among them resistance to key-compromise impersonation: whether an attacker who holds one party’s long-term private key can impersonate other parties to that party. RFC 9180 Auth lacks that resistance (§9.1.1), which exhibit 5 and the Challenge exploit.</li>
++      <li><strong>Joint signature and encryption.</strong> Jee Hea An, Yevgeniy Dodis and Tal Rabin, “On the Security of Joint Signature and Encryption,” EUROCRYPT 2002, pp. 83–107. <a href="https://doi.org/10.1007/3-540-46035-7_6" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46035-7_6</a>. Provides the generic joint signature-and-encryption model; the page explicitly does not claim its proof transfers automatically to this bounded profile.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-hello/">Blind Hello</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-relay/">Blind Relay</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/">KDF Chain</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/">Hybrid Wire</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-collision/">Nonce Collision</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+     <footer class="scripture-footer">
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
+diff --git a/package.json b/package.json
+index ccacc0d..192ca45 100644
+--- a/package.json
++++ b/package.json
+@@ -13,9 +13,11 @@
+     "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
+     "test:mutations": "node scripts/signcryption-mutations.mjs && npm run test:challenge-mutations",
+     "test:watch": "vitest",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
+     "preview": "vite preview",
+-    "test:a11y": "playwright test"
++    "test:a11y": "playwright test",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check"
+   },
+   "dependencies": {
+     "@noble/ciphers": "^2.4.0",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index 92c452a..eeb85d0 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,6 +1,5 @@
+ import './styles.css';
+ import { mountHpkeEnvelopeChallenge } from './student-challenge';
+-import { readingSectionMarkup } from './reading';
+ import { renderBreakIt } from './ui/breakit';
+ import { renderModes } from './ui/modes';
+ import { renderNoncePanel } from './ui/nonce';
+@@ -36,14 +35,6 @@ challenge.setAttribute('aria-label', 'Challenge');
+ app.append(challenge);
+ mountHpkeEnvelopeChallenge(challenge);
+ 
+-const reading = document.createElement('section');
+-reading.id = 'lecture-reading';
+-reading.className = 'lecture-reading';
+-reading.setAttribute('aria-label', 'Further reading');
+-reading.setAttribute('aria-labelledby', 'lecture-reading-title');
+-reading.innerHTML = readingSectionMarkup();
+-app.append(reading);
+-
+ function normalizeChallengeHash(): void {
+   if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+   history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..5205916
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,61 @@
++[
++  {
++    "label": "HPKE specification",
++    "citation": "Richard Barnes et al., “Hybrid Public Key Encryption,” RFC 9180, February 2022.",
++    "doi": "10.17487/RFC9180",
++    "catalogId": "CL18597",
++    "checkedUtc": "2026-12-14",
++    "note": "Defines the implemented DHKEM, labeled key schedule, four RFC 9180 modes, nonce sequence and the §9.1.1 recipient-key KCI boundary. The Challenge executes RFC 9180 §9.1.1: compromised skR lets an attacker construct a ciphertext accepted as Auth mode for public pkS without learning skS."
++  },
++  {
++    "label": "Origin of Diffie–Hellman hybrid encryption",
++    "citation": "Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158.",
++    "doi": "10.1007/3-540-45353-9_12",
++    "catalogId": "CL29754",
++    "checkedUtc": "2026-12-23",
++    "note": "Analyzes DHIES, which encrypts to a Diffie–Hellman public key by hashing an ephemeral shared secret into keys for a symmetric cipher and a MAC, and proves it secure against chosen-ciphertext attack under the oracle Diffie–Hellman assumptions the paper introduces: the same ephemeral-DH, key-derivation and symmetric-encryption pattern that exhibit 1 runs as DHKEM, HKDF and an AEAD."
++  },
++  {
++    "label": "Formal analysis of HPKE",
++    "citation": "Joël Alwen et al., “Analysing the HPKE Standard,” EUROCRYPT 2021, pp. 87–116.",
++    "doi": "10.1007/978-3-030-77870-5_4",
++    "catalogId": "CL9674",
++    "checkedUtc": "2026-12-14",
++    "note": "Supplies the formal-analysis boundary behind the composition claims without turning this classroom implementation into a production assurance claim."
++  },
++  {
++    "label": "PSK and AuthPSK modes",
++    "citation": "Joël Alwen et al., “The Pre-Shared Key Modes of HPKE,” ASIACRYPT 2023, pp. 329–360.",
++    "doi": "10.1007/978-981-99-8736-8_11",
++    "catalogId": "CL8849",
++    "checkedUtc": "2026-12-23",
++    "note": "Separately analyzes the PSK and AuthPSK modes rather than treating their guarantees as an automatic corollary of Base or Auth."
++  },
++  {
++    "label": "One-message, export and compromise analysis",
++    "citation": "Benjamin Lipp, “An Analysis of Hybrid Public Key Encryption,” IACR ePrint 2020/243.",
++    "doi": null,
++    "officialSource": "https://eprint.iacr.org/2020/243",
++    "linkLabel": "IACR ePrint 2020/243",
++    "noDoiReason": "An IACR ePrint report with no DOI; OpenAlex (W4285825956) lists the same report only through its HAL deposit, also without a DOI.",
++    "catalogId": "CL9655",
++    "checkedUtc": "2026-12-23",
++    "note": "Covers one-message security, export and compromise cases used to scope the page’s sender/recipient compromise statements."
++  },
++  {
++    "label": "Key-compromise impersonation",
++    "citation": "Simon Blake-Wilson and Alfred Menezes, “Authenticated Diffie-Hellman Key Agreement Protocols,” Selected Areas in Cryptography (SAC 1998), 1999, pp. 339–361.",
++    "doi": "10.1007/3-540-48892-8_26",
++    "catalogId": "CL23353",
++    "checkedUtc": "2026-12-23",
++    "note": "Surveys standardized Diffie–Hellman authenticated key agreement protocols and the security attributes they are judged by, among them resistance to key-compromise impersonation: whether an attacker who holds one party’s long-term private key can impersonate other parties to that party. RFC 9180 Auth lacks that resistance (§9.1.1), which exhibit 5 and the Challenge exploit."
++  },
++  {
++    "label": "Joint signature and encryption",
++    "citation": "Jee Hea An, Yevgeniy Dodis and Tal Rabin, “On the Security of Joint Signature and Encryption,” EUROCRYPT 2002, pp. 83–107.",
++    "doi": "10.1007/3-540-46035-7_6",
++    "catalogId": "EP2002-0046",
++    "checkedUtc": "2026-12-14",
++    "note": "Provides the generic joint signature-and-encryption model; the page explicitly does not claim its proof transfers automatically to this bounded profile."
++  }
++]
+diff --git a/src/reading.ts b/src/reading.ts
+index 38f6401..9cc2c02 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -1,91 +1,74 @@
+ import {
+-  renderReadingSection,
+   withReadingNotes,
+   type ReadingData,
++  type ReadingPaper,
+   type StudentExerciseCard,
+ } from 'crypto-lab-hidden-bit/experiments';
++import readingList from './reading.json';
+ 
+-/** The exact five sources selected and registry-verified during search batch 4. */
+-export const READING_DATA = {
+-  papers: {
+-    rfc: {
+-      doi: '10.17487/RFC9180',
+-      cite: 'Richard Barnes et al., “Hybrid Public Key Encryption,” RFC 9180, February 2022',
+-      short: 'RFC 9180',
+-      library: 'CL18597',
+-      checkedUtc: '2026-12-14',
+-    },
+-    psk: {
+-      doi: '10.1007/978-981-99-8736-8_11',
+-      cite: 'Joël Alwen et al., “The Pre-Shared Key Modes of HPKE,” PKC 2024, pp. 331–365',
+-      short: 'Alwen et al. (2024)',
+-      library: 'CL8849',
+-      checkedUtc: '2026-12-14',
+-    },
+-    formal: {
+-      doi: '10.1007/978-3-030-77870-5_4',
+-      cite: 'Joël Alwen et al., “Analysing the HPKE Standard,” EUROCRYPT 2021, pp. 87–116',
+-      short: 'Alwen et al. (2021)',
+-      library: 'CL9674',
+-      checkedUtc: '2026-12-14',
+-    },
+-    oneMessage: {
+-      url: 'https://eprint.iacr.org/2020/243',
+-      cite: 'Benjamin Lipp, “Analyzing the HPKE Standard,” IACR ePrint 2020/243',
+-      short: 'Lipp (2020)',
+-      library: 'CL9655',
+-      checkedUtc: '2026-12-14',
+-    },
+-    joint: {
+-      doi: '10.1007/3-540-46035-7_6',
+-      cite: 'Jee Hea An, Yevgeniy Dodis and Tal Rabin, “On the Security of Joint Signature and Encryption,” EUROCRYPT 2002, pp. 83–107',
+-      short: 'An, Dodis and Rabin (2002)',
+-      library: 'EP2002-0046',
+-      checkedUtc: '2026-12-14',
++/** One record of src/reading.json, the page's Further reading list. That list is written into
++ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). */
++export interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly note: string;
++}
++
++export const READING_LIST: readonly ReadingRecord[] = readingList;
++
++/** The Challenge card also points at one source from inside its own panel: the Further reading
++ * entry with this DOI, under the short name the card's link shows. */
++const CHALLENGE_SOURCE = '10.17487/RFC9180';
++const SHORT_NAMES: Readonly<Record<string, string>> = {
++  [CHALLENGE_SOURCE]: 'RFC 9180',
++};
++
++const keyOf = (record: ReadingRecord): string => record.doi ?? record.officialSource ?? '';
++
++function recordFor(key: string): ReadingRecord {
++  const record = READING_LIST.find((entry) => keyOf(entry) === key);
++  if (!record) throw new Error(`An exhibit cites ${key}, which is not in src/reading.json.`);
++  return record;
++}
++
++function paperFromList(key: string): ReadingPaper {
++  const record = recordFor(key);
++  const short = SHORT_NAMES[key];
++  if (!short) throw new Error(`No short name for ${key}.`);
++  return {
++    ...(record.doi ? { doi: record.doi } : { url: record.officialSource }),
++    cite: record.citation.replace(/\.$/, ''),
++    short,
++    library: record.catalogId ?? key,
++    checkedUtc: record.checkedUtc,
++  };
++}
++
++/** Exhibit id to the Further reading entries its panel cites, with the panel's own sentence. */
++export const EXHIBIT_NOTES = {
++  challenge: [
++    {
++      paper: CHALLENGE_SOURCE,
++      why: 'The Challenge executes RFC 9180 §9.1.1: compromised skR lets an attacker construct a ciphertext accepted as Auth mode for public pkS without learning skS.',
+     },
+-  },
+-  exhibits: {
+-    'pipeline-and-modes': [
+-      { paper: 'rfc', why: 'Defines the implemented DHKEM, labeled key schedule, four RFC 9180 modes, nonce sequence and the §9.1.1 recipient-key KCI boundary.' },
+-      { paper: 'formal', why: 'Supplies the formal-analysis boundary behind the composition claims without turning this classroom implementation into a production assurance claim.' },
+-    ],
+-    'psk-modes': [
+-      { paper: 'psk', why: 'Separately analyzes the PSK and AuthPSK modes rather than treating their guarantees as an automatic corollary of Base or Auth.' },
+-    ],
+-    'compromise-and-export': [
+-      { paper: 'oneMessage', why: 'Covers one-message security, export and compromise cases used to scope the page’s sender/recipient compromise statements.' },
+-    ],
+-    'signcryption-profile': [
+-      { paper: 'joint', why: 'Provides the generic joint signature-and-encryption model; the page explicitly does not claim its proof transfers automatically to this bounded profile.' },
+-    ],
+-    challenge: [
+-      { paper: 'rfc', why: 'The Challenge executes RFC 9180 §9.1.1: compromised skR lets an attacker construct a ciphertext accepted as Auth mode for public pkS without learning skS.' },
+-    ],
+-  },
+-  labels: {
+-    'pipeline-and-modes': 'Pipeline, modes and non-goals',
+-    'psk-modes': 'PSK and AuthPSK boundary',
+-    'compromise-and-export': 'One-message, export and compromise boundary',
+-    'signcryption-profile': 'Sign-then-Encrypt comparison',
+-    challenge: 'Challenge',
+-  },
+-} as const satisfies ReadingData;
++  ],
++} as const;
+ 
+-export const READING_ORDER = [
+-  'pipeline-and-modes',
+-  'psk-modes',
+-  'compromise-and-export',
+-  'signcryption-profile',
+-  'challenge',
+-] as const;
++const EXHIBIT_READING: ReadingData = {
++  papers: Object.fromEntries(Object.keys(SHORT_NAMES).map((key) => [key, paperFromList(key)])),
++  exhibits: EXHIBIT_NOTES,
++  labels: {},
++};
+ 
+ export function withReading(
+-  exhibit: keyof typeof READING_DATA.exhibits,
++  exhibit: keyof typeof EXHIBIT_NOTES,
+   card: Omit<StudentExerciseCard, 'notes' | 'links'>,
+ ): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, exhibit, card);
+-}
+-
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA, { exhibitOrder: READING_ORDER });
++  return withReadingNotes(EXHIBIT_READING, exhibit, card);
+ }
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..dc2f196
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,8 @@
++[
++  { "id": "blind-hello", "title": "Blind Hello" },
++  { "id": "blind-relay", "title": "Blind Relay" },
++  { "id": "kyber-vault", "title": "Kyber Vault" },
++  { "id": "kdf-chain", "title": "KDF Chain" },
++  { "id": "hybrid-wire", "title": "Hybrid Wire" },
++  { "id": "nonce-collision", "title": "Nonce Collision" }
++]
+-- 
+2.43.0
+
+
+From fedeef218ad0ef515631f8ec6af8a9e893b5e077 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:06:46 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: hero and Challenge callout as before, then a new numbered exhibit
+strip, a jump menu (nav "Exhibits") to exhibits 01 to 07 by the short
+names the README gives them (The pipeline, Four modes, one key schedule,
+The nonce is a counter, Break the binding yourself, Sender evidence under
+compromise, The spec's own non-goals, Post-quantum HPKE) and the
+Challenge as 08. The numbers are aria-hidden, so each link is named by its
+title. src/main.ts gives the seven exhibit panels the ids exhibit-1 to
+exhibit-7 (they had none), and marks the link of the exhibit being read
+aria-current, underlined in --accent-text. Each target lands just under
+the sticky top bar (scroll-margin-top 5rem, measured 15 px below it). The
+strip lines use --ctl-border, 4.45:1 against the page, 4.09:1 against a
+cell and 3.88:1 against a hovered cell; --accent itself is only 2.58:1 on
+a cell, so the accent marks use --accent-text. On a phone the strip is a
+grid of two columns. The "What is this?" intro stays the first panel of
+main, unchanged.
+
+Bottom: Further reading, Related demos and the scripture footer move
+inside #app, after main and the Challenge panel (which stays outside
+main, as its spec pins), so they share the exhibits' column: index.html
+holds them statically and main.ts inserts main and the Challenge in front
+of #further-reading. The standard CSS for the three blocks replaces the
+old .lecture-reading and footer rules; the links take --accent-text
+(--accent is 2.81:1 on the page) and the #app prefixes outrank the #app
+link defaults. A closed details element in the Challenge panel now takes
+no layout, because Chromium measured the folded worked solution as the
+last text on the page. In README.md, Build & Verify moves above Further
+Reading, so the README ends Further Reading, Related Demos, the verse.
+
+Reading format: as in the previous commit; src/reading.json and
+src/related.json are the only lists and reading:check passes.
+
+Tests: none changed. Grepped e2e/ and src/**/*.test.ts for footer,
+scripture, further-reading, related, strip, nav, hero, #app and lab-main:
+the only pins are main.lab-main > section.panel (still 9 panels),
+.cl-hero + .challenge-callout (still adjacent), main #challenge and main
+#further-reading (both still outside main). Run: npm run reading:check,
+npm run build, npm test (8 files, 268 Vitest tests; 5 Python kit tests;
+3/3 CLI forgeries) and the alignment check, ok at 1280 and 380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md      |  16 ++++----
+ index.html     |  25 +++++++++---
+ src/main.ts    |  54 +++++++++++++++++++++----
+ src/styles.css | 107 +++++++++++++++++++++++++++++++++++++++++--------
+ 4 files changed, 164 insertions(+), 38 deletions(-)
+
+diff --git a/README.md b/README.md
+index aed2b8a..e230d13 100644
+--- a/README.md
++++ b/README.md
+@@ -80,6 +80,14 @@ npm run build      # typecheck + production build
+ npm run test:a11y  # Playwright: claims, Challenge lifecycle and axe/reflow gates
+ ```
+ 
++## Build & Verify
++
++- The Vitest suite includes 173 known-answer tests from the official RFC 9180 Appendix A vectors (`src/hpke/vectors/rfc9180.json`, trimmed from the CFRG `test-vectors.json`): A.1 and A.2 suites × all four modes — DeriveKeyPair, Encap/Decap, every KeySchedule intermediate, Seal/Open at `seq ∈ {0, 1, 2, 255, 256}`, and secret export.
++- The remaining tests cover fresh-key round-trips (all modes × both AEADs), the context-binding matrix, concurrent Seal/Open ordering and failure recovery, fail-closed HPKE edge cases, 19 S01 construction tests and six dedicated Challenge contract/evidence tests. The Challenge fixture independently reproduces Appendix A.1 through the compromised-recipient path; five native Python checks and three fresh CLI trials exercise the take-home model.
++- **40 Playwright tests drive the built page in a real browser** (`e2e/claims.spec.ts`, the accessibility drive and `e2e/challenge.spec.ts`) and assert what it claims. The 11 Challenge tests cover the exact shared panel contract, both legacy anchors, 10/10 fresh KCI forgeries, a 0/10 random-tag control, fresh reruns, schema/budget failures, exceptions, wrong result types, a terminated infinite loop, fail-closed runtime loading, share-fragment safety and axe/reflow at desktop, 380px and 320px.
++- **42 source mutations** run only after unmodified focused-test baselines pass. The retained 19 S01 mutations cover the identity-bound Sign-then-Encrypt construction. The 23 Challenge mutations cover budgets and call counts, authoritative Auth recipient mode and pkS, exact plaintext, returned oracle outputs, the full plan, result lengths, suite identifiers, key disclosure and student-selected AAD. Every mutation must change the production artifact, fail its named owning test and restore the exact source and artifact.
++- **Accessibility is gated in CI**: the same `npm run test:a11y` run scans the production build with axe-core for WCAG 2.1 A/AA in the shipped dark theme at desktop and 380px widths — after driving the live demo so the dynamic result regions (including compromise alarms) are scanned — and the Pages deploy runs only if the whole browser gate passes.
++
+ ## Further Reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -109,14 +117,6 @@ The research papers and specifications behind this lab: where each construction
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+-## Build & Verify
+-
+-- The Vitest suite includes 173 known-answer tests from the official RFC 9180 Appendix A vectors (`src/hpke/vectors/rfc9180.json`, trimmed from the CFRG `test-vectors.json`): A.1 and A.2 suites × all four modes — DeriveKeyPair, Encap/Decap, every KeySchedule intermediate, Seal/Open at `seq ∈ {0, 1, 2, 255, 256}`, and secret export.
+-- The remaining tests cover fresh-key round-trips (all modes × both AEADs), the context-binding matrix, concurrent Seal/Open ordering and failure recovery, fail-closed HPKE edge cases, 19 S01 construction tests and six dedicated Challenge contract/evidence tests. The Challenge fixture independently reproduces Appendix A.1 through the compromised-recipient path; five native Python checks and three fresh CLI trials exercise the take-home model.
+-- **40 Playwright tests drive the built page in a real browser** (`e2e/claims.spec.ts`, the accessibility drive and `e2e/challenge.spec.ts`) and assert what it claims. The 11 Challenge tests cover the exact shared panel contract, both legacy anchors, 10/10 fresh KCI forgeries, a 0/10 random-tag control, fresh reruns, schema/budget failures, exceptions, wrong result types, a terminated infinite loop, fail-closed runtime loading, share-fragment safety and axe/reflow at desktop, 380px and 320px.
+-- **42 source mutations** run only after unmodified focused-test baselines pass. The retained 19 S01 mutations cover the identity-bound Sign-then-Encrypt construction. The 23 Challenge mutations cover budgets and call counts, authoritative Auth recipient mode and pkS, exact plaintext, returned oracle outputs, the full plan, result lengths, suite identifiers, key disclosure and student-selected AAD. Every mutation must change the production artifact, fail its named owning test and restore the exact source and artifact.
+-- **Accessibility is gated in CI**: the same `npm run test:a11y` run scans the production build with axe-core for WCAG 2.1 A/AA in the shipped dark theme at desktop and 380px widths — after driving the live demo so the dynamic result regions (including compromise alarms) are scanned — and the Pages deploy runs only if the whole browser gate passes.
+-
+ ---
+ 
+ *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+diff --git a/index.html b/index.html
+index 57789fb..819aa6b 100644
+--- a/index.html
++++ b/index.html
+@@ -155,8 +155,20 @@
+       <aside class="challenge-callout" aria-label="Student challenge">
+         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+       </aside>
+-    </div>
+-    <!-- BEGIN GENERATED FURTHER READING -->
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> The pipeline</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Four modes, one key schedule</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> The nonce is a counter</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Break the binding yourself</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Sender evidence under compromise</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> The spec’s own non-goals</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-7"><span class="exhibit-strip-num" aria-hidden="true">07</span> Post-quantum HPKE</a></li>
++          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</a></li>
++        </ol>
++      </nav>
++      <!-- src/main.ts inserts the exhibits (<main>) and then the Challenge panel here, before Further reading. -->
++      <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+@@ -173,7 +185,7 @@
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+-    <!-- BEGIN GENERATED RELATED DEMOS -->
++      <!-- BEGIN GENERATED RELATED DEMOS -->
+ 
+ <nav class="related-demos" aria-labelledby="related-demos-title">
+     <h2 id="related-demos-title">Related demos</h2>
+@@ -188,9 +200,10 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+-    <footer class="scripture-footer">
+-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-    </footer>
++      <footer class="scripture-footer">
++        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++      </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index eeb85d0..49cd9c4 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -13,10 +13,14 @@ if (!app) throw new Error('missing #app mount');
+ 
+ const store = new LabStore();
+ 
+-const main = document.createElement('main');
+-main.className = 'lab-main';
+-main.append(
+-  renderIntro(),
++// The page end (Further reading, Related demos, the scripture footer) is static in index.html;
++// the exhibits and the Challenge panel go in front of it, in the content column of #app.
++const pageEnd = document.getElementById('further-reading');
++if (!pageEnd || pageEnd.parentElement !== app) throw new Error('missing #further-reading in #app');
++
++const intro = renderIntro();
++// Exhibits 01 to 07 of the exhibit strip, in page order; each id is the strip link's target.
++const exhibits = [
+   renderPipeline(store),
+   renderModes(store),
+   renderNoncePanel(store),
+@@ -24,15 +28,21 @@ main.append(
+   renderSigncryption(),
+   renderNonGoals(),
+   renderPqPanel(),
+-  renderScopeStrip(),
+-);
+-app.append(main);
++];
++exhibits.forEach((section, index) => {
++  section.id = `exhibit-${index + 1}`;
++});
++
++const main = document.createElement('main');
++main.className = 'lab-main';
++main.append(intro, ...exhibits, renderScopeStrip());
++app.insertBefore(main, pageEnd);
+ 
+ const challenge = document.createElement('section');
+ challenge.id = 'challenge';
+ challenge.className = 'challenge-shell';
+ challenge.setAttribute('aria-label', 'Challenge');
+-app.append(challenge);
++app.insertBefore(challenge, pageEnd);
+ mountHpkeEnvelopeChallenge(challenge);
+ 
+ function normalizeChallengeHash(): void {
+@@ -43,3 +53,31 @@ function normalizeChallengeHash(): void {
+ 
+ normalizeChallengeHash();
+ window.addEventListener('hashchange', normalizeChallengeHash);
++
++// The exhibit strip underlines the exhibit being read: the last one whose top has passed just
++// under the sticky top bar (each target's scroll-margin-top is 5rem).
++function trackExhibitStrip(): void {
++  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
++  const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
++  let frame = 0;
++  const update = (): void => {
++    frame = 0;
++    let current = -1;
++    targets.forEach((target, index) => {
++      if (target && target.getBoundingClientRect().top <= 96) current = index;
++    });
++    links.forEach((link, index) => {
++      if (index === current) link.setAttribute('aria-current', 'true');
++      else link.removeAttribute('aria-current');
++    });
++  };
++  window.addEventListener(
++    'scroll',
++    () => {
++      if (!frame) frame = requestAnimationFrame(update);
++    },
++    { passive: true },
++  );
++  update();
++}
++trackExhibitStrip();
+diff --git a/src/styles.css b/src/styles.css
+index bc9ecfb..33c8cfc 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -130,6 +130,9 @@ body {
+ }
+ .challenge-callout a:hover { text-decoration: underline; }
+ .challenge-shell { margin: 1.4rem 0; }
++/* Chromium lays out a closed <details>'s content (content-visibility: hidden) without painting it, so the
++ * folded worked solution measured as text below the verse. While closed, its content takes no layout. */
++#challenge details:not([open]) > :not(summary) { display: none; }
+ .challenge-shell.student-workspace .action-btn.primary {
+   border-color: var(--accent-text);
+   background-color: var(--accent);
+@@ -138,15 +141,61 @@ body {
+ .challenge-shell.student-workspace .action-btn.primary:hover {
+   background-color: #163da9;
+ }
+-.lecture-reading {
+-  margin: 1.4rem 0 2.4rem;
++/* ---- The exhibit strip (a jump menu to exhibits 01 to 07 and the Challenge) ----
++   --strip-line is the cell boundary: the lab's control-border colour, 4.45:1 against the page,
++   4.09:1 against a cell and 3.88:1 against a hovered cell. Each cell draws its own top and left
++   line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. Scoped to #app
++   because the #app link and focus defaults above would otherwise outrank it. The accent marks use
++   --accent-text: --accent itself is 2.58:1 on a cell. */
++#app .exhibit-strip { --strip-line: var(--ctl-border); margin: 1.25rem 0; }
++#app .exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++#app .exhibit-strip > ol > li { display: flex; }
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
+   background: var(--surface);
+-  border: 1px solid var(--border);
+-  border-radius: 12px;
+-  padding: 1.1rem 1.25rem 1.25rem;
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
+ }
+-.lecture-reading h2 { margin-top: 0; }
+-.lecture-reading a { color: var(--accent-text); }
++#app .exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
++#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent-text); }
++@media (max-width: 760px) {
++  #app .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  #app .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++/* Each strip target lands just under the sticky top bar. */
++.lab-main > .panel,
++#challenge { scroll-margin-top: 5rem; }
+ 
+ /* ---- Panels ---- */
+ .lab-main { display: flex; flex-direction: column; gap: 1.4rem; padding-bottom: 2.5rem; }
+@@ -447,13 +496,39 @@ mark.byte-changed, .byteseg-bytes mark {
+ .scope-list { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+ .scope-list li { margin: 0.4rem 0; max-width: 80ch; }
+ 
+-/* ---- Scripture footer ---- */
+-.scripture-footer {
+-  border-top: 1px solid var(--border);
+-  margin-top: 2.5rem;
+-  padding: 1.4rem 1rem 1.8rem;
+-  text-align: center;
+-  color: var(--text-dim);
+-  font-style: italic;
++/* ---- The end of the page: Further reading, Related demos, the scripture footer ----
++   All three sit in #app after <main> and the Challenge panel, so they share the exhibits' column.
++   Links take --accent-text (--accent is 2.81:1 on the page), and the #app prefixes outrank the
++   #app link and paragraph defaults above. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
++}
++#app #further-reading h2,
++#app .related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#app #further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++#app .related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-text);
++  text-decoration: none;
++}
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible { border-color: var(--accent-text); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++#app .scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+-.scripture-footer p { margin: 0; }
+-- 
+2.43.0
+
+
+From 050110e9aa5aac5fa6fac28328f4927fe54aeda4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:14:32 +0000
+Subject: [PATCH 3/3] Cite RFC 9180's key-compromise impersonation source in
+ Further reading
+
+Review of the two papers added in 1391810 against OpenAlex and the lab.
+- Replace Blake-Wilson and Menezes, SAC 1998 (10.1007/3-540-48892-8_26)
+  with Blake-Wilson, Johnson and Menezes, "Key agreement protocols and
+  their security analysis", IMA Cryptography and Coding 1997
+  (10.1007/bfb0024447, catalog CL29713): the paper RFC 9180 section
+  9.1.1 cites for the KCI weakness that exhibit 5 and the Challenge
+  construct. OpenAlex has no abstract for either; the old note's KCI
+  claim was not supported by the SAC paper's title or keywords. The new
+  note keeps to the OpenAlex keywords and to the RFC's citation.
+- Relabel the DHIES entry "Diffie-Hellman hybrid encryption (DHIES)"
+  instead of "Origin of ...", which claimed more than the record shows.
+- docs/doi-verification.json: record for the new DOI replaces the old.
+Checks: npm run reading:check, npm test (268 Vitest, 5 Python, CLI 3/3),
+npm run build, align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 ++--
+ docs/doi-verification.json | 19 ++++++++++---------
+ index.html                 |  4 ++--
+ src/reading.json           | 10 +++++-----
+ 4 files changed, 19 insertions(+), 18 deletions(-)
+
+diff --git a/README.md b/README.md
+index e230d13..6f47d50 100644
+--- a/README.md
++++ b/README.md
+@@ -95,11 +95,11 @@ npm run test:a11y  # Playwright: claims, Challenge lifecycle and axe/reflow gate
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **HPKE specification.** Richard Barnes et al., “Hybrid Public Key Encryption,” RFC 9180, February 2022. [doi:10.17487/RFC9180](https://doi.org/10.17487/RFC9180). Defines the implemented DHKEM, labeled key schedule, four RFC 9180 modes, nonce sequence and the §9.1.1 recipient-key KCI boundary. The Challenge executes RFC 9180 §9.1.1: compromised skR lets an attacker construct a ciphertext accepted as Auth mode for public pkS without learning skS.
+-- **Origin of Diffie–Hellman hybrid encryption.** Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158. [doi:10.1007/3-540-45353-9_12](https://doi.org/10.1007/3-540-45353-9_12). Analyzes DHIES, which encrypts to a Diffie–Hellman public key by hashing an ephemeral shared secret into keys for a symmetric cipher and a MAC, and proves it secure against chosen-ciphertext attack under the oracle Diffie–Hellman assumptions the paper introduces: the same ephemeral-DH, key-derivation and symmetric-encryption pattern that exhibit 1 runs as DHKEM, HKDF and an AEAD.
++- **Diffie–Hellman hybrid encryption (DHIES).** Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158. [doi:10.1007/3-540-45353-9_12](https://doi.org/10.1007/3-540-45353-9_12). Analyzes DHIES, which encrypts to a Diffie–Hellman public key by hashing an ephemeral shared secret into keys for a symmetric cipher and a MAC, and proves it secure against chosen-ciphertext attack under the oracle Diffie–Hellman assumptions the paper introduces: the same ephemeral-DH, key-derivation and symmetric-encryption pattern that exhibit 1 runs as DHKEM, HKDF and an AEAD.
+ - **Formal analysis of HPKE.** Joël Alwen et al., “Analysing the HPKE Standard,” EUROCRYPT 2021, pp. 87–116. [doi:10.1007/978-3-030-77870-5_4](https://doi.org/10.1007/978-3-030-77870-5_4). Supplies the formal-analysis boundary behind the composition claims without turning this classroom implementation into a production assurance claim.
+ - **PSK and AuthPSK modes.** Joël Alwen et al., “The Pre-Shared Key Modes of HPKE,” ASIACRYPT 2023, pp. 329–360. [doi:10.1007/978-981-99-8736-8_11](https://doi.org/10.1007/978-981-99-8736-8_11). Separately analyzes the PSK and AuthPSK modes rather than treating their guarantees as an automatic corollary of Base or Auth.
+ - **One-message, export and compromise analysis.** Benjamin Lipp, “An Analysis of Hybrid Public Key Encryption,” IACR ePrint 2020/243. [IACR ePrint 2020/243](https://eprint.iacr.org/2020/243). Covers one-message security, export and compromise cases used to scope the page’s sender/recipient compromise statements.
+-- **Key-compromise impersonation.** Simon Blake-Wilson and Alfred Menezes, “Authenticated Diffie-Hellman Key Agreement Protocols,” Selected Areas in Cryptography (SAC 1998), 1999, pp. 339–361. [doi:10.1007/3-540-48892-8_26](https://doi.org/10.1007/3-540-48892-8_26). Surveys standardized Diffie–Hellman authenticated key agreement protocols and the security attributes they are judged by, among them resistance to key-compromise impersonation: whether an attacker who holds one party’s long-term private key can impersonate other parties to that party. RFC 9180 Auth lacks that resistance (§9.1.1), which exhibit 5 and the Challenge exploit.
++- **Key-compromise impersonation.** Simon Blake-Wilson, Don Johnson and Alfred Menezes, “Key Agreement Protocols and Their Security Analysis: Extended Abstract,” Cryptography and Coding (IMA 1997), pp. 30–45. [doi:10.1007/bfb0024447](https://doi.org/10.1007/bfb0024447). Security proofs, in the random oracle model, for authenticated key agreement protocols with and without key confirmation; RFC 9180 §9.1.1 cites this paper for key-compromise impersonation, the weakness that lets whoever holds the recipient’s skR make a ciphertext that Auth mode accepts as the sender’s, which exhibit 5 and the Challenge construct.
+ - **Joint signature and encryption.** Jee Hea An, Yevgeniy Dodis and Tal Rabin, “On the Security of Joint Signature and Encryption,” EUROCRYPT 2002, pp. 83–107. [doi:10.1007/3-540-46035-7_6](https://doi.org/10.1007/3-540-46035-7_6). Provides the generic joint signature-and-encryption model; the page explicitly does not claim its proof transfers automatically to this bounded profile.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 0fa9403..f74b473 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -81,21 +81,22 @@
+       "checkedUtc": "2026-12-23"
+     },
+     {
+-      "doi": "10.1007/3-540-48892-8_26",
+-      "title": "Authenticated Diffe-Hellman Key Agreement Protocols",
++      "doi": "10.1007/bfb0024447",
++      "title": "Key agreement protocols and their security analysis: Extended Abstract",
+       "authors": [
+         "Simon Blake-Wilson",
++        "Don B. Johnson",
+         "Alfred Menezes"
+       ],
+-      "year": 1999,
++      "year": 1997,
+       "venue": "Lecture notes in computer science",
+       "publisher": "Springer Science+Business Media",
+-      "pages": "339-361",
+-      "catalogId": "CL23353",
+-      "catalogNote": "Title matches Master Catalog row CL23353; first author Simon Blake-Wilson (catalog: Simon Blake-Wilson); OpenAlex year 1999 (catalog: 1999).",
+-      "abstractNote": "OpenAlex holds no abstract for this DOI, and a title search found no other OpenAlex record of the paper with one. The note keeps to the paper’s well-known subject, a survey of standardized Diffie-Hellman authenticated key agreement protocols and their security attributes, as its title and OpenAlex keywords (authenticated key agreement, Diffie-Hellman problem, key exchange, protocol standardization, provable security) state. OpenAlex and the Master Catalog spell the title “Diffe-Hellman”; the citation uses the paper’s own spelling.",
+-      "citation": "Simon Blake-Wilson and Alfred Menezes, “Authenticated Diffie-Hellman Key Agreement Protocols,” Selected Areas in Cryptography (SAC 1998), 1999, pp. 339–361.",
+-      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48892-8_26",
++      "pages": "30-45",
++      "catalogId": "CL29713",
++      "catalogNote": "Title matches Master Catalog row CL29713; first author Simon Blake-Wilson (catalog: Simon Blake-Wilson); OpenAlex year 1997 (catalog: 1997). The catalog spells the venue “Crytography and Coding”; the citation spells it correctly.",
++      "abstractNote": "OpenAlex holds no abstract for this DOI, and a title search found no other OpenAlex record of the paper with one. The note keeps to its OpenAlex keywords (authenticated key agreement, key confirmation, random oracle model, protocol security proof) and to RFC 9180 §9.1.1, which cites this paper as [BJM97] for the key-compromise impersonation of its DHKEM Auth mode. It replaces Blake-Wilson and Menezes, SAC 1998 (10.1007/3-540-48892-8_26, catalog CL23353), whose key-compromise-impersonation note neither its title nor its keywords supported.",
++      "citation": "Simon Blake-Wilson, Don Johnson and Alfred Menezes, “Key Agreement Protocols and Their Security Analysis: Extended Abstract,” Cryptography and Coding (IMA 1997), pp. 30–45.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0024447",
+       "checkedUtc": "2026-12-23"
+     },
+     {
+diff --git a/index.html b/index.html
+index 819aa6b..f0cf97c 100644
+--- a/index.html
++++ b/index.html
+@@ -175,11 +175,11 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>HPKE specification.</strong> Richard Barnes et al., “Hybrid Public Key Encryption,” RFC 9180, February 2022. <a href="https://doi.org/10.17487/RFC9180" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9180</a>. Defines the implemented DHKEM, labeled key schedule, four RFC 9180 modes, nonce sequence and the §9.1.1 recipient-key KCI boundary. The Challenge executes RFC 9180 §9.1.1: compromised skR lets an attacker construct a ciphertext accepted as Auth mode for public pkS without learning skS.</li>
+-      <li><strong>Origin of Diffie–Hellman hybrid encryption.</strong> Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158. <a href="https://doi.org/10.1007/3-540-45353-9_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45353-9_12</a>. Analyzes DHIES, which encrypts to a Diffie–Hellman public key by hashing an ephemeral shared secret into keys for a symmetric cipher and a MAC, and proves it secure against chosen-ciphertext attack under the oracle Diffie–Hellman assumptions the paper introduces: the same ephemeral-DH, key-derivation and symmetric-encryption pattern that exhibit 1 runs as DHKEM, HKDF and an AEAD.</li>
++      <li><strong>Diffie–Hellman hybrid encryption (DHIES).</strong> Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158. <a href="https://doi.org/10.1007/3-540-45353-9_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45353-9_12</a>. Analyzes DHIES, which encrypts to a Diffie–Hellman public key by hashing an ephemeral shared secret into keys for a symmetric cipher and a MAC, and proves it secure against chosen-ciphertext attack under the oracle Diffie–Hellman assumptions the paper introduces: the same ephemeral-DH, key-derivation and symmetric-encryption pattern that exhibit 1 runs as DHKEM, HKDF and an AEAD.</li>
+       <li><strong>Formal analysis of HPKE.</strong> Joël Alwen et al., “Analysing the HPKE Standard,” EUROCRYPT 2021, pp. 87–116. <a href="https://doi.org/10.1007/978-3-030-77870-5_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-77870-5_4</a>. Supplies the formal-analysis boundary behind the composition claims without turning this classroom implementation into a production assurance claim.</li>
+       <li><strong>PSK and AuthPSK modes.</strong> Joël Alwen et al., “The Pre-Shared Key Modes of HPKE,” ASIACRYPT 2023, pp. 329–360. <a href="https://doi.org/10.1007/978-981-99-8736-8_11" target="_blank" rel="noopener noreferrer">doi:10.1007/978-981-99-8736-8_11</a>. Separately analyzes the PSK and AuthPSK modes rather than treating their guarantees as an automatic corollary of Base or Auth.</li>
+       <li><strong>One-message, export and compromise analysis.</strong> Benjamin Lipp, “An Analysis of Hybrid Public Key Encryption,” IACR ePrint 2020/243. <a href="https://eprint.iacr.org/2020/243" target="_blank" rel="noopener noreferrer">IACR ePrint 2020/243</a>. Covers one-message security, export and compromise cases used to scope the page’s sender/recipient compromise statements.</li>
+-      <li><strong>Key-compromise impersonation.</strong> Simon Blake-Wilson and Alfred Menezes, “Authenticated Diffie-Hellman Key Agreement Protocols,” Selected Areas in Cryptography (SAC 1998), 1999, pp. 339–361. <a href="https://doi.org/10.1007/3-540-48892-8_26" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48892-8_26</a>. Surveys standardized Diffie–Hellman authenticated key agreement protocols and the security attributes they are judged by, among them resistance to key-compromise impersonation: whether an attacker who holds one party’s long-term private key can impersonate other parties to that party. RFC 9180 Auth lacks that resistance (§9.1.1), which exhibit 5 and the Challenge exploit.</li>
++      <li><strong>Key-compromise impersonation.</strong> Simon Blake-Wilson, Don Johnson and Alfred Menezes, “Key Agreement Protocols and Their Security Analysis: Extended Abstract,” Cryptography and Coding (IMA 1997), pp. 30–45. <a href="https://doi.org/10.1007/bfb0024447" target="_blank" rel="noopener noreferrer">doi:10.1007/bfb0024447</a>. Security proofs, in the random oracle model, for authenticated key agreement protocols with and without key confirmation; RFC 9180 §9.1.1 cites this paper for key-compromise impersonation, the weakness that lets whoever holds the recipient’s skR make a ciphertext that Auth mode accepts as the sender’s, which exhibit 5 and the Challenge construct.</li>
+       <li><strong>Joint signature and encryption.</strong> Jee Hea An, Yevgeniy Dodis and Tal Rabin, “On the Security of Joint Signature and Encryption,” EUROCRYPT 2002, pp. 83–107. <a href="https://doi.org/10.1007/3-540-46035-7_6" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46035-7_6</a>. Provides the generic joint signature-and-encryption model; the page explicitly does not claim its proof transfers automatically to this bounded profile.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index 5205916..5a77bf7 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -8,7 +8,7 @@
+     "note": "Defines the implemented DHKEM, labeled key schedule, four RFC 9180 modes, nonce sequence and the §9.1.1 recipient-key KCI boundary. The Challenge executes RFC 9180 §9.1.1: compromised skR lets an attacker construct a ciphertext accepted as Auth mode for public pkS without learning skS."
+   },
+   {
+-    "label": "Origin of Diffie–Hellman hybrid encryption",
++    "label": "Diffie–Hellman hybrid encryption (DHIES)",
+     "citation": "Michel Abdalla, Mihir Bellare and Phillip Rogaway, “The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES,” CT-RSA 2001, pp. 143–158.",
+     "doi": "10.1007/3-540-45353-9_12",
+     "catalogId": "CL29754",
+@@ -44,11 +44,11 @@
+   },
+   {
+     "label": "Key-compromise impersonation",
+-    "citation": "Simon Blake-Wilson and Alfred Menezes, “Authenticated Diffie-Hellman Key Agreement Protocols,” Selected Areas in Cryptography (SAC 1998), 1999, pp. 339–361.",
+-    "doi": "10.1007/3-540-48892-8_26",
+-    "catalogId": "CL23353",
++    "citation": "Simon Blake-Wilson, Don Johnson and Alfred Menezes, “Key Agreement Protocols and Their Security Analysis: Extended Abstract,” Cryptography and Coding (IMA 1997), pp. 30–45.",
++    "doi": "10.1007/bfb0024447",
++    "catalogId": "CL29713",
+     "checkedUtc": "2026-12-23",
+-    "note": "Surveys standardized Diffie–Hellman authenticated key agreement protocols and the security attributes they are judged by, among them resistance to key-compromise impersonation: whether an attacker who holds one party’s long-term private key can impersonate other parties to that party. RFC 9180 Auth lacks that resistance (§9.1.1), which exhibit 5 and the Challenge exploit."
++    "note": "Security proofs, in the random oracle model, for authenticated key agreement protocols with and without key confirmation; RFC 9180 §9.1.1 cites this paper for key-compromise impersonation, the weakness that lets whoever holds the recipient’s skR make a ciphertext that Auth mode accepts as the sender’s, which exhibit 5 and the Challenge construct."
+   },
+   {
+     "label": "Joint signature and encryption",
+-- 
+2.43.0
+

@@ -1,0 +1,1005 @@
+From 4b425a113b65bdcc1733d920335c97440a755054 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 11:52:30 +0000
+Subject: [PATCH 1/4] Add research and attack papers to Further reading
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row; notes kept to the OpenAlex
+abstract, or to the title and the lab's own README where OpenAlex has
+no abstract):
+- 10.1109/sffcs.1999.814584 (CL23618) Micali, Rabin and Vadhan, FOCS
+  1999: the original VRF paper, the unpredictability and verifiability
+  that Exhibit 1 checks. OpenAlex dates it 2003 (the proceedings' online
+  date); the catalog's 1999 is the conference year.
+- 10.1007/s00145-020-09364-x (CL613) Wesolowski, Journal of Cryptology
+  2020: the VDF construction of Exhibit 2 and the beacon, a delay only in
+  a group of unknown order, which the toy modulus and the Challenge
+  break. No abstract; the note keeps to the title and the README.
+- 10.1109/SP46215.2023.10179419 (CL316) Choi, Manoj and Bonneau, IEEE
+  S&P 2023: survey of distributed randomness beacons and the ways to
+  bias or predict them (Exhibits 3 and 4). The catalog row is the ePrint
+  without a DOI; this is its published edition.
+- 10.1145/3719027.3744852 (CL10529) Nagy, Tapolcai, Seres and Ladoczki,
+  ACM CCS 2025: RANDAO manipulation by withholding and forking blocks,
+  the deployed form of the last-revealer attack in Exhibits 3 and 4 and
+  the Challenge.
+
+No entry removed. The list is now in reading order: VRF origin, the
+four specifications of the ECVRF side, then the VDF construction, the
+beacon survey and the RANDAO attack.
+
+Format: src/reading.json (8 entries) and the new src/related.json (DRBG
+Arena, Corrupted Oracle and Commit Gate from the old list, plus VDF, Icy
+DVRF and Pulse Chain) feed the standard scripts/reading-sync.mjs, copied
+byte for byte. index.html and README.md gain the Related demos markers
+after Further reading; the README's hand-written Related Demos section
+becomes the generated block. docs/doi-verification.json gains a record
+and a catalog-selection record for each new DOI, with OpenAlex as the
+metadata source.
+
+Tests: none changed; e2e/challenge.spec.ts asks for at least 4 reading
+entries and still holds. npm run reading:check, npm test (14 Python
+tests, the phase and RFC 9381 checks, 2 publish-request tests, 26
+Vitest tests) and npm run build pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 24 +++++++---
+ docs/doi-verification.json | 89 ++++++++++++++++++++++++++++++++++++++
+ index.html                 | 30 ++++++++++---
+ scripts/reading-sync.mjs   | 83 +++++++++++++++++++++++++++--------
+ src/reading.json           | 32 ++++++++++++++
+ src/related.json           | 26 +++++++++++
+ 6 files changed, 255 insertions(+), 29 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index f0f5e60..71c4f3c 100644
+--- a/README.md
++++ b/README.md
+@@ -88,11 +88,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-- [crypto-lab-drbg-arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) — deterministic random bit generators, the NIST SP 800-90A side of randomness.
+-- [crypto-lab-corrupted-oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) — what happens when a random number generator is backdoored or biased.
+-- [crypto-lab-commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) — the commitment schemes behind commit-reveal randomness beacons.
+-
+ ## Build & Verify
+ 
+ ```bash
+@@ -123,11 +118,30 @@ then `vitest run src/challenge`. The kit's tests also run alone with
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Original VRF paper.** Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. [doi:10.1109/sffcs.1999.814584](https://doi.org/10.1109/sffcs.1999.814584). Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks.
+ - **VRF specification.** S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023. [doi:10.17487/RFC9381](https://doi.org/10.17487/RFC9381). The defining ECVRF function and encoding reference for the VRF component.
+ - **Deterministic nonce generation.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). The nonce-generation specification used by the ECVRF implementation.
+ - **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines the P-256 curve parameters used by the ECVRF-P256-SHA256-TAI implementation. RFC 9381 separately defines the VRF and its encoding; this curve reference is not a specification of the page’s separate toy VDF.
+ - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381.
++- **Wesolowski VDF construction.** Benjamin Wesolowski. Efficient Verifiable Delay Functions. Journal of Cryptology 33(4), 2020, pp. 2113-2147. [doi:10.1007/s00145-020-09364-x](https://doi.org/10.1007/s00145-020-09364-x). The construction behind Exhibit 2 and the beacon: y = g^(2^T) with a proof of one group element, a delay only in a group whose order nobody knows; this lab's toy modulus has a public order, which the Challenge exploits.
++- **Survey of randomness beacons.** Kevin Choi, Aathira Manoj, Joseph Bonneau. SoK: Distributed Randomness Beacons. IEEE Symposium on Security and Privacy (SP), 2023, pp. 75-92. [doi:10.1109/SP46215.2023.10179419](https://doi.org/10.1109/SP46215.2023.10179419). Compares beacon protocols by unbiasability and unpredictability and lists the common ways to predict or bias a beacon's output with their countermeasures, which places the commit-reveal and VDF beacon of Exhibits 3 and 4 among the alternatives.
++- **RANDAO manipulation attacks.** Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon. ACM CCS 2025, pp. 873-887. [doi:10.1145/3719027.3744852](https://doi.org/10.1145/3719027.3744852). Analyses how Ethereum validators can bias RANDAO by withholding their own block (selfish mixing) or by forking out an honest proposer's block, the deployed form of the last-revealer withholding in Exhibits 3 and 4 and the Challenge.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/)
++- [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/)
++- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
++- [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/)
++- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/)
++- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index b9b0e31..dced796 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -78,6 +78,71 @@
+       "checkedUtc": "2026-12-22T01:48:05.763119+00:00",
+       "catalogRowAtCheck": 43654,
+       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
++    },
++    {
++      "doi": "10.1109/sffcs.1999.814584",
++      "title": "Verifiable Random Functions",
++      "authors": [
++        "Silvio Micali",
++        "Michael Rabin",
++        "Salil Vadhan"
++      ],
++      "year": 1999,
++      "venue": "40th Annual Symposium on Foundations of Computer Science (Cat. No.99CB37039)",
++      "pages": "120–130",
++      "catalogId": "CL23618",
++      "citation": "Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sffcs.1999.814584"
++    },
++    {
++      "doi": "10.1007/s00145-020-09364-x",
++      "title": "Efficient Verifiable Delay Functions",
++      "authors": [
++        "Benjamin Wesolowski"
++      ],
++      "year": 2020,
++      "venue": "Journal of Cryptology",
++      "volume": "33",
++      "issue": "4",
++      "pages": "2113–2147",
++      "catalogId": "CL613",
++      "citation": "Benjamin Wesolowski. Efficient Verifiable Delay Functions. Journal of Cryptology 33(4), 2020, pp. 2113-2147.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-020-09364-x"
++    },
++    {
++      "doi": "10.1109/SP46215.2023.10179419",
++      "title": "SoK: Distributed Randomness Beacons",
++      "authors": [
++        "Kevin Choi",
++        "Aathira Manoj",
++        "Joseph Bonneau"
++      ],
++      "year": 2023,
++      "venue": "IEEE Symposium on Security and Privacy (SP)",
++      "pages": "75–92",
++      "catalogId": "CL316",
++      "citation": "Kevin Choi, Aathira Manoj, Joseph Bonneau. SoK: Distributed Randomness Beacons. IEEE Symposium on Security and Privacy (SP), 2023, pp. 75-92.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP46215.2023.10179419"
++    },
++    {
++      "doi": "10.1145/3719027.3744852",
++      "title": "Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon",
++      "authors": [
++        "Ábel Nagy",
++        "János Tapolcai",
++        "István András Seres",
++        "Bence Ladóczki"
++      ],
++      "year": 2025,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "873–887",
++      "catalogId": "CL10529",
++      "citation": "Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon. ACM CCS 2025, pp. 873-887.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3719027.3744852"
+     }
+   ],
+   "catalogSelection": {
+@@ -115,6 +180,30 @@
+         "catalogReviewStatusAtCheck": "Reviewed",
+         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+         "selectionReason": "Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381."
++      },
++      {
++        "doi": "10.1109/sffcs.1999.814584",
++        "catalogId": "CL23618",
++        "identityStatus": "OpenAlex title, DOI and first author Silvio Micali match the Master Catalog row. OpenAlex gives publication_year 2003 (the online date 2003-01-20) for the 40th FOCS proceedings (Cat. No.99CB37039); the catalog year 1999 is the conference year. The note keeps to the OpenAlex abstract.",
++        "selectionReason": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks."
++      },
++      {
++        "doi": "10.1007/s00145-020-09364-x",
++        "catalogId": "CL613",
++        "identityStatus": "OpenAlex title, DOI and first author Benjamin Wesolowski match the Master Catalog row (catalog year 2018 is the ePrint 2018/623 year; OpenAlex gives the 2020 journal edition). OpenAlex has no abstract; the note keeps to the title and to what the lab's own README and Exhibit 2 say of the construction.",
++        "selectionReason": "The construction behind Exhibit 2 and the beacon: y = g^(2^T) with a proof of one group element, a delay only in a group whose order nobody knows; this lab's toy modulus has a public order, which the Challenge exploits."
++      },
++      {
++        "doi": "10.1109/SP46215.2023.10179419",
++        "catalogId": "CL316",
++        "identityStatus": "The Master Catalog row lists the ePrint 2023/728 version without a DOI; OpenAlex gives the published IEEE S&P 2023 edition with the same title, year and first author Kevin Choi. The note keeps to the OpenAlex abstract.",
++        "selectionReason": "Compares beacon protocols by unbiasability and unpredictability and lists the common ways to predict or bias a beacon's output with their countermeasures, which places the commit-reveal and VDF beacon of Exhibits 3 and 4 among the alternatives."
++      },
++      {
++        "doi": "10.1145/3719027.3744852",
++        "catalogId": "CL10529",
++        "identityStatus": "OpenAlex title, DOI and year match the Master Catalog row; its raw author string for the first author is Ábel Nagy, as in the catalog (its linked author profile reads András Nagy). The note keeps to the OpenAlex abstract.",
++        "selectionReason": "Analyses how Ethereum validators can bias RANDAO by withholding their own block (selfish mixing) or by forking out an honest proposer's block, the deployed form of the last-revealer withholding in Exhibits 3 and 4 and the Challenge."
+       }
+     ]
+   },
+diff --git a/index.html b/index.html
+index 1ecbea8..1bd1320 100644
+--- a/index.html
++++ b/index.html
+@@ -149,17 +149,37 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications for the cryptographic components and comparisons named below.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>VRF specification.</strong> S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023. <a href="https://doi.org/10.17487/RFC9381" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9381</a>. The defining ECVRF function and encoding reference for the VRF component.</li>
+-      <li role="listitem"><strong>Deterministic nonce generation.</strong> T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. <a href="https://doi.org/10.17487/RFC6979" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6979</a>. The nonce-generation specification used by the ECVRF implementation.</li>
+-      <li role="listitem"><strong>P-256 domain parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/NIST.SP.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-186</a>. Defines the P-256 curve parameters used by the ECVRF-P256-SHA256-TAI implementation. RFC 9381 separately defines the VRF and its encoding; this curve reference is not a specification of the page’s separate toy VDF.</li>
+-      <li role="listitem"><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381.</li>
++      <li><strong>Original VRF paper.</strong> Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. <a href="https://doi.org/10.1109/sffcs.1999.814584" target="_blank" rel="noopener noreferrer">doi:10.1109/sffcs.1999.814584</a>. Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks.</li>
++      <li><strong>VRF specification.</strong> S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023. <a href="https://doi.org/10.17487/RFC9381" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9381</a>. The defining ECVRF function and encoding reference for the VRF component.</li>
++      <li><strong>Deterministic nonce generation.</strong> T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. <a href="https://doi.org/10.17487/RFC6979" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6979</a>. The nonce-generation specification used by the ECVRF implementation.</li>
++      <li><strong>P-256 domain parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/NIST.SP.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-186</a>. Defines the P-256 curve parameters used by the ECVRF-P256-SHA256-TAI implementation. RFC 9381 separately defines the VRF and its encoding; this curve reference is not a specification of the page’s separate toy VDF.</li>
++      <li><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381.</li>
++      <li><strong>Wesolowski VDF construction.</strong> Benjamin Wesolowski. Efficient Verifiable Delay Functions. Journal of Cryptology 33(4), 2020, pp. 2113-2147. <a href="https://doi.org/10.1007/s00145-020-09364-x" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-020-09364-x</a>. The construction behind Exhibit 2 and the beacon: y = g^(2^T) with a proof of one group element, a delay only in a group whose order nobody knows; this lab&#39;s toy modulus has a public order, which the Challenge exploits.</li>
++      <li><strong>Survey of randomness beacons.</strong> Kevin Choi, Aathira Manoj, Joseph Bonneau. SoK: Distributed Randomness Beacons. IEEE Symposium on Security and Privacy (SP), 2023, pp. 75-92. <a href="https://doi.org/10.1109/SP46215.2023.10179419" target="_blank" rel="noopener noreferrer">doi:10.1109/SP46215.2023.10179419</a>. Compares beacon protocols by unbiasability and unpredictability and lists the common ways to predict or bias a beacon&#39;s output with their countermeasures, which places the commit-reveal and VDF beacon of Exhibits 3 and 4 among the alternatives.</li>
++      <li><strong>RANDAO manipulation attacks.</strong> Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum&#39;s Distributed Randomness Beacon. ACM CCS 2025, pp. 873-887. <a href="https://doi.org/10.1145/3719027.3744852" target="_blank" rel="noopener noreferrer">doi:10.1145/3719027.3744852</a>. Analyses how Ethereum validators can bias RANDAO by withholding their own block (selfish mixing) or by forking out an honest proposer&#39;s block, the deployed form of the last-revealer withholding in Exhibits 3 and 4 and the Challenge.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-vdf/">VDF</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-icy-dvrf/">Icy DVRF</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/">Commit Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pulse-chain/">Pulse Chain</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">Corrupted Oracle</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">DRBG Arena</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer class="scripture-footer">
+       <p class="footer-related">
+         Related demos:
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 9c1070a..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications for the cryptographic components and comparisons named below.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 61d1334..852b212 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,12 @@
+ [
++  {
++    "label": "Original VRF paper",
++    "citation": "Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130.",
++    "doi": "10.1109/sffcs.1999.814584",
++    "catalogId": "CL23618",
++    "checkedUtc": "2026-12-23",
++    "note": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks."
++  },
+   {
+     "doi": "10.17487/RFC9381",
+     "citation": "S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023.",
+@@ -30,5 +38,29 @@
+     "catalogId": "CL18621",
+     "checkedUtc": "2026-12-22",
+     "note": "Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381."
++  },
++  {
++    "label": "Wesolowski VDF construction",
++    "citation": "Benjamin Wesolowski. Efficient Verifiable Delay Functions. Journal of Cryptology 33(4), 2020, pp. 2113-2147.",
++    "doi": "10.1007/s00145-020-09364-x",
++    "catalogId": "CL613",
++    "checkedUtc": "2026-12-23",
++    "note": "The construction behind Exhibit 2 and the beacon: y = g^(2^T) with a proof of one group element, a delay only in a group whose order nobody knows; this lab's toy modulus has a public order, which the Challenge exploits."
++  },
++  {
++    "label": "Survey of randomness beacons",
++    "citation": "Kevin Choi, Aathira Manoj, Joseph Bonneau. SoK: Distributed Randomness Beacons. IEEE Symposium on Security and Privacy (SP), 2023, pp. 75-92.",
++    "doi": "10.1109/SP46215.2023.10179419",
++    "catalogId": "CL316",
++    "checkedUtc": "2026-12-23",
++    "note": "Compares beacon protocols by unbiasability and unpredictability and lists the common ways to predict or bias a beacon's output with their countermeasures, which places the commit-reveal and VDF beacon of Exhibits 3 and 4 among the alternatives."
++  },
++  {
++    "label": "RANDAO manipulation attacks",
++    "citation": "Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon. ACM CCS 2025, pp. 873-887.",
++    "doi": "10.1145/3719027.3744852",
++    "catalogId": "CL10529",
++    "checkedUtc": "2026-12-23",
++    "note": "Analyses how Ethereum validators can bias RANDAO by withholding their own block (selfish mixing) or by forking out an honest proposer's block, the deployed form of the last-revealer withholding in Exhibits 3 and 4 and the Challenge."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..4b15e6b
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,26 @@
++[
++  {
++    "id": "vdf",
++    "title": "VDF"
++  },
++  {
++    "id": "icy-dvrf",
++    "title": "Icy DVRF"
++  },
++  {
++    "id": "commit-gate",
++    "title": "Commit Gate"
++  },
++  {
++    "id": "pulse-chain",
++    "title": "Pulse Chain"
++  },
++  {
++    "id": "corrupted-oracle",
++    "title": "Corrupted Oracle"
++  },
++  {
++    "id": "drbg-arena",
++    "title": "DRBG Arena"
++  }
++]
+-- 
+2.43.0
+
+
+From 9027548c98573e1c017ac81cb40c225eb686d24c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 11:59:48 +0000
+Subject: [PATCH 2/4] Bring the page to the shared layout
+
+Top: the hero and the Challenge callout stay as they were. An exhibit
+strip follows the callout: a jump menu (nav.exhibit-strip, aria-label
+"Exhibits") of links 01 to 05 to the five exhibits by their own titles,
+then 06 Challenge. Numbers are aria-hidden, so each link is named by its
+title. One row of six cells on a desktop, two columns on a phone. The
+new src/exhibit-strip.ts marks the exhibit being read with aria-current,
+underlined in the lab's cyan. The exhibit cards get scroll-margin-top so
+a jump lands under the sticky top bar. The "Start here" primer stays as
+the opening card after the strip.
+
+Bottom: #app, the Challenge panel, Further reading, Related demos and
+the footer now sit in one .page-column, which takes the width rule that
+.page-shell and #challenge each carried, so all of them share the
+exhibits' left and right edges at every width. The footer holds the
+verse only. Its old "Related demos" line (DRBG Arena, Corrupted Oracle,
+Commit Gate) is the generated Related demos block, which also lists
+VDF, Icy DVRF and Pulse Chain. The footer no longer takes the card
+styling of the generic footer rules.
+
+Reading format: the generated Further reading and Related demos blocks
+from src/reading.json and src/related.json, styled by the standard rules
+with the lab's own variables. The old #further-reading rules, the
+generic footer card rules and the old .scripture-footer rule are gone.
+Pills and strip lines use --border-strong, which reaches 3:1.
+
+Tests: e2e/gate.ts changes one comment only. It said the footer runs
+the rise-in animation, and the footer no longer does. No check changed.
+e2e/challenge.spec.ts still holds unchanged: the hero is directly
+followed by the callout, the panel comes before the footer and the
+reading list, and the list has at least 4 entries. npm run
+reading:check, npm test and npm run build pass, and align.cjs prints ok
+at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/gate.ts          |  10 ++--
+ index.html           |  10 ++--
+ src/exhibit-strip.ts |  30 ++++++++++
+ src/main.ts          |  12 ++++
+ src/style.css        | 138 ++++++++++++++++++++++++++++++-------------
+ 5 files changed, 149 insertions(+), 51 deletions(-)
+ create mode 100644 src/exhibit-strip.ts
+
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index 9ffa05d..5976135 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -77,11 +77,11 @@ export async function settle(page: Page): Promise<void> {
+  * visible state is an animation, in a stylesheet whose reduced-motion block
+  * cancels that animation without restoring its end state — the element then
+  * renders at `opacity: 0` for every reader with the preference set. Every
+- * `.section-card` and the footer run `rise-in`, which starts at `opacity: 0`,
+- * so this page is exactly that shape. It is safe for two independent reasons:
+- * the reduced-motion block collapses the duration to 0.001ms rather than
+- * setting `animation: none` (so the `both` fill still lands on the end state),
+- * and it additionally re-states `opacity: 1; transform: none` for those three
++ * `.section-card` runs `rise-in`, which starts at `opacity: 0`, so this page
++ * is exactly that shape. It is safe for two independent reasons: the
++ * reduced-motion block collapses the duration to 0.001ms rather than setting
++ * `animation: none` (so the `both` fill still lands on the end state), and it
++ * additionally re-states `opacity: 1; transform: none` for the animated
+  * selectors. This assertion is what keeps either of those from being deleted
+  * silently.
+  *
+diff --git a/index.html b/index.html
+index 1bd1320..aed3adc 100644
+--- a/index.html
++++ b/index.html
+@@ -143,6 +143,9 @@
+   })();
+ </script>
+     <a class="skip-link" href="#main-content">Skip to main content</a>
++    <!-- The page's one content column: the exhibits in #app, the Challenge, then Further
++         reading, Related demos and the verse share its left and right edges. -->
++    <div class="page-column">
+     <div id="app"></div>
+     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+     <!-- BEGIN GENERATED FURTHER READING -->
+@@ -181,14 +184,9 @@
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+ <footer class="scripture-footer">
+-      <p class="footer-related">
+-        Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">crypto-lab-drbg-arena</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">crypto-lab-corrupted-oracle</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/">crypto-lab-commit-gate</a>
+-      </p>
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/exhibit-strip.ts b/src/exhibit-strip.ts
+new file mode 100644
+index 0000000..1c244f3
+--- /dev/null
++++ b/src/exhibit-strip.ts
+@@ -0,0 +1,30 @@
++/**
++ * The exhibit strip under the hero is a jump menu: one in-page link per exhibit, then the
++ * Challenge. This marks the link of the exhibit being read with aria-current="true": the
++ * exhibit whose top most recently passed a line just under the sticky top bar, where a strip
++ * link lands it (scroll-margin-top in style.css).
++ */
++export function mountExhibitStrip(root: ParentNode = document): void {
++  const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item[href^="#"]'));
++  if (links.length === 0) return;
++
++  const update = (): void => {
++    const bar = document.querySelector('.cl-topbar');
++    const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
++    let current: HTMLAnchorElement | null = null;
++    for (const link of links) {
++      const target = document.getElementById(link.hash.slice(1));
++      if (target && target.getBoundingClientRect().top <= line) current = link;
++    }
++    for (const link of links) {
++      if (link === current) link.setAttribute('aria-current', 'true');
++      else link.removeAttribute('aria-current');
++    }
++  };
++
++  // Browsers fire scroll at most once per frame, so update needs no throttle.
++  window.addEventListener('scroll', update, { passive: true });
++  window.addEventListener('resize', update);
++  window.addEventListener('hashchange', update);
++  update();
++}
+diff --git a/src/main.ts b/src/main.ts
+index 3cf5d5e..a8dc62c 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -36,6 +36,7 @@ import {
+   type VDFParams,
+   type VDFResult,
+ } from './vdf.js';
++import { mountExhibitStrip } from './exhibit-strip.js';
+ import { openChallenge } from './student-challenge.js';
+ 
+ interface AppState {
+@@ -297,6 +298,16 @@ function renderApp(): void {
+         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">🌙</button>
+       </header>
+       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#exhibit-vrf"><span class="exhibit-strip-num" aria-hidden="true">01</span> What Is a VRF? The Public-Key Hash</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-vdf"><span class="exhibit-strip-num" aria-hidden="true">02</span> What Is a VDF? The Time-Lock</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-problem"><span class="exhibit-strip-num" aria-hidden="true">03</span> The Blockchain Randomness Problem</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-beacon"><span class="exhibit-strip-num" aria-hidden="true">04</span> Live Beacon Simulation</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-deployments"><span class="exhibit-strip-num" aria-hidden="true">05</span> Real-World Deployments</a></li>
++          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
++        </ol>
++      </nav>
+ 
+       <section class="section-card primer" id="primer">
+         <div class="section-heading compact">
+@@ -1726,6 +1737,7 @@ function bindControls(): void {
+ 
+ async function boot(): Promise<void> {
+   renderApp();
++  mountExhibitStrip(app);
+   initThemeToggle();
+   bindControls();
+   appState.vrf.keyPair = await vrfKeyGen();
+diff --git a/src/style.css b/src/style.css
+index 1e086fd..556f18e 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -239,16 +239,20 @@ pre,
+   font-family: "IBM Plex Mono", "SFMono-Regular", monospace;
+ }
+ 
+-.page-shell {
+-  position: relative;
++/* The page's one content column. <main> (in #app), the Challenge panel, Further reading,
++   Related demos and the scripture footer all sit in it, so they share its left and right edges. */
++.page-column {
+   width: min(1440px, calc(100% - 24px));
+   margin: 0 auto;
++}
++
++.page-shell {
++  position: relative;
+   padding: 20px 0 56px;
+ }
+ 
+ .hero-panel,
+-.section-card,
+-footer {
++.section-card {
+   animation: rise-in 540ms ease both;
+ }
+ 
+@@ -323,8 +327,7 @@ footer {
+ .callout-card p,
+ .attempt-card p,
+ .deployment-card p,
+-.summary-copy,
+-footer p {
++.summary-copy {
+   color: var(--text-soft);
+ }
+ 
+@@ -477,8 +480,7 @@ footer p {
+   background: var(--panel-strong);
+ }
+ 
+-.section-card,
+-footer {
++.section-card {
+   margin-top: 1rem;
+   padding: 1.4rem;
+   border: 1px solid var(--line);
+@@ -800,20 +802,6 @@ footer {
+   color: var(--cyan);
+ }
+ 
+-footer p {
+-  margin: 0;
+-  text-align: center;
+-}
+-
+-.scripture-footer {
+-  text-align: center;
+-  padding: 2rem 1rem;
+-  font-size: 0.85rem;
+-  border-top: 1px solid var(--line);
+-  color: var(--text-muted);
+-  margin-top: 2rem;
+-}
+-
+ /* --- Layered teaching components --- */
+ .primer-grid {
+   display: grid;
+@@ -961,8 +949,7 @@ footer p {
+     padding: 2rem;
+   }
+ 
+-  .section-card,
+-  footer {
++  .section-card {
+     padding: 1.8rem;
+   }
+ 
+@@ -1026,8 +1013,7 @@ footer p {
+   }
+ 
+   .hero-panel,
+-  .section-card,
+-  footer {
++  .section-card {
+     opacity: 1;
+     transform: none;
+   }
+@@ -1035,7 +1021,7 @@ footer p {
+ 
+ /* Prevent long, unbroken hex/proof strings from forcing horizontal scroll on phones. */
+ @media (max-width: 480px) {
+-  .page-shell {
++  .page-column {
+     width: calc(100% - 16px);
+   }
+ 
+@@ -1064,22 +1050,95 @@ footer p {
+ .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
+ @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ---- The exhibit strip: a jump menu to every exhibit, then the Challenge ----
++   --strip-line is the cell boundary: the lab's control-border colour, 3:1 against the page and
++   against a cell, hovered or not. Each cell draws its own top and left line; the list draws the
++   right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--border-strong); margin: 0 0 1rem; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--panel);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-soft); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--cyan) 8%, var(--panel)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--cyan); }
++.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--cyan); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++/* A strip link lands its exhibit just under the sticky Crypto Lab bar. */
++.page-shell > .section-card { scroll-margin-top: 5rem; }
++
++/* ---- The end of the page: Further reading, Related demos, the verse ---- */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--line);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--panel);
+   color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-soft); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border-strong);
++  border-radius: 999px;
++  color: var(--cyan);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--cyan); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--text-soft); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+ 
+ /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+ /* The shared callout and badges draw with --accent, which this lab only sets on .cl-hero. */
+@@ -1120,8 +1179,7 @@ footer p {
+   --student-display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+   --student-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+   box-sizing: border-box;
+-  width: min(1440px, calc(100% - 24px));
+-  margin: 1rem auto 1.5rem;
++  margin: 1rem 0 1.5rem;
+   padding: 1.4rem;
+   border: 1px solid var(--line);
+   border-radius: 28px;
+@@ -1132,7 +1190,7 @@ footer p {
+   scroll-margin-top: 5rem;
+ }
+ @media (max-width: 480px) {
+-  #challenge { width: calc(100% - 16px); padding: 1rem; }
++  #challenge { padding: 1rem; }
+ }
+ #challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+ #challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+-- 
+2.43.0
+
+
+From 554fb1b5d401b77314c3347c60fd90147e8fd53d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:06:26 +0000
+Subject: [PATCH 3/4] Correct the Micali-Rabin-Vadhan note in Further reading
+
+Review change: the note said Exhibit 1 "checks" the two VRF properties; the lab
+itself says one comparison cannot establish pseudorandomness, so the note now
+names the properties behind Exhibit 1's verifier and its pseudorandomness card.
+Same text in src/reading.json, docs/doi-verification.json (selectionReason) and
+the generated README.md and index.html blocks (npm run reading:write).
+
+Checks: npm run reading:check, npm test, npm run build, align.cjs (ok at 1280
+and 380 px).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 2 +-
+ docs/doi-verification.json | 2 +-
+ index.html                 | 2 +-
+ src/reading.json           | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index 71c4f3c..1266af3 100644
+--- a/README.md
++++ b/README.md
+@@ -120,7 +120,7 @@ then `vitest run src/challenge`. The kit's tests also run alone with
+ 
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+-- **Original VRF paper.** Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. [doi:10.1109/sffcs.1999.814584](https://doi.org/10.1109/sffcs.1999.814584). Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks.
++- **Original VRF paper.** Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. [doi:10.1109/sffcs.1999.814584](https://doi.org/10.1109/sffcs.1999.814584). Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the properties behind Exhibit 1's verifier and its pseudorandomness card.
+ - **VRF specification.** S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023. [doi:10.17487/RFC9381](https://doi.org/10.17487/RFC9381). The defining ECVRF function and encoding reference for the VRF component.
+ - **Deterministic nonce generation.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). The nonce-generation specification used by the ECVRF implementation.
+ - **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines the P-256 curve parameters used by the ECVRF-P256-SHA256-TAI implementation. RFC 9381 separately defines the VRF and its encoding; this curve reference is not a specification of the page’s separate toy VDF.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index dced796..35366f4 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -185,7 +185,7 @@
+         "doi": "10.1109/sffcs.1999.814584",
+         "catalogId": "CL23618",
+         "identityStatus": "OpenAlex title, DOI and first author Silvio Micali match the Master Catalog row. OpenAlex gives publication_year 2003 (the online date 2003-01-20) for the 40th FOCS proceedings (Cat. No.99CB37039); the catalog year 1999 is the conference year. The note keeps to the OpenAlex abstract.",
+-        "selectionReason": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks."
++        "selectionReason": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the properties behind Exhibit 1's verifier and its pseudorandomness card."
+       },
+       {
+         "doi": "10.1007/s00145-020-09364-x",
+diff --git a/index.html b/index.html
+index aed3adc..8ced923 100644
+--- a/index.html
++++ b/index.html
+@@ -154,7 +154,7 @@
+     <h2 id="further-reading-title">Further reading</h2>
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li><strong>Original VRF paper.</strong> Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. <a href="https://doi.org/10.1109/sffcs.1999.814584" target="_blank" rel="noopener noreferrer">doi:10.1109/sffcs.1999.814584</a>. Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks.</li>
++      <li><strong>Original VRF paper.</strong> Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. <a href="https://doi.org/10.1109/sffcs.1999.814584" target="_blank" rel="noopener noreferrer">doi:10.1109/sffcs.1999.814584</a>. Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the properties behind Exhibit 1&#39;s verifier and its pseudorandomness card.</li>
+       <li><strong>VRF specification.</strong> S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023. <a href="https://doi.org/10.17487/RFC9381" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9381</a>. The defining ECVRF function and encoding reference for the VRF component.</li>
+       <li><strong>Deterministic nonce generation.</strong> T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. <a href="https://doi.org/10.17487/RFC6979" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6979</a>. The nonce-generation specification used by the ECVRF implementation.</li>
+       <li><strong>P-256 domain parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/NIST.SP.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-186</a>. Defines the P-256 curve parameters used by the ECVRF-P256-SHA256-TAI implementation. RFC 9381 separately defines the VRF and its encoding; this curve reference is not a specification of the page’s separate toy VDF.</li>
+diff --git a/src/reading.json b/src/reading.json
+index 852b212..8224e21 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -5,7 +5,7 @@
+     "doi": "10.1109/sffcs.1999.814584",
+     "catalogId": "CL23618",
+     "checkedUtc": "2026-12-23",
+-    "note": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks."
++    "note": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the properties behind Exhibit 1's verifier and its pseudorandomness card."
+   },
+   {
+     "doi": "10.17487/RFC9381",
+-- 
+2.43.0
+
+
+From f8e7a2e9b7033e733d7bf797841070392f264d33 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 13:00:16 +0000
+Subject: [PATCH 4/4] Measure the exhibit strip numbers instead of rejecting
+ them as hidden text
+
+The a11y gate's expectNoHiddenLiveOutput rejected any aria-hidden element
+that carries text, and failed on the strip's "01" to "06". The shared page
+layout requires those numbers in aria-hidden so each strip link is named by
+its exhibit title alone, so the test pinned the old markup.
+
+Review change: e2e/gate.ts now exempts the class exhibit-strip-num by name
+(MEASURED_HIDDEN_CLASSES), next to the two existing Challenge icon ids, and
+e2e/contrast.ts measures exactly those spans like any other text, so the
+exemption leaves nothing unchecked. No other assertion changed.
+
+Checks: npm run reading:check, npm test, npm run build, align.cjs (ok at 1280
+and 380 px).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/contrast.ts |  3 +++
+ e2e/gate.ts     | 14 +++++++++++---
+ 2 files changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/e2e/contrast.ts b/e2e/contrast.ts
+index 90d162d..5c7872c 100644
+--- a/e2e/contrast.ts
++++ b/e2e/contrast.ts
+@@ -585,6 +585,9 @@ export async function auditContrast(page: Page): Promise<ContrastFailure[]> {
+       // The Challenge panel's two result symbols are aria-hidden beside the same result in
+       // words. They are measured here like any other text: see `expectNoHiddenLiveOutput`.
+       if (el.id === 'student-state-icon' || el.id === 'student-trial-icon') return false;
++      // The exhibit strip's two-digit numbers are aria-hidden so each link is named by its
++      // title alone (shared page layout). They are measured here too: see the same function.
++      if (el.classList.contains('exhibit-strip-num')) return false;
+       let n: Element | null = el;
+       while (n) {
+         if (n.getAttribute('aria-hidden') === 'true') return true;
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index 5976135..a1b1996 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -134,18 +134,26 @@ async function expectNotBlank(page: Page, label: string): Promise<void> {
+  * (○, ✓, ×) in `#student-state-icon` and `#student-trial-icon`. They stand beside
+  * the same result in words, so screen readers skip them, and `contrast.ts`
+  * measures exactly these two like any other text. Nothing about them goes unchecked.
++ *
++ * One named class of exception besides: the exhibit strip's two-digit numbers
++ * (`span.exhibit-strip-num`, "01" to "06"). The shared page layout puts them in
++ * `aria-hidden` so each strip link is named by its exhibit title alone. They are
++ * static markup, not runtime output, and `contrast.ts` measures them like any
++ * other text, so they are not checked by nothing either.
+  */
+ export const MEASURED_HIDDEN_ICONS = ['student-state-icon', 'student-trial-icon'];
++export const MEASURED_HIDDEN_CLASSES = ['exhibit-strip-num'];
+ export async function expectNoHiddenLiveOutput(page: Page, label: string): Promise<void> {
+-  const hidden = await page.evaluate((measured) =>
++  const hidden = await page.evaluate(({ ids, classes }) =>
+     Array.from(document.querySelectorAll('[aria-hidden="true"]'))
+-      .filter((el) => !measured.includes(el.id))
++      .filter((el) => !ids.includes(el.id))
++      .filter((el) => !classes.some((c) => el.classList.contains(c)))
+       .filter((el) => (el.textContent ?? '').trim().length > 0)
+       .map(
+         (el) =>
+           `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}` +
+           `.${(el.getAttribute('class') ?? '').trim()} — "${(el.textContent ?? '').trim().slice(0, 40)}"`
+-      ), MEASURED_HIDDEN_ICONS
++      ), { ids: MEASURED_HIDDEN_ICONS, classes: MEASURED_HIDDEN_CLASSES }
+   );
+   expect(hidden, `aria-hidden elements carrying text in state: ${label}`).toEqual([]);
+ }
+-- 
+2.43.0
+

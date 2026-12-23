@@ -1,0 +1,1036 @@
+From 2add0bf9af34375842938386799c931444cbf93f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:37:02 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: title, year and first author
+against the Master Catalog row, and the abstract against the note):
+- 10.1137/s0097539795293172 - Shor, SIAM J. Comput. 1997: the quantum
+  factoring and discrete-log attack on the inventory's RSA and
+  elliptic-curve keys (catalog row is the 1996 arXiv version).
+- 10.1109/msp.2018.3761723 - Mosca, IEEE Security & Privacy 2018: origin
+  of the Mosca inequality the inventory exhibit evaluates (catalog row is
+  the 2015 ePrint version).
+- 10.48550/arxiv.2612.11354 - Karagiannis 2026 (arXiv, no published
+  version): harvest now, forge later; signature exposure lasts until
+  classical trust anchors are removed.
+- 10.48550/arxiv.2607.20800 - Kim, Chung, Kim, Kang 2026 (arXiv, no
+  published version): deployed path validators accept separable hybrid
+  certificates whose post-quantum evidence is destroyed, the downgrade the
+  tamper lab's AND verification refuses.
+No entry removed; NIST IR 8547, FIPS 204, RFC 5280 and RFC 10073 are kept
+unchanged.
+
+Format: scripts/reading-sync.mjs is the standard copy; src/related.json
+holds the five related labs from the old footer and README plus Dilithium
+Seal from the About fold's companion links, and the README's Related
+Demos section is now the generated block after Further reading. The page
+is drawn in TypeScript in this commit, so package.json names README.md as
+the reading target and src/reading.ts renders the section from
+src/reading.json with the script's intro sentence and markup.
+docs/doi-verification.json has a record for each new DOI.
+
+Tests: e2e/reading-check.ts pins the reading list's text and DOIs, so it
+now pins the new intro sentence and the eight entries in order. A one-off
+page load of this build reproduced the claims-baseline.json hashes that
+claims.spec.ts (e) compares, exactly. npm run reading:check and npm run
+build pass; npm test runs once on the final tree with the layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 22 +++++++--
+ docs/doi-verification.json | 57 ++++++++++++++++++++++
+ e2e/reading-check.ts       |  4 +-
+ package.json               |  6 +++
+ scripts/reading-sync.mjs   | 96 ++++++++++++++++++++++++++++++++------
+ src/reading.json           | 32 +++++++++++++
+ src/reading.ts             |  6 +--
+ src/related.json           | 26 +++++++++++
+ 8 files changed, 225 insertions(+), 24 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index b43da41..032ce05 100644
+--- a/README.md
++++ b/README.md
+@@ -90,10 +90,16 @@ dates are unchanged.
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Quantum attack on the classical keys.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. [doi:10.1137/s0097539795293172](https://doi.org/10.1137/s0097539795293172). Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists.
++- **Origin of the Mosca inequality.** Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41. [doi:10.1109/msp.2018.3761723](https://doi.org/10.1109/msp.2018.3761723). Bases the quantum-risk assessment on three quantities: the security shelf life of the information, the time needed to migrate, and the time left before quantum computers break the security. They are the X, Y and Z of the inequality the inventory exhibit evaluates.
++- **Signature exposure: harvest now, forge later.** Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026. [doi:10.48550/arxiv.2612.11354](https://doi.org/10.48550/arxiv.2612.11354). Argues that once a CRQC exists, signatures can be forged under classical trust anchors that verifiers still accept, so signature migration should be measured by removing those anchors, not by adopting new ones; this is the forgery risk the inventory exhibit keeps apart from HNDL, and the fleet rotation's last step, retiring the classical-only certificates, is that removal.
+ - **Inventory and migration planning.** Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. [doi:10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547). The final report provides the transition context for the inventory and planning exhibits.
+ - **Hybrid certificate: PQ signature.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. FIPS 204, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Defines ML-DSA, the PQ signature component used by the demo.
+ - **X.509 certificate context.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). Specifies X.509 certificates and certification-path validation.
+ - **Composite ML-DSA certificate format.** M. Ounsworth, J. Gray, M. Pala, J. Klaußner, S. Fluhrer. Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure. RFC 10073, RFC Editor, 2026. [doi:10.17487/RFC10073](https://doi.org/10.17487/RFC10073). Compare its certificate encoding with this demo’s JSON illustration.
++- **Downgrade of separable hybrid certificates.** Taesung Kim, Boheung Chung, Keonwoo Kim, Yousung Kang. Classical Acceptance Is Not Hybrid Authentication: Validation Policy and Lifecycle Management of Hybrid X.509 Certificates in Deployed Open-Source Stacks. arXiv preprint 2607.20800, 2026. [doi:10.48550/arxiv.2607.20800](https://doi.org/10.48550/arxiv.2607.20800). Tests eight open-source path-validation stacks and finds that, on their default paths, destroying the post-quantum evidence in a separable hybrid certificate while leaving the classical evidence valid changed no verdict; the tamper lab's Forge PQ sig button shows the opposite outcome under this model's AND verification.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+@@ -112,11 +118,17 @@ Validation passed 66 unit tests and 43 browser tests.
+ The shared JSON reading data also lets `reading:check` run on Node 20.19.
+ 
+ ## Related Demos
+-- [crypto-lab-harvest-timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) — the Mosca inequality and cost-of-delay scenarios that justify migrating now.
+-- [crypto-lab-hybrid-sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/) — Ed25519 + ML-DSA-65 composite signatures, a separate older draft-16 construction demo; this planner deploys no certificates.
+-- [crypto-lab-pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) — X.509 certificate chains and the trust hierarchy being rotated.
+-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — the five PQC families and the size tradeoffs that drive migration choices.
+-- [crypto-lab-pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) — hybrid X25519MLKEM768 key exchange, the TLS side of the same migration.
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/)
++- [Hybrid Sign](https://systemslibrarian.github.io/crypto-lab-hybrid-sign/)
++- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
++- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
++- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
++- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ---
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 1dbc397..b28eeeb 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -89,6 +89,63 @@
+       "officialSource": "https://www.rfc-editor.org/info/rfc10073",
+       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC10073",
+       "catalogNote": "Catalog row has no DOI value; identity matched by exact title, year and official RFC 10073 URL. Publisher DOI verified separately."
++    },
++    {
++      "catalogId": "ARX-quant-ph-9508027v2",
++      "doi": "10.1137/s0097539795293172",
++      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
++      "authors": [
++        "Peter W. Shor"
++      ],
++      "year": 1997,
++      "venue": "SIAM Journal on Computing 26(5), pp. 1484-1509",
++      "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1137/s0097539795293172",
++      "catalogNote": "The catalog row (arXiv quant-ph/9508027v2) gives 1996; the DOI is the 1997 journal version, which OpenAlex dates 1997. Title and author match."
++    },
++    {
++      "catalogId": "EP2015-1075",
++      "doi": "10.1109/msp.2018.3761723",
++      "title": "Cybersecurity in an Era with Quantum Computers: Will We Be Ready?",
++      "authors": [
++        "Michele Mosca"
++      ],
++      "year": 2018,
++      "venue": "IEEE Security & Privacy 16(5), pp. 38-41",
++      "citation": "Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/msp.2018.3761723",
++      "catalogNote": "The catalog row (IACR ePrint 2015/1075) gives 2015; the DOI is the 2018 journal version, which OpenAlex dates 2018. Title and author match."
++    },
++    {
++      "catalogId": "ARX-2612.11354v2",
++      "doi": "10.48550/arxiv.2612.11354",
++      "title": "Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption",
++      "authors": [
++        "Konstantinos Karagiannis"
++      ],
++      "year": 2026,
++      "venue": "arXiv preprint 2612.11354",
++      "citation": "Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2612.11354"
++    },
++    {
++      "catalogId": "ARX-2607.20800v3",
++      "doi": "10.48550/arxiv.2607.20800",
++      "title": "Classical Acceptance Is Not Hybrid Authentication: Validation Policy and Lifecycle Management of Hybrid X.509 Certificates in Deployed Open-Source Stacks",
++      "authors": [
++        "Taesung Kim",
++        "Boheung Chung",
++        "Keonwoo Kim",
++        "Yousung Kang"
++      ],
++      "year": 2026,
++      "venue": "arXiv preprint 2607.20800",
++      "citation": "Taesung Kim, Boheung Chung, Keonwoo Kim, Yousung Kang. Classical Acceptance Is Not Hybrid Authentication: Validation Policy and Lifecycle Management of Hybrid X.509 Certificates in Deployed Open-Source Stacks. arXiv preprint 2607.20800, 2026.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2607.20800"
+     }
+   ],
+   "attributionCorrectedUtc": "2026-12-21T02:13:42.500049+00:00"
+diff --git a/e2e/reading-check.ts b/e2e/reading-check.ts
+index 155e771..62f74cc 100644
+--- a/e2e/reading-check.ts
++++ b/e2e/reading-check.ts
+@@ -1,8 +1,8 @@
+ import { expect, type Page } from '@playwright/test';
+ 
+ // Pinned publication metadata, independent of the page's rendering module.
+-const expectedText = "Further reading These references cover migration planning, ML-DSA and the certificate formats named in this demo. Inventory and migration planning. Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. doi:10.6028/NIST.IR.8547. The final report provides the transition context for the inventory and planning exhibits. Hybrid certificate: PQ signature. National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. FIPS 204, National Institute of Standards and Technology (U.S.), 2024. doi:10.6028/NIST.FIPS.204. Defines ML-DSA, the PQ signature component used by the demo. X.509 certificate context. D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. doi:10.17487/RFC5280. Specifies X.509 certificates and certification-path validation. Composite ML-DSA certificate format. M. Ounsworth, J. Gray, M. Pala, J. Klaußner, S. Fluhrer. Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure. RFC 10073, RFC Editor, 2026. doi:10.17487/RFC10073. Compare its certificate encoding with this demo’s JSON illustration.";
+-const dois = ["10.6028/NIST.IR.8547", "10.6028/NIST.FIPS.204", "10.17487/RFC5280", "10.17487/RFC10073"];
++const expectedText = "Further reading The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab. Quantum attack on the classical keys. Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. doi:10.1137/s0097539795293172. Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists. Origin of the Mosca inequality. Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41. doi:10.1109/msp.2018.3761723. Bases the quantum-risk assessment on three quantities: the security shelf life of the information, the time needed to migrate, and the time left before quantum computers break the security. They are the X, Y and Z of the inequality the inventory exhibit evaluates. Signature exposure: harvest now, forge later. Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026. doi:10.48550/arxiv.2612.11354. Argues that once a CRQC exists, signatures can be forged under classical trust anchors that verifiers still accept, so signature migration should be measured by removing those anchors, not by adopting new ones; this is the forgery risk the inventory exhibit keeps apart from HNDL, and the fleet rotation's last step, retiring the classical-only certificates, is that removal. Inventory and migration planning. Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. doi:10.6028/NIST.IR.8547. The final report provides the transition context for the inventory and planning exhibits. Hybrid certificate: PQ signature. National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. FIPS 204, National Institute of Standards and Technology (U.S.), 2024. doi:10.6028/NIST.FIPS.204. Defines ML-DSA, the PQ signature component used by the demo. X.509 certificate context. D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. doi:10.17487/RFC5280. Specifies X.509 certificates and certification-path validation. Composite ML-DSA certificate format. M. Ounsworth, J. Gray, M. Pala, J. Klaußner, S. Fluhrer. Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure. RFC 10073, RFC Editor, 2026. doi:10.17487/RFC10073. Compare its certificate encoding with this demo’s JSON illustration. Downgrade of separable hybrid certificates. Taesung Kim, Boheung Chung, Keonwoo Kim, Yousung Kang. Classical Acceptance Is Not Hybrid Authentication: Validation Policy and Lifecycle Management of Hybrid X.509 Certificates in Deployed Open-Source Stacks. arXiv preprint 2607.20800, 2026. doi:10.48550/arxiv.2607.20800. Tests eight open-source path-validation stacks and finds that, on their default paths, destroying the post-quantum evidence in a separable hybrid certificate while leaving the classical evidence valid changed no verdict; the tamper lab's Forge PQ sig button shows the opposite outcome under this model's AND verification.";
++const dois = ["10.1137/s0097539795293172", "10.1109/msp.2018.3761723", "10.48550/arxiv.2612.11354", "10.6028/NIST.IR.8547", "10.6028/NIST.FIPS.204", "10.17487/RFC5280", "10.17487/RFC10073", "10.48550/arxiv.2607.20800"];
+ 
+ export async function expectFurtherReading(page: Page): Promise<void> {
+   const section = page.locator('#further-reading');
+diff --git a/package.json b/package.json
+index dafd34d..69ce717 100644
+--- a/package.json
++++ b/package.json
+@@ -12,6 +12,12 @@
+     "test": "vitest run",
+     "test:a11y": "playwright test"
+   },
++  "readingTargets": [
++    {
++      "file": "README.md",
++      "format": "markdown"
++    }
++  ],
+   "devDependencies": {
+     "@axe-core/playwright": "^4.14.1",
+     "@playwright/test": "^1.66.1",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 41a48ff..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,16 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+-const READINGS = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
+-for (const item of READINGS) {
+-  if (!item.citation.trim() || /^\s*\./.test(item.citation)) throw new Error(`Missing author byline: ${item.doi}`);
+-}
+ 
+-const items = READINGS.map((item) => `- **${item.label}.** ${item.citation} [doi:${item.doi}](https://doi.org/${item.doi}). ${item.note}`).join('\n');
+-const file = new URL('../README.md', import.meta.url);
+-const before = readFileSync(file, 'utf8');
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-if (!before.includes(start) || !before.includes(end)) throw new Error('Missing reading markers');
+-const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${items}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
+-if (process.argv[2] === 'write') writeFileSync(file, after);
+-else if (before !== after) throw new Error('Reading list is stale; run npm run reading:write');
+-console.log('README reading list matches the page data.');
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 0cc19f2..b1b5ff3 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,28 @@
+ [
++  {
++    "label": "Quantum attack on the classical keys",
++    "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509.",
++    "doi": "10.1137/s0097539795293172",
++    "catalogId": "ARX-quant-ph-9508027v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists."
++  },
++  {
++    "label": "Origin of the Mosca inequality",
++    "citation": "Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41.",
++    "doi": "10.1109/msp.2018.3761723",
++    "catalogId": "EP2015-1075",
++    "checkedUtc": "2026-12-23",
++    "note": "Bases the quantum-risk assessment on three quantities: the security shelf life of the information, the time needed to migrate, and the time left before quantum computers break the security. They are the X, Y and Z of the inequality the inventory exhibit evaluates."
++  },
++  {
++    "label": "Signature exposure: harvest now, forge later",
++    "citation": "Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026.",
++    "doi": "10.48550/arxiv.2612.11354",
++    "catalogId": "ARX-2612.11354v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Argues that once a CRQC exists, signatures can be forged under classical trust anchors that verifiers still accept, so signature migration should be measured by removing those anchors, not by adopting new ones; this is the forgery risk the inventory exhibit keeps apart from HNDL, and the fleet rotation's last step, retiring the classical-only certificates, is that removal."
++  },
+   {
+     "label": "Inventory and migration planning",
+     "citation": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026.",
+@@ -30,5 +54,13 @@
+     "catalogId": "CL30824",
+     "checkedUtc": "2026-12-21",
+     "note": "Compare its certificate encoding with this demo’s JSON illustration."
++  },
++  {
++    "label": "Downgrade of separable hybrid certificates",
++    "citation": "Taesung Kim, Boheung Chung, Keonwoo Kim, Yousung Kang. Classical Acceptance Is Not Hybrid Authentication: Validation Policy and Lifecycle Management of Hybrid X.509 Certificates in Deployed Open-Source Stacks. arXiv preprint 2607.20800, 2026.",
++    "doi": "10.48550/arxiv.2607.20800",
++    "catalogId": "ARX-2607.20800v3",
++    "checkedUtc": "2026-12-23",
++    "note": "Tests eight open-source path-validation stacks and finds that, on their default paths, destroying the post-quantum evidence in a separable hybrid certificate while leaving the classical evidence valid changed no verdict; the tamper lab's Forge PQ sig button shows the opposite outcome under this model's AND verification."
+   }
+ ]
+diff --git a/src/reading.ts b/src/reading.ts
+index 2f3a5e7..79a1939 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -10,13 +10,13 @@ export function buildFurtherReading(): HTMLElement {
+   heading.id = 'further-reading-title';
+   heading.textContent = 'Further reading';
+   const intro = document.createElement('p');
+-  intro.textContent = 'These references cover migration planning, ML-DSA and the certificate formats named in this demo.';
++  // The same intro sentence and markup as scripts/reading-sync.mjs writes into a static page.
++  intro.textContent =
++    'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
+   const list = document.createElement('ul');
+   list.setAttribute('role', 'list');
+   for (const item of READINGS) {
+     const entry = document.createElement('li');
+-    entry.setAttribute('role', 'listitem');
+-    entry.dataset.paperId = item.catalogId;
+     const label = document.createElement('strong');
+     label.textContent = `${item.label}. `;
+     const link = document.createElement('a');
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..ce6fe56
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,26 @@
++[
++  {
++    "id": "harvest-timeline",
++    "title": "Harvest Timeline"
++  },
++  {
++    "id": "hybrid-sign",
++    "title": "Hybrid Sign"
++  },
++  {
++    "id": "pki-chain",
++    "title": "PKI Chain"
++  },
++  {
++    "id": "pq-families",
++    "title": "PQ Families"
++  },
++  {
++    "id": "pq-tls-handshake",
++    "title": "PQ TLS Handshake"
++  },
++  {
++    "id": "dilithium-seal",
++    "title": "Dilithium Seal"
++  }
++]
+-- 
+2.43.0
+
+
+From 7651e6757dcf97790f644589526513fa93218150 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:42:37 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero is followed directly by the exhibit strip. The "Start here"
+stepper (four step cards, two of them pointing at the same section) becomes
+the numbered strip of six equal cells, 01 to 06, one per exhibit with its
+own short name (Inventory & Mosca, Hybrid certificate, Timeline, US
+federal non-NSS, Fleet rotation, Prove it), the number aria-hidden, and
+the exhibit jumped to marked with aria-current. Cell lines use the lab's
+control border lifted a fifth toward the text colour, so they keep 3:1 on
+the page's cyan glow, a cell and a hovered cell; on a phone the strip is a
+two-column grid. Exhibits have scroll-margin-top that clears the top bar.
+The stepper CSS is removed, and the README's stepper sentence now
+describes the strip. The lab has no Challenge, so no callout.
+
+Bottom: <main>, Further reading, Related demos and the scripture footer
+share one content column (.page-column, which takes over main's width
+rule). The footer drawn in main.ts is removed: its related-demo links are
+the generated Related demos block, its source and suite links move to
+<p class="footer-links"> above the verse, and the verse uses the standard
+wording. The three blocks are static in index.html after #app, so the
+dashboard's full re-render no longer touches them.
+
+Reading format: src/reading.json and src/related.json are unchanged; the
+standard scripts/reading-sync.mjs now writes both README.md and
+index.html (package.json readingTargets removed), and src/reading.ts, the
+TypeScript renderer of the previous commit, is deleted. The standard CSS
+replaces the old #further-reading rules.
+
+Tests changed: e2e/claims.spec.ts (e) also removes the generated Related
+demos block before its page-text hash, as it already removed Further
+reading, and e2e/claims-baseline.json is re-recorded for it, because the
+strip replaces the stepper's text and the old footer's related line and
+quoted verse are gone. A one-off page load reproduced the old hashes on
+the previous commit; a word diff of the page text before and after showed
+only those changes.
+
+Checks: npm run reading:check, npm run build, npm test (4 files, 66
+tests passed), and align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                |   2 +-
+ e2e/claims-baseline.json |  12 +--
+ e2e/claims.spec.ts       |   1 +
+ index.html               |  39 +++++++++
+ package.json             |   6 --
+ src/main.ts              |  62 +++++++------
+ src/reading.ts           |  32 -------
+ src/style.css            | 185 +++++++++++++++++++++------------------
+ 8 files changed, 176 insertions(+), 163 deletions(-)
+ delete mode 100644 src/reading.ts
+
+diff --git a/README.md b/README.md
+index 032ce05..0bec30f 100644
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,7 @@
+ 
+ `crypto-lab-pq-rotation` is a browser-based interactive planner for post-quantum cryptography migration, focused on real deployment operations rather than algorithm theory. It models the end-to-end transition from cryptographic inventory through hybrid deployment to pure PQC in a five-phase program.
+ 
+-A **"Start here" stepper** at the top gives the newcomer a single causal spine — urgency justifies the hybrid fix, the fix has a size cost, deadlines sequence the work, and staged rotation ships it — and each of the four steps links to its section. Jargon (HNDL, composite signatures, canary) is glossed in one plain sentence on first use, in the same style as the Mosca card.
++A numbered **exhibit strip** below the hero links to each exhibit in page order. The exhibit headings carry the causal spine — urgency justifies the hybrid fix, the fix has a size cost, deadlines sequence the work, and staged rotation ships it. Jargon (HNDL, composite signatures, canary) is glossed in one plain sentence on first use, in the same style as the Mosca card.
+ 
+ The demo includes:
+ 
+diff --git a/e2e/claims-baseline.json b/e2e/claims-baseline.json
+index bb5ccef..e4a11e7 100644
+--- a/e2e/claims-baseline.json
++++ b/e2e/claims-baseline.json
+@@ -1,10 +1,10 @@
+ {
+-  "capturedFrom": "Production browser run 50566518962 at c4e4e42b70f0. Revised Q-Day introduction. Browser clock fixed to 19 December 2026 at noon UTC for repeatable planning dates. Guidance exclusion, random value masking and scope checks unchanged.",
+-  "capturedAt": "2026-12-19",
+-  "sha256": "49a23dd3fcda61895744d4f56ca0cf1c3029db3c79011860ee1b5d18bd21ba55",
+-  "length": 14125,
+-  "textContentSha256": "d8de2fc421f7d74b434b53244dd5848d06ffc50031dbfeabb0a4bcb3c65d0242",
+-  "textContentLength": 18429,
++  "capturedFrom": "Shared page layout (23 December 2026): the Start-here stepper is now the numbered exhibit strip, the old footer's related-demo line is the generated Related demos block (removed before hashing, like Further reading) and the verse loses its quotation marks; a word diff against the previous capture showed only these changes. Previous capture: production browser run 50566518962 at c4e4e42b70f0, revised Q-Day introduction. Browser clock fixed to 19 December 2026 at noon UTC for repeatable planning dates. Guidance exclusion, random value masking and scope checks unchanged.",
++  "capturedAt": "2026-12-23",
++  "sha256": "7741ab6ec297dc1d11ae9213d96370c8bfb3122f1974272a2305ef0fb5810582",
++  "length": 13730,
++  "textContentSha256": "8331a3b8bc56408911bbcb5f8368e3501d70164f9fa446b33b4e94ca402edbc6",
++  "textContentLength": 18038,
+   "scopeTargets": {
+     "outside_federal/key_establishment": "No deadline assigned by this scope check. This federal profile does not establish a deadline for an ordinary private organization. EO procurement provisions direct proposed FAR rules; they are not an already-effective blanket contractor mandate.",
+     "outside_federal/digital_signature": "No deadline assigned by this scope check. This federal profile does not establish a deadline for an ordinary private organization. EO procurement provisions direct proposed FAR rules; they are not an already-effective blanket contractor mandate.",
+diff --git a/e2e/claims.spec.ts b/e2e/claims.spec.ts
+index a1118f3..6c8e5e9 100644
+--- a/e2e/claims.spec.ts
++++ b/e2e/claims.spec.ts
+@@ -1095,6 +1095,7 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
+     // complete-copy and DOI checks before exclusion from the legacy snapshot.
+     await expectFurtherReading(page);
+     await page.locator('#further-reading').evaluate((section) => section.remove());
++    await page.locator('.related-demos').evaluate((section) => section.remove());
+     const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.body.innerText`));
+     const all = String(await page.evaluate(`document.body.textContent`));
+     const sha = (s: string) => guidanceHash('sha256').update(guidanceNorm(s)).digest('hex');
+diff --git a/index.html b/index.html
+index e600f13..4e047e1 100644
+--- a/index.html
++++ b/index.html
+@@ -133,7 +133,46 @@
+     else dedupeBanner();
+   })();
+ </script>
++    <div class="page-column">
+     <div id="app"></div>
++    <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Quantum attack on the classical keys.</strong> Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. <a href="https://doi.org/10.1137/s0097539795293172" target="_blank" rel="noopener noreferrer">doi:10.1137/s0097539795293172</a>. Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on the RSA and elliptic-curve keys in this lab&#39;s inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists.</li>
++      <li><strong>Origin of the Mosca inequality.</strong> Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security &amp; Privacy 16(5), 2018, pp. 38-41. <a href="https://doi.org/10.1109/msp.2018.3761723" target="_blank" rel="noopener noreferrer">doi:10.1109/msp.2018.3761723</a>. Bases the quantum-risk assessment on three quantities: the security shelf life of the information, the time needed to migrate, and the time left before quantum computers break the security. They are the X, Y and Z of the inequality the inventory exhibit evaluates.</li>
++      <li><strong>Signature exposure: harvest now, forge later.</strong> Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026. <a href="https://doi.org/10.48550/arxiv.2612.11354" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2612.11354</a>. Argues that once a CRQC exists, signatures can be forged under classical trust anchors that verifiers still accept, so signature migration should be measured by removing those anchors, not by adopting new ones; this is the forgery risk the inventory exhibit keeps apart from HNDL, and the fleet rotation&#39;s last step, retiring the classical-only certificates, is that removal.</li>
++      <li><strong>Inventory and migration planning.</strong> Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. <a href="https://doi.org/10.6028/NIST.IR.8547" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.IR.8547</a>. The final report provides the transition context for the inventory and planning exhibits.</li>
++      <li><strong>Hybrid certificate: PQ signature.</strong> National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. FIPS 204, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. Defines ML-DSA, the PQ signature component used by the demo.</li>
++      <li><strong>X.509 certificate context.</strong> D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. <a href="https://doi.org/10.17487/RFC5280" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5280</a>. Specifies X.509 certificates and certification-path validation.</li>
++      <li><strong>Composite ML-DSA certificate format.</strong> M. Ounsworth, J. Gray, M. Pala, J. Klaußner, S. Fluhrer. Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure. RFC 10073, RFC Editor, 2026. <a href="https://doi.org/10.17487/RFC10073" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC10073</a>. Compare its certificate encoding with this demo’s JSON illustration.</li>
++      <li><strong>Downgrade of separable hybrid certificates.</strong> Taesung Kim, Boheung Chung, Keonwoo Kim, Yousung Kang. Classical Acceptance Is Not Hybrid Authentication: Validation Policy and Lifecycle Management of Hybrid X.509 Certificates in Deployed Open-Source Stacks. arXiv preprint 2607.20800, 2026. <a href="https://doi.org/10.48550/arxiv.2607.20800" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2607.20800</a>. Tests eight open-source path-validation stacks and finds that, on their default paths, destroying the post-quantum evidence in a separable hybrid certificate while leaving the classical evidence valid changed no verdict; the tamper lab&#39;s Forge PQ sig button shows the opposite outcome under this model&#39;s AND verification.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-harvest-timeline/">Harvest Timeline</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/">Hybrid Sign</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">PQ Families</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">PQ TLS Handshake</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">Dilithium Seal</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++    <footer class="scripture-footer">
++      <p class="footer-links"><a href="https://github.com/systemslibrarian/crypto-lab-pq-rotation">Source on GitHub</a> · <a href="https://crypto-lab.systemslibrarian.dev/">More crypto-lab demos</a></p>
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++    </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/package.json b/package.json
+index 69ce717..dafd34d 100644
+--- a/package.json
++++ b/package.json
+@@ -12,12 +12,6 @@
+     "test": "vitest run",
+     "test:a11y": "playwright test"
+   },
+-  "readingTargets": [
+-    {
+-      "file": "README.md",
+-      "format": "markdown"
+-    }
+-  ],
+   "devDependencies": {
+     "@axe-core/playwright": "^4.14.1",
+     "@playwright/test": "^1.66.1",
+diff --git a/src/main.ts b/src/main.ts
+index 8b823f9..edfe871 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -4,7 +4,6 @@ import { p256 } from '@noble/curves/nist.js';
+ import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
+ 
+ import './style.css';
+-import { buildFurtherReading } from './reading';
+ import {
+   analyzeCertificateSize,
+   hashCertificateBody,
+@@ -1130,36 +1129,40 @@ function renderRotationExhibit(): string {
+   `;
+ }
+ 
+-// Four-step spine: the causal story a newcomer needs. Urgency justifies the
+-// hybrid fix; the fix has a size cost; deadlines sequence the work; rotation
+-// deploys it without an outage. Each step links to its exhibit.
+-function renderStepper(): string {
+-  const steps: Array<{ href: string; n: string; title: string; blurb: string }> = [
+-    { href: '#inventory', n: '1', title: 'Are you already late?', blurb: 'Mosca’s inequality decides urgency from your inventory.' },
+-    { href: '#certs', n: '2', title: 'The fix: hybrid certs', blurb: 'One cert carrying a classical and a PQ signature — both must verify.' },
+-    { href: '#certs', n: '3', title: 'What it costs', blurb: 'The PQ signature makes the cert roughly 5× larger.' },
+-    { href: '#timeline', n: '4', title: 'Deploy safely', blurb: 'Deadlines sequence the phases; canary rollout ships it.' },
+-  ];
++// The exhibit strip: one numbered jump link per exhibit, in page order. The
++// number is aria-hidden so each link is named by its exhibit's title alone.
++const EXHIBITS: Array<{ href: string; title: string }> = [
++  { href: '#inventory', title: 'Inventory & Mosca' },
++  { href: '#certs', title: 'Hybrid certificate' },
++  { href: '#timeline', title: 'Timeline' },
++  { href: '#us-non-nss-profile', title: 'US federal non-NSS' },
++  { href: '#rotation', title: 'Fleet rotation' },
++  { href: '#verify', title: 'Prove it' },
++];
++
++function renderExhibitStrip(): string {
+   return `
+-    <nav class="stepper" aria-label="Guided path through this demo">
+-      <p class="stepper-lead"><strong>Start here.</strong> This demo tells one story in four steps — follow them in order, or jump to any step.</p>
+-      <ol class="stepper-list">
+-        ${steps
+-          .map(
+-            (step) => `
+-          <li>
+-            <a href="${step.href}">
+-              <span class="stepper-num" aria-hidden="true">${step.n}</span>
+-              <span class="stepper-body"><strong>${step.title}</strong><span>${step.blurb}</span></span>
+-            </a>
+-          </li>`,
+-          )
+-          .join('')}
++    <nav class="exhibit-strip" aria-label="Exhibits">
++      <ol role="list">
++        ${EXHIBITS.map(
++          (exhibit, index) => `
++          <li><a class="exhibit-strip-item" href="${exhibit.href}"${location.hash === exhibit.href ? ' aria-current="true"' : ''}><span class="exhibit-strip-num" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span> ${escapeHTML(exhibit.title)}</a></li>`,
++        ).join('')}
+       </ol>
+     </nav>
+   `;
+ }
+ 
++// Mark the exhibit the reader jumped to. The dashboard re-renders from state,
++// so renderExhibitStrip reads location.hash too; this keeps the live strip in
++// step between renders.
++function markCurrentExhibit(): void {
++  document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item').forEach((link) => {
++    if (link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'true');
++    else link.removeAttribute('aria-current');
++  });
++}
++
+ // The two exhibits that taught nothing about crypto (a fictional customer
+ // architecture card and a self-congratulatory accessibility checklist) are
+ // demoted behind an "About this demo" fold so the main page reads as four
+@@ -1297,7 +1300,7 @@ function renderDashboard(): void {
+           <p class="cl-hero-why-text">Quantum computers exist today. Fault tolerance controls errors. Q-Day requires the scale and speed to compromise a deployed public-key system. The year you choose is a planning assumption, independent of any hardware launch. An upgrade can take years, and traffic recorded before the switch may still be sensitive then.</p>
+         </aside>
+       </header>
+-      ${renderStepper()}
++      ${renderExhibitStrip()}
+       ${renderInventoryExhibit(demo, riskRows)}
+       ${renderCertificateExhibit()}
+       ${renderTimelineExhibit(demo, framework)}
+@@ -1306,14 +1309,8 @@ function renderDashboard(): void {
+       ${renderVerificationExhibit()}
+       ${renderAboutFold()}
+     </main>
+-<footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;opacity:.85;font-family:ui-monospace,Menlo,Consolas,monospace">
+-  <div><strong>Related demos:</strong> <a href="https://systemslibrarian.github.io/crypto-lab-harvest-timeline/" style="color:#35d6bb">harvest-timeline</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-sign/" style="color:#35d6bb">hybrid-sign</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/" style="color:#35d6bb">pki-chain</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-pq-families/" style="color:#35d6bb">pq-families</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/" style="color:#35d6bb">pq-tls-handshake</a></div>
+-  <div style="margin-top:.5rem"><a href="https://github.com/systemslibrarian/crypto-lab-pq-rotation" style="color:#35d6bb">Source on GitHub</a> &middot; <a href="https://crypto-lab.systemslibrarian.dev/" style="color:#35d6bb">More crypto-lab demos</a></div>
+-  <div style="margin-top:.75rem;opacity:.75">&ldquo;So whether you eat or drink or whatever you do, do it all for the glory of God.&rdquo; &mdash; 1 Corinthians 10:31</div>
+-</footer>
+   `;
+ 
+-  root.querySelector('footer')!.before(buildFurtherReading());
+   bindEvents();
+   bindUSFederalProfile();
+   restoreFocus(focusSelector);
+@@ -1549,6 +1546,7 @@ function bindEvents(): void {
+ }
+ 
+ async function bootstrap(): Promise<void> {
++  window.addEventListener('hashchange', markCurrentExhibit);
+   try {
+     await generateCertificateDemo();
+   } catch {
+diff --git a/src/reading.ts b/src/reading.ts
+deleted file mode 100644
+index 79a1939..0000000
+--- a/src/reading.ts
++++ /dev/null
+@@ -1,32 +0,0 @@
+-import readings from './reading.json';
+-
+-export const READINGS = readings;
+-
+-export function buildFurtherReading(): HTMLElement {
+-  const section = document.createElement('section');
+-  section.id = 'further-reading';
+-  section.setAttribute('aria-labelledby', 'further-reading-title');
+-  const heading = document.createElement('h2');
+-  heading.id = 'further-reading-title';
+-  heading.textContent = 'Further reading';
+-  const intro = document.createElement('p');
+-  // The same intro sentence and markup as scripts/reading-sync.mjs writes into a static page.
+-  intro.textContent =
+-    'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
+-  const list = document.createElement('ul');
+-  list.setAttribute('role', 'list');
+-  for (const item of READINGS) {
+-    const entry = document.createElement('li');
+-    const label = document.createElement('strong');
+-    label.textContent = `${item.label}. `;
+-    const link = document.createElement('a');
+-    link.href = `https://doi.org/${item.doi}`;
+-    link.textContent = `doi:${item.doi}`;
+-    link.target = '_blank';
+-    link.rel = 'noopener noreferrer';
+-    entry.append(label, `${item.citation} `, link, `. ${item.note}`);
+-    list.append(entry);
+-  }
+-  section.append(heading, intro, list);
+-  return section;
+-}
+diff --git a/src/style.css b/src/style.css
+index 4417cba..db5831b 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -34,23 +34,6 @@ body {
+   min-height: 100%;
+ }
+ 
+-#further-reading {
+-  max-width: 1200px;
+-  margin: 2rem auto;
+-  padding: 1.5rem;
+-  border: 1px solid var(--line);
+-  border-radius: var(--radius);
+-  background-color: var(--card);
+-  line-height: 1.6;
+-}
+-#further-reading p, #further-reading ul { margin-top: 0.75rem; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.75rem; }
+-#further-reading a { color: var(--canary); overflow-wrap: anywhere; }
+-@media (max-width: 1240px) {
+-  #further-reading { margin-left: 1rem; margin-right: 1rem; }
+-}
+-
+ body {
+   font-family: var(--sans);
+   color: var(--ink);
+@@ -90,10 +73,16 @@ select {
+   top: 12px;
+ }
+ 
+-main.dashboard {
++/* The content column. <main>, Further reading, Related demos and the scripture
++   footer sit in it, so they share one left and one right edge. */
++.page-column {
+   width: min(1200px, 96vw);
+   margin: 0 auto;
+-  padding: 32px 0 56px;
++}
++
++main.dashboard {
++  width: 100%;
++  padding: 32px 0 0;
+   display: grid;
+   /* `minmax(0, 1fr)`, not the default `auto` track. `width: min(1200px, 96vw)`
+      bounds this element but says nothing about the track sizing its children,
+@@ -753,81 +742,61 @@ input[type="range"]:focus-visible {
+   }
+ }
+ 
+-/* ---- Start-here stepper (guided path spine) ---- */
+-.stepper {
+-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(157, 78, 221, 0.12));
+-  border: 1px solid rgba(0, 212, 255, 0.33);
+-  border-radius: var(--radius);
+-  padding: 18px 20px;
+-  box-shadow: var(--shadow);
+-}
+-
+-.stepper-lead {
+-  margin: 0 0 12px;
+-  color: var(--ink);
+-}
+-
+-.stepper-list {
+-  list-style: none;
++/* ---- Exhibit strip (the shared jump menu) ----
++   Lab mapping: --surface -> --bg-0 (opaque, so cell text never depends on the
++   backdrop), --text -> --ink, --text-dim -> --muted, --accent -> --canary.
++   --strip-line is the lab's control border lifted a fifth toward --ink: the
++   page's fixed cyan glow can sit behind the strip, and there the plain
++   --control-line falls under 3:1. The lifted line keeps about 3.5:1 there and
++   4:1 or more against a cell, hovered or not. */
++.exhibit-strip { --strip-line: color-mix(in srgb, var(--control-line) 80%, var(--ink)); margin: 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
+   margin: 0;
+   padding: 0;
+-  display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+-  gap: 10px;
+-  counter-reset: step;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-
+-.stepper-list a {
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
+   display: flex;
+-  gap: 12px;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
+   align-items: flex-start;
+-  text-decoration: none;
+-  color: var(--ink);
+-  border: 1px solid var(--line);
+-  border-radius: 12px;
+-  padding: 12px;
+-  /* Opaque, not `rgba(5, 15, 24, 0.55)`: at 55% these cards composited to a
+-     mid-grey against whatever sat behind them, and BOTH --ink and --muted
+-     failed on that (4.11:1 and 3.56:1). A card that carries body text should
+-     not let its own contrast depend on the backdrop. */
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
+   background: var(--bg-0);
+-  height: 100%;
+-  transition: transform 0.15s ease, border-color 0.15s ease;
+-}
+-
+-.stepper-list a:hover,
+-.stepper-list a:focus-visible {
+-  transform: translateY(-2px);
+-  border-color: var(--canary);
+-}
+-
+-.stepper-num {
+-  flex: 0 0 auto;
+-  display: grid;
+-  place-items: center;
+-  width: 30px;
+-  height: 30px;
+-  border-radius: 50%;
+-  background: rgba(0, 212, 255, 0.16);
+-  border: 1px solid var(--canary);
+-  color: #d7f7ff;
+-  font-family: var(--mono);
+-  font-weight: 700;
+-}
+-
+-.stepper-body {
+-  display: grid;
+-  gap: 3px;
+-}
+-
+-.stepper-body strong {
+   color: var(--ink);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
+ }
+-
+-.stepper-body span {
+-  color: var(--muted);
+-  font-size: 0.86rem;
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--canary) 8%, var(--bg-0)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--canary); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--canary); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
++/* Each exhibit a strip link targets clears the sticky top bar. */
++main.dashboard > section[id] { scroll-margin-top: 5rem; }
+ 
+ /* ---- Plain-language jargon glosses ---- */
+ .gloss {
+@@ -1221,8 +1190,11 @@ input[type="range"]:focus-visible {
+ }
+ 
+ @media (max-width: 840px) {
+-  main.dashboard {
++  .page-column {
+     width: 94vw;
++  }
++
++  main.dashboard {
+     padding-top: 18px;
+     gap: 14px;
+   }
+@@ -1310,3 +1282,44 @@ input[type="range"]:focus-visible {
+   color: var(--canary);
+   text-decoration: underline;
+ }
++
++/* ---- The end of the page: Further reading, Related demos, scripture footer ----
++   Lab mapping: --border -> --line, --surface -> --card, --text-dim -> --muted,
++   --accent -> --canary. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: var(--card);
++}
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++#further-reading a { color: var(--canary); }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  /* inline-flex, not inline-block: the lab's 44px minimum touch height would
++     otherwise leave each label at the top of its pill. */
++  display: inline-flex;
++  align-items: center;
++  padding: .4rem .75rem;
++  border: 1px solid var(--line);
++  border-radius: 999px;
++  color: var(--canary);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--canary); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++.scripture-footer a { color: var(--canary); }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+
+
+From e27ebb0684210a87680a121fd038819a763b64e8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:48:17 +0000
+Subject: [PATCH 3/3] Tighten the Shor note in Further reading
+
+The Shor entry's note now calls the paper's factoring and discrete-log
+algorithms "the basis of" the attack a CRQC would run on the RSA and
+elliptic-curve keys: the paper's abstract covers factoring and discrete
+logarithms, not elliptic curves by name. README.md and index.html were
+regenerated with npm run reading:write; e2e/reading-check.ts pins the
+reading text, so its copy of the note follows.
+
+Checks: npm run reading:check (8 entries, 6 related labs), npm test
+(66 passed), npm run build, align.cjs ok at 1280 and 380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md            | 2 +-
+ e2e/reading-check.ts | 2 +-
+ index.html           | 2 +-
+ src/reading.json     | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/README.md b/README.md
+index 0bec30f..0f9f6a5 100644
+--- a/README.md
++++ b/README.md
+@@ -92,7 +92,7 @@ dates are unchanged.
+ 
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+-- **Quantum attack on the classical keys.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. [doi:10.1137/s0097539795293172](https://doi.org/10.1137/s0097539795293172). Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists.
++- **Quantum attack on the classical keys.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. [doi:10.1137/s0097539795293172](https://doi.org/10.1137/s0097539795293172). Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the basis of the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists.
+ - **Origin of the Mosca inequality.** Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41. [doi:10.1109/msp.2018.3761723](https://doi.org/10.1109/msp.2018.3761723). Bases the quantum-risk assessment on three quantities: the security shelf life of the information, the time needed to migrate, and the time left before quantum computers break the security. They are the X, Y and Z of the inequality the inventory exhibit evaluates.
+ - **Signature exposure: harvest now, forge later.** Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026. [doi:10.48550/arxiv.2612.11354](https://doi.org/10.48550/arxiv.2612.11354). Argues that once a CRQC exists, signatures can be forged under classical trust anchors that verifiers still accept, so signature migration should be measured by removing those anchors, not by adopting new ones; this is the forgery risk the inventory exhibit keeps apart from HNDL, and the fleet rotation's last step, retiring the classical-only certificates, is that removal.
+ - **Inventory and migration planning.** Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. [doi:10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547). The final report provides the transition context for the inventory and planning exhibits.
+diff --git a/e2e/reading-check.ts b/e2e/reading-check.ts
+index 62f74cc..62fa771 100644
+--- a/e2e/reading-check.ts
++++ b/e2e/reading-check.ts
+@@ -1,7 +1,7 @@
+ import { expect, type Page } from '@playwright/test';
+ 
+ // Pinned publication metadata, independent of the page's rendering module.
+-const expectedText = "Further reading The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab. Quantum attack on the classical keys. Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. doi:10.1137/s0097539795293172. Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists. Origin of the Mosca inequality. Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41. doi:10.1109/msp.2018.3761723. Bases the quantum-risk assessment on three quantities: the security shelf life of the information, the time needed to migrate, and the time left before quantum computers break the security. They are the X, Y and Z of the inequality the inventory exhibit evaluates. Signature exposure: harvest now, forge later. Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026. doi:10.48550/arxiv.2612.11354. Argues that once a CRQC exists, signatures can be forged under classical trust anchors that verifiers still accept, so signature migration should be measured by removing those anchors, not by adopting new ones; this is the forgery risk the inventory exhibit keeps apart from HNDL, and the fleet rotation's last step, retiring the classical-only certificates, is that removal. Inventory and migration planning. Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. doi:10.6028/NIST.IR.8547. The final report provides the transition context for the inventory and planning exhibits. Hybrid certificate: PQ signature. National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. FIPS 204, National Institute of Standards and Technology (U.S.), 2024. doi:10.6028/NIST.FIPS.204. Defines ML-DSA, the PQ signature component used by the demo. X.509 certificate context. D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. doi:10.17487/RFC5280. Specifies X.509 certificates and certification-path validation. Composite ML-DSA certificate format. M. Ounsworth, J. Gray, M. Pala, J. Klaußner, S. Fluhrer. Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure. RFC 10073, RFC Editor, 2026. doi:10.17487/RFC10073. Compare its certificate encoding with this demo’s JSON illustration. Downgrade of separable hybrid certificates. Taesung Kim, Boheung Chung, Keonwoo Kim, Yousung Kang. Classical Acceptance Is Not Hybrid Authentication: Validation Policy and Lifecycle Management of Hybrid X.509 Certificates in Deployed Open-Source Stacks. arXiv preprint 2607.20800, 2026. doi:10.48550/arxiv.2607.20800. Tests eight open-source path-validation stacks and finds that, on their default paths, destroying the post-quantum evidence in a separable hybrid certificate while leaving the classical evidence valid changed no verdict; the tamper lab's Forge PQ sig button shows the opposite outcome under this model's AND verification.";
++const expectedText = "Further reading The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab. Quantum attack on the classical keys. Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. doi:10.1137/s0097539795293172. Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the basis of the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists. Origin of the Mosca inequality. Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41. doi:10.1109/msp.2018.3761723. Bases the quantum-risk assessment on three quantities: the security shelf life of the information, the time needed to migrate, and the time left before quantum computers break the security. They are the X, Y and Z of the inequality the inventory exhibit evaluates. Signature exposure: harvest now, forge later. Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026. doi:10.48550/arxiv.2612.11354. Argues that once a CRQC exists, signatures can be forged under classical trust anchors that verifiers still accept, so signature migration should be measured by removing those anchors, not by adopting new ones; this is the forgery risk the inventory exhibit keeps apart from HNDL, and the fleet rotation's last step, retiring the classical-only certificates, is that removal. Inventory and migration planning. Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. doi:10.6028/NIST.IR.8547. The final report provides the transition context for the inventory and planning exhibits. Hybrid certificate: PQ signature. National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. FIPS 204, National Institute of Standards and Technology (U.S.), 2024. doi:10.6028/NIST.FIPS.204. Defines ML-DSA, the PQ signature component used by the demo. X.509 certificate context. D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. doi:10.17487/RFC5280. Specifies X.509 certificates and certification-path validation. Composite ML-DSA certificate format. M. Ounsworth, J. Gray, M. Pala, J. Klaußner, S. Fluhrer. Composite Module-Lattice-Based Digital Signature Algorithm (ML-DSA) for Use in X.509 Public Key Infrastructure. RFC 10073, RFC Editor, 2026. doi:10.17487/RFC10073. Compare its certificate encoding with this demo’s JSON illustration. Downgrade of separable hybrid certificates. Taesung Kim, Boheung Chung, Keonwoo Kim, Yousung Kang. Classical Acceptance Is Not Hybrid Authentication: Validation Policy and Lifecycle Management of Hybrid X.509 Certificates in Deployed Open-Source Stacks. arXiv preprint 2607.20800, 2026. doi:10.48550/arxiv.2607.20800. Tests eight open-source path-validation stacks and finds that, on their default paths, destroying the post-quantum evidence in a separable hybrid certificate while leaving the classical evidence valid changed no verdict; the tamper lab's Forge PQ sig button shows the opposite outcome under this model's AND verification.";
+ const dois = ["10.1137/s0097539795293172", "10.1109/msp.2018.3761723", "10.48550/arxiv.2612.11354", "10.6028/NIST.IR.8547", "10.6028/NIST.FIPS.204", "10.17487/RFC5280", "10.17487/RFC10073", "10.48550/arxiv.2607.20800"];
+ 
+ export async function expectFurtherReading(page: Page): Promise<void> {
+diff --git a/index.html b/index.html
+index 4e047e1..a1f9f73 100644
+--- a/index.html
++++ b/index.html
+@@ -141,7 +141,7 @@
+     <h2 id="further-reading-title">Further reading</h2>
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li><strong>Quantum attack on the classical keys.</strong> Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. <a href="https://doi.org/10.1137/s0097539795293172" target="_blank" rel="noopener noreferrer">doi:10.1137/s0097539795293172</a>. Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on the RSA and elliptic-curve keys in this lab&#39;s inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists.</li>
++      <li><strong>Quantum attack on the classical keys.</strong> Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. <a href="https://doi.org/10.1137/s0097539795293172" target="_blank" rel="noopener noreferrer">doi:10.1137/s0097539795293172</a>. Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the basis of the attack a CRQC would run on the RSA and elliptic-curve keys in this lab&#39;s inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists.</li>
+       <li><strong>Origin of the Mosca inequality.</strong> Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security &amp; Privacy 16(5), 2018, pp. 38-41. <a href="https://doi.org/10.1109/msp.2018.3761723" target="_blank" rel="noopener noreferrer">doi:10.1109/msp.2018.3761723</a>. Bases the quantum-risk assessment on three quantities: the security shelf life of the information, the time needed to migrate, and the time left before quantum computers break the security. They are the X, Y and Z of the inequality the inventory exhibit evaluates.</li>
+       <li><strong>Signature exposure: harvest now, forge later.</strong> Konstantinos Karagiannis. Harvest-Now, Forge-Later: Classical Trust Ends at Removal, Not Adoption. arXiv preprint 2612.11354, 2026. <a href="https://doi.org/10.48550/arxiv.2612.11354" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2612.11354</a>. Argues that once a CRQC exists, signatures can be forged under classical trust anchors that verifiers still accept, so signature migration should be measured by removing those anchors, not by adopting new ones; this is the forgery risk the inventory exhibit keeps apart from HNDL, and the fleet rotation&#39;s last step, retiring the classical-only certificates, is that removal.</li>
+       <li><strong>Inventory and migration planning.</strong> Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. <a href="https://doi.org/10.6028/NIST.IR.8547" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.IR.8547</a>. The final report provides the transition context for the inventory and planning exhibits.</li>
+diff --git a/src/reading.json b/src/reading.json
+index b1b5ff3..35759cc 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -5,7 +5,7 @@
+     "doi": "10.1137/s0097539795293172",
+     "catalogId": "ARX-quant-ph-9508027v2",
+     "checkedUtc": "2026-12-23",
+-    "note": "Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists."
++    "note": "Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the basis of the attack a CRQC would run on the RSA and elliptic-curve keys in this lab's inventory; the CRQC year on the Mosca slider is the assumed year such a machine exists."
+   },
+   {
+     "label": "Origin of the Mosca inequality",
+-- 
+2.43.0
+

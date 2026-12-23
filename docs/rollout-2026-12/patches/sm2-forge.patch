@@ -1,0 +1,943 @@
+From afd32db1717d0f984c4f502d14c8208e96657c77 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 10:31:33 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row; the Tuveri et al. note follows its
+OpenAlex abstract, the others have no abstract there and keep to the
+title, the OpenAlex keywords and what the lab already shows):
+- 10.1007/s00145-002-0021-3 (CL18661): Nguyen, Shparlinski, The
+  Insecurity of the Digital Signature Algorithm with Partially Known
+  Nonces, J. Cryptology 2002. Key recovery from a few known bits of each
+  nonce; the nonce-reuse exhibit and the Challenge are the extreme case.
+- 10.1007/978-3-030-32101-7_1 (CL277): Breitner, Heninger, Biased Nonce
+  Sense, FC 2019. Weak nonces in deployed ECDSA signers, keys recovered
+  by lattice attacks. The catalog row is the ePrint version; the DOI is
+  the published one.
+- 10.1145/3274694.3274725 (EP2018-0651): Tuveri, ul Hassan, Pereida
+  Garcia, Brumley, Side-Channel Analysis of SM2, ACSAC 2018. Timing,
+  cache and EM leaks in OpenSSL's SM2 signing and decryption. The catalog
+  row is the ePrint version; the DOI is the published one.
+- 10.1007/978-3-031-17433-9_25 (CL30008): Cao, Cheng, Weng, EHNP Strikes
+  Back: Analyzing SM2 Implementations, AFRICACRYPT 2022. Lattice key
+  recovery from side-channel information on SM2 implementations.
+
+No entry removed; the RFC 8998 entry keeps its text.
+docs/doi-verification.json gains one record per new DOI (four), with
+OpenAlex as the metadata source.
+
+Reading format: scripts/reading-sync.mjs is now the byte-identical
+standard copy, which writes the standard intro sentence and the Related
+demos block. New src/related.json keeps the old related links (ECDSA
+Forge, Schnorr Forge, TLS Handshake, World Hashes) and adds Nonce
+Lattice, the lab on lattice recovery from nonce leaks. The "Related:"
+line in the page (src/ui/app.ts) and the README's Related Demos section
+become the generated block after Further reading; src/styles.css
+replaces the old .related-links rule with rules for .related-demos
+(pill borders in --control-border, 5.3:1 on the page).
+
+Tests run: npm run reading:check (5 entries, 5 related labs, README.md
+and index.html match); npm test (10 Python, 20 Vitest, all pass); npm
+run build (passes, 6 maintenance tests). No test changed:
+e2e/challenge.spec.ts asks for at least 1 reading entry.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 25 ++++++++----
+ docs/doi-verification.json | 69 ++++++++++++++++++++++++++++++++
+ index.html                 | 22 +++++++++-
+ scripts/reading-sync.mjs   | 82 ++++++++++++++++++++++++++++----------
+ src/reading.json           | 32 +++++++++++++++
+ src/related.json           |  7 ++++
+ src/styles.css             | 24 ++++++++---
+ src/ui/app.ts              |  1 -
+ 8 files changed, 227 insertions(+), 35 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 495e875..40142dd 100644
+--- a/README.md
++++ b/README.md
+@@ -130,13 +130,6 @@ npm run test:challenge-mutations
+ 
+ The Vite development URL is `http://localhost:5173/crypto-lab-sm2-forge/` when that port is free. Playwright builds and serves the production bundle on fleet-unique port `4607`.
+ 
+-## Related Demos
+-
+-- [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/) — compare another nonce-sensitive elliptic-curve signature.
+-- [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/) — compare linear signing and its nonce-reuse recovery.
+-- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) — place RFC 8998's identifiers in TLS context.
+-- [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) — inspect hash functions; this lab uses SM3 without dissecting it.
+-
+ ## Build & Verify
+ 
+ - **20 unit tests** under `src/**/*.test.ts` cover curve construction, ENTL/Z_A, signing, verification, both ciphertext orders, malformed C1 rejection, and nonce-reuse recovery. 8 of them are for the Challenge.
+@@ -163,8 +156,26 @@ All arithmetic runs client-side. After the static assets load, the page fetches
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **SM2 deployment profile.** P. Yang. ShangMi (SM) Cipher Suites for TLS 1.3. RFC 8998, 2021. [doi:10.17487/RFC8998](https://doi.org/10.17487/RFC8998). A published SM2 signature and key-exchange deployment profile for TLS 1.3. This Informational RFC is not an IETF recommendation or a specification of SM2 encryption.
++- **Key recovery from partially known nonces.** P. Q. Nguyen, I. E. Shparlinski. The Insecurity of the Digital Signature Algorithm with Partially Known Nonces. Journal of Cryptology 15(3), Springer, 2002, pp. 151-176. [doi:10.1007/s00145-002-0021-3](https://doi.org/10.1007/s00145-002-0021-3). Gives a polynomial-time algorithm that recovers a DSA signer's private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge show the extreme case, one whole nonce used twice; this paper shows that knowing a few bits of every nonce is already enough.
++- **Weak nonces in deployed signers.** J. Breitner, N. Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security (FC 2019), LNCS, Springer, 2019, pp. 3-20. [doi:10.1007/978-3-030-32101-7_1](https://doi.org/10.1007/978-3-030-32101-7_1). Lattice attacks on ECDSA signatures made with weak nonces, run against public signatures from Bitcoin, Ethereum and other systems, including SSH and HTTPS, to recover private keys. ECDSA's signing equation differs from SM2's, but the lesson is this lab's own: a signature that verifies says nothing about the nonce generator that made it.
++- **Side channels in a deployed SM2 implementation.** N. Tuveri, S. ul Hassan, C. Pereida García, B. B. Brumley. Side-Channel Analysis of SM2: A Late-Stage Featurization Case Study. Annual Computer Security Applications Conference (ACSAC 2018), ACM, 2018, pp. 147-160. [doi:10.1145/3274694.3274725](https://doi.org/10.1145/3274694.3274725). A security review of the SM2 signature and encryption code added to OpenSSL for its 1.1.1 release. Remote timing, cache timing and electromagnetic measurements show secret information leaking during signing and during decryption, and the authors propose and evaluate countermeasures. This lab's opening reference check states that passing the published vectors does not certify resistance to side channels; this paper shows what such leaks look like in SM2 code.
++- **Lattice key recovery against SM2 implementations.** J. Cao, Q. Cheng, J. Weng. EHNP Strikes Back: Analyzing SM2 Implementations. Progress in Cryptology - AFRICACRYPT 2022, LNCS, Springer, 2022, pp. 576-600. [doi:10.1007/978-3-031-17433-9_25](https://doi.org/10.1007/978-3-031-17433-9_25). Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. It applies the partial-nonce approach of the Nguyen and Shparlinski paper above to SM2 itself.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [ECDSA Forge](https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/)
++- [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/)
++- [Nonce Lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/)
++- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
++- [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 95f811f..27afe55 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -22,6 +22,75 @@
+       "catalogRowAtCheck": null,
+       "citation": "P. Yang. ShangMi (SM) Cipher Suites for TLS 1.3. RFC 8998, 2021.",
+       "catalogSearchNote": "No matching row returned by bounded searches of the DOI and defining title across all catalog rows. Publisher metadata is verified; catalog identity remains unresolved."
++    },
++    {
++      "doi": "10.1007/s00145-002-0021-3",
++      "title": "The Insecurity of the Digital Signature Algorithm with Partially Known Nonces",
++      "authors": [
++        "Phong Q. Nguyen",
++        "Igor E. Shparlinski"
++      ],
++      "year": 2002,
++      "venue": "Journal of Cryptology 15(3)",
++      "publisher": "Springer",
++      "pages": "151-176",
++      "catalogId": "CL18661",
++      "citation": "P. Q. Nguyen, I. E. Shparlinski. The Insecurity of the Digital Signature Algorithm with Partially Known Nonces. Journal of Cryptology 15(3), Springer, 2002, pp. 151-176.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-002-0021-3"
++    },
++    {
++      "doi": "10.1007/978-3-030-32101-7_1",
++      "title": "Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies",
++      "authors": [
++        "Joachim Breitner",
++        "Nadia Heninger"
++      ],
++      "year": 2019,
++      "venue": "Financial Cryptography and Data Security (FC 2019), Lecture Notes in Computer Science",
++      "publisher": "Springer",
++      "pages": "3-20",
++      "catalogId": "CL277",
++      "citation": "J. Breitner, N. Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security (FC 2019), LNCS, Springer, 2019, pp. 3-20.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-32101-7_1",
++      "note": "Catalog row CL277 is the IACR ePrint 2019/023 version (2019) without a DOI; the DOI cited is the published Springer version, whose title, year and first author match the row."
++    },
++    {
++      "doi": "10.1145/3274694.3274725",
++      "title": "Side-Channel Analysis of SM2: A Late-Stage Featurization Case Study",
++      "authors": [
++        "Nicola Tuveri",
++        "Sohaib ul Hassan",
++        "Cesar Pereida García",
++        "Billy Bob Brumley"
++      ],
++      "year": 2018,
++      "venue": "Annual Computer Security Applications Conference (ACSAC 2018)",
++      "publisher": "ACM",
++      "pages": "147-160",
++      "catalogId": "EP2018-0651",
++      "citation": "N. Tuveri, S. ul Hassan, C. Pereida García, B. B. Brumley. Side-Channel Analysis of SM2: A Late-Stage Featurization Case Study. Annual Computer Security Applications Conference (ACSAC 2018), ACM, 2018, pp. 147-160.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3274694.3274725",
++      "note": "Catalog row EP2018-0651 is the IACR ePrint 2018/651 version (2018) without a DOI; the DOI cited is the published ACSAC version, whose title, year and first author match the row."
++    },
++    {
++      "doi": "10.1007/978-3-031-17433-9_25",
++      "title": "EHNP Strikes Back: Analyzing SM2 Implementations",
++      "authors": [
++        "Jinzheng Cao",
++        "Qingfeng Cheng",
++        "Jian Weng"
++      ],
++      "year": 2022,
++      "venue": "Progress in Cryptology - AFRICACRYPT 2022, Lecture Notes in Computer Science",
++      "publisher": "Springer",
++      "pages": "576-600",
++      "catalogId": "CL30008",
++      "citation": "J. Cao, Q. Cheng, J. Weng. EHNP Strikes Back: Analyzing SM2 Implementations. Progress in Cryptology - AFRICACRYPT 2022, LNCS, Springer, 2022, pp. 576-600.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-17433-9_25"
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index c46d208..d544200 100644
+--- a/index.html
++++ b/index.html
+@@ -42,13 +42,31 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
+       <li><strong>SM2 deployment profile.</strong> P. Yang. ShangMi (SM) Cipher Suites for TLS 1.3. RFC 8998, 2021. <a href="https://doi.org/10.17487/RFC8998" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8998</a>. A published SM2 signature and key-exchange deployment profile for TLS 1.3. This Informational RFC is not an IETF recommendation or a specification of SM2 encryption.</li>
++      <li><strong>Key recovery from partially known nonces.</strong> P. Q. Nguyen, I. E. Shparlinski. The Insecurity of the Digital Signature Algorithm with Partially Known Nonces. Journal of Cryptology 15(3), Springer, 2002, pp. 151-176. <a href="https://doi.org/10.1007/s00145-002-0021-3" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-002-0021-3</a>. Gives a polynomial-time algorithm that recovers a DSA signer&#39;s private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge show the extreme case, one whole nonce used twice; this paper shows that knowing a few bits of every nonce is already enough.</li>
++      <li><strong>Weak nonces in deployed signers.</strong> J. Breitner, N. Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security (FC 2019), LNCS, Springer, 2019, pp. 3-20. <a href="https://doi.org/10.1007/978-3-030-32101-7_1" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-32101-7_1</a>. Lattice attacks on ECDSA signatures made with weak nonces, run against public signatures from Bitcoin, Ethereum and other systems, including SSH and HTTPS, to recover private keys. ECDSA&#39;s signing equation differs from SM2&#39;s, but the lesson is this lab&#39;s own: a signature that verifies says nothing about the nonce generator that made it.</li>
++      <li><strong>Side channels in a deployed SM2 implementation.</strong> N. Tuveri, S. ul Hassan, C. Pereida García, B. B. Brumley. Side-Channel Analysis of SM2: A Late-Stage Featurization Case Study. Annual Computer Security Applications Conference (ACSAC 2018), ACM, 2018, pp. 147-160. <a href="https://doi.org/10.1145/3274694.3274725" target="_blank" rel="noopener noreferrer">doi:10.1145/3274694.3274725</a>. A security review of the SM2 signature and encryption code added to OpenSSL for its 1.1.1 release. Remote timing, cache timing and electromagnetic measurements show secret information leaking during signing and during decryption, and the authors propose and evaluate countermeasures. This lab&#39;s opening reference check states that passing the published vectors does not certify resistance to side channels; this paper shows what such leaks look like in SM2 code.</li>
++      <li><strong>Lattice key recovery against SM2 implementations.</strong> J. Cao, Q. Cheng, J. Weng. EHNP Strikes Back: Analyzing SM2 Implementations. Progress in Cryptology - AFRICACRYPT 2022, LNCS, Springer, 2022, pp. 576-600. <a href="https://doi.org/10.1007/978-3-031-17433-9_25" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-17433-9_25</a>. Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. It applies the partial-nonce approach of the Nguyen and Shparlinski paper above to SM2 itself.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/">ECDSA Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-schnorr-forge/">Schnorr Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-lattice/">Nonce Lattice</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-tls-handshake/">TLS Handshake</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-world-hashes/">World Hashes</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index bdbda30..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 7b3f1cd..95ea245 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -6,5 +6,37 @@
+     "checkedUtc": "2026-12-21",
+     "label": "SM2 deployment profile",
+     "note": "A published SM2 signature and key-exchange deployment profile for TLS 1.3. This Informational RFC is not an IETF recommendation or a specification of SM2 encryption."
++  },
++  {
++    "doi": "10.1007/s00145-002-0021-3",
++    "citation": "P. Q. Nguyen, I. E. Shparlinski. The Insecurity of the Digital Signature Algorithm with Partially Known Nonces. Journal of Cryptology 15(3), Springer, 2002, pp. 151-176.",
++    "catalogId": "CL18661",
++    "checkedUtc": "2026-12-23",
++    "label": "Key recovery from partially known nonces",
++    "note": "Gives a polynomial-time algorithm that recovers a DSA signer's private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge show the extreme case, one whole nonce used twice; this paper shows that knowing a few bits of every nonce is already enough."
++  },
++  {
++    "doi": "10.1007/978-3-030-32101-7_1",
++    "citation": "J. Breitner, N. Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security (FC 2019), LNCS, Springer, 2019, pp. 3-20.",
++    "catalogId": "CL277",
++    "checkedUtc": "2026-12-23",
++    "label": "Weak nonces in deployed signers",
++    "note": "Lattice attacks on ECDSA signatures made with weak nonces, run against public signatures from Bitcoin, Ethereum and other systems, including SSH and HTTPS, to recover private keys. ECDSA's signing equation differs from SM2's, but the lesson is this lab's own: a signature that verifies says nothing about the nonce generator that made it."
++  },
++  {
++    "doi": "10.1145/3274694.3274725",
++    "citation": "N. Tuveri, S. ul Hassan, C. Pereida García, B. B. Brumley. Side-Channel Analysis of SM2: A Late-Stage Featurization Case Study. Annual Computer Security Applications Conference (ACSAC 2018), ACM, 2018, pp. 147-160.",
++    "catalogId": "EP2018-0651",
++    "checkedUtc": "2026-12-23",
++    "label": "Side channels in a deployed SM2 implementation",
++    "note": "A security review of the SM2 signature and encryption code added to OpenSSL for its 1.1.1 release. Remote timing, cache timing and electromagnetic measurements show secret information leaking during signing and during decryption, and the authors propose and evaluate countermeasures. This lab's opening reference check states that passing the published vectors does not certify resistance to side channels; this paper shows what such leaks look like in SM2 code."
++  },
++  {
++    "doi": "10.1007/978-3-031-17433-9_25",
++    "citation": "J. Cao, Q. Cheng, J. Weng. EHNP Strikes Back: Analyzing SM2 Implementations. Progress in Cryptology - AFRICACRYPT 2022, LNCS, Springer, 2022, pp. 576-600.",
++    "catalogId": "CL30008",
++    "checkedUtc": "2026-12-23",
++    "label": "Lattice key recovery against SM2 implementations",
++    "note": "Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. It applies the partial-nonce approach of the Nguyen and Shparlinski paper above to SM2 itself."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..abf4f61
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "ecdsa-forge", "title": "ECDSA Forge" },
++  { "id": "schnorr-forge", "title": "Schnorr Forge" },
++  { "id": "nonce-lattice", "title": "Nonce Lattice" },
++  { "id": "tls-handshake", "title": "TLS Handshake" },
++  { "id": "world-hashes", "title": "World Hashes" }
++]
+diff --git a/src/styles.css b/src/styles.css
+index a599d3f..79f9c11 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -882,12 +882,26 @@ body {
+   font-size: 0.78rem;
+ }
+ 
+-.related-links {
+-  margin-top: 2rem;
+-  color: var(--text-dim);
+-  font-size: 0.82rem;
+-  text-align: center;
++/* Related demos: the generated block after Further reading. Pill borders use --control-border so each link keeps a
++   3:1 boundary on the page. */
++.related-demos {
++  box-sizing: border-box;
++  width: calc(100% - 2rem);
++  max-width: 1100px;
++  margin: 0 auto 1.5rem;
++}
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--control-border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
+ }
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+ 
+ .scripture-footer {
+   margin-top: 1rem;
+diff --git a/src/ui/app.ts b/src/ui/app.ts
+index faf502d..6b47a8e 100644
+--- a/src/ui/app.ts
++++ b/src/ui/app.ts
+@@ -312,7 +312,6 @@ const APP_MARKUP = `
+ 
+   <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+ 
+-  <div class="related-links">Related: <a href="https://systemslibrarian.github.io/crypto-lab-ecdsa-forge/">ECDSA Forge</a> · <a href="https://systemslibrarian.github.io/crypto-lab-schnorr-forge/">Schnorr Forge</a> · <a href="https://systemslibrarian.github.io/crypto-lab-tls-handshake/">TLS Handshake</a></div>
+   <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+ `;
+ 
+-- 
+2.43.0
+
+
+From a94cef14d1074878cbccaf53c8449c6a0c4c197b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 10:36:27 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero and the Challenge callout are unchanged. The pane bar
+becomes the exhibit strip (nav.exhibit-strip, aria-label kept): 01 The
+Curve, 02 The Signature and 03 Ciphertext + Break stay the gated pane
+buttons (data-pane-button, disabled until the earlier checks pass,
+aria-current="step" on the current pane), and a new 04 Challenge cell
+links to #challenge. The numbers are aria-hidden, so each cell is named
+by its title. One row on a desktop, two columns on a phone. The strip is
+no longer sticky, so html scroll-padding-top drops from 138px to 76px:
+a pane opened from the strip or by Continue, and the Challenge link,
+land just under the 63px top bar (measured 76px at 1280 and 380). Cell
+lines use --control-border (5.3:1 on the page, 4.9:1 on a cell, 4.2:1
+on a hovered cell), drawn as top and left borders because the lab's
+non-text contrast gate reads borders, not box-shadows. Strip cells take
+their focus ring inside and are left out of the #app link colour.
+
+Bottom: #app (hero, strip, exhibits, Challenge), Further reading,
+Related demos and the scripture footer now share one column
+(.page-column in index.html, which takes the old #app width), so all
+of them have the edges of the exhibit cards (align.cjs: 30-1250 at
+1280 px, 8-372 at 380 px). The footer moves out of src/ui/app.ts into
+index.html after the generated Related demos block and holds the verse
+only. The standard CSS for the three end blocks replaces the old
+per-block widths and the old footer rule; the old .pane-nav and
+.pane-tab rules are removed. In README.md the closing rule, suite line
+and verse move after the generated Related demos block, to the end.
+
+Reading format: unchanged. src/reading.json (5 entries) and
+src/related.json (5 labs) are the data, scripts/reading-sync.mjs is the
+standard copy, and npm run reading:check passes.
+
+Tests: none changed. No unit or browser test names .pane-nav,
+.pane-tab, .related-links or the footer's class. The specs find the
+pane buttons by /The Curve/, /The Signature/ and /Ciphertext \+ Break/,
+which still match; the Challenge spec's checks still hold (callout
+directly after the hero; #challenge before the first footer and before
+#further-reading). npm run reading:check, npm test (10 Python, 20
+Vitest), npm run build (6 maintenance tests) and align.cjs (ok at 1280
+and 380, verse last) pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md      |  12 +--
+ index.html     |   8 ++
+ src/styles.css | 196 ++++++++++++++++++++++---------------------------
+ src/ui/app.ts  |  11 ++-
+ 4 files changed, 106 insertions(+), 121 deletions(-)
+
+diff --git a/README.md b/README.md
+index 40142dd..7bb6270 100644
+--- a/README.md
++++ b/README.md
+@@ -146,12 +146,6 @@ The Vite development URL is `http://localhost:5173/crypto-lab-sm2-forge/` when t
+ 
+ All arithmetic runs client-side. After the static assets load, the page fetches only one more thing: Python for the Challenge (Pyodide, about 13 MB before transfer compression). It comes from this same site, and only on the first run. The current production bundle is approximately 46 kB gzip JavaScript and 7 kB gzip CSS, including the Challenge panel.
+ 
+----
+-
+-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -179,3 +173,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in
+ - [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/)
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/index.html b/index.html
+index d544200..7653f91 100644
+--- a/index.html
++++ b/index.html
+@@ -37,6 +37,9 @@
+         </a>
+       </nav>
+     </header>
++    <!-- One content column (.page-column in src/styles.css): the hero, the strip, the exhibits and the Challenge drawn
++         into #app by src/ui/app.ts, then Further reading, Related demos and the verse, all with the same edges. -->
++    <div class="page-column">
+     <div id="app" tabindex="-1"></div>
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+@@ -68,6 +71,11 @@
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
++    <footer class="scripture-footer">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++    </footer>
++    </div>
++
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/styles.css b/src/styles.css
+index 79f9c11..946e22d 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -31,7 +31,8 @@
+ 
+ html {
+   background-color: var(--bg);
+-  scroll-padding-top: 138px;
++  /* A jump to an exhibit, the Challenge or a #challenge link lands just under the sticky top bar. */
++  scroll-padding-top: 76px;
+ }
+ 
+ body {
+@@ -47,19 +48,21 @@ body {
+   line-height: 1.55;
+ }
+ 
+-#app a:where(:not(#challenge *)) {
++#app a:where(:not(#challenge *, .exhibit-strip-item)) {
+   color: var(--accent);
+   text-decoration: underline;
+   text-underline-offset: 0.18em;
+ }
+ 
+-#app {
++/* The page's one content column: #app (the hero, the strip, the exhibits and the Challenge), then Further reading,
++   Related demos and the verse, all with the same left and right edges. */
++.page-column {
+   width: min(1220px, calc(100% - 2rem));
+   margin: 0 auto;
+-  padding-bottom: 3rem;
+ }
+ 
+-#app :is(button, input, textarea, select, summary, [tabindex]):where(:not(#challenge *)):focus-visible {
++/* A strip cell takes its focus ring inside its own edges (see .exhibit-strip-item:focus-visible). */
++#app :is(button, input, textarea, select, summary, [tabindex]):where(:not(#challenge *, .exhibit-strip-item)):focus-visible {
+   outline: 3px solid var(--accent-text);
+   outline-offset: 3px;
+ }
+@@ -132,65 +135,62 @@ body {
+   display: none !important;
+ }
+ 
+-.pane-nav {
+-  position: sticky;
+-  top: 64px;
+-  z-index: 20;
+-  padding: 0.65rem 0;
+-  background: color-mix(in srgb, var(--bg) 92%, transparent);
+-  backdrop-filter: blur(12px);
+-}
+-
+-.pane-nav ol {
++/* ---- Exhibit strip: the three gated panes, then the Challenge ----
++   The panes keep their gate: a later pane's cell is a disabled button until the earlier checks pass, and the current
++   pane's cell carries aria-current="step". --strip-line is --control-border, the lab's control edge: 5.3:1 against the
++   page, 4.9:1 against a cell and 4.2:1 against a hovered cell. Each cell draws its own top and left line as a border
++   (the lab's non-text contrast gate reads borders), and the list draws the right and bottom edge. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
++.exhibit-strip > ol {
+   display: grid;
+-  grid-template-columns: repeat(3, minmax(0, 1fr));
+-  gap: 0.5rem;
+-  padding: 0;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
+   margin: 0;
++  padding: 0;
+   list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-
+-.pane-tab {
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
+   display: flex;
+-  align-items: center;
+-  gap: 0.7rem;
+-  width: 100%;
+-  min-height: 52px;
+-  padding: 0.7rem 0.85rem;
+-  border: 1px solid var(--control-border);
+-  border-radius: 7px;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-top: 1px solid var(--strip-line);
++  border-left: 1px solid var(--strip-line);
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
+   background: var(--surface);
+-  color: var(--text-dim);
++  color: var(--text);
+   font: inherit;
+-  font-weight: 700;
++  font-size: .8rem;
++  line-height: 1.25;
+   text-align: left;
++  text-decoration: none;
+   cursor: pointer;
+ }
+-
+-.pane-tab span {
+-  color: var(--accent-text);
+-  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+-  font-size: 0.78rem;
+-}
+-
+-.pane-tab.is-active {
+-  border-color: var(--accent);
+-  background: var(--accent);
+-  color: var(--accent-ink);
+-}
+-
+-.pane-tab.is-active span {
+-  color: var(--accent-ink);
+-}
+-
+-.pane-tab:disabled {
+-  border-color: var(--border);
+-  color: #7d918c;
+-  cursor: not-allowed;
+-}
+-
+-.pane-tab:disabled span {
+-  color: #7d918c;
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="step"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-current="step"] .exhibit-strip-num { color: var(--accent); }
++/* A pane still locked behind its reference check: its words fade, its cell lines stay. */
++.exhibit-strip-item:disabled { color: #7d918c; cursor: not-allowed; }
++.exhibit-strip-item:disabled:hover { background: var(--surface); }
++.exhibit-strip-item:disabled .exhibit-strip-num { color: inherit; }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+ 
+ .lab-main {
+@@ -882,41 +882,7 @@ body {
+   font-size: 0.78rem;
+ }
+ 
+-/* Related demos: the generated block after Further reading. Pill borders use --control-border so each link keeps a
+-   3:1 boundary on the page. */
+-.related-demos {
+-  box-sizing: border-box;
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 0 auto 1.5rem;
+-}
+-.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+-.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+-.related-demos a {
+-  display: inline-block;
+-  padding: .4rem .75rem;
+-  border: 1px solid var(--control-border);
+-  border-radius: 999px;
+-  color: var(--accent);
+-  text-decoration: none;
+-}
+-.related-demos a:hover,
+-.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+-
+-.scripture-footer {
+-  margin-top: 1rem;
+-  padding-top: 1rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-dim);
+-  font-size: 0.78rem;
+-  text-align: center;
+-}
+-
+ @media (max-width: 640px) {
+-  html {
+-    scroll-padding-top: 74px;
+-  }
+-
+   .cl-hero {
+     flex-direction: column;
+   }
+@@ -932,11 +898,6 @@ body {
+     flex-basis: auto;
+   }
+ 
+-  .pane-nav {
+-    position: static;
+-  }
+-
+-  .pane-nav ol,
+   .curve-grid,
+   .signature-workbench,
+   .order-cards,
+@@ -947,10 +908,6 @@ body {
+     grid-template-columns: 1fr;
+   }
+ 
+-  .pane-tab {
+-    min-height: 44px;
+-  }
+-
+   .panel-heading,
+   .exhibit-heading,
+   .mechanism-header,
+@@ -978,7 +935,7 @@ body {
+ }
+ 
+ @media (max-width: 390px) {
+-  #app {
++  .page-column {
+     width: min(100% - 1rem, 1220px);
+   }
+ 
+@@ -1051,19 +1008,40 @@ body {
+   border: 1px solid var(--border);
+   border-radius: 8px;
+ }
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ---- The end of the page: Further reading and Related demos (generated by scripts/reading-sync.mjs from
++   src/reading.json and src/related.json), then the verse. They sit in .page-column after #app, so they have the
++   edges of the exhibits and the Challenge panel. Related-demo pills are outlined in --control-border so each keeps a
++   3:1 boundary on the page (5.3:1). ---- */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--surface);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--control-border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+diff --git a/src/ui/app.ts b/src/ui/app.ts
+index 6b47a8e..b7dc31b 100644
+--- a/src/ui/app.ts
++++ b/src/ui/app.ts
+@@ -127,11 +127,12 @@ const APP_MARKUP = `
+ 
+   <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+ 
+-  <nav class="pane-nav" aria-label="SM2 Forge exhibits">
++  <nav class="exhibit-strip" aria-label="SM2 Forge exhibits">
+     <ol role="list">
+-      <li><button type="button" class="pane-tab is-active" data-pane-button="1" aria-current="step"><span>01</span> The Curve</button></li>
+-      <li><button type="button" class="pane-tab" data-pane-button="2" disabled><span>02</span> The Signature</button></li>
+-      <li><button type="button" class="pane-tab" data-pane-button="3" disabled><span>03</span> Ciphertext + Break</button></li>
++      <li><button type="button" class="exhibit-strip-item is-active" data-pane-button="1" aria-current="step"><span class="exhibit-strip-num" aria-hidden="true">01</span> The Curve</button></li>
++      <li><button type="button" class="exhibit-strip-item" data-pane-button="2" disabled><span class="exhibit-strip-num" aria-hidden="true">02</span> The Signature</button></li>
++      <li><button type="button" class="exhibit-strip-item" data-pane-button="3" disabled><span class="exhibit-strip-num" aria-hidden="true">03</span> Ciphertext + Break</button></li>
++      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">04</span> Challenge</a></li>
+     </ol>
+   </nav>
+ 
+@@ -311,8 +312,6 @@ const APP_MARKUP = `
+   </main>
+ 
+   <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+-
+-  <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+ `;
+ 
+ export function renderApp(root: HTMLElement): void {
+-- 
+2.43.0
+
+
+From 015ab56304cf1c9cfbe3900fda44a492fe23286d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 10:42:17 +0000
+Subject: [PATCH 3/3] Tighten two Further reading notes to what the sources
+ support
+
+Review of afd32db: the four new DOIs match OpenAlex (title, year, first
+author) and stay. Two notes said more than the sources show:
+
+- Nguyen and Shparlinski (10.1007/s00145-002-0021-3): nonce reuse is not
+  the "extreme case" of partially known nonce bits. The note now says the
+  exhibit and the Challenge need two signatures sharing one whole nonce,
+  while the paper needs only a few known bits of each nonce.
+- Cao, Cheng and Weng (10.1007/978-3-031-17433-9_25): OpenAlex has no
+  abstract, so "applies the partial-nonce approach ... to SM2 itself" is
+  replaced by what the name EHNP and the title support: EHNP extends the
+  hidden number problem, carried over to SM2 implementations.
+
+Regenerated README.md and index.html with npm run reading:write.
+Checks: npm run reading:check, npm test (Python 10 OK, Vitest 20 passed),
+npm run build (maintenance 6/6, built), align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 4 ++--
+ index.html       | 4 ++--
+ src/reading.json | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/README.md b/README.md
+index 7bb6270..4389e15 100644
+--- a/README.md
++++ b/README.md
+@@ -153,10 +153,10 @@ All arithmetic runs client-side. After the static assets load, the page fetches
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **SM2 deployment profile.** P. Yang. ShangMi (SM) Cipher Suites for TLS 1.3. RFC 8998, 2021. [doi:10.17487/RFC8998](https://doi.org/10.17487/RFC8998). A published SM2 signature and key-exchange deployment profile for TLS 1.3. This Informational RFC is not an IETF recommendation or a specification of SM2 encryption.
+-- **Key recovery from partially known nonces.** P. Q. Nguyen, I. E. Shparlinski. The Insecurity of the Digital Signature Algorithm with Partially Known Nonces. Journal of Cryptology 15(3), Springer, 2002, pp. 151-176. [doi:10.1007/s00145-002-0021-3](https://doi.org/10.1007/s00145-002-0021-3). Gives a polynomial-time algorithm that recovers a DSA signer's private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge show the extreme case, one whole nonce used twice; this paper shows that knowing a few bits of every nonce is already enough.
++- **Key recovery from partially known nonces.** P. Q. Nguyen, I. E. Shparlinski. The Insecurity of the Digital Signature Algorithm with Partially Known Nonces. Journal of Cryptology 15(3), Springer, 2002, pp. 151-176. [doi:10.1007/s00145-002-0021-3](https://doi.org/10.1007/s00145-002-0021-3). Gives a polynomial-time algorithm that recovers a DSA signer's private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge need two signatures that share one whole nonce; this paper shows that a few known bits of each nonce, over enough signatures, already give the key away.
+ - **Weak nonces in deployed signers.** J. Breitner, N. Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security (FC 2019), LNCS, Springer, 2019, pp. 3-20. [doi:10.1007/978-3-030-32101-7_1](https://doi.org/10.1007/978-3-030-32101-7_1). Lattice attacks on ECDSA signatures made with weak nonces, run against public signatures from Bitcoin, Ethereum and other systems, including SSH and HTTPS, to recover private keys. ECDSA's signing equation differs from SM2's, but the lesson is this lab's own: a signature that verifies says nothing about the nonce generator that made it.
+ - **Side channels in a deployed SM2 implementation.** N. Tuveri, S. ul Hassan, C. Pereida García, B. B. Brumley. Side-Channel Analysis of SM2: A Late-Stage Featurization Case Study. Annual Computer Security Applications Conference (ACSAC 2018), ACM, 2018, pp. 147-160. [doi:10.1145/3274694.3274725](https://doi.org/10.1145/3274694.3274725). A security review of the SM2 signature and encryption code added to OpenSSL for its 1.1.1 release. Remote timing, cache timing and electromagnetic measurements show secret information leaking during signing and during decryption, and the authors propose and evaluate countermeasures. This lab's opening reference check states that passing the published vectors does not certify resistance to side channels; this paper shows what such leaks look like in SM2 code.
+-- **Lattice key recovery against SM2 implementations.** J. Cao, Q. Cheng, J. Weng. EHNP Strikes Back: Analyzing SM2 Implementations. Progress in Cryptology - AFRICACRYPT 2022, LNCS, Springer, 2022, pp. 576-600. [doi:10.1007/978-3-031-17433-9_25](https://doi.org/10.1007/978-3-031-17433-9_25). Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. It applies the partial-nonce approach of the Nguyen and Shparlinski paper above to SM2 itself.
++- **Lattice key recovery against SM2 implementations.** J. Cao, Q. Cheng, J. Weng. EHNP Strikes Back: Analyzing SM2 Implementations. Progress in Cryptology - AFRICACRYPT 2022, LNCS, Springer, 2022, pp. 576-600. [doi:10.1007/978-3-031-17433-9_25](https://doi.org/10.1007/978-3-031-17433-9_25). Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. EHNP extends the hidden number problem used in the Nguyen and Shparlinski paper above, so this is that line of attack carried over to SM2 implementations.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/index.html b/index.html
+index 7653f91..87b0179 100644
+--- a/index.html
++++ b/index.html
+@@ -48,10 +48,10 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>SM2 deployment profile.</strong> P. Yang. ShangMi (SM) Cipher Suites for TLS 1.3. RFC 8998, 2021. <a href="https://doi.org/10.17487/RFC8998" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8998</a>. A published SM2 signature and key-exchange deployment profile for TLS 1.3. This Informational RFC is not an IETF recommendation or a specification of SM2 encryption.</li>
+-      <li><strong>Key recovery from partially known nonces.</strong> P. Q. Nguyen, I. E. Shparlinski. The Insecurity of the Digital Signature Algorithm with Partially Known Nonces. Journal of Cryptology 15(3), Springer, 2002, pp. 151-176. <a href="https://doi.org/10.1007/s00145-002-0021-3" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-002-0021-3</a>. Gives a polynomial-time algorithm that recovers a DSA signer&#39;s private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge show the extreme case, one whole nonce used twice; this paper shows that knowing a few bits of every nonce is already enough.</li>
++      <li><strong>Key recovery from partially known nonces.</strong> P. Q. Nguyen, I. E. Shparlinski. The Insecurity of the Digital Signature Algorithm with Partially Known Nonces. Journal of Cryptology 15(3), Springer, 2002, pp. 151-176. <a href="https://doi.org/10.1007/s00145-002-0021-3" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-002-0021-3</a>. Gives a polynomial-time algorithm that recovers a DSA signer&#39;s private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge need two signatures that share one whole nonce; this paper shows that a few known bits of each nonce, over enough signatures, already give the key away.</li>
+       <li><strong>Weak nonces in deployed signers.</strong> J. Breitner, N. Heninger. Biased Nonce Sense: Lattice Attacks Against Weak ECDSA Signatures in Cryptocurrencies. Financial Cryptography and Data Security (FC 2019), LNCS, Springer, 2019, pp. 3-20. <a href="https://doi.org/10.1007/978-3-030-32101-7_1" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-32101-7_1</a>. Lattice attacks on ECDSA signatures made with weak nonces, run against public signatures from Bitcoin, Ethereum and other systems, including SSH and HTTPS, to recover private keys. ECDSA&#39;s signing equation differs from SM2&#39;s, but the lesson is this lab&#39;s own: a signature that verifies says nothing about the nonce generator that made it.</li>
+       <li><strong>Side channels in a deployed SM2 implementation.</strong> N. Tuveri, S. ul Hassan, C. Pereida García, B. B. Brumley. Side-Channel Analysis of SM2: A Late-Stage Featurization Case Study. Annual Computer Security Applications Conference (ACSAC 2018), ACM, 2018, pp. 147-160. <a href="https://doi.org/10.1145/3274694.3274725" target="_blank" rel="noopener noreferrer">doi:10.1145/3274694.3274725</a>. A security review of the SM2 signature and encryption code added to OpenSSL for its 1.1.1 release. Remote timing, cache timing and electromagnetic measurements show secret information leaking during signing and during decryption, and the authors propose and evaluate countermeasures. This lab&#39;s opening reference check states that passing the published vectors does not certify resistance to side channels; this paper shows what such leaks look like in SM2 code.</li>
+-      <li><strong>Lattice key recovery against SM2 implementations.</strong> J. Cao, Q. Cheng, J. Weng. EHNP Strikes Back: Analyzing SM2 Implementations. Progress in Cryptology - AFRICACRYPT 2022, LNCS, Springer, 2022, pp. 576-600. <a href="https://doi.org/10.1007/978-3-031-17433-9_25" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-17433-9_25</a>. Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. It applies the partial-nonce approach of the Nguyen and Shparlinski paper above to SM2 itself.</li>
++      <li><strong>Lattice key recovery against SM2 implementations.</strong> J. Cao, Q. Cheng, J. Weng. EHNP Strikes Back: Analyzing SM2 Implementations. Progress in Cryptology - AFRICACRYPT 2022, LNCS, Springer, 2022, pp. 576-600. <a href="https://doi.org/10.1007/978-3-031-17433-9_25" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-17433-9_25</a>. Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. EHNP extends the hidden number problem used in the Nguyen and Shparlinski paper above, so this is that line of attack carried over to SM2 implementations.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 95ea245..28c8ce7 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -13,7 +13,7 @@
+     "catalogId": "CL18661",
+     "checkedUtc": "2026-12-23",
+     "label": "Key recovery from partially known nonces",
+-    "note": "Gives a polynomial-time algorithm that recovers a DSA signer's private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge show the extreme case, one whole nonce used twice; this paper shows that knowing a few bits of every nonce is already enough."
++    "note": "Gives a polynomial-time algorithm that recovers a DSA signer's private key from signatures when a small portion of the bits of each nonce is known, by way of lattice reduction and the hidden number problem. The nonce-reuse exhibit and the Challenge need two signatures that share one whole nonce; this paper shows that a few known bits of each nonce, over enough signatures, already give the key away."
+   },
+   {
+     "doi": "10.1007/978-3-030-32101-7_1",
+@@ -37,6 +37,6 @@
+     "catalogId": "CL30008",
+     "checkedUtc": "2026-12-23",
+     "label": "Lattice key recovery against SM2 implementations",
+-    "note": "Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. It applies the partial-nonce approach of the Nguyen and Shparlinski paper above to SM2 itself."
++    "note": "Analyzes SM2 implementations with the extended hidden number problem (EHNP), a lattice method that turns side-channel information about scalar multiplication into recovery of the private key. EHNP extends the hidden number problem used in the Nguyen and Shparlinski paper above, so this is that line of attack carried over to SM2 implementations."
+   }
+ ]
+-- 
+2.43.0
+

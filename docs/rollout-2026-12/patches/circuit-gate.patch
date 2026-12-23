@@ -1,0 +1,1034 @@
+From d7d55284ace9eeb393f28238598e4b69e1369fb8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:50:49 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row):
+- 10.1007/11761679_17 (CL15464): Nguyen and Regev, Learning a
+  Parallelepiped: Cryptanalysis of GGH and NTRU Signatures, EUROCRYPT
+  2006. The attack behind Exhibit 3's warning that a deterministic
+  trapdoor inversion leaks the trapdoor. OpenAlex has no abstract; the
+  note says only what the title states. The catalog row has no year or
+  authors; OpenAlex gives 2006 and Nguyen.
+- 10.1145/2554797.2554799 (EP2013-0541): Brakerski and Vaikuntanathan,
+  Lattice-Based FHE as Secure as PKE, ITCS 2014. Noise-bounded
+  sequential evaluation: arranging a computation so its noise stays
+  bounded (The depth budget, Challenge); the note follows the abstract.
+  The catalog row says 2013 (its ePrint year); OpenAlex gives 2014 for
+  the ITCS DOI, which the citation uses.
+- 10.1515/jmc-2015-0016 (EP2015-0046): Albrecht, Player and Scott, On
+  the Concrete Hardness of Learning with Errors, J. Math. Cryptology
+  2015. The attacks on LWE and their cost, the estimate this lab's toy
+  parameters do not have (What this is not); the note follows the
+  abstract.
+No entry removed. The five existing entries keep their text, labels and
+first-use order; their four DOIs were re-checked against OpenAlex.
+
+One format: the list moves from src/reading.ts (Hidden Bit's
+renderReadingSection) into src/reading.json, with the old exhibit labels
+as labels and the old per-exhibit notes as notes; src/reading.ts is
+deleted and src/main.ts no longer mounts it. The Challenge card keeps
+its reading note and link, written out in src/student-challenge.ts as
+withReadingNotes produced them. scripts/reading-sync.mjs is the
+standard copy; package.json gains reading:write and reading:check, and
+build runs reading:check first. index.html: the generated Further
+reading and Related demos blocks replace the #lecture-reading mount and
+the footer's line of related links. README: a generated Further Reading
+section; Related Demos becomes the generated block; the Exhibits note
+says eight works. src/related.json keeps the old footer's five labs.
+docs/doi-verification.json gains a record per new DOI (OpenAlex metadata
+source) and points at #further-reading.
+
+Tests changed: e2e/reading.spec.ts and the arrival check in e2e/gate.ts
+read #further-reading (eight links, pinned in order) instead of
+#lecture-reading (five); every other check is kept.
+
+Tests run: npm run reading:check; tsc --noEmit. npm test and npm run
+build run once after the layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  35 ++++++++++---
+ docs/doi-verification.json |  69 +++++++++++++++++++++++-
+ e2e/gate.ts                |   2 +-
+ e2e/reading.spec.ts        |   9 ++--
+ index.html                 |  41 +++++++++++----
+ package.json               |   6 ++-
+ scripts/reading-sync.mjs   |  84 +++++++++++++++++++++++++++++
+ src/main.ts                |   2 -
+ src/reading.json           |  69 ++++++++++++++++++++++++
+ src/reading.ts             | 105 -------------------------------------
+ src/related.json           |  22 ++++++++
+ src/student-challenge.ts   |  12 +++--
+ 12 files changed, 322 insertions(+), 134 deletions(-)
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ delete mode 100644 src/reading.ts
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 5131c75..8f8f9be 100644
+--- a/README.md
++++ b/README.md
+@@ -74,8 +74,8 @@ for one page session; there is no backend.
+    attribute vectors; it wins only if exactly the 8 odd-parity vectors decrypt. The starter
+    computes parity correctly and loses on noise; a balanced tree wins.
+ 
+-**Further reading** follows the exhibits: five works mapped to the exhibits they support, DOIs
+-checked against Crossref on 2026-12-17.
++**Further reading** follows the exhibits: eight works, each labelled with the exhibits it supports
++(listed under [Further Reading](#further-reading) below).
+ 
+ ## When to Use It
+ 
+@@ -137,13 +137,34 @@ npm run test:python
+ cd python && python3 run_game.py solutions/tree.py --trials 3
+ ```
+ 
++## Further Reading
++
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Attributes become matrices, One gate at a time, Build a policy circuit, Decrypt, Pick your own circuit, and collude, The depth budget, Two papers, two conventions, What this is not, Challenge.** Dan Boneh, Craig Gentry, Sergey Gorbunov, Shai Halevi, Valeria Nikolaenko, Gil Segev, Vinod Vaikuntanathan and Dhinakaran Vinayagamurthy, “Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits,” Lecture Notes in Computer Science, 2014, pp. 533–556. [doi:10.1007/978-3-642-55220-5_30](https://doi.org/10.1007/978-3-642-55220-5_30). Attributes become matrices: Section 4.4 gives Enc: the matrix H, the error e built from e0 and the ±1 matrices S_i, and why the S_i are there. One gate at a time: Section 4.2, equations (5) to (10), give Eval_pk and Eval_ct for weighted sums and products; note which input’s ciphertext is multiplied by R_j. Build a policy circuit: Section 4.4’s Keygen samples R_f with (A | B_f) R_f = D; Lemma 2.8 part 1 names that sampler SampleRight. Decrypt: Section 4.4’s Dec outputs ⊥ when f(x) ≠ 0 and otherwise rounds c_out − R_fᵀ(c_in | c_f). Pick your own circuit, and collude: Section 1.1 explains why a key for the public key 0 alone would be completely insecure, and how binding the key to B_f fixes it. The depth budget: Section 1.1 and Lemmas 4.4 and 4.5 give the noise growth per gate and the requirement on q/B as a function of depth. Two papers, two conventions: Section 1 compares key sizes: one 2m × m matrix, O(d²) in the depth, against O(d²s) for earlier circuit ABE. What this is not: Theorem 4.8 is the selective-security statement this lab does not re-prove. Challenge: Equation (10)’s product rule is why the order of a gate’s inputs changes the noise, and so whether a parity circuit decrypts.
++- **Build a policy circuit.** Shweta Agrawal, Dan Boneh and Xavier Boyen, “Efficient Lattice (H)IBE in the Standard Model,” Lecture Notes in Computer Science, 2010, pp. 553–572. [doi:10.1007/978-3-642-13190-5_28](https://doi.org/10.1007/978-3-642-13190-5_28). Build a policy circuit: Sections 4.1 and 4.2 define SampleLeft and SampleRight; their SampleLeft uses the trapdoor of the left block, the operation BGG+14 call SampleRight.
++- **Build a policy circuit.** Daniele Micciancio and Chris Peikert, “Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller,” Lecture Notes in Computer Science, 2012, pp. 700–718. [doi:10.1007/978-3-642-29011-4_41](https://doi.org/10.1007/978-3-642-29011-4_41). Build a policy circuit: Sections 4 and 5 give the gadget G, the trapdoor A = [Abar | G − Abar R], and preimage sampling with a perturbation.
++- **Build a policy circuit.** Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing, 2008, pp. 197–206. [doi:10.1145/1374376.1374407](https://doi.org/10.1145/1374376.1374407). Build a policy circuit: The abstract and introduction: the Gaussian sampler’s output distribution is oblivious to the particular basis it was given, the property that stops sampled keys from revealing the trapdoor.
++- **Build a policy circuit.** Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288. [doi:10.1007/11761679_17](https://doi.org/10.1007/11761679_17). Build a policy circuit: Cryptanalysis of the GGH and NTRU signature schemes by learning a parallelepiped, as its title says; read it beside this exhibit’s second key, whose text warns that a deterministic inversion of the trapdoor would give the same key every time and leak the trapdoor, and beside the Gentry, Peikert and Vaikuntanathan entry above, whose sampler’s output does not depend on the basis it was given.
++- **The depth budget, Challenge.** Zvika Brakerski and Vinod Vaikuntanathan, “Lattice-Based FHE as Secure as PKE,” Proceedings of the 5th Conference on Innovations in Theoretical Computer Science, 2014, pp. 1–12. [doi:10.1145/2554797.2554799](https://doi.org/10.1145/2554797.2554799). The depth budget: Bases leveled fully homomorphic encryption on essentially the lattice hardness that ordinary lattice public-key encryption needs, using noise-bounded sequential evaluation of high fan-in operations, circuit sequentialization with Barrington’s theorem and dimension-modulus reduction; read it after this exhibit’s ladder, where the order in which wires enter each product, not the depth alone, decides whether the noise passes q/4. Challenge: The paper arranges whole computations so that their noise stays bounded; the Challenge asks the same of a four-input parity circuit.
++- **Two papers, two conventions.** Sergey Gorbunov, Vinod Vaikuntanathan and Hoeteck Wee, “Attribute-Based Encryption for Circuits,” IACR Cryptology ePrint Archive, Report 2013/337, 2013. [Official source (no DOI)](https://eprint.iacr.org/2013/337). Two papers, two conventions: The first ABE for all polynomial-size circuits; keys decrypt when P(ind) = 1. Published at STOC 2013 (doi:10.1145/2488608.2488677) and in J. ACM in 2015 (doi:10.1145/2824233); this note was written from the ePrint copy.
++- **What this is not.** Martin R. Albrecht, Rachel Player and Sam Scott, “On the Concrete Hardness of Learning with Errors,” Journal of Mathematical Cryptology, vol. 9, no. 3, 2015, pp. 169–203. [doi:10.1515/jmc-2015-0016](https://doi.org/10.1515/jmc-2015-0016). What this is not: Collects the known algorithms for solving LWE and the resources each needs, reviews lattice reduction, and gives concrete estimates for families of LWE instances, with a Sage module for computing them: the kind of security estimate this lab’s toy parameters (n = 4, q = 2^26) do not have.
++
++<!-- END GENERATED FURTHER READING -->
++
+ ## Related Demos
+ 
+-- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) — pairing-based ABE (FAME): policies that are formulas.
+-- [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/) — attribute-hiding predicate encryption, the question this lab's Eval_ct cannot answer.
+-- [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/) — GPV trapdoors and dual-Regev identity-based encryption.
+-- [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/) — why deterministic trapdoor inversion leaks the trapdoor.
+-- [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/) — inner-product functional encryption.
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/)
++- [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/)
++- [Lattice IBE](https://systemslibrarian.github.io/crypto-lab-lattice-ibe/)
++- [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/)
++- [Function Key](https://systemslibrarian.github.io/crypto-lab-function-key/)
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ## Build & Verify
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index d9ba5d2..a65b4be 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,13 +1,16 @@
+ {
+   "checkedUtc": "2026-12-21T15:21:21.829179+00:00",
+   "scope": "Existing construction-reading bibliography: DOI, author, title, year and edition metadata plus passive citation/interface checks. Existing scientific notes, cryptographic implementations and attack exercises not re-evaluated or changed.",
+-  "sectionSelector": "#lecture-reading",
++  "sectionSelector": "#further-reading",
+   "displayOrder": [
+     "CL635",
+     "CL15494",
+     "CL9906",
+     "CL10320",
+-    "EP2013-0337"
++    "CL15464",
++    "EP2013-0541",
++    "EP2013-0337",
++    "EP2015-0046"
+   ],
+   "records": [
+     {
+@@ -142,6 +145,68 @@
+       "catalogRowAtCheck": 33733,
+       "sourcePaperId": "CL10320",
+       "displayCitation": "Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing, 2008, pp. 197–206"
++    },
++    {
++      "doi": "10.1007/11761679_17",
++      "title": "Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures",
++      "authors": [
++        "Phong Q. Nguyen",
++        "Oded Regev"
++      ],
++      "year": 2006,
++      "venue": "Advances in Cryptology – EUROCRYPT 2006 (Lecture Notes in Computer Science)",
++      "pages": "271–288",
++      "officialSource": "https://doi.org/10.1007/11761679_17",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_17",
++      "catalogId": "CL15464",
++      "sourcePaperId": "CL15464",
++      "displayCitation": "Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288.",
++      "catalogTitleAtCheck": "Learning a Parallelepiped - Cryptanalysis of GGH and NTRU Signatures",
++      "checkedUtc": "2026-12-23",
++      "catalogIdentityStatus": "DOI and title matched the Master Catalog row, whose venue is Advances in Cryptology – EUROCRYPT 2006; the row has no year or authors, and OpenAlex gives 2006 and first author Phong Q. Nguyen (written Nguyễn there). OpenAlex has no abstract, so the note says only what the title states about the paper and connects it to Exhibit 3."
++    },
++    {
++      "doi": "10.1145/2554797.2554799",
++      "title": "Lattice-Based FHE as Secure as PKE",
++      "authors": [
++        "Zvika Brakerski",
++        "Vinod Vaikuntanathan"
++      ],
++      "year": 2014,
++      "venue": "Proceedings of the 5th Conference on Innovations in Theoretical Computer Science (ITCS 2014)",
++      "pages": "1–12",
++      "officialSource": "https://doi.org/10.1145/2554797.2554799",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2554797.2554799",
++      "catalogId": "EP2013-0541",
++      "sourcePaperId": "EP2013-0541",
++      "displayCitation": "Zvika Brakerski and Vinod Vaikuntanathan, “Lattice-Based FHE as Secure as PKE,” Proceedings of the 5th Conference on Innovations in Theoretical Computer Science, 2014, pp. 1–12.",
++      "catalogTitleAtCheck": "Lattice-Based FHE as Secure as PKE",
++      "catalogYearAtCheck": 2013,
++      "checkedUtc": "2026-12-23",
++      "catalogIdentityStatus": "DOI, title and first author Zvika Brakerski matched the Master Catalog row. The row gives 2013, the year of its ePrint report (2013/541); OpenAlex gives 2014 for this DOI, the ITCS 2014 proceedings, so the citation says 2014. The note follows the OpenAlex abstract."
++    },
++    {
++      "doi": "10.1515/jmc-2015-0016",
++      "title": "On the concrete hardness of Learning with Errors",
++      "authors": [
++        "Martin R. Albrecht",
++        "Rachel Player",
++        "Sam Scott"
++      ],
++      "year": 2015,
++      "venue": "Journal of Mathematical Cryptology",
++      "volume": "9",
++      "issue": "3",
++      "pages": "169–203",
++      "officialSource": "https://doi.org/10.1515/jmc-2015-0016",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1515/jmc-2015-0016",
++      "catalogId": "EP2015-0046",
++      "sourcePaperId": "EP2015-0046",
++      "displayCitation": "Martin R. Albrecht, Rachel Player and Sam Scott, “On the Concrete Hardness of Learning with Errors,” Journal of Mathematical Cryptology, vol. 9, no. 3, 2015, pp. 169–203.",
++      "catalogTitleAtCheck": "On the concrete hardness of Learning with Errors",
++      "catalogYearAtCheck": 2015,
++      "checkedUtc": "2026-12-23",
++      "catalogIdentityStatus": "DOI, title, year 2015 and first author Martin R. Albrecht matched the Master Catalog row. The note follows the OpenAlex abstract."
+     }
+   ],
+   "otherReferences": [
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index bcfb246..ee05322 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -469,7 +469,7 @@ export async function boot(page: Page): Promise<void> {
+   await expect(page.locator('#policy-second')).toBeDisabled();
+   await expect(page.locator('#decrypt-force')).toBeDisabled();
+   await expect(page.locator('#student-code')).toBeVisible();
+-  await expect(page.locator('#lecture-reading li')).toHaveCount(5);
++  await expect(page.locator('#further-reading li')).toHaveCount(8);
+   await expect(page.locator('details.disclose[open]')).toHaveCount(0);
+ 
+   await settle(page);
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 71d2e3b..95991c2 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -6,16 +6,19 @@ const EXPECTED = [
+   'https://doi.org/10.1007/978-3-642-13190-5_28',
+   'https://doi.org/10.1007/978-3-642-29011-4_41',
+   'https://doi.org/10.1145/1374376.1374407',
++  'https://doi.org/10.1007/11761679_17',
++  'https://doi.org/10.1145/2554797.2554799',
+   'https://eprint.iacr.org/2013/337',
++  'https://doi.org/10.1515/jmc-2015-0016',
+ ] as const;
+ 
+ test('Further reading is visible outside main with pinned sources and matching link text', async ({ page }) => {
+   await page.goto('.');
+-  const section = page.locator('#lecture-reading');
++  const section = page.locator('#further-reading');
+   await expect(section).toBeVisible();
+-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
++  await expect(page.locator('main #further-reading')).toHaveCount(0);
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+-  await expect(section.locator('li')).toHaveCount(5);
++  await expect(section.locator('li')).toHaveCount(8);
+   expect(
+     await section.locator('li > a').evaluateAll((links) => links.map((l) => (l as HTMLAnchorElement).href)),
+   ).toEqual(EXPECTED);
+diff --git a/index.html b/index.html
+index a46a3bf..fccc089 100644
+--- a/index.html
++++ b/index.html
+@@ -201,17 +201,40 @@
+         <noscript><p>This lab runs lattice arithmetic in the browser, so it needs JavaScript.</p></noscript>
+       </main>
+ 
+-      <section id="lecture-reading" class="reading-shell reading-section" aria-labelledby="lecture-reading-title"></section>
++      <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Attributes become matrices, One gate at a time, Build a policy circuit, Decrypt, Pick your own circuit, and collude, The depth budget, Two papers, two conventions, What this is not, Challenge.</strong> Dan Boneh, Craig Gentry, Sergey Gorbunov, Shai Halevi, Valeria Nikolaenko, Gil Segev, Vinod Vaikuntanathan and Dhinakaran Vinayagamurthy, “Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits,” Lecture Notes in Computer Science, 2014, pp. 533–556. <a href="https://doi.org/10.1007/978-3-642-55220-5_30" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-55220-5_30</a>. Attributes become matrices: Section 4.4 gives Enc: the matrix H, the error e built from e0 and the ±1 matrices S_i, and why the S_i are there. One gate at a time: Section 4.2, equations (5) to (10), give Eval_pk and Eval_ct for weighted sums and products; note which input’s ciphertext is multiplied by R_j. Build a policy circuit: Section 4.4’s Keygen samples R_f with (A | B_f) R_f = D; Lemma 2.8 part 1 names that sampler SampleRight. Decrypt: Section 4.4’s Dec outputs ⊥ when f(x) ≠ 0 and otherwise rounds c_out − R_fᵀ(c_in | c_f). Pick your own circuit, and collude: Section 1.1 explains why a key for the public key 0 alone would be completely insecure, and how binding the key to B_f fixes it. The depth budget: Section 1.1 and Lemmas 4.4 and 4.5 give the noise growth per gate and the requirement on q/B as a function of depth. Two papers, two conventions: Section 1 compares key sizes: one 2m × m matrix, O(d²) in the depth, against O(d²s) for earlier circuit ABE. What this is not: Theorem 4.8 is the selective-security statement this lab does not re-prove. Challenge: Equation (10)’s product rule is why the order of a gate’s inputs changes the noise, and so whether a parity circuit decrypts.</li>
++      <li><strong>Build a policy circuit.</strong> Shweta Agrawal, Dan Boneh and Xavier Boyen, “Efficient Lattice (H)IBE in the Standard Model,” Lecture Notes in Computer Science, 2010, pp. 553–572. <a href="https://doi.org/10.1007/978-3-642-13190-5_28" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-13190-5_28</a>. Build a policy circuit: Sections 4.1 and 4.2 define SampleLeft and SampleRight; their SampleLeft uses the trapdoor of the left block, the operation BGG+14 call SampleRight.</li>
++      <li><strong>Build a policy circuit.</strong> Daniele Micciancio and Chris Peikert, “Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller,” Lecture Notes in Computer Science, 2012, pp. 700–718. <a href="https://doi.org/10.1007/978-3-642-29011-4_41" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-29011-4_41</a>. Build a policy circuit: Sections 4 and 5 give the gadget G, the trapdoor A = [Abar | G − Abar R], and preimage sampling with a perturbation.</li>
++      <li><strong>Build a policy circuit.</strong> Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing, 2008, pp. 197–206. <a href="https://doi.org/10.1145/1374376.1374407" target="_blank" rel="noopener noreferrer">doi:10.1145/1374376.1374407</a>. Build a policy circuit: The abstract and introduction: the Gaussian sampler’s output distribution is oblivious to the particular basis it was given, the property that stops sampled keys from revealing the trapdoor.</li>
++      <li><strong>Build a policy circuit.</strong> Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288. <a href="https://doi.org/10.1007/11761679_17" target="_blank" rel="noopener noreferrer">doi:10.1007/11761679_17</a>. Build a policy circuit: Cryptanalysis of the GGH and NTRU signature schemes by learning a parallelepiped, as its title says; read it beside this exhibit’s second key, whose text warns that a deterministic inversion of the trapdoor would give the same key every time and leak the trapdoor, and beside the Gentry, Peikert and Vaikuntanathan entry above, whose sampler’s output does not depend on the basis it was given.</li>
++      <li><strong>The depth budget, Challenge.</strong> Zvika Brakerski and Vinod Vaikuntanathan, “Lattice-Based FHE as Secure as PKE,” Proceedings of the 5th Conference on Innovations in Theoretical Computer Science, 2014, pp. 1–12. <a href="https://doi.org/10.1145/2554797.2554799" target="_blank" rel="noopener noreferrer">doi:10.1145/2554797.2554799</a>. The depth budget: Bases leveled fully homomorphic encryption on essentially the lattice hardness that ordinary lattice public-key encryption needs, using noise-bounded sequential evaluation of high fan-in operations, circuit sequentialization with Barrington’s theorem and dimension-modulus reduction; read it after this exhibit’s ladder, where the order in which wires enter each product, not the depth alone, decides whether the noise passes q/4. Challenge: The paper arranges whole computations so that their noise stays bounded; the Challenge asks the same of a four-input parity circuit.</li>
++      <li><strong>Two papers, two conventions.</strong> Sergey Gorbunov, Vinod Vaikuntanathan and Hoeteck Wee, “Attribute-Based Encryption for Circuits,” IACR Cryptology ePrint Archive, Report 2013/337, 2013. <a href="https://eprint.iacr.org/2013/337" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Two papers, two conventions: The first ABE for all polynomial-size circuits; keys decrypt when P(ind) = 1. Published at STOC 2013 (doi:10.1145/2488608.2488677) and in J. ACM in 2015 (doi:10.1145/2824233); this note was written from the ePrint copy.</li>
++      <li><strong>What this is not.</strong> Martin R. Albrecht, Rachel Player and Sam Scott, “On the Concrete Hardness of Learning with Errors,” Journal of Mathematical Cryptology, vol. 9, no. 3, 2015, pp. 169–203. <a href="https://doi.org/10.1515/jmc-2015-0016" target="_blank" rel="noopener noreferrer">doi:10.1515/jmc-2015-0016</a>. What this is not: Collects the known algorithms for solving LWE and the resources each needs, reviews lattice reduction, and gives concrete estimates for families of LWE instances, with a Sage module for computing them: the kind of security estimate this lab’s toy parameters (n = 4, q = 2^26) do not have.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++      <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-attribute-gate/">Attribute Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-predicate-gate/">Predicate Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-ibe/">Lattice IBE</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/">GGH Trapdoor</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-function-key/">Function Key</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+       <footer class="scripture-footer">
+-        <p class="footer-links">
+-          Related demos:
+-          <a href="https://systemslibrarian.github.io/crypto-lab-attribute-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-attribute-gate</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-predicate-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-predicate-gate</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-lattice-ibe/" target="_blank" rel="noopener noreferrer">crypto-lab-lattice-ibe</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/" target="_blank" rel="noopener noreferrer">crypto-lab-ggh-trapdoor</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-function-key/" target="_blank" rel="noopener noreferrer">crypto-lab-function-key</a>
+-        </p>
+         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+       </footer>
+     </div>
+diff --git a/package.json b/package.json
+index de1c5a9..e2cd5ed 100644
+--- a/package.json
++++ b/package.json
+@@ -6,7 +6,7 @@
+   "description": "Key-policy ABE for circuits (BGG+14 key-homomorphic LWE, MP12 gadget trapdoors) at toy parameters.",
+   "scripts": {
+     "dev": "vite",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
+     "preview": "vite preview",
+     "test": "vitest run",
+     "test:watch": "vitest",
+@@ -16,7 +16,9 @@
+     "test:mutations": "node scripts/mutations.mjs",
+     "test:python": "cd python && python3 -m unittest discover -s tests",
+     "fixtures:update": "UPDATE_FIXTURES=1 vitest run src/fixtures.test.ts",
+-    "sweep": "SWEEP=1 vitest run src/sweep.test.ts --reporter=verbose"
++    "sweep": "SWEEP=1 vitest run src/sweep.test.ts --reporter=verbose",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check"
+   },
+   "devDependencies": {
+     "@axe-core/playwright": "^4.13.0",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index 1cf4745..ad8cb61 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -39,7 +39,6 @@ import { secureRandom } from './lwe/rand';
+ import { openRecord, sealRecord } from './record';
+ import { byId, errorNote, esc, kv, ms, retiredNote, verdict } from './ui/dom';
+ import { mountCircuitChallenge } from './student-challenge';
+-import { readingSectionMarkup } from './reading';
+ 
+ const rng = secureRandom;
+ 
+@@ -779,7 +778,6 @@ function mount(): void {
+     byId<HTMLButtonElement>('decrypt-force').disabled = true;
+   };
+ 
+-  byId('lecture-reading').innerHTML = readingSectionMarkup();
+   mountCircuitChallenge(byId('challenge'));
+ }
+ 
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..f5ad488
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,69 @@
++[
++  {
++    "label": "Attributes become matrices, One gate at a time, Build a policy circuit, Decrypt, Pick your own circuit, and collude, The depth budget, Two papers, two conventions, What this is not, Challenge",
++    "citation": "Dan Boneh, Craig Gentry, Sergey Gorbunov, Shai Halevi, Valeria Nikolaenko, Gil Segev, Vinod Vaikuntanathan and Dhinakaran Vinayagamurthy, “Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits,” Lecture Notes in Computer Science, 2014, pp. 533–556.",
++    "doi": "10.1007/978-3-642-55220-5_30",
++    "catalogId": "CL635",
++    "checkedUtc": "2026-12-17",
++    "note": "Attributes become matrices: Section 4.4 gives Enc: the matrix H, the error e built from e0 and the ±1 matrices S_i, and why the S_i are there. One gate at a time: Section 4.2, equations (5) to (10), give Eval_pk and Eval_ct for weighted sums and products; note which input’s ciphertext is multiplied by R_j. Build a policy circuit: Section 4.4’s Keygen samples R_f with (A | B_f) R_f = D; Lemma 2.8 part 1 names that sampler SampleRight. Decrypt: Section 4.4’s Dec outputs ⊥ when f(x) ≠ 0 and otherwise rounds c_out − R_fᵀ(c_in | c_f). Pick your own circuit, and collude: Section 1.1 explains why a key for the public key 0 alone would be completely insecure, and how binding the key to B_f fixes it. The depth budget: Section 1.1 and Lemmas 4.4 and 4.5 give the noise growth per gate and the requirement on q/B as a function of depth. Two papers, two conventions: Section 1 compares key sizes: one 2m × m matrix, O(d²) in the depth, against O(d²s) for earlier circuit ABE. What this is not: Theorem 4.8 is the selective-security statement this lab does not re-prove. Challenge: Equation (10)’s product rule is why the order of a gate’s inputs changes the noise, and so whether a parity circuit decrypts."
++  },
++  {
++    "label": "Build a policy circuit",
++    "citation": "Shweta Agrawal, Dan Boneh and Xavier Boyen, “Efficient Lattice (H)IBE in the Standard Model,” Lecture Notes in Computer Science, 2010, pp. 553–572.",
++    "doi": "10.1007/978-3-642-13190-5_28",
++    "catalogId": "CL15494",
++    "checkedUtc": "2026-12-17",
++    "note": "Build a policy circuit: Sections 4.1 and 4.2 define SampleLeft and SampleRight; their SampleLeft uses the trapdoor of the left block, the operation BGG+14 call SampleRight."
++  },
++  {
++    "label": "Build a policy circuit",
++    "citation": "Daniele Micciancio and Chris Peikert, “Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller,” Lecture Notes in Computer Science, 2012, pp. 700–718.",
++    "doi": "10.1007/978-3-642-29011-4_41",
++    "catalogId": "CL9906",
++    "checkedUtc": "2026-12-17",
++    "note": "Build a policy circuit: Sections 4 and 5 give the gadget G, the trapdoor A = [Abar | G − Abar R], and preimage sampling with a perturbation."
++  },
++  {
++    "label": "Build a policy circuit",
++    "citation": "Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing, 2008, pp. 197–206.",
++    "doi": "10.1145/1374376.1374407",
++    "catalogId": "CL10320",
++    "checkedUtc": "2026-12-17",
++    "note": "Build a policy circuit: The abstract and introduction: the Gaussian sampler’s output distribution is oblivious to the particular basis it was given, the property that stops sampled keys from revealing the trapdoor."
++  },
++  {
++    "label": "Build a policy circuit",
++    "citation": "Phong Q. Nguyen and Oded Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures,” Lecture Notes in Computer Science, 2006, pp. 271–288.",
++    "doi": "10.1007/11761679_17",
++    "catalogId": "CL15464",
++    "checkedUtc": "2026-12-23",
++    "note": "Build a policy circuit: Cryptanalysis of the GGH and NTRU signature schemes by learning a parallelepiped, as its title says; read it beside this exhibit’s second key, whose text warns that a deterministic inversion of the trapdoor would give the same key every time and leak the trapdoor, and beside the Gentry, Peikert and Vaikuntanathan entry above, whose sampler’s output does not depend on the basis it was given."
++  },
++  {
++    "label": "The depth budget, Challenge",
++    "citation": "Zvika Brakerski and Vinod Vaikuntanathan, “Lattice-Based FHE as Secure as PKE,” Proceedings of the 5th Conference on Innovations in Theoretical Computer Science, 2014, pp. 1–12.",
++    "doi": "10.1145/2554797.2554799",
++    "catalogId": "EP2013-0541",
++    "checkedUtc": "2026-12-23",
++    "note": "The depth budget: Bases leveled fully homomorphic encryption on essentially the lattice hardness that ordinary lattice public-key encryption needs, using noise-bounded sequential evaluation of high fan-in operations, circuit sequentialization with Barrington’s theorem and dimension-modulus reduction; read it after this exhibit’s ladder, where the order in which wires enter each product, not the depth alone, decides whether the noise passes q/4. Challenge: The paper arranges whole computations so that their noise stays bounded; the Challenge asks the same of a four-input parity circuit."
++  },
++  {
++    "label": "Two papers, two conventions",
++    "citation": "Sergey Gorbunov, Vinod Vaikuntanathan and Hoeteck Wee, “Attribute-Based Encryption for Circuits,” IACR Cryptology ePrint Archive, Report 2013/337, 2013.",
++    "doi": null,
++    "officialSource": "https://eprint.iacr.org/2013/337",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "The selected archive edition is cited by report number. Related conference and journal DOIs identify their own editions.",
++    "catalogId": "EP2013-0337",
++    "checkedUtc": "2026-12-17",
++    "note": "Two papers, two conventions: The first ABE for all polynomial-size circuits; keys decrypt when P(ind) = 1. Published at STOC 2013 (doi:10.1145/2488608.2488677) and in J. ACM in 2015 (doi:10.1145/2824233); this note was written from the ePrint copy."
++  },
++  {
++    "label": "What this is not",
++    "citation": "Martin R. Albrecht, Rachel Player and Sam Scott, “On the Concrete Hardness of Learning with Errors,” Journal of Mathematical Cryptology, vol. 9, no. 3, 2015, pp. 169–203.",
++    "doi": "10.1515/jmc-2015-0016",
++    "catalogId": "EP2015-0046",
++    "checkedUtc": "2026-12-23",
++    "note": "What this is not: Collects the known algorithms for solving LWE and the resources each needs, reviews lattice reduction, and gives concrete estimates for families of LWE instances, with a Sage module for computing them: the kind of security estimate this lab’s toy parameters (n = 4, q = 2^26) do not have."
++  }
++]
+diff --git a/src/reading.ts b/src/reading.ts
+deleted file mode 100644
+index 2c12fac..0000000
+--- a/src/reading.ts
++++ /dev/null
+@@ -1,105 +0,0 @@
+-import {
+-  renderReadingSection,
+-  withReadingNotes,
+-  type ReadingData,
+-  type StudentExerciseCard,
+-} from 'crypto-lab-hidden-bit/experiments';
+-
+-/** Relevant sections were read from the Master Catalog copies before these
+- * notes were written. DOI metadata (title, ordered authors, venue, pages,
+- * year) was checked against Crossref on 17 December 2026. GVW13 is cited in
+- * the ePrint version that was read; its STOC 2013 and J. ACM 2015 DOIs are
+- * named in its note. */
+-export const READING_DATA = {
+-  papers: {
+-    bgg14: {
+-      doi: '10.1007/978-3-642-55220-5_30',
+-      cite: 'Dan Boneh, Craig Gentry, Sergey Gorbunov, Shai Halevi, Valeria Nikolaenko, Gil Segev, Vinod Vaikuntanathan and Dhinakaran Vinayagamurthy, “Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits,” Lecture Notes in Computer Science, 2014, pp. 533–556',
+-      short: 'Boneh et al. (2014)',
+-      library: 'CL635',
+-      checkedUtc: '2026-12-17',
+-    },
+-    gvw13: {
+-      url: 'https://eprint.iacr.org/2013/337',
+-      cite: 'Sergey Gorbunov, Vinod Vaikuntanathan and Hoeteck Wee, “Attribute-Based Encryption for Circuits,” IACR Cryptology ePrint Archive, Report 2013/337, 2013',
+-      short: 'Gorbunov, Vaikuntanathan and Wee (2013)',
+-      library: 'EP2013-0337',
+-      checkedUtc: '2026-12-17',
+-    },
+-    mp12: {
+-      doi: '10.1007/978-3-642-29011-4_41',
+-      cite: 'Daniele Micciancio and Chris Peikert, “Trapdoors for Lattices: Simpler, Tighter, Faster, Smaller,” Lecture Notes in Computer Science, 2012, pp. 700–718',
+-      short: 'Micciancio and Peikert (2012)',
+-      library: 'CL9906',
+-      checkedUtc: '2026-12-17',
+-    },
+-    gpv08: {
+-      doi: '10.1145/1374376.1374407',
+-      cite: 'Craig Gentry, Chris Peikert and Vinod Vaikuntanathan, “Trapdoors for Hard Lattices and New Cryptographic Constructions,” Proceedings of the 40th Annual ACM Symposium on Theory of Computing, 2008, pp. 197–206',
+-      short: 'Gentry, Peikert and Vaikuntanathan (2008)',
+-      library: 'CL10320',
+-      checkedUtc: '2026-12-17',
+-    },
+-    abb10: {
+-      doi: '10.1007/978-3-642-13190-5_28',
+-      cite: 'Shweta Agrawal, Dan Boneh and Xavier Boyen, “Efficient Lattice (H)IBE in the Standard Model,” Lecture Notes in Computer Science, 2010, pp. 553–572',
+-      short: 'Agrawal, Boneh and Boyen (2010)',
+-      library: 'CL15494',
+-      checkedUtc: '2026-12-17',
+-    },
+-  },
+-  exhibits: {
+-    attributes: [
+-      { paper: 'bgg14', why: 'Section 4.4 gives Enc: the matrix H, the error e built from e0 and the ±1 matrices S_i, and why the S_i are there.' },
+-    ],
+-    gate: [
+-      { paper: 'bgg14', why: 'Section 4.2, equations (5) to (10), give Eval_pk and Eval_ct for weighted sums and products; note which input’s ciphertext is multiplied by R_j.' },
+-    ],
+-    policy: [
+-      { paper: 'bgg14', why: 'Section 4.4’s Keygen samples R_f with (A | B_f) R_f = D; Lemma 2.8 part 1 names that sampler SampleRight.' },
+-      { paper: 'abb10', why: 'Sections 4.1 and 4.2 define SampleLeft and SampleRight; their SampleLeft uses the trapdoor of the left block, the operation BGG+14 call SampleRight.' },
+-      { paper: 'mp12', why: 'Sections 4 and 5 give the gadget G, the trapdoor A = [Abar | G − Abar R], and preimage sampling with a perturbation.' },
+-      { paper: 'gpv08', why: 'The abstract and introduction: the Gaussian sampler’s output distribution is oblivious to the particular basis it was given, the property that stops sampled keys from revealing the trapdoor.' },
+-    ],
+-    decrypt: [
+-      { paper: 'bgg14', why: 'Section 4.4’s Dec outputs ⊥ when f(x) ≠ 0 and otherwise rounds c_out − R_fᵀ(c_in | c_f).' },
+-    ],
+-    binding: [
+-      { paper: 'bgg14', why: 'Section 1.1 explains why a key for the public key 0 alone would be completely insecure, and how binding the key to B_f fixes it.' },
+-    ],
+-    depth: [
+-      { paper: 'bgg14', why: 'Section 1.1 and Lemmas 4.4 and 4.5 give the noise growth per gate and the requirement on q/B as a function of depth.' },
+-    ],
+-    context: [
+-      { paper: 'gvw13', why: 'The first ABE for all polynomial-size circuits; keys decrypt when P(ind) = 1. Published at STOC 2013 (doi:10.1145/2488608.2488677) and in J. ACM in 2015 (doi:10.1145/2824233); this note was written from the ePrint copy.' },
+-      { paper: 'bgg14', why: 'Section 1 compares key sizes: one 2m × m matrix, O(d²) in the depth, against O(d²s) for earlier circuit ABE.' },
+-    ],
+-    honesty: [
+-      { paper: 'bgg14', why: 'Theorem 4.8 is the selective-security statement this lab does not re-prove.' },
+-    ],
+-    challenge: [
+-      { paper: 'bgg14', why: 'Equation (10)’s product rule is why the order of a gate’s inputs changes the noise, and so whether a parity circuit decrypts.' },
+-    ],
+-  },
+-  labels: {
+-    attributes: 'Attributes become matrices',
+-    gate: 'One gate at a time',
+-    policy: 'Build a policy circuit',
+-    decrypt: 'Decrypt',
+-    binding: 'Pick your own circuit, and collude',
+-    depth: 'The depth budget',
+-    context: 'Two papers, two conventions',
+-    honesty: 'What this is not',
+-    challenge: 'Challenge',
+-  },
+-} as const satisfies ReadingData;
+-
+-export const READING_ORDER = ['attributes', 'gate', 'policy', 'decrypt', 'binding', 'depth', 'context', 'honesty', 'challenge'] as const;
+-
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
+-}
+-
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA, { exhibitOrder: [...READING_ORDER] });
+-}
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..613329f
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,22 @@
++[
++  {
++    "id": "attribute-gate",
++    "title": "Attribute Gate"
++  },
++  {
++    "id": "predicate-gate",
++    "title": "Predicate Gate"
++  },
++  {
++    "id": "lattice-ibe",
++    "title": "Lattice IBE"
++  },
++  {
++    "id": "ggh-trapdoor",
++    "title": "GGH Trapdoor"
++  },
++  {
++    "id": "function-key",
++    "title": "Function Key"
++  }
++]
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 8adb60f..08cb33e 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -5,7 +5,6 @@ import starter from '../python/starters/build.py?raw';
+ import solution from '../python/solutions/tree.py?raw';
+ import type { BoolGate } from './abe/circuit';
+ import { MAX_GATES, createParityChallenge } from './challenge/parity-build';
+-import { withReading } from './reading';
+ 
+ export const PYTHON_STARTER = starter;
+ export const PYTHON_SOLUTION = solution;
+@@ -21,12 +20,19 @@ const exercise: StudentExercise<BoolGate[]> = {
+     explanation:
+       'Each trial runs a fresh BGG+14 setup, issues a real key for your circuit and decrypts a fresh message under all 16 attribute vectors. Success means exactly the 8 odd-parity vectors decrypted, bit for bit.',
+   },
+-  card: withReading('challenge', {
++  card: {
+     construction: 'BGG+14 key-policy ABE at toy parameters (n = 4, m = 112, q = 2^26), MP12 trapdoors, the same code as the live lab.',
+     game: 'Write a circuit for odd parity of four attributes. The checker issues a real key for f = 1 − P and decrypts under every attribute vector.',
+     budget: 'No oracle calls. One fresh setup, one key and 16 encryptions per trial.',
+     predict: 'The starter computes the right function and should still lose every trial; the balanced tree should win every trial.',
+-  }),
++    // The card's reading note and link, as the shared withReadingNotes helper wrote them
++    // before the Further reading list moved to src/reading.json (BGG+14 is listed there
++    // for the Challenge).
++    notes: [
++      'Read: Dan Boneh, Craig Gentry, Sergey Gorbunov, Shai Halevi, Valeria Nikolaenko, Gil Segev, Vinod Vaikuntanathan and Dhinakaran Vinayagamurthy, “Fully Key-Homomorphic Encryption, Arithmetic Circuit ABE and Compact Garbled Circuits,” Lecture Notes in Computer Science, 2014, pp. 533–556. Equation (10)’s product rule is why the order of a gate’s inputs changes the noise, and so whether a parity circuit decrypts.',
++    ],
++    links: [{ href: 'https://doi.org/10.1007/978-3-642-55220-5_30', label: 'Boneh et al. (2014), via its DOI' }],
++  },
+   starter: 'function build_input() { return new Uint8Array([3, 0, 1, 3, 2, 4, 3, 3, 5]); }',
+   python: {
+     starter,
+-- 
+2.43.0
+
+
+From 098a24b20c2f8aabe70ecd822ba539b48df8fb4e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:54:39 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: hero, Challenge callout, then the exhibit strip. The old table of
+contents (nav.toc, two columns of links) becomes the shared jump menu:
+nav.exhibit-strip with one a.exhibit-strip-item per exhibit, numbered
+01 to 08 in an aria-hidden span, Challenge 09 last, same targets
+(#ex-attributes ... #ex-honesty, #challenge) and titles. One row of nine
+equal cells on a desktop, two columns on a phone with Challenge taking
+the last row; cell lines in --control-border. src/ui/exhibit-strip.ts
+marks the exhibit being read with aria-current (the accent underline).
+#challenge gets scroll-margin-top so a strip link lands the Challenge
+shell under the sticky top bar (the exhibits already had it). On a
+phone the hero's text block no longer keeps its 22rem flex basis as a
+height (the model's rule), which left a blank gap above "Why it
+matters". The .toc CSS is gone.
+
+Bottom: Further reading, Related demos and the verse use the standard
+CSS in #app's column after <main>; the Related demos heading and links
+and the footer paragraph carry #app so the page's #app h2, #app a and
+#app p rules do not override them. The old .reading-section,
+.reading-list, .reading-refs, .reading-why, footer and .footer-links
+rules are removed.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs); reading:check
+passes with 8 entries and 5 labs.
+
+Tests changed: none. No unit or browser test names .toc, its links,
+the footer links or the old reading classes; the reading tests were
+pointed at #further-reading in the papers commit, and
+e2e/challenge.spec.ts's .cl-hero + .challenge-callout still holds.
+
+Checks: npm run reading:check; npm run build; npm test (76 passed, 1
+skipped); align.cjs ok at 1280 and 380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ index.html              |  22 +++---
+ src/main.ts             |   2 +
+ src/styles.css          | 153 +++++++++++++++++++++++++---------------
+ src/ui/exhibit-strip.ts |  33 +++++++++
+ 4 files changed, 144 insertions(+), 66 deletions(-)
+ create mode 100644 src/ui/exhibit-strip.ts
+
+diff --git a/index.html b/index.html
+index fccc089..7c7618b 100644
+--- a/index.html
++++ b/index.html
+@@ -183,17 +183,17 @@
+         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+       </aside>
+ 
+-      <nav class="toc" aria-label="Exhibits">
+-        <ol>
+-          <li><a href="#ex-attributes">Attributes become matrices</a></li>
+-          <li><a href="#ex-gate">One gate at a time</a></li>
+-          <li><a href="#ex-policy">Build a policy circuit</a></li>
+-          <li><a href="#ex-decrypt">Decrypt</a></li>
+-          <li><a href="#ex-binding">Pick your own circuit, and collude</a></li>
+-          <li><a href="#ex-depth">The depth budget</a></li>
+-          <li><a href="#ex-context">Two papers, two conventions</a></li>
+-          <li><a href="#ex-honesty">What this is not</a></li>
+-          <li><a href="#challenge">Challenge</a></li>
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#ex-attributes"><span class="exhibit-strip-num" aria-hidden="true">01</span> Attributes become matrices</a></li>
++          <li><a class="exhibit-strip-item" href="#ex-gate"><span class="exhibit-strip-num" aria-hidden="true">02</span> One gate at a time</a></li>
++          <li><a class="exhibit-strip-item" href="#ex-policy"><span class="exhibit-strip-num" aria-hidden="true">03</span> Build a policy circuit</a></li>
++          <li><a class="exhibit-strip-item" href="#ex-decrypt"><span class="exhibit-strip-num" aria-hidden="true">04</span> Decrypt</a></li>
++          <li><a class="exhibit-strip-item" href="#ex-binding"><span class="exhibit-strip-num" aria-hidden="true">05</span> Pick your own circuit, and collude</a></li>
++          <li><a class="exhibit-strip-item" href="#ex-depth"><span class="exhibit-strip-num" aria-hidden="true">06</span> The depth budget</a></li>
++          <li><a class="exhibit-strip-item" href="#ex-context"><span class="exhibit-strip-num" aria-hidden="true">07</span> Two papers, two conventions</a></li>
++          <li><a class="exhibit-strip-item" href="#ex-honesty"><span class="exhibit-strip-num" aria-hidden="true">08</span> What this is not</a></li>
++          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">09</span> Challenge</a></li>
+         </ol>
+       </nav>
+ 
+diff --git a/src/main.ts b/src/main.ts
+index ad8cb61..df7c21c 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -39,6 +39,7 @@ import { secureRandom } from './lwe/rand';
+ import { openRecord, sealRecord } from './record';
+ import { byId, errorNote, esc, kv, ms, retiredNote, verdict } from './ui/dom';
+ import { mountCircuitChallenge } from './student-challenge';
++import { mountExhibitStrip } from './ui/exhibit-strip';
+ 
+ const rng = secureRandom;
+ 
+@@ -779,6 +780,7 @@ function mount(): void {
+   };
+ 
+   mountCircuitChallenge(byId('challenge'));
++  mountExhibitStrip();
+ }
+ 
+ mount();
+diff --git a/src/styles.css b/src/styles.css
+index b7ac932..f9bcd76 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -180,24 +180,62 @@ body {
+   font-weight: 700;
+ }
+ 
+-/* ---------- table of contents ---------- */
++/* ---------- exhibit strip ---------- */
+ 
+-.toc {
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  background-color: var(--surface);
+-  padding: 0.6rem 1rem;
+-  margin: 0 0 1.25rem;
++/*
++ * The exhibit strip: a jump menu to every exhibit, Challenge last, in the
++ * shared crypto-lab look (one row of equal cells on a desktop, two columns on
++ * a phone, the exhibit being read underlined in the accent). --strip-line is
++ * the control-border token, which clears 3:1 against every surface. Each cell
++ * draws its own top and left line; the list draws the right and bottom edge,
++ * so every cell keeps a 3:1 edge. The cell rules carry #app so the base
++ * `#app a` link colour and underline do not override them.
++ */
++.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-
+-.toc ol {
++.exhibit-strip > ol > li { display: flex; }
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
+   margin: 0;
+-  padding-left: 1.4rem;
+-  columns: 2 16rem;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
+ }
+-
+-.toc li {
+-  margin: 0.15rem 0;
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent-live) 8%, var(--surface)); }
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-live); outline-offset: -2px; }
++#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent-live); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+ 
+ /* ---------- exhibits ---------- */
+@@ -529,7 +567,7 @@ details.disclose > summary {
+   font-weight: 600;
+ }
+ 
+-/* ---------- Challenge and reading ---------- */
++/* ---------- Challenge ---------- */
+ 
+ .challenge-shell {
+   padding: 1rem;
+@@ -544,51 +582,50 @@ details.disclose > summary {
+   border-radius: var(--radius);
+ }
+ 
+-.reading-section {
+-  margin: 1.5rem 0;
+-  padding: 1.25rem;
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  background-color: var(--surface);
++/* A strip link lands the Challenge just under the sticky top bar, with its
++ * shell's top edge (1rem above #challenge) in view. */
++#challenge {
++  scroll-margin-top: 5.5rem;
+ }
+ 
+-.reading-section h2 {
+-  margin-top: 0;
+-}
++/* ---------- the end of the page ---------- */
+ 
+-.reading-list {
+-  display: grid;
+-  gap: 1rem;
+-  padding-left: 1.35rem;
+-}
+-
+-.reading-refs {
+-  display: block;
++/*
++ * Further reading, Related demos and the verse, in #app's column after
++ * <main>. Rules that meet a base `#app p`, `#app h2` or `#app a` rule carry
++ * #app (or come after it) so the shared look wins.
++ */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
++}
++#further-reading h2,
++#app .related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++#app .related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
+   color: var(--accent-live);
+-  font-weight: 700;
++  text-decoration: none;
+ }
+-
+-.reading-why {
+-  margin: 0.35rem 0 0;
+-  color: var(--text-dim);
+-}
+-
+-/* ---------- footer ---------- */
+-
+-.scripture-footer {
+-  border-top: 1px solid var(--border);
+-  margin-top: 2rem;
+-  padding-top: 1rem;
+-  color: var(--text-dim);
+-  font-size: 0.9rem;
+-}
+-
+-.scripture-footer p {
+-  margin: 0 0 0.5rem;
+-}
+-
+-.footer-links a {
+-  color: var(--text-dim);
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible { border-color: var(--accent-live); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++#app .scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+ 
+ @media (prefers-reduced-motion: reduce) {
+@@ -603,6 +640,12 @@ details.disclose > summary {
+     gap: 0.5rem;
+   }
+ 
++  /* In a column the 22rem basis would be a height: let the text set it. */
++  .cl-hero-main {
++    min-width: 0;
++    flex-basis: auto;
++  }
++
+   .cl-hero-why {
+     flex-basis: auto;
+     width: 100%;
+diff --git a/src/ui/exhibit-strip.ts b/src/ui/exhibit-strip.ts
+new file mode 100644
+index 0000000..4008ded
+--- /dev/null
++++ b/src/ui/exhibit-strip.ts
+@@ -0,0 +1,33 @@
++/**
++ * The exhibit strip in index.html is a jump menu: one in-page link per exhibit,
++ * Challenge last. This marks the link of the exhibit being read with
++ * aria-current="true" (the accent underline): the exhibit whose top most
++ * recently passed a line just under the sticky top bar, which is where a strip
++ * link lands it (scroll-margin-top on .exhibit and #challenge in styles.css).
++ */
++export function mountExhibitStrip(root: ParentNode = document): void {
++  const links = Array.from(
++    root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item[href^="#"]'),
++  );
++  if (links.length === 0) return;
++
++  const update = (): void => {
++    const bar = document.querySelector('.cl-topbar');
++    const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
++    let current: HTMLAnchorElement | null = null;
++    for (const link of links) {
++      const target = document.getElementById(link.hash.slice(1));
++      if (target && target.getBoundingClientRect().top <= line) current = link;
++    }
++    for (const link of links) {
++      if (link === current) link.setAttribute('aria-current', 'true');
++      else link.removeAttribute('aria-current');
++    }
++  };
++
++  // Browsers fire scroll at most once per frame, so update needs no throttle.
++  window.addEventListener('scroll', update, { passive: true });
++  window.addEventListener('resize', update);
++  window.addEventListener('hashchange', update);
++  update();
++}
+-- 
+2.43.0
+

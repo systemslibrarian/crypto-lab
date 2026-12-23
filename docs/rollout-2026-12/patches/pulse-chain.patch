@@ -1,0 +1,930 @@
+From e8933cf84a4f3bde5e51bedee58d72ebdbf8ad24 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:14:17 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row; notes kept to the OpenAlex
+abstract, or to the title and the lab's own acts where OpenAlex has none):
+- 10.1007/3-540-45682-1_30 (CL15810) Boneh, Lynn, Shacham, ASIACRYPT
+  2001: the original BLS signature, the scheme behind every drand round
+  in Act 5 and the group signature of Act 6. No abstract in OpenAlex.
+- 10.1145/3548606.3560656 (CL4191) Bacho and Loss, CCS 2022: threshold
+  BLS (Boldyreva's scheme) under adaptive corruption, and why unique
+  threshold signatures suit distributed coin flipping, the uniqueness
+  Act 6 shows.
+- 10.1145/3719027.3744852 (CL10529) Nagy, Tapolcai, Seres, Ladoczki,
+  CCS 2025: attack paper, manipulating Ethereum's RANDAO beacon by
+  withholding blocks or forking out an honest proposer's, the
+  skipped-output limit the closing comparison names for NIST.
+- 10.1109/eurosp60621.2024.00020 (CL3020) Kavousi, Wang, Jovanovic,
+  EuroS&P 2024: survey of public randomness protocols and what makes
+  them publicly verifiable. Catalog year 2023 is the ePrint year.
+
+No entry removed; the four standards entries are unchanged. Order
+follows the lab: NIST format, hashes and RSA, then BLS and
+hash-to-curve, threshold BLS, the manipulation attack, the survey.
+
+Format: src/reading.json (8 entries) and the new src/related.json (Beacon
+Lock, Icy DVRF, DKG Gate and VRF Gate from the old list, plus Pairing
+Gate and PKI Chain) feed the standard scripts/reading-sync.mjs, copied
+byte for byte. index.html and README.md gain the Related demos markers
+after Further reading; the README's hand-written Related Demos section
+becomes the generated block. docs/doi-verification.json gains a record
+for each new DOI with OpenAlex as the metadata source.
+
+Tests: npm run reading:check and npm run build pass; no test pins the
+reading list, so no test changed. npm test runs once after the layout
+commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 28 +++++++++----
+ docs/doi-verification.json | 68 ++++++++++++++++++++++++++++++
+ index.html                 | 30 ++++++++++---
+ scripts/reading-sync.mjs   | 86 +++++++++++++++++++++++++++++++-------
+ src/reading.json           | 32 ++++++++++++++
+ src/related.json           |  8 ++++
+ 6 files changed, 224 insertions(+), 28 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index c9511c8..aaf26b7 100644
+--- a/README.md
++++ b/README.md
+@@ -88,13 +88,6 @@ node scripts/live-check.mjs       # ask the live beacons whether the pinned fact
+ 
+ The Playwright preview runs on port **4717**. If your machine's pre-installed Chromium differs from the pinned Playwright build, set `PW_CHROMIUM=/path/to/chrome`; CI never sets it.
+ 
+-## Related Demos
+-
+-- [crypto-lab-beacon-lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/): timelock encryption to a future drand quicknet round.
+-- [crypto-lab-icy-dvrf](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/): the same four-property split for a distributed VRF.
+-- [crypto-lab-dkg-gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/): distributed key generation, which replaces Act 6's trusted dealer.
+-- [crypto-lab-vrf-gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/): verifiable random functions.
+-
+ ## Build & Verify
+ 
+ | Suite | Count | What it checks |
+@@ -125,11 +118,30 @@ A BLS12-381 pairing in pure JavaScript takes tens of milliseconds, and Act 5 com
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **Beacon format draft.** John Kelsey, Luís T. A. N. Brandão, Rene Peralta, Harold Booth. A Reference for Randomness Beacons: Format and Protocol Version 2. NISTIR 8213, initial public draft, May 2019. [doi:10.6028/NIST.IR.8213-draft](https://doi.org/10.6028/NIST.IR.8213-draft). Draft reference for the pulse format. The lab documents differences between this draft text and its pinned deployment bytes.
+ - **SHA-256 and SHA-512.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines the SHA-256 and SHA-512 digests used by the beacon checks.
+ - **RSA signature encoding.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier.
++- **Original BLS signatures.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The paper that introduced BLS short signatures from a pairing. Every drand round in Act 5 and the group signature of Act 6 is a BLS signature on the BLS12-381 curve, checked with a pairing equation.
+ - **drand hash-to-curve.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.
++- **Threshold BLS under adaptive corruption.** Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022. [doi:10.1145/3548606.3560656](https://doi.org/10.1145/3548606.3560656). Explains why unique threshold signatures suit distributed coin flipping, and proves Boldyreva’s threshold BLS scheme unforgeable against t adaptive corruptions given a distributed key generation with a property it defines. Act 6 shows the uniqueness with a trusted dealer in place of that key generation.
++- **Manipulating a randomness beacon.** Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025. [doi:10.1145/3719027.3744852](https://doi.org/10.1145/3719027.3744852). Analyses how validators bias Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. It shows the limit the closing comparison names for NIST: the precommitment does not stop the operator from skipping a pulse.
++- **Survey of public randomness.** Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&P) 2024, pp. 216–234, 2024. [doi:10.1109/eurosp60621.2024.00020](https://doi.org/10.1109/eurosp60621.2024.00020). Systematizes protocols that generate public randomness in a distributed way, with a focus on the cryptographic tools that make the output publicly verifiable. Wider context for the closing comparison of a single-operator beacon with a threshold one.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+-The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI, edition and byline metadata, including the NISTIR draft’s Crossref discrepancies. Existing deployment findings and their review dates are unchanged.
++The page and this list share `src/reading.json`, and the related demos below share `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI, edition and byline metadata, including the NISTIR draft’s Crossref discrepancies. Existing deployment findings and their review dates are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/)
++- [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/)
++- [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/)
++- [VRF Gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/)
++- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
++- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index c011a8a..a1cc9da 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -85,6 +85,74 @@
+       "crossrefPages": null,
+       "officialSource": "https://www.rfc-editor.org/info/rfc9380",
+       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9380"
++    },
++    {
++      "doi": "10.1007/3-540-45682-1_30",
++      "title": "Short Signatures from the Weil Pairing",
++      "authors": [
++        "Dan Boneh",
++        "Ben Lynn",
++        "Hovav Shacham"
++      ],
++      "year": 2001,
++      "venue": "Advances in Cryptology — ASIACRYPT 2001",
++      "pages": "514–532",
++      "catalogId": "CL15810",
++      "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45682-1_30",
++      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row CL15810. OpenAlex has no abstract, so the note keeps to the title and to the lab's own Act 5 and Act 6. Bibliographic identity only."
++    },
++    {
++      "doi": "10.1145/3548606.3560656",
++      "title": "On the Adaptive Security of the Threshold BLS Signature Scheme",
++      "authors": [
++        "Renas Bacho",
++        "Julian Loss"
++      ],
++      "year": 2022,
++      "venue": "Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "193–207",
++      "catalogId": "CL4191",
++      "citation": "Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3548606.3560656",
++      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row CL4191. The note follows the OpenAlex abstract. Bibliographic identity only."
++    },
++    {
++      "doi": "10.1145/3719027.3744852",
++      "title": "Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon",
++      "authors": [
++        "Ábel Nagy",
++        "János Tapolcai",
++        "István András Seres",
++        "Bence Ladóczki"
++      ],
++      "year": 2025,
++      "venue": "Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "873–887",
++      "catalogId": "CL10529",
++      "citation": "Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3719027.3744852",
++      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row CL10529 (OpenAlex's raw author name is Ábel Nagy; its disambiguated display name reads András Nagy). The note follows the OpenAlex abstract. Bibliographic identity only."
++    },
++    {
++      "doi": "10.1109/eurosp60621.2024.00020",
++      "title": "SoK: Public Randomness",
++      "authors": [
++        "Alireza Kavousi",
++        "Zhipeng Wang",
++        "Philipp Jovanovic"
++      ],
++      "year": 2024,
++      "venue": "2024 IEEE 9th European Symposium on Security and Privacy (EuroS&P)",
++      "pages": "216–234",
++      "catalogId": "CL3020",
++      "citation": "Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&P) 2024, pp. 216–234, 2024.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp60621.2024.00020",
++      "catalogIdentityStatus": "Title and first author match the Master Catalog row CL3020. The catalog year 2023 is the ePrint year (2023/1121); the EuroS&P 2024 paper is the published version and OpenAlex gives 2024. The note follows the OpenAlex abstract. Bibliographic identity only."
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index 15deafc..d9c2b71 100644
+--- a/index.html
++++ b/index.html
+@@ -181,17 +181,37 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Draft and standards for the formats and verification operations used in the exhibits.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Beacon format draft.</strong> John Kelsey, Luís T. A. N. Brandão, Rene Peralta, Harold Booth. A Reference for Randomness Beacons: Format and Protocol Version 2. NISTIR 8213, initial public draft, May 2019. <a href="https://doi.org/10.6028/NIST.IR.8213-draft" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.IR.8213-draft</a>. Draft reference for the pulse format. The lab documents differences between this draft text and its pinned deployment bytes.</li>
+-      <li role="listitem"><strong>SHA-256 and SHA-512.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines the SHA-256 and SHA-512 digests used by the beacon checks.</li>
+-      <li role="listitem"><strong>RSA signature encoding.</strong> K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC8017" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8017</a>. Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier.</li>
+-      <li role="listitem"><strong>drand hash-to-curve.</strong> A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9380" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9380</a>. Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.</li>
++      <li><strong>Beacon format draft.</strong> John Kelsey, Luís T. A. N. Brandão, Rene Peralta, Harold Booth. A Reference for Randomness Beacons: Format and Protocol Version 2. NISTIR 8213, initial public draft, May 2019. <a href="https://doi.org/10.6028/NIST.IR.8213-draft" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.IR.8213-draft</a>. Draft reference for the pulse format. The lab documents differences between this draft text and its pinned deployment bytes.</li>
++      <li><strong>SHA-256 and SHA-512.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Defines the SHA-256 and SHA-512 digests used by the beacon checks.</li>
++      <li><strong>RSA signature encoding.</strong> K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC8017" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8017</a>. Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier.</li>
++      <li><strong>Original BLS signatures.</strong> Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001. <a href="https://doi.org/10.1007/3-540-45682-1_30" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45682-1_30</a>. The paper that introduced BLS short signatures from a pairing. Every drand round in Act 5 and the group signature of Act 6 is a BLS signature on the BLS12-381 curve, checked with a pairing equation.</li>
++      <li><strong>drand hash-to-curve.</strong> A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9380" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9380</a>. Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.</li>
++      <li><strong>Threshold BLS under adaptive corruption.</strong> Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022. <a href="https://doi.org/10.1145/3548606.3560656" target="_blank" rel="noopener noreferrer">doi:10.1145/3548606.3560656</a>. Explains why unique threshold signatures suit distributed coin flipping, and proves Boldyreva’s threshold BLS scheme unforgeable against t adaptive corruptions given a distributed key generation with a property it defines. Act 6 shows the uniqueness with a trusted dealer in place of that key generation.</li>
++      <li><strong>Manipulating a randomness beacon.</strong> Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025. <a href="https://doi.org/10.1145/3719027.3744852" target="_blank" rel="noopener noreferrer">doi:10.1145/3719027.3744852</a>. Analyses how validators bias Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. It shows the limit the closing comparison names for NIST: the precommitment does not stop the operator from skipping a pulse.</li>
++      <li><strong>Survey of public randomness.</strong> Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&amp;P) 2024, pp. 216–234, 2024. <a href="https://doi.org/10.1109/eurosp60621.2024.00020" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp60621.2024.00020</a>. Systematizes protocols that generate public randomness in a distributed way, with a focus on the cryptographic tools that make the output publicly verifiable. Wider context for the closing comparison of a single-operator beacon with a threshold one.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-beacon-lock/">Beacon Lock</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-icy-dvrf/">Icy DVRF</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-dkg-gate/">DKG Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-vrf-gate/">VRF Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/">Pairing Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+     <footer class="scripture-footer">
+       <p>
+         Related demos:
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index a4675df..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,28 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => `- **${r.label}.** ${citation(r)} [doi:${r.doi}](https://doi.org/${r.doi}). ${r.note}`).join('\n');
+-const items = records.map((r) => `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="https://doi.org/${escape(r.doi)}" target="_blank" rel="noopener noreferrer">doi:${escape(r.doi)}</a>. ${escape(r.note)}</li>`).join('\n');
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Draft and standards for the formats and verification operations used in the exhibits.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [['README.md', markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 943cbf8..13000f3 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -23,6 +23,14 @@
+     "checkedUtc": "2026-12-21",
+     "note": "Defines the PKCS #1 v1.5 signature encoding checked by the NIST pulse verifier."
+   },
++  {
++    "label": "Original BLS signatures",
++    "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001.",
++    "doi": "10.1007/3-540-45682-1_30",
++    "catalogId": "CL15810",
++    "checkedUtc": "2026-12-23",
++    "note": "The paper that introduced BLS short signatures from a pairing. Every drand round in Act 5 and the group signature of Act 6 is a BLS signature on the BLS12-381 curve, checked with a pairing equation."
++  },
+   {
+     "label": "drand hash-to-curve",
+     "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023.",
+@@ -30,5 +38,29 @@
+     "catalogId": "CL18903",
+     "checkedUtc": "2026-12-21",
+     "note": "Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately."
++  },
++  {
++    "label": "Threshold BLS under adaptive corruption",
++    "citation": "Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022.",
++    "doi": "10.1145/3548606.3560656",
++    "catalogId": "CL4191",
++    "checkedUtc": "2026-12-23",
++    "note": "Explains why unique threshold signatures suit distributed coin flipping, and proves Boldyreva’s threshold BLS scheme unforgeable against t adaptive corruptions given a distributed key generation with a property it defines. Act 6 shows the uniqueness with a trusted dealer in place of that key generation."
++  },
++  {
++    "label": "Manipulating a randomness beacon",
++    "citation": "Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025.",
++    "doi": "10.1145/3719027.3744852",
++    "catalogId": "CL10529",
++    "checkedUtc": "2026-12-23",
++    "note": "Analyses how validators bias Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. It shows the limit the closing comparison names for NIST: the precommitment does not stop the operator from skipping a pulse."
++  },
++  {
++    "label": "Survey of public randomness",
++    "citation": "Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&P) 2024, pp. 216–234, 2024.",
++    "doi": "10.1109/eurosp60621.2024.00020",
++    "catalogId": "CL3020",
++    "checkedUtc": "2026-12-23",
++    "note": "Systematizes protocols that generate public randomness in a distributed way, with a focus on the cryptographic tools that make the output publicly verifiable. Wider context for the closing comparison of a single-operator beacon with a threshold one."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..205ad27
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,8 @@
++[
++  { "id": "beacon-lock", "title": "Beacon Lock" },
++  { "id": "icy-dvrf", "title": "Icy DVRF" },
++  { "id": "dkg-gate", "title": "DKG Gate" },
++  { "id": "vrf-gate", "title": "VRF Gate" },
++  { "id": "pairing-gate", "title": "Pairing Gate" },
++  { "id": "pki-chain", "title": "PKI Chain" }
++]
+-- 
+2.43.0
+
+
+From 8e37d32f8498127958b714cfceba16f5bcb62247 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:19:01 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero as before, then the exhibit strip, then the exhibits (the
+lab has no Challenge, so no callout). The intro panel's "Acts" jump menu
+becomes the strip: nav.exhibit-strip "Exhibits" in index.html, an ol of
+nine links from 01 The 90-second experiment to 09 What you can and cannot
+check, with the menu's own labels and anchors and the numbers aria-hidden.
+One row from 1001 px, three rows of three from 761 to 1000 px, two
+columns on a phone (the ninth cell takes the whole row); no sideways
+scrolling. src/ui/strip.ts marks the exhibit being read with aria-current
+and the accent underline. Cell lines use --control-border.
+
+Bottom: a .page-column now holds #app and the end of the page and carries
+the width rule #app had, so Further reading, Related demos and the
+verse-only footer have the exhibits' edges (align.cjs: 112-1168 at 1280
+px, 16-364 at 380 px, verse last). The old footer's "Related demos" line
+is gone; the generated block replaces it. The standard CSS for the strip
+and the three end blocks replaces the old .actnav, .scripture-footer and
+#further-reading rules. README: the suite line and the verse move to the
+end, after Related demos.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests changed: none of the specs or unit tests selected the moved or
+removed markup (.actnav, the footer, #further-reading). e2e/gate.ts
+changes one comment only: the landmark note now names the page's three
+navs (shared actions, exhibit strip, Related demos) instead of a tablist
+wrapper. No check changed.
+
+Checks: npm run reading:check, npm run build, npm test (52 passed),
+align.cjs ok at 1280 and 380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md       |  12 ++--
+ e2e/gate.ts     |   5 +-
+ index.html      |  27 ++++----
+ src/main.ts     |   6 +-
+ src/styles.css  | 168 +++++++++++++++++++++++++++++++++++-------------
+ src/ui/intro.ts |  19 ------
+ src/ui/strip.ts |  35 ++++++++++
+ 7 files changed, 188 insertions(+), 84 deletions(-)
+ create mode 100644 src/ui/strip.ts
+
+diff --git a/README.md b/README.md
+index aaf26b7..12e5440 100644
+--- a/README.md
++++ b/README.md
+@@ -108,12 +108,6 @@ CI (`.github/workflows/`): `deploy.yml` runs unit tests and builds on supported
+ 
+ A BLS12-381 pairing in pure JavaScript takes tens of milliseconds, and Act 5 computes two per verification. Act 6 deals five G2 key shares and verifies each partial on demand. RSA verification goes through WebCrypto and is asynchronous, so Acts 2 and 4 render when their verifications resolve. The page marks `#exhibits[data-ready]` once all of them have.
+ 
+----
+-
+-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -145,3 +139,9 @@ The page and this list share `src/reading.json`, and the related demos below sha
+ - [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index 59bd949..02e389d 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -599,8 +599,9 @@ export async function scan(page: Page, label: string): Promise<void> {
+   // The landmark four are still wanted because they are best-practice rather
+   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
+   // has the shape they catch: a sticky `<header role="banner">` above a
+-  // `<div id="app">` holding an `<aside class="cl-hero-why">`, two `<nav>`s
+-  // (the shared actions and the tablist wrapper), one `<main>` and a footer.
++  // `<div id="app">` holding an `<aside class="cl-hero-why">`, three `<nav>`s
++  // (the shared actions, the exhibit strip and Related demos), one `<main>`
++  // and a footer.
+   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+   const landmarks = await new AxeBuilder({ page })
+     .withRules([
+diff --git a/index.html b/index.html
+index d9c2b71..41e3fe2 100644
+--- a/index.html
++++ b/index.html
+@@ -150,6 +150,7 @@
+     else dedupeBanner();
+   })();
+ </script>
++    <div class="page-column">
+     <div id="app">
+       <header class="cl-hero">
+         <div class="cl-hero-main">
+@@ -175,6 +176,19 @@
+           </p>
+         </aside>
+       </header>
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#guided"><span class="exhibit-strip-num" aria-hidden="true">01</span> The 90-second experiment</a></li>
++          <li><a class="exhibit-strip-item" href="#act1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Recompute a NIST pulse</a></li>
++          <li><a class="exhibit-strip-item" href="#act2"><span class="exhibit-strip-num" aria-hidden="true">03</span> Walk the chain, then rewrite history</a></li>
++          <li><a class="exhibit-strip-item" href="#act3"><span class="exhibit-strip-num" aria-hidden="true">04</span> Skip from a month ago to now</a></li>
++          <li><a class="exhibit-strip-item" href="#finding"><span class="exhibit-strip-num" aria-hidden="true">05</span> Live deployment finding</a></li>
++          <li><a class="exhibit-strip-item" href="#act4"><span class="exhibit-strip-num" aria-hidden="true">06</span> Who vouches for the pulse?</a></li>
++          <li><a class="exhibit-strip-item" href="#act5"><span class="exhibit-strip-num" aria-hidden="true">07</span> Verify a drand round</a></li>
++          <li><a class="exhibit-strip-item" href="#act6"><span class="exhibit-strip-num" aria-hidden="true">08</span> Why a threshold makes the output unique</a></li>
++          <li><a class="exhibit-strip-item" href="#properties"><span class="exhibit-strip-num" aria-hidden="true">09</span> What you can and cannot check</a></li>
++        </ol>
++      </nav>
+       <main id="exhibits"></main>
+     </div>
+     <!-- BEGIN GENERATED FURTHER READING -->
+@@ -213,18 +227,9 @@
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+     <footer class="scripture-footer">
+-      <p>
+-        Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-beacon-lock/">crypto-lab-beacon-lock</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-icy-dvrf/">crypto-lab-icy-dvrf</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-dkg-gate/">crypto-lab-dkg-gate</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-vrf-gate/">crypto-lab-vrf-gate</a>
+-      </p>
+-      <p>
+-        So whether you eat or drink or whatever you do, do it all for the glory of God. — 1
+-        Corinthians 10:31
+-      </p>
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index a16cb50..983ce9a 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -10,12 +10,15 @@ import { mountAct5 } from './ui/act5'
+ import { mountAct6 } from './ui/act6'
+ import { mountProperties } from './ui/properties'
+ import { mountScope } from './ui/scope'
++import { watchExhibitStrip } from './ui/strip'
+ 
+ /**
+  * Story order: the plain-language intro, then the 90-second guided experiment
+  * (verify → break → everything passes → threshold contrast), then the six
+  * acts as the expert route — with the live deployment finding beside Act 4 —
+- * and the property comparison as the ending. Scope last.
++ * and the property comparison as the ending. Scope last. The exhibit strip
++ * above them (index.html) links each one; watchExhibitStrip underlines the
++ * one being read.
+  */
+ const host = document.getElementById('exhibits')
+ if (host) {
+@@ -33,4 +36,5 @@ if (host) {
+     mountScope(host)
+     host.setAttribute('data-ready', 'true')
+   })
++  watchExhibitStrip()
+ }
+diff --git a/src/styles.css b/src/styles.css
+index eaf3a27..9795e69 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -45,16 +45,16 @@ body {
+   line-height: 1.55;
+ }
+ 
+-#app,
+-#app *,
+-#app *::before,
+-#app *::after,
+-.scripture-footer,
+-.scripture-footer * {
++/* The content column: #app (hero, exhibit strip, exhibits) and, after it,
++   Further reading, Related demos and the footer share these edges. */
++.page-column,
++.page-column *,
++.page-column *::before,
++.page-column *::after {
+   box-sizing: border-box;
+ }
+ 
+-#app {
++.page-column {
+   max-width: 1120px;
+   margin: 0 auto;
+   padding: 0 clamp(1rem, 3vw, 2rem);
+@@ -108,6 +108,91 @@ body {
+ .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
+ @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}}
+ 
++/* ── Exhibit strip (shared Crypto Lab layout) ─────────────────────────── */
++/* --strip-line is the cell boundary: --control-border reaches 3:1 against the
++   page background and against a cell, hovered or not. Each cell draws its own
++   top and left line; the list draws the right and bottom edge, so every cell
++   keeps a 3:1 edge. The #app prefix outranks the lab's `#app a` link colour
++   and underline and its `#app :focus-visible` offset, which the list's
++   rounded clip would cut off. */
++.exhibit-strip {
++  --strip-line: var(--control-border);
++  margin: 1.25rem 0;
++}
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li {
++  display: flex;
++}
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: 0.65rem 0.7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: 0.8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num {
++  display: block;
++  margin-bottom: 0.2rem;
++  color: var(--text-dim);
++  font-size: 0.68rem;
++  letter-spacing: 0.08em;
++}
++#app .exhibit-strip-item:hover {
++  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
++}
++#app .exhibit-strip-item:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: -2px;
++}
++#app .exhibit-strip-item[aria-current='true'] {
++  border-bottom-color: var(--accent);
++}
++/* Nine cells fit one row on a desktop; on a narrow window they make three
++   rows of three, and on a phone two columns. Never a sideways scroller. */
++@media (min-width: 761px) and (max-width: 1000px) {
++  .exhibit-strip > ol {
++    grid-auto-flow: row;
++    grid-template-columns: repeat(3, minmax(0, 1fr));
++  }
++}
++@media (max-width: 760px) {
++  .exhibit-strip > ol {
++    grid-auto-flow: row;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) {
++    grid-column: 1 / -1;
++  }
++}
++
+ /* ── Panels ───────────────────────────────────────────────────────────── */
+ .panel {
+   background-color: var(--surface);
+@@ -140,14 +225,6 @@ code {
+   color: var(--text-dim);
+ }
+ 
+-.actnav ol {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.35rem 1.2rem;
+-  padding-left: 1.2rem;
+-  margin: 0.8rem 0;
+-}
+-
+ /* ── Controls ─────────────────────────────────────────────────────────── */
+ .controls {
+   display: flex;
+@@ -574,21 +651,6 @@ details.expert > summary {
+   margin: 0.45rem 0;
+ }
+ 
+-/* ── Footer (template §3.3) ───────────────────────────────────────────── */
+-.scripture-footer {
+-  border-top: 1px solid var(--border);
+-  margin-top: 2rem;
+-  padding: 1.2rem clamp(1rem, 3vw, 2rem) 2rem;
+-  text-align: center;
+-  color: var(--text-dim);
+-  font-size: 0.9rem;
+-}
+-
+-.scripture-footer a {
+-  color: var(--accent-text);
+-  text-decoration: underline;
+-}
+-
+ @media (prefers-reduced-motion: reduce) {
+   html {
+     scroll-behavior: auto;
+@@ -802,10 +864,6 @@ details.expert > summary {
+   max-width: 75ch;
+ }
+ 
+-.actnav li {
+-  margin-left: 1.4rem;
+-}
+-
+ .gtimeline {
+   list-style: none;
+   padding-left: 0;
+@@ -815,20 +873,40 @@ details.expert > summary {
+   margin: 0.35rem 0;
+ }
+ 
++/* ── Further reading, Related demos, footer (shared Crypto Lab layout) ── */
++/* Outside #app, inside .page-column: the three share the exhibits' edges. */
+ #further-reading,
+-#further-reading * { box-sizing: border-box; }
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1056px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--surface);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 0.85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: 0.65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--accent-text); }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: 0.4rem 0.75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-text);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++#further-reading a:focus-visible,
++.related-demos a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: 0.35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem 0.9rem 0.85rem; }
++}
+diff --git a/src/ui/intro.ts b/src/ui/intro.ts
+index ceca173..74c15aa 100644
+--- a/src/ui/intro.ts
++++ b/src/ui/intro.ts
+@@ -15,25 +15,6 @@ export function mountIntro(host: HTMLElement): void {
+       {},
+       'The hard part is trust. Could the operator have known the number early, or picked one that suited them? This lab checks two beacons in service today using their real published outputs: NIST’s, run by one government lab, and drand’s, run jointly by a group of organisations called the League of Entropy. You re-run every check they allow, break each check on purpose, and find where checking stops.',
+     ),
+-    el(
+-      'nav',
+-      { class: 'actnav', 'aria-label': 'Acts' },
+-      el(
+-        'ol',
+-        {},
+-        ...[
+-          ['guided', 'The 90-second experiment'],
+-          ['act1', 'Recompute a NIST pulse'],
+-          ['act2', 'Walk the chain, then rewrite history'],
+-          ['act3', 'Skip from a month ago to now'],
+-          ['finding', 'Live deployment finding'],
+-          ['act4', 'Who vouches for the pulse?'],
+-          ['act5', 'Verify a drand round'],
+-          ['act6', 'Why a threshold makes the output unique'],
+-          ['properties', 'What you can and cannot check'],
+-        ].map(([id, t]) => el('li', {}, el('a', { href: `#${id}`, text: t }))),
+-      ),
+-    ),
+     glossary([
+       ['Pulse / round', 'One published output: NIST emits a pulse every 60 seconds; drand’s quicknet emits a round every 3 seconds, its default chain every 30.'],
+       ['Hash chain', 'Each pulse links to the previous pulse’s output hash. Check those links against an independently trusted anchor to detect changes.'],
+diff --git a/src/ui/strip.ts b/src/ui/strip.ts
+new file mode 100644
+index 0000000..98920a2
+--- /dev/null
++++ b/src/ui/strip.ts
+@@ -0,0 +1,35 @@
++/**
++ * Exhibit strip, in the shared Crypto Lab layout: underline the exhibit being
++ * read. The strip's links are plain anchors in index.html and work without
++ * this; it only sets aria-current on the cell whose exhibit has scrolled up to
++ * just under the sticky top bar. Targets are looked up on every pass because
++ * the live finding card mounts after its RSA check resolves.
++ */
++export function watchExhibitStrip(): void {
++  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'))
++  if (links.length === 0) return
++  const target = (link: HTMLAnchorElement | undefined): HTMLElement | null =>
++    link ? document.getElementById(link.hash.slice(1)) : null
++  let frame = 0
++  const mark = (): void => {
++    frame = 0
++    const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32
++    let current = -1
++    links.forEach((link, i) => {
++      const t = target(link)
++      if (t && t.getBoundingClientRect().top <= line) current = i
++    })
++    // Past the end of the last exhibit (scope, Further reading and below), no cell is current.
++    if (current === links.length - 1 && (target(links[current])?.getBoundingClientRect().bottom ?? 0) < line) current = -1
++    links.forEach((link, i) => {
++      if (i === current) link.setAttribute('aria-current', 'true')
++      else link.removeAttribute('aria-current')
++    })
++  }
++  const schedule = (): void => {
++    if (!frame) frame = requestAnimationFrame(mark)
++  }
++  window.addEventListener('scroll', schedule, { passive: true })
++  window.addEventListener('resize', schedule)
++  mark()
++}
+-- 
+2.43.0
+
+
+From cbe786fca42121146145d7809c8fcd978e347ada Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 15:24:04 +0000
+Subject: [PATCH 3/3] Correct the RANDAO note in Further reading
+
+The note for 10.1145/3719027.3744852 (Forking the RANDAO) said the paper
+shows the limit the closing comparison names for NIST. The paper is about
+Ethereum's RANDAO, not NIST; it now says the same kind of manipulation
+(leaving an output out) is the limit the lab's comparison names for NIST,
+and uses the abstract's word "manipulate". Regenerated README.md and
+index.html with npm run reading:write.
+
+Checks: npm run reading:check, npm test (52 passed), npm run build,
+align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 2 +-
+ index.html       | 2 +-
+ src/reading.json | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 12e5440..68fe3f9 100644
+--- a/README.md
++++ b/README.md
+@@ -120,7 +120,7 @@ The research papers and specifications behind this lab: where each construction
+ - **Original BLS signatures.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The paper that introduced BLS short signatures from a pairing. Every drand round in Act 5 and the group signature of Act 6 is a BLS signature on the BLS12-381 curve, checked with a pairing equation.
+ - **drand hash-to-curve.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.
+ - **Threshold BLS under adaptive corruption.** Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022. [doi:10.1145/3548606.3560656](https://doi.org/10.1145/3548606.3560656). Explains why unique threshold signatures suit distributed coin flipping, and proves Boldyreva’s threshold BLS scheme unforgeable against t adaptive corruptions given a distributed key generation with a property it defines. Act 6 shows the uniqueness with a trusted dealer in place of that key generation.
+-- **Manipulating a randomness beacon.** Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025. [doi:10.1145/3719027.3744852](https://doi.org/10.1145/3719027.3744852). Analyses how validators bias Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. It shows the limit the closing comparison names for NIST: the precommitment does not stop the operator from skipping a pulse.
++- **Manipulating a randomness beacon.** Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025. [doi:10.1145/3719027.3744852](https://doi.org/10.1145/3719027.3744852). Analyses how validators manipulate Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. Manipulation by leaving an output out is also the limit the lab’s closing comparison names for NIST, whose precommitment does not stop the operator from skipping a pulse.
+ - **Survey of public randomness.** Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&P) 2024, pp. 216–234, 2024. [doi:10.1109/eurosp60621.2024.00020](https://doi.org/10.1109/eurosp60621.2024.00020). Systematizes protocols that generate public randomness in a distributed way, with a focus on the cryptographic tools that make the output publicly verifiable. Wider context for the closing comparison of a single-operator beacon with a threshold one.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/index.html b/index.html
+index 41e3fe2..fdd5f2f 100644
+--- a/index.html
++++ b/index.html
+@@ -203,7 +203,7 @@
+       <li><strong>Original BLS signatures.</strong> Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, LNCS 2248, pp. 514–532, 2001. <a href="https://doi.org/10.1007/3-540-45682-1_30" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45682-1_30</a>. The paper that introduced BLS short signatures from a pairing. Every drand round in Act 5 and the group signature of Act 6 is a BLS signature on the BLS12-381 curve, checked with a pairing equation.</li>
+       <li><strong>drand hash-to-curve.</strong> A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. <a href="https://doi.org/10.17487/RFC9380" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9380</a>. Reference for the hash-to-curve operations; the lab records the chain-specific messages and domain-separation tags separately.</li>
+       <li><strong>Threshold BLS under adaptive corruption.</strong> Renas Bacho, Julian Loss. On the Adaptive Security of the Threshold BLS Signature Scheme. ACM CCS 2022, pp. 193–207, 2022. <a href="https://doi.org/10.1145/3548606.3560656" target="_blank" rel="noopener noreferrer">doi:10.1145/3548606.3560656</a>. Explains why unique threshold signatures suit distributed coin flipping, and proves Boldyreva’s threshold BLS scheme unforgeable against t adaptive corruptions given a distributed key generation with a property it defines. Act 6 shows the uniqueness with a trusted dealer in place of that key generation.</li>
+-      <li><strong>Manipulating a randomness beacon.</strong> Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025. <a href="https://doi.org/10.1145/3719027.3744852" target="_blank" rel="noopener noreferrer">doi:10.1145/3719027.3744852</a>. Analyses how validators bias Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. It shows the limit the closing comparison names for NIST: the precommitment does not stop the operator from skipping a pulse.</li>
++      <li><strong>Manipulating a randomness beacon.</strong> Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum’s Distributed Randomness Beacon. ACM CCS 2025, pp. 873–887, 2025. <a href="https://doi.org/10.1145/3719027.3744852" target="_blank" rel="noopener noreferrer">doi:10.1145/3719027.3744852</a>. Analyses how validators manipulate Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. Manipulation by leaving an output out is also the limit the lab’s closing comparison names for NIST, whose precommitment does not stop the operator from skipping a pulse.</li>
+       <li><strong>Survey of public randomness.</strong> Alireza Kavousi, Zhipeng Wang, Philipp Jovanovic. SoK: Public Randomness. IEEE European Symposium on Security and Privacy (EuroS&amp;P) 2024, pp. 216–234, 2024. <a href="https://doi.org/10.1109/eurosp60621.2024.00020" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp60621.2024.00020</a>. Systematizes protocols that generate public randomness in a distributed way, with a focus on the cryptographic tools that make the output publicly verifiable. Wider context for the closing comparison of a single-operator beacon with a threshold one.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index 13000f3..6102360 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -53,7 +53,7 @@
+     "doi": "10.1145/3719027.3744852",
+     "catalogId": "CL10529",
+     "checkedUtc": "2026-12-23",
+-    "note": "Analyses how validators bias Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. It shows the limit the closing comparison names for NIST: the precommitment does not stop the operator from skipping a pulse."
++    "note": "Analyses how validators manipulate Ethereum’s RANDAO beacon by leaving blocks out of the chain, either withholding their own or, in the new forking attack, forking out an honest proposer’s. Manipulation by leaving an output out is also the limit the lab’s closing comparison names for NIST, whose precommitment does not stop the operator from skipping a pulse."
+   },
+   {
+     "label": "Survey of public randomness",
+-- 
+2.43.0
+

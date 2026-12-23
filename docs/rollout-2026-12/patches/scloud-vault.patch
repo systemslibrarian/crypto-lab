@@ -1,0 +1,949 @@
+From dfd3bba5656766496d1548a085811c66497a5a3b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 13:47:13 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each checked against its OpenAlex record and Master Catalog row):
+- 10.62056/ayivom2hd - Glabush et al., FrodoKEM (IACR CiC 2025): the unstructured-LWE KEM Scloud+ is compared with
+- 10.1007/978-3-030-17259-6_19 - D'Anvers et al., Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes (PKC 2019): key recovery from decryption failures
+- 10.1007/978-3-030-84245-1_24 - May, How to Meet Ternary LWE Keys (CRYPTO 2021): meet-in-the-middle attack on ternary secrets
+- 10.1007/978-3-030-56880-1_13 - Guo, Johansson, Nilsson (CRYPTO 2020): key-recovery timing attack on FO decapsulation, applied to FrodoKEM
+
+Kept, text unchanged: the Scloud+ SSR 2024 chapter, Fujisaki-Okamoto
+(Journal of Cryptology), FIPS 202 and FIPS 203; the list is now in reading
+order (constructions, then attacks, then standards). Removed: none.
+OpenAlex has no abstract for the three Springer chapters, so their notes
+keep to the title, the OpenAlex keywords and what the lab's own exhibits
+already say about them.
+
+Brings the reading section to the one format: the standard
+scripts/reading-sync.mjs (byte-identical copy), src/related.json and the
+Related demos markers in index.html and README.md (README's hand-written
+Related Demos section becomes the generated block). Records for the four
+new DOIs added to docs/doi-verification.json.
+
+Checks: npm run reading:check passed; npm run build and npm test run once
+after the layout commit that follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 32 +++++++++------
+ docs/doi-verification.json | 72 ++++++++++++++++++++++++++++++++-
+ index.html                 | 29 ++++++++++---
+ scripts/reading-sync.mjs   | 83 +++++++++++++++++++++++++++++---------
+ src/reading.json           | 44 +++++++++++++++++---
+ src/related.json           |  7 ++++
+ 6 files changed, 224 insertions(+), 43 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index a96e469..ea78b24 100644
+--- a/README.md
++++ b/README.md
+@@ -62,16 +62,6 @@ npm run test:a11y   # WCAG 2 A/AA accessibility gate (Playwright)
+ - **KEM** is checked for KeyGen → Encaps → Decaps agreement (including the Scloud+-128-inspired teaching preset), that decapsulation reads the *actual* ciphertext, and that the FO transform performs **implicit rejection** on tampered ciphertexts.
+ - **Structure panel** is checked against the mathematics: each toy block times a vector equals schoolbook multiplication in Z_q[X]/(X^n+1) (including X·X^(n−1) = −1, at n = 8 and at ML-KEM's n = 256), the drawn Scloud+ corner equals the KEM's own `generateMatrixA` for the displayed seed, and each check is run against a broken implementation (cyclic instead of negacyclic, a circulant stand-in for A, a hardcoded share count) to show it fails.
+ 
+-## Related Demos
+-
+-- [crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) — FrodoKEM, the canonical unstructured-LWE KEM that Scloud+ is benchmarked against.
+-- [MAMBA-Frost panels in crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel) — a third plain-LWE KEM, whose error comes from public dithered quantization instead of sampled noise, shown beside Frodo's sampled-error histogram.
+-- [MAMBA-Frost conformance check in crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance) — runs the NGCC kem-20 submission's own code in the browser and compares it with the official test vectors and the authors' deployment builds.
+-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the standardized structured (module-lattice) KEM.
+-- [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) — HQC, a code-based KEM offering a different post-quantum hardness assumption.
+-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece, the conservative code-based KEM with decades of scrutiny.
+-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — overview of the five post-quantum families and where lattice KEMs fit among them.
+-
+ ## What You'll See
+ 
+ Sections are ordered easiest → deepest; no math background needed to start.
+@@ -107,11 +97,29 @@ Sections are ordered easiest → deepest; no math background needed to start.
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **Scloud+ construction publication.** Anyu Wang et al. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), published 2025, pp. 147–174. [doi:10.1007/978-3-031-87541-0_7](https://doi.org/10.1007/978-3-031-87541-0_7). The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped.
+-- **SHA-3 and SHAKE functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the hash and extendable-output functions used by the implementation.
++- **FrodoKEM, the unstructured-LWE comparison KEM.** Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology 2(3), 2025. [doi:10.62056/ayivom2hd](https://doi.org/10.62056/ayivom2hd). Describes FrodoKEM, a conservative KEM family built on generic, unstructured lattices as an alternative to structured schemes such as ML-KEM, which reaches IND-CCA security through a variant of the Fujisaki-Okamoto transform: the scheme that the BW₃₂ explainer and the Scloud+ vs FrodoKEM vs ML-KEM exhibit measure Scloud+ against.
+ - **Fujisaki–Okamoto conversion background.** Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26, pp. 80–101, 2013. [doi:10.1007/s00145-011-9114-1](https://doi.org/10.1007/s00145-011-9114-1). The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation.
++- **Decryption-failure attacks on lattice KEMs.** Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598. [doi:10.1007/978-3-030-17259-6_19](https://doi.org/10.1007/978-3-030-17259-6_19). Turns decryption failures into key-recovery attacks on lattice-based schemes that are secure against chosen-ciphertext attacks: the attack behind the BW₃₂ explainer's warning that the failure rate must be astronomically small, where the noise slider pushes the error past the correction radius and the decoding fails.
++- **Meet-in-the-middle attack on ternary LWE keys.** Alexander May. How to Meet Ternary LWE Keys. Advances in Cryptology (CRYPTO), 2021, pp. 701–731. [doi:10.1007/978-3-030-84245-1_24](https://doi.org/10.1007/978-3-030-84245-1_24). A meet-in-the-middle key search aimed at LWE secrets with ternary entries, the attack the Ternary Secret Visualizer cites when it explains why ternary secrets are not a free lunch and why Scloud+ fixes their weight at n/2 rather than making them sparser.
++- **Timing attack on Fujisaki-Okamoto decapsulation.** Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359–386. [doi:10.1007/978-3-030-56880-1_13](https://doi.org/10.1007/978-3-030-56880-1_13). A key-recovery timing attack on post-quantum schemes that use the Fujisaki-Okamoto transformation, applied to FrodoKEM: why a real implementation must run the re-encryption check of the Encapsulation, Decapsulation & the FO Transform exhibit in constant time, which this browser code does not claim, and background for the timing finding kem-35-1 under Transparency & Review.
++- **SHA-3 and SHAKE functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the hash and extendable-output functions used by the implementation.
+ - **ML-KEM comparison specification.** National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining ML-KEM standard for the existing structured-versus-unstructured KEM comparison. ML-KEM is the comparison construction, not the Scloud+ algorithm implemented here.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Frodo Vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/)
++- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
++- [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
++- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
++- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
++The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 18510f9..fc32b5f 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -91,6 +91,74 @@
+       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
+       "catalogRowAtCheck": 35055,
+       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
++    },
++    {
++      "catalogId": "CL197",
++      "doi": "10.62056/ayivom2hd",
++      "title": "FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism",
++      "authors": [
++        "Lewis Glabush",
++        "Patrick Longa",
++        "Michael Naehrig",
++        "Chris Peikert",
++        "Douglas Stebila",
++        "Fernando Virdia"
++      ],
++      "year": 2025,
++      "venue": "IACR Communications in Cryptology 2(3)",
++      "citation": "Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology 2(3), 2025.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.62056/ayivom2hd",
++      "checkedUtc": "2026-12-23",
++      "catalogIdentityStatus": "DOI, title, year and first author Lewis Glabush matched the Master Catalog row (ePrint 2025/1861). The note was checked against the OpenAlex abstract."
++    },
++    {
++      "catalogId": "CL13417",
++      "doi": "10.1007/978-3-030-17259-6_19",
++      "title": "Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes",
++      "authors": [
++        "Jan-Pieter D'Anvers",
++        "Qian Guo",
++        "Thomas Johansson",
++        "Alexander Nilsson",
++        "Frederik Vercauteren",
++        "Ingrid Verbauwhede"
++      ],
++      "year": 2019,
++      "venue": "Public-Key Cryptography (PKC 2019), pp. 565–598",
++      "citation": "Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-17259-6_19",
++      "checkedUtc": "2026-12-23",
++      "catalogIdentityStatus": "DOI, title, year and first author Jan-Pieter D'Anvers matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (chosen ciphertext attack, key recovery) and the failure-boosting warning the lab's BW₃₂ explainer already makes."
++    },
++    {
++      "catalogId": "EP2021-0216",
++      "doi": "10.1007/978-3-030-84245-1_24",
++      "title": "How to Meet Ternary LWE Keys",
++      "authors": [
++        "Alexander May"
++      ],
++      "year": 2021,
++      "venue": "Advances in Cryptology – CRYPTO 2021, pp. 701–731",
++      "citation": "Alexander May. How to Meet Ternary LWE Keys. Advances in Cryptology (CRYPTO), 2021, pp. 701–731.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-84245-1_24",
++      "checkedUtc": "2026-12-23",
++      "catalogIdentityStatus": "DOI, title, year and first author Alexander May matched the Master Catalog row (ePrint 2021/216). OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (meet-in-the-middle attack) and the citation the lab's Ternary Secret Visualizer already makes."
++    },
++    {
++      "catalogId": "CL9660",
++      "doi": "10.1007/978-3-030-56880-1_13",
++      "title": "A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM",
++      "authors": [
++        "Qian Guo",
++        "Thomas Johansson",
++        "Alexander Nilsson"
++      ],
++      "year": 2020,
++      "venue": "Advances in Cryptology – CRYPTO 2020, pp. 359–386",
++      "citation": "Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359–386.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-56880-1_13",
++      "checkedUtc": "2026-12-23",
++      "catalogIdentityStatus": "DOI, title, year and first author Qian Guo matched the Master Catalog row (ePrint 2020/743). OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (constant-time implementation, decapsulation) and the lab's own statement that its code is not constant-time."
+     }
+   ],
+   "catalogSelection": {
+@@ -131,5 +199,7 @@
+       }
+     ]
+   },
+-  "enrichmentScope": "Minimum-four catalog work DOI readings for encryption implementations and stated comparison/extension paths. Original constructions, security proofs and normative standards selected for explicit roles. No cryptanalytic or hardness research; existing policy and scientific acceptance records remain unchanged."
++  "enrichmentScope": "Minimum-four catalog work DOI readings for encryption implementations and stated comparison/extension paths. Original constructions, security proofs and normative standards selected for explicit roles. No cryptanalytic or hardness research; existing policy and scientific acceptance records remain unchanged.",
++  "researchPassUtc": "2026-12-23",
++  "researchPassScope": "Research and attack papers added to Further reading, each checked against its OpenAlex record (title, year, first author) and the Master Catalog row; notes limited to the OpenAlex abstract, or to the title, the OpenAlex keywords and the lab's own text where OpenAlex has no abstract. The earlier scope and enrichmentScope statements describe the previous pass only."
+ }
+diff --git a/index.html b/index.html
+index a70d515..c0b922c 100644
+--- a/index.html
++++ b/index.html
+@@ -345,17 +345,36 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Published construction and hash-function references for the Scloud+ teaching KEM.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Scloud+ construction publication.</strong> Anyu Wang et al. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), published 2025, pp. 147–174. <a href="https://doi.org/10.1007/978-3-031-87541-0_7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-87541-0_7</a>. The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped.</li>
+-      <li role="listitem"><strong>SHA-3 and SHAKE functions.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. Defining standard for the hash and extendable-output functions used by the implementation.</li>
+-      <li role="listitem"><strong>Fujisaki–Okamoto conversion background.</strong> Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26, pp. 80–101, 2013. <a href="https://doi.org/10.1007/s00145-011-9114-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-011-9114-1</a>. The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation.</li>
+-      <li role="listitem"><strong>ML-KEM comparison specification.</strong> National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The defining ML-KEM standard for the existing structured-versus-unstructured KEM comparison. ML-KEM is the comparison construction, not the Scloud+ algorithm implemented here.</li>
++      <li><strong>Scloud+ construction publication.</strong> Anyu Wang et al. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), published 2025, pp. 147–174. <a href="https://doi.org/10.1007/978-3-031-87541-0_7" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-87541-0_7</a>. The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped.</li>
++      <li><strong>FrodoKEM, the unstructured-LWE comparison KEM.</strong> Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology 2(3), 2025. <a href="https://doi.org/10.62056/ayivom2hd" target="_blank" rel="noopener noreferrer">doi:10.62056/ayivom2hd</a>. Describes FrodoKEM, a conservative KEM family built on generic, unstructured lattices as an alternative to structured schemes such as ML-KEM, which reaches IND-CCA security through a variant of the Fujisaki-Okamoto transform: the scheme that the BW₃₂ explainer and the Scloud+ vs FrodoKEM vs ML-KEM exhibit measure Scloud+ against.</li>
++      <li><strong>Fujisaki–Okamoto conversion background.</strong> Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26, pp. 80–101, 2013. <a href="https://doi.org/10.1007/s00145-011-9114-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-011-9114-1</a>. The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation.</li>
++      <li><strong>Decryption-failure attacks on lattice KEMs.</strong> Jan-Pieter D&#39;Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598. <a href="https://doi.org/10.1007/978-3-030-17259-6_19" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-17259-6_19</a>. Turns decryption failures into key-recovery attacks on lattice-based schemes that are secure against chosen-ciphertext attacks: the attack behind the BW₃₂ explainer&#39;s warning that the failure rate must be astronomically small, where the noise slider pushes the error past the correction radius and the decoding fails.</li>
++      <li><strong>Meet-in-the-middle attack on ternary LWE keys.</strong> Alexander May. How to Meet Ternary LWE Keys. Advances in Cryptology (CRYPTO), 2021, pp. 701–731. <a href="https://doi.org/10.1007/978-3-030-84245-1_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-84245-1_24</a>. A meet-in-the-middle key search aimed at LWE secrets with ternary entries, the attack the Ternary Secret Visualizer cites when it explains why ternary secrets are not a free lunch and why Scloud+ fixes their weight at n/2 rather than making them sparser.</li>
++      <li><strong>Timing attack on Fujisaki-Okamoto decapsulation.</strong> Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359–386. <a href="https://doi.org/10.1007/978-3-030-56880-1_13" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-56880-1_13</a>. A key-recovery timing attack on post-quantum schemes that use the Fujisaki-Okamoto transformation, applied to FrodoKEM: why a real implementation must run the re-encryption check of the Encapsulation, Decapsulation &amp; the FO Transform exhibit in constant time, which this browser code does not claim, and background for the timing finding kem-35-1 under Transparency &amp; Review.</li>
++      <li><strong>SHA-3 and SHAKE functions.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. Defining standard for the hash and extendable-output functions used by the implementation.</li>
++      <li><strong>ML-KEM comparison specification.</strong> National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The defining ML-KEM standard for the existing structured-versus-unstructured KEM comparison. ML-KEM is the comparison construction, not the Scloud+ algorithm implemented here.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/">Frodo Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/">HQC Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">McEliece Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">PQ Families</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer class="scripture-footer">
+     <p>Related demos:
+       <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/">crypto-lab-frodo-vault</a>,
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index b32ec82..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Published construction and hash-function references for the Scloud+ teaching KEM.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 59f2101..fd5bf3d 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -8,12 +8,12 @@
+     "note": "The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped."
+   },
+   {
+-    "label": "SHA-3 and SHAKE functions",
+-    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
+-    "doi": "10.6028/NIST.FIPS.202",
+-    "catalogId": "CL11472",
+-    "checkedUtc": "2026-12-21",
+-    "note": "Defining standard for the hash and extendable-output functions used by the implementation."
++    "label": "FrodoKEM, the unstructured-LWE comparison KEM",
++    "citation": "Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology 2(3), 2025.",
++    "doi": "10.62056/ayivom2hd",
++    "catalogId": "CL197",
++    "checkedUtc": "2026-12-23",
++    "note": "Describes FrodoKEM, a conservative KEM family built on generic, unstructured lattices as an alternative to structured schemes such as ML-KEM, which reaches IND-CCA security through a variant of the Fujisaki-Okamoto transform: the scheme that the BW₃₂ explainer and the Scloud+ vs FrodoKEM vs ML-KEM exhibit measure Scloud+ against."
+   },
+   {
+     "label": "Fujisaki–Okamoto conversion background",
+@@ -23,6 +23,38 @@
+     "checkedUtc": "2026-12-22",
+     "note": "The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation."
+   },
++  {
++    "label": "Decryption-failure attacks on lattice KEMs",
++    "citation": "Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598.",
++    "doi": "10.1007/978-3-030-17259-6_19",
++    "catalogId": "CL13417",
++    "checkedUtc": "2026-12-23",
++    "note": "Turns decryption failures into key-recovery attacks on lattice-based schemes that are secure against chosen-ciphertext attacks: the attack behind the BW₃₂ explainer's warning that the failure rate must be astronomically small, where the noise slider pushes the error past the correction radius and the decoding fails."
++  },
++  {
++    "label": "Meet-in-the-middle attack on ternary LWE keys",
++    "citation": "Alexander May. How to Meet Ternary LWE Keys. Advances in Cryptology (CRYPTO), 2021, pp. 701–731.",
++    "doi": "10.1007/978-3-030-84245-1_24",
++    "catalogId": "EP2021-0216",
++    "checkedUtc": "2026-12-23",
++    "note": "A meet-in-the-middle key search aimed at LWE secrets with ternary entries, the attack the Ternary Secret Visualizer cites when it explains why ternary secrets are not a free lunch and why Scloud+ fixes their weight at n/2 rather than making them sparser."
++  },
++  {
++    "label": "Timing attack on Fujisaki-Okamoto decapsulation",
++    "citation": "Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359–386.",
++    "doi": "10.1007/978-3-030-56880-1_13",
++    "catalogId": "CL9660",
++    "checkedUtc": "2026-12-23",
++    "note": "A key-recovery timing attack on post-quantum schemes that use the Fujisaki-Okamoto transformation, applied to FrodoKEM: why a real implementation must run the re-encryption check of the Encapsulation, Decapsulation & the FO Transform exhibit in constant time, which this browser code does not claim, and background for the timing finding kem-35-1 under Transparency & Review."
++  },
++  {
++    "label": "SHA-3 and SHAKE functions",
++    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
++    "doi": "10.6028/NIST.FIPS.202",
++    "catalogId": "CL11472",
++    "checkedUtc": "2026-12-21",
++    "note": "Defining standard for the hash and extendable-output functions used by the implementation."
++  },
+   {
+     "label": "ML-KEM comparison specification",
+     "citation": "National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024.",
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..ff321dc
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "frodo-vault", "title": "Frodo Vault" },
++  { "id": "kyber-vault", "title": "Kyber Vault" },
++  { "id": "hqc-vault", "title": "HQC Vault" },
++  { "id": "mceliece-gate", "title": "McEliece Gate" },
++  { "id": "pq-families", "title": "PQ Families" }
++]
+-- 
+2.43.0
+
+
+From 7ec12a2ec3291e7ae6f2c1bb07b5ebf1ac842777 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 13:55:15 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero keeps its content and gets the model's rule under it; main
+no longer adds its own top padding, so the space above the title matches
+the model. The "Contents" table of contents becomes the exhibit strip
+(01 The Big Picture to 12 References & Further Reading; this lab has no
+Challenge), still generated by src/main.ts from its EXHIBITS list and
+linking to the same #exhibit-N anchors. Numbers are aria-hidden, so each
+link is named by its exhibit title. Twelve cells in one row would be
+narrower than words such as "Encapsulation,", so a desktop shows two rows
+of six equal cells and a phone two columns. Cell lines use
+--control-border (3.91:1 on the page, 3.58:1 on a cell, 3.16:1 hovered).
+Exhibits carry scroll-margin-top, so a strip link lands the header just
+under the sticky top bar. The scroll-spy in src/nav.ts now marks the
+current exhibit with aria-current="true" in the strip instead of the
+.active class on .toc-link. The old .toc, .toc-link, .toc-num, .toc-badge
+and active-state CSS is removed.
+
+Bottom: main, Further reading, Related demos and the footer share one
+.page-column (the width rule moved there from main.container). The footer
+is footer.scripture-footer with the exact verse last. The old footer's
+related-demo links are now the generated Related demos block; its two
+deep links into Frodo Vault's MAMBA-Frost panels stay, as a footer-links
+paragraph above the verse.
+
+Reading format: unchanged from the previous commit (src/reading.json and
+src/related.json through the standard script). The old #further-reading
+and footer rules are replaced by the standard ones; links inside the
+reading list and the footer keep an underline (WCAG 1.4.1).
+
+Tests changed:
+- e2e/gate.ts: boot counted .toc-link and the scrolled state expected one
+  .toc-link.active. Both now target the strip: twelve
+  .exhibit-strip-item links, each with the exhibit title as its
+  accessible name and pointing at its #exhibit-N, and exactly one
+  .exhibit-strip-item[aria-current="true"] after scrolling. The checks
+  are as strict as before, and the accessible-name check is new.
+- e2e/a11y.spec.ts, e2e/contrast.ts: comments only, naming the strip in
+  place of the removed TOC and .toc-badge.
+
+Checks: npm run reading:check, npm run build and align.cjs (ok at 1280
+and 380). npm test: 57 of 59 passed; the two failures were 5 s timeouts
+in test/kem.test.ts and test/structure.test.ts at load average 40 on 4
+cores. Neither file nor src/crypto changed here, and re-running those two
+files with --testTimeout=120000 passed 30 of 30.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/a11y.spec.ts |   2 +-
+ e2e/contrast.ts  |   8 +--
+ e2e/gate.ts      |  13 ++--
+ index.html       |  21 +++----
+ src/main.ts      |  15 ++---
+ src/nav.ts       |  11 ++--
+ src/style.css    | 160 +++++++++++++++++++++++++++++------------------
+ 7 files changed, 135 insertions(+), 95 deletions(-)
+
+diff --git a/e2e/a11y.spec.ts b/e2e/a11y.spec.ts
+index c665192..f9469b9 100644
+--- a/e2e/a11y.spec.ts
++++ b/e2e/a11y.spec.ts
+@@ -26,7 +26,7 @@ import {
+  * benchmark measured in the browser; every step of the guided walkthrough
+  * including both ends where a nav button is inactive, and its Reset; the
+  * glossary tooltip opened by KEYBOARD FOCUS and dismissed; the scrolled page,
+- * where `#back-to-top` and the TOC scroll-spy appear; and Collapse-all followed
++ * where `#back-to-top` and the exhibit strip's scroll-spy appear; and Collapse-all followed
+  * by Expand-all. Every one of those states is scanned, in both themes, at
+  * desktop and phone width.
+  *
+diff --git a/e2e/contrast.ts b/e2e/contrast.ts
+index 66bccc7..5872f88 100644
+--- a/e2e/contrast.ts
++++ b/e2e/contrast.ts
+@@ -9,8 +9,8 @@ import type { Page } from '@playwright/test';
+  *  - text over a surface axe declines to resolve — a gradient, an `rgba()` over
+  *    an unknown backdrop, or a `color-mix()`. This page has both kinds. The
+  *    hero aside is `background: color-mix(in oklab, var(--accent) 6%,
+- *    transparent)`, and the guided walkthrough's progress dots, the TOC level
+- *    pills and the `.toc-badge` are translucent literal tints
++ *    transparent)`, and the guided walkthrough's progress dots and the
++ *    exhibit level pills are translucent literal tints
+  *    (`rgba(63,185,80,.2)` and friends) laid over a card that is itself over
+  *    the page. axe files every one of those under `incomplete`, which is not
+  *    the array a violations-only gate reads — and one of them, the `.done`
+@@ -622,8 +622,8 @@ export async function auditContrast(page: Page, within = 'body *'): Promise<Cont
+      * lab hides was enumerated and measured by hand rather than assumed.
+      *
+      * What this lab hides is a closed set and every member of it was checked:
+-     * the `.exhibit-number` badge that repeats the number already in the TOC
+-     * link beside it, the `.toggle-icon` (the ▶/▼ whose state is carried by the
++     * the `.exhibit-number` badge that repeats the number already in the
++     * exhibit strip, the `.toggle-icon` (the ▶/▼ whose state is carried by the
+      * header's `aria-expanded`), `#reading-progress`, the shared header's two
+      * SVG marks, and the `.bw32-cell` divs inside the three `role="img"` heat
+      * grids. Only the last of those carries a glyph rather than a repeat of
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index a2f8ef1..099ed68 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -261,7 +261,12 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
+   // The lab mounts its whole page from `src/main.ts`, so a navigation that
+   // resolves proves nothing.
+   await expect(page.locator('.exhibit')).toHaveCount(EXHIBITS.length);
+-  await expect(page.locator('.toc-link')).toHaveCount(EXHIBITS.length);
++  // The exhibit strip reaches every exhibit: one link each, named by its title
++  // alone (the two-digit number is aria-hidden), pointing at that exhibit.
++  for (const e of EXHIBITS) {
++    await expect(page.locator(`.exhibit-strip-item[href="#exhibit-${e.n}"]`)).toHaveAccessibleName(e.title);
++  }
++  await expect(page.locator('.exhibit-strip-item')).toHaveCount(EXHIBITS.length);
+ 
+   // ── Every shipped exhibit default: which are open, which are unrendered ──
+   for (const e of EXHIBITS) {
+@@ -895,11 +900,11 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
+   await expect(page.locator('#glossary-tip')).not.toHaveClass(/visible/);
+   await scanAt('glossary tooltip dismissed');
+ 
+-  // ── The scrolled page: `#back-to-top` and the TOC scroll-spy ────────────
++  // ── The scrolled page: `#back-to-top` and the strip's scroll-spy ────────
+   await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' as ScrollBehavior }));
+   await expect(page.locator('#back-to-top')).toHaveClass(/visible/);
+-  await expect(page.locator('.toc-link.active')).toHaveCount(1);
+-  await scanAt('scrolled down, back-to-top shown and the TOC spy active');
++  await expect(page.locator('.exhibit-strip-item[aria-current="true"]')).toHaveCount(1);
++  await scanAt('scrolled down, back-to-top shown and the strip spy marking one exhibit');
+   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }));
+   await expect(page.locator('#back-to-top')).not.toHaveClass(/visible/);
+ 
+diff --git a/index.html b/index.html
+index c0b922c..2a65cc6 100644
+--- a/index.html
++++ b/index.html
+@@ -253,6 +253,8 @@
+ </script>
+   <a href="#main-content" class="skip-link">Skip to main content</a>
+ 
++  <!-- One content column: the exhibits, then Further reading, Related demos and the footer -->
++  <div class="page-column">
+   <main class="container" id="main-content">
+     <header class="cl-hero">
+       <div class="cl-hero-main">
+@@ -278,10 +280,9 @@
+       </ol>
+     </section>
+ 
+-    <!-- Table of contents -->
+-    <nav class="toc" aria-label="Sections">
+-      <h2>Contents</h2>
+-      <div id="toc-grid" class="toc-grid"></div>
++    <!-- Exhibit strip: one numbered link per exhibit, filled by src/main.ts from its EXHIBITS list -->
++    <nav class="exhibit-strip" aria-label="Exhibits">
++      <ol role="list" id="exhibit-strip-list"></ol>
+     </nav>
+ 
+     <div class="expand-controls">
+@@ -376,16 +377,12 @@
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+ <footer class="scripture-footer">
+-    <p>Related demos:
+-      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/">crypto-lab-frodo-vault</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel">MAMBA-Frost: quantization error beside Frodo's sampled noise</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance">MAMBA-Frost: byte-for-byte conformance check of the submitted kem-20 code</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">crypto-lab-kyber-vault</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/">crypto-lab-hqc-vault</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">crypto-lab-mceliece-gate</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">crypto-lab-pq-families</a></p>
++    <p class="footer-links">Also in Frodo Vault:
++      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel">MAMBA-Frost: quantization error beside Frodo's sampled noise</a> ·
++      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance">MAMBA-Frost: byte-for-byte conformance check of the submitted kem-20 code</a></p>
+     <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+   </footer>
++  </div>
+ 
+   <script type="module" src="/src/main.ts"></script>
+ </body>
+diff --git a/src/main.ts b/src/main.ts
+index 3b670ca..35a3afb 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -45,15 +45,12 @@ const EXHIBITS: ExhibitDef[] = [
+ const slug = (s: string) =>
+   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+ 
+-// ── Table of contents ──────────────────────────────
+-const tocGrid = document.getElementById('toc-grid')!;
+-tocGrid.innerHTML = EXHIBITS.map((e, i) => {
+-  const badge = e.level === 'beginner'
+-    ? '<span class="toc-badge beginner">start</span>'
+-    : e.level === 'core' ? '<span class="toc-badge">core</span>' : '';
+-  return `<a class="toc-link" href="#exhibit-${i + 1}">
+-    <span class="toc-num">${i + 1}</span><span>${e.title}</span>${badge}</a>`;
+-}).join('');
++// ── Exhibit strip: one numbered link per exhibit ───
++// The two-digit number is aria-hidden, so each link is named by its title alone.
++const strip = document.getElementById('exhibit-strip-list')!;
++strip.innerHTML = EXHIBITS.map((e, i) =>
++  `<li><a class="exhibit-strip-item" href="#exhibit-${i + 1}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${e.title}</a></li>`
++).join('');
+ 
+ // ── Exhibits ───────────────────────────────────────
+ const container = document.getElementById('exhibits')!;
+diff --git a/src/nav.ts b/src/nav.ts
+index 6e67186..5dd6910 100644
+--- a/src/nav.ts
++++ b/src/nav.ts
+@@ -1,7 +1,7 @@
+ /**
+  * Navigation aids (additive, theme-colored via CSS variables):
+  *   - a thin reading-progress bar at the very top
+- *   - scroll-spy that highlights the current section in the existing TOC
++ *   - scroll-spy that marks the current exhibit in the exhibit strip (aria-current)
+  *   - a "back to top" button that appears once you scroll down
+  *
+  * All elements are created here so index.html stays minimal.
+@@ -48,16 +48,19 @@ export function initNav(): void {
+   window.addEventListener('scroll', onScroll, { passive: true });
+   onScroll();
+ 
+-  // ── Scroll-spy on the TOC ──
++  // ── Scroll-spy on the exhibit strip ──
+   const links = new Map<string, HTMLElement>();
+-  document.querySelectorAll<HTMLElement>('.toc-link').forEach(a => {
++  document.querySelectorAll<HTMLElement>('.exhibit-strip-item').forEach(a => {
+     const href = a.getAttribute('href');
+     if (href?.startsWith('#')) links.set(href.slice(1), a);
+   });
+   if (!links.size) return;
+ 
+   const setActive = (id: string): void => {
+-    links.forEach((a, key) => a.classList.toggle('active', key === id));
++    links.forEach((a, key) => {
++      if (key === id) a.setAttribute('aria-current', 'true');
++      else a.removeAttribute('aria-current');
++    });
+   };
+ 
+   const sections = Array.from(document.querySelectorAll<HTMLElement>('.exhibit'));
+diff --git a/src/style.css b/src/style.css
+index e62cbf0..2e26391 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -156,10 +156,13 @@ code, pre {
+ }
+ 
+ /* ── Main Layout ────────────────────── */
+-.container {
++/* One content column holds <main> (`.container`) and, after it, Further
++   reading, Related demos and the footer, so all of them share the same left
++   and right edges. The hero's own margin and padding open the page. */
++.page-column {
+   max-width: var(--max-width);
+   margin: 0 auto;
+-  padding: 2rem 1.5rem;
++  padding: 0 1.5rem;
+ }
+ 
+ .intro {
+@@ -237,6 +240,8 @@ code, pre {
+   background: var(--bg-card);
+   border-radius: var(--radius);
+   margin-bottom: 2rem;
++  /* A strip link lands the exhibit's header just under the sticky top bar. */
++  scroll-margin-top: 5rem;
+ }
+ 
+ .exhibit-header {
+@@ -675,17 +680,6 @@ code, pre {
+   line-height: 1.7;
+ }
+ 
+-/* ── Footer ─────────────────────────── */
+-.scripture-footer {
+-  border-top: 1px solid var(--border);
+-  text-align: center;
+-  padding: 2rem 1.5rem;
+-  color: var(--text-muted);
+-  font-style: italic;
+-  font-size: 0.9rem;
+-  margin-top: 3rem;
+-}
+-
+ /* ── Loading Spinner ────────────────── */
+ .spinner {
+   display: inline-block;
+@@ -703,8 +697,8 @@ code, pre {
+ 
+ /* ── Responsive ─────────────────────── */
+ @media (max-width: 768px) {
+-  .container {
+-    padding: 1rem;
++  .page-column {
++    padding: 0 1rem;
+   }
+ 
+   .exhibit-body {
+@@ -794,34 +788,64 @@ code, pre {
+ .start-here ol { margin: 0.25rem 0 0 1.2rem; color: var(--text-muted); }
+ .start-here li { margin-bottom: 0.2rem; }
+ 
+-.toc {
++/* The exhibit strip. --strip-line is the cell boundary, mapped to the lab's
++   control-border colour: 3.91:1 on the page, 3.58:1 on a cell and 3.16:1 on a
++   hovered cell. Each cell draws its own top and left line; the list draws the
++   right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
+   background: var(--bg-card);
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  padding: 1rem 1.25rem;
+-  margin: 0 0 2rem;
+-}
+-.toc h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 0.75rem; }
+-.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.4rem 1rem; }
+-.toc-link {
+-  display: flex; align-items: baseline; gap: 0.5rem;
+-  padding: 0.3rem 0.4rem; border-radius: 6px; color: var(--text);
+-  font-size: 0.9rem; text-decoration: none;
+-}
+-.toc-link:hover { background: var(--bg-card-alt); text-decoration: none; }
+-.toc-num {
+-  flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+-  background: var(--accent); color: var(--on-accent); font-size: 0.72rem; font-weight: 700;
+-  display: inline-flex; align-items: center; justify-content: center;
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
+ }
+-.toc-badge {
+-  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px;
+-  padding: 1px 6px; border-radius: 10px; margin-left: auto; flex-shrink: 0;
+-  background: var(--bg-card-alt); color: var(--text-muted); align-self: center;
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--bg-card)); color: var(--text); text-decoration: none; }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++/* Twelve exhibits: one row of twelve would squeeze titles such as
++   "Encapsulation, Decapsulation & the FO Transform" into cells narrower than
++   their longest word, so a desktop shows two rows of six equal cells. */
++@media (min-width: 761px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
++}
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+-.toc-badge.beginner { background: rgba(63,185,80,0.15); color: var(--badge-success-text); }
+ 
+-.expand-controls { display: flex; gap: 0.5rem; margin: -0.5rem 0 1.5rem; }
++.expand-controls { display: flex; gap: 0.5rem; margin: 0 0 1.5rem; }
+ 
+ /* difficulty pill on exhibit headers */
+ .level-pill {
+@@ -880,8 +904,8 @@ code, pre {
+   font-size: 0.78rem; font-weight: 700;
+ }
+ .guide-dot.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+-/* The three other faint-tint pills in this stylesheet (`.toc-badge.beginner`,
+-   `.level-pill.beginner`, `.level-pill.core`) all take their ink from
++/* The two other faint-tint pills in this stylesheet (`.level-pill.beginner`,
++   `.level-pill.core`) both take their ink from
+    `--badge-*-text`, the token defined for a semantic word sitting on its own
+    tint. This one was left on the raw `--success`, and the tint literal
+    `rgba(63,185,80,.2)` is the DARK theme's green in both themes: over the light
+@@ -1111,13 +1135,6 @@ code, pre {
+ }
+ #back-to-top:hover { background: var(--bg-card-alt); border-color: var(--accent); }
+ 
+-/* ── TOC scroll-spy active state ──────────────────── */
+-.toc-link.active {
+-  background: var(--bg-card-alt);
+-  box-shadow: inset 3px 0 0 var(--accent);
+-}
+-.toc-link.active span:not(.toc-num):not(.toc-badge) { color: var(--accent); }
+-
+ /* ── P3: comparison summary chips + scenarios ─────── */
+ .summary-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 1rem; }
+ .summary-chip {
+@@ -1206,7 +1223,7 @@ code, pre {
+    and #ffffff in light, where `--success` is the darker #1a7f37 (5.02:1). */
+ .stage-item.done .dot { border-color: var(--success); background: var(--success); color: var(--on-fill); animation: none; }
+ 
+-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
++.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border);}
+ .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
+ .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
+ .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
+@@ -1222,19 +1239,40 @@ code, pre {
+   .cl-hero-main { flex-basis: auto; min-width: 0; }
+ }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ── The end of the page: Further reading, Related demos, the verse ── */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--bg-card);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++/* Links set inside running text keep an underline: colour alone does not set
++   them apart from the text around them (WCAG 1.4.1). */
++#further-reading a,
++.scripture-footer a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+
+
+From eb9ed37bd9d970c86816f2807ea95a91af003781 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:01:48 +0000
+Subject: [PATCH 3/3] Keep the Frodo Vault deep links in the README and record
+ a preprint abstract check
+
+Review of the two previous commits. The four new papers were rechecked
+against OpenAlex (title, year, first author) and their notes against the
+lab's own exhibits; all four stay as written.
+
+- README.md: the old hand-written Related Demos list also linked two
+  MAMBA-Frost panels inside Frodo Vault. The generated block links whole
+  labs only, so those two links and their descriptions now follow it, as
+  the page's footer-links paragraph already does.
+- docs/doi-verification.json: the PKC 2019 decryption-failure record now
+  notes that the OpenAlex abstract of the related ePrint 2018/1089
+  preprint supports its note.
+
+Checks: npm run reading:check, npm run build and align.cjs (ok at 1280
+and 380). No code changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 2 ++
+ docs/doi-verification.json | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/README.md b/README.md
+index ea78b24..b5e277f 100644
+--- a/README.md
++++ b/README.md
+@@ -122,4 +122,6 @@ The research papers and specifications behind this lab: where each construction
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
++Also in Frodo Vault: the [MAMBA-Frost panels](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel), a third plain-LWE KEM whose error comes from public dithered quantization instead of sampled noise, shown beside Frodo's sampled-error histogram; and the [MAMBA-Frost conformance check](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance), which runs the NGCC kem-20 submission's own code in the browser and compares it with the official test vectors and the authors' deployment builds.
++
+ The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index fc32b5f..588359e 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -128,7 +128,7 @@
+       "citation": "Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598.",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-17259-6_19",
+       "checkedUtc": "2026-12-23",
+-      "catalogIdentityStatus": "DOI, title, year and first author Jan-Pieter D'Anvers matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (chosen ciphertext attack, key recovery) and the failure-boosting warning the lab's BW₃₂ explainer already makes."
++      "catalogIdentityStatus": "DOI, title, year and first author Jan-Pieter D'Anvers matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (chosen ciphertext attack, key recovery) and the failure-boosting warning the lab's BW₃₂ explainer already makes. Rechecked 2026-12-23: the OpenAlex abstract of the related preprint by three of the same authors (https://api.openalex.org/works/W2907980953, 'On the impact of decryption failures on the security of LWE/LWR based schemes', ePrint 2018/1089, which the lab's References exhibit lists under PKC 2019) describes failure boosting, the information an adversary derives from failing ciphertexts, and an attack on (Ring/Module)-LWE/LWR schemes that combines the two, which supports the note."
+     },
+     {
+       "catalogId": "EP2021-0216",
+-- 
+2.43.0
+

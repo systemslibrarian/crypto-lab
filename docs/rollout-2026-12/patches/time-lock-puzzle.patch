@@ -1,0 +1,732 @@
+From 7d9f6a7c8b4be1fb60694d42fb5754c8c317db5d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:00:44 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (src/reading.json, in reading order):
+- no DOI, MIT/LCS/TR-684 (hdl:1721.1/149822): Rivest, Shamir and Wagner,
+  the original time-lock puzzle paper (catalog CL18610).
+- 10.1007/978-3-030-56877-1_17: Rotem and Segev, generically speeding up
+  repeated squaring is equivalent to factoring (sequentiality and the
+  factorisation trapdoor).
+- 10.1109/TC.2020.3043400: Mert, Ozturk and Savas, low-latency ASIC
+  modular squaring (the fastest attacker hardware that sets the delay).
+- 10.1007/978-3-319-96884-1_25: Boneh, Bonneau, Bunz and Fisch, the
+  definition of verifiable delay functions (VDFs tab).
+- 10.62056/av7tudhdj: Boneh, Bunz and Fisch, survey of the Pietrzak and
+  Wesolowski VDFs, with an attack on an incorrect implementation.
+- 10.6028/NIST.SP.800-38D: GCM, the authenticated mode that makes the
+  skipped-work attempt fail closed.
+
+No entry removed; the AES and SHA-2 entries are unchanged. Each DOI was
+checked with OpenAlex (title, year, first author against the catalog row)
+and has a record in docs/doi-verification.json. scripts/reading-sync.mjs
+is now the standard copy, which also writes Related demos from the new
+src/related.json; README.md and index.html gain its markers.
+
+Tests run: npm run reading:check and npm run build (passed). npm test
+runs once after the layout commit that follows. No test pinned the list.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 21 ++++++++++
+ docs/doi-verification.json | 79 ++++++++++++++++++++++++++++++++++++
+ index.html                 | 26 +++++++++++-
+ scripts/reading-sync.mjs   | 82 ++++++++++++++++++++++++++++----------
+ src/reading.json           | 51 ++++++++++++++++++++++++
+ src/related.json           |  8 ++++
+ 6 files changed, 245 insertions(+), 22 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 15205ac..88b9a00 100644
+--- a/README.md
++++ b/README.md
+@@ -51,9 +51,30 @@ Run `npm test` to check the math and message handling, including that the sequen
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Original time-lock puzzle paper.** Ronald L. Rivest, Adi Shamir and David A. Wagner. Time-lock Puzzles and Timed-release Crypto. MIT Laboratory for Computer Science, technical report MIT/LCS/TR-684, 1996. [MIT/LCS/TR-684 at DSpace@MIT](https://hdl.handle.net/1721.1/149822). Introduces time-lock puzzles for sending information into the future and proposes the puzzle this lab builds, which rests on the assumption that repeated squaring modulo an RSA modulus is inherently sequential.
++- **Repeated squaring and factoring.** Lior Rotem and Gil Segev. Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions. Advances in Cryptology – CRYPTO 2020, Springer, 2020. [doi:10.1007/978-3-030-56877-1_17](https://doi.org/10.1007/978-3-030-56877-1_17). Proves that speeding up repeated squaring with generic-ring algorithms is equivalent to factoring the modulus, which ties the Security tab's sequentiality assumption to the factorisation behind the creator's trapdoor.
++- **Fastest squaring hardware.** Ahmet Can Mert, Erdinç Öztürk and Erkay Savaş. Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation. IEEE Transactions on Computers, 2020. [doi:10.1109/TC.2020.3043400](https://doi.org/10.1109/TC.2020.3043400). Designs modular-squaring circuits for ASICs that aim at the lowest latency for a^(2^t) mod N, the fastest-hardware question that the Security tab says sets the real delay against an attacker.
++- **Verifiable delay functions defined.** Dan Boneh, Joseph Bonneau, Benedikt Bünz and Ben Fisch. Verifiable Delay Functions. Advances in Cryptology – CRYPTO 2018, Springer, 2018. [doi:10.1007/978-3-319-96884-1_25](https://doi.org/10.1007/978-3-319-96884-1_25). Introduces verifiable delay functions, which take a long sequential computation to evaluate but have outputs anyone can check quickly: the property the VDFs tab adds to this puzzle.
++- **Survey of the Pietrzak and Wesolowski VDFs.** Dan Boneh, Benedikt Bünz and Ben Fisch. A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation. IACR Communications in Cryptology, 2024. [doi:10.62056/av7tudhdj](https://doi.org/10.62056/av7tudhdj). Compares the two VDFs the VDFs tab names, Pietrzak's and Wesolowski's, gives a new security proof for one, presents an attack on an incorrect implementation of the other, and compares the assumptions each needs.
++- **AES-GCM mode.** Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). Specifies the authenticated encryption that seals the message here; its decryption returns no plaintext when the tag does not verify, which is why the Solve tab's attempt to skip the work fails closed.
+ - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification for the component named in the lab.
+ - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/)
++- [Beacon Lock](https://systemslibrarian.github.io/crypto-lab-beacon-lock/)
++- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/)
++- [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/)
++- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
++- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 666613a..658a547 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -33,6 +33,85 @@
+       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+       "note": null
++    },
++    {
++      "catalogId": "EP2020-0812",
++      "doi": "10.1007/978-3-030-56877-1_17",
++      "title": "Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions",
++      "authors": [
++        "Lior Rotem",
++        "Gil Segev"
++      ],
++      "year": "2020",
++      "venue": "Advances in Cryptology – CRYPTO 2020",
++      "publisher": "Springer",
++      "citation": "Lior Rotem and Gil Segev. Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions. Advances in Cryptology – CRYPTO 2020, Springer, 2020.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-56877-1_17",
++      "note": "OpenAlex carries no abstract for this DOI; the Further reading note restates the result named in the title."
++    },
++    {
++      "catalogId": "EP2020-0480",
++      "doi": "10.1109/TC.2020.3043400",
++      "title": "Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation",
++      "authors": [
++        "Ahmet Can Mert",
++        "Erdinç Öztürk",
++        "Erkay Savaş"
++      ],
++      "year": "2020",
++      "venue": "IEEE Transactions on Computers",
++      "publisher": "IEEE",
++      "citation": "Ahmet Can Mert, Erdinç Öztürk and Erkay Savaş. Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation. IEEE Transactions on Computers, 2020.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tc.2020.3043400"
++    },
++    {
++      "catalogId": "CL309",
++      "doi": "10.1007/978-3-319-96884-1_25",
++      "title": "Verifiable Delay Functions",
++      "authors": [
++        "Dan Boneh",
++        "Joseph Bonneau",
++        "Benedikt Bünz",
++        "Ben Fisch"
++      ],
++      "year": "2018",
++      "venue": "Advances in Cryptology – CRYPTO 2018",
++      "publisher": "Springer",
++      "citation": "Dan Boneh, Joseph Bonneau, Benedikt Bünz and Ben Fisch. Verifiable Delay Functions. Advances in Cryptology – CRYPTO 2018, Springer, 2018.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-96884-1_25",
++      "note": "The catalog row lists the IACR ePrint version (2018/601) without a DOI; this DOI is the published CRYPTO 2018 version, with the same title, year and first author. The catalog was not edited. OpenAlex carries no abstract for this DOI; the note's description of VDFs follows the OpenAlex abstract of Mahmoody, Smith and Wu (doi:10.4230/LIPIcs.ICALP.2020.83), which credits this paper with introducing the notion."
++    },
++    {
++      "catalogId": "CL114",
++      "doi": "10.62056/av7tudhdj",
++      "title": "A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation",
++      "authors": [
++        "Dan Boneh",
++        "Benedikt Bünz",
++        "Ben Fisch"
++      ],
++      "year": "2024",
++      "venue": "IACR Communications in Cryptology",
++      "publisher": "International Association for Cryptologic Research",
++      "citation": "Dan Boneh, Benedikt Bünz and Ben Fisch. A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation. IACR Communications in Cryptology, 2024.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.62056/av7tudhdj"
++    },
++    {
++      "catalogId": "CL11469",
++      "doi": "10.6028/NIST.SP.800-38D",
++      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
++      "authors": [
++        "Morris Dworkin"
++      ],
++      "year": "2007",
++      "publisher": "National Institute of Standards and Technology (U.S.)",
++      "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.6028/nist.sp.800-38d"
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index 1db45f3..82875f2 100644
+--- a/index.html
++++ b/index.html
+@@ -421,8 +421,14 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Original time-lock puzzle paper.</strong> Ronald L. Rivest, Adi Shamir and David A. Wagner. Time-lock Puzzles and Timed-release Crypto. MIT Laboratory for Computer Science, technical report MIT/LCS/TR-684, 1996. <a href="https://hdl.handle.net/1721.1/149822" target="_blank" rel="noopener noreferrer">MIT/LCS/TR-684 at DSpace@MIT</a>. Introduces time-lock puzzles for sending information into the future and proposes the puzzle this lab builds, which rests on the assumption that repeated squaring modulo an RSA modulus is inherently sequential.</li>
++      <li><strong>Repeated squaring and factoring.</strong> Lior Rotem and Gil Segev. Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions. Advances in Cryptology – CRYPTO 2020, Springer, 2020. <a href="https://doi.org/10.1007/978-3-030-56877-1_17" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-56877-1_17</a>. Proves that speeding up repeated squaring with generic-ring algorithms is equivalent to factoring the modulus, which ties the Security tab&#39;s sequentiality assumption to the factorisation behind the creator&#39;s trapdoor.</li>
++      <li><strong>Fastest squaring hardware.</strong> Ahmet Can Mert, Erdinç Öztürk and Erkay Savaş. Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation. IEEE Transactions on Computers, 2020. <a href="https://doi.org/10.1109/TC.2020.3043400" target="_blank" rel="noopener noreferrer">doi:10.1109/TC.2020.3043400</a>. Designs modular-squaring circuits for ASICs that aim at the lowest latency for a^(2^t) mod N, the fastest-hardware question that the Security tab says sets the real delay against an attacker.</li>
++      <li><strong>Verifiable delay functions defined.</strong> Dan Boneh, Joseph Bonneau, Benedikt Bünz and Ben Fisch. Verifiable Delay Functions. Advances in Cryptology – CRYPTO 2018, Springer, 2018. <a href="https://doi.org/10.1007/978-3-319-96884-1_25" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-96884-1_25</a>. Introduces verifiable delay functions, which take a long sequential computation to evaluate but have outputs anyone can check quickly: the property the VDFs tab adds to this puzzle.</li>
++      <li><strong>Survey of the Pietrzak and Wesolowski VDFs.</strong> Dan Boneh, Benedikt Bünz and Ben Fisch. A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation. IACR Communications in Cryptology, 2024. <a href="https://doi.org/10.62056/av7tudhdj" target="_blank" rel="noopener noreferrer">doi:10.62056/av7tudhdj</a>. Compares the two VDFs the VDFs tab names, Pietrzak&#39;s and Wesolowski&#39;s, gives a new security proof for one, presents an attack on an incorrect implementation of the other, and compares the assumptions each needs.</li>
++      <li><strong>AES-GCM mode.</strong> Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. Specifies the authenticated encryption that seals the message here; its decryption returns no plaintext when the tag does not verify, which is why the Solve tab&#39;s attempt to skip the work fails closed.</li>
+       <li><strong>AES component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES construction specification for the component named in the lab.</li>
+       <li><strong>SHA-2 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The defining SHA-256 and SHA-512 function specification for the hash component.</li>
+     </ul>
+@@ -430,6 +436,22 @@
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-vdf/">VDF</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-beacon-lock/">Beacon Lock</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-factor-forge/">Factor Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-educational/">Educational RSA</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/">Commit Gate</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer class="scripture-footer">
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index bdbda30..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 858ddc4..06fe17c 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,55 @@
+ [
++  {
++    "label": "Original time-lock puzzle paper",
++    "citation": "Ronald L. Rivest, Adi Shamir and David A. Wagner. Time-lock Puzzles and Timed-release Crypto. MIT Laboratory for Computer Science, technical report MIT/LCS/TR-684, 1996.",
++    "doi": null,
++    "officialSource": "https://hdl.handle.net/1721.1/149822",
++    "linkLabel": "MIT/LCS/TR-684 at DSpace@MIT",
++    "noDoiReason": "Published as an MIT technical report, which has no DOI; the link is the report's record in MIT's own repository.",
++    "catalogId": "CL18610",
++    "checkedUtc": "2026-12-23",
++    "note": "Introduces time-lock puzzles for sending information into the future and proposes the puzzle this lab builds, which rests on the assumption that repeated squaring modulo an RSA modulus is inherently sequential."
++  },
++  {
++    "label": "Repeated squaring and factoring",
++    "citation": "Lior Rotem and Gil Segev. Generically Speeding-Up Repeated Squaring Is Equivalent to Factoring: Sharp Thresholds for All Generic-Ring Delay Functions. Advances in Cryptology – CRYPTO 2020, Springer, 2020.",
++    "doi": "10.1007/978-3-030-56877-1_17",
++    "catalogId": "EP2020-0812",
++    "checkedUtc": "2026-12-23",
++    "note": "Proves that speeding up repeated squaring with generic-ring algorithms is equivalent to factoring the modulus, which ties the Security tab's sequentiality assumption to the factorisation behind the creator's trapdoor."
++  },
++  {
++    "label": "Fastest squaring hardware",
++    "citation": "Ahmet Can Mert, Erdinç Öztürk and Erkay Savaş. Low-Latency ASIC Algorithms of Modular Squaring of Large Integers for VDF Evaluation. IEEE Transactions on Computers, 2020.",
++    "doi": "10.1109/TC.2020.3043400",
++    "catalogId": "EP2020-0480",
++    "checkedUtc": "2026-12-23",
++    "note": "Designs modular-squaring circuits for ASICs that aim at the lowest latency for a^(2^t) mod N, the fastest-hardware question that the Security tab says sets the real delay against an attacker."
++  },
++  {
++    "label": "Verifiable delay functions defined",
++    "citation": "Dan Boneh, Joseph Bonneau, Benedikt Bünz and Ben Fisch. Verifiable Delay Functions. Advances in Cryptology – CRYPTO 2018, Springer, 2018.",
++    "doi": "10.1007/978-3-319-96884-1_25",
++    "catalogId": "CL309",
++    "checkedUtc": "2026-12-23",
++    "note": "Introduces verifiable delay functions, which take a long sequential computation to evaluate but have outputs anyone can check quickly: the property the VDFs tab adds to this puzzle."
++  },
++  {
++    "label": "Survey of the Pietrzak and Wesolowski VDFs",
++    "citation": "Dan Boneh, Benedikt Bünz and Ben Fisch. A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation. IACR Communications in Cryptology, 2024.",
++    "doi": "10.62056/av7tudhdj",
++    "catalogId": "CL114",
++    "checkedUtc": "2026-12-23",
++    "note": "Compares the two VDFs the VDFs tab names, Pietrzak's and Wesolowski's, gives a new security proof for one, presents an attack on an incorrect implementation of the other, and compares the assumptions each needs."
++  },
++  {
++    "label": "AES-GCM mode",
++    "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
++    "doi": "10.6028/NIST.SP.800-38D",
++    "catalogId": "CL11469",
++    "checkedUtc": "2026-12-23",
++    "note": "Specifies the authenticated encryption that seals the message here; its decryption returns no plaintext when the tag does not verify, which is why the Solve tab's attempt to skip the work fails closed."
++  },
+   {
+     "label": "AES component",
+     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..d0373ae
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,8 @@
++[
++  { "id": "vdf", "title": "VDF" },
++  { "id": "beacon-lock", "title": "Beacon Lock" },
++  { "id": "factor-forge", "title": "Factor Forge" },
++  { "id": "rsa-educational", "title": "Educational RSA" },
++  { "id": "aes-modes", "title": "AES Modes" },
++  { "id": "commit-gate", "title": "Commit Gate" }
++]
+-- 
+2.43.0
+
+
+From 7e2e31ed2a1d5f298ad3187a969d72455b7e4d7e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:04:41 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: top bar and hero as before (this lab has no Challenge, so no
+callout); the hero takes the model's rule under it, its sub-line and
+"Why it matters" label in the text-safe accent and a stronger why-box
+edge. The six tabs become the exhibit strip, 01 What it is to 06 VDFs:
+one row of equal cells on a desktop, two columns on a phone. Tab
+semantics, the tab-*/panel-* ids and the .tab class main.ts selects are
+kept; the numbers are aria-hidden, so each tab is named by its title.
+Home and End now join the arrow keys, and a click scrolls the panel's
+top to just under the top bar (scroll-margin-top on .panel). Cell lines
+are real top and left borders in --border-control (4.20:1 on the page,
+3.61:1 on a cell, 3.09:1 hovered), because e2e/nontext.ts measures
+borders, not box-shadow. The old sticky tab CSS is removed.
+
+Bottom: main#app, Further reading, Related demos and the verse-only
+footer share one .page-column (the width rule moved there from #app),
+so the three blocks have the cards' edges; the shared CSS for them
+replaces the old footer and reading rules (the old reading box was 2rem
+narrower than the column). In the README the verse moves to the last
+line, after the generated Related demos.
+
+Reading format: unchanged from the previous commit (src/reading.json
+and src/related.json through the standard script).
+
+Tests changed: none. The unit and browser tests reach tabs and panels
+by #tab-* and #panel-* ids and [role=tab], which are kept; none pinned
+the old footer, tab text, tab markup or reading list. Checks: npm run
+reading:check, npm run build, npm test (31 passed), and align.cjs (ok
+at 1280 and 380).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md           |   8 +--
+ index.html          |  16 ++---
+ src/main.ts         |  19 ++++--
+ src/styles/main.css | 150 +++++++++++++++++++++++++-------------------
+ 4 files changed, 113 insertions(+), 80 deletions(-)
+
+diff --git a/README.md b/README.md
+index 88b9a00..7087764 100644
+--- a/README.md
++++ b/README.md
+@@ -43,10 +43,6 @@ Run `npm test` to check the math and message handling, including that the sequen
+ > [systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/)
+ > — spanning Atbash (600 BCE) through NIST FIPS 203/204/205 (2024).
+ 
+----
+-
+-*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -78,3 +74,7 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in
+ - [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*
+diff --git a/index.html b/index.html
+index 82875f2..dc9d351 100644
+--- a/index.html
++++ b/index.html
+@@ -141,6 +141,7 @@
+     else dedupeBanner();
+   })();
+ </script>
++    <div class="page-column">
+     <main id="app">
+       <header class="cl-hero">
+         <div class="cl-hero-main">
+@@ -162,13 +163,13 @@
+         </aside>
+       </header>
+ 
+-      <nav class="tabs" role="tablist" aria-label="Demo sections">
+-        <button class="tab" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="true">1 · What it is</button>
+-        <button class="tab" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="false">2 · Create</button>
+-        <button class="tab" role="tab" id="tab-solve" aria-controls="panel-solve" aria-selected="false">3 · Solve</button>
+-        <button class="tab" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false">4 · Security</button>
+-        <button class="tab" role="tab" id="tab-apps" aria-controls="panel-apps" aria-selected="false">5 · Applications</button>
+-        <button class="tab" role="tab" id="tab-vdf" aria-controls="panel-vdf" aria-selected="false">6 · VDFs</button>
++      <nav class="exhibit-strip" role="tablist" aria-label="Demo sections">
++        <button class="tab exhibit-strip-item" role="tab" id="tab-learn" aria-controls="panel-learn" aria-selected="true"><span class="exhibit-strip-num" aria-hidden="true">01</span> What it is</button>
++        <button class="tab exhibit-strip-item" role="tab" id="tab-create" aria-controls="panel-create" aria-selected="false"><span class="exhibit-strip-num" aria-hidden="true">02</span> Create</button>
++        <button class="tab exhibit-strip-item" role="tab" id="tab-solve" aria-controls="panel-solve" aria-selected="false"><span class="exhibit-strip-num" aria-hidden="true">03</span> Solve</button>
++        <button class="tab exhibit-strip-item" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false"><span class="exhibit-strip-num" aria-hidden="true">04</span> Security</button>
++        <button class="tab exhibit-strip-item" role="tab" id="tab-apps" aria-controls="panel-apps" aria-selected="false"><span class="exhibit-strip-num" aria-hidden="true">05</span> Applications</button>
++        <button class="tab exhibit-strip-item" role="tab" id="tab-vdf" aria-controls="panel-vdf" aria-selected="false"><span class="exhibit-strip-num" aria-hidden="true">06</span> VDFs</button>
+       </nav>
+ 
+       <!-- 1 · WHAT IT IS -->
+@@ -455,6 +456,7 @@
+ <footer class="scripture-footer">
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+ 
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/src/main.ts b/src/main.ts
+index 59346c8..c3b2465 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -33,13 +33,22 @@ function initTabs(): (id: string) => void {
+   }
+ 
+   tabs.forEach((tab, i) => {
+-    tab.addEventListener('click', () => activate(tab.id));
+-    // Roving arrow-key navigation across the tablist (WAI-ARIA tabs pattern).
++    tab.addEventListener('click', () => {
++      activate(tab.id);
++      // Bring the panel's top to just under the sticky top bar (.panel has
++      // the scroll-margin-top that clears it).
++      document.getElementById(tab.getAttribute('aria-controls') ?? '')?.scrollIntoView({ block: 'start' });
++    });
++    // Roving arrow-key navigation across the tablist (WAI-ARIA tabs pattern),
++    // with Home and End jumping to the first and last tab.
+     tab.addEventListener('keydown', (e) => {
+-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
++      let next: HTMLButtonElement;
++      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
++      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
++      else if (e.key === 'Home') next = tabs[0];
++      else if (e.key === 'End') next = tabs[tabs.length - 1];
++      else return;
+       e.preventDefault();
+-      const dir = e.key === 'ArrowRight' ? 1 : -1;
+-      const next = tabs[(i + dir + tabs.length) % tabs.length];
+       next.focus();
+       activate(next.id);
+     });
+diff --git a/src/styles/main.css b/src/styles/main.css
+index f17f167..f123f33 100644
+--- a/src/styles/main.css
++++ b/src/styles/main.css
+@@ -102,65 +102,79 @@ body {
+   -webkit-font-smoothing: antialiased;
+ }
+ 
+-#app { max-width: 920px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); }
++/* The page's one content column. <main id="app">, Further reading, Related
++   demos and the scripture footer all sit in it, so they share its edges. */
++.page-column { max-width: 920px; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem) 0; }
+ 
+ /* ---------- hero ---------- */
+ /* Theme mapping for this demo: --text-dim -> --text-2 (its muted body text);
+    accent/border use this demo's amber --accent and --border. Both themes pass
+    axe AA: --text-2 (#a0aec0 dark / #46557a light) on --bg clears 4.5:1, and the
+    why-box tint is a low-alpha accent mix over the page background. */
+-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
++.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border);}
+ .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
+ .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
+-.cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
++.cl-hero-sub{margin:.4rem 0 0;color:var(--accent-strong);font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;}
+ .cl-hero-desc{margin:.55rem 0 0;font-size:1rem;line-height:1.5;color:var(--text-2);max-width:60ch;}
+-.cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 6%,transparent);}
+-.cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;}
++.cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border-2);border-radius:8px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 8%,var(--bg-2));}
++.cl-hero-why-label{display:block;color:var(--accent-strong);font-size:.68rem;font-weight:700;letter-spacing:.14em;}
+ .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
+ @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+ 
+-/* ---------- tabs ---------- */
+-.tabs {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.4rem;
+-  border-bottom: 1px solid var(--border);
+-  margin-bottom: 1.5rem;
+-  position: sticky;
+-  top: 0;
+-  background: var(--bg);
+-  padding-top: 0.5rem;
+-  z-index: 5;
++/* ---------- exhibit strip (the six tabs) ---------- */
++/* The shared strip. --strip-line is the cell boundary, mapped to this lab's
++   control-border colour: 4.20:1 on the page, 3.61:1 on a cell and 3.09:1 on a
++   hovered cell. The cell lines are real top and left borders, not the inset
++   box-shadow of the shared sheet, because e2e/nontext.ts measures a tab's
++   borders and fill, not its shadow; the list draws the right and bottom edge. */
++.exhibit-strip { --strip-line: var(--border-control); margin: 1.25rem 0; }
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-.tab {
+-  appearance: none;
+-  background: transparent;
+-  border: 1px solid transparent;
+-  border-bottom: none;
+-  color: var(--text-2);
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-top: 1px solid var(--strip-line);
++  border-left: 1px solid var(--strip-line);
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  background: var(--panel);
++  color: var(--text);
+   font: inherit;
+-  font-size: 0.9rem;
+-  padding: 0.6rem 0.95rem;
+-  min-height: var(--tap-min);
+-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
+   cursor: pointer;
+ }
+-.tab:hover { color: var(--text); background: var(--panel); }
+-/* The selected tab's boundary is a CONTROL boundary, so it takes
+-   --border-control (>= 3:1 vs the page) rather than the decorative --border,
+-   which measured 1.23:1 against --bg in the light theme and 1.55:1 in the
+-   dark one. The inset accent bar is a strong second cue, but it is a
+-   box-shadow: it is not a border, and 1.4.11 is not satisfied by a delineator
+-   that only some of the boundary carries. */
+-.tab[aria-selected='true'] {
+-  color: var(--accent-strong);
+-  border-color: var(--border-control);
+-  background: var(--panel);
+-  box-shadow: inset 0 2px 0 var(--accent);
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-2); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-strong); }
++@media (max-width: 760px) {
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+-.tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+ 
+-.panel { display: none; animation: fade 0.2s ease; }
++.panel { display: none; animation: fade 0.2s ease; scroll-margin-top: 5rem; }
+ .panel[data-active='true'] { display: block; }
+ @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+ 
+@@ -351,36 +365,44 @@ ul.spaced li { margin-bottom: 0.5rem; }
+    Status meaning still survives because every banner pairs icon + text. */
+ @media (forced-colors: active) {
+   .card, .status, .stat, .mono-box, .progress-track, .reveal,
+-  button.action, .copy, .tab[aria-selected='true'] {
++  button.action, .copy {
+     border: 1px solid CanvasText;
+   }
++  .exhibit-strip-item[aria-selected='true'] { border-bottom-color: Highlight; }
+   .progress-fill { background: Highlight; }
+   :focus-visible { outline: 3px solid Highlight; }
+ }
+ 
+-/* Page footer landmark */
+-.scripture-footer {
+-  text-align: center;
+-  padding: 2rem 1rem;
+-  font-size: 0.85rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-2);
+-  margin-top: 2rem;
+-}
+-
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ---------- end of the page: Further reading, Related demos, verse ---------- */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--panel);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-2); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-strong);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-2); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+

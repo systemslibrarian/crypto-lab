@@ -1,0 +1,953 @@
+From bbec6798e5d7449a4f68d4d3e6bc7e097a4d4826 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:33:21 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: title, year and first author
+against the Master Catalog row, and the abstract against the note):
+- 10.1109/msp.2018.3761723 - Mosca, IEEE Security & Privacy 2018: origin
+  of the Mosca inequality (shelf life, migration time, time to a CRQC).
+- 10.1137/s0097539795293172 - Shor, SIAM J. Comput. 1997: the quantum
+  factoring and discrete-log attack that Exhibit 6 stands in for.
+- 10.48550/arxiv.2505.15917 - Gidney 2025 (arXiv, no published version):
+  the sub-million-qubit RSA-2048 resource estimate the methodology cites.
+- 10.1145/237814.237866 - Grover, STOC 1996: the square-root search bound
+  behind the AES query counts the lab declines to treat as a break.
+- 10.48550/arxiv.2603.01091 - Blanco-Romero et al. 2026 (arXiv, no
+  published version): the cost of a harvest-now, decrypt-later attack.
+- 10.46586/tches.v2025.i2.209-234 - KyberSlash, TCHES 2025: the
+  implementation timing attack the README names as a limit of the model.
+No entry removed; NIST IR 8547 and FIPS 203 are kept unchanged.
+
+Format: scripts/reading-sync.mjs is the standard copy; src/related.json
+holds the five related labs from the old footer and README, and the
+README's Related Demos section is now the generated block after Further
+reading. docs/doi-verification.json has a record for each new DOI.
+
+Tests: e2e/claims.spec.ts (e) now also removes the generated Related demos
+block before its page-text hash, as it already removed Further reading;
+a one-off page load reproduced the recorded baseline hashes exactly.
+npm run reading:check and npm run build pass; npm test runs once on the
+final tree with the layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  30 +++++++----
+ docs/doi-verification.json | 106 +++++++++++++++++++++++++++++++++++++
+ e2e/claims.spec.ts         |   1 +
+ index.html                 |  26 +++++++--
+ scripts/reading-sync.mjs   |  83 ++++++++++++++++++++++-------
+ src/reading.json           |  48 +++++++++++++++++
+ src/related.json           |   7 +++
+ 7 files changed, 270 insertions(+), 31 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 99cbd59..c0ffa86 100644
+--- a/README.md
++++ b/README.md
+@@ -109,14 +109,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-
+-- [crypto-lab-harvest-vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/) — the HNDL concept demonstration this calculator quantifies. **The two labs share Mosca's inequality deliberately and split the work:** harvest-vault is the *threat* lab (why harvested traffic is already lost, proven by capturing a live handshake and breaking it after a PQC upgrade), and this one is the *planning* lab (which assets in a fleet cross a CRQC unprotected, what each year of delay adds, and — in Exhibit 6 — what a migration does and does not reach).
+-- [crypto-lab-pq-rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/) — hybrid key-rotation and migration planning under CNSA 2.0.
+-- [crypto-lab-pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) — hybrid PQ+classical TLS 1.3 handshake.
+-- [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — what a CRQC actually does to RSA (Shor's algorithm).
+-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM-768, a quantum-safe destination algorithm.
+-
+ ## Six Exhibits
+ 
+ Above the exhibits, a **"How the harvest works" mini-timeline** shows how a migration schedule shortfall can create a period of potential exposure — three color-coded steps (harvest → store → decrypt) using the same X/Y/Z palette as the inequality, before any algebra appears.
+@@ -221,9 +213,29 @@ The fourth said LMS or XMSS are "CNSA 2.0 required for firmware signing". In the
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Origin of the Mosca inequality.** Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41. [doi:10.1109/msp.2018.3761723](https://doi.org/10.1109/msp.2018.3761723). Bases the quantum-risk assessment on three quantities: how long the data must stay secure, how long migration takes, and how long until quantum computers break the security. These are the X, Y and Z of the Mosca inequality this lab computes.
++- **Quantum factoring and discrete logarithms.** Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. [doi:10.1137/s0097539795293172](https://doi.org/10.1137/s0097539795293172). Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on recorded RSA and Diffie-Hellman key establishment; Exhibit 6 stands in for it with Pollard's rho on a toy modulus.
++- **Cost of factoring RSA-2048 on a quantum computer.** Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025. [doi:10.48550/arxiv.2505.15917](https://doi.org/10.48550/arxiv.2505.15917). Estimates that a 2048-bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits, the sub-million-qubit estimate cited in the lab's Sources & Methodology panel; it is a resource estimate, not a date for Z.
++- **Quantum search behind the AES question.** Lov K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96), 1996, pp. 212-219. [doi:10.1145/237814.237866](https://doi.org/10.1145/237814.237866). Finds one marked record among N in about the square root of N steps, the bound behind the idealized 2^64 and 2^128 query counts the lab gives for AES-128 and AES-256 and then declines to treat as a practical break.
++- **Cost of a harvest-now, decrypt-later attack.** Javier Blanco-Romero, Florina Almenares Mendoza, Carlos García Rubio, Celeste Campo, Daniel Díaz Sánchez. On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks. arXiv preprint 2603.01091, 2026. [doi:10.48550/arxiv.2603.01091](https://doi.org/10.48550/arxiv.2603.01091). Reproduces the full attack against TLS 1.2, TLS 1.3, QUIC and SSH and finds that archiving intercepted traffic costs the adversary little, while rekeying and larger key-exchange parameters multiply the quantum work: the harvest step this lab's timeline and Exhibit 6's captured sessions show.
+ - **Official transition guidance.** Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. [doi:10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547). The final NIST migration report already cited by the lab. Model dates and scores remain separately identified as assumptions.
+ - **Standardized key establishment.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining ML-KEM standard used in the transition discussion.
++- **Timing attack on ML-KEM implementations.** Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234. [doi:10.46586/tches.v2025.i2.209-234](https://doi.org/10.46586/tches.v2025.i2.209-234). Recovers Kyber secret keys from secret-dependent division timings in several implementations, including the reference code; it is the example this lab's README gives of why a quantum-safe choice in the timing model does not rule out an implementation leak.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Harvest Vault](https://systemslibrarian.github.io/crypto-lab-harvest-vault/)
++- [PQ Rotation](https://systemslibrarian.github.io/crypto-lab-pq-rotation/)
++- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
++- [Shor](https://systemslibrarian.github.io/crypto-lab-shor/)
++- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
++The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 16df546..c185076 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -45,6 +45,112 @@
+       "officialSource": "https://csrc.nist.gov/pubs/fips/203/final",
+       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
+       "note": null
++    },
++    {
++      "catalogId": "EP2015-1075",
++      "doi": "10.1109/msp.2018.3761723",
++      "title": "Cybersecurity in an Era with Quantum Computers: Will We Be Ready?",
++      "authors": [
++        "Michele Mosca"
++      ],
++      "year": 2018,
++      "venue": "IEEE Security & Privacy",
++      "volume": "16",
++      "issue": "5",
++      "pages": "38-41",
++      "citation": "Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/msp.2018.3761723",
++      "catalogNote": "The catalog row gives the year 2015; the DOI resolves in OpenAlex to the 2018 IEEE Security & Privacy article cited here."
++    },
++    {
++      "catalogId": "ARX-quant-ph-9508027v2",
++      "doi": "10.1137/s0097539795293172",
++      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
++      "authors": [
++        "Peter W. Shor"
++      ],
++      "year": 1997,
++      "venue": "SIAM Journal on Computing",
++      "volume": "26",
++      "issue": "5",
++      "pages": "1484-1509",
++      "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1137/s0097539795293172",
++      "catalogNote": "The catalog row gives the year 1996; the DOI resolves in OpenAlex to the 1997 SIAM Journal on Computing article cited here."
++    },
++    {
++      "catalogId": "ARX-2505.15917v1",
++      "doi": "10.48550/arxiv.2505.15917",
++      "title": "How to factor 2048 bit RSA integers with less than a million noisy qubits",
++      "authors": [
++        "Craig Gidney"
++      ],
++      "year": 2025,
++      "venue": "arXiv",
++      "citation": "Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2505.15917",
++      "catalogNote": "Preprint DOI: OpenAlex lists no published version."
++    },
++    {
++      "catalogId": "CL10135",
++      "doi": "10.1145/237814.237866",
++      "title": "A fast quantum mechanical algorithm for database search",
++      "authors": [
++        "Lov K. Grover"
++      ],
++      "year": 1996,
++      "venue": "Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96)",
++      "pages": "212-219",
++      "citation": "Lov K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96), 1996, pp. 212-219.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/237814.237866"
++    },
++    {
++      "catalogId": "ARX-2603.01091v1",
++      "doi": "10.48550/arxiv.2603.01091",
++      "title": "On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks",
++      "authors": [
++        "Javier Blanco-Romero",
++        "Florina Almenares Mendoza",
++        "Carlos García Rubio",
++        "Celeste Campo",
++        "Daniel Díaz Sánchez"
++      ],
++      "year": 2026,
++      "venue": "arXiv",
++      "citation": "Javier Blanco-Romero, Florina Almenares Mendoza, Carlos García Rubio, Celeste Campo, Daniel Díaz Sánchez. On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks. arXiv preprint 2603.01091, 2026.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2603.01091",
++      "catalogNote": "Preprint DOI: OpenAlex lists no published version."
++    },
++    {
++      "catalogId": "CL174",
++      "doi": "10.46586/tches.v2025.i2.209-234",
++      "title": "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations",
++      "authors": [
++        "Daniel J. Bernstein",
++        "Karthikeyan Bhargavan",
++        "Shivam Bhasin",
++        "Anupam Chattopadhyay",
++        "Tee Kiah Chia",
++        "Matthias J. Kannwischer",
++        "Franziskus Kiefer",
++        "Thales Bandiera Paiva",
++        "Prasanna Ravi",
++        "Goutam Tamvada"
++      ],
++      "year": 2025,
++      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
++      "volume": "2025",
++      "issue": "2",
++      "pages": "209-234",
++      "citation": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i2.209-234",
++      "catalogNote": "The catalog row gives the year 2024; the DOI resolves in OpenAlex to the 2025 TCHES article cited here."
+     }
+   ]
+ }
+diff --git a/e2e/claims.spec.ts b/e2e/claims.spec.ts
+index f688906..e502709 100644
+--- a/e2e/claims.spec.ts
++++ b/e2e/claims.spec.ts
+@@ -273,6 +273,7 @@ test.describe('NIST / NSA guidance note (December 2026)', () => {
+     await expect(policyHeading).toHaveText('Curve status sources');
+     // Check the added copy and renamed heading, then compare the original copy.
+     await reading.evaluate(el => el.remove());
++    await page.locator('.related-demos').evaluate(el => el.remove());
+     await policyHeading.evaluate(el => { el.textContent = 'Further reading'; });
+     const visible = String(await page.evaluate(`document.getElementById('guidance-dec-2026')?.remove(), document.body.innerText`));
+     const all = String(await page.evaluate(`document.body.textContent`));
+diff --git a/index.html b/index.html
+index 96f51cd..31691e9 100644
+--- a/index.html
++++ b/index.html
+@@ -180,14 +180,34 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications and construction references for the components discussed in this lab.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Official transition guidance.</strong> Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. <a href="https://doi.org/10.6028/NIST.IR.8547" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.IR.8547</a>. The final NIST migration report already cited by the lab. Model dates and scores remain separately identified as assumptions.</li>
+-      <li role="listitem"><strong>Standardized key establishment.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The defining ML-KEM standard used in the transition discussion.</li>
++      <li><strong>Origin of the Mosca inequality.</strong> Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security &amp; Privacy 16(5), 2018, pp. 38-41. <a href="https://doi.org/10.1109/msp.2018.3761723" target="_blank" rel="noopener noreferrer">doi:10.1109/msp.2018.3761723</a>. Bases the quantum-risk assessment on three quantities: how long the data must stay secure, how long migration takes, and how long until quantum computers break the security. These are the X, Y and Z of the Mosca inequality this lab computes.</li>
++      <li><strong>Quantum factoring and discrete logarithms.</strong> Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509. <a href="https://doi.org/10.1137/s0097539795293172" target="_blank" rel="noopener noreferrer">doi:10.1137/s0097539795293172</a>. Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on recorded RSA and Diffie-Hellman key establishment; Exhibit 6 stands in for it with Pollard&#39;s rho on a toy modulus.</li>
++      <li><strong>Cost of factoring RSA-2048 on a quantum computer.</strong> Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025. <a href="https://doi.org/10.48550/arxiv.2505.15917" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2505.15917</a>. Estimates that a 2048-bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits, the sub-million-qubit estimate cited in the lab&#39;s Sources &amp; Methodology panel; it is a resource estimate, not a date for Z.</li>
++      <li><strong>Quantum search behind the AES question.</strong> Lov K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC &#39;96), 1996, pp. 212-219. <a href="https://doi.org/10.1145/237814.237866" target="_blank" rel="noopener noreferrer">doi:10.1145/237814.237866</a>. Finds one marked record among N in about the square root of N steps, the bound behind the idealized 2^64 and 2^128 query counts the lab gives for AES-128 and AES-256 and then declines to treat as a practical break.</li>
++      <li><strong>Cost of a harvest-now, decrypt-later attack.</strong> Javier Blanco-Romero, Florina Almenares Mendoza, Carlos García Rubio, Celeste Campo, Daniel Díaz Sánchez. On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks. arXiv preprint 2603.01091, 2026. <a href="https://doi.org/10.48550/arxiv.2603.01091" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2603.01091</a>. Reproduces the full attack against TLS 1.2, TLS 1.3, QUIC and SSH and finds that archiving intercepted traffic costs the adversary little, while rekeying and larger key-exchange parameters multiply the quantum work: the harvest step this lab&#39;s timeline and Exhibit 6&#39;s captured sessions show.</li>
++      <li><strong>Official transition guidance.</strong> Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026. <a href="https://doi.org/10.6028/NIST.IR.8547" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.IR.8547</a>. The final NIST migration report already cited by the lab. Model dates and scores remain separately identified as assumptions.</li>
++      <li><strong>Standardized key establishment.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The defining ML-KEM standard used in the transition discussion.</li>
++      <li><strong>Timing attack on ML-KEM implementations.</strong> Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234. <a href="https://doi.org/10.46586/tches.v2025.i2.209-234" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2025.i2.209-234</a>. Recovers Kyber secret keys from secret-dependent division timings in several implementations, including the reference code; it is the example this lab&#39;s README gives of why a quantum-safe choice in the timing model does not rule out an implementation leak.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/">Harvest Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-rotation/">PQ Rotation</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">PQ TLS Handshake</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-shor/">Shor</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 2ea178b..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications and construction references for the components discussed in this lab.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 90f8daa..6712d16 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,44 @@
+ [
++  {
++    "label": "Origin of the Mosca inequality",
++    "citation": "Michele Mosca. Cybersecurity in an Era with Quantum Computers: Will We Be Ready? IEEE Security & Privacy 16(5), 2018, pp. 38-41.",
++    "doi": "10.1109/msp.2018.3761723",
++    "catalogId": "EP2015-1075",
++    "checkedUtc": "2026-12-23",
++    "note": "Bases the quantum-risk assessment on three quantities: how long the data must stay secure, how long migration takes, and how long until quantum computers break the security. These are the X, Y and Z of the Mosca inequality this lab computes."
++  },
++  {
++    "label": "Quantum factoring and discrete logarithms",
++    "citation": "Peter W. Shor. Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer. SIAM Journal on Computing 26(5), 1997, pp. 1484-1509.",
++    "doi": "10.1137/s0097539795293172",
++    "catalogId": "ARX-quant-ph-9508027v2",
++    "checkedUtc": "2026-12-23",
++    "note": "Gives polynomial-time quantum algorithms for factoring and discrete logarithms, the attack a CRQC would run on recorded RSA and Diffie-Hellman key establishment; Exhibit 6 stands in for it with Pollard's rho on a toy modulus."
++  },
++  {
++    "label": "Cost of factoring RSA-2048 on a quantum computer",
++    "citation": "Craig Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits. arXiv preprint 2505.15917, 2025.",
++    "doi": "10.48550/arxiv.2505.15917",
++    "catalogId": "ARX-2505.15917v1",
++    "checkedUtc": "2026-12-23",
++    "note": "Estimates that a 2048-bit RSA integer could be factored in less than a week by a quantum computer with less than a million noisy qubits, the sub-million-qubit estimate cited in the lab's Sources & Methodology panel; it is a resource estimate, not a date for Z."
++  },
++  {
++    "label": "Quantum search behind the AES question",
++    "citation": "Lov K. Grover. A fast quantum mechanical algorithm for database search. Proceedings of the 28th Annual ACM Symposium on Theory of Computing (STOC '96), 1996, pp. 212-219.",
++    "doi": "10.1145/237814.237866",
++    "catalogId": "CL10135",
++    "checkedUtc": "2026-12-23",
++    "note": "Finds one marked record among N in about the square root of N steps, the bound behind the idealized 2^64 and 2^128 query counts the lab gives for AES-128 and AES-256 and then declines to treat as a practical break."
++  },
++  {
++    "label": "Cost of a harvest-now, decrypt-later attack",
++    "citation": "Javier Blanco-Romero, Florina Almenares Mendoza, Carlos García Rubio, Celeste Campo, Daniel Díaz Sánchez. On the Practical Feasibility of Harvest-Now, Decrypt-Later Attacks. arXiv preprint 2603.01091, 2026.",
++    "doi": "10.48550/arxiv.2603.01091",
++    "catalogId": "ARX-2603.01091v1",
++    "checkedUtc": "2026-12-23",
++    "note": "Reproduces the full attack against TLS 1.2, TLS 1.3, QUIC and SSH and finds that archiving intercepted traffic costs the adversary little, while rekeying and larger key-exchange parameters multiply the quantum work: the harvest step this lab's timeline and Exhibit 6's captured sessions show."
++  },
+   {
+     "label": "Official transition guidance",
+     "citation": "Dustin Moody, Ray Perlner, Andrew Regenscheid, Angela Robinson, David Cooper. Transition to Post-Quantum Cryptography Standards. NIST IR 8547, National Institute of Standards and Technology, 2026.",
+@@ -14,5 +54,13 @@
+     "catalogId": "CL11489",
+     "checkedUtc": "2026-12-21",
+     "note": "The defining ML-KEM standard used in the transition discussion."
++  },
++  {
++    "label": "Timing attack on ML-KEM implementations",
++    "citation": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234.",
++    "doi": "10.46586/tches.v2025.i2.209-234",
++    "catalogId": "CL174",
++    "checkedUtc": "2026-12-23",
++    "note": "Recovers Kyber secret keys from secret-dependent division timings in several implementations, including the reference code; it is the example this lab's README gives of why a quantum-safe choice in the timing model does not rule out an implementation leak."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..a5b5cf7
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "harvest-vault", "title": "Harvest Vault" },
++  { "id": "pq-rotation", "title": "PQ Rotation" },
++  { "id": "pq-tls-handshake", "title": "PQ TLS Handshake" },
++  { "id": "shor", "title": "Shor" },
++  { "id": "kyber-vault", "title": "Kyber Vault" }
++]
+-- 
+2.43.0
+
+
+From 4d08321d51d52cf68097f442e9362572ad28d9eb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:37:21 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: the sticky Print bar between the top bar and the hero is gone; the
+Print button now sits in the hero. The hero is followed directly by the
+exhibit strip: the old sticky jump menu (#exhibit-nav, its id, the
+exhibit-nav class and the data-target anchors kept) becomes a numbered
+strip of six equal cells, 01 to 06, with the exhibits' own names, the
+number aria-hidden, and the exhibit in view marked with aria-current.
+Cells draw their lines in --color-control-border (3:1 or better on the
+page, a cell and a hovered cell); on a phone the strip is a two-column
+grid. Exhibits keep scroll-margin-top that clears the top bar. The old
+strip and header CSS is removed.
+
+Bottom: <main>, Further reading, Related demos and the scripture footer
+share one content column (.page-column). The old footer in main.ts is
+removed: its source and assurance line moves to <p class="footer-links">
+in the footer above the verse, its related-demo links are the generated
+Related demos block, and the verse uses the standard wording. The
+standard CSS replaces the old #further-reading and footer rules.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests changed: e2e/claims-baseline.json, the page-text snapshot that
+claims.spec.ts (e) compares, is re-recorded, because the layout moves
+the Print button, renumbers the strip to 01-06 and replaces the old
+footer and verse wording. A word diff of the page text before and after
+showed only those changes. The spec code is unchanged by this commit.
+
+Checks: npm run reading:check, npm run build, npm test (8 files, 126
+tests passed), and align.cjs ok at 1280 and 380.
+
+Review (rebased onto 26fe524): e2e/claims-baseline.json textContentSha256
+re-recorded because 26fe524 changed the no-JavaScript fallback wording
+inside <noscript>, which document.body.textContent includes. A word diff
+against the pre-rebase capture shows only that fallback wording; the
+visible-text sha256 (b627b3fb...) is unchanged. Rechecked: reading:check,
+npm test (126 passed with a 60 s Vitest limit under load), build, align.cjs
+ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/claims-baseline.json |  12 +--
+ index.html               |  14 +++
+ src/main.ts              |  59 ++++--------
+ src/style.css            | 200 +++++++++++++++++++++------------------
+ 4 files changed, 144 insertions(+), 141 deletions(-)
+
+diff --git a/e2e/claims-baseline.json b/e2e/claims-baseline.json
+index 292f4ab..bea0f77 100644
+--- a/e2e/claims-baseline.json
++++ b/e2e/claims-baseline.json
+@@ -1,8 +1,8 @@
+ {
+-  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged.",
+-  "capturedAt": "2026-12-12",
+-  "sha256": "7d6fd56f040fe76c6257519f875235b870869084f801485c33a23c73c0271c3f",
+-  "length": 20730,
+-  "textContentSha256": "f2f397065fd2b6f5e1001fae1c2249f668af440dbb6285dff8b48df5ad0b5f70",
+-  "textContentLength": 30512
++  "capturedFrom": "Page text: reviewed copy-only 12 December 2026 curve notice and timing-model scope. Original capture main @ b8a0db3 (8 December pre-edit build); #guidance-dec-2026 removed; per-load random RSA-KEM values masked. Numerical scenarios, outputs, cutoffs and cryptographic code unchanged. Re-recorded 23 December 2026 for the shared page layout only: the Print button sits in the hero, the exhibit strip numbers its six links 01 to 06, the scripture footer follows Further reading and Related demos with the standard verse wording, and the old footer's related-demo links are now the generated Related demos block (removed before hashing, like Further reading). Every other word is unchanged. The textContent hash also includes the no-JavaScript fallback wording of 26fe524 ('migration schedule shortfall in this scenario', the assumed-Z wording and the exposure-conditions sentence); the visible-text hash is unchanged by it.",
++  "capturedAt": "2026-12-23",
++  "sha256": "b627b3fb5904ea690c6bd36a1bfeeec94bb2c928e6b212704f81344194b1273d",
++  "length": 20591,
++  "textContentSha256": "94621094ef0b0b5988c03337b5b08868abbeaec65cfa7d8013333b357326378f",
++  "textContentLength": 30548
+ }
+diff --git a/index.html b/index.html
+index 31691e9..ef43bd2 100644
+--- a/index.html
++++ b/index.html
+@@ -157,6 +157,7 @@
+   })();
+ </script>
+     <a href="#main-content" class="skip-link">Skip to content</a>
++    <div class="page-column">
+     <div id="app"></div>
+     <noscript>
+       <!-- The app (and its stylesheet) are loaded via JS modules; with JS off the
+@@ -208,6 +209,19 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++<footer class="scripture-footer">
++  <p class="footer-links">
++    Mosca Inequality: Michele Mosca, IEEE Security &amp; Privacy 2018 ·
++    CRQC Estimates: GRI/evolutionQ Quantum Threat Timeline Report 2024 (Mosca &amp; Piani) ·
++    NIST PQC Standards: FIPS 203/204/205 (2024) ·
++    CNSA 2.0: NSA CNSS Advisory 2022 ·
++    No Math.random() — every projection is deterministic · Exhibit 6 draws real key material from
++    crypto.getRandomValues, so its keys and ciphertexts differ every run, by design ·
++    No backends · No tracking
++  </p>
++  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++</footer>
++    </div>
+ 
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/src/main.ts b/src/main.ts
+index 00bd636..87108eb 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -106,7 +106,7 @@ function actionLabel(action: string): string {
+   return labels[action] ?? action;
+ }
+ 
+-// ─── exhibit nav (sticky TOC) ─────────────────────────────────────────────────
++// ─── exhibit strip (jump menu) ────────────────────────────────────────────────
+ 
+ function initExhibitNav(): void {
+   const nav = document.getElementById('exhibit-nav');
+@@ -120,7 +120,8 @@ function initExhibitNav(): void {
+ 
+   function setActive(id: string): void {
+     for (const l of links) {
+-      l.classList.toggle('active', l.dataset.target === id);
++      if (l.dataset.target === id) l.setAttribute('aria-current', 'true');
++      else l.removeAttribute('aria-current');
+     }
+   }
+ 
+@@ -2064,27 +2065,15 @@ function buildApp(): void {
+   if (!app) return;
+ 
+   app.innerHTML = `
+-<div class="app-header">
+-  <div class="header-actions">
+-    <button class="print-btn" id="print-btn" type="button" aria-label="Print this report">🖶 Print</button>
+-  </div>
+-</div>
+-
+-<nav class="exhibit-nav" aria-label="Exhibits" id="exhibit-nav">
+-  <a href="#exhibit-1" data-target="exhibit-1"><span class="nav-num">1</span> Calculator</a>
+-  <a href="#exhibit-2" data-target="exhibit-2"><span class="nav-num">2</span> Org Profile</a>
+-  <a href="#exhibit-3" data-target="exhibit-3"><span class="nav-num">3</span> Exposure Curve</a>
+-  <a href="#exhibit-4" data-target="exhibit-4"><span class="nav-num">4</span> Cost of Delay</a>
+-  <a href="#exhibit-5" data-target="exhibit-5"><span class="nav-num">5</span> Personal</a>
+-  <a href="#exhibit-6" data-target="exhibit-6"><span class="nav-num">6</span> Migration Executed</a>
+-</nav>
+-
+ <main class="app-main" id="main-content" role="main">
+   <header class="cl-hero">
+     <div class="cl-hero-main">
+       <h1 class="cl-hero-title">HNDL Timeline</h1>
+       <p class="cl-hero-sub">Mosca Inequality · X + Y &gt; Z · Harvest-Now-Decrypt-Later</p>
+       <p class="cl-hero-desc">Explore a data asset's shelf life, PQC migration time and an assumed CRQC arrival. The Mosca Inequality produces a timing-model result for the selected scenario, not an assessment of current algorithm security.</p>
++      <div class="hero-actions">
++        <button class="print-btn" id="print-btn" type="button" aria-label="Print this report">🖶 Print</button>
++      </div>
+     </div>
+     <aside class="cl-hero-why" aria-label="Why it matters">
+       <span class="cl-hero-why-label">WHY IT MATTERS</span>
+@@ -2092,6 +2081,17 @@ function buildApp(): void {
+     </aside>
+   </header>
+ 
++  <nav class="exhibit-strip exhibit-nav" aria-label="Exhibits" id="exhibit-nav">
++    <ol role="list">
++      <li><a class="exhibit-strip-item" href="#exhibit-1" data-target="exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Calculator</a></li>
++      <li><a class="exhibit-strip-item" href="#exhibit-2" data-target="exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Org Profile</a></li>
++      <li><a class="exhibit-strip-item" href="#exhibit-3" data-target="exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Exposure Curve</a></li>
++      <li><a class="exhibit-strip-item" href="#exhibit-4" data-target="exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Cost of Delay</a></li>
++      <li><a class="exhibit-strip-item" href="#exhibit-5" data-target="exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Personal</a></li>
++      <li><a class="exhibit-strip-item" href="#exhibit-6" data-target="exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Migration Executed</a></li>
++    </ol>
++  </nav>
++
+   ${curveStatusMarkup}
+ 
+   <section class="model-scope" aria-labelledby="model-scope-title">
+@@ -2177,30 +2177,7 @@ function buildApp(): void {
+     <h2 id="curve-status-sources-title">Curve status sources</h2>
+     <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared policy and advisory notice, source links, and the OFFICIAL ACTION / REPORTED / NOT NAMED distinction.</p>
+   </section>
+-</main>
+-
+-<footer class="app-footer">
+-  <p>
+-    Mosca Inequality: Michele Mosca, IEEE Security &amp; Privacy 2018 ·
+-    CRQC Estimates: GRI/evolutionQ Quantum Threat Timeline Report 2024 (Mosca &amp; Piani) ·
+-    NIST PQC Standards: FIPS 203/204/205 (2024) ·
+-    CNSA 2.0: NSA CNSS Advisory 2022 ·
+-    No Math.random() — every projection is deterministic · Exhibit 6 draws real key material from
+-    crypto.getRandomValues, so its keys and ciphertexts differ every run, by design ·
+-    No backends · No tracking
+-  </p>
+-  <p style="margin-top:0.5rem;">
+-    Related demos:
+-    <a href="https://systemslibrarian.github.io/crypto-lab-harvest-vault/" target="_blank" rel="noopener">crypto-lab-harvest-vault</a> ·
+-    <a href="https://systemslibrarian.github.io/crypto-lab-pq-rotation/" target="_blank" rel="noopener">crypto-lab-pq-rotation</a> ·
+-    <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/" target="_blank" rel="noopener">crypto-lab-pq-tls-handshake</a> ·
+-    <a href="https://systemslibrarian.github.io/crypto-lab-shor/" target="_blank" rel="noopener">crypto-lab-shor</a> ·
+-    <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/" target="_blank" rel="noopener">crypto-lab-kyber-vault</a>
+-  </p>
+-  <p style="margin-top:0.5rem;font-style:italic;color:var(--color-text-dim)">
+-    "Whether therefore ye eat, or drink, or whatsoever ye do, do all to the glory of God." — 1 Corinthians 10:31
+-  </p>
+-</footer>`;
++</main>`;
+ 
+   initCurveStatus();
+   initGlosses();
+diff --git a/src/style.css b/src/style.css
+index 1e13f3b..7cff15f 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -81,18 +81,6 @@ html {
+ 
+ body { min-height: 100dvh; line-height: 1.6; }
+ 
+-.app-header {
+-  background-color: var(--color-surface);
+-  border-bottom: 1px solid var(--color-border);
+-  padding: 0.6rem 2rem;
+-  display: flex;
+-  align-items: center;
+-  justify-content: flex-end;
+-  position: sticky;
+-  top: 0;
+-  z-index: 100;
+-}
+-
+ .cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+ .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
+ .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--color-text);}
+@@ -139,12 +127,18 @@ body { min-height: 100dvh; line-height: 1.6; }
+ .theme-toggle:hover,
+ .print-btn:hover { color: var(--color-text); border-color: var(--color-today); }
+ 
+-.header-actions { display: flex; gap: 0.5rem; align-items: center; }
++.hero-actions { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.9rem; }
+ 
+-.app-main {
++/* One content column for <main> and the end of the page (Further reading,
++   Related demos, the footer), so all of them share the same left and right edges. */
++.page-column {
+   max-width: 1280px;
+   margin: 0 auto;
+-  padding: 2rem;
++  padding: 0 2rem;
++}
++
++.app-main {
++  padding: 2rem 0;
+   display: flex;
+   flex-direction: column;
+   gap: 2.5rem;
+@@ -524,8 +518,6 @@ input[type='range'] { flex: 1; accent-color: var(--color-today); cursor: pointer
+ .related-link { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.3rem 0.7rem; border: 1px solid var(--color-control-border); border-radius: var(--radius-sm); color: var(--color-text-muted); text-decoration: none; transition: var(--transition); }
+ .related-link:hover { color: var(--color-today); border-color: var(--color-today); }
+ 
+-.app-footer { border-top: 1px solid var(--color-border); padding: 1.5rem 2rem; font-size: 0.75rem; color: var(--color-text-dim); font-family: var(--font-mono); line-height: 1.7; text-align: center; }
+-.app-footer a { color: var(--color-text-muted); text-decoration: underline; }
+ 
+ /* ── Exhibit 6 — Migration, Executed ───────────────────────────────────────── */
+ .e6-intro { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 1rem; max-width: 88ch; }
+@@ -607,64 +599,65 @@ input[type='checkbox'] {
+   margin-bottom: 1.5rem;
+ }
+ 
+-/* ── Sticky exhibit nav (TOC under the header) ─────────────────────────────── */
+-.exhibit-nav {
+-  position: sticky;
+-  top: 56px; /* below .app-header */
+-  z-index: 90;
+-  background-color: var(--color-bg);
+-  border-bottom: 1px solid var(--color-border);
+-  padding: 0.5rem 1rem;
+-  display: flex;
+-  gap: 0.4rem;
+-  overflow-x: auto;
+-  scrollbar-width: thin;
+-  -webkit-overflow-scrolling: touch;
++/* ── Exhibit strip (jump menu to the six exhibits) ─────────────────────────
++   The strip. --strip-line is the cell boundary: the lab's control-border colour,
++   which reaches 3:1 against the page background and against a cell, hovered or
++   not. Each cell draws its own top and left line; the list draws the right and
++   bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--color-control-border); margin: 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-.exhibit-nav a {
+-  font-family: var(--font-mono);
+-  font-size: 0.75rem;
+-  color: var(--color-text-muted);
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--color-surface);
++  color: var(--color-text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
+   text-decoration: none;
+-  padding: 0.45rem 0.8rem;
+-  border: 1px solid transparent;
+-  border-radius: var(--radius-sm);
+-  white-space: nowrap;
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 0.4rem;
+-  min-height: 44px; /* WCAG 2.5.5 touch target */
+-  transition: var(--transition);
+-  flex-shrink: 0;
+-}
+-.exhibit-nav a:hover { color: var(--color-text); border-color: var(--color-border); }
+-/* The active-exhibit indicator. Both values used to be a literal
+-   `rgba(0, 212, 255, …)` — the DARK theme's `--color-today`, hardcoded, so the
+-   light theme never got its own. On near-white that bright cyan border measured
+-   1.27:1; even in the theme it was written for it was only 2.60:1, under the
+-   3:1 WCAG 1.4.11 floor for a state indicator. Mixing the themed token instead
+-   gives 7.20:1 dark and 3.66:1 light. */
+-.exhibit-nav a.active {
+-  color: var(--color-today);
+-  background-color: color-mix(in srgb, var(--color-today) 10%, transparent);
+-  border-color: color-mix(in srgb, var(--color-today) 80%, transparent);
++  cursor: pointer;
+ }
+-.exhibit-nav .nav-num {
+-  font-size: 0.65rem;
+-  color: var(--color-text-dim);
+-  border: 1px solid currentColor;
+-  width: 18px;
+-  height: 18px;
+-  border-radius: 50%;
+-  display: inline-flex;
+-  align-items: center;
+-  justify-content: center;
+-  font-weight: 700;
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--color-text-dim); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--color-today) 8%, var(--color-surface)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--color-today); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--color-today); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--color-today); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+-.exhibit-nav a.active .nav-num { color: var(--color-today); }
+ 
+-/* Account for sticky header+nav so anchor jumps don't bury the heading */
+-.exhibit { scroll-margin-top: 7rem; }
++/* Clear the sticky top bar so a jump from the strip does not bury the heading */
++.exhibit { scroll-margin-top: 5rem; }
+ 
+ /* ── Quick-scenario chips on Exhibit 1 ──────────────────────────────────────── */
+ .quick-scenarios {
+@@ -703,8 +696,8 @@ input[type='checkbox'] {
+   color: var(--color-text);
+   border-color: var(--color-today);
+ }
+-/* Same hardcoded-dark-cyan problem as `.exhibit-nav a.active` above; the
+-   border and ink were already themed, only the tint was not. */
++/* The tint used to be a hardcoded dark-theme cyan; it now mixes the themed
++   token, like the border and ink already did. */
+ .chip.active {
+   background-color: color-mix(in srgb, var(--color-today) 12%, transparent);
+   border-color: var(--color-today);
+@@ -713,8 +706,8 @@ input[type='checkbox'] {
+ 
+ /* ── Mobile breakpoints ─────────────────────────────────────────────────────── */
+ @media (max-width: 640px) {
+-  .app-header       { padding: 0.5rem 1rem; gap: 0.5rem; }
+-  .app-main         { padding: 0.875rem; gap: 1.5rem; }
++  .page-column      { padding: 0 0.875rem; }
++  .app-main         { padding: 0.875rem 0; gap: 1.5rem; }
+   .mosca-banner     { padding: 1rem; }
+   .exhibit-header   { padding: 0.875rem 1rem; flex-wrap: wrap; gap: 0.5rem; }
+   .exhibit-header h3 { font-size: 0.9rem; }
+@@ -728,11 +721,8 @@ input[type='checkbox'] {
+   .aggregate-panel  { grid-template-columns: repeat(2, 1fr); }
+   .agg-stat .stat-value { font-size: 1.2rem; }
+   .two-col-grid     { grid-template-columns: 1fr; }
+-  .app-footer       { padding: 1rem; }
+   .asset-table, .delay-table, .personal-table { font-size: 0.78rem; }
+   .asset-table th, .delay-table th, .personal-table th { font-size: 0.65rem; }
+-  .exhibit-nav     { top: 48px; padding: 0.35rem 0.5rem; }
+-  .exhibit-nav a   { font-size: 0.7rem; padding: 0.35rem 0.55rem; }
+   .quick-scenarios { gap: 0.3rem; }
+   .chip            { font-size: 0.68rem; padding: 0.4rem 0.6rem; }
+ }
+@@ -1035,14 +1025,16 @@ input[type='checkbox'] {
+   .theme-toggle,
+   .print-btn,
+   .exhibit-toolbar,
+-  .exhibit-nav,
+-  .quick-scenarios,
+-  .app-header {
++  .exhibit-strip,
++  .quick-scenarios {
+     display: none !important;
+   }
+-  .app-main {
++  .page-column {
+     max-width: 100%;
+     padding: 0;
++  }
++  .app-main {
++    padding: 0;
+     gap: 1rem;
+   }
+   .exhibit,
+@@ -1059,7 +1051,7 @@ input[type='checkbox'] {
+   .exhibit { margin-bottom: 1rem; }
+   .verdict-level { animation: none !important; }
+   a { color: inherit !important; text-decoration: underline; }
+-  .app-footer { border-top: 2px solid #000; margin-top: 1rem; padding-top: 0.5rem; }
++  .scripture-footer { border-top: 2px solid #000; margin-top: 1rem; padding-top: 0.5rem; }
+   /* Restore solid risk colors in print so the verdict reads on paper */
+   .result-verdict.critical,
+   .result-verdict.high { background-color: #ffe0e0 !important; }
+@@ -1088,19 +1080,39 @@ input[type='checkbox'] {
+ #model-scope-title { scroll-margin-top: 8rem; }
+ .model-guidance { margin-top: .75rem; font-size: .875rem; color: var(--color-text); }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ── The end of the page: Further reading, Related demos, the scripture footer ── */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--color-border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--color-surface);
+-  color: var(--color-text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.12em; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--color-text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++#further-reading a { color: var(--color-today); text-decoration: underline; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++/* Component boundary, not a surface divider — see the 1.4.11 note above. */
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--color-control-border);
++  border-radius: 999px;
++  color: var(--color-today);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--color-today); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--color-border); color: var(--color-text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++.scripture-footer .footer-links { font-family: var(--font-mono); font-size: 0.75rem; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+

@@ -1,0 +1,914 @@
+From cf48e78c420d03d117dc6f84962b4bd7bc4e5014 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 09:39:38 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each checked against its OpenAlex record on 2026-12-23 and
+against its Master Catalog row):
+- 10.1007/s001459900030 - Coppersmith (J. Cryptology 1997): the original
+  small-roots attacks on low-exponent RSA and factoring with high bits
+  known, behind Exhibits 01 and 02 and the message-suffix exercise
+- 10.1007/BFb0024458 - Howgrave-Graham (Cryptography and Coding 1997):
+  the modular-to-integer step that the lab's certificate checks
+- 10.1007/BF01457454 - Lenstra, Lenstra, Lovasz (Math. Ann. 1982): the
+  original LLL reduction that Exhibits 01 and 02 run exactly
+- 10.1109/18.54902 - Wiener (IEEE TIT 1990): the continued-fraction attack
+  of Exhibit 03 and the small-d exercise; the full journal paper the page
+  already cites (catalog row CL18821 gives the DOI of the one-page
+  EUROCRYPT '89 abstract)
+- 10.1109/18.850673 - Boneh, Durfee (IEEE TIT 2000): the N^0.292 range
+  that Exhibit 03 quotes and does not run
+- 10.1007/978-3-642-42045-0_18 - Bernstein et al. (ASIACRYPT 2013):
+  Coppersmith-type partial-key recovery on real smart-card keys
+- 10.1007/978-3-642-02295-1_10 - May (The LLL Algorithm, 2009): survey of
+  LLL-based attacks on RSA, the construction and divisor model the lab
+  follows
+
+Kept: RFC 8017. Removed: none. OpenAlex has no abstract for the
+Coppersmith, Howgrave-Graham, LLL and May records; their notes stay
+within their titles and the lab's own existing descriptions of them.
+
+Brings the reading section to the one format: the standard
+scripts/reading-sync.mjs (byte-identical copy), src/related.json (the five
+labs of the README's Related Demos list) and the Related demos markers in
+index.html and README.md (the README's hand-written section becomes the
+generated block, after Further reading). Records for the seven new DOIs
+added to docs/doi-verification.json.
+
+Checks: npm run reading:check passed; npm run build passed. npm test:
+Python 13 OK, node 10 passed, Vitest 78 of 81 passed; the 3 failures
+(fixtures message-64 and message-120, the oracle 512-bit recovery) stop
+with "Time / operation budget exceeded" inside reduceLLL at a load
+average of about 50 on 4 CPUs; no test or attack code is changed here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  29 ++++++---
+ docs/doi-verification.json | 121 +++++++++++++++++++++++++++++++++++++
+ index.html                 |  25 +++++++-
+ scripts/reading-sync.mjs   |  82 +++++++++++++++++++------
+ src/reading.json           |  56 +++++++++++++++++
+ src/related.json           |   7 +++
+ 6 files changed, 290 insertions(+), 30 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index ab73f4c..e73c92a 100644
+--- a/README.md
++++ b/README.md
+@@ -116,14 +116,6 @@ npm run build
+ npm run preview
+ ```
+ 
+-## Related Demos
+-
+-- [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/): CRT broadcast and other RSA lessons.
+-- [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/): key generation and textbook arithmetic.
+-- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/): general factoring algorithms.
+-- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/): an introduction to bases and LLL.
+-- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/): other lattice attack experiments.
+-
+ The source overlap check, inspected commit SHAs, integration handoff, and verification limits are recorded in [build notes](docs/build-notes.md).
+ 
+ ## Build & Verify
+@@ -182,8 +174,29 @@ Wiener ladders, theorem metadata, encryption samples, and missing reveal evidenc
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Original small-roots attacks on RSA.** D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997. [doi:10.1007/s001459900030](https://doi.org/10.1007/s001459900030). Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of Exhibits 01 and 02 and of the Challenge's message-suffix exercise.
++- **The modular-to-integer step.** N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142. [doi:10.1007/BFb0024458](https://doi.org/10.1007/BFb0024458). Gives the simpler lattice form of Coppersmith's one-variable method, with the size condition under which a root modulo N of a short polynomial is also a root over the integers: the step that the certificate of Exhibits 01 and 02 checks.
++- **Original LLL lattice-reduction paper.** A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982. [doi:10.1007/BF01457454](https://doi.org/10.1007/BF01457454). Introduces the basis-reduction algorithm now called LLL; Exhibits 01 and 02 run an exact, fraction-free version of it, and the Challenge's oracle.reduce helper is that same code.
++- **Wiener's attack on short private exponents.** M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990. [doi:10.1109/18.54902](https://doi.org/10.1109/18.54902). Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of Exhibit 03 and of the Challenge's small-d exercise.
++- **Attack on larger private exponents.** D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000. [doi:10.1109/18.850673](https://doi.org/10.1109/18.850673). Raises the size of private exponent that makes RSA insecure from Wiener's N^0.25 to N^0.292; Exhibit 03 quotes this range for comparison and does not run the attack.
++- **Coppersmith-type attacks on real keys.** D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360. [doi:10.1007/978-3-642-42045-0_18](https://doi.org/10.1007/978-3-642-42045-0_18). Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards' random-number generation: where a partly known prime, like the hint of Exhibit 02, comes from in practice.
++- **Survey of lattice attacks on RSA.** A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348. [doi:10.1007/978-3-642-02295-1_10](https://doi.org/10.1007/978-3-642-02295-1_10). Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor hint of Exhibit 02 follow this chapter.
+ - **RSA specification.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). The RSA function and encoding specification, as construction background.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)
++- [LLL Break](https://systemslibrarian.github.io/crypto-lab-lll-break/)
++- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/)
++- [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/)
++- [Educational RSA](https://systemslibrarian.github.io/crypto-lab-rsa-educational/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index f0485b6..a20139b 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -25,6 +25,127 @@
+       "officialSource": "https://www.rfc-editor.org/info/rfc8017",
+       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8017",
+       "note": "Crossref lists K. Moriarty as editor, separately from the three authors; the visible citation preserves that role."
++    },
++    {
++      "catalogId": "CL17531",
++      "doi": "10.1007/s001459900030",
++      "title": "Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities",
++      "authors": [
++        "Don Coppersmith"
++      ],
++      "year": 1997,
++      "venue": "Journal of Cryptology",
++      "volume": "10",
++      "issue": "4",
++      "pages": "233-260",
++      "citation": "D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s001459900030",
++      "checkedUtc": "2026-12-23",
++      "note": "OpenAlex has no abstract for this work; the reading note describes the paper as the lab's own primary references and lessons already do."
++    },
++    {
++      "catalogId": "CL29722",
++      "doi": "10.1007/BFb0024458",
++      "title": "Finding small roots of univariate modular equations revisited",
++      "authors": [
++        "Nicholas Howgrave-Graham"
++      ],
++      "year": 1997,
++      "venue": "Cryptography and Coding (Lecture Notes in Computer Science)",
++      "pages": "131-142",
++      "citation": "N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0024458",
++      "checkedUtc": "2026-12-23",
++      "note": "OpenAlex has no abstract for this work; the reading note follows the lab's existing description of it as the modular-to-integer step."
++    },
++    {
++      "catalogId": "CL18637",
++      "doi": "10.1007/BF01457454",
++      "title": "Factoring polynomials with rational coefficients",
++      "authors": [
++        "A. K. Lenstra",
++        "Hendrik W. Lenstra Jr.",
++        "László Lovász"
++      ],
++      "year": 1982,
++      "venue": "Mathematische Annalen",
++      "volume": "261",
++      "issue": "4",
++      "pages": "515-534",
++      "citation": "A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bf01457454",
++      "checkedUtc": "2026-12-23",
++      "note": "OpenAlex has no abstract for this work."
++    },
++    {
++      "catalogId": "CL18821",
++      "doi": "10.1109/18.54902",
++      "title": "Cryptanalysis of short RSA secret exponents",
++      "authors": [
++        "Michael J. Wiener"
++      ],
++      "year": 1990,
++      "venue": "IEEE Transactions on Information Theory",
++      "volume": "36",
++      "issue": "3",
++      "pages": "553-558",
++      "citation": "M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.54902",
++      "checkedUtc": "2026-12-23",
++      "note": "Catalog row CL18821 has this title, author and year but the DOI of the one-page EUROCRYPT '89 abstract (10.1007/3-540-46885-4_36; OpenAlex lists page 372 only). The full journal paper is cited, as the page's Challenge and mathematics section already do."
++    },
++    {
++      "catalogId": "CL20392",
++      "doi": "10.1109/18.850673",
++      "title": "Cryptanalysis of RSA with private key d less than N^0.292",
++      "authors": [
++        "Dan Boneh",
++        "Glenn Durfee"
++      ],
++      "year": 2000,
++      "venue": "IEEE Transactions on Information Theory",
++      "volume": "46",
++      "issue": "4",
++      "pages": "1339-1349",
++      "citation": "D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.850673",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "CL4101",
++      "doi": "10.1007/978-3-642-42045-0_18",
++      "title": "Factoring RSA Keys from Certified Smart Cards: Coppersmith in the Wild",
++      "authors": [
++        "Daniel J. Bernstein",
++        "Yun-An Chang",
++        "Chen-Mou Cheng",
++        "Li-Ping Chou",
++        "Nadia Heninger",
++        "Tanja Lange",
++        "Nicko van Someren"
++      ],
++      "year": 2013,
++      "venue": "Advances in Cryptology - ASIACRYPT 2013 (Lecture Notes in Computer Science)",
++      "pages": "341-360",
++      "citation": "D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-42045-0_18",
++      "checkedUtc": "2026-12-23",
++      "note": "The OpenAlex record for this DOI has no abstract; the abstract was read from OpenAlex's record of the same paper's ePrint version (W2949804573, eprint.iacr.org/2013/599)."
++    },
++    {
++      "catalogId": "CL28270",
++      "doi": "10.1007/978-3-642-02295-1_10",
++      "title": "Using LLL-Reduction for Solving RSA and Factorization Problems",
++      "authors": [
++        "Alexander May"
++      ],
++      "year": 2009,
++      "venue": "The LLL Algorithm (Information Security and Cryptography)",
++      "pages": "315-348",
++      "citation": "A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-02295-1_10",
++      "checkedUtc": "2026-12-23",
++      "note": "Catalog row CL28270 gives no authors or year; OpenAlex gives Alexander May, 2009. OpenAlex has no abstract; the reading note follows the lab's existing description of the chapter."
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index 80d8e6a..18a1b85 100644
+--- a/index.html
++++ b/index.html
+@@ -76,13 +76,34 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Original small-roots attacks on RSA.</strong> D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997. <a href="https://doi.org/10.1007/s001459900030" target="_blank" rel="noopener noreferrer">doi:10.1007/s001459900030</a>. Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of Exhibits 01 and 02 and of the Challenge&#39;s message-suffix exercise.</li>
++      <li><strong>The modular-to-integer step.</strong> N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142. <a href="https://doi.org/10.1007/BFb0024458" target="_blank" rel="noopener noreferrer">doi:10.1007/BFb0024458</a>. Gives the simpler lattice form of Coppersmith&#39;s one-variable method, with the size condition under which a root modulo N of a short polynomial is also a root over the integers: the step that the certificate of Exhibits 01 and 02 checks.</li>
++      <li><strong>Original LLL lattice-reduction paper.</strong> A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982. <a href="https://doi.org/10.1007/BF01457454" target="_blank" rel="noopener noreferrer">doi:10.1007/BF01457454</a>. Introduces the basis-reduction algorithm now called LLL; Exhibits 01 and 02 run an exact, fraction-free version of it, and the Challenge&#39;s oracle.reduce helper is that same code.</li>
++      <li><strong>Wiener&#39;s attack on short private exponents.</strong> M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990. <a href="https://doi.org/10.1109/18.54902" target="_blank" rel="noopener noreferrer">doi:10.1109/18.54902</a>. Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of Exhibit 03 and of the Challenge&#39;s small-d exercise.</li>
++      <li><strong>Attack on larger private exponents.</strong> D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000. <a href="https://doi.org/10.1109/18.850673" target="_blank" rel="noopener noreferrer">doi:10.1109/18.850673</a>. Raises the size of private exponent that makes RSA insecure from Wiener&#39;s N^0.25 to N^0.292; Exhibit 03 quotes this range for comparison and does not run the attack.</li>
++      <li><strong>Coppersmith-type attacks on real keys.</strong> D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360. <a href="https://doi.org/10.1007/978-3-642-42045-0_18" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-42045-0_18</a>. Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards&#39; random-number generation: where a partly known prime, like the hint of Exhibit 02, comes from in practice.</li>
++      <li><strong>Survey of lattice attacks on RSA.</strong> A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348. <a href="https://doi.org/10.1007/978-3-642-02295-1_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-02295-1_10</a>. Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor hint of Exhibit 02 follow this chapter.</li>
+       <li><strong>RSA specification.</strong> K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC8017" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8017</a>. The RSA function and encoding specification, as construction background.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/">RSA Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-lll-break/">LLL Break</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-gentle/">Lattice Gentle</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-factor-forge/">Factor Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-rsa-educational/">Educational RSA</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ 
+   <script type="module" src="/src/main.ts"></script>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index bdbda30..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 978c044..4f9d548 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,60 @@
+ [
++  {
++    "label": "Original small-roots attacks on RSA",
++    "citation": "D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997.",
++    "doi": "10.1007/s001459900030",
++    "catalogId": "CL17531",
++    "checkedUtc": "2026-12-23",
++    "note": "Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of Exhibits 01 and 02 and of the Challenge's message-suffix exercise."
++  },
++  {
++    "label": "The modular-to-integer step",
++    "citation": "N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142.",
++    "doi": "10.1007/BFb0024458",
++    "catalogId": "CL29722",
++    "checkedUtc": "2026-12-23",
++    "note": "Gives the simpler lattice form of Coppersmith's one-variable method, with the size condition under which a root modulo N of a short polynomial is also a root over the integers: the step that the certificate of Exhibits 01 and 02 checks."
++  },
++  {
++    "label": "Original LLL lattice-reduction paper",
++    "citation": "A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982.",
++    "doi": "10.1007/BF01457454",
++    "catalogId": "CL18637",
++    "checkedUtc": "2026-12-23",
++    "note": "Introduces the basis-reduction algorithm now called LLL; Exhibits 01 and 02 run an exact, fraction-free version of it, and the Challenge's oracle.reduce helper is that same code."
++  },
++  {
++    "label": "Wiener's attack on short private exponents",
++    "citation": "M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990.",
++    "doi": "10.1109/18.54902",
++    "catalogId": "CL18821",
++    "checkedUtc": "2026-12-23",
++    "note": "Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of Exhibit 03 and of the Challenge's small-d exercise."
++  },
++  {
++    "label": "Attack on larger private exponents",
++    "citation": "D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000.",
++    "doi": "10.1109/18.850673",
++    "catalogId": "CL20392",
++    "checkedUtc": "2026-12-23",
++    "note": "Raises the size of private exponent that makes RSA insecure from Wiener's N^0.25 to N^0.292; Exhibit 03 quotes this range for comparison and does not run the attack."
++  },
++  {
++    "label": "Coppersmith-type attacks on real keys",
++    "citation": "D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360.",
++    "doi": "10.1007/978-3-642-42045-0_18",
++    "catalogId": "CL4101",
++    "checkedUtc": "2026-12-23",
++    "note": "Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards' random-number generation: where a partly known prime, like the hint of Exhibit 02, comes from in practice."
++  },
++  {
++    "label": "Survey of lattice attacks on RSA",
++    "citation": "A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348.",
++    "doi": "10.1007/978-3-642-02295-1_10",
++    "catalogId": "CL28270",
++    "checkedUtc": "2026-12-23",
++    "note": "Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor hint of Exhibit 02 follow this chapter."
++  },
+   {
+     "label": "RSA specification",
+     "citation": "K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016.",
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..2e3fd98
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "rsa-forge", "title": "RSA Forge" },
++  { "id": "lll-break", "title": "LLL Break" },
++  { "id": "lattice-gentle", "title": "Lattice Gentle" },
++  { "id": "factor-forge", "title": "Factor Forge" },
++  { "id": "rsa-educational", "title": "Educational RSA" }
++]
+-- 
+2.43.0
+
+
+From 5bcc64eff65b75c7a6ad0e193ae914fff05f494e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 09:49:09 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero is title, sub-line, description and Why it matters, as in
+Hidden Bit, with the model's spacing, bottom rule and box in this lab's
+colours (the small "CRYPTANALYSIS / ADVANCED" eyebrow above the title is
+gone). The Challenge callout follows it, then the exhibit strip. The old
+scenario switch is the strip: nav.exhibit-strip ("Exhibits"), still
+.scenario-switch, with the three exhibit buttons (#message-tab,
+#factor-tab, #wiener-tab, their aria-pressed toggles and handlers
+unchanged) numbered 01 to 03 in aria-hidden spans, then 04 Challenge, a
+link to #challenge. Each cell is number above title; the sub-lines and
+arrows of the old buttons are gone. One row on a desktop, a 2 x 2 grid on
+a phone. Cell lines are --control-border drawn as real borders (5.7:1 on
+the page, 5.2:1 on a cell, 4.6:1 on a hovered cell), because the lab's
+non-text gate measures borders; the page's #app button look skips the
+strip through :not(:where(...)), so no other button changes weight. The
+old scenario-switch CSS is removed. The LOCAL COMPUTATION scope note
+moved from above the switch to the end of <main>, beside the privacy note.
+
+Bottom: <main>, the Challenge panel, Further reading, Related demos and
+the verse share one .page-column (the width and padding rule moved there
+from #app; the panel's and footer's own width rules are gone). The footer
+is footer.scripture-footer with the verse only, now after Related demos.
+The old #further-reading and footer rules are replaced by the standard
+ones. Closed disclosures in the Challenge panel get display: none:
+Chromium lays out a closed <details>' content, and the closed worked
+solution measured below the verse in align.cjs at 1280 px. Nothing on
+screen changes there.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs); reading:check
+passes with 8 entries and 5 labs.
+
+Tests changed: none. The specs name #message-tab, #factor-tab,
+#wiener-tab, .scenario-switch button (3) and its one aria-pressed=true,
+.cl-hero + .challenge-callout, and the panel before footer and
+#further-reading; all of these still hold. No test names the eyebrow, the
+scope note, the old sub-lines or the footer markup.
+
+Checks: npm run reading:check ok; npm run build ok; align.cjs ok at 1280
+and 380. npm test: Python 13 OK, node 10 passed, Vitest 79 of 81; the 2
+failures (fixtures message-64, the oracle 512-bit recovery) stop with
+"Time / operation budget exceeded" in reduceLLL at a load average near 40
+on 4 CPUs. A rerun of the two files one at a time passed both fixtures
+and failed the fresh-process attack and the oracle recovery instead
+(resource-limit, 15 s budget): the failing set moves with the load. No
+unit-tested code changed here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ index.html    |  26 ++++++----
+ src/style.css | 128 +++++++++++++++++++++++++++++++++++++++-----------
+ 2 files changed, 118 insertions(+), 36 deletions(-)
+
+diff --git a/index.html b/index.html
+index 18a1b85..f927acf 100644
+--- a/index.html
++++ b/index.html
+@@ -20,18 +20,23 @@
+       <a class="cl-btn" href="https://github.com/systemslibrarian/crypto-lab-rsa-small-roots" target="_blank" rel="noopener" aria-label="View this project on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg><span>GitHub</span></a>
+     </nav>
+   </header>
++  <div class="page-column">
+   <main id="app" tabindex="-1">
+     <header class="cl-hero">
+-      <div class="cl-hero-main"><p class="eyebrow">CRYPTANALYSIS / ADVANCED</p><h1 class="cl-hero-title">RSA Small Roots</h1><p class="cl-hero-sub">Coppersmith · Wiener · Exact arithmetic</p><p class="cl-hero-desc">Recover a structured message, a partly exposed factor, or a dangerously small private exponent, then inspect the exact public evidence.</p></div>
++      <div class="cl-hero-main"><h1 class="cl-hero-title">RSA Small Roots</h1><p class="cl-hero-sub">Coppersmith · Wiener · Exact arithmetic</p><p class="cl-hero-desc">Recover a structured message, a partly exposed factor, or a dangerously small private exponent, then inspect the exact public evidence.</p></div>
+       <aside class="cl-hero-why" aria-label="Why it matters"><span class="cl-hero-why-label">WHY IT MATTERS</span><p>A large RSA modulus does not rescue a small secret. Message structure, leaked factor bits, or a short private exponent can expose what the key size seems to protect.</p></aside>
+     </header>
+     <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+-    <div class="scope"><span class="scope-label">LOCAL COMPUTATION</span><span>Real arithmetic · Fresh probable-prime keys · Teaching demo, not production crypto</span></div>
+-    <div class="scenario-switch" role="group" aria-label="Attack scenario">
+-      <button id="message-tab" aria-pressed="true"><span class="scenario-index">01</span><span>Recover a message suffix<small>Known prefix · public exponent 3</small></span><span class="scenario-arrow" aria-hidden="true">↗</span></button>
+-      <button id="factor-tab" aria-pressed="false"><span class="scenario-index">02</span><span>Factor with a high-bit hint<small>Known high bits · larger prime</small></span><span class="scenario-arrow" aria-hidden="true">↗</span></button>
+-      <button id="wiener-tab" aria-pressed="false"><span class="scenario-index">03</span><span>Recover a small private exponent<small>Wiener · continued fractions</small></span><span class="scenario-arrow" aria-hidden="true">↗</span></button>
+-    </div>
++    <!-- The exhibit strip. The three exhibits share one workspace: each button switches it to that
++         attack (aria-pressed marks the current one). The Challenge is a link to its panel below. -->
++    <nav class="exhibit-strip scenario-switch" aria-label="Exhibits">
++      <ol role="list">
++        <li><button id="message-tab" class="exhibit-strip-item" aria-pressed="true"><span class="exhibit-strip-num" aria-hidden="true">01</span> Recover a message suffix</button></li>
++        <li><button id="factor-tab" class="exhibit-strip-item" aria-pressed="false"><span class="exhibit-strip-num" aria-hidden="true">02</span> Factor with a high-bit hint</button></li>
++        <li><button id="wiener-tab" class="exhibit-strip-item" aria-pressed="false"><span class="exhibit-strip-num" aria-hidden="true">03</span> Recover a small private exponent</button></li>
++        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">04</span> Challenge</a></li>
++      </ol>
++    </nav>
+     <section class="workspace" aria-labelledby="challenge-title">
+       <div class="setup">
+         <p class="eyebrow">SET UP THE EXPERIMENT</p><h2 id="challenge-title">One small unknown.</h2><p id="scenario-description">You know the prefix. A fresh suffix is encrypted with textbook RSA. Can public information recover the missing bits?</p>
+@@ -68,10 +73,10 @@
+     </section>
+     <section class="learn-section" aria-labelledby="learn-title"><p class="eyebrow">THE IDEA BEHIND THE ATTACK</p><h2 id="learn-title">Too large for a cube root. Small enough for a lattice.</h2><div class="learning-grid" id="lattice-lessons"><article><span class="lesson-number">01</span><h3>Try the shortcut</h3><p>If the entire message is so small that cubing never wraps around the modulus, an integer cube root recovers it.</p><div id="shortcut" class="small-equation">Preparing exact cube-root checks.</div><p class="subtle">This is the integer cube-root attack. Håstad’s broadcast attack instead combines ciphertexts by CRT and compares with the product of the recipients’ moduli. <a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/">Explore RSA Forge</a>.</p></article><article><span class="lesson-number">02</span><h3>Keep just the unknown small</h3><p>The prefix shifts a small suffix into a much larger message. Polynomial shifts encode the modular equation in an integer lattice.</p><div class="small-equation">Known prefix + small x<br><span>↓ scaled polynomial coefficients ↓</span><br>Integer lattice</div><p class="subtle">The factor-hint scenario uses the same idea, but the equation vanishes modulo an unknown divisor. It needs leaked high bits and does not rely on a small public exponent.</p></article><article><span class="lesson-number">03</span><h3>Make modular become integer</h3><p>LLL finds short combinations. When an integer is divisible by a large modulus and smaller in magnitude than that modulus, it must be zero.</p><div class="small-equation">bᵐ divides h(x₀)<br>|h(x₀)| &lt; bᵐ<br><strong>⇒ h(x₀) = 0 over the integers</strong></div><p class="subtle">Exact Sturm sequences isolate roots without scanning every suffix. Re-encryption or candidate divisibility supplies the final public check.</p></article></div><article id="wiener-lesson" class="wiener-lesson" hidden><span class="lesson-number">03</span><h3>The fraction gives the private key away</h3><p>A small private exponent makes e/N unusually close to the secret fraction k/d. Continued fractions list the best rational approximations, so the attacker tests their denominators rather than guessing every d.</p><div class="small-equation">e/N ≈ k/d<br><span>↓ Euclid gives convergents ↓</span><br>(e·d − 1)/k → φ(N) → p,q</div><p class="subtle">The exact guarantee is 81·d⁴ &lt; N. It is sufficient, not necessary; failing above it is not evidence that d is safe.</p></article></section>
+     <details class="math-details"><summary>The mathematics, assumptions &amp; sources</summary><div class="detail-content prose"><h3>The basis and its bound</h3><p>For degree r, multiplicity m, and t extra shifts, n = rm+t. Rows are N^(m−i) x^j f^i for 0 ≤ i &lt; m, 0 ≤ j &lt; r, followed by x^j f^m for 0 ≤ j &lt; t. Column ℓ is scaled by X^ℓ. Completed rows are never reduced modulo N.</p><p>D = N^[rm(m+1)/2] X^[n(n−1)/2]. With δ = 3/4, the finite sufficient inequality is C X^Q &lt; N^E, where Q = n(n−1), C = n^n 2^[n(n−1)/2], and E = 2βmn − rm(m+1). β = 1 for messages and 1/2 for the promised larger prime.</p><p>The sufficient bound is a guarantee for this construction, not a boundary beyond which recovery is impossible. Asymptotic scales N^(1/3) and N^(1/4) require suitable growing lattice parameters; they are not the finite guarantees for every browser preset.</p><h3>The certificate</h3><p>For the selected original vector v, S = Σvℓ². Require nS &lt; N^(2m) for the message, or nS &lt; N^m for the larger-prime hint. Cauchy–Schwarz then gives |h(x₀)| &lt; b^m. Integer row operations preserve divisibility by b^m, so h(x₀) = 0. The factor certificate is conditional on the declared larger-prime promise until a factor is found.</p><h3>Wiener's convergents</h3><p>This lab generates N = pq from distinct same-bit-length primes and chooses e as the least positive inverse of d modulo φ(N), so 1 ≤ e &lt; φ(N) and e·d ≡ 1 mod φ(N). Under that model and 81·d⁴ &lt; N, Boneh–Shoup Theorem 16.5 guarantees that k/d appears among the continued-fraction convergents of e/N and the attack recovers d; Lemma 16.6 bounds the candidate set by 2·log₂N. The lab checks each candidate by reconstructing φ(N), requiring an exact square discriminant, and verifying factors whose product is N. A recovery for an arbitrary public key outside the stated model is an observation, not this theorem. Boneh–Durfee reports attacks for d &lt; N^0.292 under a heuristic algebraic-independence assumption; that exponent is not a proved threshold, and the attack is not run here.</p><h3>What this teaches about RSA</h3><p>Increasing e is not a general repair for textbook RSA’s lack of a secure encryption encoding. This known-prefix/small-suffix equation does not directly describe correctly implemented RSA-OAEP. Read <a href="https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1">PKCS #1, §7.1</a> for the actual OAEP construction.</p><p>Out of scope: Håstad implementation, Boneh–Durfee implementation, Blömer–May, arbitrary-exponent Coppersmith attacks, multivariate polynomials, known-LSB hints, ROCA, BKZ, and an OAEP attack.</p><h3 id="bivariate-research">Research note: two unknowns</h3><p><a href="https://opencryptology.org/2026/2985">Ding et al., ePrint 2026/2985</a> (November 2026). The preprint characterizes optimal small-root bounds for a specific family of lattice constructions (standard triangular shifts) applied to modular equations with two unknowns. The lattice exhibits here each solve for one unknown: a message suffix or the missing low bits of a prime. The new result does not change the lab’s sufficient bound or how it verifies a recovered root.</p><h3>Primary references</h3><ul><li><a href="https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_6.pdf">Boneh–Shoup v0.6 §16.4.4</a>: Wiener's theorem assumptions, exact bound, proof, and convergent-count lemma.</li><li><a href="https://doi.org/10.1109/18.54902">Wiener (1990)</a>: the continued-fraction attack on short RSA secret exponents.</li><li><a href="https://crypto.stanford.edu/~dabo/pubs/abstracts/lowRSAexp.html">Boneh–Durfee (2000)</a>: the heuristic N^0.292 comparison, cited but not run.</li><li><a href="https://doi.org/10.1007/BF01457454">Lenstra, Lenstra &amp; Lovász (1982)</a>: the LLL algorithm.</li><li><a href="https://research.ibm.com/publications/small-solutions-to-polynomial-equations-and-low-exponent-rsa-vulnerabilities">Coppersmith (1997)</a>: small roots and RSA vulnerabilities.</li><li><a href="https://doi.org/10.1007/BFb0024458">Howgrave-Graham (1997)</a>: the modular-to-integer step.</li><li><a href="https://link.springer.com/chapter/10.1007/978-3-642-02295-1_10">May (2009)</a>: the univariate construction and divisor model.</li><li><a href="https://doc.sagemath.org/html/en/reference/polynomial_rings/sage/rings/polynomial/polynomial_modn_dense_ntl.html">SageMath small_roots reference</a>: the published root-4 control.</li></ul></div></details>
++    <div class="scope"><span class="scope-label">LOCAL COMPUTATION</span><span>Real arithmetic · Fresh probable-prime keys · Teaching demo, not production crypto</span></div>
+     <div class="privacy-note"><span>IN YOUR BROWSER</span><p>Keys and secrets stay in session memory. No server solver, telemetry, or secret persistence. Probable primes use a small-prime sieve and 64 independently sampled Miller–Rabin rounds. Demonstration keys are unsuitable for deployment.</p></div>
+   </main>
+   <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+-  <footer class="scripture-footer"><p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p></footer>
+   <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+@@ -104,7 +109,10 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+-
++  <footer class="scripture-footer">
++    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++  </footer>
++  </div>
+ 
+   <script type="module" src="/src/main.ts"></script>
+ </body>
+diff --git a/src/style.css b/src/style.css
+index 1b5b299..6375928 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -2,43 +2,23 @@
+ *{box-sizing:border-box}html{background-color:var(--bg);color-scheme:dark}body{margin:0;background-color:var(--bg);line-height:1.6}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}button{cursor:pointer}button:disabled{cursor:default}button,input,select,summary,a{outline-offset:5px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent)}[hidden]{display:none!important}
+ /* Header adapted from RSA Forge; control borders use the measured AA token. */
+ .cl-topbar{--cl-ink:color-mix(in srgb,var(--accent) 60%,#eafff8);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem clamp(.9rem,3vw,2rem);background:#0b1512;border-bottom:1px solid var(--border);font-family:var(--mono);position:sticky;top:0;z-index:1000}.cl-brand{display:flex;align-items:center;gap:.8rem;text-decoration:none}.cl-badge{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--accent);border-radius:10px;color:var(--cl-ink);font-weight:700;font-size:.95rem;letter-spacing:.05em}.cl-brand-text{display:flex;flex-direction:column;line-height:1.2}.cl-title{color:#eafff8;font-weight:700;font-size:1.05rem;letter-spacing:.12em}.cl-sub{color:#aec3bc;font-size:.72rem;letter-spacing:.04em}.cl-actions{display:flex;gap:.5rem}.cl-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .85rem;border-radius:10px;border:1px solid var(--control-border);background:transparent;color:var(--cl-ink);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}.cl-btn:hover{background:#24332e}.cl-btn svg{width:15px;height:15px}.cl-skip-link{position:absolute;left:.5rem;top:-4rem;z-index:1001;padding:.55rem 1rem;border-radius:0 0 10px 10px;background:#eafff8;color:#0b1512;font-weight:700;text-decoration:none}.cl-skip-link:focus{top:0}body :is(#theme-toggle,#themeToggle,.theme-toggle,.theme-toggle-btn,[data-theme-toggle]){display:none!important}
+-#app{max-width:1344px;padding:0 40px;margin:0 auto;outline:none}#app h2,#app h3{line-height:1.3;letter-spacing:-.02em}#app h2{font-size:1.65rem;margin:.5rem 0 1rem}#app h3{font-size:1.05rem;margin:0 0 .7rem}#app p{margin:.6rem 0}#app button{min-height:42px;border:1px solid var(--control-border);border-radius:7px;background:var(--surface-2);color:var(--text);font-size:.85rem;font-weight:650;padding:9px 15px}#app button:hover:not(:disabled){background:#28344b}#app button:disabled{color:#a6b0c1;background:var(--surface);border-color:var(--border)}#app .primary{display:flex;align-items:center;justify-content:space-between;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);gap:1.8rem}#app .primary:hover:not(:disabled){background:#d7c0ff}#app .text-button{background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;color:var(--text-muted);padding-left:0}#app input:not([type=range]),#app select{display:block;width:100%;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--text);padding:10px 11px;font-size:.85rem}#app select{appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23b0bbce' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px}#app label{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:650;margin:21px 0 8px}#app label span{font-size:.7rem;color:var(--text-muted);font-family:var(--mono)}#app input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;margin:9px 0;min-height:20px}#app [aria-invalid=true]{border-color:var(--alarm)}
+-.eyebrow{font:600 .68rem/1.5 var(--mono);letter-spacing:.12em;color:var(--text-muted)}.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:38px 0 27px}.cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem)}.cl-hero-title{margin:11px 0 0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:-.035em}.cl-hero-sub{margin:.65rem 0 0!important;font-family:var(--mono);font-size:.85rem;color:var(--accent-text)}.cl-hero-desc{margin:1rem 0 0!important;font-size:.95rem;line-height:1.65;color:var(--text-muted);max-width:64ch}.cl-hero-why{flex:0 1 min(37%,26rem);min-width:min(100%,15rem);border:1px solid var(--border);border-radius:9px;padding:17px 20px;background:var(--surface)}.cl-hero-why-label{display:block;font:.65rem var(--mono);font-weight:700;letter-spacing:.14em;color:var(--accent-text)}.cl-hero-why p{font-size:.85rem;color:var(--text-muted)}.scope{display:flex;align-items:center;gap:15px;border-top:1px solid var(--border);padding:14px 0 20px;font-size:.72rem;color:var(--text-muted)}.scope-label{font:600 .63rem var(--mono);letter-spacing:.06em;color:var(--check);white-space:nowrap}.scenario-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}#app .scenario-switch button{display:flex;align-items:center;text-align:left;gap:17px;padding:16px 19px;background:var(--surface);border-color:var(--control-border);min-width:0;font-size:.9rem}#app .scenario-switch button[aria-pressed=true]{border-color:var(--accent);background:#251f38}.scenario-index{font:.75rem var(--mono);color:var(--accent-text);border:1px solid var(--border);padding:5px;border-radius:4px}.scenario-switch small{display:block;color:var(--text-muted);font-weight:400;font-size:.73rem;margin-top:3px}.scenario-arrow{margin-left:auto;font-size:1.2rem;color:var(--accent)}
++.page-column{max-width:1344px;padding:0 40px;margin:0 auto}#app{outline:none}#app h2,#app h3{line-height:1.3;letter-spacing:-.02em}#app h2{font-size:1.65rem;margin:.5rem 0 1rem}#app h3{font-size:1.05rem;margin:0 0 .7rem}#app p{margin:.6rem 0}#app button:not(:where(.exhibit-strip-item)){min-height:42px;border:1px solid var(--control-border);border-radius:7px;background:var(--surface-2);color:var(--text);font-size:.85rem;font-weight:650;padding:9px 15px}#app button:not(:where(.exhibit-strip-item)):hover:not(:disabled){background:#28344b}#app button:disabled{color:#a6b0c1;background:var(--surface);border-color:var(--border)}#app .primary{display:flex;align-items:center;justify-content:space-between;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);gap:1.8rem}#app .primary:hover:not(:disabled){background:#d7c0ff}#app .text-button{background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;color:var(--text-muted);padding-left:0}#app input:not([type=range]),#app select{display:block;width:100%;border:1px solid var(--control-border);border-radius:6px;background:var(--bg);color:var(--text);padding:10px 11px;font-size:.85rem}#app select{appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23b0bbce' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:10px 6px}#app label{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:650;margin:21px 0 8px}#app label span{font-size:.7rem;color:var(--text-muted);font-family:var(--mono)}#app input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;margin:9px 0;min-height:20px}#app [aria-invalid=true]{border-color:var(--alarm)}
++.eyebrow{font:600 .68rem/1.5 var(--mono);letter-spacing:.12em;color:var(--text-muted)}.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border)}.cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem)}.cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:-.035em}.cl-hero-sub{margin:.65rem 0 0!important;font-family:var(--mono);font-size:.85rem;color:var(--accent-text)}.cl-hero-desc{margin:1rem 0 0!important;font-size:.95rem;line-height:1.65;color:var(--text-muted);max-width:64ch}.cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--control-border);border-radius:8px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 8%,var(--surface))}.cl-hero-why-label{display:block;font:.65rem var(--mono);font-weight:700;letter-spacing:.14em;color:var(--accent-text)}#app .cl-hero-why p{margin:.35rem 0 0;font-size:.85rem;color:var(--text-muted)}.scope{display:flex;align-items:center;gap:15px;padding:0 0 6px;font-size:.72rem;color:var(--text-muted)}.scope-label{font:600 .63rem var(--mono);letter-spacing:.06em;color:var(--check);white-space:nowrap}
+ .workspace{display:grid;grid-template-columns:340px minmax(0,1fr);border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}.setup{padding:25px;background:#111723;border-right:1px solid var(--border)}.setup>p:not(.eyebrow){font-size:.84rem;color:var(--text-muted)}.range-labels{display:flex;justify-content:space-between;font:.65rem var(--mono);color:var(--text-muted)}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field-grid select{font-size:.75rem!important}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}.actions .primary{flex:1}.setup .text-button{font-size:.75rem!important;margin-top:3px}.experiment{padding:25px 31px;min-width:0;display:flex;flex-direction:column}.experiment-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{border:1px solid var(--border);border-radius:30px;padding:4px 10px;font:.63rem var(--mono);color:var(--text-muted);white-space:nowrap}.secret-map{display:flex;gap:9px;margin:26px 0 23px;align-items:stretch;min-height:130px}.known-segment,.unknown-segment{padding:18px;border-radius:7px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:13px}.known-segment{flex:1;border:1px solid #57526d;background:#201e32}.unknown-segment{flex:0 1 225px;border:1px dashed #a49abd;background:#191923}.segment-label{font:600 .63rem var(--mono);letter-spacing:.08em;color:var(--accent-text)}.segment-note{font:.67rem var(--mono);color:var(--text-muted)}.known-segment code{font:.84rem var(--mono);overflow-wrap:anywhere}.unknown-cells{display:flex;gap:5px}.unknown-cells span{display:grid;place-items:center;flex:1;height:28px;border:1px solid #655e7a;border-radius:3px;font:.75rem var(--mono);color:var(--accent-text)}.equation-card{padding:20px;background:var(--bg);border:1px solid var(--border);border-radius:7px}.equation{font:1.22rem var(--mono);margin:15px 0;line-height:1.7;overflow-wrap:anywhere}.equation span{color:var(--accent-text);font-size:.85em}.equation-card>p:last-child{font-size:.78rem;color:var(--text-muted)}.pipeline{display:flex;justify-content:space-between;gap:9px;list-style:none;padding:0;margin:30px 0 18px}.pipeline li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:.65rem;color:var(--text-muted);position:relative;flex:1;line-height:1.35}.pipeline li span{display:grid;place-items:center;position:relative;z-index:1;width:27px;height:27px;border:1px solid var(--control-border);border-radius:50%;background:var(--surface);font:.67rem var(--mono)}.pipeline li:not(:last-child)::after{content:'';position:absolute;height:1px;width:100%;background:var(--border);left:50%;top:13px}.pipeline .complete span{background:#21392f;border-color:var(--check);color:var(--check)}.pipeline .active span{background:#302640;border-color:var(--accent);color:var(--accent-text)}.run-status{display:flex;gap:9px;align-items:baseline;padding:15px 0;font-size:.76rem;color:var(--text-muted)}.status-dot{flex:0 0 6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px}#app[data-status=verified-recovery] .status-dot{background:var(--alarm)}.challenge-facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);padding:17px 0 5px;gap:10px;margin-top:auto}.challenge-facts span{display:block;font:.59rem var(--mono);letter-spacing:.05em;color:var(--text-muted)}.challenge-facts strong{font:500 .85rem var(--mono);display:block;margin-top:8px}.subtle{font-size:.75rem;color:var(--text-muted)}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 34px}.results article{min-width:0;padding:19px 20px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}.results h3{font-size:.85rem!important;font-weight:600}.results strong{display:block;font:.78rem/1.6 var(--mono);margin:17px 0 6px;color:var(--text-muted);overflow-wrap:anywhere}.results [data-value=true]{color:var(--check)}.results #recovery[data-value=true]{color:var(--alarm)}.results p:last-child{font-size:.75rem;color:var(--text-muted)}.reveal{border:1px solid #bd826e;border-left:3px solid var(--alarm);border-radius:8px;padding:23px 26px;margin-bottom:35px;background:#251d21}.reveal .eyebrow{color:var(--alarm)}.reveal h2{color:var(--alarm);font-size:1.45rem!important}.recovered-value{padding:18px;background:var(--bg);border-radius:6px;margin:20px 0}.recovered-value span{display:block;font:.65rem var(--mono);color:var(--text-muted);margin-bottom:7px}.recovered-value code{font:1.3rem var(--mono);color:var(--alarm);overflow-wrap:anywhere}.reveal-checks{margin:15px 0}.reveal #negative-claim{font-size:.85rem}
+-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 0 17px}.section-heading h2{margin-bottom:0!important}.inspect-section details,.math-details{min-width:0;border-bottom:1px solid var(--border)}.inspect-section details:first-of-type{border-top:1px solid var(--border)}summary{padding:18px 4px;cursor:pointer;font-size:.87rem;list-style:none;border-radius:2px}summary::-webkit-details-marker{display:none}summary::after{content:'+';float:right;font:1.1rem var(--mono);color:var(--accent-text)}details[open]>summary::after{content:'−'}summary>span{font:.72rem var(--mono);color:var(--text-muted);margin-right:15px}summary small{font-size:.72rem;color:var(--text-muted);margin-left:20px}.detail-content{padding:10px 18px 23px;border-top:1px solid var(--border);font-size:.82rem;background:#101722;min-width:0}.detail-content h3{margin:25px 0 15px!important}.detail-content p{color:var(--text-muted)}dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 20px;margin:20px 0}dt{color:var(--text-muted);font-size:.75rem}dd{margin:0;min-width:0;font-size:.8rem}.exact{display:block;font:.75rem/1.65 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}.matrix-scroll{width:100%;max-width:100%;overflow:auto;contain:layout paint;max-height:350px;border:1px solid var(--border);border-radius:4px;margin:20px 0}table{border-collapse:collapse;width:100%;font:.65rem var(--mono)}caption{text-align:left;padding:12px;color:var(--accent-text);background:var(--bg)}td,th{padding:10px;border:1px solid var(--border);text-align:left;vertical-align:top}td{min-width:115px;max-width:200px;overflow-wrap:anywhere}td code{display:block;max-width:160px;overflow-wrap:anywhere}th{background:var(--bg);position:sticky;top:0}.check-line{color:var(--check)!important}.trace-controls{display:flex;align-items:center;gap:20px;margin-top:20px}.trace-controls label{flex:1;display:block!important;margin:0!important}.trace-event{padding:15px 20px;border:1px solid var(--border);border-radius:7px;margin-top:20px}.trace-event h3{overflow-wrap:anywhere}.detail-content select{max-width:320px}.learn-section{margin:45px 0 30px}.learn-section>h2{font-size:1.55rem!important}.learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:27px}.lesson-number{display:block;font:.72rem var(--mono);color:var(--accent-text);margin-bottom:13px}.learning-grid article{min-width:0}.learning-grid article>p{font-size:.82rem;color:var(--text-muted)}.small-equation{padding:17px;margin:19px 0;background:var(--surface);border:1px solid var(--border);border-radius:7px;font:.78rem/1.8 var(--mono);overflow-wrap:anywhere}.small-equation span{color:var(--text-muted);font-size:.7rem}.small-equation hr{border:0;border-top:1px solid var(--border);margin:15px 0}.math-details{border-top:1px solid var(--border);margin-bottom:30px}.prose{line-height:1.8}.privacy-note{display:flex;align-items:baseline;gap:26px;padding:5px 0 20px}.privacy-note>span{white-space:nowrap;font:.62rem var(--mono);color:var(--text-muted)}.privacy-note p{font-size:.72rem;color:var(--text-muted)}.scripture-footer{border-top:1px solid var(--border);padding:22px 0 30px;text-align:center;color:var(--text-muted);font-size:.68rem}
++.section-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:0 0 17px}.section-heading h2{margin-bottom:0!important}.inspect-section details,.math-details{min-width:0;border-bottom:1px solid var(--border)}.inspect-section details:first-of-type{border-top:1px solid var(--border)}summary{padding:18px 4px;cursor:pointer;font-size:.87rem;list-style:none;border-radius:2px}summary::-webkit-details-marker{display:none}summary::after{content:'+';float:right;font:1.1rem var(--mono);color:var(--accent-text)}details[open]>summary::after{content:'−'}summary>span{font:.72rem var(--mono);color:var(--text-muted);margin-right:15px}summary small{font-size:.72rem;color:var(--text-muted);margin-left:20px}.detail-content{padding:10px 18px 23px;border-top:1px solid var(--border);font-size:.82rem;background:#101722;min-width:0}.detail-content h3{margin:25px 0 15px!important}.detail-content p{color:var(--text-muted)}dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 20px;margin:20px 0}dt{color:var(--text-muted);font-size:.75rem}dd{margin:0;min-width:0;font-size:.8rem}.exact{display:block;font:.75rem/1.65 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}.matrix-scroll{width:100%;max-width:100%;overflow:auto;contain:layout paint;max-height:350px;border:1px solid var(--border);border-radius:4px;margin:20px 0}table{border-collapse:collapse;width:100%;font:.65rem var(--mono)}caption{text-align:left;padding:12px;color:var(--accent-text);background:var(--bg)}td,th{padding:10px;border:1px solid var(--border);text-align:left;vertical-align:top}td{min-width:115px;max-width:200px;overflow-wrap:anywhere}td code{display:block;max-width:160px;overflow-wrap:anywhere}th{background:var(--bg);position:sticky;top:0}.check-line{color:var(--check)!important}.trace-controls{display:flex;align-items:center;gap:20px;margin-top:20px}.trace-controls label{flex:1;display:block!important;margin:0!important}.trace-event{padding:15px 20px;border:1px solid var(--border);border-radius:7px;margin-top:20px}.trace-event h3{overflow-wrap:anywhere}.detail-content select{max-width:320px}.learn-section{margin:45px 0 30px}.learn-section>h2{font-size:1.55rem!important}.learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:27px}.lesson-number{display:block;font:.72rem var(--mono);color:var(--accent-text);margin-bottom:13px}.learning-grid article{min-width:0}.learning-grid article>p{font-size:.82rem;color:var(--text-muted)}.small-equation{padding:17px;margin:19px 0;background:var(--surface);border:1px solid var(--border);border-radius:7px;font:.78rem/1.8 var(--mono);overflow-wrap:anywhere}.small-equation span{color:var(--text-muted);font-size:.7rem}.small-equation hr{border:0;border-top:1px solid var(--border);margin:15px 0}.math-details{border-top:1px solid var(--border);margin-bottom:30px}.prose{line-height:1.8}.privacy-note{display:flex;align-items:baseline;gap:26px;padding:5px 0 20px}.privacy-note>span{white-space:nowrap;font:.62rem var(--mono);color:var(--text-muted)}.privacy-note p{font-size:.72rem;color:var(--text-muted)}
+ .coefficient-step,.root-bridge{border-top:1px solid var(--border);margin-top:20px;padding-top:12px}.coefficient-step dd:last-of-type .exact{color:var(--accent-text)}
+ .field-grid small{display:block;min-height:1.25rem;margin-top:6px;color:var(--text-muted);font:.65rem/1.35 var(--mono)}
+ .wiener-ladder{min-width:0;max-width:100%;margin-top:20px;border-top:1px solid var(--border);padding-top:17px}.wiener-ladder .matrix-scroll{width:100%;max-width:100%;max-height:260px;margin-bottom:0}.wiener-ladder th,#wiener-content th{position:static}.wiener-ladder td:nth-child(3){min-width:175px}.wiener-row-win td{color:var(--alarm);background:#251d21}.wiener-row-fail td:last-child::before{content:'✕ ';color:var(--text-muted)}.wiener-row-win td:last-child::before{content:'! ';color:var(--alarm)}.wiener-lesson{margin-top:25px;padding:22px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}.wiener-lesson>p{font-size:.84rem;color:var(--text-muted)}
+ .reveal[data-outcome=not-recovered]{border-color:#b99a56;border-left-color:#e4bd63;background:#262217}.reveal[data-outcome=not-recovered] :is(.eyebrow,h2,.recovered-value code){color:#f1cc75}.reveal[data-outcome=recovered]{border-color:#bd826e;border-left-color:var(--alarm);background:#251d21}
+-@media(max-width:1060px){#app{padding:0 24px}.workspace{grid-template-columns:300px minmax(0,1fr)}.experiment{padding:24px}.secret-map{flex-direction:column}.unknown-segment{flex-basis:auto}.known-segment,.unknown-segment{padding:14px}.unknown-cells{max-width:220px}.challenge-facts{grid-template-columns:1fr 1fr}.equation{font-size:1.05rem}.results article{padding:15px}.learning-grid{gap:20px}}
++@media(max-width:1060px){.page-column{padding:0 24px}.workspace{grid-template-columns:300px minmax(0,1fr)}.experiment{padding:24px}.secret-map{flex-direction:column}.unknown-segment{flex-basis:auto}.known-segment,.unknown-segment{padding:14px}.unknown-cells{max-width:220px}.challenge-facts{grid-template-columns:1fr 1fr}.equation{font-size:1.05rem}.results article{padding:15px}.learning-grid{gap:20px}}
+ @media(max-width:720px){.workspace{grid-template-columns:260px minmax(0,1fr)}.setup,.experiment{padding:20px}.field-grid{grid-template-columns:1fr}.cl-hero-why{flex-basis:100%;max-width:100%}.results{gap:8px}.results article{padding:12px}.pipeline{flex-wrap:wrap}.pipeline li{min-width:60px}.pipeline li:not(:last-child)::after{display:none}summary small{display:none}}
+-@media(max-width:640px){#app{padding:0 16px}.cl-topbar{position:static}.cl-hero{flex-direction:column;gap:18px;margin:24px 0}.cl-hero-main{flex-basis:auto;min-width:0}.cl-hero-why{flex-basis:auto;width:100%;padding:15px}.cl-sub{display:none}.cl-btn span{display:none}.scope{flex-direction:column;align-items:flex-start;gap:6px;font-size:.68rem}.scenario-switch{grid-template-columns:1fr;gap:8px}#app .scenario-switch button{padding:12px;gap:10px;align-items:flex-start;font-size:.77rem}.scenario-index{display:none}.scenario-arrow{display:none}.scenario-switch small{font-size:.64rem}.workspace{grid-template-columns:1fr}.setup{border-right:0;border-bottom:1px solid var(--border)}.field-grid{grid-template-columns:1fr 1fr}.experiment{padding:20px}.secret-map{flex-direction:row;margin-top:20px;gap:7px}.known-segment{flex-basis:50%}.unknown-segment{flex:1}.unknown-cells{gap:3px;flex-wrap:wrap}.unknown-cells span{min-width:20px}.segment-label{font-size:.56rem}.known-segment code{font-size:.7rem}.challenge-facts{grid-template-columns:repeat(3,1fr)}.challenge-facts span{font-size:.51rem}.challenge-facts strong{font-size:.73rem}.results{grid-template-columns:1fr}.results article{padding:15px 18px}.results strong{margin-top:10px}.section-heading{align-items:flex-start;flex-direction:column;gap:10px}.section-heading button{font-size:.75rem!important}.reveal{padding:18px}.learning-grid{grid-template-columns:1fr;gap:17px}.learn-section>h2{font-size:1.35rem!important}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:12px}.detail-content{padding:10px 12px 20px}.trace-controls{flex-wrap:wrap;gap:10px}.trace-controls label{order:3;flex-basis:100%}.privacy-note{flex-direction:column;gap:8px}summary{font-size:.8rem}summary>span{margin-right:8px}.scripture-footer{text-align:left}.recovered-value code{font-size:1rem}}
++@media(max-width:640px){.page-column{padding:0 16px}.cl-topbar{position:static}.cl-hero{flex-direction:column;gap:18px}.cl-hero-main{flex-basis:auto;min-width:0}.cl-hero-why{flex-basis:auto;width:100%}.cl-sub{display:none}.cl-btn span{display:none}.scope{flex-direction:column;align-items:flex-start;gap:6px;font-size:.68rem}.workspace{grid-template-columns:1fr}.setup{border-right:0;border-bottom:1px solid var(--border)}.field-grid{grid-template-columns:1fr 1fr}.experiment{padding:20px}.secret-map{flex-direction:row;margin-top:20px;gap:7px}.known-segment{flex-basis:50%}.unknown-segment{flex:1}.unknown-cells{gap:3px;flex-wrap:wrap}.unknown-cells span{min-width:20px}.segment-label{font-size:.56rem}.known-segment code{font-size:.7rem}.challenge-facts{grid-template-columns:repeat(3,1fr)}.challenge-facts span{font-size:.51rem}.challenge-facts strong{font-size:.73rem}.results{grid-template-columns:1fr}.results article{padding:15px 18px}.results strong{margin-top:10px}.section-heading{align-items:flex-start;flex-direction:column;gap:10px}.section-heading button{font-size:.75rem!important}.reveal{padding:18px}.learning-grid{grid-template-columns:1fr;gap:17px}.learn-section>h2{font-size:1.35rem!important}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:12px}.detail-content{padding:10px 12px 20px}.trace-controls{flex-wrap:wrap;gap:10px}.trace-controls label{order:3;flex-basis:100%}.privacy-note{flex-direction:column;gap:8px}summary{font-size:.8rem}summary>span{margin-right:8px}.recovered-value code{font-size:1rem}}
+ .results p,.segment-note{overflow-wrap:anywhere}
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
+-#further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
+-  border: 1px solid var(--border);
+-  border-radius: 12px;
+-  background: var(--surface);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+-}
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+-
+ /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+ .challenge-callout{margin:0 0 18px;border-radius:9px;background:var(--surface)}
+ .challenge-callout a{font-weight:700}
+-/* The panel and the footer stand after <main> and keep the width of the page above them. */
+-#challenge,body>.scripture-footer{width:calc(min(1344px,100%) - 80px);margin-inline:auto}
+-body>.scripture-footer p{margin:.6rem 0}
+ #challenge {
+   /* The shared panel reads these names. They point at this lab's own colours. */
+   --student-accent: var(--accent);
+@@ -76,8 +56,102 @@ body>.scripture-footer p{margin:.6rem 0}
+ }
+ /* The page lays out every list of terms as two columns. The panel lays out its own lists. */
+ #challenge .student-card-facts{grid-template-columns:minmax(0,1fr)}
++/* A closed disclosure shows nothing either way. Chromium still lays out the content of a closed <details>
++   (content-visibility: hidden), and the closed worked solution then measured below the verse in the
++   page-end layout check. display: none keeps closed content out of layout. */
++#challenge details:not([open]) > :not(summary) { display: none; }
+ #challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+ /* Many code fonts draw ->, <= and == as one sign, which a beginner cannot type. */
+ #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+-@media(max-width:1060px){#challenge,body>.scripture-footer{width:calc(100% - 48px)}}
+-@media(max-width:640px){#challenge,body>.scripture-footer{width:calc(100% - 32px)}#challenge{padding:16px}}
++@media(max-width:640px){#challenge{padding:16px}}
++
++/* ---- The exhibit strip (one layout in every lab) ----
++   The three exhibits share one workspace: each button switches it to that attack and carries
++   aria-pressed; the Challenge cell is a link to the panel. --strip-line is the cell boundary,
++   this lab's --control-border (#7f8ea5): 5.7:1 on the page, 5.2:1 on a cell, 4.6:1 on a hovered
++   cell. Each cell draws its own top and left line as a real border (the lab's non-text contrast
++   gate measures borders, not shadows); the list draws the right and bottom edge. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 0 0 1.25rem; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-top: 1px solid var(--strip-line);
++  border-left: 1px solid var(--strip-line);
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  font-weight: 600;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-family: var(--mono); font-size: .68rem; font-weight: 400; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-pressed="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-pressed="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
++/* ---- The end of the page: Further reading, Related demos, the verse ----
++   They sit after <main> and the Challenge panel, in .page-column, so they share its edges. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
++}
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+
+
+From 18e869f6da6313dd1cbf8f77b5e2bbc9b7b416be Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 09:59:18 +0000
+Subject: [PATCH 3/3] Name the exhibits in the Further reading notes
+
+Review of the papers commit. The notes said "Exhibits 01 and 02" and
+"Exhibit 03", the numbers of the page's strip, but the same notes are
+generated into README.md, whose Exhibits list numbers the factor attack
+3 and the Wiener attack 6. The notes now name the message-suffix,
+factor-hint and small-private-exponent exhibits instead.
+
+The Howgrave-Graham note no longer calls its lattice "simpler": OpenAlex
+has no abstract for that paper, so the note keeps to the title and the
+lab's own description (the modular-to-integer size condition).
+
+The Coppersmith 1997 verification record now names the two EUROCRYPT '96
+versions whose titles support the note (OpenAlex W1749471906 and
+W2147906334).
+
+Checks: npm run reading:check (8 entries, 5 related labs); npm run
+build; align.cjs ok at 1280 and 380 px; npm test: Python 13 OK, node
+10 pass, build ok, Vitest 79 of 81 with two 15 s time-budget failures at
+load average 50 (fixtures message-64, oracle 512-bit recovery); those
+two files rerun serially: 23 of 23 passed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 14 +++++++-------
+ docs/doi-verification.json |  2 +-
+ index.html                 | 14 +++++++-------
+ src/reading.json           | 14 +++++++-------
+ 4 files changed, 22 insertions(+), 22 deletions(-)
+
+diff --git a/README.md b/README.md
+index e73c92a..ff685d9 100644
+--- a/README.md
++++ b/README.md
+@@ -176,13 +176,13 @@ Wiener ladders, theorem metadata, encryption samples, and missing reveal evidenc
+ 
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+-- **Original small-roots attacks on RSA.** D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997. [doi:10.1007/s001459900030](https://doi.org/10.1007/s001459900030). Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of Exhibits 01 and 02 and of the Challenge's message-suffix exercise.
+-- **The modular-to-integer step.** N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142. [doi:10.1007/BFb0024458](https://doi.org/10.1007/BFb0024458). Gives the simpler lattice form of Coppersmith's one-variable method, with the size condition under which a root modulo N of a short polynomial is also a root over the integers: the step that the certificate of Exhibits 01 and 02 checks.
+-- **Original LLL lattice-reduction paper.** A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982. [doi:10.1007/BF01457454](https://doi.org/10.1007/BF01457454). Introduces the basis-reduction algorithm now called LLL; Exhibits 01 and 02 run an exact, fraction-free version of it, and the Challenge's oracle.reduce helper is that same code.
+-- **Wiener's attack on short private exponents.** M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990. [doi:10.1109/18.54902](https://doi.org/10.1109/18.54902). Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of Exhibit 03 and of the Challenge's small-d exercise.
+-- **Attack on larger private exponents.** D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000. [doi:10.1109/18.850673](https://doi.org/10.1109/18.850673). Raises the size of private exponent that makes RSA insecure from Wiener's N^0.25 to N^0.292; Exhibit 03 quotes this range for comparison and does not run the attack.
+-- **Coppersmith-type attacks on real keys.** D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360. [doi:10.1007/978-3-642-42045-0_18](https://doi.org/10.1007/978-3-642-42045-0_18). Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards' random-number generation: where a partly known prime, like the hint of Exhibit 02, comes from in practice.
+-- **Survey of lattice attacks on RSA.** A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348. [doi:10.1007/978-3-642-02295-1_10](https://doi.org/10.1007/978-3-642-02295-1_10). Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor hint of Exhibit 02 follow this chapter.
++- **Original small-roots attacks on RSA.** D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997. [doi:10.1007/s001459900030](https://doi.org/10.1007/s001459900030). Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of the message-suffix and factor-hint exhibits and of the Challenge's message-suffix exercise.
++- **The modular-to-integer step.** N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142. [doi:10.1007/BFb0024458](https://doi.org/10.1007/BFb0024458). Revisits Coppersmith's one-variable method and gives the size condition under which a root modulo N of a polynomial with small coefficients is also a root over the integers: the step that the certificate of the message-suffix and factor-hint exhibits checks.
++- **Original LLL lattice-reduction paper.** A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982. [doi:10.1007/BF01457454](https://doi.org/10.1007/BF01457454). Introduces the basis-reduction algorithm now called LLL; the message-suffix and factor-hint exhibits run an exact, fraction-free version of it, and the Challenge's oracle.reduce helper is that same code.
++- **Wiener's attack on short private exponents.** M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990. [doi:10.1109/18.54902](https://doi.org/10.1109/18.54902). Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of the small-private-exponent exhibit and of the Challenge's small-d exercise.
++- **Attack on larger private exponents.** D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000. [doi:10.1109/18.850673](https://doi.org/10.1109/18.850673). Raises the size of private exponent that makes RSA insecure from Wiener's N^0.25 to N^0.292; the small-private-exponent exhibit quotes this range for comparison and does not run the attack.
++- **Coppersmith-type attacks on real keys.** D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360. [doi:10.1007/978-3-642-42045-0_18](https://doi.org/10.1007/978-3-642-42045-0_18). Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards' random-number generation: where a partly known prime, like the hint of the factor-hint exhibit, comes from in practice.
++- **Survey of lattice attacks on RSA.** A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348. [doi:10.1007/978-3-642-02295-1_10](https://doi.org/10.1007/978-3-642-02295-1_10). Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor-hint exhibit follow this chapter.
+ - **RSA specification.** K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. [doi:10.17487/RFC8017](https://doi.org/10.17487/RFC8017). The RSA function and encoding specification, as construction background.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index a20139b..7010a55 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -41,7 +41,7 @@
+       "citation": "D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997.",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1007/s001459900030",
+       "checkedUtc": "2026-12-23",
+-      "note": "OpenAlex has no abstract for this work; the reading note describes the paper as the lab's own primary references and lessons already do."
++      "note": "OpenAlex has no abstract for this work; the reading note describes the paper as the lab's own primary references and lessons already do. Its one-variable modular method, two-variable integer method and high-bits factoring application are also the titles of its two EUROCRYPT '96 versions (OpenAlex W1749471906, doi:10.1007/3-540-68339-9_14; W2147906334, doi:10.1007/3-540-68339-9_16)."
+     },
+     {
+       "catalogId": "CL29722",
+diff --git a/index.html b/index.html
+index f927acf..7822491 100644
+--- a/index.html
++++ b/index.html
+@@ -83,13 +83,13 @@
+     <h2 id="further-reading-title">Further reading</h2>
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li><strong>Original small-roots attacks on RSA.</strong> D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997. <a href="https://doi.org/10.1007/s001459900030" target="_blank" rel="noopener noreferrer">doi:10.1007/s001459900030</a>. Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of Exhibits 01 and 02 and of the Challenge&#39;s message-suffix exercise.</li>
+-      <li><strong>The modular-to-integer step.</strong> N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142. <a href="https://doi.org/10.1007/BFb0024458" target="_blank" rel="noopener noreferrer">doi:10.1007/BFb0024458</a>. Gives the simpler lattice form of Coppersmith&#39;s one-variable method, with the size condition under which a root modulo N of a short polynomial is also a root over the integers: the step that the certificate of Exhibits 01 and 02 checks.</li>
+-      <li><strong>Original LLL lattice-reduction paper.</strong> A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982. <a href="https://doi.org/10.1007/BF01457454" target="_blank" rel="noopener noreferrer">doi:10.1007/BF01457454</a>. Introduces the basis-reduction algorithm now called LLL; Exhibits 01 and 02 run an exact, fraction-free version of it, and the Challenge&#39;s oracle.reduce helper is that same code.</li>
+-      <li><strong>Wiener&#39;s attack on short private exponents.</strong> M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990. <a href="https://doi.org/10.1109/18.54902" target="_blank" rel="noopener noreferrer">doi:10.1109/18.54902</a>. Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of Exhibit 03 and of the Challenge&#39;s small-d exercise.</li>
+-      <li><strong>Attack on larger private exponents.</strong> D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000. <a href="https://doi.org/10.1109/18.850673" target="_blank" rel="noopener noreferrer">doi:10.1109/18.850673</a>. Raises the size of private exponent that makes RSA insecure from Wiener&#39;s N^0.25 to N^0.292; Exhibit 03 quotes this range for comparison and does not run the attack.</li>
+-      <li><strong>Coppersmith-type attacks on real keys.</strong> D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360. <a href="https://doi.org/10.1007/978-3-642-42045-0_18" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-42045-0_18</a>. Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards&#39; random-number generation: where a partly known prime, like the hint of Exhibit 02, comes from in practice.</li>
+-      <li><strong>Survey of lattice attacks on RSA.</strong> A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348. <a href="https://doi.org/10.1007/978-3-642-02295-1_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-02295-1_10</a>. Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor hint of Exhibit 02 follow this chapter.</li>
++      <li><strong>Original small-roots attacks on RSA.</strong> D. Coppersmith. Small Solutions to Polynomial Equations, and Low Exponent RSA Vulnerabilities. Journal of Cryptology 10(4), 233–260, 1997. <a href="https://doi.org/10.1007/s001459900030" target="_blank" rel="noopener noreferrer">doi:10.1007/s001459900030</a>. Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of the message-suffix and factor-hint exhibits and of the Challenge&#39;s message-suffix exercise.</li>
++      <li><strong>The modular-to-integer step.</strong> N. Howgrave-Graham. Finding small roots of univariate modular equations revisited. Cryptography and Coding, Lecture Notes in Computer Science, Springer, 1997, 131–142. <a href="https://doi.org/10.1007/BFb0024458" target="_blank" rel="noopener noreferrer">doi:10.1007/BFb0024458</a>. Revisits Coppersmith&#39;s one-variable method and gives the size condition under which a root modulo N of a polynomial with small coefficients is also a root over the integers: the step that the certificate of the message-suffix and factor-hint exhibits checks.</li>
++      <li><strong>Original LLL lattice-reduction paper.</strong> A. K. Lenstra, H. W. Lenstra Jr., L. Lovász. Factoring polynomials with rational coefficients. Mathematische Annalen 261(4), 515–534, 1982. <a href="https://doi.org/10.1007/BF01457454" target="_blank" rel="noopener noreferrer">doi:10.1007/BF01457454</a>. Introduces the basis-reduction algorithm now called LLL; the message-suffix and factor-hint exhibits run an exact, fraction-free version of it, and the Challenge&#39;s oracle.reduce helper is that same code.</li>
++      <li><strong>Wiener&#39;s attack on short private exponents.</strong> M. J. Wiener. Cryptanalysis of short RSA secret exponents. IEEE Transactions on Information Theory 36(3), 553–558, 1990. <a href="https://doi.org/10.1109/18.54902" target="_blank" rel="noopener noreferrer">doi:10.1109/18.54902</a>. Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of the small-private-exponent exhibit and of the Challenge&#39;s small-d exercise.</li>
++      <li><strong>Attack on larger private exponents.</strong> D. Boneh, G. Durfee. Cryptanalysis of RSA with private key d less than N^0.292. IEEE Transactions on Information Theory 46(4), 1339–1349, 2000. <a href="https://doi.org/10.1109/18.850673" target="_blank" rel="noopener noreferrer">doi:10.1109/18.850673</a>. Raises the size of private exponent that makes RSA insecure from Wiener&#39;s N^0.25 to N^0.292; the small-private-exponent exhibit quotes this range for comparison and does not run the attack.</li>
++      <li><strong>Coppersmith-type attacks on real keys.</strong> D. J. Bernstein, Y.-A. Chang, C.-M. Cheng, L.-P. Chou, N. Heninger, T. Lange, N. van Someren. Factoring RSA keys from certified smart cards: Coppersmith in the wild. Advances in Cryptology – ASIACRYPT 2013, Lecture Notes in Computer Science, Springer, 2013, 341–360. <a href="https://doi.org/10.1007/978-3-642-42045-0_18" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-42045-0_18</a>. Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards&#39; random-number generation: where a partly known prime, like the hint of the factor-hint exhibit, comes from in practice.</li>
++      <li><strong>Survey of lattice attacks on RSA.</strong> A. May. Using LLL-Reduction for Solving RSA and Factorization Problems. In The LLL Algorithm: Survey and Applications, Information Security and Cryptography, Springer, 2009, 315–348. <a href="https://doi.org/10.1007/978-3-642-02295-1_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-02295-1_10</a>. Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor-hint exhibit follow this chapter.</li>
+       <li><strong>RSA specification.</strong> K. Moriarty (editor), B. Kaliski, J. Jonsson, A. Rusch. PKCS #1: RSA Cryptography Specifications Version 2.2. RFC 8017, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC8017" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8017</a>. The RSA function and encoding specification, as construction background.</li>
+     </ul>
+   </section>
+diff --git a/src/reading.json b/src/reading.json
+index 4f9d548..084d86c 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -5,7 +5,7 @@
+     "doi": "10.1007/s001459900030",
+     "catalogId": "CL17531",
+     "checkedUtc": "2026-12-23",
+-    "note": "Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of Exhibits 01 and 02 and of the Challenge's message-suffix exercise."
++    "note": "Finds small integer roots of a one-variable polynomial modulo N and of a two-variable polynomial over the integers, and turns them into attacks on exponent-3 RSA messages that are mostly known and on factoring N from the high bits of a prime: the attacks of the message-suffix and factor-hint exhibits and of the Challenge's message-suffix exercise."
+   },
+   {
+     "label": "The modular-to-integer step",
+@@ -13,7 +13,7 @@
+     "doi": "10.1007/BFb0024458",
+     "catalogId": "CL29722",
+     "checkedUtc": "2026-12-23",
+-    "note": "Gives the simpler lattice form of Coppersmith's one-variable method, with the size condition under which a root modulo N of a short polynomial is also a root over the integers: the step that the certificate of Exhibits 01 and 02 checks."
++    "note": "Revisits Coppersmith's one-variable method and gives the size condition under which a root modulo N of a polynomial with small coefficients is also a root over the integers: the step that the certificate of the message-suffix and factor-hint exhibits checks."
+   },
+   {
+     "label": "Original LLL lattice-reduction paper",
+@@ -21,7 +21,7 @@
+     "doi": "10.1007/BF01457454",
+     "catalogId": "CL18637",
+     "checkedUtc": "2026-12-23",
+-    "note": "Introduces the basis-reduction algorithm now called LLL; Exhibits 01 and 02 run an exact, fraction-free version of it, and the Challenge's oracle.reduce helper is that same code."
++    "note": "Introduces the basis-reduction algorithm now called LLL; the message-suffix and factor-hint exhibits run an exact, fraction-free version of it, and the Challenge's oracle.reduce helper is that same code."
+   },
+   {
+     "label": "Wiener's attack on short private exponents",
+@@ -29,7 +29,7 @@
+     "doi": "10.1109/18.54902",
+     "catalogId": "CL18821",
+     "checkedUtc": "2026-12-23",
+-    "note": "Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of Exhibit 03 and of the Challenge's small-d exercise."
++    "note": "Uses the continued fraction of e/N to find a private exponent d with up to about a quarter as many bits as the modulus: the attack of the small-private-exponent exhibit and of the Challenge's small-d exercise."
+   },
+   {
+     "label": "Attack on larger private exponents",
+@@ -37,7 +37,7 @@
+     "doi": "10.1109/18.850673",
+     "catalogId": "CL20392",
+     "checkedUtc": "2026-12-23",
+-    "note": "Raises the size of private exponent that makes RSA insecure from Wiener's N^0.25 to N^0.292; Exhibit 03 quotes this range for comparison and does not run the attack."
++    "note": "Raises the size of private exponent that makes RSA insecure from Wiener's N^0.25 to N^0.292; the small-private-exponent exhibit quotes this range for comparison and does not run the attack."
+   },
+   {
+     "label": "Coppersmith-type attacks on real keys",
+@@ -45,7 +45,7 @@
+     "doi": "10.1007/978-3-642-42045-0_18",
+     "catalogId": "CL4101",
+     "checkedUtc": "2026-12-23",
+-    "note": "Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards' random-number generation: where a partly known prime, like the hint of Exhibit 02, comes from in practice."
++    "note": "Factors 184 of more than two million 1024-bit keys made by certified smart cards, 81 of them with Coppersmith-type partial-key-recovery attacks that exploit failures in the cards' random-number generation: where a partly known prime, like the hint of the factor-hint exhibit, comes from in practice."
+   },
+   {
+     "label": "Survey of lattice attacks on RSA",
+@@ -53,7 +53,7 @@
+     "doi": "10.1007/978-3-642-02295-1_10",
+     "catalogId": "CL28270",
+     "checkedUtc": "2026-12-23",
+-    "note": "Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor hint of Exhibit 02 follow this chapter."
++    "note": "Surveys how LLL-based small-root methods attack RSA and factoring problems; the one-variable lattice construction of this lab and the divisor model behind the factor-hint exhibit follow this chapter."
+   },
+   {
+     "label": "RSA specification",
+-- 
+2.43.0
+

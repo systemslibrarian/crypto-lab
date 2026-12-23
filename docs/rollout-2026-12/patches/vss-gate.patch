@@ -1,0 +1,1038 @@
+From 2382e6e308fcde19beb5d132a2e88749ffe6a46b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 11:50:55 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added to src/reading.json (each checked against OpenAlex and the
+Master Catalog: DOI, title, first author and year):
+- 10.1007/3-540-47721-7_20 (CL14688): Tompa, Woll, CRYPTO '86; attack
+  on plain Shamir sharing by participants who hand in false shares at
+  reconstruction (the missing consistency check of Break Shamir).
+- 10.1109/SFCS.1985.64 (CL18386): Chor, Goldwasser, Micali, Awerbuch,
+  FOCS 1985; origin of verifiable secret sharing.
+- 10.1007/s00145-006-0347-3 (CL16453): Gennaro, Jarecki, Krawczyk,
+  Rabin, Journal of Cryptology 2007; bias attack on distributed key
+  generation from parallel Feldman sharings, repaired with Pedersen
+  commitments (the DKG step the lab points to next). OpenAlex lists the
+  2006 online-first date; the catalog's 2007 is the issue year.
+OpenAlex has no abstract for these three, so their notes keep to the
+title and the paper's well-known result. No entry removed; entries are
+now in reading order: Shamir, the cheating attack, the origin of VSS,
+Feldman, Pedersen, the DKG attack, proactive sharing.
+
+Format: scripts/reading-sync.mjs is now the standard copy, which brings
+the standard intro sentence and writes Related demos from the new
+src/related.json (the five labs of the README's old Related Demos
+section, plus Reshare Circle, which the proactive-sharing note calls the
+linked lab). README.md and index.html gain the Related demos markers
+after Further reading; the README's hand-written Related Demos section
+is replaced by the generated one. docs/doi-verification.json has one
+record per new DOI, with OpenAlex as the metadata source.
+
+Tests: npm run reading:check, npm test (8 Python, 47 unit) and npm run
+build pass. No test pins the reading list (the Challenge spec asks for
+at least 4 entries), so no test changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 27 +++++++++----
+ docs/doi-verification.json | 75 ++++++++++++++++++++++++++++++++++
+ index.html                 | 28 ++++++++++---
+ scripts/reading-sync.mjs   | 83 +++++++++++++++++++++++++++++---------
+ src/reading.json           | 36 ++++++++++++++---
+ src/related.json           | 26 ++++++++++++
+ 6 files changed, 237 insertions(+), 38 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index dfd4e4c..16e0753 100644
+--- a/README.md
++++ b/README.md
+@@ -95,13 +95,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-- [crypto-lab-shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) — plain Shamir secret sharing, the scheme VSS adds verifiability to.
+-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — FROST threshold signatures, which use VSS commitments during key generation.
+-- [crypto-lab-gg20-wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/) — threshold-ECDSA distributed key generation built on verifiable sharing.
+-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — `t-of-n` threshold decryption that depends on a verifiable DKG.
+-- [crypto-lab-silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) — Shamir-based secure aggregation, another application of secret sharing.
+-
+ ## What This Project Is NOT
+ 
+ - **Not production-ready.** This code has not been audited and is not suitable for real key management.
+@@ -205,11 +198,29 @@ Required one-time setting: `Settings → Pages → Source → GitHub Actions`.
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Shamir sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original threshold-sharing paper used as the starting comparison.
++- **Cheating attack on plain Shamir sharing.** Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265. [doi:10.1007/3-540-47721-7_20](https://doi.org/10.1007/3-540-47721-7_20). Shows that Shamir’s scheme on its own lets a participant who hands in a false share at reconstruction make the others recover a wrong secret, while the cheater can still compute the true one. Break Shamir shows the same missing consistency check from the dealer’s side.
++- **Origin of verifiable secret sharing.** Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395. [doi:10.1109/SFCS.1985.64](https://doi.org/10.1109/SFCS.1985.64). The paper that introduced verifiable secret sharing: participants can check that a possibly dishonest dealer gave them consistent shares. Feldman’s and Pedersen’s schemes in this lab are later, non-interactive ways to do this.
+ - **Feldman VSS construction.** Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438. [doi:10.1109/SFCS.1987.4](https://doi.org/10.1109/SFCS.1987.4). The original non-interactive verifiable secret-sharing paper.
+ - **Pedersen VSS construction.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The CRYPTO ’91 paper in its 1992 proceedings edition.
+-- **Shamir sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original threshold-sharing paper used as the starting comparison.
++- **Attack on key generation from Feldman sharings.** Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. [doi:10.1007/s00145-006-0347-3](https://doi.org/10.1007/s00145-006-0347-3). Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal.
+ - **From verification to proactive maintenance.** Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, LNCS 963, pp. 339–352, 1995. [doi:10.1007/3-540-44750-4_27](https://doi.org/10.1007/3-540-44750-4_27). A foundational follow-on use of verifiable shares: periodic renewal preserves the secret while replacing its sharing. Read it as the next step toward the linked Reshare Circle lab; this page implements Feldman and Pedersen verification, not the complete proactive maintenance protocol.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
++- [Reshare Circle](https://systemslibrarian.github.io/crypto-lab-reshare-circle/)
++- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
++- [GG20 Wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/)
++- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
++- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 623ab38..767069c 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -93,6 +93,63 @@
+       "checkedUtc": "2026-12-22T01:18:55.718120+00:00",
+       "catalogRowAtCheck": 38585,
+       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
++    },
++    {
++      "doi": "10.1007/3-540-47721-7_20",
++      "title": "How to Share a Secret with Cheaters",
++      "authors": [
++        "Martin Tompa",
++        "Heather Woll"
++      ],
++      "year": 1987,
++      "venue": "Advances in Cryptology — CRYPTO ’86",
++      "publisher": "Springer Nature",
++      "pages": "261-265",
++      "catalogId": "CL14688",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_20",
++      "editionNote": "OpenAlex gives the title, both authors and pages 261-265; its publication year, 2007, is the date the chapter went online. The CRYPTO ’86 proceedings appeared as LNCS 263 in 1987. The Master Catalog row has the same DOI and title and no year. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
++      "citation": "Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/SFCS.1985.64",
++      "title": "Verifiable secret sharing and achieving simultaneity in the presence of faults",
++      "authors": [
++        "Benny Chor",
++        "Shafi Goldwasser",
++        "Silvio Micali",
++        "Baruch Awerbuch"
++      ],
++      "year": 1985,
++      "venue": "26th Annual Symposium on Foundations of Computer Science",
++      "publisher": "Institute of Electrical and Electronics Engineers",
++      "pages": "383-395",
++      "catalogId": "CL18386",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SFCS.1985.64",
++      "editionNote": "OpenAlex and the Master Catalog agree on the DOI, the title and the year 1985. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
++      "citation": "Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/s00145-006-0347-3",
++      "title": "Secure Distributed Key Generation for Discrete-Log Based Cryptosystems",
++      "authors": [
++        "Rosario Gennaro",
++        "Stanisław Jarecki",
++        "Hugo Krawczyk",
++        "Tal Rabin"
++      ],
++      "year": 2007,
++      "venue": "Journal of Cryptology",
++      "volume": "20",
++      "issue": "1",
++      "pages": "51-83",
++      "publisher": "Springer Science+Business Media",
++      "catalogId": "CL16453",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-006-0347-3",
++      "editionNote": "OpenAlex gives 2006-05-24, the online-first date; volume 20, issue 1 is the 2007 issue, the year in the Master Catalog. The journal version of the EUROCRYPT ’99 paper. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
++      "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83.",
++      "checkedUtc": "2026-12-23"
+     }
+   ],
+   "catalogSelection": {
+@@ -130,6 +187,24 @@
+         "catalogReviewStatusAtCheck": "Not reviewed",
+         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+         "selectionReason": "Foundational proactive-maintenance application for the lab’s linked learning path."
++      },
++      {
++        "doi": "10.1007/3-540-47721-7_20",
++        "catalogId": "CL14688",
++        "identityStatus": "DOI and title matched against the Master Catalog and OpenAlex on 2026-12-23.",
++        "selectionReason": "The attack on plain Shamir sharing by participants who hand in false shares, the missing check that Break Shamir shows."
++      },
++      {
++        "doi": "10.1109/SFCS.1985.64",
++        "catalogId": "CL18386",
++        "identityStatus": "DOI and title matched against the Master Catalog and OpenAlex on 2026-12-23.",
++        "selectionReason": "The paper that introduced verifiable secret sharing, the notion that Feldman and Pedersen make non-interactive."
++      },
++      {
++        "doi": "10.1007/s00145-006-0347-3",
++        "catalogId": "CL16453",
++        "identityStatus": "DOI and title matched against the Master Catalog and OpenAlex on 2026-12-23.",
++        "selectionReason": "The bias attack on key generation from parallel Feldman sharings, the DKG step the lab points to next."
+       }
+     ]
+   },
+diff --git a/index.html b/index.html
+index bfbf165..a719028 100644
+--- a/index.html
++++ b/index.html
+@@ -150,16 +150,34 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Original construction papers and component specifications for this lab.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Feldman VSS construction.</strong> Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438. <a href="https://doi.org/10.1109/SFCS.1987.4" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1987.4</a>. The original non-interactive verifiable secret-sharing paper.</li>
+-      <li role="listitem"><strong>Pedersen VSS construction.</strong> Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. <a href="https://doi.org/10.1007/3-540-46766-1_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46766-1_9</a>. The CRYPTO ’91 paper in its 1992 proceedings edition.</li>
+-      <li role="listitem"><strong>Shamir sharing construction.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. The original threshold-sharing paper used as the starting comparison.</li>
+-      <li role="listitem"><strong>From verification to proactive maintenance.</strong> Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, LNCS 963, pp. 339–352, 1995. <a href="https://doi.org/10.1007/3-540-44750-4_27" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44750-4_27</a>. A foundational follow-on use of verifiable shares: periodic renewal preserves the secret while replacing its sharing. Read it as the next step toward the linked Reshare Circle lab; this page implements Feldman and Pedersen verification, not the complete proactive maintenance protocol.</li>
++      <li><strong>Shamir sharing construction.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. The original threshold-sharing paper used as the starting comparison.</li>
++      <li><strong>Cheating attack on plain Shamir sharing.</strong> Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265. <a href="https://doi.org/10.1007/3-540-47721-7_20" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-47721-7_20</a>. Shows that Shamir’s scheme on its own lets a participant who hands in a false share at reconstruction make the others recover a wrong secret, while the cheater can still compute the true one. Break Shamir shows the same missing consistency check from the dealer’s side.</li>
++      <li><strong>Origin of verifiable secret sharing.</strong> Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395. <a href="https://doi.org/10.1109/SFCS.1985.64" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1985.64</a>. The paper that introduced verifiable secret sharing: participants can check that a possibly dishonest dealer gave them consistent shares. Feldman’s and Pedersen’s schemes in this lab are later, non-interactive ways to do this.</li>
++      <li><strong>Feldman VSS construction.</strong> Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438. <a href="https://doi.org/10.1109/SFCS.1987.4" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1987.4</a>. The original non-interactive verifiable secret-sharing paper.</li>
++      <li><strong>Pedersen VSS construction.</strong> Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. <a href="https://doi.org/10.1007/3-540-46766-1_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46766-1_9</a>. The CRYPTO ’91 paper in its 1992 proceedings edition.</li>
++      <li><strong>Attack on key generation from Feldman sharings.</strong> Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. <a href="https://doi.org/10.1007/s00145-006-0347-3" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-006-0347-3</a>. Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal.</li>
++      <li><strong>From verification to proactive maintenance.</strong> Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, LNCS 963, pp. 339–352, 1995. <a href="https://doi.org/10.1007/3-540-44750-4_27" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44750-4_27</a>. A foundational follow-on use of verifiable shares: periodic renewal preserves the secret while replacing its sharing. Read it as the next step toward the linked Reshare Circle lab; this page implements Feldman and Pedersen verification, not the complete proactive maintenance protocol.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">Shamir Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-reshare-circle/">Reshare Circle</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-gg20-wallet/">GG20 Wallet</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">Threshold Decrypt</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ <footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; margin-top: 2rem;">
+       <p class="footer-related">
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 2b0f34d..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Original construction papers and component specifications for this lab.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index e8fb72c..180d880 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,28 @@
+ [
++  {
++    "label": "Shamir sharing construction",
++    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613.",
++    "doi": "10.1145/359168.359176",
++    "catalogId": "CL3920",
++    "checkedUtc": "2026-12-21",
++    "note": "The original threshold-sharing paper used as the starting comparison."
++  },
++  {
++    "label": "Cheating attack on plain Shamir sharing",
++    "citation": "Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265.",
++    "doi": "10.1007/3-540-47721-7_20",
++    "catalogId": "CL14688",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows that Shamir’s scheme on its own lets a participant who hands in a false share at reconstruction make the others recover a wrong secret, while the cheater can still compute the true one. Break Shamir shows the same missing consistency check from the dealer’s side."
++  },
++  {
++    "label": "Origin of verifiable secret sharing",
++    "citation": "Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395.",
++    "doi": "10.1109/SFCS.1985.64",
++    "catalogId": "CL18386",
++    "checkedUtc": "2026-12-23",
++    "note": "The paper that introduced verifiable secret sharing: participants can check that a possibly dishonest dealer gave them consistent shares. Feldman’s and Pedersen’s schemes in this lab are later, non-interactive ways to do this."
++  },
+   {
+     "doi": "10.1109/SFCS.1987.4",
+     "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438.",
+@@ -16,12 +40,12 @@
+     "note": "The CRYPTO ’91 paper in its 1992 proceedings edition."
+   },
+   {
+-    "label": "Shamir sharing construction",
+-    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613.",
+-    "doi": "10.1145/359168.359176",
+-    "catalogId": "CL3920",
+-    "checkedUtc": "2026-12-21",
+-    "note": "The original threshold-sharing paper used as the starting comparison."
++    "label": "Attack on key generation from Feldman sharings",
++    "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83.",
++    "doi": "10.1007/s00145-006-0347-3",
++    "catalogId": "CL16453",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal."
+   },
+   {
+     "label": "From verification to proactive maintenance",
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..6e747b8
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,26 @@
++[
++  {
++    "id": "shamir-gate",
++    "title": "Shamir Gate"
++  },
++  {
++    "id": "reshare-circle",
++    "title": "Reshare Circle"
++  },
++  {
++    "id": "frost-threshold",
++    "title": "FROST Threshold"
++  },
++  {
++    "id": "gg20-wallet",
++    "title": "GG20 Wallet"
++  },
++  {
++    "id": "threshold-decrypt",
++    "title": "Threshold Decrypt"
++  },
++  {
++    "id": "silent-tally",
++    "title": "Silent Tally"
++  }
++]
+-- 
+2.43.0
+
+
+From ae5ca70d22b4229d6cbdf4cf3e6b4fc498ce1338 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:03:13 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero, sub-line, description and Why it matters box are
+unchanged in content; like Hidden Bit's, the hero now has a rule under
+it. The Challenge callout still follows it directly. The old jump menu
+(a card of five outline buttons) becomes the exhibit strip:
+nav.exhibit-strip "Exhibits", an ol of links 01 Break Shamir, 02 Feldman
+Fix, 03 Pedersen Upgrade, 04 Compare, 05 Threat model, 06 Challenge, so
+the numbers match the sections' own Step 1 to Step 4 labels. The numbers
+are aria-hidden; the link of the section being read carries
+aria-current and is underlined in the accent. One row of six on a
+desktop, two columns on a phone. Cell lines use --border-strong, the
+lab's measured control-border colour. The steps and the threat model get
+scroll-margin-top to clear the sticky top bar (the threat model gets the
+id threat-model). The old .hero card, .hero-nav, .btn-outline and unused
+.hero-question rules are removed.
+
+Bottom: index.html wraps #app, the Challenge panel, Further reading,
+Related demos and the footer in one .page-column that carries the width
+<main> and the panel each had, so the end of the page shares the
+exhibits' edges. On a phone the column has 10px gutters (it had about
+4px). The footer holds only the verse, now in full ("So whether ..."):
+its hand-written Related demos line is replaced by the generated block.
+The shared CSS for the strip and the three end blocks replaces the old
+#further-reading rules, with this lab's --card, --line, --muted, --ink
+and --accent; the Related demos pills use --border-strong for a 3:1
+edge. README: the suite line and the verse move to the end, after
+Related demos.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests: none changed. The Challenge spec uses .hero-nav a (kept as a
+second class on the strip), .cl-hero + .challenge-callout, #challenge,
+footer and #further-reading, all kept; no other test names the jump
+menu, the footer or the reading section. Checks: npm run reading:check
+(7 entries, 6 labs), npm test (8 Python, 47 unit), npm run build, and
+align.cjs ok at 1280 and 380 px (run from a copy on the next port,
+because the port it computes for this lab, 6566, is blocked by fetch
+and Chromium).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md     |  12 ++--
+ index.html    |  35 ++++-------
+ src/main.ts   |  47 +++++++++++----
+ src/style.css | 160 ++++++++++++++++++++++++++++++++++----------------
+ 4 files changed, 165 insertions(+), 89 deletions(-)
+
+diff --git a/README.md b/README.md
+index 16e0753..fa29090 100644
+--- a/README.md
++++ b/README.md
+@@ -188,12 +188,6 @@ Deploys automatically via GitHub Actions using [`.github/workflows/deploy-pages.
+ 
+ Required one-time setting: `Settings → Pages → Source → GitHub Actions`.
+ 
+----
+-
+-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -224,3 +218,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in
+ - [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/index.html b/index.html
+index a719028..df9a43e 100644
+--- a/index.html
++++ b/index.html
+@@ -135,17 +135,15 @@
+   })();
+ </script>
+     <a href="#main-content" class="skip-link">Skip to main content</a>
+-    <div id="app"></div>
+-    <!-- Persistent polite live region: survives full #app re-renders, so screen
+-         readers reliably hear verification/copy outcomes (WCAG 4.1.3). -->
+-    <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+-    <!-- No `opacity` here. It used to be 0.7, which faded the related-demo links
+-         and the muted caption alike and made this the one block on the page that
+-         failed contrast in BOTH themes — 3.06:1 light, 3.96:1 dark. The previous
+-         a11y gate injected `opacity: 1 !important` before scanning, so it
+-         measured a footer no visitor is shown. The text is already muted by its
+-         own colour; fading it again was dimming twice. -->
+-    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
++    <!-- One column holds <main>, the Challenge panel and the end of the page
++         (Further reading, Related demos, the verse), so they share one left and
++         right edge at every width. -->
++    <div class="page-column">
++      <div id="app"></div>
++      <!-- Persistent polite live region: survives full #app re-renders, so screen
++           readers reliably hear verification/copy outcomes (WCAG 4.1.3). -->
++      <div id="sr-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
++      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+@@ -179,17 +177,10 @@
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+-<footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; margin-top: 2rem;">
+-      <p class="footer-related">
+-        Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">crypto-lab-shamir-gate</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">crypto-lab-frost-threshold</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-gg20-wallet/">crypto-lab-gg20-wallet</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">crypto-lab-threshold-decrypt</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">crypto-lab-silent-tally</a>
+-      </p>
+-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
+-    </footer>
++      <footer class="scripture-footer">
++        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++      </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index 0cec41f..35f8db9 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -167,15 +167,16 @@ const renderHero = (): string => `
+     </aside>
+   </header>
+   <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+-  <section class="exhibit hero">
+-    <nav class="hero-nav" aria-label="Jump to lab section">
+-      <a href="#step-1" class="btn-outline">1. Break Shamir</a>
+-      <a href="#step-2" class="btn-outline">2. Feldman Fix</a>
+-      <a href="#step-3" class="btn-outline">3. Pedersen Upgrade</a>
+-      <a href="#step-4" class="btn-outline">4. Compare</a>
+-      <a href="#challenge" class="btn-outline">Challenge</a>
+-    </nav>
+-  </section>
++  <nav class="exhibit-strip hero-nav" aria-label="Exhibits">
++    <ol role="list">
++      <li><a class="exhibit-strip-item" href="#step-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Break Shamir</a></li>
++      <li><a class="exhibit-strip-item" href="#step-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Feldman Fix</a></li>
++      <li><a class="exhibit-strip-item" href="#step-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Pedersen Upgrade</a></li>
++      <li><a class="exhibit-strip-item" href="#step-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Compare</a></li>
++      <li><a class="exhibit-strip-item" href="#threat-model"><span class="exhibit-strip-num" aria-hidden="true">05</span> Threat model</a></li>
++      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
++    </ol>
++  </nav>
+ `;
+ 
+ // ── Decision guide ───────────────────────────────────────
+@@ -1087,7 +1088,7 @@ const renderStepFour = (): string => {
+ // ── Threat Model ─────────────────────────────────────────
+ 
+ const renderThreatModel = (): string => `
+-  <section class="exhibit threat-model">
++  <section class="exhibit threat-model" id="threat-model">
+     <h2>Threat Model &amp; Assumptions</h2>
+     <div class="grid-2">
+       <article class="card">
+@@ -1200,6 +1201,29 @@ const renderLearningPath = (): string => `
+   </section>
+ `;
+ 
++// ── Exhibit strip ────────────────────────────────────────
++
++/**
++ * The exhibit strip is a jump menu: each link scrolls to its section, whose
++ * scroll-margin-top clears the sticky top bar. While the page scrolls, the link
++ * of the section being read carries aria-current="true", which the strip
++ * underlines in the accent. A repaint rebuilds the strip, so this runs after
++ * every render as well as on scroll.
++ */
++const markExhibitStrip = (): void => {
++  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
++  const targets = links.map((link) => document.getElementById((link.getAttribute('href') ?? '').slice(1)));
++  if (links.length === 0 || targets.some((target) => !target)) return;
++  let current = 0;
++  targets.forEach((target, i) => {
++    if (target && target.getBoundingClientRect().top <= 120) current = i;
++  });
++  links.forEach((link, i) => {
++    if (i === current) link.setAttribute('aria-current', 'true');
++    else link.removeAttribute('aria-current');
++  });
++};
++
+ // ── Render ───────────────────────────────────────────────
+ 
+ const render = (): void => {
+@@ -1244,6 +1268,7 @@ const render = (): void => {
+   app.querySelectorAll('th:not([scope])').forEach((th) => th.setAttribute('scope', 'col'));
+ 
+   bindEvents();
++  markExhibitStrip();
+ 
+   if (focusId) {
+     const restored = document.getElementById(focusId) as HTMLInputElement | null;
+@@ -1544,6 +1569,8 @@ const renderRngHalt = (): void => {
+ };
+ 
+ update();
++window.addEventListener('scroll', markExhibitStrip, { passive: true });
++window.addEventListener('resize', markExhibitStrip);
+ 
+ // ── Challenge ────────────────────────────────────────────
+ // The panel stands outside #app, so a repaint of the lab never touches a student's program.
+diff --git a/src/style.css b/src/style.css
+index 278c86d..1ff902a 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -161,15 +161,20 @@ html[data-theme='light'] body {
+   top: 1rem;
+ }
+ 
+-.shell {
++/* One column holds <main>, the Challenge panel and the end of the page
++   (Further reading, Related demos, the verse), so they share one left and
++   right edge at every width. */
++.page-column {
+   width: min(1120px, 94vw);
+   margin: 0 auto;
++}
++
++.shell {
+   padding: 2rem 0 3rem;
+   display: grid;
+   gap: 1rem;
+ }
+ 
+-.hero,
+ .exhibit {
+   border: 1px solid var(--line);
+   background: var(--card);
+@@ -208,7 +213,7 @@ html[data-theme='light'] body {
+ }
+ 
+ /* Theme mapping: --text -> --ink, --text-dim -> --muted, --border -> --line */
+-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
++.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--line);}
+ .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
+ .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--brand-soft);}
+ .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;color:var(--ink);opacity:.85;}
+@@ -218,6 +223,61 @@ html[data-theme='light'] body {
+ .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--ink);}
+ @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+ 
++/* The exhibit strip. --strip-line is the cell boundary: this lab's control-border colour, --border-strong, which
++   reaches 3:1 against the page background and against a cell, hovered or not.
++   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--card);
++  color: var(--ink);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--card)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
+ h1 {
+   margin: 0.5rem 0 0.65rem;
+   line-height: 1.05;
+@@ -463,38 +523,6 @@ html[data-theme='light'] .row-focus td {
+   background: hsl(0 70% 90%);
+ }
+ 
+-/* ── Hero navigation ─────────────────────────────────── */
+-.hero-question {
+-  font-size: clamp(1rem, 2vw, 1.25rem);
+-  color: var(--ink);
+-  font-weight: 500;
+-}
+-
+-.hero-nav {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.5rem;
+-  margin-top: 0.8rem;
+-}
+-
+-.btn-outline {
+-  display: inline-flex;
+-  align-items: center;
+-  min-height: 44px; /* comfortable touch target (WCAG 2.5.5) */
+-  padding: 0.5rem 1rem;
+-  border: 1px solid var(--brand);
+-  border-radius: 0.65rem;
+-  color: var(--brand-soft);
+-  font-weight: 600;
+-  font-size: 0.88rem;
+-  text-decoration: none;
+-}
+-
+-.btn-outline:hover {
+-  background: var(--brand-glow);
+-  text-decoration: none;
+-}
+-
+ /* ── Decision guide ──────────────────────────────────── */
+ .decision-guide h2 {
+   color: var(--accent);
+@@ -539,6 +567,12 @@ html[data-theme='light'] .decision-risk {
+   position: relative;
+ }
+ 
++/* The exhibit strip jumps here; the margin clears the sticky top bar. */
++.lab-step,
++.threat-model {
++  scroll-margin-top: 5rem;
++}
++
+ .step-number {
+   display: inline-block;
+   font-size: 0.72rem;
+@@ -1232,12 +1266,16 @@ html[data-theme='light'] .equiv-tag {
+ 
+ /* Responsive */
+ @media (max-width: 700px) {
++  /* 10px gutters on a phone, as in Hidden Bit, so the hero text and the end of
++     the page do not touch the screen edge. */
++  .page-column {
++    width: min(100% - 20px, 1120px);
++  }
++
+   .shell {
+-    width: min(98vw, 1120px);
+     padding-top: 1rem;
+   }
+ 
+-  .hero,
+   .exhibit {
+     padding: 1rem;
+   }
+@@ -1300,8 +1338,7 @@ html[data-theme='light'] .equiv-tag {
+   --student-alarm-ink: var(--ink);
+   --student-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+   --student-display: 'Chakra Petch', sans-serif;
+-  width: min(1120px, 94vw);
+-  margin: 0 auto 1.5rem;
++  margin: 0 0 1.5rem;
+   padding: 1.4rem;
+   border: 1px solid var(--line);
+   border-radius: 1.2rem;
+@@ -1315,22 +1352,43 @@ html[data-theme='light'] .equiv-tag {
+    The editor is named by its id, because the panel's own rule for it sets the whole font again. */
+ #challenge, #challenge *, #challenge #student-code { font-variant-ligatures: none; }
+ @media (max-width: 700px) {
+-  #challenge { width: 98vw; padding: 1rem; }
++  #challenge { padding: 1rem; }
+ }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ── The end of the page: Further reading, Related demos, the verse ── */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--line);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--card);
+-  color: var(--ink);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++/* The pill's edge is --border-strong, this lab's 3:1 control boundary; --line is too faint for an edge. */
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border-strong);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++/* No opacity on the footer: an earlier inline opacity of .7 faded the already
++   muted verse below 4.5:1. The text is muted by its colour alone. */
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+
+
+From 7cc9e8e8ce7a96b533c6f6df44e23a06b59435c4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:17:08 +0000
+Subject: [PATCH 3/3] Review: correct a reading note and reach every exhibit
+ from the strip
+
+- src/reading.json (and the generated README.md and index.html blocks): the
+  Gennaro, Jarecki, Krawczyk, Rabin note no longer says the fix shares with
+  Pedersen commitments first or calls the attack a cost of Feldman's public
+  commitments; OpenAlex has no abstract for the paper, and the abstracts of
+  later papers on OpenAlex support only the bias attack on Joint-Feldman key
+  generation and the uniform replacement.
+- docs/doi-verification.json: the three new records name the OpenAlex
+  abstracts that the notes were checked against.
+- src/main.ts, src/style.css: the exhibit strip now starts with The picture
+  (the README's exhibit 2, which the strip could not reach), so it reads
+  01 The picture to 07 Challenge in page order; the section gets
+  id="the-picture" and the same scroll-margin-top as the steps.
+
+Checks: npm run reading:check, npm test (8 Python, 47 vitest), npm run build,
+align.cjs with the port moved off 6566 (ok at 1280 and 380 px).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  2 +-
+ docs/doi-verification.json |  6 +++---
+ index.html                 |  2 +-
+ src/main.ts                | 15 ++++++++-------
+ src/reading.json           |  2 +-
+ src/style.css              |  1 +
+ 6 files changed, 15 insertions(+), 13 deletions(-)
+
+diff --git a/README.md b/README.md
+index fa29090..fc5406c 100644
+--- a/README.md
++++ b/README.md
+@@ -199,7 +199,7 @@ The research papers and specifications behind this lab: where each construction
+ - **Origin of verifiable secret sharing.** Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395. [doi:10.1109/SFCS.1985.64](https://doi.org/10.1109/SFCS.1985.64). The paper that introduced verifiable secret sharing: participants can check that a possibly dishonest dealer gave them consistent shares. Feldman’s and Pedersen’s schemes in this lab are later, non-interactive ways to do this.
+ - **Feldman VSS construction.** Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438. [doi:10.1109/SFCS.1987.4](https://doi.org/10.1109/SFCS.1987.4). The original non-interactive verifiable secret-sharing paper.
+ - **Pedersen VSS construction.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The CRYPTO ’91 paper in its 1992 proceedings edition.
+-- **Attack on key generation from Feldman sharings.** Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. [doi:10.1007/s00145-006-0347-3](https://doi.org/10.1007/s00145-006-0347-3). Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal.
++- **Attack on key generation from Feldman sharings.** Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. [doi:10.1007/s00145-006-0347-3](https://doi.org/10.1007/s00145-006-0347-3). Shows that distributed key generation built from parallel Feldman sharings (Pedersen’s Joint-Feldman protocol) lets an adversary bias the generated key away from uniform, and gives a replacement protocol that keeps it uniform. DKG is the first step in this lab’s Where to go next.
+ - **From verification to proactive maintenance.** Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, LNCS 963, pp. 339–352, 1995. [doi:10.1007/3-540-44750-4_27](https://doi.org/10.1007/3-540-44750-4_27). A foundational follow-on use of verifiable shares: periodic renewal preserves the secret while replacing its sharing. Read it as the next step toward the linked Reshare Circle lab; this page implements Feldman and Pedersen verification, not the complete proactive maintenance protocol.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 767069c..9aa5cbb 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -107,7 +107,7 @@
+       "pages": "261-265",
+       "catalogId": "CL14688",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_20",
+-      "editionNote": "OpenAlex gives the title, both authors and pages 261-265; its publication year, 2007, is the date the chapter went online. The CRYPTO ’86 proceedings appeared as LNCS 263 in 1987. The Master Catalog row has the same DOI and title and no year. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
++      "editionNote": "OpenAlex gives the title, both authors and pages 261-265; its publication year, 2007, is the date the chapter went online. The CRYPTO ’86 proceedings appeared as LNCS 263 in 1987. The Master Catalog row has the same DOI and title and no year. OpenAlex has no abstract for this work or for its Journal of Cryptology version (10.1007/BF02252871); the note was checked against OpenAlex abstracts of later papers that state its result: 10.1016/j.proeng.2012.01.949 (a participant can submit a false share and only he obtains the correct secret) and 10.1587/transfun.e94.a.1338 (cheaters try to make another participant reconstruct an invalid secret).",
+       "citation": "Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265.",
+       "checkedUtc": "2026-12-23"
+     },
+@@ -126,7 +126,7 @@
+       "pages": "383-395",
+       "catalogId": "CL18386",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1109/SFCS.1985.64",
+-      "editionNote": "OpenAlex and the Master Catalog agree on the DOI, the title and the year 1985. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
++      "editionNote": "OpenAlex and the Master Catalog agree on the DOI, the title and the year 1985. OpenAlex has no abstract for this work; the note was checked against OpenAlex abstracts of later papers: 'Theory and practice of verifiable secret sharing' (1996, no DOI: VSS 'as first introduced by Chor, Goldwasser, Micali and Awerbuch') and 10.5815/ijmsc.2016.02.01 (verifiability lets participants verify that their shares are consistent). 'Non-interactive' for Feldman and Pedersen comes from their own titles.",
+       "citation": "Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395.",
+       "checkedUtc": "2026-12-23"
+     },
+@@ -147,7 +147,7 @@
+       "publisher": "Springer Science+Business Media",
+       "catalogId": "CL16453",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-006-0347-3",
+-      "editionNote": "OpenAlex gives 2006-05-24, the online-first date; volume 20, issue 1 is the 2007 issue, the year in the Master Catalog. The journal version of the EUROCRYPT ’99 paper. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
++      "editionNote": "OpenAlex gives 2006-05-24, the online-first date; volume 20, issue 1 is the 2007 issue, the year in the Master Catalog. The journal version of the EUROCRYPT ’99 paper. OpenAlex has no abstract for this work or for the EUROCRYPT ’99 version (10.1007/3-540-48910-X_21); the note was checked against OpenAlex abstracts of later papers: 'Revisiting the Distributed Key Generation for Discrete-Log Based Cryptosystems' (no DOI: Gennaro et al. showed that Pedersen’s DKG does not guarantee a uniformly random key and proposed a replacement that does) and 10.1002/sec.1651 (Pedersen’s first DKG is the Joint-Feldman protocol). An earlier note also said the fix shares with Pedersen commitments first and called the attack a cost of Feldman’s public commitments; no abstract on OpenAlex supports those two clauses, so they were removed on review (2026-12-23).",
+       "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83.",
+       "checkedUtc": "2026-12-23"
+     }
+diff --git a/index.html b/index.html
+index df9a43e..f699035 100644
+--- a/index.html
++++ b/index.html
+@@ -155,7 +155,7 @@
+       <li><strong>Origin of verifiable secret sharing.</strong> Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395. <a href="https://doi.org/10.1109/SFCS.1985.64" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1985.64</a>. The paper that introduced verifiable secret sharing: participants can check that a possibly dishonest dealer gave them consistent shares. Feldman’s and Pedersen’s schemes in this lab are later, non-interactive ways to do this.</li>
+       <li><strong>Feldman VSS construction.</strong> Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438. <a href="https://doi.org/10.1109/SFCS.1987.4" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1987.4</a>. The original non-interactive verifiable secret-sharing paper.</li>
+       <li><strong>Pedersen VSS construction.</strong> Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. <a href="https://doi.org/10.1007/3-540-46766-1_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46766-1_9</a>. The CRYPTO ’91 paper in its 1992 proceedings edition.</li>
+-      <li><strong>Attack on key generation from Feldman sharings.</strong> Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. <a href="https://doi.org/10.1007/s00145-006-0347-3" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-006-0347-3</a>. Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal.</li>
++      <li><strong>Attack on key generation from Feldman sharings.</strong> Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. <a href="https://doi.org/10.1007/s00145-006-0347-3" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-006-0347-3</a>. Shows that distributed key generation built from parallel Feldman sharings (Pedersen’s Joint-Feldman protocol) lets an adversary bias the generated key away from uniform, and gives a replacement protocol that keeps it uniform. DKG is the first step in this lab’s Where to go next.</li>
+       <li><strong>From verification to proactive maintenance.</strong> Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, LNCS 963, pp. 339–352, 1995. <a href="https://doi.org/10.1007/3-540-44750-4_27" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44750-4_27</a>. A foundational follow-on use of verifiable shares: periodic renewal preserves the secret while replacing its sharing. Read it as the next step toward the linked Reshare Circle lab; this page implements Feldman and Pedersen verification, not the complete proactive maintenance protocol.</li>
+     </ul>
+   </section>
+diff --git a/src/main.ts b/src/main.ts
+index 35f8db9..43dfd7d 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -169,12 +169,13 @@ const renderHero = (): string => `
+   <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+   <nav class="exhibit-strip hero-nav" aria-label="Exhibits">
+     <ol role="list">
+-      <li><a class="exhibit-strip-item" href="#step-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Break Shamir</a></li>
+-      <li><a class="exhibit-strip-item" href="#step-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Feldman Fix</a></li>
+-      <li><a class="exhibit-strip-item" href="#step-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Pedersen Upgrade</a></li>
+-      <li><a class="exhibit-strip-item" href="#step-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Compare</a></li>
+-      <li><a class="exhibit-strip-item" href="#threat-model"><span class="exhibit-strip-num" aria-hidden="true">05</span> Threat model</a></li>
+-      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
++      <li><a class="exhibit-strip-item" href="#the-picture"><span class="exhibit-strip-num" aria-hidden="true">01</span> The picture</a></li>
++      <li><a class="exhibit-strip-item" href="#step-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Break Shamir</a></li>
++      <li><a class="exhibit-strip-item" href="#step-2"><span class="exhibit-strip-num" aria-hidden="true">03</span> Feldman Fix</a></li>
++      <li><a class="exhibit-strip-item" href="#step-3"><span class="exhibit-strip-num" aria-hidden="true">04</span> Pedersen Upgrade</a></li>
++      <li><a class="exhibit-strip-item" href="#step-4"><span class="exhibit-strip-num" aria-hidden="true">05</span> Compare</a></li>
++      <li><a class="exhibit-strip-item" href="#threat-model"><span class="exhibit-strip-num" aria-hidden="true">06</span> Threat model</a></li>
++      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+     </ol>
+   </nav>
+ `;
+@@ -400,7 +401,7 @@ const renderShareCurve = (): string => {
+       : `The dealer pushed <strong>P${cheatP}</strong>'s point <em>off</em> the curve. A participant holding a single plain Shamir share has no published commitment against which to check it. Feldman and Pedersen publish commitments to the curve, which is exactly what lets verification reject this point.`;
+ 
+   return `
+-    <section class="exhibit curve-viz" aria-labelledby="curve-viz-title">
++    <section class="exhibit curve-viz" id="the-picture" aria-labelledby="curve-viz-title">
+       <h2 id="curve-viz-title">The picture: shares are points on a curve</h2>
+       <p class="muted">
+         A <span class="mono">t</span>-of-<span class="mono">n</span> sharing puts the secret at zero on a polynomial of degree at most <span class="mono">t−1</span>.
+diff --git a/src/reading.json b/src/reading.json
+index 180d880..4f8f181 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -45,7 +45,7 @@
+     "doi": "10.1007/s00145-006-0347-3",
+     "catalogId": "CL16453",
+     "checkedUtc": "2026-12-23",
+-    "note": "Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal."
++    "note": "Shows that distributed key generation built from parallel Feldman sharings (Pedersen’s Joint-Feldman protocol) lets an adversary bias the generated key away from uniform, and gives a replacement protocol that keeps it uniform. DKG is the first step in this lab’s Where to go next."
+   },
+   {
+     "label": "From verification to proactive maintenance",
+diff --git a/src/style.css b/src/style.css
+index 1ff902a..8b5ed34 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -568,6 +568,7 @@ html[data-theme='light'] .decision-risk {
+ }
+ 
+ /* The exhibit strip jumps here; the margin clears the sticky top bar. */
++.curve-viz,
+ .lab-step,
+ .threat-model {
+   scroll-margin-top: 5rem;
+-- 
+2.43.0
+

@@ -1,0 +1,632 @@
+From eaf5d6f7441f8d13afbbfc78fde103da0e2c3796 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 11:35:37 +0000
+Subject: [PATCH] Bring the page to the shared layout
+
+Top: hero, Challenge callout, then a new exhibit strip (nav.exhibit-strip,
+aria-label "Exhibits", rendered by src/ui.ts) with numbered links 01 to 05
+to the five panels under their own names and 06 Challenge (#challenge).
+The numbers are aria-hidden. The panels get ids panel-1 to panel-5 and
+scroll-margin-top, so a strip link puts the panel's top just under the
+sticky top bar. The strip uses the shared CSS mapped to --panel, --muted,
+--accent and --border-strong (4.08:1 on --panel, 4.81:1 on --bg); on a
+phone it is a two-column grid with no sideways scrolling.
+
+Bottom: #app, the Challenge panel, Further reading, Related demos and the
+scripture footer now sit in one .page-column, which takes the column rule
+#app had (max-width 1140px, centring, side padding), so all of them share
+the panels' left and right edges. #challenge loses its own width and
+centring. The old .page-footer held only the related links and the verse:
+the links become Related demos, generated from the new src/related.json
+with the same five labs (Padding Oracle, KyberSlash, HQC Timing, Lattice
+Fault, Nonce Guard), and the verse is now the last text, in the standard
+wording. The old reading and footer rules (and the unused .footer rule)
+are replaced by the shared ones. In README.md the Related Demos section
+becomes the generated block after Further reading, and the verse ends
+the file. Panel 5's own links are exhibit content and stay as they are.
+
+Reading format: the eight entries are unchanged. src/reading.json stays
+the only list; scripts/reading-sync.mjs is now the byte-identical
+standard copy, which adds the standard intro sentence and Related demos.
+npm run reading:write regenerated README.md and index.html.
+
+Tests changed:
+- e2e/gate.ts assertListSemantics rejected any role on a list. The
+  standard's strip, Further reading and Related demos lists carry
+  role="list", so it now allows role="list" only on a list with children;
+  any other role and an empty role="list" still fail. Its comment and the
+  landmark comment in scan() now name the new lists and navs.
+- e2e/gate.ts driveAllStates also scans an exhibit strip link and a
+  Related demos link hovered, as it already did for the Panel 5 chip.
+- e2e/claims.spec.ts: comment only. Panel 4 now starts at about 4,420 px
+  (4,160 px after the panels above finish), still inside the 5,600 px
+  viewport the test uses.
+
+Checks: npm run reading:check, npm run lint, npm run build, and the
+alignment check (ok at 1280 and 380 px). npm test: 15 Python tests pass;
+under this machine's load the UI test "runs the string panel end-to-end"
+times out in the parallel Vitest run, on the unchanged tree as well; run
+serially all 61 Vitest tests pass, and the 5 node tests pass.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                |  36 +++++++-----
+ e2e/claims.spec.ts       |   4 +-
+ e2e/gate.ts              |  40 ++++++++-----
+ index.html               |  33 +++++++----
+ scripts/reading-sync.mjs |  82 ++++++++++++++++++++-------
+ src/related.json         |   7 +++
+ src/ui.ts                |  20 +++++--
+ styles/main.css          | 119 +++++++++++++++++++++++++++++----------
+ 8 files changed, 243 insertions(+), 98 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 0537669..c068446 100644
+--- a/README.md
++++ b/README.md
+@@ -81,13 +81,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-- [crypto-lab-padding-oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/) — another decryption-via-oracle side channel, exploiting CBC/PKCS#7 padding feedback.
+-- [crypto-lab-kyberslash](https://systemslibrarian.github.io/crypto-lab-kyberslash/) — a real timing attack on ML-KEM via non-constant-time division.
+-- [crypto-lab-hqc-timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/) — a decoder timing oracle against the HQC post-quantum KEM.
+-- [crypto-lab-lattice-fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/) — fault injection against lattice schemes, a sibling implementation-attack class.
+-- [crypto-lab-nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) — how nonce misuse, another implementation pitfall, breaks AES-GCM.
+-
+ ## Caveats and Limitations
+ 
+ This is a teaching tool, and two of its mechanisms are illustrative rather than literal. Read these before drawing conclusions from the numbers:
+@@ -111,13 +104,6 @@ The crypto primitives (constant-time comparison, hex parsing, the timing-leak ve
+ 
+ `npm run test:e2e` runs three browser suites against the built bundle: `e2e/a11y.spec.ts` (WCAG A/AA across every state the lab renders, at desktop and 380px, in the one theme it ships), `e2e/challenge.spec.ts` (14 tests that run the starter, the worked solution and the control in the page's own Python) and `e2e/claims.spec.ts`, which checks that what the page says matches what it measured. Each panel's verdict is recomputed from the numbers that panel itself rendered — never compared against a fixed sentence — the mechanism counters are checked for internal consistency (inspected + skipped bytes = secret length; naive multiplies = the exponent's Hamming weight), the displayed MAC is re-derived independently with WebCrypto, and every failure path (malformed MAC hex, a fault-injected WebCrypto failure) must both reach its failure state and name its cause. Any uncaught page exception fails the run.
+ 
+----
+-
+-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+-
+ ## Lighthouse quality and publishing
+ 
+ Use Node 22.19+ or Node 24+ and install Chromium with
+@@ -141,6 +127,8 @@ retains its failing exit status.
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **Timing attacks on private-key operations.** Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology – CRYPTO ’96, Springer, 1996, pp. 104-113. [doi:10.1007/3-540-68697-5_9](https://doi.org/10.1007/3-540-68697-5_9). Timing attacks on implementations of Diffie-Hellman, RSA, DSS and other systems; Panel 3 cites this paper beside its square-and-multiply demonstration, and Panel 5 names it as Kocher 1996.
+ - **Remote timing through network noise.** Scott A. Crosby, Dan S. Wallach, Rudolf H. Riedi. Opportunities and Limits of Remote Timing Attacks. ACM Transactions on Information and System Security 12(3), 2009. [doi:10.1145/1455526.1455530](https://doi.org/10.1145/1455526.1455530). Measures how precisely an attacker can time a server despite network jitter, and designs filters that resolve 15-100 microseconds across the Internet and 100 ns on a local network; the problem of noisy times and repeated samples that the Challenge poses.
+ - **Lucky Thirteen timing attack on TLS.** Nadhem J. AlFardan, Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526-540. [doi:10.1109/sp.2013.42](https://doi.org/10.1109/sp.2013.42). Distinguishes and recovers plaintext of TLS and DTLS records from small differences in decryption processing time, shown over realistic networks against implementations including OpenSSL; the Lucky Thirteen attack that Panel 5 names.
+@@ -152,4 +140,22 @@ retains its failing exit status.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
++- [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)
++- [HQC Timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/)
++- [Lattice Fault](https://systemslibrarian.github.io/crypto-lab-lattice-fault/)
++- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
++The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++---
++
++*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/e2e/claims.spec.ts b/e2e/claims.spec.ts
+index 5780f7c..9bfc0f3 100644
+--- a/e2e/claims.spec.ts
++++ b/e2e/claims.spec.ts
+@@ -772,8 +772,8 @@ test('only one panel is ever being timed at once', async ({ page }) => {
+     observer.observe(document, { subtree: true, attributes: true, attributeFilter: ['aria-busy'] });
+   }, ids);
+   await page.emulateMedia({ reducedMotion: 'reduce' });
+-  // High enough for all four panels from the first paint. Below the link to the Challenge, Panel 4 starts at about
+-  // 4,300 px, and at about 4,040 px after the panels above it have finished.
++  // High enough for all four panels from the first paint. Below the link to the Challenge and the exhibit strip, Panel 4
++  // starts at about 4,420 px, and at about 4,160 px after the panels above it have finished.
+   await page.setViewportSize({ width: 1280, height: 5600 });
+   await page.goto('.');
+   await expect(page.locator('#main-content')).toBeVisible();
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index c437873..571edb7 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -210,18 +210,25 @@ export async function assertSingleBanner(page: Page): Promise<void> {
+  * reliably visible to a source grep, because a role can be assigned as a JS
+  * property in an element-creation helper rather than as markup. Ask the DOM.
+  *
+- * This lab has three lists: `.rules` and `.hall` in Panel 5, and the `<ol>`/`<ul>`
+- * pair carry no role. They are also never empty, so the second failure mode
+- * cannot fire here today — which is a property of the content, not of the code,
+- * and is exactly why the assertion is cheap enough to keep.
++ * `.rules` and `.hall` in Panel 5 carry no role. The shared layout's lists do:
++ * the exhibit strip's `<ol>`, Further reading and Related demos each carry
++ * `role="list"`, which restores the list semantics Safari drops from a list
++ * styled `list-style: none`. So the one explicit role allowed is `list`, and
++ * only on a list that has children: any other role still fails, and so does an
++ * empty `role="list"`, the second failure mode above.
+  */
+ export async function assertListSemantics(page: Page): Promise<void> {
+   const broken = await page.$$eval('ul[role], ol[role]', (els) =>
+-    els.map(
+-      (e) => `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
+-    )
++    els
++      .filter((e) => e.getAttribute('role') !== 'list' || e.children.length === 0)
++      .map(
++        (e) => `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
++      )
+   );
+-  expect(broken, 'an explicit role on a list deletes its list semantics').toEqual([]);
++  expect(
++    broken,
++    'an explicit non-list role on a list deletes its semantics; an empty role="list" fails aria-required-children'
++  ).toEqual([]);
+ }
+ 
+ /**
+@@ -669,8 +676,8 @@ export async function scan(page: Page, label: string): Promise<void> {
+   // WCAG-tagged, so `withTags` alone does not reach them — and this page has the
+   // shape they catch: a sticky `<header role="banner">` above a `<div id="app">`
+   // that itself contains a `<header class="cl-hero">` with an
+-  // `<aside class="cl-hero-why">` inside it, plus two `<nav>`s and a
+-  // `<footer>` sibling.
++  // `<aside class="cl-hero-why">` inside it, plus four `<nav>`s (the bar's, the
++  // exhibit strip, Panel 5's links and Related demos) and a `<footer>`.
+   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+   const landmarks = await new AxeBuilder({ page })
+     .withRules([
+@@ -799,9 +806,10 @@ async function awaitAutoRun(page: Page, buttonId: string, verdictId: string): Pr
+  *  - HOVER IS A STATE, AND IT PERSISTS AFTER A CLICK. `:hover` stays on the
+  *    element under the pointer after `page.click()` resolves, so it is the state
+  *    a reader occupies the instant after pressing Run. `.cl-btn:hover` in the
+- *    shared bar repaints its fill, and it is scanned explicitly; a run button and
+- *    a related-demo chip are hovered too, so a hover rule added to either is
+- *    measured the day it lands rather than the next time someone remembers.
++ *    shared bar repaints its fill, and it is scanned explicitly; a run button,
++ *    a Panel 5 related-demo chip, an exhibit strip link and a Related demos
++ *    link are hovered too, so a hover rule added to any of them is measured the
++ *    day it lands rather than the next time someone remembers.
+  *
+  *  - THE REPLAY BUTTONS BYPASS REDUCED MOTION ON PURPOSE. `animate.ts` sets its
+  *    `respectMotion` flag around an explicit press, so a Replay steps the
+@@ -931,6 +939,12 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
+   await page.locator('.links a').first().hover();
+   await scanAt('a Panel 5 related-demo chip hovered');
+ 
++  await page.locator('.exhibit-strip-item').first().hover();
++  await scanAt('an exhibit strip link hovered');
++
++  await page.locator('.related-demos a').first().hover();
++  await scanAt('a Related demos link hovered');
++
+   await page.locator('.cl-topbar .cl-btn').first().hover();
+   await scanAt('a shared top bar control hovered');
+ 
+diff --git a/index.html b/index.html
+index ee1e1d0..7611e53 100644
+--- a/index.html
++++ b/index.html
+@@ -155,14 +155,17 @@
+     else dedupeBanner();
+   })();
+ </script>
++    <!-- The layout every lab shares: hero, Challenge callout, exhibit strip and exhibits (drawn into #app by
++         src/ui.ts), the Challenge panel, then Further reading, Related demos and the verse, all in one column. -->
++    <div class="page-column">
+     <div id="app"></div>
+     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>The papers behind this lab: the timing attacks it demonstrates, how constant-time code is verified, and the specifications it follows.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
+       <li><strong>Timing attacks on private-key operations.</strong> Paul C. Kocher. Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems. Advances in Cryptology – CRYPTO ’96, Springer, 1996, pp. 104-113. <a href="https://doi.org/10.1007/3-540-68697-5_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-68697-5_9</a>. Timing attacks on implementations of Diffie-Hellman, RSA, DSS and other systems; Panel 3 cites this paper beside its square-and-multiply demonstration, and Panel 5 names it as Kocher 1996.</li>
+       <li><strong>Remote timing through network noise.</strong> Scott A. Crosby, Dan S. Wallach, Rudolf H. Riedi. Opportunities and Limits of Remote Timing Attacks. ACM Transactions on Information and System Security 12(3), 2009. <a href="https://doi.org/10.1145/1455526.1455530" target="_blank" rel="noopener noreferrer">doi:10.1145/1455526.1455530</a>. Measures how precisely an attacker can time a server despite network jitter, and designs filters that resolve 15-100 microseconds across the Internet and 100 ns on a local network; the problem of noisy times and repeated samples that the Challenge poses.</li>
+       <li><strong>Lucky Thirteen timing attack on TLS.</strong> Nadhem J. AlFardan, Kenneth G. Paterson. Lucky Thirteen: Breaking the TLS and DTLS Record Protocols. 2013 IEEE Symposium on Security and Privacy, 2013, pp. 526-540. <a href="https://doi.org/10.1109/sp.2013.42" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2013.42</a>. Distinguishes and recovers plaintext of TLS and DTLS records from small differences in decryption processing time, shown over realistic networks against implementations including OpenSSL; the Lucky Thirteen attack that Panel 5 names.</li>
+@@ -175,18 +178,24 @@
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++<!-- BEGIN GENERATED RELATED DEMOS -->
+ 
+-<footer class="page-footer">
+-      <p class="footer-related">
+-        Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">crypto-lab-padding-oracle</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-kyberslash/">crypto-lab-kyberslash</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/">crypto-lab-hqc-timing</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-lattice-fault/">crypto-lab-lattice-fault</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">crypto-lab-nonce-guard</a>
+-      </p>
+-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">Padding Oracle</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyberslash/">KyberSlash</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hqc-timing/">HQC Timing</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-fault/">Lattice Fault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++    <footer class="scripture-footer">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 5e2eec7..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>The papers behind this lab: the timing attacks it demonstrates, how constant-time code is verified, and the specifications it follows.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..d9b0ef6
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "padding-oracle", "title": "Padding Oracle" },
++  { "id": "kyberslash", "title": "KyberSlash" },
++  { "id": "hqc-timing", "title": "HQC Timing" },
++  { "id": "lattice-fault", "title": "Lattice Fault" },
++  { "id": "nonce-guard", "title": "Nonce Guard" }
++]
+diff --git a/src/ui.ts b/src/ui.ts
+index 406ec54..a117f6d 100644
+--- a/src/ui.ts
++++ b/src/ui.ts
+@@ -154,9 +154,19 @@ function renderAppShell(): void {
+     <aside class="challenge-callout" aria-label="Student challenge">
+       <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+     </aside>
++    <nav class="exhibit-strip" aria-label="Exhibits">
++      <ol role="list">
++        <li><a class="exhibit-strip-item" href="#panel-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> String Comparison Timing Attack</a></li>
++        <li><a class="exhibit-strip-item" href="#panel-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> HMAC Verification Timing Leak</a></li>
++        <li><a class="exhibit-strip-item" href="#panel-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> RSA Key-Bit Timing</a></li>
++        <li><a class="exhibit-strip-item" href="#panel-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Cache Timing</a></li>
++        <li><a class="exhibit-strip-item" href="#panel-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Defense Patterns and Real-World Impact</a></li>
++        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
++      </ol>
++    </nav>
+ 
+     <main id="main-content" aria-label="Timing oracle demo panels">
+-      <section class="panel" aria-labelledby="panel1-title">
++      <section class="panel" id="panel-1" aria-labelledby="panel1-title">
+         <div class="panel-head">
+           <h2 id="panel1-title">Panel 1 — String Comparison Timing Attack</h2>
+           <div class="status-row">
+@@ -214,7 +224,7 @@ function renderAppShell(): void {
+         </details>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="panel2-title">
++      <section class="panel" id="panel-2" aria-labelledby="panel2-title">
+         <div class="panel-head">
+           <h2 id="panel2-title">Panel 2 — HMAC Verification Timing Leak</h2>
+           <span class="status warn">Always use constant-time MAC verification</span>
+@@ -239,7 +249,7 @@ function renderAppShell(): void {
+         <p class="panel-note panel-caveat"><strong>Honest caveat:</strong> the "constant-time" JS here has a uniform <em>instruction schedule</em>, but JavaScript is not truly constant-time at the engine level — JIT, GC, and branch prediction can still add data-dependent variation. In production, use a vetted native primitive.</p>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="panel3-title">
++      <section class="panel" id="panel-3" aria-labelledby="panel3-title">
+         <div class="panel-head">
+           <h2 id="panel3-title">Panel 3 — RSA Key-Bit Timing (mechanism demonstration)</h2>
+           <span class="status warn">Always use constant-time exponentiation</span>
+@@ -271,7 +281,7 @@ function renderAppShell(): void {
+         <p class="panel-note"><a href="https://cr.yp.to/bib/1996/kocher.pdf">Kocher (1996), section 6</a> reports measurements with the RSAREF toolkit and a Diffie-Hellman example modulus.</p>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="panel4-title">
++      <section class="panel" id="panel-4" aria-labelledby="panel4-title">
+         <div class="panel-head">
+           <h2 id="panel4-title">Panel 4 — Cache Timing (mechanism demonstration)</h2>
+           <div class="status-row">
+@@ -299,7 +309,7 @@ function renderAppShell(): void {
+         <p class="panel-note">Bernstein, 2005: cache-timing attacks on AES table lookups; AES-NI avoids lookup-table leakage.</p>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="panel5-title">
++      <section class="panel" id="panel-5" aria-labelledby="panel5-title">
+         <h2 id="panel5-title">Panel 5 — Defense Patterns and Real-World Impact</h2>
+         <ol class="rules" aria-label="Constant-time defense checklist">
+           <li>No secret-dependent branches.</li>
+diff --git a/styles/main.css b/styles/main.css
+index e2bf20d..b70f087 100644
+--- a/styles/main.css
++++ b/styles/main.css
+@@ -91,7 +91,9 @@ a {
+   z-index: 99;
+ }
+ 
+-#app {
++/* The content column. It holds #app (hero, Challenge callout, exhibit strip and the panels in <main>), the Challenge
++   panel, Further reading, Related demos and the verse, so all of them share <main>'s left and right edges. */
++.page-column {
+   max-width: 1140px;
+   margin: 0 auto;
+   padding: 0.8rem;
+@@ -241,8 +243,7 @@ main {
+ }
+ 
+ .panel,
+-.why,
+-.footer {
++.why {
+   background: linear-gradient(165deg, var(--panel), color-mix(in srgb, var(--panel) 80%, var(--bg-soft)));
+   border: 1px solid var(--border);
+   border-radius: 1rem;
+@@ -667,27 +668,14 @@ button[aria-busy="true"] {
+   min-height: 44px;
+ }
+ 
+-.footer {
+-  margin: 0.9rem 0 1.2rem;
+-}
+-
+ .github {
+   font-weight: 700;
+   background: color-mix(in srgb, var(--accent) 25%, var(--panel));
+   margin-bottom: 0.4rem;
+ }
+ 
+-.page-footer {
+-  max-width: 1140px;
+-  margin: 1.5rem auto 2rem;
+-  padding: 1.5rem 0.8rem;
+-  text-align: center;
+-  font-size: 0.85rem;
+-  color: var(--muted);
+-}
+-
+ @media (min-width: 768px) {
+-  #app {
++  .page-column {
+     padding: 1.2rem;
+   }
+ 
+@@ -745,9 +733,7 @@ button[aria-busy="true"] {
+   --student-alarm-ink: var(--text);
+   --student-display: "Space Grotesk", "Trebuchet MS", sans-serif;
+   box-sizing: border-box;
+-  width: calc(100% - 1.6rem);
+-  max-width: 1100px;
+-  margin: 0.4rem auto 1.5rem;
++  margin: 0.9rem 0 0;
+   padding: 1rem;
+   border: 1px solid var(--border);
+   border-radius: 1rem;
+@@ -779,19 +765,90 @@ button[aria-busy="true"] {
+   font-variant-ligatures: none;
+ }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* A strip link lands the panel's top just under the sticky top bar. */
++#main-content > .panel {
++  scroll-margin-top: 5rem;
++}
++
++/* ---- The exhibit strip (the shared layout). --strip-line is --border-strong: 4.08:1 on --panel, 4.81:1 on --bg. ---- */
++.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--panel);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
++/* ---- The end of the page (the shared layout): Further reading, Related demos, the verse. ---- */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--panel);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; font-size: 0.85rem; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+

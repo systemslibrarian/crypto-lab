@@ -1,0 +1,1047 @@
+From f73c1e5d100c94229428282eb7a2825ef0bf68b2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:14:08 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: title, year and first author
+against the Master Catalog row, and the abstract against the note):
+- 10.1109/dac18074.2021.9586131 - Karabulut and Aysu, DAC 2021
+  (implementation attack): electromagnetic key recovery from Falcon's
+  floating-point FFT, the leakage behind the Falcon row of the
+  implementation-risk table.
+- 10.46586/tches.v2025.i2.209-234 - KyberSlash, TCHES 2025 (attack): the
+  secret-dependent division timings behind the KyberSlash row. The
+  catalog row dates it 2024 (its ePrint year); the DOI is the 2025
+  journal version.
+- 10.14722/ndss.2020.24203 - Sikeridis, Kampanakis and Devetsikiotis,
+  NDSS 2020 (other): what post-quantum signature sizes and costs do to
+  TLS 1.3 handshakes, the trade-off the buffer calculator and benchmark
+  set side by side.
+No entry removed. FIPS 203, 204, 205 and SP 800-186 keep their text; the
+curve status notice (with no DOI) moves from the old Related demos card
+into the list unchanged.
+
+Format: the list was written by hand in src/main.ts and the related labs
+were RELATED_DEMOS in src/data/risk.ts, rendered by renderRelated(). Both
+are now data (src/reading.json, src/related.json with the page's six
+related labs) written into index.html and README.md by the standard
+scripts/reading-sync.mjs; package.json has reading:write and
+reading:check, and build runs reading:check first. Because main.ts drew
+the whole page, index.html now holds the static shell the generated
+blocks need: .wrap with <main> (main.ts fills it), Further reading,
+Related demos and the scripture footer (same markup renderFooter()
+returned). The README's Related Demos table is now the generated block.
+docs/doi-verification.json has a record for each new DOI.
+
+Tests: src/derive/schemes.test.ts scanned renderRelated() in its "initial
+render contains no published size" check; it now scans the generated
+Related demos block and the footer read from index.html instead, so the
+check still covers the related list. Further reading stays outside that
+scan, as it was before: "NIST SP 800-186" would read as the 800-byte
+ML-KEM-512 key. npm run reading:check and npm run build pass; npm test
+runs once on the final tree with the layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 37 +++++++++--------
+ docs/doi-verification.json | 51 +++++++++++++++++++++++
+ index.html                 | 42 ++++++++++++++++++-
+ package.json               |  4 +-
+ scripts/reading-sync.mjs   | 84 ++++++++++++++++++++++++++++++++++++++
+ src/data/risk.ts           | 10 -----
+ src/derive/schemes.test.ts | 18 +++++++-
+ src/main.ts                | 27 ++++--------
+ src/reading.json           | 69 +++++++++++++++++++++++++++++++
+ src/related.json           |  8 ++++
+ src/ui/static-sections.ts  | 33 ++-------------
+ 11 files changed, 302 insertions(+), 81 deletions(-)
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 3916d6f..d5ea7b9 100644
+--- a/README.md
++++ b/README.md
+@@ -128,14 +128,20 @@ npm run test:claims
+ 
+ ## Further reading
+ 
+-The page's reading section is visible outside `<main>`, before the footer. It names
+-the three defining NIST standards for the standardized families:
++<!-- BEGIN GENERATED FURTHER READING -->
+ 
+-- **ML-KEM key establishment:** National Institute of Standards and Technology (US). *Module-Lattice-Based Key-Encapsulation Mechanism Standard*. FIPS 203, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Catalog CL11489.
+-- **ML-DSA signatures:** National Institute of Standards and Technology (US). *Module-Lattice-Based Digital Signature Standard*. FIPS 204, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Catalog CL11488.
+-- **SLH-DSA signatures:** National Institute of Standards and Technology (US). *Stateless Hash-Based Digital Signature Standard*. FIPS 205, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Catalog CL11486.
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
++- **ML-KEM key establishment.** National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Defines the ML-KEM parameter families compared by the lab.
++- **ML-DSA signatures.** National Institute of Standards and Technology (US). Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Defines the standardized ML-DSA signature families.
++- **SLH-DSA signatures.** National Institute of Standards and Technology (US). Stateless Hash-Based Digital Signature Standard. FIPS 205, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Defines the standardized hash-based signature families.
+ - **Classical comparison curve parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats.
++- **Electromagnetic key recovery on Falcon.** Emre Karabulut, Aydin Aysu. FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks. Proceedings of the 58th ACM/IEEE Design Automation Conference (DAC 2021), 2021, pp. 691-696. [doi:10.1109/dac18074.2021.9586131](https://doi.org/10.1109/dac18074.2021.9586131). Extracts Falcon signing keys from about 10,000 electromagnetic measurements of the reference software on an Arm Cortex-M4 by targeting the floating-point multiplications in its Fast Fourier Transform: the physical leakage behind the Falcon row of the implementation-risk table, which no size, timing or round trip on this page can detect.
++- **KyberSlash timing attacks on ML-KEM implementations.** Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234. [doi:10.46586/tches.v2025.i2.209-234](https://doi.org/10.46586/tches.v2025.i2.209-234). Presents two timing vulnerabilities from secret-dependent divisions in several Kyber implementations, the official reference code among them, and recovers secret keys within minutes to hours on a Raspberry Pi 2 and an Arm Cortex-M4: the attack behind the KyberSlash row of the implementation-risk table.
++- **Cost of post-quantum signatures in TLS 1.3.** Dimitrios Sikeridis, Panos Kampanakis, Michael Devetsikiotis. Post-Quantum Authentication in TLS 1.3: A Performance Study. Network and Distributed System Security Symposium (NDSS 2020), 2020. [doi:10.14722/ndss.2020.24203](https://doi.org/10.14722/ndss.2020.24203). Measures how NIST's candidate post-quantum signature algorithms change TLS 1.3 handshake time and server connection rate under realistic network conditions, weighing long signatures against heavy computation: the same size-against-speed trade-off as this lab's buffer calculator and benchmark, measured on a network rather than in one browser.
++- **Curve status · December 2026.** Crypto Lab. Curve status · December 2026. [Dated notice and sources](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md). Shared dated notice and source links.
++
++<!-- END GENERATED FURTHER READING -->
+ 
+ Additional catalog selections checked on **22 December 2026 UTC**. Earlier scientific and policy review dates remain unchanged.
+ 
+@@ -143,21 +149,18 @@ DOI metadata, editions and catalog identities were checked on **21 December 2026
+ This bibliographic check does not extend the scientific review or complete the full
+ Accuracy pass. The [verification record](docs/doi-verification.json) preserves its scope.
+ 
+-- [Curve status · December 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — shared dated notice and source links.
++## Related demos
+ 
+-## Related Demos
++<!-- BEGIN GENERATED RELATED DEMOS -->
+ 
+-| Lab | What it adds |
+-|---|---|
+-| [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/) | Why lattices won, and the five-family landscape these rows sit inside |
+-| [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/) | Falcon's Gaussian sampler, and why its signatures are variable-length |
+-| [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) | ML-DSA in depth, and the Round-3-versus-FIPS-204 distinction behind misquote rows 1 and 2 |
+-| [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) | Whether to go hybrid at all, and the migration timeline |
+-| [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/) | ML-KEM implicit rejection — what integrations do with the silence |
+-| [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/) | The division-by-q timing leak, in the code that had it |
+-| [Multivariate UOV](https://systemslibrarian.github.io/crypto-lab-multivariate/) | The lab that recorded misquote row 5, and the UOV public-key arithmetic behind it |
++- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
++- [Falcon Seal](https://systemslibrarian.github.io/crypto-lab-falcon-seal/)
++- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
++- [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/)
++- [KEM Trap](https://systemslibrarian.github.io/crypto-lab-kem-trap/)
++- [KyberSlash](https://systemslibrarian.github.io/crypto-lab-kyberslash/)
+ 
+-This page answers *which one*. Every *why* lives in a lab of its own.
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ## Build & Verify
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 3e1187f..0f6a3df 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -70,6 +70,57 @@
+       "catalogIdentityStatus": "Current Master Catalog DOI matched to the separately verified published edition; catalog/preprint byte equivalence is not inferred.",
+       "checkedUtc": "2026-12-22T02:13:42.514602+00:00",
+       "errataSource": "https://csrc.nist.gov/pubs/sp/800/186/final"
++    },
++    {
++      "catalogId": "CL3514",
++      "doi": "10.1109/dac18074.2021.9586131",
++      "title": "FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks",
++      "authors": [
++        "Emre Karabulut",
++        "Aydin Aysu"
++      ],
++      "year": 2021,
++      "venue": "2021 58th ACM/IEEE Design Automation Conference (DAC)",
++      "citation": "Emre Karabulut, Aydin Aysu. FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks. Proceedings of the 58th ACM/IEEE Design Automation Conference (DAC 2021), 2021, pp. 691-696.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/dac18074.2021.9586131",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "CL174",
++      "doi": "10.46586/tches.v2025.i2.209-234",
++      "title": "KyberSlash: Exploiting secret-dependent division timings in Kyber implementations",
++      "authors": [
++        "Daniel J. Bernstein",
++        "Karthikeyan Bhargavan",
++        "Shivam Bhasin",
++        "Anupam Chattopadhyay",
++        "Tee Kiah Chia",
++        "Matthias J. Kannwischer",
++        "Franziskus Kiefer",
++        "Thales Bandiera Paiva",
++        "Prasanna Ravi",
++        "Goutam Tamvada"
++      ],
++      "year": 2025,
++      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
++      "citation": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tches.v2025.i2.209-234",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "CL9651",
++      "doi": "10.14722/ndss.2020.24203",
++      "title": "Post-Quantum Authentication in TLS 1.3: A Performance Study",
++      "authors": [
++        "Dimitrios Sikeridis",
++        "Panos Kampanakis",
++        "Michael Devetsikiotis"
++      ],
++      "year": 2020,
++      "venue": "Network and Distributed System Security Symposium",
++      "citation": "Dimitrios Sikeridis, Panos Kampanakis, Michael Devetsikiotis. Post-Quantum Authentication in TLS 1.3: A Performance Study. Network and Distributed System Security Symposium (NDSS 2020), 2020.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2020.24203",
++      "checkedUtc": "2026-12-23"
+     }
+   ],
+   "enrichmentScope": "Minimum-four current catalog work selection for construction and secure implementation. Existing template citation rows and policy links retained; added citation copy checked independently and every DOI checked across the full section. Scientific, policy, accuracy and corpus review states unchanged.",
+diff --git a/index.html b/index.html
+index e08cd9f..cc49513 100644
+--- a/index.html
++++ b/index.html
+@@ -222,7 +222,47 @@
+         else dedupeBanner();
+       })();
+     </script>
+-    <div id="app"></div>
++    <div id="app">
++      <div class="wrap">
++        <main></main>
++        <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>ML-KEM key establishment.</strong> National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. Defines the ML-KEM parameter families compared by the lab.</li>
++      <li><strong>ML-DSA signatures.</strong> National Institute of Standards and Technology (US). Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. Defines the standardized ML-DSA signature families.</li>
++      <li><strong>SLH-DSA signatures.</strong> National Institute of Standards and Technology (US). Stateless Hash-Based Digital Signature Standard. FIPS 205, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.205</a>. Defines the standardized hash-based signature families.</li>
++      <li><strong>Classical comparison curve parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/NIST.SP.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-186</a>. Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats.</li>
++      <li><strong>Electromagnetic key recovery on Falcon.</strong> Emre Karabulut, Aydin Aysu. FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks. Proceedings of the 58th ACM/IEEE Design Automation Conference (DAC 2021), 2021, pp. 691-696. <a href="https://doi.org/10.1109/dac18074.2021.9586131" target="_blank" rel="noopener noreferrer">doi:10.1109/dac18074.2021.9586131</a>. Extracts Falcon signing keys from about 10,000 electromagnetic measurements of the reference software on an Arm Cortex-M4 by targeting the floating-point multiplications in its Fast Fourier Transform: the physical leakage behind the Falcon row of the implementation-risk table, which no size, timing or round trip on this page can detect.</li>
++      <li><strong>KyberSlash timing attacks on ML-KEM implementations.</strong> Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234. <a href="https://doi.org/10.46586/tches.v2025.i2.209-234" target="_blank" rel="noopener noreferrer">doi:10.46586/tches.v2025.i2.209-234</a>. Presents two timing vulnerabilities from secret-dependent divisions in several Kyber implementations, the official reference code among them, and recovers secret keys within minutes to hours on a Raspberry Pi 2 and an Arm Cortex-M4: the attack behind the KyberSlash row of the implementation-risk table.</li>
++      <li><strong>Cost of post-quantum signatures in TLS 1.3.</strong> Dimitrios Sikeridis, Panos Kampanakis, Michael Devetsikiotis. Post-Quantum Authentication in TLS 1.3: A Performance Study. Network and Distributed System Security Symposium (NDSS 2020), 2020. <a href="https://doi.org/10.14722/ndss.2020.24203" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2020.24203</a>. Measures how NIST&#39;s candidate post-quantum signature algorithms change TLS 1.3 handshake time and server connection rate under realistic network conditions, weighing long signatures against heavy computation: the same size-against-speed trade-off as this lab&#39;s buffer calculator and benchmark, measured on a network rather than in one browser.</li>
++      <li><strong>Curve status · December 2026.</strong> Crypto Lab. Curve status · December 2026. <a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Dated notice and sources</a>. Shared dated notice and source links.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++        <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">PQ Families</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-falcon-seal/">Falcon Seal</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">Dilithium Seal</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/">Hybrid Guide</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kem-trap/">KEM Trap</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyberslash/">KyberSlash</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++        <footer class="scripture-footer">
++          <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++        </footer>
++      </div>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/package.json b/package.json
+index 9b14e68..2c85f8b 100644
+--- a/package.json
++++ b/package.json
+@@ -5,7 +5,9 @@
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
+     "preview": "vite preview",
+     "test": "vitest run",
+     "test:watch": "vitest",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/data/risk.ts b/src/data/risk.ts
+index 6b144ca..294e34f 100644
+--- a/src/data/risk.ts
++++ b/src/data/risk.ts
+@@ -69,13 +69,3 @@ export const RISK_ROWS: readonly RiskRow[] = [
+     evidence: [lab('kyberslash', 'KyberSlash'), lab('pq-families', 'PQ Families')],
+   },
+ ];
+-
+-/** The cross-links out. The chooser answers *which one* and hands off every *why*. */
+-export const RELATED_DEMOS: readonly { label: string; href: string; why: string }[] = [
+-  { ...lab('pq-families', 'PQ Families'), why: 'Why lattices won, and the five-family landscape these rows sit inside.' },
+-  { ...lab('falcon-seal', 'Falcon Seal'), why: 'Falcon’s sampler, and why its signatures are variable-length.' },
+-  { ...lab('dilithium-seal', 'Dilithium Seal'), why: 'ML-DSA in depth, and the Round-3-versus-FIPS-204 distinction behind rows 1 and 2 of the misquote panel.' },
+-  { ...lab('hybrid-guide', 'Hybrid Guide'), why: 'Whether to go hybrid at all, and the migration timeline.' },
+-  { ...lab('kem-trap', 'KEM Trap'), why: 'ML-KEM implicit rejection — what integrations do with the silence.' },
+-  { ...lab('kyberslash', 'KyberSlash'), why: 'The timing leak, in the code that had it.' },
+-];
+diff --git a/src/derive/schemes.test.ts b/src/derive/schemes.test.ts
+index 6b55c2c..3a667f6 100644
+--- a/src/derive/schemes.test.ts
++++ b/src/derive/schemes.test.ts
+@@ -39,7 +39,6 @@ import { renderLogPanel } from '../ui/log';
+ import {
+   renderHero,
+   renderIntroLong,
+-  renderRelated,
+   renderRiskPanel,
+   renderScope,
+   renderSectionNav,
+@@ -184,6 +183,21 @@ describe('invariant 1 — no display path reads a size constant', () => {
+   });
+ });
+ 
++/**
++ * The related-demos list and the scripture footer are static markup in
++ * index.html now rather than a renderer (Related demos is generated from
++ * src/related.json). They are part of the initial page, so the scan below
++ * reads them from the file. Further reading is left out, as it always was:
++ * its citations carry document numbers ("NIST SP 800-186") that are not sizes.
++ */
++function staticPageEnd(): string {
++  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
++  const start = html.indexOf('<!-- BEGIN GENERATED RELATED DEMOS -->');
++  const end = html.indexOf('</footer>', start);
++  if (start < 0 || end < 0) throw new Error('index.html lost its Related demos block or its footer');
++  return html.slice(start, end);
++}
++
+ describe('invariant 1, by output — the page shows no figure before it derives one', () => {
+   /**
+    * The five misquote CLAIMS are removed before the scan, and that is the one
+@@ -212,7 +226,7 @@ describe('invariant 1, by output — the page shows no figure before it derives
+       renderRiskPanel(),
+       renderNegativeClaimPanel(),
+       renderScope(),
+-      renderRelated(),
++      staticPageEnd(),
+     ].join('\n');
+ 
+     for (const row of MISQUOTE_ROWS) html = html.split(row.misquote).join(' [quoted claim] ');
+diff --git a/src/main.ts b/src/main.ts
+index 77f8a13..88946fa 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -54,10 +54,8 @@ import {
+ import { MAX_PINNED, renderComparePanel, renderCompareTray } from './ui/compare-tray';
+ import {
+   renderLimitedSignatureDraft,
+-  renderFooter,
+   renderHero,
+   renderIntroLong,
+-  renderRelated,
+   renderRiskPanel,
+   renderScope,
+   renderSectionNav,
+@@ -83,9 +81,12 @@ let coreReady = false;
+ let coreMs: number | null = null;
+ let allMs: number | null = null;
+ 
+-app.innerHTML = `
+-  <div class="wrap">
+-    <main>
++// The page shell is static in index.html: <main>, then Further reading and
++// Related demos (written by scripts/reading-sync.mjs from src/reading.json and
++// src/related.json), then the scripture footer. Only <main> is drawn here.
++const mainEl = app.querySelector('main');
++if (!mainEl) throw new Error('missing <main>');
++mainEl.innerHTML = `
+       ${renderHero()}
+       ${renderChooserPanel(constraints)}
+       ${renderSectionNav()}
+@@ -100,21 +101,7 @@ app.innerHTML = `
+       ${renderRiskPanel()}
+       ${renderNegativeClaimPanel()}
+       ${renderLimitedSignatureDraft()}
+-      ${renderScope()}
+-      ${renderRelated()}
+-    </main>
+-    <section id="further-reading" aria-labelledby="further-reading-title">
+-      <h2 id="further-reading-title">Further reading</h2>
+-      <p>These are the defining NIST standards for the ML-KEM, ML-DSA and SLH-DSA families shown here.</p>
+-      <ul role="list">
+-        <li role="listitem" data-paper-id="CL11489"><strong>ML-KEM key establishment.</strong> National Institute of Standards and Technology (US). <cite>Module-Lattice-Based Key-Encapsulation Mechanism Standard</cite>. FIPS 203, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. Defines the ML-KEM parameter families compared by the lab.</li>
+-        <li role="listitem" data-paper-id="CL11488"><strong>ML-DSA signatures.</strong> National Institute of Standards and Technology (US). <cite>Module-Lattice-Based Digital Signature Standard</cite>. FIPS 204, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. Defines the standardized ML-DSA signature families.</li>
+-        <li role="listitem" data-paper-id="CL11486"><strong>SLH-DSA signatures.</strong> National Institute of Standards and Technology (US). <cite>Stateless Hash-Based Digital Signature Standard</cite>. FIPS 205, 2024. <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.205</a>. Defines the standardized hash-based signature families.</li>
+-        <li role="listitem" data-reading-added="minimum-four" data-paper-id="CL18993"><strong>Classical comparison curve parameters.</strong> Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. <a href="https://doi.org/10.6028/NIST.SP.800-186" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-186</a>. Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats.</li>
+-      </ul>
+-    </section>
+-    ${renderFooter()}
+-  </div>`;
++      ${renderScope()}`;
+ 
+ const matrixStatus = qs(app, '#matrix-status');
+ const logList = qs(app, '#log-list');
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..102c3eb
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,69 @@
++[
++  {
++    "label": "ML-KEM key establishment",
++    "citation": "National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, 2024.",
++    "doi": "10.6028/NIST.FIPS.203",
++    "catalogId": "CL11489",
++    "checkedUtc": "2026-12-22",
++    "note": "Defines the ML-KEM parameter families compared by the lab."
++  },
++  {
++    "label": "ML-DSA signatures",
++    "citation": "National Institute of Standards and Technology (US). Module-Lattice-Based Digital Signature Standard. FIPS 204, 2024.",
++    "doi": "10.6028/NIST.FIPS.204",
++    "catalogId": "CL11488",
++    "checkedUtc": "2026-12-22",
++    "note": "Defines the standardized ML-DSA signature families."
++  },
++  {
++    "label": "SLH-DSA signatures",
++    "citation": "National Institute of Standards and Technology (US). Stateless Hash-Based Digital Signature Standard. FIPS 205, 2024.",
++    "doi": "10.6028/NIST.FIPS.205",
++    "catalogId": "CL11486",
++    "checkedUtc": "2026-12-22",
++    "note": "Defines the standardized hash-based signature families."
++  },
++  {
++    "label": "Classical comparison curve parameters",
++    "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
++    "doi": "10.6028/NIST.SP.800-186",
++    "catalogId": "CL18993",
++    "checkedUtc": "2026-12-22",
++    "note": "Defines P-256 and P-384 parameters used by the classical baselines and hybrid components. Use each algorithm or combiner’s own specification for its key, ciphertext and signature formats."
++  },
++  {
++    "label": "Electromagnetic key recovery on Falcon",
++    "citation": "Emre Karabulut, Aydin Aysu. FALCON Down: Breaking FALCON Post-Quantum Signature Scheme through Side-Channel Attacks. Proceedings of the 58th ACM/IEEE Design Automation Conference (DAC 2021), 2021, pp. 691-696.",
++    "doi": "10.1109/dac18074.2021.9586131",
++    "catalogId": "CL3514",
++    "checkedUtc": "2026-12-23",
++    "note": "Extracts Falcon signing keys from about 10,000 electromagnetic measurements of the reference software on an Arm Cortex-M4 by targeting the floating-point multiplications in its Fast Fourier Transform: the physical leakage behind the Falcon row of the implementation-risk table, which no size, timing or round trip on this page can detect."
++  },
++  {
++    "label": "KyberSlash timing attacks on ML-KEM implementations",
++    "citation": "Daniel J. Bernstein, Karthikeyan Bhargavan, Shivam Bhasin, Anupam Chattopadhyay, Tee Kiah Chia, Matthias J. Kannwischer, Franziskus Kiefer, Thales Bandiera Paiva, Prasanna Ravi, Goutam Tamvada. KyberSlash: Exploiting secret-dependent division timings in Kyber implementations. IACR Transactions on Cryptographic Hardware and Embedded Systems 2025(2), 2025, pp. 209-234.",
++    "doi": "10.46586/tches.v2025.i2.209-234",
++    "catalogId": "CL174",
++    "checkedUtc": "2026-12-23",
++    "note": "Presents two timing vulnerabilities from secret-dependent divisions in several Kyber implementations, the official reference code among them, and recovers secret keys within minutes to hours on a Raspberry Pi 2 and an Arm Cortex-M4: the attack behind the KyberSlash row of the implementation-risk table."
++  },
++  {
++    "label": "Cost of post-quantum signatures in TLS 1.3",
++    "citation": "Dimitrios Sikeridis, Panos Kampanakis, Michael Devetsikiotis. Post-Quantum Authentication in TLS 1.3: A Performance Study. Network and Distributed System Security Symposium (NDSS 2020), 2020.",
++    "doi": "10.14722/ndss.2020.24203",
++    "catalogId": "CL9651",
++    "checkedUtc": "2026-12-23",
++    "note": "Measures how NIST's candidate post-quantum signature algorithms change TLS 1.3 handshake time and server connection rate under realistic network conditions, weighing long signatures against heavy computation: the same size-against-speed trade-off as this lab's buffer calculator and benchmark, measured on a network rather than in one browser."
++  },
++  {
++    "label": "Curve status · December 2026",
++    "citation": "Crypto Lab. Curve status · December 2026.",
++    "doi": null,
++    "catalogId": null,
++    "checkedUtc": "2026-12-12",
++    "officialSource": "https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md",
++    "linkLabel": "Dated notice and sources",
++    "noDoiReason": "A dated policy and advisory notice kept in the Crypto Lab repository; it has no DOI.",
++    "note": "Shared dated notice and source links."
++  }
++]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..5a6a017
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,8 @@
++[
++  { "id": "pq-families", "title": "PQ Families" },
++  { "id": "falcon-seal", "title": "Falcon Seal" },
++  { "id": "dilithium-seal", "title": "Dilithium Seal" },
++  { "id": "hybrid-guide", "title": "Hybrid Guide" },
++  { "id": "kem-trap", "title": "KEM Trap" },
++  { "id": "kyberslash", "title": "KyberSlash" }
++]
+diff --git a/src/ui/static-sections.ts b/src/ui/static-sections.ts
+index 3d1ef73..772486d 100644
+--- a/src/ui/static-sections.ts
++++ b/src/ui/static-sections.ts
+@@ -1,10 +1,10 @@
+ /**
+  * The parts of the page that do not change: the hero, the plain-language
+- * on-ramp, the implementation-risk column, the honest-scope block, the
+- * cross-links, and the scripture footer.
++ * on-ramp, the implementation-risk column and the honest-scope block. The
++ * cross-links and the scripture footer are static in index.html.
+  */
+ 
+-import { RELATED_DEMOS, RISK_ROWS } from '../data/risk';
++import { RISK_ROWS } from '../data/risk';
+ import { RUNTIME_FACTS } from '../data/runtime';
+ import { escapeHTML } from './helpers';
+ 
+@@ -197,33 +197,6 @@ export function renderScope(): string {
+     </section>`;
+ }
+ 
+-export function renderRelated(): string {
+-  const items = RELATED_DEMOS.map(
+-    (d) => `<li role="listitem">
+-      <a href="${escapeHTML(d.href)}" target="_blank" rel="noopener">${escapeHTML(d.label)}</a>
+-      <span class="why">${escapeHTML(d.why)}</span>
+-    </li>`
+-  ).join('');
+-  return `
+-    <section class="card" id="related" aria-labelledby="related-h">
+-      <span class="eyebrow">Where to go next</span>
+-      <h2 id="related-h">Related demos</h2>
+-      <p class="card-lead">
+-        This page answers <em>which one</em>. Every <em>why</em> lives in a lab of its own.
+-      </p>
+-      <ul class="related" role="list">${items}</ul>
+-      <h3>Further reading</h3>
+-      <p><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md" target="_blank" rel="noopener noreferrer">Curve status · December 2026</a> — shared dated notice and source links.</p>
+-    </section>`;
+-}
+-
+-export function renderFooter(): string {
+-  return `
+-    <footer class="scripture-footer">
+-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-    </footer>`;
+-}
+-
+ export function renderLimitedSignatureDraft(): string {
+   return `<section class="card" id="limited-signature-draft" aria-labelledby="limited-signature-h">
+     <h2 id="limited-signature-h">Draft reference: limited-use SLH-DSA</h2>
+-- 
+2.43.0
+
+
+From 35ec88b18e17f2a83642c989e5b29864fece0e80 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:24:58 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: the hero is unchanged. The section rail (nav.section-nav, "Sections
+of this page", which sat after the chooser) is now the numbered exhibit
+strip (nav.exhibit-strip, "Exhibits") directly under the hero and before
+the chooser, with its eleven links unchanged in page order: 01 Choose,
+02 Compare, 03 Library buffer bytes, 04 Benchmark, 05 The matrix, 06 Why
+derive, 07 Misquoted numbers, 08 Break it yourself, 09 Implementation
+risk, 10 What it cannot see, 11 Honest scope. The numbers are
+aria-hidden, so each link is named by its title; the section-nav class
+and every anchor stay. Eleven cells do not fit one row (a 110px cell
+cannot hold "Implementation"), so the strip is two rows of six on a
+desktop, three rows of four between 761 and 900px and two columns on a
+phone, the last cell spanning the gap so every row is full. Cell lines
+use --control-border. A scroll listener in main.ts marks the section
+being read with aria-current, which draws the accent underline. The old
+pill CSS is removed. The lab has no Challenge, so there is no callout.
+
+Bottom: <main>, Further reading, Related demos and the scripture footer
+already share .wrap (the static shell from the previous commit); the old
+Related demos card in <main> went with it, and its curve status link is
+in Further reading. The standard CSS for the three end blocks replaces
+the old #further-reading, .related and .scripture-footer rules; three of
+its selectors carry #app so this file's base #app h2, #app p and #app a
+rules do not resize the Related demos heading, respace the verse or
+underline the pills. README's Live Demo and layout-gate sentences say
+where the strip stands.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests changed:
+- e2e/layout.spec.ts, "an actionable chooser control is above the fold"
+  at phone 390x844: the strip now stands between the hero and the
+  chooser, so the role selector moved from 724px to 1093px (measured
+  here) and cannot be in the first phone screen. On the phone the test
+  now requires the strip's link into the chooser above the fold with the
+  same 48px headroom (and named "Choose"), the role selector and the
+  chooser heading within 1.5 viewports, and the last constraint within 2
+  viewports (1.6 measured; it was 1.5 at 1.2 measured). The desktop
+  1440x900 assertions are unchanged and still hold (role selector at
+  622px).
+- e2e/gate.ts: a comment now lists the page's landmarks as they are.
+The fragment-link test still finds the strip by .section-nav. No
+accessibility check was removed or loosened.
+
+Checks: npm run reading:check; npm run build; npm test (one run: 327
+passed, 1 failed in the scan changed by the previous commit, fixed there
+and that file re-run: 52 passed); align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                 |   4 +-
+ e2e/gate.ts               |   6 +-
+ e2e/layout.spec.ts        |  40 ++++++++++
+ src/main.ts               |  35 +++++++--
+ src/style.css             | 152 +++++++++++++++++++++++---------------
+ src/ui/static-sections.ts |  20 +++--
+ 6 files changed, 183 insertions(+), 74 deletions(-)
+
+diff --git a/README.md b/README.md
+index d5ea7b9..23790d1 100644
+--- a/README.md
++++ b/README.md
+@@ -56,7 +56,7 @@ A derived figure gets that distinction for free. The padded and unpadded Falcon
+ 
+ **<https://systemslibrarian.github.io/crypto-lab-pq-chooser/>**
+ 
+-The chooser is the first thing on the page and is usable in about two seconds. Then:
++The chooser is the first exhibit, directly under the numbered exhibit strip, and is usable in about two seconds. Then:
+ 
+ - Switch to **Signatures**, set a **tight** wire budget and **rare** signing, and watch the shortlist collapse to one — then tick *the signing key is somewhere an attacker can measure* and inspect the actual exclusions and any unmeasured candidates.
+ - Switch back to **Key exchange** and open **What about HQC, the other selected KEM?** to see how the lab treats an algorithm it cannot derive or measure.
+@@ -181,7 +181,7 @@ Accuracy pass. The [verification record](docs/doi-verification.json) preserves i
+ 
+ Six real defects were found by those gates and fixed rather than baselined. CI caught the sixth that this machine could not: a `<select>` is sized by its longest option, the Linux runner's font metrics are wider than macOS's, and a chooser field that fitted a 380px viewport locally overflowed it by 19px there — which is why the layout gate now checks 320px too, for headroom. The `[hidden]` probe caught author `display: flex` rules out-ranking the UA's `[hidden] { display: none }`, so the chooser's role-specific controls were hidden in name only; the axe scan caught `#app button:hover:not(:disabled)` out-specifying `.role-tab[aria-selected="true"]`, so hovering the tab you had just clicked painted dark ink on a dark fill. The earlier three: the derivation log scrolled with no keyboard route (2.1.1); the hero's `align-items: flex-start` made its children size to fit-content once stacked, overflowing a phone (1.4.10); and the `.sr-only` spans that explain each empty cell were absolutely positioned with no positioned ancestor, so fifty-seven of them escaped the matrix's scroll container and pushed the document to 702px inside a 380px viewport. `e2e/nontext-baseline.ts` is empty, and that is the terminal state of the ratchet, not an unrun check.
+ 
+-**Layout gate:** `e2e/layout.spec.ts` covers the class of defect the other two suites cannot see — a page that is accessible, truthful and unusable. It measures, at 390x844 and 1440x900: that the first action is above the fold, that the hero reserves no dead space, that the matrix needs no horizontal travel on a phone and keeps its table semantics while stacked, that a fragment link does not scroll its heading under the sticky bar, and that nothing pushes the document sideways at 320, 360 or 390px on either chooser track. It measures numbers rather than diffing screenshots, for the reason given at the top of that file.
++**Layout gate:** `e2e/layout.spec.ts` covers the class of defect the other two suites cannot see — a page that is accessible, truthful and unusable. It measures, at 390x844 and 1440x900: that the first action is above the fold (on a phone, the exhibit strip's link into the chooser), that the hero reserves no dead space, that the matrix needs no horizontal travel on a phone and keeps its table semantics while stacked, that a fragment link does not scroll its heading under the sticky bar, and that nothing pushes the document sideways at 320, 360 or 390px on either chooser track. It measures numbers rather than diffing screenshots, for the reason given at the top of that file.
+ 
+ **Performance budget:** `e2e/perf.spec.ts` budgets **time to first actionable result** and **time to core-ready** separately from all-sets-complete, because they are separate claims and the gap between them is the whole scheduling decision. Measured here: 203 ms to a usable chooser, 2.0 s to sixteen sets derived with a shortlist on screen. The budgets (5 s and 20 s) are not targets but a tripwire for the specific regression of deriving the expensive sets eagerly again, which measured 13 s here and 24 s in a reviewer's browser.
+ 
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index ac9e9bc..5e25179 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -624,9 +624,9 @@ export async function scan(page: Page, label: string): Promise<void> {
+   //
+   // The landmark four are wanted because they are best-practice rather than
+   // WCAG-tagged, and this page has the shape they catch: a sticky
+-  // `<header role="banner">` above a `<div id="app">` holding a `<main>`, an
+-  // `<aside class="cl-hero-why">`, one `<nav>` in the shared bar, and a
+-  // `<footer>`.
++  // `<header role="banner">` with its own `<nav>`, above a `<div id="app">`
++  // holding a `<main>` (with an `<aside class="cl-hero-why">` and the exhibit
++  // strip's `<nav>`), then the Related demos `<nav>` and a `<footer>`.
+   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+   const landmarks = await new AxeBuilder({ page })
+     .withRules([
+diff --git a/e2e/layout.spec.ts b/e2e/layout.spec.ts
+index 9b37066..ef6643f 100644
+--- a/e2e/layout.spec.ts
++++ b/e2e/layout.spec.ts
+@@ -72,6 +72,46 @@ test.describe('the first viewport', () => {
+       // control must be above the fold, and on the stricter of the two
+       // platforms it clears it by 66px.
+       const HEADROOM = 48;
++
++      if (name.startsWith('phone')) {
++        // ON A PHONE THE FIRST ACTION IS THE STRIP. The fleet's one layout
++        // (owner decision 2026-12-23) puts the numbered exhibit strip between
++        // the hero and the first exhibit, and the chooser is exhibit 01 below
++        // it. Eleven cells in two columns cost about 340px at this width, so
++        // the role selector can no longer share the first phone screen with
++        // the fleet-standard hero: it was measured at 724px before the strip
++        // and 1093px after it. What has to be visible without scrolling now is
++        // the strip's link into the chooser, with the same headroom as before.
++        const jump = await boxOf(page, '.exhibit-strip a[href="#chooser"]');
++        expect(
++          jump.bottom,
++          `the strip's link to the chooser must be reachable without scrolling at ${name} (it ends at ${Math.round(jump.bottom)}px in a ${viewport.height}px viewport)`
++        ).toBeLessThan(viewport.height - HEADROOM);
++        await expect(page.locator('.exhibit-strip a[href="#chooser"]')).toHaveAccessibleName('Choose');
++
++        // The chooser itself, heading and role selector, is one short scroll
++        // below: inside one and a half screens, which leaves room for two
++        // wrapped strip rows on a wider font.
++        const tab = await boxOf(page, '#role-kem');
++        expect(
++          tab.bottom,
++          `the role selector should be one short scroll down at ${name} (it ends at ${Math.round(tab.bottom)}px, ${(tab.bottom / viewport.height).toFixed(2)} viewports down)`
++        ).toBeLessThan(viewport.height * 1.5);
++        const heading = await boxOf(page, '#chooser-h');
++        expect(heading.bottom, `the chooser's own heading at ${name}`).toBeLessThan(viewport.height * 1.5);
++
++        // The whole decision surface: measured at 1.2 viewports before the
++        // strip and 1.6 after it, so the bar moves from 1.5 to 2 viewports,
++        // the same proportional headroom it had. It still catches a regression
++        // that turns the constraints into a scavenger hunt.
++        const lastConstraint = await boxOf(page, '#c-wire');
++        expect(
++          lastConstraint.bottom,
++          `the whole decision surface should be a short scroll at ${name} (it ends at ${Math.round(lastConstraint.bottom)}px, ${(lastConstraint.bottom / viewport.height).toFixed(2)} viewports down)`
++        ).toBeLessThan(viewport.height * 2);
++        return;
++      }
++
+       const tab = await boxOf(page, '#role-kem');
+       expect(
+         tab.bottom,
+diff --git a/src/main.ts b/src/main.ts
+index 88946fa..77aaf96 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -7,10 +7,11 @@
+  * before they had any reason to care. The order now is:
+  *
+  *   1. what this is, in three sentences
+- *   2. choose a role, set constraints, get a shortlist   <- first viewport
+- *   3. compare what you pinned
+- *   4. measure: handshake bytes, and a real benchmark
+- *   5. the full matrix, and every exhibit behind the shortlist
++ *   2. the exhibit strip, numbered, one link per section (the fleet's layout)
++ *   3. choose a role, set constraints, get a shortlist   <- first viewport on a desktop
++ *   4. compare what you pinned
++ *   5. measure: handshake bytes, and a real benchmark
++ *   6. the full matrix, and every exhibit behind the shortlist
+  *
+  * so the first question becomes "given my constraints, which two should I
+  * investigate, and what is the evidence?" — and all the evidence is still
+@@ -88,8 +89,8 @@ const mainEl = app.querySelector('main');
+ if (!mainEl) throw new Error('missing <main>');
+ mainEl.innerHTML = `
+       ${renderHero()}
+-      ${renderChooserPanel(constraints)}
+       ${renderSectionNav()}
++      ${renderChooserPanel(constraints)}
+       ${renderComparePanel()}
+       ${renderWirePanel()}
+       ${renderBenchPanel()}
+@@ -121,6 +122,30 @@ const fixtureAgain = qs<HTMLButtonElement>(app, '#fixture-again');
+ 
+ qs(app, '#cannot-decide').innerHTML = renderCannotDecide();
+ 
++// ── The exhibit strip marks the section being read ──────────────────────────
++
++/**
++ * A section is current once its top has reached the line it lands on after a
++ * strip jump (its `scroll-margin-top`, just under the sticky bar). Above the
++ * first section nothing is marked.
++ */
++const stripLinks = [...app.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item')];
++const stripTargets = stripLinks.map((link) => document.getElementById(link.hash.slice(1)));
++function markCurrentExhibit(): void {
++  let current = -1;
++  stripTargets.forEach((target, i) => {
++    if (!target) return;
++    const line = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
++    if (target.getBoundingClientRect().top <= line + 2) current = i;
++  });
++  stripLinks.forEach((link, i) => {
++    if (i === current) link.setAttribute('aria-current', 'true');
++    else link.removeAttribute('aria-current');
++  });
++}
++window.addEventListener('scroll', markCurrentExhibit, { passive: true });
++markCurrentExhibit();
++
+ /**
+  * Every scheme's caveat, so the comparison tray shows the same sentence the
+  * shortlist did.
+diff --git a/src/style.css b/src/style.css
+index 22b8121..09db251 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -49,16 +49,6 @@
+   color-scheme: dark;
+ }
+ 
+-#further-reading {
+-  margin: 1.5rem 0;
+-  padding: 1.25rem;
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  background-color: var(--surface);
+-}
+-#further-reading li + li { margin-top: 0.75rem; }
+-#further-reading a { overflow-wrap: anywhere; }
+-
+ /*
+  * Border-box everywhere.
+  *
+@@ -767,37 +757,45 @@ details > *:not(summary) {
+   margin-bottom: 0.4rem;
+ }
+ 
+-.related {
+-  list-style: none;
+-  margin: 0;
+-  padding: 0;
+-  display: grid;
+-  gap: 0.5rem;
+-}
+-.related li {
++/* ── The end of the page: Further reading, Related demos, the verse ─────────
++ *
++ * The fleet's standard rules for the three blocks after <main>. They share
++ * <main>'s column because index.html puts all four inside `.wrap`. Three
++ * selectors carry `#app` so that they beat this file's base `#app h2`,
++ * `#app p` and `#app a` rules, which would otherwise size the Related demos
++ * heading and space the verse differently from the fleet.
++ */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  padding: 0.55rem 0.8rem;
+-  background: var(--surface-2);
+-}
+-.related .why {
+-  display: block;
+-  color: var(--text-dim);
+-  font-size: 0.86rem;
++  border-radius: 10px;
++  background: var(--surface);
+ }
+-
+-/* ── Scripture footer ───────────────────────────────────────────────────── */
+-
+-.scripture-footer {
+-  border-top: 1px solid var(--border);
+-  margin-top: 2.5rem;
+-  padding-top: 1.2rem;
+-  text-align: center;
++#further-reading h2,
++#app .related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++#app .related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
+ }
+-.scripture-footer p {
+-  color: var(--text-dim);
+-  font-size: 0.88rem;
+-  margin: 0;
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++#app .scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+ 
+ /* ── Reduced motion ─────────────────────────────────────────────────────── */
+@@ -842,31 +840,69 @@ main section[id],
+   scroll-margin-top: 4.5rem;
+ }
+ 
+-/* ── The section rail ──────────────────────────────────────────────────── */
+-
+-.section-nav {
+-  margin: 0 0 1.25rem;
+-}
+-.section-nav ul {
+-  list-style: none;
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.4rem;
++/* ── The exhibit strip ─────────────────────────────────────────────────────
++ *
++ * The fleet's numbered jump menu, directly under the hero. --strip-line is the
++ * cell boundary, mapped to --control-border (3.66:1 against the lightest
++ * surface, so 3:1 against the page and against a cell, hovered or not). Each
++ * cell draws its own top and left line; the list draws the right and bottom
++ * edge, so every cell keeps a 3:1 edge.
++ *
++ * Eleven sections do not fit one row of equal cells: at 1216px a cell is
++ * 110px and "Implementation" no longer fits inside it. So the strip is two
++ * rows of six on a desktop, three rows of four between 761 and 900px, and two
++ * columns on a phone; the last cell spans the gap the odd eleventh leaves, so
++ * every row is full and no cell scrolls or overflows sideways.
++ */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: row;
++  grid-template-columns: repeat(6, minmax(0, 1fr));
++  gap: 0;
+   margin: 0;
+   padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-.section-nav a {
+-  display: inline-block;
+-  padding: 0.3rem 0.65rem;
+-  border: 1px solid var(--control-border);
+-  border-radius: 999px;
+-  font-size: 0.8rem;
+-  color: var(--text-dim);
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip > ol > li:last-child { grid-column: span 2; }
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
+   text-decoration: none;
++  cursor: pointer;
+ }
+-.section-nav a:hover {
+-  color: var(--text);
+-  border-color: var(--accent);
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--text); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0; }
++#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++@media (max-width: 900px) {
++  .exhibit-strip > ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
++}
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+ 
+ /* ── The chooser, which is the first thing and should look like it ──────── */
+diff --git a/src/ui/static-sections.ts b/src/ui/static-sections.ts
+index 772486d..9db9109 100644
+--- a/src/ui/static-sections.ts
++++ b/src/ui/static-sections.ts
+@@ -65,11 +65,14 @@ export function renderIntroLong(): string {
+ }
+ 
+ /**
+- * A rail to the sections, because there are now fifteen of them.
++ * The exhibit strip: the fleet's numbered jump menu to the sections, directly
++ * under the hero (01 to 11, in page order, each under its own short name).
+  *
+  * Every entry is a real fragment link, and `scroll-margin-top` on the targets
+  * keeps the sticky top bar from covering the heading it just scrolled to —
+- * which `e2e/layout.spec.ts` measures rather than assumes.
++ * which `e2e/layout.spec.ts` measures rather than assumes. The number is
++ * aria-hidden, so each link is named by its title alone. `section-nav` stays
++ * on the nav because the layout gate finds the links by it.
+  */
+ export function renderSectionNav(): string {
+   const links: Array<[string, string]> = [
+@@ -86,10 +89,15 @@ export function renderSectionNav(): string {
+     ['#scope', 'Honest scope'],
+   ];
+   return `
+-    <nav class="section-nav" aria-label="Sections of this page">
+-      <ul role="list">
+-        ${links.map(([href, label]) => `<li role="listitem"><a href="${href}">${escapeHTML(label)}</a></li>`).join('')}
+-      </ul>
++    <nav class="exhibit-strip section-nav" aria-label="Exhibits">
++      <ol role="list">
++        ${links
++          .map(
++            ([href, label], i) =>
++              `<li><a class="exhibit-strip-item" href="${href}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${escapeHTML(label)}</a></li>`
++          )
++          .join('')}
++      </ol>
+     </nav>`;
+ }
+ 
+-- 
+2.43.0
+

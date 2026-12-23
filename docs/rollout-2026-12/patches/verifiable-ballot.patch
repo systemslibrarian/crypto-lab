@@ -1,0 +1,755 @@
+From a0eb32779303703bf4e3665f33970cb2005f6878 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:45:20 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (all checked against OpenAlex and the Master Catalog):
+- 10.1007/3-540-48658-5_19 Cramer, Damgard, Schoenmakers, CRYPTO '94: the OR
+  composition behind the disjunctive 0/1 proof (origin).
+- 10.1109/msp.2015.54 Ryan, Schneider, Teague, IEEE S&P 2015: survey of
+  end-to-end verifiable voting.
+- 10.1109/SP.2012.32 Kusters, Truderung, Vogt, IEEE S&P 2012: the clash
+  attack of the Clash attack exhibit and the negative claim (attack).
+- 10.1007/978-3-642-34961-4_38 Bernhard, Pereira, Warinschi, ASIACRYPT 2012:
+  the weak Fiat-Shamir forgery on Helios (attack).
+
+No entry removed. docs/doi-verification.json gains one record per new DOI
+with OpenAlex as the metadata source. The page and README lists were
+regenerated with npm run reading:write.
+
+Checks: npm run reading:check and npm run build passed; npm test runs once
+after the layout change that follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  4 ++
+ docs/doi-verification.json | 95 ++++++++++++++++++++++++++++++++++++++
+ index.html                 |  4 ++
+ src/reading.json           | 32 +++++++++++++
+ 4 files changed, 135 insertions(+)
+
+diff --git a/README.md b/README.md
+index 102c885..dd3489e 100644
+--- a/README.md
++++ b/README.md
+@@ -138,7 +138,11 @@ Coercion resistance (see Selene), mixnets (marked as an extension point, not bui
+ - **ElGamal construction.** T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. [doi:10.1109/TIT.1985.1057074](https://doi.org/10.1109/TIT.1985.1057074). The original public-key encryption construction used as background for ballot encryption.
+ - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
+ - **Chaum–Pedersen proof foundation.** David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993. [doi:10.1007/3-540-48071-4_7](https://doi.org/10.1007/3-540-48071-4_7). Original Chaum–Pedersen proof foundation for the ballot and decryption verification layers. The disjunctive ballot proof additionally uses an OR composition and a separately specified non-interactive transcript.
++- **OR-proof construction.** Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. CRYPTO ’94, LNCS 839, pp. 174–187, 1994. [doi:10.1007/3-540-48658-5_19](https://doi.org/10.1007/3-540-48658-5_19). Shows how a prover can prove she knows the solution to some of several problem instances without revealing which; this OR composition is what lets the 0/1 proof in Cast a ballot show that a ballot encrypts 0 or 1 without saying which.
+ - **Verifiable homomorphic election construction.** Ronald Cramer, Rosario Gennaro, Berry Schoenmakers. A Secure and Optimally Efficient Multi-Authority Election Scheme. EUROCRYPT ’97, LNCS 1233, pp. 103–118, 1997. [doi:10.1007/3-540-69053-0_9](https://doi.org/10.1007/3-540-69053-0_9). Foundational homomorphic election construction combining encrypted votes with validity proofs. Read it as the multi-authority extension and construction context; this lab uses a single trustee and does not implement the complete published scheme.
++- **Survey of end-to-end verifiable voting.** Peter Y. A. Ryan, Steve Schneider, Vanessa Teague. End-to-End Verifiability in Voting Systems, from Theory to Practice. IEEE Security & Privacy 13(3), pp. 59–62, 2015. [doi:10.1109/msp.2015.54](https://doi.org/10.1109/msp.2015.54). A short overview of end-to-end verifiability, in which voters audit what the system publishes instead of trusting that it behaved correctly, and of its use in real elections; background for the three checks of Why verifiable.
++- **Clash attack.** Ralf Küsters, Tomasz Truderung, Andreas Vogt. Clash Attacks on the Verifiability of E-Voting Systems. IEEE Symposium on Security and Privacy, pp. 395–409, 2012. [doi:10.1109/SP.2012.32](https://doi.org/10.1109/SP.2012.32). Voting machines give different voters the same receipt, so the authorities can replace the spare ballots without being detected; the paper applies it to a Helios variant, and it is the attack of the Clash attack exhibit and of the lab's negative claim.
++- **Weak Fiat–Shamir attack on Helios.** David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. ASIACRYPT 2012, LNCS 7658, pp. 626–643, 2012. [doi:10.1007/978-3-642-34961-4_38](https://doi.org/10.1007/978-3-642-34961-4_38). Shows what goes wrong in Helios when the Fiat–Shamir hash leaves out the statement being proved; its §3 is the forgery of the Weak Fiat–Shamir exhibit, and its Appendix B is the 0/1 proof this lab transcribes for Cast a ballot.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 90d34ff..5d088da 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -94,6 +94,77 @@
+       "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-69053-0_9",
+       "catalogRowAtCheck": 44569,
+       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
++    },
++    {
++      "doi": "10.1007/3-540-48658-5_19",
++      "title": "Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols",
++      "authors": [
++        "Ronald Cramer",
++        "Ivan Bjerre Damgård",
++        "Berry Schoenmakers"
++      ],
++      "year": 1994,
++      "venue": "Advances in Cryptology — CRYPTO ’94",
++      "publisher": "Springer Berlin Heidelberg",
++      "catalogId": "CL14904",
++      "citation": "Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. CRYPTO ’94, LNCS 839, pp. 174–187, 1994.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48658-5_19",
++      "catalogIdentityStatus": "Title and DOI match catalog row CL14904, which carries no year or authors. OpenAlex lists the DOI record with publication_year 2007 and pages 174-187; the year here follows the CRYPTO ’94 proceedings. The abstract was read from the OpenAlex record of the 1995 report version (no DOI), since the DOI record has none."
++    },
++    {
++      "doi": "10.1109/msp.2015.54",
++      "title": "End-to-End Verifiability in Voting Systems, from Theory to Practice",
++      "authors": [
++        "Peter Y. A. Ryan",
++        "Steve Schneider",
++        "Vanessa Teague"
++      ],
++      "year": 2015,
++      "venue": "IEEE Security & Privacy",
++      "volume": "13",
++      "issue": "3",
++      "pages": "59-62",
++      "catalogId": "CL30758",
++      "citation": "Peter Y. A. Ryan, Steve Schneider, Vanessa Teague. End-to-End Verifiability in Voting Systems, from Theory to Practice. IEEE Security & Privacy 13(3), pp. 59–62, 2015.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/msp.2015.54",
++      "catalogIdentityStatus": "Title, year, first author and DOI match catalog row CL30758 and OpenAlex; abstract read in OpenAlex."
++    },
++    {
++      "doi": "10.1109/SP.2012.32",
++      "title": "Clash Attacks on the Verifiability of E-Voting Systems",
++      "authors": [
++        "Ralf Küsters",
++        "Tomasz Truderung",
++        "Andreas Vogt"
++      ],
++      "year": 2012,
++      "venue": "2012 IEEE Symposium on Security and Privacy",
++      "pages": "395-409",
++      "catalogId": "EP2012-0116",
++      "citation": "Ralf Küsters, Tomasz Truderung, Andreas Vogt. Clash Attacks on the Verifiability of E-Voting Systems. IEEE Symposium on Security and Privacy, pp. 395–409, 2012.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP.2012.32",
++      "catalogIdentityStatus": "Catalog row EP2012-0116 is the IACR ePrint 2012/116 full version (no DOI); title, year and first author match the published IEEE S&P 2012 version, whose DOI OpenAlex confirms. Abstract read in OpenAlex."
++    },
++    {
++      "doi": "10.1007/978-3-642-34961-4_38",
++      "title": "How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios",
++      "authors": [
++        "David Bernhard",
++        "Olivier Pereira",
++        "Bogdan Warinschi"
++      ],
++      "year": 2012,
++      "venue": "Advances in Cryptology – ASIACRYPT 2012",
++      "publisher": "Springer Berlin Heidelberg",
++      "pages": "626-643",
++      "catalogId": "EP2016-0771",
++      "citation": "David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. ASIACRYPT 2012, LNCS 7658, pp. 626–643, 2012.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-34961-4_38",
++      "catalogIdentityStatus": "Title, first author and DOI match catalog row EP2016-0771, whose year 2016 is the IACR ePrint posting (2016/771); OpenAlex gives 2012, the ASIACRYPT 2012 proceedings. OpenAlex holds no abstract for this work; the note follows the title and the sections (§3, Appendix B) the lab already cites and implements."
+     }
+   ],
+   "catalogSelection": {
+@@ -131,6 +202,30 @@
+         "catalogReviewStatusAtCheck": "Not reviewed",
+         "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+         "selectionReason": "Foundational homomorphic election construction combining encrypted votes with validity proofs. Read it as the multi-authority extension and construction context; this lab uses a single trustee and does not implement the complete published scheme."
++      },
++      {
++        "doi": "10.1007/3-540-48658-5_19",
++        "catalogId": "CL14904",
++        "identityStatus": "Title and DOI match catalog row CL14904, which carries no year or authors. OpenAlex lists the DOI record with publication_year 2007 and pages 174-187; the year here follows the CRYPTO ’94 proceedings. The abstract was read from the OpenAlex record of the 1995 report version (no DOI), since the DOI record has none.",
++        "selectionReason": "Shows how a prover can prove she knows the solution to some of several problem instances without revealing which; this OR composition is what lets the 0/1 proof in Cast a ballot show that a ballot encrypts 0 or 1 without saying which."
++      },
++      {
++        "doi": "10.1109/msp.2015.54",
++        "catalogId": "CL30758",
++        "identityStatus": "Title, year, first author and DOI match catalog row CL30758 and OpenAlex; abstract read in OpenAlex.",
++        "selectionReason": "A short overview of end-to-end verifiability, in which voters audit what the system publishes instead of trusting that it behaved correctly, and of its use in real elections; background for the three checks of Why verifiable."
++      },
++      {
++        "doi": "10.1109/SP.2012.32",
++        "catalogId": "EP2012-0116",
++        "identityStatus": "Catalog row EP2012-0116 is the IACR ePrint 2012/116 full version (no DOI); title, year and first author match the published IEEE S&P 2012 version, whose DOI OpenAlex confirms. Abstract read in OpenAlex.",
++        "selectionReason": "Voting machines give different voters the same receipt, so the authorities can replace the spare ballots without being detected; the paper applies it to a Helios variant, and it is the attack of the Clash attack exhibit and of the lab's negative claim."
++      },
++      {
++        "doi": "10.1007/978-3-642-34961-4_38",
++        "catalogId": "EP2016-0771",
++        "identityStatus": "Title, first author and DOI match catalog row EP2016-0771, whose year 2016 is the IACR ePrint posting (2016/771); OpenAlex gives 2012, the ASIACRYPT 2012 proceedings. OpenAlex holds no abstract for this work; the note follows the title and the sections (§3, Appendix B) the lab already cites and implements.",
++        "selectionReason": "Shows what goes wrong in Helios when the Fiat–Shamir hash leaves out the statement being proved; its §3 is the forgery of the Weak Fiat–Shamir exhibit, and its Appendix B is the 0/1 proof this lab transcribes for Cast a ballot."
+       }
+     ]
+   },
+diff --git a/index.html b/index.html
+index dd0ea6c..4831471 100644
+--- a/index.html
++++ b/index.html
+@@ -206,7 +206,11 @@
+       <li><strong>ElGamal construction.</strong> T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. <a href="https://doi.org/10.1109/TIT.1985.1057074" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.1985.1057074</a>. The original public-key encryption construction used as background for ballot encryption.</li>
+       <li><strong>SHA-2 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The defining SHA-256 and SHA-512 function specification for the hash component.</li>
+       <li><strong>Chaum–Pedersen proof foundation.</strong> David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993. <a href="https://doi.org/10.1007/3-540-48071-4_7" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48071-4_7</a>. Original Chaum–Pedersen proof foundation for the ballot and decryption verification layers. The disjunctive ballot proof additionally uses an OR composition and a separately specified non-interactive transcript.</li>
++      <li><strong>OR-proof construction.</strong> Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. CRYPTO ’94, LNCS 839, pp. 174–187, 1994. <a href="https://doi.org/10.1007/3-540-48658-5_19" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48658-5_19</a>. Shows how a prover can prove she knows the solution to some of several problem instances without revealing which; this OR composition is what lets the 0/1 proof in Cast a ballot show that a ballot encrypts 0 or 1 without saying which.</li>
+       <li><strong>Verifiable homomorphic election construction.</strong> Ronald Cramer, Rosario Gennaro, Berry Schoenmakers. A Secure and Optimally Efficient Multi-Authority Election Scheme. EUROCRYPT ’97, LNCS 1233, pp. 103–118, 1997. <a href="https://doi.org/10.1007/3-540-69053-0_9" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-69053-0_9</a>. Foundational homomorphic election construction combining encrypted votes with validity proofs. Read it as the multi-authority extension and construction context; this lab uses a single trustee and does not implement the complete published scheme.</li>
++      <li><strong>Survey of end-to-end verifiable voting.</strong> Peter Y. A. Ryan, Steve Schneider, Vanessa Teague. End-to-End Verifiability in Voting Systems, from Theory to Practice. IEEE Security &amp; Privacy 13(3), pp. 59–62, 2015. <a href="https://doi.org/10.1109/msp.2015.54" target="_blank" rel="noopener noreferrer">doi:10.1109/msp.2015.54</a>. A short overview of end-to-end verifiability, in which voters audit what the system publishes instead of trusting that it behaved correctly, and of its use in real elections; background for the three checks of Why verifiable.</li>
++      <li><strong>Clash attack.</strong> Ralf Küsters, Tomasz Truderung, Andreas Vogt. Clash Attacks on the Verifiability of E-Voting Systems. IEEE Symposium on Security and Privacy, pp. 395–409, 2012. <a href="https://doi.org/10.1109/SP.2012.32" target="_blank" rel="noopener noreferrer">doi:10.1109/SP.2012.32</a>. Voting machines give different voters the same receipt, so the authorities can replace the spare ballots without being detected; the paper applies it to a Helios variant, and it is the attack of the Clash attack exhibit and of the lab&#39;s negative claim.</li>
++      <li><strong>Weak Fiat–Shamir attack on Helios.</strong> David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. ASIACRYPT 2012, LNCS 7658, pp. 626–643, 2012. <a href="https://doi.org/10.1007/978-3-642-34961-4_38" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-34961-4_38</a>. Shows what goes wrong in Helios when the Fiat–Shamir hash leaves out the statement being proved; its §3 is the forgery of the Weak Fiat–Shamir exhibit, and its Appendix B is the 0/1 proof this lab transcribes for Cast a ballot.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 7bed48a..b8789f7 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -23,6 +23,14 @@
+     "checkedUtc": "2026-12-22",
+     "note": "Original Chaum–Pedersen proof foundation for the ballot and decryption verification layers. The disjunctive ballot proof additionally uses an OR composition and a separately specified non-interactive transcript."
+   },
++  {
++    "label": "OR-proof construction",
++    "citation": "Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. CRYPTO ’94, LNCS 839, pp. 174–187, 1994.",
++    "doi": "10.1007/3-540-48658-5_19",
++    "catalogId": "CL14904",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows how a prover can prove she knows the solution to some of several problem instances without revealing which; this OR composition is what lets the 0/1 proof in Cast a ballot show that a ballot encrypts 0 or 1 without saying which."
++  },
+   {
+     "label": "Verifiable homomorphic election construction",
+     "citation": "Ronald Cramer, Rosario Gennaro, Berry Schoenmakers. A Secure and Optimally Efficient Multi-Authority Election Scheme. EUROCRYPT ’97, LNCS 1233, pp. 103–118, 1997.",
+@@ -30,5 +38,29 @@
+     "catalogId": "CL19783",
+     "checkedUtc": "2026-12-22",
+     "note": "Foundational homomorphic election construction combining encrypted votes with validity proofs. Read it as the multi-authority extension and construction context; this lab uses a single trustee and does not implement the complete published scheme."
++  },
++  {
++    "label": "Survey of end-to-end verifiable voting",
++    "citation": "Peter Y. A. Ryan, Steve Schneider, Vanessa Teague. End-to-End Verifiability in Voting Systems, from Theory to Practice. IEEE Security & Privacy 13(3), pp. 59–62, 2015.",
++    "doi": "10.1109/msp.2015.54",
++    "catalogId": "CL30758",
++    "checkedUtc": "2026-12-23",
++    "note": "A short overview of end-to-end verifiability, in which voters audit what the system publishes instead of trusting that it behaved correctly, and of its use in real elections; background for the three checks of Why verifiable."
++  },
++  {
++    "label": "Clash attack",
++    "citation": "Ralf Küsters, Tomasz Truderung, Andreas Vogt. Clash Attacks on the Verifiability of E-Voting Systems. IEEE Symposium on Security and Privacy, pp. 395–409, 2012.",
++    "doi": "10.1109/SP.2012.32",
++    "catalogId": "EP2012-0116",
++    "checkedUtc": "2026-12-23",
++    "note": "Voting machines give different voters the same receipt, so the authorities can replace the spare ballots without being detected; the paper applies it to a Helios variant, and it is the attack of the Clash attack exhibit and of the lab's negative claim."
++  },
++  {
++    "label": "Weak Fiat–Shamir attack on Helios",
++    "citation": "David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. ASIACRYPT 2012, LNCS 7658, pp. 626–643, 2012.",
++    "doi": "10.1007/978-3-642-34961-4_38",
++    "catalogId": "EP2016-0771",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows what goes wrong in Helios when the Fiat–Shamir hash leaves out the statement being proved; its §3 is the forgery of the Weak Fiat–Shamir exhibit, and its Appendix B is the 0/1 proof this lab transcribes for Cast a ballot."
+   }
+ ]
+-- 
+2.43.0
+
+
+From 2376b6ce94082472e85c715c70a24960d1fea3c8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:51:37 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: top bar as before; the hero takes the model's rule under it, its
+sub-line and "Why it matters" label in the text-safe accent and an 8%
+accent why-box (one copy of the hero CSS). This lab has no Challenge, so
+no callout. The seven tabs become the exhibit strip, 01 Why verifiable to
+07 Scope & sources: one row of equal cells on a desktop, two columns on a
+phone. Tab semantics, the tab-*/panel-* ids, data-panel and the .tab-btn
+class main.ts and the gate select are kept; the numbers are aria-hidden,
+so each tab is named by its title. A click now scrolls the panel's top to
+just under the top bar (scroll-margin-top on .panel). Cell lines are real
+top and left borders in --control-border (3.59:1 on the page, 3.28:1 on a
+cell), because e2e/nontext.ts measures borders, not box-shadow; the hover
+tint is 4% accent so the line beside a hovered cell stays at 3.10:1. The
+old tab CSS is removed.
+
+Bottom: Further reading, Related demos and a verse-only footer follow
+<main> inside #app, the page's column, so all three have the exhibits'
+edges; the shared CSS for them replaces the old footer and reading rules
+(the old reading box was 2rem narrower than the column). The six related
+links from the old footer move to src/related.json unchanged. In the
+README the Related Demos section becomes the generated block after
+Further reading and the verse moves to the last line.
+
+Reading format: scripts/reading-sync.mjs is now the standard copy, which
+also writes Related demos and the standard intro sentence.
+
+Tests changed: none. The unit and browser tests reach tabs and panels by
+.tab-btn (count 7), #panel-* ids and tab names (/^Audit$/ and the like),
+all kept; none pinned the old footer, tab markup or reading list.
+Checks: npm run reading:check, npm run build, npm test (48 passed) and
+align.cjs (ok at 1280 and 380).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                |  29 ++++---
+ index.html               |  49 ++++++-----
+ scripts/reading-sync.mjs |  82 ++++++++++++++-----
+ src/main.ts              |   8 +-
+ src/related.json         |   8 ++
+ src/style.css            | 170 ++++++++++++++++++++++-----------------
+ 6 files changed, 219 insertions(+), 127 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index dd3489e..8185bba 100644
+--- a/README.md
++++ b/README.md
+@@ -66,14 +66,6 @@ npm run test:e2e:all # accessibility gate + claims suite (Playwright, builds fir
+ npm run test:mutations
+ ```
+ 
+-## Related Demos
+-
+-- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — its Election Tally exhibit covers 0/1-proof ballots, a threshold-decrypted tally and receipt-freeness.
+-- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) — ElGamal and its homomorphism.
+-- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) — zero-knowledge proofs.
+-- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) — commitments.
+-- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) and [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/) — private sums by secret sharing.
+-
+ ## Build & Verify
+ 
+ - **Unit tests (Vitest): 48 tests**, including:
+@@ -129,12 +121,12 @@ Coercion resistance (see Selene), mixnets (marked as an extension point, not bui
+ 
+ *One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+ 
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **ElGamal construction.** T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. [doi:10.1109/TIT.1985.1057074](https://doi.org/10.1109/TIT.1985.1057074). The original public-key encryption construction used as background for ballot encryption.
+ - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
+ - **Chaum–Pedersen proof foundation.** David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993. [doi:10.1007/3-540-48071-4_7](https://doi.org/10.1007/3-540-48071-4_7). Original Chaum–Pedersen proof foundation for the ballot and decryption verification layers. The disjunctive ballot proof additionally uses an OR composition and a separately specified non-interactive transcript.
+@@ -147,3 +139,20 @@ Coercion resistance (see Selene), mixnets (marked as an extension point, not bui
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
++- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
++- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
++- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
++- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
++- [Proof Tally](https://systemslibrarian.github.io/crypto-lab-proof-tally/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/index.html b/index.html
+index 4831471..ae6692e 100644
+--- a/index.html
++++ b/index.html
+@@ -175,15 +175,15 @@
+         </aside>
+       </div>
+ 
+-      <nav class="tabs" aria-label="Exhibits">
+-        <div class="tab-list" role="tablist" aria-label="Verifiable Ballot exhibits">
+-          <button class="tab-btn" role="tab" id="tab-intro" aria-selected="true" aria-controls="panel-intro" data-panel="intro">Why verifiable</button>
+-          <button class="tab-btn" role="tab" id="tab-cast" aria-selected="false" aria-controls="panel-cast" data-panel="cast" tabindex="-1">Cast a ballot</button>
+-          <button class="tab-btn" role="tab" id="tab-board" aria-selected="false" aria-controls="panel-board" data-panel="board" tabindex="-1">Board &amp; tally</button>
+-          <button class="tab-btn" role="tab" id="tab-audit" aria-selected="false" aria-controls="panel-audit" data-panel="audit" tabindex="-1">Audit</button>
+-          <button class="tab-btn" role="tab" id="tab-clash" aria-selected="false" aria-controls="panel-clash" data-panel="clash" tabindex="-1">Clash attack</button>
+-          <button class="tab-btn" role="tab" id="tab-weakfs" aria-selected="false" aria-controls="panel-weakfs" data-panel="weakfs" tabindex="-1">Weak Fiat–Shamir</button>
+-          <button class="tab-btn" role="tab" id="tab-scope" aria-selected="false" aria-controls="panel-scope" data-panel="scope" tabindex="-1">Scope &amp; sources</button>
++      <nav aria-label="Exhibits">
++        <div class="exhibit-strip" role="tablist" aria-label="Verifiable Ballot exhibits">
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-intro" aria-selected="true" aria-controls="panel-intro" data-panel="intro"><span class="exhibit-strip-num" aria-hidden="true">01</span> Why verifiable</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-cast" aria-selected="false" aria-controls="panel-cast" data-panel="cast" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Cast a ballot</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-board" aria-selected="false" aria-controls="panel-board" data-panel="board" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Board &amp; tally</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-audit" aria-selected="false" aria-controls="panel-audit" data-panel="audit" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Audit</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-clash" aria-selected="false" aria-controls="panel-clash" data-panel="clash" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Clash attack</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-weakfs" aria-selected="false" aria-controls="panel-weakfs" data-panel="weakfs" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> Weak Fiat–Shamir</button>
++          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-scope" aria-selected="false" aria-controls="panel-scope" data-panel="scope" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">07</span> Scope &amp; sources</button>
+         </div>
+       </nav>
+ 
+@@ -201,8 +201,8 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
+       <li><strong>ElGamal construction.</strong> T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. <a href="https://doi.org/10.1109/TIT.1985.1057074" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.1985.1057074</a>. The original public-key encryption construction used as background for ballot encryption.</li>
+       <li><strong>SHA-2 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The defining SHA-256 and SHA-512 function specification for the hash component.</li>
+       <li><strong>Chaum–Pedersen proof foundation.</strong> David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993. <a href="https://doi.org/10.1007/3-540-48071-4_7" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48071-4_7</a>. Original Chaum–Pedersen proof foundation for the ballot and decryption verification layers. The disjunctive ballot proof additionally uses an OR composition and a separately specified non-interactive transcript.</li>
+@@ -216,16 +216,23 @@
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+-<footer class="scripture-footer">
+-        <p class="footer-links">
+-          Related demos:
+-          <a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/" target="_blank" rel="noopener noreferrer">crypto-lab-threshold-decrypt</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/" target="_blank" rel="noopener noreferrer">crypto-lab-elgamal-plain</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/" target="_blank" rel="noopener noreferrer">crypto-lab-zk-proof-lab</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-commit-gate</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/" target="_blank" rel="noopener noreferrer">crypto-lab-silent-tally</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-proof-tally/" target="_blank" rel="noopener noreferrer">crypto-lab-proof-tally</a>
+-        </p>
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">Threshold Decrypt</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/">ZK Proof Lab</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-commit-gate/">Commit Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-proof-tally/">Proof Tally</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
++      <footer class="scripture-footer">
+         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+       </footer>
+     </div>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index bdbda30..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index c635398..eec5b36 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -45,7 +45,13 @@ function selectTab(key: PanelKey): void {
+ function wireTabs(): void {
+   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
+   tabs.forEach((tab, i) => {
+-    tab.addEventListener('click', () => selectTab(tab.dataset.panel as PanelKey));
++    tab.addEventListener('click', () => {
++      const key = tab.dataset.panel as PanelKey;
++      selectTab(key);
++      // Bring the panel's top to just under the sticky top bar (.panel has the
++      // scroll-margin-top that clears it).
++      panelEl(key).scrollIntoView({ block: 'start' });
++    });
+     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA pattern).
+     tab.addEventListener('keydown', (e) => {
+       let next = -1;
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..4ffff57
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,8 @@
++[
++  { "id": "threshold-decrypt", "title": "Threshold Decrypt" },
++  { "id": "elgamal-plain", "title": "ElGamal Plain" },
++  { "id": "zk-proof-lab", "title": "ZK Proof Lab" },
++  { "id": "commit-gate", "title": "Commit Gate" },
++  { "id": "silent-tally", "title": "Silent Tally" },
++  { "id": "proof-tally", "title": "Proof Tally" }
++]
+diff --git a/src/style.css b/src/style.css
+index 42c7dbf..e614061 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -56,66 +56,79 @@ body {
+   outline-offset: 2px;
+ }
+ 
+-/* ---------- hero (this lab owns it; fleet-consistent by review) ---------- */
+-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
++/* ---------- hero (this lab owns it; the shared layout's look, after Hidden Bit) ---------- */
++.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border);}
+ .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
+ .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
+-.cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
++.cl-hero-sub{margin:.4rem 0 0;color:var(--accent-text);font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;}
+ .cl-hero-desc{margin:.55rem 0 0;font-size:1rem;line-height:1.5;color:var(--text-dim);max-width:60ch;}
+-.cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 6%,transparent);}
+-.cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;}
+-.cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
+-@media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}}
+-/* Overflow fix (also patch the managed source): the mobile hero-main keeps a
+-   20rem min-width that exceeds a 320px viewport, and hero-why's width:100% plus
+-   padding overflows under content-box sizing. Let both shrink to their column. */
+-.cl-hero-why{box-sizing:border-box;}
+-@media (max-width:640px){.cl-hero-main {min-width:0; flex-basis: auto;}}
+-.cl-hero-sub { color: var(--accent-text); opacity: 1; }
+ .cl-hero-desc code { background: var(--surface-2); padding: 0.05em 0.35em; border-radius: 5px; }
+-.cl-hero-why-label { color: var(--accent-text); }
+-
+-/* ---------- tabs ---------- */
+-.tabs { margin: 0.5rem 0 1.25rem; }
+-.tab-list {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.4rem;
+-  border-bottom: 1px solid var(--border);
+-  padding-bottom: 0.5rem;
++/* border-box: width:100% plus padding would overflow a phone column otherwise. */
++.cl-hero-why{box-sizing:border-box;flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border);border-radius:8px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 8%,var(--surface));}
++.cl-hero-why-label{display:block;color:var(--accent-text);font-size:.68rem;font-weight:700;letter-spacing:.14em;}
++.cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
++/* On a phone the two halves stack; hero-main drops its 20rem floor so it fits a 320px viewport. */
++@media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-main{min-width:0;flex-basis:auto;}.cl-hero-why{flex-basis:auto;width:100%;}}
++
++/* ---------- exhibit strip (the seven tabs) ---------- */
++/* The shared strip. --strip-line is the cell boundary, mapped to this lab's
++   --control-border: 3.59:1 on the page and 3.28:1 on a cell. The cell lines
++   are real top and left borders rather than the shared sheet's inset
++   box-shadow, because e2e/nontext.ts measures a tab's borders and fill, not
++   its shadow; the list draws the right and bottom edge. A tab's left line is
++   measured against the cell beside it, so the hover tint stays at 4% accent:
++   at the shared 8% the line next to a hovered cell would fall to 2.90:1. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-.tab-btn {
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-top: 1px solid var(--strip-line);
++  border-left: 1px solid var(--strip-line);
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  background: var(--surface);
++  color: var(--text);
+   font: inherit;
+-  font-size: 0.9rem;
+-  font-weight: 600;
+-  color: var(--text-dim);
+-  background: transparent;
+-  border: 1px solid transparent;
+-  border-radius: var(--radius);
+-  padding: 0.45rem 0.8rem;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
+   cursor: pointer;
+ }
+-/* The hover fill needs an edge of its own: hover persists after a click, and
+-   --surface-2 alone measures 1.19:1 dark / 1.07:1 light against the page — a
+-   control whose only painted delineator dissolves the moment it paints one
+-   (SC 1.4.11). --control-border clears 3:1 on the page in both themes. The
+-   later .tab-btn.active rule still wins for the selected tab. */
+-.tab-btn:hover { color: var(--text); background: var(--surface-2); border-color: var(--control-border); }
+-.tab-btn.active {
+-  color: var(--accent-ink);
+-  background: var(--accent);
+-  /* The ACTIVE tab painted its border the same colour as its accent fill, so it
+-     had no boundary of its own (1:1) and its only delineator was the fill against
+-     the page — 2.18:1 in light. This is the control that tells a reader which tab
+-     is open, so it is the one that most needs to be distinguishable.
+-     `--accent` cannot be darkened to fix it: the comment beside it says it is
+-     "also read by the shared header". `--accent-ink` is already defined as the
+-     colour that is readable ON this fill (7.76:1), so it is the natural edge. */
+-  border-color: var(--accent-ink);
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
++/* #app's focus ring sits 2px outside; the list clips that, so the strip's ring is drawn inside the cell. */
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-text); }
++@media (max-width: 760px) {
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+ 
+ /* ---------- panels ---------- */
+-.panel { animation: fade 0.2s ease; }
++/* A tab click scrolls its panel's top to just under the sticky top bar. */
++.panel { animation: fade 0.2s ease; scroll-margin-top: 5rem; }
+ .panel-intro h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
+ .panel-intro p { color: var(--text-dim); margin: 0 0 0.6rem; max-width: 68ch; }
+ 
+@@ -303,16 +316,40 @@ body {
+ .tamper { margin-top: 0.3rem; display: grid; gap: 0.5rem; }
+ .tamper-out { display: grid; gap: 0.4rem; }
+ 
+-/* ---------- footer ---------- */
+-.scripture-footer {
+-  margin-top: 2.5rem;
+-  padding-top: 1.2rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-dim);
+-  font-size: 0.85rem;
++/* ---------- end of the page: Further reading, Related demos, verse ---------- */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
++}
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++/* #app prefix: the page-wide `#app a` underline would otherwise win over the pill. */
++#app .related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-text);
++  text-decoration: none;
++}
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+-.scripture-footer p { margin: 0.4rem 0; }
+-.footer-links a { color: var(--accent-text); }
+ 
+ /* ---------- selects: appearance none + a drawn chevron ---------- */
+ .select-wrap { position: relative; width: fit-content; max-width: 100%; }
+@@ -434,20 +471,3 @@ legend { font-weight: 600; font-size: 0.9rem; }
+ .control { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+ .select { max-width: 100%; }
+ @media (max-width: 640px) { .sig-pair { grid-template-columns: minmax(0, 1fr); } .threat-list { grid-template-columns: minmax(0, 1fr); } }
+-
+-#further-reading, #further-reading * { box-sizing: border-box; }
+-#further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
+-  border: 1px solid var(--border);
+-  border-radius: 12px;
+-  background: var(--surface);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+-}
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+-- 
+2.43.0
+

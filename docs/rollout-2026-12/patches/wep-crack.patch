@@ -1,0 +1,1193 @@
+From 897324148f9170483e163708fa8d2f390c2b199f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 11:50:41 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: DOI, title, year, first
+author; notes kept to the abstract, or to the title and the lab's own
+account where OpenAlex has no abstract):
+- 10.1145/381677.381695: Borisov, Goldberg, Wagner, the first analysis
+  of WEP (MobiCom 2001), the message modification of Exhibit 4 and the
+  Challenge.
+- 10.1007/3-540-45537-X_1: Fluhrer, Mantin, Shamir, weaknesses in the
+  RC4 key schedule (SAC 2001), the FMS attack the lab names and does not
+  implement.
+- 10.1007/s10623-008-9206-6: Klein, attacks on RC4 (DCC 2008), the
+  correlation that PTW extends to sums of key bytes.
+- 10.1007/978-3-540-77535-5_14: Tews, Weinmann, Pyshkin, PTW (WISA
+  2007), the key recovery that Exhibit 5 runs.
+- 10.1007/978-3-662-43933-3_9: Sepehrdad, Susil, Vaudenay, Vuagnoux,
+  passive WEP key recovery (FSE 2013), the later attack without
+  re-injected ARP traffic.
+- 10.1007/3-540-45473-X_13: Mantin, Shamir, broadcast RC4 (FSE 2001),
+  the second-byte bias of Exhibit 1 and Exhibit 6.
+- No DOI: AlFardan, Bernstein, Paterson, Poettering, Schuldt, RC4 in TLS
+  (USENIX Security 2013, catalog CL1686), the recovery that Exhibit 6
+  runs; linked to the USENIX paper page, as the page already does.
+
+No entry removed; RFC 6229 stays. docs/doi-verification.json gains one
+record per new DOI, with OpenAlex as the metadata source; the Klein
+record notes the catalog year 2006 beside the 2008 article, and the PTW
+record notes that the catalog row is the ePrint version.
+
+Reading format: scripts/reading-sync.mjs is now the byte-identical
+standard copy (standard intro sentence, Related demos). New
+src/related.json keeps the five labs of the README's Related Demos
+(OTP Vault, ChaCha20 Stream, Nonce Guard, AES Modes, Padding Oracle);
+that section became the generated block after Further reading. Both
+blocks were regenerated with npm run reading:write.
+
+Tests run: npm run reading:check; npm test (170 Vitest in 11 files,
+12 Python); npm run build. No test changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  38 +++++++------
+ docs/doi-verification.json | 112 +++++++++++++++++++++++++++++++++++++
+ index.html                 |  25 ++++++++-
+ scripts/reading-sync.mjs   |  82 ++++++++++++++++++++-------
+ src/reading.json           |  59 +++++++++++++++++++
+ src/related.json           |   7 +++
+ 6 files changed, 284 insertions(+), 39 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 7be4630..453fdb2 100644
+--- a/README.md
++++ b/README.md
+@@ -358,23 +358,6 @@ PTW run itself is typically 70–700 ms when it succeeds and is bounded by a
+ 200,000-candidate and 30-second budget when it does not. The attack runs in a
+ dedicated worker with progress and cancellation, so the page stays responsive.
+ 
+-## Related Demos
+-
+-- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) — the
+-  two-time-pad reasoning behind panel 3, and crib assumptions, on a keystream
+-  that is a deliberate stand-in rather than a real cipher.
+-- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
+-  — nonce reuse with a real modern stream cipher.
+-- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) —
+-  AES-GCM nonce misuse, including GHASH authentication-key recovery, which is
+-  why keystream reuse is not only ever a plaintext problem.
+-- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — the
+-  authenticated-encryption lesson, and which AES modes do *not* provide
+-  integrity.
+-- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
+-  — another concrete attack on a protocol's *use* of cryptography rather than on
+-  its cipher.
+-
+ ## Primary Sources
+ 
+ - **[R1]** Strombergson and Josefsson, [RFC 6229: Test Vectors for the Stream
+@@ -411,8 +394,29 @@ dedicated worker with progress and cancellation, so the page stays responsive.
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **RC4 interoperability reference.** J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011. [doi:10.17487/RFC6229](https://doi.org/10.17487/RFC6229). The published RC4 test-vector reference for identifying cipher input/output conventions; an Informational RFC.
++- **First analysis of WEP's failures.** Nikita Borisov, Ian Goldberg, David Wagner. Intercepting Mobile Communications: The Insecurity of 802.11. Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom 2001), ACM, 2001, pp. 180–189. [doi:10.1145/381677.381695](https://doi.org/10.1145/381677.381695). Finds serious flaws in WEP that come from misapplied cryptographic primitives and turns them into practical attacks, among them the message modification that Exhibit 4 and the Challenge carry out: flip bits of the ciphertext and repair the encrypted CRC-32 ICV without the key.
++- **Key-schedule weaknesses of RC4 (FMS).** Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24. [doi:10.1007/3-540-45537-X_1](https://doi.org/10.1007/3-540-45537-X_1). Weaknesses in RC4's key schedule, and an attack that uses them to recover the secret key when a known IV is joined to it, as WEP does: the FMS attack, which this lab names as a possible extension and does not implement.
++- **Klein's correlation for RC4 key bytes.** Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286. [doi:10.1007/s10623-008-9206-6](https://doi.org/10.1007/s10623-008-9206-6). Klein's attack gives an approximation for one RC4 key byte; PTW rewrites it as an estimate for sums of key bytes, so that each sum can be voted on independently, and those sums are what Exhibit 5's vote tables count.
++- **PTW key recovery (Exhibit 5).** Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202. [doi:10.1007/978-3-540-77535-5_14](https://doi.org/10.1007/978-3-540-77535-5_14). An active attack that recovers a 104-bit WEP key from fewer than 40,000 frames in half of all cases and from 85,000 in 95%, more than ten times fewer frames than earlier key-recovery attacks; Exhibit 5 runs it on locally generated traffic and states where it departs from the paper.
++- **Passive WEP key recovery.** Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178. [doi:10.1007/978-3-662-43933-3_9](https://doi.org/10.1007/978-3-662-43933-3_9). A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects.
++- **RC4 second-byte bias and broadcast attack.** Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164. [doi:10.1007/3-540-45473-X_13](https://doi.org/10.1007/3-540-45473-X_13). The bias that makes RC4's second output byte zero about twice as often as chance, used to recover a plaintext that is sent under many different keys: the bias that Exhibit 1 measures and that Exhibit 6 exploits.
++- **RC4 biases against TLS (Exhibit 6).** Nadhem J. AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt. On the Security of RC4 in TLS. 22nd USENIX Security Symposium (USENIX Security 2013), USENIX Association, 2013, pp. 305–320. [USENIX Security 2013 paper page](https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan). Ciphertext-only plaintext-recovery attacks on TLS with RC4, built on statistical biases in RC4's keystream; Exhibit 6 runs their single-byte-bias recovery (Algorithm 4) over a bias table measured offline, and its TLS mode shows why the second-byte bias is out of reach in TLS.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
++- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
++- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
++- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
++- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 3b6c43b..3174cb0 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -23,6 +23,118 @@
+       "catalogRowAtCheck": null,
+       "citation": "J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011.",
+       "catalogSearchNote": "No matching row returned by bounded searches of the DOI and defining title across all catalog rows. Publisher metadata is verified; catalog identity remains unresolved."
++    },
++    {
++      "doi": "10.1145/381677.381695",
++      "title": "Intercepting mobile communications: the insecurity of 802.11",
++      "authors": [
++        "Nikita Borisov",
++        "Ian Goldberg",
++        "David A. Wagner"
++      ],
++      "year": 2001,
++      "publisher": "Association for Computing Machinery",
++      "venue": "MobiCom 2001",
++      "pages": "180-189",
++      "catalogId": null,
++      "catalogMatch": "Not in the Master Catalog: bounded searches by title and by first author found no row; the DOI, title, year and authors are checked against OpenAlex. The Challenge card already links this DOI.",
++      "abstractSource": "OpenAlex record for this DOI.",
++      "citation": "Nikita Borisov, Ian Goldberg, David Wagner. Intercepting Mobile Communications: The Insecurity of 802.11. Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom 2001), ACM, 2001, pp. 180–189.",
++      "checkedUtc": "2026-12-23T11:49:52+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/381677.381695"
++    },
++    {
++      "doi": "10.1007/3-540-45537-X_1",
++      "title": "Weaknesses in the Key Scheduling Algorithm of RC4",
++      "authors": [
++        "Scott R. Fluhrer",
++        "Itsik Mantin",
++        "Adi Shamir"
++      ],
++      "year": 2001,
++      "publisher": "Springer",
++      "venue": "Selected Areas in Cryptography – SAC 2001",
++      "pages": "1-24",
++      "catalogId": "CL22429",
++      "catalogMatch": "Exact catalog DOI, title, year and first author.",
++      "abstractSource": "OpenAlex has no abstract for this record; the note keeps to the title and to the lab's own description of FMS.",
++      "citation": "Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24.",
++      "checkedUtc": "2026-12-23T11:49:52+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45537-X_1"
++    },
++    {
++      "doi": "10.1007/s10623-008-9206-6",
++      "title": "Attacks on the RC4 stream cipher",
++      "authors": [
++        "Andreas Klein"
++      ],
++      "year": 2008,
++      "publisher": "Springer Nature",
++      "venue": "Designs, Codes and Cryptography 48(3)",
++      "pages": "269-286",
++      "catalogId": "CL23712",
++      "catalogMatch": "Exact catalog DOI, title and first author; catalog year 2006 is the year the work first appeared, the DOI is the 2008 journal article.",
++      "abstractSource": "OpenAlex has no abstract for this record; the note keeps to the title and to the PTW panel's own account of Klein's attack.",
++      "citation": "Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286.",
++      "checkedUtc": "2026-12-23T11:49:52+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-008-9206-6"
++    },
++    {
++      "doi": "10.1007/978-3-540-77535-5_14",
++      "title": "Breaking 104 Bit WEP in Less Than 60 Seconds",
++      "authors": [
++        "Erik Tews",
++        "Ralf-Philipp Weinmann",
++        "Andrei Pyshkin"
++      ],
++      "year": 2007,
++      "publisher": "Springer",
++      "venue": "Information Security Applications – WISA 2007",
++      "pages": "188-202",
++      "catalogId": "CL281",
++      "catalogMatch": "Catalog CL281 records the IACR ePrint 2007/120 version with the same title, year and first author and no DOI; the DOI is the published WISA 2007 chapter.",
++      "abstractSource": "OpenAlex W3029156040 (the ePrint 2007/120 record); the chapter record has no abstract.",
++      "citation": "Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202.",
++      "checkedUtc": "2026-12-23T11:49:52+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-77535-5_14"
++    },
++    {
++      "doi": "10.1007/978-3-662-43933-3_9",
++      "title": "Smashing WEP in a Passive Attack",
++      "authors": [
++        "Pouyan Sepehrdad",
++        "Petr Sušil",
++        "Serge Vaudenay",
++        "Martin Vuagnoux"
++      ],
++      "year": 2014,
++      "publisher": "Springer",
++      "venue": "Fast Software Encryption – FSE 2013",
++      "pages": "155-178",
++      "catalogId": "CL23272",
++      "catalogMatch": "Exact catalog DOI, title, year and first author.",
++      "abstractSource": "OpenAlex has no abstract for this record; the note keeps to the title and to the abstract of the authors' full version, Tornado Attack on RC4 with Applications to WEP & WPA (OpenAlex, EPFL Infoscience record), which describes passive-only attacks on WEP from eavesdropped packets.",
++      "citation": "Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178.",
++      "checkedUtc": "2026-12-23T11:49:52+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-43933-3_9"
++    },
++    {
++      "doi": "10.1007/3-540-45473-X_13",
++      "title": "A Practical Attack on Broadcast RC4",
++      "authors": [
++        "Itsik Mantin",
++        "Adi Shamir"
++      ],
++      "year": 2002,
++      "publisher": "Springer",
++      "venue": "Fast Software Encryption – FSE 2001",
++      "pages": "152-164",
++      "catalogId": "CL22427",
++      "catalogMatch": "Exact catalog DOI, title, year and first author.",
++      "abstractSource": "OpenAlex has no abstract for this record; the note keeps to the title and to the bias that Exhibit 1 measures.",
++      "citation": "Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164.",
++      "checkedUtc": "2026-12-23T11:49:52+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45473-X_13"
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index ffe4024..1a37458 100644
+--- a/index.html
++++ b/index.html
+@@ -151,13 +151,34 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
+       <li><strong>RC4 interoperability reference.</strong> J. Strombergson, S. Josefsson. Test Vectors for the Stream Cipher RC4. RFC 6229, 2011. <a href="https://doi.org/10.17487/RFC6229" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6229</a>. The published RC4 test-vector reference for identifying cipher input/output conventions; an Informational RFC.</li>
++      <li><strong>First analysis of WEP&#39;s failures.</strong> Nikita Borisov, Ian Goldberg, David Wagner. Intercepting Mobile Communications: The Insecurity of 802.11. Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom 2001), ACM, 2001, pp. 180–189. <a href="https://doi.org/10.1145/381677.381695" target="_blank" rel="noopener noreferrer">doi:10.1145/381677.381695</a>. Finds serious flaws in WEP that come from misapplied cryptographic primitives and turns them into practical attacks, among them the message modification that Exhibit 4 and the Challenge carry out: flip bits of the ciphertext and repair the encrypted CRC-32 ICV without the key.</li>
++      <li><strong>Key-schedule weaknesses of RC4 (FMS).</strong> Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24. <a href="https://doi.org/10.1007/3-540-45537-X_1" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45537-X_1</a>. Weaknesses in RC4&#39;s key schedule, and an attack that uses them to recover the secret key when a known IV is joined to it, as WEP does: the FMS attack, which this lab names as a possible extension and does not implement.</li>
++      <li><strong>Klein&#39;s correlation for RC4 key bytes.</strong> Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286. <a href="https://doi.org/10.1007/s10623-008-9206-6" target="_blank" rel="noopener noreferrer">doi:10.1007/s10623-008-9206-6</a>. Klein&#39;s attack gives an approximation for one RC4 key byte; PTW rewrites it as an estimate for sums of key bytes, so that each sum can be voted on independently, and those sums are what Exhibit 5&#39;s vote tables count.</li>
++      <li><strong>PTW key recovery (Exhibit 5).</strong> Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202. <a href="https://doi.org/10.1007/978-3-540-77535-5_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-77535-5_14</a>. An active attack that recovers a 104-bit WEP key from fewer than 40,000 frames in half of all cases and from 85,000 in 95%, more than ten times fewer frames than earlier key-recovery attacks; Exhibit 5 runs it on locally generated traffic and states where it departs from the paper.</li>
++      <li><strong>Passive WEP key recovery.</strong> Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178. <a href="https://doi.org/10.1007/978-3-662-43933-3_9" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-43933-3_9</a>. A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects.</li>
++      <li><strong>RC4 second-byte bias and broadcast attack.</strong> Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164. <a href="https://doi.org/10.1007/3-540-45473-X_13" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45473-X_13</a>. The bias that makes RC4&#39;s second output byte zero about twice as often as chance, used to recover a plaintext that is sent under many different keys: the bias that Exhibit 1 measures and that Exhibit 6 exploits.</li>
++      <li><strong>RC4 biases against TLS (Exhibit 6).</strong> Nadhem J. AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt. On the Security of RC4 in TLS. 22nd USENIX Security Symposium (USENIX Security 2013), USENIX Association, 2013, pp. 305–320. <a href="https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan" target="_blank" rel="noopener noreferrer">USENIX Security 2013 paper page</a>. Ciphertext-only plaintext-recovery attacks on TLS with RC4, built on statistical biases in RC4&#39;s keystream; Exhibit 6 runs their single-byte-bias recovery (Algorithm 4) over a bias table measured offline, and its TLS mode shows why the second-byte bias is out of reach in TLS.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">Padding Oracle</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index bdbda30..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 3814d70..081da50 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -6,5 +6,64 @@
+     "checkedUtc": "2026-12-21",
+     "label": "RC4 interoperability reference",
+     "note": "The published RC4 test-vector reference for identifying cipher input/output conventions; an Informational RFC."
++  },
++  {
++    "label": "First analysis of WEP's failures",
++    "citation": "Nikita Borisov, Ian Goldberg, David Wagner. Intercepting Mobile Communications: The Insecurity of 802.11. Proceedings of the 7th Annual International Conference on Mobile Computing and Networking (MobiCom 2001), ACM, 2001, pp. 180–189.",
++    "doi": "10.1145/381677.381695",
++    "catalogId": null,
++    "checkedUtc": "2026-12-23",
++    "note": "Finds serious flaws in WEP that come from misapplied cryptographic primitives and turns them into practical attacks, among them the message modification that Exhibit 4 and the Challenge carry out: flip bits of the ciphertext and repair the encrypted CRC-32 ICV without the key."
++  },
++  {
++    "label": "Key-schedule weaknesses of RC4 (FMS)",
++    "citation": "Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24.",
++    "doi": "10.1007/3-540-45537-X_1",
++    "catalogId": "CL22429",
++    "checkedUtc": "2026-12-23",
++    "note": "Weaknesses in RC4's key schedule, and an attack that uses them to recover the secret key when a known IV is joined to it, as WEP does: the FMS attack, which this lab names as a possible extension and does not implement."
++  },
++  {
++    "label": "Klein's correlation for RC4 key bytes",
++    "citation": "Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286.",
++    "doi": "10.1007/s10623-008-9206-6",
++    "catalogId": "CL23712",
++    "checkedUtc": "2026-12-23",
++    "note": "Klein's attack gives an approximation for one RC4 key byte; PTW rewrites it as an estimate for sums of key bytes, so that each sum can be voted on independently, and those sums are what Exhibit 5's vote tables count."
++  },
++  {
++    "label": "PTW key recovery (Exhibit 5)",
++    "citation": "Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202.",
++    "doi": "10.1007/978-3-540-77535-5_14",
++    "catalogId": "CL281",
++    "checkedUtc": "2026-12-23",
++    "note": "An active attack that recovers a 104-bit WEP key from fewer than 40,000 frames in half of all cases and from 85,000 in 95%, more than ten times fewer frames than earlier key-recovery attacks; Exhibit 5 runs it on locally generated traffic and states where it departs from the paper."
++  },
++  {
++    "label": "Passive WEP key recovery",
++    "citation": "Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178.",
++    "doi": "10.1007/978-3-662-43933-3_9",
++    "catalogId": "CL23272",
++    "checkedUtc": "2026-12-23",
++    "note": "A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects."
++  },
++  {
++    "label": "RC4 second-byte bias and broadcast attack",
++    "citation": "Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164.",
++    "doi": "10.1007/3-540-45473-X_13",
++    "catalogId": "CL22427",
++    "checkedUtc": "2026-12-23",
++    "note": "The bias that makes RC4's second output byte zero about twice as often as chance, used to recover a plaintext that is sent under many different keys: the bias that Exhibit 1 measures and that Exhibit 6 exploits."
++  },
++  {
++    "label": "RC4 biases against TLS (Exhibit 6)",
++    "citation": "Nadhem J. AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt. On the Security of RC4 in TLS. 22nd USENIX Security Symposium (USENIX Security 2013), USENIX Association, 2013, pp. 305–320.",
++    "doi": null,
++    "officialSource": "https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan",
++    "linkLabel": "USENIX Security 2013 paper page",
++    "noDoiReason": "USENIX publishes its Security Symposium papers open access without DOIs; OpenAlex (W1662746580) lists no DOI for this paper and gives USENIX Security 2013, pp. 305–320.",
++    "catalogId": "CL1686",
++    "checkedUtc": "2026-12-23",
++    "note": "Ciphertext-only plaintext-recovery attacks on TLS with RC4, built on statistical biases in RC4's keystream; Exhibit 6 runs their single-byte-bias recovery (Algorithm 4) over a bias table measured offline, and its TLS mode shows why the second-byte bias is out of reach in TLS."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..9adcbd2
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "otp-vault", "title": "OTP Vault" },
++  { "id": "chacha20-stream", "title": "ChaCha20 Stream" },
++  { "id": "nonce-guard", "title": "Nonce Guard" },
++  { "id": "aes-modes", "title": "AES Modes" },
++  { "id": "padding-oracle", "title": "Padding Oracle" }
++]
+-- 
+2.43.0
+
+
+From 7bc410f8a5220e0d30fe81ef30fec2388efd60b6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:02:35 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero follows the shared standard: title, sub-line and
+description on the left at the standard size (the title is capped at
+2.7rem, down from 5.3rem), the Why it matters box beside it, opening with
+its label and text. The small "INTERACTIVE CRYPTOGRAPHY LAB" eyebrow and
+the display line "A working cipher. A broken system." are gone; the two
+hero links, the meta line, the protected-body diagram and the three
+failure rows stay (the diagram and rows now follow the why text). The
+Challenge callout follows the hero. The tab list is now the exhibit
+strip: the seven tabs keep their ids, the .tab-btn class, tab semantics,
+arrow keys, Home and End, and become cells 01 to 06 plus 07 Challenge.
+The number is aria-hidden, so each tab is named by its title; the small
+aria-hidden lesson line under each title is gone. A click also brings the
+panel's top to just under the sticky top bar (lands at 72 px under a
+63 px bar). Cell lines are real top and left borders in
+--control-border (4.06:1 on the page, 3.71:1 on a cell, 3.35:1 on the
+hovered cell, #222232, the accent at 8% over --surface). One row on a
+desktop, two columns on a phone. The old tab CSS is removed.
+
+Bottom: index.html wraps #app, Further reading, Related demos and the
+scripture footer in .page-column, which takes the column rule that sat on
+#app, so the three end blocks share the exhibits' edges (align.cjs:
+32-1248 at 1280 px, 16-364 at 380 px). The footer moved out of the
+TypeScript into index.html after Related demos and holds the verse only;
+it was the only thing in the old footer. The standard CSS for the three
+blocks replaces the old #further-reading and .scripture-footer rules. In
+README.md the suite line and the verse moved to the end, after Related
+demos.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests changed:
+- e2e/experience.spec.ts: three toHaveText('Challenge') checks on the
+  Challenge tab become toHaveAccessibleName('Challenge'). The tab's text
+  is now "07Challenge" because the strip numbers it; its name, which
+  leaves out the aria-hidden number, is still exactly "Challenge".
+- e2e/gate.ts, e2e/nontext.ts, e2e/contrast.ts: comments only, to
+  describe the strip cells, their numbers and the page's four navs. No
+  assertion, oracle or baseline changed; gate.ts still counts seven
+  .tab-btn.
+
+Checks: npm run reading:check (8 entries, 5 labs); npm run build; npm
+test: Python 12 OK, Vitest 168 of 170 with two 5 s timeouts
+(src/rc4/bias.test.ts, src/wep/attack/ptw.test.ts, not touched here)
+under a load average near 48 on 4 cores; all 170 pass with
+--testTimeout=60000. align.cjs prints ok at 1280 and 380. Browser specs
+not run here.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md              |  12 +--
+ e2e/contrast.ts        |   6 +-
+ e2e/experience.spec.ts |   7 +-
+ e2e/gate.ts            |   5 +-
+ e2e/nontext.ts         |  25 +++---
+ index.html             |   6 ++
+ src/main.ts            |  71 ++++++++--------
+ src/style.css          | 182 ++++++++++++++++++++++++++---------------
+ 8 files changed, 184 insertions(+), 130 deletions(-)
+
+diff --git a/README.md b/README.md
+index 453fdb2..04ec983 100644
+--- a/README.md
++++ b/README.md
+@@ -384,12 +384,6 @@ dedicated worker with progress and cancellation, so the page stays responsive.
+ - **[R9]** Mantin and Shamir, [A Practical Attack on Broadcast RC4](https://www.iacr.org/cryptodb/data/paper.php?pubkey=3134), FSE 2001, LNCS 2355, pp. 152–164, doi:10.1007/3-540-45473-X_13. Bibliographic record verified; no paper-specific recovery figures are quoted.
+ - **[R10]** AlFardan, Bernstein, Paterson, Poettering and Schuldt, [On the Security of RC4 in TLS](https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan), USENIX Security 2013, pp. 305–320. Exhibit 6 runs their broadcast single-byte-bias attack (Algorithm 4) over a bias table measured offline; it does not attack a live TLS server.
+ 
+----
+-
+-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -420,3 +414,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in
+ - [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/e2e/contrast.ts b/e2e/contrast.ts
+index e5bcb07..d7472ef 100644
+--- a/e2e/contrast.ts
++++ b/e2e/contrast.ts
+@@ -111,7 +111,7 @@ export interface ContrastFailure {
+  * SEES, and `aria-hidden` changes only what a reader HEARS, so painted text
+  * inside an `aria-hidden` subtree still has to clear its ratio — yet axe skips
+  * it and, by default, so does this walk. What this page hides is its
+- * `.verdict-icon` glyphs (✓ ✗ ⚠ ○) and its `.tab-num` panel numbers, each
++ * `.verdict-icon` glyphs (✓ ✗ ⚠ ○) and its `.exhibit-strip-num` tab numbers, each
+  * painted on the chip fill or tab surface it sits on — the verdicts this lab
+  * exists to show — so `scan()` calls this a second time as
+  * `auditContrast(page, '[aria-hidden="true"], [aria-hidden="true"] *', true)`.
+@@ -632,8 +632,8 @@ export async function auditContrast(
+      * assumed, and there are exactly three kinds. The `.verdict-icon` glyph
+      * inside every verdict chip (the leading check, cross, warning or circle
+      * from `ui/dom.ts`), which duplicates the words beside it but is painted in
+-     * the chip's own ink on the chip's own fill. The `.tab-num` panel number on
+-     * each tab button, painted in `--neutral-text` or `--accent-text` depending
++     * the chip's own ink on the chip's own fill. The `.exhibit-strip-num` number
++     * on each strip cell, painted in `--text-dim` or `--accent-text` depending
+      * on selection. And the shared header's two SVG marks, which carry no
+      * character data at all.
+      *
+diff --git a/e2e/experience.spec.ts b/e2e/experience.spec.ts
+index 914a597..3763876 100644
+--- a/e2e/experience.spec.ts
++++ b/e2e/experience.spec.ts
+@@ -32,7 +32,7 @@ test('keyboard tabs and the walkthrough controls agree on the active exhibit', a
+   await boot(page, 'dark');
+   await page.getByRole('tab', { selected: true }).focus();
+   await page.keyboard.press('ArrowLeft');
+-  await expect(page.getByRole('tab', { selected: true })).toHaveText('Challenge');
++  await expect(page.getByRole('tab', { selected: true })).toHaveAccessibleName('Challenge');
+   await expect(page.getByRole('tab', { selected: true })).toBeFocused();
+   await page.keyboard.press('ArrowLeft');
+   await expect(page.getByRole('tab', { selected: true })).toContainText('Broadcast bias');
+@@ -49,7 +49,8 @@ test('keyboard tabs and the walkthrough controls agree on the active exhibit', a
+ 
+ test('the Challenge is the last tab, and a program in it survives a change of tab', async ({ page }) => {
+   await boot(page, 'dark');
+-  await expect(page.getByRole('tab').last()).toHaveText('Challenge');
++  // The strip numbers the Challenge 07 in an aria-hidden span, so the tab is named by its title alone.
++  await expect(page.getByRole('tab').last()).toHaveAccessibleName('Challenge');
+   await page.getByRole('tab').last().click();
+   await expect(page).toHaveURL(/#challenge$/);
+   await expect(page.locator('#panel-challenge #challenge')).toBeVisible();
+@@ -67,7 +68,7 @@ test('the Challenge is the last tab, and a program in it survives a change of ta
+   await page.getByRole('button', { name: /Back to the beginning/ }).click();
+   await expect(page).toHaveURL(/#rc4$/);
+   await page.locator('.challenge-callout a').click();
+-  await expect(page.getByRole('tab', { selected: true })).toHaveText('Challenge');
++  await expect(page.getByRole('tab', { selected: true })).toHaveAccessibleName('Challenge');
+   await expect(page.locator('#challenge h2')).toBeInViewport();
+   await expect(page.locator('#student-code')).toHaveValue('# my own program');
+ });
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index bcf8baa..08659ea 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -639,8 +639,9 @@ export async function scan(page: Page, label: string): Promise<void> {
+   // The landmark four are still wanted because they are best-practice rather
+   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
+   // has the shape they catch: a sticky `<header role="banner">` above a
+-  // `<div id="app">` holding an `<aside class="cl-hero-why">`, two `<nav>`s
+-  // (the shared actions and the tablist wrapper), one `<main>` and a footer.
++  // `<div id="app">` holding an `<aside class="cl-hero-why">`, four `<nav>`s
++  // (the shared actions, the exhibit strip's wrapper, the walkthrough buttons
++  // and Related demos), one `<main>` and a footer.
+   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+   const landmarks = await new AxeBuilder({ page })
+     .withRules([
+diff --git a/e2e/nontext.ts b/e2e/nontext.ts
+index 2632197..0e863bb 100644
+--- a/e2e/nontext.ts
++++ b/e2e/nontext.ts
+@@ -12,8 +12,9 @@ import type { Page } from '@playwright/test';
+  * IN THIS LAB the control-boundary half is the live one. `src/style.css`
+  * defines the boundary token `--control-border` (#6b7584, which measures
+  * 4.06:1 on --bg, 3.71:1 on --surface and 3.42:1 on --surface-2) and applies it
+- * to the base `.btn`, to every text input, textarea and `<select>`, to
+- * `.tab-btn`, to `<details>` and to the hero aside. It also keeps a SEPARATE
++ * to the base `.btn`, to every text input, textarea and `<select>`, to the
++ * top and left borders of each exhibit-strip cell (`.tab-btn`), to
++ * `<details>` and to the hero aside. It also keeps a SEPARATE
+  * decorative token, `--border` (#2b3440, 1.37:1 on --surface), for dividers and
+  * card edges that are not controls.
+  *
+@@ -22,8 +23,8 @@ import type { Page } from '@playwright/test';
+  * or bypass the token are: `.btn-primary`, which repaints its border the SAME
+  * colour as its own accent fill and so has no edge of its own, living or dying
+  * by fill-vs-surround; `.btn-danger` and the `.verdict-*` chips, which draw
+- * their edge from their own state colour rather than the token; `.tab-btn`
+- * when selected, which switches its border to `--accent`; and the shared top
++ * their edge from their own state colour rather than the token; a strip cell
++ * when selected, which adds a 3px `--accent` bottom border; and the shared top
+  * bar's `.cl-btn`, whose edge is a `color-mix()` of the accent toward
+  * near-white. This oracle judges each as PAINTED, at every driven state —
+  * including the `aria-invalid` recolourings on a malformed key or IV, which
+@@ -506,19 +507,17 @@ export async function auditNonText(page: Page, within = 'body *'): Promise<NonTe
+       // delineated by one side only — elsewhere in this fleet that reported
+       // 1.12:1 for a selected tab whose entire boundary was a 3px
+       // `border-bottom` underline, the ARIA tab pattern's normal delineator.
+-      // This lab's tabs happen to paint all four sides today; the per-side
+-      // walk is what keeps that an implementation detail rather than a
+-      // load-bearing assumption.
++      // This lab's strip cells paint their top and left sides, and the
++      // selected one its bottom side too; the per-side walk is what measures
++      // each of those rather than assuming one.
+       //
+       // A side also has to be OPAQUE ENOUGH TO PAINT. `border: 1px solid
+       // transparent` is a layout spacer, not a delineator — it reserves the
+       // 1px a coloured state will later occupy so nothing shifts. This page
+-      // uses exactly that on `.tab-btn`, whose ACTIVE state fills the border
+-      // in with `--accent-ink`; counting the transparent spacer as a border
+-      // would make the five unselected tabs — no fill, no painted edge,
+-      // identified by their text alone, exactly the case the "is it trying to
+-      // draw itself as a control?" test below exists to exclude — report
+-      // 1.00:1 apiece.
++      // uses exactly that for the bottom of each strip cell (`.tab-btn`),
++      // whose SELECTED state fills it in with `--accent`. The spacer is
++      // skipped rather than measured as an edge; an unselected cell is judged
++      // by the top and left borders it really paints.
+       const SIDES = ['top', 'right', 'bottom', 'left'] as const;
+       const paintedSides = SIDES.filter((side) => {
+         if (parseFloat(cs.getPropertyValue(`border-${side}-width`) || '0') <= 0) return false;
+diff --git a/index.html b/index.html
+index 1a37458..85cdacf 100644
+--- a/index.html
++++ b/index.html
+@@ -145,6 +145,8 @@
+         else dedupeBanner();
+       })();
+     </script>
++    <!-- The content column: #app (main), then Further reading, Related demos and the scripture footer. -->
++    <div class="page-column">
+     <div id="app"></div>
+     <noscript><p style="padding: 2rem; color: #e6edf3; background: #0d1117; font-family: system-ui">Enable JavaScript to run this interactive cryptography lab. All experiments run locally in your browser.</p></noscript>
+     <!-- BEGIN GENERATED FURTHER READING -->
+@@ -179,6 +181,10 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++<footer class="scripture-footer">
++  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++</footer>
++    </div>
+ 
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/src/main.ts b/src/main.ts
+index 2b26e0e..3c8a211 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -23,22 +23,23 @@ import { mountWepCrackChallenge } from './student-challenge';
+ 
+ interface PanelSpec {
+   readonly id: string;
+-  readonly num: string;
+   readonly tab: string;
+-  readonly lesson: string;
+   readonly render: (host: HTMLElement) => void;
+ }
+ 
+ const PANELS: readonly PanelSpec[] = [
+-  { id: 'rc4', num: '1', tab: 'RC4 itself', lesson: 'Inspect the cipher', render: renderPanel1 },
+-  { id: 'wep', num: '2', tab: 'Wrap it in WEP', lesson: 'Build a protected body', render: renderPanel2 },
+-  { id: 'collision', num: '3', tab: 'Keystream reuse', lesson: 'Find a repeated IV', render: renderPanel3 },
+-  { id: 'forge', num: '4', tab: 'Forge a packet', lesson: 'Break authentication', render: renderPanel4 },
+-  { id: 'ptw', num: '5', tab: 'Recover the key', lesson: 'Run a real PTW attack', render: renderPanel5 },
+-  { id: 'broadcast', num: '6', tab: 'Broadcast bias', lesson: 'Recover repeated plaintext', render: renderPanel6 },
++  { id: 'rc4', tab: 'RC4 itself', render: renderPanel1 },
++  { id: 'wep', tab: 'Wrap it in WEP', render: renderPanel2 },
++  { id: 'collision', tab: 'Keystream reuse', render: renderPanel3 },
++  { id: 'forge', tab: 'Forge a packet', render: renderPanel4 },
++  { id: 'ptw', tab: 'Recover the key', render: renderPanel5 },
++  { id: 'broadcast', tab: 'Broadcast bias', render: renderPanel6 },
+ ];
+ 
+-/** The last tab. It is not an exhibit, so it has no number and is not counted as one. */
++/**
++ * The last tab. It is not an exhibit, so the position line does not count it as one; the exhibit
++ * strip numbers it after the six exhibits, as every lab's strip does.
++ */
+ const CHALLENGE = 'challenge';
+ /** Every tab, in order, with the name that is written on it. */
+ const TABS: readonly { readonly id: string; readonly tab: string }[] = [...PANELS, { id: CHALLENGE, tab: 'Challenge' }];
+@@ -58,10 +59,8 @@ function tabFromAddress(): string | undefined {
+ function hero(): HTMLElement {
+   return el('header', { class: 'cl-hero' }, [
+     el('div', { class: 'cl-hero-main' }, [
+-      el('p', { class: 'eyebrow', text: 'INTERACTIVE CRYPTOGRAPHY LAB' }),
+       el('h1', { class: 'cl-hero-title' }, ['WEP ', el('span', { text: 'Crack' })]),
+       el('p', { class: 'cl-hero-sub', text: 'RC4 · WEP integrity failures · PTW key recovery' }),
+-      el('p', { class: 'hero-statement', text: 'A working cipher.\nA broken system.' }),
+       el('p', {
+         class: 'cl-hero-desc',
+         text:
+@@ -75,6 +74,14 @@ function hero(): HTMLElement {
+       el('p', { class: 'hero-meta', text: 'Six hands-on exhibits · No setup · Runs locally in your browser' }),
+     ]),
+     el('aside', { class: 'cl-hero-why', 'aria-label': 'Why it matters' }, [
++      el('span', { class: 'cl-hero-why-label', text: 'WHY IT MATTERS' }),
++      el('p', {
++        class: 'cl-hero-why-text',
++        text:
++          'A cipher can match every test vector and still sit inside a broken protocol. ' +
++          'WEP’s failures live in the system around the cipher: its IVs, its checksum, ' +
++          'and its per-packet keys.',
++      }),
+       el('div', { class: 'packet-heading' }, [
+         el('span', { class: 'cl-hero-why-label', text: 'INSIDE A WEP PROTECTED BODY' }),
+         el('span', { class: 'packet-tag', text: '24-bit IV' }),
+@@ -95,14 +102,6 @@ function hero(): HTMLElement {
+           el('span', { class: 'failure-effect', text: consequence }),
+         ])),
+       ]),
+-      el('span', { class: 'cl-hero-why-label', text: 'WHY IT MATTERS' }),
+-      el('p', {
+-        class: 'cl-hero-why-text',
+-        text:
+-          'A cipher can match every test vector and still sit inside a broken protocol. ' +
+-          'WEP’s failures live in the system around the cipher: its IVs, its checksum, ' +
+-          'and its per-packet keys.',
+-      }),
+     ]),
+   ]);
+ }
+@@ -169,22 +168,13 @@ function scopeNote(): HTMLElement {
+   ]);
+ }
+ 
+-function footer(): HTMLElement {
+-  return el('footer', { class: 'scripture-footer' }, [
+-    el('p', {
+-      text:
+-        'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
+-    }),
+-  ]);
+-}
+-
+ function mount(): void {
+   const app = document.getElementById('app');
+   if (!app) throw new Error('#app is missing');
+   app.tabIndex = -1;
+ 
+   const rendered = new Set<string>();
+-  const tablist = el('div', { class: 'tablist', role: 'tablist', 'aria-label': 'Exhibits' });
++  const tablist = el('div', { class: 'tablist exhibit-strip', role: 'tablist', 'aria-label': 'Exhibits' });
+   const panelNodes = new Map<string, HTMLElement>();
+   const tabNodes = new Map<string, HTMLButtonElement>();
+   const position = el('span', { class: 'exhibit-position', id: 'exhibit-position', role: 'status' });
+@@ -230,21 +220,25 @@ function mount(): void {
+     (id === CHALLENGE ? challenge : experiment).scrollIntoView({ block: 'start' });
+   }
+ 
+-  for (const spec of TABS) {
+-    const exhibit = PANELS.find((panel) => panel.id === spec.id);
++  for (const [index, spec] of TABS.entries()) {
++    // The number is hidden from assistive technology, so each tab is named by its title alone.
+     const tab = el('button', {
+-      class: 'tab-btn',
++      class: 'tab-btn exhibit-strip-item',
+       type: 'button',
+       role: 'tab',
+       id: `tab-${spec.id}`,
+       'aria-controls': `panel-${spec.id}`,
+       'aria-selected': 'false',
+       tabindex: '-1',
+-    }, exhibit ? [
+-      el('span', { class: 'tab-num', 'aria-hidden': 'true', text: exhibit.num.padStart(2, '0') }),
+-      el('span', { class: 'tab-copy' }, [el('span', { text: exhibit.tab }), el('small', { 'aria-hidden': 'true', text: exhibit.lesson })]),
+-    ] : [spec.tab]) as HTMLButtonElement;
+-    tab.addEventListener('click', () => navigate(spec.id));
++    }, [
++      el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(index + 1).padStart(2, '0') }),
++      spec.tab,
++    ]) as HTMLButtonElement;
++    // A click shows the panel and brings its top to just under the sticky top bar.
++    tab.addEventListener('click', () => {
++      navigate(spec.id);
++      panelNodes.get(spec.id)!.scrollIntoView({ block: 'start' });
++    });
+     // Arrow-key navigation between tabs, which a tablist is expected to have.
+     tab.addEventListener('keydown', (event) => {
+       const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+@@ -299,7 +293,8 @@ function mount(): void {
+     scopeNote(),
+   ]);
+ 
+-  app.append(main, footer());
++  // Further reading, Related demos and the scripture footer follow #app in index.html, in the same column.
++  app.append(main);
+   for (const link of app.querySelectorAll<HTMLAnchorElement>('[data-exhibit]')) {
+     link.addEventListener('click', (event) => {
+       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+diff --git a/src/style.css b/src/style.css
+index 0fcc644..7bbc6b7 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -82,11 +82,13 @@ body {
+   line-height: 1.55;
+ }
+ 
+-#app {
++/* The content column. It holds #app (the hero, the strip, the exhibits and the scope note, all in
++   <main>) and, after it, Further reading, Related demos and the scripture footer, so all of them
++   share one left and one right edge. */
++.page-column {
+   max-width: 1280px;
+   margin: 0 auto;
+   padding-inline: clamp(1rem, 3vw, 2rem);
+-  padding-block: 0 3rem;
+ }
+ 
+ /* The Challenge panel brings its own text sizes, so these rules leave it alone.
+@@ -104,30 +106,29 @@ body {
+ #app:focus { outline: none; }
+ #app .eyebrow { color: var(--accent-text); font: 600 0.7rem var(--mono); letter-spacing: 0.16em; margin: 0 0 0.8rem; }
+ 
+-/* ── Hero and protected-body diagram ────────────────────────────────── */
++/* ── Hero (the shared standard) and the protected-body diagram ─────── */
+ .cl-hero {
+-  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center;
+-  gap: clamp(1.5rem, 5vw, 4rem);
+-  padding-block: clamp(2rem, 5vw, 4rem) 2.5rem;
++  display: flex; align-items: flex-start; justify-content: space-between;
++  gap: clamp(1rem, 4vw, 3rem); flex-wrap: wrap;
++  margin: clamp(1rem, 3vw, 2rem) 0 1.5rem;
+ }
+-.cl-hero-main { min-width: 0; }
+-.cl-hero-title { margin: 0 0 0.7rem; font-size: clamp(3.25rem, 6.6vw, 5.3rem); font-weight: 750; line-height: 1; letter-spacing: -0.06em; }
++.cl-hero-main { flex: 1 1 22rem; min-width: min(100%, 20rem); }
++.cl-hero-title { margin: 0; font-size: clamp(1.6rem, 3.8vw, 2.7rem); font-weight: 700; line-height: 1.1; letter-spacing: .01em; }
+ .cl-hero-title span { color: var(--accent-text); }
+-.cl-hero-sub { font: 0.75rem/1.6 var(--mono); color: var(--text-dim); }
+-#app .hero-statement { white-space: pre-line; font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; margin-block: 1.6rem 1rem; }
+-.cl-hero-desc { font-size: 1rem; line-height: 1.65; color: var(--text-dim); max-width: 48ch; }
+-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block: 1.5rem 0.8rem; }
++#app .cl-hero-sub { margin: .4rem 0 0; font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.05rem); letter-spacing: .01em; color: var(--text-dim); }
++#app .cl-hero-desc { margin: .55rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--text-dim); max-width: 60ch; }
++.hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block: 1.25rem 0.8rem; }
+ #app .hero-actions a { display: inline-flex; align-items: center; text-decoration: none; padding: 0.75rem 1rem; color: var(--text); }
+ #app .hero-actions .btn-primary { color: var(--accent-ink); }
+ #app .hero-meta { font-size: 0.75rem; line-height: 1.6; color: var(--text-dim); margin: 0; }
+ .cl-hero-why {
+-  min-width: 0; border: 1px solid var(--border); border-top: 2px solid var(--accent);
+-  border-radius: var(--radius); padding: clamp(1rem, 2.4vw, 1.75rem); background-color: var(--surface);
++  flex: 0 1 min(40%, 26rem); min-width: min(100%, 15rem);
++  border: 1px solid var(--border); border-top: 2px solid var(--accent);
++  border-radius: 10px; padding: .85rem 1.05rem; background-color: var(--surface);
+ }
+ .cl-hero-why-label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; color: var(--accent-text); }
+-.cl-hero-why-text { font-size: 0.85rem; line-height: 1.65; color: var(--text-dim); }
+-#app .cl-hero-why-text { margin: 0.6rem 0 0; }
+-.packet-heading { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; }
++#app .cl-hero-why-text { margin: .35rem 0 0; font-size: .95rem; line-height: 1.5; }
++.packet-heading { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; margin-top: 1.25rem; }
+ .packet-tag { flex-shrink: 0; font: 0.65rem var(--mono); color: var(--text-dim); }
+ .packet-diagram { display: grid; grid-template-columns: 0.75fr 0.85fr 1.8fr; margin-block: 1.25rem; gap: 5px; }
+ .packet-part { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.65rem; padding: 1.1rem 0.7rem; background-color: var(--bg); border: 1px solid var(--control-border); border-radius: 6px; }
+@@ -138,15 +139,16 @@ body {
+ .packet-id { background-color: var(--accent-tint); border-color: var(--accent); color: var(--accent-text); }
+ .packet-encrypted { color: var(--text-dim); }
+ .packet-encrypted strong { color: var(--text); }
+-.failure-list { margin-block: 0.75rem 1.5rem; }
++.failure-list { margin-block: 0.75rem 0; }
+ .failure-row { display: grid; grid-template-columns: 1.6rem 1fr 1.3fr; gap: 0.55rem; align-items: baseline; padding-block: 0.7rem; border-bottom: 1px solid var(--border); font-size: 0.75rem; }
+ .failure-num { font: 0.65rem var(--mono); color: var(--accent-text); }
+ .failure-row strong { font-weight: 550; }
+ .failure-effect { color: var(--text-dim); }
+-/* Stack the explanation on narrow screens; both grid children can shrink. */
+-@media (max-width: 760px) {
+-  .cl-hero { grid-template-columns: 1fr; padding-bottom: 1.5rem; }
+-  .cl-hero-why { width: 100%; }
++/* Stack the why-box under the title block on a phone. */
++@media (max-width: 640px) {
++  .cl-hero { flex-direction: column; }
++  .cl-hero-main { flex-basis: auto; min-width: 0; }
++  .cl-hero-why { flex-basis: auto; width: 100%; }
+ }
+ 
+ /* ── Scope note ───────────────────────────────────────────────────────── */
+@@ -161,7 +163,7 @@ body {
+ .scope-note ul { margin: 0.3rem 0 0.8rem; padding-left: 1.2rem; color: var(--text-dim); }
+ .scope-note li { margin-bottom: 0.2rem; }
+ 
+-/* ── Tabs ─────────────────────────────────────────────────────────────── */
++/* ── The experiment and its exhibit strip ─────────────────────────────── */
+ .lab-context { display: flex; gap: 0.7rem; align-items: baseline; padding-block: 1rem; border-block: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; }
+ .lab-context strong { color: var(--text); font-weight: 600; }
+ .context-marker { color: var(--accent-text); font-size: 1rem; }
+@@ -170,43 +172,76 @@ body {
+ #app .experiment-heading .eyebrow { margin-bottom: 0.4rem; }
+ #app .experiment-heading h2 { font-size: 1.8rem; letter-spacing: -0.035em; margin: 0; }
+ .exhibit-position { font: 0.75rem var(--mono); color: var(--text-dim); white-space: nowrap; }
+-.tabs { margin-bottom: 1.75rem; }
+-.tablist { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; }
+-.tab-btn {
+-  display: flex; align-items: flex-start; gap: 0.65rem; text-align: left;
+-  font: inherit; font-size: 0.8rem; font-weight: 600;
+-  padding: 0.85rem 0.75rem; cursor: pointer;
+-  color: var(--text-dim); background-color: var(--surface);
+-  border: 1px solid var(--control-border);
+-  border-radius: 10px;
++
++/* The strip: the tab list, one cell per exhibit and the Challenge last. --strip-line is
++   --control-border: 4.06:1 on the page, 3.71:1 on a cell, 3.35:1 on a hovered cell. Each cell
++   draws its own top and left line as real borders (e2e/nontext.ts measures borders, not
++   box-shadow); the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-.tab-btn:hover { color: var(--text); background-color: var(--surface-2); border-color: var(--control-border); }
+-.tab-btn[aria-selected="true"] {
+-  color: var(--accent-text); background-color: var(--accent-tint);
+-  border-color: var(--accent); border-bottom-color: var(--accent);
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-top: 1px solid var(--strip-line);
++  border-left: 1px solid var(--strip-line);
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++/* --accent at 8% over --surface, as an explicit hex so axe can judge the text on it. */
++.exhibit-strip-item:hover { background: #222232; }
++/* #app's focus ring sits 2px outside a control; the strip clips its cells, so the ring is drawn inside. */
++#app .exhibit-strip .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; border-radius: 0; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-text); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+-.tab-num { font: 0.7rem/1.8 var(--mono); color: var(--text-dim); }
+-.tab-copy { display: flex; flex-direction: column; gap: 0.25rem; }
+-.tab-copy small { font-size: 0.65rem; font-weight: 400; color: var(--text-dim); }
+-.tab-btn[aria-selected="true"] .tab-num { color: var(--accent-text); }
++
+ .exhibit-navigation { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+ 
+-@media (max-width: 1040px) and (min-width: 641px) {
+-  .tablist { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+-}
+-@media (max-width: 900px) and (min-width: 641px) {
+-  .tab-btn { flex-direction: column; gap: 0.25rem; }
+-}
+ @media (max-width: 640px) {
+-  .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-  .tab-btn:last-child { grid-column: 1 / -1; }
+   .exhibit-navigation .btn { flex: 1 1 100%; }
+   .experiment-heading { gap: 0.5rem; }
+   #app .experiment-heading h2 { font-size: 1.5rem; }
+   .exhibit-position { font-size: 0.65rem; }
+ }
+ 
+-.panel { padding: 0.25rem 0 0; }
++.panel { padding: 0.25rem 0 0; scroll-margin-top: 4.5rem; }
+ .panel > h2 { letter-spacing: -0.025em; }
+ .panel > p:first-of-type { max-width: 72ch; }
+ 
+@@ -350,10 +385,6 @@ details .bytes:last-child, details p:last-child { margin-bottom: 0; }
+ 
+ progress { width: 100%; height: 0.7rem; accent-color: var(--accent); }
+ 
+-/* ── Scripture footer ─────────────────────────────────────────────────── */
+-.scripture-footer { border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1rem; }
+-.scripture-footer p { color: var(--text-dim); font-size: 0.85rem; font-style: italic; margin: 0; }
+-
+ /* ── Motion ───────────────────────────────────────────────────────────── */
+ /* Motion is tied to an action (a KSA/PRGA step, a run completing) and nothing
+    idles. The reduced-motion block cancels the transition and leaves the END
+@@ -416,19 +447,40 @@ progress { width: 100%; height: 0.7rem; accent-color: var(--accent); }
+ #challenge .verdict { font-weight: 400; letter-spacing: normal; }
+ #challenge details { border-color: var(--control-border); }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ── The end of the page: Further reading, Related demos, scripture footer ── */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--surface);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
++/* These blocks sit outside #app, so they take the lab's link colour and focus ring here. */
++#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
++#further-reading a:focus-visible,
++.related-demos a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+-- 
+2.43.0
+
+
+From cbd4549080245c9f00929c12e2069200be7a2e81 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:07:54 +0000
+Subject: [PATCH 3/3] Correct the Smashing WEP note in Further reading
+
+Review fix: the note said that PTW "as Exhibit 5 runs it" relies on ARP
+requests that an active attacker re-injects, but Exhibit 5 injects
+nothing; it generates ARP-request traffic locally. The note now says that
+PTW, the attack of Exhibit 5, is an active attack that gathers its
+ARP-request frames by re-injection (PTW ePrint abstract), while Smashing
+WEP needs only passively eavesdropped traffic. README.md and index.html
+regenerated with npm run reading:write.
+
+Checks: npm run reading:check (8 entries, 5 labs); npm test (170 Vitest,
+12 Python, all pass); npm run build; align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 2 +-
+ index.html       | 2 +-
+ src/reading.json | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 04ec983..6f4de41 100644
+--- a/README.md
++++ b/README.md
+@@ -395,7 +395,7 @@ The research papers and specifications behind this lab: where each construction
+ - **Key-schedule weaknesses of RC4 (FMS).** Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24. [doi:10.1007/3-540-45537-X_1](https://doi.org/10.1007/3-540-45537-X_1). Weaknesses in RC4's key schedule, and an attack that uses them to recover the secret key when a known IV is joined to it, as WEP does: the FMS attack, which this lab names as a possible extension and does not implement.
+ - **Klein's correlation for RC4 key bytes.** Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286. [doi:10.1007/s10623-008-9206-6](https://doi.org/10.1007/s10623-008-9206-6). Klein's attack gives an approximation for one RC4 key byte; PTW rewrites it as an estimate for sums of key bytes, so that each sum can be voted on independently, and those sums are what Exhibit 5's vote tables count.
+ - **PTW key recovery (Exhibit 5).** Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202. [doi:10.1007/978-3-540-77535-5_14](https://doi.org/10.1007/978-3-540-77535-5_14). An active attack that recovers a 104-bit WEP key from fewer than 40,000 frames in half of all cases and from 85,000 in 95%, more than ten times fewer frames than earlier key-recovery attacks; Exhibit 5 runs it on locally generated traffic and states where it departs from the paper.
+-- **Passive WEP key recovery.** Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178. [doi:10.1007/978-3-662-43933-3_9](https://doi.org/10.1007/978-3-662-43933-3_9). A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects.
++- **Passive WEP key recovery.** Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178. [doi:10.1007/978-3-662-43933-3_9](https://doi.org/10.1007/978-3-662-43933-3_9). A later key-recovery attack on WEP that needs only passively eavesdropped traffic, where PTW, the attack of Exhibit 5, is an active attack that gathers its ARP-request frames by re-injection.
+ - **RC4 second-byte bias and broadcast attack.** Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164. [doi:10.1007/3-540-45473-X_13](https://doi.org/10.1007/3-540-45473-X_13). The bias that makes RC4's second output byte zero about twice as often as chance, used to recover a plaintext that is sent under many different keys: the bias that Exhibit 1 measures and that Exhibit 6 exploits.
+ - **RC4 biases against TLS (Exhibit 6).** Nadhem J. AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt. On the Security of RC4 in TLS. 22nd USENIX Security Symposium (USENIX Security 2013), USENIX Association, 2013, pp. 305–320. [USENIX Security 2013 paper page](https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan). Ciphertext-only plaintext-recovery attacks on TLS with RC4, built on statistical biases in RC4's keystream; Exhibit 6 runs their single-byte-bias recovery (Algorithm 4) over a bias table measured offline, and its TLS mode shows why the second-byte bias is out of reach in TLS.
+ 
+diff --git a/index.html b/index.html
+index 85cdacf..bc7f786 100644
+--- a/index.html
++++ b/index.html
+@@ -160,7 +160,7 @@
+       <li><strong>Key-schedule weaknesses of RC4 (FMS).</strong> Scott Fluhrer, Itsik Mantin, Adi Shamir. Weaknesses in the Key Scheduling Algorithm of RC4. Selected Areas in Cryptography – SAC 2001, Springer, 2001, pp. 1–24. <a href="https://doi.org/10.1007/3-540-45537-X_1" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45537-X_1</a>. Weaknesses in RC4&#39;s key schedule, and an attack that uses them to recover the secret key when a known IV is joined to it, as WEP does: the FMS attack, which this lab names as a possible extension and does not implement.</li>
+       <li><strong>Klein&#39;s correlation for RC4 key bytes.</strong> Andreas Klein. Attacks on the RC4 Stream Cipher. Designs, Codes and Cryptography 48(3), Springer, 2008, pp. 269–286. <a href="https://doi.org/10.1007/s10623-008-9206-6" target="_blank" rel="noopener noreferrer">doi:10.1007/s10623-008-9206-6</a>. Klein&#39;s attack gives an approximation for one RC4 key byte; PTW rewrites it as an estimate for sums of key bytes, so that each sum can be voted on independently, and those sums are what Exhibit 5&#39;s vote tables count.</li>
+       <li><strong>PTW key recovery (Exhibit 5).</strong> Erik Tews, Ralf-Philipp Weinmann, Andrei Pyshkin. Breaking 104 Bit WEP in Less Than 60 Seconds. Information Security Applications – WISA 2007, Springer, 2007, pp. 188–202. <a href="https://doi.org/10.1007/978-3-540-77535-5_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-77535-5_14</a>. An active attack that recovers a 104-bit WEP key from fewer than 40,000 frames in half of all cases and from 85,000 in 95%, more than ten times fewer frames than earlier key-recovery attacks; Exhibit 5 runs it on locally generated traffic and states where it departs from the paper.</li>
+-      <li><strong>Passive WEP key recovery.</strong> Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178. <a href="https://doi.org/10.1007/978-3-662-43933-3_9" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-43933-3_9</a>. A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects.</li>
++      <li><strong>Passive WEP key recovery.</strong> Pouyan Sepehrdad, Petr Sušil, Serge Vaudenay, Martin Vuagnoux. Smashing WEP in a Passive Attack. Fast Software Encryption – FSE 2013, Springer, 2014, pp. 155–178. <a href="https://doi.org/10.1007/978-3-662-43933-3_9" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-43933-3_9</a>. A later key-recovery attack on WEP that needs only passively eavesdropped traffic, where PTW, the attack of Exhibit 5, is an active attack that gathers its ARP-request frames by re-injection.</li>
+       <li><strong>RC4 second-byte bias and broadcast attack.</strong> Itsik Mantin, Adi Shamir. A Practical Attack on Broadcast RC4. Fast Software Encryption – FSE 2001, Springer, 2002, pp. 152–164. <a href="https://doi.org/10.1007/3-540-45473-X_13" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45473-X_13</a>. The bias that makes RC4&#39;s second output byte zero about twice as often as chance, used to recover a plaintext that is sent under many different keys: the bias that Exhibit 1 measures and that Exhibit 6 exploits.</li>
+       <li><strong>RC4 biases against TLS (Exhibit 6).</strong> Nadhem J. AlFardan, Daniel J. Bernstein, Kenneth G. Paterson, Bertram Poettering, Jacob C. N. Schuldt. On the Security of RC4 in TLS. 22nd USENIX Security Symposium (USENIX Security 2013), USENIX Association, 2013, pp. 305–320. <a href="https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/alfardan" target="_blank" rel="noopener noreferrer">USENIX Security 2013 paper page</a>. Ciphertext-only plaintext-recovery attacks on TLS with RC4, built on statistical biases in RC4&#39;s keystream; Exhibit 6 runs their single-byte-bias recovery (Algorithm 4) over a bias table measured offline, and its TLS mode shows why the second-byte bias is out of reach in TLS.</li>
+     </ul>
+diff --git a/src/reading.json b/src/reading.json
+index 081da50..1c64f6f 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -45,7 +45,7 @@
+     "doi": "10.1007/978-3-662-43933-3_9",
+     "catalogId": "CL23272",
+     "checkedUtc": "2026-12-23",
+-    "note": "A later key-recovery attack on WEP from passively eavesdropped traffic, where PTW, as Exhibit 5 runs it, relies on ARP requests that an active attacker re-injects."
++    "note": "A later key-recovery attack on WEP that needs only passively eavesdropped traffic, where PTW, the attack of Exhibit 5, is an active attack that gathers its ARP-request frames by re-injection."
+   },
+   {
+     "label": "RC4 second-byte bias and broadcast attack",
+-- 
+2.43.0
+

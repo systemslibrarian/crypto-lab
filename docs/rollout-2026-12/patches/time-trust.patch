@@ -1,0 +1,699 @@
+From 01e61a43b7473d384e19d25bc4dfde092df5e2c7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:27:54 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: DOI, title, year, first
+author and abstract; against the Master Catalog row where there is one):
+- 10.14722/ndss.2016.23090 (EP2015-1020) Malhotra, Cohen, Brakke,
+  Goldberg, NDSS 2016: on-path and off-path attacks that shift an NTP
+  client's clock, the route to the rolled-back verifier clock of the
+  certificate and signed-URL exhibits. The catalog row carries the 2015
+  ePrint year; OpenAlex and the DOI give the NDSS 2016 version.
+- 10.14722/ndss.2018.23231 (CL24552) Deutsch, Rozen-Schiff, Dolev,
+  Schapira, NDSS 2018: time-shifting attacks survive authenticated NTP;
+  a many-server client as the defence, for the closing comparison.
+- 10.1145/358722.358740 Denning, Sacco, CACM 1981: timestamps against
+  replay, the freshness check of the replay-cache exhibit (not in the
+  catalog).
+
+No entry removed. Records for the three DOIs added to
+docs/doi-verification.json with metadataSource set to OpenAlex.
+scripts/reading-sync.mjs replaced by the standard copy, which brings the
+standard intro sentence and the generated Related demos block from the
+new src/related.json (PKI Chain, Kerberos v5, JWT Forge, Chain of Trust,
+WebAuthn); the README's hand-written Related Demos section became that
+block.
+
+Tests: no test pins the reading list; none changed. Checks: npm run
+reading:check, npm run build.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 22 +++++++---
+ docs/doi-verification.json | 54 +++++++++++++++++++++++++
+ index.html                 | 30 +++++++++++---
+ scripts/reading-sync.mjs   | 83 +++++++++++++++++++++++++++++---------
+ src/reading.json           | 24 +++++++++++
+ src/related.json           | 22 ++++++++++
+ 6 files changed, 205 insertions(+), 30 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index c00ec73..ae60f66 100644
+--- a/README.md
++++ b/README.md
+@@ -70,11 +70,6 @@ npm run build      # typecheck + production build
+ npm run test:a11y  # axe-core WCAG 2.1 AA gate, dark theme at desktop + 380px (needs: npx playwright install chromium)
+ ```
+ 
+-## Related Demos
+-
+-- **[PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)** — full X.509 path building, name constraints, and revocation. The certificate panel here checks one Ed25519 self-signature and its validity dates.
+-- **[Crypto Lab suite](https://crypto-lab.systemslibrarian.dev/)** — browser demos of real cryptography.
+-
+ ## Build & Verify
+ 
+ - **102 unit tests** (Vitest), of which **42 are spec known-answer tests**:
+@@ -101,12 +96,29 @@ Everything runs client-side. Dragging updates the expiry displays and TOTP windo
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **Time-based one-time passwords.** D. M'Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011. [doi:10.17487/RFC6238](https://doi.org/10.17487/RFC6238). The TOTP specification used in the clock-dependent authentication examples.
+ - **Authenticated network time.** D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020. [doi:10.17487/RFC8915](https://doi.org/10.17487/RFC8915). The NTS specification in the lab’s clock-source comparison.
+ - **Certificate validity context.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). The X.509 profile for the certificate validity checks.
+ - **JWT time claims.** M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015. [doi:10.17487/RFC7519](https://doi.org/10.17487/RFC7519). Defines the expiration and not-before claims used by the clock-skew comparison, including their dependence on the verifier’s current time.
+ - **HOTP construction and vectors.** D. M'Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. [doi:10.17487/RFC4226](https://doi.org/10.17487/RFC4226). Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.
++- **Timestamps against replay.** D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981. [doi:10.1145/358722.358740](https://doi.org/10.1145/358722.358740). Shows that timestamps in key distribution protocols prevent replays of compromised keys, the freshness check that the replay-cache exhibit runs on three servers whose clocks disagree.
++- **Time-shifting attacks on NTP.** A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016. [doi:10.14722/ndss.2016.23090](https://doi.org/10.14722/ndss.2016.23090). Shows how on-path and off-path network attackers can exploit unauthenticated NTP traffic to shift a client's clock or stop it from synchronizing, a network route to the rolled-back verifier clock of the certificate and signed-URL exhibits.
++- **Time-shifting despite authenticated time.** O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018. [doi:10.14722/ndss.2018.23231](https://doi.org/10.14722/ndss.2018.23231). Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
++- [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/)
++- [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/)
++- [Chain of Trust](https://systemslibrarian.github.io/crypto-lab-chain-of-trust/)
++- [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index d44f797..9750d50 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -107,6 +107,60 @@
+       "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc4226.html",
+       "editionNote": "December 2005 Informational RFC. Cited for the HOTP construction and Appendix D conformance values; RFC 6238 defines the time-based adaptation.",
+       "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
++    },
++    {
++      "doi": "10.1145/358722.358740",
++      "title": "Timestamps in key distribution protocols",
++      "authors": [
++        "Dorothy E. Denning",
++        "Giovanni Maria Sacco"
++      ],
++      "year": 1981,
++      "venue": "Communications of the ACM",
++      "volume": "24",
++      "issue": "8",
++      "pages": "533-536",
++      "publisher": "Association for Computing Machinery",
++      "catalogId": null,
++      "catalogStatus": "Not found in the Master Catalog by DOI or title.",
++      "citation": "D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/358722.358740"
++    },
++    {
++      "doi": "10.14722/ndss.2016.23090",
++      "title": "Attacking the Network Time Protocol",
++      "authors": [
++        "Aanchal Malhotra",
++        "Isaac E. Cohen",
++        "Erik Brakke",
++        "Sharon Goldberg"
++      ],
++      "year": 2016,
++      "venue": "Network and Distributed System Security Symposium (NDSS)",
++      "publisher": "Internet Society",
++      "catalogId": "EP2015-1020",
++      "citation": "A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2016.23090",
++      "editionNote": "The Master Catalog row carries the 2015 IACR ePrint year; the DOI names the NDSS 2016 proceedings version, the year OpenAlex gives. Title and authors agree."
++    },
++    {
++      "doi": "10.14722/ndss.2018.23231",
++      "title": "Preventing (Network) Time Travel with Chronos",
++      "authors": [
++        "Omer Deutsch",
++        "Neta Rozen-Schiff",
++        "Danny Dolev",
++        "Michael Schapira"
++      ],
++      "year": 2018,
++      "venue": "Network and Distributed System Security Symposium (NDSS)",
++      "publisher": "Internet Society",
++      "catalogId": "CL24552",
++      "citation": "O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2018.23231"
+     }
+   ],
+   "enrichmentScope": "Add directly relevant protocol, construction and secure-implementation references for existing lab panels; preserve prior citations, application behavior and rollout acceptance states."
+diff --git a/index.html b/index.html
+index 6fb1abe..382d122 100644
+--- a/index.html
++++ b/index.html
+@@ -351,18 +351,36 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Time-based one-time passwords.</strong> D. M&#39;Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011. <a href="https://doi.org/10.17487/RFC6238" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6238</a>. The TOTP specification used in the clock-dependent authentication examples.</li>
+-      <li role="listitem"><strong>Authenticated network time.</strong> D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020. <a href="https://doi.org/10.17487/RFC8915" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8915</a>. The NTS specification in the lab’s clock-source comparison.</li>
+-      <li role="listitem"><strong>Certificate validity context.</strong> D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. <a href="https://doi.org/10.17487/RFC5280" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5280</a>. The X.509 profile for the certificate validity checks.</li>
+-      <li role="listitem"><strong>JWT time claims.</strong> M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015. <a href="https://doi.org/10.17487/RFC7519" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7519</a>. Defines the expiration and not-before claims used by the clock-skew comparison, including their dependence on the verifier’s current time.</li>
+-      <li role="listitem"><strong>HOTP construction and vectors.</strong> D. M&#39;Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. <a href="https://doi.org/10.17487/RFC4226" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4226</a>. Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.</li>
++      <li><strong>Time-based one-time passwords.</strong> D. M&#39;Raihi, S. Machani, M. Pei, J. Rydell. TOTP: Time-Based One-Time Password Algorithm. RFC 6238, 2011. <a href="https://doi.org/10.17487/RFC6238" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6238</a>. The TOTP specification used in the clock-dependent authentication examples.</li>
++      <li><strong>Authenticated network time.</strong> D. Franke, D. Sibold, K. Teichel, M. Dansarie, R. Sundblad. Network Time Security for the Network Time Protocol. RFC 8915, 2020. <a href="https://doi.org/10.17487/RFC8915" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8915</a>. The NTS specification in the lab’s clock-source comparison.</li>
++      <li><strong>Certificate validity context.</strong> D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley, W. Polk. Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile. RFC 5280, RFC Editor, 2008. <a href="https://doi.org/10.17487/RFC5280" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5280</a>. The X.509 profile for the certificate validity checks.</li>
++      <li><strong>JWT time claims.</strong> M. Jones, J. Bradley, N. Sakimura. JSON Web Token (JWT). RFC 7519, RFC Editor, 2015. <a href="https://doi.org/10.17487/RFC7519" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7519</a>. Defines the expiration and not-before claims used by the clock-skew comparison, including their dependence on the verifier’s current time.</li>
++      <li><strong>HOTP construction and vectors.</strong> D. M&#39;Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. <a href="https://doi.org/10.17487/RFC4226" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4226</a>. Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.</li>
++      <li><strong>Timestamps against replay.</strong> D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981. <a href="https://doi.org/10.1145/358722.358740" target="_blank" rel="noopener noreferrer">doi:10.1145/358722.358740</a>. Shows that timestamps in key distribution protocols prevent replays of compromised keys, the freshness check that the replay-cache exhibit runs on three servers whose clocks disagree.</li>
++      <li><strong>Time-shifting attacks on NTP.</strong> A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016. <a href="https://doi.org/10.14722/ndss.2016.23090" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2016.23090</a>. Shows how on-path and off-path network attackers can exploit unauthenticated NTP traffic to shift a client&#39;s clock or stop it from synchronizing, a network route to the rolled-back verifier clock of the certificate and signed-URL exhibits.</li>
++      <li><strong>Time-shifting despite authenticated time.</strong> O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018. <a href="https://doi.org/10.14722/ndss.2018.23231" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2018.23231</a>. Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kerberos/">Kerberos v5</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-jwt-forge/">JWT Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-chain-of-trust/">Chain of Trust</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-webauthn/">WebAuthn</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer class="scripture-footer">
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index c82cfc1..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 4e7114c..fea7e5e 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -38,5 +38,29 @@
+     "catalogId": null,
+     "checkedUtc": "2026-12-22",
+     "note": "Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests."
++  },
++  {
++    "label": "Timestamps against replay",
++    "citation": "D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981.",
++    "doi": "10.1145/358722.358740",
++    "catalogId": null,
++    "checkedUtc": "2026-12-23",
++    "note": "Shows that timestamps in key distribution protocols prevent replays of compromised keys, the freshness check that the replay-cache exhibit runs on three servers whose clocks disagree."
++  },
++  {
++    "label": "Time-shifting attacks on NTP",
++    "citation": "A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016.",
++    "doi": "10.14722/ndss.2016.23090",
++    "catalogId": "EP2015-1020",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows how on-path and off-path network attackers can exploit unauthenticated NTP traffic to shift a client's clock or stop it from synchronizing, a network route to the rolled-back verifier clock of the certificate and signed-URL exhibits."
++  },
++  {
++    "label": "Time-shifting despite authenticated time",
++    "citation": "O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018.",
++    "doi": "10.14722/ndss.2018.23231",
++    "catalogId": "CL24552",
++    "checkedUtc": "2026-12-23",
++    "note": "Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..c446546
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,22 @@
++[
++  {
++    "id": "pki-chain",
++    "title": "PKI Chain"
++  },
++  {
++    "id": "kerberos",
++    "title": "Kerberos v5"
++  },
++  {
++    "id": "jwt-forge",
++    "title": "JWT Forge"
++  },
++  {
++    "id": "chain-of-trust",
++    "title": "Chain of Trust"
++  },
++  {
++    "id": "webauthn",
++    "title": "WebAuthn"
++  }
++]
+-- 
+2.43.0
+
+
+From ba25d904dbd3dc3583eda1c3fa00beca320cff6a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:32:10 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero stays as it was (no Challenge, so no callout). A jump-menu
+exhibit strip (nav.exhibit-strip, 01 to 06) now sits right under the
+hero, linking the six numbered panels by their existing ids and with the
+page's own numbers; each panel section gets scroll-margin-top so a jump
+clears the sticky top bar. One copy of the standard strip CSS, scoped to
+#app so the base #app link and focus rules do not restyle the cells;
+--strip-line is the lab's --ctl-border.
+
+Bottom: <main id="app"> and the three end blocks now share one
+.page-column wrapper that carries the old #app column rule, so Further
+reading, Related demos and the verse footer have the exhibit cards' left
+and right edges. The old #further-reading and .scripture-footer rules are
+replaced by the standard ones (lab colours: --panel, --accent-text).
+README: the Crypto Lab line and the verse moved below Related demos.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests: none changed. The e2e gate pins the hero inside <main>, one
+banner, #app details and the panel body ids; all are kept. No test
+named a footer, further-reading, related, strip or nav selector.
+
+Checks: npm run reading:check, npm run build, npm test (102 passed),
+align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md     |  12 ++---
+ index.html    |  13 ++++++
+ src/style.css | 120 +++++++++++++++++++++++++++++++++++++++-----------
+ 3 files changed, 114 insertions(+), 31 deletions(-)
+
+diff --git a/README.md b/README.md
+index ae60f66..4c88a6a 100644
+--- a/README.md
++++ b/README.md
+@@ -86,12 +86,6 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate, dark theme at desktop + 380px (n
+ 
+ Everything runs client-side. Dragging updates the expiry displays and TOTP window. TOTP submissions and request deliveries use the current inputs when the learner submits them. A prior delivery stays labeled as a past result. No idle or decorative animation; the only motion is the step-through verifier, tied to a button.
+ 
+----
+-
+-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -122,3 +116,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in
+ - [WebAuthn](https://systemslibrarian.github.io/crypto-lab-webauthn/)
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/index.html b/index.html
+index 382d122..82218d9 100644
+--- a/index.html
++++ b/index.html
+@@ -141,6 +141,7 @@
+     else dedupeBanner();
+   })();
+ </script>
++    <div class="page-column">
+     <main id="app">
+       <header class="cl-hero">
+         <div class="cl-hero-main">
+@@ -162,6 +163,17 @@
+         </aside>
+       </header>
+ 
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#cert-panel"><span class="exhibit-strip-num" aria-hidden="true">01</span> Certificate validity</a></li>
++          <li><a class="exhibit-strip-item" href="#jwt-panel"><span class="exhibit-strip-num" aria-hidden="true">02</span> JWT split-brain</a></li>
++          <li><a class="exhibit-strip-item" href="#totp-panel"><span class="exhibit-strip-num" aria-hidden="true">03</span> TOTP acceptance window</a></li>
++          <li><a class="exhibit-strip-item" href="#url-panel"><span class="exhibit-strip-num" aria-hidden="true">04</span> Signed URL — whose clock?</a></li>
++          <li><a class="exhibit-strip-item" href="#replay-panel"><span class="exhibit-strip-num" aria-hidden="true">05</span> Replay cache across skewed clocks</a></li>
++          <li><a class="exhibit-strip-item" href="#nodes-panel"><span class="exhibit-strip-num" aria-hidden="true">06</span> Distributed nodes, one token</a></li>
++        </ol>
++      </nav>
++
+       <section class="card" aria-labelledby="intro-h" id="intro-panel">
+         <h2 id="intro-h">What is this?</h2>
+         <p class="card-intro">
+@@ -384,6 +396,7 @@
+ <footer class="scripture-footer">
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+ 
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/src/style.css b/src/style.css
+index c7ed583..4619f4d 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -75,10 +75,18 @@ body {
+   line-height: 1.55;
+ }
+ 
+-#app {
++/* The content column. It holds <main> and the three blocks after it (Further
++   reading, Related demos, the scripture footer), so all of them share one left
++   and right edge. */
++.page-column {
+   max-width: 74rem;
+   margin: 0 auto;
+-  padding: 0 clamp(0.9rem, 3vw, 2rem) 2.5rem;
++  padding: 0 clamp(0.9rem, 3vw, 2rem);
++}
++
++/* Every exhibit a strip link lands on clears the sticky top bar. */
++#app > section[id] {
++  scroll-margin-top: 5rem;
+ }
+ 
+ #app :focus-visible {
+@@ -124,6 +132,60 @@ body {
+ .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
+ @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+ 
++/* ---------- exhibit strip ---------- */
++
++/* The strip. --strip-line is the cell boundary, the lab's control-border colour
++   (3:1 against the page and against a cell, hovered or not). Each cell draws its
++   own top and left line; the list draws the right and bottom edge. Scoped to
++   #app because the base `#app a` and `#app :focus-visible` rules would
++   otherwise restyle the cells as prose links. */
++#app .exhibit-strip { --strip-line: var(--ctl-border); margin: 1.25rem 0; }
++#app .exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++#app .exhibit-strip > ol > li { display: flex; }
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: 0.65rem 0.7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--panel);
++  color: var(--text);
++  font: inherit;
++  font-size: 0.8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++#app .exhibit-strip-num { display: block; margin-bottom: 0.2rem; color: var(--text-dim); font-size: 0.68rem; letter-spacing: 0.08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
++#app .exhibit-strip-item[aria-current='true'] { border-bottom-color: var(--accent-text); }
++@media (max-width: 760px) {
++  #app .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  #app .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
+ /* ---------- cards & layout ---------- */
+ 
+ .card {
+@@ -702,18 +764,6 @@ body {
+   border: 0;
+ }
+ 
+-/* ---------- scripture footer ---------- */
+-
+-.scripture-footer {
+-  max-width: 74rem;
+-  margin: 2.5rem auto 0;
+-  padding: 1.2rem clamp(0.9rem, 3vw, 2rem) 1.6rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-dim);
+-  font-size: 0.9rem;
+-  text-align: center;
+-}
+-
+ @media (max-width: 640px) {
+   .grid-2,
+   .grid-3 {
+@@ -733,19 +783,39 @@ body {
+   }
+ }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ---------- the end of the page: Further reading, Related demos, the verse ---------- */
++
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--panel);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 0.85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: 0.65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: 0.4rem 0.75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-text);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent-text); text-decoration: underline; }
++.related-demos a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: 0.35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem 0.9rem 0.85rem; }
++}
+-- 
+2.43.0
+
+
+From e1e84bb3481eced73555b77413c4bcec4a226786 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:36:36 +0000
+Subject: [PATCH 3/3] Correct the Chronos note in Further reading
+
+Changed the note for doi:10.14722/ndss.2018.23231 from "Explains why
+time-shifting attacks ... remain possible" to "Notes that ... remain
+possible even when every NTP message is encrypted and authenticated":
+the OpenAlex abstract states this but does not give the reason.
+Regenerated README.md and index.html with npm run reading:write.
+Checks: npm run reading:check, npm test (102 passed), npm run build,
+align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 2 +-
+ index.html       | 2 +-
+ src/reading.json | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 4c88a6a..cbeba27 100644
+--- a/README.md
++++ b/README.md
+@@ -99,7 +99,7 @@ The research papers and specifications behind this lab: where each construction
+ - **HOTP construction and vectors.** D. M'Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. [doi:10.17487/RFC4226](https://doi.org/10.17487/RFC4226). Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.
+ - **Timestamps against replay.** D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981. [doi:10.1145/358722.358740](https://doi.org/10.1145/358722.358740). Shows that timestamps in key distribution protocols prevent replays of compromised keys, the freshness check that the replay-cache exhibit runs on three servers whose clocks disagree.
+ - **Time-shifting attacks on NTP.** A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016. [doi:10.14722/ndss.2016.23090](https://doi.org/10.14722/ndss.2016.23090). Shows how on-path and off-path network attackers can exploit unauthenticated NTP traffic to shift a client's clock or stop it from synchronizing, a network route to the rolled-back verifier clock of the certificate and signed-URL exhibits.
+-- **Time-shifting despite authenticated time.** O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018. [doi:10.14722/ndss.2018.23231](https://doi.org/10.14722/ndss.2018.23231). Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws.
++- **Time-shifting despite authenticated time.** O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018. [doi:10.14722/ndss.2018.23231](https://doi.org/10.14722/ndss.2018.23231). Notes that time-shifting attacks on NTP remain possible even when every NTP message is encrypted and authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/index.html b/index.html
+index 82218d9..a80d976 100644
+--- a/index.html
++++ b/index.html
+@@ -372,7 +372,7 @@
+       <li><strong>HOTP construction and vectors.</strong> D. M&#39;Raihi, M. Bellare, F. Hoornaert, D. Naccache, O. Ranen. HOTP: An HMAC-Based One-Time Password Algorithm. RFC 4226, RFC Editor, 2005. <a href="https://doi.org/10.17487/RFC4226" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4226</a>. Defines the counter-based HMAC and dynamic-truncation construction underlying TOTP, plus the Appendix D values used by the existing known-answer tests.</li>
+       <li><strong>Timestamps against replay.</strong> D. E. Denning, G. M. Sacco. Timestamps in Key Distribution Protocols. Communications of the ACM 24(8), 1981. <a href="https://doi.org/10.1145/358722.358740" target="_blank" rel="noopener noreferrer">doi:10.1145/358722.358740</a>. Shows that timestamps in key distribution protocols prevent replays of compromised keys, the freshness check that the replay-cache exhibit runs on three servers whose clocks disagree.</li>
+       <li><strong>Time-shifting attacks on NTP.</strong> A. Malhotra, I. E. Cohen, E. Brakke, S. Goldberg. Attacking the Network Time Protocol. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016. <a href="https://doi.org/10.14722/ndss.2016.23090" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2016.23090</a>. Shows how on-path and off-path network attackers can exploit unauthenticated NTP traffic to shift a client&#39;s clock or stop it from synchronizing, a network route to the rolled-back verifier clock of the certificate and signed-URL exhibits.</li>
+-      <li><strong>Time-shifting despite authenticated time.</strong> O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018. <a href="https://doi.org/10.14722/ndss.2018.23231" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2018.23231</a>. Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws.</li>
++      <li><strong>Time-shifting despite authenticated time.</strong> O. Deutsch, N. Rozen-Schiff, D. Dolev, M. Schapira. Preventing (Network) Time Travel with Chronos. Network and Distributed System Security Symposium (NDSS), Internet Society, 2018. <a href="https://doi.org/10.14722/ndss.2018.23231" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2018.23231</a>. Notes that time-shifting attacks on NTP remain possible even when every NTP message is encrypted and authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index fea7e5e..c20d11c 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -61,6 +61,6 @@
+     "doi": "10.14722/ndss.2018.23231",
+     "catalogId": "CL24552",
+     "checkedUtc": "2026-12-23",
+-    "note": "Explains why time-shifting attacks on NTP remain possible even when every NTP message is authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws."
++    "note": "Notes that time-shifting attacks on NTP remain possible even when every NTP message is encrypted and authenticated, and builds a client that queries many servers and discards suspicious answers, the gap between authenticated time and a trustworthy clock that the closing comparison draws."
+   }
+ ]
+-- 
+2.43.0
+

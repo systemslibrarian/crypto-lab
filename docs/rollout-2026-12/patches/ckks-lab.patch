@@ -1,0 +1,824 @@
+From c858700d188f373499c72cde8ec03845ad518c62 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 09:15:13 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex and its Master Catalog row:
+title, year, first author):
+- 10.1007/978-3-030-77870-5_23 (EP2020-1533) Li, Micciancio,
+  EUROCRYPT 2021: passive key recovery from CKKS decryption results,
+  the origin of the approximate-decryption (IND-CPA^D) leakage. Note
+  checked against the abstract of the ePrint record (the chapter
+  record has none).
+- No DOI (CL1645) Guo, Nabokov, Suvanto, Johansson, USENIX Security
+  2024: key recovery from OpenFHE with one shared decryption when
+  noise flooding uses average-case bounds, the paper the README cites.
+  USENIX papers carry no DOI; the entry links the USENIX paper page
+  that OpenAlex (W7048169408) lists, and the note follows its abstract.
+- 10.48550/arxiv.2610.21127 (CL123, ePrint 2026/2490) Bian, Choe, Kim,
+  Lee, 2026 preprint: the validity-response reaction attack behind the
+  page's deployment caveat. No published version exists; the catalog
+  row has no DOI, so the arXiv DOI of the same work is used. Note
+  checked against the abstract.
+- 10.1007/978-3-030-77287-1_2 (EP2019-0939) Albrecht et al., the
+  Homomorphic Encryption Standard: the parameter tables behind the
+  page's n = 4096 / log q <= 109 figures. No abstract in OpenAlex; the
+  note restates what the page already cites from it.
+
+No entry removed; the four construction references are kept unchanged.
+docs/doi-verification.json has a record for each new DOI with an
+OpenAlex metadata source.
+
+One format: scripts/reading-sync.mjs is now the byte-identical standard
+copy. The new src/related.json lists the four labs of the old footer
+and README (FHE Arena, Blind Oracle, Paillier Gate, ElGamal Plain);
+README's hand-written Related Demos section became the generated block
+after Further reading, and index.html gained the Related demos markers
+after the Further reading block. The old footer is unchanged in this
+commit.
+
+No test pins the reading list; no test changed. npm run reading:check
+passes on this commit; npm run build and npm test run once on the final
+tree with the layout commit that follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 23 +++++++---
+ docs/doi-verification.json | 69 ++++++++++++++++++++++++++++++
+ index.html                 | 28 ++++++++++---
+ scripts/reading-sync.mjs   | 86 +++++++++++++++++++++++++++++++-------
+ src/reading.json           | 35 ++++++++++++++++
+ src/related.json           |  6 +++
+ 6 files changed, 221 insertions(+), 26 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 5faa98a..a17a8c5 100644
+--- a/README.md
++++ b/README.md
+@@ -115,12 +115,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-- [crypto-lab-fhe-arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/) — BGV/BFV exact-integer FHE, the sibling schemes CKKS is compared against.
+-- [crypto-lab-blind-oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/) — TFHE boolean/programmable-bootstrapping FHE, the third member of the FHE trilogy.
+-- [crypto-lab-paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) — additively homomorphic encryption, a simpler partial-HE primitive.
+-- [crypto-lab-elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) — multiplicatively homomorphic ElGamal with re-randomization.
+-
+ ---
+ 
+ *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+@@ -131,11 +125,28 @@ npm run dev
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **Original CKKS construction.** Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song. Homomorphic Encryption for Arithmetic of Approximate Numbers. Advances in Cryptology – ASIACRYPT 2017, LNCS 10624, Springer, 2017, pp. 409-437. [doi:10.1007/978-3-319-70694-8_15](https://doi.org/10.1007/978-3-319-70694-8_15). This DOI identifies the published 2017 proceedings chapter; the Master Catalog work entry identifies the earlier 2016 preprint.
+ - **Full RNS variant.** Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. A Full RNS Variant of Approximate Homomorphic Encryption. Selected Areas in Cryptography – SAC 2018, LNCS 11349, Springer, 2019, pp. 347-368. [doi:10.1007/978-3-030-10970-7_16](https://doi.org/10.1007/978-3-030-10970-7_16). The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019.
+ - **CKKS bootstrapping construction.** Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. Bootstrapping for Approximate Homomorphic Encryption. EUROCRYPT 2018, LNCS 10820, pp. 360–384, 2018. [doi:10.1007/978-3-319-78381-9_14](https://doi.org/10.1007/978-3-319-78381-9_14). Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain.
+ - **Full-RNS bootstrapping implementation.** Kyoohyung Han, Dohyeong Ki. Better Bootstrapping for Approximate Homomorphic Encryption. CT-RSA 2020, LNCS 12006, pp. 364–390, 2020. [doi:10.1007/978-3-030-40186-3_16](https://doi.org/10.1007/978-3-030-40186-3_16). Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core.
++- **Key recovery from CKKS decryptions.** Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677. [doi:10.1007/978-3-030-77870-5_23](https://doi.org/10.1007/978-3-030-77870-5_23). Passive attacks that recover the CKKS secret key with high probability from decrypted results, run against HEAAN, SEAL, HElib and PALISADE on computations such as means, variances and series approximations. It is where approximate-decryption (IND-CPA^D) leakage begins: the small error this lab shows in every decrypted slot is not safe to hand to an untrusted party.
++- **Key recovery despite average-case noise flooding.** Qian Guo, Denis Nabokov, Elias Suvanto, Thomas Johansson. Key Recovery Attacks on Approximate Homomorphic Encryption with Non-Worst-Case Noise Flooding Countermeasures. 33rd USENIX Security Symposium (USENIX Security 2024), USENIX Association, 2024, pp. 7447–7461. [USENIX Security 2024 paper page](https://www.usenix.org/conference/usenixsecurity24/presentation/guo-qian). Extends the attack above: when the noise added to a decryption before it is shared is sized from average-case rather than worst-case estimates, even with the differential-privacy bounds of Li et al. (CRYPTO 2022), the authors recover the secret key from OpenFHE with one shared decryption output. It shows why noise flooding has to be calibrated to a worst-case bound on the decryption error.
++- **Reaction attack on CKKS deployments.** Song Bian, Hyeongmin Choe, Jiseung Kim, Changmin Lee. Reaction Attack on CKKS Deployments with Asymptotically Optimal Query Complexity. arXiv:2610.21127, also IACR ePrint 2026/2490, preprint, 2026. [doi:10.48550/arxiv.2610.21127](https://doi.org/10.48550/arxiv.2610.21127). A malicious evaluator that holds the public encryption key and the public coefficient-to-slot (C2S) evaluation keys recovers a ternary secret key from the client's one-bit validity responses, end to end in Lattigo v6.2.0, without breaking RLWE or CKKS IND-CPA security. It is the paper behind the page's deployment caveat; that panel models only the support and sign decisions, not the attack.
++- **Parameter security standard.** Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62. [doi:10.1007/978-3-030-77287-1_2](https://doi.org/10.1007/978-3-030-77287-1_2). The community standard for RLWE-based homomorphic encryption parameters, with tables of the largest ciphertext modulus each ring degree allows at a given security level. The page's figures (128-bit classical security at n = 4096 only for log q ≤ 109, and log q ≤ 218 at n = 8192) come from those tables, and they are why this lab's n = 8 hides nothing.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records DOI and edition metadata, including the preprint/proceedings distinction. Existing mathematical explanations, security estimates and dated research notes are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [FHE Arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/)
++- [Blind Oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/)
++- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
++- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 11a2b70..7e58004 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -94,6 +94,75 @@
+       "editionNote": "Published proceedings chapter; catalog preprint year and saved PDF identity are not asserted to be publisher-version equivalent.",
+       "catalogRowAtCheck": 20401,
+       "catalogIdentityStatus": "Exact title and DOI matched. Catalog EP2019-0688 identifies the 2019 preprint; reading selects the CT-RSA 2020 chapter. No preprint/chapter PDF equivalence asserted."
++    },
++    {
++      "doi": "10.1007/978-3-030-77870-5_23",
++      "title": "On the Security of Homomorphic Encryption on Approximate Numbers",
++      "authors": [
++        "Baiyu Li",
++        "Daniele Micciancio"
++      ],
++      "year": 2021,
++      "publisher": "Springer International Publishing",
++      "venue": "Advances in Cryptology – EUROCRYPT 2021",
++      "pages": "648-677",
++      "catalogId": "EP2020-1533",
++      "catalogMatch": "Exact catalog DOI, title and first author; catalog year 2020 is the ePrint 2020/1533 preprint, the DOI is the EUROCRYPT 2021 chapter.",
++      "abstractSource": "OpenAlex W3176470128 (the ePrint 2020/1533 record); the chapter record has no abstract.",
++      "citation": "Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677.",
++      "checkedUtc": "2026-12-23T09:14:51.818230+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-77870-5_23"
++    },
++    {
++      "doi": "10.48550/arxiv.2610.21127",
++      "title": "Reaction Attack on CKKS Deployments with Asymptotically Optimal Query Complexity",
++      "authors": [
++        "Song Bian",
++        "Hyeongmin Choe",
++        "Jiseung Kim",
++        "Changmin Lee"
++      ],
++      "year": 2026,
++      "publisher": "arXiv",
++      "venue": "arXiv preprint (also IACR ePrint 2026/2490)",
++      "catalogId": "CL123",
++      "catalogMatch": "Catalog CL123 records ePrint 2026/2490 with the exact title, year and first author and no DOI; no published version exists, so the arXiv preprint DOI that OpenAlex lists for the same work is used.",
++      "abstractSource": "OpenAlex record for this DOI.",
++      "citation": "Song Bian, Hyeongmin Choe, Jiseung Kim, Changmin Lee. Reaction Attack on CKKS Deployments with Asymptotically Optimal Query Complexity. arXiv:2610.21127, also IACR ePrint 2026/2490, preprint, 2026.",
++      "checkedUtc": "2026-12-23T09:14:51.818230+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2610.21127"
++    },
++    {
++      "doi": "10.1007/978-3-030-77287-1_2",
++      "title": "Homomorphic Encryption Standard",
++      "authors": [
++        "Martin Albrecht",
++        "Melissa Chase",
++        "Hao Chen",
++        "Jintai Ding",
++        "Shafi Goldwasser",
++        "Sergey Gorbunov",
++        "Shai Halevi",
++        "Jeffrey Hoffstein",
++        "Kim Laine",
++        "Kristin Lauter",
++        "Satya Lokam",
++        "Daniele Micciancio",
++        "Dustin Moody",
++        "Travis Morrison",
++        "Amit Sahai",
++        "Vinod Vaikuntanathan"
++      ],
++      "year": 2021,
++      "publisher": "Springer International Publishing",
++      "venue": "Protecting Privacy through Homomorphic Encryption",
++      "pages": "31-62",
++      "catalogId": "EP2019-0939",
++      "catalogMatch": "Exact catalog DOI, title and first author; catalog year 2019 is the ePrint 2019/939 version, the DOI is the 2021 book chapter.",
++      "abstractSource": "None in OpenAlex; the note restates the parameter figures the page already cites from this standard.",
++      "citation": "Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62.",
++      "checkedUtc": "2026-12-23T09:14:51.818230+00:00",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-77287-1_2"
+     }
+   ],
+   "catalogSelection": {
+diff --git a/index.html b/index.html
+index 0097db6..00dc3a4 100644
+--- a/index.html
++++ b/index.html
+@@ -144,17 +144,35 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Published construction papers for CKKS and the full RNS variant referenced by the lab.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Original CKKS construction.</strong> Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song. Homomorphic Encryption for Arithmetic of Approximate Numbers. Advances in Cryptology – ASIACRYPT 2017, LNCS 10624, Springer, 2017, pp. 409-437. <a href="https://doi.org/10.1007/978-3-319-70694-8_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-70694-8_15</a>. This DOI identifies the published 2017 proceedings chapter; the Master Catalog work entry identifies the earlier 2016 preprint.</li>
+-      <li role="listitem"><strong>Full RNS variant.</strong> Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. A Full RNS Variant of Approximate Homomorphic Encryption. Selected Areas in Cryptography – SAC 2018, LNCS 11349, Springer, 2019, pp. 347-368. <a href="https://doi.org/10.1007/978-3-030-10970-7_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-10970-7_16</a>. The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019.</li>
+-      <li role="listitem"><strong>CKKS bootstrapping construction.</strong> Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. Bootstrapping for Approximate Homomorphic Encryption. EUROCRYPT 2018, LNCS 10820, pp. 360–384, 2018. <a href="https://doi.org/10.1007/978-3-319-78381-9_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-78381-9_14</a>. Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain.</li>
+-      <li role="listitem"><strong>Full-RNS bootstrapping implementation.</strong> Kyoohyung Han, Dohyeong Ki. Better Bootstrapping for Approximate Homomorphic Encryption. CT-RSA 2020, LNCS 12006, pp. 364–390, 2020. <a href="https://doi.org/10.1007/978-3-030-40186-3_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-40186-3_16</a>. Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core.</li>
++      <li><strong>Original CKKS construction.</strong> Jung Hee Cheon, Andrey Kim, Miran Kim, Yongsoo Song. Homomorphic Encryption for Arithmetic of Approximate Numbers. Advances in Cryptology – ASIACRYPT 2017, LNCS 10624, Springer, 2017, pp. 409-437. <a href="https://doi.org/10.1007/978-3-319-70694-8_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-70694-8_15</a>. This DOI identifies the published 2017 proceedings chapter; the Master Catalog work entry identifies the earlier 2016 preprint.</li>
++      <li><strong>Full RNS variant.</strong> Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. A Full RNS Variant of Approximate Homomorphic Encryption. Selected Areas in Cryptography – SAC 2018, LNCS 11349, Springer, 2019, pp. 347-368. <a href="https://doi.org/10.1007/978-3-030-10970-7_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-10970-7_16</a>. The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019.</li>
++      <li><strong>CKKS bootstrapping construction.</strong> Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. Bootstrapping for Approximate Homomorphic Encryption. EUROCRYPT 2018, LNCS 10820, pp. 360–384, 2018. <a href="https://doi.org/10.1007/978-3-319-78381-9_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-78381-9_14</a>. Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain.</li>
++      <li><strong>Full-RNS bootstrapping implementation.</strong> Kyoohyung Han, Dohyeong Ki. Better Bootstrapping for Approximate Homomorphic Encryption. CT-RSA 2020, LNCS 12006, pp. 364–390, 2020. <a href="https://doi.org/10.1007/978-3-030-40186-3_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-40186-3_16</a>. Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core.</li>
++      <li><strong>Key recovery from CKKS decryptions.</strong> Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677. <a href="https://doi.org/10.1007/978-3-030-77870-5_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-77870-5_23</a>. Passive attacks that recover the CKKS secret key with high probability from decrypted results, run against HEAAN, SEAL, HElib and PALISADE on computations such as means, variances and series approximations. It is where approximate-decryption (IND-CPA^D) leakage begins: the small error this lab shows in every decrypted slot is not safe to hand to an untrusted party.</li>
++      <li><strong>Key recovery despite average-case noise flooding.</strong> Qian Guo, Denis Nabokov, Elias Suvanto, Thomas Johansson. Key Recovery Attacks on Approximate Homomorphic Encryption with Non-Worst-Case Noise Flooding Countermeasures. 33rd USENIX Security Symposium (USENIX Security 2024), USENIX Association, 2024, pp. 7447–7461. <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/guo-qian" target="_blank" rel="noopener noreferrer">USENIX Security 2024 paper page</a>. Extends the attack above: when the noise added to a decryption before it is shared is sized from average-case rather than worst-case estimates, even with the differential-privacy bounds of Li et al. (CRYPTO 2022), the authors recover the secret key from OpenFHE with one shared decryption output. It shows why noise flooding has to be calibrated to a worst-case bound on the decryption error.</li>
++      <li><strong>Reaction attack on CKKS deployments.</strong> Song Bian, Hyeongmin Choe, Jiseung Kim, Changmin Lee. Reaction Attack on CKKS Deployments with Asymptotically Optimal Query Complexity. arXiv:2610.21127, also IACR ePrint 2026/2490, preprint, 2026. <a href="https://doi.org/10.48550/arxiv.2610.21127" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2610.21127</a>. A malicious evaluator that holds the public encryption key and the public coefficient-to-slot (C2S) evaluation keys recovers a ternary secret key from the client&#39;s one-bit validity responses, end to end in Lattigo v6.2.0, without breaking RLWE or CKKS IND-CPA security. It is the paper behind the page&#39;s deployment caveat; that panel models only the support and sign decisions, not the attack.</li>
++      <li><strong>Parameter security standard.</strong> Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62. <a href="https://doi.org/10.1007/978-3-030-77287-1_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-77287-1_2</a>. The community standard for RLWE-based homomorphic encryption parameters, with tables of the largest ciphertext modulus each ring degree allows at a given security level. The page&#39;s figures (128-bit classical security at n = 4096 only for log q ≤ 109, and log q ≤ 218 at n = 8192) come from those tables, and they are why this lab&#39;s n = 8 hides nothing.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/">FHE Arena</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">Blind Oracle</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">Paillier Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+     <footer class="site-footer" role="contentinfo">
+       <p class="related-demos">Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/">fhe-arena</a> · <a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">blind-oracle</a> · <a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">paillier-gate</a> · <a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">elgamal-plain</a></p>
+       Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 2fed81a..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,28 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => `- **${r.label}.** ${citation(r)} [doi:${r.doi}](https://doi.org/${r.doi}). ${r.note}`).join('\n');
+-const items = records.map((r) => `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="https://doi.org/${escape(r.doi)}" target="_blank" rel="noopener noreferrer">doi:${escape(r.doi)}</a>. ${escape(r.note)}</li>`).join('\n');
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Published construction papers for CKKS and the full RNS variant referenced by the lab.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [['README.md', markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 7721e9d..077479e 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -30,5 +30,40 @@
+     "catalogId": "EP2019-0688",
+     "checkedUtc": "2026-12-22",
+     "note": "Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core."
++  },
++  {
++    "label": "Key recovery from CKKS decryptions",
++    "citation": "Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677.",
++    "doi": "10.1007/978-3-030-77870-5_23",
++    "catalogId": "EP2020-1533",
++    "checkedUtc": "2026-12-23",
++    "note": "Passive attacks that recover the CKKS secret key with high probability from decrypted results, run against HEAAN, SEAL, HElib and PALISADE on computations such as means, variances and series approximations. It is where approximate-decryption (IND-CPA^D) leakage begins: the small error this lab shows in every decrypted slot is not safe to hand to an untrusted party."
++  },
++  {
++    "label": "Key recovery despite average-case noise flooding",
++    "citation": "Qian Guo, Denis Nabokov, Elias Suvanto, Thomas Johansson. Key Recovery Attacks on Approximate Homomorphic Encryption with Non-Worst-Case Noise Flooding Countermeasures. 33rd USENIX Security Symposium (USENIX Security 2024), USENIX Association, 2024, pp. 7447–7461.",
++    "doi": null,
++    "officialSource": "https://www.usenix.org/conference/usenixsecurity24/presentation/guo-qian",
++    "linkLabel": "USENIX Security 2024 paper page",
++    "noDoiReason": "USENIX publishes its Security Symposium papers open access without DOIs; OpenAlex (W7048169408) lists this page as the paper's landing page.",
++    "catalogId": "CL1645",
++    "checkedUtc": "2026-12-23",
++    "note": "Extends the attack above: when the noise added to a decryption before it is shared is sized from average-case rather than worst-case estimates, even with the differential-privacy bounds of Li et al. (CRYPTO 2022), the authors recover the secret key from OpenFHE with one shared decryption output. It shows why noise flooding has to be calibrated to a worst-case bound on the decryption error."
++  },
++  {
++    "label": "Reaction attack on CKKS deployments",
++    "citation": "Song Bian, Hyeongmin Choe, Jiseung Kim, Changmin Lee. Reaction Attack on CKKS Deployments with Asymptotically Optimal Query Complexity. arXiv:2610.21127, also IACR ePrint 2026/2490, preprint, 2026.",
++    "doi": "10.48550/arxiv.2610.21127",
++    "catalogId": "CL123",
++    "checkedUtc": "2026-12-23",
++    "note": "A malicious evaluator that holds the public encryption key and the public coefficient-to-slot (C2S) evaluation keys recovers a ternary secret key from the client's one-bit validity responses, end to end in Lattigo v6.2.0, without breaking RLWE or CKKS IND-CPA security. It is the paper behind the page's deployment caveat; that panel models only the support and sign decisions, not the attack."
++  },
++  {
++    "label": "Parameter security standard",
++    "citation": "Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62.",
++    "doi": "10.1007/978-3-030-77287-1_2",
++    "catalogId": "EP2019-0939",
++    "checkedUtc": "2026-12-23",
++    "note": "The community standard for RLWE-based homomorphic encryption parameters, with tables of the largest ciphertext modulus each ring degree allows at a given security level. The page's figures (128-bit classical security at n = 4096 only for log q ≤ 109, and log q ≤ 218 at n = 8192) come from those tables, and they are why this lab's n = 8 hides nothing."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..ab9be8f
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,6 @@
++[
++  { "id": "fhe-arena", "title": "FHE Arena" },
++  { "id": "blind-oracle", "title": "Blind Oracle" },
++  { "id": "paillier-gate", "title": "Paillier Gate" },
++  { "id": "elgamal-plain", "title": "ElGamal Plain" }
++]
+-- 
+2.43.0
+
+
+From c549d4afabaa43e6c960ec5cabb44a718add0c77 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 09:20:25 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero stays as it was; this lab has no Challenge, so there is
+no callout. After the narrative intro (the Hidden Bit model's order), a
+new exhibit strip (nav.exhibit-strip, aria-label "Exhibits") links to
+the six exhibits by their own names, 01 Encrypt a Number, Compute on
+It, Get It Back to 06 The FHE Trilogy, numbers aria-hidden. One row of
+six cells on a desktop, two columns on a phone. Exhibit sections get a
+scroll-margin that clears the sticky top bar, and the cell of the
+exhibit being read is marked aria-current and underlined. Cell lines
+use --green-line, the lab's 3:1 control-boundary colour.
+
+Bottom: the column rule moved from .app to a new .page-column in
+index.html that holds #app, Further reading, Related demos and the
+footer, so all share the exhibit cards' left and right edges. The
+threat model, the deployment caveat and References & Standards, which
+sat between </main> and Further reading, now close <main> unchanged.
+The old footer (the Related demos line, now the generated block, and
+the verse without its first word) became footer.scripture-footer with
+the exact verse alone. The old .site-footer and #further-reading rules
+are replaced by the standard CSS, with the shared names mapped to this
+lab's palette on those blocks only.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests changed: none. No unit or browser test names the footer, Further
+reading, Related demos, the strip or the moved sections.
+
+Checks: npm run reading:check, npm run build, npm test (21 passed),
+align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ index.html    |   7 ++-
+ src/main.ts   |  40 ++++++++++++-
+ src/style.css | 151 +++++++++++++++++++++++++++++++++++++++++---------
+ 3 files changed, 169 insertions(+), 29 deletions(-)
+
+diff --git a/index.html b/index.html
+index 00dc3a4..9bf9c22 100644
+--- a/index.html
++++ b/index.html
+@@ -139,6 +139,7 @@
+   })();
+ </script>
+     <a href="#main-content" class="skip-link">Skip to main content</a>
++    <div class="page-column">
+     <div id="app"></div>
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+@@ -173,10 +174,10 @@
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+-    <footer class="site-footer" role="contentinfo">
+-      <p class="related-demos">Related demos: <a href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/">fhe-arena</a> · <a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">blind-oracle</a> · <a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">paillier-gate</a> · <a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">elgamal-plain</a></p>
+-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
++    <footer class="scripture-footer">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index 775a87a..ac451b9 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -102,6 +102,18 @@ app.innerHTML = `
+       </div>
+     </section>
+ 
++    <!-- ── Exhibit strip ──────────────────────────────────── -->
++    <nav class="exhibit-strip" aria-label="Exhibits">
++      <ol role="list">
++        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Encrypt a Number, Compute on It, Get It Back</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encode, Encrypt, Add, Decrypt</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Homomorphic Multiplication and Rescaling</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Encrypted Neural Network Inference</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Precision, Scale, and Error Accumulation</a></li>
++        <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> The FHE Trilogy</a></li>
++      </ol>
++    </nav>
++
+     <!-- ── Exhibits ───────────────────────────────────────── -->
+     <main class="exhibits" id="main-content" aria-label="Six CKKS exhibits">
+ 
+@@ -723,7 +735,6 @@ app.innerHTML = `
+           </nav>
+         </div>
+       </section>
+-    </main>
+ 
+     <!-- ── Threat Model & Security ────────────────────────── -->
+     <section class="threat-model" aria-labelledby="threat-heading">
+@@ -810,6 +821,7 @@ app.innerHTML = `
+         <li>HEAAN (Seoul National University) — <a href="https://github.com/snucrypto/HEAAN" target="_blank" rel="noopener noreferrer">github.com/snucrypto/HEAAN</a></li>
+       </ol>
+     </section>
++    </main>
+ 
+   </div>
+ `
+@@ -1701,3 +1713,29 @@ for (const type of ['pointerover', 'focusin']) {
+ }
+ void document.fonts?.ready.then(scheduleTooltipFit)
+ scheduleTooltipFit()
++
++// ── Exhibit strip: underline the exhibit being read ────────
++const stripLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'))
++const stripTargets = stripLinks.map(link => document.getElementById(link.hash.slice(1)))
++let stripFrame = 0
++function markCurrentExhibit(): void {
++  stripFrame = 0
++  // An exhibit is current once its top has passed just under the sticky top bar.
++  const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32
++  let current = -1
++  stripTargets.forEach((target, i) => {
++    if (target && target.getBoundingClientRect().top <= line) current = i
++  })
++  // Past the end of the last exhibit, no cell is current.
++  const last = stripTargets[stripTargets.length - 1]
++  if (current === stripTargets.length - 1 && last && last.getBoundingClientRect().bottom < line) current = -1
++  stripLinks.forEach((link, i) => {
++    if (i === current) link.setAttribute('aria-current', 'true')
++    else link.removeAttribute('aria-current')
++  })
++}
++window.addEventListener('scroll', () => {
++  if (!stripFrame) stripFrame = requestAnimationFrame(markCurrentExhibit)
++}, { passive: true })
++window.addEventListener('resize', markCurrentExhibit)
++markCurrentExhibit()
+diff --git a/src/style.css b/src/style.css
+index 1464669..4f544ff 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -81,10 +81,16 @@ body {
+   left: 0.5rem;
+ }
+ 
+-.app {
++/* The one content column: the page (#app), Further reading, Related demos and
++   the footer all sit in it, so they share the exhibit cards' left and right edges. */
++.page-column {
+   width: min(1200px, 96vw);
+   margin: 0 auto;
+-  padding: 1.2rem 0.6rem 2.5rem;
++  padding: 0 0.6rem;
++}
++
++.app {
++  padding: 1.2rem 0 0;
+ }
+ 
+ 
+@@ -131,6 +137,8 @@ li {
+      scroller inside an exhibit used to widen the exhibit (and the page) past
+      a phone's viewport instead of scrolling. */
+   min-width: 0;
++  /* A strip link lands the exhibit's top just under the sticky top bar. */
++  scroll-margin-top: 5rem;
+   border: 1px solid var(--edge);
+   background-color: var(--panel);
+   padding: clamp(0.75rem, 2vw, 1.2rem);
+@@ -309,15 +317,6 @@ html[data-theme='light'] a:not(.cl-topbar a):not(.cl-skip-link) {
+   border: 0;
+ }
+ 
+-/* Footer */
+-.site-footer {
+-  text-align: center;
+-  padding: 1.5rem 1rem;
+-  font-size: clamp(0.78rem, 2vw, 0.85rem);
+-  color: var(--muted);
+-  margin-top: 2rem;
+-}
+-
+ /* ── Narrative & Framework Styles ─────────────────────── */
+ 
+ .narrative-intro {
+@@ -448,6 +447,15 @@ html[data-theme='light'] .phase-label-orange {
+   margin-top: 1rem;
+ }
+ 
++/* The threat model, the deployment caveat and the references close <main>;
++   the grid's gap already spaces them, and like the exhibits they must not
++   widen the column past a phone's viewport. */
++.exhibits > .threat-model,
++.exhibits > .references {
++  min-width: 0;
++  margin-top: 0;
++}
++
+ html[data-theme='light'] .threat-model {
+   background-color: rgba(179, 74, 30, 0.04);
+ }
+@@ -595,8 +603,12 @@ html[data-theme='light'] input[type='range']::-moz-range-thumb {
+ }
+ 
+ @media (max-width: 520px) {
++  .page-column {
++    padding: 0 0.35rem;
++  }
++
+   .app {
+-    padding: 0.6rem 0.35rem 1.5rem;
++    padding: 0.6rem 0 0;
+   }
+ 
+   .action {
+@@ -1415,18 +1427,107 @@ html[data-theme='light'] .relu-chart {
+ .reaction-result { padding: 0.8rem; border-left: 3px solid currentColor; overflow-wrap: anywhere; }
+ .reaction-limit { font-size: 0.9rem; }
+ 
+-#further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
+-  border: 1px solid var(--edge);
+-  border-radius: 12px;
+-  background: var(--panel);
++/* ── Exhibit strip, Further reading, Related demos, footer (shared layout) ── */
++/* The shared names map to this lab's palette on these blocks only: --surface is
++   --panel, --text-dim is --muted, --accent is --green, --border is --edge, and the
++   strip's cell lines use --green-line, the control-boundary colour that keeps 3:1. */
++.exhibit-strip,
++#further-reading,
++.related-demos,
++.scripture-footer {
++  --surface: var(--panel);
++  --text-dim: var(--muted);
++  --accent: var(--green);
++  --border: var(--edge);
++  --control-border: var(--green-line);
++}
++
++/* The strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
++   against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
++   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++/* #app: the page-wide link rule (a:not(.cl-topbar a)...) would otherwise colour the cells. */
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
+   color: var(--text);
+-  overflow-wrap: anywhere;
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++#app .exhibit-strip-item[aria-selected="true"],
++#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num,
++.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
++}
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--green); }
+-- 
+2.43.0
+
+
+From 5d7512e524a7bdaa1855876488647d4d00fc7f86 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 09:26:11 +0000
+Subject: [PATCH 3/3] Correct two Further reading notes to what their sources
+ support
+
+Check pass on the Further reading papers. The Li-Micciancio (EUROCRYPT
+2021) note claimed the attack works from decrypted results and starts
+IND-CPA^D leakage; neither is in its abstract (OpenAlex W3176470128).
+The note now states what the abstract says and links the paper to the
+README's approximate-decryption bullet through the USENIX 2024 paper
+that builds on it. Label is now "Passive key recovery on CKKS".
+The HE Standard chapter has no abstract in OpenAlex, so its note no
+longer describes the chapter's tables; it now says only that the page
+quotes the standard's v1.1 figures. Regenerated README.md and
+index.html with npm run reading:write.
+
+Checks: npm run reading:check, npm test (21 passed), npm run build,
+align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 4 ++--
+ index.html       | 4 ++--
+ src/reading.json | 6 +++---
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/README.md b/README.md
+index a17a8c5..247ff81 100644
+--- a/README.md
++++ b/README.md
+@@ -131,10 +131,10 @@ The research papers and specifications behind this lab: where each construction
+ - **Full RNS variant.** Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. A Full RNS Variant of Approximate Homomorphic Encryption. Selected Areas in Cryptography – SAC 2018, LNCS 11349, Springer, 2019, pp. 347-368. [doi:10.1007/978-3-030-10970-7_16](https://doi.org/10.1007/978-3-030-10970-7_16). The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019.
+ - **CKKS bootstrapping construction.** Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. Bootstrapping for Approximate Homomorphic Encryption. EUROCRYPT 2018, LNCS 10820, pp. 360–384, 2018. [doi:10.1007/978-3-319-78381-9_14](https://doi.org/10.1007/978-3-319-78381-9_14). Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain.
+ - **Full-RNS bootstrapping implementation.** Kyoohyung Han, Dohyeong Ki. Better Bootstrapping for Approximate Homomorphic Encryption. CT-RSA 2020, LNCS 12006, pp. 364–390, 2020. [doi:10.1007/978-3-030-40186-3_16](https://doi.org/10.1007/978-3-030-40186-3_16). Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core.
+-- **Key recovery from CKKS decryptions.** Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677. [doi:10.1007/978-3-030-77870-5_23](https://doi.org/10.1007/978-3-030-77870-5_23). Passive attacks that recover the CKKS secret key with high probability from decrypted results, run against HEAAN, SEAL, HElib and PALISADE on computations such as means, variances and series approximations. It is where approximate-decryption (IND-CPA^D) leakage begins: the small error this lab shows in every decrypted slot is not safe to hand to an untrusted party.
++- **Passive key recovery on CKKS.** Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677. [doi:10.1007/978-3-030-77870-5_23](https://doi.org/10.1007/978-3-030-77870-5_23). Passive attacks against CKKS that lead to complete key recovery with high probability, implemented against HEAAN, SEAL, HElib and PALISADE while computing means, variances and Maclaurin-series approximations of the logistic and exponential functions. The USENIX Security 2024 paper below builds on it; together they show the approximate-decryption leakage that the README's What Can Go Wrong list warns about when decrypted results are shared.
+ - **Key recovery despite average-case noise flooding.** Qian Guo, Denis Nabokov, Elias Suvanto, Thomas Johansson. Key Recovery Attacks on Approximate Homomorphic Encryption with Non-Worst-Case Noise Flooding Countermeasures. 33rd USENIX Security Symposium (USENIX Security 2024), USENIX Association, 2024, pp. 7447–7461. [USENIX Security 2024 paper page](https://www.usenix.org/conference/usenixsecurity24/presentation/guo-qian). Extends the attack above: when the noise added to a decryption before it is shared is sized from average-case rather than worst-case estimates, even with the differential-privacy bounds of Li et al. (CRYPTO 2022), the authors recover the secret key from OpenFHE with one shared decryption output. It shows why noise flooding has to be calibrated to a worst-case bound on the decryption error.
+ - **Reaction attack on CKKS deployments.** Song Bian, Hyeongmin Choe, Jiseung Kim, Changmin Lee. Reaction Attack on CKKS Deployments with Asymptotically Optimal Query Complexity. arXiv:2610.21127, also IACR ePrint 2026/2490, preprint, 2026. [doi:10.48550/arxiv.2610.21127](https://doi.org/10.48550/arxiv.2610.21127). A malicious evaluator that holds the public encryption key and the public coefficient-to-slot (C2S) evaluation keys recovers a ternary secret key from the client's one-bit validity responses, end to end in Lattigo v6.2.0, without breaking RLWE or CKKS IND-CPA security. It is the paper behind the page's deployment caveat; that panel models only the support and sign decisions, not the attack.
+-- **Parameter security standard.** Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62. [doi:10.1007/978-3-030-77287-1_2](https://doi.org/10.1007/978-3-030-77287-1_2). The community standard for RLWE-based homomorphic encryption parameters, with tables of the largest ciphertext modulus each ring degree allows at a given security level. The page's figures (128-bit classical security at n = 4096 only for log q ≤ 109, and log q ≤ 218 at n = 8192) come from those tables, and they are why this lab's n = 8 hides nothing.
++- **Parameter security standard.** Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62. [doi:10.1007/978-3-030-77287-1_2](https://doi.org/10.1007/978-3-030-77287-1_2). The 2021 book chapter of the Homomorphic Encryption Standard, whose v1.1 security figures the page quotes: 128-bit classical security at n = 4096 only for log q ≤ 109, and at n = 8192 for log q ≤ 218. Those limits are why this lab's n = 8 hides nothing.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/index.html b/index.html
+index 9bf9c22..670bb2b 100644
+--- a/index.html
++++ b/index.html
+@@ -151,10 +151,10 @@
+       <li><strong>Full RNS variant.</strong> Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. A Full RNS Variant of Approximate Homomorphic Encryption. Selected Areas in Cryptography – SAC 2018, LNCS 11349, Springer, 2019, pp. 347-368. <a href="https://doi.org/10.1007/978-3-030-10970-7_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-10970-7_16</a>. The full RNS variant already linked by the lab. SAC 2018 is the conference name; its proceedings chapter was published in 2019.</li>
+       <li><strong>CKKS bootstrapping construction.</strong> Jung Hee Cheon, Kyoohyung Han, Andrey Kim, Miran Kim, Yongsoo Song. Bootstrapping for Approximate Homomorphic Encryption. EUROCRYPT 2018, LNCS 10820, pp. 360–384, 2018. <a href="https://doi.org/10.1007/978-3-319-78381-9_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-78381-9_14</a>. Primary construction reading for refreshing approximate-arithmetic ciphertexts. The lab implements a leveled toy CKKS core and has no bootstrapping; this paper explains the additional machinery needed to move beyond its depth-limited modulus chain.</li>
+       <li><strong>Full-RNS bootstrapping implementation.</strong> Kyoohyung Han, Dohyeong Ki. Better Bootstrapping for Approximate Homomorphic Encryption. CT-RSA 2020, LNCS 12006, pp. 364–390, 2020. <a href="https://doi.org/10.1007/978-3-030-40186-3_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-40186-3_16</a>. Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core.</li>
+-      <li><strong>Key recovery from CKKS decryptions.</strong> Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677. <a href="https://doi.org/10.1007/978-3-030-77870-5_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-77870-5_23</a>. Passive attacks that recover the CKKS secret key with high probability from decrypted results, run against HEAAN, SEAL, HElib and PALISADE on computations such as means, variances and series approximations. It is where approximate-decryption (IND-CPA^D) leakage begins: the small error this lab shows in every decrypted slot is not safe to hand to an untrusted party.</li>
++      <li><strong>Passive key recovery on CKKS.</strong> Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677. <a href="https://doi.org/10.1007/978-3-030-77870-5_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-77870-5_23</a>. Passive attacks against CKKS that lead to complete key recovery with high probability, implemented against HEAAN, SEAL, HElib and PALISADE while computing means, variances and Maclaurin-series approximations of the logistic and exponential functions. The USENIX Security 2024 paper below builds on it; together they show the approximate-decryption leakage that the README&#39;s What Can Go Wrong list warns about when decrypted results are shared.</li>
+       <li><strong>Key recovery despite average-case noise flooding.</strong> Qian Guo, Denis Nabokov, Elias Suvanto, Thomas Johansson. Key Recovery Attacks on Approximate Homomorphic Encryption with Non-Worst-Case Noise Flooding Countermeasures. 33rd USENIX Security Symposium (USENIX Security 2024), USENIX Association, 2024, pp. 7447–7461. <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/guo-qian" target="_blank" rel="noopener noreferrer">USENIX Security 2024 paper page</a>. Extends the attack above: when the noise added to a decryption before it is shared is sized from average-case rather than worst-case estimates, even with the differential-privacy bounds of Li et al. (CRYPTO 2022), the authors recover the secret key from OpenFHE with one shared decryption output. It shows why noise flooding has to be calibrated to a worst-case bound on the decryption error.</li>
+       <li><strong>Reaction attack on CKKS deployments.</strong> Song Bian, Hyeongmin Choe, Jiseung Kim, Changmin Lee. Reaction Attack on CKKS Deployments with Asymptotically Optimal Query Complexity. arXiv:2610.21127, also IACR ePrint 2026/2490, preprint, 2026. <a href="https://doi.org/10.48550/arxiv.2610.21127" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2610.21127</a>. A malicious evaluator that holds the public encryption key and the public coefficient-to-slot (C2S) evaluation keys recovers a ternary secret key from the client&#39;s one-bit validity responses, end to end in Lattigo v6.2.0, without breaking RLWE or CKKS IND-CPA security. It is the paper behind the page&#39;s deployment caveat; that panel models only the support and sign decisions, not the attack.</li>
+-      <li><strong>Parameter security standard.</strong> Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62. <a href="https://doi.org/10.1007/978-3-030-77287-1_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-77287-1_2</a>. The community standard for RLWE-based homomorphic encryption parameters, with tables of the largest ciphertext modulus each ring degree allows at a given security level. The page&#39;s figures (128-bit classical security at n = 4096 only for log q ≤ 109, and log q ≤ 218 at n = 8192) come from those tables, and they are why this lab&#39;s n = 8 hides nothing.</li>
++      <li><strong>Parameter security standard.</strong> Martin Albrecht, Melissa Chase, Hao Chen, Jintai Ding, Shafi Goldwasser, Sergey Gorbunov, Shai Halevi, Jeffrey Hoffstein, Kim Laine, Kristin Lauter, Satya Lokam, Daniele Micciancio, Dustin Moody, Travis Morrison, Amit Sahai, Vinod Vaikuntanathan. Homomorphic Encryption Standard. In Protecting Privacy through Homomorphic Encryption, Springer, 2021, pp. 31–62. <a href="https://doi.org/10.1007/978-3-030-77287-1_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-77287-1_2</a>. The 2021 book chapter of the Homomorphic Encryption Standard, whose v1.1 security figures the page quotes: 128-bit classical security at n = 4096 only for log q ≤ 109, and at n = 8192 for log q ≤ 218. Those limits are why this lab&#39;s n = 8 hides nothing.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 077479e..731a98c 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -32,12 +32,12 @@
+     "note": "Connects full-RNS key switching with a practical approximate-arithmetic bootstrapping implementation. Read alongside the existing RNS-variant paper as an advanced extension; neither full-RNS arithmetic nor bootstrapping is implemented by the toy core."
+   },
+   {
+-    "label": "Key recovery from CKKS decryptions",
++    "label": "Passive key recovery on CKKS",
+     "citation": "Baiyu Li, Daniele Micciancio. On the Security of Homomorphic Encryption on Approximate Numbers. Advances in Cryptology – EUROCRYPT 2021, Springer, 2021, pp. 648–677.",
+     "doi": "10.1007/978-3-030-77870-5_23",
+     "catalogId": "EP2020-1533",
+     "checkedUtc": "2026-12-23",
+-    "note": "Passive attacks that recover the CKKS secret key with high probability from decrypted results, run against HEAAN, SEAL, HElib and PALISADE on computations such as means, variances and series approximations. It is where approximate-decryption (IND-CPA^D) leakage begins: the small error this lab shows in every decrypted slot is not safe to hand to an untrusted party."
++    "note": "Passive attacks against CKKS that lead to complete key recovery with high probability, implemented against HEAAN, SEAL, HElib and PALISADE while computing means, variances and Maclaurin-series approximations of the logistic and exponential functions. The USENIX Security 2024 paper below builds on it; together they show the approximate-decryption leakage that the README's What Can Go Wrong list warns about when decrypted results are shared."
+   },
+   {
+     "label": "Key recovery despite average-case noise flooding",
+@@ -64,6 +64,6 @@
+     "doi": "10.1007/978-3-030-77287-1_2",
+     "catalogId": "EP2019-0939",
+     "checkedUtc": "2026-12-23",
+-    "note": "The community standard for RLWE-based homomorphic encryption parameters, with tables of the largest ciphertext modulus each ring degree allows at a given security level. The page's figures (128-bit classical security at n = 4096 only for log q ≤ 109, and log q ≤ 218 at n = 8192) come from those tables, and they are why this lab's n = 8 hides nothing."
++    "note": "The 2021 book chapter of the Homomorphic Encryption Standard, whose v1.1 security figures the page quotes: 128-bit classical security at n = 4096 only for log q ≤ 109, and at n = 8192 for log q ≤ 218. Those limits are why this lab's n = 8 hides nothing."
+   }
+ ]
+-- 
+2.43.0
+

@@ -1,0 +1,1311 @@
+From 9ec1aa122b75517fbe6f1fcb3e984eae67546ade Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:14:39 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row, abstract read against the note):
+- 10.1080/0161-119491882928 (CL24722): John C. King, An Algorithm for
+  the Complete Automated Cryptanalysis of Periodic Polyalphabetic
+  Substitution Ciphers, Cryptologia 1994. The automated break the
+  workbench runs: period from index-of-coincidence calculations, then
+  the cipher alphabets (Break workbench).
+- 10.1080/01611190802336097 (CL22751): Tobias Schrödel, Breaking Short
+  Vigenère Ciphers, Cryptologia 2008. Why Kasiski and the index of
+  coincidence fail on short text, and a way past thin columns
+  (Challenge, long-key game).
+
+Kept: the seven sources the page listed, with their labels, citations
+and notes unchanged (the label is the exhibit names, the note the old
+per-exhibit notes), and the README's standards bullet as two entries:
+RFC 4949 (its one-time-pad entry, behind the long-key sample's warning)
+and RFC 8439 (unique nonces, against the replay), now by their RFC
+Editor DOIs 10.17487/RFC4949 and 10.17487/RFC8439. No entry removed.
+
+One format: the list moves from src/reading.ts (Hidden Bit's
+renderReadingSection) into src/reading.json; src/reading.ts is deleted.
+The Challenge card keeps its reading notes and links, now written out
+in src/student-challenge.ts exactly as withReadingNotes produced them.
+scripts/reading-sync.mjs is the standard copy; package.json gains
+reading:write and reading:check, and build runs reading:check first.
+index.html: the generated Further reading and Related demos blocks
+replace the #lecture-reading mount and the footer's link line. README:
+Primary Sources becomes Further Reading with the generated list, and
+Related Demos moves after it as the generated block (the same four
+labs, src/related.json). New docs/doi-verification.json holds one
+record per DOI (eight) with an OpenAlex metadata source. src/style.css:
+the .lecture-reading, .reading-refs, .reading-why and footer link rules
+give way to the standard #further-reading and .related-demos rules,
+with --ink-soft and --accent-ink for text and links (4.5:1).
+
+Tests changed: src/reading.test.ts reads src/reading.json and keeps its
+three checks: catalog ids, DOIs and official sources pinned in rendered
+order (now eleven); every label names a real exhibit id with a note for
+each, no decimal fractions in the notes or the Challenge card notes, and
+the card cites listed Challenge sources; README and page copies current.
+The worksheet (docs/attack-challenge.md, unchanged) keeps its own list
+of seven: the test now checks each of its sources is in the data rather
+than every entry being in the worksheet. e2e/reading.spec.ts pins the
+eleven entries under #further-reading instead of #lecture-reading.
+
+Tests run: npm run reading:check (11 entries, 4 labs); npm run build;
+npx vitest run src/reading.test.ts (3 passed). The full npm test runs
+once after the layout commit that follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  44 ++++++----
+ docs/doi-verification.json | 144 ++++++++++++++++++++++++++++++++
+ e2e/reading.spec.ts        |   8 +-
+ index.html                 |  42 ++++++++--
+ package.json               |   4 +-
+ scripts/reading-sync.mjs   |  84 +++++++++++++++++++
+ src/main.ts                |   5 --
+ src/reading.json           |  99 ++++++++++++++++++++++
+ src/reading.test.ts        | 167 +++++++++++++++++++++++++++++--------
+ src/reading.ts             |  99 ----------------------
+ src/related.json           |   6 ++
+ src/student-challenge.ts   |  23 ++++-
+ src/style.css              |  61 ++++++++------
+ 13 files changed, 594 insertions(+), 192 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ delete mode 100644 src/reading.ts
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 6b2323d..d7866ec 100644
+--- a/README.md
++++ b/README.md
+@@ -42,12 +42,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-- [crypto-lab-dead-sea-cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) — substitution, Vigenère, and Atbash classical ciphers in one place.
+-- [crypto-lab-enigma-forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/) — another historical cipher and its mechanized break (the Bombe).
+-- [crypto-lab-otp-vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/) — independent uniformly random secret pad material, once per message, and the two-time-pad failure.
+-- [crypto-lab-world-ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) — modern symmetric block ciphers, the secure successors to classical substitution.
+-
+ ## Exhibits
+ 
+ 1. **Cipher · encrypt and decrypt** — apply the modern repeating-key A–Z convention and inspect its alignment.
+@@ -56,19 +50,39 @@ npm run dev
+ 4. **Challenge** — write `recover(oracle) -> bytes` in Python and measure exact key-stream recovery across short, long and one-use keys.
+ 5. **Further reading** — connect each exhibit to the reviewed primary and technical sources below.
+ 
+-## Primary Sources
++## Further Reading
++
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Cipher · encrypt and decrypt, Why Vigenère fails · replay.** Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” Linköping Electronic Conference Proceedings, vol. 171, HistoCrypt 2020, 2020, pp. 46–51. [doi:10.3384/ecp2020171007](https://doi.org/10.3384/ecp2020171007). Cipher · encrypt and decrypt: Sections three through five distinguish Bellaso’s keyed tables from Vigenère’s later related material; the lab uses a modern alphabet convention. Why Vigenère fails · replay: The historical sections show why this modern repeating-key exercise should not be attributed wholesale to a single inventor.
++- **Break workbench · cryptanalysis.** William F. Friedman, “The Index of Coincidence and Its Applications in Cryptanalysis,” U.S. Government Printing Office, Washington, 1935. [Official source (no DOI)](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf). Break workbench · cryptanalysis: The saved edition supplies historical statistical context; its printed index is not the modern formula plotted by this lab.
++- **Break workbench · cryptanalysis, Why Vigenère fails · replay, Challenge.** Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. [doi:10.1080/01611190600803819](https://doi.org/10.1080/01611190600803819). Break workbench · cryptanalysis: The repetition model explains why spacings propose candidate divisors while accidental repeats remain possible. Why Vigenère fails · replay: The discussion separates causal repetitions from chance repetitions and supports treating the replay as evidence rather than proof. Challenge: Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic.
++- **Break workbench · cryptanalysis.** John C. King, “An Algorithm for the Complete Automated Cryptanalysis of Periodic Polyalphabetic Substitution Ciphers,” Cryptologia, vol. 18, no. 4, 1994, pp. 332–355. [doi:10.1080/0161-119491882928](https://doi.org/10.1080/0161-119491882928). Break workbench · cryptanalysis: A ciphertext-only attack that first computes the period from index-of-coincidence calculations and then solves the cipher alphabets by probabilistic relaxation, demonstrated on Vigenère ciphers; the workbench takes the same two steps with a simpler chi-squared score per column.
++- **Challenge.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x). Challenge: Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible.
++- **Break workbench · cryptanalysis, Challenge.** Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. [Official source (no DOI)](https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp). Break workbench · cryptanalysis: The background motivates language modeling; the paper’s hidden-Markov attack is an extension and does not run in this workbench. Challenge: The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack.
++- **Break workbench · cryptanalysis, Challenge.** Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573. [doi:10.1080/01611194.2023.2275583](https://doi.org/10.1080/01611194.2023.2275583). Break workbench · cryptanalysis: The definitions and experiments show that search range, text length, key length and candidate multiples affect period estimates. Challenge: The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period.
++- **Challenge.** Tobias Schrödel, “Breaking Short Vigenère Ciphers,” Cryptologia, vol. 32, no. 4, 2008, pp. 334–347. [doi:10.1080/01611190802336097](https://doi.org/10.1080/01611190802336097). Challenge: Kasiski repetitions and the index of coincidence both need enough ciphertext, and this paper breaks short Vigenère ciphers instead by narrowing the possible keys with logic, reverse digram frequencies and language properties, a route past the thin columns that defeat the worked program in many long-key games.
++- **Cipher · encrypt and decrypt, Break workbench · cryptanalysis.** Bernhard Esslinger, Learning and Experiencing Cryptography with CrypTool and SageMath, Artech House, 2024, pp. 53–55 and 85. [Official source (no DOI)](https://www.cryptool.org/en/ctbook/). Cipher · encrypt and decrypt: Section two gives the repeating-key convention and a separate SageMath example used to check the classroom formula. Break workbench · cryptanalysis: Chapter three treats heuristic search and cost functions; the displayed English-quality score ranks candidates rather than assigning a probability.
++- **Break workbench · cryptanalysis.** R. Shirey, “Internet Security Glossary, Version 2,” RFC 4949, IETF, August 2007, §4 “one-time pad”. [doi:10.17487/RFC4949](https://doi.org/10.17487/RFC4949). Break workbench · cryptanalysis: The glossary’s “one-time pad” entry is the definition behind the long-key sample’s warning that a long but predictable repeating key is not a one-time pad.
++- **Why Vigenère fails · replay.** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, IETF, June 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). Why Vigenère fails · replay: The modern counterpart to the repetition this replay exposes: its security considerations make a unique nonce for every ChaCha20 encryption under one key the most important requirement.
+ 
+-- **Cipher and historical framing.** Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” *Linköping Electronic Conference Proceedings*, vol. 171, HistoCrypt 2020, 2020, pp. 46–51. [doi:10.3384/ecp2020171007](https://doi.org/10.3384/ecp2020171007).
+-- **Workbench statistical context.** William F. Friedman, “The Index of Coincidence and Its Applications in Cryptanalysis,” U.S. Government Printing Office, Washington, 1935. [Official NSA copy (no DOI)](https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf).
+-- **Workbench repetition model.** Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” *Cryptologia*, vol. 30, no. 4, 2006, pp. 346–352. [doi:10.1080/01611190600803819](https://doi.org/10.1080/01611190600803819).
+-- **Challenge one-use control.** C. E. Shannon, “Communication Theory of Secrecy Systems*,” *Bell System Technical Journal*, vol. 28, no. 4, 1949, pp. 656–715. [doi:10.1002/j.1538-7305.1949.tb00928.x](https://doi.org/10.1002/j.1538-7305.1949.tb00928.x).
+-- **Workbench language-model extension.** Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” *Linköping Electronic Conference Proceedings*, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. [Official HistoCrypt source (no DOI)](https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp).
+-- **Candidate-length experiments.** Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” *Cryptologia*, vol. 48, no. 6, 2024, pp. 558–573. [doi:10.1080/01611194.2023.2275583](https://doi.org/10.1080/01611194.2023.2275583).
+-- **Repeating-key and heuristic-search examples.** Bernhard Esslinger, *Learning and Experiencing Cryptography with CrypTool and SageMath*, Artech House, 2024, pp. 53–55 and 85. [Official CrypTool book page (no DOI)](https://www.cryptool.org/en/ctbook/).
+-- **Standards context retained from the existing lab.** R. Shirey, [RFC 4949, *Internet Security Glossary, Version 2*](https://www.rfc-editor.org/rfc/rfc4949#section-4) (IETF, August 2007), §4 “one-time pad”; Y. Nir and A. Langley, [RFC 8439, *ChaCha20 and Poly1305 for IETF Protocols*](https://www.rfc-editor.org/rfc/rfc8439.html) (IETF, June 2018).
++<!-- END GENERATED FURTHER READING -->
+ 
+ **Sources reviewed 15 November 2026:** [RFC 4949](https://www.rfc-editor.org/rfc/rfc4949.html) is by R. Shirey (August 2007); its glossary entries, including “one-time pad”, are in §4 “Definitions” — §6 is its normative reference, not a definition. Re-read against this lab's own code on the same date: `tallyFactors` ranks by count descending and breaks ties on the smaller factor, so a proper divisor of the key length **ties** the length on the count and is listed above it only by that tie-break — the page and the Gettysburg sample callout say so, and `src/ui/ui.test.ts` pins the wording to the tally.
+ 
++## Related Demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/)
++- [Enigma Forge](https://systemslibrarian.github.io/crypto-lab-enigma-forge/)
++- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
++- [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ ---
+ 
+ *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..3b72f64
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,144 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "One record per DOI entry in src/reading.json. Metadata from OpenAlex (Crossref and doi.org cannot be fetched from the checking machine); title, year and first author compared with the Master Catalog row named by catalogId.",
++  "records": [
++    {
++      "doi": "10.3384/ecp2020171007",
++      "title": "Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers",
++      "authors": [
++        "Paolo Bonavoglia"
++      ],
++      "year": 2020,
++      "venue": "Linköping electronic conference proceedings",
++      "pages": "46–51",
++      "catalogId": "CM056",
++      "citation": "Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” Linköping Electronic Conference Proceedings, vol. 171, HistoCrypt 2020, 2020, pp. 46–51.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.3384/ecp2020171007",
++      "catalogYearAtCheck": 2020,
++      "catalogIdentityStatus": "Existing entry. DOI, title, year and first author Paolo Bonavoglia matched the Master Catalog row; OpenAlex abstract checked against the note.",
++      "volume": "171"
++    },
++    {
++      "doi": "10.1080/01611190600803819",
++      "title": "Kasiski's Test: Couldn't the Repetitions be by Accident?",
++      "authors": [
++        "Klaus Pommerening"
++      ],
++      "year": 2006,
++      "venue": "Cryptologia",
++      "pages": "346–352",
++      "catalogId": "CL22171",
++      "citation": "Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1080/01611190600803819",
++      "catalogYearAtCheck": 2006,
++      "catalogIdentityStatus": "Existing entry. DOI, title, year and first author Klaus Pommerening matched the Master Catalog row; OpenAlex abstract checked against the notes.",
++      "volume": "30",
++      "issue": "4"
++    },
++    {
++      "doi": "10.1080/0161-119491882928",
++      "title": "AN ALGORITHM FOR THE COMPLETE AUTOMATED CRYPTANALYSIS OF PERIODIC POLYALPHABETIC SUBSTITUTION CIPHERS",
++      "authors": [
++        "John C. King"
++      ],
++      "year": 1994,
++      "venue": "Cryptologia",
++      "pages": "332–355",
++      "catalogId": "CL24722",
++      "citation": "John C. King, “An Algorithm for the Complete Automated Cryptanalysis of Periodic Polyalphabetic Substitution Ciphers,” Cryptologia, vol. 18, no. 4, 1994, pp. 332–355.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-119491882928",
++      "catalogYearAtCheck": 1994,
++      "catalogIdentityStatus": "New entry. DOI, title, year and first author John C. King matched the Master Catalog row; the note follows the OpenAlex abstract (period from index-of-coincidence calculations, then probabilistic relaxation for the alphabets, demonstrated on Vigenère ciphers).",
++      "volume": "18",
++      "issue": "4"
++    },
++    {
++      "doi": "10.1002/j.1538-7305.1949.tb00928.x",
++      "title": "Communication Theory of Secrecy Systems",
++      "authors": [
++        "Claude E. Shannon"
++      ],
++      "year": 1949,
++      "venue": "Bell System Technical Journal",
++      "pages": "656–715",
++      "catalogId": "TP021",
++      "citation": "C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1002/j.1538-7305.1949.tb00928.x",
++      "catalogYearAtCheck": 1949,
++      "catalogIdentityStatus": "Existing entry. DOI, title, year and first author Claude E. Shannon matched the Master Catalog row; the citation keeps the asterisk the earlier review recorded.",
++      "volume": "28",
++      "issue": "4"
++    },
++    {
++      "doi": "10.1080/01611194.2023.2275583",
++      "title": "Modifying twist algorithms for determining the key length of a Vigenère cipher",
++      "authors": [
++        "Christian Millichap",
++        "Yeeka Yau",
++        "Alyssa Pate",
++        "Morgan Carns"
++      ],
++      "year": 2023,
++      "venue": "Cryptologia",
++      "pages": "558–573",
++      "catalogId": "ARX-2309.15240v1",
++      "citation": "Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1080/01611194.2023.2275583",
++      "catalogYearAtCheck": 2023,
++      "catalogIdentityStatus": "Existing entry. Published Cryptologia version of the arXiv preprint in the Master Catalog row (same title and first author Christian Millichap); OpenAlex dates the DOI 2023 (online), the citation keeps the printed volume 48, 2024.",
++      "volume": "48",
++      "issue": "6"
++    },
++    {
++      "doi": "10.1080/01611190802336097",
++      "title": "Breaking Short Vigenère Ciphers",
++      "authors": [
++        "Tobias Schrödel"
++      ],
++      "year": 2008,
++      "venue": "Cryptologia",
++      "pages": "334–347",
++      "catalogId": "CL22751",
++      "citation": "Tobias Schrödel, “Breaking Short Vigenère Ciphers,” Cryptologia, vol. 32, no. 4, 2008, pp. 334–347.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1080/01611190802336097",
++      "catalogYearAtCheck": 2008,
++      "catalogIdentityStatus": "New entry. DOI, title, year and first author Tobias Schrödel matched the Master Catalog row; the note follows the OpenAlex abstract (Kasiski and the index of coincidence need enough ciphertext; logic, reverse digram frequency and language properties narrow the key space).",
++      "volume": "32",
++      "issue": "4"
++    },
++    {
++      "doi": "10.17487/RFC4949",
++      "title": "Internet Security Glossary, Version 2",
++      "authors": [
++        "Robert W. Shirey"
++      ],
++      "year": 2007,
++      "catalogId": null,
++      "citation": "R. Shirey, “Internet Security Glossary, Version 2,” RFC 4949, IETF, August 2007, §4 “one-time pad”.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC4949",
++      "catalogIdentityStatus": "Existing entry from the README source list, now with its DOI. Not in the Master Catalog; OpenAlex title, year and author R. W. Shirey match the citation."
++    },
++    {
++      "doi": "10.17487/RFC8439",
++      "title": "ChaCha20 and Poly1305 for IETF Protocols",
++      "authors": [
++        "Y. Nir",
++        "A. Langley"
++      ],
++      "year": 2018,
++      "catalogId": "CL18605",
++      "citation": "Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, IETF, June 2018.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC8439",
++      "catalogYearAtCheck": 2018,
++      "catalogIdentityStatus": "Existing entry from the README source list, now with its DOI. DOI, title, year and first author Yoav Nir matched the Master Catalog row."
++    }
++  ]
++}
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index d3b123c..757fc5d 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -4,8 +4,12 @@ import { assertThisLab } from './identity';
+ const dois = [
+   '10.3384/ecp2020171007',
+   '10.1080/01611190600803819',
++  '10.1080/0161-119491882928',
+   '10.1002/j.1538-7305.1949.tb00928.x',
+   '10.1080/01611194.2023.2275583',
++  '10.1080/01611190802336097',
++  '10.17487/RFC4949',
++  '10.17487/RFC8439',
+ ];
+ 
+ const official = [
+@@ -16,11 +20,11 @@ const official = [
+ 
+ test('Further reading is initially visible outside main with pinned links in order', async ({ page }) => {
+   await assertThisLab(page, '.');
+-  const section = page.locator('#lecture-reading');
++  const section = page.locator('#further-reading');
+   await expect(section).toBeVisible();
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+   expect(await section.evaluate((node) => node.closest('main'))).toBeNull();
+-  await expect(section.locator('li')).toHaveCount(7);
++  await expect(section.locator('li')).toHaveCount(11);
+   const links = section.locator('a[href^="https://doi.org/"]');
+   await expect(links).toHaveCount(dois.length);
+   expect(await links.evaluateAll((nodes) => nodes.map((node) => ({ text: node.textContent, href: (node as HTMLAnchorElement).href })))).toEqual(
+diff --git a/index.html b/index.html
+index 845e4c7..b9b15b7 100644
+--- a/index.html
++++ b/index.html
+@@ -144,15 +144,41 @@
+   })();
+ </script>
+     <main id="app"></main>
+-    <section class="lecture-reading" id="lecture-reading" aria-labelledby="lecture-reading-title"></section>
++  <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Cipher · encrypt and decrypt, Why Vigenère fails · replay.</strong> Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” Linköping Electronic Conference Proceedings, vol. 171, HistoCrypt 2020, 2020, pp. 46–51. <a href="https://doi.org/10.3384/ecp2020171007" target="_blank" rel="noopener noreferrer">doi:10.3384/ecp2020171007</a>. Cipher · encrypt and decrypt: Sections three through five distinguish Bellaso’s keyed tables from Vigenère’s later related material; the lab uses a modern alphabet convention. Why Vigenère fails · replay: The historical sections show why this modern repeating-key exercise should not be attributed wholesale to a single inventor.</li>
++      <li><strong>Break workbench · cryptanalysis.</strong> William F. Friedman, “The Index of Coincidence and Its Applications in Cryptanalysis,” U.S. Government Printing Office, Washington, 1935. <a href="https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Break workbench · cryptanalysis: The saved edition supplies historical statistical context; its printed index is not the modern formula plotted by this lab.</li>
++      <li><strong>Break workbench · cryptanalysis, Why Vigenère fails · replay, Challenge.</strong> Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. <a href="https://doi.org/10.1080/01611190600803819" target="_blank" rel="noopener noreferrer">doi:10.1080/01611190600803819</a>. Break workbench · cryptanalysis: The repetition model explains why spacings propose candidate divisors while accidental repeats remain possible. Why Vigenère fails · replay: The discussion separates causal repetitions from chance repetitions and supports treating the replay as evidence rather than proof. Challenge: Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic.</li>
++      <li><strong>Break workbench · cryptanalysis.</strong> John C. King, “An Algorithm for the Complete Automated Cryptanalysis of Periodic Polyalphabetic Substitution Ciphers,” Cryptologia, vol. 18, no. 4, 1994, pp. 332–355. <a href="https://doi.org/10.1080/0161-119491882928" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-119491882928</a>. Break workbench · cryptanalysis: A ciphertext-only attack that first computes the period from index-of-coincidence calculations and then solves the cipher alphabets by probabilistic relaxation, demonstrated on Vigenère ciphers; the workbench takes the same two steps with a simpler chi-squared score per column.</li>
++      <li><strong>Challenge.</strong> C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. <a href="https://doi.org/10.1002/j.1538-7305.1949.tb00928.x" target="_blank" rel="noopener noreferrer">doi:10.1002/j.1538-7305.1949.tb00928.x</a>. Challenge: Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible.</li>
++      <li><strong>Break workbench · cryptanalysis, Challenge.</strong> Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. <a href="https://ep.liu.se/en/conference-article.aspx?Article_No=11&amp;issue=149&amp;series=ecp" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Break workbench · cryptanalysis: The background motivates language modeling; the paper’s hidden-Markov attack is an extension and does not run in this workbench. Challenge: The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack.</li>
++      <li><strong>Break workbench · cryptanalysis, Challenge.</strong> Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573. <a href="https://doi.org/10.1080/01611194.2023.2275583" target="_blank" rel="noopener noreferrer">doi:10.1080/01611194.2023.2275583</a>. Break workbench · cryptanalysis: The definitions and experiments show that search range, text length, key length and candidate multiples affect period estimates. Challenge: The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period.</li>
++      <li><strong>Challenge.</strong> Tobias Schrödel, “Breaking Short Vigenère Ciphers,” Cryptologia, vol. 32, no. 4, 2008, pp. 334–347. <a href="https://doi.org/10.1080/01611190802336097" target="_blank" rel="noopener noreferrer">doi:10.1080/01611190802336097</a>. Challenge: Kasiski repetitions and the index of coincidence both need enough ciphertext, and this paper breaks short Vigenère ciphers instead by narrowing the possible keys with logic, reverse digram frequencies and language properties, a route past the thin columns that defeat the worked program in many long-key games.</li>
++      <li><strong>Cipher · encrypt and decrypt, Break workbench · cryptanalysis.</strong> Bernhard Esslinger, Learning and Experiencing Cryptography with CrypTool and SageMath, Artech House, 2024, pp. 53–55 and 85. <a href="https://www.cryptool.org/en/ctbook/" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Cipher · encrypt and decrypt: Section two gives the repeating-key convention and a separate SageMath example used to check the classroom formula. Break workbench · cryptanalysis: Chapter three treats heuristic search and cost functions; the displayed English-quality score ranks candidates rather than assigning a probability.</li>
++      <li><strong>Break workbench · cryptanalysis.</strong> R. Shirey, “Internet Security Glossary, Version 2,” RFC 4949, IETF, August 2007, §4 “one-time pad”. <a href="https://doi.org/10.17487/RFC4949" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4949</a>. Break workbench · cryptanalysis: The glossary’s “one-time pad” entry is the definition behind the long-key sample’s warning that a long but predictable repeating key is not a one-time pad.</li>
++      <li><strong>Why Vigenère fails · replay.</strong> Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, IETF, June 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. Why Vigenère fails · replay: The modern counterpart to the repetition this replay exposes: its security considerations make a unique nonce for every ChaCha20 encryption under one key the most important requirement.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++  <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/">Dead Sea Cipher</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/">Enigma Forge</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/">World Ciphers</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+     <footer class="scripture-footer">
+-      <p class="footer-related">
+-        Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/">crypto-lab-dead-sea-cipher</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-enigma-forge/">crypto-lab-enigma-forge</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">crypto-lab-otp-vault</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/">crypto-lab-world-ciphers</a>
+-      </p>
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
+     <script type="module" src="/src/main.ts"></script>
+diff --git a/package.json b/package.json
+index ae4089f..6fea506 100644
+--- a/package.json
++++ b/package.json
+@@ -5,13 +5,15 @@
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
+     "preview": "vite preview",
+     "test": "vitest run",
+     "test:python": "python3 -m unittest discover -s python/tests -v",
+     "test:watch": "vitest",
+     "test:a11y": "playwright test",
+     "typecheck": "tsc --noEmit",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
+     "deploy": "gh workflow run deploy.yml --repo systemslibrarian/crypto-lab-vigenere-break --ref main",
+     "test:publish-request": "node --test tests/publish-request.node.mjs",
+     "test:student-mutations": "node mutations/check-student-challenge.mjs"
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index 3802998..b59ddaf 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -4,7 +4,6 @@ import { createCipherPanel } from './ui/cipherPanel';
+ import { createBreakWorkbench } from './ui/breakWorkbench';
+ import { createExplainer } from './ui/explainer';
+ import { mountKeyChallenge } from './student-challenge';
+-import { readingSectionMarkup } from './reading';
+ 
+ const app = document.getElementById('app');
+ if (!app) throw new Error('#app mount point missing');
+@@ -67,10 +66,6 @@ const challenge = el('section', { id: 'challenge', 'aria-label': 'Challenge' });
+ app.append(hero, challengeCallout, intro, cipherPanel, workbench, explainer, challenge);
+ mountKeyChallenge(app);
+ 
+-const reading = document.getElementById('lecture-reading');
+-if (!reading) throw new Error('Missing Further reading section.');
+-reading.innerHTML = readingSectionMarkup();
+-
+ const redirectLegacyChallengeHash = (): void => {
+   if (location.hash !== '#attack-challenge' && location.hash !== '#student-adversary') return;
+   history.replaceState(null, '', '#challenge');
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..0d1083e
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,99 @@
++[
++  {
++    "label": "Cipher · encrypt and decrypt, Why Vigenère fails · replay",
++    "citation": "Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” Linköping Electronic Conference Proceedings, vol. 171, HistoCrypt 2020, 2020, pp. 46–51.",
++    "doi": "10.3384/ecp2020171007",
++    "catalogId": "CM056",
++    "checkedUtc": "2026-12-11",
++    "note": "Cipher · encrypt and decrypt: Sections three through five distinguish Bellaso’s keyed tables from Vigenère’s later related material; the lab uses a modern alphabet convention. Why Vigenère fails · replay: The historical sections show why this modern repeating-key exercise should not be attributed wholesale to a single inventor."
++  },
++  {
++    "label": "Break workbench · cryptanalysis",
++    "citation": "William F. Friedman, “The Index of Coincidence and Its Applications in Cryptanalysis,” U.S. Government Printing Office, Washington, 1935.",
++    "doi": null,
++    "officialSource": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "The 1935 U.S. Government Printing Office edition has no DOI: the Master Catalog row CM349 records none, and OpenAlex lists the work (as a later Aegean Park Press reprint) without one; the official NSA copy of the edition is linked.",
++    "catalogId": "CM349",
++    "checkedUtc": "2026-12-11",
++    "note": "Break workbench · cryptanalysis: The saved edition supplies historical statistical context; its printed index is not the modern formula plotted by this lab."
++  },
++  {
++    "label": "Break workbench · cryptanalysis, Why Vigenère fails · replay, Challenge",
++    "citation": "Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352.",
++    "doi": "10.1080/01611190600803819",
++    "catalogId": "CL22171",
++    "checkedUtc": "2026-12-11",
++    "note": "Break workbench · cryptanalysis: The repetition model explains why spacings propose candidate divisors while accidental repeats remain possible. Why Vigenère fails · replay: The discussion separates causal repetitions from chance repetitions and supports treating the replay as evidence rather than proof. Challenge: Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic."
++  },
++  {
++    "label": "Break workbench · cryptanalysis",
++    "citation": "John C. King, “An Algorithm for the Complete Automated Cryptanalysis of Periodic Polyalphabetic Substitution Ciphers,” Cryptologia, vol. 18, no. 4, 1994, pp. 332–355.",
++    "doi": "10.1080/0161-119491882928",
++    "catalogId": "CL24722",
++    "checkedUtc": "2026-12-23",
++    "note": "Break workbench · cryptanalysis: A ciphertext-only attack that first computes the period from index-of-coincidence calculations and then solves the cipher alphabets by probabilistic relaxation, demonstrated on Vigenère ciphers; the workbench takes the same two steps with a simpler chi-squared score per column."
++  },
++  {
++    "label": "Challenge",
++    "citation": "C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715.",
++    "doi": "10.1002/j.1538-7305.1949.tb00928.x",
++    "catalogId": "TP021",
++    "checkedUtc": "2026-12-11",
++    "note": "Challenge: Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible."
++  },
++  {
++    "label": "Break workbench · cryptanalysis, Challenge",
++    "citation": "Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46.",
++    "doi": null,
++    "officialSource": "https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "This HistoCrypt 2018 paper has no DOI: the Master Catalog row CL1886 records none and OpenAlex lists the paper without one; the official Linköping University Electronic Press page is linked.",
++    "catalogId": "CL1886",
++    "checkedUtc": "2026-12-11",
++    "note": "Break workbench · cryptanalysis: The background motivates language modeling; the paper’s hidden-Markov attack is an extension and does not run in this workbench. Challenge: The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack."
++  },
++  {
++    "label": "Break workbench · cryptanalysis, Challenge",
++    "citation": "Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573.",
++    "doi": "10.1080/01611194.2023.2275583",
++    "catalogId": "ARX-2309.15240v1",
++    "checkedUtc": "2026-12-11",
++    "note": "Break workbench · cryptanalysis: The definitions and experiments show that search range, text length, key length and candidate multiples affect period estimates. Challenge: The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period."
++  },
++  {
++    "label": "Challenge",
++    "citation": "Tobias Schrödel, “Breaking Short Vigenère Ciphers,” Cryptologia, vol. 32, no. 4, 2008, pp. 334–347.",
++    "doi": "10.1080/01611190802336097",
++    "catalogId": "CL22751",
++    "checkedUtc": "2026-12-23",
++    "note": "Challenge: Kasiski repetitions and the index of coincidence both need enough ciphertext, and this paper breaks short Vigenère ciphers instead by narrowing the possible keys with logic, reverse digram frequencies and language properties, a route past the thin columns that defeat the worked program in many long-key games."
++  },
++  {
++    "label": "Cipher · encrypt and decrypt, Break workbench · cryptanalysis",
++    "citation": "Bernhard Esslinger, Learning and Experiencing Cryptography with CrypTool and SageMath, Artech House, 2024, pp. 53–55 and 85.",
++    "doi": null,
++    "officialSource": "https://www.cryptool.org/en/ctbook/",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "A book with no DOI: OpenAlex lists it without one and it is not in the Master Catalog; the official CrypTool book page is linked.",
++    "catalogId": null,
++    "checkedUtc": "2026-12-11",
++    "note": "Cipher · encrypt and decrypt: Section two gives the repeating-key convention and a separate SageMath example used to check the classroom formula. Break workbench · cryptanalysis: Chapter three treats heuristic search and cost functions; the displayed English-quality score ranks candidates rather than assigning a probability."
++  },
++  {
++    "label": "Break workbench · cryptanalysis",
++    "citation": "R. Shirey, “Internet Security Glossary, Version 2,” RFC 4949, IETF, August 2007, §4 “one-time pad”.",
++    "doi": "10.17487/RFC4949",
++    "catalogId": null,
++    "checkedUtc": "2026-12-23",
++    "note": "Break workbench · cryptanalysis: The glossary’s “one-time pad” entry is the definition behind the long-key sample’s warning that a long but predictable repeating key is not a one-time pad."
++  },
++  {
++    "label": "Why Vigenère fails · replay",
++    "citation": "Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, IETF, June 2018.",
++    "doi": "10.17487/RFC8439",
++    "catalogId": "CL18605",
++    "checkedUtc": "2026-12-23",
++    "note": "Why Vigenère fails · replay: The modern counterpart to the repetition this replay exposes: its security considerations make a unique nonce for every ChaCha20 encryption under one key the most important requirement."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index bf0ff9b..6a979c3 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,55 +1,154 @@
++import { execFileSync } from 'node:child_process';
+ import { readFileSync, readdirSync } from 'node:fs';
+-import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { readingEntries, renderReadingSection } from 'crypto-lab-hidden-bit/experiments';
+-import { READING_DATA } from './reading';
+ 
+-const sourceText = readdirSync(resolve('src/ui'))
++/**
++ * The Further reading list lives in src/reading.json. scripts/reading-sync.mjs writes it into the static
++ * section in index.html and into the README; `npm run reading:write` rewrites both from the data.
++ *
++ * Each entry's label names the exhibits that draw on the source, and its note has one "Exhibit: why"
++ * part per exhibit, in the same order.
++ */
++
++interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly note: string;
++}
++
++const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
++const records = JSON.parse(read('./reading.json')) as ReadingRecord[];
++const html = read('../index.html');
++const readme = read('../README.md');
++const worksheet = read('../docs/attack-challenge.md');
++const challengeSource = read('./student-challenge.ts');
++const sourceText = readdirSync(new URL('./ui/', import.meta.url))
+   .filter((name) => name.endsWith('.ts'))
+-  .map((name) => readFileSync(resolve('src/ui', name), 'utf8'))
+-  .concat(readFileSync(resolve('src/main.ts'), 'utf8'))
++  .map((name) => read(`./ui/${name}`))
++  .concat(read('./main.ts'))
+   .join('\n');
+-const readme = readFileSync(resolve('README.md'), 'utf8');
+-const worksheet = readFileSync(resolve('docs/attack-challenge.md'), 'utf8');
+-const expectedDois = [
+-  '10.3384/ecp2020171007',
+-  '10.1080/01611190600803819',
+-  '10.1002/j.1538-7305.1949.tb00928.x',
+-  '10.1080/01611194.2023.2275583',
++
++/** The exhibit names used as labels, and the id of the exhibit section each one names. */
++const EXHIBITS: Readonly<Record<string, string>> = {
++  'Cipher · encrypt and decrypt': 'vigenere-cipher',
++  'Break workbench · cryptanalysis': 'vigenere-workbench',
++  'Why Vigenère fails · replay': 'vigenere-explainer',
++  Challenge: 'challenge',
++};
++
++const OFFICIAL = [
++  'https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf',
++  'https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp',
++  'https://www.cryptool.org/en/ctbook/',
+ ];
+ 
++const urlOf = (record: ReadingRecord): string => (record.doi ? `https://doi.org/${record.doi}` : record.officialSource!);
++const escape = (value: string): string =>
++  value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
++
++const START = '<!-- BEGIN GENERATED FURTHER READING -->';
++const END = '<!-- END GENERATED FURTHER READING -->';
++function between(text: string): string {
++  const a = text.indexOf(START);
++  const b = text.indexOf(END);
++  if (a < 0 || b < a) throw new Error(`markers ${START} … ${END} not found`);
++  return text.slice(a + START.length, b);
++}
++
+ describe('Further reading data', () => {
+-  it('pins the reviewed DOI and official-source set in rendered order', () => {
+-    const papers = readingEntries(READING_DATA).map((entry) => entry.paper);
+-    expect(papers.flatMap((paper) => paper.doi ? [paper.doi] : [])).toEqual(expectedDois);
+-    expect(papers.flatMap((paper) => paper.url ? [paper.url] : [])).toEqual([
+-      'https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf',
+-      'https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp',
+-      'https://www.cryptool.org/en/ctbook/',
++  it('pins the reviewed catalog records, DOIs and official sources in rendered order', () => {
++    expect(records.map(({ catalogId }) => catalogId)).toEqual([
++      'CM056',
++      'CM349',
++      'CL22171',
++      'CL24722',
++      'TP021',
++      'CL1886',
++      'ARX-2309.15240v1',
++      'CL22751',
++      null,
++      null,
++      'CL18605',
+     ]);
+-    const markup = renderReadingSection(READING_DATA);
++    expect(records.map(({ doi }) => doi)).toEqual([
++      '10.3384/ecp2020171007',
++      null,
++      '10.1080/01611190600803819',
++      '10.1080/0161-119491882928',
++      '10.1002/j.1538-7305.1949.tb00928.x',
++      null,
++      '10.1080/01611194.2023.2275583',
++      '10.1080/01611190802336097',
++      null,
++      '10.17487/RFC4949',
++      '10.17487/RFC8439',
++    ]);
++    expect(records.flatMap((record) => (record.doi ? [] : [record.officialSource]))).toEqual(OFFICIAL);
++    for (const record of records) expect(record.checkedUtc).toMatch(/^\d{4}-\d{2}-\d{2}$/);
++    const section = between(html);
+     let previous = -1;
+-    for (const paper of papers) {
+-      const marker = paper.doi ? `doi:${paper.doi}` : paper.url!.replaceAll('&', '&amp;');
+-      const at = markup.indexOf(marker);
+-      expect(at).toBeGreaterThan(previous);
++    for (const record of records) {
++      const at = section.indexOf(`href="${escape(urlOf(record))}"`);
++      expect(at, record.citation).toBeGreaterThan(previous);
+       previous = at;
+     }
+   });
+ 
+-  it('maps notes to real exhibit ids and keeps audited Challenge notes free of decimal fractions', () => {
+-    for (const id of Object.keys(READING_DATA.exhibits)) {
++  it('maps labels to real exhibits with a note for each, and keeps notes free of decimal fractions', () => {
++    for (const [name, id] of Object.entries(EXHIBITS)) {
+       if (id === 'challenge') expect(sourceText).toContain("{ id: 'challenge'");
+-      else expect(sourceText).toContain(`.id = '${id}'`);
++      else expect(sourceText, name).toContain(`.id = '${id}'`);
++    }
++    for (const record of records) {
++      let from = 0;
++      for (const name of record.label.split(', ')) {
++        expect(EXHIBITS[name], `${record.label} names an exhibit`).toBeDefined();
++        const at = record.note.indexOf(`${name}: `, from);
++        expect(at, `${record.label}: no note for ${name}`).toBeGreaterThanOrEqual(0);
++        from = at + 1;
++      }
++      expect(record.note).not.toMatch(/\b\d+\.\d+\b/);
++      if (!record.doi) {
++        expect(record.officialSource).toMatch(/^https:\/\//);
++        expect(record.linkLabel).toBe('Official source (no DOI)');
++        expect(record.noDoiReason?.length).toBeGreaterThan(20);
++      }
+     }
+-    for (const entry of READING_DATA.exhibits.challenge) expect(entry.why).not.toMatch(/\b\d+\.\d+\b/);
++    // The Challenge card cites listed Challenge sources, with no decimal fractions in its prose.
++    const cardNotes = [...challengeSource.matchAll(/'Read: ([^']+)'/g)].map((m) => m[1]!);
++    const linkBlock = challengeSource.slice(challengeSource.indexOf('const CHALLENGE_READING_LINKS'));
++    const cardLinks = [...linkBlock.slice(0, linkBlock.indexOf('];')).matchAll(/\{ href: '([^']+)', label: '[^']+' \}/g)].map((m) => m[1]!);
++    expect(cardNotes).toHaveLength(4);
++    expect(cardLinks).toHaveLength(cardNotes.length);
++    cardLinks.forEach((href, i) => {
++      const listed = records.find((record) => urlOf(record) === href);
++      expect(listed?.label.split(', '), href).toContain('Challenge');
++      expect(cardNotes[i]).toContain(listed!.citation.replace(/\.$/, ''));
++      expect(cardNotes[i]).not.toMatch(/\b\d+\.\d+\b/);
++    });
+   });
+ 
+-  it('keeps README and worksheet source lists synchronized with the data module', () => {
+-    for (const entry of readingEntries(READING_DATA)) {
+-      const marker = entry.paper.doi ? `doi:${entry.paper.doi}` : entry.paper.url!;
+-      expect(readme).toContain(marker);
+-      expect(worksheet).toContain(marker);
++  it('keeps the README copy current and the worksheet list within the data', () => {
++    expect(() =>
++      execFileSync('node', [new URL('../scripts/reading-sync.mjs', import.meta.url).pathname, 'check'], { stdio: 'pipe' }),
++    ).not.toThrow();
++    const section = between(html);
++    const list = between(readme);
++    for (const record of records) {
++      expect(section).toContain(escape(record.citation));
++      expect(list).toContain(record.citation);
++      expect(list).toContain(`](${urlOf(record)})`);
+     }
++    // docs/attack-challenge.md keeps its own shorter list: every source on it is one of these records.
++    const worksheetList = worksheet.slice(worksheet.indexOf('## Further reading'));
++    const worksheetUrls = [...worksheetList.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map((m) => m[1]!);
++    expect(worksheetUrls).toHaveLength(7);
++    for (const url of worksheetUrls) expect(records.map(urlOf), url).toContain(url);
+   });
+ });
+diff --git a/src/reading.ts b/src/reading.ts
+deleted file mode 100644
+index b604d2c..0000000
+--- a/src/reading.ts
++++ /dev/null
+@@ -1,99 +0,0 @@
+-import {
+-  renderReadingSection,
+-  withReadingNotes,
+-  type ReadingData,
+-  type StudentExerciseCard,
+-} from 'crypto-lab-hidden-bit/experiments';
+-
+-/** Relevant saved-library sections were read before these notes were written.
+- * DOI metadata was checked against Crossref on 11 December 2026. */
+-export const READING_DATA = {
+-  papers: {
+-    origins: {
+-      doi: '10.3384/ecp2020171007',
+-      cite: 'Paolo Bonavoglia, “Trithemius, Bellaso, Vigenère – Origins of the Polyalphabetic Ciphers,” Linköping Electronic Conference Proceedings, vol. 171, HistoCrypt 2020, 2020, pp. 46–51',
+-      short: 'Bonavoglia (HistoCrypt 2020)',
+-      library: 'CM056',
+-      checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    friedman: {
+-      url: 'https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/friedman-documents/publications/folder_233/41761039080018.pdf',
+-      cite: 'William F. Friedman, “The Index of Coincidence and Its Applications in Cryptanalysis,” U.S. Government Printing Office, Washington, 1935',
+-      short: 'Friedman (1935 edition)',
+-      library: 'CM349',
+-      checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    kasiski: {
+-      doi: '10.1080/01611190600803819',
+-      cite: 'Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352',
+-      short: 'Pommerening (Cryptologia 2006)',
+-      library: 'CL22171',
+-      checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    shannon: {
+-      doi: '10.1002/j.1538-7305.1949.tb00928.x',
+-      cite: 'C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715',
+-      short: 'Shannon (1949)',
+-      library: 'TP021',
+-      checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    hmm: {
+-      url: 'https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp',
+-      cite: 'Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46',
+-      short: 'Stamp et al. (HistoCrypt 2018)',
+-      library: 'CL1886',
+-      checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    twist: {
+-      doi: '10.1080/01611194.2023.2275583',
+-      cite: 'Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573',
+-      short: 'Millichap et al. (Cryptologia 2024)',
+-      library: 'ARX-2309.15240v1',
+-      checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    cryptool: {
+-      url: 'https://www.cryptool.org/en/ctbook/',
+-      cite: 'Bernhard Esslinger, Learning and Experiencing Cryptography with CrypTool and SageMath, Artech House, 2024, pp. 53–55 and 85',
+-      short: 'Esslinger (2024)',
+-      library: 'BOOK-Esslinger',
+-      checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-  },
+-  exhibits: {
+-    'vigenere-cipher': [
+-      { paper: 'origins', why: 'Sections three through five distinguish Bellaso’s keyed tables from Vigenère’s later related material; the lab uses a modern alphabet convention.' },
+-      { paper: 'cryptool', why: 'Section two gives the repeating-key convention and a separate SageMath example used to check the classroom formula.' },
+-    ],
+-    'vigenere-workbench': [
+-      { paper: 'friedman', why: 'The saved edition supplies historical statistical context; its printed index is not the modern formula plotted by this lab.' },
+-      { paper: 'kasiski', why: 'The repetition model explains why spacings propose candidate divisors while accidental repeats remain possible.' },
+-      { paper: 'hmm', why: 'The background motivates language modeling; the paper’s hidden-Markov attack is an extension and does not run in this workbench.' },
+-      { paper: 'twist', why: 'The definitions and experiments show that search range, text length, key length and candidate multiples affect period estimates.' },
+-      { paper: 'cryptool', why: 'Chapter three treats heuristic search and cost functions; the displayed English-quality score ranks candidates rather than assigning a probability.' },
+-    ],
+-    'vigenere-explainer': [
+-      { paper: 'origins', why: 'The historical sections show why this modern repeating-key exercise should not be attributed wholesale to a single inventor.' },
+-      { paper: 'kasiski', why: 'The discussion separates causal repetitions from chance repetitions and supports treating the replay as evidence rather than proof.' },
+-    ],
+-    challenge: [
+-      { paper: 'kasiski', why: 'Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic.' },
+-      { paper: 'shannon', why: 'Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible.' },
+-      { paper: 'hmm', why: 'The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack.' },
+-      { paper: 'twist', why: 'The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period.' },
+-    ],
+-  },
+-  labels: {
+-    'vigenere-cipher': 'Cipher · encrypt and decrypt',
+-    'vigenere-workbench': 'Break workbench · cryptanalysis',
+-    'vigenere-explainer': 'Why Vigenère fails · replay',
+-    challenge: 'Challenge',
+-  },
+-} as const satisfies ReadingData;
+-
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
+-}
+-
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA);
+-}
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..266c671
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,6 @@
++[
++  { "id": "dead-sea-cipher", "title": "Dead Sea Cipher" },
++  { "id": "enigma-forge", "title": "Enigma Forge" },
++  { "id": "otp-vault", "title": "OTP Vault" },
++  { "id": "world-ciphers", "title": "World Ciphers" }
++]
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index d6f1856..ad426b3 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -1,7 +1,22 @@
+ import { mountStudentWorkspace, type StudentExercise } from 'crypto-lab-hidden-bit/experiments';
+ import 'crypto-lab-hidden-bit/experiments/style.css';
+ import { createKeyChallenge, type KeyMode } from './vigenere/key-challenge';
+-import { withReading } from './reading';
++
++/** The Challenge card's reading notes and links, as the shared withReadingNotes helper wrote them
++ * before the Further reading list moved to src/reading.json (each source is listed there for the
++ * Challenge too). */
++const CHALLENGE_READING_NOTES: readonly string[] = [
++  'Read: Klaus Pommerening, “Kasiski’s Test: Couldn’t the Repetitions be by Accident?,” Cryptologia, vol. 30, no. 4, 2006, pp. 346–352. Candidate periods and their multiples can both create useful columns, so the worked threshold is a bounded heuristic.',
++  'Read: C. E. Shannon, “Communication Theory of Secrecy Systems*,” Bell System Technical Journal, vol. 28, no. 4, 1949, pp. 656–715. Section ten supplies the ideal one-use secrecy control; it preserves the plaintext prior rather than making every guess literally impossible.',
++  'Read: Mark Stamp, Fabio Di Troia, Miles Stamp and Jasper Huang, “Hidden Markov Models for Vigenère Cryptanalysis,” Linköping Electronic Conference Proceedings, vol. 149, HistoCrypt 2018, 2018, pp. 39–46. The reported rates belong to this exact program and generated-text distribution, not to every Vigenère attack.',
++  'Read: Christian Millichap, Yeeka Yau, Alyssa Pate and Morgan Carns, “Modifying twist algorithms for determining the key length of a Vigenère cipher,” Cryptologia, vol. 48, no. 6, 2024, pp. 558–573. The worked search range and first-threshold rule are program choices, not a uniqueness theorem for the recovered period.',
++];
++const CHALLENGE_READING_LINKS: readonly { readonly href: string; readonly label: string }[] = [
++  { href: 'https://doi.org/10.1080/01611190600803819', label: 'Pommerening (Cryptologia 2006), via its DOI' },
++  { href: 'https://doi.org/10.1002/j.1538-7305.1949.tb00928.x', label: 'Shannon (1949), via its DOI' },
++  { href: 'https://ep.liu.se/en/conference-article.aspx?Article_No=11&issue=149&series=ecp', label: 'Stamp et al. (HistoCrypt 2018), official source (no DOI)' },
++  { href: 'https://doi.org/10.1080/01611194.2023.2275583', label: 'Millichap et al. (Cryptologia 2024), via its DOI' },
++];
+ 
+ /** Index of coincidence for the period, chi-squared for each shift. */
+ export const IOC_CHI_ATTACK = `async function recover(oracle) {
+@@ -123,12 +138,14 @@ function exercise(
+       kind: 'recovery',
+       explanation: 'Each trial samples a fresh generated plaintext and fresh key; success requires a candidate key that decrypts all 300 letters exactly.',
+     },
+-    card: withReading('challenge', {
++    card: {
+       construction: label,
+       game: 'Receive one ciphertext of 300 generated English letters and return an A–Z key whose repeating keystream decrypts every letter exactly.',
+       budget: 'Exactly one challenge query is available per trial. The plaintext and key remain private.',
+       predict: prediction,
+-    }),
++      notes: [...CHALLENGE_READING_NOTES],
++      links: [...CHALLENGE_READING_LINKS],
++    },
+     starter,
+     python: { starter: PYTHON_STARTER, apiHint: pythonApiHint },
+     worked: {
+diff --git a/src/style.css b/src/style.css
+index fb2487f..5660a5d 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -108,20 +108,6 @@ body {
+ }
+ #app .challenge-callout a { color: var(--accent-ink); font-weight: 700; }
+ 
+-.lecture-reading {
+-  max-width: 920px;
+-  margin: 0 auto 2rem;
+-  padding: 1rem 1.1rem 1.2rem;
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  background: var(--surface);
+-}
+-.lecture-reading h2 { margin-top: 0; }
+-.lecture-reading li + li { margin-top: 0.9rem; }
+-.lecture-reading a { color: var(--accent-ink); }
+-.reading-refs { display: block; font-weight: 700; color: var(--accent-ink); }
+-.reading-why { margin: 0.25rem 0 0; color: var(--ink-soft); }
+-
+ /* This demo's theme uses --ink / --ink-soft (not --text / --text-dim); map the
+    standard's --text-dim to --ink-soft so hero text clears axe contrast in both themes. */
+ .cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+@@ -361,18 +347,43 @@ details.aria-table th:first-child, details.aria-table td:first-child { text-alig
+   * { transition: none !important; animation: none !important; }
+ }
+ 
+-/* Scripture footer — the last visible element on the page (uses existing tokens). */
+-.scripture-footer {
+-  text-align: center;
+-  padding: 2rem 1rem;
+-  font-size: 0.85rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--ink-soft);
+-  margin-top: 2rem;
++/* The end of the page (shared layout): Further reading, Related demos, then the
++   scripture footer, the last visible element. This lab's ink tokens are --ink and
++   --ink-soft; links use --accent-ink, because --accent itself is under 4.5:1 as text
++   on --bg and --surface. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
++}
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--ink-soft); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++#further-reading a { color: var(--accent-ink); }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-ink);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--ink-soft); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+-/* Related-demo links sit in a text run: use the themed accent ink (>=4.5:1 on the
+-   page bg) and keep a persistent underline so they're not color-only. */
+-.scripture-footer a { color: var(--accent-ink); text-decoration: underline; }
+ 
+ /* The copy glyph, drawn here rather than written as DOM text. See the note in
+    src/ui/dom.ts: aria-hidden does not satisfy label-content-name-mismatch. */
+-- 
+2.43.0
+
+
+From 4cc1ac9fbd1763420c9abc115f94a8940aea873c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 16:18:24 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Top: hero, the Challenge callout right after it, the page's intro (as
+Hidden Bit keeps its intro above the strip), then a new jump strip,
+nav.exhibit-strip "Exhibits": 01 Cipher · encrypt & decrypt, 02 Break
+workbench · cryptanalysis, 03 Why Vigenère fails · replay, 04 Challenge,
+linking the existing ids (#vigenere-cipher, #vigenere-workbench,
+#vigenere-explainer, #challenge). The numbers are aria-hidden, so each
+link is named by its title. Each target has scroll-margin-top 5rem and
+lands 17 px under the top bar; the link of the exhibit being read gets
+aria-current (the accent underline), and a link that opens the page on
+an exhibit id still lands there after the workbench writes its own
+state into the fragment. The strip CSS is the standard one with
+--strip-line on --border-strong and the lab's --ink, --ink-soft and
+--surface; one row of four on a desktop, two columns on a phone.
+
+Bottom: <main id="app">, Further reading, Related demos and the
+scripture footer now share one column (.page-column, 920 px, the
+padding that #app had); #app keeps its flex column and drops its own
+width and bottom padding. align.cjs: ok at 1280 and 380 px (column
+196-1084 and 11-369), verse last, no sideways scrolling.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs); reading:check
+passes with 11 entries and 4 labs.
+
+Tests changed: none. No unit or browser test selected the footer, the
+related links, a strip or nav, or the page order beyond what still
+holds: the callout follows the hero, #challenge is the last section in
+#app, the three exhibit cards remain, and the Further reading heading
+is visible (the reading spec moved to #further-reading in the papers
+commit).
+
+Checks: npm run reading:check; npm run build; npm test (12 files, 101
+passed); align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ index.html    | 16 +++++++-----
+ src/main.ts   | 46 +++++++++++++++++++++++++++++++++-
+ src/style.css | 68 ++++++++++++++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 120 insertions(+), 10 deletions(-)
+
+diff --git a/index.html b/index.html
+index b9b15b7..4ce3224 100644
+--- a/index.html
++++ b/index.html
+@@ -143,8 +143,11 @@
+     else dedupeBanner();
+   })();
+ </script>
+-    <main id="app"></main>
+-  <!-- BEGIN GENERATED FURTHER READING -->
++    <!-- The page column: <main> and the end of the page (Further reading, Related demos and the
++         scripture footer, in that order) share one content column. -->
++    <div class="page-column">
++      <main id="app"></main>
++      <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+@@ -165,7 +168,7 @@
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+-  <!-- BEGIN GENERATED RELATED DEMOS -->
++      <!-- BEGIN GENERATED RELATED DEMOS -->
+ 
+ <nav class="related-demos" aria-labelledby="related-demos-title">
+     <h2 id="related-demos-title">Related demos</h2>
+@@ -178,9 +181,10 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+-    <footer class="scripture-footer">
+-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-    </footer>
++      <footer class="scripture-footer">
++        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++      </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index b59ddaf..c4e29ff 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -7,6 +7,8 @@ import { mountKeyChallenge } from './student-challenge';
+ 
+ const app = document.getElementById('app');
+ if (!app) throw new Error('#app mount point missing');
++// Read before the workbench starts: it writes its own state into the URL fragment.
++const initialHash = location.hash;
+ 
+ // Hero header (fleet standard) — the page's single <h1>, a spec subtitle, a
+ // one-sentence "what you'll do" description, and a "why it matters" box.
+@@ -63,9 +65,51 @@ const explainer = createExplainer();
+ explainer.id = 'vigenere-explainer';
+ const challenge = el('section', { id: 'challenge', 'aria-label': 'Challenge' });
+ 
+-app.append(hero, challengeCallout, intro, cipherPanel, workbench, explainer, challenge);
++// The exhibit strip (shared layout): one numbered link per exhibit, Challenge
++// last. The number is aria-hidden, so each link is named by its title alone.
++const exhibits: readonly (readonly [HTMLElement, string])[] = [
++  [cipherPanel, 'Cipher · encrypt & decrypt'],
++  [workbench, 'Break workbench · cryptanalysis'],
++  [explainer, 'Why Vigenère fails · replay'],
++  [challenge, 'Challenge'],
++];
++const stripLinks = exhibits.map(([section, title], i) =>
++  el('a', { class: 'exhibit-strip-item', href: `#${section.id}` }, [
++    el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }),
++    ` ${title}`,
++  ]),
++);
++const strip = el('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' }, [
++  el('ol', { role: 'list' }, stripLinks.map((link) => el('li', {}, [link]))),
++]);
++
++app.append(hero, challengeCallout, intro, strip, cipherPanel, workbench, explainer, challenge);
+ mountKeyChallenge(app);
+ 
++// Mark the strip link of the exhibit being read with aria-current (the accent
++// underline): the last exhibit whose top has passed a line just under the top bar.
++let stripFrame = 0;
++const markCurrentExhibit = (): void => {
++  stripFrame = 0;
++  const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32;
++  let current = -1;
++  exhibits.forEach(([section], i) => {
++    if (section.getBoundingClientRect().top <= line) current = i;
++  });
++  stripLinks.forEach((link, i) => {
++    if (i === current) link.setAttribute('aria-current', 'true');
++    else link.removeAttribute('aria-current');
++  });
++};
++const scheduleStripMark = (): void => {
++  if (!stripFrame) stripFrame = requestAnimationFrame(markCurrentExhibit);
++};
++window.addEventListener('scroll', scheduleStripMark, { passive: true });
++window.addEventListener('resize', scheduleStripMark);
++markCurrentExhibit();
++// A shared link to an exhibit (#vigenere-workbench, ...) still lands on it.
++exhibits.find(([section]) => section !== challenge && `#${section.id}` === initialHash)?.[0].scrollIntoView({ block: 'start' });
++
+ const redirectLegacyChallengeHash = (): void => {
+   if (location.hash !== '#attack-challenge' && location.hash !== '#student-adversary') return;
+   history.replaceState(null, '', '#challenge');
+diff --git a/src/style.css b/src/style.css
+index 5660a5d..efacfe7 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -82,14 +82,75 @@ body {
+   line-height: 1.5;
+ }
+ 
+-#app {
++/* The page column (shared layout): <main id="app"> and the end of the page
++   (Further reading, Related demos, the scripture footer) share one column. */
++.page-column {
+   max-width: 920px;
+   margin: 0 auto;
+-  padding: 1.25rem 1rem 4rem;
++  padding: 0 1rem;
++}
++#app {
++  padding: 1.25rem 0 0;
+   display: flex;
+   flex-direction: column;
+   gap: 1.25rem;
+ }
++/* A strip link lands its exhibit just under the sticky top bar. */
++#vigenere-cipher,
++#vigenere-workbench,
++#vigenere-explainer,
++#challenge { scroll-margin-top: 5rem; }
++
++/* The exhibit strip (shared layout). --strip-line is the cell boundary: this
++   lab's control-border token, --border-strong (4.06:1 on --bg, 3.73:1 on
++   --surface). Each cell draws its own top and left line; the list draws the
++   right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--ink);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--ink-soft); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
+ 
+ .intro h1 {
+   font-size: clamp(1.5rem, 4vw, 2.1rem);
+@@ -338,7 +399,8 @@ details.aria-table th:first-child, details.aria-table td:first-child { text-alig
+ .heat-cell:hover { filter: brightness(1.3); }
+ 
+ @media (max-width: 640px) {
+-  #app { padding: 1rem 0.7rem 3rem; }
++  .page-column { padding: 0 0.7rem; }
++  #app { padding: 1rem 0 0; }
+   .row > * { flex-basis: 100%; }
+   table.tableau { font-size: 0.64rem; }
+ }
+-- 
+2.43.0
+

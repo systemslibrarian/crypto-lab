@@ -1,0 +1,1024 @@
+From 40ec1e2ddec5668917a02713f8a46707c634d55f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:34:48 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Papers added (src/reading.json, docs/doi-verification.json):
+- 10.1007/978-3-319-72565-9_15: Bruinderink and Hülsing, two-message
+  attacks on one-time signatures (the Lamport key-reuse exhibit)
+- 10.1109/TIT.1962.1057777: Prange 1962, original information-set
+  decoding (the ISD bits exhibit)
+- 10.1007/978-3-031-15979-4_16: Beullens, Breaking Rainbow (the
+  multivariate family's break)
+- 10.1007/978-3-031-30589-4_15: Castryck and Decru, key recovery on
+  SIDH (the isogeny family's break)
+
+No entry removed. Each DOI checked against OpenAlex (title, year, first
+author). The list now uses the shared format: the standard
+scripts/reading-sync.mjs, src/related.json (the five labs from the old
+README and footer list) and the Related demos markers in README.md and
+index.html.
+
+Tests: npm run reading:check, npm run build (npm test runs after the
+layout commit that follows).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 25 ++++++++----
+ docs/doi-verification.json | 59 +++++++++++++++++++++++++++
+ index.html                 | 30 +++++++++++---
+ scripts/reading-sync.mjs   | 83 +++++++++++++++++++++++++++++---------
+ src/reading.json           | 31 ++++++++++++++
+ src/related.json           |  7 ++++
+ 6 files changed, 203 insertions(+), 32 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 8b10f58..87c1888 100644
+--- a/README.md
++++ b/README.md
+@@ -107,13 +107,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the flagship of the lattice family compared here.
+-- [crypto-lab-dilithium-seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) — ML-DSA (FIPS 204), the lattice-based signature scheme.
+-- [crypto-lab-sphincs-ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) — SLH-DSA (FIPS 205), the stateless hash-based signature family.
+-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece, a code-based KEM with evolving structural-attack estimates.
+-- [crypto-lab-hybrid-guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) — KEM combiners (X-Wing) for pairing classical and PQ primitives during migration.
+-
+ ## For Cryptographers and Students
+ 
+ The lab includes five live, in-browser learning tools — every byte computed locally, no servers, no telemetry:
+@@ -165,12 +158,30 @@ trial estimate with the security category unassessed, and the parallel preset is
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **ML-KEM standard.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). Defining standard for the key-encapsulation family discussed by the comparison.
+ - **ML-DSA standard.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). Defining standard for the lattice-based signature family discussed by the comparison.
+ - **SLH-DSA standard.** National Institute of Standards and Technology (US). Stateless hash-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). Defining standard for the stateless hash-based signature family; the separate Lamport demonstration remains distinct.
+ - **Lamport one-time signatures.** Leslie Lamport. Constructing Digital Signatures from a One Way Function. Technical report CSL-98, October 1979. [Author’s publication record](https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/). Original report reference for the one-time-signature lesson; this citation identifies the 1979 edition.
+ - **SHA-256 primitive.** National Institute of Standards and Technology (US). Secure hash standard. 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Hash-function standard for the SHA-256 operations used in the browser lesson.
++- **Two-message attacks on one-time signatures.** Leon Groot Bruinderink and Andreas Hülsing. “Oops, I Did It Again” – Security of One-Time Signatures Under Two-Message Attacks. Selected Areas in Cryptography – SAC 2017, 2017. [doi:10.1007/978-3-319-72565-9_15](https://doi.org/10.1007/978-3-319-72565-9_15). Studies the security of one-time signatures when one key signs two messages, the reuse that the Live sig exhibit’s second signature and toy forgery show.
++- **Original information-set decoding.** Eugene Prange. The use of information sets in decoding cyclic codes. IRE Transactions on Information Theory 8(5), 1962. [doi:10.1109/TIT.1962.1057777](https://doi.org/10.1109/TIT.1962.1057777). Decodes by building code words that agree with the received word on an information set and comparing them, the Prange search whose expected trial count the ISD bits exhibit computes for code-based parameters.
++- **Rainbow key-recovery attack.** Ward Beullens. Breaking Rainbow Takes a Weekend on a Laptop. Advances in Cryptology – CRYPTO 2022, 2022. [doi:10.1007/978-3-031-15979-4_16](https://doi.org/10.1007/978-3-031-15979-4_16). The attack on Rainbow, the multivariate NIST finalist, that the multivariate family’s Attacks view and the Timeline record as its 2022 break.
++- **SIDH key-recovery attack.** Wouter Castryck and Thomas Decru. An Efficient Key Recovery Attack on SIDH. Advances in Cryptology – EUROCRYPT 2023, 2023. [doi:10.1007/978-3-031-30589-4_15](https://doi.org/10.1007/978-3-031-30589-4_15). Key recovery on SIDH, the attack that broke SIKE, whose use of the published torsion-point images the isogeny family’s Math and Attacks views describe.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
++- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
++- [SPHINCS+ Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/)
++- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
++- [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index acfe5d0..1d7babd 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -63,6 +63,65 @@
+       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+       "note": null
++    },
++    {
++      "catalogId": "CL3466",
++      "doi": "10.1007/978-3-319-72565-9_15",
++      "title": "“Oops, I Did It Again” – Security of One-Time Signatures Under Two-Message Attacks",
++      "authors": [
++        "Leon Groot Bruinderink",
++        "Andreas Hülsing"
++      ],
++      "year": 2017,
++      "venue": "Selected Areas in Cryptography – SAC 2017",
++      "pages": "299–322",
++      "citation": "Leon Groot Bruinderink and Andreas Hülsing. “Oops, I Did It Again” – Security of One-Time Signatures Under Two-Message Attacks. Selected Areas in Cryptography – SAC 2017, 2017.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-72565-9_15",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/TIT.1962.1057777",
++      "title": "The use of information sets in decoding cyclic codes",
++      "authors": [
++        "Eugene Prange"
++      ],
++      "year": 1962,
++      "venue": "IRE Transactions on Information Theory 8(5)",
++      "pages": "5–9",
++      "citation": "Eugene Prange. The use of information sets in decoding cyclic codes. IRE Transactions on Information Theory 8(5), 1962.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TIT.1962.1057777",
++      "checkedUtc": "2026-12-23",
++      "note": "Not in the Master Catalog; title, year, author and abstract checked against OpenAlex, whose source name is IEEE Transactions on Information Theory."
++    },
++    {
++      "catalogId": "EP2022-0214",
++      "doi": "10.1007/978-3-031-15979-4_16",
++      "title": "Breaking Rainbow Takes a Weekend on a Laptop",
++      "authors": [
++        "Ward Beullens"
++      ],
++      "year": 2022,
++      "venue": "Advances in Cryptology – CRYPTO 2022",
++      "pages": "464–479",
++      "citation": "Ward Beullens. Breaking Rainbow Takes a Weekend on a Laptop. Advances in Cryptology – CRYPTO 2022, 2022.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-15979-4_16",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "CL235",
++      "doi": "10.1007/978-3-031-30589-4_15",
++      "title": "An Efficient Key Recovery Attack on SIDH",
++      "authors": [
++        "Wouter Castryck",
++        "Thomas Decru"
++      ],
++      "year": 2023,
++      "venue": "Advances in Cryptology – EUROCRYPT 2023",
++      "pages": "423–447",
++      "citation": "Wouter Castryck and Thomas Decru. An Efficient Key Recovery Attack on SIDH. Advances in Cryptology – EUROCRYPT 2023, 2023.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-30589-4_15",
++      "checkedUtc": "2026-12-23",
++      "note": "The catalog row is the 2022 IACR ePrint version with no DOI; this DOI is the published EUROCRYPT 2023 version with the same title and authors."
+     }
+   ],
+   "otherReferences": [
+diff --git a/index.html b/index.html
+index f6d6f06..804c179 100644
+--- a/index.html
++++ b/index.html
+@@ -157,17 +157,35 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction and primitive references for the standardized families and the separate one-time-signature lesson.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>ML-KEM standard.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. Defining standard for the key-encapsulation family discussed by the comparison.</li>
+-      <li role="listitem"><strong>ML-DSA standard.</strong> National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. Defining standard for the lattice-based signature family discussed by the comparison.</li>
+-      <li role="listitem"><strong>SLH-DSA standard.</strong> National Institute of Standards and Technology (US). Stateless hash-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.205</a>. Defining standard for the stateless hash-based signature family; the separate Lamport demonstration remains distinct.</li>
+-      <li role="listitem"><strong>Lamport one-time signatures.</strong> Leslie Lamport. Constructing Digital Signatures from a One Way Function. Technical report CSL-98, October 1979. <a href="https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/" target="_blank" rel="noopener noreferrer">Author’s publication record</a>. Original report reference for the one-time-signature lesson; this citation identifies the 1979 edition.</li>
+-      <li role="listitem"><strong>SHA-256 primitive.</strong> National Institute of Standards and Technology (US). Secure hash standard. 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Hash-function standard for the SHA-256 operations used in the browser lesson.</li>
++      <li><strong>ML-KEM standard.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. Defining standard for the key-encapsulation family discussed by the comparison.</li>
++      <li><strong>ML-DSA standard.</strong> National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. Defining standard for the lattice-based signature family discussed by the comparison.</li>
++      <li><strong>SLH-DSA standard.</strong> National Institute of Standards and Technology (US). Stateless hash-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.205" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.205</a>. Defining standard for the stateless hash-based signature family; the separate Lamport demonstration remains distinct.</li>
++      <li><strong>Lamport one-time signatures.</strong> Leslie Lamport. Constructing Digital Signatures from a One Way Function. Technical report CSL-98, October 1979. <a href="https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/" target="_blank" rel="noopener noreferrer">Author’s publication record</a>. Original report reference for the one-time-signature lesson; this citation identifies the 1979 edition.</li>
++      <li><strong>SHA-256 primitive.</strong> National Institute of Standards and Technology (US). Secure hash standard. 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Hash-function standard for the SHA-256 operations used in the browser lesson.</li>
++      <li><strong>Two-message attacks on one-time signatures.</strong> Leon Groot Bruinderink and Andreas Hülsing. “Oops, I Did It Again” – Security of One-Time Signatures Under Two-Message Attacks. Selected Areas in Cryptography – SAC 2017, 2017. <a href="https://doi.org/10.1007/978-3-319-72565-9_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-72565-9_15</a>. Studies the security of one-time signatures when one key signs two messages, the reuse that the Live sig exhibit’s second signature and toy forgery show.</li>
++      <li><strong>Original information-set decoding.</strong> Eugene Prange. The use of information sets in decoding cyclic codes. IRE Transactions on Information Theory 8(5), 1962. <a href="https://doi.org/10.1109/TIT.1962.1057777" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.1962.1057777</a>. Decodes by building code words that agree with the received word on an information set and comparing them, the Prange search whose expected trial count the ISD bits exhibit computes for code-based parameters.</li>
++      <li><strong>Rainbow key-recovery attack.</strong> Ward Beullens. Breaking Rainbow Takes a Weekend on a Laptop. Advances in Cryptology – CRYPTO 2022, 2022. <a href="https://doi.org/10.1007/978-3-031-15979-4_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-15979-4_16</a>. The attack on Rainbow, the multivariate NIST finalist, that the multivariate family’s Attacks view and the Timeline record as its 2022 break.</li>
++      <li><strong>SIDH key-recovery attack.</strong> Wouter Castryck and Thomas Decru. An Efficient Key Recovery Attack on SIDH. Advances in Cryptology – EUROCRYPT 2023, 2023. <a href="https://doi.org/10.1007/978-3-031-30589-4_15" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-30589-4_15</a>. Key recovery on SIDH, the attack that broke SIKE, whose use of the published torsion-point images the isogeny family’s Math and Attacks views describe.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">Dilithium Seal</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/">SPHINCS+ Ledger</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">McEliece Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/">Hybrid Guide</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index b1000cf..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction and primitive references for the standardized families and the separate one-time-signature lesson.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 558fcdd..e157f86 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -41,5 +41,36 @@
+     "catalogId": "CL18621",
+     "checkedUtc": "2026-12-21",
+     "note": "Hash-function standard for the SHA-256 operations used in the browser lesson."
++  },
++  {
++    "label": "Two-message attacks on one-time signatures",
++    "citation": "Leon Groot Bruinderink and Andreas Hülsing. “Oops, I Did It Again” – Security of One-Time Signatures Under Two-Message Attacks. Selected Areas in Cryptography – SAC 2017, 2017.",
++    "doi": "10.1007/978-3-319-72565-9_15",
++    "catalogId": "CL3466",
++    "checkedUtc": "2026-12-23",
++    "note": "Studies the security of one-time signatures when one key signs two messages, the reuse that the Live sig exhibit’s second signature and toy forgery show."
++  },
++  {
++    "label": "Original information-set decoding",
++    "citation": "Eugene Prange. The use of information sets in decoding cyclic codes. IRE Transactions on Information Theory 8(5), 1962.",
++    "doi": "10.1109/TIT.1962.1057777",
++    "checkedUtc": "2026-12-23",
++    "note": "Decodes by building code words that agree with the received word on an information set and comparing them, the Prange search whose expected trial count the ISD bits exhibit computes for code-based parameters."
++  },
++  {
++    "label": "Rainbow key-recovery attack",
++    "citation": "Ward Beullens. Breaking Rainbow Takes a Weekend on a Laptop. Advances in Cryptology – CRYPTO 2022, 2022.",
++    "doi": "10.1007/978-3-031-15979-4_16",
++    "catalogId": "EP2022-0214",
++    "checkedUtc": "2026-12-23",
++    "note": "The attack on Rainbow, the multivariate NIST finalist, that the multivariate family’s Attacks view and the Timeline record as its 2022 break."
++  },
++  {
++    "label": "SIDH key-recovery attack",
++    "citation": "Wouter Castryck and Thomas Decru. An Efficient Key Recovery Attack on SIDH. Advances in Cryptology – EUROCRYPT 2023, 2023.",
++    "doi": "10.1007/978-3-031-30589-4_15",
++    "catalogId": "CL235",
++    "checkedUtc": "2026-12-23",
++    "note": "Key recovery on SIDH, the attack that broke SIKE, whose use of the published torsion-point images the isogeny family’s Math and Attacks views describe."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..910cd1e
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "kyber-vault", "title": "Kyber Vault" },
++  { "id": "dilithium-seal", "title": "Dilithium Seal" },
++  { "id": "sphincs-ledger", "title": "SPHINCS+ Ledger" },
++  { "id": "mceliece-gate", "title": "McEliece Gate" },
++  { "id": "hybrid-guide", "title": "Hybrid Guide" }
++]
+-- 
+2.43.0
+
+
+From 0c69d39b3e97a0976bbf461ad2155ca59e5485ef Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:42:05 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: hero, then Start here, then the exhibit strip: the old sticky
+section nav becomes a numbered jump strip (01 to 14, same links, targets
+and data-nav hooks; two rows of seven on a desktop because fourteen
+titles do not fit one row, two columns on a phone). The section nearest
+the top is marked aria-current. The audience picker moved from the old
+nav into the Start here box. Sections get scroll-margin-top so a jump
+clears the sticky bar.
+
+Bottom: index.html wraps #app, Further reading, Related demos and a new
+scripture footer in one .page-shell column, so all share the exhibits'
+edges (align.cjs ok at 1280 and 380). The old TypeScript footer is gone:
+its review date, data provenance and status notes now close the last
+section (Remember); its related list is the generated Related demos
+block; the verse is the footer. Old sticky-nav, scripture and Further
+reading CSS replaced by the shared rules mapped to this lab's tokens.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, standard reading-sync.mjs).
+
+Tests changed: e2e/gate.ts boot() counted SECTIONS.length + 1
+.lab-section elements and one footer.lab-section, pinning the old footer.
+It now counts exactly SECTIONS.length sections, requires one
+footer.scripture-footer and checks the moved notes are visible in
+#section-remember.
+
+Checks: npm run reading:check, npm run build, npm test (105 passed),
+align.cjs ok at 1280 and 380.
+
+Review (amended): papers and layout checked again; e2e/gate.ts and e2e/contrast.ts
+comments that still named the removed .sticky-nav-inner scroller now describe
+the page as it is (the strip does not scroll; its list clips with overflow:
+hidden). Comments only, no assertion changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/contrast.ts |  10 ++--
+ e2e/gate.ts     |  20 ++++----
+ index.html      |   5 ++
+ src/extra.css   | 129 ++++++++++++++++++++++++-----------------------
+ src/style.css   |  51 ++++++++++++++-----
+ src/ui.ts       | 130 +++++++++++++++++++++---------------------------
+ 6 files changed, 185 insertions(+), 160 deletions(-)
+
+diff --git a/e2e/contrast.ts b/e2e/contrast.ts
+index 37bb6cc..af350a9 100644
+--- a/e2e/contrast.ts
++++ b/e2e/contrast.ts
+@@ -49,9 +49,9 @@ import type { Page } from '@playwright/test';
+  * the helper report a ratio nothing on screen has:
+  *
+  *  - TEXT SCROLLED OUT OF A CLIPPING ANCESTOR PAINTS NOTHING. Here the clipping
+- *    boxes are `.table-shell` and `.sticky-nav-inner` (`overflow-x: auto`), and
+- *    `.hs-seg`, `.hs-bar`, `.size-track`, `.confidence-track` and `.skip-link`
+- *    (`overflow: hidden`). `.hs-seg` is the load-bearing one: it is a flex
++ *    boxes are `.table-shell` (`overflow-x: auto`), and the exhibit strip's
++ *    list, `.hs-seg`, `.hs-bar`, `.size-track`, `.confidence-track` and
++ *    `.skip-link` (`overflow: hidden`). `.hs-seg` is the load-bearing one: it is a flex
+  *    segment whose width is animated from 0, its label is `white-space: nowrap`,
+  *    and at phone width several segments are narrower than their own text, so
+  *    the label really is clipped away rather than merely small. Content scrolled
+@@ -438,8 +438,8 @@ export async function auditContrast(page: Page, within = 'body *'): Promise<Cont
+      * An `overflow: auto` container paints only what falls inside that box.
+      * Content scrolled beyond it is not dimmed or partly drawn — it is absent
+      * from the frame, and asking what colour it sits on has no answer. Here
+-     * that is `.table-shell` and `.sticky-nav-inner` (`overflow-x: auto`) and
+-     * `.hs-seg`, `.hs-bar`, `.size-track`, `.confidence-track` and
++     * that is `.table-shell` (`overflow-x: auto`) and the exhibit strip's
++     * list, `.hs-seg`, `.hs-bar`, `.size-track`, `.confidence-track` and
+      * `.skip-link` (`overflow: hidden`).
+      */
+     const clippers = Array.from(document.querySelectorAll('body *')).filter((el) => {
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index 17694e7..98d1435 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -272,11 +272,13 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
+   // `mountApp` builds the entire document; a navigation that resolves proves
+   // nothing.
+   for (const id of SECTIONS) await expect(page.locator(`#${id}`)).toBeVisible();
+-  // Fourteen, not thirteen: the <footer> carries `.lab-section` too, and it is
+-  // therefore also `.reveal-pending` — so it is subject to the same
+-  // reduced-motion override and the same audience fade as the sections above it.
+-  await expect(page.locator('.lab-section')).toHaveCount(SECTIONS.length + 1);
+-  await expect(page.locator('footer.lab-section')).toHaveCount(1);
++  // One `.lab-section` per section. Under the shared page layout the footer is
++  // the scripture footer in index.html, after Further reading and Related demos
++  // and outside `#app`, so it is not a `.lab-section`; the review, provenance
++  // and status notes it used to carry now close the last section.
++  await expect(page.locator('.lab-section')).toHaveCount(SECTIONS.length);
++  await expect(page.locator('footer.scripture-footer')).toHaveCount(1);
++  await expect(page.locator('#section-remember .footer-meta')).toBeVisible();
+ 
+   // The reduced-motion override that makes those thirteen sections visible at
+   // all, asserted rather than assumed. `.reveal-pending` is still on every one
+@@ -403,7 +405,7 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
+     // wide box inside an `overflow-x: auto` wrapper has a huge bounding rect but
+     // is clipped by its scroller and contributes nothing to the document's
+     // scroll width — naming it sends you off fixing the wrong element. This page
+-    // has a decoy behind `.table-shell` and another behind `.sticky-nav-inner`.
++    // has a decoy behind `.table-shell`.
+     const clipped = (el: Element): boolean => {
+       // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
+       // the nearest scroller, so skip ancestors that do not establish one.
+@@ -457,9 +459,9 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
+  * it holds no focusable content it needs `tabindex="0"`, so it becomes a focus
+  * target arrow keys can then scroll.
+  *
+- * Two of this page's scrollers are already fine for opposite reasons:
+- * `.sticky-nav-inner` is full of links, so it is reachable by its content, and
+- * `.family-detail` carries an explicit `tabindex="0"`. `.table-shell` is the
++ * One of this page's scrollers is already fine: `.family-detail` carries an
++ * explicit `tabindex="0"`. (The exhibit strip that replaced the old sticky
++ * section nav does not scroll.) `.table-shell` is the
+  * one to watch — it wraps the widest table on the page and holds no focusable
+  * content of its own — and whether it overflows at all depends on the viewport
+  * and on which size metric is selected, which is why this runs in every state at
+diff --git a/index.html b/index.html
+index 804c179..b3f8ca5 100644
+--- a/index.html
++++ b/index.html
+@@ -152,6 +152,7 @@
+   })();
+ </script>
+     <a class="skip-link" href="#playground-heading">Skip to content</a>
++    <div class="page-shell">
+     <div id="app"></div>
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+@@ -186,6 +187,10 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++    <footer class="scripture-footer">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++    </footer>
++    </div>
+ 
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/src/extra.css b/src/extra.css
+index f8bb8a1..11da9c3 100644
+--- a/src/extra.css
++++ b/src/extra.css
+@@ -191,13 +191,6 @@
+   font-size: 0.86rem;
+ }
+ 
+-.scripture {
+-  margin: 18px 0 0;
+-  color: var(--ink-soft);
+-  font-style: italic;
+-  line-height: 1.6;
+-}
+-
+ @media (max-width: 1024px) {
+   .family-headline {
+     grid-template-columns: 1fr;
+@@ -1622,7 +1615,7 @@
+   border-left: 3px solid var(--accent);
+ }
+ 
+-/* audience picker in sticky nav */
++/* audience picker, under the start-here cards */
+ .audience-picker {
+   display: inline-flex;
+   flex-shrink: 0;
+@@ -1661,14 +1654,6 @@
+   outline-offset: 2px;
+ }
+ 
+-.sticky-nav-divider {
+-  width: 1px;
+-  height: 22px;
+-  background: var(--line);
+-  margin: 0 6px;
+-  flex-shrink: 0;
+-}
+-
+ /* audience-mode emphasis: headline sections get an accent border and ribbon.
+    Defaults (no attribute, or "all") leave them alone. */
+ /* The de-emphasis half of this used to be `opacity: 0.55` on every
+@@ -1789,53 +1774,77 @@ html[data-audience='executive'] .lab-section[data-audience~='executive']::before
+   line-height: 1.5;
+ }
+ 
+-/* sticky section nav */
+-.sticky-nav {
+-  position: sticky;
+-  top: 0;
+-  z-index: 50;
+-  margin-top: 20px;
+-  padding: 10px 0;
+-  background: color-mix(in oklab, var(--panel) 92%, transparent);
+-  backdrop-filter: blur(14px);
+-  border-bottom: 1px solid var(--line);
+-}
+-
+-.sticky-nav-inner {
++.start-audience {
+   display: flex;
+-  gap: 4px;
+-  padding: 0 4px;
+-  overflow-x: auto;
+-  scrollbar-width: thin;
+-  -webkit-overflow-scrolling: touch;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 8px 12px;
++  margin-top: 16px;
+ }
+ 
+-.sticky-nav-link {
+-  flex-shrink: 0;
+-  padding: 8px 14px;
+-  border-radius: 999px;
++.start-audience-label {
+   color: var(--ink-soft);
+   font-size: 0.86rem;
+   font-weight: 600;
+-  text-decoration: none;
+-  transition:
+-    background 160ms ease,
+-    color 160ms ease;
+ }
+ 
+-.sticky-nav-link:hover {
+-  background: var(--input-bg);
+-  color: var(--ink-strong);
++/* The exhibit strip (shared page layout): one numbered cell per section, in
++   page order. --strip-line is the cell boundary, this lab's control-border
++   colour (--border-strong), which is >=3:1 on the page and on --panel-strong.
++   Each cell draws its own top and left line; the list draws the right and
++   bottom edge, so every cell keeps a 3:1 edge.
++   Fourteen sections do not fit one row: across the full 1180px column a cell
++   would be 84px, narrower than one-word titles such as "Recommend". So the
++   desktop strip is two rows of seven equal cells. */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-template-columns: repeat(7, minmax(0, 1fr));
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-
+-.sticky-nav-link.is-active {
+-  background: var(--mono-block-bg);
+-  color: var(--mono-block-fg);
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--panel-strong);
++  color: var(--ink-strong);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
+ }
+-
+-.sticky-nav-link:focus-visible {
+-  outline: 2px solid var(--accent-3);
+-  outline-offset: 2px;
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--ink-soft); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel-strong)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-ink); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+ 
+ /* sub-view tabs inside the family detail */
+@@ -1913,6 +1922,11 @@ html[data-audience='executive'] .lab-section[data-audience~='executive']::before
+   line-height: 1.55;
+ }
+ 
++/* The review, provenance and status notes close the last exhibit. */
++.remember-list + .footer-meta {
++  margin: 22px 0 0;
++}
++
+ /* Remember 4 things closer */
+ .remember-list {
+   list-style: none;
+@@ -2002,18 +2016,11 @@ html[data-audience='executive'] .lab-section[data-audience~='executive']::before
+   color: var(--accent-2);
+ }
+ 
+-/* mobile: stack start-here, compact sticky-nav */
++/* mobile: stack start-here */
+ @media (max-width: 720px) {
+   .start-grid {
+     grid-template-columns: 1fr;
+   }
+-  .sticky-nav {
+-    padding: 8px 0;
+-  }
+-  .sticky-nav-link {
+-    padding: 6px 10px;
+-    font-size: 0.8rem;
+-  }
+   .subview-tab {
+     padding: 6px 10px;
+     font-size: 0.82rem;
+diff --git a/src/style.css b/src/style.css
+index 81d0fb4..77d6ad1 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -171,10 +171,13 @@ button {
+   min-height: 100vh;
+ }
+ 
++/* The page column (index.html): the app, then Further reading, Related demos
++   and the scripture footer, all on the same left and right edge. The footer's
++   own padding closes the page. */
+ .page-shell {
+   width: min(1180px, calc(100% - 32px));
+   margin: 0 auto;
+-  padding: 28px 0 72px;
++  padding: 28px 0 0;
+ }
+ 
+ .hero-panel,
+@@ -328,6 +331,8 @@ button {
+ 
+ .lab-section {
+   margin-top: 26px;
++  /* Exhibit-strip jumps land the section just under the sticky top bar. */
++  scroll-margin-top: 5rem;
+   padding: 28px;
+   border: 1px solid var(--line);
+   border-radius: 28px;
+@@ -590,7 +595,7 @@ button {
+ @media (max-width: 720px) {
+   .page-shell {
+     width: min(1180px, calc(100% - 20px));
+-    padding: 20px 0 48px;
++    padding: 20px 0 0;
+   }
+ 
+   .hero-panel,
+@@ -634,19 +639,41 @@ button {
+ .quantum-resources h3 { margin-top: 0; }
+ .quantum-resources .table-shell + p { margin-top: 1rem; }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* The end of the page: Further reading, Related demos, then the verse (the
++   shared page layout). Mapped to this lab's tokens: --line for the border,
++   --panel for the surface, --ink-soft for secondary text, --accent-ink for
++   link text. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--line);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--panel);
+   color: var(--ink-strong);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; color: var(--ink-strong); font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--ink-soft); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--line);
++  border-radius: 999px;
++  color: var(--accent-ink);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--ink-soft); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+diff --git a/src/ui.ts b/src/ui.ts
+index eff1555..8ecc006 100644
+--- a/src/ui.ts
++++ b/src/ui.ts
+@@ -2601,10 +2601,12 @@ function renderGlossary(): HTMLElement {
+ 	return section;
+ }
+ 
+-function renderFooter(): HTMLElement {
+-	const footer = el('footer', 'lab-section');
++// Review date, data provenance and status. These sat in the old page footer;
++// under the shared page layout they close the last exhibit, and the footer
++// (in index.html) carries only the verse.
++function renderDataNotes(): string {
+ 	const reviewed = '2026-10';
+-	footer.innerHTML = `
++	return `
+     <div class="footer-meta">
+       <div class="footer-meta-item">
+         <p class="hero-metric-label">Last reviewed</p>
+@@ -2619,16 +2621,7 @@ function renderFooter(): HTMLElement {
+         <p class="panel-copy">Educational use only. Figures are representative parameter sets \u2014 not deployment values. Use a vetted library (liboqs, BouncyCastle, .NET, BoringSSL) for production.</p>
+       </div>
+     </div>
+-    <p class="related-demos">Related demos:
+-      <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">crypto-lab-kyber-vault</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">crypto-lab-dilithium-seal</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/">crypto-lab-sphincs-ledger</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">crypto-lab-mceliece-gate</a>,
+-      <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/">crypto-lab-hybrid-guide</a>
+-    </p>
+-    <p class="scripture">"So whether you eat or drink or whatever you do, do it all for the glory of God." \u2014 1 Corinthians 10:31</p>
+   `;
+-	return footer;
+ }
+ 
+ // Audience modes give each reader a soft "priority view" of the page.
+@@ -2674,14 +2667,17 @@ function writeAudience(v: 'all' | Audience): void {
+ }
+ 
+ export function mountApp(root: HTMLDivElement): void {
+-	const shell = el('div', 'page-shell');
++	// The page column is `.page-shell` in index.html: it holds this app and,
++	// after it, the generated Further reading and Related demos blocks and the
++	// scripture footer, so all of them share one left and right edge.
++	const shell = root;
+ 
+ 	shell.append(renderHero());
+ 
+-	// WCAG 1.3.1 — everything between the hero and the footer is the page's
+-	// primary content, so it belongs in a main landmark.
++	// WCAG 1.3.1 — everything between the hero and Further reading is the
++	// page's primary content, so it belongs in a main landmark.
+ 	const mainRegion = el('main');
+-	mainRegion.append(renderStartHere(), renderPinnedDrawer(), renderStickyNav());
++	mainRegion.append(renderStartHere(), renderExhibitStrip(), renderPinnedDrawer());
+ 
+ 	for (const sec of SECTIONS) {
+ 		const node = sec.render();
+@@ -2693,12 +2689,9 @@ export function mountApp(root: HTMLDivElement): void {
+ 
+ 	shell.appendChild(mainRegion);
+ 
+-	shell.appendChild(renderFooter());
+-
+-	root.appendChild(shell);
+ 	wireScrollReveals(shell);
+ 	wireCopyLink(shell);
+-	wireStickyNav(shell);
++	wireExhibitStrip(shell);
+ 	wireStartHereJumps(shell);
+ 	wireAudience();
+ 	const requestedSection = readHashParams().get('section');
+@@ -2879,9 +2872,17 @@ function renderPinnedDrawer(): HTMLElement {
+ }
+ 
+ // --- Start-here strip -----------------------------------------------------
++// The audience picker sits here, under the three starting points: it was part
++// of the old sticky section nav, which the shared exhibit strip replaced.
+ function renderStartHere(): HTMLElement {
+ 	const strip = el('nav', 'start-here', '');
+ 	strip.setAttribute('aria-label', 'Quick start');
++	const audienceOptions: { id: 'all' | Audience; label: string; title: string }[] = [
++		{ id: 'all', label: 'All', title: 'Show every section without emphasis' },
++		{ id: 'student', label: 'Student', title: 'Highlight live demos, intuition, glossary' },
++		{ id: 'engineer', label: 'Engineer', title: 'Highlight wire sizes, handshake, shipping status' },
++		{ id: 'executive', label: 'Executive', title: 'Highlight recommendation, head-to-head, takeaways' },
++	];
+ 	strip.innerHTML = `
+     <p class="start-eyebrow">Start here</p>
+     <div class="start-grid">
+@@ -2901,6 +2902,17 @@ function renderStartHere(): HTMLElement {
+         <span class="start-card-sub">Two questions → KEM + signature with rationale and a try-it button.</span>
+       </a>
+     </div>
++    <div class="start-audience">
++      <span class="start-audience-label" id="audience-focus-label">Audience focus</span>
++      <div class="audience-picker" role="group" aria-labelledby="audience-focus-label">
++        ${audienceOptions
++					.map(
++						(o) =>
++							`<button type="button" class="audience-btn" data-audience-btn="${o.id}" title="${o.title}" aria-pressed="false">${o.label}</button>`,
++					)
++					.join('')}
++      </div>
++    </div>
+   `;
+ 	return strip;
+ }
+@@ -2917,41 +2929,31 @@ function wireStartHereJumps(shell: HTMLElement): void {
+ 	});
+ }
+ 
+-// --- Sticky section nav ---------------------------------------------------
+-function renderStickyNav(): HTMLElement {
+-	const nav = el('nav', 'sticky-nav', '');
+-	nav.setAttribute('aria-label', 'Section navigation');
+-	const audienceOptions: { id: 'all' | Audience; label: string; title: string }[] = [
+-		{ id: 'all', label: 'All', title: 'Show every section without emphasis' },
+-		{ id: 'student', label: 'Student', title: 'Highlight live demos, intuition, glossary' },
+-		{ id: 'engineer', label: 'Engineer', title: 'Highlight wire sizes, handshake, shipping status' },
+-		{ id: 'executive', label: 'Executive', title: 'Highlight recommendation, head-to-head, takeaways' },
+-	];
++// --- Exhibit strip --------------------------------------------------------
++// The shared jump menu every lab carries: one numbered cell per section, in
++// page order. It replaces the old sticky section nav (same links, same
++// targets, same `data-nav` hooks).
++function renderExhibitStrip(): HTMLElement {
++	const nav = el('nav', 'exhibit-strip', '');
++	nav.setAttribute('aria-label', 'Exhibits');
+ 	nav.innerHTML = `
+-    <div class="sticky-nav-inner">
+-      <div class="audience-picker" role="group" aria-label="Audience focus">
+-        ${audienceOptions
+-					.map(
+-						(o) =>
+-							`<button type="button" class="audience-btn" data-audience-btn="${o.id}" title="${o.title}" aria-pressed="false">${o.label}</button>`,
+-					)
+-					.join('')}
+-      </div>
+-      <span class="sticky-nav-divider" aria-hidden="true"></span>
++    <ol role="list">
+       ${SECTIONS.map(
+-				(s) =>
+-					`<a href="#${s.id}" data-nav="${s.id}" class="sticky-nav-link">${s.label}</a>`,
+-			).join('')}
+-    </div>
++				(s, i) =>
++					`<li><a class="exhibit-strip-item" href="#${s.id}" data-nav="${s.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${s.label}</a></li>`,
++			).join('\n      ')}
++    </ol>
+   `;
+ 	return nav;
+ }
+ 
+-function wireStickyNav(shell: HTMLElement): void {
+-	const links = Array.from(shell.querySelectorAll<HTMLAnchorElement>('.sticky-nav-link'));
++function wireExhibitStrip(shell: HTMLElement): void {
++	const links = Array.from(shell.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+ 	if (links.length === 0) return;
+-	const byId = new Map(links.map((a) => [a.dataset.nav!, a]));
+ 
++	// The location hash carries the selected family and pinned schemes (see
++	// readHashParams), so a jump scrolls rather than following the anchor and
++	// overwriting it. Each section's scroll-margin-top clears the sticky bar.
+ 	links.forEach((a) => {
+ 		a.addEventListener('click', (e) => {
+ 			const target = document.getElementById(a.dataset.nav!);
+@@ -2961,13 +2963,18 @@ function wireStickyNav(shell: HTMLElement): void {
+ 		});
+ 	});
+ 
+-	// Light up the section that occupies the largest share of the viewport.
++	// Mark the section nearest the top of the viewport as current. Only an
++	// attribute changes here: nothing is scrolled and focus is never moved
++	// (WCAG 2.4.1 — on a fresh page the first Tab must still reach the skip link).
+ 	const sections = Array.from(shell.querySelectorAll<HTMLElement>('.lab-section'));
+ 	let activeId: string | null = null;
+ 	function setActive(id: string | null): void {
+ 		if (id === activeId) return;
+ 		activeId = id;
+-		links.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
++		links.forEach((a) => {
++			if (a.dataset.nav === id) a.setAttribute('aria-current', 'true');
++			else a.removeAttribute('aria-current');
++		});
+ 	}
+ 	const observer = new IntersectionObserver(
+ 		() => {
+@@ -2980,30 +2987,6 @@ function wireStickyNav(shell: HTMLElement): void {
+ 				if (!best || dist < best.dist) best = { id: sec.id, dist };
+ 			}
+ 			setActive(best?.id ?? null);
+-			if (best && byId.has(best.id)) {
+-				const link = byId.get(best.id)!;
+-				// Keep the active link in view inside the horizontally scrollable rail
+-				// by scrolling THE RAIL, not by calling link.scrollIntoView().
+-				//
+-				// WCAG 2.4.1. scrollIntoView() moves the document's sequential focus
+-				// navigation starting point onto the element it scrolls to, and this
+-				// observer fires on mount — so on a freshly loaded page, before any
+-				// interaction, the first Tab landed in the middle of this nav rail
+-				// instead of on the skip link, which is the first focusable element in
+-				// the document and exists precisely to be reachable in one keystroke.
+-				// It also stole the starting point back on every scroll. Scrolling the
+-				// container has the same visual effect and no focus side effect.
+-				const rail = link.parentElement;
+-				if (rail) {
+-					const lr = link.getBoundingClientRect();
+-					const rr = rail.getBoundingClientRect();
+-					if (lr.left < rr.left + 8) {
+-						rail.scrollBy({ left: lr.left - rr.left - 12, behavior: 'smooth' });
+-					} else if (lr.right > rr.right - 8) {
+-						rail.scrollBy({ left: lr.right - rr.right + 12, behavior: 'smooth' });
+-					}
+-				}
+-			}
+ 		},
+ 		{ threshold: [0, 0.1, 0.25, 0.5, 0.75, 1], rootMargin: '-80px 0px -40% 0px' },
+ 	);
+@@ -3051,6 +3034,7 @@ function renderRemember(): HTMLElement {
+         </div>
+       </li>
+     </ol>
++    ${renderDataNotes()}
+   `;
+ 	return section;
+ }
+-- 
+2.43.0
+

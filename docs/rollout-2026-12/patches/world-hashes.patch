@@ -1,0 +1,788 @@
+From 5527aa507096d528cbf7bcd405ab43ab1a596418 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 11:59:06 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: title, year, first author,
+abstract):
+- 10.46586/tosc.v2019.i1.302-329  Perrin, Partitions in the S-Box of
+  Streebog and Kuznyechik (ToSC 2019): cryptanalysis of the shared S-box,
+  the source of Exhibit 2's S-box note and Streebog's grade.
+- 10.1109/18.746787  Preneel, van Oorschot, On the Security of Iterated
+  Message Authentication Codes (IEEE TIT 1999): attack paper on MACs
+  built from unkeyed hashes, including the secret-prefix tag that
+  Exhibit 5 forges.
+- 10.1145/191177.191231  van Oorschot, Wiener, Parallel Collision Search
+  (CCS 1994): the collision-search attack behind the birthday search of
+  Exhibit 5 and the Challenge.
+
+No entry removed; the five existing entries are kept unchanged.
+
+One format: scripts/reading-sync.mjs is now the shared standard copy;
+src/related.json lists the five related labs of the old footer and
+README section (World Ciphers, Hash Zoo, Babel Hash, MAC Race, Merkle
+Vault) for the generated Related demos block, whose markers are added
+to README.md (replacing its hand-written Related Demos section) and
+index.html. docs/doi-verification.json has a record for each new DOI.
+
+Tests run: npm run reading:check (8 entries, 5 related labs), npm run
+build (passed), npm test: the Python kit tests passed (13); the
+vitest suite passed 167 of 171 at a load average of 44, the four
+failures being time-outs (src/a11y.test.ts, 3, and one collision
+search test), which passed when run on their own. No reading test
+pinned the list, so no test changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 24 +++++++----
+ docs/doi-verification.json | 47 +++++++++++++++++++++
+ index.html                 | 30 +++++++++++---
+ scripts/reading-sync.mjs   | 83 +++++++++++++++++++++++++++++---------
+ src/reading.json           | 24 +++++++++++
+ src/related.json           | 22 ++++++++++
+ 6 files changed, 198 insertions(+), 32 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 993fe90..1bc5013 100644
+--- a/README.md
++++ b/README.md
+@@ -156,13 +156,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-- [crypto-lab-world-ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) — the encryption counterpart: Camellia, ARIA, SM4, and Kuznyechik national block ciphers.
+-- [crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — SHA-256, SHA3-256, BLAKE3, and the Merkle–Damgård construction explained.
+-- [crypto-lab-babel-hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) — interactive SHA-256, SHA3-256, BLAKE3, and HMAC.
+-- [crypto-lab-mac-race](https://systemslibrarian.github.io/crypto-lab-mac-race/) — HMAC, CMAC, Poly1305, and GHASH: turning hashes into authenticators.
+-- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — Merkle trees and inclusion proofs built on a hash function.
+-
+ ## Verified Correctness
+ 
+ The hero shows a live self-test badge (e.g. `✓ 19/19 selected known-answer checks passed`). On every page load the app recomputes published **known-answer test vectors** and compares them byte-for-byte against published values. Where a vector appears in the algorithm's defining standard the table says so; the `"…lazy dog"` vectors are widely published reference values rather than standard vectors, and each entry carries its own provenance label in [`src/hashes.ts`](src/hashes.ts):
+@@ -240,12 +233,29 @@ npm run deploy
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **Streebog specification.** V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. [doi:10.17487/RFC6986](https://doi.org/10.17487/RFC6986). The published GOST R 34.11-2012 hash-function reference.
++- **Streebog S-box structure.** Léo Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329, 2019. [doi:10.46586/tosc.v2019.i1.302-329](https://doi.org/10.46586/tosc.v2019.i1.302-329). Finds a third decomposition of the S-box that Streebog shares with Kuznyechik, a strong algebraic structure that the designers never described, and reports no attack built on it; it is the source of the S-box note in Exhibit 2 and of Streebog’s “Use with caution” grade in the comparison table.
+ - **SHA-256 comparison.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for the SHA-256 comparison.
+ - **SHA-3 comparison.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The hash-function standard for the SHA-3 comparison.
+ - **Merkle–Damgård construction foundation.** Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO ’89, LNCS 435, pp. 416–427, 1990. [doi:10.1007/0-387-34805-0_39](https://doi.org/10.1007/0-387-34805-0_39). Damgård’s original design-principle paper grounds the Merkle–Damgård construction discussed for SM3 and SHA-256 in the construction glossary. It is construction background, not a specification of each national hash algorithm.
++- **Attacks on MACs built from hash functions.** Bart Preneel, Paul C. van Oorschot. On the Security of Iterated Message Authentication Codes. IEEE Transactions on Information Theory 45(1), pp. 188–199, 1999. [doi:10.1109/18.746787](https://doi.org/10.1109/18.746787). Examines MACs built directly from unkeyed hash functions, among them the secret-prefix method behind the naive tag = H(secret ‖ message) that Exhibit 5 forges, and gives a forgery attack on every deterministic iterated MAC that needs about 2^(n/2) known message–tag pairs for n bits of internal state.
+ - **HMAC authentication construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The HMAC construction specifies the keyed-hash composition used by the HMAC-SHA-256 comparison. A standalone digest and a message-authentication code have different roles; use each hash standard for the underlying function.
++- **Collision search at scale.** Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994. [doi:10.1145/191177.191231](https://doi.org/10.1145/191177.191231). Takes collision search by pseudo-random walks, which needs little memory, and spreads it across many processors; its example machine would expect an MD5 collision in 24 days. It is the large-scale form of the birthday search that Exhibit 5 runs on truncated digests and that the Challenge asks you to write.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/)
++- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
++- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
++- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
++- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 04aba04..10f6b60 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -103,6 +103,53 @@
+       "checkedUtc": "2026-12-22T02:02:43.120347+00:00",
+       "catalogRowAtCheck": 44903,
+       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
++    },
++    {
++      "doi": "10.46586/tosc.v2019.i1.302-329",
++      "title": "Partitions in the S-Box of Streebog and Kuznyechik",
++      "authors": [
++        "Léo Perrin"
++      ],
++      "year": 2019,
++      "venue": "IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329",
++      "publisher": "Ruhr University Bochum",
++      "catalogId": "CL2420",
++      "citation": "Léo Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329, 2019.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2019.i1.302-329",
++      "catalogIdentityStatus": "Exact DOI, title, year and first author matched between the Master Catalog row and OpenAlex on 2026-12-23; the note was checked against the OpenAlex abstract."
++    },
++    {
++      "doi": "10.1109/18.746787",
++      "title": "On the Security of Iterated Message Authentication Codes",
++      "authors": [
++        "Bart Preneel",
++        "Paul C. van Oorschot"
++      ],
++      "year": 1999,
++      "venue": "IEEE Transactions on Information Theory 45(1), pp. 188–199",
++      "publisher": "Institute of Electrical and Electronics Engineers",
++      "catalogId": "CL20407",
++      "citation": "Bart Preneel, Paul C. van Oorschot. On the Security of Iterated Message Authentication Codes. IEEE Transactions on Information Theory 45(1), pp. 188–199, 1999.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.746787",
++      "catalogIdentityStatus": "Exact DOI, title, year and first author matched between the Master Catalog row and OpenAlex on 2026-12-23; the note was checked against the OpenAlex abstract."
++    },
++    {
++      "doi": "10.1145/191177.191231",
++      "title": "Parallel Collision Search with Application to Hash Functions and Discrete Logarithms",
++      "authors": [
++        "Paul C. van Oorschot",
++        "Michael J. Wiener"
++      ],
++      "year": 1994,
++      "venue": "Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218",
++      "publisher": "Association for Computing Machinery",
++      "catalogId": "CL11323",
++      "citation": "Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/191177.191231",
++      "catalogIdentityStatus": "Exact DOI, title, year and first author matched between the Master Catalog row and OpenAlex on 2026-12-23; the note was checked against the OpenAlex abstract."
+     }
+   ],
+   "catalogSelection": {
+diff --git a/index.html b/index.html
+index 71396db..e16035b 100644
+--- a/index.html
++++ b/index.html
+@@ -185,18 +185,36 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications for the cryptographic components and comparisons named below.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Streebog specification.</strong> V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. <a href="https://doi.org/10.17487/RFC6986" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6986</a>. The published GOST R 34.11-2012 hash-function reference.</li>
+-      <li role="listitem"><strong>SHA-256 comparison.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The hash-function standard for the SHA-256 comparison.</li>
+-      <li role="listitem"><strong>SHA-3 comparison.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. The hash-function standard for the SHA-3 comparison.</li>
+-      <li role="listitem"><strong>Merkle–Damgård construction foundation.</strong> Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO ’89, LNCS 435, pp. 416–427, 1990. <a href="https://doi.org/10.1007/0-387-34805-0_39" target="_blank" rel="noopener noreferrer">doi:10.1007/0-387-34805-0_39</a>. Damgård’s original design-principle paper grounds the Merkle–Damgård construction discussed for SM3 and SHA-256 in the construction glossary. It is construction background, not a specification of each national hash algorithm.</li>
+-      <li role="listitem"><strong>HMAC authentication construction.</strong> H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. <a href="https://doi.org/10.17487/RFC2104" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC2104</a>. The HMAC construction specifies the keyed-hash composition used by the HMAC-SHA-256 comparison. A standalone digest and a message-authentication code have different roles; use each hash standard for the underlying function.</li>
++      <li><strong>Streebog specification.</strong> V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. <a href="https://doi.org/10.17487/RFC6986" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6986</a>. The published GOST R 34.11-2012 hash-function reference.</li>
++      <li><strong>Streebog S-box structure.</strong> Léo Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329, 2019. <a href="https://doi.org/10.46586/tosc.v2019.i1.302-329" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2019.i1.302-329</a>. Finds a third decomposition of the S-box that Streebog shares with Kuznyechik, a strong algebraic structure that the designers never described, and reports no attack built on it; it is the source of the S-box note in Exhibit 2 and of Streebog’s “Use with caution” grade in the comparison table.</li>
++      <li><strong>SHA-256 comparison.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The hash-function standard for the SHA-256 comparison.</li>
++      <li><strong>SHA-3 comparison.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. The hash-function standard for the SHA-3 comparison.</li>
++      <li><strong>Merkle–Damgård construction foundation.</strong> Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO ’89, LNCS 435, pp. 416–427, 1990. <a href="https://doi.org/10.1007/0-387-34805-0_39" target="_blank" rel="noopener noreferrer">doi:10.1007/0-387-34805-0_39</a>. Damgård’s original design-principle paper grounds the Merkle–Damgård construction discussed for SM3 and SHA-256 in the construction glossary. It is construction background, not a specification of each national hash algorithm.</li>
++      <li><strong>Attacks on MACs built from hash functions.</strong> Bart Preneel, Paul C. van Oorschot. On the Security of Iterated Message Authentication Codes. IEEE Transactions on Information Theory 45(1), pp. 188–199, 1999. <a href="https://doi.org/10.1109/18.746787" target="_blank" rel="noopener noreferrer">doi:10.1109/18.746787</a>. Examines MACs built directly from unkeyed hash functions, among them the secret-prefix method behind the naive tag = H(secret ‖ message) that Exhibit 5 forges, and gives a forgery attack on every deterministic iterated MAC that needs about 2^(n/2) known message–tag pairs for n bits of internal state.</li>
++      <li><strong>HMAC authentication construction.</strong> H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. <a href="https://doi.org/10.17487/RFC2104" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC2104</a>. The HMAC construction specifies the keyed-hash composition used by the HMAC-SHA-256 comparison. A standalone digest and a message-authentication code have different roles; use each hash standard for the underlying function.</li>
++      <li><strong>Collision search at scale.</strong> Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994. <a href="https://doi.org/10.1145/191177.191231" target="_blank" rel="noopener noreferrer">doi:10.1145/191177.191231</a>. Takes collision search by pseudo-random walks, which needs little memory, and spreads it across many processors; its example machine would expect an MD5 collision in 24 days. It is the large-scale form of the birthday search that Exhibit 5 runs on truncated digests and that the Challenge asks you to write.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/">World Ciphers</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/">Hash Zoo</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/">Babel Hash</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">Merkle Vault</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; color: var(--muted); margin-top: 2rem;">
+       <p class="footer-related">
+         Related demos:
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 9c1070a..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications for the cryptographic components and comparisons named below.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 069cd4c..cb82e1a 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-21",
+     "note": "The published GOST R 34.11-2012 hash-function reference."
+   },
++  {
++    "label": "Streebog S-box structure",
++    "citation": "Léo Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329, 2019.",
++    "doi": "10.46586/tosc.v2019.i1.302-329",
++    "catalogId": "CL2420",
++    "checkedUtc": "2026-12-23",
++    "note": "Finds a third decomposition of the S-box that Streebog shares with Kuznyechik, a strong algebraic structure that the designers never described, and reports no attack built on it; it is the source of the S-box note in Exhibit 2 and of Streebog’s “Use with caution” grade in the comparison table."
++  },
+   {
+     "label": "SHA-256 comparison",
+     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+@@ -31,6 +39,14 @@
+     "checkedUtc": "2026-12-22",
+     "note": "Damgård’s original design-principle paper grounds the Merkle–Damgård construction discussed for SM3 and SHA-256 in the construction glossary. It is construction background, not a specification of each national hash algorithm."
+   },
++  {
++    "label": "Attacks on MACs built from hash functions",
++    "citation": "Bart Preneel, Paul C. van Oorschot. On the Security of Iterated Message Authentication Codes. IEEE Transactions on Information Theory 45(1), pp. 188–199, 1999.",
++    "doi": "10.1109/18.746787",
++    "catalogId": "CL20407",
++    "checkedUtc": "2026-12-23",
++    "note": "Examines MACs built directly from unkeyed hash functions, among them the secret-prefix method behind the naive tag = H(secret ‖ message) that Exhibit 5 forges, and gives a forgery attack on every deterministic iterated MAC that needs about 2^(n/2) known message–tag pairs for n bits of internal state."
++  },
+   {
+     "label": "HMAC authentication construction",
+     "citation": "H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997.",
+@@ -38,5 +54,13 @@
+     "catalogId": "CL20103",
+     "checkedUtc": "2026-12-22",
+     "note": "The HMAC construction specifies the keyed-hash composition used by the HMAC-SHA-256 comparison. A standalone digest and a message-authentication code have different roles; use each hash standard for the underlying function."
++  },
++  {
++    "label": "Collision search at scale",
++    "citation": "Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994.",
++    "doi": "10.1145/191177.191231",
++    "catalogId": "CL11323",
++    "checkedUtc": "2026-12-23",
++    "note": "Takes collision search by pseudo-random walks, which needs little memory, and spreads it across many processors; its example machine would expect an MD5 collision in 24 days. It is the large-scale form of the birthday search that Exhibit 5 runs on truncated digests and that the Challenge asks you to write."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..2d30267
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,22 @@
++[
++  {
++    "id": "world-ciphers",
++    "title": "World Ciphers"
++  },
++  {
++    "id": "hash-zoo",
++    "title": "Hash Zoo"
++  },
++  {
++    "id": "babel-hash",
++    "title": "Babel Hash"
++  },
++  {
++    "id": "mac-race",
++    "title": "MAC Race"
++  },
++  {
++    "id": "merkle-vault",
++    "title": "Merkle Vault"
++  }
++]
+-- 
+2.43.0
+
+
+From 78c2404bc2975b4995147d4dadb8e436d37e97eb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:08:11 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: the hero gets the model's rule under it (padding and a bottom
+border), and the column no longer adds its own padding above it, so the
+space under the top bar is the hero's, as in the model. The callout stays
+right after the hero; the "Start here" intro panel and its lead sentence
+stay above the tabs, as the model keeps its intro above its tab strip.
+The tab list becomes the exhibit strip (class exhibit-strip on the
+tablist, exhibit-strip-item on each tab): 01 SM3 to 07 Standards, then
+08 Challenge, the numbers aria-hidden so each tab is named by its title.
+Tab semantics, ids, data-tab-target, the arrow, Home and End keys and the
+tabs and tab-button classes the specs select are kept. One row of eight
+equal cells on a desktop, two columns on a phone. A tab click now scrolls
+its panel's top to just under the top bar (scroll-margin-top on
+.tab-panel); the arrow keys do not scroll. The cell lines are real
+borders in --control-border, the edge e2e/nontext.ts measures. The old
+pill-tab CSS is removed; two comments that pointed at it now say what
+they meant.
+
+Bottom: #app, Further reading, Related demos and the footer share one
+.page-column (the width rule moved there from main.app-shell). The
+footer is footer.scripture-footer holding only the exact verse ("So
+whether ..."); its related-demos links are now the generated Related
+demos block from src/related.json. The old #further-reading rules and
+the footer's inline style are replaced by the standard CSS, mapped to the
+lab's variables (--panel-strong, --muted, --border, --accent).
+
+Reading format: unchanged from the previous commit (src/reading.json and
+src/related.json through the standard scripts/reading-sync.mjs).
+
+Tests changed: none. The specs reach the tabs by #tab-*, #panel-*,
+[data-tab-target] and .tabs[role="tablist"] .tab-button, and the
+callout by .cl-hero + .challenge-callout, all kept; render.test.ts
+checks that #tab-break contains "Break it", which it still does. No test
+pinned the old footer or the tab labels.
+
+Checks: npm run reading:check (8 entries, 5 related labs); npm run
+build (passed); npm test: Python kit 13 passed, vitest 168 of 171, the
+three in src/a11y.test.ts timing out at 5 s at a load average near 30;
+run alone they pass, as fast as on origin/main; align.cjs ok at 1280 and
+380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ index.html     |  23 +++-----
+ src/main.ts    |  28 +++++----
+ src/styles.css | 154 +++++++++++++++++++++++++++++++------------------
+ 3 files changed, 122 insertions(+), 83 deletions(-)
+
+diff --git a/index.html b/index.html
+index e16035b..6c01204 100644
+--- a/index.html
++++ b/index.html
+@@ -167,6 +167,9 @@
+         in your browser. All hashing runs locally — no input ever leaves the page.
+       </p>
+     </noscript>
++    <!-- One content column: the exhibits in <main>, then Further reading,
++         Related demos and the verse, with the same left and right edges. -->
++    <div class="page-column">
+     <!-- No aria-label here. This is a role-less <div>, and `aria-label` on a
+          role-less element is PROHIBITED by ARIA and silently discarded — axe
+          files it under `incomplete` (aria-prohibited-attr), never under
+@@ -176,11 +179,6 @@
+          is already present: src/main.ts renders <main id="main-content"> as this
+          div's only child, and the <h1> inside names the page. -->
+     <div id="app"></div>
+-    <!-- De-emphasised with --muted, not with opacity. `opacity: 0.7` faded the
+-         related-demo LINKS along with the prose, and --accent at 70% over the
+-         light theme's #f5f5f5 page measured 3.04:1 — a 1.4.3 failure. Colour
+-         de-emphasis leaves the links at full strength (5.10:1 light, 10.97:1
+-         dark) while the surrounding text still recedes (5.27:1 / 11.14:1). -->
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+@@ -215,17 +213,12 @@
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+-<footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; color: var(--muted); margin-top: 2rem;">
+-      <p class="footer-related">
+-        Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/">crypto-lab-world-ciphers</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/">crypto-lab-hash-zoo</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/">crypto-lab-babel-hash</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">crypto-lab-mac-race</a> ·
+-        <a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">crypto-lab-merkle-vault</a>
+-      </p>
+-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
++<!-- The verse is de-emphasised with --muted, not with opacity, which would fade
++     anything in the footer along with it. -->
++<footer class="scripture-footer">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index cd19a0b..1e848bc 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1686,25 +1686,27 @@ function render(): void {
+   const toggleLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+ 
+   const tabs: Array<{ id: TabId; label: string }> = [
+-    { id: 'sm3', label: '1. SM3' },
+-    { id: 'streebog', label: '2. Streebog' },
+-    { id: 'kupyna', label: '3. Kupyna' },
+-    { id: 'anchors', label: '4. Anchors' },
+-    { id: 'break', label: '5. Break it' },
+-    { id: 'decision', label: '6. Comparison' },
+-    { id: 'standards', label: '7. Standards' },
++    { id: 'sm3', label: 'SM3' },
++    { id: 'streebog', label: 'Streebog' },
++    { id: 'kupyna', label: 'Kupyna' },
++    { id: 'anchors', label: 'Anchors' },
++    { id: 'break', label: 'Break it' },
++    { id: 'decision', label: 'Comparison' },
++    { id: 'standards', label: 'Standards' },
+     { id: 'challenge', label: 'Challenge' }
+   ];
+ 
+-  const tabButtons = tabs.map((t) => {
++  // The exhibit strip: numbered 01 to 08, the Challenge last. The number is
++  // aria-hidden, so each tab is named by its title alone.
++  const tabButtons = tabs.map((t, i) => {
+     const active = state.activeTab === t.id;
+-    return `<button class="tab-button ${active ? 'active' : ''}"
++    return `<button class="tab-button exhibit-strip-item ${active ? 'active' : ''}"
+       id="tab-${t.id}"
+       role="tab"
+       aria-selected="${active}"
+       aria-controls="panel-${t.id}"
+       tabindex="${active ? '0' : '-1'}"
+-      data-tab-target="${t.id}">${t.label}</button>`;
++      data-tab-target="${t.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${t.label}</button>`;
+   }).join('');
+ 
+   const panels: Record<TabId, string> = {
+@@ -1758,7 +1760,7 @@ function render(): void {
+ 
+       <p class="section-lead small muted">Now compare how seven real standards do it. Each exhibit hashes the same bytes and shows the avalanche effect — a good hash turns a tiny input change into a totally different digest.</p>
+ 
+-      <nav class="tabs" role="tablist" aria-label="Exhibit tabs">
++      <nav class="tabs exhibit-strip" role="tablist" aria-label="Exhibit tabs">
+         ${tabButtons}
+       </nav>
+ 
+@@ -1842,6 +1844,10 @@ function wireEvents(): void {
+     const tab = target.closest<HTMLButtonElement>('[data-tab-target]');
+     if (tab?.dataset.tabTarget) {
+       selectTab(tab.dataset.tabTarget as TabId);
++      // A click shows the panel and brings its top to rest just under the sticky
++      // top bar (scroll-margin-top on .tab-panel). The arrow keys do not scroll:
++      // they keep the focused tab in view.
++      document.getElementById(`panel-${tab.dataset.tabTarget}`)?.scrollIntoView?.({ block: 'start' });
+       return;
+     }
+ 
+diff --git a/src/styles.css b/src/styles.css
+index 8daaf33..5d9d086 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -122,17 +122,19 @@ textarea:focus-visible {
+   left: 0;
+ }
+ 
+-.app-shell {
++/* The content column: <main> (the exhibits), then Further reading, Related
++   demos and the verse share its left and right edges. */
++.page-column {
+   max-width: 1240px;
+   margin: 0 auto;
+-  padding: 1.25rem;
++  padding: 0 1.25rem;
+ }
+ 
+ .muted {
+   color: var(--muted);
+ }
+ 
+-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
++.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border);}
+ .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
+ .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
+ .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
+@@ -184,44 +186,70 @@ textarea:focus-visible {
+   background: var(--panel-strong);
+ }
+ 
+-.tabs {
++/* The exhibit strip. --strip-line is the cell boundary: the lab's control-border
++   colour, at least 3:1 against the page (over both background washes) and
++   against a cell, hovered or not. Each cell draws its own top and left line as
++   real borders, which the non-text contrast gate (e2e/nontext.ts) measures; the
++   list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
+   display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.5rem;
+-  margin: 1rem 0;
+-}
+-
+-.tab-button {
+-  /* --control-border, not --border. Every BUTTON on this page is filled with
+-     --panel, which is within 1.09:1 of the page behind it in both themes, so the
+-     edge is the control's only boundary (SC 1.4.11) and --border is a SURFACE
+-     divider — right for .panel, .digest-block and table rules, and no boundary
+-     at all here. Measured against what surrounds the button:
+-       --border         1.52:1 dark, 1.42:1 light
+-       --control-border at least 3:1 over the overlapping dark washes; 4.12:1 light
+-     The 1.4.11 spec this repo shipped could not see it: it queried only
+-     `textarea, input[type='text'], select`, which is exactly the set
+-     --control-border was already applied to. */
+-  border: 1px solid var(--control-border);
+-  border-radius: 0.75rem;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-top: 1px solid var(--strip-line);
++  border-left: 1px solid var(--strip-line);
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
+   background: var(--panel);
+   color: var(--ink);
+-  padding: 0.62rem 0.85rem;
+-  min-height: 44px;
+-  min-width: 44px;
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
+   cursor: pointer;
+   -webkit-tap-highlight-color: transparent;
+   touch-action: manipulation;
+ }
+-
+-.tab-button.active {
+-  background: var(--accent-soft);
+-  color: var(--ink-strong);
+-  font-weight: 600;
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+ }
+ 
+ .tab-panel {
+   display: none;
++  /* A tab click brings the panel's top to rest just under the sticky top bar. */
++  scroll-margin-top: 5rem;
+ }
+ 
+ .tab-panel.active {
+@@ -282,9 +310,10 @@ textarea {
+ 
+ .button-row button,
+ .copy-btn {
+-  /* See .tab-button. Same fill, same problem: 1.36:1 dark and 1.54:1 light
+-     against the .panel gradient these sit on, 3.91:1 and 4.49:1 with
+-     --control-border. */
++  /* --control-border, not --border (a surface divider, no boundary for a
++     control): a --panel fill measures 1.36:1 dark and 1.54:1 light against the
++     .panel gradient these sit on, the edge 3.91:1 and 4.49:1 with
++     --control-border (SC 1.4.11). */
+   border: 1px solid var(--control-border);
+   border-radius: 0.65rem;
+   background: var(--panel);
+@@ -692,7 +721,7 @@ textarea {
+   min-width: 1.7rem;
+   min-height: 2rem;
+   padding: 0.25rem 0.35rem;
+-  /* See .tab-button. These are 61 real buttons — one per input character — and
++  /* --control-border, as on every button here. These are 61 real buttons — one per input character — and
+      with --border each dissolved into the panel behind it, so the strip read as
+      a run of text rather than as something clickable. */
+   border: 1px solid var(--control-border);
+@@ -806,13 +835,6 @@ textarea {
+     grid-template-columns: 1fr;
+   }
+ 
+-  .tab-button {
+-    flex: 1 1 auto;
+-    text-align: center;
+-    font-size: 0.88rem;
+-    padding: 0.55rem 0.5rem;
+-  }
+-
+   .comparison-table {
+     min-width: 700px;
+   }
+@@ -822,14 +844,14 @@ textarea {
+     padding: 0.6rem;
+   }
+ 
+-  .app-shell {
+-    padding: 1rem 0.75rem;
++  .page-column {
++    padding: 0 0.75rem;
+   }
+ }
+ 
+ @media (max-width: 480px) {
+-  .app-shell {
+-    padding: 0.75rem 0.5rem;
++  .page-column {
++    padding: 0 0.5rem;
+   }
+ 
+   .panel,
+@@ -941,22 +963,40 @@ textarea {
+ /* The space marker on a flip cell, drawn here rather than held as text. */
+ .flip-cell-space::before { content: "\2423"; }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* The end of the page: Further reading, Related demos and the verse, on the
++   content column after <main>. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--panel-strong);
+-  color: var(--ink);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+ 
+ /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+ .challenge-callout {
+-- 
+2.43.0
+

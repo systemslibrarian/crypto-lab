@@ -1,0 +1,792 @@
+From 586f8e0b64bcb70857f10e7c8e94259579e0cd88 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 09:22:24 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex and the Master Catalog row:
+DOI, title, year, first author):
+- 10.1007/bfb0053427 - Chaum, EUROCRYPT '94: the paper that introduced
+  designated confirmer signatures (origin).
+- 10.1007/978-3-642-25516-8_28 - Wang, Xia and Zhao, IMACC 2011: unified
+  verification, BLS signature encrypted with signed ElGamal; the
+  construction this workbench adapts (origin of the implemented scheme).
+- 10.1007/3-540-45682-1_30 - Boneh, Lynn and Shacham, ASIACRYPT 2001: the
+  BLS signature Alice computes (origin).
+- 10.1007/3-540-48658-5_19 - Cramer, Damgard and Schoenmakers, CRYPTO '94:
+  proofs of partial knowledge, the OR proofs behind confirmation and
+  disavowal.
+- 10.1145/1966913.1966948 - Xia, Wang and Xue, ASIACCS 2011: invisibility,
+  impersonation and transcript simulatability, with concrete attacks on
+  two published DCS schemes (attack).
+- 10.1007/978-3-319-22174-8_14 - Barreto et al., LATINCRYPT 2015: subgroup
+  security and membership checks in pairing groups (implementation).
+
+No entry removed; the two existing entries keep their text. OpenAlex
+gives no abstract for four of the DOI records; their notes rest on the
+abstracts of other OpenAlex records named in docs/doi-verification.json
+(the same paper's repository copy, or a paper that summarizes it) and on
+the lab's own source. docs/doi-verification.json gains one record per new
+DOI with an OpenAlex metadata source.
+
+One format: scripts/reading-sync.mjs is now the standard copy; package.json
+names the repository README and index.html as readingTargets, since the
+app sits in research/real-pairing. New src/related.json lists five labs
+(the lab had no related list before). The README gains the generated
+Related demos block after Further reading, and its closing verse moves to
+the end. index.html gains the Related demos markers.
+
+Checks: npm run reading:check and npm run build in research/real-pairing.
+npm test runs once after the layout change that follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                                     |  34 ++++--
+ .../real-pairing/docs/doi-verification.json   | 109 ++++++++++++++++++
+ research/real-pairing/index.html              |  26 ++++-
+ research/real-pairing/package.json            |  10 ++
+ .../real-pairing/scripts/reading-sync.mjs     |  83 ++++++++++---
+ research/real-pairing/src/reading.json        |  48 ++++++++
+ research/real-pairing/src/related.json        |   7 ++
+ 7 files changed, 288 insertions(+), 29 deletions(-)
+ create mode 100644 research/real-pairing/src/related.json
+
+diff --git a/README.md b/README.md
+index 50890f8..e0cd7ef 100644
+--- a/README.md
++++ b/README.md
+@@ -46,19 +46,39 @@ This repository records the development brief and the cryptographic selection ga
+ 
+ **Non-goals for this stage:** claiming designated-confirmer signature correctness, presenting simulated proofs as genuine, deploying *unfinished DCS* as a complete lab, or presenting its research-preview card as approval of the complete scheme. Publishing the explicitly scoped ordinary-signature, symbolic and real-pairing **research previews** is permitted and is not evidence that the full DCS research gate passed.
+ 
+----
+-
+-*One of the proposed exhibits for the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Original designated confirmer signatures paper.** David Chaum. Designated confirmer signatures. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, 1995, pp. 86-91. [doi:10.1007/bfb0053427](https://doi.org/10.1007/bfb0053427). The paper that introduced designated confirmer signatures, in which a semi-trusted third party, the role Carol plays here, can help a verifier check a signature that the verifier cannot check alone.
++- **Unified-verification construction adapted here.** Guilin Wang, Fubiao Xia, Yunlei Zhao. Designated Confirmer Signatures with Unified Verification. Cryptography and Coding (IMACC 2011), 2011, pp. 469-495. [doi:10.1007/978-3-642-25516-8_28](https://doi.org/10.1007/978-3-642-25516-8_28). Proposes confirmer signatures in which the signer and the confirmer run the same protocols to confirm a valid signature or disavow an invalid one, built by encrypting a BLS signature with signed ElGamal; this workbench adapts that construction to the asymmetric BLS12-381 pairing.
++- **Original BLS short signature paper.** Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, 2001, pp. 514-532. [doi:10.1007/3-540-45682-1_30](https://doi.org/10.1007/3-540-45682-1_30). The pairing-based short signature that Alice computes here on BLS12-381 before she encrypts it for Carol.
++- **OR proofs of partial knowledge.** Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. Advances in Cryptology — CRYPTO ’94, 1994, pp. 174-187. [doi:10.1007/3-540-48658-5_19](https://doi.org/10.1007/3-540-48658-5_19). Shows how a prover can prove knowledge of a witness for one of several statements without revealing which one; the confirmation and disavowal proofs here are OR proofs of this kind, which is why Alice and Carol pass the same public check with different keys.
+ - **Designated-verifier proof construction.** Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154. [doi:10.1007/3-540-68339-9_13](https://doi.org/10.1007/3-540-68339-9_13). The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter.
+ - **Designated-confirmer construction reference.** Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20. [doi:10.1016/j.tcs.2015.12.025](https://doi.org/10.1016/j.tcs.2015.12.025). The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate.
++- **Attacks on confirmer-signature invisibility.** Fubiao Xia, Guilin Wang, Rui Xue. On the invisibility of designated confirmer signatures. Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11), 2011, pp. 268-276. [doi:10.1145/1966913.1966948](https://doi.org/10.1145/1966913.1966948). Orders three related notions, invisibility, impersonation and transcript simulatability (the property chapter 4 illustrates with Eve), and gives concrete attacks showing that two published confirmer signature schemes fail invisibility.
++- **Subgroup membership checks in pairing groups.** Paulo S. L. M. Barreto, Craig Costello, Rafael Misoczki, Michael Naehrig, Geovandro C. C. F. Pereira, Gustavo Zanon. Subgroup Security in Pairing-Based Cryptography. Progress in Cryptology — LATINCRYPT 2015, 2015, pp. 245-265. [doi:10.1007/978-3-319-22174-8_14](https://doi.org/10.1007/978-3-319-22174-8_14). Proposes subgroup security for pairing-friendly curves and asks when a cheaper test may replace the full membership check on received group elements; this workbench uses the full check, raising β to the group order, the repair for an order-two β that once let a false denial pass.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+-The page and this list share `research/real-pairing/src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](research/real-pairing/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Pairing Gate](https://systemslibrarian.github.io/crypto-lab-pairing-gate/)
++- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
++- [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/)
++- [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/)
++- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
++The page and these two lists share `research/real-pairing/src/reading.json` and `research/real-pairing/src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](research/real-pairing/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++---
++
++*One of the proposed exhibits for the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/research/real-pairing/docs/doi-verification.json b/research/real-pairing/docs/doi-verification.json
+index 7c00af1..ced9b56 100644
+--- a/research/real-pairing/docs/doi-verification.json
++++ b/research/real-pairing/docs/doi-verification.json
+@@ -40,6 +40,115 @@
+       "officialSource": "https://www.sciencedirect.com/science/article/pii/S030439751501186X",
+       "crossrefSource": "https://api.crossref.org/works/10.1016/j.tcs.2015.12.025",
+       "editionNote": "The DOI identifies the 2016 TCS journal article. Existing candidate-correction and complete-DCS obligations remain open and are not re-reviewed here."
++    },
++    {
++      "catalogId": "CL15207",
++      "doi": "10.1007/bfb0053427",
++      "title": "Designated confirmer signatures",
++      "authors": [
++        "David Chaum"
++      ],
++      "year": 1995,
++      "publisher": "Springer Science+Business Media",
++      "venue": "Advances in Cryptology — EUROCRYPT ’94, LNCS 950",
++      "pages": "86-91",
++      "citation": "David Chaum. Designated confirmer signatures. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, 1995, pp. 86-91.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0053427",
++      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper; the note rests on its title and on the abstract of Wang, Xia and Zhao (2011), read through OpenAlex work W2949750510, which credits Chaum with introducing designated confirmer signatures and describes the confirmer as a semi-trusted third party.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "EP2011-0182",
++      "doi": "10.1007/978-3-642-25516-8_28",
++      "title": "Designated Confirmer Signatures with Unified Verification",
++      "authors": [
++        "Guilin Wang",
++        "Fubiao Xia",
++        "Yunlei Zhao"
++      ],
++      "year": 2011,
++      "publisher": "Springer Science+Business Media",
++      "venue": "Cryptography and Coding (IMACC 2011)",
++      "pages": "469-495",
++      "citation": "Guilin Wang, Fubiao Xia, Yunlei Zhao. Designated Confirmer Signatures with Unified Verification. Cryptography and Coding (IMACC 2011), 2011, pp. 469-495.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-25516-8_28",
++      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row (ePrint 2011/182). The DOI record in OpenAlex has no abstract; the note follows the abstract of the same paper in OpenAlex work W2949750510 (University of Wollongong repository, same title and authors). research/real-pairing/core.mjs names this paper as its source and describes the Type-3 adaptation.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "CL15810",
++      "doi": "10.1007/3-540-45682-1_30",
++      "title": "Short Signatures from the Weil Pairing",
++      "authors": [
++        "Dan Boneh",
++        "Ben Lynn",
++        "Hovav Shacham"
++      ],
++      "year": 2001,
++      "publisher": "Springer Science+Business Media",
++      "venue": "Advances in Cryptology — ASIACRYPT 2001",
++      "pages": "514-532",
++      "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, 2001, pp. 514-532.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45682-1_30",
++      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper; the note keeps to its title, to the Wang, Xia and Zhao abstract (their scheme encrypts Boneh, Lynn and Shacham signatures) and to core.mjs, which computes sigma = xs*H(m) on BLS12-381 G1.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "CL14904",
++      "doi": "10.1007/3-540-48658-5_19",
++      "title": "Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols",
++      "authors": [
++        "Ronald Cramer",
++        "Ivan Bjerre Damgård",
++        "Berry Schoenmakers"
++      ],
++      "year": 1994,
++      "publisher": "Springer Nature",
++      "venue": "Advances in Cryptology — CRYPTO ’94, LNCS 839",
++      "pages": "174-187",
++      "citation": "Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. Advances in Cryptology — CRYPTO ’94, 1994, pp. 174-187.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-48658-5_19",
++      "catalogIdentityStatus": "DOI and title matched the Master Catalog row, which gives no year or authors (the catalog spells Witness-Hiding with a hyphen). OpenAlex gives publication_year 2007 for this chapter, the year of its Springer eBook record; the CRYPTO ’94 proceedings volume (https://api.openalex.org/works/doi:10.1007/3-540-48658-5) has publication_year 1994, the year cited. The DOI record has no abstract; the note follows the abstract of the CWI Quarterly version with the same title and authors (OpenAlex work W2571694663).",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "CL13058",
++      "doi": "10.1145/1966913.1966948",
++      "title": "On the invisibility of designated confirmer signatures",
++      "authors": [
++        "Fubiao Xia",
++        "Guilin Wang",
++        "Rui Xue"
++      ],
++      "year": 2011,
++      "publisher": "Association for Computing Machinery",
++      "venue": "Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11)",
++      "pages": "268-276",
++      "citation": "Fubiao Xia, Guilin Wang, Rui Xue. On the invisibility of designated confirmer signatures. Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11), 2011, pp. 268-276.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1966913.1966948",
++      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note follows the abstract in the OpenAlex record.",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "catalogId": "EP2015-0247",
++      "doi": "10.1007/978-3-319-22174-8_14",
++      "title": "Subgroup Security in Pairing-Based Cryptography",
++      "authors": [
++        "Paulo S. L. M. Barreto",
++        "Craig Costello",
++        "Rafael Misoczki",
++        "Michael Naehrig",
++        "Geovandro C. C. F. Pereira",
++        "Gustavo H. M. Zanon"
++      ],
++      "year": 2015,
++      "publisher": "Springer Science+Business Media",
++      "venue": "Progress in Cryptology — LATINCRYPT 2015",
++      "pages": "245-265",
++      "citation": "Paulo S. L. M. Barreto, Craig Costello, Rafael Misoczki, Michael Naehrig, Geovandro C. C. F. Pereira, Gustavo Zanon. Subgroup Security in Pairing-Based Cryptography. Progress in Cryptology — LATINCRYPT 2015, 2015, pp. 245-265.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-22174-8_14",
++      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row (ePrint 2015/247). OpenAlex has no abstract for this paper; the note rests on its title and on the abstract of Teruya, A Note on Subgroup Security in Pairing-Based Cryptography (doi:10.1145/3197507.3197514, read through OpenAlex), which summarizes the paper as proposing subgroup security and a cheaper light membership check in place of the full one. The order-two counterexample is recorded in research/real-pairing/DISAVOWAL-PROOF.md.",
++      "checkedUtc": "2026-12-23"
+     }
+   ]
+ }
+diff --git a/research/real-pairing/index.html b/research/real-pairing/index.html
+index 82a0bc9..72f8ce4 100644
+--- a/research/real-pairing/index.html
++++ b/research/real-pairing/index.html
+@@ -15,13 +15,33 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Published construction references already named by the workbench and repository source notes.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Designated-verifier proof construction.</strong> Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154. <a href="https://doi.org/10.1007/3-540-68339-9_13" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-68339-9_13</a>. The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter.</li>
+-      <li role="listitem"><strong>Designated-confirmer construction reference.</strong> Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20. <a href="https://doi.org/10.1016/j.tcs.2015.12.025" target="_blank" rel="noopener noreferrer">doi:10.1016/j.tcs.2015.12.025</a>. The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate.</li>
++      <li><strong>Original designated confirmer signatures paper.</strong> David Chaum. Designated confirmer signatures. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, 1995, pp. 86-91. <a href="https://doi.org/10.1007/bfb0053427" target="_blank" rel="noopener noreferrer">doi:10.1007/bfb0053427</a>. The paper that introduced designated confirmer signatures, in which a semi-trusted third party, the role Carol plays here, can help a verifier check a signature that the verifier cannot check alone.</li>
++      <li><strong>Unified-verification construction adapted here.</strong> Guilin Wang, Fubiao Xia, Yunlei Zhao. Designated Confirmer Signatures with Unified Verification. Cryptography and Coding (IMACC 2011), 2011, pp. 469-495. <a href="https://doi.org/10.1007/978-3-642-25516-8_28" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-25516-8_28</a>. Proposes confirmer signatures in which the signer and the confirmer run the same protocols to confirm a valid signature or disavow an invalid one, built by encrypting a BLS signature with signed ElGamal; this workbench adapts that construction to the asymmetric BLS12-381 pairing.</li>
++      <li><strong>Original BLS short signature paper.</strong> Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, 2001, pp. 514-532. <a href="https://doi.org/10.1007/3-540-45682-1_30" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45682-1_30</a>. The pairing-based short signature that Alice computes here on BLS12-381 before she encrypts it for Carol.</li>
++      <li><strong>OR proofs of partial knowledge.</strong> Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. Advances in Cryptology — CRYPTO ’94, 1994, pp. 174-187. <a href="https://doi.org/10.1007/3-540-48658-5_19" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48658-5_19</a>. Shows how a prover can prove knowledge of a witness for one of several statements without revealing which one; the confirmation and disavowal proofs here are OR proofs of this kind, which is why Alice and Carol pass the same public check with different keys.</li>
++      <li><strong>Designated-verifier proof construction.</strong> Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154. <a href="https://doi.org/10.1007/3-540-68339-9_13" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-68339-9_13</a>. The original EUROCRYPT 1996 construction reference used by the designated-verifier chapter.</li>
++      <li><strong>Designated-confirmer construction reference.</strong> Yingjie Xia, Xuejiao Liu, Fubiao Xia, Guilin Wang. A reduction of security notions in designated confirmer signatures. Theoretical Computer Science, 2016, pp. 1-20. <a href="https://doi.org/10.1016/j.tcs.2015.12.025" target="_blank" rel="noopener noreferrer">doi:10.1016/j.tcs.2015.12.025</a>. The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate.</li>
++      <li><strong>Attacks on confirmer-signature invisibility.</strong> Fubiao Xia, Guilin Wang, Rui Xue. On the invisibility of designated confirmer signatures. Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11), 2011, pp. 268-276. <a href="https://doi.org/10.1145/1966913.1966948" target="_blank" rel="noopener noreferrer">doi:10.1145/1966913.1966948</a>. Orders three related notions, invisibility, impersonation and transcript simulatability (the property chapter 4 illustrates with Eve), and gives concrete attacks showing that two published confirmer signature schemes fail invisibility.</li>
++      <li><strong>Subgroup membership checks in pairing groups.</strong> Paulo S. L. M. Barreto, Craig Costello, Rafael Misoczki, Michael Naehrig, Geovandro C. C. F. Pereira, Gustavo Zanon. Subgroup Security in Pairing-Based Cryptography. Progress in Cryptology — LATINCRYPT 2015, 2015, pp. 245-265. <a href="https://doi.org/10.1007/978-3-319-22174-8_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-22174-8_14</a>. Proposes subgroup security for pairing-friendly curves and asks when a cheaper test may replace the full membership check on received group elements; this workbench uses the full check, raising β to the group order, the repair for an order-two β that once let a false denial pass.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pairing-gate/">Pairing Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/">ZK Proof Lab</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-frozen-heart/">Frozen Heart</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ring-sign/">Ring Sign</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ <footer class="wrap"><p>Local calculations · No accounts · No confidential documents</p><p>“So whether you eat or drink or whatever you do, do it all for the glory of God.” — 1 Corinthians 10:31</p></footer><noscript>This experiment needs JavaScript and Web Crypto over HTTPS or localhost.</noscript></body></html>
+diff --git a/research/real-pairing/package.json b/research/real-pairing/package.json
+index ad97248..a96b1f6 100644
+--- a/research/real-pairing/package.json
++++ b/research/real-pairing/package.json
+@@ -13,6 +13,16 @@
+     "reading:write": "node scripts/reading-sync.mjs write",
+     "reading:check": "node scripts/reading-sync.mjs check"
+   },
++  "readingTargets": [
++    {
++      "file": "../../README.md",
++      "format": "markdown"
++    },
++    {
++      "file": "index.html",
++      "format": "html"
++    }
++  ],
+   "dependencies": {
+     "@noble/curves": "2.4.0"
+   },
+diff --git a/research/real-pairing/scripts/reading-sync.mjs b/research/real-pairing/scripts/reading-sync.mjs
+index f361cf9..41287dc 100644
+--- a/research/real-pairing/scripts/reading-sync.mjs
++++ b/research/real-pairing/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Published construction references already named by the workbench and repository source notes.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["../../README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/research/real-pairing/src/reading.json b/research/real-pairing/src/reading.json
+index 26a52b7..beff198 100644
+--- a/research/real-pairing/src/reading.json
++++ b/research/real-pairing/src/reading.json
+@@ -1,4 +1,36 @@
+ [
++  {
++    "label": "Original designated confirmer signatures paper",
++    "citation": "David Chaum. Designated confirmer signatures. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, 1995, pp. 86-91.",
++    "doi": "10.1007/bfb0053427",
++    "catalogId": "CL15207",
++    "checkedUtc": "2026-12-23",
++    "note": "The paper that introduced designated confirmer signatures, in which a semi-trusted third party, the role Carol plays here, can help a verifier check a signature that the verifier cannot check alone."
++  },
++  {
++    "label": "Unified-verification construction adapted here",
++    "citation": "Guilin Wang, Fubiao Xia, Yunlei Zhao. Designated Confirmer Signatures with Unified Verification. Cryptography and Coding (IMACC 2011), 2011, pp. 469-495.",
++    "doi": "10.1007/978-3-642-25516-8_28",
++    "catalogId": "EP2011-0182",
++    "checkedUtc": "2026-12-23",
++    "note": "Proposes confirmer signatures in which the signer and the confirmer run the same protocols to confirm a valid signature or disavow an invalid one, built by encrypting a BLS signature with signed ElGamal; this workbench adapts that construction to the asymmetric BLS12-381 pairing."
++  },
++  {
++    "label": "Original BLS short signature paper",
++    "citation": "Dan Boneh, Ben Lynn, Hovav Shacham. Short Signatures from the Weil Pairing. Advances in Cryptology — ASIACRYPT 2001, 2001, pp. 514-532.",
++    "doi": "10.1007/3-540-45682-1_30",
++    "catalogId": "CL15810",
++    "checkedUtc": "2026-12-23",
++    "note": "The pairing-based short signature that Alice computes here on BLS12-381 before she encrypts it for Carol."
++  },
++  {
++    "label": "OR proofs of partial knowledge",
++    "citation": "Ronald Cramer, Ivan Damgård, Berry Schoenmakers. Proofs of Partial Knowledge and Simplified Design of Witness Hiding Protocols. Advances in Cryptology — CRYPTO ’94, 1994, pp. 174-187.",
++    "doi": "10.1007/3-540-48658-5_19",
++    "catalogId": "CL14904",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows how a prover can prove knowledge of a witness for one of several statements without revealing which one; the confirmation and disavowal proofs here are OR proofs of this kind, which is why Alice and Carol pass the same public check with different keys."
++  },
+   {
+     "label": "Designated-verifier proof construction",
+     "citation": "Markus Jakobsson, Kazue Sako, Russell Impagliazzo. Designated Verifier Proofs and Their Applications. Advances in Cryptology — EUROCRYPT ’96, 1996, pp. 143-154.",
+@@ -14,5 +46,21 @@
+     "catalogId": "CL36916",
+     "checkedUtc": "2026-12-21",
+     "note": "The journal article discussed in the repository’s scheme notes. The workbench’s existing experimental scope and open proof obligations remain separate."
++  },
++  {
++    "label": "Attacks on confirmer-signature invisibility",
++    "citation": "Fubiao Xia, Guilin Wang, Rui Xue. On the invisibility of designated confirmer signatures. Proceedings of the 6th ACM Symposium on Information, Computer and Communications Security (ASIACCS ’11), 2011, pp. 268-276.",
++    "doi": "10.1145/1966913.1966948",
++    "catalogId": "CL13058",
++    "checkedUtc": "2026-12-23",
++    "note": "Orders three related notions, invisibility, impersonation and transcript simulatability (the property chapter 4 illustrates with Eve), and gives concrete attacks showing that two published confirmer signature schemes fail invisibility."
++  },
++  {
++    "label": "Subgroup membership checks in pairing groups",
++    "citation": "Paulo S. L. M. Barreto, Craig Costello, Rafael Misoczki, Michael Naehrig, Geovandro C. C. F. Pereira, Gustavo Zanon. Subgroup Security in Pairing-Based Cryptography. Progress in Cryptology — LATINCRYPT 2015, 2015, pp. 245-265.",
++    "doi": "10.1007/978-3-319-22174-8_14",
++    "catalogId": "EP2015-0247",
++    "checkedUtc": "2026-12-23",
++    "note": "Proposes subgroup security for pairing-friendly curves and asks when a cheaper test may replace the full membership check on received group elements; this workbench uses the full check, raising β to the group order, the repair for an order-two β that once let a false denial pass."
+   }
+ ]
+diff --git a/research/real-pairing/src/related.json b/research/real-pairing/src/related.json
+new file mode 100644
+index 0000000..201c754
+--- /dev/null
++++ b/research/real-pairing/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "pairing-gate", "title": "Pairing Gate" },
++  { "id": "zk-proof-lab", "title": "ZK Proof Lab" },
++  { "id": "frozen-heart", "title": "Frozen Heart" },
++  { "id": "ring-sign", "title": "Ring Sign" },
++  { "id": "elgamal-plain", "title": "ElGamal Plain" }
++]
+-- 
+2.43.0
+
+
+From 149f62f91086f8782104ce3b865c2cc732f98562 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 09:32:24 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The page is research/real-pairing/index.html, served at /real/ (the site
+root redirects there).
+
+Top: the fleet top bar (copied from Hidden Bit, GitHub link to this repo)
+replaces the old brand bar, and the skip link now targets #app. The hero
+is the standard .cl-hero: title Signature Gate, a spec line, one
+description line that keeps "Can you trust the proof?" (the Pages
+workflow checks that text), the old scope line, and a Why it matters box.
+The decorative seal is gone. The hero sits inside <main> so every line
+stays in a landmark for the page's axe best-practice check. The story
+chapter nav (#chapters, ids chapter-0 to chapter-4 kept) is now the
+exhibit strip, numbered 01 to 05 with each chapter's own title. It keeps
+aria-current="step" and its locked buttons; the open chapter is
+underlined in the accent, and a locked one dims its text but keeps its
+3:1 cell lines (--control-border). The strip sits between the hero and
+the depth switch. The switch loses its 01 to 03 labels, so the exhibit
+numbers are the only numbered row. No script change.
+
+Bottom: #app (the old .wrap column) holds <main>, Further reading,
+Related demos and the scripture footer, so all four share one column.
+The footer holds the verse only. "Local calculations · No accounts · No
+confidential documents" moves to the end of <main>, under the scope note.
+The old footer, hero, chapter and Further reading CSS is replaced by the
+standard rules in the lab's own variables.
+
+Reading format: unchanged since the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests: none changed. No unit test or browser test (tests/*.py) names the
+old header, footer, chapter markup or hero. They use #chapter-1,
+#chapter-4, #mode-*, #research-scope, .participants and the h1 count, and
+all of these are kept. Checks: npm run reading:check; npm run build;
+npm test in research/real-pairing (56 passed); node --test
+tests/*.test.mjs (138 passed); align.cjs ok at 1280 and 380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ research/real-pairing/index.html | 100 ++++++++++++++++++++++--
+ research/real-pairing/style.css  | 128 ++++++++++++++++++++++++++-----
+ 2 files changed, 204 insertions(+), 24 deletions(-)
+
+diff --git a/research/real-pairing/index.html b/research/real-pairing/index.html
+index 72f8ce4..8a41961 100644
+--- a/research/real-pairing/index.html
++++ b/research/real-pairing/index.html
+@@ -1,16 +1,100 @@
+ <!doctype html>
+ <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081b22"><meta name="description" content="Become the verifier. Challenge real elliptic-curve proofs and discover how a convincing transcript can be fabricated. An open cryptography research workbench."><title>Signature Gate — Become the verifier</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head><body>
+-<a class="skip" href="#main">Skip to the experiment</a>
+-<header class="wrap"><nav aria-label="Research navigation"><a class="brand" href="https://crypto-lab.systemslibrarian.dev/">CRYPTO LAB <span>/ SIGNATURE GATE</span></a><a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures">Source &amp; research ↗</a></nav><div class="hero"><div><p class="eyebrow">A signature. A secret. Your challenge.</p><h1>Can you trust<br>the proof?</h1><p class="lead">Alice signed it. Carol can help verify it.<br><strong>You are Bob. Ask the question that makes the difference.</strong></p></div><div class="seal" aria-hidden="true"><span>COMMIT</span><i>?</i><span>CHALLENGE · VERIFY</span></div></div><p class="scope-line">Real cryptography &nbsp; / &nbsp; Experimental protocol &nbsp; / &nbsp; Learning and research</p></header>
+-<main id="main" class="wrap"><div class="view-switch" role="group" aria-label="Choose your depth"><button id="mode-guided" aria-pressed="true">01 <span>Guided story</span></button><button id="mode-explore" aria-pressed="false">02 <span>Explore the mathematics</span></button><button id="mode-research" aria-pressed="false">03 <span>Review the evidence</span></button></div><p id="mode-description" class="mode-description">Four short experiments. Make a prediction, choose a challenge, and see what the mathematics establishes.</p>
+-<div id="play-area"><nav id="chapters" class="chapters" aria-label="Story chapters"><button id="chapter-0" aria-current="step"><b>1</b> Seal an agreement</button><button id="chapter-1" disabled><b>2</b> Become Bob</button><button id="chapter-2" disabled><b>3</b> Change the claim</button><button id="chapter-3" disabled><b>4</b> Challenge Eve</button><button id="chapter-4" disabled><b>5</b> A proof for one person</button></nav>
++<style>
++  .cl-topbar{
++    --cl-ink:color-mix(in srgb,var(--accent,#35d6bb) 60%,#eafff8);
++    display:flex;align-items:center;justify-content:space-between;gap:1rem;
++    padding:.7rem clamp(.9rem,3vw,2rem);background:#0b1512;
++    border-bottom:1px solid color-mix(in srgb,var(--accent,#35d6bb) 22%,transparent);
++    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
++    position:sticky;top:0;z-index:1000;
++  }
++  .cl-brand{display:flex;align-items:center;gap:.8rem;text-decoration:none}
++  .cl-badge{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border:1.5px solid var(--accent,#35d6bb);border-radius:10px;color:var(--cl-ink);font-weight:700;font-size:.95rem;letter-spacing:.05em}
++  .cl-brand-text{display:flex;flex-direction:column;line-height:1.15}
++  .cl-title{color:#eafff8;font-weight:700;font-size:1.05rem;letter-spacing:.12em}
++  .cl-sub{color:#5e8b80;font-size:.72rem;letter-spacing:.04em}
++  .cl-actions{display:flex;align-items:center;gap:.5rem}
++  .cl-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .85rem;border-radius:10px;border:1px solid color-mix(in srgb,var(--cl-ink) 70%,transparent);background:transparent;color:var(--cl-ink);cursor:pointer;font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .15s,border-color .15s,color .15s}
++  .cl-btn:hover{background:color-mix(in srgb,var(--accent,#35d6bb) 14%,transparent);border-color:var(--accent,#35d6bb);color:#eafff8}
++  .cl-btn svg{width:15px;height:15px}
++  .cl-icon{padding:.5rem .6rem;font-size:.95rem}
++  .cl-skip-link{position:absolute;left:.5rem;top:-3rem;z-index:1001;padding:.55rem 1rem;border-radius:0 0 10px 10px;background:#eafff8;color:#0b1512;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-weight:700;font-size:.8rem;letter-spacing:.04em;text-decoration:none;transition:top .15s ease}
++  .cl-skip-link:focus{top:0;outline:2px solid var(--accent,#35d6bb);outline-offset:2px}
++  body :is(#theme-toggle,#themeToggle,.theme-toggle,.theme-toggle-btn,[data-theme-toggle]){display:none!important}
++  @media(max-width:560px){.cl-sub{display:none}.cl-btn span{display:none}.cl-btn svg{margin:0}}
++  @media(pointer:coarse){.cl-btn,.cl-icon{min-height:44px}}
++  @media(pointer:coarse) and (min-width:380px){.cl-btn,.cl-icon{min-width:44px}}
++</style>
++<a class="cl-skip-link" href="#app">Skip to content</a>
++<header class="cl-topbar" role="banner" aria-label="Crypto Lab">
++  <a class="cl-brand" href="https://crypto-lab.systemslibrarian.dev/">
++    <span class="cl-badge">CL</span>
++    <span class="cl-brand-text">
++      <span class="cl-title">CRYPTO LAB</span>
++      <span class="cl-sub">systemslibrarian.dev</span>
++    </span>
++  </a>
++  <nav class="cl-actions" aria-label="Crypto Lab navigation">
++    <a class="cl-btn" href="https://crypto-lab.systemslibrarian.dev/" aria-label="Crypto Lab menu">
++      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
++      <span>Menu</span>
++    </a>
++    <a class="cl-btn" href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures" target="_blank" rel="noopener" aria-label="View this project on GitHub">
++      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
++      <span>GitHub</span>
++    </a>
++  </nav>
++</header>
++<script>
++  (function () {
++    function dedupeBanner() {
++      var bar = document.querySelector('.cl-topbar');
++      if (!bar) return;
++      document.querySelectorAll('[role="banner"]').forEach(function (element) {
++        if (element !== bar) element.setAttribute('role', 'group');
++      });
++      Array.prototype.forEach.call(document.querySelectorAll('header'), function (element) {
++        if (element === bar || element.hasAttribute('role')) return;
++        if (element.closest('main, article, aside, nav, section')) return;
++        element.setAttribute('role', 'group');
++      });
++    }
++    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dedupeBanner);
++    else dedupeBanner();
++  })();
++</script>
++<div id="app" class="wrap" tabindex="-1">
++<main id="main">
++<div class="cl-hero">
++  <div class="cl-hero-main">
++    <h1 class="cl-hero-title">Signature Gate</h1>
++    <p class="cl-hero-sub">Designated confirmer signatures · BLS12-381 · Research preview</p>
++    <p class="cl-hero-desc"><strong>Can you trust the proof?</strong> Alice signed it, Carol can help verify it, and you are Bob: challenge real elliptic-curve proofs and discover how a convincing transcript can be fabricated.</p>
++    <p class="cl-hero-desc">Real cryptography · Experimental protocol · Learning and research</p>
++  </div>
++  <aside class="cl-hero-why" aria-label="Why it matters">
++    <span class="cl-hero-why-label">WHY IT MATTERS</span>
++    <p class="cl-hero-why-text">A designated confirmer signature can be checked only with help from the signer or the confirmer, so everything rests on the proof exchange. A recording whose equations all pass can still be fabricated: the order of events is part of the proof.</p>
++  </aside>
++</div>
++<nav id="chapters" class="exhibit-strip" aria-label="Exhibits"><ol role="list">
++<li><button id="chapter-0" class="exhibit-strip-item" aria-current="step"><span class="exhibit-strip-num" aria-hidden="true">01</span> Seal an agreement</button></li>
++<li><button id="chapter-1" class="exhibit-strip-item" disabled><span class="exhibit-strip-num" aria-hidden="true">02</span> Become Bob</button></li>
++<li><button id="chapter-2" class="exhibit-strip-item" disabled><span class="exhibit-strip-num" aria-hidden="true">03</span> Change the claim</button></li>
++<li><button id="chapter-3" class="exhibit-strip-item" disabled><span class="exhibit-strip-num" aria-hidden="true">04</span> Challenge Eve</button></li>
++<li><button id="chapter-4" class="exhibit-strip-item" disabled><span class="exhibit-strip-num" aria-hidden="true">05</span> A proof for one person</button></li>
++</ol></nav>
++<noscript><p class="status">This experiment needs JavaScript and Web Crypto over HTTPS or localhost.</p></noscript>
++<div class="view-switch" role="group" aria-label="Choose your depth"><button id="mode-guided" aria-pressed="true"><span>Guided story</span></button><button id="mode-explore" aria-pressed="false"><span>Explore the mathematics</span></button><button id="mode-research" aria-pressed="false"><span>Review the evidence</span></button></div><p id="mode-description" class="mode-description">Four short experiments. Make a prediction, choose a challenge, and see what the mathematics establishes.</p>
++<div id="play-area">
+ <section id="participants" class="participants" aria-label="Who knows what"><div id="actor-alice"><span class="avatar">A</span><div><b>Alice</b><small>Her signing key stays private</small></div></div><div id="actor-carol"><span class="avatar">C</span><div><b>Carol</b><small>Her confirmer key stays private</small></div></div><div id="actor-bob"><span class="avatar you">B</span><div><b>Bob <em>YOU</em></b><small id="bob-knows">You have no proof yet</small></div></div><div id="actor-eve"><span class="avatar eve">E</span><div><b>Eve</b><small>Can fabricate a recording</small></div></div></section>
+ <section id="issue-panel" class="panel" aria-labelledby="issue-heading"><p class="eyebrow">01 / The agreement</p><h2 id="issue-heading">Start with something worth checking.</h2><p>Alice signs a fictional statement and encrypts the signature for Carol. You will check a claim about that signature—not whether the words are true.</p><div class="split"><div><label for="message">Alice’s fictional statement</label><textarea id="message" rows="2" maxlength="600" aria-describedby="message-rule">The manuscript stays in the archive.</textarea><p class="teaching" id="message-rule">Enter a nonempty fictional statement on one line. Line breaks and other control characters are refused.</p><div class="actions"><button id="issue" class="primary">Seal the agreement →</button><button id="reset" class="quiet">Start over</button></div><p id="issue-status" class="status" role="status">Ready. No signed object has been created.</p></div><aside class="note"><span class="note-number">01</span><h3>A signature is not a truth detector.</h3><p>Even a valid signature on “the manuscript is safe” cannot tell you where the manuscript really is.</p><p class="mini">All roles run locally in this browser for teaching. This does not model separate trusted devices.</p></aside></div></section>
+ <section id="alter-panel" class="panel" aria-labelledby="alter-heading" hidden><p class="eyebrow">03 / A different claim</p><h2 id="alter-heading">Same signed object. Different words.</h2><div class="comparison"><div><span class="tag">ALICE SIGNED</span><p id="original-message">Create an agreement first.</p></div><div><label for="altered-message">Someone now claims Alice signed</label><textarea id="altered-message" rows="2" maxlength="600" aria-describedby="altered-message-rule">The manuscript leaves the archive.</textarea><p class="teaching" id="altered-message-rule">Use one line without control characters.</p></div></div><fieldset><legend>Predict: can Carol honestly confirm the changed claim?</legend><label><input type="radio" name="alter-prediction" value="yes"> Yes, the encrypted object is unchanged</label><label><input type="radio" name="alter-prediction" value="no"> No, the signed message matters</label></fieldset><button id="alter" class="primary" disabled>Apply the changed claim</button><p id="alter-status" class="status" role="status">The original claim is still in use.</p><p class="teaching">A refusal, silence, or failed check is <strong>not affirmative proof of invalidity</strong>. Try confirmation below, then the separate inequality proof.</p></section>
+ <section id="proof-panel" class="panel" aria-labelledby="proof-heading" hidden><p class="eyebrow">02 / You control the challenge</p><h2 id="proof-heading">Make the prover answer you.</h2><p id="claim-display" class="claim">Create an agreement first.</p><div class="proof-toolbar"><label for="role">Who should prove it?</label><select id="role"><option value="confirmer">Carol — the confirmer</option><option value="signer">Alice — the signer</option></select><span class="mini">Different keys. The same public OR-proof check.</span></div><ol class="exchange" aria-label="Proof exchange"><li id="stage-commit"><span>1</span><b>Commitment</b><small>Prover fixes the first message</small></li><li id="stage-challenge"><span>2</span><b>Your challenge</b><small>Fresh randomness, chosen afterward</small></li><li id="stage-answer"><span>3</span><b>Answer &amp; check</b><small>Public equations decide the result</small></li></ol><div class="actions"><button id="begin-confirm" class="primary" disabled>Receive confirmation commitment</button><button id="begin-deny" class="secondary" disabled hidden>Receive inequality commitment</button><button id="challenge" class="primary" disabled>Generate Bob’s challenge</button><button id="answer" class="primary" disabled>Request answer &amp; verify</button></div><p id="proof-status" class="status" role="status" aria-live="polite">Receive a commitment before choosing your challenge.</p><div id="challenge-card" class="challenge-card" hidden><span class="tag">YOUR FRESH CHALLENGE</span><code id="challenge-value"></code><small>Generated after the commitment was fixed. A recorded transcript cannot establish this timing.</small></div><div id="proof-outcome" class="outcome" hidden><h3 id="outcome-title"></h3><p id="outcome-text"></p><div id="equation-checks" class="checks"></div></div><details id="equations"><summary>What do Bob’s equations check?</summary><div class="math-guide"><p>Each OR branch uses a different role key. <b>C</b> is that public key, <b>D</b> its group generator, and <b>x</b> the private scalar. <b>A</b> is derived from the encrypted signature; <b>B</b> from the message hash and the other role’s public key. Bob reconstructs these values from the public object.</p><div class="comparison"><article><h3>Confirmation</h3><p>The witness satisfies <code>C = x·D</code> and <code>A = B^x</code>. For each branch, Bob checks:</p><code>z_key = b·D + c·C</code><code>z_pair = B^b · A^c</code><p class="mini">The prover fixed both z values before Bob’s challenge.</p></article><article><h3>Candidate disavowal</h3><p>The witness satisfies <code>C = x·D</code> and <code>A ≠ B^x</code>. For each branch, Bob checks:</p><code>z_key = u·D − v·C</code><code>z_pair = β^c · B^u / A^v</code><p class="mini">β must be a nonidentity element of the order-q target group. This condition is checked, not assumed.</p></article></div><p>The two branch challenges must add to Bob’s challenge: <code>c₁ + c₂ = c (mod q)</code>. All scalar arithmetic is modulo the BLS12-381 subgroup order. Point equations use addition; target-group equations use multiplication.</p><p class="mini">A prover knows one role secret and simulates the other branch. The public equations check both branches. See the evidence view for the exact derivation and the security properties this does not establish.</p></div></details><details><summary>Follow the actual public values</summary><pre id="proof-math">No proof transcript yet.</pre></details><div class="actions"><button id="next-alter" class="secondary" hidden>Next: change the claim →</button><button id="next-eve" class="secondary" hidden>Next: can Eve fake this? →</button></div></section>
+ <section id="eve-panel" class="panel" aria-labelledby="eve-heading" hidden><p class="eyebrow">04 / The convincing fake</p><h2 id="eve-heading">A passing recording. A failing live answer.</h2><p>Eve knows neither private key. She invents a confirmation transcript for a changed claim by choosing the challenge <em>before</em> constructing the commitment.</p><fieldset><legend>Predict: will the recorded equations pass?</legend><label><input type="radio" name="eve-prediction" value="pass"> Yes—she controls the challenge</label><label><input type="radio" name="eve-prediction" value="reject"> No—she has no secret key</label></fieldset><button id="simulate" class="primary" disabled>Let Eve fabricate a recording</button><div class="comparison"><article><span class="tag">EVE’S RECORDING</span><h3 id="recording-verdict">Not created yet</h3><p id="recording-explain">Eve will pick responses and a challenge, then calculate a matching commitment.</p><code id="eve-challenge"></code></article><article id="live-card"><span class="tag">BOB’S LIVE CHALLENGE</span><h3 id="live-verdict">You have not challenged it</h3><p id="live-explain">Keep Eve’s commitment and answer fixed. Give her recording a different challenge.</p><code id="live-challenge"></code><button id="challenge-eve" class="secondary" disabled>Challenge that same recording</button></article></div><p id="eve-status" class="status" role="status" aria-live="polite">Make your prediction first.</p><details><summary>Inspect the side-by-side equation checks</summary><pre id="eve-math">No recording yet.</pre></details><div id="takeaway" class="takeaway" hidden><span class="tag">YOU FOUND THE DISTINCTION</span><h3>The order of events is part of the proof.</h3><p>Eve fabricated a recording; she did not answer Bob’s independent challenge. That is why an equation-valid screenshot is not evidence of a live exchange.</p><p>This illustrates transcript simulation. It does not establish the full scheme’s non-transferability or malicious-verifier security.</p><button id="open-evidence" class="secondary">See what has been verified →</button></div></section><section id="dv-panel" class="panel" aria-labelledby="dv-heading" hidden><p class="eyebrow">05 / A proof for one person</p><h2 id="dv-heading">A proof addressed to one verifier.</h2><p>The exchange in chapter 2 used a challenge that <strong>you</strong> chose. This is a different idea: The selected prover sends one message and you ask nothing. You interpret it using private information &mdash; whether you used your registered verifier secret to make it yourself. An outsider sees an equation-valid transcript that either a branch witness or that verifier secret could have produced, so the transcript alone establishes neither claim truth nor proof origin.</p><p class="mini">Markus Jakobsson, Kazue Sako and Russell Impagliazzo, &ldquo;Designated Verifier Proofs and Their Applications&rdquo;, EUROCRYPT &rsquo;96, LNCS 1070, pp. 143&ndash;154; the non-interactive construction, its verifier and its simulator are section 5, pp. 149&ndash;150. The paper&rsquo;s own sentence: <em>instead of proving &Theta;, Alice proves &ldquo;either &Theta; is true, or I am Bob&rdquo;</em>.</p><div class="proof-toolbar"><label for="dv-role">Which branch should be proved?</label><select id="dv-role"><option value="confirmer">Carol&rsquo;s branch &mdash; the confirmer key</option><option value="signer">Alice&rsquo;s branch &mdash; the signer key</option></select><button id="dv-key" class="primary">Create your verifier key</button></div><p id="dv-key-status" class="status" role="status" aria-live="polite">You have no verifier key yet. The proof will be addressed to it, and its secret is what lets you forge the same proof.</p><div class="actions"><button id="dv-prove" class="primary" disabled>Carol proves it to you</button><button id="dv-simulate" class="secondary" disabled>Forge the same proof yourself</button><button id="dv-false" class="secondary" disabled>Forge a proof of something false</button><button id="dv-public" class="secondary" disabled>Build a public proof instead</button><button id="dv-public-forge" class="secondary" disabled>Try your verifier secret on the public proof</button></div><p id="dv-status" class="status" role="status" aria-live="polite">Create a verifier key to begin.</p><div class="comparison"><article><span class="tag" id="dv-witness-tag">MADE BY CAROL</span><h3 id="dv-witness-verdict">Not created yet</h3><p id="dv-witness-explain">Carol uses the confirmer key. This honest-prover path refuses a statement for which that secret is not a witness.</p><code id="dv-witness-d"></code></article><article><span class="tag">MADE BY YOU</span><h3 id="dv-verifier-verdict">Not created yet</h3><p id="dv-verifier-explain">You use your verifier secret instead of any branch secret, and the same verifier accepts the result.</p><code id="dv-verifier-d"></code></article></div><div id="dv-observer" class="vl"><strong>What an outside observer gets:</strong> <span id="dv-observer-text">nothing yet; no proof has been created.</span></div><div class="table-scroll"><table id="dv-compare" class="commit-table"><caption>Three ways to prove the same statement</caption><thead><tr><th scope="col">Proof</th><th scope="col">Messages</th><th scope="col">Why the verifier believes it</th><th scope="col">What a third party learns</th></tr></thead><tbody><tr><th scope="row">Interactive exchange (chapter 2)</th><td>three</td><td>you sampled a challenge after the commitment was fixed</td><td>the equations in a recording alone do not establish a live exchange</td></tr><tr><th scope="row">Designated-verifier proof (here)</th><td>one</td><td>you know whether you used the registered verifier secret</td><td>the equation-valid transcript alone establishes neither truth nor origin</td></tr><tr><th scope="row">Publicly verifiable proof</th><td>one</td><td>any reader can recompute both relation equations</td><td>an equation-valid public transcript; witness knowledge needs a theorem and assumptions not supplied here</td></tr></tbody></table></div><details><summary>Follow the actual public values</summary><pre id="dv-math">No designated proof yet.</pre></details><p class="teaching" id="dv-limits">Model: the challenge is hash-derived, so this lives in the random-oracle model; the paper proves no theorem for its non-interactive scheme and neither does this lab. This is Definition 1, <strong>not</strong> the Appendix&rsquo;s strong designated verifier: the proof is a plain transcript, not encrypted to you. It is a designated-verifier <em>proof</em>, not a designated-verifier signature, and not a confirmer signature. The hash binds the whole statement, both keys and the context, which the paper&rsquo;s printed hash input does not. The public contrast proves only that its equations are recomputable here; this lab supplies no proof-of-knowledge, soundness or unforgeability theorem.</p></section></div>
+ <section id="research-panel" hidden aria-labelledby="research-heading"><p class="eyebrow">The evidence desk</p><h2 id="research-heading">Inspect the claim. Reproduce the check.</h2><p>Check the computations, the formal mathematical model, and the remaining review questions.</p><article id="formal-evidence" class="panel"><span class="badge">LEAN 4 · KERNEL CHECKED</span><h3>Kernel-checked mathematics</h3><p>For one fixed commitment, two accepted answers to different challenges must reveal a witness to the candidate inequality relation. A proof checker verifies this for every field value allowed by the model.</p><p>The formal model also checks honest-prover completeness and the exact joint sampling distribution for one branch. Publication requires these proofs to pass.</p><p><a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/tree/main/research/real-pairing/formal">Read the theorem statements and reproduce the proofs ↗</a> · <a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/actions/workflows/research-preview-pages.yml">Check the publication run ↗</a></p><p class="mini">Scope: an abstract field model. The browser implementation, full two-branch simulation theorem and full DCS security are not formally verified. External expert review remains open.</p></article><div class="evidence-grid"><article class="panel"><span class="badge">IMPLEMENTED</span><h3>Real computations</h3><p>BLS12-381 issuance, signed ElGamal, both confirmation roles, and a candidate inequality OR proof.</p><a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/tree/main/research/real-pairing">Read the implementation ↗</a></article><article class="panel"><span class="badge">REPRODUCIBLE</span><h3>A second verifier</h3><p>A separately implemented Python checker uses py_ecc, not the browser’s Noble verifier. Public fixed vectors and algebra certificates run in CI.</p><a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/tree/main/research/real-pairing/reference">Run the reference checks ↗</a></article><article class="panel"><span class="badge pending">OPEN</span><h3>Independent review</h3><p>The correction is not author-approved or independently audited. Full Type-3 DCS security and malicious/concurrent-verifier guarantees remain open.</p><a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/blob/main/research/real-pairing/REVIEW-PACKET.md">Read the review packet ↗</a></article></div><article class="panel"><h3>The remaining security questions</h3><p><strong>Full-scheme security.</strong> This Type-3 adaptation uses a dual-group key certificate and a candidate reconstruction of disavowal. The complete construction still needs a security proof; the kernel-checked field model covers particular claims.</p><p><strong>Non-transferability.</strong> Bob should not be able to turn his interaction into convincing evidence for someone else. The recording experiment illustrates simulation; it does not prove this property for the complete scheme.</p><p><strong>Dishonest verifiers and overlapping sessions.</strong> Privacy must survive a verifier who deviates from the protocol or coordinates several exchanges. The written special honest-verifier simulation argument does not establish those stronger guarantees.</p><p class="mini">These full-protocol properties have not been independently proved or audited. <a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/blob/main/research/real-pairing/SECURITY-MODEL.md">Inspect the assumptions and open obligations ↗</a></p></article><article class="panel"><h3>Your public transcript</h3><p>Export a completed exchange for the second verifier. It contains public data, never role keys or private proof masks. An export cannot authenticate who selected its challenge.</p><button id="download" class="primary" disabled>Download public transcript JSON</button><p id="export-status" class="mini">Complete a proof exchange in the story first.</p></article><article class="panel"><h3>The proposed disavowal correction</h3><p>The typeset thesis puts the nonidentity factor on a key relation that should be an equality. The local reconstruction moves that factor to the signature inequality and changes both verification equations accordingly.</p><a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/blob/main/research/real-pairing/DISAVOWAL-PROOF.md">Read the correction argument and attack regression ↗</a><p class="mini">A candidate reconstruction with a scoped proof argument, not a publisher-verified correction of the complete protocol.</p></article><article class="panel sources"><h3>Follow the primary sources</h3><p><a href="https://eprint.iacr.org/2011/182">Wang, Xia &amp; Zhao (2011)</a> — signed-ElGamal and unified verification.</p><p><a href="https://etheses.bham.ac.uk/4579/1/Xia13PhD.pdf">Fubiao Xia (2013), Chapter 5</a> — source relations and disavowal figures.</p><p><a href="https://doi.org/10.1016/j.tcs.2015.12.025">Xia et al. (2016)</a> — a different construction, not implemented here.</p><p><a href="https://www.shoup.net/papers/verenc.pdf">Camenisch &amp; Shoup (2003)</a> — separate verifiable-decryption building blocks.</p><p><a href="../ordinary.html">Compare an ordinary public signature</a> · <a href="../symbolic/">Explore the deliberately insecure symbolic model</a></p></article></section>
+-<details id="research-scope" class="scope"><summary>What has been checked? What still needs a proof?</summary><p><strong>Real cryptography. Experimental protocol. Built for learning and research.</strong></p><p>This demo performs real elliptic-curve and pairing calculations in your browser. A separate verifier checks sample transcripts, and a proof checker verifies specific mathematical claims. These checks do not establish the security of the complete designated-confirmer signature scheme.</p><p>Use fictional statements only. Do not rely on this demo to protect information or settle real agreements.</p><p><a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/blob/main/research/real-pairing/SECURITY-MODEL.md">Read the full security model and open obligations ↗</a></p></details><p id="global-status" class="sr-only" role="status" aria-live="polite"></p></main>
++<details id="research-scope" class="scope"><summary>What has been checked? What still needs a proof?</summary><p><strong>Real cryptography. Experimental protocol. Built for learning and research.</strong></p><p>This demo performs real elliptic-curve and pairing calculations in your browser. A separate verifier checks sample transcripts, and a proof checker verifies specific mathematical claims. These checks do not establish the security of the complete designated-confirmer signature scheme.</p><p>Use fictional statements only. Do not rely on this demo to protect information or settle real agreements.</p><p><a href="https://github.com/systemslibrarian/crypto-lab-confirmer-signatures/blob/main/research/real-pairing/SECURITY-MODEL.md">Read the full security model and open obligations ↗</a></p></details><p class="mini page-note">Local calculations · No accounts · No confidential documents</p><p id="global-status" class="sr-only" role="status" aria-live="polite"></p></main>
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+@@ -44,4 +128,8 @@
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+-<footer class="wrap"><p>Local calculations · No accounts · No confidential documents</p><p>“So whether you eat or drink or whatever you do, do it all for the glory of God.” — 1 Corinthians 10:31</p></footer><noscript>This experiment needs JavaScript and Web Crypto over HTTPS or localhost.</noscript></body></html>
++<footer class="scripture-footer">
++  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++</footer>
++</div>
++</body></html>
+diff --git a/research/real-pairing/style.css b/research/real-pairing/style.css
+index 6fda250..170a50b 100644
+--- a/research/real-pairing/style.css
++++ b/research/real-pairing/style.css
+@@ -1,10 +1,10 @@
+-:root{--accent:#9fe8ed;color-scheme:dark;--bg:#081b22;--surface:#102a32;--line:#41606b;--ink:#eff8f6;--muted:#bbd0d5;--cyan:#a9e6e7;--gold:#f7d28d;--green:#b6efce;--red:#ffb7b0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}[hidden]{display:none!important}.wrap{max-width:1160px;margin:auto;padding:0 clamp(18px,4vw,42px)}a{color:var(--cyan);text-underline-offset:4px}a:hover{color:white}button,summary,select{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.skip{position:absolute;left:20px;top:-100px;background:var(--gold);color:var(--bg);padding:12px;z-index:5}.skip:focus{top:8px}
+-header nav{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:22px 0;font-size:.8rem}.brand{text-decoration:none;font-weight:800;letter-spacing:.06em}.brand span{color:var(--muted)}.hero{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:35px 0 20px}.eyebrow,.tag{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}h1{font:400 clamp(2.7rem,6vw,4.8rem)/1.02 Georgia,serif;letter-spacing:-.045em;margin:12px 0 18px}h2{font:400 clamp(1.65rem,3.3vw,2.2rem)/1.2 Georgia,serif;margin:8px 0 14px}h3{font-size:1.12rem;line-height:1.4}p{max-width:76ch}.lead{color:var(--muted);font-size:1.04rem}.lead strong{color:var(--ink);font-weight:500}.seal{width:210px;height:210px;border:1px solid var(--line);border-radius:50%;outline:1px solid #29444d;outline-offset:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-9deg);flex-shrink:0}.seal span{font-size:.6rem;letter-spacing:.2em;color:var(--cyan)}.seal i{font:6rem/1.35 Georgia,serif;color:var(--gold)}.scope-line{color:var(--muted);font-size:.75rem;padding:14px 0;border-top:1px solid var(--line);max-width:none}.view-switch{display:flex;border-bottom:1px solid var(--line)}.view-switch button{border:0;border-radius:0;background:none;color:var(--muted);padding:15px 18px;flex:1;font-size:.75rem;text-align:left;border-bottom:3px solid transparent}.view-switch span{font-size:.9rem;margin-left:8px}.view-switch [aria-pressed=true]{color:var(--cyan);border-bottom-color:var(--cyan);background:var(--surface)}.mode-description{font-size:.85rem;color:var(--muted);margin:16px 0 22px}
+-button{min-height:46px;border:1px solid var(--line);border-radius:7px;padding:10px 16px;font-weight:700;transition:background .16s,border-color .16s}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--cyan);color:#09212a;border-color:var(--cyan)}.primary:hover:enabled{background:#d9ffff}.secondary,.quiet{background:transparent;color:var(--cyan)}.secondary:hover:enabled{background:#23434c}.quiet{color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.chapters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chapters button{background:none;color:var(--muted);font-size:.79rem;flex:1;white-space:nowrap;padding:10px}.chapters b{margin-right:6px;color:var(--cyan)}.chapters [aria-current=step]{border-color:var(--gold);color:var(--gold)}.participants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 24px}.participants>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.participants b{font-size:.84rem}.participants small{display:block;font-size:.68rem;color:var(--muted);line-height:1.5}.participants em{font-size:.58rem;color:var(--gold);font-style:normal}.avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#27444d;color:var(--cyan);flex-shrink:0;font-family:Georgia,serif}.avatar.you{background:#413627;color:var(--gold)}.avatar.eve{color:var(--red)}.participants .active{border-color:var(--gold);background:#23333a;animation:arrive .4s ease-out}.panel{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:20px}.panel>p:not(.eyebrow):not(.status):not(.claim){color:var(--muted);font-size:.94rem}.split{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}.note{border-left:1px solid var(--line);padding:8px 0 8px 25px;color:var(--muted)}.note h3{color:var(--ink)}.note-number{font:2.5rem Georgia,serif;color:var(--gold)}.mini{font-size:.78rem;color:var(--muted)}label{font-size:.85rem;font-weight:600}textarea,select{border:1px solid #6c8995;background:#081e27;color:var(--ink);border-radius:7px;padding:12px;max-width:100%}textarea{width:100%;resize:vertical;margin-top:8px;line-height:1.6}select{min-height:46px}.proof-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.claim{border-left:3px solid var(--gold);padding:10px 14px;background:#0b2028;overflow-wrap:anywhere}.exchange{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;list-style:none;margin:25px 0}.exchange li{border-top:2px solid var(--line);padding:14px 10px}.exchange li>span{display:block;font-size:.7rem;color:var(--cyan)}.exchange b{font-size:.9rem}.exchange small{display:block;font-size:.72rem;color:var(--muted)}.exchange .done{border-color:var(--green)}.exchange .current{border-color:var(--gold);background:#1d3840}.status{border-left:3px solid var(--cyan);padding:10px 14px;font-size:.9rem;background:#0b222b;overflow-wrap:anywhere}.status[data-kind=pass]{border-color:var(--green);color:var(--green)}.status[data-kind=warn]{border-color:var(--gold);color:var(--gold)}.status[data-kind=reject]{border-color:var(--red);color:var(--red)}.teaching{font-size:.9rem;color:var(--muted)}
+-.challenge-card{border:1px dashed var(--gold);border-radius:8px;padding:16px;animation:arrive .3s ease-out}.challenge-card code{display:block;margin:12px 0;color:var(--gold)}.challenge-card small{display:block;color:var(--muted);font-size:.75rem}code{overflow-wrap:anywhere;font-size:.76rem}.outcome{border:1px solid #638572;background:#15362e;padding:18px;border-radius:9px;margin:20px 0}.outcome h3{color:var(--green);margin-top:0}.outcome p{font-size:.9rem}.checks{display:flex;flex-wrap:wrap;gap:8px}.checks span{font-size:.7rem;border:1px solid var(--line);border-radius:4px;padding:4px 8px}.checks .fail{color:var(--red)}details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:20px 0}summary{font-size:.85rem;color:var(--cyan);font-weight:600}pre{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto;background:#06191f;padding:16px;border-radius:5px}fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:20px 0}legend{font-size:.85rem;color:var(--cyan);padding:0 7px}fieldset label{display:inline-flex;align-items:center;gap:8px;padding:7px 0;margin-right:18px}input[type=radio]{accent-color:var(--cyan);width:18px;height:18px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.comparison>div,.comparison>article{background:#091f27;border:1px solid var(--line);padding:18px;border-radius:9px;min-width:0}.comparison p{overflow-wrap:anywhere}.comparison code{display:block;color:var(--gold);margin:14px 0}.comparison h3{color:var(--gold)}.comparison article.live-rejected{border-color:#bc817a}.comparison article.live-rejected h3{color:var(--red)}.takeaway{border-top:1px solid var(--gold);margin-top:25px;padding-top:22px}.takeaway h3{font:1.7rem Georgia,serif}.takeaway p{color:var(--muted);font-size:.94rem}.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.evidence-grid .panel{padding:22px;min-width:0}.evidence-grid p{font-size:.84rem;color:var(--muted)}.evidence-grid a{font-size:.8rem}.badge{font-size:.63rem;font-weight:800;letter-spacing:.1em;color:var(--green)}.badge.pending{color:var(--gold)}.sources p{font-size:.9rem}.scope{font-size:.82rem;background:#242b29}.scope summary{color:var(--gold)}footer{color:var(--muted);font-size:.73rem;border-top:1px solid var(--line);margin-top:30px!important;padding-top:18px!important;padding-bottom:24px!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
++:root{--accent:#9fe8ed;color-scheme:dark;--bg:#081b22;--surface:#102a32;--line:#41606b;--ink:#eff8f6;--muted:#bbd0d5;--cyan:#a9e6e7;--gold:#f7d28d;--green:#b6efce;--red:#ffb7b0;--control-border:#6c8995;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}[hidden]{display:none!important}.wrap{max-width:1160px;margin:auto;padding:0 clamp(18px,4vw,42px)}a{color:var(--cyan);text-underline-offset:4px}a:hover{color:white}button,summary,select{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:4px}#app:focus{outline:none}html{scroll-padding-top:5rem}
++.eyebrow,.tag{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}h2{font:400 clamp(1.65rem,3.3vw,2.2rem)/1.2 Georgia,serif;margin:8px 0 14px}h3{font-size:1.12rem;line-height:1.4}p{max-width:76ch}.view-switch{display:flex;border-bottom:1px solid var(--line)}.view-switch button{border:0;border-radius:0;background:none;color:var(--muted);padding:15px 18px;flex:1;font-size:.75rem;text-align:left;border-bottom:3px solid transparent}.view-switch span{font-size:.9rem}.view-switch [aria-pressed=true]{color:var(--cyan);border-bottom-color:var(--cyan);background:var(--surface)}.mode-description{font-size:.85rem;color:var(--muted);margin:16px 0 22px}
++button{min-height:46px;border:1px solid var(--line);border-radius:7px;padding:10px 16px;font-weight:700;transition:background .16s,border-color .16s}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--cyan);color:#09212a;border-color:var(--cyan)}.primary:hover:enabled{background:#d9ffff}.secondary,.quiet{background:transparent;color:var(--cyan)}.secondary:hover:enabled{background:#23434c}.quiet{color:var(--muted)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.participants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 24px}.participants>div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.participants b{font-size:.84rem}.participants small{display:block;font-size:.68rem;color:var(--muted);line-height:1.5}.participants em{font-size:.58rem;color:var(--gold);font-style:normal}.avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#27444d;color:var(--cyan);flex-shrink:0;font-family:Georgia,serif}.avatar.you{background:#413627;color:var(--gold)}.avatar.eve{color:var(--red)}.participants .active{border-color:var(--gold);background:#23333a;animation:arrive .4s ease-out}.panel{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:20px}.panel>p:not(.eyebrow):not(.status):not(.claim){color:var(--muted);font-size:.94rem}.split{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}.note{border-left:1px solid var(--line);padding:8px 0 8px 25px;color:var(--muted)}.note h3{color:var(--ink)}.note-number{font:2.5rem Georgia,serif;color:var(--gold)}.mini{font-size:.78rem;color:var(--muted)}label{font-size:.85rem;font-weight:600}textarea,select{border:1px solid #6c8995;background:#081e27;color:var(--ink);border-radius:7px;padding:12px;max-width:100%}textarea{width:100%;resize:vertical;margin-top:8px;line-height:1.6}select{min-height:46px}.proof-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.claim{border-left:3px solid var(--gold);padding:10px 14px;background:#0b2028;overflow-wrap:anywhere}.exchange{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0;list-style:none;margin:25px 0}.exchange li{border-top:2px solid var(--line);padding:14px 10px}.exchange li>span{display:block;font-size:.7rem;color:var(--cyan)}.exchange b{font-size:.9rem}.exchange small{display:block;font-size:.72rem;color:var(--muted)}.exchange .done{border-color:var(--green)}.exchange .current{border-color:var(--gold);background:#1d3840}.status{border-left:3px solid var(--cyan);padding:10px 14px;font-size:.9rem;background:#0b222b;overflow-wrap:anywhere}.status[data-kind=pass]{border-color:var(--green);color:var(--green)}.status[data-kind=warn]{border-color:var(--gold);color:var(--gold)}.status[data-kind=reject]{border-color:var(--red);color:var(--red)}.teaching{font-size:.9rem;color:var(--muted)}
++.challenge-card{border:1px dashed var(--gold);border-radius:8px;padding:16px;animation:arrive .3s ease-out}.challenge-card code{display:block;margin:12px 0;color:var(--gold)}.challenge-card small{display:block;color:var(--muted);font-size:.75rem}code{overflow-wrap:anywhere;font-size:.76rem}.outcome{border:1px solid #638572;background:#15362e;padding:18px;border-radius:9px;margin:20px 0}.outcome h3{color:var(--green);margin-top:0}.outcome p{font-size:.9rem}.checks{display:flex;flex-wrap:wrap;gap:8px}.checks span{font-size:.7rem;border:1px solid var(--line);border-radius:4px;padding:4px 8px}.checks .fail{color:var(--red)}details{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:20px 0}summary{font-size:.85rem;color:var(--cyan);font-weight:600}pre{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:430px;overflow:auto;background:#06191f;padding:16px;border-radius:5px}fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:20px 0}legend{font-size:.85rem;color:var(--cyan);padding:0 7px}fieldset label{display:inline-flex;align-items:center;gap:8px;padding:7px 0;margin-right:18px}input[type=radio]{accent-color:var(--cyan);width:18px;height:18px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.comparison>div,.comparison>article{background:#091f27;border:1px solid var(--line);padding:18px;border-radius:9px;min-width:0}.comparison p{overflow-wrap:anywhere}.comparison code{display:block;color:var(--gold);margin:14px 0}.comparison h3{color:var(--gold)}.comparison article.live-rejected{border-color:#bc817a}.comparison article.live-rejected h3{color:var(--red)}.takeaway{border-top:1px solid var(--gold);margin-top:25px;padding-top:22px}.takeaway h3{font:1.7rem Georgia,serif}.takeaway p{color:var(--muted);font-size:.94rem}.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.evidence-grid .panel{padding:22px;min-width:0}.evidence-grid p{font-size:.84rem;color:var(--muted)}.evidence-grid a{font-size:.8rem}.badge{font-size:.63rem;font-weight:800;letter-spacing:.1em;color:var(--green)}.badge.pending{color:var(--gold)}.sources p{font-size:.9rem}.scope{font-size:.82rem;background:#242b29}.scope summary{color:var(--gold)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ @keyframes arrive{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+-@media(max-width:800px){.participants{grid-template-columns:repeat(2,minmax(0,1fr))}.seal{width:150px;height:150px}.seal i{font-size:4rem}.seal span{font-size:.45rem}.evidence-grid{grid-template-columns:1fr;margin-bottom:20px}.evidence-grid .panel{margin-bottom:0}}
+-@media(max-width:600px){.hero{padding:27px 0 15px}.seal{display:none}.view-switch button{padding:12px 8px;font-size:.65rem}.view-switch span{display:block;margin:4px 0 0;font-size:.75rem}.split,.comparison{grid-template-columns:1fr}.note{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.chapters{gap:6px}.chapters button{flex-basis:45%}.participants>div{padding:9px}.exchange{gap:3px}.exchange li{padding:12px 5px}.exchange b{font-size:.78rem}.exchange small{font-size:.65rem}.actions button{width:100%}header nav{font-size:.65rem}.scope-line{font-size:.65rem}}
++@media(max-width:800px){.participants{grid-template-columns:repeat(2,minmax(0,1fr))}.evidence-grid{grid-template-columns:1fr;margin-bottom:20px}.evidence-grid .panel{margin-bottom:0}}
++@media(max-width:600px){.view-switch button{padding:12px 8px;font-size:.65rem}.view-switch span{display:block;font-size:.75rem}.split,.comparison{grid-template-columns:1fr}.note{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.participants>div{padding:9px}.exchange{gap:3px}.exchange li{padding:12px 5px}.exchange b{font-size:.78rem}.exchange small{font-size:.65rem}.actions button{width:100%}}
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+ 
+ .math-guide{font-size:.88rem;color:var(--muted)}.math-guide b,.math-guide h3{color:var(--ink)}.math-guide .comparison code{color:var(--cyan);font-size:.85rem}.math-guide .comparison p code{display:inline;margin:0}
+@@ -20,19 +20,111 @@ button{min-height:46px;border:1px solid var(--line);border-radius:7px;padding:10
+ #dv-panel .comparison code{display:block;margin-top:10px;color:var(--gold);overflow-wrap:anywhere}
+ @media(max-width:600px){#dv-compare{font-size:.7rem}#dv-compare th,#dv-compare td{padding:6px}}
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* The hero (audits/_MASTER-TEMPLATE.md 3.1), in the lab's own colours and serif. */
++.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--line)}
++.cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem)}
++.cl-hero-title{margin:0;font:700 clamp(1.6rem,3.8vw,2.7rem)/1.1 Georgia,serif;letter-spacing:.01em}
++.cl-hero-sub{margin:.4rem 0 0;color:var(--cyan);font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em}
++.cl-hero-desc{margin:.55rem 0 0;max-width:64ch;color:var(--muted);font-size:1rem;line-height:1.5}
++.cl-hero-desc strong{color:var(--ink);font-weight:600}
++.cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);padding:.85rem 1.05rem;border:1px solid var(--control-border);border-radius:10px;background:color-mix(in oklab,var(--accent) 6%,var(--surface))}
++.cl-hero-why-label{display:block;color:var(--cyan);font-size:.68rem;font-weight:700;letter-spacing:.14em}
++.cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5}
++@media (max-width:640px){.cl-hero{flex-direction:column}.cl-hero-main{flex-basis:auto;min-width:0}.cl-hero-why{flex-basis:auto;width:100%}}
++
++/* The strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
++   against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
++   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge.
++   The cells are the story chapters' buttons: aria-current="step" marks the open chapter, and a locked chapter
++   dims its text but keeps its lines. */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--ink);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover:enabled { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"],
++.exhibit-strip-item[aria-current="step"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num,
++.exhibit-strip-item[aria-current="step"] .exhibit-strip-num { color: var(--accent); }
++.exhibit-strip-item:disabled { opacity: 1; color: color-mix(in srgb, var(--muted) 55%, var(--surface)); cursor: not-allowed; }
++.exhibit-strip-item:disabled .exhibit-strip-num { color: inherit; }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
++.page-note { margin: 0 0 1rem; }
++
++/* The end of the page: Further reading, Related demos and the scripture footer share #app's column with <main>. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--line);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--surface);
+-  color: var(--ink);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--cyan); text-decoration: underline; text-underline-offset: 0.12em; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--line);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
++.scripture-footer p { max-width: none; margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+

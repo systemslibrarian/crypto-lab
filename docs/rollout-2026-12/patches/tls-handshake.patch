@@ -1,0 +1,1012 @@
+From ade3300ca0d9d559b15ea98b4dd2322c5510f029 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:30:05 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+The list stays in src/reading.json; scripts/reading-sync.mjs is now the
+byte-identical standard copy, which writes the list and the new Related
+demos block into index.html and README.md. The related labs move from
+the footer in src/main.ts and the README's "Related:" line into
+src/related.json (the footer's five: PQ TLS Handshake, SSH Handshake,
+Key Exchange, PKI Chain, Noise Pipe).
+
+Papers added (each checked against OpenAlex: DOI known, title and first
+author as in the Master Catalog row, note checked against the abstract):
+- 10.1007/s00145-021-09384-1 (EP2020-1044) Dowling, Fischlin, Gunther,
+  Stebila, J. Cryptology 2021: the security analysis of the full and
+  PSK handshakes, with forward security and replay protection per key
+  (analysis of Exhibits 5 and 7). The catalog year 2020 is the ePrint
+  year; docs/doi-verification.json records the difference.
+- 10.1145/2382196.2382204 (CL10331) Georgiev et al., CCS 2012:
+  man-in-the-middle through broken certificate validation (attack
+  behind Exhibit 4's MITM panel).
+- 10.1145/2987443.2987480 (CL36217) Springall, Durumeric, Halderman,
+  IMC 2016: session tickets and resumption undermining forward secrecy
+  on real servers (attack behind Exhibit 7, Act C). The catalog row
+  has no DOI; OpenAlex gives this one for the same title.
+- 10.1109/eurosp.2017.18 (EP2017-0082) Fischlin, Gunther, EuroS&P
+  2017: replay attacks on 0-RTT (attack behind Exhibit 7, Act D).
+No entry removed; the list is in exhibit order, with RFC 10024 last.
+ALPACA (USENIX Security 2021) was left out: it has no DOI and OpenAlex
+has no abstract for it.
+
+Tests: npm run reading:check passes (9 entries, 5 related labs); no
+test pinned the old list. The build and npm test run once on the tree
+of the layout commit that follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 25 +++++++++---
+ docs/doi-verification.json | 70 ++++++++++++++++++++++++++++++++
+ index.html                 | 30 +++++++++++---
+ scripts/reading-sync.mjs   | 83 +++++++++++++++++++++++++++++---------
+ src/main.ts                |  7 ----
+ src/reading.json           | 44 +++++++++++++++++---
+ src/related.json           |  7 ++++
+ 7 files changed, 222 insertions(+), 44 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 6f21eec..b013714 100644
+--- a/README.md
++++ b/README.md
+@@ -238,11 +238,6 @@ and test timeouts cannot count as kills. This gate runs before the Pages artifac
+ Browse related teaching labs at
+ [systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/).
+ 
+-Related: [pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/) ·
+-[ssh-handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/) ·
+-[key-exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) ·
+-[pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+-
+ ## License
+ 
+ [MIT](LICENSE) © Paul Clark (systemslibrarian)
+@@ -255,12 +250,30 @@ Related: [pq-tls-handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **TLS version 1.3.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). The protocol specification for the handshake walkthrough.
+-- **Hybrid key agreement.** K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. [doi:10.17487/RFC10024](https://doi.org/10.17487/RFC10024). The published hybrid key-agreement reference cited by the lab.
++- **Security analysis of the TLS 1.3 handshake.** B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021. [doi:10.1007/s00145-021-09384-1](https://doi.org/10.1007/s00145-021-09384-1). Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ.
++- **Man-in-the-middle through broken certificate validation.** M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh, V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012. [doi:10.1145/2382196.2382204](https://doi.org/10.1145/2382196.2382204). Shows that certificate validation was completely broken in many security-critical applications and libraries, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what the MITM panel of Exhibit 4 becomes when a client skips the trust-anchor check that stops the attacker's own certificate there.
+ - **HKDF key derivation.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts.
++- **Session tickets and resumption against forward secrecy.** D. Springall, Z. Durumeric, J. A. Halderman. Measuring the Security Harm of TLS Crypto Shortcuts. Proceedings of the 2016 Internet Measurement Conference (IMC), pp. 33-47, 2016. [doi:10.1145/2987443.2987480](https://doi.org/10.1145/2987443.2987480). A nine-week measurement of HTTPS sites in the Alexa Top Million that finds Diffie-Hellman value reuse, session resumption and session tickets widely deployed, so that connections to 38% of the sites could be decrypted by an attacker who compromised the server up to 24 hours later, and finds TLS secrets and session state shared across domains: the leaked ticket key of Exhibit 7, Act C, measured on real servers.
++- **Replay attacks on 0-RTT.** M. Fischlin, F. Günther. Replay Attacks on Zero Round-Trip Time: The Case of the TLS 1.3 Handshake Candidates. 2017 IEEE European Symposium on Security and Privacy (EuroS&P), pp. 60-75, 2017. [doi:10.1109/eurosp.2017.18](https://doi.org/10.1109/eurosp.2017.18). Studies what replay attacks, possible because the server contributes nothing to a 0-RTT key, mean for key secrecy in the 0-RTT handshakes of the TLS 1.3 drafts, which accept such replays as inevitable rather than keeping server state, and extends the security models to capture them: the background to the replayed bill payment of Exhibit 7, Act D.
+ - **Application protocol negotiation.** S. Friedl, A. Popov, A. Langley, E. Stephan. Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension. RFC 7301, RFC Editor, 2014. [doi:10.17487/RFC7301](https://doi.org/10.17487/RFC7301). The ALPN specification behind the service-binding discussion. That exercise uses declared protocol fixtures rather than adding ALPN extension bytes to the handshake.
+ - **Secure TLS deployment guidance.** Y. Sheffer, P. Saint-Andre, T. Fossati. Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS). RFC 9325, RFC Editor, 2022. [doi:10.17487/RFC9325](https://doi.org/10.17487/RFC9325). Secure deployment guidance for the existing SNI, ALPN and resumption discussion, especially Sections 3.7–3.10. The browser simulation is not a production TLS stack.
++- **Hybrid key agreement.** K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. [doi:10.17487/RFC10024](https://doi.org/10.17487/RFC10024). The published hybrid key-agreement reference cited by the lab.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [PQ TLS Handshake](https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/)
++- [SSH Handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)
++- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
++- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
++- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index c63c563..0a94b22 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -97,6 +97,76 @@
+       "checkedUtc": "2026-12-21T23:17:06.725790+00:00",
+       "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred.",
+       "editionNote": "November 2022 Best Current Practice, BCP 195; cited for secure deployment guidance, not as a replacement handshake specification."
++    },
++    {
++      "catalogId": "EP2020-1044",
++      "doi": "10.1007/s00145-021-09384-1",
++      "title": "A Cryptographic Analysis of the TLS 1.3 Handshake Protocol",
++      "authors": [
++        "Benjamin Dowling",
++        "Marc Fischlin",
++        "Felix Günther",
++        "Douglas Stebila"
++      ],
++      "year": 2021,
++      "venue": "Journal of Cryptology 34(4)",
++      "citation": "B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-021-09384-1",
++      "catalogIdentityStatus": "verified: OpenAlex title and first author match the catalog row; the catalog year 2020 is the IACR ePrint 2020/1044 year, OpenAlex gives 2021 for this Journal of Cryptology DOI"
++    },
++    {
++      "catalogId": "CL10331",
++      "doi": "10.1145/2382196.2382204",
++      "title": "The most dangerous code in the world: validating SSL certificates in non-browser software",
++      "authors": [
++        "Martin Georgiev",
++        "Subodh Iyengar",
++        "Suman Jana",
++        "Rishita Anubhai",
++        "Dan Boneh",
++        "Vitaly Shmatikov"
++      ],
++      "year": 2012,
++      "venue": "Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS)",
++      "pages": "38-49",
++      "citation": "M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh, V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2382196.2382204",
++      "catalogIdentityStatus": "verified: OpenAlex title, year and first author match the catalog row"
++    },
++    {
++      "catalogId": "CL36217",
++      "doi": "10.1145/2987443.2987480",
++      "title": "Measuring the Security Harm of TLS Crypto Shortcuts",
++      "authors": [
++        "Drew Springall",
++        "Zakir Durumeric",
++        "J. Alex Halderman"
++      ],
++      "year": 2016,
++      "venue": "Proceedings of the 2016 Internet Measurement Conference (IMC)",
++      "pages": "33-47",
++      "citation": "D. Springall, Z. Durumeric, J. A. Halderman. Measuring the Security Harm of TLS Crypto Shortcuts. Proceedings of the 2016 Internet Measurement Conference (IMC), pp. 33-47, 2016.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2987443.2987480",
++      "catalogIdentityStatus": "verified: OpenAlex title, year and first author match the catalog row, which records no DOI; the DOI is the one OpenAlex gives for this title"
++    },
++    {
++      "catalogId": "EP2017-0082",
++      "doi": "10.1109/eurosp.2017.18",
++      "title": "Replay Attacks on Zero Round-Trip Time: The Case of the TLS 1.3 Handshake Candidates",
++      "authors": [
++        "Marc Fischlin",
++        "Felix Günther"
++      ],
++      "year": 2017,
++      "venue": "2017 IEEE European Symposium on Security and Privacy (EuroS&P)",
++      "pages": "60-75",
++      "citation": "M. Fischlin, F. Günther. Replay Attacks on Zero Round-Trip Time: The Case of the TLS 1.3 Handshake Candidates. 2017 IEEE European Symposium on Security and Privacy (EuroS&P), pp. 60-75, 2017.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp.2017.18",
++      "catalogIdentityStatus": "verified: OpenAlex title, year and first author match the catalog row"
+     }
+   ],
+   "enrichmentScope": "Add directly relevant standards for existing implementation panels and deployment discussion. Preserve earlier citations, application behavior and rollout acceptance states."
+diff --git a/index.html b/index.html
+index d9a7a35..dba173a 100644
+--- a/index.html
++++ b/index.html
+@@ -132,17 +132,35 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>TLS version 1.3.</strong> E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. <a href="https://doi.org/10.17487/RFC9846" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9846</a>. The protocol specification for the handshake walkthrough.</li>
+-      <li role="listitem"><strong>Hybrid key agreement.</strong> K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. <a href="https://doi.org/10.17487/RFC10024" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC10024</a>. The published hybrid key-agreement reference cited by the lab.</li>
+-      <li role="listitem"><strong>HKDF key derivation.</strong> H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts.</li>
+-      <li role="listitem"><strong>Application protocol negotiation.</strong> S. Friedl, A. Popov, A. Langley, E. Stephan. Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension. RFC 7301, RFC Editor, 2014. <a href="https://doi.org/10.17487/RFC7301" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7301</a>. The ALPN specification behind the service-binding discussion. That exercise uses declared protocol fixtures rather than adding ALPN extension bytes to the handshake.</li>
+-      <li role="listitem"><strong>Secure TLS deployment guidance.</strong> Y. Sheffer, P. Saint-Andre, T. Fossati. Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS). RFC 9325, RFC Editor, 2022. <a href="https://doi.org/10.17487/RFC9325" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9325</a>. Secure deployment guidance for the existing SNI, ALPN and resumption discussion, especially Sections 3.7–3.10. The browser simulation is not a production TLS stack.</li>
++      <li><strong>TLS version 1.3.</strong> E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. <a href="https://doi.org/10.17487/RFC9846" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9846</a>. The protocol specification for the handshake walkthrough.</li>
++      <li><strong>Security analysis of the TLS 1.3 handshake.</strong> B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021. <a href="https://doi.org/10.1007/s00145-021-09384-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-021-09384-1</a>. Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ.</li>
++      <li><strong>Man-in-the-middle through broken certificate validation.</strong> M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh, V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012. <a href="https://doi.org/10.1145/2382196.2382204" target="_blank" rel="noopener noreferrer">doi:10.1145/2382196.2382204</a>. Shows that certificate validation was completely broken in many security-critical applications and libraries, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what the MITM panel of Exhibit 4 becomes when a client skips the trust-anchor check that stops the attacker&#39;s own certificate there.</li>
++      <li><strong>HKDF key derivation.</strong> H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts.</li>
++      <li><strong>Session tickets and resumption against forward secrecy.</strong> D. Springall, Z. Durumeric, J. A. Halderman. Measuring the Security Harm of TLS Crypto Shortcuts. Proceedings of the 2016 Internet Measurement Conference (IMC), pp. 33-47, 2016. <a href="https://doi.org/10.1145/2987443.2987480" target="_blank" rel="noopener noreferrer">doi:10.1145/2987443.2987480</a>. A nine-week measurement of HTTPS sites in the Alexa Top Million that finds Diffie-Hellman value reuse, session resumption and session tickets widely deployed, so that connections to 38% of the sites could be decrypted by an attacker who compromised the server up to 24 hours later, and finds TLS secrets and session state shared across domains: the leaked ticket key of Exhibit 7, Act C, measured on real servers.</li>
++      <li><strong>Replay attacks on 0-RTT.</strong> M. Fischlin, F. Günther. Replay Attacks on Zero Round-Trip Time: The Case of the TLS 1.3 Handshake Candidates. 2017 IEEE European Symposium on Security and Privacy (EuroS&amp;P), pp. 60-75, 2017. <a href="https://doi.org/10.1109/eurosp.2017.18" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp.2017.18</a>. Studies what replay attacks, possible because the server contributes nothing to a 0-RTT key, mean for key secrecy in the 0-RTT handshakes of the TLS 1.3 drafts, which accept such replays as inevitable rather than keeping server state, and extends the security models to capture them: the background to the replayed bill payment of Exhibit 7, Act D.</li>
++      <li><strong>Application protocol negotiation.</strong> S. Friedl, A. Popov, A. Langley, E. Stephan. Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension. RFC 7301, RFC Editor, 2014. <a href="https://doi.org/10.17487/RFC7301" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7301</a>. The ALPN specification behind the service-binding discussion. That exercise uses declared protocol fixtures rather than adding ALPN extension bytes to the handshake.</li>
++      <li><strong>Secure TLS deployment guidance.</strong> Y. Sheffer, P. Saint-Andre, T. Fossati. Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS). RFC 9325, RFC Editor, 2022. <a href="https://doi.org/10.17487/RFC9325" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9325</a>. Secure deployment guidance for the existing SNI, ALPN and resumption discussion, especially Sections 3.7–3.10. The browser simulation is not a production TLS stack.</li>
++      <li><strong>Hybrid key agreement.</strong> K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026. <a href="https://doi.org/10.17487/RFC10024" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC10024</a>. The published hybrid key-agreement reference cited by the lab.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">PQ TLS Handshake</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">SSH Handshake</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">Key Exchange</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">Noise Pipe</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index c82cfc1..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index a2e43e9..33f88cc 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -838,13 +838,6 @@ function shortHexStr(hex: string): string {
+ function footer(): string {
+   return `
+   <footer class="scripture-footer">
+-    <div class="related"><strong>Related demos:</strong>
+-      <a href="https://systemslibrarian.github.io/crypto-lab-pq-tls-handshake/">pq-tls-handshake</a> ·
+-      <a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/">ssh-handshake</a> ·
+-      <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/">key-exchange</a> ·
+-      <a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">pki-chain</a> ·
+-      <a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">noise-pipe</a>
+-    </div>
+     <div><a href="https://github.com/systemslibrarian/crypto-lab-tls-handshake">Source on GitHub</a> ·
+       <a href="https://crypto-lab.systemslibrarian.dev/">More crypto-lab demos</a></div>
+     <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+diff --git a/src/reading.json b/src/reading.json
+index 36fcb0d..48bdf76 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -8,12 +8,20 @@
+     "note": "The protocol specification for the handshake walkthrough."
+   },
+   {
+-    "citation": "K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026.",
+-    "doi": "10.17487/RFC10024",
+-    "catalogId": "CL18895",
+-    "checkedUtc": "2026-12-21",
+-    "label": "Hybrid key agreement",
+-    "note": "The published hybrid key-agreement reference cited by the lab."
++    "label": "Security analysis of the TLS 1.3 handshake",
++    "citation": "B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021.",
++    "doi": "10.1007/s00145-021-09384-1",
++    "catalogId": "EP2020-1044",
++    "checkedUtc": "2026-12-23",
++    "note": "Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ."
++  },
++  {
++    "label": "Man-in-the-middle through broken certificate validation",
++    "citation": "M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh, V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012.",
++    "doi": "10.1145/2382196.2382204",
++    "catalogId": "CL10331",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows that certificate validation was completely broken in many security-critical applications and libraries, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what the MITM panel of Exhibit 4 becomes when a client skips the trust-anchor check that stops the attacker's own certificate there."
+   },
+   {
+     "label": "HKDF key derivation",
+@@ -23,6 +31,22 @@
+     "checkedUtc": "2026-12-21",
+     "note": "Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts."
+   },
++  {
++    "label": "Session tickets and resumption against forward secrecy",
++    "citation": "D. Springall, Z. Durumeric, J. A. Halderman. Measuring the Security Harm of TLS Crypto Shortcuts. Proceedings of the 2016 Internet Measurement Conference (IMC), pp. 33-47, 2016.",
++    "doi": "10.1145/2987443.2987480",
++    "catalogId": "CL36217",
++    "checkedUtc": "2026-12-23",
++    "note": "A nine-week measurement of HTTPS sites in the Alexa Top Million that finds Diffie-Hellman value reuse, session resumption and session tickets widely deployed, so that connections to 38% of the sites could be decrypted by an attacker who compromised the server up to 24 hours later, and finds TLS secrets and session state shared across domains: the leaked ticket key of Exhibit 7, Act C, measured on real servers."
++  },
++  {
++    "label": "Replay attacks on 0-RTT",
++    "citation": "M. Fischlin, F. Günther. Replay Attacks on Zero Round-Trip Time: The Case of the TLS 1.3 Handshake Candidates. 2017 IEEE European Symposium on Security and Privacy (EuroS&P), pp. 60-75, 2017.",
++    "doi": "10.1109/eurosp.2017.18",
++    "catalogId": "EP2017-0082",
++    "checkedUtc": "2026-12-23",
++    "note": "Studies what replay attacks, possible because the server contributes nothing to a 0-RTT key, mean for key secrecy in the 0-RTT handshakes of the TLS 1.3 drafts, which accept such replays as inevitable rather than keeping server state, and extends the security models to capture them: the background to the replayed bill payment of Exhibit 7, Act D."
++  },
+   {
+     "label": "Application protocol negotiation",
+     "citation": "S. Friedl, A. Popov, A. Langley, E. Stephan. Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension. RFC 7301, RFC Editor, 2014.",
+@@ -38,5 +62,13 @@
+     "catalogId": null,
+     "checkedUtc": "2026-12-21",
+     "note": "Secure deployment guidance for the existing SNI, ALPN and resumption discussion, especially Sections 3.7–3.10. The browser simulation is not a production TLS stack."
++  },
++  {
++    "citation": "K. Kwiatkowski, P. Kampanakis, B. E. Westerbaan, D. Stebila. Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3. RFC 10024, 2026.",
++    "doi": "10.17487/RFC10024",
++    "catalogId": "CL18895",
++    "checkedUtc": "2026-12-21",
++    "label": "Hybrid key agreement",
++    "note": "The published hybrid key-agreement reference cited by the lab."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..b29c7b9
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "pq-tls-handshake", "title": "PQ TLS Handshake" },
++  { "id": "ssh-handshake", "title": "SSH Handshake" },
++  { "id": "key-exchange", "title": "Key Exchange" },
++  { "id": "pki-chain", "title": "PKI Chain" },
++  { "id": "noise-pipe", "title": "Noise Pipe" }
++]
+-- 
+2.43.0
+
+
+From 7663b1b54647a6750fd3c863f55c31d29970ef8f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:34:45 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero (title, sub-line, description, Why it matters box) now
+closes with a rule as Hidden Bit's does, and a new exhibit strip follows
+it: nav.exhibit-strip "Exhibits", an ol of ten links, 01 What TLS 1.3
+Gives You to 10 Scope, the sections' own short names from the README's
+exhibit list. The links go to #overview, #simulator, #key-exchange,
+#authentication, #key-schedule, #record-layer, #comparison (new ids) and
+the existing #resumption, #service-binding and #scope. Numbers are
+aria-hidden spans; the link of the section being read carries
+aria-current and is underlined in the accent; each section has
+scroll-margin-top 5rem so it lands just under the sticky top bar, and a
+shared #id link lands on its section once the page has drawn it. One row
+of ten on a desktop, two columns on a phone. Cell lines use a new
+--control-border (#6a7f9f: 3.6:1 or more on the page and its lightest
+wash, 4.4:1 on a cell, 3.9:1 on a hovered cell). The lab has no
+Challenge, so no callout and no Challenge cell. The dismissible curve
+status notice now opens the exhibits, after the strip.
+
+Bottom: index.html wraps #app, Further reading, Related demos and a
+static footer.scripture-footer in one .page-column, which takes the
+column rule that sat on #app, so all three share the exhibit cards'
+edges. The old footer leaves src/main.ts: its "Source on GitHub" and
+"More crypto-lab demos" links move to p.footer-links above the verse,
+and the verse is the standard wording and the last visible text. The
+curve sources panel at the end of <main> keeps its four entries under
+the heading "Curve status sources" (it was a second "Further reading"),
+as does the README's hand-written list. The standard end-of-page CSS,
+in the lab's tokens (--panel, --line, --muted, --accent), replaces the
+old .scripture-footer, .related and #further-reading rules. README: the
+suite line and the verse move to the end, after Further reading and
+Related demos.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests: none changed. The unit gates do not load the page markup; the
+browser specs find .shell, .panel by its .chain or .deriv content, and
+control ids, all kept; none names the old footer, its related line, the
+curve panel's heading or a section count.
+
+Checks: npm run reading:check (9 entries, 5 related labs), npm run
+build, npm test (ALL GATES PASS, 303 assertions), align.cjs ok at 1280
+and 380 px.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md     |  20 ++++----
+ index.html    |   8 ++-
+ src/main.ts   |  89 +++++++++++++++++++++++++--------
+ src/style.css | 133 +++++++++++++++++++++++++++++++++++++-------------
+ 4 files changed, 184 insertions(+), 66 deletions(-)
+
+diff --git a/README.md b/README.md
+index b013714..05f2d8b 100644
+--- a/README.md
++++ b/README.md
+@@ -174,7 +174,7 @@ Primary sources: [Brinkmann et al., ALPACA (USENIX Security 2021)](https://www.u
+ 
+ This lab continues to run **X25519** key exchange and **Ed25519** model certificate-chain and `CertificateVerify` signatures. It does not implement a hybrid exchange. Its Ed25519 teaching chain is not a direct example of Chrome’s P-256 CA-key rule. That rule targets P-256 **CA keys**, intermediates included, in chains to a Chrome Root Store root. It does not target the X25519 exchange. A different algorithm name does not establish security. The dated notice records the March 2027 policy and its leaf/private-PKI exceptions; the synthetic handshake does not implement Chrome’s trust policy.
+ 
+-## Further reading
++## Curve status sources
+ 
+ - [Curve status · Dec 2026](https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md) — the shared dated notice and source record.
+ - [RFC 9954](https://www.rfc-editor.org/rfc/rfc9954.html) — hybrid shared-secret protection, its conditions, and authentication scope.
+@@ -233,19 +233,10 @@ diff, a successful build with a changed JavaScript bundle hash, failure of the s
+ assertion, and restored source/hash/test success. Compilation, startup, navigation, skipped tests,
+ and test timeouts cannot count as kills. This gate runs before the Pages artifact is uploaded.
+ 
+-## Part of the Crypto-Lab Suite
+-
+-Browse related teaching labs at
+-[systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/).
+-
+ ## License
+ 
+ [MIT](LICENSE) © Paul Clark (systemslibrarian)
+ 
+----
+-
+-*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*
+-
+ ## Further reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -277,3 +268,12 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in
+ - [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++
++## Part of the Crypto-Lab Suite
++
++Browse related teaching labs at
++[systemslibrarian.github.io/crypto-lab](https://systemslibrarian.github.io/crypto-lab/).
++
++---
++
++*"Whether you eat or drink, or whatever you do, do all to the glory of God." — 1 Corinthians 10:31*
+diff --git a/index.html b/index.html
+index dba173a..95ab28c 100644
+--- a/index.html
++++ b/index.html
+@@ -127,6 +127,8 @@
+     else dedupeBanner();
+   })();
+ </script>
++    <!-- One content column: the lab (<main>, drawn into #app), then Further reading, Related demos and the verse. -->
++    <div class="page-column">
+     <div id="app"></div>
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+@@ -161,7 +163,11 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+-
++    <footer class="scripture-footer">
++      <p class="footer-links"><a href="https://github.com/systemslibrarian/crypto-lab-tls-handshake">Source on GitHub</a> · <a href="https://crypto-lab.systemslibrarian.dev/">More crypto-lab demos</a></p>
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++    </footer>
++    </div>
+ <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index 33f88cc..748a130 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -128,7 +128,7 @@ function stopAuto(): void {
+ 
+ function overviewSection(): string {
+   return `
+-  <section class="panel">
++  <section class="panel" id="overview">
+     <h2 id="tls-overview-heading" tabindex="-1"><span class="section-num">1</span> What TLS 1.3 Gives You</h2>
+     <p class="lead">TLS is the protocol behind every <code>https://</code> connection. The handshake's job is to turn an
+       open, untrusted network into a channel with three properties — using cryptographic primitives you may have only
+@@ -265,7 +265,7 @@ function integrityPanel(t: HandshakeTrace): string {
+ function simulatorSection(t: HandshakeTrace): string {
+   const s = t.steps[state.step];
+   return `
+-  <section class="panel">
++  <section class="panel" id="simulator">
+     <h2><span class="section-num">2</span> Interactive Handshake Simulator</h2>
+     <p class="lead">Step through a complete 1-RTT handshake to <code>${esc(t.serverName)}</code>. Every value shown is
+       computed for real — the keys are derived from this session's X25519 secret and the transcript hashes are SHA-256
+@@ -306,7 +306,7 @@ function byteMatchRow(hex: string, otherHex: string): string {
+ function keyExchangeSection(t: HandshakeTrace): string {
+   const kx = t.keyExchange;
+   return `
+-  <section class="panel">
++  <section class="panel" id="key-exchange">
+     <h2><span class="section-num">3</span> Key Exchange — X25519 (EC)DHE</h2>
+     <p class="lead">Client and server each generate an <em>ephemeral</em>
+       <span class="term" tabindex="0" role="note" aria-label="ECDHE: Elliptic-Curve Diffie–Hellman, Ephemeral — a key agreement where both fresh keypairs are thrown away after the session.">ECDHE</span>
+@@ -417,7 +417,7 @@ function authSection(t: HandshakeTrace): string {
+   const mitmHtml = mitmPanel(t);
+ 
+   return `
+-  <section class="panel">
++  <section class="panel" id="authentication">
+     <h2><span class="section-num">4</span> Authentication — Certificates &amp; Signatures</h2>
+     <p class="lead">Key exchange alone proves nothing about <em>who</em> is on the other end — an attacker can do ECDHE
+       too. The server proves its identity with a certificate chain plus a <code>CertificateVerify</code> signature over
+@@ -456,7 +456,7 @@ function scheduleSection(t: HandshakeTrace): string {
+     return `<div class="kstage ${indent ? 'indent' : ''}"><span class="tag">${esc(tag)}</span><span class="name">${esc(name)}</span><span class="val">${esc(val)}</span></div>`;
+   };
+   return `
+-  <section class="panel">
++  <section class="panel" id="key-schedule">
+     <h2><span class="section-num">5</span> Key Derivation &amp; Forward Secrecy</h2>
+     <p class="lead">One ECDHE secret is never used directly. The TLS 1.3 key schedule (RFC 9846 §7.1) runs it through
+       HKDF to derive a tree of independent secrets — one per direction, per phase — so compromising one never exposes
+@@ -530,7 +530,7 @@ function derivationView(d: DerivationView): string {
+ function recordSection(t: HandshakeTrace): string {
+   const r = t.record;
+   return `
+-  <section class="panel">
++  <section class="panel" id="record-layer">
+     <h2><span class="section-num">6</span> Record Layer — AEAD (AES-128-GCM)</h2>
+     <p class="lead">After the handshake, application data is protected by
+       <span class="term" tabindex="0" role="note" aria-label="AEAD: Authenticated Encryption with Associated Data — one operation that both hides the plaintext and detects any tampering, producing an authentication tag.">AEAD</span>
+@@ -738,7 +738,7 @@ function resumptionSection(): string {
+ 
+ function comparisonSection(): string {
+   return `
+-  <section class="panel">
++  <section class="panel" id="comparison">
+     <h2><span class="section-num">9</span> TLS 1.3 vs 1.2 &amp; Takeaways</h2>
+     <table>
+       <caption class="lead">How TLS 1.3 cleaned up the handshake</caption>
+@@ -835,15 +835,6 @@ function shortHexStr(hex: string): string {
+   return hex.length <= 24 ? hex : `${hex.slice(0, 12)}…${hex.slice(-12)}`;
+ }
+ 
+-function footer(): string {
+-  return `
+-  <footer class="scripture-footer">
+-    <div><a href="https://github.com/systemslibrarian/crypto-lab-tls-handshake">Source on GitHub</a> ·
+-      <a href="https://crypto-lab.systemslibrarian.dev/">More crypto-lab demos</a></div>
+-    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-  </footer>`;
+-}
+-
+ // ---- render + wiring -------------------------------------------------------
+ 
+ function bindingHandshakeChecks(): BindingHandshakeChecks {
+@@ -857,6 +848,46 @@ function bindingHandshakeChecks(): BindingHandshakeChecks {
+   };
+ }
+ 
++/** The exhibit strip: a numbered jump menu to the ten numbered sections, one row on a desktop. */
++const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
++  { id: 'overview', title: 'What TLS 1.3 Gives You' },
++  { id: 'simulator', title: 'Interactive Handshake Simulator' },
++  { id: 'key-exchange', title: 'Key Exchange' },
++  { id: 'authentication', title: 'Authentication' },
++  { id: 'key-schedule', title: 'Key Derivation &amp; Forward Secrecy' },
++  { id: 'record-layer', title: 'Record Layer' },
++  { id: 'resumption', title: 'Resumption &amp; 0-RTT' },
++  { id: 'service-binding', title: 'A Valid Handshake — For Which Service?' },
++  { id: 'comparison', title: 'TLS 1.3 vs 1.2 &amp; Takeaways' },
++  { id: 'scope', title: 'Scope' },
++];
++
++function exhibitStrip(): string {
++  const items = EXHIBITS.map(
++    (exhibit, i) =>
++      `<li><a class="exhibit-strip-item" href="#${exhibit.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${exhibit.title}</a></li>`,
++  ).join('\n        ');
++  return `<nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++        ${items}
++        </ol>
++      </nav>`;
++}
++
++/** Mark the exhibit whose top has passed just under the sticky top bar as the current strip item. */
++function markCurrentExhibit(): void {
++  const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 96;
++  let current: string | null = null;
++  for (const exhibit of EXHIBITS) {
++    const section = document.getElementById(exhibit.id);
++    if (section && section.getBoundingClientRect().top <= line) current = exhibit.id;
++  }
++  document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item').forEach((link) => {
++    if (current !== null && link.getAttribute('href') === `#${current}`) link.setAttribute('aria-current', 'true');
++    else link.removeAttribute('aria-current');
++  });
++}
++
+ function render(): void {
+   const t = state.trace;
+   appRoot.innerHTML = `
+@@ -876,6 +907,7 @@ function render(): void {
+             the peer; the application must also check the hostname and intended service.</p>
+         </aside>
+       </header>
++      ${exhibitStrip()}
+       ${curveStatusMarkup(curveStatusDismissed)}
+       ${overviewSection()}
+       ${simulatorSection(t)}
+@@ -887,8 +919,8 @@ function render(): void {
+       ${serviceBindingSection(state.bindingRoute, state.bindingPolicy, bindingHandshakeChecks())}
+       ${comparisonSection()}
+       ${scopeSection()}
+-      <section class="panel curve-reading" aria-labelledby="further-reading-heading">
+-        <h2 id="further-reading-heading">Further reading</h2>
++      <section class="panel curve-reading" aria-labelledby="curve-status-sources">
++        <h2 id="curve-status-sources">Curve status sources</h2>
+         <ul>
+           <li><a href="https://github.com/systemslibrarian/crypto-lab/blob/main/docs/curve-status-2026-12.md">Curve status · Dec 2026</a> — shared dated policy, advisory and reporting sources.</li>
+           <li><a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-1.3">RFC 9954 scope</a> and <a href="https://www.rfc-editor.org/rfc/rfc9954.html#section-6">security considerations</a> — conditional hybrid shared-secret protection and separate authentication.</li>
+@@ -896,10 +928,10 @@ function render(): void {
+           <li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome’s HTTPS announcement</a> and <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">Root Program clarification</a> — the CA-key rule and its exceptions.</li>
+         </ul>
+       </section>
+-    </main>
+-    ${footer()}`;
++    </main>`;
+ 
+   wire();
++  markCurrentExhibit();
+ }
+ 
+ function go(step: number): void {
+@@ -1108,3 +1140,20 @@ window.addEventListener('keydown', (e) => {
+ });
+ 
+ render();
++
++let stripFrame = 0;
++window.addEventListener(
++  'scroll',
++  () => {
++    if (stripFrame) return;
++    stripFrame = window.requestAnimationFrame(() => {
++      stripFrame = 0;
++      markCurrentExhibit();
++    });
++  },
++  { passive: true },
++);
++// The exhibits are drawn after the page loads, so a link to one of them could not land on it by itself.
++if (EXHIBITS.some((exhibit) => `#${exhibit.id}` === window.location.hash)) {
++  document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
++}
+diff --git a/src/style.css b/src/style.css
+index 7095221..e6ad51b 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -28,6 +28,10 @@
+   --ok: #34d399;
+   --bad: #fb7185;
+   --warn: #fbbf24;
++
++  /* Cell lines of the exhibit strip: 3.6:1 or more against the page (its
++     lightest wash included), a strip cell and a hovered cell. */
++  --control-border: #6a7f9f;
+ }
+ 
+ /* Light theme — the shared header's toggle sets data-theme="light" on <html>.
+@@ -61,6 +65,8 @@
+   --ok: #0a6b43;
+   --bad: #b41f2e;
+   --warn: #8a5a00;
++
++  --control-border: #5f7190;
+ }
+ 
+ * {
+@@ -84,9 +90,11 @@ body {
+   min-height: 100svh;
+ }
+ 
+-#app {
++/* One content column for the lab (#app, which holds <main>) and the end of the
++   page after it: Further reading, Related demos and the verse share its edges. */
++.page-column {
+   width: min(1100px, 100% - 2rem);
+-  margin: 1rem auto 3rem;
++  margin: 1rem auto 0;
+ }
+ 
+ .shell {
+@@ -110,7 +118,7 @@ a {
+ 
+ /* Accent/tint/text mapped to this lab's theme vars:
+    --text=--ink, --text-dim=--muted, --accent=--accent, --border=--line. */
+-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
++.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 .25rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--line);}
+ .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
+ .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;color:var(--ink);}
+ /* No `opacity: .85` here. The subtitle is already --accent on the page
+@@ -124,6 +132,62 @@ a {
+ .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;color:var(--ink);}
+ @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
+ 
++/* ---- Exhibit strip ------------------------------------------------------- */
++
++/* A numbered jump menu to the ten sections. --strip-line is the cell boundary;
++   each cell draws its own top and left line and the list draws the right and
++   bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--panel);
++  color: var(--ink);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
++/* A strip link lands its section just under the sticky top bar. */
++.shell > section[id] { scroll-margin-top: 5rem; }
++
+ .controls {
+   margin-top: 1.1rem;
+   display: flex;
+@@ -1179,24 +1243,40 @@ td.no {
+   border-color: var(--bad);
+ }
+ 
+-/* ---- Footer -------------------------------------------------------------- */
++/* ---- The end of the page: Further reading, Related demos, the verse ------ */
+ 
+-.scripture-footer {
+-  text-align: center;
+-  padding: 2rem 1rem;
+-  font-size: 0.85rem;
+-  border-top: 1px solid var(--line);
+-  color: var(--muted);
+-  margin-top: 2rem;
+-  line-height: 1.9;
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--line);
++  border-radius: 10px;
++  background: var(--panel);
+ }
+-
+-.scripture-footer a {
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--line);
++  border-radius: 999px;
+   color: var(--accent);
++  text-decoration: none;
+ }
+-
+-.related {
+-  margin-bottom: 0.6rem;
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--muted); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+ 
+ /* ---- Inline term tooltips (dotted underline, hover/focus definition) ----- */
+@@ -1594,7 +1674,7 @@ td.no {
+ }
+ 
+ @media (max-width: 640px) {
+-  #app {
++  .page-column {
+     width: calc(100% - 1rem);
+   }
+   .panel {
+@@ -1658,20 +1738,3 @@ td.no {
+ .curve-status h3 { margin-top: 1.25rem; }
+ .curve-status li + li, .curve-reading li + li { margin-top: .85rem; }
+ .curve-status ul, .curve-reading ul { padding-left: 1.3rem; }
+-
+-#further-reading, #further-reading * { box-sizing: border-box; }
+-#further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
+-  border: 1px solid var(--line);
+-  border-radius: 12px;
+-  background: var(--panel-solid);
+-  color: var(--ink);
+-  overflow-wrap: anywhere;
+-}
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+-- 
+2.43.0
+
+
+From 04e31aa2fcd11b04ea1304622942ffe874b57241 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:39:11 +0000
+Subject: [PATCH 3/3] Keep the Dowling et al. note in Further reading to what
+ the abstract says
+
+Check repair: the note said the Journal of Cryptology analysis is "the
+formal account of why" the full-handshake keys and the psk_ke, psk_dhe_ke
+and 0-RTT keys differ. The abstract tags each key with its properties and
+proves them; it does not explain why they differ. The note now says it is
+the formal account of which of those properties each set of keys has.
+README and page regenerated with npm run reading:write.
+
+Checks: npm run reading:check, npm test (ALL GATES PASS, 303 assertions),
+npm run build, align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 2 +-
+ index.html       | 2 +-
+ src/reading.json | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 05f2d8b..8ebbe0e 100644
+--- a/README.md
++++ b/README.md
+@@ -244,7 +244,7 @@ and test timeouts cannot count as kills. This gate runs before the Pages artifac
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+ - **TLS version 1.3.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). The protocol specification for the handshake walkthrough.
+-- **Security analysis of the TLS 1.3 handshake.** B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021. [doi:10.1007/s00145-021-09384-1](https://doi.org/10.1007/s00145-021-09384-1). Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ.
++- **Security analysis of the TLS 1.3 handshake.** B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021. [doi:10.1007/s00145-021-09384-1](https://doi.org/10.1007/s00145-021-09384-1). Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of which of those properties the full-handshake keys of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 have.
+ - **Man-in-the-middle through broken certificate validation.** M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh, V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012. [doi:10.1145/2382196.2382204](https://doi.org/10.1145/2382196.2382204). Shows that certificate validation was completely broken in many security-critical applications and libraries, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what the MITM panel of Exhibit 4 becomes when a client skips the trust-anchor check that stops the attacker's own certificate there.
+ - **HKDF key derivation.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts.
+ - **Session tickets and resumption against forward secrecy.** D. Springall, Z. Durumeric, J. A. Halderman. Measuring the Security Harm of TLS Crypto Shortcuts. Proceedings of the 2016 Internet Measurement Conference (IMC), pp. 33-47, 2016. [doi:10.1145/2987443.2987480](https://doi.org/10.1145/2987443.2987480). A nine-week measurement of HTTPS sites in the Alexa Top Million that finds Diffie-Hellman value reuse, session resumption and session tickets widely deployed, so that connections to 38% of the sites could be decrypted by an attacker who compromised the server up to 24 hours later, and finds TLS secrets and session state shared across domains: the leaked ticket key of Exhibit 7, Act C, measured on real servers.
+diff --git a/index.html b/index.html
+index 95ab28c..dc17ba2 100644
+--- a/index.html
++++ b/index.html
+@@ -137,7 +137,7 @@
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+       <li><strong>TLS version 1.3.</strong> E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. <a href="https://doi.org/10.17487/RFC9846" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9846</a>. The protocol specification for the handshake walkthrough.</li>
+-      <li><strong>Security analysis of the TLS 1.3 handshake.</strong> B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021. <a href="https://doi.org/10.1007/s00145-021-09384-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-021-09384-1</a>. Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ.</li>
++      <li><strong>Security analysis of the TLS 1.3 handshake.</strong> B. Dowling, M. Fischlin, F. Günther, D. Stebila. A Cryptographic Analysis of the TLS 1.3 Handshake Protocol. Journal of Cryptology 34(4), 2021. <a href="https://doi.org/10.1007/s00145-021-09384-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-021-09384-1</a>. Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of which of those properties the full-handshake keys of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 have.</li>
+       <li><strong>Man-in-the-middle through broken certificate validation.</strong> M. Georgiev, S. Iyengar, S. Jana, R. Anubhai, D. Boneh, V. Shmatikov. The Most Dangerous Code in the World: Validating SSL Certificates in Non-Browser Software. Proceedings of the 2012 ACM Conference on Computer and Communications Security (CCS), pp. 38-49, 2012. <a href="https://doi.org/10.1145/2382196.2382204" target="_blank" rel="noopener noreferrer">doi:10.1145/2382196.2382204</a>. Shows that certificate validation was completely broken in many security-critical applications and libraries, leaving every connection they made open to a man-in-the-middle, and traces the cause to confusing TLS library APIs: what the MITM panel of Exhibit 4 becomes when a client skips the trust-anchor check that stops the attacker&#39;s own certificate there.</li>
+       <li><strong>HKDF key derivation.</strong> H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. Defines the extract-and-expand building block used by the key-schedule panel; TLS specifies its protocol-specific labels and transcript contexts.</li>
+       <li><strong>Session tickets and resumption against forward secrecy.</strong> D. Springall, Z. Durumeric, J. A. Halderman. Measuring the Security Harm of TLS Crypto Shortcuts. Proceedings of the 2016 Internet Measurement Conference (IMC), pp. 33-47, 2016. <a href="https://doi.org/10.1145/2987443.2987480" target="_blank" rel="noopener noreferrer">doi:10.1145/2987443.2987480</a>. A nine-week measurement of HTTPS sites in the Alexa Top Million that finds Diffie-Hellman value reuse, session resumption and session tickets widely deployed, so that connections to 38% of the sites could be decrypted by an attacker who compromised the server up to 24 hours later, and finds TLS secrets and session state shared across domains: the leaked ticket key of Exhibit 7, Act C, measured on real servers.</li>
+diff --git a/src/reading.json b/src/reading.json
+index 48bdf76..ae2c123 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -13,7 +13,7 @@
+     "doi": "10.1007/s00145-021-09384-1",
+     "catalogId": "EP2020-1044",
+     "checkedUtc": "2026-12-23",
+-    "note": "Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of why the key schedule of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 differ."
++    "note": "Analyzes the full 1-RTT handshake and the resumption (PSK) handshake, with optional (EC)DHE and 0-RTT, in a multi-stage key-exchange model that tags each of the many session keys with its properties, such as authentication, forward security and replay protection, and proves the intended properties under standard assumptions: the formal account of which of those properties the full-handshake keys of Exhibit 5 and the psk_ke, psk_dhe_ke and 0-RTT keys of Exhibit 7 have."
+   },
+   {
+     "label": "Man-in-the-middle through broken certificate validation",
+-- 
+2.43.0
+

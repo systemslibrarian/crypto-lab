@@ -1,0 +1,787 @@
+From ea72503be5bd5ae1d0125e5c20e64e7138923e7a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:16:23 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row; notes kept to the abstract):
+- 10.1145/3548606.3560588 (ARX-2210.09940v1; the CCS 2022 version of the
+  catalog's arXiv row) Yadav et al., Automatic Detection of Fake Key
+  Attacks in Secure Messaging: a malicious server hands out fake keys for
+  man-in-the-middle attacks, the attack of Exhibit 1.
+- 10.1109/cns.2015.7346853 (CL31576) Chuat et al., CNS 2015: gossip
+  protocols that detect an inconsistent log, layer 4 of Exhibit 2.
+- 10.1109/sffcs.1999.814584 (CL23618) Micali, Rabin and Vadhan, FOCS
+  1999: the original VRF paper, behind Exhibit 4's labels. OpenAlex dates
+  it 2003 (online date); the catalog's 1999 is the conference year.
+- 10.14722/ndss.2015.23211 (CL9755) Goldberg et al., NSEC5, NDSS 2015:
+  zone enumeration by offline dictionary attack and a keyed-hash defense,
+  the offline-enumeration problem of Exhibit 4. Catalog year 2014 is the
+  ePrint preprint.
+- 10.14722/ndss.2023.24545 (CL315) Malvai et al., Parakeet, NDSS 2023:
+  the production key-transparency design the scope notes compare.
+
+No entry removed. The list is in the order of the exhibits: fake-key
+attack, RFC 6962, gossip, VRF origin, NSEC5, SEEMless, Parakeet, the
+WhatsApp user study.
+
+Format: scripts/reading-sync.mjs is now the standard copy, byte for
+byte. New src/related.json (Merkle Proofs, VRF Gate, PKI Chain, X3DH
+Wire, Merkle Vault, MLS Group, from the README's old Related Demos list;
+Ratchet Wire left out to keep six). index.html and README.md gain the
+Related demos markers after Further reading; the README's hand-written
+Related Demos section becomes the generated block.
+docs/doi-verification.json gains a record for each new DOI, with OpenAlex
+as the metadata source.
+
+Tests: e2e/claims-baseline.json, the whole-page text baseline that
+claims.spec.ts "(e) lab outputs are unchanged" hashes, pins the reading
+list's text, so it is re-captured for this page (sha256 4991178d...,
+textContentLength 21262) with the spec's own normalization at 1280x720.
+That measurement reproduces the old pinned value exactly at 9c3fa18; at
+origin/main e34c548 the page already measured 05e2dc4b... (later copy
+changes in the intro, VRF, consistency and monitor exhibits), so the old
+baseline was stale before this change. No other test changed.
+npm run reading:check and npm run build pass; npm test runs once on top
+of the layout commit that follows (no code under test changes here).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  28 +++++++---
+ docs/doi-verification.json | 104 +++++++++++++++++++++++++++++++++++++
+ e2e/claims-baseline.json   |  10 ++--
+ index.html                 |  29 +++++++++--
+ scripts/reading-sync.mjs   |  83 ++++++++++++++++++++++-------
+ src/reading.json           |  56 +++++++++++++++++---
+ src/related.json           |   8 +++
+ 7 files changed, 275 insertions(+), 43 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 5256808..ad60cac 100644
+--- a/README.md
++++ b/README.md
+@@ -81,12 +81,6 @@ npm run test:a11y  # axe WCAG 2.1 A/AA gate, dark desktop/380px (needs: npx play
+ 
+ Requires Node 20.19+; CI uses Node 22.
+ 
+-## Related Demos
+-
+-- [vrf-gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/) — the full ECVRF construction this lab links to for depth
+-- [merkle-proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/) / [merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) / [pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) — Merkle trees and Certificate Transparency
+-- [x3dh-wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) / [ratchet-wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) / [mls-group](https://systemslibrarian.github.io/crypto-lab-mls-group/) — the messaging protocols whose key directories KT audits
+-
+ ## Build & Verify
+ 
+ - **Vitest regression coverage**, including:
+@@ -115,10 +109,30 @@ The classroom directory scans its chronological binding array backward until it
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Fake-key attacks on messaging key servers.** Tarun Kumar Yadav, Devashish Gosain, Amir Herzberg, Daniel Zappala, Kent E. Seamons. Automatic Detection of Fake Key Attacks in Secure Messaging. Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security, 2022, pp. 3019-3032. [doi:10.1145/3548606.3560588](https://doi.org/10.1145/3548606.3560588). Shows that a malicious or hacked messaging server can hand out fake public keys for man-in-the-middle or impersonation attacks, implements those attacks, and compares automatic client-auditing and key-monitoring defenses: the attack of Exhibit 1 and the kind of check Exhibit 5 runs.
++- **Append-only log reference.** B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013. [doi:10.17487/RFC6962](https://doi.org/10.17487/RFC6962). The original Certificate Transparency protocol reference for the Merkle-log comparison.
++- **Gossip to detect split log views.** Laurent Chuat, Paweł Szałachowski, Adrian Perrig, Ben Laurie, Eran Messeri. Efficient Gossip Protocols for Verifying the Consistency of Certificate Logs. 2015 IEEE Conference on Communications and Network Security (CNS), 2015, pp. 415-423. [doi:10.1109/cns.2015.7346853](https://doi.org/10.1109/cns.2015.7346853). Proposes gossip protocols with which clients detect a Certificate Transparency log that behaves inconsistently, the role layer 4 of Exhibit 2 plays when Alice and Carol compare their signed heads.
++- **Original VRF paper.** Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. [doi:10.1109/sffcs.1999.814584](https://doi.org/10.1109/sffcs.1999.814584). Defines the verifiable random function, whose keyholder can prove that one output is correct while the outputs at other inputs stay unpredictable; Exhibit 4 publishes such an output as the label for a username.
++- **Zone enumeration and a keyed-hash defense.** Sharon Goldberg, Moni Naor, Dimitrios Papadopoulos, Leonid Reyzin, Sachin Vasant, Asaf Ziv. NSEC5: Provably Preventing DNSSEC Zone Enumeration. Network and Distributed System Security Symposium (NDSS), 2015. [doi:10.14722/ndss.2015.23211](https://doi.org/10.14722/ndss.2015.23211). Explains how a few online DNSSEC queries followed by an offline dictionary attack reveal which names a zone holds, and replaces the NSEC3 hash with an RSA-based keyed hash: the offline-enumeration problem that Exhibit 4's VRF labels address.
+ - **Key-transparency construction.** Melissa Chase, Apoorvaa Deshpande, Esha Ghosh, Harjasleen Malvai. SEEMless: Secure End-to-End Encrypted Messaging with less Trust. Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security, 2019, pp. 1639-1656. [doi:10.1145/3319535.3363202](https://doi.org/10.1145/3319535.3363202). Published construction reference for a directory that supports consistent key lookup.
++- **Production key-transparency design.** Harjasleen Malvai, Lefteris Kokoris-Kogias, Alberto Sonnino, Esha Ghosh, Ercan Ozturk, Kevin Lewi, Sean Lawlor. Parakeet: Practical Key Transparency for End-to-End Encrypted Messaging. Network and Distributed System Security Symposium (NDSS), 2023. [doi:10.14722/ndss.2023.24545](https://doi.org/10.14722/ndss.2023.24545). Describes a production-grade key-transparency system: a privacy-preserving commitment to the username-to-key store, a consensusless protocol that distributes consistent commitments to users, and compaction for a log that keeps growing; the page's scope notes compare its read protocol with this classroom directory.
+ - **User understanding of transparency.** Konstantin Fischer, Markus Keil, Annalina Buckmann, M. Angela Sasse. "If You Want to Encrypt It Really, Really Hardcore...": User Perceptions of Key Transparency in WhatsApp. Proceedings on Privacy Enhancing Technologies, 2025, pp. 1039-1054. [doi:10.56553/popets-2025-0170](https://doi.org/10.56553/popets-2025-0170). The empirical paper on how users interpret key-transparency assurances.
+-- **Append-only log reference.** B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013. [doi:10.17487/RFC6962](https://doi.org/10.17487/RFC6962). The original Certificate Transparency protocol reference for the Merkle-log comparison.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Merkle Proofs](https://systemslibrarian.github.io/crypto-lab-merkle-proofs/)
++- [VRF Gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/)
++- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
++- [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
++- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
++- [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index b3f468f..4c6ed84 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -71,6 +71,110 @@
+       "catalogId": "CL30825",
+       "catalogRowAtCheck": 57152,
+       "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013."
++    },
++    {
++      "doi": "10.1145/3548606.3560588",
++      "title": "Automatic Detection of Fake Key Attacks in Secure Messaging",
++      "authors": [
++        "Tarun Kumar Yadav",
++        "Devashish Gosain",
++        "Amir Herzberg",
++        "Daniel Zappala",
++        "Kent E. Seamons"
++      ],
++      "year": 2022,
++      "publisher": "ACM",
++      "venue": "Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security",
++      "pages": "3019-3032",
++      "catalogId": "ARX-2210.09940v1",
++      "catalogYearAtCheck": 2022,
++      "editionNote": "Cites the CCS 2022 publication. The catalog row carries the arXiv DOI 10.48550/arxiv.2210.09940; OpenAlex resolves that DOI to this published version, with the same title, year and first author.",
++      "citation": "Tarun Kumar Yadav, Devashish Gosain, Amir Herzberg, Daniel Zappala, Kent E. Seamons. Automatic Detection of Fake Key Attacks in Secure Messaging. Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security, 2022, pp. 3019-3032.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3548606.3560588"
++    },
++    {
++      "doi": "10.1109/cns.2015.7346853",
++      "title": "Efficient Gossip Protocols for Verifying the Consistency of Certificate Logs",
++      "authors": [
++        "Laurent Chuat",
++        "Paweł Szałachowski",
++        "Adrian Perrig",
++        "Ben Laurie",
++        "Eran Messeri"
++      ],
++      "year": 2015,
++      "publisher": "IEEE",
++      "venue": "2015 IEEE Conference on Communications and Network Security (CNS)",
++      "pages": "415-423",
++      "catalogId": "CL31576",
++      "catalogYearAtCheck": 2015,
++      "editionNote": "The catalog row has no DOI; OpenAlex gives this DOI for the same title, year and first author.",
++      "citation": "Laurent Chuat, Paweł Szałachowski, Adrian Perrig, Ben Laurie, Eran Messeri. Efficient Gossip Protocols for Verifying the Consistency of Certificate Logs. 2015 IEEE Conference on Communications and Network Security (CNS), 2015, pp. 415-423.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/cns.2015.7346853"
++    },
++    {
++      "doi": "10.1109/sffcs.1999.814584",
++      "title": "Verifiable Random Functions",
++      "authors": [
++        "Silvio Micali",
++        "Michael Rabin",
++        "Salil Vadhan"
++      ],
++      "year": 1999,
++      "publisher": "IEEE",
++      "venue": "40th Annual Symposium on Foundations of Computer Science (FOCS)",
++      "pages": "120-130",
++      "catalogId": "CL23618",
++      "catalogYearAtCheck": 1999,
++      "editionNote": "OpenAlex gives publication_year 2003 (the proceedings' online date) for the 40th FOCS proceedings; the DOI and the catalog give the conference year 1999. Title and first author match the catalog row.",
++      "citation": "Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sffcs.1999.814584"
++    },
++    {
++      "doi": "10.14722/ndss.2015.23211",
++      "title": "NSEC5: Provably Preventing DNSSEC Zone Enumeration",
++      "authors": [
++        "Sharon Goldberg",
++        "Moni Naor",
++        "Dimitrios Papadopoulos",
++        "Leonid Reyzin",
++        "Sachin Vasant",
++        "Asaf Ziv"
++      ],
++      "year": 2015,
++      "publisher": "Internet Society",
++      "venue": "Network and Distributed System Security Symposium (NDSS)",
++      "catalogId": "CL9755",
++      "catalogYearAtCheck": 2014,
++      "editionNote": "Cites the NDSS 2015 publication. The catalog year 2014 is the IACR ePrint preprint; the note keeps to the preprint abstract that OpenAlex holds, as the NDSS record's abstract is cut short.",
++      "citation": "Sharon Goldberg, Moni Naor, Dimitrios Papadopoulos, Leonid Reyzin, Sachin Vasant, Asaf Ziv. NSEC5: Provably Preventing DNSSEC Zone Enumeration. Network and Distributed System Security Symposium (NDSS), 2015.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2015.23211"
++    },
++    {
++      "doi": "10.14722/ndss.2023.24545",
++      "title": "Parakeet: Practical Key Transparency for End-to-End Encrypted Messaging",
++      "authors": [
++        "Harjasleen Malvai",
++        "Lefteris Kokoris-Kogias",
++        "Alberto Sonnino",
++        "Esha Ghosh",
++        "Ercan Ozturk",
++        "Kevin Lewi",
++        "Sean Lawlor"
++      ],
++      "year": 2023,
++      "publisher": "Internet Society",
++      "venue": "Network and Distributed System Security Symposium (NDSS)",
++      "catalogId": "CL315",
++      "catalogYearAtCheck": 2023,
++      "editionNote": "The catalog row has no DOI; OpenAlex gives this DOI for the same title, year and first author.",
++      "citation": "Harjasleen Malvai, Lefteris Kokoris-Kogias, Alberto Sonnino, Esha Ghosh, Ercan Ozturk, Kevin Lewi, Sean Lawlor. Parakeet: Practical Key Transparency for End-to-End Encrypted Messaging. Network and Distributed System Security Symposium (NDSS), 2023.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2023.24545"
+     }
+   ]
+ }
+diff --git a/e2e/claims-baseline.json b/e2e/claims-baseline.json
+index 764fca5..b57467f 100644
+--- a/e2e/claims-baseline.json
++++ b/e2e/claims-baseline.json
+@@ -1,8 +1,8 @@
+ {
+-  "capturedFrom": "main @ b54d2a751619 (desktop idle view; the candidate without its bibliography exactly matches the published 6e45806e572b revision after normalization)",
+-  "capturedAt": "2026-12-21",
+-  "sha256": "7d2d84bca72d3032f168158effe94a0d4542fc2110870e75729ea3788efb1a6f",
+-  "length": 12332,
+-  "textContentLength": 17839,
++  "capturedFrom": "the Further reading papers commit (desktop idle view, 1280x720 dark; whole page with the eight-entry Further reading and the Related demos block; measured with the spec's own normalization, which reproduces the previous value exactly at 9c3fa18)",
++  "capturedAt": "2026-12-23",
++  "sha256": "4991178daa90e022c76db9a69b28568cdeeee1d1ff62775e41ddacf8754a3772",
++  "length": 15270,
++  "textContentLength": 21262,
+   "textContentNote": "textContent hash varies per load (random values of fixed length); its length is pinned instead"
+ }
+diff --git a/index.html b/index.html
+index e72a562..52aa7f1 100644
+--- a/index.html
++++ b/index.html
+@@ -156,16 +156,37 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li role="listitem"><strong>Key-transparency construction.</strong> Melissa Chase, Apoorvaa Deshpande, Esha Ghosh, Harjasleen Malvai. SEEMless: Secure End-to-End Encrypted Messaging with less Trust. Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security, 2019, pp. 1639-1656. <a href="https://doi.org/10.1145/3319535.3363202" target="_blank" rel="noopener noreferrer">doi:10.1145/3319535.3363202</a>. Published construction reference for a directory that supports consistent key lookup.</li>
+-      <li role="listitem"><strong>User understanding of transparency.</strong> Konstantin Fischer, Markus Keil, Annalina Buckmann, M. Angela Sasse. &quot;If You Want to Encrypt It Really, Really Hardcore...&quot;: User Perceptions of Key Transparency in WhatsApp. Proceedings on Privacy Enhancing Technologies, 2025, pp. 1039-1054. <a href="https://doi.org/10.56553/popets-2025-0170" target="_blank" rel="noopener noreferrer">doi:10.56553/popets-2025-0170</a>. The empirical paper on how users interpret key-transparency assurances.</li>
+-      <li role="listitem"><strong>Append-only log reference.</strong> B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013. <a href="https://doi.org/10.17487/RFC6962" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6962</a>. The original Certificate Transparency protocol reference for the Merkle-log comparison.</li>
++      <li><strong>Fake-key attacks on messaging key servers.</strong> Tarun Kumar Yadav, Devashish Gosain, Amir Herzberg, Daniel Zappala, Kent E. Seamons. Automatic Detection of Fake Key Attacks in Secure Messaging. Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security, 2022, pp. 3019-3032. <a href="https://doi.org/10.1145/3548606.3560588" target="_blank" rel="noopener noreferrer">doi:10.1145/3548606.3560588</a>. Shows that a malicious or hacked messaging server can hand out fake public keys for man-in-the-middle or impersonation attacks, implements those attacks, and compares automatic client-auditing and key-monitoring defenses: the attack of Exhibit 1 and the kind of check Exhibit 5 runs.</li>
++      <li><strong>Append-only log reference.</strong> B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013. <a href="https://doi.org/10.17487/RFC6962" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6962</a>. The original Certificate Transparency protocol reference for the Merkle-log comparison.</li>
++      <li><strong>Gossip to detect split log views.</strong> Laurent Chuat, Paweł Szałachowski, Adrian Perrig, Ben Laurie, Eran Messeri. Efficient Gossip Protocols for Verifying the Consistency of Certificate Logs. 2015 IEEE Conference on Communications and Network Security (CNS), 2015, pp. 415-423. <a href="https://doi.org/10.1109/cns.2015.7346853" target="_blank" rel="noopener noreferrer">doi:10.1109/cns.2015.7346853</a>. Proposes gossip protocols with which clients detect a Certificate Transparency log that behaves inconsistently, the role layer 4 of Exhibit 2 plays when Alice and Carol compare their signed heads.</li>
++      <li><strong>Original VRF paper.</strong> Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. <a href="https://doi.org/10.1109/sffcs.1999.814584" target="_blank" rel="noopener noreferrer">doi:10.1109/sffcs.1999.814584</a>. Defines the verifiable random function, whose keyholder can prove that one output is correct while the outputs at other inputs stay unpredictable; Exhibit 4 publishes such an output as the label for a username.</li>
++      <li><strong>Zone enumeration and a keyed-hash defense.</strong> Sharon Goldberg, Moni Naor, Dimitrios Papadopoulos, Leonid Reyzin, Sachin Vasant, Asaf Ziv. NSEC5: Provably Preventing DNSSEC Zone Enumeration. Network and Distributed System Security Symposium (NDSS), 2015. <a href="https://doi.org/10.14722/ndss.2015.23211" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2015.23211</a>. Explains how a few online DNSSEC queries followed by an offline dictionary attack reveal which names a zone holds, and replaces the NSEC3 hash with an RSA-based keyed hash: the offline-enumeration problem that Exhibit 4&#39;s VRF labels address.</li>
++      <li><strong>Key-transparency construction.</strong> Melissa Chase, Apoorvaa Deshpande, Esha Ghosh, Harjasleen Malvai. SEEMless: Secure End-to-End Encrypted Messaging with less Trust. Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security, 2019, pp. 1639-1656. <a href="https://doi.org/10.1145/3319535.3363202" target="_blank" rel="noopener noreferrer">doi:10.1145/3319535.3363202</a>. Published construction reference for a directory that supports consistent key lookup.</li>
++      <li><strong>Production key-transparency design.</strong> Harjasleen Malvai, Lefteris Kokoris-Kogias, Alberto Sonnino, Esha Ghosh, Ercan Ozturk, Kevin Lewi, Sean Lawlor. Parakeet: Practical Key Transparency for End-to-End Encrypted Messaging. Network and Distributed System Security Symposium (NDSS), 2023. <a href="https://doi.org/10.14722/ndss.2023.24545" target="_blank" rel="noopener noreferrer">doi:10.14722/ndss.2023.24545</a>. Describes a production-grade key-transparency system: a privacy-preserving commitment to the username-to-key store, a consensusless protocol that distributes consistent commitments to users, and compaction for a log that keeps growing; the page&#39;s scope notes compare its read protocol with this classroom directory.</li>
++      <li><strong>User understanding of transparency.</strong> Konstantin Fischer, Markus Keil, Annalina Buckmann, M. Angela Sasse. &quot;If You Want to Encrypt It Really, Really Hardcore...&quot;: User Perceptions of Key Transparency in WhatsApp. Proceedings on Privacy Enhancing Technologies, 2025, pp. 1039-1054. <a href="https://doi.org/10.56553/popets-2025-0170" target="_blank" rel="noopener noreferrer">doi:10.56553/popets-2025-0170</a>. The empirical paper on how users interpret key-transparency assurances.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-proofs/">Merkle Proofs</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-vrf-gate/">VRF Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">PKI Chain</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">X3DH Wire</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">Merkle Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-mls-group/">MLS Group</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++
+ <footer class="scripture-footer">
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index f52ab60..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,39 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction references and implementation specifications for the protocols used in this lab.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 73d4c9a..f0d4d66 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,44 @@
+ [
++  {
++    "label": "Fake-key attacks on messaging key servers",
++    "citation": "Tarun Kumar Yadav, Devashish Gosain, Amir Herzberg, Daniel Zappala, Kent E. Seamons. Automatic Detection of Fake Key Attacks in Secure Messaging. Proceedings of the 2022 ACM SIGSAC Conference on Computer and Communications Security, 2022, pp. 3019-3032.",
++    "doi": "10.1145/3548606.3560588",
++    "catalogId": "ARX-2210.09940v1",
++    "checkedUtc": "2026-12-23",
++    "note": "Shows that a malicious or hacked messaging server can hand out fake public keys for man-in-the-middle or impersonation attacks, implements those attacks, and compares automatic client-auditing and key-monitoring defenses: the attack of Exhibit 1 and the kind of check Exhibit 5 runs."
++  },
++  {
++    "doi": "10.17487/RFC6962",
++    "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013.",
++    "catalogId": "CL30825",
++    "checkedUtc": "2026-12-21",
++    "label": "Append-only log reference",
++    "note": "The original Certificate Transparency protocol reference for the Merkle-log comparison."
++  },
++  {
++    "label": "Gossip to detect split log views",
++    "citation": "Laurent Chuat, Paweł Szałachowski, Adrian Perrig, Ben Laurie, Eran Messeri. Efficient Gossip Protocols for Verifying the Consistency of Certificate Logs. 2015 IEEE Conference on Communications and Network Security (CNS), 2015, pp. 415-423.",
++    "doi": "10.1109/cns.2015.7346853",
++    "catalogId": "CL31576",
++    "checkedUtc": "2026-12-23",
++    "note": "Proposes gossip protocols with which clients detect a Certificate Transparency log that behaves inconsistently, the role layer 4 of Exhibit 2 plays when Alice and Carol compare their signed heads."
++  },
++  {
++    "label": "Original VRF paper",
++    "citation": "Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130.",
++    "doi": "10.1109/sffcs.1999.814584",
++    "catalogId": "CL23618",
++    "checkedUtc": "2026-12-23",
++    "note": "Defines the verifiable random function, whose keyholder can prove that one output is correct while the outputs at other inputs stay unpredictable; Exhibit 4 publishes such an output as the label for a username."
++  },
++  {
++    "label": "Zone enumeration and a keyed-hash defense",
++    "citation": "Sharon Goldberg, Moni Naor, Dimitrios Papadopoulos, Leonid Reyzin, Sachin Vasant, Asaf Ziv. NSEC5: Provably Preventing DNSSEC Zone Enumeration. Network and Distributed System Security Symposium (NDSS), 2015.",
++    "doi": "10.14722/ndss.2015.23211",
++    "catalogId": "CL9755",
++    "checkedUtc": "2026-12-23",
++    "note": "Explains how a few online DNSSEC queries followed by an offline dictionary attack reveal which names a zone holds, and replaces the NSEC3 hash with an RSA-based keyed hash: the offline-enumeration problem that Exhibit 4's VRF labels address."
++  },
+   {
+     "doi": "10.1145/3319535.3363202",
+     "citation": "Melissa Chase, Apoorvaa Deshpande, Esha Ghosh, Harjasleen Malvai. SEEMless: Secure End-to-End Encrypted Messaging with less Trust. Proceedings of the 2019 ACM SIGSAC Conference on Computer and Communications Security, 2019, pp. 1639-1656.",
+@@ -7,6 +47,14 @@
+     "label": "Key-transparency construction",
+     "note": "Published construction reference for a directory that supports consistent key lookup."
+   },
++  {
++    "label": "Production key-transparency design",
++    "citation": "Harjasleen Malvai, Lefteris Kokoris-Kogias, Alberto Sonnino, Esha Ghosh, Ercan Ozturk, Kevin Lewi, Sean Lawlor. Parakeet: Practical Key Transparency for End-to-End Encrypted Messaging. Network and Distributed System Security Symposium (NDSS), 2023.",
++    "doi": "10.14722/ndss.2023.24545",
++    "catalogId": "CL315",
++    "checkedUtc": "2026-12-23",
++    "note": "Describes a production-grade key-transparency system: a privacy-preserving commitment to the username-to-key store, a consensusless protocol that distributes consistent commitments to users, and compaction for a log that keeps growing; the page's scope notes compare its read protocol with this classroom directory."
++  },
+   {
+     "doi": "10.56553/popets-2025-0170",
+     "citation": "Konstantin Fischer, Markus Keil, Annalina Buckmann, M. Angela Sasse. \"If You Want to Encrypt It Really, Really Hardcore...\": User Perceptions of Key Transparency in WhatsApp. Proceedings on Privacy Enhancing Technologies, 2025, pp. 1039-1054.",
+@@ -14,13 +62,5 @@
+     "checkedUtc": "2026-12-21",
+     "label": "User understanding of transparency",
+     "note": "The empirical paper on how users interpret key-transparency assurances."
+-  },
+-  {
+-    "doi": "10.17487/RFC6962",
+-    "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013.",
+-    "catalogId": "CL30825",
+-    "checkedUtc": "2026-12-21",
+-    "label": "Append-only log reference",
+-    "note": "The original Certificate Transparency protocol reference for the Merkle-log comparison."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..714e430
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,8 @@
++[
++  { "id": "merkle-proofs", "title": "Merkle Proofs" },
++  { "id": "vrf-gate", "title": "VRF Gate" },
++  { "id": "pki-chain", "title": "PKI Chain" },
++  { "id": "x3dh-wire", "title": "X3DH Wire" },
++  { "id": "merkle-vault", "title": "Merkle Vault" },
++  { "id": "mls-group", "title": "MLS Group" }
++]
+-- 
+2.43.0
+
+
+From 53df9a8c3c4facab71ca09920884a44c61167a0f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:23:45 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: the hero stays as it was. A new exhibit strip follows it: a jump
+menu (nav.exhibit-strip, aria-label "Exhibits") of links 01 to 05 to the
+five exhibits by their own short names (The lie, The defense,
+Consistency proofs, Label privacy, Monitoring), each to the exhibit's
+existing heading id (attack-h, ladder-h, stepper-h, vrf-h, monitor-h).
+Numbers are aria-hidden. One row of five cells on a desktop, two
+columns on a phone with the odd last cell across the row; cell lines in
+--control-border. The new src/ui/strip.ts, mounted after the exhibits,
+marks the exhibit being read with aria-current, underlined in the
+lab's --accent-text. The headings get scroll-margin-top so a jump lands
+the card just under the sticky top bar. The lab has no Challenge, so no
+callout and no Challenge cell. The "What is key transparency?" primer
+stays as the opening card of <main>, and the scope card stays at its end.
+
+Bottom: Further reading, Related demos and the scripture footer move
+inside #app, after <main>, so they take the exhibits' column (#app
+carries the width rule). The old #further-reading and footer rules are
+replaced by the standard ones, restated under #app where the lab's
+#app link, paragraph and heading rules would otherwise win; link and
+accent colours use --accent-text. #exhibits drops its bottom padding,
+which only spaced the old footer. Nothing else sat in the old footer.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests: e2e/claims-baseline.json (claims.spec.ts "(e) lab outputs are
+unchanged" hashes the whole page's text) is re-captured, because the
+strip adds its five labels to the page text: sha256 28590c36...,
+textContentLength 21341, measured the same way as in the previous
+commit. No other test names the footer, Further reading, related demos,
+a strip or nav; gate.ts counts 7 #exhibits .panel cards, and the strip
+sits outside <main>, so that count holds.
+
+Checks: npm run reading:check, npm run build, npm test (64 passed) and
+align.cjs (ok at 1280 and 380 px).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/claims-baseline.json |   8 +--
+ index.html               |  19 +++++--
+ src/main.ts              |   2 +
+ src/styles.css           | 107 +++++++++++++++++++++++++++++++--------
+ src/ui/strip.ts          |  31 ++++++++++++
+ 5 files changed, 137 insertions(+), 30 deletions(-)
+ create mode 100644 src/ui/strip.ts
+
+diff --git a/e2e/claims-baseline.json b/e2e/claims-baseline.json
+index b57467f..21af21a 100644
+--- a/e2e/claims-baseline.json
++++ b/e2e/claims-baseline.json
+@@ -1,8 +1,8 @@
+ {
+-  "capturedFrom": "the Further reading papers commit (desktop idle view, 1280x720 dark; whole page with the eight-entry Further reading and the Related demos block; measured with the spec's own normalization, which reproduces the previous value exactly at 9c3fa18)",
++  "capturedFrom": "the shared-layout commit (desktop idle view, 1280x720 dark; whole page with the exhibit strip, the eight-entry Further reading, Related demos and the verse; measured with the spec's own normalization, which reproduces the 2026-12-21 value exactly at 9c3fa18)",
+   "capturedAt": "2026-12-23",
+-  "sha256": "4991178daa90e022c76db9a69b28568cdeeee1d1ff62775e41ddacf8754a3772",
+-  "length": 15270,
+-  "textContentLength": 21262,
++  "sha256": "28590c36cf0f9b08be05c9908e690b1ecbfb8ca074070cf717c9cc284f0956e2",
++  "length": 15349,
++  "textContentLength": 21341,
+   "textContentNote": "textContent hash varies per load (random values of fixed length); its length is pinned instead"
+ }
+diff --git a/index.html b/index.html
+index 52aa7f1..ad58ad3 100644
+--- a/index.html
++++ b/index.html
+@@ -150,9 +150,17 @@
+           <p class="cl-hero-why-text">When a messenger gets a contact’s public key from a directory, it needs evidence that the key belongs to that contact. A dishonest directory can give different keys to different clients. Key transparency adds ways to check those answers. Detecting inconsistent views depends on which signed history clients can compare.</p>
+         </aside>
+       </header>
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#attack-h"><span class="exhibit-strip-num" aria-hidden="true">01</span> The lie</a></li>
++          <li><a class="exhibit-strip-item" href="#ladder-h"><span class="exhibit-strip-num" aria-hidden="true">02</span> The defense</a></li>
++          <li><a class="exhibit-strip-item" href="#stepper-h"><span class="exhibit-strip-num" aria-hidden="true">03</span> Consistency proofs</a></li>
++          <li><a class="exhibit-strip-item" href="#vrf-h"><span class="exhibit-strip-num" aria-hidden="true">04</span> Label privacy</a></li>
++          <li><a class="exhibit-strip-item" href="#monitor-h"><span class="exhibit-strip-num" aria-hidden="true">05</span> Monitoring</a></li>
++        </ol>
++      </nav>
+       <main id="exhibits"></main>
+-    </div>
+-    <!-- BEGIN GENERATED FURTHER READING -->
++      <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+@@ -187,9 +195,10 @@
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+-<footer class="scripture-footer">
+-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-    </footer>
++      <footer class="scripture-footer">
++        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++      </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index 10fa87b..03cd898 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -7,6 +7,7 @@ import { mountStepper } from './ui/stepper';
+ import { mountVrf } from './ui/vrf';
+ import { mountMonitor } from './ui/monitor';
+ import { mountScope } from './ui/scope';
++import { mountExhibitStrip } from './ui/strip';
+ 
+ async function boot(): Promise<void> {
+   await initState();
+@@ -18,6 +19,7 @@ async function boot(): Promise<void> {
+   mountVrf(mount);
+   mountMonitor(mount);
+   mountScope(mount);
++  mountExhibitStrip();
+ }
+ 
+ void boot();
+diff --git a/src/styles.css b/src/styles.css
+index 654304d..6c29f98 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -110,7 +110,7 @@ body {
+ @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-main{flex-basis:auto;min-width:0;}.cl-hero-why{flex-basis:auto;width:100%;}}
+ 
+ /* ---- Panels ---- */
+-#exhibits { display: flex; flex-direction: column; gap: 1.4rem; padding-bottom: 2.5rem; }
++#exhibits { display: flex; flex-direction: column; gap: 1.4rem; }
+ .panel {
+   background-color: var(--surface);
+   border: 1px solid var(--border);
+@@ -508,29 +508,94 @@ fieldset.layers legend { font-size: 0.78rem; font-weight: 600; color: var(--text
+   border: 0;
+ }
+ 
+-/* ---- Scripture footer ---- */
+-.scripture-footer {
+-  border-top: 1px solid var(--border);
+-  margin-top: 2.5rem;
+-  padding: 1.1rem clamp(1rem, 3vw, 2rem) 1.6rem;
+-  color: var(--text-dim);
+-  font-size: 0.9rem;
+-  text-align: center;
++/* ---- Exhibit strip: the jump menu under the hero (shared layout) ----
++   --strip-line is the cell boundary: --control-border reaches 3:1 against the
++   page background and against a cell, hovered or not. Each cell draws its own
++   top and left line; the list draws the right and bottom edge, so every cell
++   keeps a 3:1 edge. The strip sits inside #app, so the link colour, underline
++   and focus ring are restated under #app to win over `#app a`. */
++.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
++.exhibit-strip > ol > li { display: flex; }
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; border-radius: 0; }
++#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent-text); }
++.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent-text); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++/* A strip link lands its exhibit's heading here: the sticky top bar plus the
++   card's own top padding stay clear above it. */
++#exhibits .panel > h2[id] { scroll-margin-top: 6rem; }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ---- The end of the page: Further reading, Related demos, the verse ----
++   All three sit in #app after <main>, so they share the exhibits' column. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--surface);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; }
+-#further-reading li + li { margin-top: 0.9rem; }
+-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
++#app #further-reading h2,
++#app .related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#app #further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++#app .related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent-text);
++  text-decoration: none;
++}
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible { border-color: var(--accent-text); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++#app .scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+diff --git a/src/ui/strip.ts b/src/ui/strip.ts
+new file mode 100644
+index 0000000..932d9a2
+--- /dev/null
++++ b/src/ui/strip.ts
+@@ -0,0 +1,31 @@
++/**
++ * The exhibit strip under the hero is a jump menu: one in-page link per exhibit,
++ * each to that exhibit's heading. This marks the link of the exhibit being read
++ * with aria-current="true": the exhibit whose heading most recently passed a line
++ * just under the sticky top bar, where a strip link lands it (scroll-margin-top in
++ * styles.css). Mounted after the exhibits, because their headings are the targets.
++ */
++export function mountExhibitStrip(root: ParentNode = document): void {
++  const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item[href^="#"]'));
++  if (links.length === 0) return;
++
++  const update = (): void => {
++    const bar = document.querySelector('.cl-topbar');
++    const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 56;
++    let current: HTMLAnchorElement | null = null;
++    for (const link of links) {
++      const target = document.getElementById(link.hash.slice(1));
++      if (target && target.getBoundingClientRect().top <= line) current = link;
++    }
++    for (const link of links) {
++      if (link === current) link.setAttribute('aria-current', 'true');
++      else link.removeAttribute('aria-current');
++    }
++  };
++
++  // Browsers fire scroll at most once per frame, so update needs no throttle.
++  window.addEventListener('scroll', update, { passive: true });
++  window.addEventListener('resize', update);
++  window.addEventListener('hashchange', update);
++  update();
++}
+-- 
+2.43.0
+

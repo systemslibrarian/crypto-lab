@@ -1,0 +1,976 @@
+From 8510443081face1b59e3b65f8fa885bd4fd03a58 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 05:11:33 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each DOI checked against OpenAlex: title, year, authors):
+- 10.1145/2508859.2516657 (CL9729) Dyer, Coull, Ristenpart, Shrimpton,
+  CCS 2013: the original format-transforming encryption paper, the
+  construction this lab rebuilds and the DPI adversary of section 4.
+- 10.1145/2976749.2978390 (CL394) Bellare, Hoang, Tessaro, CCS 2016:
+  message-recovery attacks on FF1 and FF3 over small domains, the risk
+  behind the lab's 10^6 minimum language slice.
+- 10.1145/2810103.2813715 (CL11739) Wang, Dyer, Akella, Ristenpart,
+  Shrimpton, CCS 2015: DPI attacks that detect FTE and other Tor
+  obfuscators on real traffic, the limitation "Format membership is not
+  realistic traffic".
+- 10.1007/3-540-44448-3_41 (CL615) Bellare, Namprempre, ASIACRYPT 2000:
+  generic composition of encryption and a MAC, the background to the
+  encrypt-then-MAC mode that refuses the Challenge's substituted
+  strings. OpenAlex has no abstract for it, so the note keeps to the
+  title and to what the lab shows.
+
+No entry removed; the FIPS 197, RFC 5869, RFC 7748 and SP 800-38G
+entries are kept unchanged. docs/doi-verification.json has a record for
+each new DOI with an OpenAlex metadata source, and its scope sentence
+names the new papers.
+
+Reading format: scripts/reading-sync.mjs is now the byte-identical
+standard copy, which adds the standard intro sentence and writes
+Related demos from the new src/related.json: Format Ward (the README's
+only related lab, kept first), Honey Encryption, Stego Suite, Covert
+Channel Studio and MAC Race. The README's hand-written Related Demos
+section is now that generated block after Further reading, and
+index.html has the block right after Further reading. styles/main.css
+gains rules for the block so its links keep a 9.7:1 text colour and a
+visible boundary. npm run reading:write regenerated both blocks.
+
+Tests run: npm run reading:check; npm test (11 Python, 179 Vitest);
+npm run build; e2e/challenge.spec.ts (16 passed) and e2e/a11y.spec.ts
+(2 passed) through labrun. No test changed.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 29 +++++++++-----
+ docs/doi-verification.json | 72 ++++++++++++++++++++++++++++++++-
+ index.html                 | 22 +++++++++-
+ scripts/reading-sync.mjs   | 82 ++++++++++++++++++++++++++++----------
+ src/reading.json           | 32 +++++++++++++++
+ src/related.json           |  7 ++++
+ styles/main.css            | 20 ++++++++++
+ 7 files changed, 230 insertions(+), 34 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 7163084..6d67cdc 100644
+--- a/README.md
++++ b/README.md
+@@ -457,17 +457,6 @@ build-time secret; opening `dist/index.html` through any static server is enough
+ 
+ ---
+ 
+-## Related Demos
+-
+-- **[Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/)** — the same FF1,
+-  approached from the format-**preserving** end. There the domain is the format itself: 16 digits
+-  go in and 16 digits come out. Here the domain is `|L ∩ Sigma^n|`, the number of strings of
+-  length `n` a regular expression accepts, and the format is recovered by unranking. Same cipher,
+-  one more layer of combinatorics. Reading the two together is the clearest way to see what
+-  rank-then-encipher actually generalises.
+-
+----
+-
+ ## Build & Verify
+ 
+ `npm test` first runs the **11 checks of the Python kit** in `python/tests/test_kit.py` (about 10 seconds),
+@@ -628,11 +617,29 @@ Measured on the development container; your numbers will differ, but the shape w
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Original format-transforming encryption paper.** Kevin P. Dyer, Scott E. Coull, Thomas Ristenpart, Thomas Shrimpton. Protocol Misidentification Made Easy with Format-Transforming Encryption. ACM Conference on Computer and Communications Security (CCS), 2013. [doi:10.1145/2508859.2516657](https://doi.org/10.1145/2508859.2516657). Introduces FTE, symmetric encryption whose ciphertext is transformed into a format of the user's choosing, builds a record layer on it that made every DPI system the authors evaluated mislabel the traffic, and runs it through Tor past the Great Firewall of China: the construction this lab rebuilds, and the DPI adversary that the classifier of section 4 stands in for.
+ - **AES component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The defining AES construction specification for the component named in the lab.
+ - **HKDF component.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand key-derivation specification.
+ - **X25519 component.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The curve and function specification for the X25519 key-agreement component.
+ - **FF1 format-preserving layer.** Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption. NIST SP 800-38G, updated final, 2016. [doi:10.6028/NIST.SP.800-38G](https://doi.org/10.6028/NIST.SP.800-38G). Defines FF1, used to encipher ranked values inside the regex-language slice. The lab separately specifies regex ranking, length/domain restrictions and cycle walking; this citation identifies the 2016 updated-final specification.
++- **Message-recovery attack on FF1 over small domains.** Mihir Bellare, Viet Tung Hoang, Stefano Tessaro. Message-Recovery Attacks on Feistel-Based Format Preserving Encryption. ACM Conference on Computer and Communications Security (CCS), 2016. [doi:10.1145/2976749.2978390](https://doi.org/10.1145/2976749.2978390). Recovers a target message from FF1 and FF3 ciphertexts when the message space is small (a 4-bit message from 2^25 FF1 examples, with only three messages per tweak), and notes that more Feistel rounds would put the attacks out of reach: the small-domain risk the lab names when it refuses to encipher into a language slice of fewer than 10^6 strings.
++- **Detecting FTE on the wire.** Liang Wang, Kevin P. Dyer, Aditya Akella, Thomas Ristenpart, Thomas Shrimpton. Seeing through Network-Protocol Obfuscation. ACM Conference on Computer and Communications Security (CCS), 2015. [doi:10.1145/2810103.2813715](https://doi.org/10.1145/2810103.2813715). Measures, on real network traffic, how well DPI detects the protocol obfuscators distributed with Tor, builds new attacks against five of them, FTE among them, and concludes that a determined censor could detect all five with false-positive rates low enough for many censorship settings: the limitation “Format membership is not realistic traffic” in section 7, tested against real captures.
++- **Generic composition of encryption and a MAC.** Mihir Bellare, Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology – ASIACRYPT 2000, Springer, 2000. [doi:10.1007/3-540-44448-3_41](https://doi.org/10.1007/3-540-44448-3_41). Relates the notions of authenticated encryption and analyses the generic composition paradigm, the ways of building it from an encryption scheme and a MAC: the background to the encrypt-then-MAC mode of section 8, which refuses the substituted strings that the unauthenticated mode opens in section 7 and in the Challenge.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Format Ward](https://systemslibrarian.github.io/crypto-lab-format-ward/)
++- [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/)
++- [Stego Suite](https://systemslibrarian.github.io/crypto-lab-stego-suite/)
++- [Covert Channel Studio](https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/)
++- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index a923334..2d6a393 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -1,6 +1,6 @@
+ {
+   "checkedUtc": "2026-12-22T03:55:49.919394+00:00",
+-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
++  "scope": "Bibliographic DOI, author and edition checks for defining constructions, secure-implementation standards, and the format-transforming encryption, FF1 small-domain, FTE detection and generic-composition research papers added to Further reading on 2026-12-23. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+   "records": [
+     {
+       "catalogId": "CL11485",
+@@ -75,6 +75,76 @@
+       "editionNote": "The March 2016 recommendation was updated on 4 August 2016; this reading links the updated final landing page. The earlier March-only landing page is marked withdrawn/superseded. Version-specific implementation context only, not a new deployment recommendation.",
+       "catalogRowAtCheck": 35041,
+       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
++    },
++    {
++      "doi": "10.1145/2508859.2516657",
++      "title": "Protocol Misidentification Made Easy with Format-Transforming Encryption",
++      "authors": [
++        "Kevin P. Dyer",
++        "Scott E. Coull",
++        "Thomas Ristenpart",
++        "Thomas Shrimpton"
++      ],
++      "year": 2013,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2013), pp. 61–72",
++      "citation": "Kevin P. Dyer, Scott E. Coull, Thomas Ristenpart, Thomas Shrimpton. Protocol Misidentification Made Easy with Format-Transforming Encryption. ACM Conference on Computer and Communications Security (CCS), 2013.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2508859.2516657",
++      "catalogId": "CL9729",
++      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row (OpenAlex writes the title in lower case). The row gives 2012, the year of the IACR ePrint posting (2012/494); OpenAlex gives 2013 for this DOI, the year of the CCS proceedings, which the citation uses.",
++      "noteBasis": "Note checked against the OpenAlex abstract.",
++      "checkedUtc": "2026-12-23T04:35:36Z"
++    },
++    {
++      "doi": "10.1145/2976749.2978390",
++      "title": "Message-Recovery Attacks on Feistel-Based Format Preserving Encryption",
++      "authors": [
++        "Mihir Bellare",
++        "Viet Tung Hoang",
++        "Stefano Tessaro"
++      ],
++      "year": 2016,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2016), pp. 444–455",
++      "citation": "Mihir Bellare, Viet Tung Hoang, Stefano Tessaro. Message-Recovery Attacks on Feistel-Based Format Preserving Encryption. ACM Conference on Computer and Communications Security (CCS), 2016.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978390",
++      "catalogId": "CL394",
++      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row.",
++      "noteBasis": "Note checked against the OpenAlex abstract.",
++      "checkedUtc": "2026-12-23T04:35:36Z"
++    },
++    {
++      "doi": "10.1145/2810103.2813715",
++      "title": "Seeing through Network-Protocol Obfuscation",
++      "authors": [
++        "Liang Wang",
++        "Kevin P. Dyer",
++        "Aditya Akella",
++        "Thomas Ristenpart",
++        "Thomas Shrimpton"
++      ],
++      "year": 2015,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), pp. 57–69",
++      "citation": "Liang Wang, Kevin P. Dyer, Aditya Akella, Thomas Ristenpart, Thomas Shrimpton. Seeing through Network-Protocol Obfuscation. ACM Conference on Computer and Communications Security (CCS), 2015.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813715",
++      "catalogId": "CL11739",
++      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row.",
++      "noteBasis": "Note checked against the OpenAlex abstract.",
++      "checkedUtc": "2026-12-23T04:35:36Z"
++    },
++    {
++      "doi": "10.1007/3-540-44448-3_41",
++      "title": "Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm",
++      "authors": [
++        "Mihir Bellare",
++        "Chanathip Namprempre"
++      ],
++      "year": 2000,
++      "venue": "Advances in Cryptology – ASIACRYPT 2000, Lecture Notes in Computer Science, Springer, pp. 531–545",
++      "citation": "Mihir Bellare, Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology – ASIACRYPT 2000, Springer, 2000.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44448-3_41",
++      "catalogId": "CL615",
++      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row (the row writes the title with lower-case 'notions', 'analysis', 'generic composition paradigm').",
++      "noteBasis": "OpenAlex holds no abstract for this DOI or for the Journal of Cryptology version; the note keeps to what the title states and to what this lab's own exhibits show.",
++      "checkedUtc": "2026-12-23T04:35:36Z"
+     }
+   ],
+   "catalogSelection": {
+diff --git a/index.html b/index.html
+index b714f6d..d49f7ce 100644
+--- a/index.html
++++ b/index.html
+@@ -185,16 +185,34 @@
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Original format-transforming encryption paper.</strong> Kevin P. Dyer, Scott E. Coull, Thomas Ristenpart, Thomas Shrimpton. Protocol Misidentification Made Easy with Format-Transforming Encryption. ACM Conference on Computer and Communications Security (CCS), 2013. <a href="https://doi.org/10.1145/2508859.2516657" target="_blank" rel="noopener noreferrer">doi:10.1145/2508859.2516657</a>. Introduces FTE, symmetric encryption whose ciphertext is transformed into a format of the user&#39;s choosing, builds a record layer on it that made every DPI system the authors evaluated mislabel the traffic, and runs it through Tor past the Great Firewall of China: the construction this lab rebuilds, and the DPI adversary that the classifier of section 4 stands in for.</li>
+       <li><strong>AES component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The defining AES construction specification for the component named in the lab.</li>
+       <li><strong>HKDF component.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The extract-and-expand key-derivation specification.</li>
+       <li><strong>X25519 component.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The curve and function specification for the X25519 key-agreement component.</li>
+       <li><strong>FF1 format-preserving layer.</strong> Morris Dworkin. Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption. NIST SP 800-38G, updated final, 2016. <a href="https://doi.org/10.6028/NIST.SP.800-38G" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38G</a>. Defines FF1, used to encipher ranked values inside the regex-language slice. The lab separately specifies regex ranking, length/domain restrictions and cycle walking; this citation identifies the 2016 updated-final specification.</li>
++      <li><strong>Message-recovery attack on FF1 over small domains.</strong> Mihir Bellare, Viet Tung Hoang, Stefano Tessaro. Message-Recovery Attacks on Feistel-Based Format Preserving Encryption. ACM Conference on Computer and Communications Security (CCS), 2016. <a href="https://doi.org/10.1145/2976749.2978390" target="_blank" rel="noopener noreferrer">doi:10.1145/2976749.2978390</a>. Recovers a target message from FF1 and FF3 ciphertexts when the message space is small (a 4-bit message from 2^25 FF1 examples, with only three messages per tweak), and notes that more Feistel rounds would put the attacks out of reach: the small-domain risk the lab names when it refuses to encipher into a language slice of fewer than 10^6 strings.</li>
++      <li><strong>Detecting FTE on the wire.</strong> Liang Wang, Kevin P. Dyer, Aditya Akella, Thomas Ristenpart, Thomas Shrimpton. Seeing through Network-Protocol Obfuscation. ACM Conference on Computer and Communications Security (CCS), 2015. <a href="https://doi.org/10.1145/2810103.2813715" target="_blank" rel="noopener noreferrer">doi:10.1145/2810103.2813715</a>. Measures, on real network traffic, how well DPI detects the protocol obfuscators distributed with Tor, builds new attacks against five of them, FTE among them, and concludes that a determined censor could detect all five with false-positive rates low enough for many censorship settings: the limitation “Format membership is not realistic traffic” in section 7, tested against real captures.</li>
++      <li><strong>Generic composition of encryption and a MAC.</strong> Mihir Bellare, Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology – ASIACRYPT 2000, Springer, 2000. <a href="https://doi.org/10.1007/3-540-44448-3_41" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-44448-3_41</a>. Relates the notions of authenticated encryption and analyses the generic composition paradigm, the ways of building it from an encryption scheme and a MAC: the background to the encrypt-then-MAC mode of section 8, which refuses the substituted strings that the unauthenticated mode opens in section 7 and in the Challenge.</li>
+     </ul>
+   </section>
+ 
+ <!-- END GENERATED FURTHER READING -->
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-format-ward/">Format Ward</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-honey-encryption/">Honey Encryption</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-stego-suite/">Stego Suite</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-covert-channel-studio/">Covert Channel Studio</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ <script type="module" src="./src/main.ts"></script>
+   </body>
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index bdbda30..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,42 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
+ import { URL } from 'node:url';
+ import process from 'node:process';
+ import console from 'node:console';
+ import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'));
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
+ const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation)) throw new Error(`Missing author byline: ${record.doi}`);
+-  return record.citation;
+-};
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
+ const reference = (r) => {
+   if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason) throw new Error(`Missing official source metadata: ${r.label}`);
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
+   return { url: r.officialSource, label: r.linkLabel };
+ };
+-const markdown = records.map((r) => {
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
+   const link = reference(r);
+-  return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`;
+-}).join('\n');
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
+ const items = records.map((r) => {
+   const link = reference(r);
+-  return `      <li><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
+ }).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction specifications and implementation references for the components named below.</p>
+-    <ul>
++    <p>${escape(intro)}</p>
++    <ul role="list">
+ ${items}
+     </ul>
+   </section>`;
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->';
+-const end = '<!-- END GENERATED FURTHER READING -->';
+-for (const [name, content] of [["README.md", markdown], ['index.html', html]]) {
+-  const file = new URL('../' + name, import.meta.url);
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
+   const before = readFileSync(file, 'utf8');
+-  if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(start) >= before.indexOf(end)) throw new Error(`Invalid reading markers in ${name}`);
+-  const after = before.slice(0, before.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + before.slice(before.indexOf(end) + end.length);
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
+   if (process.argv[2] === 'write') writeFileSync(file, after);
+-  else if (before !== after) throw new Error(`Reading is stale in ${name}; run npm run reading:write`);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.');
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index f2da927..e32e19d 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -1,4 +1,12 @@
+ [
++  {
++    "label": "Original format-transforming encryption paper",
++    "citation": "Kevin P. Dyer, Scott E. Coull, Thomas Ristenpart, Thomas Shrimpton. Protocol Misidentification Made Easy with Format-Transforming Encryption. ACM Conference on Computer and Communications Security (CCS), 2013.",
++    "doi": "10.1145/2508859.2516657",
++    "catalogId": "CL9729",
++    "checkedUtc": "2026-12-23",
++    "note": "Introduces FTE, symmetric encryption whose ciphertext is transformed into a format of the user's choosing, builds a record layer on it that made every DPI system the authors evaluated mislabel the traffic, and runs it through Tor past the Great Firewall of China: the construction this lab rebuilds, and the DPI adversary that the classifier of section 4 stands in for."
++  },
+   {
+     "label": "AES component",
+     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+@@ -30,5 +38,29 @@
+     "catalogId": "CL11475",
+     "checkedUtc": "2026-12-22",
+     "note": "Defines FF1, used to encipher ranked values inside the regex-language slice. The lab separately specifies regex ranking, length/domain restrictions and cycle walking; this citation identifies the 2016 updated-final specification."
++  },
++  {
++    "label": "Message-recovery attack on FF1 over small domains",
++    "citation": "Mihir Bellare, Viet Tung Hoang, Stefano Tessaro. Message-Recovery Attacks on Feistel-Based Format Preserving Encryption. ACM Conference on Computer and Communications Security (CCS), 2016.",
++    "doi": "10.1145/2976749.2978390",
++    "catalogId": "CL394",
++    "checkedUtc": "2026-12-23",
++    "note": "Recovers a target message from FF1 and FF3 ciphertexts when the message space is small (a 4-bit message from 2^25 FF1 examples, with only three messages per tweak), and notes that more Feistel rounds would put the attacks out of reach: the small-domain risk the lab names when it refuses to encipher into a language slice of fewer than 10^6 strings."
++  },
++  {
++    "label": "Detecting FTE on the wire",
++    "citation": "Liang Wang, Kevin P. Dyer, Aditya Akella, Thomas Ristenpart, Thomas Shrimpton. Seeing through Network-Protocol Obfuscation. ACM Conference on Computer and Communications Security (CCS), 2015.",
++    "doi": "10.1145/2810103.2813715",
++    "catalogId": "CL11739",
++    "checkedUtc": "2026-12-23",
++    "note": "Measures, on real network traffic, how well DPI detects the protocol obfuscators distributed with Tor, builds new attacks against five of them, FTE among them, and concludes that a determined censor could detect all five with false-positive rates low enough for many censorship settings: the limitation “Format membership is not realistic traffic” in section 7, tested against real captures."
++  },
++  {
++    "label": "Generic composition of encryption and a MAC",
++    "citation": "Mihir Bellare, Chanathip Namprempre. Authenticated Encryption: Relations among Notions and Analysis of the Generic Composition Paradigm. Advances in Cryptology – ASIACRYPT 2000, Springer, 2000.",
++    "doi": "10.1007/3-540-44448-3_41",
++    "catalogId": "CL615",
++    "checkedUtc": "2026-12-23",
++    "note": "Relates the notions of authenticated encryption and analyses the generic composition paradigm, the ways of building it from an encryption scheme and a MAC: the background to the encrypt-then-MAC mode of section 8, which refuses the substituted strings that the unauthenticated mode opens in section 7 and in the Challenge."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..0e33c53
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "format-ward", "title": "Format Ward" },
++  { "id": "honey-encryption", "title": "Honey Encryption" },
++  { "id": "stego-suite", "title": "Stego Suite" },
++  { "id": "covert-channel-studio", "title": "Covert Channel Studio" },
++  { "id": "mac-race", "title": "MAC Race" }
++]
+diff --git a/styles/main.css b/styles/main.css
+index 9ca0bba..1330b52 100644
+--- a/styles/main.css
++++ b/styles/main.css
+@@ -1286,3 +1286,23 @@ tr.is-skipped th[scope="row"] {
+ #further-reading ul { padding-left: 1.25rem; list-style: disc; }
+ #further-reading li + li { margin-top: 0.9rem; }
+ #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
++
++/* Related demos, generated after Further reading by scripts/reading-sync.mjs (npm run reading:write). */
++.related-demos {
++  box-sizing: border-box;
++  width: calc(100% - 2rem);
++  max-width: 1100px;
++  margin: 0 auto 1.5rem;
++}
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border-strong);
++  border-radius: 999px;
++  color: var(--accent-soft);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent-soft); text-decoration: underline; }
+-- 
+2.43.0
+
+
+From 58e3adee86a8d7fa59b9f89a262e4b5dad0c6365 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 06:58:56 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: the hero now holds the title, the sub-line, the one-sentence
+description and the "Why it matters" box (both moved up from the
+.cl-hero-context row below the encoder, which is removed with its CSS).
+The Challenge callout follows the hero directly, then a new exhibit strip
+(nav.exhibit-strip, aria-label "Exhibits"): a jump menu to the ten
+numbered exhibits, 01 Format to 10 Sources, using the kicker names, and
+11 Challenge. Each exhibit section gets id exhibit-1 to exhibit-10 with a
+scroll margin that clears the top bar; a jump underlines its cell
+(aria-current). Strip lines use --border-strong (4.05:1 on a cell, 3.2
+to 3.4:1 on the backdrop beside it). The Challenge panel is now the last
+child of <main>.
+
+Bottom: <main>, Further reading, Related demos and the scripture footer
+share one .page-column. The footer moved out of the TypeScript template
+into index.html, after the generated Related demos block, with the
+standard markup, so the verse is the last thing on the page. The
+standard CSS for the three end blocks replaces the old rules; the lab
+keeps its heading font, its link colours and the 3:1 pill edge.
+align.cjs: ok at 1280 and 380.
+
+Reading format: unchanged. src/reading.json is the only list and
+scripts/reading-sync.mjs the standard copy; npm run reading:check passes.
+
+Tests: no check changed. e2e/gate.ts: one comment that described the
+landmarks (one nav, a footer as sibling of main) now names the three
+navs and the footer after main. The selectors the specs use
+(.cl-hero + .challenge-callout, #challenge before the footer and
+#further-reading, section.refs, #fix-heading, #beyond-heading) all still
+hold. npm test: Python 11 OK; Vitest timeouts in aead, substitute and
+frag tests under a load average near 40 on 4 cores, which an unchanged
+copy of HEAD shows the same way; template and share tests pass.
+
+Check pass: README exhibit 0 said the encoder sits above the fold on a
+390 x 844 phone; with the hero and the strip above it, it now starts at
+1268 px there, so the sentence says where it is (first viewport at
+1280 x 900, after the hero, callout and strip on a phone).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md          |   9 +--
+ e2e/gate.ts        |   7 +-
+ index.html         |   5 ++
+ src/main.ts        |  11 ++++
+ src/ui/template.ts |  72 +++++++++++---------
+ styles/main.css    | 161 ++++++++++++++++++++++++++-------------------
+ 6 files changed, 157 insertions(+), 108 deletions(-)
+
+diff --git a/README.md b/README.md
+index 6d67cdc..e6a5bf3 100644
+--- a/README.md
++++ b/README.md
+@@ -123,11 +123,12 @@ thing runs client-side with no backend, no storage of key material, and nothing
+ 
+ A tour of the interactive panels, numbered as the page numbers them.
+ 
+-0. **Try it now.** A compact encoder in the first viewport: message, passphrase, one button, and
+-   the resulting phone number in large type with the classifier's verdict beside it. It owns no
++0. **Try it now.** A compact encoder right after the exhibit strip: message, passphrase, one button,
++   and the resulting phone number in large type with the classifier's verdict beside it. It owns no
+    cryptography of its own — it drives the same encode path as panel 3 and mirrors the result, so
+-   the two physically cannot disagree. On a 390 x 844 phone the field, the button and the result
+-   are all above the fold.
++   the two physically cannot disagree. On a 1280 x 900 screen the field, the button and the result
++   are all in the first viewport; on a phone they come after the title, the "Why it matters" box,
++   the Challenge link and the exhibit strip.
+ 
+ 1. **Regex and format.** Four presets plus a free-text pattern box. The automaton, the capacity
+    arithmetic and the count table recompute as you type (180 ms debounce). The stat row reports
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index ce85c65..3f026f5 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -651,9 +651,10 @@ export async function scan(page: Page, label: string): Promise<void> {
+   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
+   // has the shape they catch: a sticky `<header role="banner">` above a
+   // `<div id="app">` holding a `<header class="cl-hero">` with an
+-  // `<aside class="cl-hero-why">` inside it, one `<nav>` in the shared bar, one
+-  // `<main>`, and a `<footer role="contentinfo">` that is a SIBLING of main so
+-  // contentinfo stays a top-level landmark.
++  // `<aside class="cl-hero-why">` inside it, three `<nav>`s (the shared bar,
++  // the exhibit strip and Related demos), one `<main>`, and a scripture
++  // `<footer>` that sits after main, outside it, so contentinfo stays a
++  // top-level landmark.
+   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+   const landmarks = await new AxeBuilder({ page })
+     .withRules([
+diff --git a/index.html b/index.html
+index d49f7ce..c6465b1 100644
+--- a/index.html
++++ b/index.html
+@@ -180,6 +180,7 @@
+     else dedupeBanner();
+   })();
+ </script>
++    <div class="page-column">
+     <div id="app"></div>
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+@@ -213,6 +214,10 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
++    <footer class="scripture-footer">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++    </footer>
++    </div>
+ 
+ <script type="module" src="./src/main.ts"></script>
+   </body>
+diff --git a/src/main.ts b/src/main.ts
+index 888ee94..929fbaf 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -4,6 +4,17 @@ import { mountFteChallenge } from "./student-challenge.ts";
+ const app = document.getElementById("app");
+ if (app) initUI(app);
+ 
++/** The exhibit strip underlines the exhibit a reader last jumped to. */
++const stripLinks = [...document.querySelectorAll<HTMLAnchorElement>(".exhibit-strip a.exhibit-strip-item")];
++const markCurrentExhibit = (): void => {
++  for (const link of stripLinks) {
++    if (link.hash === location.hash) link.setAttribute("aria-current", "true");
++    else link.removeAttribute("aria-current");
++  }
++};
++markCurrentExhibit();
++window.addEventListener("hashchange", markCurrentExhibit);
++
+ const challenge = document.getElementById("challenge");
+ if (challenge) {
+   mountFteChallenge(challenge);
+diff --git a/src/ui/template.ts b/src/ui/template.ts
+index 9061ea3..3d68c8f 100644
+--- a/src/ui/template.ts
++++ b/src/ui/template.ts
+@@ -70,12 +70,41 @@ export function template(): string {
+         <div class="cl-hero-main">
+           <h1 class="cl-hero-title">Format-Transforming Encryption</h1>
+           <p class="cl-hero-sub">FTE · regex-ranked steganography · FF1 (NIST SP 800-38G)</p>
++          <p class="cl-hero-desc">
++            Compile a regular expression to a minimal DFA, count its length-n language exactly, and
++            encipher real AES-CTR ciphertext into that count — so the output is guaranteed to be a
++            member of the language, and a regex classifier watching the wire sees a phone number.
++          </p>
+         </div>
++        <aside class="cl-hero-why" aria-label="Why it matters">
++          <span class="cl-hero-why-label">WHY IT MATTERS</span>
++          <p class="cl-hero-why-text">
++            Censorship systems and DPI middleboxes classify traffic by what it looks like. FTE was
++            built to answer that: it makes ciphertext satisfy the classifier's own regex, exactly and
++            provably, without weakening the cipher underneath.
++          </p>
++        </aside>
+       </header>
+       <aside class="challenge-callout" aria-label="Student challenge">
+         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+       </aside>
+ 
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Format</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Automaton</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Encode</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> The adversary</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Decode</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Counts</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-7"><span class="exhibit-strip-num" aria-hidden="true">07</span> Honest limitations</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-8"><span class="exhibit-strip-num" aria-hidden="true">08</span> The fix</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-9"><span class="exhibit-strip-num" aria-hidden="true">09</span> Keys, fragments, freshness</a></li>
++          <li><a class="exhibit-strip-item" href="#exhibit-10"><span class="exhibit-strip-num" aria-hidden="true">10</span> Sources</a></li>
++          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">11</span> Challenge</a></li>
++        </ol>
++      </nav>
++
+       <section class="panel quickstart" aria-labelledby="quick-heading">
+         <span class="panel-kicker">TRY IT NOW</span>
+         <h2 id="quick-heading">Hide a message in a phone number</h2>
+@@ -110,22 +139,6 @@ export function template(): string {
+         </p>
+       </section>
+ 
+-      <div class="cl-hero-context">
+-        <p class="cl-hero-desc">
+-          Compile a regular expression to a minimal DFA, count its length-n language exactly, and
+-          encipher real AES-CTR ciphertext into that count — so the output is guaranteed to be a
+-          member of the language, and a regex classifier watching the wire sees a phone number.
+-        </p>
+-        <aside class="cl-hero-why" aria-label="Why it matters">
+-          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+-          <p class="cl-hero-why-text">
+-            Censorship systems and DPI middleboxes classify traffic by what it looks like. FTE was
+-            built to answer that: it makes ciphertext satisfy the classifier's own regex, exactly and
+-            provably, without weakening the cipher underneath.
+-          </p>
+-        </aside>
+-      </div>
+-
+       <div class="chip-row" role="list" aria-label="Primitives used">
+         <span class="chip primary" role="listitem">Format-Transforming Encryption</span>
+         <span class="chip" role="listitem">Rank-then-encipher</span>
+@@ -193,7 +206,7 @@ export function template(): string {
+         </p>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="format-heading">
++      <section class="panel" id="exhibit-1" aria-labelledby="format-heading">
+         <span class="panel-kicker">1 · FORMAT</span>
+         <h2 id="format-heading">Regex &amp; format</h2>
+         <p>
+@@ -256,7 +269,7 @@ export function template(): string {
+         <p class="field-note" id="preset-note">&nbsp;</p>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="dfa-heading">
++      <section class="panel" id="exhibit-2" aria-labelledby="dfa-heading">
+         <span class="panel-kicker">2 · AUTOMATON</span>
+         <h2 id="dfa-heading">The minimized DFA</h2>
+         <p>
+@@ -318,7 +331,7 @@ export function template(): string {
+         </details>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="encode-heading">
++      <section class="panel" id="exhibit-3" aria-labelledby="encode-heading">
+         <span class="panel-kicker">3 · ENCODE</span>
+         <h2 id="encode-heading">Encode a message into the format</h2>
+         <p>
+@@ -420,7 +433,7 @@ export function template(): string {
+         </details>
+       </section>
+ 
+-      <section class="panel classifier" aria-labelledby="classifier-heading">
++      <section class="panel classifier" id="exhibit-4" aria-labelledby="classifier-heading">
+         <span class="panel-kicker">4 · THE ADVERSARY</span>
+         <h2 id="classifier-heading">Run the classifier</h2>
+         <p>
+@@ -469,7 +482,7 @@ export function template(): string {
+         <p class="callout" id="classifier-summary">Nothing classified yet.</p>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="decode-heading">
++      <section class="panel" id="exhibit-5" aria-labelledby="decode-heading">
+         <span class="panel-kicker">5 · DECODE</span>
+         <h2 id="decode-heading">Decode it back</h2>
+         <p>
+@@ -510,7 +523,7 @@ export function template(): string {
+         <output id="decode-out" class="mono-out is-empty" for="decode-run decode-stego">Nothing decoded yet.</output>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="counts-heading">
++      <section class="panel" id="exhibit-6" aria-labelledby="counts-heading">
+         <span class="panel-kicker">6 · COUNTS</span>
+         <h2 id="counts-heading">The count table</h2>
+         <p>
+@@ -541,7 +554,7 @@ export function template(): string {
+         <p class="field-note" id="counts-note">&nbsp;</p>
+       </section>
+ 
+-      <section class="panel limits" aria-labelledby="limits-heading">
++      <section class="panel limits" id="exhibit-7" aria-labelledby="limits-heading">
+         <span class="panel-kicker">7 · HONEST LIMITATIONS</span>
+         <h2 id="limits-heading">What this does not do</h2>
+         <p>
+@@ -706,7 +719,7 @@ export function template(): string {
+         </div>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="fix-heading">
++      <section class="panel" id="exhibit-8" aria-labelledby="fix-heading">
+         <span class="panel-kicker">8 · THE FIX</span>
+         <h2 id="fix-heading">What production would actually require</h2>
+         <p>
+@@ -821,7 +834,7 @@ export function template(): string {
+         </div>
+       </section>
+ 
+-      <section class="panel" aria-labelledby="beyond-heading">
++      <section class="panel" id="exhibit-9" aria-labelledby="beyond-heading">
+         <span class="panel-kicker">9 · KEYS, FRAGMENTS, FRESHNESS</span>
+         <h2 id="beyond-heading">The three things a mode still is not a protocol without</h2>
+         <p>
+@@ -914,7 +927,7 @@ export function template(): string {
+         <p class="field-note" id="replay-window">&nbsp;</p>
+       </section>
+ 
+-      <section class="panel refs" aria-labelledby="refs-heading">
++      <section class="panel refs" id="exhibit-10" aria-labelledby="refs-heading">
+         <span class="panel-kicker">10 · SOURCES</span>
+         <h2 id="refs-heading">References</h2>
+         <ol>
+@@ -1024,12 +1037,7 @@ export function template(): string {
+         </p>
+       </section>
+ 
++      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+     </main>
+-
+-    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+-
+-    <footer class="scripture-footer shell shell-foot" role="contentinfo">
+-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-    </footer>
+   `;
+ }
+diff --git a/styles/main.css b/styles/main.css
+index 1330b52..b2a81ad 100644
+--- a/styles/main.css
++++ b/styles/main.css
+@@ -104,15 +104,18 @@ body {
+   outline-offset: 2px;
+ }
+ 
+-/* ── Shell ── */
+-.shell {
++/* ── Page column ──
++   <main> (with the Challenge as its last exhibit), Further reading, Related
++   demos and the scripture footer share this one column, so their left and
++   right edges line up. */
++.page-column {
+   width: min(1120px, 94vw);
+-  margin: 1.5rem auto 2.5rem;
++  margin: 0 auto;
+   padding-left: env(safe-area-inset-left, 0);
+   padding-right: env(safe-area-inset-right, 0);
+ }
+-.shell-foot {
+-  margin-top: 0;
++.shell {
++  margin: 1.5rem 0 2.5rem;
+ }
+ 
+ #app p:where(:not(#challenge *)) {
+@@ -199,33 +202,8 @@ body {
+   line-height: 1.5;
+   color: var(--text);
+ }
+-/*
+- * The hero carries the title and nothing else.
+- *
+- * It used to carry the description and the "why it matters" aside too, which
+- * on a 390x844 phone put the first thing a reader could PRESS 1,016px down —
+- * past the fold, behind two paragraphs. The demo's best moment is a phone
+- * number appearing where a ciphertext should be, and that moment should be
+- * free. So the prose moved below the encoder into `.cl-hero-context`, which
+- * reproduces the old two-column row in its new position.
+- */
+-.cl-hero-context {
+-  display: flex;
+-  align-items: flex-start;
+-  justify-content: space-between;
+-  gap: clamp(1rem, 4vw, 3rem);
+-  flex-wrap: wrap;
+-  margin: 0 0 1.5rem;
+-}
+-.cl-hero-context .cl-hero-desc {
+-  flex: 1 1 22rem;
+-  min-width: min(100%, 20rem);
+-  margin: 0;
+-}
+-
+ @media (max-width: 640px) {
+-  .cl-hero,
+-  .cl-hero-context {
++  .cl-hero {
+     flex-direction: column;
+   }
+   /*
+@@ -243,13 +221,71 @@ body {
+      fix — see the same block in crypto-lab-rsa-forge and format-ward. This lab
+      had only ever reset `.cl-hero-why`, which is why it kept the dead space
+      the rest of the fleet had already lost. */
+-  .cl-hero-main,
+-  .cl-hero-context .cl-hero-desc {
++  .cl-hero-main {
+     flex-basis: auto;
+     min-width: 0;
+   }
+ }
+ 
++/* ── Exhibit strip: a jump menu to the ten exhibits and the Challenge ──
++   --strip-line is the cell boundary: --border-strong, the control-boundary colour (3.6:1 or more against the
++   page and a cell). Each cell draws its own top and left line; the list draws the right and bottom edge. */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++/* The page's prose-link colour and underline (#app a) stop at the strip's cells. */
++#app .exhibit-strip a.exhibit-strip-item { color: var(--text); text-decoration: none; }
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++/* A jump lands with the exhibit's top just under the sticky top bar. */
++.panel[id^="exhibit-"] { scroll-margin-top: 5rem; }
++
+ /* ── Chips ── */
+ .chip-row {
+   display: flex;
+@@ -687,20 +723,6 @@ details.glossary > div {
+   line-height: 1.55;
+ }
+ 
+-/* ── Scripture footer ── */
+-.scripture-footer {
+-  width: min(1120px, 94vw);
+-  margin: 0 auto 2.5rem;
+-  padding-top: 1.2rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--muted);
+-  font-size: 0.88rem;
+-  text-align: center;
+-}
+-.scripture-footer p {
+-  margin: 0;
+-}
+-
+ /* ── Two-column split where there is room ── */
+ .split {
+   display: grid;
+@@ -1257,8 +1279,7 @@ tr.is-skipped th[scope="row"] {
+   --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--surface));
+   --student-alarm-ink: var(--text);
+   --student-display: var(--font-head);
+-  width: min(1120px, 94vw);
+-  margin: 0 auto 1.5rem;
++  margin: 0 0 1.25rem;
+   padding: clamp(1rem, 2.4vw, 1.5rem);
+   border: 1px solid var(--border);
+   border-radius: var(--radius);
+@@ -1270,31 +1291,28 @@ tr.is-skipped th[scope="row"] {
+ /* A program must look exactly as it is typed. Many code fonts draw -> and == as one joined sign. */
+ #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+ 
+-#further-reading, #further-reading * { box-sizing: border-box; }
++/* ── The end of the page: Further reading, Related demos and the scripture footer ──
++   The two generated blocks are written by scripts/reading-sync.mjs (npm run reading:write). They sit outside
++   #app, so the lab's own heading font and link colours are given here. --accent-soft is the accent for text on
++   the body backdrop (5.8:1 there), and --border-strong gives each Related demos link a 3:1 edge. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading * { box-sizing: border-box; }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 12px;
++  border-radius: 10px;
+   background: var(--surface);
+-  color: var(--text);
+-  overflow-wrap: anywhere;
+ }
+-#further-reading h2 { margin-top: 0; }
+-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
+-#further-reading li + li { margin-top: 0.9rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-family: var(--font-head); font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+ #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+-
+-/* Related demos, generated after Further reading by scripts/reading-sync.mjs (npm run reading:write). */
+-.related-demos {
+-  box-sizing: border-box;
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 0 auto 1.5rem;
+-}
+-.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++.related-demos { margin: 0 0 1.5rem; }
+ .related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+ .related-demos a {
+   display: inline-block;
+@@ -1306,3 +1324,8 @@ tr.is-skipped th[scope="row"] {
+ }
+ .related-demos a:hover,
+ .related-demos a:focus-visible { border-color: var(--accent-soft); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+-- 
+2.43.0
+

@@ -1,0 +1,1021 @@
+From 876642296f8333e4267f8b4df89a610bb6724054 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 08:40:38 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex and its Master Catalog row:
+DOI, title, year, first author):
+- 10.1007/978-3-030-78086-9_1 (EP2021-0091) Chillotti, Joye, Paillier,
+  CSCML 2021: programmable bootstrapping in TFHE, the noise reset the
+  Oracle's TFHE-rs add runs on every block operation. OpenAlex has no
+  abstract; the note stays at the title and the page's own claim.
+- 10.1007/978-3-031-70903-6_23 (CL28244) Chaturvedi, Chakraborty,
+  Chatterjee, Mukhopadhyay, ESORICS 2024: reaction-based full key
+  recovery on FHE (TFHE included) by a malicious server, from the
+  authors of the ePrint attack the page's malicious-server note links.
+  No abstract; the note follows the title and OpenAlex keywords
+  (key recovery attack, malicious server, TFHE).
+- 10.1145/3658644.3690341 (CL8406) Cheon, Choe, Passelegue, Stehle,
+  Suvanto, CCS 2024: IND-CPA-D key recovery against exact FHE schemes
+  from shared decryptions, simulated on TFHE-rs default parameters.
+  Note checked against the OpenAlex abstract.
+- 10.23919/date54114.2022.9774724 (CL3065) Aydin et al., DATE 2022
+  (RevEAL): single-trace power side channel on SEAL's encryption, the
+  client-side step this page runs in the browser. Note checked against
+  the OpenAlex abstract.
+
+No entry removed; the four construction references are kept unchanged.
+docs/doi-verification.json has a record for each new DOI with an
+OpenAlex metadata source.
+
+One format: scripts/reading-sync.mjs is now the byte-identical standard
+copy (listed in .prettierignore so the CI format check passes). The new
+src/related.json lists the four labs of the old footer and README
+(CKKS Lab, FHE Arena, Paillier Gate, ElGamal Plain); README's
+hand-written Related Demos section became the generated block after
+Further reading. In index.html both generated blocks sit in a
+<div class="page-end"> preceded by <!-- prettier-ignore -->, so
+prettier keeps them as the script writes them and reading:check and
+format:check agree. The old footer is unchanged in this commit.
+
+No test pins the reading list; no test changed. npm run reading:check
+and npx prettier --check . pass on this commit; npm run build, npm test
+and the alignment check ran once on the final tree with the layout
+commit that follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ .prettierignore            |   1 +
+ README.md                  |  24 +++++--
+ docs/doi-verification.json |  62 ++++++++++++++++++
+ index.html                 |  94 ++++++++++----------------
+ scripts/reading-sync.mjs   | 131 +++++++++++++++++++++----------------
+ src/reading.json           |  32 +++++++++
+ src/related.json           |   6 ++
+ 7 files changed, 228 insertions(+), 122 deletions(-)
+ create mode 100644 src/related.json
+
+diff --git a/.prettierignore b/.prettierignore
+index 7083a76..890c895 100644
+--- a/.prettierignore
++++ b/.prettierignore
+@@ -3,3 +3,4 @@ node_modules
+ *.tsbuildinfo
+ package-lock.json
+ public/coi-serviceworker.js
++scripts/reading-sync.mjs
+diff --git a/README.md b/README.md
+index e720fab..6181104 100644
+--- a/README.md
++++ b/README.md
+@@ -71,13 +71,6 @@ npm run dev
+ 
+ In development, `/api` is proxied to the hosted backend via Vite (see `vite.config.ts`), so the demo works out of the box. To point at a different backend, set `VITE_API_URL` (for example in `.env.development`). TFHE-rs requires `SharedArrayBuffer`, which needs a cross-origin-isolated context; the bundled `coi-serviceworker` sets the required COOP/COEP headers automatically on GitHub Pages and `vite dev`.
+ 
+-## Related Demos
+-
+-- [crypto-lab-ckks-lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/) — CKKS approximate FHE for encrypted inference.
+-- [crypto-lab-fhe-arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/) — BGV/BFV with noise budget and SIMD batching.
+-- [crypto-lab-paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) — additively homomorphic encryption for private aggregation.
+-- [crypto-lab-elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) — ElGamal homomorphism and re-randomization.
+-
+ ## How It Works
+ 
+ ```
+@@ -149,11 +142,28 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+ 
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
+ - **TFHE construction.** Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of Cryptology, 2020, pp. 34-91. [doi:10.1007/s00145-019-09319-x](https://doi.org/10.1007/s00145-019-09319-x). Journal edition, 2020; first published online in 2019. This is a construction reference, not a claim that the paper specifies every TFHE-rs API or parameter choice.
++- **Programmable bootstrapping.** Ilaria Chillotti, Marc Joye, Pascal Paillier. Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks. Cyber Security Cryptography and Machine Learning (CSCML 2021), pp. 1–19, 2021. [doi:10.1007/978-3-030-78086-9_1](https://doi.org/10.1007/978-3-030-78086-9_1). Chillotti, Joye and Paillier’s paper on programmable bootstrapping in TFHE, applied to homomorphic inference of deep neural networks. Programmable bootstrapping is the noise reset that, as the page explains, TFHE-rs runs on every block operation of the Oracle’s encrypted add.
+ - **Integer-based homomorphic encryption.** Marten van Dijk, Craig Gentry, Shai Halevi, Vinod Vaikuntanathan. Fully Homomorphic Encryption over the Integers. Advances in Cryptology – EUROCRYPT 2010, 2010, pp. 24-43. [doi:10.1007/978-3-642-13190-5_2](https://doi.org/10.1007/978-3-642-13190-5_2). Reference for the separately documented DGHV-inspired local bench; its bounded adaptation is distinct from the paper’s scheme.
+ - **FHEW bootstrapping predecessor.** Léo Ducas, Daniele Micciancio. FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology — EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015. [doi:10.1007/978-3-662-46800-5_24](https://doi.org/10.1007/978-3-662-46800-5_24). Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast bootstrapping line developed by TFHE. It is design background, not a parameter, serialization or performance specification for the current TFHE-rs service.
+ - **Original fully homomorphic construction.** Craig Gentry. Fully homomorphic encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of Computing, pp. 169–178, 2009. [doi:10.1145/1536414.1536440](https://doi.org/10.1145/1536414.1536440). Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references.
++- **Reaction-based key recovery on FHE.** Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024. [doi:10.1007/978-3-031-70903-6_23](https://doi.org/10.1007/978-3-031-70903-6_23). From the authors of the attack linked in the page’s “When the server is malicious” note: full key recovery against FHE, TFHE included, by a malicious server that learns from how the client reacts to the results it returns. It is why this page keeps the decrypted result and its match verdict in the browser.
++- **Key recovery from shared decryptions.** Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024. [doi:10.1145/3658644.3690341](https://doi.org/10.1145/3658644.3690341). When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle.
++- **Power side channel on FHE encryption.** Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 1527–1532, 2022. [doi:10.23919/date54114.2022.9774724](https://doi.org/10.23919/date54114.2022.9774724). The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+ The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
++
++## Related demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [CKKS Lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/)
++- [FHE Arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/)
++- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
++- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
++
++<!-- END GENERATED RELATED DEMOS -->
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index 8e08e68..8ff678d 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -67,6 +67,68 @@
+       "editionNote": "Publisher-deposited Crossref metadata verified. The ACM landing page was unavailable through the browsing tool; no publisher-PDF equivalence is asserted.",
+       "catalogRowAtCheck": 33734,
+       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
++    },
++    {
++      "catalogId": "EP2021-0091",
++      "doi": "10.1007/978-3-030-78086-9_1",
++      "title": "Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks",
++      "authors": ["Ilaria Chillotti", "Marc Joye", "Pascal Paillier"],
++      "year": 2021,
++      "venue": "Cyber Security Cryptography and Machine Learning (CSCML 2021)",
++      "publisher": "Springer Science+Business Media",
++      "pages": "1-19",
++      "citation": "Ilaria Chillotti, Marc Joye, Pascal Paillier. Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks. Cyber Security Cryptography and Machine Learning (CSCML 2021), pp. 1–19, 2021.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-78086-9_1"
++    },
++    {
++      "catalogId": "CL28244",
++      "doi": "10.1007/978-3-031-70903-6_23",
++      "title": "“Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE",
++      "authors": [
++        "Bhuvnesh Chaturvedi",
++        "Anirban Chakraborty",
++        "Ayantika Chatterjee",
++        "Debdeep Mukhopadhyay"
++      ],
++      "year": 2024,
++      "venue": "Computer Security – ESORICS 2024",
++      "publisher": "Springer Science+Business Media",
++      "pages": "457-477",
++      "citation": "Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-70903-6_23"
++    },
++    {
++      "catalogId": "CL8406",
++      "doi": "10.1145/3658644.3690341",
++      "title": "Attacks Against the IND-CPA D Security of Exact FHE Schemes",
++      "authors": [
++        "Jung Hee Cheon",
++        "Hyeongmin Choe",
++        "Alain Passelègue",
++        "Damien Stehlé",
++        "Elias Suvanto"
++      ],
++      "year": 2024,
++      "venue": "Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security",
++      "publisher": "Association for Computing Machinery",
++      "pages": "2505-2519",
++      "citation": "Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3658644.3690341"
++    },
++    {
++      "catalogId": "CL3065",
++      "doi": "10.23919/date54114.2022.9774724",
++      "title": "RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library",
++      "authors": ["Furkan Aydin", "Emre Karabulut", "Seetal Potluri", "Erdem Alkim", "Aydin Aysu"],
++      "year": 2022,
++      "venue": "2022 Design, Automation & Test in Europe Conference & Exhibition (DATE)",
++      "pages": "1527-1532",
++      "citation": "Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 1527–1532, 2022.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.23919/date54114.2022.9774724"
+     }
+   ],
+   "catalogSelection": {
+diff --git a/index.html b/index.html
+index dfc486d..08b7373 100644
+--- a/index.html
++++ b/index.html
+@@ -826,67 +826,43 @@
+       </div>
+     </details>
+ 
++    <!-- Further reading and Related demos are written by scripts/reading-sync.mjs (npm run reading:write);
++         prettier leaves this block as the script writes it, so npm run reading:check and format:check agree. -->
++    <!-- prettier-ignore -->
++    <div class="page-end">
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+-    <section id="further-reading" aria-labelledby="further-reading-title">
+-      <h2 id="further-reading-title">Further reading</h2>
+-      <p>Construction references for TFHE and the separate integer-based teaching model.</p>
+-      <ul role="list">
+-        <li role="listitem">
+-          <strong>TFHE construction.</strong> Ilaria Chillotti, Nicolas Gama, Mariya Georgieva,
+-          Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of
+-          Cryptology, 2020, pp. 34-91.
+-          <a
+-            href="https://doi.org/10.1007/s00145-019-09319-x"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-            >doi:10.1007/s00145-019-09319-x</a
+-          >. Journal edition, 2020; first published online in 2019. This is a construction
+-          reference, not a claim that the paper specifies every TFHE-rs API or parameter choice.
+-        </li>
+-        <li role="listitem">
+-          <strong>Integer-based homomorphic encryption.</strong> Marten van Dijk, Craig Gentry, Shai
+-          Halevi, Vinod Vaikuntanathan. Fully Homomorphic Encryption over the Integers. Advances in
+-          Cryptology – EUROCRYPT 2010, 2010, pp. 24-43.
+-          <a
+-            href="https://doi.org/10.1007/978-3-642-13190-5_2"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-            >doi:10.1007/978-3-642-13190-5_2</a
+-          >. Reference for the separately documented DGHV-inspired local bench; its bounded
+-          adaptation is distinct from the paper’s scheme.
+-        </li>
+-        <li role="listitem">
+-          <strong>FHEW bootstrapping predecessor.</strong> Léo Ducas, Daniele Micciancio. FHEW:
+-          Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology —
+-          EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015.
+-          <a
+-            href="https://doi.org/10.1007/978-3-662-46800-5_24"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-            >doi:10.1007/978-3-662-46800-5_24</a
+-          >. Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast
+-          bootstrapping line developed by TFHE. It is design background, not a parameter,
+-          serialization or performance specification for the current TFHE-rs service.
+-        </li>
+-        <li role="listitem">
+-          <strong>Original fully homomorphic construction.</strong> Craig Gentry. Fully homomorphic
+-          encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of
+-          Computing, pp. 169–178, 2009.
+-          <a
+-            href="https://doi.org/10.1145/1536414.1536440"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-            >doi:10.1145/1536414.1536440</a
+-          >. Gentry’s original fully homomorphic construction introduces the bootstrapping
+-          foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate
+-          integer toy in this lab are different constructions and should be read with their own
+-          references.
+-        </li>
+-      </ul>
+-    </section>
+-
+-    <!-- END GENERATED FURTHER READING -->
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>TFHE construction.</strong> Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of Cryptology, 2020, pp. 34-91. <a href="https://doi.org/10.1007/s00145-019-09319-x" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-019-09319-x</a>. Journal edition, 2020; first published online in 2019. This is a construction reference, not a claim that the paper specifies every TFHE-rs API or parameter choice.</li>
++      <li><strong>Programmable bootstrapping.</strong> Ilaria Chillotti, Marc Joye, Pascal Paillier. Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks. Cyber Security Cryptography and Machine Learning (CSCML 2021), pp. 1–19, 2021. <a href="https://doi.org/10.1007/978-3-030-78086-9_1" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-78086-9_1</a>. Chillotti, Joye and Paillier’s paper on programmable bootstrapping in TFHE, applied to homomorphic inference of deep neural networks. Programmable bootstrapping is the noise reset that, as the page explains, TFHE-rs runs on every block operation of the Oracle’s encrypted add.</li>
++      <li><strong>Integer-based homomorphic encryption.</strong> Marten van Dijk, Craig Gentry, Shai Halevi, Vinod Vaikuntanathan. Fully Homomorphic Encryption over the Integers. Advances in Cryptology – EUROCRYPT 2010, 2010, pp. 24-43. <a href="https://doi.org/10.1007/978-3-642-13190-5_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-13190-5_2</a>. Reference for the separately documented DGHV-inspired local bench; its bounded adaptation is distinct from the paper’s scheme.</li>
++      <li><strong>FHEW bootstrapping predecessor.</strong> Léo Ducas, Daniele Micciancio. FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology — EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015. <a href="https://doi.org/10.1007/978-3-662-46800-5_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-46800-5_24</a>. Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast bootstrapping line developed by TFHE. It is design background, not a parameter, serialization or performance specification for the current TFHE-rs service.</li>
++      <li><strong>Original fully homomorphic construction.</strong> Craig Gentry. Fully homomorphic encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of Computing, pp. 169–178, 2009. <a href="https://doi.org/10.1145/1536414.1536440" target="_blank" rel="noopener noreferrer">doi:10.1145/1536414.1536440</a>. Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references.</li>
++      <li><strong>Reaction-based key recovery on FHE.</strong> Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024. <a href="https://doi.org/10.1007/978-3-031-70903-6_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-70903-6_23</a>. From the authors of the attack linked in the page’s “When the server is malicious” note: full key recovery against FHE, TFHE included, by a malicious server that learns from how the client reacts to the results it returns. It is why this page keeps the decrypted result and its match verdict in the browser.</li>
++      <li><strong>Key recovery from shared decryptions.</strong> Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024. <a href="https://doi.org/10.1145/3658644.3690341" target="_blank" rel="noopener noreferrer">doi:10.1145/3658644.3690341</a>. When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle.</li>
++      <li><strong>Power side channel on FHE encryption.</strong> Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation &amp; Test in Europe Conference &amp; Exhibition (DATE), pp. 1527–1532, 2022. <a href="https://doi.org/10.23919/date54114.2022.9774724" target="_blank" rel="noopener noreferrer">doi:10.23919/date54114.2022.9774724</a>. The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/">CKKS Lab</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/">FHE Arena</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">Paillier Gate</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++    </div>
+ 
+     <footer class="app-footer">
+       <p class="footer-links">
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+index 89e7547..41287dc 100644
+--- a/scripts/reading-sync.mjs
++++ b/scripts/reading-sync.mjs
+@@ -1,65 +1,84 @@
+-import { format, resolveConfig } from 'prettier'
+-import { fileURLToPath } from 'node:url'
+-import { readFileSync, writeFileSync } from 'node:fs'
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
+ 
+-const records = JSON.parse(readFileSync(new URL('../src/reading.json', import.meta.url), 'utf8'))
+-const escape = (text) =>
+-  String(text).replace(
+-    /[&<>"']/g,
+-    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]
+-  )
+-const citation = (record) => {
+-  if (!record.citation?.trim() || /^\s*\./.test(record.citation))
+-    throw new Error(`Missing author byline: ${record.doi}`)
+-  return record.citation
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
+ }
+-const reference = (r) => {
+-  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` }
+-  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason)
+-    throw new Error(`Missing official source metadata: ${r.label}`)
+-  return { url: r.officialSource, label: r.linkLabel }
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
+ }
+-const markdown = records
+-  .map((r) => {
+-    const link = reference(r)
+-    return `- **${r.label}.** ${citation(r)} [${link.label}](${link.url}). ${r.note}`
+-  })
+-  .join('\n')
+-const items = records
+-  .map((r) => {
+-    const link = reference(r)
+-    return `      <li role="listitem"><strong>${escape(r.label)}.</strong> ${escape(citation(r))} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`
+-  })
+-  .join('\n')
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
+ const html = `<section id="further-reading" aria-labelledby="further-reading-title">
+     <h2 id="further-reading-title">Further reading</h2>
+-    <p>Construction references for TFHE and the separate integer-based teaching model.</p>
++    <p>${escape(intro)}</p>
+     <ul role="list">
+ ${items}
+     </ul>
+-  </section>`
+-const start = '<!-- BEGIN GENERATED FURTHER READING -->'
+-const end = '<!-- END GENERATED FURTHER READING -->'
+-for (const [name, content] of [
+-  ['README.md', markdown],
+-  ['index.html', html]
+-]) {
+-  const file = new URL('../' + name, import.meta.url)
+-  const before = readFileSync(file, 'utf8')
+-  if (
+-    before.split(start).length !== 2 ||
+-    before.split(end).length !== 2 ||
+-    before.indexOf(start) >= before.indexOf(end)
+-  )
+-    throw new Error(`Invalid reading markers in ${name}`)
+-  const updated =
+-    before.slice(0, before.indexOf(start)) +
+-    `${start}\n\n${content}\n\n${end}` +
+-    before.slice(before.indexOf(end) + end.length)
+-  const path = fileURLToPath(file)
+-  const after = await format(updated, { ...(await resolveConfig(path)), filepath: path })
+-  if (process.argv[2] === 'write') writeFileSync(file, after)
+-  else if (before !== after)
+-    throw new Error(`Reading is stale in ${name}; run npm run reading:write`)
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
+ }
+-console.log('Page and README reading lists match the source data.')
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+index 46555a2..0d08463 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -7,6 +7,14 @@
+     "checkedUtc": "2026-12-21",
+     "note": "Journal edition, 2020; first published online in 2019. This is a construction reference, not a claim that the paper specifies every TFHE-rs API or parameter choice."
+   },
++  {
++    "label": "Programmable bootstrapping",
++    "citation": "Ilaria Chillotti, Marc Joye, Pascal Paillier. Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks. Cyber Security Cryptography and Machine Learning (CSCML 2021), pp. 1–19, 2021.",
++    "doi": "10.1007/978-3-030-78086-9_1",
++    "catalogId": "EP2021-0091",
++    "checkedUtc": "2026-12-23",
++    "note": "Chillotti, Joye and Paillier’s paper on programmable bootstrapping in TFHE, applied to homomorphic inference of deep neural networks. Programmable bootstrapping is the noise reset that, as the page explains, TFHE-rs runs on every block operation of the Oracle’s encrypted add."
++  },
+   {
+     "label": "Integer-based homomorphic encryption",
+     "citation": "Marten van Dijk, Craig Gentry, Shai Halevi, Vinod Vaikuntanathan. Fully Homomorphic Encryption over the Integers. Advances in Cryptology – EUROCRYPT 2010, 2010, pp. 24-43.",
+@@ -30,5 +38,29 @@
+     "catalogId": "CL10321",
+     "checkedUtc": "2026-12-22",
+     "note": "Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references."
++  },
++  {
++    "label": "Reaction-based key recovery on FHE",
++    "citation": "Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024.",
++    "doi": "10.1007/978-3-031-70903-6_23",
++    "catalogId": "CL28244",
++    "checkedUtc": "2026-12-23",
++    "note": "From the authors of the attack linked in the page’s “When the server is malicious” note: full key recovery against FHE, TFHE included, by a malicious server that learns from how the client reacts to the results it returns. It is why this page keeps the decrypted result and its match verdict in the browser."
++  },
++  {
++    "label": "Key recovery from shared decryptions",
++    "citation": "Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024.",
++    "doi": "10.1145/3658644.3690341",
++    "catalogId": "CL8406",
++    "checkedUtc": "2026-12-23",
++    "note": "When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle."
++  },
++  {
++    "label": "Power side channel on FHE encryption",
++    "citation": "Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 1527–1532, 2022.",
++    "doi": "10.23919/date54114.2022.9774724",
++    "catalogId": "CL3065",
++    "checkedUtc": "2026-12-23",
++    "note": "The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there."
+   }
+ ]
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..3238a92
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,6 @@
++[
++  { "id": "ckks-lab", "title": "CKKS Lab" },
++  { "id": "fhe-arena", "title": "FHE Arena" },
++  { "id": "paillier-gate", "title": "Paillier Gate" },
++  { "id": "elgamal-plain", "title": "ElGamal Plain" }
++]
+-- 
+2.43.0
+
+
+From a0d90f6c8fd7b52a0391f5d13f38f63ec14afdd3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 08:46:56 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: the hero stays as it was. This lab has no Challenge, so there is
+no callout. A jump-menu exhibit strip (nav.exhibit-strip) now follows
+the hero as the exhibit grid's first full-width row: 01 The
+Questioner, 02 Encrypted wire, 03 The Blind Oracle, 04 Plaintext world
+vs ciphertext world, 05 Local multiply bench. One row of equal cells on
+a desktop, two columns on a phone with the fifth across the last row.
+The four zones gained ids (questioner, wire, oracle, correspondence;
+toy-multiply already had one) and a scroll-margin that clears the
+sticky top bar. The state readout and the error line moved from after
+<main> to its end, so nothing but exhibit content sits between the
+exhibits and Further reading on a phone (on a desktop both stay fixed
+in the corner as before).
+
+Bottom: <main> is this page's full-width grid of exhibit zones, whose
+content sits 22px in (16px on a phone). Further reading, Related demos
+and the footer follow it, outside <main>, at the same full width with
+their content inset like the zones; Further reading is a band ruled
+above and below, like the zone separators. The old footer (the four
+related-demo links with descriptions, now the generated Related demos
+block, and the verse without its first word) became
+footer.scripture-footer with the verse alone, on one line, inside the
+prettier-ignored page-end block so its text stays exact. The footer
+keeps 3rem extra below the verse because the dev-tools note is a bar
+fixed to the bottom of the viewport and covered the old verse at the
+end of the page. The shared names (--surface, --text, --text-dim,
+--accent, --border) map to the lab's palette on these blocks only, so
+the top bar keeps its own accent; the old .app-footer, .footer-links
+and #further-reading rules are gone.
+
+Reading format: unchanged from the previous commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests changed: none. No unit or browser test names the footer,
+Further reading, Related demos, the strip or the moved state readout
+by position; the specs find the readout by [data-state], which is
+unchanged.
+
+Checks: npm run reading:check (8 entries, 4 related labs); npm run
+build; npm test (5 files, 55 tests passed); npx prettier --check .;
+align.cjs: ok at 1280 and 380 (column, reading, related and footer all
+0-1280 and 0-380), verse last.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ index.html    |  86 ++++++++++-----------
+ src/style.css | 206 ++++++++++++++++++++++++++++++++++++++++++--------
+ 2 files changed, 219 insertions(+), 73 deletions(-)
+
+diff --git a/index.html b/index.html
+index 08b7373..99e7224 100644
+--- a/index.html
++++ b/index.html
+@@ -293,7 +293,37 @@
+           </p>
+         </aside>
+       </header>
+-      <section class="zone zone-questioner" aria-labelledby="questioner-heading">
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li>
++            <a class="exhibit-strip-item" href="#questioner"
++              ><span class="exhibit-strip-num" aria-hidden="true">01</span> The Questioner</a
++            >
++          </li>
++          <li>
++            <a class="exhibit-strip-item" href="#wire"
++              ><span class="exhibit-strip-num" aria-hidden="true">02</span> Encrypted wire</a
++            >
++          </li>
++          <li>
++            <a class="exhibit-strip-item" href="#oracle"
++              ><span class="exhibit-strip-num" aria-hidden="true">03</span> The Blind Oracle</a
++            >
++          </li>
++          <li>
++            <a class="exhibit-strip-item" href="#correspondence"
++              ><span class="exhibit-strip-num" aria-hidden="true">04</span> Plaintext world vs
++              ciphertext world</a
++            >
++          </li>
++          <li>
++            <a class="exhibit-strip-item" href="#toy-multiply"
++              ><span class="exhibit-strip-num" aria-hidden="true">05</span> Local multiply bench</a
++            >
++          </li>
++        </ol>
++      </nav>
++      <section class="zone zone-questioner" id="questioner" aria-labelledby="questioner-heading">
+         <h2 class="zone-label zone-label-green" id="questioner-heading">THE QUESTIONER</h2>
+         <p class="zone-subtext zone-subtext-green">Your keys. Your values. Your world.</p>
+ 
+@@ -377,7 +407,7 @@
+         </div>
+       </section>
+ 
+-      <section class="zone zone-wire" aria-labelledby="wire-heading">
++      <section class="zone zone-wire" id="wire" aria-labelledby="wire-heading">
+         <h2 class="zone-label zone-label-wire" id="wire-heading">ENCRYPTED WIRE</h2>
+         <div class="scheme-badge">
+           <span>TFHE-rs · Programmable Bootstrapping · True FHE</span>
+@@ -448,7 +478,7 @@
+         </div>
+       </section>
+ 
+-      <section class="zone zone-oracle" aria-labelledby="oracle-heading">
++      <section class="zone zone-oracle" id="oracle" aria-labelledby="oracle-heading">
+         <h2 class="zone-label zone-label-orange" id="oracle-heading">THE BLIND ORACLE</h2>
+         <p class="zone-subtext zone-subtext-orange">
+           Evaluation key only. Cannot decrypt.
+@@ -511,7 +541,7 @@
+         ></div>
+       </section>
+ 
+-      <section class="zone zone-correspondence" aria-labelledby="corr-heading">
++      <section class="zone zone-correspondence" id="correspondence" aria-labelledby="corr-heading">
+         <h2 class="zone-label zone-label-wire" id="corr-heading">
+           PLAINTEXT WORLD vs CIPHERTEXT WORLD
+         </h2>
+@@ -746,6 +776,9 @@
+ 
+         <p class="toy-verdict" data-toy-verdict hidden></p>
+       </section>
++
++      <div class="system-status" aria-live="polite">STATE: <span data-state>BOOTING</span></div>
++      <p class="error" id="form-error" data-error role="alert" hidden></p>
+     </main>
+ 
+     <aside class="result-bar" data-result-bar>
+@@ -759,9 +792,6 @@
+       </div>
+     </aside>
+ 
+-    <div class="system-status" aria-live="polite">STATE: <span data-state>BOOTING</span></div>
+-    <p class="error" id="form-error" data-error role="alert" hidden></p>
+-
+     <!-- Dedicated screen-reader announcer for the final result. The visible
+          number animates ~60fps; announcing it directly would flood assistive
+          tech, so the decrypted total is announced here exactly once. -->
+@@ -826,8 +856,9 @@
+       </div>
+     </details>
+ 
+-    <!-- Further reading and Related demos are written by scripts/reading-sync.mjs (npm run reading:write);
+-         prettier leaves this block as the script writes it, so npm run reading:check and format:check agree. -->
++    <!-- The end of the page: Further reading and Related demos, written by scripts/reading-sync.mjs
++         (npm run reading:write), then the verse on one line. Prettier leaves this block as written, so
++         npm run reading:check and format:check agree. -->
+     <!-- prettier-ignore -->
+     <div class="page-end">
+     <!-- BEGIN GENERATED FURTHER READING -->
+@@ -862,42 +893,11 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+-    </div>
+ 
+-    <footer class="app-footer">
+-      <p class="footer-links">
+-        Related demos:
+-        <a
+-          href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/"
+-          target="_blank"
+-          rel="noopener noreferrer"
+-          >CKKS approximate FHE for encrypted inference</a
+-        >
+-        ·
+-        <a
+-          href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/"
+-          target="_blank"
+-          rel="noopener noreferrer"
+-          >BGV/BFV with noise budget and SIMD batching</a
+-        >
+-        ·
+-        <a
+-          href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/"
+-          target="_blank"
+-          rel="noopener noreferrer"
+-          >additively homomorphic encryption for private aggregation</a
+-        >
+-        ·
+-        <a
+-          href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/"
+-          target="_blank"
+-          rel="noopener noreferrer"
+-          >ElGamal homomorphism and re-randomization</a
+-        >
+-      </p>
+-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians
+-      10:31
++    <footer class="scripture-footer">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
++    </div>
+ 
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+diff --git a/src/style.css b/src/style.css
+index 3f5f086..45db923 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -102,19 +102,6 @@ html[data-theme='light'] .skip-link {
+   color: #f3fbf7;
+ }
+ 
+-.app-footer {
+-  text-align: center;
+-  padding: 1.5rem;
+-  font-size: 0.85rem;
+-  margin-top: 2rem;
+-}
+-
+-/* Footer links pick up the theme accent; the UA default link blue fails
+-   contrast on the dark canvas (~2.1:1). --green is 15.5:1 dark / 5.8:1 light. */
+-.footer-links a {
+-  color: var(--green);
+-}
+-
+ .app-grid {
+   position: relative;
+   display: grid;
+@@ -2345,32 +2332,191 @@ html[data-theme='light'] .offline-banner {
+   margin-top: 8px;
+ }
+ 
++/* ── The shared page layout: exhibit strip, Further reading, Related demos, verse ── */
++
++/* The shared names these blocks use, mapped to this lab's palette. --border is --border-strong:
++   4.0:1 on --surface, 3.4:1 on a hovered strip cell, 4.3:1 on the page; --text-dim is 8.6:1 or more. */
++.exhibit-strip,
++#further-reading,
++.related-demos,
++.scripture-footer {
++  --surface: color-mix(in srgb, var(--green) 5%, var(--bg));
++  --text: var(--hero-text);
++  --text-dim: #a9c4bc;
++  --accent: var(--green);
++  --border: var(--border-strong);
++}
++
++/* The strip is the exhibit grid's first full-width row after the hero, inset like the zones' content.
++   --strip-line is the cell boundary (--border-strong here). Each cell draws its own top and left line;
++   the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip {
++  --strip-line: var(--control-border, var(--border-strong, var(--border)));
++  grid-column: 1 / -1;
++  margin: 0 22px;
++}
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li {
++  display: flex;
++}
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: 0.65rem 0.7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: 0.8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num {
++  display: block;
++  margin-bottom: 0.2rem;
++  color: var(--text-dim);
++  font-size: 0.68rem;
++  letter-spacing: 0.08em;
++}
++.exhibit-strip-item:hover {
++  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
++}
++.exhibit-strip-item:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: -2px;
++}
++.exhibit-strip-item[aria-current='true'] {
++  border-bottom-color: var(--accent);
++}
++
++/* The strip's links land each exhibit just under the sticky top bar. */
++.zone[id] {
++  scroll-margin-top: 4.5rem;
++}
++
++/* The page is a full-width grid of exhibit zones whose content sits 22px in (16px on a phone).
++   The end of the page shares that column: each block spans <main>'s full width and insets its
++   content like the zones. Further reading is a band ruled above and below, like the zone separators. */
+ #further-reading,
+-#further-reading * {
++.related-demos,
++.scripture-footer {
+   box-sizing: border-box;
+ }
+ #further-reading {
+-  width: calc(100% - 2rem);
+-  max-width: 1100px;
+-  margin: 1.5rem auto;
+-  padding: 1rem;
+-  border: 1px solid var(--border-strong);
+-  border-radius: 12px;
+-  background: var(--bg);
+-  color: var(--hero-text);
+-  overflow-wrap: anywhere;
+-}
+-#further-reading h2 {
+-  margin-top: 0;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 22px 1rem;
++  border-top: 1px solid var(--border);
++  border-bottom: 1px solid var(--border);
++  background: var(--surface);
++  color: var(--text);
++}
++#further-reading h2,
++.related-demos h2 {
++  margin: 0 0 0.5rem;
++  font-size: 1.3rem;
++  line-height: 1.3;
++}
++#further-reading > p {
++  margin: 0 0 0.85rem;
++  color: var(--text-dim);
++  line-height: 1.55;
+ }
+ #further-reading ul {
++  display: grid;
++  gap: 0.65rem;
++  margin: 0;
+   padding-left: 1.25rem;
+ }
+-#further-reading li + li {
+-  margin-top: 0.9rem;
++#further-reading li {
++  line-height: 1.55;
++  overflow-wrap: anywhere;
+ }
++/* The UA link blue fails contrast on this dark canvas; links take the accent and stay underlined. */
+ #further-reading a {
+-  color: var(--green);
+-  text-decoration: underline;
++  color: var(--accent);
+   text-underline-offset: 0.12em;
+ }
++.related-demos {
++  margin: 0 0 1.5rem;
++  padding: 0 22px;
++  color: var(--text);
++}
++.related-demos ul {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.5rem;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++.related-demos a {
++  display: inline-block;
++  padding: 0.4rem 0.75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible {
++  border-color: var(--accent);
++  text-decoration: underline;
++}
++/* The dev-tools note is a bar fixed to the bottom of the viewport (about 45px tall); the extra 3rem
++   below the verse keeps the verse clear of it when the page is scrolled to the end. */
++.scripture-footer {
++  margin: 0;
++  padding: 1.25rem 22px calc(2.5rem + 3rem);
++  border-top: 1px solid var(--border);
++  color: var(--text-dim);
++  text-align: center;
++}
++.scripture-footer p {
++  margin: 0.35rem 0;
++  line-height: 1.55;
++}
++@media (max-width: 760px) {
++  .exhibit-strip > ol {
++    grid-auto-flow: row;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) {
++    grid-column: 1 / -1;
++  }
++}
++@media (max-width: 560px) {
++  .exhibit-strip {
++    margin: 0 16px;
++  }
++  #further-reading {
++    padding: 1rem 16px 0.85rem;
++  }
++  .related-demos,
++  .scripture-footer {
++    padding-left: 16px;
++    padding-right: 16px;
++  }
++}
+-- 
+2.43.0
+
+
+From ed56bcf27d2b10c6e6bfa112037b11f2fb6e2b3e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 08:59:43 +0000
+Subject: [PATCH 3/3] Correct two Further reading notes to what the papers
+ support
+
+Check pass: the CCS 2024 IND-CPA-D note no longer says the page keeps
+decryptions local because of that paper (the page does not cite it); it
+now says the attack needs to see decryptions and that this page sends none
+back. The RevEAL note says one trace "can reveal" the message, as the
+abstract states, instead of "reveals". Regenerated README.md and
+index.html with npm run reading:write.
+
+Checks: npm run reading:check, npm test (55 passed), npm run build,
+align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 4 ++--
+ index.html       | 4 ++--
+ src/reading.json | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/README.md b/README.md
+index 6181104..4b3f314 100644
+--- a/README.md
++++ b/README.md
+@@ -150,8 +150,8 @@ The research papers and specifications behind this lab: where each construction
+ - **FHEW bootstrapping predecessor.** Léo Ducas, Daniele Micciancio. FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology — EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015. [doi:10.1007/978-3-662-46800-5_24](https://doi.org/10.1007/978-3-662-46800-5_24). Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast bootstrapping line developed by TFHE. It is design background, not a parameter, serialization or performance specification for the current TFHE-rs service.
+ - **Original fully homomorphic construction.** Craig Gentry. Fully homomorphic encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of Computing, pp. 169–178, 2009. [doi:10.1145/1536414.1536440](https://doi.org/10.1145/1536414.1536440). Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references.
+ - **Reaction-based key recovery on FHE.** Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024. [doi:10.1007/978-3-031-70903-6_23](https://doi.org/10.1007/978-3-031-70903-6_23). From the authors of the attack linked in the page’s “When the server is malicious” note: full key recovery against FHE, TFHE included, by a malicious server that learns from how the client reacts to the results it returns. It is why this page keeps the decrypted result and its match verdict in the browser.
+-- **Key recovery from shared decryptions.** Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024. [doi:10.1145/3658644.3690341](https://doi.org/10.1145/3658644.3690341). When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle.
+-- **Power side channel on FHE encryption.** Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 1527–1532, 2022. [doi:10.23919/date54114.2022.9774724](https://doi.org/10.23919/date54114.2022.9774724). The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there.
++- **Key recovery from shared decryptions.** Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024. [doi:10.1145/3658644.3690341](https://doi.org/10.1145/3658644.3690341). When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. The attacker has to see those decryptions; this page keeps every decrypted result in the browser and sends none back to the Oracle.
++- **Power side channel on FHE encryption.** Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 1527–1532, 2022. [doi:10.23919/date54114.2022.9774724](https://doi.org/10.23919/date54114.2022.9774724). The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) can reveal the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/index.html b/index.html
+index 99e7224..d37d95f 100644
+--- a/index.html
++++ b/index.html
+@@ -873,8 +873,8 @@
+       <li><strong>FHEW bootstrapping predecessor.</strong> Léo Ducas, Daniele Micciancio. FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology — EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015. <a href="https://doi.org/10.1007/978-3-662-46800-5_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-46800-5_24</a>. Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast bootstrapping line developed by TFHE. It is design background, not a parameter, serialization or performance specification for the current TFHE-rs service.</li>
+       <li><strong>Original fully homomorphic construction.</strong> Craig Gentry. Fully homomorphic encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of Computing, pp. 169–178, 2009. <a href="https://doi.org/10.1145/1536414.1536440" target="_blank" rel="noopener noreferrer">doi:10.1145/1536414.1536440</a>. Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references.</li>
+       <li><strong>Reaction-based key recovery on FHE.</strong> Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024. <a href="https://doi.org/10.1007/978-3-031-70903-6_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-70903-6_23</a>. From the authors of the attack linked in the page’s “When the server is malicious” note: full key recovery against FHE, TFHE included, by a malicious server that learns from how the client reacts to the results it returns. It is why this page keeps the decrypted result and its match verdict in the browser.</li>
+-      <li><strong>Key recovery from shared decryptions.</strong> Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024. <a href="https://doi.org/10.1145/3658644.3690341" target="_blank" rel="noopener noreferrer">doi:10.1145/3658644.3690341</a>. When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle.</li>
+-      <li><strong>Power side channel on FHE encryption.</strong> Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation &amp; Test in Europe Conference &amp; Exhibition (DATE), pp. 1527–1532, 2022. <a href="https://doi.org/10.23919/date54114.2022.9774724" target="_blank" rel="noopener noreferrer">doi:10.23919/date54114.2022.9774724</a>. The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there.</li>
++      <li><strong>Key recovery from shared decryptions.</strong> Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024. <a href="https://doi.org/10.1145/3658644.3690341" target="_blank" rel="noopener noreferrer">doi:10.1145/3658644.3690341</a>. When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. The attacker has to see those decryptions; this page keeps every decrypted result in the browser and sends none back to the Oracle.</li>
++      <li><strong>Power side channel on FHE encryption.</strong> Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation &amp; Test in Europe Conference &amp; Exhibition (DATE), pp. 1527–1532, 2022. <a href="https://doi.org/10.23919/date54114.2022.9774724" target="_blank" rel="noopener noreferrer">doi:10.23919/date54114.2022.9774724</a>. The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) can reveal the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 0d08463..bf76289 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -53,7 +53,7 @@
+     "doi": "10.1145/3658644.3690341",
+     "catalogId": "CL8406",
+     "checkedUtc": "2026-12-23",
+-    "note": "When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle."
++    "note": "When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. The attacker has to see those decryptions; this page keeps every decrypted result in the browser and sends none back to the Oracle."
+   },
+   {
+     "label": "Power side channel on FHE encryption",
+@@ -61,6 +61,6 @@
+     "doi": "10.23919/date54114.2022.9774724",
+     "catalogId": "CL3065",
+     "checkedUtc": "2026-12-23",
+-    "note": "The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there."
++    "note": "The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) can reveal the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there."
+   }
+ ]
+-- 
+2.43.0
+

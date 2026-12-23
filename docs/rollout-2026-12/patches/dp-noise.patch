@@ -1,0 +1,1168 @@
+From 4c6b9acdbad3b9136f0788458671399cca2a4080 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:19:44 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: DOI, title, year and first
+author, against the Master Catalog row where the paper is in it, and the
+abstract where OpenAlex has one):
+- 10.1007/11681878_14: Dwork, McSherry, Nissim and Smith, Calibrating
+  Noise to Sensitivity in Private Data Analysis (TCC 2006), the origin of
+  noise calibrated to sensitivity behind the dial (catalog CL16776;
+  OpenAlex has no abstract, so the note keeps to the title, its keywords
+  and what the page does).
+- 10.1145/1401890.1401926: Ganta, Kasiviswanathan and Smith, Composition
+  attacks and auxiliary information in data privacy (KDD 2008), the
+  composition attack behind Exhibit 1's two-release intersection card,
+  which already cites it (not in the catalog; OpenAlex only).
+- 10.1109/sp46214.2022.9833672: Jin, McMurtry, Rubinstein and Ohrimenko,
+  Are We There Yet? Timing and Floating-Point Attacks on Differential
+  Privacy Systems (IEEE S&P 2022), the implementation attack: floating
+  point on the Gaussian and timing on discrete samplers (catalog CL27601).
+
+No entry removed. The five existing entries keep their label and note
+text as the page showed them; their catalogId is the Master Catalog id
+where the paper is in it (Mironov CL21845, Holohan ARX-1808.10410v1) and
+null otherwise.
+
+Reading format: the list moves from TypeScript (READING_DATA in
+src/reading.ts, drawn at run time into #lecture-reading by the shared
+Hidden Bit renderer) to src/reading.json, written into index.html and
+README.md by the standard scripts/reading-sync.mjs (reading:write,
+reading:check; build runs the check first). index.html holds the
+generated #further-reading and Related demos blocks after main;
+src/related.json keeps the three labs of the old footer and README. The
+README's Primary Sources and Related Demos sections become the generated
+blocks. src/reading.ts keeps only the Challenge card notes, which take
+their citations and links from src/reading.json; their text is
+unchanged. docs/doi-verification.json is new, one OpenAlex record per
+DOI.
+
+Tests: src/reading.test.ts pinned the old DOI set and the shared
+renderer's markup; it now pins the eight sources and catalog ids, the
+generated blocks in index.html and README.md in reading order, the
+Challenge card notes, and keeps the decimal-fraction check.
+e2e/reading.spec.ts read #lecture-reading with five links; it reads
+#further-reading with eight. Run: npm run reading:check, tsc --noEmit,
+vitest on src/reading.test.ts (4 passed); the full checks run with the
+layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  36 ++++++---
+ docs/doi-verification.json | 132 ++++++++++++++++++++++++++++++++
+ e2e/reading.spec.ts        |   7 +-
+ index.html                 |  37 +++++++--
+ package.json               |   4 +-
+ scripts/reading-sync.mjs   |  84 +++++++++++++++++++++
+ src/main.ts                |   7 --
+ src/reading.json           |  69 +++++++++++++++++
+ src/reading.test.ts        |  76 +++++++++++++++----
+ src/reading.ts             | 149 ++++++++++++++++---------------------
+ src/related.json           |   5 ++
+ 11 files changed, 480 insertions(+), 126 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 4e552eb..ee3128b 100644
+--- a/README.md
++++ b/README.md
+@@ -225,13 +225,27 @@ The 2020 Census is the largest deployment of differential privacy ever attempted
+ 
+ **Research update — 15 November 2026:** Exhibit 6 and this table previously converted the *total* budget ρ = 2.63 (to 18.19 by the standard bound and 17.43 by the Rényi-optimised one) and set the results against the Bureau's 17.14, which is the *persons-file* figure, so the "full unit" gap was between two different budgets. The production settings split ρ = 2.63 as 2.56 for the persons tables and 0.07 for housing units ([Abowd et al. 2022, §8.2](https://arxiv.org/abs/2204.08986)), and the published ε = 19.61 is 17.14 + 2.47 for the two files ([Census Bureau, 9 June 2021](https://www.census.gov/newsroom/press-releases/2021/2020-census-key-parameters.html)) — added, the paper says, "to facilitate comparisons to earlier releases", with converting the summed ρ noted as the more accurate route (§8.1, footnote 21). Compared like with like, the Rényi-optimised conversion of ρ = 2.56 gives 17.16, within the rounding of ρ of the published 17.14, and at the exact production ρ = 293764/114921 recorded in the Bureau's published run certificate it reproduces the certified ε = 17849145/1041158 to eight digits; the standard conversion gives 17.92; and converting the summed ρ = 2.63 gives 17.43 against the 19.61 headline. The exhibit, its data and the tests now use the per-file figures, and the earlier statement that the Bureau's figure was "tighter still" than the optimised conversion because of a numerical accountant has been withdrawn — the Bureau's accountant is that conversion.
+ 
+-## Primary Sources
++## Further Reading
+ 
+-- **Definition and guarantee; neighboring-world guessing; Challenge.** Cynthia Dwork and Aaron Roth, “The Algorithmic Foundations of Differential Privacy,” *Foundations and Trends® in Theoretical Computer Science*, vol. 9, nos. 3–4, 2014, pp. 211–487. [doi:10.1561/0400000042](https://doi.org/10.1561/0400000042) — Use the neighboring-database definition, the classical mechanisms, and the likelihood-ratio interpretation. Catalog `DWORK-ROTH-2014`; Crossref checked 2026-12-12.
+-- **Mechanism dial; scoping.** Ilya Mironov, “On significance of the least significant bits for differential privacy,” *Proceedings of the 2012 ACM Conference on Computer and Communications Security*, 2012, pp. 650–661. [doi:10.1145/2382196.2382264](https://doi.org/10.1145/2382196.2382264) — Sections 3–5 show the finite-precision artifacts behind the page’s warning. Catalog `CL21845`; Crossref checked 2026-12-12.
+-- **Mechanism dial; scoping.** Naoise Holohan, Spiros Antonatos, Stefano Braghin and Pól Mac Aonghusa, “The Bounded Laplace Mechanism in Differential Privacy,” arXiv, 2018. [doi:10.48550/arxiv.1808.10410](https://doi.org/10.48550/arxiv.1808.10410) — Sections 3–4 distinguish the analyzed bounded mechanism from clipping or unanalysed resampling. Catalog `ARX-1808.10410v1`; DataCite checked 2026-12-12 after Crossref returned 404.
+-- **Mechanism dial; Challenge.** Clement Canonne, Gautam Kamath and Thomas Steinke, “Discrete Gaussian for Differential Privacy,” *Journal of Privacy and Confidentiality*, vol. 12, no. 1, 2022. [doi:10.29012/jpc.784](https://doi.org/10.29012/jpc.784) — Algorithms 1–3 motivate the exact discrete sampling path and the accounting caveat. Catalog `CKS-DISCRETE-GAUSSIAN`; Crossref checked 2026-12-12.
+-- **Mechanism dial; scoping.** Borja Balle and Yu-Xiang Wang, “Improving the Gaussian Mechanism for Differential Privacy: Analytical Calibration and Optimal Denoising,” *Proceedings of the 35th International Conference on Machine Learning*, 2018, pp. 394–403. [Official PMLR source (no DOI)](https://proceedings.mlr.press/v80/balle18a.html) — Theorem 8 and Algorithm 1 give the continuous analytical calibration used as the page’s starting scale. Catalog `BALLE-WANG-2018`; official source checked 2026-12-12.
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Definition and guarantee, Neighboring-world guessing, Challenge.** Cynthia Dwork and Aaron Roth, “The Algorithmic Foundations of Differential Privacy,” Foundations and Trends® in Theoretical Computer Science, vol. 9, nos. 3–4, 2014, pp. 211–487. [doi:10.1561/0400000042](https://doi.org/10.1561/0400000042). Definition and guarantee: The formal neighboring-database definition and the classical Laplace and Gaussian mechanism theorems support the guarantee and dial exhibits. Neighboring-world guessing: The privacy-loss interpretation supplies the likelihood-ratio bound behind the neighboring-world guessing ceiling. Challenge: Read the definition of differential privacy for neighboring databases and the likelihood ratio between them. Use them to find the best guessing rule and its success rate.
++- **Mechanism and usefulness dial.** Cynthia Dwork, Frank McSherry, Kobbi Nissim and Adam Smith, “Calibrating Noise to Sensitivity in Private Data Analysis,” Theory of Cryptography (TCC 2006), Lecture Notes in Computer Science, 2006, pp. 265–284. [doi:10.1007/11681878_14](https://doi.org/10.1007/11681878_14). Mechanism and usefulness dial: The 2006 paper whose title states the rule the dial runs on, calibrating the added noise to the sensitivity of the query, which is why b = Δ/ε makes the total payroll far noisier than the headcount at the same ε.
++- **Release criteria and the intersection attack.** Srivatsava Ranjit Ganta, Shiva Prasad Kasiviswanathan and Adam Smith, “Composition attacks and auxiliary information in data privacy,” Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2008), 2008, pp. 265–273. [doi:10.1145/1401890.1401926](https://doi.org/10.1145/1401890.1401926). Release criteria and the intersection attack: Shows that independent anonymized releases about overlapping populations can be combined to breach privacy for k-anonymity and several of its variants, and proves that differential privacy resists such composition attacks; Exhibit 1 runs one such attack on two compliant releases of the same sixteen people.
++- **Mechanism and usefulness dial, What this demo does and does not prove.** Ilya Mironov, “On significance of the least significant bits for differential privacy,” Proceedings of the 2012 ACM Conference on Computer and Communications Security, 2012, pp. 650–661. [doi:10.1145/2382196.2382264](https://doi.org/10.1145/2382196.2382264). Mechanism and usefulness dial: Sections 3–5 show how floating-point sampling artifacts can disclose information even when the ideal continuous distribution has the desired guarantee. What this demo does and does not prove: The attack is the reason the page labels its textbook floating-point option as an illustration rather than an exact implementation claim.
++- **Mechanism and usefulness dial, What this demo does and does not prove.** Jiankai Jin, Eleanor McMurtry, Benjamin I. P. Rubinstein and Olga Ohrimenko, “Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems,” 2022 IEEE Symposium on Security and Privacy (SP), 2022, pp. 473–488. [doi:10.1109/sp46214.2022.9833672](https://doi.org/10.1109/sp46214.2022.9833672). Mechanism and usefulness dial: Carries Mironov’s floating-point attack over to the Gaussian mechanism, then shows that discrete Laplace and Gaussian samplers, the kind the dial uses by default, can reveal the size of their noise through the time a draw takes. What this demo does and does not prove: That timing channel is one of those the “Not production” card says this page ignores and a real deployment must close.
++- **Mechanism and usefulness dial, What this demo does and does not prove.** Naoise Holohan, Spiros Antonatos, Stefano Braghin and Pól Mac Aonghusa, “The Bounded Laplace Mechanism in Differential Privacy,” arXiv, 2018. [doi:10.48550/arxiv.1808.10410](https://doi.org/10.48550/arxiv.1808.10410). Mechanism and usefulness dial: Sections 3–4 derive the normalization correction needed when Laplace noise is bounded rather than merely clipped or resampled without analysis. What this demo does and does not prove: The bounded mechanism is a distinct analyzed distribution; it must not be conflated with clipping or with the sampler’s implausible-run tripwire.
++- **Mechanism and usefulness dial, Challenge.** Clement Canonne, Gautam Kamath and Thomas Steinke, “Discrete Gaussian for Differential Privacy,” Journal of Privacy and Confidentiality, vol. 12, no. 1, 2022. [doi:10.29012/jpc.784](https://doi.org/10.29012/jpc.784). Mechanism and usefulness dial: Algorithms 1–3 and the privacy analysis motivate exact discrete sampling and the separate accounting caveat stated by this lab. Challenge: Exact sampling with whole numbers only: the reason this Challenge draws its noise with integer coin flips and never from a floating-point random number.
++- **Mechanism and usefulness dial, What this demo does and does not prove.** Borja Balle and Yu-Xiang Wang, “Improving the Gaussian Mechanism for Differential Privacy: Analytical Calibration and Optimal Denoising,” Proceedings of the 35th International Conference on Machine Learning, 2018, pp. 394–403. [Official source (no DOI)](https://proceedings.mlr.press/v80/balle18a.html). Mechanism and usefulness dial: Theorem 8 and Algorithm 1 give the analytical Gaussian calibration used for the displayed continuous reference mechanism. What this demo does and does not prove: The paper analyzes the continuous Gaussian mechanism, matching the page’s warning that its discrete cross-check is not a new proof of discrete accounting.
++
++<!-- END GENERATED FURTHER READING -->
++
++The list lives in `src/reading.json` and is written here and into the page by
++`npm run reading:write`; `npm run reading:check` (run by `npm run build`) fails when
++either copy differs from the data. `docs/doi-verification.json` holds one bibliographic
++record per DOI.
+ 
+ ## How to Run Locally
+ 
+@@ -250,9 +264,13 @@ npm run test:student-mutations # 17 Challenge win/error/source-condition mutatio
+ 
+ ## Related Demos
+ 
+-- [crypto-lab-silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) — secure multi-party computation. MPC protects the inputs; DP protects the output. The natural pair.
+-- [crypto-lab-blind-oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/) — oblivious pseudorandom functions, another way of computing on data you are not allowed to see.
+-- [crypto-lab-ckks-lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/) — homomorphic encryption, where the noise is the ciphertext's rather than the privacy's.
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
++- [Blind Oracle](https://systemslibrarian.github.io/crypto-lab-blind-oracle/)
++- [CKKS Lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/)
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ## Build & Verify
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..d80b9b6
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,132 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row where the paper is in the catalog. The PMLR entry has no DOI and is not listed. No change to the mechanisms, the attack exercises or the research claims.",
++  "records": [
++    {
++      "doi": "10.1561/0400000042",
++      "title": "The Algorithmic Foundations of Differential Privacy",
++      "authors": [
++        "Cynthia Dwork",
++        "Aaron Roth"
++      ],
++      "year": 2014,
++      "venue": "Foundations and Trends® in Theoretical Computer Science",
++      "publisher": "Now Publishers",
++      "pages": "211-487",
++      "catalogId": null,
++      "catalogNote": "Not in the Master Catalog; title, year 2014 and first author Cynthia Dwork checked against OpenAlex only.",
++      "citation": "Cynthia Dwork and Aaron Roth, “The Algorithmic Foundations of Differential Privacy,” Foundations and Trends® in Theoretical Computer Science, vol. 9, nos. 3–4, 2014, pp. 211–487.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1561/0400000042",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/11681878_14",
++      "title": "Calibrating Noise to Sensitivity in Private Data Analysis",
++      "authors": [
++        "Cynthia Dwork",
++        "Frank McSherry",
++        "Kobbi Nissim",
++        "Adam Davison Smith"
++      ],
++      "year": 2006,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "265-284",
++      "catalogId": "CL16776",
++      "catalogNote": "Title, year 2006 and first author Cynthia Dwork match Master Catalog row CL16776.",
++      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords include \"privacy-preserving data analysis\", \"differential privacy\", \"noise calibration\", \"statistical databases\". The note keeps to the title, those keywords and what this page itself does.",
++      "citation": "Cynthia Dwork, Frank McSherry, Kobbi Nissim and Adam Smith, “Calibrating Noise to Sensitivity in Private Data Analysis,” Theory of Cryptography (TCC 2006), Lecture Notes in Computer Science, 2006, pp. 265–284.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11681878_14",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/1401890.1401926",
++      "title": "Composition attacks and auxiliary information in data privacy",
++      "authors": [
++        "Srivatsava Ranjit Ganta",
++        "Shiva Prasad Kasiviswanathan",
++        "Adam Davison Smith"
++      ],
++      "year": 2008,
++      "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
++      "publisher": "Association for Computing Machinery",
++      "pages": "265-273",
++      "catalogId": null,
++      "catalogNote": "Not in the Master Catalog; title, year 2008 and first author Srivatsava Ranjit Ganta checked against OpenAlex only. The page already cites this paper in the Exhibit 1 intersection card.",
++      "citation": "Srivatsava Ranjit Ganta, Shiva Prasad Kasiviswanathan and Adam Smith, “Composition attacks and auxiliary information in data privacy,” Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2008), 2008, pp. 265–273.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1401890.1401926",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/2382196.2382264",
++      "title": "On significance of the least significant bits for differential privacy",
++      "authors": [
++        "Ilya Mironov"
++      ],
++      "year": 2012,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "publisher": "Association for Computing Machinery",
++      "pages": "650-661",
++      "catalogId": "CL21845",
++      "catalogNote": "Title, year 2012 and first author Ilya Mironov match Master Catalog row CL21845.",
++      "citation": "Ilya Mironov, “On significance of the least significant bits for differential privacy,” Proceedings of the 2012 ACM Conference on Computer and Communications Security, 2012, pp. 650–661.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2382196.2382264",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1109/sp46214.2022.9833672",
++      "title": "Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems",
++      "authors": [
++        "Jiankai Jin",
++        "Eleanor McMurtry",
++        "Benjamin I. P. Rubinstein",
++        "Olga Ohrimenko"
++      ],
++      "year": 2022,
++      "venue": "IEEE Symposium on Security and Privacy (S&P)",
++      "publisher": "IEEE Computer Society",
++      "pages": "473-488",
++      "catalogId": "CL27601",
++      "catalogNote": "Title, year 2022 and first author Jiankai Jin match Master Catalog row CL27601.",
++      "citation": "Jiankai Jin, Eleanor McMurtry, Benjamin I. P. Rubinstein and Olga Ohrimenko, “Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems,” 2022 IEEE Symposium on Security and Privacy (SP), 2022, pp. 473–488.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46214.2022.9833672",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.48550/arxiv.1808.10410",
++      "title": "The Bounded Laplace Mechanism in Differential Privacy",
++      "authors": [
++        "Naoise Holohan",
++        "Spiros Antonatos",
++        "Stefano Braghin",
++        "Pól Mac Aonghusa"
++      ],
++      "year": 2019,
++      "venue": "Journal of Privacy and Confidentiality",
++      "publisher": "Society for Privacy and Confidentiality Research",
++      "catalogId": "ARX-1808.10410v1",
++      "catalogNote": "Title, year 2018 and first author Naoise Holohan match Master Catalog row ARX-1808.10410v1.",
++      "publishedVersionNote": "OpenAlex merges this arXiv DOI with the journal version, doi:10.29012/jpc.715 (Journal of Privacy and Confidentiality, vol. 10, no. 1, 2019). The entry keeps the arXiv DOI it was reviewed under, because its note cites section numbers of that version.",
++      "citation": "Naoise Holohan, Spiros Antonatos, Stefano Braghin and Pól Mac Aonghusa, “The Bounded Laplace Mechanism in Differential Privacy,” arXiv, 2018.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.1808.10410",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.29012/jpc.784",
++      "title": "Discrete Gaussian for Differential Privacy",
++      "authors": [
++        "Clément Louis Canonne",
++        "Gautam Kamath",
++        "Thomas Steinke"
++      ],
++      "year": 2022,
++      "venue": "Journal of Privacy and Confidentiality",
++      "publisher": "Society for Privacy and Confidentiality Research",
++      "catalogId": null,
++      "catalogNote": "Not in the Master Catalog; title, year 2022 and first author Clément Canonne checked against OpenAlex only.",
++      "citation": "Clement Canonne, Gautam Kamath and Thomas Steinke, “Discrete Gaussian for Differential Privacy,” Journal of Privacy and Confidentiality, vol. 12, no. 1, 2022.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.29012/jpc.784",
++      "checkedUtc": "2026-12-23"
++    }
++  ]
++}
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 4b5ca7e..660a0e5 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -3,7 +3,10 @@ import { assertThisLab } from './identity';
+ 
+ const expected = [
+   ['doi:10.1561/0400000042', 'https://doi.org/10.1561/0400000042'],
++  ['doi:10.1007/11681878_14', 'https://doi.org/10.1007/11681878_14'],
++  ['doi:10.1145/1401890.1401926', 'https://doi.org/10.1145/1401890.1401926'],
+   ['doi:10.1145/2382196.2382264', 'https://doi.org/10.1145/2382196.2382264'],
++  ['doi:10.1109/sp46214.2022.9833672', 'https://doi.org/10.1109/sp46214.2022.9833672'],
+   ['doi:10.48550/arxiv.1808.10410', 'https://doi.org/10.48550/arxiv.1808.10410'],
+   ['doi:10.29012/jpc.784', 'https://doi.org/10.29012/jpc.784'],
+   ['Official source (no DOI)', 'https://proceedings.mlr.press/v80/balle18a.html'],
+@@ -11,10 +14,10 @@ const expected = [
+ 
+ test('Further reading is visible on initial load outside main in pinned order', async ({ page }) => {
+   await assertThisLab(page, '.');
+-  const section = page.locator('#lecture-reading');
++  const section = page.locator('#further-reading');
+   await expect(section).toBeVisible();
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
++  await expect(page.locator('main #further-reading')).toHaveCount(0);
+   const links = section.locator('a');
+   await expect(links).toHaveCount(expected.length);
+   for (let index = 0; index < expected.length; index += 1) {
+diff --git a/index.html b/index.html
+index 7f913cd..bbedeb3 100644
+--- a/index.html
++++ b/index.html
+@@ -915,15 +915,38 @@
+ 
+     </main>
+ 
+-    <section class="section shell" id="lecture-reading" aria-label="Further reading"></section>
++    <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Definition and guarantee, Neighboring-world guessing, Challenge.</strong> Cynthia Dwork and Aaron Roth, “The Algorithmic Foundations of Differential Privacy,” Foundations and Trends® in Theoretical Computer Science, vol. 9, nos. 3–4, 2014, pp. 211–487. <a href="https://doi.org/10.1561/0400000042" target="_blank" rel="noopener noreferrer">doi:10.1561/0400000042</a>. Definition and guarantee: The formal neighboring-database definition and the classical Laplace and Gaussian mechanism theorems support the guarantee and dial exhibits. Neighboring-world guessing: The privacy-loss interpretation supplies the likelihood-ratio bound behind the neighboring-world guessing ceiling. Challenge: Read the definition of differential privacy for neighboring databases and the likelihood ratio between them. Use them to find the best guessing rule and its success rate.</li>
++      <li><strong>Mechanism and usefulness dial.</strong> Cynthia Dwork, Frank McSherry, Kobbi Nissim and Adam Smith, “Calibrating Noise to Sensitivity in Private Data Analysis,” Theory of Cryptography (TCC 2006), Lecture Notes in Computer Science, 2006, pp. 265–284. <a href="https://doi.org/10.1007/11681878_14" target="_blank" rel="noopener noreferrer">doi:10.1007/11681878_14</a>. Mechanism and usefulness dial: The 2006 paper whose title states the rule the dial runs on, calibrating the added noise to the sensitivity of the query, which is why b = Δ/ε makes the total payroll far noisier than the headcount at the same ε.</li>
++      <li><strong>Release criteria and the intersection attack.</strong> Srivatsava Ranjit Ganta, Shiva Prasad Kasiviswanathan and Adam Smith, “Composition attacks and auxiliary information in data privacy,” Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2008), 2008, pp. 265–273. <a href="https://doi.org/10.1145/1401890.1401926" target="_blank" rel="noopener noreferrer">doi:10.1145/1401890.1401926</a>. Release criteria and the intersection attack: Shows that independent anonymized releases about overlapping populations can be combined to breach privacy for k-anonymity and several of its variants, and proves that differential privacy resists such composition attacks; Exhibit 1 runs one such attack on two compliant releases of the same sixteen people.</li>
++      <li><strong>Mechanism and usefulness dial, What this demo does and does not prove.</strong> Ilya Mironov, “On significance of the least significant bits for differential privacy,” Proceedings of the 2012 ACM Conference on Computer and Communications Security, 2012, pp. 650–661. <a href="https://doi.org/10.1145/2382196.2382264" target="_blank" rel="noopener noreferrer">doi:10.1145/2382196.2382264</a>. Mechanism and usefulness dial: Sections 3–5 show how floating-point sampling artifacts can disclose information even when the ideal continuous distribution has the desired guarantee. What this demo does and does not prove: The attack is the reason the page labels its textbook floating-point option as an illustration rather than an exact implementation claim.</li>
++      <li><strong>Mechanism and usefulness dial, What this demo does and does not prove.</strong> Jiankai Jin, Eleanor McMurtry, Benjamin I. P. Rubinstein and Olga Ohrimenko, “Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems,” 2022 IEEE Symposium on Security and Privacy (SP), 2022, pp. 473–488. <a href="https://doi.org/10.1109/sp46214.2022.9833672" target="_blank" rel="noopener noreferrer">doi:10.1109/sp46214.2022.9833672</a>. Mechanism and usefulness dial: Carries Mironov’s floating-point attack over to the Gaussian mechanism, then shows that discrete Laplace and Gaussian samplers, the kind the dial uses by default, can reveal the size of their noise through the time a draw takes. What this demo does and does not prove: That timing channel is one of those the “Not production” card says this page ignores and a real deployment must close.</li>
++      <li><strong>Mechanism and usefulness dial, What this demo does and does not prove.</strong> Naoise Holohan, Spiros Antonatos, Stefano Braghin and Pól Mac Aonghusa, “The Bounded Laplace Mechanism in Differential Privacy,” arXiv, 2018. <a href="https://doi.org/10.48550/arxiv.1808.10410" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.1808.10410</a>. Mechanism and usefulness dial: Sections 3–4 derive the normalization correction needed when Laplace noise is bounded rather than merely clipped or resampled without analysis. What this demo does and does not prove: The bounded mechanism is a distinct analyzed distribution; it must not be conflated with clipping or with the sampler’s implausible-run tripwire.</li>
++      <li><strong>Mechanism and usefulness dial, Challenge.</strong> Clement Canonne, Gautam Kamath and Thomas Steinke, “Discrete Gaussian for Differential Privacy,” Journal of Privacy and Confidentiality, vol. 12, no. 1, 2022. <a href="https://doi.org/10.29012/jpc.784" target="_blank" rel="noopener noreferrer">doi:10.29012/jpc.784</a>. Mechanism and usefulness dial: Algorithms 1–3 and the privacy analysis motivate exact discrete sampling and the separate accounting caveat stated by this lab. Challenge: Exact sampling with whole numbers only: the reason this Challenge draws its noise with integer coin flips and never from a floating-point random number.</li>
++      <li><strong>Mechanism and usefulness dial, What this demo does and does not prove.</strong> Borja Balle and Yu-Xiang Wang, “Improving the Gaussian Mechanism for Differential Privacy: Analytical Calibration and Optimal Denoising,” Proceedings of the 35th International Conference on Machine Learning, 2018, pp. 394–403. <a href="https://proceedings.mlr.press/v80/balle18a.html" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Mechanism and usefulness dial: Theorem 8 and Algorithm 1 give the analytical Gaussian calibration used for the displayed continuous reference mechanism. What this demo does and does not prove: The paper analyzes the continuous Gaussian mechanism, matching the page’s warning that its discrete cross-check is not a new proof of discrete accounting.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">Blind Oracle</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/">CKKS Lab</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+       <footer class="scripture-footer shell">
+-        <p>
+-          Related demos:
+-          <a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">crypto-lab-silent-tally</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-blind-oracle/">crypto-lab-blind-oracle</a> ·
+-          <a href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/">crypto-lab-ckks-lab</a>
+-        </p>
+         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+       </footer>
+     <script type="module" src="/src/main.ts"></script>
+diff --git a/package.json b/package.json
+index 8300089..a04a2fe 100644
+--- a/package.json
++++ b/package.json
+@@ -5,7 +5,9 @@
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
+     "preview": "vite preview",
+     "test": "vitest run",
+     "test:python": "python3 -m unittest discover -s python/tests -v",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index 6ec8f71..b2020ed 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,6 +1,5 @@
+ import 'crypto-lab-hidden-bit/experiments/style.css';
+ import './style.css';
+-import { readingSectionMarkup } from './reading';
+ import { mountDpNoiseChallenge } from './student-challenge';
+ import { initBounds } from './ui/bounds';
+ import { initBudget } from './ui/budget';
+@@ -44,12 +43,6 @@ initLink();
+ 
+ mountDpNoiseChallenge(document.getElementById('challenge') as HTMLElement);
+ 
+-const reading = document.getElementById('lecture-reading');
+-if (reading) {
+-  const fragment = new DOMParser().parseFromString(`<body>${readingSectionMarkup()}</body>`, 'text/html');
+-  reading.replaceChildren(...Array.from(fragment.body.childNodes));
+-}
+-
+ const challengeHashes = new Set(['#challenge', '#student-adversary', '#attack-challenge']);
+ function activateChallengeHash(): void {
+   const sharedProgram = location.hash.startsWith('#share=');
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..82b9f18
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,69 @@
++[
++  {
++    "label": "Definition and guarantee, Neighboring-world guessing, Challenge",
++    "citation": "Cynthia Dwork and Aaron Roth, “The Algorithmic Foundations of Differential Privacy,” Foundations and Trends® in Theoretical Computer Science, vol. 9, nos. 3–4, 2014, pp. 211–487.",
++    "doi": "10.1561/0400000042",
++    "catalogId": null,
++    "checkedUtc": "2026-12-12",
++    "note": "Definition and guarantee: The formal neighboring-database definition and the classical Laplace and Gaussian mechanism theorems support the guarantee and dial exhibits. Neighboring-world guessing: The privacy-loss interpretation supplies the likelihood-ratio bound behind the neighboring-world guessing ceiling. Challenge: Read the definition of differential privacy for neighboring databases and the likelihood ratio between them. Use them to find the best guessing rule and its success rate."
++  },
++  {
++    "label": "Mechanism and usefulness dial",
++    "citation": "Cynthia Dwork, Frank McSherry, Kobbi Nissim and Adam Smith, “Calibrating Noise to Sensitivity in Private Data Analysis,” Theory of Cryptography (TCC 2006), Lecture Notes in Computer Science, 2006, pp. 265–284.",
++    "doi": "10.1007/11681878_14",
++    "catalogId": "CL16776",
++    "checkedUtc": "2026-12-23",
++    "note": "Mechanism and usefulness dial: The 2006 paper whose title states the rule the dial runs on, calibrating the added noise to the sensitivity of the query, which is why b = Δ/ε makes the total payroll far noisier than the headcount at the same ε."
++  },
++  {
++    "label": "Release criteria and the intersection attack",
++    "citation": "Srivatsava Ranjit Ganta, Shiva Prasad Kasiviswanathan and Adam Smith, “Composition attacks and auxiliary information in data privacy,” Proceedings of the 14th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD 2008), 2008, pp. 265–273.",
++    "doi": "10.1145/1401890.1401926",
++    "catalogId": null,
++    "checkedUtc": "2026-12-23",
++    "note": "Release criteria and the intersection attack: Shows that independent anonymized releases about overlapping populations can be combined to breach privacy for k-anonymity and several of its variants, and proves that differential privacy resists such composition attacks; Exhibit 1 runs one such attack on two compliant releases of the same sixteen people."
++  },
++  {
++    "label": "Mechanism and usefulness dial, What this demo does and does not prove",
++    "citation": "Ilya Mironov, “On significance of the least significant bits for differential privacy,” Proceedings of the 2012 ACM Conference on Computer and Communications Security, 2012, pp. 650–661.",
++    "doi": "10.1145/2382196.2382264",
++    "catalogId": "CL21845",
++    "checkedUtc": "2026-12-12",
++    "note": "Mechanism and usefulness dial: Sections 3–5 show how floating-point sampling artifacts can disclose information even when the ideal continuous distribution has the desired guarantee. What this demo does and does not prove: The attack is the reason the page labels its textbook floating-point option as an illustration rather than an exact implementation claim."
++  },
++  {
++    "label": "Mechanism and usefulness dial, What this demo does and does not prove",
++    "citation": "Jiankai Jin, Eleanor McMurtry, Benjamin I. P. Rubinstein and Olga Ohrimenko, “Are We There Yet? Timing and Floating-Point Attacks on Differential Privacy Systems,” 2022 IEEE Symposium on Security and Privacy (SP), 2022, pp. 473–488.",
++    "doi": "10.1109/sp46214.2022.9833672",
++    "catalogId": "CL27601",
++    "checkedUtc": "2026-12-23",
++    "note": "Mechanism and usefulness dial: Carries Mironov’s floating-point attack over to the Gaussian mechanism, then shows that discrete Laplace and Gaussian samplers, the kind the dial uses by default, can reveal the size of their noise through the time a draw takes. What this demo does and does not prove: That timing channel is one of those the “Not production” card says this page ignores and a real deployment must close."
++  },
++  {
++    "label": "Mechanism and usefulness dial, What this demo does and does not prove",
++    "citation": "Naoise Holohan, Spiros Antonatos, Stefano Braghin and Pól Mac Aonghusa, “The Bounded Laplace Mechanism in Differential Privacy,” arXiv, 2018.",
++    "doi": "10.48550/arxiv.1808.10410",
++    "catalogId": "ARX-1808.10410v1",
++    "checkedUtc": "2026-12-12",
++    "note": "Mechanism and usefulness dial: Sections 3–4 derive the normalization correction needed when Laplace noise is bounded rather than merely clipped or resampled without analysis. What this demo does and does not prove: The bounded mechanism is a distinct analyzed distribution; it must not be conflated with clipping or with the sampler’s implausible-run tripwire."
++  },
++  {
++    "label": "Mechanism and usefulness dial, Challenge",
++    "citation": "Clement Canonne, Gautam Kamath and Thomas Steinke, “Discrete Gaussian for Differential Privacy,” Journal of Privacy and Confidentiality, vol. 12, no. 1, 2022.",
++    "doi": "10.29012/jpc.784",
++    "catalogId": null,
++    "checkedUtc": "2026-12-12",
++    "note": "Mechanism and usefulness dial: Algorithms 1–3 and the privacy analysis motivate exact discrete sampling and the separate accounting caveat stated by this lab. Challenge: Exact sampling with whole numbers only: the reason this Challenge draws its noise with integer coin flips and never from a floating-point random number."
++  },
++  {
++    "label": "Mechanism and usefulness dial, What this demo does and does not prove",
++    "citation": "Borja Balle and Yu-Xiang Wang, “Improving the Gaussian Mechanism for Differential Privacy: Analytical Calibration and Optimal Denoising,” Proceedings of the 35th International Conference on Machine Learning, 2018, pp. 394–403.",
++    "doi": null,
++    "officialSource": "https://proceedings.mlr.press/v80/balle18a.html",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "A paper in the Proceedings of Machine Learning Research: PMLR assigns no DOI, so the official proceedings page is linked.",
++    "catalogId": null,
++    "checkedUtc": "2026-12-12",
++    "note": "Mechanism and usefulness dial: Theorem 8 and Algorithm 1 give the analytical Gaussian calibration used for the displayed continuous reference mechanism. What this demo does and does not prove: The paper analyzes the continuous Gaussian mechanism, matching the page’s warning that its discrete cross-check is not a new proof of discrete accounting."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 7a46206..cf3bf89 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,37 +1,83 @@
++import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+-import { readingEntries, renderReadingSection } from 'crypto-lab-hidden-bit/experiments';
+-import { READING_DATA } from './reading';
++import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading';
+ 
+ const PINNED = [
+   '10.1561/0400000042',
++  '10.1007/11681878_14',
++  '10.1145/1401890.1401926',
+   '10.1145/2382196.2382264',
++  '10.1109/sp46214.2022.9833672',
+   '10.48550/arxiv.1808.10410',
+   '10.29012/jpc.784',
+ ] as const;
++const PMLR = 'https://proceedings.mlr.press/v80/balle18a.html';
+ 
+ describe('Further reading data', () => {
+   it('pins the reviewed DOI set and official PMLR source', () => {
+-    const papers = Object.values(READING_DATA.papers);
+-    expect(papers.flatMap((paper) => ('doi' in paper ? [paper.doi] : []))).toEqual(PINNED);
+-    expect(papers.find((paper) => paper.library === 'BALLE-WANG-2018')).toMatchObject({
+-      url: 'https://proceedings.mlr.press/v80/balle18a.html',
++    expect(READING_LIST.flatMap((paper) => (paper.doi ? [paper.doi] : []))).toEqual(PINNED);
++    expect(READING_LIST.map((paper) => paper.doi ?? paper.officialSource)).toEqual([...PINNED, PMLR]);
++    expect(READING_LIST.find((paper) => paper.citation.includes('Balle and Yu-Xiang Wang'))).toMatchObject({
++      doi: null,
++      officialSource: PMLR,
++      linkLabel: 'Official source (no DOI)',
+     });
++    expect(READING_LIST.map((paper) => paper.catalogId)).toEqual([
++      null, 'CL16776', null, 'CL21845', 'CL27601', 'ARX-1808.10410v1', null, null,
++    ]);
+   });
+ 
+-  it('names real exhibit ids and renders matching DOI text and hrefs', () => {
+-    const ids = new Set(['definition', 'guess', 'dial', 'challenge', 'scope']);
+-    for (const id of Object.keys(READING_DATA.exhibits)) expect(ids.has(id)).toBe(true);
+-    const html = renderReadingSection(READING_DATA);
+-    for (const doi of PINNED) {
+-      expect(html).toContain(`href="https://doi.org/${doi}"`);
+-      expect(html).toContain(`>doi:${doi}</a>`);
++  it('names real exhibits and writes matching DOI text and hrefs into the page and README', () => {
++    const labels = new Set([
++      'Definition and guarantee',
++      'Neighboring-world guessing',
++      'Mechanism and usefulness dial',
++      'Release criteria and the intersection attack',
++      'Challenge',
++      'What this demo does and does not prove',
++    ]);
++    for (const paper of READING_LIST) {
++      for (const part of paper.label.split(', ')) expect(labels.has(part)).toBe(true);
+     }
+-    expect(readingEntries(READING_DATA)).toHaveLength(5);
++    const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
++    for (const id of ['definition', 'guess', 'dial', 'leak', 'scope', 'challenge']) expect(page).toContain(`id="${id}"`);
++    expect(Object.keys(EXHIBIT_NOTES)).toEqual(['challenge']);
++    for (const file of ['../index.html', '../README.md']) {
++      const text = readFileSync(new URL(file, import.meta.url), 'utf8');
++      const start = text.indexOf('<!-- BEGIN GENERATED FURTHER READING -->');
++      const block = text.slice(start, text.indexOf('<!-- END GENERATED FURTHER READING -->'));
++      expect(start).toBeGreaterThan(-1);
++      let previous = -1;
++      for (const doi of PINNED) {
++        const href = file.endsWith('.html') ? `href="https://doi.org/${doi}"` : `(https://doi.org/${doi})`;
++        const visible = file.endsWith('.html') ? `>doi:${doi}</a>` : `[doi:${doi}]`;
++        expect(block).toContain(href);
++        expect(block.indexOf(visible)).toBeGreaterThan(previous);
++        previous = block.indexOf(visible);
++      }
++      expect(block.indexOf('Official source (no DOI)')).toBeGreaterThan(previous);
++    }
++    expect(READING_LIST).toHaveLength(8);
+   });
+ 
+   it('keeps audited card-note prose free of DOI decimal fractions', () => {
+-    for (const notes of Object.values(READING_DATA.exhibits)) {
++    for (const notes of Object.values(EXHIBIT_NOTES)) {
+       for (const note of notes) expect(note.why).not.toMatch(/\b\d+\.\d+\b/);
+     }
++    for (const paper of READING_LIST) expect(paper.note).not.toMatch(/\b\d+\.\d+\b/);
++  });
++
++  it('derives the Challenge card notes and links from the same data', () => {
++    const card = withReading('challenge', { construction: 'c', game: 'g', budget: 'b', predict: 'p' });
++    expect(card.notes).toHaveLength(2);
++    expect(card.notes?.[0]).toContain('The Algorithmic Foundations of Differential Privacy');
++    expect(card.links?.map((link) => link.href)).toEqual([
++      'https://doi.org/10.1561/0400000042',
++      'https://doi.org/10.29012/jpc.784',
++    ]);
++    // Each card sentence is the "Challenge:" part of the same entry's note on the page.
++    for (const { paper, why } of EXHIBIT_NOTES.challenge) {
++      expect(READING_LIST.find((entry) => entry.doi === paper)?.note).toContain(`Challenge: ${why}`);
++    }
+   });
+ });
+diff --git a/src/reading.ts b/src/reading.ts
+index 344a3bb..3380352 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -1,97 +1,76 @@
+ import {
+-  readingEntries,
+-  renderReadingSection,
+   withReadingNotes,
+   type ReadingData,
++  type ReadingPaper,
+   type StudentExerciseCard,
+ } from 'crypto-lab-hidden-bit/experiments';
++import readingList from './reading.json';
+ 
+-/** Relevant library sections were read before these notes were written.
+- * DOI metadata was verified on 12 December 2026, using DataCite after Crossref
+- * returned 404 for the arXiv DOI. */
+-export const READING_DATA = {
+-  papers: {
+-    foundations: {
+-      doi: '10.1561/0400000042',
+-      cite:
+-        'Cynthia Dwork and Aaron Roth, “The Algorithmic Foundations of Differential Privacy,” Foundations and Trends® in Theoretical Computer Science, vol. 9, nos. 3–4, 2014, pp. 211–487',
+-      short: 'Dwork and Roth (2014)',
+-      library: 'DWORK-ROTH-2014',
+-      checkedUtc: '2026-12-12',
+-    },
+-    floatingPoint: {
+-      doi: '10.1145/2382196.2382264',
+-      cite:
+-        'Ilya Mironov, “On significance of the least significant bits for differential privacy,” Proceedings of the 2012 ACM Conference on Computer and Communications Security, 2012, pp. 650–661',
+-      short: 'Mironov (2012)',
+-      library: 'CL21845',
+-      checkedUtc: '2026-12-12',
+-    },
+-    bounded: {
+-      doi: '10.48550/arxiv.1808.10410',
+-      cite:
+-        'Naoise Holohan, Spiros Antonatos, Stefano Braghin and Pól Mac Aonghusa, “The Bounded Laplace Mechanism in Differential Privacy,” arXiv, 2018',
+-      short: 'Holohan et al. (2018)',
+-      library: 'ARX-1808.10410v1',
+-      checkedUtc: '2026-12-12',
+-    },
+-    discreteGaussian: {
+-      doi: '10.29012/jpc.784',
+-      cite:
+-        'Clement Canonne, Gautam Kamath and Thomas Steinke, “Discrete Gaussian for Differential Privacy,” Journal of Privacy and Confidentiality, vol. 12, no. 1, 2022',
+-      short: 'Canonne, Kamath and Steinke (2022)',
+-      library: 'CKS-DISCRETE-GAUSSIAN',
+-      checkedUtc: '2026-12-12',
+-    },
+-    analyticGaussian: {
+-      url: 'https://proceedings.mlr.press/v80/balle18a.html',
+-      cite:
+-        'Borja Balle and Yu-Xiang Wang, “Improving the Gaussian Mechanism for Differential Privacy: Analytical Calibration and Optimal Denoising,” Proceedings of the 35th International Conference on Machine Learning, 2018, pp. 394–403',
+-      short: 'Balle and Wang (PMLR 2018)',
+-      library: 'BALLE-WANG-2018',
+-      checkedUtc: '2026-12-12',
+-    },
+-  },
+-  exhibits: {
+-    definition: [
+-      { paper: 'foundations', why: 'The formal neighboring-database definition and the classical Laplace and Gaussian mechanism theorems support the guarantee and dial exhibits.' },
+-    ],
+-    guess: [
+-      { paper: 'foundations', why: 'The privacy-loss interpretation supplies the likelihood-ratio bound behind the neighboring-world guessing ceiling.' },
+-    ],
+-    dial: [
+-      { paper: 'floatingPoint', why: 'Sections 3–5 show how floating-point sampling artifacts can disclose information even when the ideal continuous distribution has the desired guarantee.' },
+-      { paper: 'bounded', why: 'Sections 3–4 derive the normalization correction needed when Laplace noise is bounded rather than merely clipped or resampled without analysis.' },
+-      { paper: 'discreteGaussian', why: 'Algorithms 1–3 and the privacy analysis motivate exact discrete sampling and the separate accounting caveat stated by this lab.' },
+-      { paper: 'analyticGaussian', why: 'Theorem 8 and Algorithm 1 give the analytical Gaussian calibration used for the displayed continuous reference mechanism.' },
+-    ],
+-    challenge: [
+-      { paper: 'foundations', why: 'Read the definition of differential privacy for neighboring databases and the likelihood ratio between them. Use them to find the best guessing rule and its success rate.' },
+-      { paper: 'discreteGaussian', why: 'Exact sampling with whole numbers only: the reason this Challenge draws its noise with integer coin flips and never from a floating-point random number.' },
+-    ],
+-    scope: [
+-      { paper: 'floatingPoint', why: 'The attack is the reason the page labels its textbook floating-point option as an illustration rather than an exact implementation claim.' },
+-      { paper: 'bounded', why: 'The bounded mechanism is a distinct analyzed distribution; it must not be conflated with clipping or with the sampler’s implausible-run tripwire.' },
+-      { paper: 'analyticGaussian', why: 'The paper analyzes the continuous Gaussian mechanism, matching the page’s warning that its discrete cross-check is not a new proof of discrete accounting.' },
+-    ],
+-  },
+-  labels: {
+-    definition: 'Definition and guarantee',
+-    guess: 'Neighboring-world guessing',
+-    dial: 'Mechanism and usefulness dial',
+-    challenge: 'Challenge',
+-    scope: 'What this demo does and does not prove',
+-  },
+-} as const satisfies ReadingData;
++/** One record of src/reading.json, the page's Further reading list. That list is written into
++ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). */
++export interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly note: string;
++}
++
++export const READING_LIST: readonly ReadingRecord[] = readingList;
+ 
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
++/** The Challenge card also points at two Further reading entries from inside its own panel,
++ * under the short names its links show. */
++const SHORT_NAMES: Readonly<Record<string, string>> = {
++  '10.1561/0400000042': 'Dwork and Roth (2014)',
++  '10.29012/jpc.784': 'Canonne, Kamath and Steinke (2022)',
++};
++
++const keyOf = (record: ReadingRecord): string => record.doi ?? record.officialSource ?? '';
++
++function recordFor(key: string): ReadingRecord {
++  const record = READING_LIST.find((entry) => keyOf(entry) === key);
++  if (!record) throw new Error(`An exhibit cites ${key}, which is not in src/reading.json.`);
++  return record;
+ }
+ 
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA);
++function paperFromList(key: string): ReadingPaper {
++  const record = recordFor(key);
++  const short = SHORT_NAMES[key];
++  if (!short) throw new Error(`No short name for ${key}.`);
++  return {
++    ...(record.doi ? { doi: record.doi } : { url: record.officialSource }),
++    cite: record.citation.replace(/\.$/, ''),
++    short,
++    library: record.catalogId ?? key,
++    checkedUtc: record.checkedUtc,
++  };
+ }
+ 
+-export function readingSources() {
+-  return readingEntries(READING_DATA);
++/** Exhibit id (an element id on the page) to the Further reading entries its panel cites. Each
++ * sentence is also the "Challenge:" part of that entry's note in src/reading.json. */
++export const EXHIBIT_NOTES = {
++  challenge: [
++    {
++      paper: '10.1561/0400000042',
++      why: 'Read the definition of differential privacy for neighboring databases and the likelihood ratio between them. Use them to find the best guessing rule and its success rate.',
++    },
++    {
++      paper: '10.29012/jpc.784',
++      why: 'Exact sampling with whole numbers only: the reason this Challenge draws its noise with integer coin flips and never from a floating-point random number.',
++    },
++  ],
++} as const;
++
++const EXHIBIT_READING: ReadingData = {
++  papers: Object.fromEntries(Object.keys(SHORT_NAMES).map((key) => [key, paperFromList(key)])),
++  exhibits: EXHIBIT_NOTES,
++  labels: {},
++};
++
++export function withReading(id: keyof typeof EXHIBIT_NOTES, card: StudentExerciseCard): StudentExerciseCard {
++  return withReadingNotes(EXHIBIT_READING, id, card);
+ }
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..2048f8f
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,5 @@
++[
++  { "id": "silent-tally", "title": "Silent Tally" },
++  { "id": "blind-oracle", "title": "Blind Oracle" },
++  { "id": "ckks-lab", "title": "CKKS Lab" }
++]
+-- 
+2.43.0
+
+
+From 1a9dff6490faa5d15b331835e6bc0fad2a23b330 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:24:30 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Top: the hero and the Challenge callout stay as they were (they already
+match Hidden Bit). A jump strip, nav.exhibit-strip "Exhibits", now sits
+right after the callout, before the "Start here" intro: 01 Two harmless
+totals, 02 The definition, drawn, 03 Can you tell which world you are
+in?, 04 The dial, 04b Where does Δ come from?, 05 Composition, 06 ε in
+the wild, 07 A privacy budget measured per kilometre, 08 Challenge,
+linking the existing ids. The numbers follow the page's own kickers
+(Exhibit 4b included) so a strip number and its section never disagree.
+The core path stays as it was: it is the lesson's four-step progress
+record, not a table of contents. html's scroll-padding-top already
+clears the sticky bar; each link lands its section 25 px under it.
+src/ui/strip.ts marks the exhibit being read with aria-current, and a
+link to an exhibit the guided route has removed (03, 06, 07) switches to
+the Explore route first, as the exit challenge's revisit links do, so
+every link reaches its exhibit. The strip CSS is the standard one with
+--strip-line on --control-border; the item rules carry #app so the
+lab's `#app a` underline does not reach them.
+
+Bottom: <main id="app"> and the generated Further reading, the generated
+Related demos and the scripture footer now share one column element
+(div.shell.page-column), so their edges line up; main and the footer no
+longer carry .shell themselves. The old footer held only the Related
+demos line, now the generated block, and the verse. The old
+#lecture-reading and footer rules give way to the standard end-of-page
+CSS, plus one rule for the Further reading link ink, which no longer
+inherits the page's #app link colour.
+
+Reading format: src/reading.json through scripts/reading-sync.mjs (the
+papers commit before this one).
+
+Tests: none changed in this commit. Nothing in e2e/ or src/**/*.test.ts
+selects the footer, a strip or .shell; the old reading section was
+handled in the papers commit; main > section still ends with #challenge
+and #app keeps its id and data-route. The keyboard path in task.spec.ts
+now passes the nine strip links: 37 Tab presses reach #leak-run, under
+its limit of 220.
+Run: npm run reading:check, npm run build, npm test (24 files, 333
+tests passed), align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ index.html      |  20 +++++++-
+ src/main.ts     |   2 +
+ src/style.css   | 134 +++++++++++++++++++++++++++++++++---------------
+ src/ui/strip.ts |  51 ++++++++++++++++++
+ 4 files changed, 164 insertions(+), 43 deletions(-)
+ create mode 100644 src/ui/strip.ts
+
+diff --git a/index.html b/index.html
+index bbedeb3..192fc2c 100644
+--- a/index.html
++++ b/index.html
+@@ -141,7 +141,8 @@
+     else dedupeBanner();
+   })();
+ </script>
+-    <main id="app" class="shell">
++    <div class="shell page-column">
++    <main id="app">
+       <header class="cl-hero">
+         <div class="cl-hero-main">
+           <h1 class="cl-hero-title">DP Noise</h1>
+@@ -166,6 +167,20 @@
+         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+       </p>
+ 
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#leak"><span class="exhibit-strip-num" aria-hidden="true">01</span> Two harmless totals, one person's salary</a></li>
++          <li><a class="exhibit-strip-item" href="#definition"><span class="exhibit-strip-num" aria-hidden="true">02</span> The definition, drawn</a></li>
++          <li><a class="exhibit-strip-item" href="#guess"><span class="exhibit-strip-num" aria-hidden="true">03</span> Can you tell which world you are in?</a></li>
++          <li><a class="exhibit-strip-item" href="#dial"><span class="exhibit-strip-num" aria-hidden="true">04</span> The dial: what ε costs in usefulness</a></li>
++          <li><a class="exhibit-strip-item" href="#bounds"><span class="exhibit-strip-num" aria-hidden="true">04b</span> Where does Δ come from? You have to answer</a></li>
++          <li><a class="exhibit-strip-item" href="#budget"><span class="exhibit-strip-num" aria-hidden="true">05</span> Composition: ε is a budget, not a setting</a></li>
++          <li><a class="exhibit-strip-item" href="#wild"><span class="exhibit-strip-num" aria-hidden="true">06</span> ε in the wild</a></li>
++          <li><a class="exhibit-strip-item" href="#geo"><span class="exhibit-strip-num" aria-hidden="true">07</span> A privacy budget measured per kilometre</a></li>
++          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</a></li>
++        </ol>
++      </nav>
++
+       <section class="section" id="intro" aria-labelledby="intro-h">
+         <p class="kicker">Start here</p>
+         <h2 id="intro-h">What is differential privacy?</h2>
+@@ -946,9 +961,10 @@
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+ 
+-      <footer class="scripture-footer shell">
++      <footer class="scripture-footer">
+         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+       </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/src/main.ts b/src/main.ts
+index b2020ed..31afdd6 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -16,6 +16,7 @@ import { initObjectives } from './ui/objectives';
+ import { initPath } from './ui/path';
+ import { initPredictions } from './ui/predict';
+ import { initRandom } from './ui/random';
++import { initStrip } from './ui/strip';
+ import { initTeaching } from './ui/teaching';
+ 
+ // Order matters in exactly two places. `initRandom` must be subscribed before
+@@ -40,6 +41,7 @@ initDeployments();
+ initGeo();
+ initExit();
+ initLink();
++initStrip();
+ 
+ mountDpNoiseChallenge(document.getElementById('challenge') as HTMLElement);
+ 
+diff --git a/src/style.css b/src/style.css
+index 743576f..837d30c 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -277,36 +277,103 @@ body {
+   font-variant-ligatures: none;
+ }
+ 
+-#lecture-reading {
+-  padding-bottom: clamp(1.1rem, 3vw, 1.9rem);
+-}
+-
+-#lecture-reading > p,
+-#lecture-reading .reading-why {
+-  color: var(--text-dim);
+-}
+-
+-#lecture-reading .reading-list {
++/* The page column: <main> and the end of the page (Further reading, Related
++   demos, the verse) share one width, so their edges line up. */
++.page-column {
++  padding-bottom: 0;
++}
++
++/* The exhibit strip, a jump menu to every exhibit. --strip-line is the cell
++   boundary, the lab's control-border colour (3:1 against the page and a cell).
++   Each cell draws its own top and left line; the list draws the right and
++   bottom edge, so every cell keeps a 3:1 edge. The item rules carry #app so the
++   page's `#app a` underline and link ink do not reach them. */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
+   display: grid;
+-  gap: 1rem;
+-  padding-left: 1.4rem;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
+ }
+-
+-#lecture-reading .reading-list li {
+-  line-height: 1.6;
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
+ }
+-
+-#lecture-reading .reading-refs {
+-  display: block;
+-  color: var(--accent-hover);
+-  font: 700 0.76rem/1.5 var(--mono);
+-  letter-spacing: 0.04em;
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++#app .exhibit-strip-item[aria-selected="true"],
++#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
++/* The end of the page: Further reading, Related demos, the verse. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
++}
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++/* Outside #app, so the page's link ink is set here. */
++#further-reading a { color: var(--accent-hover); text-underline-offset: 2px; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
+ }
+-
+-#lecture-reading a,
+-.scripture-footer a {
+-  color: var(--accent-hover);
+-  text-underline-offset: 2px;
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+ 
+ /* ---------- layout primitives ---------- */
+@@ -1483,21 +1550,6 @@ summary {
+   font-size: 0.9rem;
+ }
+ 
+-/* ---------- footer ---------- */
+-
+-.scripture-footer {
+-  margin-top: clamp(2rem, 5vw, 3.5rem);
+-  padding-top: 1.2rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-muted);
+-  font-size: 0.9rem;
+-  text-align: center;
+-}
+-
+-.scripture-footer p {
+-  margin: 0.4rem 0 0;
+-}
+-
+ /*
+  * The charts are drawn in a fixed 680-unit viewBox and scaled to the container,
+  * so their type shrinks with the screen: 11 user units is 11px on a desktop and
+diff --git a/src/ui/strip.ts b/src/ui/strip.ts
+new file mode 100644
+index 0000000..95dc7b1
+--- /dev/null
++++ b/src/ui/strip.ts
+@@ -0,0 +1,51 @@
++/**
++ * The exhibit strip in index.html: one in-page link per exhibit, then the Challenge.
++ *
++ * Two jobs. It marks the link of the exhibit being read with aria-current="true":
++ * the visible exhibit whose top most recently passed a line just under the sticky
++ * top bar, where a strip link lands it (scroll-padding-top in style.css).
++ *
++ * And it keeps every link a real one on the guided route, which removes the expert
++ * exhibits from the page. Following a link to one of those switches to the Explore
++ * route first, as the exit challenge's revisit links do, so the browser lands on a
++ * section that is on the page rather than on nothing.
++ */
++import { getState, subscribe, update } from './state';
++
++export function initStrip(): void {
++  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item[href^="#"]'));
++  if (links.length === 0) return;
++
++  const targetOf = (link: HTMLAnchorElement): HTMLElement | null => document.getElementById(link.hash.slice(1));
++
++  for (const link of links) {
++    // Runs before the browser follows the link, and the route change un-hides the
++    // section synchronously, so the jump lands on it.
++    link.addEventListener('click', () => {
++      if (getState().route === 'guided' && targetOf(link)?.matches('[data-depth="expert"]')) update({ route: 'explore' });
++    });
++  }
++
++  const mark = (): void => {
++    const bar = document.querySelector('.cl-topbar');
++    const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
++    let current: HTMLAnchorElement | null = null;
++    for (const link of links) {
++      const target = targetOf(link);
++      // A section the guided route has removed has no box and is never current.
++      if (!target || target.getClientRects().length === 0) continue;
++      if (target.getBoundingClientRect().top <= line) current = link;
++    }
++    for (const link of links) {
++      if (link === current) link.setAttribute('aria-current', 'true');
++      else link.removeAttribute('aria-current');
++    }
++  };
++
++  // Browsers fire scroll at most once per frame, so mark needs no throttle.
++  window.addEventListener('scroll', mark, { passive: true });
++  window.addEventListener('resize', mark);
++  window.addEventListener('hashchange', mark);
++  subscribe(mark);
++  mark();
++}
+-- 
+2.43.0
+

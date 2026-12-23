@@ -281,7 +281,7 @@ journal and preprint versions must be distinguished. Follow `CLAUDE.md`'s exact
 title / ePrint / local-hash absence rule before marking an unavailable reading
 blocked; do not fill an empty list with an unrelated paper.
 
-**One data module per lab is authoritative.** It holds each paper's DOI or
+**One data module per lab is authoritative: `src/reading.json`, rendered by the standard `scripts/reading-sync.mjs` (3.3).** Include the attack and cryptanalysis papers behind the attacks the lab shows and behind its Challenge, not only construction papers and standards (owner decision 2026-12-22). It holds each paper's DOI or
 official URL, full citation, short label, Master Catalog Paper ID, Crossref
 check date, supported exhibit identifiers and a per-exhibit “what to look for”
 sentence grounded in the sections read. The shared package renders the page
@@ -465,15 +465,40 @@ One adaptation when copying it: that lab asserts the CSP contains no `'unsafe-in
 which is right there but wrong in a lab whose `style-src` legitimately carries it. Scope that
 assertion to `script-src`.
 
-### 3.3 Scripture footer (last visible element)
+### 3.1a The page order and the exhibit strip (one layout in every lab, owner decision 2026-12-23)
+
+Every lab page has the same parts in the same order, with nothing between them: top bar (3.0), hero (3.1), Challenge
+callout (when the lab has a Challenge), **exhibit strip**, the exhibits (Challenge panel last), Further reading (2.2),
+Related demos, scripture footer (3.3). The model for the top is Hidden Bit. Content that belongs to the exhibits (a scope
+note, a "Where this lesson stops" list) stays at the end of `<main>`; Further reading, Related demos and the footer sit
+outside `<main>`, after it, in that order, in `<main>`'s column.
+
+The exhibit strip numbers every exhibit (`01`, `02`, ..., Challenge last) and takes the reader straight to it: one row
+of equal cells on a desktop, two columns on a phone (an odd last cell spans the row; never sideways scrolling), a small
+number above the exhibit's own short title, the current one underlined in the accent colour. A lab with tabs keeps its
+tab semantics and puts `exhibit-strip` on the tab list and `exhibit-strip-item` on each tab; a lab with sections gets
+`<nav class="exhibit-strip" aria-label="Exhibits"><ol role="list">` of `<a class="exhibit-strip-item" href="#...">` links.
+The number is `<span class="exhibit-strip-num" aria-hidden="true">`, so each tab or link is named by its title alone.
+Cell lines use the lab's control-border colour (3:1 against the page and against a cell, hovered or not). The exact CSS
+is in each lab's stylesheet; copy it from a lab that has it (Clock Arithmetic, LtHash, Padding Oracle were the first).
+
+### 3.3 The end of the page: Further reading, Related demos, scripture footer (last visible element)
 
 ```html
+<!-- BEGIN GENERATED FURTHER READING --> ... <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS --> ... <!-- END GENERATED RELATED DEMOS -->
 <footer class="scripture-footer">
   <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
 </footer>
 ```
 
-Verbatim, exactly once, styled only with existing CSS vars (`--border`, `--text-dim`/`--text-muted`). Matches the README's closing line.
+The two generated blocks come from data, not hand-written HTML: `src/reading.json` (Further reading, 2.2) and
+`src/related.json` (2 to 6 related labs as `{"id": "lll-break", "title": "LLL Break"}`), written into index.html and
+README.md by `scripts/reading-sync.mjs` (`npm run reading:write`; `npm run reading:check` fails when they are stale, and
+`npm run build` runs it first). That script is byte-identical in every lab; never edit it in one lab. The footer holds
+the verse only, verbatim, exactly once, styled only with existing CSS vars (`--border`, `--text-dim`/`--text-muted`).
+Anything an older footer carried besides the verse moves to the end of the last exhibit. Matches the README's closing
+line.
 
 ### 3.4 Page `<head>` & favicon
 

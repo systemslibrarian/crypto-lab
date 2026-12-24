@@ -1,0 +1,159 @@
+{
+  "lab": "entropy-collapse",
+  "base": "c61cdfd4fe56817c2b7c7a899cf59deabdeed3e7",
+  "currentList": [
+    {
+      "label": "Barker and Kelsey (2015), NIST SP 800-90A Rev. 1 (key: drbg)",
+      "doi": "10.6028/NIST.SP.800-90Ar1",
+      "source": "src/reading.ts READING_DATA.papers.drbg (rendered into index.html #lecture-reading by renderReadingSection from crypto-lab-hidden-bit/experiments via src/main.ts); README.md \"## Primary Sources\" item 1 (Catalog CL11482)"
+    },
+    {
+      "label": "Dörre and Klebanov (2016), Practical Detection of Entropy Loss in Pseudo-Random Number Generators (key: detection)",
+      "doi": "10.1145/2976749.2978369",
+      "source": "src/reading.ts READING_DATA.papers.detection; README.md \"## Primary Sources\" item 2 (Catalog CL11361)"
+    },
+    {
+      "label": "Turan et al. (2018), NIST SP 800-90B (key: entropy)",
+      "doi": "10.6028/NIST.SP.800-90B",
+      "source": "src/reading.ts READING_DATA.papers.entropy; README.md \"## Primary Sources\" item 3 (Catalog CL11467)"
+    },
+    {
+      "label": "Heninger et al. (2012), Mining Your Ps and Qs (key: mining; official USENIX source, no DOI)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.mining (url https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger); README.md \"## Primary Sources\" item 4 (Catalog CL21358)"
+    },
+    {
+      "label": "Yilek et al. (2009), When private keys are public (key: debian)",
+      "doi": "10.1145/1644893.1644896",
+      "source": "src/reading.ts READING_DATA.papers.debian; README.md \"## Primary Sources\" item 5 (Catalog CL21380)"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Machine-checked security proof of HMAC-DRBG",
+      "citation": "Katherine Q. Ye, Matthew Green, Naphat Sanguansin, Lennart Beringer, Adam Petcher and Andrew W. Appel, “Verified Correctness and Security of mbedTLS HMAC-DRBG,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 2007–2020",
+      "doi": "10.1145/3133956.3133974",
+      "catalogId": "ARX-1708.08542v1",
+      "checkedUtc": "2026-12-24",
+      "note": "Proves with machine-checked proofs that HMAC-DRBG output is pseudorandom and that the mbedTLS C code implements its specification, the mechanism this lab runs unchanged while only its seed goes wrong."
+    },
+    {
+      "label": "VM snapshot reset of the Linux RNG",
+      "citation": "Adam Everspaugh, Yan Zhai, Robert Jellinek, Thomas Ristenpart and Michael M. Swift, “Not-So-Random Numbers in Virtualized Linux and the Whirlwind RNG,” 2014 IEEE Symposium on Security and Privacy, 2014, pp. 559–574",
+      "doi": "10.1109/sp.2014.42",
+      "catalogId": "CL12789",
+      "checkedUtc": "2026-12-24",
+      "note": "Measures the Linux RNG on Xen, VMware and Amazon EC2 and shows it can output the exact same bits each time a virtual machine resumes from the same snapshot, the real-world case of the Clone exhibit."
+    },
+    {
+      "label": "Recovery from state compromise (PRNG robustness)",
+      "citation": "Yevgeniy Dodis, David Pointcheval, Sylvain Ruhault, Damien Vergnaud and Daniel Wichs, “Security Analysis of Pseudo-Random Number Generators with Input: /dev/random is not Robust,” Proceedings of the 2013 ACM SIGSAC Conference on Computer and Communications Security, 2013, pp. 647–658",
+      "doi": "10.1145/2508859.2516653",
+      "catalogId": "CL282",
+      "checkedUtc": "2026-12-24",
+      "note": "Defines when a generator with input recovers from a state compromise as fresh entropy is mixed in, and shows that Linux /dev/random and /dev/urandom fall short of it, the recovery the Reseed exhibit’s failed entropy source never delivers."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1145/3133956.3133974",
+      "title": "Verified Correctness and Security of mbedTLS HMAC-DRBG",
+      "authors": [
+        "Katherine Q. Ye",
+        "Matthew Green",
+        "Naphat Sanguansin",
+        "Lennart Beringer",
+        "Adam Petcher",
+        "Andrew W. Appel"
+      ],
+      "year": 2017,
+      "venue": "Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security",
+      "catalogId": "ARX-1708.08542v1",
+      "citation": "Katherine Q. Ye, Matthew Green, Naphat Sanguansin, Lennart Beringer, Adam Petcher and Andrew W. Appel, “Verified Correctness and Security of mbedTLS HMAC-DRBG,” Proceedings of the 2017 ACM SIGSAC Conference on Computer and Communications Security, 2017, pp. 2007–2020",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3133956.3133974"
+    },
+    {
+      "doi": "10.1109/sp.2014.42",
+      "title": "Not-So-Random Numbers in Virtualized Linux and the Whirlwind RNG",
+      "authors": [
+        "Adam Everspaugh",
+        "Yan Zhai",
+        "Robert Jellinek",
+        "Thomas Ristenpart",
+        "Michael M. Swift"
+      ],
+      "year": 2014,
+      "venue": "2014 IEEE Symposium on Security and Privacy",
+      "catalogId": "CL12789",
+      "citation": "Adam Everspaugh, Yan Zhai, Robert Jellinek, Thomas Ristenpart and Michael M. Swift, “Not-So-Random Numbers in Virtualized Linux and the Whirlwind RNG,” 2014 IEEE Symposium on Security and Privacy, 2014, pp. 559–574",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2014.42"
+    },
+    {
+      "doi": "10.1145/2508859.2516653",
+      "title": "Security Analysis of Pseudo-Random Number Generators with Input: /dev/random is not Robust",
+      "authors": [
+        "Yevgeniy Dodis",
+        "David Pointcheval",
+        "Sylvain Ruhault",
+        "Damien Vergnaud",
+        "Daniel Wichs"
+      ],
+      "year": 2013,
+      "venue": "Proceedings of the 2013 ACM SIGSAC Conference on Computer and Communications Security",
+      "catalogId": "CL282",
+      "citation": "Yevgeniy Dodis, David Pointcheval, Sylvain Ruhault, Damien Vergnaud and Daniel Wichs, “Security Analysis of Pseudo-Random Number Generators with Input: /dev/random is not Robust,” Proceedings of the 2013 ACM SIGSAC Conference on Computer and Communications Security, 2013, pp. 647–658",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2508859.2516653"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1145/3133956.3133974",
+      "position": 2,
+      "after": "10.6028/NIST.SP.800-90Ar1"
+    },
+    {
+      "doi": "10.1109/sp.2014.42",
+      "position": 4,
+      "after": "10.1145/2976749.2978369"
+    },
+    {
+      "doi": "10.1145/2508859.2516653",
+      "position": 7,
+      "after": "Heninger et al. (2012), Mining Your Ps and Qs (key: mining; official USENIX source, no DOI)"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1145/3133956.3133974",
+      "title": "Verified Correctness and Security of mbedTLS HMAC-DRBG",
+      "year": "2017",
+      "firstAuthor": "Katherine Q. Ye"
+    },
+    {
+      "doi": "10.1109/sp.2014.42",
+      "title": "Not-So-Random Numbers in Virtualized Linux and the Whirlwind RNG",
+      "year": "2014",
+      "firstAuthor": "Adam Everspaugh"
+    },
+    {
+      "doi": "10.1145/2508859.2516653",
+      "title": "Security analysis of pseudo-random number generators with input: /dev/random is not robust",
+      "year": "2013",
+      "firstAuthor": "Yevgeniy Dodis"
+    }
+  ],
+  "notes": [
+    "Where the list lives: src/reading.ts (READING_DATA, typed as ReadingData from crypto-lab-hidden-bit/experiments). src/main.ts writes readingSectionMarkup() into <section id=\"lecture-reading\"> in index.html (outside <main>, before the footer). README.md has a hand-written \"## Primary Sources\" list with the same five entries, each tagged \"(Catalog CLxxxxx)\". The lab has no src/reading.json, no scripts/reading-sync.mjs, no docs/doi-verification.json and no reading:write/reading:check scripts, so the conversion to the one format is still to do; doiVerification above holds records for the new DOIs only.",
+    "src/reading.ts also supplies per-exhibit \"why\" notes (exhibits clone, fork, entropy, reseed, history, challenge) and withReading(), which src/student-challenge.ts uses to attach three reading notes and links to the Challenge card. Converting to src/reading.json will need a decision about these card notes.",
+    "The rendered order is first use in exhibitOrder [clone, fork, entropy, reseed, history, challenge]: SP 800-90A Rev. 1, Dorre and Klebanov, SP 800-90B, Heninger et al., Yilek et al. The README list is in the same order. I kept that order and placed each new paper beside the exhibit it supports (Ye et al. after SP 800-90A, Everspaugh et al. after Dorre and Klebanov for Clone, Dodis et al. after Heninger et al. for Reseed), which gives 8 entries. If the whole list is reordered as origin papers, then attacks, then standards, the two NIST SPs would move to the end.",
+    "Tests that pin the reading list: src/reading.test.ts (the exact DOI list of the four DOI papers in papers order; the EXPECTED_DOIS order in the markup; mining as a no-DOI USENIX source with library CL21358; the exhibit keys; Challenge card notes and links each of length 3; the README containing \"Catalog <library>\" and the DOI or URL of every paper; data-component-release=\"2026.12.10.1\"). e2e/challenge.spec.ts line 42 expects #lecture-reading li to have count 5, which becomes 8 with these additions. Line 41 expects the section h2 \"Further reading\", and line 40 expects the section to stay outside main.",
+    "Existing entries checked against OpenAlex on 2026-12-24: all four DOIs resolve with matching title, year and first author. Yilek et al. is cited as \"When private keys are public\" without its subtitle \": results from the 2008 Debian OpenSSL vulnerability\" (OpenAlex title). That is a shortened title, not an error. No entry looks wrong.",
+    "Catalog against OpenAlex for the added papers: titles, years and first authors match. Dodis et al. differs only in capitalization: OpenAlex has the title in lower case, and the catalog form is used in the citation. Catalog row CL282 has no DOI and points at ePrint 2013/338. The DOI used is the published CCS 2013 version, from OpenAlex. Catalog row ARX-1708.08542v1 (Ye et al.) is keyed by its arXiv id but carries the CCS DOI used here.",
+    "OpenAlex has an abstract for all three added papers. Each note was checked against the abstract rebuilt from abstract_inverted_index.",
+    "Considered and left out: Woodage and Shumow (catalog CL957, routed anchor for HMAC-DRBG; catalog title \"An Analysis of the NIST SP 800-90A Standard\", 2018, ePrint 2018/349, no DOI). OpenAlex has the published EUROCRYPT version at 10.1007/978-3-030-17656-3_6 as \"An Analysis of NIST SP 800-90A\", 2019, with no abstract. Its title differs from the catalog row, so under READING.md step 4 it was not added. The owner may decide it is the same paper. Kelsey, Schneier, Wagner and Hall 1998 (CL13335, 10.1007/3-540-69710-1_12) and Hirose 2009 (CL21295, 10.1007/978-3-642-00306-6_21) both match OpenAlex but have no abstract there; they were left out to stay within 8 entries. Ristenpart and Yilek, NDSS 2010 (TP175), has no DOI.",
+    "Most papers routed to this lab are about AEAD nonce-misuse resistance (GCM-SIV, SIV, MAC bounds) and ECDSA nonce leakage. They do not fit this lab, whose \"nonce reuse\" is duplicated DRBG output; the ECDSA consequence is handed off to the ecdsa-forge lab. None of them was added."
+  ]
+}

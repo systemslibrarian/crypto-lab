@@ -1,0 +1,152 @@
+{
+  "lab": "export-grade",
+  "base": "83924145c86cd722758a9cef4f829b45b6421e96",
+  "currentList": [
+    {
+      "label": "The Cipher, The Reduction, The Break, Challenge: Meijer, Bokslag and Wetzels (2023), All cops are broadcasting: TETRA under scrutiny",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.tetra (rendered at runtime into index.html <section id=\"lecture-reading\"> by src/ui/app.ts via crypto-lab-hidden-bit renderReadingSection; mirrored by hand in README.md \"Primary Sources\")"
+    },
+    {
+      "label": "Paper vs Practice: NIST FIPS 197-upd1 (2023), Advanced Encryption Standard",
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "source": "src/reading.ts READING_DATA.papers.aes (rendered at runtime into index.html <section id=\"lecture-reading\"> by src/ui/app.ts via crypto-lab-hidden-bit renderReadingSection; mirrored by hand in README.md \"Primary Sources\")"
+    },
+    {
+      "label": "Paper vs Practice: Bogdanov, Khovratovich and Rechberger (2011), Biclique Cryptanalysis of the Full AES (ePrint 2011/449)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.biclique (rendered at runtime into index.html <section id=\"lecture-reading\"> by src/ui/app.ts via crypto-lab-hidden-bit renderReadingSection; mirrored by hand in README.md \"Primary Sources\")"
+    },
+    {
+      "label": "Paper vs Practice: Bogdanov et al. (2014), Bicliques with Minimal Data and Time Complexity for AES (ePrint 2014/932)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.minimal (rendered at runtime into index.html <section id=\"lecture-reading\"> by src/ui/app.ts via crypto-lab-hidden-bit renderReadingSection; mirrored by hand in README.md \"Primary Sources\")"
+    },
+    {
+      "label": "Paper vs Practice: Biryukov and Khovratovich (2009), Related-Key Cryptanalysis of the Full AES-192 and AES-256",
+      "doi": "10.1007/978-3-642-10366-7_1",
+      "source": "src/reading.ts READING_DATA.papers.related (rendered at runtime into index.html <section id=\"lecture-reading\"> by src/ui/app.ts via crypto-lab-hidden-bit renderReadingSection; mirrored by hand in README.md \"Primary Sources\")"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Measured GPU brute-force cost, including TETRA",
+      "citation": "Cihangir Tezcan and Gregor Leander, “GPU Assisted Brute Force Cryptanalysis of GPRS, GSM, RFID, and TETRA,” IACR Transactions on Symmetric Cryptology, vol. 2025, no. 1, 2025, pp. 309–327",
+      "doi": "10.46586/tosc.v2025.i1.309-327",
+      "catalogId": "CM024",
+      "checkedUtc": "2026-12-24",
+      "note": "Measures optimized GPU brute-force rates for several short-key ciphers, including TETRA’s TEA3 rather than TEA1, and converts them into the number of GPUs needed to break each system in a year, a measured counterpart to the speed-up The Wall asks you to assume."
+    },
+    {
+      "label": "Related-key attack on full AES-256 for weak keys",
+      "citation": "Alex Biryukov, Dmitry Khovratovich and Ivica Nikolić, “Distinguisher and Related-Key Attack on the Full AES-256,” Advances in Cryptology — CRYPTO 2009, Lecture Notes in Computer Science, 2009, pp. 231–249",
+      "doi": "10.1007/978-3-642-03356-8_14",
+      "catalogId": "CL35494",
+      "checkedUtc": "2026-12-24",
+      "note": "Builds a chosen-key distinguisher for AES-256 and the first publicly known attack on the full 14-round AES-256, a related-key attack that works only for a weak class of keys and is the source of the weak-key row in Paper vs Practice."
+    },
+    {
+      "label": "Key-structure related-key boomerang on full AES-256",
+      "citation": "Jian Guo, Ling Song and Haoyang Wang, “Key Structures: Improved Related-Key Boomerang Attack Against the Full AES-256,” Information Security and Privacy — ACISP 2022, Lecture Notes in Computer Science, 2022, pp. 3–23",
+      "doi": "10.1007/978-3-031-22301-3_1",
+      "catalogId": "CL4260",
+      "checkedUtc": "2026-12-24",
+      "note": "Improves the related-key boomerang attack on the full AES-256 with key structures, trading many more related keys for lower time, and is the source of the key-structure row in Paper vs Practice."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.46586/tosc.v2025.i1.309-327",
+      "title": "GPU Assisted Brute Force Cryptanalysis of GPRS, GSM, RFID, and TETRA",
+      "authors": [
+        "Cihangir Tezcan",
+        "Gregor Leander"
+      ],
+      "year": 2025,
+      "venue": "IACR Transactions on Symmetric Cryptology, vol. 2025, no. 1, pp. 309–327",
+      "catalogId": "CM024",
+      "citation": "Cihangir Tezcan and Gregor Leander, “GPU Assisted Brute Force Cryptanalysis of GPRS, GSM, RFID, and TETRA,” IACR Transactions on Symmetric Cryptology, vol. 2025, no. 1, 2025, pp. 309–327",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2025.i1.309-327"
+    },
+    {
+      "doi": "10.1007/978-3-642-03356-8_14",
+      "title": "Distinguisher and Related-Key Attack on the Full AES-256",
+      "authors": [
+        "Alex Biryukov",
+        "Dmitry Khovratovich",
+        "Ivica Nikolić"
+      ],
+      "year": 2009,
+      "venue": "Lecture Notes in Computer Science (Advances in Cryptology — CRYPTO 2009), pp. 231–249",
+      "catalogId": "CL35494",
+      "citation": "Alex Biryukov, Dmitry Khovratovich and Ivica Nikolić, “Distinguisher and Related-Key Attack on the Full AES-256,” Advances in Cryptology — CRYPTO 2009, Lecture Notes in Computer Science, 2009, pp. 231–249",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-03356-8_14"
+    },
+    {
+      "doi": "10.1007/978-3-031-22301-3_1",
+      "title": "Key Structures: Improved Related-Key Boomerang Attack Against the Full AES-256",
+      "authors": [
+        "Jian Guo",
+        "Ling Song",
+        "Haoyang Wang"
+      ],
+      "year": 2022,
+      "venue": "Lecture Notes in Computer Science (Information Security and Privacy — ACISP 2022), pp. 3–23",
+      "catalogId": "CL4260",
+      "citation": "Jian Guo, Ling Song and Haoyang Wang, “Key Structures: Improved Related-Key Boomerang Attack Against the Full AES-256,” Information Security and Privacy — ACISP 2022, Lecture Notes in Computer Science, 2022, pp. 3–23",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-22301-3_1"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.46586/tosc.v2025.i1.309-327",
+      "position": 2,
+      "after": "All cops are broadcasting: TETRA under scrutiny (CL21534, no DOI)"
+    },
+    {
+      "doi": "10.1007/978-3-642-03356-8_14",
+      "position": 7,
+      "after": "10.1007/978-3-642-10366-7_1"
+    },
+    {
+      "doi": "10.1007/978-3-031-22301-3_1",
+      "position": 8,
+      "after": "10.1007/978-3-642-03356-8_14"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.46586/tosc.v2025.i1.309-327",
+      "title": "GPU Assisted Brute Force Cryptanalysis of GPRS, GSM, RFID, and TETRA",
+      "year": "2025",
+      "firstAuthor": "Cihangir Tezcan"
+    },
+    {
+      "doi": "10.1007/978-3-642-03356-8_14",
+      "title": "Distinguisher and Related-Key Attack on the Full AES-256",
+      "year": "2009",
+      "firstAuthor": "Alex Biryukov"
+    },
+    {
+      "doi": "10.1007/978-3-031-22301-3_1",
+      "title": "Key Structures: Improved Related-Key Boomerang Attack Against the Full AES-256",
+      "year": "2022",
+      "firstAuthor": "Jian Guo"
+    }
+  ],
+  "notes": [
+    "Where the list lives: src/reading.ts (READING_DATA typed against crypto-lab-hidden-bit ReadingData, with per-exhibit 'why' notes keyed cipher/reduction/break/paper/challenge). src/ui/app.ts:996-997 renders it into index.html <section id=\"lecture-reading\"> (outside <main>, before the footer). README.md has a hand-written 'Primary Sources' list that mirrors it. src/student-challenge.ts:35 adds the 'challenge' reading notes and links to the Challenge card through withReading(); the conversion to src/reading.json has to keep or replace that.",
+    "Tests that pin the reading list: src/reading.test.ts pins the five library ids in order (CL21534, CL11485, CL232, EP2014-0932, EP2009-0317), the DOI list [null, FIPS 197-upd1, null, null, ASIACRYPT 2009], the readingEntries order, and checks that no note text contains a decimal number. e2e/reading.spec.ts pins the five hrefs in order and a count of 5 li in #lecture-reading. e2e/gate.ts:200-201 and e2e/challenge.spec.ts:39-40 check that #lecture-reading is visible and outside main (they depend on the section id; the standard generated section uses id further-reading). README.md states test counts (46 Vitest, 47 Playwright, 98 in all) that go stale if tests are added or removed.",
+    "Placement keeps the existing order (origin, FIPS standard, then the Paper vs Practice attack papers in first-use order) and inserts the new entries: the GPU brute-force paper after the TETRA origin paper, and the two AES-256 related-key papers after Biryukov and Khovratovich (2009), in the order the attack table lists them. Final list of 8: 1 TETRA (CL21534), 2 GPU brute force (new), 3 FIPS 197-upd1, 4 biclique 2011, 5 bicliques 2014, 6 related-key 2009 ASIACRYPT, 7 CRYPTO 2009 (new), 8 ACISP 2022 (new). If the other session moves the FIPS standard to the end (standards last), the positions shift by one but the 'after' anchors stay valid.",
+    "Catalog vs OpenAlex: years and first authors match for all three new DOIs (2025 Tezcan; 2009 Biryukov; 2022 Guo). Titles match exactly for CM024 and CL35494; CL4260's catalog title has lower-case 'against' where OpenAlex has 'Against' (capitalization only; the citation uses the OpenAlex form, while src/data/attacks.ts uses 'against').",
+    "Abstract support: the GPU paper's abstract says its TETRA results are for TEA3, not TEA1 (the catalog claim 'breaks TEA1 (with Brute force)' overstates it); the note says TEA3 and relates it to the scale-up multipliers of Exhibit 5 (The Wall). The OpenAlex record for 10.1007/978-3-642-03356-8_14 has no abstract; the note rests on the abstract of OpenAlex W2407570984 (same authors and title, '(Extended Version)', ePrint 2009/241, no DOI), which describes a chosen-key distinguisher and the first publicly known attack on the full 14-round AES-256, a related-key distinguisher that works for a fraction of keys (the exponent is lost in OpenAlex's text; the lab's row gives one key in 2^35), and on the lab's own row related-key-2009-aes256-weak in src/data/attacks.ts. No OpenAlex record of the ACISP 2022 paper has an abstract; its note rests on the title and the lab's row key-structure-2022-aes256 ('Requires 2^19 related keys — the price paid for the lower time'). No note contains a decimal number, so the existing no-decimal check still passes.",
+    "Existing entries, not changed: CL232 (Biclique Cryptanalysis of the Full AES) and EP2014-0932 (Bicliques with Minimal Data and Time Complexity for AES) link to IACR ePrint with no DOI. OpenAlex knows published versions: 10.1007/978-3-642-25385-0_19 (ASIACRYPT 2011, LNCS pp. 344–371, year 2011, first author Andrey Bogdanov) and 10.1007/978-3-319-15943-0_10 (ICISC 2014 proceedings, OpenAlex year 2015). Neither DOI is in the catalog. The lab's Exhibit 6 numbers are read from the ePrint full or extended versions (src/data/attacks.ts locators, and attacks.test.ts and claims.spec.ts require ePrint URLs in the attack table), so keeping the ePrint links is defensible; READING.md prefers published DOIs, which is the other session's or the owner's call.",
+    "Existing FIPS entry: OpenAlex gives publication_year 2001 for 10.6028/NIST.FIPS.197-upd1 (an OpenAlex metadata quirk; the upd1 edition is the 2023 update). The citation's 2023 is right; do not change it to 2001.",
+    "The TETRA origin paper (CL21534, USENIX Security 2023) has no DOI; OpenAlex has a record (W7242699926) without a DOI. Keep its official USENIX link.",
+    "Considered and not added: CL173 'Observations on TETRA Encryption Algorithm TEA-3' (ToSC 2025, DOI 10.46586/tosc.v2025.i1.276-308, in OpenAlex): about TEA-3, not behind any exhibit; its abstract reports no practical attack, so the catalog claim 'breaks TEA1' is not supported. The routed TEA/XTEA papers (EP2011-0616, CM578, CL29256, CL23229, CL29811, CL14331, CL27660) concern the Tiny Encryption Algorithm block cipher, a different cipher from TETRA's TEA1, and look misrouted. ARX-2608.05247 is an arXiv preprint on TETRA/TETRAPOL/P25 signaling metadata, not the TEA1 key reduction. Export-grade TLS papers (Logjam, CL10326; FREAK) are not shown by any exhibit.",
+    "Exhibits 4 (The Record) and 5 (The Wall) have no keys in READING_DATA.exhibits; the GPU paper belongs with The Wall (and The Break). If the conversion keeps exhibit tags, it needs a label for The Wall."
+  ]
+}

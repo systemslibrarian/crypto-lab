@@ -1,0 +1,155 @@
+{
+  "lab": "oram-vault",
+  "base": "97e95d779df096057bfdc50440ae2aab44fe9a8a",
+  "currentList": [
+    {
+      "label": "Stefanov et al. (2018)",
+      "doi": "10.1145/3177872",
+      "source": "src/reading-data.json papers.path (catalog CL266, checkedUtc 2026-12-12); notes in exhibits.tree, exhibits.challenge, exhibits.caveats; page label \"Path ORAM tree and walkthrough, Challenge, Security caveats\"; rendered into section#lecture-reading (outside <main>) by src/main.ts via readingSectionMarkup() -> renderReadingSection (crypto-lab-hidden-bit/experiments), and into README.md \"Primary Sources\" between the GENERATED FURTHER READING markers by tools/reading-sync.mjs"
+    },
+    {
+      "label": "Goldreich and Ostrovsky (1996)",
+      "doi": "10.1145/233551.233553",
+      "source": "src/reading-data.json papers.origin (catalog CL18631, checkedUtc 2026-12-12); notes in exhibits.problem, exhibits.hierarchy, exhibits.challenge; page label \"Access-pattern problem, Path versus hierarchy, Challenge\"; same rendering path"
+    },
+    {
+      "label": "Larsen and Nielsen (2018)",
+      "doi": "10.1007/978-3-319-96881-0_18",
+      "source": "src/reading-data.json papers.lowerBound (catalog CL4503, checkedUtc 2026-12-12); note in exhibits.problem; page label \"Access-pattern problem\"; same rendering path"
+    },
+    {
+      "label": "Maffei et al. (2017)",
+      "doi": "10.1007/978-3-319-61204-1_32",
+      "source": "src/reading-data.json papers.malicious (catalog CL4519, checkedUtc 2026-12-12); notes in exhibits.clients, exhibits.caveats; page label \"Distrustful clients, Security caveats\"; same rendering path"
+    },
+    {
+      "label": "Maffei et al. (2019)",
+      "doi": "10.3233/jcs-171030",
+      "source": "src/reading-data.json papers.group (catalog CL4533, checkedUtc 2026-12-12); note in exhibits.clients; page label \"Distrustful clients\"; same rendering path"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Cuckoo-hashing flaw in hierarchical ORAM",
+      "citation": "Brett Hemenway Falk, Daniel Noble and Rafail Ostrovsky, “Alibi: A Flaw in Cuckoo-Hashing Based Hierarchical ORAM Schemes and a Solution,” Advances in Cryptology – EUROCRYPT 2021, Lecture Notes in Computer Science, 2021, pp. 338–369",
+      "doi": "10.1007/978-3-030-77883-5_12",
+      "catalogId": "CL503",
+      "checkedUtc": "2026-12-24",
+      "note": "Identifies a flaw in cuckoo-hashing-based hierarchical ORAM schemes and gives a solution; the Path versus hierarchy exhibit adapts this paper’s generic hierarchy and states that, having no cuckoo or combined stash, it does not reproduce the combined-stash attack."
+    },
+    {
+      "label": "Why naive multi-client sharing fails",
+      "citation": "Michael Backes, Amir Herzberg, Aniket Kate and Ivan Pryvalov, “Anonymous RAM,” Computer Security – ESORICS 2016, Lecture Notes in Computer Science, 2016, pp. 344–362",
+      "doi": "10.1007/978-3-319-45744-4_17",
+      "catalogId": "EP2016-0678",
+      "checkedUtc": "2026-12-24",
+      "note": "Its section on seemingly natural but flawed approaches (section 3.1 in the full version, IACR ePrint 2016/678) is the source the Distrustful clients exhibit cites for why the shared-key deployment in its naive-sharing scenario fails."
+    },
+    {
+      "label": "Testing ORAM obliviousness with distinguishers",
+      "citation": "Pingchuan Ma, Zhibo Liu, Yuanyuan Yuan and Shuai Wang, “NeuralD: Detecting Indistinguishability Violations of Oblivious RAM With Neural Distinguishers,” IEEE Transactions on Information Forensics and Security, vol. 17, 2022, pp. 982–997",
+      "doi": "10.1109/tifs.2022.3155274",
+      "catalogId": "CL26331",
+      "checkedUtc": "2026-12-24",
+      "note": "Trains a neural distinguisher to decide whether a pair of ORAM inputs violates the stated obliviousness guarantee, a test for defects in ORAM implementations and designs; the Challenge asks the same question by hand, with two read schedules and a program that guesses from the traffic which one ran."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1007/978-3-030-77883-5_12",
+      "title": "Alibi: A Flaw in Cuckoo-Hashing Based Hierarchical ORAM Schemes and a Solution",
+      "authors": [
+        "Brett Hemenway Falk",
+        "Daniel Noble",
+        "Rafail Ostrovsky"
+      ],
+      "year": 2021,
+      "venue": "Lecture Notes in Computer Science (Advances in Cryptology – EUROCRYPT 2021), pp. 338–369",
+      "catalogId": "CL503",
+      "citation": "Brett Hemenway Falk, Daniel Noble and Rafail Ostrovsky, “Alibi: A Flaw in Cuckoo-Hashing Based Hierarchical ORAM Schemes and a Solution,” Advances in Cryptology – EUROCRYPT 2021, Lecture Notes in Computer Science, 2021, pp. 338–369",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-77883-5_12"
+    },
+    {
+      "doi": "10.1007/978-3-319-45744-4_17",
+      "title": "Anonymous RAM",
+      "authors": [
+        "Michael Backes",
+        "Amir Herzberg",
+        "Aniket Kate",
+        "Ivan Pryvalov"
+      ],
+      "year": 2016,
+      "venue": "Lecture Notes in Computer Science (Computer Security – ESORICS 2016), pp. 344–362",
+      "catalogId": "EP2016-0678",
+      "citation": "Michael Backes, Amir Herzberg, Aniket Kate and Ivan Pryvalov, “Anonymous RAM,” Computer Security – ESORICS 2016, Lecture Notes in Computer Science, 2016, pp. 344–362",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-45744-4_17"
+    },
+    {
+      "doi": "10.1109/tifs.2022.3155274",
+      "title": "NeuralD: Detecting Indistinguishability Violations of Oblivious RAM With Neural Distinguishers",
+      "authors": [
+        "Pingchuan Ma",
+        "Zhibo Liu",
+        "Yuanyuan Yuan",
+        "Shuai Wang"
+      ],
+      "year": 2022,
+      "venue": "IEEE Transactions on Information Forensics and Security, vol. 17, pp. 982–997",
+      "catalogId": "CL26331",
+      "citation": "Pingchuan Ma, Zhibo Liu, Yuanyuan Yuan and Shuai Wang, “NeuralD: Detecting Indistinguishability Violations of Oblivious RAM With Neural Distinguishers,” IEEE Transactions on Information Forensics and Security, vol. 17, 2022, pp. 982–997",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tifs.2022.3155274"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1007/978-3-030-77883-5_12",
+      "position": 6,
+      "after": "10.3233/jcs-171030"
+    },
+    {
+      "doi": "10.1007/978-3-319-45744-4_17",
+      "position": 7,
+      "after": "10.1007/978-3-030-77883-5_12"
+    },
+    {
+      "doi": "10.1109/tifs.2022.3155274",
+      "position": 8,
+      "after": "10.1007/978-3-319-45744-4_17"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1007/978-3-030-77883-5_12",
+      "title": "Alibi: A Flaw in Cuckoo-Hashing Based Hierarchical ORAM Schemes and a Solution",
+      "year": "2021",
+      "firstAuthor": "Brett Hemenway"
+    },
+    {
+      "doi": "10.1007/978-3-319-45744-4_17",
+      "title": "Anonymous RAM",
+      "year": "2016",
+      "firstAuthor": "Michael Backes"
+    },
+    {
+      "doi": "10.1109/tifs.2022.3155274",
+      "title": "NeuralD: Detecting Indistinguishability Violations of Oblivious RAM With Neural Distinguishers",
+      "year": "2022",
+      "firstAuthor": "Pingchuan Ma"
+    }
+  ],
+  "notes": [
+    "Final order with the existing five kept in place: 1 Stefanov et al. 10.1145/3177872, 2 Goldreich-Ostrovsky 10.1145/233551.233553, 3 Larsen-Nielsen 10.1007/978-3-319-96881-0_18, 4 Maffei et al. 2017 10.1007/978-3-319-61204-1_32, 5 GORAM 10.3233/jcs-171030, 6 Alibi (new), 7 Anonymous RAM (new), 8 NeuralD (new). 8 entries, all research papers, no standards. New entries follow in exhibit order: Path versus hierarchy, Distrustful clients, Challenge.",
+    "Where the list lives at this commit: src/reading-data.json (papers / exhibits / labels, typed as ReadingData by src/reading.ts from crypto-lab-hidden-bit/experiments). Page order is Object.keys(papers): path, origin, lowerBound, malicious, group. src/main.ts renders it into <section id=\"lecture-reading\"> after </main> and before the footer (id lecture-reading, not further-reading). README.md \"## Primary Sources\" is written by tools/reading-sync.mjs (npm script test:reading = node tools/reading-sync.mjs check), not scripts/reading-sync.mjs. There is no src/reading.json, scripts/reading-sync.mjs, reading:write/reading:check script, build-time reading check, or docs/doi-verification.json at this commit.",
+    "Existing entries have no single note: each paper's text is per-exhibit \"why\" strings in reading-data.json exhibits (problem, tree, hierarchy, clients, challenge, caveats) plus labels. src/student-challenge.ts calls withReading('challenge', ...), so the Challenge card carries \"Read: <cite>. <why>\" notes and links labelled \"<short>, via its DOI\" for papers in exhibits.challenge (path, origin); a converted lab must keep those card notes working. If the new entries were kept in the old format instead, the natural exhibit keys are: Alibi -> hierarchy, Anonymous RAM -> clients, NeuralD -> challenge (that last one would add a note and link to the Challenge card).",
+    "Tests that pin the reading list: src/reading.test.ts pins the five DOIs in order, readingEntries(READING_DATA) length 5, the exhibit keys [problem, tree, hierarchy, clients, challenge, caveats], and that every DOI renders as matching href and doi text; e2e/reading.spec.ts pins #lecture-reading, the \"Further reading\" heading, not inside main, exactly five links in order with doi: text and https://doi.org/ href, and visibility after switching to the Challenge tab. e2e/claims.spec.ts line 964 expects one link to https://doi.org/10.1145/233551.233553 inside a lesson region (not the reading section); unaffected. docs/challenge-contract.md lines 84-90 list the five catalog ids and DOIs as the Challenge sources (documentation, not a test).",
+    "Alibi: the catalog row CL503 is the IACR ePrint 2020/997 record, year 2020, no DOI; the DOI 10.1007/978-3-030-77883-5_12 (EUROCRYPT 2021 LNCS version, OpenAlex year 2021, publication_date 2021-06-16) was found with an OpenAlex title search and then fetched by DOI. OpenAlex title differs from the catalog only in case (\"Based\" vs \"based\"). OpenAlex display name of the first author is \"Brett Hemenway\"; its raw_author_name is \"Brett Hemenway Falk\", matching the catalog. OpenAlex has no abstract for this DOI, so the note rests on the title and the lab's own text (src/main.ts hierarchy exhibit: \"teaching adaptation of the generic hierarchy in Alibi §2.5/Fig. 2\" and \"does not reproduce Alibi's combined-stash attack or repair\"). The EUROCRYPT 2021 venue name in the citation comes from the lab's README; OpenAlex gives only \"Lecture notes in computer science\", pp. 338-369.",
+    "Anonymous RAM: catalog EP2016-0678 and OpenAlex agree (title, 2016, Michael Backes, pp. 344-362). OpenAlex has no abstract; the note rests on the title and the lab's own text: src/main.ts multi-client Sources list (\"section 3.1, the source for why the shared-key deployment in part 2 fails\") and docs/multi-client-design.md row P3 (\"§3.1 Seemingly Natural but Flawed Approaches\", DOI 10.1007/978-3-319-45744-4_17, full version ePrint 2016/678). The section number is given for the full version because the lab cites the ePrint.",
+    "NeuralD: catalog CL26331 and OpenAlex agree (title, 2022, Pingchuan Ma, vol. 17, pp. 982-997); the note is supported by the OpenAlex abstract (neural distinguisher as a testing oracle for whether a pair of ORAM inputs violates obliviousness; defects in implementations or design). The lab does not cite it yet.",
+    "Existing five DOIs re-fetched from OpenAlex on 2026-12-24: all resolve and match their citations (titles, authors, volume/issue/pages). Year differences: GORAM 10.3233/jcs-171030 is 2018 in OpenAlex, 2019 in the lab citation (JCS vol. 27 no. 1) and 2015 in catalog CL4533 (ePrint 2015/224). Path ORAM CL266 is the 2013 ePrint record with no DOI; the lab cites the JACM 2018 version (OpenAlex lists T-H. Hubert Chan as an author, as the lab citation does). The lab's src/reading.ts comment and README lines say the existing DOIs were checked against Crossref on 2026-12-12; the new ones were checked against OpenAlex only.",
+    "Unit Needs row lists need_origin: ORAM as unfilled. The existing Goldreich-Ostrovsky 1996 entry (CL18631) is the ORAM origin paper; its catalog row has an empty slugs field (not routed to this lab), which may be why the need still shows. No new origin paper added; Goldreich STOC 1987 (CL10393, 10.1145/28395.28416) would duplicate it.",
+    "Considered and left out to keep the list at 8: Kushilevitz, Lu and Ostrovsky, SODA 2012, 10.1137/1.9781611973099.13 (catalog EP2011-0327 year 2011, OpenAlex 2012; abstract reports a repeated design flaw in hash-based ORAM schemes that leaks the access pattern) and Chow, Fech, Lai and Malavolta, ASIACRYPT 2020, 10.1007/978-3-030-64834-3_6 (catalog EP2020-1551; no OpenAlex abstract; the lab runs its Figure 3 integrity experiment as a multi-client control). Both were fetched from OpenAlex and resolve. Islam, Kuzu and Kantarcioglu, NDSS 2012 (the classic access-pattern disclosure attack, catalog CL14029) has no DOI in the catalog or OpenAlex. Bindschaedler et al., CCS 2015, 10.1145/2810103.2813649: its OpenAlex abstract is an evaluation of ORAM designs on Amazon S3 plus the CURIOUS framework and does not support a note about the multi-client fallacy the page names it for."
+  ]
+}

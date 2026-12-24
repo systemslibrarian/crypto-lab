@@ -1,0 +1,148 @@
+{
+  "lab": "enigma-forge",
+  "base": "8ff20c56d753e9c196732a9a21e1b1382042a815",
+  "currentList": [
+    {
+      "label": "The Machine and Signal Path: Hamer (1997), double stepping of the middle rotor",
+      "doi": "10.1080/0161-119791885779",
+      "source": "src/reading.ts READING_DATA.papers.stepping (rendered in first-use exhibit order by crypto-lab-hidden-bit renderReadingSection into #lecture-reading via src/main.ts; mirrored by hand in README.md 'Primary Sources')"
+    },
+    {
+      "label": "The Flaw, Challenge: Thimbleby (2016), human factors and Enigma design weaknesses",
+      "doi": "10.1080/01611194.2015.1028680",
+      "source": "src/reading.ts READING_DATA.papers.weaknesses (rendered in first-use exhibit order by crypto-lab-hidden-bit renderReadingSection into #lecture-reading via src/main.ts; mirrored by hand in README.md 'Primary Sources')"
+    },
+    {
+      "label": "The Break: Rejewski (1980), theory of permutations in breaking Enigma",
+      "doi": "10.4064/am-16-4-543-559",
+      "source": "src/reading.ts READING_DATA.papers.permutations (rendered in first-use exhibit order by crypto-lab-hidden-bit renderReadingSection into #lecture-reading via src/main.ts; mirrored by hand in README.md 'Primary Sources')"
+    },
+    {
+      "label": "The Break: Wilcox (2006), Solving the Enigma: History of the Cryptanalytic Bombe (NSA, official source, no DOI, catalog CM387)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.bombe (rendered in first-use exhibit order by crypto-lab-hidden-bit renderReadingSection into #lecture-reading via src/main.ts; mirrored by hand in README.md 'Primary Sources')"
+    },
+    {
+      "label": "The Break, Challenge: Ostwald and Weierud (2017), Modern breaking of Enigma ciphertexts",
+      "doi": "10.1080/01611194.2016.1238423",
+      "source": "src/reading.ts READING_DATA.papers.modern (rendered in first-use exhibit order by crypto-lab-hidden-bit renderReadingSection into #lecture-reading via src/main.ts; mirrored by hand in README.md 'Primary Sources')"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Origin of the Enigma machine",
+      "citation": "Louis Kruh and Cipher A. Deavours, “The Commercial Enigma: Beginnings of Machine Cryptography,” Cryptologia, vol. 26, no. 1, 2002, pp. 1–16",
+      "doi": "10.1080/0161-110291890731",
+      "catalogId": "CM1159",
+      "checkedUtc": "2026-12-24",
+      "note": "A short history and description of the first four Enigma models, built for the commercial market, for where the machine began before the military Enigma I simulated here."
+    },
+    {
+      "label": "Bombe logic behind the crib attack",
+      "citation": "Donald W. Davies, “The Bombe a Remarkable Logic Machine,” Cryptologia, vol. 23, no. 2, 1999, pp. 108–138",
+      "doi": "10.1080/0161-119991887793",
+      "catalogId": "CM1085",
+      "checkedUtc": "2026-12-24",
+      "note": "Describes in detail how the Turing–Welchman Bombe used reductio ad absurdum logic to cut the possible settings down to a few and why the diagonal board mattered: the deduction by contradiction that The Break models at teaching scale without the hardware."
+    },
+    {
+      "label": "Enigma keyspace analysis",
+      "citation": "A. Ray Miller, “The Cryptographic Mathematics of Enigma,” Cryptologia, vol. 19, no. 1, 1995, pp. 65–80",
+      "doi": "10.1080/0161-119591883773",
+      "catalogId": "CM1071",
+      "checkedUtc": "2026-12-24",
+      "note": "Derives the exact number of Enigma key settings and what each machine component adds to it, the kind of count summarised in the comparison panel, and traces German confidence in the machine partly to that large keyspace."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1080/0161-110291890731",
+      "title": "THE COMMERCIAL ENIGMA: BEGINNINGS OF MACHINE CRYPTOGRAPHY",
+      "authors": [
+        "Louis Kruh",
+        "Cipher A. Deavours"
+      ],
+      "year": 2002,
+      "venue": "Cryptologia, vol. 26, no. 1, pp. 1–16",
+      "catalogId": "CM1159",
+      "citation": "Louis Kruh and Cipher A. Deavours, “The Commercial Enigma: Beginnings of Machine Cryptography,” Cryptologia, vol. 26, no. 1, 2002, pp. 1–16",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-110291890731"
+    },
+    {
+      "doi": "10.1080/0161-119991887793",
+      "title": "THE BOMBE A REMARKABLE LOGIC MACHINE",
+      "authors": [
+        "Donald Watts Davies"
+      ],
+      "year": 1999,
+      "venue": "Cryptologia, vol. 23, no. 2, pp. 108–138",
+      "catalogId": "CM1085",
+      "citation": "Donald W. Davies, “The Bombe a Remarkable Logic Machine,” Cryptologia, vol. 23, no. 2, 1999, pp. 108–138",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-119991887793"
+    },
+    {
+      "doi": "10.1080/0161-119591883773",
+      "title": "THE CRYPTOGRAPHIC MATHEMATICS OF ENIGMA",
+      "authors": [
+        "A. Ray Miller"
+      ],
+      "year": 1995,
+      "venue": "Cryptologia, vol. 19, no. 1, pp. 65–80",
+      "catalogId": "CM1071",
+      "citation": "A. Ray Miller, “The Cryptographic Mathematics of Enigma,” Cryptologia, vol. 19, no. 1, 1995, pp. 65–80",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-119591883773"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1080/0161-110291890731",
+      "position": 1,
+      "after": "start"
+    },
+    {
+      "doi": "10.1080/0161-119991887793",
+      "position": 6,
+      "after": "Wilcox (2006), Solving the Enigma: History of the Cryptanalytic Bombe (no DOI, catalog CM387)"
+    },
+    {
+      "doi": "10.1080/0161-119591883773",
+      "position": 8,
+      "after": "10.1080/01611194.2016.1238423"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1080/0161-110291890731",
+      "title": "THE COMMERCIAL ENIGMA: BEGINNINGS OF MACHINE CRYPTOGRAPHY",
+      "year": "2002",
+      "firstAuthor": "Louis Kruh"
+    },
+    {
+      "doi": "10.1080/0161-119991887793",
+      "title": "THE BOMBE A REMARKABLE LOGIC MACHINE",
+      "year": "1999",
+      "firstAuthor": "Donald Watts Davies"
+    },
+    {
+      "doi": "10.1080/0161-119591883773",
+      "title": "THE CRYPTOGRAPHIC MATHEMATICS OF ENIGMA",
+      "year": "1995",
+      "firstAuthor": "A. Ray Miller"
+    }
+  ],
+  "notes": [
+    "Final order (8 entries): 1 Kruh and Deavours 2002 (new, origin); 2 Hamer 1997; 3 Thimbleby 2016; 4 Rejewski 1980; 5 Wilcox 2006 (no DOI); 6 Davies 1999 (new, Bombe logic for The Break); 7 Ostwald and Weierud 2017; 8 Miller 1995 (new, keyspace count for the comparison panel, which comes after The Break on the page). Existing entries keep the lab's first-use exhibit order.",
+    "The list lives in TypeScript (src/reading.ts READING_DATA, rendered by crypto-lab-hidden-bit renderReadingSection with exhibitOrder machine, flaw, break, challenge into <section id=\"lecture-reading\"> in index.html, which is outside <main>) and by hand in README.md 'Primary Sources'. There is no src/reading.json, no scripts/reading-sync.mjs and no docs/doi-verification.json; this lab needs the conversion to the one format.",
+    "The object order of READING_DATA.papers (stepping, weaknesses, bombe, permutations, modern) differs from the rendered first-use order (stepping, weaknesses, permutations, bombe, modern); currentList above is the rendered order, which README.md also uses.",
+    "Tests that pin the reading list: src/reading.test.ts (EXPECTED_DOIS exact list and order of the 4 DOIs; bombe record CM387 with an nsa.gov/History URL; exhibit keys machine, flaw, break, challenge; the Challenge card gets exactly 2 notes and 2 links from withReading('challenge'); rendered markup order and doi text; README.md contains 'Catalog <id>' and each DOI URL), e2e/challenge.spec.ts line 42 (#lecture-reading li count 5; also checks the #lecture-reading h2 text 'Further reading' and that it is not inside main), e2e/challenge-a11y.spec.ts (#lecture-reading visible for the axe scan).",
+    "src/student-challenge.ts calls withReading('challenge', ...) from src/reading.ts, so the Challenge card shows notes and links for Thimbleby and Ostwald/Weierud; removing src/reading.ts during conversion affects that card, and the test above expects 2 notes and 2 links. None of the new entries belongs to the Challenge.",
+    "README.md Exhibits item 7 says 'Read the five primary sources that support the named exhibits and Challenge'; with 8 entries this hand-written count goes stale (outside the reading block).",
+    "Catalog vs OpenAlex: titles, years and first authors match for all three new DOIs. OpenAlex gives Davies's name as 'Donald Watts Davies' (catalog 'Donald W. Davies') and Deavours as 'Cipher A. Deavours' (catalog 'Cipher Deavours'). The OpenAlex abstract for Davies prints '263 possibilities' (a lost superscript, 26 cubed); the note avoids the number.",
+    "Existing entries checked in OpenAlex as well: all four DOIs resolve with matching titles. Thimbleby: OpenAlex publication_year 2015 (online 2015-10-19) while the lab and catalog give 2016 (vol. 40, no. 2) - not wrong, just a year difference. Ostwald and Weierud: OpenAlex lists both authors, as the lab does; the catalog lists only Olaf Ostwald. Catalog CM316 (Hamer) has author 'scanning' (catalog defect); OpenAlex gives David H. Hamer as the lab does. No current entry looks wrong.",
+    "The lab's existing labels are exhibit names ('The Machine and Signal Path', 'The Break', ...); the new labels follow READING.md's short-role style. The README entries end with '(Catalog <id>; Crossref checked 2026-12-13.)' and the reading.ts header says DOI metadata was verified with Crossref; the new entries were checked with OpenAlex instead.",
+    "Considered and not added: Gillogly 1995 ciphertext-only attack (10.1080/0161-119591884060; modern ciphertext-only breaking already covered by Ostwald and Weierud, and the lab shows no frequency or ciphertext-only attack), Deavours and Kruh 1990 'The Turing Bombe: Was It Enough?' (10.1080/0161-119091865002; overlaps Davies), Welchman 1986 (no abstract in OpenAlex), Gladwin 2003 short cribs (abstract does not describe the critique), Ratcliff 2003 statistics and German confidence (10.1080/0161-110391891801; overlaps Thimbleby and Miller), Hamer, Sullivan and Weierud 1998 Enigma variations (10.1080/0161-119891886885)."
+  ]
+}

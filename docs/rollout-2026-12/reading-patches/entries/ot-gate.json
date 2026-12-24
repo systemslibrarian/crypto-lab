@@ -1,0 +1,153 @@
+{
+  "lab": "ot-gate",
+  "base": "e3bcc75b29cad5972477af28b2be1524d76d75d8",
+  "currentList": [
+    {
+      "label": "Simplest OT protocol and Challenge",
+      "doi": "10.1007/978-3-319-22174-8_3",
+      "source": "src/reading-data.json papers.simplest (catalog EP2015-0267), rendered into #lecture-reading by renderReadingSection via src/reading.ts and src/main.ts mount(), page label 'Simplest OT protocol, Correctness and security, Challenge'; README.md 'Primary Sources' list item 1 (hand-written, label as given here)"
+    },
+    {
+      "label": "OT extension",
+      "doi": "10.1007/978-3-540-45146-4_9",
+      "source": "src/reading-data.json papers.iknp (catalog CL14647), page label 'OT extension'; README.md 'Primary Sources' item 2"
+    },
+    {
+      "label": "Security proof boundary",
+      "doi": "10.1016/j.ipl.2020.105975",
+      "source": "src/reading-data.json papers.revisited (catalog EP2017-0370), page label 'Simplest OT protocol, Correctness and security, Challenge'; README.md 'Primary Sources' item 3"
+    },
+    {
+      "label": "Curve-interface boundary",
+      "doi": "10.17487/rfc7748",
+      "source": "src/reading-data.json papers.rfc7748 (catalog CL18696), page label 'Simplest OT protocol, Challenge'; README.md 'Primary Sources' item 4"
+    },
+    {
+      "label": "Authenticated-encryption caveats",
+      "doi": "10.6028/NIST.SP.800-38D",
+      "source": "src/reading-data.json papers.gcm (catalog CL11469), page label 'Correctness and security, Implementation caveats'; README.md 'Primary Sources' item 5"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "All-or-nothing disclosure of secrets (Section E)",
+      "citation": "Gilles Brassard, Claude Crépeau and Jean-Marc Robert, “All-or-Nothing Disclosure of Secrets,” Advances in Cryptology – CRYPTO ’86, Lecture Notes in Computer Science, vol. 263, 1987, pp. 234–238",
+      "doi": "10.1007/3-540-47721-7_17",
+      "catalogId": "CM725",
+      "checkedUtc": "2026-12-24",
+      "note": "The source of Section E: a sender holds several secrets, and the receiver obtains the one it chooses without revealing which and without learning the others; the section runs the two-secret case with this lab's OT, not the paper's own construction."
+    },
+    {
+      "label": "Small-subgroup and invalid-curve attacks (Challenge)",
+      "citation": "Cas Cremers and Dennis Jackson, “Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman,” IEEE 32nd Computer Security Foundations Symposium (CSF), 2019",
+      "doi": "10.1109/csf.2019.00013",
+      "catalogId": "CL279",
+      "checkedUtc": "2026-12-24",
+      "note": "Shows the gap between proofs that assume a prime-order Diffie-Hellman group and implementations that use, or can be pushed into, groups with small subgroups, with attacks on low-order points and mitigations such as excluding low-order elements; the Challenge's malicious sender uses this gap, sending an unchecked point of order 8 on Edwards25519 to learn the receiver's choice."
+    },
+    {
+      "label": "Actively secure OT extension (Section D)",
+      "citation": "Marcel Keller, Emmanuela Orsini and Peter Scholl, “Actively Secure OT Extension with Optimal Overhead,” Advances in Cryptology – CRYPTO 2015, Lecture Notes in Computer Science, 2015, pp. 724–741",
+      "doi": "10.1007/978-3-662-47989-6_35",
+      "catalogId": "EP2015-0546",
+      "checkedUtc": "2026-12-24",
+      "note": "An OT extension secure against actively malicious parties; Section D names its consistency check (KOS15) as what the lab's semi-honest IKNP extension lacks, which is why the broken mode's corrupt receiver can recover the sender's secret."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1007/3-540-47721-7_17",
+      "title": "All-or-Nothing Disclosure of Secrets",
+      "authors": [
+        "Gilles Brassard",
+        "Claude Crépeau",
+        "Jean-Marc Robert"
+      ],
+      "year": 1987,
+      "venue": "Advances in Cryptology – CRYPTO ’86 (Lecture Notes in Computer Science, vol. 263, pp. 234–238), Springer",
+      "catalogId": "CM725",
+      "citation": "Gilles Brassard, Claude Crépeau and Jean-Marc Robert, “All-or-Nothing Disclosure of Secrets,” Advances in Cryptology – CRYPTO ’86, Lecture Notes in Computer Science, vol. 263, 1987, pp. 234–238",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_17"
+    },
+    {
+      "doi": "10.1109/csf.2019.00013",
+      "title": "Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman",
+      "authors": [
+        "Cas Cremers",
+        "Dennis Jackson"
+      ],
+      "year": 2019,
+      "venue": "IEEE Computer Security Foundations Symposium (CSF) 2019, Institute of Electrical and Electronics Engineers",
+      "catalogId": "CL279",
+      "citation": "Cas Cremers and Dennis Jackson, “Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman,” IEEE 32nd Computer Security Foundations Symposium (CSF), 2019",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/csf.2019.00013"
+    },
+    {
+      "doi": "10.1007/978-3-662-47989-6_35",
+      "title": "Actively Secure OT Extension with Optimal Overhead",
+      "authors": [
+        "Marcel Keller",
+        "Emmanuela Orsini",
+        "Peter Scholl"
+      ],
+      "year": 2015,
+      "venue": "Advances in Cryptology – CRYPTO 2015 (Lecture Notes in Computer Science, pp. 724–741), Springer",
+      "catalogId": "EP2015-0546",
+      "citation": "Marcel Keller, Emmanuela Orsini and Peter Scholl, “Actively Secure OT Extension with Optimal Overhead,” Advances in Cryptology – CRYPTO 2015, Lecture Notes in Computer Science, 2015, pp. 724–741",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-47989-6_35"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1007/3-540-47721-7_17",
+      "position": 3,
+      "after": "10.1007/978-3-540-45146-4_9"
+    },
+    {
+      "doi": "10.1109/csf.2019.00013",
+      "position": 5,
+      "after": "10.1016/j.ipl.2020.105975"
+    },
+    {
+      "doi": "10.1007/978-3-662-47989-6_35",
+      "position": 6,
+      "after": "10.1109/csf.2019.00013"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1007/3-540-47721-7_17",
+      "title": "All-or-Nothing Disclosure of Secrets",
+      "year": "2007",
+      "firstAuthor": "Gilles Brassard"
+    },
+    {
+      "doi": "10.1109/csf.2019.00013",
+      "title": "Prime, Order Please! Revisiting Small Subgroup and Invalid Curve Attacks on Protocols using Diffie-Hellman",
+      "year": "2019",
+      "firstAuthor": "Cas J. F. Cremers"
+    },
+    {
+      "doi": "10.1007/978-3-662-47989-6_35",
+      "title": "Actively Secure OT Extension with Optimal Overhead",
+      "year": "2015",
+      "firstAuthor": "Marcel Keller"
+    }
+  ],
+  "notes": [
+    "Final order (8 entries): 1 Chou-Orlandi 2015, 2 IKNP 2003, 3 NEW Brassard-Crépeau-Robert (ANDOS, Section E origin), 4 Genç-Iovino-Rial 2020, 5 NEW Cremers-Jackson 2019 (Challenge), 6 NEW Keller-Orsini-Scholl 2015 (Section D broken mode), 7 RFC 7748, 8 NIST SP 800-38D. Existing entries keep their relative order; the research papers (6 of 8) come before the two standards.",
+    "Year difference: ANDOS (10.1007/3-540-47721-7_17) is 1987 in the catalog (CM725) and in the lab's own README ('CRYPTO ’86; proceedings 1987'), but OpenAlex gives publication_year 2007 (Springer eBook date). Title and first author match. The citation and doiVerification use 1987; the openalex block records 2007 as given. OpenAlex biblio confirms vol. 263, pp. 234–238.",
+    "Cremers-Jackson: the catalog row CL279 (title, year 2019, first author Cremers all match) has no DOI and lists the ePrint 2019/526 version. The published CSF 2019 DOI 10.1109/csf.2019.00013 was found with an OpenAlex title search and then confirmed at https://api.openalex.org/works/doi:10.1109/csf.2019.00013 (title identical, year 2019, authors Cas J. F. Cremers and Dennis Jackson). OpenAlex's page range is garbled (78 to 7815), so the citation gives no pages. OpenAlex lists the venue as 'IEEE Computer Security Foundations Workshop (CSFW)'; the catalog names other papers with this DOI prefix '2019 IEEE 32nd Computer Security Foundations Symposium (CSF)', which the citation follows.",
+    "KOS15: OpenAlex spells the third author 'Peter Schöll'; the catalog (EP2015-0546) and the citation use 'Peter Scholl'.",
+    "Abstracts: OpenAlex has an abstract only for Cremers-Jackson; that note follows it (prime-order proofs vs non-prime-order implementations, small-subgroup and invalid-curve attacks, mitigation by excluding low-order elements) plus the lab's own Challenge text. ANDOS and KOS15 have no abstract in OpenAlex; their notes rest on the titles and the lab's own text: src/andos.ts Section E ('a sender holds several secrets. The receiver chooses one without revealing which, and must not learn information about the others' ... 'does not implement the original 1986 construction') and src/ui-ext.ts in Section D ('add a KOS15 or SoftSpokenOT consistency check for malicious security') with README 'Semi-honest OT extension' (broken mode recovers the sender's secret r).",
+    "Where the list lives now: src/reading-data.json (papers + exhibits + labels, the crypto-lab-hidden-bit ReadingData format), read by src/reading.ts and rendered by renderReadingSection from crypto-lab-hidden-bit/experiments into <section id=\"lecture-reading\"> that src/main.ts mount() writes after </main> and before footer(); the page is drawn in TypeScript (index.html has only #app). README.md has a separate hand-written 'Primary Sources' list with its own labels, followed by a hand-written 'Related Demos' list. On the page each item's label is the joined exhibit labels, so the README labels are used in currentList.",
+    "The same reading-data.json also feeds the Challenge card: src/student-challenge.ts calls withReading('challenge', ...) (withReadingNotes adds 'Read: <cite>. <why>' notes and DOI links for exhibits.challenge = simplest, rfc7748, revisited). Converting to src/reading.json must keep or replace that Challenge-card use.",
+    "Tests that pin the reading list: src/reading.test.ts ('pins all five verified DOI records': exact DOI array of the five, readingEntries(...).toHaveLength(5); 'names only real page or Challenge regions': exhibit keys protocol, security, extension, challenge, implementation; 'renders matching visible DOI text and hrefs') and e2e/reading.spec.ts (#lecture-reading visible outside main, heading 'Further reading', exactly five links in pinned order with text 'doi:<doi>' and href https://doi.org/<doi>). README.md Testing section states test counts (69 Vitest tests, 58 production-browser tests) that may change if tests are edited.",
+    "The lab has no docs/doi-verification.json (docs/ holds accuracy-pass.md, challenge-contract.md and evidence/).",
+    "All five current DOIs were checked at api.openalex.org and resolve to the cited works (titles, years and first authors match). Nothing in the current list looks wrong. The GCM citation's 'GaloisCounter Mode' (no slash) matches the registry title OpenAlex returns; the catalog title is 'Galois/Counter Mode'. The Genç-Iovino-Rial catalog year is 2017 (ePrint) while the cited IPL version is 2020; the lab correctly cites 2020.",
+    "Considered and not added: Lim and Lee 1997 small-subgroup key recovery (10.1007/bfb0052240, CL16142; no abstract, Cremers-Jackson covers the Challenge's failure more directly), Hamburg's Decaf 2015 (10.1007/978-3-662-47989-6_34; no abstract, and a note about removing the cofactor would go beyond its title and the lab's text), Even-Goldreich-Lempel 1983 (10.1007/978-1-4757-0602-4_19; no abstract and the lab never mentions it), SoftSpokenOT 2022 (10.1007/978-3-031-15802-5_23; one actively secure extension paper is enough), Rabin's OT (catalog EP2005-0187 has no DOI). The broken-mode attack itself comes from the Boneh–Shoup textbook (v0.6, eq. 23.23), which has no DOI and was not added."
+  ]
+}

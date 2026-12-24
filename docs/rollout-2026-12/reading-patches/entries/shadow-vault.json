@@ -1,0 +1,112 @@
+{
+  "lab": "shadow-vault",
+  "base": "9d532787291ab2f7e55d514b9b067d22ebce547f",
+  "currentList": [
+    {
+      "label": "Skillen and Mannan (2013)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.mobiflage (url https://spectrum.library.concordia.ca/id/eprint/975074/, Official source (no DOI), library CL12801, checkedUtc 2026-12-12; exhibits: Encrypt exhibit, Challenge). Rendered into index.html section#lecture-reading by renderReadingSection from crypto-lab-hidden-bit/experiments (called in src/main.ts); README.md '## Primary Sources' item 1, written by hand."
+    },
+    {
+      "label": "Chakraborti, Chen and Sion (2017)",
+      "doi": "10.1515/popets-2017-0035",
+      "source": "src/reading.ts READING_DATA.papers.datalair (library CL12384, checkedUtc 2026-12-12; exhibits: Decrypt exhibit, Challenge). Same renderer; README.md '## Primary Sources' item 2."
+    },
+    {
+      "label": "Chen et al. (2022)",
+      "doi": "10.2478/popets-2022-0039",
+      "source": "src/reading.ts READING_DATA.papers.sok (library CL9704, checkedUtc 2026-12-12; exhibits: Decrypt exhibit, Challenge). Same renderer; README.md '## Primary Sources' item 3."
+    },
+    {
+      "label": "Biryukov et al. (2021)",
+      "doi": "10.17487/rfc9106",
+      "source": "src/reading.ts READING_DATA.papers.argon2 (library CL18599, checkedUtc 2026-12-12; exhibits: Encrypt exhibit, Challenge). Same renderer; README.md '## Primary Sources' item 4."
+    },
+    {
+      "label": "Nir and Langley (2018)",
+      "doi": "10.17487/rfc8439",
+      "source": "src/reading.ts READING_DATA.papers.chacha (library CL18605, checkedUtc 2026-12-12; exhibits: Encrypt exhibit, Challenge). Same renderer; README.md '## Primary Sources' item 5."
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Hidden volumes against multi-snapshot adversaries (HiVE)",
+      "citation": "Erik-Oliver Blass, Travis Mayberry, Guevara Noubir and Kaan Onarlioglu, “Toward Robust Hidden Volumes Using Write-Only Oblivious RAM,” Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security, 2014, pp. 203–214",
+      "doi": "10.1145/2660267.2660313",
+      "catalogId": "CL4545",
+      "checkedUtc": "2026-12-24",
+      "note": "Starts from the known failure of hidden-volume tools such as TrueCrypt against an adversary who observes the disk on several separate occasions, proposes the first security definitions for hidden volumes and builds HiVE on a write-only ORAM; that multi-snapshot adversary is the one this lab's single-snapshot Challenge leaves out."
+    },
+    {
+      "label": "Many hidden volumes for plausible denial (Shufflecake)",
+      "citation": "Elia Anzuoni and Tommaso Gagliardoni, “Shufflecake: Plausible Deniability for Multiple Hidden Filesystems on Linux,” Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security, 2023, pp. 3033–3047",
+      "doi": "10.1145/3576915.3623126",
+      "catalogId": "CL8834",
+      "checkedUtc": "2026-12-24",
+      "note": "Presented as a successor to TrueCrypt and VeraCrypt, it manages multiple hidden volumes per device so that denying the existence of further hidden data stays plausible, in contrast to this lab's format, which always writes exactly two slots; the authors state that it does not natively protect against multi-snapshot adversaries."
+    },
+    {
+      "label": "Rate-limited key stretching for deniable encryption (Sloth)",
+      "citation": "Daniel Hugenroth, Alberto Sonnino, Sam Cutler and Alastair R. Beresford, “Sloth: Key Stretching and Deniable Encryption using Secure Elements on Smartphones,” Proceedings on Privacy Enhancing Technologies, 2024(4), 2024, pp. 393–412",
+      "doi": "10.56553/popets-2024-0123",
+      "catalogId": "CL8740",
+      "checkedUtc": "2026-12-24",
+      "note": "Argues that password-based key stretching gives no strict time guarantee because attackers can guess passwords in parallel, rate-limits guessing with a smartphone Secure Element and builds HiddenSloth, a plausibly deniable encryption scheme with multi-snapshot resistance; read it beside the Argon2id cost exhibit, whose figure is a single-machine model rather than measured attacker throughput."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1145/2660267.2660313",
+      "title": "Toward Robust Hidden Volumes Using Write-Only Oblivious RAM",
+      "authors": ["Erik-Oliver Blass", "Travis Mayberry", "Guevara Noubir", "Kaan Onarlioglu"],
+      "year": 2014,
+      "venue": "Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security (CCS), Association for Computing Machinery, pp. 203–214",
+      "catalogId": "CL4545",
+      "citation": "Erik-Oliver Blass, Travis Mayberry, Guevara Noubir and Kaan Onarlioglu, “Toward Robust Hidden Volumes Using Write-Only Oblivious RAM,” Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security, 2014, pp. 203–214",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2660267.2660313"
+    },
+    {
+      "doi": "10.1145/3576915.3623126",
+      "title": "Shufflecake: Plausible Deniability for Multiple Hidden Filesystems on Linux",
+      "authors": ["Elia Anzuoni", "Tommaso Gagliardoni"],
+      "year": 2023,
+      "venue": "Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security (CCS), Association for Computing Machinery, pp. 3033–3047",
+      "catalogId": "CL8834",
+      "citation": "Elia Anzuoni and Tommaso Gagliardoni, “Shufflecake: Plausible Deniability for Multiple Hidden Filesystems on Linux,” Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security, 2023, pp. 3033–3047",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3576915.3623126"
+    },
+    {
+      "doi": "10.56553/popets-2024-0123",
+      "title": "Sloth: Key Stretching and Deniable Encryption using Secure Elements on Smartphones",
+      "authors": ["Daniel Hugenroth", "Alberto Sonnino", "Sam Cutler", "Alastair R. Beresford"],
+      "year": 2024,
+      "venue": "Proceedings on Privacy Enhancing Technologies, 2024(4), pp. 393–412",
+      "catalogId": "CL8740",
+      "citation": "Daniel Hugenroth, Alberto Sonnino, Sam Cutler and Alastair R. Beresford, “Sloth: Key Stretching and Deniable Encryption using Secure Elements on Smartphones,” Proceedings on Privacy Enhancing Technologies, 2024(4), 2024, pp. 393–412",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.56553/popets-2024-0123"
+    }
+  ],
+  "placement": [
+    { "doi": "10.1145/2660267.2660313", "position": 2, "after": "Skillen and Mannan (2013)" },
+    { "doi": "10.1145/3576915.3623126", "position": 4, "after": "10.1515/popets-2017-0035" },
+    { "doi": "10.56553/popets-2024-0123", "position": 5, "after": "10.1145/3576915.3623126" }
+  ],
+  "openalex": [
+    { "doi": "10.1145/2660267.2660313", "title": "Toward Robust Hidden Volumes Using Write-Only Oblivious RAM", "year": "2014", "firstAuthor": "Erik-Oliver Blaß" },
+    { "doi": "10.1145/3576915.3623126", "title": "Shufflecake: Plausible Deniability for Multiple Hidden Filesystems on Linux", "year": "2023", "firstAuthor": "Elia Anzuoni" },
+    { "doi": "10.56553/popets-2024-0123", "title": "Sloth: Key Stretching and Deniable Encryption using Secure Elements on Smartphones", "year": "2024", "firstAuthor": "Daniel Hugenroth" }
+  ],
+  "notes": [
+    "Final order (8 entries): 1 Skillen and Mannan 2013 (no DOI), 2 HiVE 10.1145/2660267.2660313 (new), 3 DataLair 10.1515/popets-2017-0035, 4 Shufflecake 10.1145/3576915.3623126 (new), 5 Sloth 10.56553/popets-2024-0123 (new), 6 SoK 10.2478/popets-2022-0039, 7 RFC 9106, 8 RFC 8439. No existing entry is removed or reordered; all five existing DOIs were re-fetched from OpenAlex and match their citations (titles, years, pages).",
+    "Where the list lives: src/reading.ts (READING_DATA with papers, per-exhibit 'why' notes and labels), rendered at runtime by renderReadingSection from the pinned dependency crypto-lab-hidden-bit (commit b70969f) into index.html <section id=\"lecture-reading\"> (outside <main>, before the footer; heading 'Further reading'). src/student-challenge.ts also calls withReading('challenge', ...) to add per-paper 'Read:' notes and links to both Challenge cards. README.md has a hand-written '## Primary Sources' list with the same five entries. There is no src/reading.json, scripts/reading-sync.mjs, reading:write/reading:check script or docs/doi-verification.json yet.",
+    "The shared renderer drops any paper that no exhibit references (readingEntries filters on exhibits). If the TypeScript mapping is kept in any form, suggested exhibit links: HiVE -> panel-decrypt and challenge (multi-snapshot model the Challenge excludes); Shufflecake -> panel-encrypt (coercion walkthrough lives in panel-encrypt, #coercion-section) ; Sloth -> panel-encrypt (Argon2id cost exhibit).",
+    "Tests that pin the reading list: src/reading.test.ts pins the five DOIs in order (null first), the five catalog ids ['CL12801','CL12384','CL9704','CL18599','CL18605'], that every checkedUtc === '2026-12-12' (new entries carry 2026-12-24, so this check must change), the exhibit keys ['panel-encrypt','panel-decrypt','challenge'], the markup links, and that README.md contains each DOI. tests/browser/reading.spec.ts pins the exact link texts/hrefs in order and a count of 5 links inside #lecture-reading, plus heading 'Further reading' and not-inside-main. e2e/gate.ts (accessibility drive, playwright.a11y.config.ts) checks #lecture-reading is visible and not inside main, so a move to id further-reading would touch it.",
+    "Catalog vs OpenAlex: Sloth (CL8740) catalog year 2023, OpenAlex 2024 (PoPETs 2024 issue 4); the citation uses 2024. HiVE (CL4545) catalog title has lower-case 'using', OpenAlex 'Using' (case only); OpenAlex first-author display name is 'Erik-Oliver Blaß' with raw name 'Erik-Oliver Blass' (catalog spelling), and last author display 'Kaan Onarlıoğlu' with raw 'Kaan Onarlioglu'. doiVerification.authors use the OpenAlex raw author names. Existing SoK (CL9704) catalog year 2021 vs OpenAlex and the lab's citation 2022: the lab's 2022 is right.",
+    "All three new DOIs have OpenAlex abstracts; each note was checked against the rebuilt abstract plus the lab's own text (Challenge rules exclude multiple snapshots; THREAT_MODEL.md says the format always writes two slots; README exhibit 3 calls the cost display a single-machine model, not attacker throughput).",
+    "Considered and not added: Canetti, Dwork, Naor and Ostrovsky, 'Deniable Encryption' (EP1996-0002, 10.1007/bfb0052229), the origin of the term in the lab's title, because OpenAlex gives first author 'Rein Canetti' (raw name too) against the catalog's 'Ran Canetti', year 1997 against the catalog's 1996, and no abstract; the owner may still want it as the origin paper. Anderson, Needham and Shamir, 'The Steganographic File System' (10.1007/3-540-49380-8_6, OpenAlex 1998), the closest origin of passphrase-located hidden data in random storage, is not in the catalog and has no OpenAlex abstract.",
+    "The catalog's Unit Needs row maps this lab to 'Anamorphic encryption' (need_origin, need_vectors unfilled), but the lab is symmetric password-based deniable storage and its README says it is not asymmetric cryptography; anamorphic-encryption papers (Persiano, Phan and Yung 2022 and successors) were not added. A separate crypto-lab-anamorphic lab exists in the catalog routing."
+  ]
+}

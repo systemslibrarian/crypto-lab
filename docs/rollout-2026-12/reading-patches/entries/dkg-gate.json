@@ -1,0 +1,184 @@
+{
+  "lab": "dkg-gate",
+  "base": "7d6013c7cc9880c2a210469d9deddae91b8de97d",
+  "currentList": [
+    {
+      "label": "Baghery and Moghaddas (2026), Fully Secure DKG Protocols for Discrete Logarithm Revisited",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.revisited (typed data rendered by crypto-lab-hidden-bit/experiments into <section id=\"lecture-reading\"> via src/main.ts and into README.md \"## Primary Sources\"); url https://eprint.iacr.org/2026/042; catalog CL5039; exhibits bias-h, challenge-naive, challenge-gjkr"
+    },
+    {
+      "label": "Kate, Huang and Goldberg (2012), Distributed Key Generation in the Wild",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.wild (typed data rendered by crypto-lab-hidden-bit/experiments into <section id=\"lecture-reading\"> via src/main.ts and into README.md \"## Primary Sources\"); url https://eprint.iacr.org/2012/377; catalog EP2012-0377; exhibit ceremony-h"
+    },
+    {
+      "label": "Wikström (2005), Universally Composable DKG with Linear Number of Exponentiations",
+      "doi": "10.1007/978-3-540-30598-9_19",
+      "source": "src/reading.ts READING_DATA.papers.uc (typed data rendered by crypto-lab-hidden-bit/experiments into <section id=\"lecture-reading\"> via src/main.ts and into README.md \"## Primary Sources\"); catalog EP2004-0124; exhibit threat-h"
+    },
+    {
+      "label": "Feng, Lu, Mai and Tang (2026), Circular Dragon",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.circular (typed data rendered by crypto-lab-hidden-bit/experiments into <section id=\"lecture-reading\"> via src/main.ts and into README.md \"## Primary Sources\"); url https://eprint.iacr.org/2026/2534; catalog CL5901; exhibit threat-h"
+    },
+    {
+      "label": "Yang et al. (2025), Robust and Scalable Lattice-Based Distributed Key Generation for Asynchronous Networks",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.lattice (typed data rendered by crypto-lab-hidden-bit/experiments into <section id=\"lecture-reading\"> via src/main.ts and into README.md \"## Primary Sources\"); url https://eprint.iacr.org/2025/1946; catalog CL6670; exhibit threat-h"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Original Feldman VSS paper",
+      "citation": "Paul Feldman, “A practical scheme for non-interactive verifiable secret sharing,” 28th Annual Symposium on Foundations of Computer Science (SFCS 1987), 1987, pp. 427–438",
+      "doi": "10.1109/sfcs.1987.4",
+      "catalogId": "CL18417",
+      "checkedUtc": "2026-12-24",
+      "note": "Presents an efficient non-interactive verifiable secret sharing protocol, the Feldman VSS that every dealer runs in Exhibit 1 and that the complaint round checks shares against."
+    },
+    {
+      "label": "Original Pedersen DKG paper",
+      "citation": "Torben Pryds Pedersen, “A Threshold Cryptosystem without a Trusted Party,” Advances in Cryptology — EUROCRYPT ’91, Lecture Notes in Computer Science, 1991, pp. 522–526",
+      "doi": "10.1007/3-540-46416-6_47",
+      "catalogId": "CL19773",
+      "checkedUtc": "2026-12-24",
+      "note": "Proposes a threshold cryptosystem that needs no trusted party to set up its key, the Pedersen DKG that Exhibit 1 runs in simplified Joint-Feldman form."
+    },
+    {
+      "label": "Original Pedersen VSS paper (hiding commitments)",
+      "citation": "Torben Pryds Pedersen, “Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing,” Advances in Cryptology — CRYPTO ’91, Lecture Notes in Computer Science, 1992, pp. 129–140",
+      "doi": "10.1007/3-540-46766-1_9",
+      "catalogId": "CL10115",
+      "checkedUtc": "2026-12-24",
+      "note": "Gives a non-interactive verifiable secret sharing scheme with information-theoretic secrecy, the source of the hiding Pedersen commitments behind Exhibit 3’s fix and the Challenge’s hiding view."
+    },
+    {
+      "label": "GJKR bias attack and fix",
+      "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk and Tal Rabin, “Secure Distributed Key Generation for Discrete-Log Based Cryptosystems,” Journal of Cryptology, vol. 20, no. 1, 2007, pp. 51–83",
+      "doi": "10.1007/s00145-006-0347-3",
+      "catalogId": "CL16453",
+      "checkedUtc": "2026-12-24",
+      "note": "Shows that a rushing adversary can bias the key of Pedersen’s Joint-Feldman DKG and fixes it with a commit-then-reveal protocol on hiding Pedersen commitments, the attack and fix of Exhibit 3 and the Challenge."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1109/sfcs.1987.4",
+      "title": "A practical scheme for non-interactive verifiable secret sharing",
+      "authors": [
+        "Paul Feldman"
+      ],
+      "year": 1987,
+      "venue": "28th Annual Symposium on Foundations of Computer Science (SFCS 1987)",
+      "catalogId": "CL18417",
+      "citation": "Paul Feldman, “A practical scheme for non-interactive verifiable secret sharing,” 28th Annual Symposium on Foundations of Computer Science (SFCS 1987), 1987, pp. 427–438",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sfcs.1987.4"
+    },
+    {
+      "doi": "10.1007/3-540-46416-6_47",
+      "title": "A Threshold Cryptosystem without a Trusted Party",
+      "authors": [
+        "Torben Pryds Pedersen"
+      ],
+      "year": 1991,
+      "venue": "Advances in Cryptology — EUROCRYPT ’91 (Lecture Notes in Computer Science)",
+      "catalogId": "CL19773",
+      "citation": "Torben Pryds Pedersen, “A Threshold Cryptosystem without a Trusted Party,” Advances in Cryptology — EUROCRYPT ’91, Lecture Notes in Computer Science, 1991, pp. 522–526",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46416-6_47"
+    },
+    {
+      "doi": "10.1007/3-540-46766-1_9",
+      "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
+      "authors": [
+        "Torben Pryds Pedersen"
+      ],
+      "year": 1992,
+      "venue": "Advances in Cryptology — CRYPTO ’91 (Lecture Notes in Computer Science)",
+      "catalogId": "CL10115",
+      "citation": "Torben Pryds Pedersen, “Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing,” Advances in Cryptology — CRYPTO ’91, Lecture Notes in Computer Science, 1992, pp. 129–140",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46766-1_9"
+    },
+    {
+      "doi": "10.1007/s00145-006-0347-3",
+      "title": "Secure Distributed Key Generation for Discrete-Log Based Cryptosystems",
+      "authors": [
+        "Rosario Gennaro",
+        "Stanisław Jarecki",
+        "Hugo Krawczyk",
+        "Tal Rabin"
+      ],
+      "year": 2007,
+      "venue": "Journal of Cryptology",
+      "catalogId": "CL16453",
+      "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk and Tal Rabin, “Secure Distributed Key Generation for Discrete-Log Based Cryptosystems,” Journal of Cryptology, vol. 20, no. 1, 2007, pp. 51–83",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-006-0347-3"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1109/sfcs.1987.4",
+      "position": 1,
+      "after": "start"
+    },
+    {
+      "doi": "10.1007/3-540-46416-6_47",
+      "position": 2,
+      "after": "10.1109/sfcs.1987.4"
+    },
+    {
+      "doi": "10.1007/3-540-46766-1_9",
+      "position": 3,
+      "after": "10.1007/3-540-46416-6_47"
+    },
+    {
+      "doi": "10.1007/s00145-006-0347-3",
+      "position": 4,
+      "after": "10.1007/3-540-46766-1_9"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1109/sfcs.1987.4",
+      "title": "A practical scheme for non-interactive verifiable secret sharing",
+      "year": "1987",
+      "firstAuthor": "Paul Feldman"
+    },
+    {
+      "doi": "10.1007/3-540-46416-6_47",
+      "title": "A Threshold Cryptosystem without a Trusted Party",
+      "year": "2007",
+      "firstAuthor": "Torben Pryds Pedersen"
+    },
+    {
+      "doi": "10.1007/3-540-46766-1_9",
+      "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
+      "year": "2007",
+      "firstAuthor": "Torben Pryds Pedersen"
+    },
+    {
+      "doi": "10.1007/s00145-006-0347-3",
+      "title": "Secure Distributed Key Generation for Discrete-Log Based Cryptosystems",
+      "year": "2006",
+      "firstAuthor": "Rosario Gennaro"
+    }
+  ],
+  "notes": [
+    "Where the list lives: src/reading.ts (READING_DATA, typed, satisfies ReadingData from crypto-lab-hidden-bit/experiments). src/main.ts fills the empty <section id=\"lecture-reading\"> (index.html line 320, after </main>, before the footer) with renderReadingSection(READING_DATA); README.md carries the same list under \"## Primary Sources\" (readingMarkdown output). There is no src/reading.json, no scripts/reading-sync.mjs, no generated markers, no reading:check script and no docs/doi-verification.json at base 7d6013c.",
+    "Current entries carry per-exhibit notes (READING_DATA.exhibits keyed ceremony-h, bias-h, threat-h, challenge-naive, challenge-gjkr) rather than one note each. src/student-challenge.ts calls withReading('challenge-naive', ...) and withReading('challenge-gjkr', ...) to put those notes on the Challenge cards, so converting to src/reading.json has to keep or replace that use.",
+    "Suggested exhibit ids if the new entries are also wired into READING_DATA.exhibits: Feldman 1987 -> ceremony-h; Pedersen 1991 DKG -> ceremony-h; Pedersen 1991 VSS -> bias-h and challenge-gjkr; GJKR -> bias-h, challenge-naive and challenge-gjkr.",
+    "Tests that pin the reading list: src/reading.test.ts 'pins one Crossref DOI and four official ePrint records' (exact ordered list of the five url/doi values); the same file checks exhibit ids against a fixed set, forbids decimal numbers in notes (/\\b\\d+\\.\\d+\\b/), and checks README.md contains readingMarkdown(READING_DATA). e2e/reading.spec.ts pins LINKS (five exact link texts and hrefs, link count, [data-paper-id] count) on #lecture-reading and expects '#lecture-reading .reading-list' to have data-component-release '2026.12.10.1' (an attribute of the hidden-bit renderer). e2e/gate.ts (accessibility drive) has a comment that the narrow drive scans Further reading. README.md 'Build & Verify' states test counts (104 unit tests, 13 browser tests).",
+    "Year differences between catalog and OpenAlex: Pedersen DKG 10.1007/3-540-46416-6_47 catalog 1991, OpenAlex 2007 (publication_date 2007-08-06, source 'Springer eBooks'); Pedersen VSS 10.1007/3-540-46766-1_9 catalog 1992, OpenAlex 2007 (2007-08-11, 'Springer eBooks'); GJKR 10.1007/s00145-006-0347-3 catalog 2007, OpenAlex 2006 (publication_date 2006-05-24, biblio vol 20 issue 1 pp. 51-83). Feldman 10.1109/sfcs.1987.4 matches (1987). Citations use the catalog years.",
+    "Title difference: catalog CL19773 has 'A Threshold Cryptosystem without a Trusted Party (Extended Abstract) (Rump Session)'; OpenAlex has 'A Threshold Cryptosystem without a Trusted Party' for the same DOI, author (Torben Pryds Pedersen) and pages 522-526. The citation uses the OpenAlex title without the catalog's parenthetical annotations.",
+    "Catalog CL18417 (Feldman) has an empty authors field; OpenAlex gives the single author Paul Feldman. OpenAlex spells Stanisław Jarecki; the catalog has Stanislaw Jarecki.",
+    "Abstracts: OpenAlex has an abstract_inverted_index only for Feldman 1987, which supports its note. Pedersen DKG, Pedersen VSS and GJKR have no abstract in OpenAlex; their notes rest on the titles and on the lab's own README.md and index.html text (Joint-Feldman ceremony as a simplified Pedersen DKG; rushing-adversary bias of naive Pedersen DKG; GJKR commit-then-reveal with hiding Pedersen commitments).",
+    "README.md and index.html refer to GJKR as 1999 (EUROCRYPT '99). The catalog has no record of that conference paper (no DOI under 10.1007/3-540-48910-x matches it); the Journal of Cryptology paper of the same title and authors (CL16453) is the one added.",
+    "Final list would have 9 entries (4 new + 5 existing), one above READING.md's 'about 5 to 8'. Feldman VSS and Pedersen VSS are kept because the lab implements both (src/dkg/feldman.ts, src/dkg/pedersen.ts) and the contrast between their commitments is what Exhibit 3 and the Challenge teach.",
+    "Considered and not added: RFC 9496 (CL18998, 10.17487/rfc9496, OpenAlex checked) is the lab's group and the source of its 52 KATs and would fill the catalog's unfilled need_origin/need_vectors for ristretto255, but it is not about DKG and would make the list 10; SoK: Dlog-Based Distributed Key Generation (CL3646, 10.1109/sp61157.2025.00127, OpenAlex checked, abstract fits) not added because three existing entries already cover security-model boundaries; Shamir 1979 (CL3920) and GJKR CT-RSA 2003 'Secure Applications of Pedersen's DKG' (CL29739, OpenAlex checked, no abstract) not added.",
+    "Existing entries: four of five are ePrint records without DOI; OpenAlex title searches found no published DOI for Kate-Huang-Goldberg 2012, Baghery-Moghaddas 2026, Circular Dragon 2026 or Yang et al. 2025. The Wikström DOI 10.1007/978-3-540-30598-9_19 resolves in OpenAlex with the listed title, author, year 2005 and pp. 263-277 (catalog year 2004). The rendered README text says 'Crossref checked 2026-12-13' even for the four no-DOI ePrint entries. The lattice entry's note contains several sentences about quantum computers and Q-Day (added by the latest commits); not wrong, but longer than one note sentence. Nothing removed."
+  ]
+}

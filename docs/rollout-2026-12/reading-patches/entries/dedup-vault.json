@@ -1,0 +1,154 @@
+{
+  "lab": "dedup-vault",
+  "base": "3ef0e8e452fb45a16545880a42c13365b07d046b",
+  "currentList": [
+    {
+      "label": "Bellare, Keelveedhi and Ristenpart (2012)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.mle (url https://eprint.iacr.org/2012/631, catalog CL541, checkedUtc 2026-12-13); notes in READING_DATA.exhibits exhibit-1-heading and challenge-local; rendered into section#lecture-reading by src/main.ts via renderReadingSection and into README.md 'Primary Sources' via readingMarkdown (crypto-lab-hidden-bit/experiments)"
+    },
+    {
+      "label": "Bellare, Keelveedhi and Ristenpart (2013)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.dupless (url https://eprint.iacr.org/2013/429, catalog CL317, checkedUtc 2026-12-13); notes in exhibit-2-heading and challenge-server; same rendering path"
+    },
+    {
+      "label": "Halevi et al. (2011)",
+      "doi": "10.1145/2046707.2046765",
+      "source": "src/reading.ts READING_DATA.papers.ownership (catalog EP2011-0207, checkedUtc 2026-12-13); note in exhibit-4-heading; same rendering path"
+    },
+    {
+      "label": "RFC 9497 (2023)",
+      "doi": "10.17487/RFC9497",
+      "source": "src/reading.ts READING_DATA.papers.voprf (catalog CL18902, checkedUtc 2026-12-13); notes in exhibit-2-heading and challenge-server; same rendering path"
+    },
+    {
+      "label": "Duan (2014)",
+      "doi": "10.1145/2664168.2664169",
+      "source": "src/reading.ts READING_DATA.papers.distributed (catalog CL9749, checkedUtc 2026-12-13); note in exhibit-5-heading; same rendering path"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Convergent encryption for duplicate files",
+      "citation": "John R. Douceur, Atul Adya, William J. Bolosky, Dan Simon and Marvin Theimer, “Reclaiming space from duplicate files in a serverless distributed file system,” Proceedings of the 22nd International Conference on Distributed Computing Systems (ICDCS 2002), 2002, pp. 617–624",
+      "doi": "10.1109/ICDCS.2002.1022312",
+      "checkedUtc": "2026-12-24",
+      "note": "Presents convergent encryption, which lets duplicate files be coalesced into the space of a single file even when different users encrypt them with their own keys; this lab’s local MLE mode follows that convergent-encryption formula."
+    },
+    {
+      "label": "Provable-security treatment of key wrapping",
+      "citation": "Phillip Rogaway and Thomas Shrimpton, “A Provable-Security Treatment of the Key-Wrap Problem,” Advances in Cryptology – EUROCRYPT 2006, Lecture Notes in Computer Science 4004, 2006, pp. 373–390",
+      "doi": "10.1007/11761679_23",
+      "catalogId": "EP2006-0221",
+      "checkedUtc": "2026-12-24",
+      "note": "Gives a provable-security treatment of the key-wrap problem, the job this lab’s per-user AES-SIV capsules do when they wrap each owner’s data key."
+    },
+    {
+      "label": "Deduplication as a cloud-storage side channel",
+      "citation": "Danny Harnik, Benny Pinkas and Alexandra Shulman-Peleg, “Side Channels in Cloud Services: Deduplication in Cloud Storage,” IEEE Security & Privacy, vol. 8, no. 6, 2010, pp. 40–47",
+      "doi": "10.1109/MSP.2010.187",
+      "checkedUtc": "2026-12-24",
+      "note": "Shows that cross-user deduplication in cloud storage is a side channel with serious privacy implications and describes simple mechanisms that greatly reduce the risk of data leakage, the leakage that Exhibits 1 to 3 and the Challenge measure for encrypted deduplication."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1109/ICDCS.2002.1022312",
+      "title": "Reclaiming space from duplicate files in a serverless distributed file system",
+      "authors": [
+        "John R. Douceur",
+        "Atul Adya",
+        "William J. Bolosky",
+        "Dan Simon",
+        "Marvin Theimer"
+      ],
+      "year": 2002,
+      "venue": "Proceedings of the 22nd International Conference on Distributed Computing Systems (ICDCS 2002), pp. 617–624",
+      "citation": "John R. Douceur, Atul Adya, William J. Bolosky, Dan Simon and Marvin Theimer, “Reclaiming space from duplicate files in a serverless distributed file system,” Proceedings of the 22nd International Conference on Distributed Computing Systems (ICDCS 2002), 2002, pp. 617–624",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/ICDCS.2002.1022312"
+    },
+    {
+      "doi": "10.1007/11761679_23",
+      "title": "A Provable-Security Treatment of the Key-Wrap Problem",
+      "authors": [
+        "Phillip Rogaway",
+        "Thomas Shrimpton"
+      ],
+      "year": 2006,
+      "venue": "Advances in Cryptology – EUROCRYPT 2006, Lecture Notes in Computer Science 4004, pp. 373–390",
+      "catalogId": "EP2006-0221",
+      "citation": "Phillip Rogaway and Thomas Shrimpton, “A Provable-Security Treatment of the Key-Wrap Problem,” Advances in Cryptology – EUROCRYPT 2006, Lecture Notes in Computer Science 4004, 2006, pp. 373–390",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_23"
+    },
+    {
+      "doi": "10.1109/MSP.2010.187",
+      "title": "Side Channels in Cloud Services: Deduplication in Cloud Storage",
+      "authors": [
+        "Danny Harnik",
+        "Benny Pinkas",
+        "Alexandra Shulman-Peleg"
+      ],
+      "year": 2010,
+      "venue": "IEEE Security & Privacy, vol. 8, no. 6, pp. 40–47",
+      "citation": "Danny Harnik, Benny Pinkas and Alexandra Shulman-Peleg, “Side Channels in Cloud Services: Deduplication in Cloud Storage,” IEEE Security & Privacy, vol. 8, no. 6, 2010, pp. 40–47",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/MSP.2010.187"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1109/ICDCS.2002.1022312",
+      "position": 1,
+      "after": "start"
+    },
+    {
+      "doi": "10.1007/11761679_23",
+      "position": 4,
+      "after": "Bellare, Keelveedhi and Ristenpart (2013)"
+    },
+    {
+      "doi": "10.1109/MSP.2010.187",
+      "position": 5,
+      "after": "10.1007/11761679_23"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1109/ICDCS.2002.1022312",
+      "title": "Reclaiming space from duplicate files in a serverless distributed file system",
+      "year": "2003",
+      "firstAuthor": "John R. Douceur"
+    },
+    {
+      "doi": "10.1007/11761679_23",
+      "title": "A Provable-Security Treatment of the Key-Wrap Problem",
+      "year": "2006",
+      "firstAuthor": "Phillip Rogaway"
+    },
+    {
+      "doi": "10.1109/MSP.2010.187",
+      "title": "Side Channels in Cloud Services: Deduplication in Cloud Storage",
+      "year": "2010",
+      "firstAuthor": "Danny Harnik"
+    }
+  ],
+  "notes": [
+    "Final order with the existing five kept in place: 1 Douceur et al. (new), 2 MLE ePrint 2012/631, 3 DupLESS ePrint 2013/429, 4 Rogaway-Shrimpton (new), 5 Harnik-Pinkas-Shulman-Peleg (new), 6 Halevi et al. 10.1145/2046707.2046765, 7 RFC 9497, 8 Duan 10.1145/2664168.2664169. That is 8 entries, 6 of them research papers that are not standards.",
+    "Where the list lives: src/reading.ts (READING_DATA typed as ReadingData from crypto-lab-hidden-bit/experiments). src/main.ts renders it with readingSectionMarkup() into <section id=\"lecture-reading\"> outside <main>, before the scripture footer (id is lecture-reading, not further-reading). README.md '## Primary Sources' holds the readingMarkdown() rendering, checked by src/reading.test.ts. There is no src/reading.json, scripts/reading-sync.mjs, reading:write/reading:check script or docs/doi-verification.json at this commit.",
+    "Each existing paper has no single note: its text is per-exhibit 'why' strings in READING_DATA.exhibits plus READING_DATA.labels. src/student-challenge.ts calls withReading('challenge-local', ...) and withReading('challenge-server', ...) from src/reading.ts, so the Challenge cards also carry reading notes; converting to src/reading.json must keep those cards working or change code outside the list.",
+    "Tests that pin the reading list: src/reading.test.ts 'pins three Crossref DOIs and two official ePrint records' (exact ordered list of the 5 DOIs/URLs); 'names real exhibit ids, keeps notes fraction-free and renders matching DOI text' (rejects decimals such as 3.2 in notes; the new notes contain none); 'keeps the README source list rendered from the same data'. e2e/reading.spec.ts pins LINKS (exact 5 link texts and hrefs in order, link count, [data-paper-id] count) on #lecture-reading and the .reading-list data-component-release '2026.12.10.1'. README 'Build & Verify' states 48 unit tests and 27 browser tests.",
+    "Douceur et al.: OpenAlex gives publication_year 2003 (publication_date 2003-06-25) for DOI 10.1109/ICDCS.2002.1022312; the paper is in the ICDCS 2002 proceedings, so the citation says 2002. Title and first author match OpenAlex. Not in the catalog (searched by DOI, title words and author).",
+    "Douceur et al. fourth author: OpenAlex lists 'Pál Simon' (raw_author_name 'P. Simon'). The citation uses 'Dan Simon', the name as the paper is usually cited; no host reachable here confirms it. Use 'John R. Douceur et al.' if only OpenAlex-confirmed names are wanted.",
+    "Rogaway and Shrimpton: catalog row EP2006-0221 is the ePrint 2006/221 full version titled 'Deterministic Authenticated-Encryption: A Provable-Security Treatment of the Key-Wrap Problem' (2006, Rogaway first, no DOI). The DOI record (EUROCRYPT 2006) has the title without the 'Deterministic Authenticated-Encryption:' prefix; year and first author match. Drop catalogId if your rules treat that prefix as a title difference.",
+    "Rogaway and Shrimpton: the DOI record in OpenAlex has no abstract, so the note uses only the title and the lab's own text (capsules wrap each owner's data key with AES-SIV). OpenAlex's records of the ePrint version without a DOI (W2189299614, W2611746462) do have an abstract stating that the paper puts forward deterministic authenticated encryption and the SIV construction; the note does not rely on it.",
+    "Harnik, Pinkas and Shulman-Peleg: not in the catalog (searched by DOI, title and authors). The OpenAlex abstract is short and ends with an unrelated sidebar sentence defining cloud storage; the note claims only what the abstract says (cross-user deduplication has serious privacy implications; simple mechanisms greatly reduce the risk of data leakage) and links it to the lab's own exhibits.",
+    "Existing MLE entry (CL541) links ePrint 2012/631 with no DOI. OpenAlex confirms the published version: 10.1007/978-3-642-38348-9_18, 'Message-Locked Encryption and Secure Deduplication', 2013, Mihir Bellare first, pp. 296-312. Exhibit 5's details list in src/main.ts already calls it EUROCRYPT 2013. READING.md prefers the published DOI; not changed here.",
+    "Existing Duan entry: the lab cites 'Distributed Key Generation for Encrypted Deduplication' (2014, pp. 57-68); OpenAlex gives 'Distributed Key Generation for Encrypted Deduplication: Achieving the Strongest Privacy' (2014, pp. 57-68), and catalog CL9749 says 'Distributed Key Generation for Secure Encrypted Deduplication' with year 2013. The citation drops the subtitle; the DOI is right.",
+    "Existing Halevi et al. and RFC 9497 entries match OpenAlex (2011 pp. 491-500; 2023). The catalog and candidates file store the RFC DOI in lower case (10.17487/rfc9497); the lab uses 10.17487/RFC9497.",
+    "Other source lists outside Further reading: src/main.ts Exhibit 5 has a hand-written <details> 'Primary sources and exact standards' list (6 links, including RFC 5297 and NIST SP 800-38A), and README.md has a hand-written sentence after the generated list naming RFC 5297 and NIST SP 800-38A. Neither is in READING_DATA.",
+    "Considered and left out to keep the list at 8: Freedman-Ishai-Pinkas-Reingold OPRF paper (CL16767, 10.1007/978-3-540-30576-7_17; not checked with OpenAlex), Armknecht et al. 'Side channels in deduplication' (CL582, routed here, no DOI in catalog), Li et al. frequency-analysis attacks on encrypted deduplication (CL32968, no DOI in catalog; the lab does not show frequency analysis), Gruss et al. memory-deduplication attacks (CL19098; memory deduplication, not storage)."
+  ]
+}

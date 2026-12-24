@@ -1,0 +1,228 @@
+{
+  "lab": "lwe-hints",
+  "base": "784d8e9f798350ef17befddc9a62c0aa0134a08a",
+  "currentList": [
+    {
+      "label": "ML-KEM comparison standard",
+      "doi": "10.6028/NIST.FIPS.203",
+      "source": "src/reading.json[0] (generated into README.md and index.html by scripts/reading-sync.mjs)"
+    },
+    {
+      "label": "ML-DSA comparison standard",
+      "doi": "10.6028/NIST.FIPS.204",
+      "source": "src/reading.json[1] (generated into README.md and index.html by scripts/reading-sync.mjs)"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Original LWE paper",
+      "citation": "Oded Regev. On lattices, learning with errors, random linear codes, and cryptography. Journal of the ACM 56(6), 2009, pp. 1–40.",
+      "doi": "10.1145/1568318.1568324",
+      "catalogId": "ARX-2401.03703v1",
+      "checkedUtc": "2026-12-24",
+      "note": "Defines the learning-with-errors problem that this lab's What is LWE? primer writes as A·s + e = b, gives a quantum reduction to it from worst-case lattice problems (GapSVP, SIVP), and builds a public-key cryptosystem on it."
+    },
+    {
+      "label": "The hint-count result this lab models",
+      "citation": "Minki Hhan, Ga Hee Hong, Jiseung Kim, Changmin Lee, and JeongHwan Lee. From Perfect to Approximate Hints: Efficient LWE Secret Recovery Leveraging Low Hamming Weight. 2026 IEEE Symposium on Security and Privacy (SP), 2026, pp. 2539–2553.",
+      "doi": "10.1109/sp63933.2026.00239",
+      "catalogId": "CL5591",
+      "checkedUtc": "2026-12-24",
+      "note": "The published version of ePrint 2026/1081, the paper this lab models: for a sparse ternary secret of Hamming weight h it shows empirically, under the Gaussian Approximation Assumption, that O(h·log₂h) perfect or approximate hints recover the LWE secret, against the roughly n/2 perfect or modular hints needed before; at (n, h) = (2¹⁵, 32) that is 320 hints instead of 16,384."
+    },
+    {
+      "label": "LWE with side information: the hint framework",
+      "citation": "Dana Dachman-Soled, Léo Ducas, Huijing Gong, and Mélissa Rossi. LWE with Side Information: Attacks and Concrete Security Estimation. Advances in Cryptology – CRYPTO 2020, Springer, 2020, pp. 329–358.",
+      "doi": "10.1007/978-3-030-56880-1_12",
+      "catalogId": "CL190",
+      "checkedUtc": "2026-12-24",
+      "note": "The LWE-with-side-information framework that ePrint 2026/1081 revisits: side-channel leakage enters an LWE attack as hints on the secret, among them the perfect and approximate hints this lab counts, and the security that remains is estimated concretely."
+    },
+    {
+      "label": "Too many hints: the prior n/2 baseline",
+      "citation": "Alexander May and Julian Nowakowski. Too Many Hints – When LLL Breaks LWE. Advances in Cryptology – ASIACRYPT 2023, Springer, 2023, pp. 106–137.",
+      "doi": "10.1007/978-981-99-8730-6_4",
+      "catalogId": "EP2023-0777",
+      "checkedUtc": "2026-12-24",
+      "note": "Shows when enough perfect or modular hints let LLL reduction break LWE; its threshold of roughly n/2 hints is the prior O(n) baseline that this lab's readout and chart draw as n/2."
+    },
+    {
+      "label": "Power side channel on an FHE library",
+      "citation": "Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, and Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), 2022, pp. 1527–1532.",
+      "doi": "10.23919/date54114.2022.9774724",
+      "catalogId": "CL3065",
+      "checkedUtc": "2026-12-24",
+      "note": "A single power trace of Microsoft SEAL's Gaussian sampling during BFV encryption (v3.2 on a RISC-V FPGA) leaks the sampled coefficients' signs and values, and with BKZ for the rest the encrypted plaintext's security level falls from 128 bits to 4.4 bits: a measured case of the power-analysis channel in this lab's Where hints come from."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1145/1568318.1568324",
+      "url": "https://doi.org/10.1145/1568318.1568324",
+      "title": "On lattices, learning with errors, random linear codes, and cryptography",
+      "authors": [
+        "Oded Regev"
+      ],
+      "year": 2009,
+      "venue": "Journal of the ACM",
+      "pages": "1–40",
+      "date": "2009-09-01",
+      "publisher": "Association for Computing Machinery",
+      "catalogId": "ARX-2401.03703v1",
+      "citation": "Oded Regev. On lattices, learning with errors, random linear codes, and cryptography. Journal of the ACM 56(6), 2009, pp. 1–40.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1568318.1568324"
+    },
+    {
+      "doi": "10.1109/sp63933.2026.00239",
+      "url": "https://doi.org/10.1109/sp63933.2026.00239",
+      "title": "From Perfect to Approximate Hints: Efficient LWE Secret Recovery Leveraging Low Hamming Weight",
+      "authors": [
+        "Minki Hhan",
+        "Ga Hee Hong",
+        "Jiseung Kim",
+        "Changmin Lee",
+        "Jeonghwan Lee"
+      ],
+      "year": 2026,
+      "venue": "2026 IEEE Symposium on Security and Privacy (SP)",
+      "pages": "2539–2553",
+      "date": "2026-05-18",
+      "publisher": "IEEE Computer Society",
+      "catalogId": "CL5591",
+      "citation": "Minki Hhan, Ga Hee Hong, Jiseung Kim, Changmin Lee, and JeongHwan Lee. From Perfect to Approximate Hints: Efficient LWE Secret Recovery Leveraging Low Hamming Weight. 2026 IEEE Symposium on Security and Privacy (SP), 2026, pp. 2539–2553.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp63933.2026.00239"
+    },
+    {
+      "doi": "10.1007/978-3-030-56880-1_12",
+      "url": "https://doi.org/10.1007/978-3-030-56880-1_12",
+      "title": "LWE with Side Information: Attacks and Concrete Security Estimation",
+      "authors": [
+        "Dana Dachman-Soled",
+        "Léo Ducas",
+        "Huijing Gong",
+        "Mélissa Rossi"
+      ],
+      "year": 2020,
+      "venue": "Advances in Cryptology – CRYPTO 2020, Lecture Notes in Computer Science 12171, Springer",
+      "pages": "329–358",
+      "date": "2020-08-10",
+      "publisher": "Springer Science+Business Media",
+      "catalogId": "CL190",
+      "citation": "Dana Dachman-Soled, Léo Ducas, Huijing Gong, and Mélissa Rossi. LWE with Side Information: Attacks and Concrete Security Estimation. Advances in Cryptology – CRYPTO 2020, Springer, 2020, pp. 329–358.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-56880-1_12"
+    },
+    {
+      "doi": "10.1007/978-981-99-8730-6_4",
+      "url": "https://doi.org/10.1007/978-981-99-8730-6_4",
+      "title": "Too Many Hints – When LLL Breaks LWE",
+      "authors": [
+        "Alexander May",
+        "Julian Nowakowski"
+      ],
+      "year": 2023,
+      "venue": "Advances in Cryptology – ASIACRYPT 2023, Lecture Notes in Computer Science, Springer",
+      "pages": "106–137",
+      "date": "2023-12-18",
+      "publisher": "Springer Science+Business Media",
+      "catalogId": "EP2023-0777",
+      "citation": "Alexander May and Julian Nowakowski. Too Many Hints – When LLL Breaks LWE. Advances in Cryptology – ASIACRYPT 2023, Springer, 2023, pp. 106–137.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-981-99-8730-6_4"
+    },
+    {
+      "doi": "10.23919/date54114.2022.9774724",
+      "url": "https://doi.org/10.23919/date54114.2022.9774724",
+      "title": "RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library",
+      "authors": [
+        "Furkan Aydın",
+        "Emre Karabulut",
+        "Seetal Potluri",
+        "Erdem Alkım",
+        "Aydın Aysu"
+      ],
+      "year": 2022,
+      "venue": "2022 Design, Automation & Test in Europe Conference & Exhibition (DATE)",
+      "pages": "1527–1532",
+      "date": "2022-03-14",
+      "catalogId": "CL3065",
+      "citation": "Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, and Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), 2022, pp. 1527–1532.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.23919/date54114.2022.9774724"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1145/1568318.1568324",
+      "position": 1,
+      "after": "start"
+    },
+    {
+      "doi": "10.1109/sp63933.2026.00239",
+      "position": 2,
+      "after": "10.1145/1568318.1568324"
+    },
+    {
+      "doi": "10.1007/978-3-030-56880-1_12",
+      "position": 3,
+      "after": "10.1109/sp63933.2026.00239"
+    },
+    {
+      "doi": "10.1007/978-981-99-8730-6_4",
+      "position": 4,
+      "after": "10.1007/978-3-030-56880-1_12"
+    },
+    {
+      "doi": "10.23919/date54114.2022.9774724",
+      "position": 5,
+      "after": "10.1007/978-981-99-8730-6_4"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1145/1568318.1568324",
+      "title": "On lattices, learning with errors, random linear codes, and cryptography",
+      "year": "2009",
+      "firstAuthor": "Oded Regev"
+    },
+    {
+      "doi": "10.1109/sp63933.2026.00239",
+      "title": "From Perfect to Approximate Hints: Efficient LWE Secret Recovery Leveraging Low Hamming Weight",
+      "year": "2026",
+      "firstAuthor": "Minki Hhan"
+    },
+    {
+      "doi": "10.1007/978-3-030-56880-1_12",
+      "title": "LWE with Side Information: Attacks and Concrete Security Estimation",
+      "year": "2020",
+      "firstAuthor": "Dana Dachman-Soled"
+    },
+    {
+      "doi": "10.1007/978-981-99-8730-6_4",
+      "title": "Too Many Hints – When LLL Breaks LWE",
+      "year": "2023",
+      "firstAuthor": "Alexander May"
+    },
+    {
+      "doi": "10.23919/date54114.2022.9774724",
+      "title": "RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library",
+      "year": "2022",
+      "firstAuthor": "Furkan Aydın"
+    }
+  ],
+  "notes": [
+    "Format: the lab already uses the one format (src/reading.json, src/related.json, scripts/reading-sync.mjs, reading:write/reading:check scripts, build runs reading:check first, generated markers in README.md and index.html, docs/doi-verification.json). Final list = the 5 new entries at positions 1-5, then the two existing FIPS entries unchanged at 6 (FIPS 203) and 7 (FIPS 204).",
+    "Tests: no test pins the reading list. A grep for reading/doi/further in e2e/, tests/ and src/*.test.ts found no reading-list checks; only npm run reading:check (run by build) depends on the generated blocks.",
+    "No Challenge card in this lab (src/student-challenge.ts does not exist), so no entry is tied to a Challenge.",
+    "Regev: the catalog row ARX-2401.03703v1 is the 2024 arXiv posting (DOI 10.48550/arxiv.2401.03703, year 2024). OpenAlex resolves that arXiv DOI to the same work (W2007466965) as the Journal of the ACM DOI 10.1145/1568318.1568324, year 2009. The entry uses the published JACM DOI as READING.md asks and keeps catalogId ARX-2401.03703v1, as other labs already do for arXiv catalog rows (patron-shield, token-tell, ecdsa-forge). Year differs: catalog 2024, OpenAlex 2009. Title differs only in capitalisation. Drop the catalogId if your check requires the catalog row's DOI to equal the entry's DOI.",
+    "May and Nowakowski: catalog title 'Too Many Hints -  When LLL Breaks LWE' (hyphen, double space) vs OpenAlex 'Too Many Hints – When LLL Breaks LWE' (en dash). Same DOI, year 2023 and first author in both.",
+    "Author spellings: OpenAlex gives 'Furkan Aydın', 'Erdem Alkım', 'Aydın Aysu' and 'Jeonghwan Lee'; the catalog has 'Furkan Aydin', 'Erdem Alkim', 'Aydin Aysu' and 'JeongHwan Lee'. Citations use the catalog forms; doiVerification authors are as OpenAlex gives them.",
+    "OpenAlex has no abstract for 10.1007/978-3-030-56880-1_12 (Dachman-Soled et al.) or 10.1007/978-981-99-8730-6_4 (May and Nowakowski). Their notes rest on the titles, the Hhan et al. abstract ('revisit the LWE with side information framework'; 'previous results needed about n/2 perfect or modular hints'), and the lab's own text: the committed 2026-1081.pdf §1 (DDGR's four hint types, perfect/modular/approximate/short vector; reference [23] = May and Nowakowski, 'roughly n/2 perfect or modular hints are sufficient to break the LWE problem', via LLL) and PAPER-NOTES.md/BUILD-NOTES.md, where the prior baseline n/2 is Table 1 column '[23]'.",
+    "Hhan et al.: the lab cites IACR ePrint 2026/1081 everywhere; the new entry uses the published IEEE S&P 2026 DOI (catalog CL5591). The OpenAlex abstract matches the abstract of the committed 2026-1081.pdf; OpenAlex renders 2^14 as '214'. The page and README text that cite ePrint 2026/1081 are not reading data and were left as they are.",
+    "Existing entries kept as they are (both DOIs look correct): their labels 'ML-KEM/ML-DSA comparison standard' and notes ('The defining ... construction standard for the separately named application context') are vague, and the FIPS 204 citation omits 'FIPS 204' and the publisher that the FIPS 203 citation gives. They tie only to the README's Real-World Usage line on ML-KEM (FIPS 203) and ML-DSA (FIPS 204). Reported, not changed.",
+    "docs/doi-verification.json: the existing two records use Crossref-era fields (crossrefDoi, crossrefPages, crossrefSource, officialSource, catalogRowAtCheck) and year as a string ('2024'). The new records follow READING.md step 6 (metadataSource instead of the Crossref fields) and give year as an integer as this task's template does; convert year to a string if the file should stay uniform. The file's top-level checkedUtc and scope sentence ('defining constructions and secure-implementation standards ... No changes to ... existing research claims') predate this pass and may need updating when attack papers are added.",
+    "Considered and left out: Curtis and Player 2019 (10.1145/3338469.3358940, sparse-secret HE parameter sets against hybrid attacks without hints), Dachman-Soled et al. 2023 geometric hints (EP2022-1345), Cao, Jiang and Cheng CRYPTO 2025 (CL27924), Primas, Pessl and Mangard CHES 2017 (EP2017-0594, masked lattice encryption, not FHE). The list stays at 7 entries."
+  ]
+}

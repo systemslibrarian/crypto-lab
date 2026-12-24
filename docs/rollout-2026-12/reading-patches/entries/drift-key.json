@@ -1,0 +1,180 @@
+{
+  "lab": "drift-key",
+  "base": "f88a6238ecb76839756980ebf842a93c2f605730",
+  "currentList": [
+    {
+      "label": "Dodis, Reyzin and Smith (2004) [key fuzzy]",
+      "doi": "10.1007/978-3-540-24676-3_31",
+      "source": "src/reading.ts READING_DATA.papers.fuzzy, position 1; rendered into index.html #lecture-reading by src/main.ts (readingSectionMarkup) and written into README.md '## Primary Sources'"
+    },
+    {
+      "label": "Krawczyk and Eronen (2010) [key hkdf]",
+      "doi": "10.17487/RFC5869",
+      "source": "src/reading.ts READING_DATA.papers.hkdf, position 2"
+    },
+    {
+      "label": "Canetti et al. (2021) [key reusable]",
+      "doi": "10.1007/s00145-020-09367-8",
+      "source": "src/reading.ts READING_DATA.papers.reusable, position 3"
+    },
+    {
+      "label": "Feng and Tang (2021) [key robust]",
+      "doi": "10.1007/978-3-030-90453-1_24",
+      "source": "src/reading.ts READING_DATA.papers.robust, position 4"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Original fuzzy commitment (code-offset) paper",
+      "citation": "Ari Juels and Martin Wattenberg, “A Fuzzy Commitment Scheme,” Proceedings of the 6th ACM Conference on Computer and Communications Security (CCS ’99), 1999, pp. 28–36",
+      "doi": "10.1145/319709.319714",
+      "checkedUtc": "2026-12-24",
+      "note": "Introduces the fuzzy commitment scheme, which combines an error-correcting code with cryptographic techniques so that a witness close to the original, not identical to it, opens the commitment; the helper h = w XOR c in Enrol & Reproduce is this construction."
+    },
+    {
+      "label": "Key generation from biased PUFs",
+      "citation": "Roel Maes, Vincent van der Leest, Erik van der Sluis and Frans Willems, “Secure Key Generation from Biased PUFs,” Cryptographic Hardware and Embedded Systems – CHES 2015, Lecture Notes in Computer Science, 2015, pp. 517–534",
+      "doi": "10.1007/978-3-662-48324-4_26",
+      "catalogId": "EP2015-0583",
+      "checkedUtc": "2026-12-24",
+      "note": "Addresses secure key generation from biased PUFs, the weak-source case in which What the Helper Costs draws the residual m − (n − k) below zero and the Challenge recovers the key from public data alone."
+    },
+    {
+      "label": "Attacks on reusing a fuzzy secret",
+      "citation": "Xavier Boyen, “Reusable Cryptographic Fuzzy Extractors,” Proceedings of the 11th ACM Conference on Computer and Communications Security (CCS ’04), 2004, pp. 82–91",
+      "doi": "10.1145/1030083.1030096",
+      "catalogId": "EP2004-0358",
+      "checkedUtc": "2026-12-24",
+      "note": "Shows that several fuzzy-extractor definitions and constructions are not adequate when the same noisy secret is used more than once and proposes security models against chosen perturbation attacks, the repeated-enrolment limitation that Enrolling Twice names but does not demonstrate."
+    },
+    {
+      "label": "Survey of PUF helper data algorithms",
+      "citation": "Jeroen Delvaux, Dawu Gu, Dries Schellekens and Ingrid Verbauwhede, “Helper Data Algorithms for PUF-Based Key Generation: Overview and Analysis,” IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 34, no. 6, 2015, pp. 889–902",
+      "doi": "10.1109/tcad.2014.2370531",
+      "catalogId": "CL36731",
+      "checkedUtc": "2026-12-24",
+      "note": "A literature overview of helper data algorithms for PUF key generation that also analyses threats from helper data leakage and manipulation: the leakage What the Helper Costs measures and the manipulation this page leaves outside its model."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1145/319709.319714",
+      "title": "A fuzzy commitment scheme",
+      "authors": [
+        "Ari Juels",
+        "Martin P. Wattenberg"
+      ],
+      "year": 1999,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 28–36",
+      "citation": "Ari Juels and Martin Wattenberg, “A Fuzzy Commitment Scheme,” Proceedings of the 6th ACM Conference on Computer and Communications Security (CCS ’99), 1999, pp. 28–36",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/319709.319714"
+    },
+    {
+      "doi": "10.1007/978-3-662-48324-4_26",
+      "title": "Secure Key Generation from Biased PUFs",
+      "authors": [
+        "Roel Maes",
+        "Vincent van der Leest",
+        "Erik van der Sluis",
+        "F.M.J. Willems"
+      ],
+      "year": 2015,
+      "venue": "Cryptographic Hardware and Embedded Systems -- CHES 2015 (Lecture Notes in Computer Science), pp. 517–534",
+      "catalogId": "EP2015-0583",
+      "citation": "Roel Maes, Vincent van der Leest, Erik van der Sluis and Frans Willems, “Secure Key Generation from Biased PUFs,” Cryptographic Hardware and Embedded Systems – CHES 2015, Lecture Notes in Computer Science, 2015, pp. 517–534",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-48324-4_26"
+    },
+    {
+      "doi": "10.1145/1030083.1030096",
+      "title": "Reusable cryptographic fuzzy extractors",
+      "authors": [
+        "Xavier Boyen"
+      ],
+      "year": 2004,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 82–91",
+      "catalogId": "EP2004-0358",
+      "citation": "Xavier Boyen, “Reusable Cryptographic Fuzzy Extractors,” Proceedings of the 11th ACM Conference on Computer and Communications Security (CCS ’04), 2004, pp. 82–91",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1030083.1030096"
+    },
+    {
+      "doi": "10.1109/tcad.2014.2370531",
+      "title": "Helper Data Algorithms for PUF-Based Key Generation: Overview and Analysis",
+      "authors": [
+        "Jeroen Delvaux",
+        "Dawu Gu",
+        "Dries Schellekens",
+        "Ingrid M.R. Verbauwhede"
+      ],
+      "year": 2015,
+      "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 34, no. 6, pp. 889–902",
+      "catalogId": "CL36731",
+      "citation": "Jeroen Delvaux, Dawu Gu, Dries Schellekens and Ingrid Verbauwhede, “Helper Data Algorithms for PUF-Based Key Generation: Overview and Analysis,” IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, vol. 34, no. 6, 2015, pp. 889–902",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/tcad.2014.2370531"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1145/319709.319714",
+      "position": 1,
+      "after": "start"
+    },
+    {
+      "doi": "10.1007/978-3-662-48324-4_26",
+      "position": 3,
+      "after": "10.1007/978-3-540-24676-3_31"
+    },
+    {
+      "doi": "10.1145/1030083.1030096",
+      "position": 4,
+      "after": "10.1007/978-3-662-48324-4_26"
+    },
+    {
+      "doi": "10.1109/tcad.2014.2370531",
+      "position": 7,
+      "after": "10.1007/978-3-030-90453-1_24"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1145/319709.319714",
+      "title": "A fuzzy commitment scheme",
+      "year": "1999",
+      "firstAuthor": "Ari Juels"
+    },
+    {
+      "doi": "10.1007/978-3-662-48324-4_26",
+      "title": "Secure Key Generation from Biased PUFs",
+      "year": "2015",
+      "firstAuthor": "Roel Maes"
+    },
+    {
+      "doi": "10.1145/1030083.1030096",
+      "title": "Reusable cryptographic fuzzy extractors",
+      "year": "2004",
+      "firstAuthor": "Xavier Boyen"
+    },
+    {
+      "doi": "10.1109/tcad.2014.2370531",
+      "title": "Helper Data Algorithms for PUF-Based Key Generation: Overview and Analysis",
+      "year": "2014",
+      "firstAuthor": "Jeroen Delvaux"
+    }
+  ],
+  "notes": [
+    "Final reading order proposed (8 entries): 1 Juels-Wattenberg 1999 (new), 2 Dodis-Reyzin-Smith 2004, 3 Maes et al. 2015 (new), 4 Boyen 2004 (new), 5 Canetti et al., 6 Feng-Tang, 7 Delvaux et al. survey (new), 8 RFC 5869. This keeps origin papers first, then the attacks behind the exhibits, then the follow-on constructions and survey, then the standard; it moves the existing HKDF entry (RFC 5869) from position 2 to the end. The 'position' and 'after' values in placement assume that move. If the existing order must stay (fuzzy, hkdf, reusable, robust), put Juels-Wattenberg first, Maes and Boyen directly after RFC 5869 in that order, and Delvaux last.",
+    "The lab keeps its list in TypeScript, not src/reading.json: src/reading.ts defines READING_DATA (papers fuzzy, hkdf, reusable, robust, plus an 'exhibits' map of per-exhibit notes and 'labels') and renders it with renderReadingSection/readingMarkdown/withReadingNotes from the dependency crypto-lab-hidden-bit/experiments. src/main.ts fills <section id=\"lecture-reading\" class=\"reading-section\"> in index.html (outside <main>, before the footer) at run time; README.md holds the same list under '## Primary Sources'. There are no GENERATED FURTHER READING markers, no scripts/reading-sync.mjs, no reading:write/reading:check scripts, no src/related.json and no docs/doi-verification.json (no docs/ folder at all); README.md has a hand-written '## Related Demos' list.",
+    "Tests that pin the reading list: src/reading.test.ts pins the exact DOI array and order of the four current entries (DOIS constant), checks every DOI's href and 'doi:' text in readingSectionMarkup(), checks the exhibit ids, checks that the README contains readingMarkdown(READING_DATA), and checks that withReading('challenge', ...) adds exactly 2 notes and 2 links to the Challenge card. e2e/challenge.spec.ts line 40 pins '#lecture-reading li' to a count of 4, and lines 37-39 and 47-49 check '#lecture-reading' is visible, not inside <main>, and has the heading 'Further reading'.",
+    "The Challenge card (src/student-challenge.ts) calls withReading('challenge', ...) from src/reading.ts, which adds the two exhibit notes for 'challenge' (Dodis-Reyzin-Smith and RFC 5869) and their links to the card. Removing src/reading.ts in the conversion would drop those card notes unless they are kept another way.",
+    "Existing entry Dodis-Reyzin-Smith (10.1007/978-3-540-24676-3_31): OpenAlex gives 2004 and three authors (Yevgeniy Dodis, Leonid Reyzin, Adam Davison Smith), matching the lab's citation. Catalog row EP2003-0235 gives year 2003 and lists Rafail Ostrovsky as an author, which belongs to the later journal version. Its notes in src/reading.ts cite 'Construction 2' and 'Lemma 4.1', and README.md says the lab's numbering was read from the January 2008 ePrint revision (the journal version), while the DOI is the EUROCRYPT 2004 LNCS paper; numbering may differ between the two. Not checked here (no PDF fetched); reported only.",
+    "Existing entry Canetti et al. (10.1007/s00145-020-09367-8): OpenAlex gives publication_year 2020 (publication_date 2020-11-23), vol. 34, issue 1; the lab's citation says 2021 and catalog row CL1010 says 2014. Reported only.",
+    "Existing entry Feng and Tang (10.1007/978-3-030-90453-1_24): OpenAlex answers this DOI with a merged work whose primary DOI is 10.1007/s00145-025-09568-z (Journal of Cryptology, vol. 39, issue 1) and year 2021, with pages 689-717 from the TCC paper. The title matches. Reported only; the TCC DOI itself is what the lab cites.",
+    "Year difference for the new Delvaux et al. survey: OpenAlex gives publication_year 2014 (publication_date 2014-11-24) with volume 34, issue 6, pp. 889-902; catalog row CL36731 gives 2015. The citation and doiVerification use 2015 with vol. 34, no. 6; the openalex block records OpenAlex's 2014.",
+    "Juels-Wattenberg 1999 (10.1145/319709.319714) is not in the catalog (no match by DOI, title or author), so it has no catalogId. OpenAlex confirms title 'A fuzzy commitment scheme', year 1999 and first author Ari Juels; the lab already cites it by name in src/ui/panels/context.ts References, README.md and index.html. It fills the open need_origin.",
+    "Maes et al. 2015 has no abstract in OpenAlex (nor its JCE extended version 10.1007/s13389-016-0125-6, catalog CL24298), so its note says only what the title supports ('secure key generation from biased PUFs') plus the lab's own text about the weak source. The other three new entries have abstracts in OpenAlex and their notes stay within them.",
+    "Considered and not added: Guajardo et al. CHES 2007 (10.1007/978-3-540-74735-2_5, CL14287) and Boesch et al. CHES 2008 (10.1007/978-3-540-85053-3_12, CL13301), both named in the in-page References as the SRAM PUF application and confirmed in OpenAlex, but they are application and implementation papers rather than attacks; Ignatenko-Willems 2010 (10.1109/tifs.2010.2046984, CL19543), which overlaps with Maes et al. on leakage for non-uniform sources; Becker 2017 (10.1109/tdsc.2017.2762675, EP2017-0493), helper data manipulation attacks, a topic the lab leaves outside its model and already covers with Feng-Tang. Any could replace the survey if the other session prefers."
+  ]
+}

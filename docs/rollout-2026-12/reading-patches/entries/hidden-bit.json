@@ -1,0 +1,152 @@
+{
+  "lab": "hidden-bit",
+  "base": "f52d1c10abde5550ad42a6168f3929f2269070a7",
+  "currentList": [
+    {
+      "label": "Luby and Rackoff (SIAM J. Comput. 1988)",
+      "doi": "10.1137/0217022",
+      "source": "src/game/lecture/reading-data.json papers.lubyRackoff (exhibits prf-feistel-2 = H4; catalog CL19015); rendered by renderReadingSection (src/experiments/reading.ts) into section#lecture-reading (index.html line 202, after </main>, filled by src/ui/student.ts line 91), into the worksheets (src/worksheets.ts), into the Challenge cards' 'Read:' notes and DOI links (withReading in src/game/lecture/reading.ts), and into README.md between the GENERATED FURTHER READING markers by tools/reading-sync.mjs (readingMarkdown)"
+    },
+    {
+      "label": "Bellare, Hoang and Tessaro (CCS 2016)",
+      "doi": "10.1145/2976749.2978390",
+      "source": "src/game/lecture/reading-data.json papers.bht (exhibits prf-ff1-small-domain = H6; catalog CL394); rendered by renderReadingSection (src/experiments/reading.ts) into section#lecture-reading (index.html line 202, after </main>, filled by src/ui/student.ts line 91), into the worksheets (src/worksheets.ts), into the Challenge cards' 'Read:' notes and DOI links (withReading in src/game/lecture/reading.ts), and into README.md between the GENERATED FURTHER READING markers by tools/reading-sync.mjs (readingMarkdown)"
+    },
+    {
+      "label": "Bellare, Desai, Jokipii and Rogaway (FOCS 1997)",
+      "doi": "10.1109/SFCS.1997.646128",
+      "source": "src/game/lecture/reading-data.json papers.bdjr (exhibits lr-ecb, ror-xor-chain, ror-cbc-chained-iv = H7, H8, H9; catalog CL18215); rendered by renderReadingSection (src/experiments/reading.ts) into section#lecture-reading (index.html line 202, after </main>, filled by src/ui/student.ts line 91), into the worksheets (src/worksheets.ts), into the Challenge cards' 'Read:' notes and DOI links (withReading in src/game/lecture/reading.ts), and into README.md between the GENERATED FURTHER READING markers by tools/reading-sync.mjs (readingMarkdown)"
+    },
+    {
+      "label": "Black, Rogaway and Shrimpton (CRYPTO 2002)",
+      "doi": "10.1007/3-540-45708-9_21",
+      "source": "src/game/lecture/reading-data.json papers.brs (exhibits cr-cipher-as-hash, cr-dm-des = H12, H13; catalog EP2002-0066); rendered by renderReadingSection (src/experiments/reading.ts) into section#lecture-reading (index.html line 202, after </main>, filled by src/ui/student.ts line 91), into the worksheets (src/worksheets.ts), into the Challenge cards' 'Read:' notes and DOI links (withReading in src/game/lecture/reading.ts), and into README.md between the GENERATED FURTHER READING markers by tools/reading-sync.mjs (readingMarkdown)"
+    },
+    {
+      "label": "Jutla (EUROCRYPT 2001)",
+      "doi": "10.1007/3-540-44987-6_32",
+      "source": "src/game/lecture/reading-data.json papers.jutla (exhibits ror-dcm-v1, ror-dcm-v2 = H14, H15; catalog EP2000-0039); rendered by renderReadingSection (src/experiments/reading.ts) into section#lecture-reading (index.html line 202, after </main>, filled by src/ui/student.ts line 91), into the worksheets (src/worksheets.ts), into the Challenge cards' 'Read:' notes and DOI links (withReading in src/game/lecture/reading.ts), and into README.md between the GENERATED FURTHER READING markers by tools/reading-sync.mjs (readingMarkdown)"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Original probabilistic encryption paper",
+      "citation": "Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299",
+      "doi": "10.1016/0022-0000(84)90070-9",
+      "catalogId": "CL18657",
+      "checkedUtc": "2026-12-24",
+      "note": "Probabilistic encryption and the semantic-security (IND) definition that this lab's hidden-bit games measure; Exhibit 01 shows why deterministic textbook RSA and AES-ECB fail it, since re-encryption identifies the challenge exactly."
+    },
+    {
+      "label": "SSH encryption broken and repaired",
+      "citation": "Mihir Bellare, Tadayoshi Kohno and Chanathip Namprempre, “Breaking and provably repairing the SSH authenticated encryption scheme: A case study of the Encode-then-Encrypt-and-MAC paradigm,” ACM Transactions on Information and System Security 7(2), 2004, pp. 206–241",
+      "doi": "10.1145/996943.996945",
+      "catalogId": "CL10588",
+      "checkedUtc": "2026-12-24",
+      "note": "Finds the SSH authenticated encryption mechanism of its day insecure and proves repaired versions meet new chosen-ciphertext privacy and integrity notions; H9 chains CBC IVs in the SSH-2 style, and Exhibit 01's chained-IV fixture chains them the same way."
+    },
+    {
+      "label": "Chosen-ciphertext attack on PKCS #1 RSA",
+      "citation": "Daniel Bleichenbacher, “Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1,” Advances in Cryptology — CRYPTO ’98, 1998, pp. 1–12",
+      "doi": "10.1007/bfb0055716",
+      "catalogId": "CL13813",
+      "checkedUtc": "2026-12-24",
+      "note": "Chosen-ciphertext attacks against protocols based on the PKCS #1 RSA encryption standard, the attack class that Exhibit 02's CCA2 oracle lets students try against ElGamal and RSA-OAEP."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1016/0022-0000(84)90070-9",
+      "title": "Probabilistic encryption",
+      "authors": [
+        "Shafi Goldwasser",
+        "Silvio Micali"
+      ],
+      "year": 1984,
+      "venue": "Journal of Computer and System Sciences 28(2), pp. 270–299 (Elsevier BV)",
+      "catalogId": "CL18657",
+      "citation": "Shafi Goldwasser and Silvio Micali, “Probabilistic encryption,” Journal of Computer and System Sciences 28(2), 1984, pp. 270–299",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1016/0022-0000(84)90070-9"
+    },
+    {
+      "doi": "10.1145/996943.996945",
+      "title": "Breaking and provably repairing the SSH authenticated encryption scheme: A case study of the Encode-then-Encrypt-and-MAC paradigm",
+      "authors": [
+        "Mihir Bellare",
+        "Tadayoshi Kohno",
+        "Chanathip Namprempre"
+      ],
+      "year": 2004,
+      "venue": "ACM Transactions on Information and System Security 7(2), pp. 206–241 (Association for Computing Machinery)",
+      "catalogId": "CL10588",
+      "citation": "Mihir Bellare, Tadayoshi Kohno and Chanathip Namprempre, “Breaking and provably repairing the SSH authenticated encryption scheme: A case study of the Encode-then-Encrypt-and-MAC paradigm,” ACM Transactions on Information and System Security 7(2), 2004, pp. 206–241",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/996943.996945"
+    },
+    {
+      "doi": "10.1007/bfb0055716",
+      "title": "Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1",
+      "authors": [
+        "Daniel Bleichenbacher"
+      ],
+      "year": 1998,
+      "venue": "Advances in Cryptology — CRYPTO ’98, Lecture Notes in Computer Science, pp. 1–12 (Springer Science+Business Media)",
+      "catalogId": "CL13813",
+      "citation": "Daniel Bleichenbacher, “Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1,” Advances in Cryptology — CRYPTO ’98, 1998, pp. 1–12",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0055716"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1016/0022-0000(84)90070-9",
+      "position": 1,
+      "after": "start"
+    },
+    {
+      "doi": "10.1145/996943.996945",
+      "position": 2,
+      "after": "10.1016/0022-0000(84)90070-9"
+    },
+    {
+      "doi": "10.1007/bfb0055716",
+      "position": 3,
+      "after": "10.1145/996943.996945"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1016/0022-0000(84)90070-9",
+      "title": "Probabilistic encryption",
+      "year": "1984",
+      "firstAuthor": "Shafi Goldwasser"
+    },
+    {
+      "doi": "10.1145/996943.996945",
+      "title": "Breaking and provably repairing the SSH authenticated encryption scheme: A case study of the Encode-then-Encrypt-and-MAC paradigm",
+      "year": "2004",
+      "firstAuthor": "Mihir Bellare"
+    },
+    {
+      "doi": "10.1007/bfb0055716",
+      "title": "Chosen ciphertext attacks against protocols based on the RSA encryption standard PKCS #1",
+      "year": "1998",
+      "firstAuthor": "Daniel Bleichenbacher"
+    }
+  ],
+  "notes": [
+    "Final order proposed (8 entries): Goldwasser-Micali 1984 (origin of the IND definition, Exhibit 01), Bellare-Kohno-Namprempre 2004 (Exhibit 01 chained-IV fixture and H9), Bleichenbacher 1998 (Exhibit 02 CCA2), then the five existing entries unchanged in their current order (Luby-Rackoff H4, Bellare-Hoang-Tessaro H6, Bellare-Desai-Jokipii-Rogaway H7-H9, Black-Rogaway-Shrimpton H12-H13, Jutla H14-H15). New entries follow the page order: exhibits 01 and 02 come before the Challenge exercises that the existing entries serve.",
+    "Where the list lives now: src/game/lecture/reading-data.json (papers keyed by id plus an 'exhibits' map from Challenge exercise id to {paper, why} and a 'labels' map to H-refs). There is no src/reading.json and no scripts/reading-sync.mjs; the lab's own generator is tools/reading-sync.mjs (README only; markers <!-- BEGIN/END GENERATED FURTHER READING --> already exist in README.md). package.json has no reading:write/reading:check scripts and build does not run a reading check. index.html has an empty <section id=\"lecture-reading\"> after </main> (line 202) that src/ui/student.ts fills at runtime.",
+    "readingEntries() in src/experiments/reading.ts drops any paper that no exercise points to, so the three new entries would not render on the page, the worksheets or the README in the current format; they have no Challenge exercise mapping. They need the one-format conversion (src/reading.json plus the standard script) to appear.",
+    "Shared-package caution: src/experiments/reading.ts (ReadingData, renderReadingSection, readingMarkdown, readingEntries) is part of this repo's public package export './experiments' (package.json exports; src/experiments/index.ts line 25; docs/shared-package.md) that other labs install by pinned commit. The per-exercise 'Read:' notes on Challenge cards and the worksheet Further reading also come from reading-data.json through withReading/renderWorksheet. Removing the old list code must not delete or change these shared exports or the card notes; consider keeping reading-data.json's exhibits map (or an equivalent) for the cards and worksheets.",
+    "Tests that pin the reading list: src/game/lecture/reading.test.ts 'pins every DOI that was checked against Crossref on 10 Dec 2026' (exact map of the five paper keys to DOIs; every paper's checkedUtc must match /^2026-12-10T/, which the new YYYY-MM-DD 2026-12-24 dates would fail; library must match /^(CL\\d+|EP\\d{4}-\\d{4})$/, which CL18657, CL10588 and CL13813 satisfy) and 'generates the README list from the same verified data module'. e2e/reading.spec.ts: the page test expects exactly the five DOIs in #lecture-reading, li.nth(2) to contain 'H7, H8, H9' (moves to nth(5) with the new order), ul.reading-list data-component-release '2026.12.10.1', and heading 'Further reading'; the worksheet test expects exactly the five .ws-doi DOIs (worksheet lists only exercise-mapped papers); nine per-card tests (WITH_READING) check card DOI links.",
+    "No docs/doi-verification.json exists in this lab; the doiVerification records here are for the file the one format adds.",
+    "Catalog vs OpenAlex: CL10588's catalog title omits the subtitle ': A case study of the Encode-then-Encrypt-and-MAC paradigm' that OpenAlex gives; year 2004 and first author Mihir Bellare match. CL18657's catalog title is 'Probabilistic Encryption' and OpenAlex gives 'Probabilistic encryption' (case only); 1984 and Shafi Goldwasser match. CL13813 matches exactly (1998, Daniel Bleichenbacher). The DOI 10.1007/bfb0055716 is written in the lowercase form of the catalog and OpenAlex; the publisher's form is 10.1007/BFb0055716 (DOIs are case-insensitive).",
+    "OpenAlex has no abstract for Goldwasser-Micali 1984 or Bleichenbacher 1998, so those notes rely on the title and the lab's own text (brief.md line 57 names Goldwasser-Micali 1984 as the lab's semantic security / IND definition; README 'What Can Go Wrong' and Exhibit 02 text for the CCA2 oracle). The Bellare-Kohno-Namprempre abstract says the SSH authenticated encryption mechanism was insecure and proves fixes; it does not name the chained-IV attack, so the note ties it to H9 only through the lab's own 'SSH-2 style' label.",
+    "Existing entries that look off (not removed): (1) jutla uses catalogId EP2000-0039, whose catalog DOI is the Journal of Cryptology version 10.1007/s00145-008-9024-z (year 2000 in the catalog), while the lab cites the EUROCRYPT 2001 DOI 10.1007/3-540-44987-6_32; OpenAlex confirms that DOI as 'Encryption Modes with Almost Free Message Integrity', 2001, Charanjit S. Jutla. (2) bdjr: OpenAlex gives publication_year 2002 for 10.1109/SFCS.1997.646128; the catalog (CL18215) and the lab say 1997, and the lab's data already records a yearSource note. The other three existing DOIs match OpenAlex in title, year and first author.",
+    "Existing checkedUtc values are full ISO timestamps (2026-12-10T21:40:...+00:00) and the README line says 'Crossref checked'; the one format uses YYYY-MM-DD. The existing 'short' and 'library' fields map to label-ish text and catalogId.",
+    "Left out on purpose: Hoang, Tessaro and Trieu, 'The Curse of Small Domains' (CRYPTO 2018, 10.1007/978-3-319-96884-1_8, catalog CL393; OpenAlex confirms title, 2018, Viet Tung Hoang; no abstract). The H6 card notes and docs/lecture-exercises.md already name it, but Bellare-Hoang-Tessaro 2016 already covers FF1 message recovery and the list would go past eight. Also left out: Rackoff-Simon 1991 (OpenAlex gives year 2007 for 10.1007/3-540-46766-1_35 and the catalog row CL14552 has no year or authors), Manger 2001 OAEP attack (catalog row CL14612 has no year or authors), and the four routed candidates (UOWHF via inaccessible entropy, RSA-OAEP without random oracles, two bit-security papers), which do not explain this lab's exhibits or Challenge.",
+    "README.md also has a hand-written '## Primary Sources' list (lines 282-291) and index.html a 'Definitions and primary sources' details block (lines 243-247) that already name Goldwasser-Micali 1984; adding it to Further reading repeats it there. Those blocks are outside the reading data and were not changed. docs/lecture-exercises.md 'Further reading' section describes reading-data.json and will be stale after conversion."
+  ]
+}

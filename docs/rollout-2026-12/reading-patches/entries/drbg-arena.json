@@ -1,0 +1,159 @@
+{
+  "lab": "drbg-arena",
+  "base": "f6950725b1667d712c2e0de3a3c9c7b7d417cc0c",
+  "currentList": [
+    {
+      "label": "Woodage and Shumow (2018)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.analysis (rendered by renderReadingSection from crypto-lab-hidden-bit into section#lecture-reading, appended after <main> by src/main.ts; README.md \"## Primary Sources\" list, lines 112-118, must equal readingMarkdown(READING_DATA)); links https://eprint.iacr.org/2018/349 as \"Official source (no DOI)\"; catalog CL957"
+    },
+    {
+      "label": "Barker and Kelsey (2015)",
+      "doi": "10.6028/NIST.SP.800-90Ar1",
+      "source": "src/reading.ts READING_DATA.papers.standard (rendered by renderReadingSection from crypto-lab-hidden-bit into section#lecture-reading, appended after <main> by src/main.ts; README.md \"## Primary Sources\" list, lines 112-118, must equal readingMarkdown(READING_DATA)); catalog CL11482"
+    },
+    {
+      "label": "Turan et al. (2018)",
+      "doi": "10.6028/NIST.SP.800-90B",
+      "source": "src/reading.ts READING_DATA.papers.sources (rendered by renderReadingSection from crypto-lab-hidden-bit into section#lecture-reading, appended after <main> by src/main.ts; README.md \"## Primary Sources\" list, lines 112-118, must equal readingMarkdown(READING_DATA)); catalog CL11467"
+    },
+    {
+      "label": "Georgescu et al. (2017)",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.dependence (rendered by renderReadingSection from crypto-lab-hidden-bit into section#lecture-reading, appended after <main> by src/main.ts; README.md \"## Primary Sources\" list, lines 112-118, must equal readingMarkdown(READING_DATA)); links https://eprint.iacr.org/2017/336 as \"Official source (no DOI)\"; catalog CL1003"
+    },
+    {
+      "label": "Shannon (1948)",
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "source": "src/reading.ts READING_DATA.papers.shannon (rendered by renderReadingSection from crypto-lab-hidden-bit into section#lecture-reading, appended after <main> by src/main.ts; README.md \"## Primary Sources\" list, lines 112-118, must equal readingMarkdown(READING_DATA)); catalog CL18624"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Classic attacks on pseudorandom generators",
+      "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE 1998), Lecture Notes in Computer Science, Springer, 1998, pp. 168–188",
+      "doi": "10.1007/3-540-69710-1_12",
+      "catalogId": "CL13335",
+      "checkedUtc": "2026-12-24",
+      "note": "A classic paper on cryptanalytic attacks against pseudorandom number generators, background for the attacks that Exhibit 6 and the Challenge run from a stolen state."
+    },
+    {
+      "label": "State-compromise attack on the Windows generator",
+      "citation": "Leo Dorrendorf, Zvi Gutterman and Benny Pinkas, “Cryptanalysis of the Random Number Generator of the Windows Operating System,” ACM Transactions on Information and System Security, 13(1), 2009, 32 pp",
+      "doi": "10.1145/1609956.1609966",
+      "catalogId": "CL1019",
+      "checkedUtc": "2026-12-24",
+      "note": "Reconstructs the Windows 2000 generator and shows that one stolen state lets an attacker compute the previous state and may reveal 128KB of past and future output before the next entropy refresh, a deployed case of the rewind in Exhibit 6 and the prediction in the Challenge."
+    },
+    {
+      "label": "Cache attacks on CTR_DRBG",
+      "citation": "Shaanan Cohney, Andrew Kwong, Shahar Paz, Daniel Genkin, Nadia Heninger, Eyal Ronen and Yuval Yarom, “Pseudorandom Black Swans: Cache Attacks on CTR_DRBG,” 2020 IEEE Symposium on Security and Privacy (SP), 2020, pp. 1241–1258",
+      "doi": "10.1109/sp40000.2020.00046",
+      "catalogId": "EP2019-0996",
+      "checkedUtc": "2026-12-24",
+      "note": "Shows that CTR_DRBG lacks forward security once its state is compromised and recovers that state through cache side channels on T-table AES in real implementations, then uses it against TLS, the implementation leakage that Exhibit 6 and the Challenge leave out of scope."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1007/3-540-69710-1_12",
+      "title": "Cryptanalytic Attacks on Pseudorandom Number Generators",
+      "authors": [
+        "John Kelsey",
+        "Bruce Schneier",
+        "David Wagner",
+        "Chris Hall"
+      ],
+      "year": 1998,
+      "venue": "Fast Software Encryption (FSE 1998), Lecture Notes in Computer Science (Springer Science+Business Media)",
+      "catalogId": "CL13335",
+      "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Fast Software Encryption (FSE 1998), Lecture Notes in Computer Science, Springer, 1998, pp. 168–188",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69710-1_12"
+    },
+    {
+      "doi": "10.1145/1609956.1609966",
+      "title": "Cryptanalysis of the Random Number Generator of the Windows Operating System",
+      "authors": [
+        "Leo Dorrendorf",
+        "Zvi Gutterman",
+        "Benny Pinkas"
+      ],
+      "year": 2009,
+      "venue": "ACM Transactions on Information and System Security (Association for Computing Machinery)",
+      "catalogId": "CL1019",
+      "citation": "Leo Dorrendorf, Zvi Gutterman and Benny Pinkas, “Cryptanalysis of the Random Number Generator of the Windows Operating System,” ACM Transactions on Information and System Security, 13(1), 2009, 32 pp",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1609956.1609966"
+    },
+    {
+      "doi": "10.1109/sp40000.2020.00046",
+      "title": "Pseudorandom Black Swans: Cache Attacks on CTR_DRBG",
+      "authors": [
+        "Shaanan Cohney",
+        "Andrew Kwong",
+        "Shahar Paz",
+        "Daniel Genkin",
+        "Nadia Heninger",
+        "Eyal Ronen",
+        "Yuval Yarom"
+      ],
+      "year": 2020,
+      "venue": "2020 IEEE Symposium on Security and Privacy (SP) (IEEE Computer Society)",
+      "catalogId": "EP2019-0996",
+      "citation": "Shaanan Cohney, Andrew Kwong, Shahar Paz, Daniel Genkin, Nadia Heninger, Eyal Ronen and Yuval Yarom, “Pseudorandom Black Swans: Cache Attacks on CTR_DRBG,” 2020 IEEE Symposium on Security and Privacy (SP), 2020, pp. 1241–1258",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp40000.2020.00046"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1007/3-540-69710-1_12",
+      "position": 1,
+      "after": "start"
+    },
+    {
+      "doi": "10.1145/1609956.1609966",
+      "position": 2,
+      "after": "10.1007/3-540-69710-1_12"
+    },
+    {
+      "doi": "10.1109/sp40000.2020.00046",
+      "position": 4,
+      "after": "Woodage and Shumow (2018)"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1007/3-540-69710-1_12",
+      "title": "Cryptanalytic Attacks on Pseudorandom Number Generators",
+      "year": "1998",
+      "firstAuthor": "John M. Kelsey"
+    },
+    {
+      "doi": "10.1145/1609956.1609966",
+      "title": "Cryptanalysis of the random number generator of the Windows operating system",
+      "year": "2009",
+      "firstAuthor": "Leo Dorrendorf"
+    },
+    {
+      "doi": "10.1109/sp40000.2020.00046",
+      "title": "Pseudorandom Black Swans: Cache Attacks on CTR_DRBG",
+      "year": "2020",
+      "firstAuthor": "Shaanan Cohney"
+    }
+  ],
+  "notes": [
+    "Final order proposed (8 entries, 6 not standards): 1 Kelsey et al. 1998 (new), 2 Dorrendorf et al. 2009 (new), 3 Woodage and Shumow (existing), 4 Cohney et al. 2020 (new), 5 SP 800-90A Rev. 1, 6 SP 800-90B, 7 Georgescu et al., 8 Shannon. Existing entries keep their relative order.",
+    "Year differences: catalog CL1019 (Dorrendorf et al.) says 2007; OpenAlex gives 2009 for DOI 10.1145/1609956.1609966 (ACM TISSEC 13(1)); the citation uses 2009. Catalog EP2019-0996 (Cohney et al.) says 2019; OpenAlex gives 2020 (IEEE S&P 2020, pp. 1241-1258); the citation uses 2020. Kelsey et al. is 1998 in both.",
+    "Author spelling: catalog EP2019-0996 lists \"Shachar Paz\"; OpenAlex display and raw author name are \"Shahar Paz\"; the citation uses \"Shahar Paz\". OpenAlex gives \"John M. Kelsey\" and \"David A. Wagner\" where the catalog and the raw author names give \"John Kelsey\" and \"David Wagner\"; the citation uses the latter.",
+    "OpenAlex has no abstract for Kelsey et al. 1998 (DOI 10.1007/3-540-69710-1_12), so its note claims only what the title and the lab text support. Dorrendorf et al. and Cohney et al. notes follow their OpenAlex abstracts (Windows 2000 scope, 2^23-step previous-state computation, 128KB refresh window; CTR_DRBG forward security, T-table AES cache attacks in OpenSSL FIPS module and NetBSD, TLS).",
+    "Suggested exhibit links if the lab keeps per-exhibit reading notes: Kelsey et al. and Dorrendorf et al. -> exhibit6-title and challenge-continuous; Cohney et al. -> exhibit6-title (side-channel and batching boundary) and possibly exhibit3-title (CTR_DRBG). src/reading.test.ts only allows ids exhibit1/2/4/5/6-title, challenge-continuous and challenge-reseeded.",
+    "Tests that pin the reading list: src/reading.test.ts \"pins three Crossref DOIs and two official ePrint records\" (exact ordered array of the 5 DOIs/URLs); src/reading.test.ts also checks README.md contains readingMarkdown(READING_DATA) and that every paper renders doi:/Official source links; e2e/reading.spec.ts LINKS (exact ordered 5 link texts and hrefs, link count and [data-paper-id] count), section id #lecture-reading outside <main>, and .reading-list data-component-release \"2026.12.10.1\".",
+    "Format: the list lives in TypeScript (src/reading.ts, READING_DATA from crypto-lab-hidden-bit/experiments), rendered by src/main.ts into section#lecture-reading after <main>; README.md holds it under \"## Primary Sources\", not between generated markers. src/student-challenge.ts imports withReading from src/reading.ts for the Challenge cards, so converting to src/reading.json must keep or replace that import. No docs/doi-verification.json and no scripts/reading-sync.mjs exist at this commit.",
+    "Existing entry to review (not removed): Woodage and Shumow is cited as ePrint 2018/349 with no DOI, but the published version exists: OpenAlex https://api.openalex.org/works/doi:10.1007/978-3-030-17656-3_6 gives \"An Analysis of NIST SP 800-90A\", 2019, Joanne Woodage and Dan Shumow, Lecture Notes in Computer Science pp. 151-180. Exhibit 6 text already cites \"EUROCRYPT 2019, §6.1\" beside the ePrint link. READING.md prefers the published DOI; the README and exhibit text cite ePrint section 7.1, so section numbers differ between versions.",
+    "Existing entry style: Georgescu et al. keeps the ePrint record capitalization (\"Carmina GEORGESCU\", \"NIST RANDOMNESS TESTS (IN)DEPENDENCE\"); cosmetic only, not changed.",
+    "Considered and left out to avoid padding past 8 entries: Hirose 2009 (CL21295, 10.1007/978-3-642-00306-6_21; OpenAlex confirms title, 2009, Shoichi Hirose, but has no abstract), Ye et al. 2017 (10.1145/3133956.3133974; OpenAlex abstract: machine-checked proof that HMAC-DRBG output is pseudorandom and that mbedTLS implements the spec), the 2026 sigma0 Hash-DRBG side channel (CL072), De Meyer CTR_DRBG power analysis (CL117), and the Dual EC papers (no DOI in the catalog; the Corrupted Oracle lab covers Dual_EC).",
+    "Catalog unfilled need need_origin:HMAC-DRBG: HMAC_DRBG is specified in NIST SP 800-90A, which the list already has (10.6028/NIST.SP.800-90Ar1); no separate research paper introducing it was found in the catalog."
+  ]
+}

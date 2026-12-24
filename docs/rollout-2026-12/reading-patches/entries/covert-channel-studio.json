@@ -1,0 +1,148 @@
+{
+  "lab": "covert-channel-studio",
+  "base": "8d40a2b1e0627ba217ac4bc87174ce8654e1b48f",
+  "currentList": [
+    {
+      "label": "Overview: Wendzel, Zander, Fechner and Herdin (2015), Pattern-Based Survey and Categorization of Network Covert Channel Techniques",
+      "doi": "10.1145/2684195",
+      "source": "js/reading.js READING_DATA.papers.patterns (catalog ARX-1406.2901v2), rendered by crypto-lab-hidden-bit/experiments renderReadingSection into #lecture-reading; README.md ## References, line 261"
+    },
+    {
+      "label": "Timing Channel and Challenge: Cabuk, Brodley and Shields (2004), IP Covert Timing Channels",
+      "doi": "10.1145/1030083.1030108",
+      "source": "js/reading.js READING_DATA.papers.cabuk (catalog CL11033); README.md line 262"
+    },
+    {
+      "label": "Timing Channel: Shannon (1948), A Mathematical Theory of Communication (official source, no DOI)",
+      "doi": null,
+      "source": "js/reading.js READING_DATA.papers.shannon (catalog CL18624, url https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf); README.md line 263"
+    },
+    {
+      "label": "Packet-Order Channel: Wendzel (2019), Protocol-independent Detection of ‘Messaging Ordering’ Network Covert Channels",
+      "doi": "10.1145/3339252.3341477",
+      "source": "js/reading.js READING_DATA.papers.ordering (catalog ARX-2103.00499v1); README.md line 264"
+    },
+    {
+      "label": "Overview: Salwan, Singh, Arora and Singh (2013), An Insight to Covert Channels",
+      "doi": "10.48550/arxiv.1306.2252",
+      "source": "js/reading.js READING_DATA.papers.overview (catalog ARX-1306.2252v1); README.md line 265"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "Origin of the confinement problem",
+      "citation": "Butler W. Lampson, “A Note on the Confinement Problem,” Communications of the ACM, vol. 16, no. 10, 1973, pp. 613–615",
+      "doi": "10.1145/362375.362389",
+      "checkedUtc": "2026-12-24",
+      "note": "Poses the confinement problem, keeping a running program from passing information to any program other than its caller, and marks out its boundaries with examples; the problem behind this lab’s definition of a covert channel."
+    },
+    {
+      "label": "Entropy-based detection of covert timing channels",
+      "citation": "Steven Gianvecchio and Haining Wang, “Detecting Covert Timing Channels: An Entropy-Based Approach,” Proceedings of the 14th ACM Conference on Computer and Communications Security, 2007, pp. 307–316",
+      "doi": "10.1145/1315245.1315284",
+      "catalogId": "CL11029",
+      "checkedUtc": "2026-12-24",
+      "note": "Detects covert timing channels by the change they make to the entropy and conditional entropy of a traffic process, the approach behind the Timing Channel detector and the Challenge’s reference detector."
+    },
+    {
+      "label": "Chi-square attack on LSB steganography",
+      "citation": "Andreas Westfeld and Andreas Pfitzmann, “Attacks on Steganographic Systems: Breaking the Steganographic Utilities EzStego, Jsteg, Steganos, and S-Tools—and Some Lessons Learned,” Information Hiding (IH 1999), Lecture Notes in Computer Science, vol. 1768, 2000, pp. 61–76",
+      "doi": "10.1007/10719724_5",
+      "catalogId": "CL18608",
+      "checkedUtc": "2026-12-24",
+      "note": "Breaks the steganographic tools EzStego, Jsteg, Steganos and S-Tools, and is the source of the chi-square pairs-of-values attack that the Image Steganography exhibit runs against LSB embedding."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1145/362375.362389",
+      "title": "A note on the confinement problem",
+      "authors": [
+        "Butler W. Lampson"
+      ],
+      "year": 1973,
+      "venue": "Communications of the ACM, vol. 16, no. 10, pp. 613–615",
+      "citation": "Butler W. Lampson, “A Note on the Confinement Problem,” Communications of the ACM, vol. 16, no. 10, 1973, pp. 613–615",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/362375.362389"
+    },
+    {
+      "doi": "10.1145/1315245.1315284",
+      "title": "Detecting covert timing channels: an entropy-based approach",
+      "authors": [
+        "Steven Gianvecchio",
+        "Haining Wang"
+      ],
+      "year": 2007,
+      "venue": "Proceedings of the 14th ACM conference on Computer and communications security, pp. 307–316",
+      "catalogId": "CL11029",
+      "citation": "Steven Gianvecchio and Haining Wang, “Detecting Covert Timing Channels: An Entropy-Based Approach,” Proceedings of the 14th ACM Conference on Computer and Communications Security, 2007, pp. 307–316",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1315245.1315284"
+    },
+    {
+      "doi": "10.1007/10719724_5",
+      "title": "Attacks on Steganographic Systems",
+      "authors": [
+        "Andreas Westfeld",
+        "Andreas Pfitzmann"
+      ],
+      "year": 2000,
+      "venue": "Lecture Notes in Computer Science (Information Hiding), pp. 61–76",
+      "catalogId": "CL18608",
+      "citation": "Andreas Westfeld and Andreas Pfitzmann, “Attacks on Steganographic Systems: Breaking the Steganographic Utilities EzStego, Jsteg, Steganos, and S-Tools—and Some Lessons Learned,” Information Hiding (IH 1999), Lecture Notes in Computer Science, vol. 1768, 2000, pp. 61–76",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/10719724_5"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1145/362375.362389",
+      "position": 1,
+      "after": "start"
+    },
+    {
+      "doi": "10.1145/1315245.1315284",
+      "position": 4,
+      "after": "10.1145/1030083.1030108"
+    },
+    {
+      "doi": "10.1007/10719724_5",
+      "position": 7,
+      "after": "10.1145/3339252.3341477"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1145/362375.362389",
+      "title": "A note on the confinement problem",
+      "year": "1973",
+      "firstAuthor": "Butler Lampson"
+    },
+    {
+      "doi": "10.1145/1315245.1315284",
+      "title": "Detecting covert timing channels: an entropy-based approach",
+      "year": "2007",
+      "firstAuthor": "Steven Gianvecchio"
+    },
+    {
+      "doi": "10.1007/10719724_5",
+      "title": "Attacks on Steganographic Systems",
+      "year": "2000",
+      "firstAuthor": "Andreas Westfeld"
+    }
+  ],
+  "notes": [
+    "Final order with the placements: 1 Lampson 1973 (new), 2 Wendzel et al. 2015, 3 Cabuk et al. 2004, 4 Gianvecchio and Wang 2007 (new), 5 Shannon 1948 (no DOI), 6 Wendzel 2019, 7 Westfeld and Pfitzmann (new), 8 Salwan et al. 2013. Eight entries; existing entries keep their relative order.",
+    "Where the list lives now: js/reading.js READING_DATA (papers in render order: patterns, cabuk, shannon, ordering, overview), with per-exhibit 'why' notes under READING_DATA.exhibits and labels for sec-overview, sec-timing, sec-ordering and challenge. It is rendered at runtime by crypto-lab-hidden-bit/experiments (renderReadingSection, readingEntries, withReadingNotes; a git devDependency, not installed in the read-only copy) into <div id=\"lecture-reading\"> after </main> in index.html; js/app.js imports readingSectionMarkup. The README list (## References, lines 259-265) is hand-written. There is no src/reading.json, no scripts/reading-sync.mjs, no reading:write/check scripts and no docs/doi-verification.json; the lab is JavaScript (js/, test/*.test.js, e2e/*.spec.js), not src/ TypeScript.",
+    "Separate from Further reading: js/content/references.js is a broader in-app reference catalog shown in the Defensive Takeaways view (js/views/defenseView.js). It already cites all three new papers with the same DOIs (Lampson, Gianvecchio and Wang, Westfeld and Pfitzmann). It is not the Further reading list and was not counted in currentList.",
+    "Tests that pin the reading list: test/reading.test.js pins expectedDois exactly and in order (10.1145/2684195, 10.1145/1030083.1030108, 10.1145/3339252.3341477, 10.48550/arxiv.1306.2252), read with /doi:\\s*'([^']+)'/ from js/reading.js, requires each DOI in README.md, requires the Shannon harvard.edu URL in js/reading.js, checks id=\"lecture-reading\" sits after </main>, checks the exhibit ids sec-overview, sec-timing, sec-ordering and challenge exist in index.html or the named views, and checks the challenge 'why' text has no decimal numbers. e2e/reading.spec.js pins exactly 5 links in #lecture-reading in order, with texts 'doi:<doi>' and 'Official source (no DOI)' and doi.org hrefs, and the heading 'Further reading'. Both need the three new DOIs at positions 1, 4 and 7, and both read the old list code or the #lecture-reading id.",
+    "Text outside the reading data that states the old count: README.md line 259 ('these are the five primary sources selected for the exhibits and Challenge'), docs/challenge-contract.md line 3 ('derived from the five reviewed primary sources') and line 28 ('Catalog IDs and verified identifiers are in js/reading.js and the README'), CHANGELOG.md line 13 ('five primary sources'). The challenge-contract text describes what the Challenge was derived from, so it may be right to leave it.",
+    "Lampson 1973 (10.1145/362375.362389) is not in the Master Catalog (no rows for title like '%confinement problem%' or authors like '%Lampson%'), so newEntries omits catalogId. Title, year 1973 and first author were confirmed in OpenAlex and match the lab's own js/content/references.js entry. The OpenAlex abstract index drops the first letter ('onfining a program during its execution so that it cannot transmit information to any other program except its caller'); the note follows that abstract and says nothing about naming covert channels, which the abstract does not state.",
+    "Gianvecchio and Wang: the catalog row CL11029 title is 'Detecting covert timing channels' without the subtitle; OpenAlex gives 'Detecting covert timing channels: an entropy-based approach'. Year 2007 and first author match. The abstract supports entropy and conditional entropy for detection; the link to the Timing Channel detector and the Challenge rests on the lab's own code (js/detectors/timingDetector.js cites Gianvecchio & Wang, CCS 2007 for corrected conditional entropy; the Challenge reference adversary in js/student-challenge.js scores with _cce and _regularity). VALIDATION.md line 23 already cites this DOI.",
+    "Westfeld and Pfitzmann: the catalog row CL18608 has year 1999 and the full title with subtitle ('Attacks on Steganographic Systems: Breaking the Steganographic Utilities EzStego, Jsteg, Steganos, and S-Tools—and Some Lessons Learned'); OpenAlex gives year 2000 and only the main title 'Attacks on Steganographic Systems'. The main title and first author match; the year differs because the IH 1999 workshop proceedings (LNCS 1768) are dated 2000. The citation uses the catalog's full title and the 2000 volume date. OpenAlex has no abstract for this DOI, so the note rests on the full title and the lab's own text (js/detectors/stegoDetector.js and js/utils/statistics.js cite it for the chi-square pairs-of-values attack; js/content/references.js says the same). The LNCS volume number 1768 comes from js/content/references.js, not from OpenAlex (biblio volume is null).",
+    "Existing entries: none looks wrong. The weakest is Salwan, Singh, Arora and Singh 2013 (arXiv-only overview, DOI 10.48550/arxiv.1306.2252); kept as instructed. Wendzel 2019's catalog row (ARX-2103.00499v1) carries year 2021 (the arXiv deposit) while the DOI and citation are the ARES 2019 paper; the 2019 citation is consistent with the DOI. Shannon 1948 (CL18624) has no DOI in the catalog and uses the harvard.edu official copy; in the one format it needs officialSource, linkLabel and noDoiReason. Its current citation text includes '(official saved article; no DOI pinned in the Master Catalog)'.",
+    "Considered and confirmed in OpenAlex but not added, to keep the section at eight: Kemmerer 1983, Shared Resource Matrix Methodology (10.1145/357369.357374, ACM TOCS 1(3), not in the Master Catalog), the method behind the Shared-Resource Matrix exhibit; Osvik, Shamir and Tromer, Cache Attacks and Countermeasures: The Case of AES (10.1007/11605805_1, catalog EP2005-0271, OpenAlex year 2005, catalog year 2005, venue CT-RSA 2006), the Prime+Probe variant in the Shared-Cache exhibit. Not usable: Flush+Reload (catalog CL274 is the ePrint record with no DOI); LED-it-GO is in the catalog only with its arXiv DOI.",
+    "The routed candidates in cand/covert-channel-studio.json are mostly LLM-watermarking preprints and unrelated steganography work; only Westfeld and Pfitzmann (first candidate) was taken from them. Gianvecchio and Wang came from a whole-catalog search."
+  ]
+}

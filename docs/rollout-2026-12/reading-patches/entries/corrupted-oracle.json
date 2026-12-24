@@ -1,0 +1,164 @@
+{
+  "lab": "corrupted-oracle",
+  "base": "15f0c19b10981ba90403a739b6992435be2f26bd",
+  "currentList": [
+    {
+      "label": "Trapdoor attack theater, Challenge",
+      "doi": null,
+      "source": "src/reading.ts READING_DATA.papers.dualEcAnalysis (rendered by crypto-lab-hidden-bit renderReadingSection into section#lecture-reading from src/ui/panels.ts; hand-written copy in README.md \"Primary Sources\" labelled \"Trapdoor attack theater and Challenge\"); url https://eprint.iacr.org/2007/048, library CL283"
+    },
+    {
+      "label": "Generator comparison",
+      "doi": "10.1145/3133956.3133974",
+      "source": "src/reading.ts READING_DATA.papers.hmacProof (rendered by crypto-lab-hidden-bit renderReadingSection into section#lecture-reading from src/ui/panels.ts; hand-written copy in README.md \"Primary Sources\" labelled \"Generator comparison\"); library ARX-1708.08542v1"
+    },
+    {
+      "label": "Model scope",
+      "doi": "10.1145/2660267.2660377",
+      "source": "src/reading.ts READING_DATA.papers.partialState (rendered by crypto-lab-hidden-bit renderReadingSection into section#lecture-reading from src/ui/panels.ts; hand-written copy in README.md \"Primary Sources\" labelled \"Model scope\"); library CL11360"
+    },
+    {
+      "label": "Model scope, Challenge",
+      "doi": "10.6028/NIST.SP.800-90Ar1",
+      "source": "src/reading.ts READING_DATA.papers.standard (rendered by crypto-lab-hidden-bit renderReadingSection into section#lecture-reading from src/ui/panels.ts; hand-written copy in README.md \"Primary Sources\" labelled \"Model lifecycle and Challenge boundary\"); library CL11482"
+    },
+    {
+      "label": "Generator comparison, Statistical tests",
+      "doi": "10.1007/978-3-032-01901-1_15",
+      "source": "src/reading.ts READING_DATA.papers.robustDrbg (rendered by crypto-lab-hidden-bit renderReadingSection into section#lecture-reading from src/ui/panels.ts; hand-written copy in README.md \"Primary Sources\" labelled \"Statistical-test interpretation and robustness scope\"); library CL7161"
+    }
+  ],
+  "newEntries": [
+    {
+      "label": "History and mechanism of the Dual EC back door",
+      "citation": "Daniel J. Bernstein, Tanja Lange and Ruben Niederhagen, “Dual EC: A Standardized Back Door,” Lecture Notes in Computer Science, 2016, pp. 256–281",
+      "doi": "10.1007/978-3-662-49301-4_17",
+      "catalogId": "CL224",
+      "checkedUtc": "2026-12-24",
+      "note": "Traces the history of Dual EC, including suspicious changes to the standard, and explains how the back door works in real-life applications, the mechanism the Trapdoor attack theater rebuilds with its demonstration Q."
+    },
+    {
+      "label": "Dual EC trapdoor exploited in Juniper ScreenOS",
+      "citation": "Stephen Checkoway, Jacob Maskiewicz, Christina Garman, Joshua Fried, Shaanan Cohney, Matthew Green, Nadia Heninger, Ralf-Philipp Weinmann, Eric Rescorla and Hovav Shacham, “A Systematic Analysis of the Juniper Dual EC Incident,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 468–479",
+      "doi": "10.1145/2976749.2978395",
+      "catalogId": "CL225",
+      "checkedUtc": "2026-12-24",
+      "note": "Analyses Juniper ScreenOS, where a changed Dual EC curve point let whoever selected it passively decrypt VPN sessions, a deployed case of the trapdoor that the Trapdoor attack theater runs with its own chosen Q."
+    },
+    {
+      "label": "Formal model of backdoored generators",
+      "citation": "Yevgeniy Dodis, Chaya Ganesh, Alexander Golovnev, Ari Juels and Thomas Ristenpart, “A Formal Treatment of Backdoored Pseudorandom Generators,” Lecture Notes in Computer Science, 2015, pp. 101–126",
+      "doi": "10.1007/978-3-662-46800-5_5",
+      "catalogId": "CL385",
+      "checkedUtc": "2026-12-24",
+      "note": "Defines backdoored pseudorandom generators, in which whoever chose the instance holds a trapdoor that predicts future outputs, and builds such generators without the output biases of Dual EC; read it beside the Statistical tests exhibit, which warns that passing tests does not exclude a trapdoor."
+    }
+  ],
+  "doiVerification": [
+    {
+      "doi": "10.1007/978-3-662-49301-4_17",
+      "title": "Dual EC: A Standardized Back Door",
+      "authors": [
+        "Daniel J. Bernstein",
+        "Tanja Lange",
+        "Ruben Niederhagen"
+      ],
+      "year": 2016,
+      "venue": "Lecture Notes in Computer Science",
+      "catalogId": "CL224",
+      "citation": "Daniel J. Bernstein, Tanja Lange and Ruben Niederhagen, “Dual EC: A Standardized Back Door,” Lecture Notes in Computer Science, 2016, pp. 256–281",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-49301-4_17"
+    },
+    {
+      "doi": "10.1145/2976749.2978395",
+      "title": "A Systematic Analysis of the Juniper Dual EC Incident",
+      "authors": [
+        "Stephen Checkoway",
+        "Jacob Maskiewicz",
+        "Christina Garman",
+        "Joshua Fried",
+        "Shaanan Cohney",
+        "Matthew Green",
+        "Nadia Heninger",
+        "Ralf-Philipp Weinmann",
+        "Eric Rescorla",
+        "Hovav Shacham"
+      ],
+      "year": 2016,
+      "venue": "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security",
+      "catalogId": "CL225",
+      "citation": "Stephen Checkoway, Jacob Maskiewicz, Christina Garman, Joshua Fried, Shaanan Cohney, Matthew Green, Nadia Heninger, Ralf-Philipp Weinmann, Eric Rescorla and Hovav Shacham, “A Systematic Analysis of the Juniper Dual EC Incident,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 468–479",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978395"
+    },
+    {
+      "doi": "10.1007/978-3-662-46800-5_5",
+      "title": "A Formal Treatment of Backdoored Pseudorandom Generators",
+      "authors": [
+        "Yevgeniy Dodis",
+        "Chaya Ganesh",
+        "Alexander Golovnev",
+        "Ari Juels",
+        "Thomas Ristenpart"
+      ],
+      "year": 2015,
+      "venue": "Lecture Notes in Computer Science",
+      "catalogId": "CL385",
+      "citation": "Yevgeniy Dodis, Chaya Ganesh, Alexander Golovnev, Ari Juels and Thomas Ristenpart, “A Formal Treatment of Backdoored Pseudorandom Generators,” Lecture Notes in Computer Science, 2015, pp. 101–126",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-46800-5_5"
+    }
+  ],
+  "placement": [
+    {
+      "doi": "10.1007/978-3-662-49301-4_17",
+      "position": 2,
+      "after": "Trapdoor attack theater, Challenge"
+    },
+    {
+      "doi": "10.1145/2976749.2978395",
+      "position": 3,
+      "after": "10.1007/978-3-662-49301-4_17"
+    },
+    {
+      "doi": "10.1007/978-3-662-46800-5_5",
+      "position": 4,
+      "after": "10.1145/2976749.2978395"
+    }
+  ],
+  "openalex": [
+    {
+      "doi": "10.1007/978-3-662-49301-4_17",
+      "title": "Dual EC: A Standardized Back Door",
+      "year": "2016",
+      "firstAuthor": "Daniel J. Bernstein"
+    },
+    {
+      "doi": "10.1145/2976749.2978395",
+      "title": "A Systematic Analysis of the Juniper Dual EC Incident",
+      "year": "2016",
+      "firstAuthor": "Stephen Checkoway"
+    },
+    {
+      "doi": "10.1007/978-3-662-46800-5_5",
+      "title": "A Formal Treatment of Backdoored Pseudorandom Generators",
+      "year": "2015",
+      "firstAuthor": "Yevgeniy Dodis"
+    }
+  ],
+  "notes": [
+    "Where the list lives: src/reading.ts (READING_DATA, the crypto-lab-hidden-bit ReadingData format). src/ui/panels.ts renders it with renderReadingSection into section#lecture-reading, and src/student-challenge.ts adds the 'challenge' exhibit notes and links to the Challenge card through withReading. README.md keeps a hand-written copy under '## Primary Sources' with different labels. The lab has no src/reading.json, scripts/reading-sync.mjs, generated-block markers or docs/doi-verification.json yet.",
+    "Final order proposed: Brown and Gjøsteen (existing), then the three new papers at positions 2 to 4, then Ye et al., Cornejo and Ruhault, SP 800-90A Rev. 1 and Chung et al. in their current order (8 entries, 6 research papers that are not standards).",
+    "Tests that pin the reading list: src/reading.test.ts pins the exact ordered list of five DOI/URL values and the five library ids ('CL283', 'ARX-1708.08542v1', 'CL11360', 'CL11482', 'CL7161'), and limits exhibit ids to dual-ec-model-scope, generator-comparison, attack-container, statistics-section and challenge. e2e/reading.spec.ts pins LINKS (five links, exact text, href and order) inside #lecture-reading, the [data-paper-id] count, and data-component-release '2026.12.10.1' on .reading-list. Both need the new list if they are kept.",
+    "README.md text that will go stale: exhibit item 6 says 'Further reading — five primary sources connect the comparison, trapdoor mechanism, lifecycle boundary and robustness claims to the literature.' The Verifying section states counts of Vitest assertions (43) and Playwright tests (25) that change if reading tests change.",
+    "If the lab keeps the hidden-bit format, readingEntries drops any paper not attached to at least one exhibit, so each new paper needs an exhibits entry. Suggested mapping: Bernstein et al. and Checkoway et al. under 'attack-container' (Trapdoor attack theater); Dodis et al. under 'statistics-section' (Statistical tests). Existing 'why' notes must stay free of decimal numbers (reading.test.ts checks /\\b\\d+\\.\\d+\\b/).",
+    "Catalog rows CL224, CL225 and CL385 are the IACR ePrint versions with no DOI (ePrint 2015/767, 2016/376, 2016/306). The DOIs used are the published versions, found by OpenAlex title search and confirmed at https://api.openalex.org/works/doi:<doi>: titles match the catalog exactly and first authors match.",
+    "Year differences catalog vs OpenAlex: CL224 Bernstein et al. catalog 2015 (ePrint) vs OpenAlex 2016 (LNCS DOI). CL385 Dodis et al. catalog 2016 (ePrint) vs OpenAlex 2015 (LNCS DOI). CL225 is 2016 in both.",
+    "Author differences: catalog CL225 lists nine authors in a different order and omits Joshua Fried; the OpenAlex byline (raw_author_name) of 10.1145/2976749.2978395 has ten authors starting Checkoway, Maskiewicz, Garman, Fried, Cohney. The citation follows OpenAlex. OpenAlex's author profile shows 'Eric K. Rescorla'; the byline raw name is 'Eric Rescorla', which the citation uses.",
+    "Abstracts: the OpenAlex DOI records for 10.1007/978-3-662-49301-4_17 and 10.1007/978-3-662-46800-5_5 have no abstract_inverted_index. Their notes were checked against the abstracts OpenAlex holds for the same papers' other records: W2751705341 (Dual EC: a standardized back door, TU/e Research Portal, 2015) and W2952358839 (A Formal Treatment of Backdoored Pseudorandom Generators, IACR ePrint, 2016). The Juniper note was checked against the abstract of the DOI record itself.",
+    "Existing entry that could be improved (not changed): Brown and Gjøsteen is listed with no DOI (url https://eprint.iacr.org/2007/048; the src/reading.ts comment says 'the IACR paper has no verified DOI'). OpenAlex knows a published version, doi:10.1007/978-3-540-74143-5_26, with the same title, year 2007, authors Daniel R. L. Brown and Kristian Gjøsteen, Lecture Notes in Computer Science pp. 466–481. Switching would change the pinned link text and URL in both reading tests.",
+    "The four existing DOIs resolve in OpenAlex with matching titles, years and first authors. Catalog CL11482 (SP 800-90A Rev. 1) has an empty DOI field, but the lab's 10.6028/NIST.SP.800-90Ar1 is known to OpenAlex. The existing order puts that standard at position 4, ahead of the 2025 research paper by Chung et al.; it was left as it is.",
+    "Considered and not added: Checkoway et al. 2014 'On the Practical Exploitability of Dual EC in TLS Implementations' (CL1518, USENIX Security) and Schoenmakers and Sidorenko 2006 'Cryptanalysis of the Dual Elliptic Curve Pseudorandom Generator' (EP2006-0190, whose abstract ties the 2^16 attack cost to extracting 240 of 256 bits, the Challenge's search size) both fit, but OpenAlex has no DOI for either. Woodage and Shumow (CL957) has an OpenAlex DOI 10.1007/978-3-030-17656-3_6 whose title 'An Analysis of NIST SP 800-90A' differs from the catalog's 'An Analysis of the NIST SP 800-90A Standard', so it does not qualify. Cohney et al. 2018 (CL10487) concerns ANSI X9.31, not this lab's generators. The HMAC side-channel and generic-attack papers routed here do not match any exhibit. SP 800-22 Rev. 1a (TP425, 10.6028/nist.sp.800-22r1a) was not added in this research-paper pass, though the Statistical tests exhibit uses four of its tests."
+  ]
+}

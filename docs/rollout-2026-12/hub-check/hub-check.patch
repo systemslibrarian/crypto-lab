@@ -1,4 +1,4 @@
-From fc8b4e736117047adbccf494287eb6db95a438e2 Mon Sep 17 00:00:00 2001
+From 016265048fd3c116cd0a88bbaf5db391ae407bf3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 22:47:55 +0000
 Subject: [PATCH] Check the new Further reading section and today's published
@@ -238,7 +238,7 @@ index cd22f5f..c117fd7 100644
 +module.exports = { PAGE_STANDARD, PAGE_STANDARD_READING, DENOMINATOR, BASELINE_DENOMINATOR, ADDITIONS, KINDS, TIERS, TIER_BASES, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
  if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => { console.error(error.message); process.exitCode = 1; });
 diff --git a/tools/challenge-manifest.json b/tools/challenge-manifest.json
-index 5bcf2d0..d78e4f9 100644
+index 5bcf2d0..4666b6e 100644
 --- a/tools/challenge-manifest.json
 +++ b/tools/challenge-manifest.json
 @@ -40,55 +40,100 @@
@@ -6124,37 +6124,37 @@ index 5bcf2d0..d78e4f9 100644
        },
        "verifiedBuild": {
 -        "commit": "89ccec8c05a4b5d49ea2b7cdacec61028c46f11a",
-+        "commit": "54a8f47e0c0bffb0e4de836bfbf37e13e1b18b0c",
++        "commit": "5afa778974abafd69f5bfb3da43fd4e86014a05b",
          "assets": [
            {
 -            "path": "assets/index-p0hsk-2l.js",
 -            "sha256": "5c63f3bab3e1e3ab6af35ec49d97ad981c810fa9be772b95adca1018aebcff89"
-+            "path": "assets/index-Bpp3zpKU.js",
-+            "sha256": "e9d455e0f1384edead037f440c04259badee65835e6f46e198df3116319ba8c9"
++            "path": "assets/index-B4NuHvS7.js",
++            "sha256": "b48896363d55f599c2d8a859c89b164213e6dc2b9609a0c2876fa2e3c09fd100"
            },
            {
 -            "path": "assets/index-p0hsk-2l.js.map",
 -            "sha256": "c70cdfb7fbe5aed06c0fbeb4a859d6b3f1d2fda1caaa2d62b3b35ac71ca91548"
-+            "path": "assets/index-Bpp3zpKU.js.map",
-+            "sha256": "7b93f09a63b2166a5e6b8c83b14075e087433c29b1e8fd5ece673a10c887808e"
++            "path": "assets/index-B4NuHvS7.js.map",
++            "sha256": "d00df2babb760d22a8d324d74a06e9b86a2b32c660b5db61a4ccab046bcd9055"
            },
            {
 -            "path": "assets/index-C-YKuqJy.css",
 -            "sha256": "af63b977e34e6404a8753c39c7a2f592f41755f11975f14be6a57db862e8aaab"
-+            "path": "assets/index-Cg34d3Ol.css",
-+            "sha256": "6bfdae8bfb5ac3af9f39b56b2835a1da6438381b4e71d711e24aa1d72390a4a0"
++            "path": "assets/index-Da5rihKR.css",
++            "sha256": "6f04b444094e5310496b157521f18756ff9deb95796c97d532d4d4e113f29503"
            },
            {
 -            "path": "assets/runtime-BkLp_moc.js",
 -            "sha256": "20e9792846ef08d9d65a195d80abf29dee60ada03442f64c9f95d6b1e6309bbe"
-+            "path": "assets/runtime-M64VJlN4.js",
-+            "sha256": "28cf5a9ef18414332a309d5586dfb15a9c963db3d167bdb5ad4c6acaae66985e"
++            "path": "assets/runtime-CDdiGUb1.js",
++            "sha256": "c271a1971a3d8d1bacbf0427b2e0b2a7386771c4b87cb959e509f475cf14e694"
            },
            {
 -            "path": "assets/runtime-BkLp_moc.js.map",
 -            "sha256": "49bec1d39649631d566b792e8fd3680a10e79d4b9dd4db396bd01a50bb9d92c1"
-+            "path": "assets/runtime-M64VJlN4.js.map",
-+            "sha256": "5dcc5bcdcf6cc6bc517264ad8f80b50c2c101d694bf229a717ac17f67278e175"
++            "path": "assets/runtime-CDdiGUb1.js.map",
++            "sha256": "afaa257da864460fbffdbc866014ca7ed31e8040f69a2b3b3bdec78a2e41b96a"
            },
            {
              "path": "feistel-forge-python-kit.zip",
@@ -6164,7 +6164,7 @@ index 5bcf2d0..d78e4f9 100644
            {
              "path": "index.html",
 -            "sha256": "90e4ca24c4712ec1117dcbd773e7345bd8c15f29c49d3ab5391f09b32c18525a"
-+            "sha256": "a1b3995289d6e0872cf655d709501ad981372134e4c2abd33b4f0ab01a4dfedc"
++            "sha256": "41a2910f135967f2852cff23a8b331c60e9dbfb810030e5141a9d2e69e014b19"
            },
            {
              "path": "pyodide/pyodide-lock.json",

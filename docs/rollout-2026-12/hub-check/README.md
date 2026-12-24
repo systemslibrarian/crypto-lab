@@ -10,7 +10,7 @@ The patch covers all 61 labs that the check opens, each on the shared layout's r
 
 What was checked without a browser: `tests/challenge-check.test.cjs` (56 tests, all pass) and the page selectors of the
 last 22 labs against their new pages (Covert Channel Studio's hero is now `.cl-hero`). The page files were hashed from a
-clean build of each lab's main branch as it stood at 09:45 UTC on 2026-12-24.
+clean build of each lab's main branch as it stood at 12:45 UTC on 2026-12-24.
 
 Three things to know before the run:
 
@@ -20,11 +20,8 @@ Three things to know before the run:
   (Actions run 51483380729): `index-CQaMZvid.css`, `index-BgZ_0sPO.js`, `runtime-B8mgvwFd.js`,
   `frost_threshold_wasm-Bokw7gmZ.js` and `frost_threshold_wasm_bg-OvZaX4NS.wasm`. The names carry a fingerprint of the
   contents. If GitHub has built a newer commit since, use that commit and its log.
-- **Labs keep moving:** package updates merge by themselves overnight. Sixteen pinned labs moved between 23 and 24
-  December. Compare every lab's main branch with its pin first, and rebuild and pin the ones that moved.
-- **Challenge reviews still running:** 10 of the 61 labs are also in the last round of Challenge reviews (factor-forge,
-  glass-box, good-randomness, hash-zoo, honey-encryption, hpke-envelope, hqc-timing, mac-race, salamander and
-  vigenere-break). Their pins are today's versions. Rebuild and pin each at its final commit before the run.
+- **Labs keep moving:** package updates merge by themselves overnight. Sixteen pinned labs moved in the night to
+  24 December. Compare every lab's main branch with its pin first, and rebuild and pin the ones that moved.
 - **Proxy:** where outside traffic goes through an HTTPS proxy, set `CRYPTO_LAB_BROWSER_PROXY` to that proxy's address.
   Without it the check's browser cannot open the live labs.
 

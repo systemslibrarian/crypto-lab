@@ -1,11 +1,11 @@
-From 7bdf99f53e6e8c79b7482b0cce16933b9614cbb2 Mon Sep 17 00:00:00 2001
+From 6aa47a9cf65dd6f2d7464ba5efe6a65d7fa183fc Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 23 Dec 2026 22:47:55 +0000
 Subject: [PATCH] Check the new Further reading section and today's published
  pages
 
 The shared page layout generates Further reading from src/reading.json, so
-the live check no longer found the old section in 39 of its 61 labs. It now
+the live check no longer found the old section in 59 of its 61 labs. It now
 knows both formats. For the new one it requires the standard renderer, every
 entry's exact label, link text and address, in order, and the same heading,
 placement and DOI rules as before. The rules for the older format are
@@ -13,15 +13,16 @@ unchanged. A DOI records whether Crossref or OpenAlex was checked. The strip
 number, which is aria-hidden, no longer counts as part of the tab's name.
 
 The manifest pins each lab's current papers and page files, taken from a
-clean build of its main branch on 23 December 2026.
+clean build of its main branch on 24 December 2026; Frost Threshold keeps its
+old page pins (see the README beside this patch).
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
  docs/challenge-check.md        |    2 +
  tests/challenge-check.test.cjs |   58 +
  tools/challenge-check.js       |   64 +-
- tools/challenge-manifest.json  | 3395 ++++++++++++++++++++++----------
- 4 files changed, 2429 insertions(+), 1090 deletions(-)
+ tools/challenge-manifest.json  | 4262 +++++++++++++++++++++++---------
+ 4 files changed, 3148 insertions(+), 1238 deletions(-)
 
 diff --git a/docs/challenge-check.md b/docs/challenge-check.md
 index f689289..361ca39 100644
@@ -237,7 +238,7 @@ index cd22f5f..c117fd7 100644
 +module.exports = { PAGE_STANDARD, PAGE_STANDARD_READING, DENOMINATOR, BASELINE_DENOMINATOR, ADDITIONS, KINDS, TIERS, TIER_BASES, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
  if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => { console.error(error.message); process.exitCode = 1; });
 diff --git a/tools/challenge-manifest.json b/tools/challenge-manifest.json
-index 5bcf2d0..27cf275 100644
+index 5bcf2d0..02e7a40 100644
 --- a/tools/challenge-manifest.json
 +++ b/tools/challenge-manifest.json
 @@ -40,55 +40,100 @@
@@ -585,53 +586,134 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -476,27 +576,27 @@
+@@ -435,34 +535,62 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "DOI:10.1145/362375.362389",
++            "label": "Overview",
++            "doi": "10.1145/362375.362389",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "ARX-1406.2901v2",
++            "label": "Overview",
+             "doi": "10.1145/2684195",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
+           {
+             "paperId": "CL11033",
++            "label": "Timing Channel, Challenge",
+             "doi": "10.1145/1030083.1030108",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
++          {
++            "paperId": "CL11029",
++            "label": "Timing Channel",
++            "doi": "10.1145/1315245.1315284",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL18624",
++            "label": "Timing Channel",
+             "doi": null,
+             "officialUrl": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+-            "crossrefCheckedOn": "2026-12-12"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "ARX-2103.00499v1",
++            "label": "Packet-Order Channel",
+             "doi": "10.1145/3339252.3341477",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
++          {
++            "paperId": "CL18608",
++            "label": "Image Steganography",
++            "doi": "10.1007/10719724_5",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "ARX-1306.2252v1",
++            "label": "Overview",
+             "doi": "10.48550/arxiv.1306.2252",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+@@ -476,27 +604,27 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "48dd259502a95c6943f933cd3c784bbed326eb89",
-+        "commit": "8d40a2b1e0627ba217ac4bc87174ce8654e1b48f",
++        "commit": "ed0a713f403a5989573f2d6916735adc0e79b9ca",
          "assets": [
            {
 -            "path": "assets/index-6Y1DraIK.js",
 -            "sha256": "71f307f7ed522da59b5554f36068df4417acf1e5a1eacdba1fc6760a7c00282b"
-+            "path": "assets/index-C1SNIzEQ.js",
-+            "sha256": "70ce1232457c5d9461f5a57568daa5c5d718a832788f15d8aabadbc5033dd04a"
++            "path": "assets/index-CfJ30Rad.js",
++            "sha256": "2ee6d83178f847487fa87204347a87d80b613fd48cdead954b50f5a6f1e90ee6"
            },
            {
 -            "path": "assets/index-6Y1DraIK.js.map",
 -            "sha256": "b8ee06eb80ae6f2183567457de774d1e4041c6bdb82cb62e2ec6dbcc926ca10a"
-+            "path": "assets/index-C1SNIzEQ.js.map",
-+            "sha256": "2ea69611a824223c38652488d497f389c3a0b6265c104b63d3b3c2ec58e182f4"
++            "path": "assets/index-CfJ30Rad.js.map",
++            "sha256": "98169972c6be40c4811a398ed0d872dfdaa04eecbfde20a958647217cc9aa5e7"
            },
            {
-             "path": "assets/index-Cwve1iAV.css",
-             "sha256": "62f8930297d1c742bcef70087c85cc319e6d9d1d60f17585607b527f7b575cd0"
+-            "path": "assets/index-Cwve1iAV.css",
+-            "sha256": "62f8930297d1c742bcef70087c85cc319e6d9d1d60f17585607b527f7b575cd0"
++            "path": "assets/index-CtnYJBav.css",
++            "sha256": "41450c0a363a8a10f48f9e1020b18e03a68041ad08b2543778363f06c59e25e6"
            },
            {
 -            "path": "assets/runtime-BIx6lgy1.js",
 -            "sha256": "6b795e761e0d78b1f90d58abe4c457f15317c3d717d481aa1fd74edb474782c7"
-+            "path": "assets/runtime-D2ol3vKi.js",
-+            "sha256": "df7d5fbda4e292cc344103a06f4f24a0ab0e44e8f5ab0d2f0a9a34b7243f10cd"
++            "path": "assets/runtime-DVhvrBlB.js",
++            "sha256": "b2d999bd1f58392e4a94e8ce4d351ec51e60898cc1d0f8f51dac419d91a0a25b"
            },
            {
 -            "path": "assets/runtime-BIx6lgy1.js.map",
 -            "sha256": "f589c1acb731b25e4ad8d18229f5ffc7540a4ca256c6572981536dd241bd3588"
-+            "path": "assets/runtime-D2ol3vKi.js.map",
-+            "sha256": "70f1f9a122fa272695ce8e10b0ffb9986600bdaf7f6e519e90f123e5aef460de"
++            "path": "assets/runtime-DVhvrBlB.js.map",
++            "sha256": "8f2f683391eaab5e54be6d43a9c11261fbb509bb8ce26623ae29db92557bea5c"
            },
            {
              "path": "assets/sample-cover-image-BC_EAfsq.png",
-@@ -508,7 +608,7 @@
+@@ -504,11 +632,11 @@
+           },
+           {
+             "path": "covert-channel-studio-python-kit.zip",
+-            "sha256": "b4e80e75700c201e649393226fd2b59dc6fa03a695fad8dd97f1adabd16d6192"
++            "sha256": "603437883813575c3719849439ed83206c4be801a0f16498625dea6c752fee87"
            },
            {
              "path": "index.html",
 -            "sha256": "10b78a2427d48c1f62813ff844adaac91b166beb5e4dc6ba88df1176dff35233"
-+            "sha256": "091910f98d5303c455aaef28e6ae11177098eb1da650de0a4d2579482e328566"
++            "sha256": "160d1c05604099f4ad1d53e3d8ed79d95b785ff1d9e053c15d7030cf8b726a96"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -564,34 +664,55 @@
+@@ -534,7 +662,7 @@
+       },
+       "navigation": {
+         "layout": "sections",
+-        "heroSelector": ".app-header",
++        "heroSelector": ".cl-hero",
+         "tabSelector": null,
+         "views": [],
+         "fullViewActiveSelector": null,
+@@ -564,34 +692,55 @@
        },
        "reading": {
          "state": "completed",
@@ -689,7 +771,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.1007/978-3-662-54970-4_23",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-11"
-@@ -605,27 +726,27 @@
+@@ -605,27 +754,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -728,7 +810,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -713,37 +834,65 @@
+@@ -713,37 +862,65 @@
        },
        "reading": {
          "state": "completed",
@@ -796,7 +878,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -754,27 +903,27 @@
+@@ -754,27 +931,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -833,7 +915,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -830,34 +979,62 @@
+@@ -830,34 +1007,62 @@
        },
        "reading": {
          "state": "completed",
@@ -901,7 +983,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.1007/11894063_27",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-11"
-@@ -871,27 +1048,23 @@
+@@ -871,27 +1076,23 @@
          "blocker": "Post-pass commits ae163c0 and a7e7295 added NIST SP 800-57 and TLS 1.3 security-strength/protocol claims after all five allowed primary sources were already consumed. Decision needed: remove those new claims from the rollout audit scope or substitute sources within the cap; the deployed wording is preserved."
        },
        "verifiedBuild": {
@@ -937,7 +1019,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -912,6 +1085,10 @@
+@@ -912,6 +1113,10 @@
            {
              "path": "pyodide/python_stdlib.zip",
              "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
@@ -948,7 +1030,7 @@ index 5bcf2d0..27cf275 100644
            }
          ]
        },
-@@ -979,28 +1156,62 @@
+@@ -979,28 +1184,62 @@
        },
        "reading": {
          "state": "completed",
@@ -1013,7 +1095,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.14722/ndss.2018.23239",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-11"
-@@ -1014,35 +1225,35 @@
+@@ -1014,35 +1253,35 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -1062,39 +1144,103 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -1139,11 +1350,11 @@
+@@ -1098,34 +1337,62 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "CL18657",
++            "label": "Exhibit 01",
++            "doi": "10.1016/0022-0000(84)90070-9",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL10588",
++            "label": "Exhibit 01, Challenge H9",
++            "doi": "10.1145/996943.996945",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL13813",
++            "label": "Exhibit 02",
++            "doi": "10.1007/bfb0055716",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL19015",
++            "label": "Challenge H4",
+             "doi": "10.1137/0217022",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-10"
+           },
+           {
+             "paperId": "CL394",
++            "label": "Challenge H6",
+             "doi": "10.1145/2976749.2978390",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-10"
+           },
+           {
+             "paperId": "CL18215",
++            "label": "Challenge H7, H8, H9",
+             "doi": "10.1109/SFCS.1997.646128",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-10"
+           },
+           {
+             "paperId": "EP2002-0066",
++            "label": "Challenge H12, H13",
+             "doi": "10.1007/3-540-45708-9_21",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-10"
+           },
+           {
+             "paperId": "EP2000-0039",
++            "label": "Challenge H14, H15",
+             "doi": "10.1007/3-540-44987-6_32",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-10"
+@@ -1139,11 +1406,11 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "28b02d204275bb4ebd4a22c895fe3b7546cd462f",
-+        "commit": "f52d1c10abde5550ad42a6168f3929f2269070a7",
++        "commit": "eedb40d2ceb52a93a8fb869641c5f14c09beab4d",
          "assets": [
            {
 -            "path": "assets/exercises-Cx9WO7nK.js",
 -            "sha256": "5102140b1c1663a63876f91b3557ded3f7b90de3a2a52f2c2958e366778a7ae9"
-+            "path": "assets/exercises-BbQ4InBM.js",
-+            "sha256": "0c4962a236bed17c69e30b8ad60e6a2a5795ec65ad68be96d86a5d02ae7227cd"
++            "path": "assets/exercises-B-SAWsnw.js",
++            "sha256": "21e6ed4962a81ba724e33893076ea0bdfac76cd5788cc84cf0996cf7ccc552f6"
            },
            {
              "path": "assets/ibm-plex-mono-cyrillic-400-normal-BSMlKf0J.woff2",
-@@ -1266,12 +1477,12 @@
+@@ -1266,12 +1533,12 @@
              "sha256": "e4c71658a1eebc5d2b50d801aa4450c94956da1342c2df261442d674ecb96f0e"
            },
            {
 -            "path": "assets/index-Ce1fX2VE.js",
 -            "sha256": "506be6d241ba85aade6ca90808be1a6d770aa9d4d906f0cafa087b091e17f38b"
-+            "path": "assets/index-Bu8NA2fO.js",
-+            "sha256": "c6c8d4f066dd8c03f2f9b4e0006acbe2de82bf8d6de327fd6801f1ddf21de29a"
++            "path": "assets/index-B3AhyD1G.css",
++            "sha256": "6a438ff1386ca25566de78fb988c05b0602979d9c932f77111f114c5c6f9cb97"
            },
            {
 -            "path": "assets/index-DQtn_OGZ.css",
 -            "sha256": "bc50f4f772d1e746a05fa4fd3d9cb4db319076ad0baf4e2d4853e1b68ef5e7c5"
-+            "path": "assets/index-DGW75ZZK.css",
-+            "sha256": "a27bfdbdee41d73ceca993a09e38543df60a3bc744e654368f9181da41f053bc"
++            "path": "assets/index-BRLsKp3O.js",
++            "sha256": "255f4caff71df551a9bbe5967b5772a96c3cc759543610e2c162f8858714498e"
            },
            {
              "path": "assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2",
-@@ -1286,24 +1497,24 @@
+@@ -1286,24 +1553,24 @@
              "sha256": "f0dcc9795666850cc4cd8d50d55c44d48d9103cc86f552b4a12f0793eb915840"
            },
            {
@@ -1104,95 +1250,163 @@ index 5bcf2d0..27cf275 100644
 -          {
 -            "path": "assets/worksheets-B0iVuNaT.js",
 -            "sha256": "456ad3a7e2c41881ff0a34648dc5762f319d5c9d2c99bff17b6472f581bd9d07"
-+            "path": "assets/runtime-BLCEDa9K.js",
-+            "sha256": "ae6397f075683fe5e7c5bbebf02d7316c76a224c99b7956a0b61ea729c22279b"
++            "path": "assets/runtime-DSZVmyJM.js",
++            "sha256": "37c461f14a73e0c27c65284060624f804650c81f17afee2a4df2c5c737fd0c83"
            },
            {
              "path": "assets/worksheets-C6ofOUkR.css",
              "sha256": "ca94569253442d83070cbeb918f931c2e65a85533997e98a9cacf71b1cc8f0cd"
            },
 +          {
-+            "path": "assets/worksheets-DXTnXS65.js",
-+            "sha256": "73cd669a0b44ef7cd742831a85325834db27a0ba9daa508570a24e71d2d9b7c0"
++            "path": "assets/worksheets-pQVZJuY2.js",
++            "sha256": "68dafac562f7e89437cd59b950c72add73f6727e360f80618cc9d68175cbd396"
 +          },
            {
              "path": "hidden-bit-python-kit.zip",
-             "sha256": "5c7f23725c2586a2934e5446db077f9f48fa496546d65e99ff33266fb9064e51"
+-            "sha256": "5c7f23725c2586a2934e5446db077f9f48fa496546d65e99ff33266fb9064e51"
++            "sha256": "eb8c21f2ff4c402cfc7991226e4cf9d12c89056a74112202061bd66b0c63772f"
            },
            {
              "path": "index.html",
 -            "sha256": "d5d154e3f14042c0aeb6fe481ce74c7c37bb5c8e1caf13f6b04da119f6076569"
-+            "sha256": "f9070f05517dad982de43218ab14a234c8970264c5724f7fe29cdd409cccac6a"
++            "sha256": "34402716c2c13d987560dac2d460937a7e24f9503f77eb46d009b1d9322767d8"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -1327,11 +1538,11 @@
+@@ -1327,11 +1594,11 @@
            },
            {
              "path": "worksheets/index.html",
 -            "sha256": "7b359d1f8e362723132df8f70cd79702bf323a884ee0f2d94691554dee63814f"
-+            "sha256": "484cea7bfe656365fe37d8b13d23b7b2b88f2b7d1fb0ef004b218e2a646fe329"
++            "sha256": "3346b16d61ae3413c0b7c51c8d5c43d00a488c34fb34f52e7a7edd7e0cca25a2"
            },
            {
              "path": "worksheets/instructor.html",
 -            "sha256": "a796d36794ad5def6b4b81c1d804b19ff4496f33a9ea0d7963ef5f924ad7c9d4"
-+            "sha256": "0563e54761383820d6d4f31fc9d060512dad43665524623b213a29bd094f918a"
++            "sha256": "774dc7d509d89582bdd20c8005a17e883fbe278175d117fd73c2040e4da18c07"
            }
          ]
        },
-@@ -1408,43 +1619,43 @@
+@@ -1367,37 +1634,65 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "CL266",
++            "label": "Path ORAM tree and walkthrough, Challenge, Security caveats",
+             "doi": "10.1145/3177872",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
+           {
+             "paperId": "CL18631",
++            "label": "Access-pattern problem, Path versus hierarchy, Challenge",
+             "doi": "10.1145/233551.233553",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
+           {
+             "paperId": "CL4503",
++            "label": "Access-pattern problem",
+             "doi": "10.1007/978-3-319-96881-0_18",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
+           {
+             "paperId": "CL4519",
++            "label": "Distrustful clients, Security caveats",
+             "doi": "10.1007/978-3-319-61204-1_32",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
+           {
+             "paperId": "CL4533",
++            "label": "Distrustful clients",
+             "doi": "10.3233/jcs-171030",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
++          },
++          {
++            "paperId": "CL503",
++            "label": "Path versus hierarchy",
++            "doi": "10.1007/978-3-030-77883-5_12",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "EP2016-0678",
++            "label": "Distrustful clients",
++            "doi": "10.1007/978-3-319-45744-4_17",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL26331",
++            "label": "Challenge",
++            "doi": "10.1109/tifs.2022.3155274",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           }
+         ],
+         "blocker": null
+@@ -1408,43 +1703,43 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "3d149b0995f62377fbe8d9a97f970de6efd4c56b",
-+        "commit": "926b2baabc11a0379c910faea81c124231c6e7a6",
++        "commit": "2430f2b83a70df354a885d3eb12e4c648352abca",
          "assets": [
            {
 -            "path": "assets/index-CTtrEEqh.js",
 -            "sha256": "3bee3f5b6907e650c0aca763d146a71629c704a628e5afd560aaa8b8f361c076"
-+            "path": "assets/index-CPKb69XP.css",
-+            "sha256": "14357b8757edc2244b96ac6dbac7abf0b952aef1e65940e91ca08074c9197d1a"
++            "path": "assets/index-BRphYU_3.css",
++            "sha256": "fe76aefd358733f32afc4ccb70daf7dffbd8796c5409af08b246b51785a42e02"
            },
            {
 -            "path": "assets/index-CTtrEEqh.js.map",
 -            "sha256": "f94fd868ae67309e4db0b89b9869c0bceb10d9200039bcf82647e330edc8630b"
-+            "path": "assets/index-DNmCI-8m.js",
-+            "sha256": "3908d5d5ecef5366993a5a22c9f19ad24f4fdc0799585b51e786767342249b97"
++            "path": "assets/index-D5QX-IRl.js",
++            "sha256": "058d2d1312ade2d39c1d28a6b6e4d68c3bd93ad552674b6e4f4b5ecf8e9454fa"
            },
            {
 -            "path": "assets/index-qNGE8cq4.css",
 -            "sha256": "6f3f3e463b825ae812069593190783194d3a5ab0df3811e683172207e5783229"
-+            "path": "assets/index-DNmCI-8m.js.map",
-+            "sha256": "b77f6eea2434cc1a3bf2c0d2da62f9125832fa8dad79ad15f6c22602a0920308"
++            "path": "assets/index-D5QX-IRl.js.map",
++            "sha256": "35dbf05c573956e201a042a354bca590b2ca3a8891bcf422373dfce4ce1a093e"
            },
            {
 -            "path": "assets/oram-worker-CQOD4jJg.js",
 -            "sha256": "f95892426aea31d44f58d06821bf57dd224f43e710d8bf9242bf8ece2e8e25c3"
-+            "path": "assets/oram-worker-BGZwyp6S.js",
-+            "sha256": "9507dba1b3c65d5744156ca6f68dac001d909e6c2841261efe0a0e658a15c6f3"
++            "path": "assets/oram-worker-AexlVCBY.js",
++            "sha256": "6d48fae574e5883b5bb8f549092959d008e57c732bea76088d6014d2e88d4254"
            },
            {
 -            "path": "assets/oram-worker-CQOD4jJg.js.map",
 -            "sha256": "f7042fc6f4f13d3323c95cf06eebd6a92f05840cf0bf3c7d26d202a26899e223"
-+            "path": "assets/oram-worker-BGZwyp6S.js.map",
-+            "sha256": "f5e28d41b216cfd71d2bb54b56bc0bb33af2c263ed997275062360f7bff243db"
++            "path": "assets/oram-worker-AexlVCBY.js.map",
++            "sha256": "27fe36d08414621a1df8d7aff55699083f6bc22e04bea71651434aecdf494775"
            },
            {
 -            "path": "assets/runtime-0lOK5M7-.js",
 -            "sha256": "d7e7ec32358066ec7d15f9dde2f5f7ed44866441df0d703bec05bcbb8d0f2460"
-+            "path": "assets/runtime-CoYXKcpn.js",
-+            "sha256": "959313781d03c309e9a43192db82960f2eb6485be587bd270a7af3188bcc3bcb"
++            "path": "assets/runtime-B95LjRjI.js",
++            "sha256": "9c9e4eb8feff4465a6062e9fc783c6135278d9e41756a0a1e9d95258c9fd664c"
            },
            {
 -            "path": "assets/runtime-0lOK5M7-.js.map",
 -            "sha256": "cc50010da08dd00a7c6195b53c37c8e4a7993e765ac3b506a49b02f2b75749bc"
-+            "path": "assets/runtime-CoYXKcpn.js.map",
-+            "sha256": "a2df997aa60a17822e15fab248fe7cf675819f01edb8edf1e4d83a307116145a"
++            "path": "assets/runtime-B95LjRjI.js.map",
++            "sha256": "044fa2b50b3385ea53e92bd870d4f1184a3b3f14eb492a86778ab1a97543e5e9"
            },
            {
              "path": "index.html",
 -            "sha256": "9fb0e795addf5d1b8b3dd47551ab0c4417d5ac8d73f8087069431fe8ea42b45c"
-+            "sha256": "394d0d4e6caa9d99539f16eded1dc29b27570b77ba98de0967c647d2ac95ad99"
++            "sha256": "836caeb267f40281dcee086d5af832bdb0ad876cd24ae442cd47f1a31816bc20"
            },
            {
              "path": "oram-vault-python-kit.zip",
@@ -1201,60 +1415,124 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -1541,27 +1752,27 @@
+@@ -1500,34 +1795,62 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "EP2015-0267",
++            "label": "Simplest OT protocol, Correctness and security, Challenge",
+             "doi": "10.1007/978-3-319-22174-8_3",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
+           {
+             "paperId": "CL14647",
++            "label": "OT extension",
+             "doi": "10.1007/978-3-540-45146-4_9",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
++          {
++            "paperId": "CM725",
++            "label": "All-or-nothing disclosure",
++            "doi": "10.1007/3-540-47721-7_17",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "EP2017-0370",
++            "label": "Simplest OT protocol, Correctness and security, Challenge",
+             "doi": "10.1016/j.ipl.2020.105975",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
++          {
++            "paperId": "CL279",
++            "label": "Challenge",
++            "doi": "10.1109/csf.2019.00013",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "EP2015-0546",
++            "label": "OT extension",
++            "doi": "10.1007/978-3-662-47989-6_35",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL18696",
++            "label": "Simplest OT protocol, Challenge",
+             "doi": "10.17487/rfc7748",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+           },
+           {
+             "paperId": "CL11469",
++            "label": "Correctness and security, Implementation caveats",
+             "doi": "10.6028/NIST.SP.800-38D",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-12"
+@@ -1541,27 +1864,27 @@
          "blocker": "Post-pass commit 12c164a adds a BGW general-MPC claim after all five allowed sources were consumed; substitute BGW within the cap or defer that claim family."
        },
        "verifiedBuild": {
 -        "commit": "e4cc6f0d6bf7229a98f4cece7d9fd49fada0e360",
-+        "commit": "e3bcc75b29cad5972477af28b2be1524d76d75d8",
++        "commit": "cc8f3cc16a2245614444b3c481ae4fefbeaf870d",
          "assets": [
            {
 -            "path": "assets/index-7rMfDaXK.css",
 -            "sha256": "a6eeb20cb5cb5a9e51a29b908e480390752835d7fb6ba80e7bc4b9956b1477e0"
-+            "path": "assets/index-ClUbHS-6.js",
-+            "sha256": "3798c1c54b9d6b631f908a79db5991c1b6b88ff744790df6cd0a7408c3a59f6d"
++            "path": "assets/index-BO424QwX.css",
++            "sha256": "4d9fe8dc83a0e0797fdfbcd49eecc7fb51ba9b7de8b2833de59abfc7253f0fbd"
            },
            {
 -            "path": "assets/index-DIrC-h43.js",
 -            "sha256": "455e9f6cdf61dd5fffc963e6354cd5935d3fbb3041eda31c4f425a8bfd8464b3"
-+            "path": "assets/index-ClUbHS-6.js.map",
-+            "sha256": "2cf2ded44d619377d27a43f2398b5776b0a291cfc0e34c320ae667739ba24686"
++            "path": "assets/index-CWVnANaI.js",
++            "sha256": "297dec005c6c2269a5138f33968c5238d5fea66fb09853910b92c7f4d1cd2062"
            },
            {
 -            "path": "assets/index-DIrC-h43.js.map",
 -            "sha256": "1ef9313b60187689c76343b8c452459f61b550da19623779d6781c9223277e6c"
-+            "path": "assets/index-PmKpgEGg.css",
-+            "sha256": "a9e5327f62b8c8d2d1a701a8a52977ee3a3e175a0974c4b7bc7e81438b5448a2"
++            "path": "assets/index-CWVnANaI.js.map",
++            "sha256": "3ae6b34837b6b8d3d5d9ae7dd942c378e174b3fd0bbd3e2056268eaebee7779c"
            },
            {
 -            "path": "assets/runtime-DKspDlGF.js",
 -            "sha256": "d1deb5acee29f9130a54534d8bc185bf5f5c1ffff52cf6b26c23ab1fafbffeb0"
-+            "path": "assets/runtime-CWy3iwTJ.js",
-+            "sha256": "e597d8ceffa8bfabc38ba8394c70472b21c486c2395fbd7a273d23a0f11fdd84"
++            "path": "assets/runtime-DFjxXr-e.js",
++            "sha256": "1c4f61580fd68966aabbe54f8b71273d4d5c5ed7db2582d2cd9cea463b9ecf91"
            },
            {
 -            "path": "assets/runtime-DKspDlGF.js.map",
 -            "sha256": "dd172d6b8d53d57f197206b78ed1c17efcf6b0661ba1ff89a7f6a0355fe297e7"
-+            "path": "assets/runtime-CWy3iwTJ.js.map",
-+            "sha256": "cbd9f34e1b1ad468d56c881181bcfda5a388b001328f446b02052106c50018a9"
++            "path": "assets/runtime-DFjxXr-e.js.map",
++            "sha256": "76ec30e1c708673013e91a1ca77e23cedcb286201877200702e001231edd0087"
            },
            {
              "path": "favicon.svg",
-@@ -1569,11 +1780,11 @@
+@@ -1569,11 +1892,11 @@
            },
            {
              "path": "index.html",
 -            "sha256": "1c2a163ad38a429b42bc2cde9ed4a2e9c37a7048af46e629d2af3a683e4d23fd"
-+            "sha256": "2a6097b0ad9b82430e60465b8f5a416092dd629d27fcad996626c46f19eede40"
++            "sha256": "c6d6bca3272b77c769524f49a7448d17c978b0d38055ea344c6cd252eb5a0e71"
            },
            {
              "path": "ot-gate-python-kit.zip",
 -            "sha256": "aa1b30c84ff54da48b8b243b4ec11086b5d4a2359e80bb67a7ad429b057232d1"
-+            "sha256": "322bc1cd997bdf77176368ba0f541e853893d210bea596bce46694c4b5d1b72d"
++            "sha256": "db8ee531684c13657081248397db24c1ba6d3f4ed574a880857222d79577ad77"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -1629,31 +1840,58 @@
+@@ -1629,31 +1952,58 @@
        },
        "reading": {
          "state": "completed",
@@ -1315,7 +1593,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -1664,27 +1902,27 @@
+@@ -1664,27 +2014,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -1352,7 +1630,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -1740,25 +1978,58 @@
+@@ -1740,25 +2090,58 @@
        },
        "reading": {
          "state": "completed",
@@ -1414,7 +1692,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -1769,27 +2040,27 @@
+@@ -1769,27 +2152,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -1451,7 +1729,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -1877,22 +2148,48 @@
+@@ -1877,22 +2260,48 @@
        },
        "reading": {
          "state": "completed",
@@ -1502,7 +1780,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.6028/NIST.SP.800-22r1a",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-12"
-@@ -1906,27 +2203,27 @@
+@@ -1906,27 +2315,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -1541,7 +1819,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "assets/trials.worker-zH6BWrCl.js",
-@@ -1938,11 +2235,11 @@
+@@ -1938,11 +2347,11 @@
            },
            {
              "path": "index.html",
@@ -1555,7 +1833,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -1989,67 +2286,105 @@
+@@ -1989,67 +2398,105 @@
        "tier": "A",
        "tierBasis": "distinguishing attack",
        "challenge": {
@@ -1679,20 +1957,20 @@ index 5bcf2d0..27cf275 100644
 -            "sha256": "d1103290b34b27009ee13dd3b5df3b39e7029a97756015f48c28f65fcbb0c04a"
 +            "path": "assets/compute.worker-DaM2njyO.js",
 +            "sha256": "8898cb38aeca8f5db8bcade0de23ea54b08cf21858b776a9bc0402222424bd53"
-           },
-           {
--            "path": "assets/index-eQSqXkSa.css",
--            "sha256": "0d5ebef5d363941a60c0c0caa4ecaab2656035a369a71bf57eff9bdf58df1d26"
++          },
++          {
 +            "path": "assets/index-Di81Fyd4.js",
 +            "sha256": "6c8cdd01889dd0186bece6c594eb233d7c449356aec0e03feff22c82c83d997e"
            },
            {
--            "path": "assets/runtime-BtbFktjg.js",
--            "sha256": "0a68e48b7c76bde046cccb5412c6768614fce6e1324c97c2d91db6e3276bbc31"
+-            "path": "assets/index-eQSqXkSa.css",
+-            "sha256": "0d5ebef5d363941a60c0c0caa4ecaab2656035a369a71bf57eff9bdf58df1d26"
 +            "path": "assets/index-SC3DEeH2.css",
 +            "sha256": "524fe19b763617dbbe76cd5cb19d5c23c9a06ce703ef3168f6d382e399b96ea1"
-+          },
-+          {
+           },
+           {
+-            "path": "assets/runtime-BtbFktjg.js",
+-            "sha256": "0a68e48b7c76bde046cccb5412c6768614fce6e1324c97c2d91db6e3276bbc31"
 +            "path": "assets/runtime-DPKizalT.js",
 +            "sha256": "daa245a72e5d4ff682dbd25812db54a43f4d05ea440dbe835c3ca9b97bbf0355"
            },
@@ -1703,7 +1981,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -2073,19 +2408,19 @@
+@@ -2073,19 +2520,19 @@
            },
            {
              "path": "residue-gate-python-kit.zip",
@@ -1733,7 +2011,7 @@ index 5bcf2d0..27cf275 100644
      },
      {
        "id": "ring-sign",
-@@ -2100,61 +2435,87 @@
+@@ -2100,61 +2547,87 @@
        "tier": "A",
        "tierBasis": "distinguishing attack",
        "challenge": {
@@ -1772,6 +2050,15 @@ index 5bcf2d0..27cf275 100644
 -        "crossrefCheckedOn": "2026-12-12"
 -      }
 -    ],
+-        "blocker": null
+-      },
+-      "accuracy": {
+-    "state": "completed",
+-        "sectionKey": "ring-sign",
+-        "blocker": null
+-      },
+-      "verifiedBuild": {
+-        "commit": "e51c811fc1aeab6677553e5a3b18059d4544973b",
 +        "state": "completed",
 +        "format": "page-standard",
 +        "sectionSelector": "#further-reading",
@@ -1820,16 +2107,14 @@ index 5bcf2d0..27cf275 100644
 +            "openAlexCheckedOn": "2026-12-23"
 +          }
 +        ],
-         "blocker": null
-       },
-       "accuracy": {
--    "state": "completed",
++        "blocker": null
++      },
++      "accuracy": {
 +        "state": "completed",
-         "sectionKey": "ring-sign",
-         "blocker": null
-       },
-       "verifiedBuild": {
--        "commit": "e51c811fc1aeab6677553e5a3b18059d4544973b",
++        "sectionKey": "ring-sign",
++        "blocker": null
++      },
++      "verifiedBuild": {
 +        "commit": "6ca8ebda0410958e36bd338c7696359fcc9f2c6a",
          "assets": [
            {
@@ -1857,7 +2142,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -2178,19 +2539,19 @@
+@@ -2178,19 +2651,19 @@
            },
            {
              "path": "ring-sign-python-kit.zip",
@@ -1887,7 +2172,7 @@ index 5bcf2d0..27cf275 100644
      },
      {
        "id": "shadow-vault",
-@@ -2205,55 +2566,55 @@
+@@ -2205,73 +2678,101 @@
        "tier": "A",
        "tierBasis": "distinguishing attack",
        "challenge": {
@@ -1938,58 +2223,115 @@ index 5bcf2d0..27cf275 100644
 -        "crossrefCheckedOn": "2026-12-12"
 -      }
 -    ],
--        "blocker": null
--      },
--      "accuracy": {
--    "state": "completed",
--        "sectionKey": "shadow-vault",
--        "blocker": null
--      },
 +        "state": "completed",
-+        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
 +        "papers": [
 +          {
 +            "paperId": "CL12801",
++            "label": "Encrypt exhibit, Challenge",
 +            "doi": null,
 +            "officialUrl": "https://spectrum.library.concordia.ca/id/eprint/975074/",
-+            "crossrefCheckedOn": "2026-12-12"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CL4545",
++            "label": "Challenge",
++            "doi": "10.1145/2660267.2660313",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
 +          },
 +          {
 +            "paperId": "CL12384",
++            "label": "Decrypt exhibit, Challenge",
 +            "doi": "10.1515/popets-2017-0035",
 +            "officialUrl": null,
 +            "crossrefCheckedOn": "2026-12-12"
 +          },
 +          {
++            "paperId": "CL8834",
++            "label": "Encrypt exhibit",
++            "doi": "10.1145/3576915.3623126",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL8740",
++            "label": "Encrypt exhibit",
++            "doi": "10.56553/popets-2024-0123",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
 +            "paperId": "CL9704",
++            "label": "Decrypt exhibit, Challenge",
 +            "doi": "10.2478/popets-2022-0039",
 +            "officialUrl": null,
 +            "crossrefCheckedOn": "2026-12-12"
 +          },
 +          {
 +            "paperId": "CL18599",
++            "label": "Encrypt exhibit, Challenge",
 +            "doi": "10.17487/rfc9106",
 +            "officialUrl": null,
 +            "crossrefCheckedOn": "2026-12-12"
 +          },
 +          {
 +            "paperId": "CL18605",
++            "label": "Encrypt exhibit, Challenge",
 +            "doi": "10.17487/rfc8439",
 +            "officialUrl": null,
 +            "crossrefCheckedOn": "2026-12-12"
 +          }
 +        ],
-+        "blocker": null
-+      },
-+      "accuracy": {
+         "blocker": null
+       },
+       "accuracy": {
+-    "state": "completed",
 +        "state": "completed",
-+        "sectionKey": "shadow-vault",
-+        "blocker": null
-+      },
+         "sectionKey": "shadow-vault",
+         "blocker": null
+       },
        "verifiedBuild": {
-         "commit": "b4044a22943187393322932f41398a360d283d6f",
+-        "commit": "b4044a22943187393322932f41398a360d283d6f",
++        "commit": "635dfb72c8a474da4069b4e3253a67b64a34ad19",
          "assets": [
-@@ -2303,15 +2664,15 @@
+           {
+-            "path": "assets/index-CnJiIGea.js",
+-            "sha256": "ab0474902e9d504dab8c73569236a78b7f018a81a829296f36740b120fb47c80"
++            "path": "assets/index-B7cLj_S8.css",
++            "sha256": "507403e00c21bd5c6765698f1cb897c6275ee6900c3c377a3cbb0a0aff388227"
+           },
+           {
+-            "path": "assets/index-nxuvKDA6.css",
+-            "sha256": "29462d95c811c559f52d3d7edc36614f2fbc7618f5a9533485f40e13030a3e1f"
++            "path": "assets/index-SWam-z7X.js",
++            "sha256": "7adbb9b601651a8be323cc0ee16d7b64397911a560c7e3a3bf024be6e0640f7d"
+           },
+           {
+-            "path": "assets/runtime-Cd2Vf3xL.js",
+-            "sha256": "033fb8f29f056a5bb66ab49a479b2f96d90a3e1d1c2e8aca6bd8334121fcf5a1"
++            "path": "assets/runtime-DAC4sLs2.js",
++            "sha256": "9247ad4581aa8f4c43bc7a3ac4a25ebcd7f8734ec1329dacee6fb8a4e0f4ce68"
+           },
+           {
+             "path": "index.html",
+-            "sha256": "bc2f838e276133ae051398d1ddf90b16af04101399ef368312dd9e8be6ca4ab6"
++            "sha256": "53efd348d20d80f35ad4d8b09428bbdbf712c1f28b3646a597ad3feeb1f418dd"
+           },
+           {
+             "path": "pyodide/pyodide-lock.json",
+@@ -2295,7 +2796,7 @@
+           },
+           {
+             "path": "shadow-vault-python-kit.zip",
+-            "sha256": "dadd43aeb5adeee456642f7c12234b6eeaea100cf08fc2b8133e6dfe5b48b556"
++            "sha256": "3cde972f449471df9c93fc3b6671599f1e27e7121c67fd80044952dd8879601b"
+           },
+           {
+             "path": "shadow_vault_crypto_bg.wasm",
+@@ -2303,15 +2804,15 @@
            }
          ]
        },
@@ -2014,7 +2356,7 @@ index 5bcf2d0..27cf275 100644
      },
      {
        "id": "split-point",
-@@ -2326,67 +2687,94 @@
+@@ -2326,67 +2827,94 @@
        "tier": "A",
        "tierBasis": "distinguishing attack",
        "challenge": {
@@ -2151,7 +2493,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -2410,19 +2798,19 @@
+@@ -2410,19 +2938,19 @@
            },
            {
              "path": "split-point-python-kit.zip",
@@ -2181,7 +2523,7 @@ index 5bcf2d0..27cf275 100644
      },
      {
        "id": "stego-suite",
-@@ -2437,48 +2825,76 @@
+@@ -2437,48 +2965,76 @@
        "tier": "A",
        "tierBasis": "distinguishing attack",
        "challenge": {
@@ -2297,7 +2639,7 @@ index 5bcf2d0..27cf275 100644
          "blocker": null
        },
        "accuracy": {
-@@ -2487,23 +2903,23 @@
+@@ -2487,23 +3043,23 @@
          "blocker": "The five-source cap is reached without a canonical catalog source that settles the live WOW-inspired and SRNet-class lineage claims. Substitute within the cap or remove/narrow that claim family; no sixth source may be opened."
        },
        "verifiedBuild": {
@@ -2329,7 +2671,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -2527,19 +2943,19 @@
+@@ -2527,19 +3083,19 @@
            },
            {
              "path": "stego-suite-python-kit.zip",
@@ -2359,7 +2701,7 @@ index 5bcf2d0..27cf275 100644
      },
      {
        "id": "subliminal-channels",
-@@ -2554,73 +2970,101 @@
+@@ -2554,73 +3110,101 @@
        "tier": "A",
        "tierBasis": "distinguishing attack",
        "challenge": {
@@ -2509,7 +2851,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -2644,19 +3088,19 @@
+@@ -2644,19 +3228,19 @@
            },
            {
              "path": "subliminal-channels-python-kit.zip",
@@ -2538,7 +2880,7 @@ index 5bcf2d0..27cf275 100644
      },
      {
        "id": "subverted-cipher",
-@@ -2671,73 +3115,101 @@
+@@ -2671,73 +3255,101 @@
        "tier": "A",
        "tierBasis": "distinguishing attack",
        "challenge": {
@@ -2688,7 +3030,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -2761,19 +3233,19 @@
+@@ -2761,19 +3373,19 @@
            },
            {
              "path": "subverted-cipher-python-kit.zip",
@@ -2718,7 +3060,7 @@ index 5bcf2d0..27cf275 100644
      },
      {
        "id": "token-tell",
-@@ -2788,73 +3260,101 @@
+@@ -2788,73 +3400,101 @@
        "tier": "A",
        "tierBasis": "distinguishing attack",
        "challenge": {
@@ -2868,7 +3210,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -2878,28 +3378,28 @@
+@@ -2878,28 +3518,28 @@
            },
            {
              "path": "token-tell-python-kit.zip",
@@ -2916,7 +3258,7 @@ index 5bcf2d0..27cf275 100644
      },
      {
        "id": "aes-anatomy",
-@@ -2923,37 +3423,72 @@
+@@ -2923,37 +3563,72 @@
        },
        "reading": {
          "state": "completed",
@@ -2991,7 +3333,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -2964,27 +3499,39 @@
+@@ -2964,27 +3639,39 @@
          "blocker": "The five-source cap excludes the primary sources needed to settle the live TLS RFC 9846 and July 2026 modified-seven-round AES claim families; decide whether to remove those claims from scope or substitute sources within the cap."
        },
        "verifiedBuild": {
@@ -3040,7 +3382,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -3024,37 +3571,65 @@
+@@ -3024,37 +3711,65 @@
        },
        "reading": {
          "state": "completed",
@@ -3108,7 +3450,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -3065,27 +3640,35 @@
+@@ -3065,27 +3780,35 @@
          "blocker": "The five-source cap excludes the governing 3GPP source needed to settle the live Release 20 and withdrawal history; decide whether to remove that history from scope or substitute the official source within the cap."
        },
        "verifiedBuild": {
@@ -3119,30 +3461,30 @@ index 5bcf2d0..27cf275 100644
              "path": "air-stream-python-kit.zip",
 -            "sha256": "a6dd9101af90126183c099c1ecc43a0226fa2ea6e50352698cb43ceb9ca0148d"
 +            "sha256": "809f40b4ffc3eacaf67bc5db135b7c276c28fdb509b5ceb9d5474706ca834d59"
-           },
-           {
--            "path": "assets/index-B4Efb3K8.css",
--            "sha256": "0075eac6c6b01d00c01e5d9f5edec6746e7566d4fab9c6e33a7e0e27ec456e43"
++          },
++          {
 +            "path": "assets/index-CYjkuLCf.js",
 +            "sha256": "b422005a57f8c04f4b739067ee7812ec20e2db5b6e6075aba293849a9844fade"
-           },
-           {
--            "path": "assets/index-DGE1eJDU.js",
--            "sha256": "14c9256afff4a3dc51518a4dea3f9ce5c4480d3bedd301b9b4ac7e6a112be788"
++          },
++          {
 +            "path": "assets/index-Dr4xE7A3.css",
 +            "sha256": "6ecdbe76e83629f50a83481e74023c8b2c80b85b08e3c2655115e74968324d90"
            },
            {
--            "path": "assets/runtime-DAE_nAup.js",
--            "sha256": "15eb1d9f78991515dcf34630085350b5a745fc42ba287b3e37db78ffbf133037"
+-            "path": "assets/index-B4Efb3K8.css",
+-            "sha256": "0075eac6c6b01d00c01e5d9f5edec6746e7566d4fab9c6e33a7e0e27ec456e43"
 +            "path": "assets/runtime-DbjAU3Jn.js",
 +            "sha256": "35fa5147241482008a40f26721b8a13f0531ddda2c4945c97c744e5f6bc05bac"
-+          },
-+          {
+           },
+           {
+-            "path": "assets/index-DGE1eJDU.js",
+-            "sha256": "14c9256afff4a3dc51518a4dea3f9ce5c4480d3bedd301b9b4ac7e6a112be788"
 +            "path": "assets/student-challenge-C-n_IN2T.js",
 +            "sha256": "17462538710d75d179d1c77b38f05661e4d51043b52d04a4712d7451051537f9"
-+          },
-+          {
+           },
+           {
+-            "path": "assets/runtime-DAE_nAup.js",
+-            "sha256": "15eb1d9f78991515dcf34630085350b5a745fc42ba287b3e37db78ffbf133037"
 +            "path": "assets/student-challenge-CrbdNxsJ.css",
 +            "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
            },
@@ -3153,7 +3495,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -3125,37 +3708,65 @@
+@@ -3125,37 +3848,65 @@
        },
        "reading": {
          "state": "completed",
@@ -3222,7 +3564,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -3166,27 +3777,35 @@
+@@ -3166,27 +3917,35 @@
          "blocker": "The five-source cap excludes the primary Grain and GPU papers needed to settle their live README claim families; decide whether to remove those claims from scope or substitute sources within the cap."
        },
        "verifiedBuild": {
@@ -3233,26 +3575,26 @@ index 5bcf2d0..27cf275 100644
              "path": "ascon-python-kit.zip",
 -            "sha256": "7d77177c1db30752e4dafb7abf0dcf36660d1aed1a75a8ead68caf1f833899b4"
 +            "sha256": "1e1ac180a803074ae61d3374faece2369e51941651e406ba374a22a196c6534e"
-           },
-           {
--            "path": "assets/index-RtLSo8XN.css",
--            "sha256": "91749ce43a93d9ed27b3f3cca8ea9fe2a1fffe8bbe1800070dccd4fda62f8d29"
++          },
++          {
 +            "path": "assets/index-CB5xsQRI.css",
 +            "sha256": "3c855c22c8035f96cef2696293619189e3d00ab464f6c6e501c51daf3bf3a8fb"
            },
            {
--            "path": "assets/index-COUT0PqT.js",
--            "sha256": "36c96a87d59a59edb28692befe0715fe86e7ae3c1b5c1f1857afd4b7b1f57a9a"
+-            "path": "assets/index-RtLSo8XN.css",
+-            "sha256": "91749ce43a93d9ed27b3f3cca8ea9fe2a1fffe8bbe1800070dccd4fda62f8d29"
 +            "path": "assets/index-DuAyRDCZ.js",
 +            "sha256": "637cd5d97f3988b1be1324ba784b53ee1757b6fef195fba6371f9674c5da196a"
            },
            {
--            "path": "assets/runtime-D_idx6Rf.js",
--            "sha256": "f03edbe06978b00a4707a0897cacd7fa27daf29c05aabd9cc5c45ce8f589e438"
+-            "path": "assets/index-COUT0PqT.js",
+-            "sha256": "36c96a87d59a59edb28692befe0715fe86e7ae3c1b5c1f1857afd4b7b1f57a9a"
 +            "path": "assets/runtime-DYGo7wnD.js",
 +            "sha256": "a965b8e99e45e95ee34d14c116034503fd9fc08ad8574b154f85408d3ad81700"
-+          },
-+          {
+           },
+           {
+-            "path": "assets/runtime-D_idx6Rf.js",
+-            "sha256": "f03edbe06978b00a4707a0897cacd7fa27daf29c05aabd9cc5c45ce8f589e438"
 +            "path": "assets/student-challenge-CrbdNxsJ.css",
 +            "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
 +          },
@@ -3267,7 +3609,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -3226,37 +3845,107 @@
+@@ -3226,37 +3985,107 @@
        },
        "reading": {
          "state": "blocked",
@@ -3376,7 +3718,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": "The live Further reading now lists ten sources: the five pinned (EP2017-0807, CL328, EP2015-0016, EP2013-0762, CL19554) plus CL433, CL305, ETSI-TS-103532, ETSI-TS-103458 and NIST-SP-800-162, added with Exhibits 12-14 at dfdffb460f3d. Decide whether to return to five sources, substitute within five, or except this lab from the five-source cap; then pin and Crossref-check the chosen list."
-@@ -3267,35 +3956,35 @@
+@@ -3267,35 +4096,35 @@
          "blocker": "The five-source cap excludes the governing encoding source needed to settle the live leading-U+FEFF claim family; decide whether to remove that claim from scope or substitute the source within the cap."
        },
        "verifiedBuild": {
@@ -3427,7 +3769,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "assets/student-challenge-CrbdNxsJ.css",
-@@ -3303,11 +3992,11 @@
+@@ -3303,11 +4132,11 @@
            },
            {
              "path": "attribute-gate-python-kit.zip",
@@ -3441,7 +3783,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -3363,37 +4052,65 @@
+@@ -3363,37 +4192,65 @@
        },
        "reading": {
          "state": "completed",
@@ -3509,7 +3851,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -3404,27 +4121,35 @@
+@@ -3404,27 +4261,35 @@
          "blocker": "The five-source cap excludes the primary BLAKE3 and Grover sources needed to settle live BLAKE3 tree/XOF and quantum-scaling claims; decide whether to remove those claims from scope, substitute sources within the cap, or revise the cap."
        },
        "verifiedBuild": {
@@ -3525,20 +3867,20 @@ index 5bcf2d0..27cf275 100644
 +          {
 +            "path": "assets/index-BOG69khV.js",
 +            "sha256": "0828bc899439fc3d8554980d1224bcedb919cf674a27c7f08fa98c5f22cc89e3"
-           },
-           {
--            "path": "assets/index-DodMv9f7.js",
--            "sha256": "fc0cd2e4aca5f21e58acb61a21f6bb290c71403c30b432524c47e9efa569b348"
++          },
++          {
 +            "path": "assets/runtime-Cssq7pcf.js",
 +            "sha256": "2e81d2706cca4b750d9bc3c4c8e8a97cccace5f8f0a2334345e2d7b1f963c582"
            },
            {
--            "path": "assets/runtime-BIySdlhz.js",
--            "sha256": "6ba302215cd50d0eb0776156b1712b18d91af671d33000428b8b65a6837317cd"
+-            "path": "assets/index-DodMv9f7.js",
+-            "sha256": "fc0cd2e4aca5f21e58acb61a21f6bb290c71403c30b432524c47e9efa569b348"
 +            "path": "assets/student-challenge-CrV3Nx3U.js",
 +            "sha256": "b7bfee57d424b4349809168f1911a9b5b9124f49745405daec2c3874c2c6a60c"
-+          },
-+          {
+           },
+           {
+-            "path": "assets/runtime-BIySdlhz.js",
+-            "sha256": "6ba302215cd50d0eb0776156b1712b18d91af671d33000428b8b65a6837317cd"
 +            "path": "assets/student-challenge-CrbdNxsJ.css",
 +            "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
            },
@@ -3554,7 +3896,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -3464,34 +4189,62 @@
+@@ -3464,34 +4329,62 @@
        },
        "reading": {
          "state": "completed",
@@ -3622,7 +3964,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.48550/arXiv.2101.10374",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-11"
-@@ -3505,7 +4258,7 @@
+@@ -3505,7 +4398,7 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -3631,7 +3973,7 @@ index 5bcf2d0..27cf275 100644
          "assets": [
            {
              "path": "assets/crypto-worker-VrESThd3.js",
-@@ -3516,28 +4269,28 @@
+@@ -3516,28 +4409,28 @@
              "sha256": "2736813a57c8316f0bc6e094c20d99fa06be735d786fa141e4773d8c3dc1d343"
            },
            {
@@ -3671,7 +4013,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "favicon.svg",
-@@ -3545,7 +4298,7 @@
+@@ -3545,7 +4438,7 @@
            },
            {
              "path": "index.html",
@@ -3680,7 +4022,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "og-image.svg",
-@@ -3605,34 +4358,62 @@
+@@ -3605,34 +4498,62 @@
        },
        "reading": {
          "state": "completed",
@@ -3744,7 +4086,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.1007/978-3-540-74735-2_31",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-13"
-@@ -3646,39 +4427,39 @@
+@@ -3646,39 +4567,39 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -3799,7 +4141,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "assets/worker-7whlVuoE.js",
-@@ -3698,7 +4479,7 @@
+@@ -3698,7 +4619,7 @@
            },
            {
              "path": "biham-lens-python-kit.zip",
@@ -3808,7 +4150,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "favicon.svg",
-@@ -3710,7 +4491,7 @@
+@@ -3710,7 +4631,7 @@
            },
            {
              "path": "index.html",
@@ -3817,7 +4159,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -3766,37 +4547,65 @@
+@@ -3766,37 +4687,65 @@
        },
        "reading": {
          "state": "completed",
@@ -3885,7 +4227,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -3807,27 +4616,35 @@
+@@ -3807,27 +4756,35 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -3930,7 +4272,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -3867,34 +4684,62 @@
+@@ -3867,34 +4824,62 @@
        },
        "reading": {
          "state": "completed",
@@ -3996,7 +4338,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.46586/tches.v2024.i4.335-354",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-13"
-@@ -3908,35 +4753,35 @@
+@@ -3908,35 +4893,35 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -4047,7 +4389,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "assets/student-challenge-NOx6E4nN.css",
-@@ -3944,11 +4789,11 @@
+@@ -3944,11 +4929,11 @@
            },
            {
              "path": "broken-trust-python-kit.zip",
@@ -4061,7 +4403,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -4004,34 +4849,62 @@
+@@ -4004,34 +4989,62 @@
        },
        "reading": {
          "state": "completed",
@@ -4126,7 +4468,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.1007/978-3-031-91107-1_15",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-11"
-@@ -4045,31 +4918,31 @@
+@@ -4045,31 +5058,31 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -4170,7 +4512,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "favicon.svg",
-@@ -4081,7 +4954,7 @@
+@@ -4081,7 +5094,7 @@
            },
            {
              "path": "index.html",
@@ -4179,7 +4521,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -4137,34 +5010,62 @@
+@@ -4137,34 +5150,62 @@
        },
        "reading": {
          "state": "completed",
@@ -4245,7 +4587,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.46586/tches.v2021.i3.334-359",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-13"
-@@ -4178,43 +5079,43 @@
+@@ -4178,43 +5219,43 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -4307,7 +4649,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "favicon.svg",
-@@ -4226,7 +5127,7 @@
+@@ -4226,7 +5267,7 @@
            },
            {
              "path": "index.html",
@@ -4316,7 +4658,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -4282,37 +5183,65 @@
+@@ -4282,37 +5323,65 @@
        },
        "reading": {
          "state": "completed",
@@ -4384,7 +4726,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -4323,39 +5252,39 @@
+@@ -4323,39 +5392,39 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -4441,7 +4783,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "assets/worker-B3mEyYzc.js",
-@@ -4367,11 +5296,11 @@
+@@ -4367,11 +5436,11 @@
            },
            {
              "path": "cold-boot-python-kit.zip",
@@ -4455,7 +4797,117 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -4608,34 +5537,62 @@
+@@ -4459,34 +5528,62 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "CL283",
++            "label": "Trapdoor attack theater, Challenge",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2007/048",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CL224",
++            "label": "Trapdoor attack theater",
++            "doi": "10.1007/978-3-662-49301-4_17",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL225",
++            "label": "Trapdoor attack theater",
++            "doi": "10.1145/2976749.2978395",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL385",
++            "label": "Statistical tests",
++            "doi": "10.1007/978-3-662-46800-5_5",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           },
+           {
+             "paperId": "ARX-1708.08542v1",
++            "label": "Generator comparison",
+             "doi": "10.1145/3133956.3133974",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL11360",
++            "label": "Model scope",
+             "doi": "10.1145/2660267.2660377",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL11482",
++            "label": "Model scope, Challenge",
+             "doi": "10.6028/NIST.SP.800-90Ar1",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL7161",
++            "label": "Generator comparison, Statistical tests",
+             "doi": "10.1007/978-3-032-01901-1_15",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+@@ -4500,27 +5597,35 @@
+         "blocker": null
+       },
+       "verifiedBuild": {
+-        "commit": "15f0c19b10981ba90403a739b6992435be2f26bd",
++        "commit": "2aa14fb84f1373c6d5739c8997619310690c3234",
+         "assets": [
+           {
+-            "path": "assets/index-pRQqwbLj.css",
+-            "sha256": "714c6456abd8227558c1730de2ac8476bfbb3168d1d8ab00d4c6b460fe205b76"
++            "path": "assets/index-DXRVhu0P.js",
++            "sha256": "e3ec7f911f86806074e8307706bee5df0706ba903dcf933c4220d8b983ac358c"
++          },
++          {
++            "path": "assets/index-JSrz4DXI.css",
++            "sha256": "fe8a6ee5ba463b715071ede70a7cf2bbb0318766f2b9af8acf2b25217822210e"
++          },
++          {
++            "path": "assets/runtime-XoHZtLbA.js",
++            "sha256": "1ba2ecd5791ddbef4a3f5e15771ec5881a752a6e0da04cb1d0b69358c6d07839"
+           },
+           {
+-            "path": "assets/index-Be1Znh7U.js",
+-            "sha256": "18a0e80311f995c1b7038d7003b1d973f70ed7ac1e626b12a093a5a5b1cc4ceb"
++            "path": "assets/student-challenge-4_GUjyBV.js",
++            "sha256": "84d3b0ce042b57a0dd465a52adda73f3ad822275caca9cf8358c03b9b7de3559"
+           },
+           {
+-            "path": "assets/runtime-ChDNH7py.js",
+-            "sha256": "29c2dd70758e9883c75fdd142e86a21392e34628360ec1fe99d0c6effba47258"
++            "path": "assets/student-challenge-NOx6E4nN.css",
++            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
+           },
+           {
+             "path": "corrupted-oracle-python-kit.zip",
+-            "sha256": "50e06ceab69672eda7850c84151ecad8adbd488a0715ca9406f913cb4f4456d8"
++            "sha256": "d48254e886e2e105f22368056f43930339054a30afaad1c4c58fdd3e370a6c48"
+           },
+           {
+             "path": "index.html",
+-            "sha256": "8396dc15646daea85c1620ff7d7f002374d5d3e761e7cfe2b7dff73b54e0439d"
++            "sha256": "47fdd90be1ac2520bf30d1333ab94abe66eb0d4cf664a2771615d51782fe0a91"
+           },
+           {
+             "path": "pyodide/pyodide-lock.json",
+@@ -4608,34 +5713,62 @@
        },
        "reading": {
          "state": "completed",
@@ -4519,7 +4971,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.6028/NIST.SP.800-38D",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-13"
-@@ -4649,27 +5606,35 @@
+@@ -4649,27 +5782,35 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -4564,30 +5016,98 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -4766,19 +5731,27 @@
+@@ -4725,34 +5866,62 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "DOI:10.1109/ICDCS.2002.1022312",
++            "label": "Equal-file comparison",
++            "doi": "10.1109/ICDCS.2002.1022312",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL541",
++            "label": "Equal-file comparison, Challenge: local MLE",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2012/631",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "CL317",
++            "label": "Dictionary pressure, Challenge: server-aided",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2013/429",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "EP2006-0221",
++            "label": "Construction and limits",
++            "doi": "10.1007/11761679_23",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "DOI:10.1109/MSP.2010.187",
++            "label": "Equal-file comparison",
++            "doi": "10.1109/MSP.2010.187",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           },
+           {
+             "paperId": "EP2011-0207",
++            "label": "Possession and lifecycle boundaries",
+             "doi": "10.1145/2046707.2046765",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL18902",
++            "label": "Dictionary pressure, Challenge: server-aided",
+             "doi": "10.17487/RFC9497",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL9749",
++            "label": "Construction and limits",
+             "doi": "10.1145/2664168.2664169",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+@@ -4766,27 +5935,35 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "562bcb7a761bf0d42054da4c5dea9cc107dc7e02",
-+        "commit": "3ef0e8e452fb45a16545880a42c13365b07d046b",
++        "commit": "9fda8b172cef678064dda9157363979b449bdc25",
          "assets": [
            {
-             "path": "assets/index-DgumD45u.css",
-             "sha256": "23ca965175785e67381573b1a0f2889c5fac49ce5e7709f69b58b50d18213da6"
+-            "path": "assets/index-DgumD45u.css",
+-            "sha256": "23ca965175785e67381573b1a0f2889c5fac49ce5e7709f69b58b50d18213da6"
++            "path": "assets/index-BMV73FNK.js",
++            "sha256": "aa3d831c1ccff944c9072a023389420b537d48f84e2b9af1cbaa549fd532fa7e"
++          },
++          {
++            "path": "assets/index-CFFbDWV1.css",
++            "sha256": "7ce209bc424fbe54fcc59d73da94355a387e5ac5d30181fe728d5498ab90f7f8"
++          },
++          {
++            "path": "assets/runtime-B1Ak2Gul.js",
++            "sha256": "d8434fda976cc350ec35a219af8dd3d1de7fc47ef705c500ce1763fa9118e558"
            },
            {
 -            "path": "assets/index-CXjyuHb1.js",
 -            "sha256": "aebcbad8e5c8600cf2b8310cc820b2f1ff78393244805bcf1a6eb6826b7cc2b6"
-+            "path": "assets/index-DsNkToOv.js",
-+            "sha256": "54d9425fdb61f1208a6670f8fe029adf2958d23dc6531e2d3950bd8ce199253a"
-+          },
-+          {
-+            "path": "assets/runtime-CPw6HrmB.js",
-+            "sha256": "81d2d38a04a81c9a81136c867a66c125eb60b88ef1a466ef58c9ad7ac9ee38bd"
-+          },
-+          {
-+            "path": "assets/student-challenge-BLdv0OYq.js",
-+            "sha256": "f3f63f5c23b40bcb6c928bca9199f94cc79d2e425a077ae4665946502bbe1ce3"
++            "path": "assets/student-challenge-DfMl4tuG.js",
++            "sha256": "085966d37f6a2dacd48bfc454dc983ae13e019678805a7e871deb4e286cf493a"
            },
            {
 -            "path": "assets/runtime-pEJX2pvh.js",
@@ -4597,87 +5117,347 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "dedup-vault-python-kit.zip",
-@@ -4786,7 +5759,7 @@
+-            "sha256": "a1453b493ed65e1254ef3ca25ff9242774a0227732a2371a4cc48cd35f3d6c83"
++            "sha256": "bfffa344615d86ce78a16f5b40bc4bc9e36dedca12ded014c5be20af131c927c"
            },
            {
              "path": "index.html",
 -            "sha256": "97220abc0f39cd4fde6dcde060cbc07d82ae412cf15165bc7f69b70c079712f9"
-+            "sha256": "22f1db41423f865c8ddb0aa920c8883f5722a2e4a6e3356b17582f5ffb439f7a"
++            "sha256": "cb762fd7d7d0e142445c8c3f6a6d63aaa6a2c75b8f70f971ed11767d3f84a40b"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -4915,19 +5888,27 @@
+@@ -4874,37 +6051,72 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "CL18417",
++            "label": "Exhibit 1: synchronous ceremony",
++            "doi": "10.1109/sfcs.1987.4",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL19773",
++            "label": "Exhibit 1: synchronous ceremony",
++            "doi": "10.1007/3-540-46416-6_47",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL10115",
++            "label": "Exhibit 3: bias and hiding",
++            "doi": "10.1007/3-540-46766-1_9",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL16453",
++            "label": "Exhibit 3: bias and hiding",
++            "doi": "10.1007/s00145-006-0347-3",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL5039",
++            "label": "Exhibit 3: bias and hiding, Challenge: visible subset keys, Challenge: hiding commitments",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2026/042",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "EP2012-0377",
++            "label": "Exhibit 1: synchronous ceremony",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2012/377",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "EP2004-0124",
++            "label": "Security-model boundaries",
+             "doi": "10.1007/978-3-540-30598-9_19",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL5901",
++            "label": "Security-model boundaries",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2026/2534",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "CL6670",
++            "label": "Security-model boundaries",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2025/1946",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           }
+         ],
+         "blocker": null
+@@ -4915,27 +6127,35 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "fc9da8d2fcc6e344900145a44f2b1880a4732e35",
-+        "commit": "7d6013c7cc9880c2a210469d9deddae91b8de97d",
++        "commit": "905e964c32296a01dd90adb96762d1a24aa00c98",
          "assets": [
            {
-             "path": "assets/index-BCTC8W8z.css",
-             "sha256": "5dfd6049a919d5a16e1b2749088db902aaf4f20d24689cf3c38023fc88f65065"
+-            "path": "assets/index-BCTC8W8z.css",
+-            "sha256": "5dfd6049a919d5a16e1b2749088db902aaf4f20d24689cf3c38023fc88f65065"
++            "path": "assets/index-BhrAROo2.css",
++            "sha256": "0059097d6aafe8f4a720c56847e96636526cf157d1251d30a219d5a0008e9955"
++          },
++          {
++            "path": "assets/index-C39Vco6p.js",
++            "sha256": "df1137d96fef69ee63b7583d1e9e450a64318b7c0535bac07e07237ab10d9991"
            },
            {
 -            "path": "assets/index-bJ5pxBpp.js",
 -            "sha256": "edec4654a5a38cfa54205209c2b9f427e5000778e775b29648b8b871fd8dd30d"
-+            "path": "assets/index-CYHL8fj0.js",
-+            "sha256": "d26d8e6ce1bd4a417012c60bdc05413805dc1a077656b86a7ae71fa3529fe79e"
-+          },
-+          {
-+            "path": "assets/runtime-BOnBv8m6.js",
-+            "sha256": "3c0eb23d5ea5ef6c6172864d36131758d6e7a9b3fe8cb34d61ca218ac3c8d855"
-+          },
-+          {
-+            "path": "assets/student-challenge-DtuBJqM6.js",
-+            "sha256": "9d39c0f92cf356455ad28179896e8fbec87dc6387c32192613cdc45058373428"
++            "path": "assets/runtime-0U3NpmZ_.js",
++            "sha256": "7981a8eaacbc44463b269fe80b111a42ff0692dde334420660b710683ff25608"
            },
            {
 -            "path": "assets/runtime-DI-A6nYJ.js",
 -            "sha256": "c054ea35db0afbd06e46ca3435dd46da9f9075c23df52d22a053ab70cf2df256"
 +            "path": "assets/student-challenge-NOx6E4nN.css",
 +            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
++          },
++          {
++            "path": "assets/student-challenge-mo120ZMn.js",
++            "sha256": "340f8e4ea1c0a354d087eb96b886361b256fa51b94e174b4abeb8a9a7de60eb6"
            },
            {
              "path": "dkg-gate-python-kit.zip",
-@@ -4935,7 +5916,7 @@
+-            "sha256": "6e6fccbf8b710bc31b398c2b5dcf07f75f11d61bf38c51a340a3e793cad4f5fe"
++            "sha256": "3b582c72af1499162089e2fb833869da91ea5bd5a86b2c668b9424ba6ee07782"
            },
            {
              "path": "index.html",
 -            "sha256": "54a5f7a8bd726b01c48234ca841ad2531a3b36f4fbed3f067e57927865d99b0e"
-+            "sha256": "35ed74c469592f0632627a9f0c8b141ee72285bf64e689d3049b3951b369db08"
++            "sha256": "35ce5813100d8326bdb2031f852e28bc29a51848549c2c20148b8c263afdb4ee"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -5207,31 +6188,31 @@
+@@ -5055,34 +6275,62 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "CL13335",
++            "label": "Exhibit 6: state compromise",
++            "doi": "10.1007/3-540-69710-1_12",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL1019",
++            "label": "Exhibit 6: state compromise",
++            "doi": "10.1145/1609956.1609966",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL957",
++            "label": "Exhibit 6: state compromise, Challenge exercise 1: stolen state",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2018/349",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "EP2019-0996",
++            "label": "Exhibit 6: state compromise",
++            "doi": "10.1109/sp40000.2020.00046",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           },
+           {
+             "paperId": "CL11482",
++            "label": "Exhibit 1: seed-to-output lifecycle, Exhibit 2: HMAC_DRBG, Exhibit 4: mechanism comparison, Challenge exercise 1: stolen state, Challenge exercise 2: reseed after the theft",
+             "doi": "10.6028/NIST.SP.800-90Ar1",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL11467",
++            "label": "Exhibit 5: output diagnostics",
+             "doi": "10.6028/NIST.SP.800-90B",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL1003",
++            "label": "Exhibit 5: output diagnostics",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2017/336",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "CL18624",
++            "label": "Exhibit 5: output diagnostics",
+             "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+@@ -5096,27 +6344,35 @@
+         "blocker": null
+       },
+       "verifiedBuild": {
+-        "commit": "f6950725b1667d712c2e0de3a3c9c7b7d417cc0c",
++        "commit": "63b465797cebf6cda57e7f962c636b44fc69d5dd",
+         "assets": [
+           {
+-            "path": "assets/index-CYcGL2UA.css",
+-            "sha256": "78954ca24d18a45da4885eeb5ec17d111631efc97ecee89bf001a0441c524dfd"
++            "path": "assets/index-BejY4huw.js",
++            "sha256": "420ee69ff8d4fa9aac3e2384e9575bd3fb4148a1726c4b0dee69e01c12607e67"
+           },
+           {
+-            "path": "assets/index-C12SdVZI.js",
+-            "sha256": "1b710df12af3905a886ee020e385f97ef81e76f3dbbcf2781e95def9ce7d2f13"
++            "path": "assets/index-D-Ym-Tqs.css",
++            "sha256": "d70170006bfad635e019dfa35c766d97eab02c0e84c9c93a804243116c2d70d8"
+           },
+           {
+-            "path": "assets/runtime-D_QpfcMw.js",
+-            "sha256": "fe34f462ae0d8ed281f349f96ac35d682989ee010c95752420a8ea17a5989514"
++            "path": "assets/runtime-D1t2-YkW.js",
++            "sha256": "20a23a5245fa55c73dd65d2d1ef436edde9004c8409633aadd90a04bbe9508ac"
++          },
++          {
++            "path": "assets/student-challenge-Cckgn96J.js",
++            "sha256": "f4a9969ad9afc3e6699d54137552b68f1ae26c21fdeab5ed471b049b56f378bf"
++          },
++          {
++            "path": "assets/student-challenge-NOx6E4nN.css",
++            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
+           },
+           {
+             "path": "drbg-arena-python-kit.zip",
+-            "sha256": "a26ac349d16483e307764419ad9c4436a5fe444223cbb214bc5297b42a996961"
++            "sha256": "0702d2a7af5d468eb175a69d2a05c49a6f77e97665508045ad6b2230edec7751"
+           },
+           {
+             "path": "index.html",
+-            "sha256": "befdf6c060f6982a6b092d9258395e141b0c17e03150ae73a78e35a91b43d2ed"
++            "sha256": "00acbe3b279706a6ee84938756e578451c20a8efa039c358513576644cc23a1d"
+           },
+           {
+             "path": "pyodide/pyodide-lock.json",
+@@ -5172,31 +6428,65 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "DOI:10.1145/319709.319714",
++            "label": "Enrol & Reproduce",
++            "doi": "10.1145/319709.319714",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "EP2003-0235",
++            "label": "Noisy Source, Enrol & Reproduce, Measured Reliability, What the Helper Costs, Challenge",
+             "doi": "10.1007/978-3-540-24676-3_31",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL18604",
++            "label": "Enrol & Reproduce, Challenge",
+             "doi": "10.17487/RFC5869",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
++          {
++            "paperId": "EP2015-0583",
++            "label": "What the Helper Costs",
++            "doi": "10.1007/978-3-662-48324-4_26",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "EP2004-0358",
++            "label": "Enrolling Twice",
++            "doi": "10.1145/1030083.1030096",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL1010",
++            "label": "Enrolling Twice, Why It Matters",
+             "doi": "10.1007/s00145-020-09367-8",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL991",
++            "label": "Why It Matters",
+             "doi": "10.1007/978-3-030-90453-1_24",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
++          },
++          {
++            "paperId": "CL36731",
++            "label": "What the Helper Costs",
++            "doi": "10.1109/tcad.2014.2370531",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           }
+         ],
+         "blocker": null
+@@ -5207,39 +6497,39 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "44e0f9393cf6d8d00e67c3783a9214b9975c3e80",
-+        "commit": "f88a6238ecb76839756980ebf842a93c2f605730",
++        "commit": "0b51bd7d7443d345230e9066de0de93c9fea8a7e",
          "assets": [
            {
 -            "path": "assets/index-C4rGeSYB.css",
 -            "sha256": "9a36520c8bba6132e1cdafd65e11fb79c241d29a03da3de5336eaaeb8ff711a0"
-+            "path": "assets/index-BK0EwR3m.js",
-+            "sha256": "7fa82d8fd001b42a5451fa8931f8611461fdc9e9d376d089a2843090d28fea64"
++            "path": "assets/index-CVnxZBIe.js",
++            "sha256": "6097fdbed0fa65a80d231d5f51d5888c86cbfd54d29143a047ac8b0e2863b983"
            },
            {
 -            "path": "assets/index-H-NEvsDv.js",
 -            "sha256": "76a1ec6b21fb6abff0fd610057c1ccc33f38129009b9cf64bc4b12f05bfc0510"
-+            "path": "assets/index-C4rGeSYB.css",
-+            "sha256": "9a36520c8bba6132e1cdafd65e11fb79c241d29a03da3de5336eaaeb8ff711a0"
++            "path": "assets/index-sPvSTnht.css",
++            "sha256": "e38459aac8716f566b24ded5afc16e22de0f559f0ef24b92f2f32c6be004ef24"
            },
            {
 -            "path": "assets/runtime-DSajU2xJ.js",
 -            "sha256": "df6575850f0e4ce475a9170c87dcc90e31ba27431b50778a7d30e45bfe30850f"
-+            "path": "assets/runtime-DVmUSwXs.js",
-+            "sha256": "9725de12df86034d898a6295222372cfd9b1296ee3ffa44ded4379f5b6ca1520"
++            "path": "assets/runtime-q4udPxgM.js",
++            "sha256": "a85c9bd33d72e82c70122ee92984837de5974ada01a7a06d3a739aa09cb75cb0"
            },
            {
 -            "path": "assets/student-challenge-k7fWZgSr.js",
 -            "sha256": "999e9227ea5a2a825ddd979d50c268359db2fbff11d7afb05a0e5766a96e008c"
-+            "path": "assets/student-challenge-C4IZSDR0.js",
-+            "sha256": "012795a3897f7f277fd1e689a687ccf43c59762afcfcc8958fdfab1df73a3665"
++            "path": "assets/student-challenge-CryqLU1j.js",
++            "sha256": "de011e73e42bde6e55bb055fe0a931752e8e63bc44699e3c85be282d0b29fb70"
            },
            {
              "path": "assets/student-challenge-NOx6E4nN.css",
@@ -4691,61 +5471,406 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "drift-key-python-kit.zip",
-@@ -5239,7 +6220,7 @@
+-            "sha256": "e3d0192f67bd2e5b01c65a12ecc73c735ba9c76cee455871e51b07ece19de890"
++            "sha256": "9bc2507094c4968a8ca69b48e52f8a4b3b56a85f5c2058f763591d6fda1e4d90"
            },
            {
              "path": "index.html",
 -            "sha256": "a7e53ae802c0e2c6d7204795ad6500ed6048789e5dd7771ea360c89d1bb34684"
-+            "sha256": "e79edaf736f59303a2cd5f89d238f12fab555f942730ec65ef99bba0b0657f5e"
++            "sha256": "43976891edfe6b29504237ac4659debfd874347dd04f1e3d38ba7735886d4ef5"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -5691,47 +6672,47 @@
+@@ -5368,37 +6658,65 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "CM1159",
++            "label": "The Machine and Signal Path",
++            "doi": "10.1080/0161-110291890731",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CM316",
++            "label": "The Machine and Signal Path",
+             "doi": "10.1080/0161-119791885779",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL13138",
++            "label": "The Flaw, Challenge",
+             "doi": "10.1080/01611194.2015.1028680",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CM351",
++            "label": "The Break",
+             "doi": "10.4064/am-16-4-543-559",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CM387",
++            "label": "The Break",
+             "doi": null,
+             "officialUrl": "https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CM1085",
++            "label": "The Break",
++            "doi": "10.1080/0161-119991887793",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           },
+           {
+             "paperId": "CM312",
++            "label": "The Break, Challenge",
+             "doi": "10.1080/01611194.2016.1238423",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
++          },
++          {
++            "paperId": "CM1071",
++            "label": "Comparison, limits and appendix",
++            "doi": "10.1080/0161-119591883773",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           }
+         ],
+         "blocker": null
+@@ -5409,7 +6727,7 @@
+         "blocker": null
+       },
+       "verifiedBuild": {
+-        "commit": "8ff20c56d753e9c196732a9a21e1b1382042a815",
++        "commit": "52b011db037df7e8d3832ea65369802d116fd0c4",
+         "assets": [
+           {
+             "path": "assets/bombe.worker-BqQNqL_2.js",
+@@ -5420,44 +6738,44 @@
+             "sha256": "e8dae7be9132c98bdfba630b8d7a52eb7223572b14cc84c26486116a7c35aafd"
+           },
+           {
+-            "path": "assets/index-AwXglEKL.css",
+-            "sha256": "31b4d9e9f6b9726b199944520cc0b795ed93611332d9e81b21c6af1b48a000f7"
++            "path": "assets/index-BmlzSREz.css",
++            "sha256": "7212185f0839d0327c2afb6bcb0323d9cb09a095a8e244ec943484b740f5ae94"
+           },
+           {
+-            "path": "assets/index-BUPt3wo5.js",
+-            "sha256": "ec598609c707ed3086aa7fa17690ef2fc339b807bf33d2638e61a12039529dd8"
++            "path": "assets/index-D7aac1ZX.js",
++            "sha256": "472072f388756f9df597c492439ff3dd10cd23b4108f27b063325447fcb06555"
+           },
+           {
+-            "path": "assets/index-BUPt3wo5.js.map",
+-            "sha256": "d9f46b85251cbef8c8c57472c2c2be72a64b538311c47f1bd4d0fb71d70d00f4"
++            "path": "assets/index-D7aac1ZX.js.map",
++            "sha256": "a2b865693b5d2d7051cbc4b295603a73d09cd91f463c3a3af42c17392e26a308"
+           },
+           {
+-            "path": "assets/runtime-2-5wM5ww.js",
+-            "sha256": "eb3101fece9716b6e9e3a2dcac4547e862a4a787d3e20b39a5927ce28e2b29a4"
++            "path": "assets/runtime-DoFO4QUo.js",
++            "sha256": "c0906e5bd2f414f8a9553f9629266d7c48b43ee7869af9489143f66d2fecd11b"
+           },
+           {
+-            "path": "assets/runtime-2-5wM5ww.js.map",
+-            "sha256": "bb6668a9a6b1ec62e466fffaff77d4c0ccfbc9e9a5e8d56922da136811b9dfb2"
++            "path": "assets/runtime-DoFO4QUo.js.map",
++            "sha256": "6fa1bf6e9cb58c5151c4492d93732f3f957bde0ad449bfff1b5c0e48f1ede1a1"
+           },
+           {
+-            "path": "assets/student-challenge-mh6wTvIP.js",
+-            "sha256": "1c74efe5d3d25eb48704b318dceb56cd337a838c05396dd43cc36028940f753d"
++            "path": "assets/student-challenge-NOx6E4nN.css",
++            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
+           },
+           {
+-            "path": "assets/student-challenge-mh6wTvIP.js.map",
+-            "sha256": "6a2d6e9c9c378c0b0ea7107015b85807d04023fa37637796a0bd29c979372bd0"
++            "path": "assets/student-challenge-VCwnBNVU.js",
++            "sha256": "32186cc915b2cc779ce37d9a3b2a791967389006c7a7d0cf1d24f960b9a5556e"
+           },
+           {
+-            "path": "assets/student-challenge-NOx6E4nN.css",
+-            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
++            "path": "assets/student-challenge-VCwnBNVU.js.map",
++            "sha256": "f8960fd87eb0c5325e601ea68bd1841b72cc6ec5e028eabe2e742304edebbc4f"
+           },
+           {
+             "path": "enigma-forge-python-kit.zip",
+-            "sha256": "ff462a3a6db356d22cf20bcf78b2d6c372fee09524b1068b322f1a48e174f8e1"
++            "sha256": "0314fa7aa774779eaa984624333ff45dcde4ea119f5d6ec000d87a95c71e9d7a"
+           },
+           {
+             "path": "index.html",
+-            "sha256": "7ab945aa96fcd0ad6cf22084674bbf9732ae81ccea60517a88a1cf10db25223b"
++            "sha256": "cee264e098432d362528784765e3e50dd0a53c4570b796c23ecf3fd312138c89"
+           },
+           {
+             "path": "pyodide/pyodide-lock.json",
+@@ -5513,34 +6831,62 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "CL11482",
++            "label": "Clone the machine, clone every secret, The reseed that was not, Challenge",
+             "doi": "10.6028/NIST.SP.800-90Ar1",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
++          {
++            "paperId": "ARX-1708.08542v1",
++            "label": "Clone the machine, clone every secret",
++            "doi": "10.1145/3133956.3133974",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL11361",
++            "label": "Clone the machine, clone every secret, fork() safety",
+             "doi": "10.1145/2976749.2978369",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
++          {
++            "paperId": "CL12789",
++            "label": "Clone the machine, clone every secret",
++            "doi": "10.1109/sp.2014.42",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
+           {
+             "paperId": "CL11467",
++            "label": "Starve the seed, enumerate the key, The reseed that was not, Challenge",
+             "doi": "10.6028/NIST.SP.800-90B",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL21358",
++            "label": "Starve the seed, enumerate the key, This already happened, Challenge",
+             "doi": null,
+             "officialUrl": "https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/heninger",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CL282",
++            "label": "The reseed that was not",
++            "doi": "10.1145/2508859.2516653",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           },
+           {
+             "paperId": "CL21380",
++            "label": "This already happened",
+             "doi": "10.1145/1644893.1644896",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+@@ -5554,47 +6900,47 @@
+         "blocker": null
+       },
+       "verifiedBuild": {
+-        "commit": "c61cdfd4fe56817c2b7c7a899cf59deabdeed3e7",
++        "commit": "7b4c2a32b8d0bdaa5f9d8816dabc10f4ef68cb4c",
+         "assets": [
+           {
+-            "path": "assets/index-Cnl21b_F.js",
+-            "sha256": "f212bfd46292a49dc92b9f836b3c2b32f570230decc7e8ba43e1d6986ed87fee"
++            "path": "assets/index-BT1RIj_4.css",
++            "sha256": "bddf2953f89d191a1dea87c0b4e0e00484740ac14332e98228b56264f4bcc964"
+           },
+           {
+-            "path": "assets/index-Cnl21b_F.js.map",
+-            "sha256": "ec00b288c2b5f718c36c914598a71a3622fab1d98206ad6ca1db611cbd81317d"
++            "path": "assets/index-ihw_yyKj.js",
++            "sha256": "3a6e06b9236b9ee7db78ab3cf568d43d76f7a3629f7e1bdd678f76a059d35734"
+           },
+           {
+-            "path": "assets/index-XPR81qe-.css",
+-            "sha256": "7e4421518217a61a2febf7ffc94de442bf06657962757a0d65935e6f657140ec"
++            "path": "assets/index-ihw_yyKj.js.map",
++            "sha256": "a396bb00f1cceb7c546c9cc97dd650fde6a5eedfb3ef734b476eff0a68849e00"
+           },
+           {
+-            "path": "assets/runtime-Tmy4PlMI.js",
+-            "sha256": "72a65933f1e9eda65b0994ee981578f9b54c3bbefa5c83ed11a28ae42c4da2b5"
++            "path": "assets/runtime-C70ZRwtB.js",
++            "sha256": "0430ea9156dd254ba16e48b5f8318e6d6a7c2b2639980eb1459d9c5563baba6d"
+           },
+           {
+-            "path": "assets/runtime-Tmy4PlMI.js.map",
+-            "sha256": "60c3064e2bf3658fe8f7705609ccc377c201794c6a036dffe17ba3a0352ace67"
++            "path": "assets/runtime-C70ZRwtB.js.map",
++            "sha256": "f3f96bd6b8514cebffd0b2ea2289801015fc9d322b0adc1cd265a5a1f6158a5e"
+           },
+           {
+-            "path": "assets/student-challenge-NOx6E4nN.css",
+-            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
++            "path": "assets/student-challenge-BpoTPtmw.js",
++            "sha256": "a59a23bd9151ab920b29a8f2a7c64e7ca3e3130cac441e3ce2fdcd792f3dcc5c"
+           },
+           {
+-            "path": "assets/student-challenge-EW_qo4qY.js",
+-            "sha256": "15f0e81e8195f38e298da94daa0f3244c031acb7ac1fd0d6619a484efa8632a8"
++            "path": "assets/student-challenge-BpoTPtmw.js.map",
++            "sha256": "e86e2cab6cc6296eab2bef668a83ff2affd64e0a673c28f8ee9da495bc7d2669"
+           },
+           {
+-            "path": "assets/student-challenge-EW_qo4qY.js.map",
+-            "sha256": "858a552d01a810ba085b84de5c5a10d97c50dd5bf398fce620a7a2fb0ecfa766"
++            "path": "assets/student-challenge-NOx6E4nN.css",
++            "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
+           },
+           {
+             "path": "entropy-collapse-python-kit.zip",
+-            "sha256": "5df121682eb30f92280beb0e73304fc5e0dc8f35573b86734596501ec50b53a8"
++            "sha256": "202b7aadb3f4c684e735338e6f06bf7bf136274624aafb2e190b07ddfca70fcb"
+           },
+           {
+             "path": "index.html",
+-            "sha256": "7f356a808cba72d54496e2788a5a754579bd6a5eabdc2ca9fde40018ff42ab3f"
++            "sha256": "a390215a056e407df7dfb021b17c18fa70e169eaffa67f70b3a357b75483b16c"
+           },
+           {
+             "path": "pyodide/pyodide-lock.json",
+@@ -5650,37 +6996,65 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "CL21534",
++            "label": "The Cipher, The Reduction, The Break, Challenge",
+             "doi": null,
+             "officialUrl": "https://www.usenix.org/conference/usenixsecurity23/presentation/meijer",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CM024",
++            "label": "The Wall",
++            "doi": "10.46586/tosc.v2025.i1.309-327",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           },
+           {
+             "paperId": "CL11485",
++            "label": "Paper vs Practice",
+             "doi": "10.6028/NIST.FIPS.197-upd1",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL232",
++            "label": "Paper vs Practice",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2011/449",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "EP2014-0932",
++            "label": "Paper vs Practice",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2014/932",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "EP2009-0317",
++            "label": "Paper vs Practice",
+             "doi": "10.1007/978-3-642-10366-7_1",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
++          },
++          {
++            "paperId": "CL35494",
++            "label": "Paper vs Practice",
++            "doi": "10.1007/978-3-642-03356-8_14",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
++          },
++          {
++            "paperId": "CL4260",
++            "label": "Paper vs Practice",
++            "doi": "10.1007/978-3-031-22301-3_1",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-24"
+           }
+         ],
+         "blocker": null
+@@ -5691,55 +7065,55 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "c2983e55f1751d31f0c32dee108c050e30e2e7ec",
-+        "commit": "83924145c86cd722758a9cef4f829b45b6421e96",
++        "commit": "b9f50c7b03371450e5f4c8163367491451170dd7",
          "assets": [
            {
-             "path": "assets/index-BAPcODoW.css",
-             "sha256": "c61b2cd1feeeca3a79b5019d1e0384d13d8972dbd05042832fad872c8d3eceb6"
+-            "path": "assets/index-BAPcODoW.css",
+-            "sha256": "c61b2cd1feeeca3a79b5019d1e0384d13d8972dbd05042832fad872c8d3eceb6"
++            "path": "assets/index-BWr9S5ll.js",
++            "sha256": "0bf67fd16950a4578ca305c5c44f69d393654532813a39e3860e167ff9c521d7"
            },
            {
 -            "path": "assets/index-CR8ubBLk.js",
 -            "sha256": "c1fd19c5542a37d5013567ee5090c8d7ea0335c0ea8ae6e319e921ec0145aa61"
-+            "path": "assets/index-CBIP0XAr.js",
-+            "sha256": "2f4ecf6d58f8b16839830696400512265414037453c1cffcb2a387b54b2a6bb8"
++            "path": "assets/index-BWr9S5ll.js.map",
++            "sha256": "32a618ab147217ec983d178574df919087951c35fa9bb5fdd68f1f0a5ac29714"
            },
            {
 -            "path": "assets/index-CR8ubBLk.js.map",
 -            "sha256": "b62f57a6a82635e22962d5a9123b766fe16c90e648054f37a03ef4a0da8415c5"
-+            "path": "assets/index-CBIP0XAr.js.map",
-+            "sha256": "e82da4b6ead26cbcaf6c05b0d0b577a395315159d1bcaacbf7f4a77269565dd5"
++            "path": "assets/index-CmGCeLz4.css",
++            "sha256": "46cee2974a753db86cdbe5a39dd1e218a8f7e16e70b8d02ad242cd958b8842bb"
            },
            {
 -            "path": "assets/runtime-BmIHFaDZ.js",
 -            "sha256": "ad41aa30d9ce17179c2563daabb074e1b11ba55a202c2ee71e43809afb486dfb"
-+            "path": "assets/runtime-BDmiLXPU.js",
-+            "sha256": "7a48b0552351f48a3216d81cad5e7a46ea64dc3f486a5e1a1d3db0aa1a227d65"
++            "path": "assets/runtime-DodjfJKV.js",
++            "sha256": "0f1e829e00748feffa02b97eccd64a0047b1e8f066ed7599c06bb1a0f02a6f70"
            },
            {
 -            "path": "assets/runtime-BmIHFaDZ.js.map",
 -            "sha256": "356c6a6a4a1b51a8c45d7b0ca8ca4c3e7fd340d2671ef54a92d2b87856dc251c"
-+            "path": "assets/runtime-BDmiLXPU.js.map",
-+            "sha256": "731a304b3f267382d6ad9de74e8674acf3c990b9abe9a96a2c4e8e957460bfe2"
++            "path": "assets/runtime-DodjfJKV.js.map",
++            "sha256": "ec79632fa73d6f804c981c84c04c927671d2618c8f1905c425444a9ef3a82583"
            },
            {
 -            "path": "assets/student-challenge-ob6BYZv-.js",
 -            "sha256": "7e9b600bc256fa071f96fed24137b9a58d50d857a4a37c4d31341ced0eb2609c"
-+            "path": "assets/student-challenge-BvNojSmy.js",
-+            "sha256": "ec702d0d8dc2cf6b860a7adc8a11b8010cb776f9dc01755a3d06cb54243f14b8"
++            "path": "assets/student-challenge-CloSib0v.js",
++            "sha256": "001b8668d20290df3524b3b58fb7247a70a4f52c99e4e0e12ccde506591e0a63"
            },
            {
 -            "path": "assets/student-challenge-ob6BYZv-.js.map",
 -            "sha256": "fdf1f21c20f0bcc3bd3c047f687b77cc2c5f96a2fdfe95e7400e39f9377af6d8"
-+            "path": "assets/student-challenge-BvNojSmy.js.map",
-+            "sha256": "c9ab2c3dfc2b2f94e65c31f1dbfda501bfeedb9e8072ac75dbfbb1497424631e"
++            "path": "assets/student-challenge-CloSib0v.js.map",
++            "sha256": "602fb4cbbceb691c6362d185529fcb1012f7a8f9537d3e96d41ac87d3be118cb"
            },
            {
              "path": "assets/student-challenge-NOx6E4nN.css",
@@ -4765,16 +5890,17 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "export-grade-python-kit.zip",
-@@ -5739,7 +6720,7 @@
+-            "sha256": "7d677adb05a558d73fba78881d2c5adbda643a2df83b7b0ad1f355ae4d7e7d68"
++            "sha256": "c5a3d5a37846ac205659ff2d797b127a48e87a7d7ce5e1385395690e6d6b22ca"
            },
            {
              "path": "index.html",
 -            "sha256": "0124544c5fb8d430c1775c50889d291a1cdc177adc52c3b7c888b2fd66d2b553"
-+            "sha256": "22036ba68ebc4e91b61c00bbc19c16bd7e2a3c34ad5777f5f71ec3ab4d029a17"
++            "sha256": "8ce3bfe6058736a2d1d7bee81e0c55c9edc41f595ab1c3fbaf7b952a35867016"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -5795,37 +6776,65 @@
+@@ -5795,37 +7169,65 @@
        },
        "reading": {
          "state": "completed",
@@ -4843,7 +5969,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -5836,35 +6845,35 @@
+@@ -5836,35 +7238,35 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -4894,7 +6020,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "factor-forge-python-kit.zip",
-@@ -5872,7 +6881,7 @@
+@@ -5872,7 +7274,7 @@
            },
            {
              "path": "index.html",
@@ -4903,7 +6029,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -5963,27 +6972,27 @@
+@@ -5963,27 +7365,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -4940,7 +6066,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "feistel-forge-python-kit.zip",
-@@ -5991,7 +7000,7 @@
+@@ -5991,7 +7393,7 @@
            },
            {
              "path": "index.html",
@@ -4949,54 +6075,197 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -6106,35 +7115,35 @@
+@@ -6047,52 +7449,69 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "CL392",
++            "label": "Format-preserving encryption as a primitive",
++            "doi": "10.1007/978-3-642-05445-7_19",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
+           {
+             "paperId": "CL11475",
++            "label": "Scope and standard history",
+             "doi": "10.6028/nist.sp.800-38g",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-11"
+           },
+           {
+             "paperId": "CL285",
++            "label": "Scope and standard history",
+             "doi": "10.1007/978-3-319-63715-0_23",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-11"
+           },
+           {
+             "paperId": "CL393",
++            "label": "Small-domain attacks and swap-or-not",
+             "doi": "10.1007/978-3-319-96884-1_8",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-11"
+           },
+           {
+             "paperId": "EP2021-0815",
++            "label": "Small-domain attacks and swap-or-not",
+             "doi": "10.1007/978-3-030-84242-0_3",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-11"
+           },
+           {
+             "paperId": "CL090",
++            "label": "Format re-identification",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2026/993",
+-            "crossrefCheckedOn": "2026-12-11"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "CL394",
++            "label": "Challenge",
+             "doi": "10.1145/2976749.2978390",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-11"
+           },
+           {
+             "paperId": "CL16264",
++            "label": "Small-domain attacks and swap-or-not; Challenge",
+             "doi": "10.1007/978-3-642-32009-5_1",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-11"
+           },
+           {
+             "paperId": "EP2019-0244",
++            "label": "Small-domain attacks and swap-or-not",
+             "doi": "10.1007/978-3-030-17656-3_4",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-11"
+@@ -6106,35 +7525,35 @@
          "blocker": "Post-pass source 985fe2f adds February 2025 second-public-draft claims not settled by the selected records. Substitute the governing draft within the five-source cap or exclude that claim family from this audit; no ninth source was opened."
        },
        "verifiedBuild": {
 -        "commit": "1fb176247e67bf42e5e9163f8cd95e6f4e01423c",
-+        "commit": "aa4a46148bcc0d11120cd167c8a3355d21badb5a",
++        "commit": "eab227e084d6db4458a3683557979b8b5e7d8b6e",
          "assets": [
            {
-             "path": "assets/index-D4h6aWCb.css",
-             "sha256": "cb6d83c032d6e0cedc298cb0f2e20a289c49a26c05a1422344b161ddcc87d5e6"
+-            "path": "assets/index-D4h6aWCb.css",
+-            "sha256": "cb6d83c032d6e0cedc298cb0f2e20a289c49a26c05a1422344b161ddcc87d5e6"
++            "path": "assets/index-CgVQGp7O.css",
++            "sha256": "1c2732bf27ede7b143c611630e8ee5e535b8985dbdbf6ee056db100916259ace"
            },
            {
 -            "path": "assets/index-TEkwrEVh.js",
 -            "sha256": "08a2779ad12cd26290f9dc29a5906c964285a81d0839a6461bae9e5e0e16fc32"
-+            "path": "assets/index-Dszkdp7C.js",
-+            "sha256": "a78a0350ebf572c9966fa39bf4b5d0b3df40a351e1efc9541286ab29f8ac081f"
++            "path": "assets/index-p912AQDM.js",
++            "sha256": "95da718aa52d91240e217224d6625c31245a5cbbeeb7b3983fb5b84f5494a03a"
            },
            {
 -            "path": "assets/index-TEkwrEVh.js.map",
 -            "sha256": "3251686311c2bc49faec91fa10b48f6f78ebc41aa68f2c0b6ea0a719f5f58661"
-+            "path": "assets/index-Dszkdp7C.js.map",
-+            "sha256": "715ba083aa72faab95a8cf9fd66524bcccaa20b974e01f9f860a58da5d895f1d"
++            "path": "assets/index-p912AQDM.js.map",
++            "sha256": "ae0a47b8d2a56c02668716ead7d174a3a12e69ac3479c2b465b708e6360347f4"
            },
            {
 -            "path": "assets/runtime-yQOMUt40.js",
 -            "sha256": "61f949bdae681e84ac36f0b223ad6d70b167091731234ad70b2ff740e5cef31d"
-+            "path": "assets/runtime-BspI8faE.js",
-+            "sha256": "e4bc7ca436982cb9b378d0009518f4c2f35b488ea08ee828ac7cf98bd273e583"
++            "path": "assets/runtime-BpEQHmRT.js",
++            "sha256": "80e694914347137cd8ac515227a4754646900832956647f3e99a7d7af91f1c5b"
            },
            {
 -            "path": "assets/runtime-yQOMUt40.js.map",
 -            "sha256": "2ad02edf730c062d4272ccca710a57bb8dfee1174eba0df8ae545b0db9ff9728"
-+            "path": "assets/runtime-BspI8faE.js.map",
-+            "sha256": "b877d40b525786881ee0d6b70880981e024ab69276bf0fff399034d250b5a998"
++            "path": "assets/runtime-BpEQHmRT.js.map",
++            "sha256": "8eb4985569ac7b2555df30eb7c3d96984f1c4b8fb18c4581bfc82d764bcfd18e"
            },
            {
              "path": "format-ward-python-kit.zip",
 -            "sha256": "fb66a17aff9fb3c7bc053444e83d5826a628a3f55ae1427d785379266a159728"
-+            "sha256": "174966dafe4cb6cf47ba4a62f29f73ba4dda58c22dc244dec9c306263852633a"
++            "sha256": "9807bb17fc74bcefc9233b362170eb31025790e2bf40c7d450513ef1ed43572e"
            },
            {
              "path": "index.html",
 -            "sha256": "04d685c9a335566fc1718a297908d41bf8fba60f04bffbcc81981742b681c058"
-+            "sha256": "0cfcbd74c7f02a43ffc73a37b325308c3cfc2180a01e3a37ee2a056e8fbd9652"
++            "sha256": "e74446b2086eeb161017025c8807dd654e17653f571695b8bd2353e40964948e"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -6327,37 +7336,65 @@
+@@ -6190,37 +7609,65 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "CL3920",
++            "label": "Key Generation",
+             "doi": "10.1145/359168.359176",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL18622",
++            "label": "Key Generation, Round 1, Round 2, Aggregation & Verification, Nonce attack and binding consistency, Challenge",
+             "doi": "10.17487/RFC9591",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
+           {
+             "paperId": "CL264",
++            "label": "Round 1, Challenge",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2020/852",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "CL17487",
++            "label": "Round 2",
+             "doi": "10.1007/BF00196725",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-13"
+           },
++          {
++            "paperId": "EP2007-0264",
++            "label": "Who signed? Private versus accountable",
++            "doi": "10.1007/978-3-540-72540-4_13",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
++          {
++            "paperId": "EP2020-1057",
++            "label": "Nonce attack and binding consistency, Challenge",
++            "doi": "10.1145/3372297.3417236",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
++          {
++            "paperId": "EP2018-0417",
++            "label": "Nonce attack and binding consistency",
++            "doi": "10.1109/sp.2019.00050",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
+           {
+             "paperId": "CL2108",
++            "label": "Nonce attack and binding consistency",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2026/563",
+-            "crossrefCheckedOn": "2026-12-13"
++            "linkText": "Official source (no DOI)"
+           }
+         ],
+         "blocker": null
+@@ -6327,37 +7774,65 @@
        },
        "reading": {
          "state": "completed",
@@ -5064,7 +6333,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -6368,7 +7405,7 @@
+@@ -6368,7 +7843,7 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -5073,7 +6342,7 @@ index 5bcf2d0..27cf275 100644
          "assets": [
            {
              "path": "assets/dlog.worker-DbcEUJRe.js",
-@@ -6379,32 +7416,32 @@
+@@ -6379,32 +7854,32 @@
              "sha256": "0849c1ed058c8fb34fa308c83b6fb3f273d391f99b1c532536a3e7d5f1e5d7dc"
            },
            {
@@ -5118,7 +6387,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -6501,7 +7538,7 @@
+@@ -6501,7 +7976,7 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -5127,12 +6396,77 @@ index 5bcf2d0..27cf275 100644
          "assets": [
            {
              "path": "assets/index-B9x2hvp8.js",
-@@ -6626,43 +7663,43 @@
+@@ -6585,34 +8060,62 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "CL10120",
++            "label": "Acts 1 and 2 — the original construction",
++            "doi": "10.1007/bfb0052231",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
++          {
++            "paperId": "CL18637",
++            "label": "Baseline — lattice reduction",
++            "doi": "10.1007/bf01457454",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
+           {
+             "paperId": "CL14792",
++            "label": "Act 3 — Nguyen encryption break, Challenge",
+             "doi": "10.1007/3-540-48405-1_18",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+             "paperId": "CL15464",
++            "label": "Act 4 — signature leakage",
+             "doi": "10.1007/11761679_17",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+             "paperId": "EP2006-0387",
++            "label": "Act 4 — signature leakage",
+             "doi": null,
+             "officialUrl": "https://eprint.iacr.org/2006/387",
+-            "crossrefCheckedOn": "2026-12-14"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CL10320",
++            "label": "Act 4 — Gaussian signatures",
++            "doi": "10.1145/1374376.1374407",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
+           },
+           {
+             "paperId": "EP2018-0294",
++            "label": "Advanced reading — DRS",
+             "doi": "10.1007/s00145-020-09366-9",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+             "paperId": "CL9740",
++            "label": "Advanced reading — shared trapdoors",
+             "doi": "10.1007/978-3-642-38980-1_14",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+@@ -6626,43 +8129,43 @@
          "blocker": "Post-pass commits 73ef715 and 5a0e2db add original-paper dimension and basis-derived error-parameter claims after all five selected sources were consumed. Substitute the original GGH paper within the cap or defer that claim family."
        },
        "verifiedBuild": {
 -        "commit": "b9088576a74c4ee88f78a6fe7021a23a83debc72",
-+        "commit": "78f559a7c09d6833c9e15545d0117de1c45a87ea",
++        "commit": "6dc886c6117f5e4f0fbf5da6e11d2ffb779b41b5",
          "assets": [
            {
 -            "path": "assets/break2.worker-Dfjjw_cl.js",
@@ -5149,78 +6483,249 @@ index 5bcf2d0..27cf275 100644
            {
 -            "path": "assets/index-BAoFZi68.css",
 -            "sha256": "eb8769c1fe2f56dc2c4603f344b69a2352686aede6d23818a9a1ef5952166210"
-+            "path": "assets/index-0eCI4SOo.js",
-+            "sha256": "cd656d18e19a88de3293cf8f0d59c1734ae02e2dce3b3589a276a988112e5768"
++            "path": "assets/index-BaOTvYmo.js",
++            "sha256": "4fa1fd06603d351adae31ffc210592751d3ebf7b8a8ccf1c84f8267d485c71b5"
            },
            {
 -            "path": "assets/index-D8cxUGKu.js",
 -            "sha256": "a20680ccaae273d8daf80264af043b167ece67e7bda34dfdb046acda65f9d959"
-+            "path": "assets/index-0eCI4SOo.js.map",
-+            "sha256": "85c69dbac5f6acd91f1d0f7d1cc164967015331f6db66d385ef4e3b13c1e1471"
++            "path": "assets/index-BaOTvYmo.js.map",
++            "sha256": "6ca07f1db4a7730dc1781946f8249f75addcfb0313fdfd7ba1e503fb2607d98a"
            },
            {
 -            "path": "assets/index-D8cxUGKu.js.map",
 -            "sha256": "e411da9047fbc3dc7483f0a433c0b5ee5c5f61911e29b2c56505dc4f749b9fda"
-+            "path": "assets/index-BAoFZi68.css",
-+            "sha256": "eb8769c1fe2f56dc2c4603f344b69a2352686aede6d23818a9a1ef5952166210"
++            "path": "assets/index-D5Zsi8HG.css",
++            "sha256": "9a53bf42126f4eed02906ccadf88781f62153440d194dc43fc442a1727fa9b92"
            },
            {
 -            "path": "assets/runtime-DlK6S_C4.js",
 -            "sha256": "da0439385cd589b527a9bfbcc31c013975b2a6c655662cfe21a8157be3d075a9"
-+            "path": "assets/runtime-AV1f3Hf_.js",
-+            "sha256": "4a1bc4332f110945f2aa49ebcb405ef29c71d07eb34f10a8ab87de347435ecd0"
++            "path": "assets/runtime-BygLMxvv.js",
++            "sha256": "3d3eb74d2e1fa4a0b90b80eb57211cc69dcc69aade24a975edc26f1ac695d47f"
            },
            {
 -            "path": "assets/runtime-DlK6S_C4.js.map",
 -            "sha256": "3a9fca60f0c220013eacda1d09744ab368af5d5dc716ee0d1007e39e2460ac69"
-+            "path": "assets/runtime-AV1f3Hf_.js.map",
-+            "sha256": "1ae67a3954a1fbff130d21c150141845046800780ca61c27e2a55b20baf22185"
++            "path": "assets/runtime-BygLMxvv.js.map",
++            "sha256": "18057112b91c17da4663753cec6d1e0264845433a87ec5fce7bd4040502a4f02"
            },
            {
              "path": "ggh-trapdoor-python-kit.zip",
 -            "sha256": "52c5c249be64aabd5d02d7e9f543160477c3b15b191614a0d80abed85514b979"
-+            "sha256": "928283225f191b8c7822bde98e2a0195f4f5aa9e1eedaeb04bdb76d0218a7404"
++            "sha256": "d1d2060ccd6a86cb4233d4830c3720aafcb81321cc6f8b941fe6a6e56945de80"
            },
            {
              "path": "index.html",
 -            "sha256": "2da867d54c82395ebde3072423348db00d71055571ba1da42f4561ce5f820992"
-+            "sha256": "1e00b8e6cf9027e8e6b48f6796c62f142c46a0a5b85129e3f03403aea5e0aa0b"
++            "sha256": "dd37ffa9ec0d0be9c49ca301f109022031d1fe5b9baf9adc3c8fc83accfc6d37"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -6759,7 +7796,7 @@
+@@ -6718,37 +8221,65 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "CL13019",
++            "label": "Repository and object graph",
+             "doi": "10.1145/3196494.3196523",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+             "paperId": "GIT-HASH-TRANSITION",
++            "label": "Repository and object graph",
+             "doi": null,
+             "officialUrl": "https://git-scm.com/docs/hash-function-transition",
+-            "crossrefCheckedOn": "2026-12-14"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CL228",
++            "label": "SHA-1 collision attack",
++            "doi": "10.1007/978-3-319-63688-7_19",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
++          {
++            "paperId": "DOI:10.14722/ndss.2019.23418",
++            "label": "Secret leakage in public repositories",
++            "doi": "10.14722/ndss.2019.23418",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
+           },
+           {
+             "paperId": "CL17626",
++            "label": "HEAD scan versus history walk",
+             "doi": "10.1109/SP61157.2025.00009",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
++          {
++            "paperId": "CL18624",
++            "label": "Shannon entropy, the original definition",
++            "doi": "10.1002/j.1538-7305.1948.tb01338.x",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
+           {
+             "paperId": "CL21805",
++            "label": "Challenge",
+             "doi": null,
+             "officialUrl": "https://www.usenix.org/conference/usenixsecurity23/presentation/krause",
+-            "crossrefCheckedOn": "2026-12-14"
++            "linkText": "Official source (no DOI)"
+           },
+           {
+             "paperId": "GITHUB-SENSITIVE-DATA",
++            "label": "Delete versus revoke",
+             "doi": null,
+             "officialUrl": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+-            "crossrefCheckedOn": "2026-12-14"
++            "linkText": "Official source (no DOI)"
+           }
+         ],
+         "blocker": null
+@@ -6759,35 +8290,35 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "1fe6ef2a12a8b3a66aee61d00c701fb4488a4f6d",
-+        "commit": "3b5655c1b3e8331f5e3ab0db8bf67c84d451dce8",
++        "commit": "c0147ee432ef3b15bf02fbd1abaaddbb6e1d9b8c",
          "assets": [
            {
-             "path": "assets/index--jJ5-NG-.css",
-@@ -6884,35 +7921,35 @@
+-            "path": "assets/index--jJ5-NG-.css",
+-            "sha256": "7d268cc117ec45174999daa119560879db3b427cfbc907616fbc611436bbafd7"
++            "path": "assets/index-COTDItQI.js",
++            "sha256": "cd4c19b323c77ae7185b6a1cae7caef0b7e041b7c5270df4e78c68b7624d7412"
+           },
+           {
+-            "path": "assets/index-DNTQlNiu.js",
+-            "sha256": "eef1828bd78ba7a2274a07f1f0725c6322796bbc81bd19bb72ec06d4757ca614"
++            "path": "assets/index-COTDItQI.js.map",
++            "sha256": "ecf7f49a31a3ff9f0f4a7d46ac269c2a8bb705fa68a711632296189e4d1c46a4"
+           },
+           {
+-            "path": "assets/index-DNTQlNiu.js.map",
+-            "sha256": "75372a0521feefc1dbed523c37e884da9855df4850c371037dbec9939074d36a"
++            "path": "assets/index-R9XXxPA0.css",
++            "sha256": "9892463e6f81b846821cd3d479a2e25f2c7cade074baf077d09a3925cf055055"
+           },
+           {
+-            "path": "assets/runtime-Dexn8nJ4.js",
+-            "sha256": "1f006176d9df4e4dc5aab61961734db9aa3e15d611a1389f17a43d8d37d023b0"
++            "path": "assets/runtime-D4PHaa5A.js",
++            "sha256": "254f8072a4220cbd8debe636bf0fd3523c9eb1ac112542f8666297c2c09de3d2"
+           },
+           {
+-            "path": "assets/runtime-Dexn8nJ4.js.map",
+-            "sha256": "96a2e067d3fd94cbea32a681687d1e4b92645ee328e71c07f0dfdad39949a40e"
++            "path": "assets/runtime-D4PHaa5A.js.map",
++            "sha256": "9a446ab6249aa21d7dda8feb989b35e1dc1d1ce5617b94363e0e141b2be9c593"
+           },
+           {
+             "path": "ghost-commit-python-kit.zip",
+-            "sha256": "c8e2630ec54c8e351a12d21e018f5c47b68b799d425fcbb42e3514c6a83319b1"
++            "sha256": "7995fe2c1740c8497e6ef9771867bf2518ec5b9f180ab341b6b62e9f9e5cbb05"
+           },
+           {
+             "path": "index.html",
+-            "sha256": "8916ed204981d1f0b012e9295f8bf488640294ce5897cfdce29042fe7d8cd304"
++            "sha256": "837629d38b844ce71b35c99c4a77e9423f62b2070c0fa2635999405a8459bf6d"
+           },
+           {
+             "path": "pyodide/pyodide-lock.json",
+@@ -6843,34 +8374,55 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
++          {
++            "paperId": "CM885",
++            "label": "Act 2 — the original construction",
++            "doi": "10.1007/3-540-36492-7_17",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
+           {
+             "paperId": "EP2013-0104",
++            "label": "Act 2 — Chow-style tables",
+             "doi": "10.1007/978-3-642-30904-5_9",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+             "paperId": "EP2015-0753",
++            "label": "Act 4 — differential computation analysis",
+             "doi": "10.1007/978-3-662-53140-2_11",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+             "paperId": "EP2018-0301",
++            "label": "Challenge",
+             "doi": "10.1007/978-3-319-93387-0_6",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+-            "paperId": "CL885",
+-            "doi": null,
+-            "officialUrl": "https://eprint.iacr.org/2013/455",
+-            "crossrefCheckedOn": "2026-12-14"
++            "paperId": "CL29716",
++            "label": "Act 6 — BGE step A1",
++            "doi": "10.1007/978-3-540-30564-4_16",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
++          {
++            "paperId": "CL20823",
++            "label": "Act 6 — algebraic table attack",
++            "doi": "10.1007/978-3-662-43414-7_14",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
+           },
+           {
+             "paperId": "CL1752",
++            "label": "Act 7 — attack boundary",
+             "doi": "10.13154/tches.v2019.i2.225-255",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+@@ -6884,35 +8436,35 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "e9124c0758e4947ae1c0b45f3a4f41d6773dbb72",
-+        "commit": "bcf8d84858dd09586bdb91a524cd8865dc675622",
++        "commit": "7b8e883065b293d3e029bd3f0a85b6991f722b68",
          "assets": [
            {
 -            "path": "assets/index-Dya50dib.css",
 -            "sha256": "9248c0b5a0968860374922c7d148c1ccb87ef39274fb3dbc4cbcdfbe308bbac6"
-+            "path": "assets/index-D7Gh1PE1.js",
-+            "sha256": "94d57755c0f67d904935c7d75b256fe3f4dc390f455c6fa9f9dfe0e2e54760d8"
++            "path": "assets/index-BUdauxMQ.js",
++            "sha256": "4a0cd52309f739407372625f94ad0cb8a834aa71a45c73c9413ec1ba6926a230"
            },
            {
 -            "path": "assets/index-_g_us1Dy.js",
 -            "sha256": "8dcbabcfc3a7a2ea72d770a3321ec12e19cac7a1580fff144bc993f77bfbb0ba"
-+            "path": "assets/index-D7Gh1PE1.js.map",
-+            "sha256": "028bdae66f6568118722596a855c3d19bd6e38f4d483084df3c67cc452ae5b1e"
++            "path": "assets/index-BUdauxMQ.js.map",
++            "sha256": "12842ae725f850199ebf60732060f624efe96cdfdb68592681a8ecda4b8bb776"
            },
            {
 -            "path": "assets/index-_g_us1Dy.js.map",
 -            "sha256": "cb73af1529a8d749226fa03d656f4616bc493c26a0047b443aa568ce1eb3d035"
-+            "path": "assets/index-Dya50dib.css",
-+            "sha256": "9248c0b5a0968860374922c7d148c1ccb87ef39274fb3dbc4cbcdfbe308bbac6"
++            "path": "assets/index-DHJNsOa8.css",
++            "sha256": "88b6fb79be2ee9df9ed4cf0d381de21155b9d09f1fb529ed95cd58478631939c"
            },
            {
 -            "path": "assets/lab.worker-X5K_WL1D.js",
@@ -5237,121 +6742,263 @@ index 5bcf2d0..27cf275 100644
            {
 -            "path": "assets/runtime-EfIo-3Q7.js",
 -            "sha256": "a49f5ee6b12d2f3c8f3cc958581e38a4726c4a935819688e4de01e6df02a1960"
-+            "path": "assets/runtime-eHCfqGmy.js",
-+            "sha256": "c3d4ec7de8b6c78645a915d18c6ba6c9d3e8e1ffb522c4dc2a3bb4dcb2c89791"
++            "path": "assets/runtime-BcRZdX_y.js",
++            "sha256": "ff6d632214973f5bd50a7535364198e8c5ce5cd8803a4598a28e99002f52c827"
            },
            {
 -            "path": "assets/runtime-EfIo-3Q7.js.map",
 -            "sha256": "7da533ea1ca480b726c10226b2277c07971f48b3dd79452190223c43d6587aa9"
-+            "path": "assets/runtime-eHCfqGmy.js.map",
-+            "sha256": "534a76bfe4de828d71a1a2a242082d610cae347ed266077ceec5bad06e251abd"
++            "path": "assets/runtime-BcRZdX_y.js.map",
++            "sha256": "5ae2c84eac09699edc5dffd9b4169714f920db2b2f87843e7f5ac8b11dd3a2de"
            },
            {
              "path": "glass-box-python-kit.zip",
-@@ -6920,7 +7957,7 @@
+@@ -6920,7 +8472,7 @@
            },
            {
              "path": "index.html",
 -            "sha256": "97993189fb252d86329043a15c4f5dacaa64b4194f0f13f2b70e09f4b476a84f"
-+            "sha256": "9d39d786e9f498f2620c397e9b74e34aec3f025ea31bbae2f41c01dd41b8c5b4"
++            "sha256": "387c2bfc158a77b156927d8c118dca31f1105c0a2fb9e7befaa4fa4eb92f52fd"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -7017,27 +8054,27 @@
+@@ -6976,37 +8528,58 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "W3C-WEBCRYPTO",
++            "label": "Step 1 — browser randomness",
+             "doi": null,
+             "officialUrl": "https://www.w3.org/TR/WebCryptoAPI/",
+-            "crossrefCheckedOn": "2026-12-14"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CL31212",
++            "label": "Step 2 — outputs that look alike",
++            "doi": "10.1137/0213053",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
+           },
+           {
+             "paperId": "CL002",
++            "label": "Step 2 — outputs that look alike",
+             "doi": "10.46586/tosc.v2017.i1.506-544",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+-            "paperId": "CL001",
+-            "doi": "10.46586/tosc.v2017.i3.151-168",
++            "paperId": "CL13335",
++            "label": "Step 3 — seed recovery",
++            "doi": "10.1007/3-540-69710-1_12",
+             "officialUrl": null,
+-            "crossrefCheckedOn": "2026-12-14"
++            "openAlexCheckedOn": "2026-12-23"
+           },
+           {
+             "paperId": "CL003",
++            "label": "Step 3 — seed recovery, Challenge",
+             "doi": "10.46586/tosc.v2020.i3.175-196",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
+           },
+           {
+             "paperId": "CL18605",
++            "label": "Step 3 — seed recovery, Challenge, Published-vector self-check",
+             "doi": "10.17487/RFC8439",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-14"
++          },
++          {
++            "paperId": "CL21380",
++            "label": "Recap — where this has really happened",
++            "doi": "10.1145/1644893.1644896",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
+           }
+         ],
+         "blocker": null
+@@ -7017,27 +8590,27 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "c2e040d1ca2bfb03fb94c1040cb3869890649278",
-+        "commit": "b00c65f59759969bfe79e7d1a9210dfd920f5818",
++        "commit": "ffa1b27b4cc776c55bd581a9710ded13a657c194",
          "assets": [
            {
 -            "path": "assets/index-2IZwpwVi.js",
 -            "sha256": "bbedb9613633fe34479b1371ee3dda54ced1eb51da6525ae06fa8d5f24a48ec5"
-+            "path": "assets/index-Bfr0aYbx.css",
-+            "sha256": "3946832a96835d50b37ec552800dba8959c0b9e77ca25e6e4983bef59400bf48"
++            "path": "assets/index-DmQtjaJU.css",
++            "sha256": "476eb01b1c20bc9e688e0da08a325f11fe38cf5416e2de5a026ecdfef2bac571"
            },
            {
 -            "path": "assets/index-2IZwpwVi.js.map",
 -            "sha256": "bef1508fcb726c8b8ab1e436a84aecf39300a9724d1f7d1c60a54f07aa8f7f75"
-+            "path": "assets/index-mB9Ninp2.js",
-+            "sha256": "6014a1b81344815292918f9354c216bfd2033c7c24654f7f479dee3c6f3f4da9"
++            "path": "assets/index-_DmFZLQz.js",
++            "sha256": "a4884654e68926f5fc98a5cb146466bf8ca976f10230e790d3dd8d535d1df703"
            },
            {
 -            "path": "assets/index-Bfr0aYbx.css",
 -            "sha256": "3946832a96835d50b37ec552800dba8959c0b9e77ca25e6e4983bef59400bf48"
-+            "path": "assets/index-mB9Ninp2.js.map",
-+            "sha256": "81a87d6f3d13fc1a2164ae775e61e90a28425c12110f53b448d6bdbe7b8e9b3e"
++            "path": "assets/index-_DmFZLQz.js.map",
++            "sha256": "0aa3e601531c15e918ac0c003a7734984998b4109ae1841db705c290f597eee7"
            },
            {
 -            "path": "assets/runtime-BXo-0A77.js",
 -            "sha256": "f7d5652b0d0a531c9c5a125f290bcdd223344014d369065ca24db344a3442597"
-+            "path": "assets/runtime-fAxSk-ur.js",
-+            "sha256": "62311078e16e8cb03aee11117bfdf00edb540edc592a196dcc99504e53c03b7f"
++            "path": "assets/runtime-BEosIziJ.js",
++            "sha256": "01acc4db228522dec1073a63bd52b000c6aadc5bb67588461dfff2bbeb5ef823"
            },
            {
 -            "path": "assets/runtime-BXo-0A77.js.map",
 -            "sha256": "7e6a9cb7ce3d1b2d55f5e962fc8d9acb40565600a50b18fd81c741e6c6fb2b6b"
-+            "path": "assets/runtime-fAxSk-ur.js.map",
-+            "sha256": "a6cf8069a504ecf252b1cc4df3f00ec112b7c1ad64ae45b4ec43f1ffd57b9b04"
++            "path": "assets/runtime-BEosIziJ.js.map",
++            "sha256": "99549f4c0fe616d520bd8511eb3e5dc1d72bc8505f1f1146777a3837d17d61c7"
            },
            {
              "path": "good-randomness-python-kit.zip",
-@@ -7045,7 +8082,7 @@
+@@ -7045,7 +8618,7 @@
            },
            {
              "path": "index.html",
 -            "sha256": "11056a2a50d56efba8eb11082d184c5f4a9ceed35be283cc56249db81d1c6913"
-+            "sha256": "e70a92b74f802734f616818e4dbbb05282b8d6ff4622e57df532bb85c2ee9fe4"
++            "sha256": "aba4a230f4f9fd0959dbfd96fad0bb076a3253e6fe6d4c5041987ac758f6a6e8"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -7174,27 +8211,27 @@
+@@ -7133,37 +8706,72 @@
+       },
+       "reading": {
+         "state": "completed",
+-        "sectionSelector": "#lecture-reading",
++        "format": "page-standard",
++        "sectionSelector": "#further-reading",
++        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+         "papers": [
+           {
+             "paperId": "CL18621",
++            "label": "Start here — what is a hash?, Section C — construction comparison",
+             "doi": "10.6028/NIST.FIPS.180-4",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-16"
+           },
+           {
+             "paperId": "CL11472",
++            "label": "Section A — hash comparison",
+             "doi": "10.6028/NIST.FIPS.202",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-16"
+           },
+           {
+             "paperId": "CL1410",
++            "label": "Section A — hash comparison",
+             "doi": "10.46586/tosc.v2026.i1.31-75",
+             "officialUrl": null,
+             "crossrefCheckedOn": "2026-12-16"
+           },
+           {
+             "paperId": "C2SP-BLAKE3",
++            "label": "Section A — hash comparison",
+             "doi": null,
+             "officialUrl": "https://c2sp.org/BLAKE3",
+-            "crossrefCheckedOn": "2026-12-16"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "CL10149",
++            "label": "Section A — MD5 collision attack",
++            "doi": "10.1007/11426639_2",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
++          {
++            "paperId": "CL14681",
++            "label": "Sections C and D — the Merkle–Damgård design",
++            "doi": "10.1007/0-387-34805-0_39",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
++          },
++          {
++            "paperId": "EP2002-0066",
++            "label": "Section D and Challenge — block-cipher compression functions",
++            "doi": "10.1007/3-540-45708-9_21",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
+           },
+           {
+             "paperId": "CL30693",
++            "label": "Section D — a hash from a block cipher, Challenge",
+             "doi": null,
+             "officialUrl": "https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223",
+-            "crossrefCheckedOn": "2026-12-16"
++            "linkText": "Official source (no DOI)"
++          },
++          {
++            "paperId": "EP2004-0304",
++            "label": "Section D — fixed points and second preimages",
++            "doi": "10.1007/11426639_28",
++            "officialUrl": null,
++            "openAlexCheckedOn": "2026-12-23"
+           }
+         ],
+         "blocker": null
+@@ -7174,27 +8782,27 @@
          "blocker": null
        },
        "verifiedBuild": {
 -        "commit": "71a2c1fefda7f38e1c246cdeb3028b4ac930c7ad",
-+        "commit": "fe849ef51374470a3bc32ebdc86f47967a731095",
++        "commit": "f609bd77561dd36ff4b73757adca951773676ea8",
          "assets": [
            {
-             "path": "assets/index-28t-g5K-.css",
-             "sha256": "5f29fd6e40c0684a9b342f78ad325aa22d8485d2abe1c20de401a1ecadf0c3ab"
+-            "path": "assets/index-28t-g5K-.css",
+-            "sha256": "5f29fd6e40c0684a9b342f78ad325aa22d8485d2abe1c20de401a1ecadf0c3ab"
++            "path": "assets/index-COX_SIp5.css",
++            "sha256": "6514c1feccaac17ac538d446d5fa2d58adf356e42ea05002da4273614e2ae34b"
            },
            {
 -            "path": "assets/index-G1sjinqv.js",
 -            "sha256": "397bc20a2a3d70c5761266c77fe7791d860d4be5c0e93e7b92139f021b7118ac"
-+            "path": "assets/index-D5zY0Cof.js",
-+            "sha256": "a4f53dde00fb6df67a6226074ec464481f9c944bb274a303bf67708612ed5f4d"
++            "path": "assets/index-mo-x7v1q.js",
++            "sha256": "0b582eeade7d13f8bfa2291f81cee10681cb21827b25063dadf983635661384c"
            },
            {
 -            "path": "assets/index-G1sjinqv.js.map",
 -            "sha256": "d3d37a765f9793121208e85c38b71602d8a2f372d4e0678a27d3914de7316ec0"
-+            "path": "assets/index-D5zY0Cof.js.map",
-+            "sha256": "1df17818bf37f3787a5e6a1cb58d022832e355b388c02a148ffc2d1221e8416c"
++            "path": "assets/index-mo-x7v1q.js.map",
++            "sha256": "a59a9e21dcb44aa039ece550f3056c752454039d57b5dcc26664eb35db43168e"
            },
            {
 -            "path": "assets/runtime-Cacfdvjt.js",
 -            "sha256": "7999451a3c2e31ba07fed8daf8439fb26ffdc207eebcf17e987686f31c2de7e5"
-+            "path": "assets/runtime-Dw03ddxv.js",
-+            "sha256": "c4a99b065448f48850af77ed91fffc737dae96a69df7cacaa1ee6e9b2c8b8671"
++            "path": "assets/runtime-CML2gyMx.js",
++            "sha256": "d2f3aa27fb616b8727a69d50536a497b316b4af452ca3481267aaa0f2fb905e7"
            },
            {
 -            "path": "assets/runtime-Cacfdvjt.js.map",
 -            "sha256": "6cf1e876d50f591ced6ef8fb67ef3fc83b132ff3bb0230f29e9fb466d65a0de3"
-+            "path": "assets/runtime-Dw03ddxv.js.map",
-+            "sha256": "e3505ba772b2fe520fd299feea8e2c73d0f378640ea5196bf66aea7b6d60ba5f"
++            "path": "assets/runtime-CML2gyMx.js.map",
++            "sha256": "d78dd0403c45b8de54c0d5217e385de658cd09ac659daf1b279dbfd0b7b92520"
            },
            {
              "path": "hash-zoo-python-kit.zip",
-@@ -7202,7 +8239,7 @@
+@@ -7202,7 +8810,7 @@
            },
            {
              "path": "index.html",
 -            "sha256": "2166a62727502074da512a1ba40512e50f5c13399cdd5b742f8c0269205b80e6"
-+            "sha256": "2d19518ed11093417cd0d57ea27288b0259c14e00870f75fef8f2977b14eb3a5"
++            "sha256": "d43e092dd4ddf6187844932fdd44918a181216cf04bd9caa08739787493215c6"
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -7258,34 +8295,55 @@
+@@ -7258,34 +8866,55 @@
        },
        "reading": {
          "state": "completed",
@@ -5408,7 +7055,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.1145/2891411",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-14"
-@@ -7299,35 +8357,35 @@
+@@ -7299,35 +8928,35 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -5459,7 +7106,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "honey-encryption-python-kit.zip",
-@@ -7335,7 +8393,7 @@
+@@ -7335,7 +8964,7 @@
            },
            {
              "path": "index.html",
@@ -5468,7 +7115,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -7391,34 +8449,55 @@
+@@ -7391,34 +9020,55 @@
        },
        "reading": {
          "state": "completed",
@@ -5526,7 +7173,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.1007/3-540-46035-7_6",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-14"
-@@ -7432,27 +8511,27 @@
+@@ -7432,27 +9082,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -5565,7 +7212,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "hpke-envelope-python-kit.zip",
-@@ -7460,7 +8539,7 @@
+@@ -7460,7 +9110,7 @@
            },
            {
              "path": "index.html",
@@ -5574,7 +7221,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -7513,34 +8592,55 @@
+@@ -7513,34 +9163,55 @@
        },
        "reading": {
          "state": "completed",
@@ -5633,7 +7280,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.1007/978-3-032-35398-6_8",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-14"
-@@ -7554,19 +8654,19 @@
+@@ -7554,19 +9225,19 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -5660,7 +7307,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "favicon.svg",
-@@ -7574,11 +8674,11 @@
+@@ -7574,11 +9245,11 @@
            },
            {
              "path": "hqc-timing-python-kit.zip",
@@ -5674,7 +7321,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -8146,37 +9246,72 @@
+@@ -8146,37 +9817,72 @@
        },
        "reading": {
          "state": "completed",
@@ -5748,7 +7395,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -8187,27 +9322,27 @@
+@@ -8187,27 +9893,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -5787,7 +7434,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "assets/worksheets-C6ofOUkR.css",
-@@ -8215,7 +9350,7 @@
+@@ -8215,7 +9921,7 @@
            },
            {
              "path": "index.html",
@@ -5796,7 +7443,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "mac-race-python-kit.zip",
-@@ -8243,11 +9378,11 @@
+@@ -8243,11 +9949,11 @@
            },
            {
              "path": "worksheets/index.html",
@@ -5810,7 +7457,7 @@ index 5bcf2d0..27cf275 100644
            }
          ]
        },
-@@ -8603,58 +9738,97 @@
+@@ -8603,58 +10309,97 @@
        },
        "reading": {
          "state": "completed",
@@ -5911,7 +7558,7 @@ index 5bcf2d0..27cf275 100644
              "doi": "10.17487/rfc8452",
              "officialUrl": null,
              "crossrefCheckedOn": "2026-12-11"
-@@ -8668,27 +9842,27 @@
+@@ -8668,27 +10413,27 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -5948,7 +7595,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -10024,49 +11198,86 @@
+@@ -10024,49 +11769,86 @@
        },
        "reading": {
          "state": "completed",
@@ -6039,7 +7686,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -10077,27 +11288,23 @@
+@@ -10077,27 +11859,23 @@
          "blocker": null
        },
        "verifiedBuild": {
@@ -6075,7 +7722,7 @@ index 5bcf2d0..27cf275 100644
            },
            {
              "path": "pyodide/pyodide-lock.json",
-@@ -10118,6 +11325,10 @@
+@@ -10118,6 +11896,10 @@
            {
              "path": "pyodide/python_stdlib.zip",
              "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
@@ -6086,7 +7733,7 @@ index 5bcf2d0..27cf275 100644
            }
          ]
        },
-@@ -10761,67 +11972,93 @@
+@@ -10761,67 +12543,93 @@
        },
        "reading": {
          "state": "completed",
@@ -6184,7 +7831,7 @@ index 5bcf2d0..27cf275 100644
            }
          ],
          "blocker": null
-@@ -10832,23 +12069,23 @@
+@@ -10832,23 +12640,23 @@
          "blocker": null
        },
        "verifiedBuild": {

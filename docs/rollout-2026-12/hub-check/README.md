@@ -1,4 +1,4 @@
-# Hub check for the new Further reading section (prepared 2026-12-23, not applied yet)
+# Hub check for the new Further reading section (refreshed 2026-12-24, not applied yet)
 
 `hub-check.patch` brings `tools/challenge-check.js`, its tests, its manifest and `docs/challenge-check.md` into line with
 the shared page layout. It is a patch and not a commit on main because the change is only complete with a fresh live
@@ -6,13 +6,24 @@ report: `docs/challenge-verification.json` is tied to the exact checker and mani
 fails in CI when they differ. The report needs a real browser that can open the live labs, which the session that wrote
 this did not have.
 
-What was checked without a browser: the checker's own tests (77 pass, 4 of them new), the whole manifest against the map
-and all 48 earlier manifests (no errors), and the new reading rule run on the built `index.html` of the 39 labs that use
-the new section. 27 pass as built; the other 12 draw `<main>` or the section with scripts, so only the live run can tell.
-The page files were hashed from a clean build of each lab's main branch. Rebuilding 8 labs at commits that were already
-pinned gave the pinned hashes, except `shadow_vault_crypto_bg.wasm` in Shadow Vault. That pin is left as it was, and the
-handover says the live site serves the rebuilt file, so expect that lab to fail until the owner's WASM decision is made.
-Frost Threshold was not rebuilt (it needs its WASM build) and is still at its pinned commit.
+The patch now covers every lab on the new layout: the 39 of the first round and 20 of the 22 of the second. Two are still
+on their old reading section, at the pins of their live pages: Garbled Gate and Feistel Forge. Their new pages wait for the
+owner's yes. When they are published, rebuild them, pin the new commits and move their `reading` entry to
+`page-standard`, as in the other labs.
+
+What was checked without a browser: `tests/challenge-check.test.cjs` (56 tests, all pass) and the page selectors of each
+lab against its new page (Covert Channel Studio's hero is now `.cl-hero`). The page files were hashed from a clean build
+of each lab's main branch, and each of those commits is live.
+
+Two things to know before the run:
+
+- **Frost Threshold** has its new reading entry but its old pins. Its build needs `wasm-pack`, which the machine that made
+  this patch does not have. Its live page is at faf3d36: build that commit with `npm run wasm` first, compare the files
+  with the live ones, and pin them.
+- **Proxy:** where outside traffic goes through an HTTPS proxy, set `CRYPTO_LAB_BROWSER_PROXY` to that proxy's address.
+  Without it the check's browser cannot open the live labs.
+
+Shadow Vault's WASM file is settled: the lab's main branch holds the file that the live page serves (9d53278).
 
 To finish, from a full checkout of this repository on main:
 

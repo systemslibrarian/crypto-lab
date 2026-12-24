@@ -124,6 +124,7 @@ Recover the key, plaintext or secret named in the task.
 - [Honey Encryption](https://systemslibrarian.github.io/crypto-lab-honey-encryption/#challenge) Intermediate
 - [HQC Timing](https://systemslibrarian.github.io/crypto-lab-hqc-timing/#challenge) Advanced
 - [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/#challenge) Beginner
+- [Predicate Gate](https://systemslibrarian.github.io/crypto-lab-predicate-gate/#challenge) Advanced
 
 ### Predict
 
@@ -132,6 +133,7 @@ Make a prediction, run the experiment and explain the result.
 - [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/#challenge) Advanced
 - [DKG Gate](https://systemslibrarian.github.io/crypto-lab-dkg-gate/#challenge) Advanced
 - [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/#challenge) Advanced
+- [Next Number](https://systemslibrarian.github.io/crypto-lab-next-number/#challenge) Advanced
 
 ### Build
 
@@ -140,6 +142,7 @@ Construct an input that meets the task’s stated condition.
 - [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/#challenge) Advanced
 - [Bitcoin Wallet](https://systemslibrarian.github.io/crypto-lab-bitcoin-wallet/#challenge) Intermediate
 - [Salamander](https://systemslibrarian.github.io/crypto-lab-salamander/#challenge) Advanced
+- [Circuit Gate](https://systemslibrarian.github.io/crypto-lab-circuit-gate/#challenge) Advanced
 
 ## Exercise set: security games from CIS 5371
 

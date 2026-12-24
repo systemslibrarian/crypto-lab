@@ -237,13 +237,21 @@ Baseline `cea6e42a970d310fd24e8a7f2f3b5596f49b862e`; reviewed implementation `24
 | SA-11 | Stronger stuck-at/combined leakage-and-fault results automatically invalidate the restricted MEM result; property-scope panel. | CL1091; doi:10.46586/tosc.v2025.i4.199-230; introduction and combined-model restrictions. | no-change | reason: the page says the models have different challenge/decryption, leakage and component assumptions and that passive and active results do not compose automatically. |
 | SA-12 | The partitioning-oracle note blurred a built attack with an implementation survey and omitted operational prerequisites; affected-AEAD panel and README. | EP2020-1491; official USENIX Security 2021 paper; introduction, candidate-set model, Shadowsocks study and OPAQUE discussion. | fixed | commit: 240a6a9a20220cda816bff606238b8ceb3cf54ac — the page now says the authors built the Shadowsocks attack but surveyed early nonconforming OPAQUE implementations, and that a manageable candidate set plus an observable acceptance signal are required. |
 
+<!-- accuracy-lab: next-number -->
 ## Next Number
 
-Source review only; Accuracy pass **BLOCKED** on the requested decision. Baseline `36dd23362a50e5f56f773ce4e9deff4442f983a4`.
+Accepted lab commit `da24fadbd1b35ad3a26b87a7688a90e0e5056566` (research baseline `36dd23362a50e5f56f773ce4e9deff4442f983a4`). The owner settled the Java question on 2026-12-24. The five selected sources were read in the source review (`docs/challenge-research/batches/legacy-implementations-1.md`), and the papers added on 2026-12-23 were read against the page in the library copies. Accuracy is **completed** with **3 fixed, 0 blocked and 5 no-change** findings.
 
-| Claim and location | Source | Evidence / disposition |
-|---|---|---|
-| Java two-output search is predicted to fail about once in65,000 games; worked prediction, worksheet and README | Oracle Java SE21 Random specification; independent integer recurrence/offset proof in the source-review packet | Decision requested from owner: state exact success for valid pairs of consecutive full nextInt outputs. For every nonzero hidden-state offset below65,536, the next-state circular separation is at least1,004,285,185, so two candidates cannot share both full outputs. Preserve generator/search/checker and vectors; retain existing20/20 unit and10/10 browser checks, and add the all-offset proof and independent adapter anchors. |
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| NN-01 | The page, worksheet and README said that the Java search fails about once in 65,000 games. | JAVA-SE21-RANDOM, official Java SE 21 specification of `Random`; independent proof over all 65,535 hidden-state differences. | fixed | commit: a503262f5e22fa53523e68d9cc2e22e02165d44f states that two full `nextInt()` outputs fit only one state (smallest gap 1,004,285,185), with the check as a unit test. Generator, search, checker and vectors are unchanged. |
+| NN-02 | Exhibit 2 said that the book gives 2^22 for nextDouble. | BONEH-SHOUP-0.6, §3.7.1, pp. 70–71. | fixed | commit: da24fadbd1b35ad3a26b87a7688a90e0e5056566 names Java’s Math.random, which is what the book describes. |
+| NN-03 | The Further reading note presented nextInt’s 16 hidden bits as a case of Boyar’s theorem. | CL17464, doi:10.1007/bf02252875, §2 and Theorem 5. | fixed | commit: da24fadbd1b35ad3a26b87a7688a90e0e5056566 says that 16 of 48 bits is more than the theorem covers, and that public constants make a plain search enough. |
+| NN-04 | The lattice exhibit’s 98.4375% and 96.875% bounds, and the next-bit game. | BONEH-SHOUP-0.6, Lemma 3.7, Attack Game 3.2, Theorems 3.4 and 3.6. | no-change | reason: the page applies the first bound to all multipliers and only the weaker one to its odd-only sample, and its game matches the book’s. |
+| NN-05 | Secret constants make a congruential generator safe. | CL35485, doi:10.1145/58562.59305, abstract, Theorem 2 and §3. | no-change | reason: the note says that the sequence is inferred without them, and that the toy Challenge’s rule is public anyway. |
+| NN-06 | Truncating outputs makes the generator safe; the lattice exhibit is the general attack. | CL11188, doi:10.1145/22145.22184, abstract and §3; CL003, doi:10.46586/tosc.v2020.i3.175-196, abstract and §6.2. | no-change | reason: the exhibit is scoped to the book’s 512-bit generator and two outputs, and shows a refusal when the candidate is not unique. |
+| NN-07 | Ordinary counts of ones and runs show that output is unpredictable. | CL30749, doi:10.1109/tdsc.2016.2537799, abstract and §2.1; NIST-SP800-22r1a, doi:10.6028/NIST.SP.800-22r1a, §2.3. | no-change | reason: Exhibit 5 makes the opposite point and says that its two counts are not the NIST tests. |
+| NN-08 | A half-win rate against ChaCha20 proves that it is secure. | CL31212, doi:10.1137/0213053, abstract; CL18605, doi:10.17487/RFC8439, §2.3 and §2.4.2. | no-change | reason: the page, worksheet and README limit the result to the tested programs; the control’s 96-bit nonce and 32-bit counter follow the RFC. |
 
 ## ECDSA Forge
 
@@ -957,3 +965,38 @@ Accepted source `be31f1992c6e75ce551aa660dcba99538e72e211`. Five sources were ch
 | HQC-03 | Rejection-sampling timing and variable-division/cache timing are the same leakage mechanism. | CL1894, doi:10.46586/tches.v2022.i3.223-263; CL1670, official USENIX Security 2024 paper. | no-change | reason: the live explanatory families remain distinct. |
 | HQC-04 | Standard error and standard deviation are interchangeable in the plotted evidence. | CL474, official ePrint 2013/298. | no-change | reason: person-authored upstream wording already labels standard error and preserves finite-sample/power caveats. |
 | HQC-05 | One successful synthetic run establishes a universal request count. | CL9637, CL1894 and CL1863. | no-change | reason: current prose scopes success to the chosen noise/model/compiler settings and the Challenge contract will report per-run queries and Wilson intervals. |
+
+<!-- accuracy-lab: predicate-gate -->
+## Predicate Gate
+
+Accepted lab commit `3ef576489930c6088b94ee19ae5770f4f84cea88`. The six papers the lab was built from were read in the library’s copies; the lab’s own record is `docs/accuracy-findings.md` in its repository. The papers added to Further reading on 2026-12-23 were chosen from their abstracts and carry no page claim. Accuracy is **completed** with **4 fixed, 0 blocked and 6 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| PG-01 | The comparison token’s direction: §3.1 introduces `x ≥ a`, while the token as constructed tests `x ≤ a`. | EP2006-0287, doi:10.1007/978-3-540-70936-7_29, §3.1 and §6, equations (4) and (5) (ePrint copy; the TCC version was not available). | no-change | reason: Exhibit 3 implements equation (4) as printed, labels the token `x ≤ a` everywhere and says how that differs from §3.1; named unit tests and a mutant pin the direction. |
+| PG-02 | The Challenge oracle answers “is x ≤ a?” and five answers identify one of 32 values. | EP2006-0287, §6; the lab’s contract note, `docs/accuracy-findings.md` finding 2. | no-change | reason: the oracle uses the token that the page teaches, and 5 = log2 32; range, exact value and consistency each have their own mutant. |
+| PG-03 | An all-wildcard pattern is an ordinary allowed pattern. | CL14930, doi:10.1007/978-3-319-70500-2_8, §5.1 (KeyGen, zero vector). | no-change | reason: that pattern compiles to the zero key vector, which matches every record; the page refuses it and says why. |
+| PG-04 | The inner-product scheme run here has a full proof in the paper. | CL14930, §5.1 and §5.3 to §5.5. | no-change | reason: the page and README say that §5.1 is a sketch and that the full theorem is for the general scheme. |
+| PG-05 | The AES-256-GCM wrapper and its match test inherit a theorem or CCA security. | CL14930, §5.1; RFC 5869, Appendix A. | no-change | reason: the honesty panel calls the wrapper an adaptation and claims neither. Nothing is hashed to a curve, so RFC 9380 vectors do not apply. |
+| PG-06 | Exhibit 1 said that ciphertext-policy ABE also ships the attributes beside its ciphertext. | EP2010-0543, doi:10.1007/978-3-642-19571-6_16, §3.1. | fixed | commit: 3ef576489930c6088b94ee19ae5770f4f84cea88 says this of key-policy ABE only; ciphertext-policy ABE ships the access policy. |
+| PG-07 | Exhibit 4 said that randomised mismatches can never cancel. | EP2007-0404, doi:10.1007/978-3-540-78967-3_9, §5.2. | fixed | commit: 3ef576489930c6088b94ee19ae5770f4f84cea88 says that they cancel only with negligible probability. |
+| PG-08 | The AND weight was described as something that might leak. | EP2007-0404, §5.4, footnote 2. | fixed | commit: 3ef576489930c6088b94ee19ae5770f4f84cea88 says that every holder of this lab’s key can read the weight. |
+| PG-09 | The lattice scheme’s Further reading note gave no limit on what is proved. | EP2011-0410, doi:10.1007/978-3-642-25385-0_2, §2.1 and Theorem 4.2. | fixed | commit: 3ef576489930c6088b94ee19ae5770f4f84cea88 adds that it is proved weakly attribute-hiding, in the selective model. |
+| PG-10 | The five encodings, and why a public-key token cannot hide its own question. | EP2007-0404, §5.1 to §5.5; EP2008-0536, doi:10.1007/978-3-642-00457-5_27, §1. | no-change | reason: the vectors, section numbers and the encrypt-and-test argument on the page match the papers. |
+
+<!-- accuracy-lab: circuit-gate -->
+## Circuit Gate
+
+Accepted lab commit `2e4e407b35250ebaaf52baa22cd733f0a350685d`. The five papers the lab was built from were read against the page; the lab’s own record is `docs/accuracy-findings.md` in its repository. The papers added to Further reading on 2026-12-23 were chosen from their abstracts and carry no page claim. Accuracy is **completed** with **3 fixed, 0 blocked and 6 no-change** findings.
+
+| Finding | Claim / location | Paper / section | Disposition | Resolution |
+| --- | --- | --- | --- | --- |
+| CG-01 | “SampleRight” in BGG+14’s Keygen looks like a mistake for SampleLeft. | CL635, doi:10.1007/978-3-642-55220-5_30, §4.4 and Lemma 2.8; CL15494, doi:10.1007/978-3-642-13190-5_28, §4.1 and §4.2. | no-change | reason: the two papers use opposite names for one operation; the page uses BGG+14’s and says so. |
+| CG-02 | Weighted sums are evaluated as in the paper. | CL635, §4.2, equations (6) and (7). | no-change | reason: weights are only −2, −1 and 1, so the lab scales directly; the page, code and honesty panel state the difference and the identity is exact. |
+| CG-03 | NOT and other constants belong to the paper’s gate family. | CL635, §4.2. | no-change | reason: they do not; the lab adds them as a public-key shift, says so, and a named test and mutant check both sides. |
+| CG-04 | Noise depends on depth alone. | CL635, equation (10), Lemmas 4.4 and 4.5. | no-change | reason: the depth exhibit shows that input order matters too, labels its numbers as measured, and states the budget for the worst case. |
+| CG-05 | The parameters give security. | CL635, Theorem 4.8; CL9906, doi:10.1007/978-3-642-29011-4_41, §5.2. | no-change | reason: the page and README call them toy values, tuned for a visible depth budget, with no security level. |
+| CG-06 | The key-size comparison comes from GVW13. | EP2013-0337, official ePrint 2013/337; CL635, §1. | no-change | reason: it is quoted from BGG+14 and labelled so; Further reading cites the ePrint version that was read and names both published versions. |
+| CG-07 | The page and README said that a sampler which always returns the same preimage leaks the trapdoor. | CL10320, doi:10.1145/1374376.1374407, §1.1.2, §6 and §7. | fixed | commit: 2e4e407b35250ebaaf52baa22cd733f0a350685d says that plain rounding with the trapdoor, as in GGH, leaks its shape; GPV08 themselves return one fixed key per identity. |
+| CG-08 | The GPV note said the sampler’s output does not depend on the basis. | CL10320, §1.1.1 and Theorem 4.1. | fixed | commit: 2e4e407b35250ebaaf52baa22cd733f0a350685d adds the two conditions: a wide enough Gaussian, and dependence on the length of the Gram-Schmidt vectors. |
+| CG-09 | Only floating point and small dimensions separate the sampler from the one in the proofs; the code cited MP12 §4.2. | CL9906, §4.1, §5.2, §5.4 and Theorem 5.5. | fixed | commit: 2e4e407b35250ebaaf52baa22cd733f0a350685d adds that the Gaussian widths are below what the proof asks for, and corrects the section to §4.1 and the condition on mbar. |

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "scope": {
     "denominator": 271,
-    "mapBlob": "9cb374b78c458d3b267bc163bb0a4df415359cfe",
+    "mapBlob": "ce3c5f400451ed8be180c0fc081195f161676b31",
     "baselineInventorySha256": "f7c662a80baa45e329739eeedfdefe7abf13571867b4bc7a7e68eda988d07f41"
   },
   "releasePolicy": {
@@ -931,19 +931,19 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "8ec739a62ae69eb7995d7e6ca845cd7b63f7dfc2",
+        "commit": "adaaf23fec64f36ad757c125767e59de9cd5fbdb",
         "assets": [
           {
             "path": "assets/index-D5Qfg4xg.css",
             "sha256": "11f427bc8176709d407ab82d4ce58c94b36a81964ef13b464ca69a6a2467d094"
           },
           {
-            "path": "assets/index-DzSEziUU.js",
-            "sha256": "5ddf90196e9f090c2e0d0f308d06b0790870a2c78489b82e373525f4ab49412f"
+            "path": "assets/index-SXawsnDO.js",
+            "sha256": "8879397251bfbedf8fc10aefe6b9d5e77770d117015364a233efd67207a692f2"
           },
           {
-            "path": "assets/runtime-ayO4kFx5.js",
-            "sha256": "fc1cb4765e90f6f107860a84adf7f58cdf11178e1f69b1050f12aff465e9cd53"
+            "path": "assets/runtime-BbzPiaG8.js",
+            "sha256": "b73e331d628282d9b4a008350cc63cc13fc3ee1431358b346bf3995699966af5"
           },
           {
             "path": "dp-noise-python-kit.zip",
@@ -951,7 +951,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "855442e731d07ad74d514afec702891aee9cb5efb05bf626182b89f4aad0598b"
+            "sha256": "68b26d42bf4fc941573590bddaad0e4f529e93ec42c7c567136ecf99610343ac"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -4756,23 +4756,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "ec98adfbb4742c7d98010f1b6e81223167f85fce",
+        "commit": "a198ebebae78c4d4b5862d74e6f7ca3734658b88",
         "assets": [
           {
-            "path": "assets/index-B3901hGo.js",
-            "sha256": "0e70e15604c40a45632f093df89ad288c1755617507fe87c309f1a345b310ccf"
+            "path": "assets/index-B4p5h2Kv.js",
+            "sha256": "73d5a41fcbb1106accb39ee2b5ac9d0a816068327e0e01e0488405a03e0c5e1a"
           },
           {
             "path": "assets/index-CGIGzFVe.css",
             "sha256": "d87ac5e961d01d4ce18c20030eb8a683d53d5834f3f85cee2bed5562b242f3d6"
           },
           {
-            "path": "assets/runtime-BDptUNHd.js",
-            "sha256": "80066ebe4f146583cf04fb13faadf4404281d0172100281cc6c7185d0f097a27"
+            "path": "assets/runtime-BM-3pysG.js",
+            "sha256": "2c7cb99f7283f22c0c9d6128c4b3305155d382518caac1875ab9fdcf792ecf5a"
           },
           {
-            "path": "assets/student-challenge-CSakKW-L.js",
-            "sha256": "e94e941f07c730b27e10ca4197db16df5799405938e72be2194588160f3c28c3"
+            "path": "assets/student-challenge-NYbjpg7W.js",
+            "sha256": "5162a896aad37df7f9d527366be7cb31c9a12fc993139d111e1af43f84ad1cf3"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -4784,7 +4784,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "facb87319a691481b613dd65a82d735b71c0ce846c3829fe6f31ae989ecf892a"
+            "sha256": "6cdb83e397b143bfef3896d58978854c3a90e45ed645acc29cd2cacaa4fabc89"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -4893,35 +4893,35 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "fdbcb2ac50eecc44844cf0fb24b5da172f26c9c5",
+        "commit": "5a9b5292b88d5fa1bf4a973f7e40ecbbea464a8e",
         "assets": [
           {
-            "path": "assets/index-BNak5qaB.js",
-            "sha256": "6dbe501fe99d993f1077c179000236766652c8358adaa85b558dd5b8da8c5f02"
+            "path": "assets/index-BcyFdV3L.js",
+            "sha256": "46caed65aba736caad4047b2ea32b1d7b6884de81037aad1d9342f101426500a"
           },
           {
-            "path": "assets/index-BNak5qaB.js.map",
-            "sha256": "0c2502c406dd3707570a7ac42eb1b70a2ccffffa970a8210cdf06c72f8000af1"
+            "path": "assets/index-BcyFdV3L.js.map",
+            "sha256": "20d4a684abdab9de813e973ae742a8297f7aa17e14b7ce1ff61791630ffe796c"
           },
           {
             "path": "assets/index-pNcVKOIr.css",
             "sha256": "032ed0505f8b5ca67c9c0f9405c182f15b587eb36fd419862cf0945474275ad9"
           },
           {
-            "path": "assets/runtime-J3Uraee7.js",
-            "sha256": "1278a29466c37c9c42415f0860ffa9172f938d1ed0f83aafdecbb9028a3f3fb9"
+            "path": "assets/runtime-C2os1lTi.js",
+            "sha256": "aab73e4867b837ea5a582db7335c4db543775a83090bab7c18e2a802370a5569"
           },
           {
-            "path": "assets/runtime-J3Uraee7.js.map",
-            "sha256": "7690e9b7ce5c0488c0792ca579901c7c815ac1e63dd14cff9fe4a0c1a0d2b8a2"
+            "path": "assets/runtime-C2os1lTi.js.map",
+            "sha256": "190547ae73ade60bcc0a415cec98cc0593924db04cb7b70bd7d41fb140644908"
           },
           {
-            "path": "assets/student-challenge-Dv-ZyVza.js",
-            "sha256": "deaca8502615d0babf2cf6e08456c6122c7f3b0896a2ff9bd16aae6bd9516153"
+            "path": "assets/student-challenge-SDVRtEMz.js",
+            "sha256": "e75c47960108c9e9455c865cbe949a6cc1db8050aff38467d5113d5662014a7a"
           },
           {
-            "path": "assets/student-challenge-Dv-ZyVza.js.map",
-            "sha256": "ebdb5f25907547e2efc710b095885895588985893577a1b0e73aee7c82da5635"
+            "path": "assets/student-challenge-SDVRtEMz.js.map",
+            "sha256": "ec600c595712039a4424ad8c03622af7bfa03a88023e53ef58848d60a3e0d7f4"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -4933,7 +4933,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "710c0e7ede458d3363ba42cca7e65e67a04251e95585b0d0e968850486b2c04a"
+            "sha256": "0b7013172e54f72dbda1c3ec5111b086a726ed2359ebf3b561aaa0d36e5dfb13"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -5782,23 +5782,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "66b9b3011b03f9d9e93080cbfda8f69e202b0807",
+        "commit": "cddbce12e17b30c319d3fc3aceabf5dc2406e171",
         "assets": [
           {
-            "path": "assets/index-BSw5Fp4x.js",
-            "sha256": "b0b240bd0ea5f30c28b49447aadf7030e343ad7edbcc4d2ba607c50ce7a12694"
+            "path": "assets/index-GaOsrHOC.js",
+            "sha256": "5bf497f41cbb75bebfa251b68a03d531054822fe55757c2ab7320855f46f5121"
           },
           {
             "path": "assets/index-xBibD_wF.css",
             "sha256": "de5b2653f5704d6cbb0625ed1a7bb818592ea6ccddd0e05d9788d4eaadc15a60"
           },
           {
-            "path": "assets/runtime-Ens52pAq.js",
-            "sha256": "6234fc420aa8f9ea991bfdec9f6599545cf8d6612c215d12a03d70cf00b59fa7"
+            "path": "assets/runtime-CxkA4kLd.js",
+            "sha256": "60191623aaeb353408cb5b486b6cf5be396a9dba621dbd2052bc5e37dd6c8096"
           },
           {
-            "path": "assets/student-challenge-C36PZHBB.js",
-            "sha256": "28798d31b5a353c3858f4638e834744e169c3dc46b4832f9bd87ada65c2f8ca5"
+            "path": "assets/student-challenge-Cjz6hQtu.js",
+            "sha256": "47540301b6ad6c84eb54df760a159f14fc4985b1fe986fea3ebee8783a0cb1d1"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -5810,7 +5810,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "6c41625e281b9caddd500a2335c65d05add7b958f78411702918fc290c89fdb0"
+            "sha256": "0d517c11420cd79e4cc37acaab2551bca0cf193e9ccb289caadd07073eeaee33"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -10292,30 +10292,139 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-next-number/",
       "order": 95,
       "mapKind": "GAME-SEARCH",
-      "ownership": "own; contract review pending",
-      "uiKind": null,
+      "ownership": "own",
+      "uiKind": "Predict",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "legacy-awaiting-migration",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [
+          "attack-challenge"
+        ],
         "blocker": null
       },
       "reading": {
-        "state": "planned",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "format": "page-standard",
+        "sectionSelector": "#further-reading",
+        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+        "papers": [
+          {
+            "paperId": "CL31212",
+            "label": "Next-bit unpredictability",
+            "doi": "10.1137/0213053",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL35485",
+            "label": "Predicting congruential generators with secret parameters",
+            "doi": "10.1145/58562.59305",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL17464",
+            "label": "Congruential generators that hide low-order bits",
+            "doi": "10.1007/bf02252875",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL11188",
+            "label": "Breaking truncated congruential generators",
+            "doi": "10.1145/22145.22184",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL003",
+            "label": "Seed recovery for a popular congruential generator",
+            "doi": "10.46586/tosc.v2020.i3.175-196",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL30749",
+            "label": "Predictable output that passes randomness tests",
+            "doi": "10.1109/tdsc.2016.2537799",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "CL18605",
+            "label": "ChaCha20 control construction",
+            "doi": "10.17487/RFC8439",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-21"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "blocked",
+        "state": "completed",
         "sectionKey": "next-number",
-        "blocker": "Owner decision requested: correct Java two-full-output recovery to exact success using the independent all-state uniqueness proof; preserve generator, search, checker and vectors."
+        "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "c2cfe4f15364f0d4c0daa8d7e8431811bdca906e",
+        "assets": [
+          {
+            "path": "assets/index-BZx-pIQe.js",
+            "sha256": "e3cfb3b21b1859e215d958aa62d2683a5f34bcd12f41ddeac590a5baaa8bcb27"
+          },
+          {
+            "path": "assets/index-McpkXm22.css",
+            "sha256": "4ba9a630b3deaf3735f1c56b041990eb51de6e596a09110ef87deb39bccea0b5"
+          },
+          {
+            "path": "assets/jobs-Bi0HKjwe.js",
+            "sha256": "08de9c13073f04a30f127166f499640f9fdb564d4df9487308fd9259efdb2eeb"
+          },
+          {
+            "path": "assets/runtime-BjTUu7VL.js",
+            "sha256": "dc2496f6a92abf030ea7e4af44316e926df030f1cc37aed412c534cf80eeeef0"
+          },
+          {
+            "path": "index.html",
+            "sha256": "6e11f0a8ec27c3f9f987e05654e57792b78cc4396df076d17213e5dcbd138a65"
+          },
+          {
+            "path": "next-number-python-kit.zip",
+            "sha256": "5691cb84361d8070d5abae51f20af1ea8f36ce5e76d7f3ae1ff70b3b242b7d9b"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#exhibit > section, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "noisy-parity",
@@ -16315,30 +16424,148 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-predicate-gate/",
       "order": 270,
       "mapKind": "GAME-SEARCH",
-      "ownership": "own; contract review pending",
+      "ownership": "own",
       "uiKind": "Recover",
       "level": "Advanced",
       "tier": "A",
       "tierBasis": "key / secret recovery",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "format": "page-standard",
+        "sectionSelector": "#further-reading",
+        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+        "papers": [
+          {
+            "paperId": "EP2006-0287",
+            "label": "What the server sees, Every query is an inner product, Costs, Challenge",
+            "doi": "10.1007/978-3-540-70936-7_29",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "CL14930",
+            "label": "The inner-product test, What this is not",
+            "doi": "10.1007/978-3-319-70500-2_8",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "EP2007-0404",
+            "label": "Every query is an inner product, Break the randomisers",
+            "doi": "10.1007/978-3-540-78967-3_9",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "EP2008-0536",
+            "label": "One bit at a time",
+            "doi": "10.1007/978-3-642-00457-5_27",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "EP2013-0283",
+            "label": "One bit at a time — key testing by encryption",
+            "doi": "10.1007/978-3-642-40084-1_26",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "EP2010-0543",
+            "label": "One bit at a time, Challenge",
+            "doi": "10.1007/978-3-642-19571-6_16",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "CL24709",
+            "label": "One bit at a time, Challenge — reconstruction from range answers",
+            "doi": "10.1145/2976749.2978386",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "EP2011-0410",
+            "label": "What this is not",
+            "doi": "10.1007/978-3-642-25385-0_2",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "predicate-gate",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "3ef576489930c6088b94ee19ae5770f4f84cea88",
+        "assets": [
+          {
+            "path": "assets/index-CHlWt2vV.js",
+            "sha256": "5127c7b4a359e3bf12390b82a2c3d0777fecdeb7deb514cce8dce995a5d6fd70"
+          },
+          {
+            "path": "assets/index-CHlWt2vV.js.map",
+            "sha256": "dcee1b9a4cafd59770efea67c9bbdf5e8e472ef2282e8a64d960f9574dc71b29"
+          },
+          {
+            "path": "assets/index-CW8xqauN.css",
+            "sha256": "f3ee429c9fecfc41594a466ed18fde1948f7a4013189ebd25239e4c6c3e6e595"
+          },
+          {
+            "path": "assets/runtime-CdSjtOx9.js",
+            "sha256": "deaffef2ae47b0869aff23a44a3b059b8d63aaf6e080c17bcc95880f2f875fac"
+          },
+          {
+            "path": "assets/runtime-CdSjtOx9.js.map",
+            "sha256": "18349d73d08c50a6771c078f65491dc038424c537097770977dc109c8514798d"
+          },
+          {
+            "path": "index.html",
+            "sha256": "615ca7cfe7c11cb560725c3c8f10a96c913787251c450402feca96afc81de343"
+          },
+          {
+            "path": "predicate-gate-python-kit.zip",
+            "sha256": "8272deefb0d4faffae859962c760210c1d757bdb25c1261d7ee5669bcc752d08"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#exhibits > .exhibit, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     },
     {
       "id": "circuit-gate",
@@ -16347,30 +16574,148 @@
       "url": "https://systemslibrarian.github.io/crypto-lab-circuit-gate/",
       "order": 271,
       "mapKind": "CONSTRUCT",
-      "ownership": "own; contract review pending",
+      "ownership": "own",
       "uiKind": "Build",
       "level": "Advanced",
       "tier": "B",
       "tierBasis": "other Challenge",
       "challenge": {
-        "state": "in-progress",
-        "legacyAnchors": null,
+        "state": "completed",
+        "legacyAnchors": [],
         "blocker": null
       },
       "reading": {
-        "state": "in-progress",
-        "sectionSelector": null,
-        "papers": [],
+        "state": "completed",
+        "format": "page-standard",
+        "sectionSelector": "#further-reading",
+        "rendererSha256": "ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9",
+        "papers": [
+          {
+            "paperId": "CL635",
+            "label": "Attributes become matrices, One gate at a time, Build a policy circuit, Decrypt, Pick your own circuit, and collude, The depth budget, Two papers, two conventions, What this is not, Challenge",
+            "doi": "10.1007/978-3-642-55220-5_30",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "CL15494",
+            "label": "Build a policy circuit",
+            "doi": "10.1007/978-3-642-13190-5_28",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "CL9906",
+            "label": "Build a policy circuit",
+            "doi": "10.1007/978-3-642-29011-4_41",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "CL10320",
+            "label": "Build a policy circuit",
+            "doi": "10.1145/1374376.1374407",
+            "officialUrl": null,
+            "crossrefCheckedOn": "2026-12-17"
+          },
+          {
+            "paperId": "CL15464",
+            "label": "Build a policy circuit",
+            "doi": "10.1007/11761679_17",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "EP2013-0541",
+            "label": "The depth budget, Challenge",
+            "doi": "10.1145/2554797.2554799",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          },
+          {
+            "paperId": "EP2013-0337",
+            "label": "Two papers, two conventions",
+            "doi": null,
+            "officialUrl": "https://eprint.iacr.org/2013/337",
+            "linkText": "Official source (no DOI)"
+          },
+          {
+            "paperId": "EP2015-0046",
+            "label": "What this is not",
+            "doi": "10.1515/jmc-2015-0016",
+            "officialUrl": null,
+            "openAlexCheckedOn": "2026-12-23"
+          }
+        ],
         "blocker": null
       },
       "accuracy": {
-        "state": "in-progress",
+        "state": "completed",
         "sectionKey": "circuit-gate",
         "blocker": null
       },
-      "verifiedBuild": null,
-      "navigation": null,
-      "componentRelease": null
+      "verifiedBuild": {
+        "commit": "2e4e407b35250ebaaf52baa22cd733f0a350685d",
+        "assets": [
+          {
+            "path": "assets/index-Cu7YiPf_.js",
+            "sha256": "0d30aced72b6c6239cd325714988be4c6461fa39a091e1c77d6671ab33120f65"
+          },
+          {
+            "path": "assets/index-Cu7YiPf_.js.map",
+            "sha256": "663b94581adda20bb0aa3be95f2620929fc40c8db5bdcd0ed15793db85c99d7b"
+          },
+          {
+            "path": "assets/index-DKhY12kY.css",
+            "sha256": "d76b1f92356c59efdf730a97c2e697a3f4b95114ec8964cc0c14268cf17a8303"
+          },
+          {
+            "path": "assets/runtime-DCZRaKwU.js",
+            "sha256": "d59f1e24f78dcae45749b3cc5a5e526f530049f76996ce267781f3defe95f4cc"
+          },
+          {
+            "path": "assets/runtime-DCZRaKwU.js.map",
+            "sha256": "7a0cbfd06c45923f1fd720dbe8f5f035c1739067d09b4a72abc69f7c79bc7bef"
+          },
+          {
+            "path": "circuit-gate-python-kit.zip",
+            "sha256": "f460b9d7cfaaff3ed395d443d0d04bf5c0720f3cb4e1465f315184af4827ec6f"
+          },
+          {
+            "path": "index.html",
+            "sha256": "6a4f6b90b39ecb3f38dbe47760d3dbbef25b8fe11d463b61eccee92ed1140e27"
+          },
+          {
+            "path": "pyodide/pyodide-lock.json",
+            "sha256": "8cbda7522cdf03a2d5590a0bf2fe6d3c5bd60539481af157273c555862ee888d"
+          },
+          {
+            "path": "pyodide/pyodide.asm.mjs",
+            "sha256": "22514b8be6980e28a02c8b1d6387ce8dfe666fc4edf8d547cff5dce29ff4d972"
+          },
+          {
+            "path": "pyodide/pyodide.asm.wasm",
+            "sha256": "e14d49ceca9b4a0e274ea918f3a898de2d3880b6e5573a6cfe1a2267ecc70329"
+          },
+          {
+            "path": "pyodide/pyodide.mjs",
+            "sha256": "f126304e074782d62ef847d3f2d6c4e89872fa265b6d0e5ec8abdcb0699caf3d"
+          },
+          {
+            "path": "pyodide/python_stdlib.zip",
+            "sha256": "2bd3394a145bfbbe5bbc9d9d6ab9136abbb986c6fef6c142b3a2962227aa5c28"
+          }
+        ]
+      },
+      "navigation": {
+        "layout": "sections",
+        "heroSelector": ".cl-hero",
+        "tabSelector": null,
+        "views": [],
+        "fullViewActiveSelector": null,
+        "exhibitsSelector": "#exhibits > .exhibit, #challenge"
+      },
+      "componentRelease": "2026.12.10.1"
     }
   ]
 }

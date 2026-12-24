@@ -974,3 +974,12 @@ These eighteen lab decisions remain open; the already approved H15/A8, A4 and st
 | Stego Suite | Within the five-source cap, substitute the canonical WOW/SRNet lineage source(s), or remove/narrow the live “WOW-inspired” and “SRNet-class” attribution family that the five selected sources do not settle. |
 
 Privacy Pass was confirmed against its pinned source and CL6703 Theorem 6.6 and Appendix D.2; no code was changed. Its historical addition advanced the map to `c9abc5b8f1b0b363ae25f48f8ee0ee77d4c4ccf2`; the current map revision is recorded above.
+
+### 2026-12-24 — Next Number, Predicate Gate and Circuit Gate
+
+The map listed these three as unfinished after their work was done. Each row now records what is live:
+
+- **Next Number** moved from its older JavaScript Challenge to shared release `2026.12.10.1` at `da24fadbd1b35ad3a26b87a7688a90e0e5056566`, Python only, by the owner's decision of 2026-12-24. Its published `#attack-challenge` link routes to `#challenge`. The Java recovery decision is settled at `a503262f5e22fa53523e68d9cc2e22e02165d44f`.
+- **Predicate Gate** and **Circuit Gate** were built on the shared release on 2026-12-17. Their claims were read against the papers they cite; the corrections are at `3ef576489930c6088b94ee19ae5770f4f84cea88` and `2e4e407b35250ebaaf52baa22cd733f0a350685d`.
+
+No other row changed.

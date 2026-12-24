@@ -1,0 +1,1455 @@
+From 24bb24bb532b43154a2dc7bbe4bac29d99454535 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:30:41 +0000
+Subject: [PATCH 1/3] Add research and attack papers to Further reading
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Papers added (each DOI checked against OpenAlex: title, year and first
+author against the Master Catalog row; OpenAlex has no abstract for any
+of the four, so each note keeps to the title, the result the paper is
+known for and what this page already does and says):
+- 10.1007/11426639_2 (CL10149): Wang and Yu, How to Break MD5 and Other
+  Hash Functions, EUROCRYPT 2005. The MD5 collision attack behind the
+  "Legacy · collision-broken" badge in Sections A and B.
+- 10.1007/0-387-34805-0_39 (CL14681): Damgård, A Design Principle for
+  Hash Functions, CRYPTO '89. The iterated Merkle–Damgård chain that
+  Section C's length-extension forgery resumes from and Section D builds
+  from AES. OpenAlex gives 2007 (the Springer e-book record); the
+  citation uses 1990, the year the proceedings appeared.
+- 10.1007/3-540-45708-9_21 (EP2002-0066): Black, Rogaway and Shrimpton,
+  Black-Box Analysis of the Block-Cipher-Based Hash-Function
+  Constructions from PGV, CRYPTO 2002. Which block-cipher compression
+  functions are secure, Davies–Meyer among them: Section D and the
+  Challenge remove its feed-forward and invert the rest.
+- 10.1007/11426639_28 (EP2004-0304): Kelsey and Schneier, Second
+  Preimages on n-Bit Hash Functions for Much Less than 2^n Work,
+  EUROCRYPT 2005. Expandable messages from fixed points, the attack
+  behind Section D's fixed-point and chosen-IV exhibits (not run here,
+  as the README already says). The catalog row gives 2004 (the ePrint
+  year); the citation uses 2005.
+
+No entry removed. FIPS 180-4, FIPS 202, Li, Li, Hu and Liu (ToSC 2026),
+the C2SP BLAKE3 specification and Toz's KU Leuven dissertation keep
+their citation, note, link and check date; the three existing DOIs were
+re-checked against OpenAlex. Two catalog ids become null: C2SP-BLAKE3
+was never a Master Catalog id, and CL30693 is Preneel's 1993 thesis
+"Analysis and Design of Cryptographic Hash Functions" in the catalog,
+not Toz's 2013 dissertation, which has no catalog row.
+
+One format: the list moves from src/reading.ts (Hidden Bit's
+renderReadingSection, drawn at run time into #lecture-reading) into
+src/reading.json, with the old exhibit labels as labels and the old
+per-exhibit notes as notes; src/reading.ts is deleted. The Challenge
+card keeps its reading note and link, written out in
+src/student-challenge.ts exactly as withReadingNotes produced them.
+scripts/reading-sync.mjs is the standard copy; package.json gains
+reading:write and reading:check, and build runs reading:check first.
+index.html: #app now holds the generated Further reading and Related
+demos blocks and the scripture footer, and src/ui.ts draws the page in
+front of them instead of replacing #app's contents; the old footer card
+is gone. Its Related demos links are the generated block
+(src/related.json: the same five labs as the README); its "More
+crypto-lab demos" links sit in the footer's p.footer-links above the
+verse, which the page did not show before. README: Related Demos
+becomes the generated block, a generated Further Reading block comes
+before it, and exhibit 8 names the new list instead of "five sources".
+New docs/doi-verification.json holds one OpenAlex record per DOI (seven).
+
+Tests changed: src/reading.test.ts reads src/reading.json and keeps
+every check (identifiers, catalog ids and check dates pinned, now nine
+entries; labels name real page exhibits, now also in page order; no
+decimal fractions in notes; visible DOI and official-source text in
+data order, now in the page and the README; the Challenge note and
+thesis link) plus reading:check. e2e/challenge.spec.ts pins the nine
+items under #further-reading instead of the five under
+#lecture-reading, and its axe and reflow scan includes #further-reading
+in its place.
+
+Tests run: npm run reading:check, tsc --noEmit, vitest on
+src/reading.test.ts (4 passed). The full checks run with the layout
+commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  34 ++++++--
+ docs/doi-verification.json | 110 ++++++++++++++++++++++++
+ e2e/challenge.spec.ts      |  12 +--
+ index.html                 |  48 ++++++++++-
+ package.json               |   4 +-
+ scripts/reading-sync.mjs   |  84 +++++++++++++++++++
+ src/reading.json           |  80 ++++++++++++++++++
+ src/reading.test.ts        | 167 +++++++++++++++++++++++++++++--------
+ src/reading.ts             |  91 --------------------
+ src/related.json           |   7 ++
+ src/student-challenge.ts   |  17 +++-
+ src/ui.ts                  |  32 +------
+ 12 files changed, 515 insertions(+), 171 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ delete mode 100644 src/reading.ts
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index a3ba9a2..5adadd6 100644
+--- a/README.md
++++ b/README.md
+@@ -19,7 +19,7 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
+ 5. **Section D — A hash from a block cipher.** Wire a real AES block through feed-forward XOR, remove the wire to get a free-start preimage in one decryption, compute a fixed point, and compare zero-fill with length-delimited padding. Inspect every AES block of both message chains; a separate chosen-IV experiment repeats the fixed point. This 128-bit-state teaching hash is not for use.
+ 6. **Challenge — recover the missing-wire preimage.** Write `recover(oracle)` in Python, inspect the fresh public block and target, use at most one inverse query, and return the raw 16-byte AES input. Run identifiers, transcripts, success intervals, a fixed-answer baseline, solution disclosure, safe share links, and the offline Python kit make the result reproducible.
+ 7. **Info Panel.** Tabbed construction notes with inline jargon glossaries (IV, chaining value, rate/capacity, sponge, XOF, SIMD) and "Advanced" disclosures gating Davies-Meyer and Keccak-f[1600], plus guidance on choosing a hash function.
+-8. **Further reading.** Five reviewed primary or governing sources are attached to the exhibits they support: FIPS 180-4, FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, and Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context.
++8. **Further reading.** The research papers and specifications behind the lab, each labelled with the exhibit it supports: FIPS 180-4 and FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, Wang and Yu's MD5 collision attack, Damgård's iterated-hash design principle, Black, Rogaway and Shrimpton's analysis of block-cipher compression functions, Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context, and Kelsey and Schneier's fixed-point second-preimage attack. The list is under Further Reading below.
+ 
+ ## When to Use It
+ 
+@@ -171,13 +171,35 @@ Katz–Lindell, third edition, §6.2 Construction 6.3 and §7.3.1;
+ for expandable messages only (the long-message attack is not executed here).
+ The glossary now distinguishes SHA-256’s word-wise addition from this XOR.
+ 
++## Further Reading
++
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Start here — what is a hash?, Section C — construction comparison.** National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, August 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Start here — what is a hash?: The standard governs the SHA-256 construction, padding and fixed-length digest facts used by the on-ramp and length-extension exhibit. Section C — construction comparison: The sequential SHA-256 state update and length padding are the construction facts exercised by the forgery.
++- **Section A — hash comparison.** National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Section A — hash comparison: The standard defines SHA3-256, its domain separation, rate, capacity and output length.
++- **Section A — hash comparison.** Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75. [doi:10.46586/tosc.v2026.i1.31-75](https://doi.org/10.46586/tosc.v2026.i1.31-75). Section A — hash comparison: The paper supplies the modern generic-security context for sponge-family bounds without turning a capacity number into a universal security claim.
++- **Section A — hash comparison.** C2SP, “The BLAKE3 Hashing Framework,” version 1.0.0. [Official source (no DOI)](https://c2sp.org/BLAKE3). Section A — hash comparison: The official specification defines the fixed chunking, tree mode and update-boundary-independent digest used by the BLAKE3 column.
++- **Section A — MD5 collision attack.** Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35. [doi:10.1007/11426639_2](https://doi.org/10.1007/11426639_2). The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision.
++- **Sections C and D — the Merkle–Damgård design.** Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427. [doi:10.1007/0-387-34805-0_39](https://doi.org/10.1007/0-387-34805-0_39). Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES.
++- **Section D and Challenge — block-cipher compression functions.** John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335. [doi:10.1007/3-540-45708-9_21](https://doi.org/10.1007/3-540-45708-9_21). Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption.
++- **Section D — a hash from a block cipher, Challenge.** Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. [Official source (no DOI)](https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223). Section D — a hash from a block cipher: The thesis states the Davies–Meyer fixed-point equation and separates easy internal fixed points from reaching one from a prescribed IV. Challenge: The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.
++- **Section D — fixed points and second preimages.** John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490. [doi:10.1007/11426639_28](https://doi.org/10.1007/11426639_28). Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack.
++
++<!-- END GENERATED FURTHER READING -->
++
+ ## Related Demos
+ 
+-- [crypto-lab-babel-hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) — SHA-256, SHA3-256, BLAKE3, and HMAC in one comparison.
+-- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — Merkle trees and inclusion proofs built on SHA-256.
+-- [crypto-lab-collision-vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/) — MD5/SHA-1 collisions and what breaks when collision resistance fails.
+-- [crypto-lab-mac-race](https://systemslibrarian.github.io/crypto-lab-mac-race/) — HMAC, CMAC, Poly1305, and GHASH message authentication.
+-- [crypto-lab-kdf-chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) — HKDF, PBKDF2, scrypt, and Argon2id, the memory-hard KDFs hashes should not replace.
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
++- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
++- [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/)
++- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
++- [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/)
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ---
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..d12e6c6
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,110 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "One record per DOI entry in src/reading.json. Metadata from OpenAlex (Crossref and doi.org cannot be fetched from the checking machine); title, year and first author compared with the Master Catalog row named by catalogId. The two entries without a DOI (the C2SP BLAKE3 specification and the Toz dissertation) have no record here.",
++  "records": [
++    {
++      "doi": "10.6028/NIST.FIPS.180-4",
++      "title": "Secure hash standard",
++      "year": 2015,
++      "catalogId": "CL18621",
++      "citation": "National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, August 2015.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.FIPS.180-4",
++      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL18621 (National Institute of Standards and Technology, 2015). OpenAlex lists no authors for the standard. Existing entry, text unchanged; first checked 2026-12-16."
++    },
++    {
++      "doi": "10.6028/NIST.FIPS.202",
++      "title": "SHA-3 standard : permutation-based hash and extendable-output functions",
++      "year": 2015,
++      "catalogId": "CL11472",
++      "citation": "National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.FIPS.202",
++      "catalogIdentityStatus": "DOI, title and year matched the Master Catalog row CL11472 (National Institute of Standards and Technology, 2015). OpenAlex lists no authors for the standard. Existing entry, text unchanged; first checked 2026-12-16."
++    },
++    {
++      "doi": "10.46586/tosc.v2026.i1.31-75",
++      "title": "Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction",
++      "authors": [
++        "Hongli LI",
++        "Changlun Li",
++        "Honggang Hu",
++        "Fengmei Liu"
++      ],
++      "year": 2026,
++      "venue": "IACR Transactions on Symmetric Cryptology",
++      "pages": "31–75",
++      "volume": "2026",
++      "issue": "1",
++      "catalogId": "CL1410",
++      "citation": "Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2026.i1.31-75",
++      "catalogIdentityStatus": "DOI, title, year and first author Hongli Li matched the Master Catalog row CL1410. Existing entry, text unchanged; first checked 2026-12-16."
++    },
++    {
++      "doi": "10.1007/11426639_2",
++      "title": "How to Break MD5 and Other Hash Functions",
++      "authors": [
++        "Xiaoyun Wang",
++        "Hongbo Yu"
++      ],
++      "year": 2005,
++      "venue": "Lecture notes in computer science",
++      "pages": "19–35",
++      "catalogId": "CL10149",
++      "citation": "Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_2",
++      "catalogIdentityStatus": "DOI, title and first author Xiaoyun Wang matched the Master Catalog row CL10149, which records no year; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings. OpenAlex has no abstract, so the note keeps to the title and to what the lab already says about MD5."
++    },
++    {
++      "doi": "10.1007/0-387-34805-0_39",
++      "title": "A Design Principle for Hash Functions",
++      "authors": [
++        "Ivan Bjerre Damgård"
++      ],
++      "year": 2007,
++      "venue": "Springer eBooks",
++      "pages": "416–427",
++      "catalogId": "CL14681",
++      "citation": "Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/0-387-34805-0_39",
++      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL14681 (venue Advances in Cryptology — CRYPTO ’89 Proceedings), which records no year or authors; OpenAlex gives Ivan Bjerre Damgård and 2007, the year of the Springer e-book record, while the citation uses 1990, the year the CRYPTO ’89 proceedings appeared. OpenAlex has no abstract, so the note keeps to the title and to the construction the paper is known for, which the lab builds."
++    },
++    {
++      "doi": "10.1007/3-540-45708-9_21",
++      "title": "Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV",
++      "authors": [
++        "John Black",
++        "Phillip Rogaway",
++        "Thomas Shrimpton"
++      ],
++      "year": 2002,
++      "venue": "Lecture notes in computer science",
++      "pages": "320–335",
++      "catalogId": "EP2002-0066",
++      "citation": "John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45708-9_21",
++      "catalogIdentityStatus": "DOI, title, year and first author John Black matched the Master Catalog row EP2002-0066. OpenAlex has no abstract, so the note keeps to the title and to the analysis the paper is known for; the lab's own claim is the one-decryption inversion it runs."
++    },
++    {
++      "doi": "10.1007/11426639_28",
++      "title": "Second Preimages on n-Bit Hash Functions for Much Less than 2 n Work",
++      "authors": [
++        "John M. Kelsey",
++        "Bruce Schneier"
++      ],
++      "year": 2005,
++      "venue": "Lecture notes in computer science",
++      "pages": "474–490",
++      "catalogId": "EP2004-0304",
++      "citation": "John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_28",
++      "catalogIdentityStatus": "DOI, title and first author John Kelsey matched the Master Catalog row EP2004-0304. The catalog row gives 2004, the year of ePrint 2004/304; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings, which the citation uses. OpenAlex has no abstract, so the note keeps to the title and to what the lab's README already says about the paper (expandable messages; the long-message attack is not run here)."
++    }
++  ]
++}
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index dcf21a4..dc1df42 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -54,10 +54,10 @@ test.describe('Python Hash Zoo free-start preimage Challenge', () => {
+       '🎯 Challenge — write your own attack in Python and measure it →',
+     );
+     await expect(page.locator('main #challenge')).toHaveCount(0);
+-    await expect(page.locator('#lecture-reading')).toBeVisible();
+-    await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+-    await expect(page.locator('#lecture-reading h2')).toHaveText('Further reading');
+-    await expect(page.locator('#lecture-reading li')).toHaveCount(5);
++    await expect(page.locator('#further-reading')).toBeVisible();
++    await expect(page.locator('main #further-reading')).toHaveCount(0);
++    await expect(page.locator('#further-reading h2')).toHaveText('Further reading');
++    await expect(page.locator('#further-reading li')).toHaveCount(9);
+     await page.locator('.challenge-callout a').click();
+     await expect(page.locator('#challenge h2').first()).toHaveText('Challenge');
+     await expect(page.locator('.challenge-kind')).toHaveText('Recover');
+@@ -165,10 +165,10 @@ test.describe('Python Hash Zoo free-start preimage Challenge', () => {
+       expect(await runBatch(page, SOLUTION, 10)).toBe(10);
+       const results = await new AxeBuilder({ page })
+         .include('#challenge')
+-        .include('#lecture-reading')
++        .include('#further-reading')
+         .analyze();
+       expect(results.violations).toEqual([]);
+-      const overflow = await page.locator('#challenge, #lecture-reading').evaluateAll((nodes) =>
++      const overflow = await page.locator('#challenge, #further-reading').evaluateAll((nodes) =>
+         nodes.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.id),
+       );
+       expect(overflow).toEqual([]);
+diff --git a/index.html b/index.html
+index e4dff7a..8be6cbf 100644
+--- a/index.html
++++ b/index.html
+@@ -140,7 +140,53 @@
+     else dedupeBanner();
+   })();
+ </script>
+-    <div id="app"></div>
++    <div id="app">
++      <!-- The hero, the exhibit strip, <main> and the Challenge are drawn by src/ui.ts in front of
++           these three, which close the page in the shared order. -->
++      <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Start here — what is a hash?, Section C — construction comparison.</strong> National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, August 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. Start here — what is a hash?: The standard governs the SHA-256 construction, padding and fixed-length digest facts used by the on-ramp and length-extension exhibit. Section C — construction comparison: The sequential SHA-256 state update and length padding are the construction facts exercised by the forgery.</li>
++      <li><strong>Section A — hash comparison.</strong> National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. Section A — hash comparison: The standard defines SHA3-256, its domain separation, rate, capacity and output length.</li>
++      <li><strong>Section A — hash comparison.</strong> Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75. <a href="https://doi.org/10.46586/tosc.v2026.i1.31-75" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2026.i1.31-75</a>. Section A — hash comparison: The paper supplies the modern generic-security context for sponge-family bounds without turning a capacity number into a universal security claim.</li>
++      <li><strong>Section A — hash comparison.</strong> C2SP, “The BLAKE3 Hashing Framework,” version 1.0.0. <a href="https://c2sp.org/BLAKE3" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Section A — hash comparison: The official specification defines the fixed chunking, tree mode and update-boundary-independent digest used by the BLAKE3 column.</li>
++      <li><strong>Section A — MD5 collision attack.</strong> Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35. <a href="https://doi.org/10.1007/11426639_2" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_2</a>. The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision.</li>
++      <li><strong>Sections C and D — the Merkle–Damgård design.</strong> Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427. <a href="https://doi.org/10.1007/0-387-34805-0_39" target="_blank" rel="noopener noreferrer">doi:10.1007/0-387-34805-0_39</a>. Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES.</li>
++      <li><strong>Section D and Challenge — block-cipher compression functions.</strong> John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335. <a href="https://doi.org/10.1007/3-540-45708-9_21" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45708-9_21</a>. Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption.</li>
++      <li><strong>Section D — a hash from a block cipher, Challenge.</strong> Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. <a href="https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Section D — a hash from a block cipher: The thesis states the Davies–Meyer fixed-point equation and separates easy internal fixed points from reaching one from a prescribed IV. Challenge: The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.</li>
++      <li><strong>Section D — fixed points and second preimages.</strong> John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490. <a href="https://doi.org/10.1007/11426639_28" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_28</a>. Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++      <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/">Babel Hash</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">Merkle Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/">Collision Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/">KDF Chain</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++      <footer class="scripture-footer">
++        <p class="footer-links">
++          More crypto-lab demos:
++          <a href="https://systemslibrarian.github.io/crypto-lab/babel-hash/" target="_blank" rel="noreferrer">babel-hash</a> ·
++          <a href="https://systemslibrarian.github.io/crypto-lab/kdf-chain/" target="_blank" rel="noreferrer">kdf-chain</a> ·
++          <a href="https://systemslibrarian.github.io/crypto-lab/corrupted-oracle/" target="_blank" rel="noreferrer">corrupted-oracle</a> ·
++          <a href="https://systemslibrarian.github.io/crypto-lab/phantom-vault/" target="_blank" rel="noreferrer">phantom-vault</a>
++        </p>
++        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++      </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/package.json b/package.json
+index b9b95b5..dc5a27d 100644
+--- a/package.json
++++ b/package.json
+@@ -6,8 +6,10 @@
+   "scripts": {
+     "check": "npm run build && npm run test:unit && npm run test:python && npm run test:e2e",
+     "dev": "vite",
+-    "build": "tsc && vite build",
++    "build": "npm run reading:check && tsc && vite build",
+     "preview": "vite preview",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
+     "test": "npm run test:unit && npm run test:python && npm run test:challenge-mutations",
+     "test:unit": "vitest run",
+     "test:watch": "vitest",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..643f692
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,80 @@
++[
++  {
++    "label": "Start here — what is a hash?, Section C — construction comparison",
++    "citation": "National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, August 2015.",
++    "doi": "10.6028/NIST.FIPS.180-4",
++    "catalogId": "CL18621",
++    "checkedUtc": "2026-12-16",
++    "note": "Start here — what is a hash?: The standard governs the SHA-256 construction, padding and fixed-length digest facts used by the on-ramp and length-extension exhibit. Section C — construction comparison: The sequential SHA-256 state update and length padding are the construction facts exercised by the forgery."
++  },
++  {
++    "label": "Section A — hash comparison",
++    "citation": "National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015.",
++    "doi": "10.6028/NIST.FIPS.202",
++    "catalogId": "CL11472",
++    "checkedUtc": "2026-12-16",
++    "note": "Section A — hash comparison: The standard defines SHA3-256, its domain separation, rate, capacity and output length."
++  },
++  {
++    "label": "Section A — hash comparison",
++    "citation": "Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75.",
++    "doi": "10.46586/tosc.v2026.i1.31-75",
++    "catalogId": "CL1410",
++    "checkedUtc": "2026-12-16",
++    "note": "Section A — hash comparison: The paper supplies the modern generic-security context for sponge-family bounds without turning a capacity number into a universal security claim."
++  },
++  {
++    "label": "Section A — hash comparison",
++    "citation": "C2SP, “The BLAKE3 Hashing Framework,” version 1.0.0.",
++    "doi": null,
++    "officialSource": "https://c2sp.org/BLAKE3",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "The C2SP BLAKE3 specification is a versioned web specification with no DOI and no Master Catalog row; the official C2SP page is linked, as before.",
++    "catalogId": null,
++    "checkedUtc": "2026-12-16",
++    "note": "Section A — hash comparison: The official specification defines the fixed chunking, tree mode and update-boundary-independent digest used by the BLAKE3 column."
++  },
++  {
++    "label": "Section A — MD5 collision attack",
++    "citation": "Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35.",
++    "doi": "10.1007/11426639_2",
++    "catalogId": "CL10149",
++    "checkedUtc": "2026-12-23",
++    "note": "The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision."
++  },
++  {
++    "label": "Sections C and D — the Merkle–Damgård design",
++    "citation": "Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427.",
++    "doi": "10.1007/0-387-34805-0_39",
++    "catalogId": "CL14681",
++    "checkedUtc": "2026-12-23",
++    "note": "Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES."
++  },
++  {
++    "label": "Section D and Challenge — block-cipher compression functions",
++    "citation": "John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335.",
++    "doi": "10.1007/3-540-45708-9_21",
++    "catalogId": "EP2002-0066",
++    "checkedUtc": "2026-12-23",
++    "note": "Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption."
++  },
++  {
++    "label": "Section D — a hash from a block cipher, Challenge",
++    "citation": "Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7.",
++    "doi": null,
++    "officialSource": "https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "A KU Leuven doctoral dissertation, identified by its ISBN, with no DOI; the official KU Leuven COSIC record is linked, as before.",
++    "catalogId": null,
++    "checkedUtc": "2026-12-16",
++    "note": "Section D — a hash from a block cipher: The thesis states the Davies–Meyer fixed-point equation and separates easy internal fixed points from reaching one from a prescribed IV. Challenge: The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start."
++  },
++  {
++    "label": "Section D — fixed points and second preimages",
++    "citation": "John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490.",
++    "doi": "10.1007/11426639_28",
++    "catalogId": "EP2004-0304",
++    "checkedUtc": "2026-12-23",
++    "note": "Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index cb359af..3d75742 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,61 +1,158 @@
++import { execFileSync } from 'node:child_process';
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ 
+-import { READING_DATA, readingSectionMarkup, withReading } from './reading.js';
++/**
++ * The Further reading list lives in src/reading.json. scripts/reading-sync.mjs writes it into the static
++ * section in index.html and into the README; `npm run reading:write` rewrites both from the data.
++ *
++ * Each entry's label names the exhibits that draw on the source, separated by ", ". The five sources
++ * that came from the earlier exhibit-grouped list keep their per-exhibit notes ("Exhibit: why").
++ */
++
++interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly note: string;
++}
++
++const read = (path: string): string => readFileSync(new URL(path, import.meta.url), 'utf8');
++const records = JSON.parse(read('./reading.json')) as ReadingRecord[];
+ 
+ const EXPECTED = [
+   '10.6028/NIST.FIPS.180-4',
+   '10.6028/NIST.FIPS.202',
+   '10.46586/tosc.v2026.i1.31-75',
+   'https://c2sp.org/BLAKE3',
++  '10.1007/11426639_2',
++  '10.1007/0-387-34805-0_39',
++  '10.1007/3-540-45708-9_21',
+   'https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223',
++  '10.1007/11426639_28',
++] as const;
++
++/** The page exhibits, by element id, in the order the page shows them. */
++const PAGE_ORDER = [
++  'hash-intro',
++  'hash-comparison',
++  'avalanche-section',
++  'construction-section',
++  'blockcipher-section',
++  'info-panel',
++  'challenge',
+ ] as const;
+ 
++/** The page exhibits each label part names, by element id. */
++const EXHIBIT_IDS: Readonly<Record<string, readonly (typeof PAGE_ORDER)[number][]>> = {
++  'Start here — what is a hash?': ['hash-intro'],
++  'Section A — hash comparison': ['hash-comparison'],
++  'Section A — MD5 collision attack': ['hash-comparison'],
++  'Section C — construction comparison': ['construction-section'],
++  'Sections C and D — the Merkle–Damgård design': ['construction-section', 'blockcipher-section'],
++  'Section D and Challenge — block-cipher compression functions': ['blockcipher-section', 'challenge'],
++  'Section D — a hash from a block cipher': ['blockcipher-section'],
++  'Section D — fixed points and second preimages': ['blockcipher-section'],
++  Challenge: ['challenge'],
++};
++
++const START = '<!-- BEGIN GENERATED FURTHER READING -->';
++const END = '<!-- END GENERATED FURTHER READING -->';
++function between(text: string): string {
++  const a = text.indexOf(START);
++  const b = text.indexOf(END);
++  if (a < 0 || b < a) throw new Error(`markers ${START} … ${END} not found`);
++  return text.slice(a + START.length, b);
++}
++const identifier = (record: ReadingRecord): string => record.doi ?? record.officialSource!;
++
+ describe('Hash Zoo Further reading data', () => {
+-  it('pins exactly the reviewed five-source set and registry check date', () => {
+-    const entries = Object.values(READING_DATA.papers);
+-    expect(entries.map((paper) => 'doi' in paper ? paper.doi : paper.url)).toEqual(EXPECTED);
+-    expect(entries.map((paper) => paper.library)).toEqual([
+-      'CL18621', 'CL11472', 'CL1410', 'C2SP-BLAKE3', 'CL30693',
++  it('pins the reviewed nine-source set, its catalog records and check dates', () => {
++    expect(records.map(identifier)).toEqual(EXPECTED);
++    // The BLAKE3 specification and the Toz dissertation have no Master Catalog row.
++    expect(records.map((record) => record.catalogId)).toEqual([
++      'CL18621',
++      'CL11472',
++      'CL1410',
++      null,
++      'CL10149',
++      'CL14681',
++      'EP2002-0066',
++      null,
++      'EP2004-0304',
+     ]);
+-    expect(entries.every((paper) => paper.checkedUtc === '2026-12-16')).toBe(true);
++    // The five sources reviewed earlier keep their 16 December 2026 check; the four added on
++    // 23 December 2026 were checked against OpenAlex that day.
++    expect(records.map((record) => record.checkedUtc)).toEqual([
++      '2026-12-16',
++      '2026-12-16',
++      '2026-12-16',
++      '2026-12-16',
++      '2026-12-23',
++      '2026-12-23',
++      '2026-12-23',
++      '2026-12-16',
++      '2026-12-23',
++    ]);
++    const noDoi = records.filter((record) => record.doi === null);
++    expect(noDoi.map((record) => record.linkLabel)).toEqual([
++      'Official source (no DOI)',
++      'Official source (no DOI)',
++    ]);
++    for (const record of noDoi) expect(record.noDoiReason?.length).toBeGreaterThan(20);
+   });
+ 
+-  it('maps only to real exhibits and keeps card-note prose free of decimal fractions', () => {
++  it('maps only to real exhibits, in page order, and keeps note prose free of decimal fractions', () => {
+     const sources = [
+-      readFileSync(new URL('./ui.ts', import.meta.url), 'utf8'),
+-      readFileSync(new URL('./blockcipher/panel.ts', import.meta.url), 'utf8'),
+-      readFileSync(new URL('./student-challenge.ts', import.meta.url), 'utf8'),
++      read('./ui.ts'),
++      read('./blockcipher/panel.ts'),
++      read('./student-challenge.ts'),
+     ].join('\n');
+-    for (const [id, notes] of Object.entries(READING_DATA.exhibits)) {
+-      expect(sources).toContain(id);
+-      for (const note of notes) expect(note.why).not.toMatch(/\b\d+\.\d+\b/);
++    const firstUse: number[] = [];
++    for (const record of records) {
++      const ids = record.label.split(', ').flatMap((part) => {
++        const mapped = EXHIBIT_IDS[part];
++        expect(mapped, `${record.label} names a known exhibit`).toBeDefined();
++        return mapped ?? [];
++      });
++      for (const id of ids) expect(sources).toContain(id);
++      firstUse.push(PAGE_ORDER.indexOf(ids[0]!));
++      expect(record.note).not.toMatch(/\b\d+\.\d+\b/);
+     }
++    // Reading order follows the page: each source is listed by the first exhibit that draws on it.
++    expect(firstUse).toEqual([...firstUse].sort((a, b) => a - b));
+   });
+ 
+-  it('renders visible DOI text from the shared renderer in first-use order', () => {
+-    const markup = readingSectionMarkup();
+-    expect(markup).toContain('Further reading');
+-    const visible = [
+-      `doi:${EXPECTED[0]}`,
+-      `doi:${EXPECTED[1]}`,
+-      `doi:${EXPECTED[2]}`,
+-      'Official source (no DOI)',
+-      'Official source (no DOI)',
+-    ];
+-    let previous = -1;
+-    for (const value of visible) {
+-      const index = markup.indexOf(value, previous + 1);
+-      expect(index).toBeGreaterThan(previous);
+-      previous = index;
++  it('renders visible DOI text in data order in the page and the README, and both copies are current', () => {
++    expect(() =>
++      execFileSync('node', [new URL('../scripts/reading-sync.mjs', import.meta.url).pathname, 'check'], { stdio: 'pipe' }),
++    ).not.toThrow();
++    const html = read('../index.html');
++    expect(between(html)).toContain('<h2 id="further-reading-title">Further reading</h2>');
++    for (const block of [between(html), between(read('../README.md'))]) {
++      let previous = -1;
++      for (const value of EXPECTED) {
++        const visible = value.startsWith('http') ? 'Official source (no DOI)' : `doi:${value}`;
++        const index = block.indexOf(visible, previous + 1);
++        expect(index, visible).toBeGreaterThan(previous);
++        previous = index;
++      }
+     }
+   });
+ 
+-  it('derives the Challenge note and official thesis link from the same module', () => {
+-    const card = withReading('challenge', {
+-      construction: 'construction', game: 'game', budget: 'budget', predict: 'predict',
+-    });
+-    expect(card.notes).toHaveLength(1);
+-    expect(card.links?.map((link) => link.href)).toEqual([EXPECTED[4]]);
++  it('keeps the Challenge card note and official thesis link on the listed Toz source', () => {
++    const challenge = read('./student-challenge.ts');
++    const notes = [...challenge.matchAll(/'(Read: [^']+)'/g)].map((match) => match[1]!);
++    expect(notes).toHaveLength(1);
++    expect(notes[0]).not.toMatch(/\b\d+\.\d+\b/);
++    const toz = records.find((record) => record.officialSource === EXPECTED[7])!;
++    expect(toz.label.split(', ')).toContain('Challenge');
++    expect(notes[0]).toContain(toz.citation.replace(/\.$/, ''));
++    expect(challenge).toContain(`href: '${EXPECTED[7]}'`);
+   });
+ });
+diff --git a/src/reading.ts b/src/reading.ts
+deleted file mode 100644
+index b3ca055..0000000
+--- a/src/reading.ts
++++ /dev/null
+@@ -1,91 +0,0 @@
+-import {
+-  renderReadingSection,
+-  withReadingNotes,
+-  type ReadingData,
+-  type StudentExerciseCard,
+-} from 'crypto-lab-hidden-bit/experiments';
+-
+-/** Exactly five primary or governing sources were reviewed under the rollout
+- * source cap. DOI metadata and the two official no-DOI records were rechecked
+- * on 16 December 2026. */
+-export const READING_DATA = {
+-  papers: {
+-    fips180: {
+-      doi: '10.6028/NIST.FIPS.180-4',
+-      cite: 'National Institute of Standards and Technology, “Secure Hash Standard (SHS),” FIPS PUB 180-4, August 2015',
+-      short: 'NIST FIPS 180-4 (2015)',
+-      library: 'CL18621',
+-      checkedUtc: '2026-12-16',
+-    },
+-    fips202: {
+-      doi: '10.6028/NIST.FIPS.202',
+-      cite: 'National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015',
+-      short: 'NIST FIPS 202 (2015)',
+-      library: 'CL11472',
+-      checkedUtc: '2026-12-16',
+-    },
+-    sponge: {
+-      doi: '10.46586/tosc.v2026.i1.31-75',
+-      cite: 'Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75',
+-      short: 'Li, Li, Hu and Liu (2026)',
+-      library: 'CL1410',
+-      checkedUtc: '2026-12-16',
+-    },
+-    blake3: {
+-      url: 'https://c2sp.org/BLAKE3',
+-      cite: 'C2SP, “The BLAKE3 Hashing Framework,” version 1.0.0',
+-      short: 'C2SP BLAKE3 v1.0.0; official specification, no DOI',
+-      library: 'C2SP-BLAKE3',
+-      checkedUtc: '2026-12-16',
+-    },
+-    toz: {
+-      url: 'https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223',
+-      cite: 'Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7',
+-      short: 'Toz (2013); official KU Leuven thesis, no DOI',
+-      library: 'CL30693',
+-      checkedUtc: '2026-12-16',
+-    },
+-  },
+-  exhibits: {
+-    'hash-intro': [
+-      { paper: 'fips180', why: 'The standard governs the SHA-256 construction, padding and fixed-length digest facts used by the on-ramp and length-extension exhibit.' },
+-    ],
+-    'hash-comparison': [
+-      { paper: 'fips202', why: 'The standard defines SHA3-256, its domain separation, rate, capacity and output length.' },
+-      { paper: 'sponge', why: 'The paper supplies the modern generic-security context for sponge-family bounds without turning a capacity number into a universal security claim.' },
+-      { paper: 'blake3', why: 'The official specification defines the fixed chunking, tree mode and update-boundary-independent digest used by the BLAKE3 column.' },
+-    ],
+-    'construction-section': [
+-      { paper: 'fips180', why: 'The sequential SHA-256 state update and length padding are the construction facts exercised by the forgery.' },
+-    ],
+-    'blockcipher-section': [
+-      { paper: 'toz', why: 'The thesis states the Davies–Meyer fixed-point equation and separates easy internal fixed points from reaching one from a prescribed IV.' },
+-    ],
+-    challenge: [
+-      { paper: 'toz', why: 'The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.' },
+-    ],
+-  },
+-  labels: {
+-    'hash-intro': 'Start here — what is a hash?',
+-    'hash-comparison': 'Section A — hash comparison',
+-    'construction-section': 'Section C — construction comparison',
+-    'blockcipher-section': 'Section D — a hash from a block cipher',
+-    challenge: 'Challenge',
+-  },
+-} as const satisfies ReadingData;
+-
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
+-}
+-
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA, {
+-    exhibitOrder: [
+-      'hash-intro',
+-      'hash-comparison',
+-      'construction-section',
+-      'blockcipher-section',
+-      'challenge',
+-    ],
+-  });
+-}
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..7f2b495
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,7 @@
++[
++  { "id": "babel-hash", "title": "Babel Hash" },
++  { "id": "merkle-vault", "title": "Merkle Vault" },
++  { "id": "collision-vault", "title": "Collision Vault" },
++  { "id": "mac-race", "title": "MAC Race" },
++  { "id": "kdf-chain", "title": "KDF Chain" }
++]
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 823d654..b716539 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -13,7 +13,6 @@ import {
+   INVERSE_BUDGET,
+   createFreeStartPreimageChallenge,
+ } from './challenge/free-start-preimage.js';
+-import { withReading } from './reading.js';
+ 
+ export const PYTHON_STARTER = starter;
+ export const PYTHON_INVERSE_ONCE = solution;
+@@ -32,7 +31,7 @@ const exercise: StudentExercise<Uint8Array> = {
+     explanation:
+       'Recovery success is the fraction of fresh message blocks and targets for which the exact 16-byte input independently reproduces the target and the restored feed-forward control does not. A blind 128-bit block succeeds with probability about 2^-128.',
+   },
+-  card: withReading('challenge', {
++  card: {
+     construction:
+       "The broken compression is h'(m, x) = AES_m(x): the 16-byte message block is the AES key, the 16-byte chaining value is its input, and the feed-forward XOR is absent.",
+     game:
+@@ -41,7 +40,19 @@ const exercise: StudentExercise<Uint8Array> = {
+       `Exactly ${INFO_BUDGET} free info call and exactly ${INVERSE_BUDGET} inverse AES-block query. The result must be exactly ${BLOCK_BYTES} bytes; missing or extra queries, malformed calls and wrong types fail closed.`,
+     predict:
+       'One inverse call should recover every eligible trial. A fixed 16-byte answer should almost never succeed.',
+-  }),
++    // The card's reading note and link, as the shared withReadingNotes helper wrote them
++    // before the Further reading list moved to src/reading.json (the same thesis is listed
++    // there for Section D and the Challenge).
++    notes: [
++      'Read: Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.',
++    ],
++    links: [
++      {
++        href: 'https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223',
++        label: 'Toz (2013); official KU Leuven thesis, no DOI, official source (no DOI)',
++      },
++    ],
++  },
+   starter: `async function attack(oracle) { const info = await oracle.info(); return oracle.inverse(info.target); }`,
+   python: {
+     starter,
+diff --git a/src/ui.ts b/src/ui.ts
+index 8982dd1..b4abd77 100644
+--- a/src/ui.ts
++++ b/src/ui.ts
+@@ -1,5 +1,4 @@
+ import { mountBlockCipherSection } from './blockcipher/panel';
+-import { readingSectionMarkup } from './reading';
+ import { mountHashZooChallenge } from './student-challenge';
+ import { describeBitFlip, inputBitStrip, maxBitPosition } from './avalanche';
+ import {
+@@ -461,29 +460,6 @@ function buildAppHtml(): string {
+ 
+     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+ 
+-    <section
+-      id="lecture-reading"
+-      class="reading-section"
+-      aria-labelledby="lecture-reading-title"
+-    ></section>
+-
+-    <footer class="panel footer-panel">
+-      <nav aria-label="Related demos">
+-        Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/" target="_blank" rel="noreferrer">crypto-lab-babel-hash</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/" target="_blank" rel="noreferrer">crypto-lab-merkle-vault</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab-collision-vault/" target="_blank" rel="noreferrer">crypto-lab-collision-vault</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/" target="_blank" rel="noreferrer">crypto-lab-mac-race</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/" target="_blank" rel="noreferrer">crypto-lab-kdf-chain</a>
+-      </nav>
+-      <nav aria-label="More crypto-lab demos">
+-        <a href="https://systemslibrarian.github.io/crypto-lab/babel-hash/" target="_blank" rel="noreferrer">babel-hash</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab/kdf-chain/" target="_blank" rel="noreferrer">kdf-chain</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab/corrupted-oracle/" target="_blank" rel="noreferrer">corrupted-oracle</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab/phantom-vault/" target="_blank" rel="noreferrer">phantom-vault</a>
+-      </nav>
+-    </footer>
+-
+     <dialog id="padding-modal" aria-labelledby="padding-modal-title">
+       <h3 id="padding-modal-title">Padding Details</h3>
+       <pre id="padding-content"></pre>
+@@ -685,13 +661,13 @@ export function initHashZoo(): void {
+     return;
+   }
+ 
+-  app.innerHTML = buildAppHtml();
++  // In front of the three blocks index.html already holds -- Further reading, Related demos and
++  // the scripture footer -- which close the page.
++  app.insertAdjacentHTML('afterbegin', buildAppHtml());
+   mountBlockCipherSection(app.querySelector<HTMLElement>('#info-panel')!);
+   const challenge = app.querySelector<HTMLElement>('#challenge');
+-  const reading = app.querySelector<HTMLElement>('#lecture-reading');
+-  if (!challenge || !reading) throw new Error('Challenge and Further reading shells are required.');
++  if (!challenge) throw new Error('The Challenge shell is required.');
+   mountHashZooChallenge(challenge);
+-  reading.innerHTML = readingSectionMarkup();
+ 
+   const normalizeChallengeHash = (): void => {
+     if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+-- 
+2.43.0
+
+
+From 0ce09bb46666007cc0f91d12ba8adb5cffa65057 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:40:02 +0000
+Subject: [PATCH 2/3] Bring the page to the shared layout
+
+Top: top bar, hero, Challenge callout, then the shared exhibit strip
+and the exhibits. The page had no exhibit menu, so the strip is new: a
+nav.exhibit-strip jump menu of seven links, 01 What is a hash?, 02 Hash
+Comparison, 03 Avalanche Effect, 04 Construction Comparison, 05 A hash
+from a block cipher, 06 Info Panel and 07 Challenge (the exhibits' own
+headings without the section letters; numbers aria-hidden). One row at
+1280, two columns at 380 with Challenge across the last row. The link
+of the exhibit being read carries aria-current="true"
+(src/exhibit-strip.ts), underlined in the accent (--primary). Every
+target gets scroll-margin-top: 5rem, so a strip link lands the exhibit
+just under the top bar (05 lands at 80 px under a 63-64 px bar at both
+widths). --strip-line mixes --border-strong 70% with --muted: plain
+--border-strong measured 2.7:1 against the page's warm background glow
+behind the strip; the mix measures 3.5-3.7:1 there and 4.5:1 against a
+cell.
+
+Bottom: after <main> and the Challenge, inside #app's column, the
+generated Further reading, the generated Related demos and the
+scripture footer, with the shared CSS in the lab's colours (--surface,
+--border, --muted, --primary). The old .reading-section, .reading-list,
+.reading-refs, .reading-why and .footer-panel rules are removed. The
+footer's p.footer-links keeps the old footer's "More crypto-lab demos"
+links above the verse. align.cjs: reading, related and footer span
+40-1240 at 1280 and 8-372 at 380, the column above; verse last; no
+sideways scrolling. The scope-like notes at the end of <main> (the
+secondary-reading note and the reduced-round SHA-2 research) stay
+there. README: the reduced-round research section moves above Further
+Reading, so the file ends with Related Demos, the suite line and the
+verse.
+
+Reading format: src/reading.json through scripts/reading-sync.mjs, as
+in the previous commit.
+
+Tests changed: none pinned the old footer, the old reading section's
+CSS or a strip (grepped e2e/, src/**/*.test.ts for footer, related
+demos, further-reading, reading-list, tabs, nav, strip and hero). Only
+two comments in e2e/gate.ts change: #app is no longer empty before the
+script runs, since Further reading, Related demos and the footer are
+static; the assertions are unchanged. The Info Panel tabs, the hero
+and the Challenge callout are untouched.
+
+Checks: npm run reading:check (9 entries, 5 labs, match); npm run
+build; npm test (69 unit tests passed, 5 Python kit tests OK, 3
+reference trials recovered, all 15 Challenge mutations killed;
+mutation-evidence-challenge.json, rewritten by that run, was restored);
+align.cjs ok at 1280 and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md            |  12 ++---
+ e2e/gate.ts          |   7 +--
+ src/exhibit-strip.ts |  31 ++++++++++++
+ src/style.css        | 114 +++++++++++++++++++++++++++++++++++--------
+ src/ui.ts            |  14 ++++++
+ 5 files changed, 149 insertions(+), 29 deletions(-)
+ create mode 100644 src/exhibit-strip.ts
+
+diff --git a/README.md b/README.md
+index 5adadd6..ea7d662 100644
+--- a/README.md
++++ b/README.md
+@@ -171,6 +171,12 @@ Katz–Lindell, third edition, §6.2 Construction 6.3 and §7.3.1;
+ for expandable messages only (the long-message attack is not executed here).
+ The glossary now distinguishes SHA-256’s word-wise addition from this XOR.
+ 
++## Reduced-round research context
++
++The live demo links [2026/232](https://eprint.iacr.org/2026/232) and [2026/1120](https://eprint.iacr.org/2026/1120), distinguishes reported reduced-round results from standard full-round SHA-2, and identifies the September result as a preprint. This lab does not verify the pair itself; the linked Collision Vault exhibit now provides that execution under explicit conventions.
++
++The supplied 36-step SHA-256 Table 2 pair is now verified in [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/#sha2-pair-verifier), with exact IV/step/padding conventions, mutation controls and full SHA-256 contrast. This lab still computes its own full-round hashes and does not execute the paper attack.
++
+ ## Further Reading
+ 
+ <!-- BEGIN GENERATED FURTHER READING -->
+@@ -206,9 +212,3 @@ The research papers and specifications behind this lab: where each construction
+ *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+ 
+ *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+-
+-## Reduced-round research context
+-
+-The live demo links [2026/232](https://eprint.iacr.org/2026/232) and [2026/1120](https://eprint.iacr.org/2026/1120), distinguishes reported reduced-round results from standard full-round SHA-2, and identifies the September result as a preprint. This lab does not verify the pair itself; the linked Collision Vault exhibit now provides that execution under explicit conventions.
+-
+-The supplied 36-step SHA-256 Table 2 pair is now verified in [Collision Vault](https://systemslibrarian.github.io/crypto-lab-collision-vault/#sha2-pair-verifier), with exact IV/step/padding conventions, mutation controls and full SHA-256 contrast. This lab still computes its own full-round hashes and does not execute the paper attack.
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index 6f16501..03413ca 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -28,7 +28,8 @@ export const NARROW = { width: 380, height: 800 };
+  *
+  *  2. EVERY SCAN ASSERTS ITS CONTENT IS PRESENT FIRST, and there are scans well
+  *     past first paint. axe over an empty container passes having checked
+- *     nothing. The whole lab is injected by JS into an empty `#app`, and its
++ *     nothing. Every exhibit is injected by JS into `#app` (only Further
++ *     reading, Related demos and the footer are static), and its
+  *     result surfaces — the six-digest comparison table, the avalanche bit
+  *     grids, the distribution readout and the length-extension forgery — are all
+  *     downstream of a click and render nothing at all until then.
+@@ -121,8 +122,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
+   ).toBe(true);
+   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+ 
+-  // The whole lab is injected by JS into an empty `#app`. Assert the structure
+-  // every scan relies on is really there, so no scan can pass over a shell.
++  // Every exhibit is injected by JS into `#app`. Assert the structure every
++  // scan relies on is really there, so no scan can pass over a shell.
+   await expect(page.locator('#app main .panel')).toHaveCount(6);
+   await expect(page.locator('#hash-intro h2')).toContainText('What is a hash?');
+   await expect(page.locator('#info-panel [role="tab"]')).toHaveCount(4);
+diff --git a/src/exhibit-strip.ts b/src/exhibit-strip.ts
+new file mode 100644
+index 0000000..4cc2ce3
+--- /dev/null
++++ b/src/exhibit-strip.ts
+@@ -0,0 +1,31 @@
++/**
++ * The exhibit strip under the Challenge callout is a jump menu: one in-page link per
++ * exhibit and the Challenge. This marks the link of the exhibit being read with
++ * aria-current="true": the exhibit whose top most recently passed a line just
++ * under the sticky top bar, where a strip link lands it (scroll-margin-top in
++ * style.css). Above the first exhibit no link is marked.
++ */
++export function mountExhibitStrip(root: ParentNode = document): void {
++  const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip a.exhibit-strip-item[href^="#"]'));
++  if (links.length === 0) return;
++
++  const update = (): void => {
++    const bar = document.querySelector('.cl-topbar');
++    const line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
++    let current: HTMLAnchorElement | null = null;
++    for (const link of links) {
++      const target = document.getElementById(link.hash.slice(1));
++      if (target && target.getBoundingClientRect().top <= line) current = link;
++    }
++    for (const link of links) {
++      if (link === current) link.setAttribute('aria-current', 'true');
++      else link.removeAttribute('aria-current');
++    }
++  };
++
++  // Browsers fire scroll at most once per frame, so update needs no throttle.
++  window.addEventListener('scroll', update, { passive: true });
++  window.addEventListener('resize', update);
++  window.addEventListener('hashchange', update);
++  update();
++}
+diff --git a/src/style.css b/src/style.css
+index 714d534..a03aad6 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -163,24 +163,104 @@ p {
+   --student-alarm-ink: var(--text);
+   --student-mono: var(--font-mono);
+ }
+-.reading-section {
+-  margin: 1.5rem 0;
+-  padding: 1.25rem;
++
++/* Every exhibit a strip link can land on clears the sticky top bar. */
++#hash-intro,
++#hash-comparison,
++#avalanche-section,
++#construction-section,
++#blockcipher-section,
++#info-panel,
++#challenge { scroll-margin-top: 5rem; }
++
++/* The exhibit strip (shared layout). --strip-line is the cell boundary. The lab's
++   control-border colour, --border-strong, reaches only 2.7:1 against the warm glow of
++   the page background where the strip sits, so the line is lifted a little toward
++   --muted: 3.5:1 or more against that background, 4.5:1 against a cell and 3.9:1 against
++   a hovered one. Each cell draws its own top and left line; the list draws the right
++   and bottom edge, so every cell keeps its edge. The lab's accent is --primary. */
++.exhibit-strip { --strip-line: color-mix(in srgb, var(--border-strong) 70%, var(--muted)); margin: 1.25rem 0; }
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--primary); }
++.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--primary); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
++/* The end of the page (shared layout): Further reading, Related demos and the
++   scripture footer, inside #app's column after <main> and the Challenge. */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 20px;
++  border-radius: 10px;
+   background: var(--surface);
+-  box-shadow: var(--shadow);
+ }
+-.reading-section h2 { margin-top: 0; }
+-.reading-list {
+-  display: grid;
+-  gap: 1rem;
+-  padding-left: 1.35rem;
+-  min-width: 0;
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--primary);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--primary); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+-.reading-list > li { min-width: 0; overflow-wrap: anywhere; }
+-.reading-refs { display: block; color: var(--primary-strong); font-weight: 700; }
+-.reading-why { margin: 0.35rem 0 0; color: var(--muted); }
+ 
+ .badge {
+   display: inline-block;
+@@ -1024,12 +1104,6 @@ details {
+   margin-top: 0.8rem;
+ }
+ 
+-.footer-panel nav {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.75rem;
+-}
+-
+ a {
+   color: var(--primary-strong);
+ }
+diff --git a/src/ui.ts b/src/ui.ts
+index b4abd77..b74a924 100644
+--- a/src/ui.ts
++++ b/src/ui.ts
+@@ -1,4 +1,5 @@
+ import { mountBlockCipherSection } from './blockcipher/panel';
++import { mountExhibitStrip } from './exhibit-strip';
+ import { mountHashZooChallenge } from './student-challenge';
+ import { describeBitFlip, inputBitStrip, maxBitPosition } from './avalanche';
+ import {
+@@ -205,6 +206,18 @@ function buildAppHtml(): string {
+       <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+     </aside>
+ 
++    <nav class="exhibit-strip" aria-label="Exhibits">
++      <ol role="list">
++        <li><a class="exhibit-strip-item" href="#hash-intro"><span class="exhibit-strip-num" aria-hidden="true">01</span> What is a hash?</a></li>
++        <li><a class="exhibit-strip-item" href="#hash-comparison"><span class="exhibit-strip-num" aria-hidden="true">02</span> Hash Comparison</a></li>
++        <li><a class="exhibit-strip-item" href="#avalanche-section"><span class="exhibit-strip-num" aria-hidden="true">03</span> Avalanche Effect</a></li>
++        <li><a class="exhibit-strip-item" href="#construction-section"><span class="exhibit-strip-num" aria-hidden="true">04</span> Construction Comparison</a></li>
++        <li><a class="exhibit-strip-item" href="#blockcipher-section"><span class="exhibit-strip-num" aria-hidden="true">05</span> A hash from a block cipher</a></li>
++        <li><a class="exhibit-strip-item" href="#info-panel"><span class="exhibit-strip-num" aria-hidden="true">06</span> Info Panel</a></li>
++        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
++      </ol>
++    </nav>
++
+     <section class="panel" id="hash-intro">
+       <h2>Start here - What is a hash?</h2>
+       <p class="intro-lead">A <strong>hash function</strong> takes any input and boils it down to a short, fixed-size fingerprint. These properties matter when you use a cryptographic hash:</p>
+@@ -668,6 +681,7 @@ export function initHashZoo(): void {
+   const challenge = app.querySelector<HTMLElement>('#challenge');
+   if (!challenge) throw new Error('The Challenge shell is required.');
+   mountHashZooChallenge(challenge);
++  mountExhibitStrip(app);
+ 
+   const normalizeChallengeHash = (): void => {
+     if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+-- 
+2.43.0
+
+
+From c5a0eabc543a10203fc915a236b155b8dd9ae694 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:51:20 +0000
+Subject: [PATCH 3/3] Check the new Further reading notes against their
+ abstracts
+
+Review of the papers commit. OpenAlex has no abstract on the DOI records of
+the four papers added there; the notes now say only what can be checked.
+- Black, Rogaway and Shrimpton (10.1007/3-540-45708-9_21): note rewritten from
+  the abstract of the paper's ePrint record in OpenAlex: the 12 PGV schemes
+  proved collision resistant in a black-box model, 8 more shown so, and the 20
+  told apart by one-wayness bounds.
+- Kelsey and Schneier (10.1007/11426639_28): note rewritten from the abstract
+  of the paper's CiteSeerX record in OpenAlex (expandable messages, long-message
+  second preimages) and tied to Section D's chosen-IV repeated-block experiment.
+- Damgard (10.1007/0-387-34805-0_39): no abstract anywhere in OpenAlex, so the
+  claim about the paper's proof is taken out of the note.
+- Wang and Yu (10.1007/11426639_2): "compares digest and avalanche only" was
+  not quite right (MD5 is also timed and copied); the note now says the lab
+  runs no collision search and Collision Vault verifies published pairs.
+- docs/doi-verification.json records where each note was checked; README
+  exhibit 8 names Kelsey and Schneier's attack by its expandable messages.
+Regenerated with npm run reading:write. Ran reading:check, npm test (69
+vitest, 5 Python kit tests, 15/15 mutations killed), npm run build and
+align.cjs (ok at 1280 and 380).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  | 10 +++++-----
+ docs/doi-verification.json |  8 ++++----
+ index.html                 |  8 ++++----
+ src/reading.json           |  8 ++++----
+ 4 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/README.md b/README.md
+index ea7d662..ac005a0 100644
+--- a/README.md
++++ b/README.md
+@@ -19,7 +19,7 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
+ 5. **Section D — A hash from a block cipher.** Wire a real AES block through feed-forward XOR, remove the wire to get a free-start preimage in one decryption, compute a fixed point, and compare zero-fill with length-delimited padding. Inspect every AES block of both message chains; a separate chosen-IV experiment repeats the fixed point. This 128-bit-state teaching hash is not for use.
+ 6. **Challenge — recover the missing-wire preimage.** Write `recover(oracle)` in Python, inspect the fresh public block and target, use at most one inverse query, and return the raw 16-byte AES input. Run identifiers, transcripts, success intervals, a fixed-answer baseline, solution disclosure, safe share links, and the offline Python kit make the result reproducible.
+ 7. **Info Panel.** Tabbed construction notes with inline jargon glossaries (IV, chaining value, rate/capacity, sponge, XOF, SIMD) and "Advanced" disclosures gating Davies-Meyer and Keccak-f[1600], plus guidance on choosing a hash function.
+-8. **Further reading.** The research papers and specifications behind the lab, each labelled with the exhibit it supports: FIPS 180-4 and FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, Wang and Yu's MD5 collision attack, Damgård's iterated-hash design principle, Black, Rogaway and Shrimpton's analysis of block-cipher compression functions, Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context, and Kelsey and Schneier's fixed-point second-preimage attack. The list is under Further Reading below.
++8. **Further reading.** The research papers and specifications behind the lab, each labelled with the exhibit it supports: FIPS 180-4 and FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, Wang and Yu's MD5 collision attack, Damgård's iterated-hash design principle, Black, Rogaway and Shrimpton's analysis of block-cipher compression functions, Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context, and Kelsey and Schneier's expandable-message second-preimage attack. The list is under Further Reading below.
+ 
+ ## When to Use It
+ 
+@@ -187,11 +187,11 @@ The research papers and specifications behind this lab: where each construction
+ - **Section A — hash comparison.** National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Section A — hash comparison: The standard defines SHA3-256, its domain separation, rate, capacity and output length.
+ - **Section A — hash comparison.** Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75. [doi:10.46586/tosc.v2026.i1.31-75](https://doi.org/10.46586/tosc.v2026.i1.31-75). Section A — hash comparison: The paper supplies the modern generic-security context for sponge-family bounds without turning a capacity number into a universal security claim.
+ - **Section A — hash comparison.** C2SP, “The BLAKE3 Hashing Framework,” version 1.0.0. [Official source (no DOI)](https://c2sp.org/BLAKE3). Section A — hash comparison: The official specification defines the fixed chunking, tree mode and update-boundary-independent digest used by the BLAKE3 column.
+-- **Section A — MD5 collision attack.** Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35. [doi:10.1007/11426639_2](https://doi.org/10.1007/11426639_2). The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision.
+-- **Sections C and D — the Merkle–Damgård design.** Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427. [doi:10.1007/0-387-34805-0_39](https://doi.org/10.1007/0-387-34805-0_39). Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES.
+-- **Section D and Challenge — block-cipher compression functions.** John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335. [doi:10.1007/3-540-45708-9_21](https://doi.org/10.1007/3-540-45708-9_21). Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption.
++- **Section A — MD5 collision attack.** Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35. [doi:10.1007/11426639_2](https://doi.org/10.1007/11426639_2). The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B. This lab hashes with MD5 but runs no collision search; Collision Vault verifies published MD5 collision pairs.
++- **Sections C and D — the Merkle–Damgård design.** Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427. [doi:10.1007/0-387-34805-0_39](https://doi.org/10.1007/0-387-34805-0_39). Damgård’s design principle: a hash for messages of any length, built by applying a fixed-size collision-free function block by block, the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes SHA-256 from the last chaining value of that chain, and Section D builds the same chain from AES.
++- **Section D and Challenge — block-cipher compression functions.** John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335. [doi:10.1007/3-540-45708-9_21](https://doi.org/10.1007/3-540-45708-9_21). Proves, in a black-box model of the block cipher, that the 12 of the 64 basic block-cipher hash constructions of Preneel, Govaerts and Vandewalle that they judged secure, Davies–Meyer among them, are collision resistant, shows that 8 more are too, and bounds how hard each of the 20 is to invert. Section D and the Challenge remove Davies–Meyer’s feed-forward XOR and invert what is left with one AES decryption.
+ - **Section D — a hash from a block cipher, Challenge.** Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. [Official source (no DOI)](https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223). Section D — a hash from a block cipher: The thesis states the Davies–Meyer fixed-point equation and separates easy internal fixed points from reaching one from a prescribed IV. Challenge: The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.
+-- **Section D — fixed points and second preimages.** John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490. [doi:10.1007/11426639_28](https://doi.org/10.1007/11426639_28). Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack.
++- **Section D — fixed points and second preimages.** John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490. [doi:10.1007/11426639_28](https://doi.org/10.1007/11426639_28). Finds second preimages of long messages for any n-bit Merkle–Damgård hash in far less than 2ⁿ work, using expandable messages: messages of many different lengths that all reach the same chaining value. Section D’s chosen-IV experiment repeats a fixed-point block to give 1, 2 and 3 blocks with one chaining value, which only the length field tells apart; the page does not run the long-message attack.
+ 
+ <!-- END GENERATED FURTHER READING -->
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+index d12e6c6..e66448c 100644
+--- a/docs/doi-verification.json
++++ b/docs/doi-verification.json
+@@ -56,7 +56,7 @@
+       "citation": "Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35.",
+       "checkedUtc": "2026-12-23",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_2",
+-      "catalogIdentityStatus": "DOI, title and first author Xiaoyun Wang matched the Master Catalog row CL10149, which records no year; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings. OpenAlex has no abstract, so the note keeps to the title and to what the lab already says about MD5."
++      "catalogIdentityStatus": "DOI, title and first author Xiaoyun Wang matched the Master Catalog row CL10149, which records no year; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings. OpenAlex has no abstract for this paper under any record (a title search finds only this one), so the note keeps to the title, the OpenAlex keywords (MD5, differential cryptanalysis) and what the lab itself shows about MD5. Note reworded on review 2026-12-23: this lab runs no collision search, and Collision Vault verifies published pairs."
+     },
+     {
+       "doi": "10.1007/0-387-34805-0_39",
+@@ -71,7 +71,7 @@
+       "citation": "Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427.",
+       "checkedUtc": "2026-12-23",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1007/0-387-34805-0_39",
+-      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL14681 (venue Advances in Cryptology — CRYPTO ’89 Proceedings), which records no year or authors; OpenAlex gives Ivan Bjerre Damgård and 2007, the year of the Springer e-book record, while the citation uses 1990, the year the CRYPTO ’89 proceedings appeared. OpenAlex has no abstract, so the note keeps to the title and to the construction the paper is known for, which the lab builds."
++      "catalogIdentityStatus": "DOI and title matched the Master Catalog row CL14681 (venue Advances in Cryptology — CRYPTO ’89 Proceedings), which records no year or authors; OpenAlex gives Ivan Bjerre Damgård and 2007, the year of the Springer e-book record, while the citation uses 1990, the year the CRYPTO ’89 proceedings appeared (OpenAlex W7248975023, the zbMATH record of the same chapter, gives 1990). OpenAlex has no abstract for either record, so the note keeps to the title, the keywords (hash function design, message length) and the iterated construction the lab builds; on review 2026-12-23 the claim about the paper’s proof was taken out of the note because no abstract confirms it here."
+     },
+     {
+       "doi": "10.1007/3-540-45708-9_21",
+@@ -88,7 +88,7 @@
+       "citation": "John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335.",
+       "checkedUtc": "2026-12-23",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45708-9_21",
+-      "catalogIdentityStatus": "DOI, title, year and first author John Black matched the Master Catalog row EP2002-0066. OpenAlex has no abstract, so the note keeps to the title and to the analysis the paper is known for; the lab's own claim is the one-decryption inversion it runs."
++      "catalogIdentityStatus": "DOI, title, year and first author John Black matched the Master Catalog row EP2002-0066. The DOI record has no abstract; the note was checked on review 2026-12-23 against the abstract of the same paper’s ePrint 2002/066 record in OpenAlex (W2613214081): a black-box treatment of the 64 PGV constructions, the 12 PGV judged secure proved collision resistant, 8 more shown collision resistant, and the 20 told apart by their one-wayness bounds."
+     },
+     {
+       "doi": "10.1007/11426639_28",
+@@ -104,7 +104,7 @@
+       "citation": "John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490.",
+       "checkedUtc": "2026-12-23",
+       "metadataSource": "https://api.openalex.org/works/doi:10.1007/11426639_28",
+-      "catalogIdentityStatus": "DOI, title and first author John Kelsey matched the Master Catalog row EP2004-0304. The catalog row gives 2004, the year of ePrint 2004/304; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings, which the citation uses. OpenAlex has no abstract, so the note keeps to the title and to what the lab's README already says about the paper (expandable messages; the long-message attack is not run here)."
++      "catalogIdentityStatus": "DOI, title and first author John Kelsey matched the Master Catalog row EP2004-0304. The catalog row gives 2004, the year of ePrint 2004/304; OpenAlex gives 2005, the year of the EUROCRYPT 2005 proceedings, which the citation uses. The DOI record has no abstract; the note was checked on review 2026-12-23 against the abstract of the same paper’s CiteSeerX record in OpenAlex (W2611625623): second preimages for long messages on any n-bit Damgård–Merkle hash, built from expandable messages that all reach the same intermediate hash."
+     }
+   ]
+ }
+diff --git a/index.html b/index.html
+index 8be6cbf..6230c01 100644
+--- a/index.html
++++ b/index.html
+@@ -153,11 +153,11 @@
+       <li><strong>Section A — hash comparison.</strong> National Institute of Standards and Technology, “SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions,” FIPS PUB 202, August 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. Section A — hash comparison: The standard defines SHA3-256, its domain separation, rate, capacity and output length.</li>
+       <li><strong>Section A — hash comparison.</strong> Hongli Li, Changlun Li, Honggang Hu and Fengmei Liu, “Indifferentiability of the Sponge Hash Family: New Attacks and the Optimal Construction,” IACR Transactions on Symmetric Cryptology 2026(1), pp. 31–75. <a href="https://doi.org/10.46586/tosc.v2026.i1.31-75" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2026.i1.31-75</a>. Section A — hash comparison: The paper supplies the modern generic-security context for sponge-family bounds without turning a capacity number into a universal security claim.</li>
+       <li><strong>Section A — hash comparison.</strong> C2SP, “The BLAKE3 Hashing Framework,” version 1.0.0. <a href="https://c2sp.org/BLAKE3" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Section A — hash comparison: The official specification defines the fixed chunking, tree mode and update-boundary-independent digest used by the BLAKE3 column.</li>
+-      <li><strong>Section A — MD5 collision attack.</strong> Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35. <a href="https://doi.org/10.1007/11426639_2" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_2</a>. The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision.</li>
+-      <li><strong>Sections C and D — the Merkle–Damgård design.</strong> Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427. <a href="https://doi.org/10.1007/0-387-34805-0_39" target="_blank" rel="noopener noreferrer">doi:10.1007/0-387-34805-0_39</a>. Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES.</li>
+-      <li><strong>Section D and Challenge — block-cipher compression functions.</strong> John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335. <a href="https://doi.org/10.1007/3-540-45708-9_21" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45708-9_21</a>. Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption.</li>
++      <li><strong>Section A — MD5 collision attack.</strong> Xiaoyun Wang and Hongbo Yu, “How to Break MD5 and Other Hash Functions,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 19–35. <a href="https://doi.org/10.1007/11426639_2" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_2</a>. The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B. This lab hashes with MD5 but runs no collision search; Collision Vault verifies published MD5 collision pairs.</li>
++      <li><strong>Sections C and D — the Merkle–Damgård design.</strong> Ivan Bjerre Damgård, “A Design Principle for Hash Functions,” Advances in Cryptology — CRYPTO ’89 Proceedings, Lecture Notes in Computer Science 435, 1990, pp. 416–427. <a href="https://doi.org/10.1007/0-387-34805-0_39" target="_blank" rel="noopener noreferrer">doi:10.1007/0-387-34805-0_39</a>. Damgård’s design principle: a hash for messages of any length, built by applying a fixed-size collision-free function block by block, the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes SHA-256 from the last chaining value of that chain, and Section D builds the same chain from AES.</li>
++      <li><strong>Section D and Challenge — block-cipher compression functions.</strong> John Black, Phillip Rogaway and Thomas Shrimpton, “Black-Box Analysis of the Block-Cipher-Based Hash-Function Constructions from PGV,” Advances in Cryptology — CRYPTO 2002, Lecture Notes in Computer Science 2442, 2002, pp. 320–335. <a href="https://doi.org/10.1007/3-540-45708-9_21" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45708-9_21</a>. Proves, in a black-box model of the block cipher, that the 12 of the 64 basic block-cipher hash constructions of Preneel, Govaerts and Vandewalle that they judged secure, Davies–Meyer among them, are collision resistant, shows that 8 more are too, and bounds how hard each of the 20 is to invert. Section D and the Challenge remove Davies–Meyer’s feed-forward XOR and invert what is left with one AES decryption.</li>
+       <li><strong>Section D — a hash from a block cipher, Challenge.</strong> Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. <a href="https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Section D — a hash from a block cipher: The thesis states the Davies–Meyer fixed-point equation and separates easy internal fixed points from reaching one from a prescribed IV. Challenge: The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.</li>
+-      <li><strong>Section D — fixed points and second preimages.</strong> John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490. <a href="https://doi.org/10.1007/11426639_28" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_28</a>. Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack.</li>
++      <li><strong>Section D — fixed points and second preimages.</strong> John Kelsey and Bruce Schneier, “Second Preimages on n-Bit Hash Functions for Much Less than 2ⁿ Work,” Advances in Cryptology — EUROCRYPT 2005, Lecture Notes in Computer Science 3494, 2005, pp. 474–490. <a href="https://doi.org/10.1007/11426639_28" target="_blank" rel="noopener noreferrer">doi:10.1007/11426639_28</a>. Finds second preimages of long messages for any n-bit Merkle–Damgård hash in far less than 2ⁿ work, using expandable messages: messages of many different lengths that all reach the same chaining value. Section D’s chosen-IV experiment repeats a fixed-point block to give 1, 2 and 3 blocks with one chaining value, which only the length field tells apart; the page does not run the long-message attack.</li>
+     </ul>
+   </section>
+ 
+diff --git a/src/reading.json b/src/reading.json
+index 643f692..fc51ed5 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -40,7 +40,7 @@
+     "doi": "10.1007/11426639_2",
+     "catalogId": "CL10149",
+     "checkedUtc": "2026-12-23",
+-    "note": "The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B; this lab compares MD5’s digest and avalanche only, and Collision Vault shows a real collision."
++    "note": "The differential attack that finds MD5 collisions, the result behind the “Legacy · collision-broken” badge MD5 carries in Sections A and B. This lab hashes with MD5 but runs no collision search; Collision Vault verifies published MD5 collision pairs."
+   },
+   {
+     "label": "Sections C and D — the Merkle–Damgård design",
+@@ -48,7 +48,7 @@
+     "doi": "10.1007/0-387-34805-0_39",
+     "catalogId": "CL14681",
+     "checkedUtc": "2026-12-23",
+-    "note": "Damgård’s way of building a hash by iterating a collision-free fixed-size function over the message blocks, with the proof that the whole hash stays collision-free: the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes from its last chaining value, and Section D builds the same chain from AES."
++    "note": "Damgård’s design principle: a hash for messages of any length, built by applying a fixed-size collision-free function block by block, the Merkle–Damgård chain that SHA-256, MD5 and SHA-1 follow. Section C’s length-extension forgery resumes SHA-256 from the last chaining value of that chain, and Section D builds the same chain from AES."
+   },
+   {
+     "label": "Section D and Challenge — block-cipher compression functions",
+@@ -56,7 +56,7 @@
+     "doi": "10.1007/3-540-45708-9_21",
+     "catalogId": "EP2002-0066",
+     "checkedUtc": "2026-12-23",
+-    "note": "Analyses, with the block cipher modelled as an ideal cipher, the 64 ways Preneel, Govaerts and Vandewalle listed of building a compression function from one block-cipher call, and separates the collision- and preimage-resistant ones, Davies–Meyer among them, from the rest. Section D and the Challenge strip Davies–Meyer of its feed-forward XOR and invert what is left with one AES decryption."
++    "note": "Proves, in a black-box model of the block cipher, that the 12 of the 64 basic block-cipher hash constructions of Preneel, Govaerts and Vandewalle that they judged secure, Davies–Meyer among them, are collision resistant, shows that 8 more are too, and bounds how hard each of the 20 is to invert. Section D and the Challenge remove Davies–Meyer’s feed-forward XOR and invert what is left with one AES decryption."
+   },
+   {
+     "label": "Section D — a hash from a block cipher, Challenge",
+@@ -75,6 +75,6 @@
+     "doi": "10.1007/11426639_28",
+     "catalogId": "EP2004-0304",
+     "checkedUtc": "2026-12-23",
+-    "note": "Builds expandable messages, from compression-function fixed points like the Davies–Meyer ones Section D computes or from multicollisions, and uses them to find second preimages of long messages for far less than 2ⁿ work. Section D finds a fixed point and repeats it under a chosen IV; it does not run the long-message attack."
++    "note": "Finds second preimages of long messages for any n-bit Merkle–Damgård hash in far less than 2ⁿ work, using expandable messages: messages of many different lengths that all reach the same chaining value. Section D’s chosen-IV experiment repeats a fixed-point block to give 1, 2 and 3 blocks with one chaining value, which only the length field tells apart; the page does not run the long-message attack."
+   }
+ ]
+-- 
+2.43.0
+

@@ -1,0 +1,495 @@
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index a446ea8..2199beb 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,19 +2,22 @@ import { expect, test } from '@playwright/test';
+ import { assertThisLab } from './identity';
+ 
+ const expected = [
++  ['doi:10.1145/62212.62215', 'https://doi.org/10.1145/62212.62215'],
+   ['doi:10.1007/978-3-319-22174-8_3', 'https://doi.org/10.1007/978-3-319-22174-8_3'],
+-  ['doi:10.1007/978-3-540-45146-4_9', 'https://doi.org/10.1007/978-3-540-45146-4_9'],
+   ['doi:10.1016/j.ipl.2020.105975', 'https://doi.org/10.1016/j.ipl.2020.105975'],
+   ['doi:10.17487/rfc7748', 'https://doi.org/10.17487/rfc7748'],
++  ['doi:10.1007/bfb0052240', 'https://doi.org/10.1007/bfb0052240'],
++  ['doi:10.1007/978-3-540-45146-4_9', 'https://doi.org/10.1007/978-3-540-45146-4_9'],
++  ['doi:10.1007/978-3-662-47989-6_35', 'https://doi.org/10.1007/978-3-662-47989-6_35'],
+   ['doi:10.6028/NIST.SP.800-38D', 'https://doi.org/10.6028/NIST.SP.800-38D'],
+ ] as const;
+ 
+ test('Further reading is visible on initial load outside main in pinned order', async ({ page }) => {
+   await assertThisLab(page, '.');
+-  const section = page.locator('#lecture-reading');
++  const section = page.locator('#further-reading');
+   await expect(section).toBeVisible();
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
++  await expect(page.locator('main #further-reading')).toHaveCount(0);
+   const links = section.locator('a');
+   await expect(links).toHaveCount(expected.length);
+   for (let index = 0; index < expected.length; index += 1) {
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/reading-data.json b/src/reading-data.json
+deleted file mode 100644
+index 6cd48be..0000000
+--- a/src/reading-data.json
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  "papers": {
+-    "simplest": {
+-      "doi": "10.1007/978-3-319-22174-8_3",
+-      "cite": "Tung Chou and Claudio Orlandi, “The Simplest Protocol for Oblivious Transfer,” Lecture Notes in Computer Science, 2015, pp. 40–58",
+-      "short": "Chou and Orlandi (2015)",
+-      "library": "EP2015-0267",
+-      "checkedUtc": "2026-12-12"
+-    },
+-    "iknp": {
+-      "doi": "10.1007/978-3-540-45146-4_9",
+-      "cite": "Yuval Ishai, Joe Kilian, Kobbi Nissim and Erez Petrank, “Extending Oblivious Transfers Efficiently,” Lecture Notes in Computer Science, 2003, pp. 145–161",
+-      "short": "Ishai et al. (2003)",
+-      "library": "CL14647",
+-      "checkedUtc": "2026-12-12"
+-    },
+-    "revisited": {
+-      "doi": "10.1016/j.ipl.2020.105975",
+-      "cite": "Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” Information Processing Letters, vol. 161, 2020, p. 105975",
+-      "short": "Genç, Iovino and Rial (2020)",
+-      "library": "EP2017-0370",
+-      "checkedUtc": "2026-12-12"
+-    },
+-    "rfc7748": {
+-      "doi": "10.17487/rfc7748",
+-      "cite": "A. Langley, M. Hamburg and S. Turner, “Elliptic Curves for Security,” RFC 7748, 2016",
+-      "short": "RFC 7748 (2016)",
+-      "library": "CL18696",
+-      "checkedUtc": "2026-12-12"
+-    },
+-    "gcm": {
+-      "doi": "10.6028/NIST.SP.800-38D",
+-      "cite": "M J Dworkin, “Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007",
+-      "short": "NIST SP 800-38D (2007)",
+-      "library": "CL11469",
+-      "checkedUtc": "2026-12-12"
+-    }
+-  },
+-  "exhibits": {
+-    "protocol": [
+-      { "paper": "simplest", "why": "Read the protocol and the corrected transcript-salted random-oracle input used by the real construction." },
+-      { "paper": "revisited", "why": "The paper identifies the gap in the original CDH-only UC proof and states the stronger proof setting needed for the claimed security." },
+-      { "paper": "rfc7748", "why": "Sections 5–6 define the separate X25519 interface and its all-zero and input-processing rules; this lab instead needs Edwards point addition." }
+-    ],
+-    "security": [
+-      { "paper": "simplest", "why": "The receiver-choice distribution and the protocol’s stated adversary model supply the baseline for the security exhibits." },
+-      { "paper": "revisited", "why": "Use the revised proof analysis when interpreting what the live correctness and decryption checks do not establish." },
+-      { "paper": "gcm", "why": "Sections 5 and 8 require authenticated decryption and unique IVs under each key, matching the lab’s nonce and rejection caveats." }
+-    ],
+-    "extension": [
+-      { "paper": "iknp", "why": "The semi-honest OT-extension construction explains how a small base set expands to many transfers; malicious security needs an added consistency mechanism." }
+-    ],
+-    "challenge": [
+-      { "paper": "simplest", "why": "The protocol of this Challenge. It is defined for a group of prime order, as in the honest exercise." },
+-      { "paper": "rfc7748", "why": "Section 4.1 gives edwards25519, the order of its prime-order subgroup (the number L in the worked solution) and the cofactor 8. Section 6.1 describes a different check that belongs to X25519 only: reject an all-zero shared secret." },
+-      { "paper": "revisited", "why": "A later look at the security proof of the same protocol. A good result in the honest exercise is a measurement, not a proof that the whole protocol is secure." }
+-    ],
+-    "implementation": [
+-      { "paper": "gcm", "why": "The authenticated-encryption requirements support the page’s explicit unique-IV and authentication-failure conditions." }
+-    ]
+-  },
+-  "labels": {
+-    "protocol": "Simplest OT protocol",
+-    "security": "Correctness and security",
+-    "extension": "OT extension",
+-    "challenge": "Challenge",
+-    "implementation": "Implementation caveats"
+-  }
+-}
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..170b224
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,66 @@
++[
++  {
++    "label": "Why OT is foundational — completeness for two-party computation",
++    "citation": "Joe Kilian, “Founding Cryptography on Oblivious Transfer,” Proceedings of the Twentieth Annual ACM Symposium on Theory of Computing (STOC ’88), 1988, pp. 20–31.",
++    "doi": "10.1145/62212.62215",
++    "catalogId": "CL10391",
++    "checkedUtc": "2026-12-23",
++    "note": "Why OT is foundational: Shows that oblivious transfer alone, with no further complexity assumption, is enough to carry out oblivious circuit evaluation between two parties; this is the result behind Section A2’s statement that OT is complete for two-party computation."
++  },
++  {
++    "label": "Simplest OT protocol, Correctness and security, Challenge",
++    "citation": "Tung Chou and Claudio Orlandi, “The Simplest Protocol for Oblivious Transfer,” Lecture Notes in Computer Science, 2015, pp. 40–58.",
++    "doi": "10.1007/978-3-319-22174-8_3",
++    "catalogId": "EP2015-0267",
++    "checkedUtc": "2026-12-12",
++    "note": "Simplest OT protocol: Read the protocol and the corrected transcript-salted random-oracle input used by the real construction. Correctness and security: The receiver-choice distribution and the protocol’s stated adversary model supply the baseline for the security exhibits. Challenge: The protocol of this Challenge. It is defined for a group of prime order, as in the honest exercise."
++  },
++  {
++    "label": "Simplest OT protocol, Correctness and security, Challenge",
++    "citation": "Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” Information Processing Letters, vol. 161, 2020, p. 105975.",
++    "doi": "10.1016/j.ipl.2020.105975",
++    "catalogId": "EP2017-0370",
++    "checkedUtc": "2026-12-12",
++    "note": "Simplest OT protocol: The paper identifies the gap in the original CDH-only UC proof and states the stronger proof setting needed for the claimed security. Correctness and security: Use the revised proof analysis when interpreting what the live correctness and decryption checks do not establish. Challenge: A later look at the security proof of the same protocol. A good result in the honest exercise is a measurement, not a proof that the whole protocol is secure."
++  },
++  {
++    "label": "Simplest OT protocol, Challenge",
++    "citation": "A. Langley, M. Hamburg and S. Turner, “Elliptic Curves for Security,” RFC 7748, 2016.",
++    "doi": "10.17487/rfc7748",
++    "catalogId": "CL18696",
++    "checkedUtc": "2026-12-12",
++    "note": "Simplest OT protocol: Sections 5–6 define the separate X25519 interface and its all-zero and input-processing rules; this lab instead needs Edwards point addition. Challenge: Section 4.1 gives edwards25519, the order of its prime-order subgroup (the number L in the worked solution) and the cofactor 8. Section 6.1 describes a different check that belongs to X25519 only: reject an all-zero shared secret."
++  },
++  {
++    "label": "Challenge — the small-subgroup attack",
++    "citation": "Chae Hoon Lim and Pil Joong Lee, “A Key Recovery Attack on Discrete Log-based Schemes Using a Prime Order Subgroup,” Advances in Cryptology – CRYPTO ’97, Lecture Notes in Computer Science, vol. 1294, 1997, pp. 249–263.",
++    "doi": "10.1007/bfb0052240",
++    "catalogId": "CL16142",
++    "checkedUtc": "2026-12-23",
++    "note": "Challenge: The classic attack on a party that uses a received group element without checking that it lies in the prime-order subgroup: elements of small order make its answers leak its secret key. The Challenge’s malicious sender sends a point of order 8 in the same way to learn the receiver’s choice, and the defence is the same subgroup check on A."
++  },
++  {
++    "label": "OT extension",
++    "citation": "Yuval Ishai, Joe Kilian, Kobbi Nissim and Erez Petrank, “Extending Oblivious Transfers Efficiently,” Lecture Notes in Computer Science, 2003, pp. 145–161.",
++    "doi": "10.1007/978-3-540-45146-4_9",
++    "catalogId": "CL14647",
++    "checkedUtc": "2026-12-12",
++    "note": "OT extension: The semi-honest OT-extension construction explains how a small base set expands to many transfers; malicious security needs an added consistency mechanism."
++  },
++  {
++    "label": "OT extension — security against a malicious receiver",
++    "citation": "Marcel Keller, Emmanuela Orsini and Peter Scholl, “Actively Secure OT Extension with Optimal Overhead,” Advances in Cryptology – CRYPTO 2015, Lecture Notes in Computer Science, 2015, pp. 724–741.",
++    "doi": "10.1007/978-3-662-47989-6_35",
++    "catalogId": "EP2015-0546",
++    "checkedUtc": "2026-12-23",
++    "note": "OT extension: Makes IKNP-style OT extension secure against actively corrupt parties at a cost close to the passively secure protocol, by adding a consistency check on the receiver’s messages, the kind of check whose absence the broken mode of the extension exhibit exploits."
++  },
++  {
++    "label": "Correctness and security, Implementation caveats",
++    "citation": "M J Dworkin, “Recommendation for block cipher modes of operation : GaloisCounter Mode (GCM) and GMAC,” NIST Special Publication 800-38D, 2007.",
++    "doi": "10.6028/NIST.SP.800-38D",
++    "catalogId": "CL11469",
++    "checkedUtc": "2026-12-12",
++    "note": "Correctness and security: Sections 5 and 8 require authenticated decryption and unique IVs under each key, matching the lab’s nonce and rejection caveats. Implementation caveats: The authenticated-encryption requirements support the page’s explicit unique-IV and authentication-failure conditions."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 5ef196a..d768736 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,34 +1,92 @@
++import { readFileSync } from 'node:fs';
++import { resolve } from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { readingEntries, renderReadingSection } from 'crypto-lab-hidden-bit/experiments';
+-import { READING_DATA } from './reading';
++import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading';
++
++const indexHtml = readFileSync(resolve('index.html'), 'utf8');
++const readme = readFileSync(resolve('README.md'), 'utf8');
++/** The page as drawn: the static shell plus the sections src/main.ts and src/andos.ts render. */
++const pageSource = [indexHtml, ...['main.ts', 'andos.ts'].map((file) => readFileSync(resolve('src', file), 'utf8'))].join('\n');
++
++const expectedDois = [
++  '10.1145/62212.62215',
++  '10.1007/978-3-319-22174-8_3',
++  '10.1016/j.ipl.2020.105975',
++  '10.17487/rfc7748',
++  '10.1007/bfb0052240',
++  '10.1007/978-3-540-45146-4_9',
++  '10.1007/978-3-662-47989-6_35',
++  '10.6028/NIST.SP.800-38D',
++];
++
++/** The region names a Further reading label may use, and the element on the page each stands for. */
++const regionIds: Readonly<Record<string, string>> = {
++  'Why OT is foundational': 'section-a',
++  'Simplest OT protocol': 'section-b',
++  'Correctness and security': 'section-c',
++  'OT extension': 'section-d',
++  Challenge: 'challenge',
++  'Implementation caveats': 'section-c',
++};
++
++/** The generated Further reading block of a file, between its two markers. */
++function generatedBlock(text: string): string {
++  const start = text.indexOf('<!-- BEGIN GENERATED FURTHER READING -->');
++  const end = text.indexOf('<!-- END GENERATED FURTHER READING -->');
++  expect(start).toBeGreaterThan(-1);
++  expect(end).toBeGreaterThan(start);
++  return text.slice(start, end);
++}
++
++function expectInOrder(block: string, marker: (doi: string) => string): void {
++  let previous = -1;
++  for (const doi of expectedDois) {
++    const at = block.indexOf(marker(doi));
++    expect(at).toBeGreaterThan(previous);
++    previous = at;
++  }
++}
+ 
+ describe('Further reading data', () => {
+-  it('pins all five verified DOI records', () => {
+-    expect(Object.values(READING_DATA.papers).map((paper) => paper.doi)).toEqual([
+-      '10.1007/978-3-319-22174-8_3',
+-      '10.1007/978-3-540-45146-4_9',
+-      '10.1016/j.ipl.2020.105975',
+-      '10.17487/rfc7748',
+-      '10.6028/NIST.SP.800-38D',
+-    ]);
+-    expect(readingEntries(READING_DATA)).toHaveLength(5);
++  it('pins all eight verified DOI records', () => {
++    expect(READING_LIST.map((paper) => paper.doi)).toEqual(expectedDois);
++    expect(READING_LIST).toHaveLength(8);
++    expectInOrder(generatedBlock(readme), (doi) => `[doi:${doi}](https://doi.org/${doi})`);
+   });
+ 
+   it('names only real page or Challenge regions', () => {
+-    expect(Object.keys(READING_DATA.exhibits)).toEqual([
+-      'protocol',
+-      'security',
+-      'extension',
+-      'challenge',
+-      'implementation',
++    for (const paper of READING_LIST) {
++      const names = paper.label.split(' — ')[0]!.split(', ');
++      for (const name of names) {
++        expect(Object.keys(regionIds)).toContain(name);
++        expect(pageSource).toContain(`id="${regionIds[name]}"`);
++        expect(paper.note).toContain(`${name}: `);
++      }
++    }
++    expect(Object.keys(EXHIBIT_NOTES)).toEqual(['challenge']);
++    for (const entry of EXHIBIT_NOTES.challenge) {
++      expect(READING_LIST.some((paper) => paper.note.includes(`Challenge: ${entry.why}`))).toBe(true);
++    }
++    const card = withReading('challenge', { construction: 'c', game: 'g', budget: 'b', predict: 'p' });
++    expect(card.notes).toEqual([
++      `Read: Tung Chou and Claudio Orlandi, “The Simplest Protocol for Oblivious Transfer,” Lecture Notes in Computer Science, 2015, pp. 40–58. ${EXHIBIT_NOTES.challenge[0].why}`,
++      `Read: A. Langley, M. Hamburg and S. Turner, “Elliptic Curves for Security,” RFC 7748, 2016. ${EXHIBIT_NOTES.challenge[1].why}`,
++      `Read: Ziya Alper Genç, Vincenzo Iovino and Alfredo Rial, ““The simplest protocol for oblivious transfer” revisited,” Information Processing Letters, vol. 161, 2020, p. 105975. ${EXHIBIT_NOTES.challenge[2].why}`,
++    ]);
++    expect(card.links).toEqual([
++      { href: 'https://doi.org/10.1007/978-3-319-22174-8_3', label: 'Chou and Orlandi (2015), via its DOI' },
++      { href: 'https://doi.org/10.17487/rfc7748', label: 'RFC 7748 (2016), via its DOI' },
++      { href: 'https://doi.org/10.1016/j.ipl.2020.105975', label: 'Genç, Iovino and Rial (2020), via its DOI' },
+     ]);
+   });
+ 
+   it('renders matching visible DOI text and hrefs', () => {
+-    const markup = renderReadingSection(READING_DATA);
+-    for (const paper of Object.values(READING_DATA.papers)) {
++    const markup = generatedBlock(indexHtml);
++    expect(markup).toContain('<section id="further-reading"');
++    for (const paper of READING_LIST) {
+       expect(markup).toContain(`href="https://doi.org/${paper.doi}"`);
+       expect(markup).toContain(`>doi:${paper.doi}</a>`);
+     }
++    expectInOrder(markup, (doi) => `>doi:${doi}</a>`);
+   });
+ });
+diff --git a/src/reading.ts b/src/reading.ts
+index f372eca..94211f9 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -1,24 +1,70 @@
+ import {
+-  readingEntries,
+-  renderReadingSection,
+   withReadingNotes,
+   type ReadingData,
++  type ReadingPaper,
+   type StudentExerciseCard,
+ } from 'crypto-lab-hidden-bit/experiments';
+-import data from './reading-data.json';
++import readingList from './reading.json';
+ 
+-/** Relevant sections were read before writing these notes. Crossref metadata
+- * was checked on 12 December 2026. */
+-export const READING_DATA: ReadingData = data;
+-
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
++/** One record of src/reading.json, the page's Further reading list. That list is written into
++ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). */
++export interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly note: string;
+ }
+ 
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA);
++export const READING_LIST: readonly ReadingRecord[] = readingList;
++
++/** Further reading entries that the Challenge card also cites, by the names the card uses, and the
++ * short name each card link shows. */
++const SOURCES = {
++  simplest: { doi: '10.1007/978-3-319-22174-8_3', short: 'Chou and Orlandi (2015)' },
++  rfc7748: { doi: '10.17487/rfc7748', short: 'RFC 7748 (2016)' },
++  revisited: { doi: '10.1016/j.ipl.2020.105975', short: 'Genç, Iovino and Rial (2020)' },
++} as const;
++type SourceName = keyof typeof SOURCES;
++
++function paperFromList(name: SourceName): ReadingPaper {
++  const { doi, short } = SOURCES[name];
++  const record = READING_LIST.find((entry) => entry.doi === doi);
++  if (!record) throw new Error(`The Challenge card cites ${doi}, which is not in src/reading.json.`);
++  return {
++    doi,
++    cite: record.citation.replace(/\.$/, ''),
++    short,
++    library: record.catalogId ?? doi,
++    checkedUtc: record.checkedUtc,
++  };
+ }
+ 
+-export function readingSources() {
+-  return readingEntries(READING_DATA);
++/** Exhibit id (an element id on the page) to the Further reading entries its card cites. Each
++ * sentence is also the "Challenge:" part of that entry's note in src/reading.json. Relevant
++ * sections were read before writing these notes. */
++export const EXHIBIT_NOTES = {
++  challenge: [
++    { paper: 'simplest', why: 'The protocol of this Challenge. It is defined for a group of prime order, as in the honest exercise.' },
++    { paper: 'rfc7748', why: 'Section 4.1 gives edwards25519, the order of its prime-order subgroup (the number L in the worked solution) and the cofactor 8. Section 6.1 describes a different check that belongs to X25519 only: reject an all-zero shared secret.' },
++    { paper: 'revisited', why: 'A later look at the security proof of the same protocol. A good result in the honest exercise is a measurement, not a proof that the whole protocol is secure.' },
++  ],
++} as const;
++
++const EXHIBIT_READING: ReadingData = {
++  papers: {
++    simplest: paperFromList('simplest'),
++    rfc7748: paperFromList('rfc7748'),
++    revisited: paperFromList('revisited'),
++  },
++  exhibits: EXHIBIT_NOTES,
++  labels: {},
++};
++
++export function withReading(id: keyof typeof EXHIBIT_NOTES, card: StudentExerciseCard): StudentExerciseCard {
++  return withReadingNotes(EXHIBIT_READING, id, card);
+ }
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..0f16937
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,18 @@
++[
++  {
++    "id": "garbled-gate",
++    "title": "Garbled Gate"
++  },
++  {
++    "id": "silent-tally",
++    "title": "Silent Tally"
++  },
++  {
++    "id": "frost-threshold",
++    "title": "FROST Threshold"
++  },
++  {
++    "id": "oblivious-shelf",
++    "title": "Oblivious Shelf"
++  }
++]

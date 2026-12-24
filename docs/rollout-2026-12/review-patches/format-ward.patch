@@ -1,0 +1,3262 @@
+From f3b95bf635b32f59f2108db559cebfefd1865990 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:23:31 +0000
+Subject: [PATCH 1/4] Add research and attack papers to Further reading
+
+Paper added (checked against OpenAlex: DOI, title, year 2009 and first
+author match Master Catalog row CL392, which holds the ePrint version):
+- 10.1007/978-3-642-05445-7_19: Bellare, Ristenpart, Rogaway, Stegers,
+  Format-Preserving Encryption (SAC 2009), the paper named for the
+  primitive the lab demonstrates (Start here exhibit). OpenAlex has no
+  abstract for it, so the note keeps to the title and its OpenAlex
+  keywords (format-preserving encryption, security definitions).
+
+No entry removed. The eight existing sources keep their text: Dworkin
+(SP 800-38G), Durak and Vaudenay 2017, Hoang, Tessaro and Trieu 2018,
+Beyne 2021, Boesgaard and Larsen (ePrint 2026/993, no DOI), Bellare,
+Hoang and Tessaro 2016 (the Challenge), Hoang, Morris and Rogaway 2012,
+Hoang, Miller and Trieu 2019. All seven existing DOIs were re-checked
+against OpenAlex (title, year, first author).
+
+Reading format: the list moves from TypeScript (READING_DATA in
+src/reading.ts, drawn by the shared Hidden Bit renderer) to
+src/reading.json, written into index.html and README.md by the standard
+scripts/reading-sync.mjs (reading:write, reading:check; build runs the
+check first). The section is now the generated #further-reading block
+after #app, followed by the generated Related demos block (src/related.json:
+Regex Veil - FTE, Iron Letter, AES Modes, Envelope KMS, Shadow Vault,
+ChaCha20 Stream; the old footer and README links plus Shadow Vault from
+the in-page links, with FTE added as the nearest lab) and the verse.
+The README's Primary Sources and Related Demos sections become the
+generated blocks. src/reading.ts keeps only the in-panel notes of three
+exhibits (format re-identification, swap-or-not contrast, Challenge
+card), which now take each citation and link from src/reading.json;
+their rendered text is unchanged (compared byte for byte with the old
+module). docs/doi-verification.json is new, one OpenAlex record per DOI.
+
+Tests changed:
+- src/reading.test.ts: reads src/reading.json instead of READING_DATA;
+  pins the new DOI order (the added paper first) on the page block and
+  in the README, checks every exhibit note cites a listed paper, and
+  keeps the worksheet check on its own eight sources. The check of the
+  shared renderer's release attribute is gone with the renderer.
+- e2e/reading.spec.ts: #further-reading instead of #lecture-reading,
+  and the added DOI first in the pinned list.
+
+Tests run: npm run reading:check (9 entries, 6 labs) and tsc --noEmit.
+npm test, npm run build and the alignment check ran after the layout
+commit that follows.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  56 ++++++++------
+ docs/doi-verification.json | 138 +++++++++++++++++++++++++++++++++++
+ e2e/reading.spec.ts        |   3 +-
+ index.html                 |  39 ++++++++++
+ package.json               |   4 +-
+ scripts/reading-sync.mjs   |  84 +++++++++++++++++++++
+ src/main.ts                |  15 +---
+ src/reading.json           |  77 +++++++++++++++++++
+ src/reading.test.ts        |  78 ++++++++++++++------
+ src/reading.ts             | 146 ++++++++++++++++---------------------
+ src/related.json           |  26 +++++++
+ src/ui.ts                  |  10 ---
+ styles/main.css            |  12 ++-
+ 13 files changed, 533 insertions(+), 155 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 638a903..4bf7e1c 100644
+--- a/README.md
++++ b/README.md
+@@ -76,18 +76,6 @@ npm install
+ npm run dev
+ ```
+ 
+-## Related Demos
+-
+-- [crypto-lab-iron-letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/) — ECIES / RSA-OAEP / AES-256-GCM, hybrid encryption for the same data-protection space.
+-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — AES-GCM provides authenticated encryption. AES-CBC by itself provides confidentiality only.
+-- [crypto-lab-envelope-kms](https://systemslibrarian.github.io/crypto-lab-envelope-kms/) — AES key wrap and DEK/KEK key rotation for managing the keys FPE depends on.
+-- [crypto-lab-chacha20-stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) — ChaCha20 stream encryption and nonce-reuse pitfalls.
+-
+----
+-
+-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+-
+-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+ ## Paper-derived format reidentification exhibit
+ 
+ The separate format-leakage panel follows Boesgaard and Larsen,
+@@ -155,13 +143,39 @@ The unit count and browser count are recorded from each release run rather than
+ hard-coded here. The browser gate builds before serving and scans the production
+ bundle in both themes.
+ 
+-## Primary Sources
++## Further Reading
++
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Format-preserving encryption as a primitive.** Mihir Bellare, Thomas Ristenpart, Phillip Rogaway and Till Stegers, “Format-Preserving Encryption,” Selected Areas in Cryptography – SAC 2009, 2009, pp. 295–312. [doi:10.1007/978-3-642-05445-7_19](https://doi.org/10.1007/978-3-642-05445-7_19). The research paper named for the primitive this lab demonstrates, with its security definitions: read it for the goal itself, a ciphertext in the same format as its plaintext, which the Start here exhibit shows before NIST’s FF1 and FF3-1 modes appear.
++- **Scope and standard history.** Morris Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption,” NIST Special Publication 800-38G, 2016. [doi:10.6028/nist.sp.800-38g](https://doi.org/10.6028/nist.sp.800-38g). Sections 4–6 define the FF1 and FF3 interfaces, parameters, and minimum-domain requirement used by the scope timeline.
++- **Scope and standard history.** F. Betül Durak and Serge Vaudenay, “Breaking the FF3 Format-Preserving Encryption Standard over Small Domains,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 679–707. [doi:10.1007/978-3-319-63715-0_23](https://doi.org/10.1007/978-3-319-63715-0_23). Sections 3–4 explain why small FF3 domains and many chosen tweaks expose structure and motivate the later parameter revision.
++- **Small-domain attacks and swap-or-not.** Viet Tung Hoang, Stefano Tessaro and Ni Trieu, “The Curse of Small Domains: New Attacks on Format-Preserving Encryption,” Advances in Cryptology – CRYPTO 2018, 2018, pp. 221–251. [doi:10.1007/978-3-319-96884-1_8](https://doi.org/10.1007/978-3-319-96884-1_8). Sections 3–5 give multi-target attacks on small-domain Feistel FPE and the query/round limits summarized in this contrast.
++- **Small-domain attacks and swap-or-not.** Tim Beyne, “Linear Cryptanalysis of FF3-1 and FEA,” Advances in Cryptology – CRYPTO 2021, 2021, pp. 41–69. [doi:10.1007/978-3-030-84242-0_3](https://doi.org/10.1007/978-3-030-84242-0_3). Sections 3–5 derive linear distinguishers for FF3-1 and make clear that a result on a tiny classroom domain is parameter-specific.
++- **Format re-identification.** Martin Staal Boesgaard and Markus Juhl Larsen, “Format-Preserving Encryption Creates a Privacy Attack Surface for Re-Identification,” Cryptology ePrint Archive, Paper 2026/993, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/993). Sections 3.1–3.2 analyze how format and auxiliary information can narrow records without decrypting them; the lab uses an invented roster rather than importing the paper’s empirical rates.
++- **Challenge.** Mihir Bellare, Viet Tung Hoang and Stefano Tessaro, “Message-Recovery Attacks on Feistel-Based Format Preserving Encryption,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 444–455. [doi:10.1145/2976749.2978390](https://doi.org/10.1145/2976749.2978390). Sections 4–5 define the chosen-tweak message-recovery game and Left-Half Recovery vote implemented by the four exercises.
++- **Small-domain attacks and swap-or-not; Challenge.** Viet Tung Hoang, Ben Morris and Phillip Rogaway, “An Enciphering Scheme Based on a Card Shuffle,” Advances in Cryptology – CRYPTO 2012, 2012, pp. 1–13. [doi:10.1007/978-3-642-32009-5_1](https://doi.org/10.1007/978-3-642-32009-5_1). Figure 1 defines swap-or-not, and Theorem 4 supplies the per-tweak security bound recomputed by the table and Challenge control.
++- **Small-domain attacks and swap-or-not.** Viet Tung Hoang, David Miller and Ni Trieu, “Attacks only Get Better: How to Break FF3 on Large Domains,” Advances in Cryptology – EUROCRYPT 2019, 2019, pp. 85–116. [doi:10.1007/978-3-030-17656-3_4](https://doi.org/10.1007/978-3-030-17656-3_4). Sections 3–5 develop FF3 slide attacks at larger domains; the page lists them as work this toy browser experiment cannot reproduce.
+ 
+-- **Scope and standard history.** Morris Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption,” NIST Special Publication 800-38G, 2016. [doi:10.6028/nist.sp.800-38g](https://doi.org/10.6028/nist.sp.800-38g) — Sections 4–6 define the FF1 and FF3 interfaces, parameters, and minimum-domain requirement used by the scope timeline. (Catalog CL11475; Crossref checked 2026-12-11.)
+-- **Scope and standard history.** F. Betül Durak and Serge Vaudenay, “Breaking the FF3 Format-Preserving Encryption Standard over Small Domains,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 679–707. [doi:10.1007/978-3-319-63715-0_23](https://doi.org/10.1007/978-3-319-63715-0_23) — Sections 3–4 explain why small FF3 domains and many chosen tweaks expose structure and motivate the later parameter revision. (Catalog CL285; Crossref checked 2026-12-11.)
+-- **Small-domain attacks and swap-or-not.** Viet Tung Hoang, Stefano Tessaro and Ni Trieu, “The Curse of Small Domains: New Attacks on Format-Preserving Encryption,” Advances in Cryptology – CRYPTO 2018, 2018, pp. 221–251. [doi:10.1007/978-3-319-96884-1_8](https://doi.org/10.1007/978-3-319-96884-1_8) — Sections 3–5 give multi-target attacks on small-domain Feistel FPE and the query/round limits summarized in this contrast. (Catalog CL393; Crossref checked 2026-12-11.)
+-- **Small-domain attacks and swap-or-not.** Tim Beyne, “Linear Cryptanalysis of FF3-1 and FEA,” Advances in Cryptology – CRYPTO 2021, 2021, pp. 41–69. [doi:10.1007/978-3-030-84242-0_3](https://doi.org/10.1007/978-3-030-84242-0_3) — Sections 3–5 derive linear distinguishers for FF3-1 and make clear that a result on a tiny classroom domain is parameter-specific. (Catalog EP2021-0815; Crossref checked 2026-12-11.)
+-- **Format re-identification.** Martin Staal Boesgaard and Markus Juhl Larsen, “Format-Preserving Encryption Creates a Privacy Attack Surface for Re-Identification,” Cryptology ePrint Archive, Paper 2026/993, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/993) — Sections 3.1–3.2 analyze how format and auxiliary information can narrow records without decrypting them; the lab uses an invented roster rather than importing the paper’s empirical rates. (Catalog CL090; checked 2026-12-11.)
+-- **Challenge.** Mihir Bellare, Viet Tung Hoang and Stefano Tessaro, “Message-Recovery Attacks on Feistel-Based Format Preserving Encryption,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 444–455. [doi:10.1145/2976749.2978390](https://doi.org/10.1145/2976749.2978390) — Sections 4–5 define the chosen-tweak message-recovery game and Left-Half Recovery vote implemented by the four exercises. (Catalog CL394; Crossref checked 2026-12-11.)
+-- **Small-domain attacks and swap-or-not; Challenge.** Viet Tung Hoang, Ben Morris and Phillip Rogaway, “An Enciphering Scheme Based on a Card Shuffle,” Advances in Cryptology – CRYPTO 2012, 2012, pp. 1–13. [doi:10.1007/978-3-642-32009-5_1](https://doi.org/10.1007/978-3-642-32009-5_1) — Figure 1 defines swap-or-not, and Theorem 4 supplies the per-tweak security bound recomputed by the table and Challenge control. (Catalog CL16264; Crossref checked 2026-12-11.)
+-- **Small-domain attacks and swap-or-not.** Viet Tung Hoang, David Miller and Ni Trieu, “Attacks only Get Better: How to Break FF3 on Large Domains,” Advances in Cryptology – EUROCRYPT 2019, 2019, pp. 85–116. [doi:10.1007/978-3-030-17656-3_4](https://doi.org/10.1007/978-3-030-17656-3_4) — Sections 3–5 develop FF3 slide attacks at larger domains; the page lists them as work this toy browser experiment cannot reproduce. (Catalog EP2019-0244; Crossref checked 2026-12-11.)
++<!-- END GENERATED FURTHER READING -->
++
++## Related Demos
++
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Regex Veil — FTE](https://systemslibrarian.github.io/crypto-lab-fte/)
++- [Iron Letter](https://systemslibrarian.github.io/crypto-lab-iron-letter/)
++- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
++- [Envelope KMS](https://systemslibrarian.github.io/crypto-lab-envelope-kms/)
++- [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/)
++- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
++
++<!-- END GENERATED RELATED DEMOS -->
++
++---
++
++*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
++
++*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..ba7fec7
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,138 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row (a row that holds an ePrint version gives the ePrint year). The paper added on 2026-12-23 (Bellare, Ristenpart, Rogaway and Stegers 2009) has no OpenAlex abstract, so its note keeps to the title and the OpenAlex keywords. The Boesgaard and Larsen entry has no DOI and is listed by its official ePrint source. No change to cryptographic code, attack exercises or research claims.",
++  "records": [
++    {
++      "doi": "10.1007/978-3-642-05445-7_19",
++      "title": "Format-Preserving Encryption",
++      "authors": [
++        "Mihir Bellare",
++        "Thomas Ristenpart",
++        "Phillip Rogaway",
++        "Till Stegers"
++      ],
++      "year": 2009,
++      "venue": "Lecture notes in computer science",
++      "pages": "295-312",
++      "catalogId": "CL392",
++      "catalogNote": "Catalog row CL392 holds the IACR ePrint version (2009/251) with no DOI; the DOI is the SAC 2009 proceedings version, whose OpenAlex record lists that ePrint PDF among its locations. Title, year 2009 and first author Mihir Bellare match the row.",
++      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords are \"format-preserving encryption\" and \"security definitions\". The note keeps to the title, those keywords and the lab’s own Start here exhibit.",
++      "citation": "Mihir Bellare, Thomas Ristenpart, Phillip Rogaway and Till Stegers, “Format-Preserving Encryption,” Selected Areas in Cryptography – SAC 2009, 2009, pp. 295–312.",
++      "checkedUtc": "2026-12-23",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-05445-7_19"
++    },
++    {
++      "doi": "10.6028/nist.sp.800-38g",
++      "title": "Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption",
++      "authors": [
++        "Morris J. Dworkin"
++      ],
++      "year": 2016,
++      "catalogId": "CL11475",
++      "citation": "Morris Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption,” NIST Special Publication 800-38G, 2016.",
++      "checkedUtc": "2026-12-23",
++      "previousCheck": "Checked against Crossref on 2026-12-11, when the list lived in src/reading.ts; that check date stays on the entry in src/reading.json.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.6028/nist.sp.800-38g"
++    },
++    {
++      "doi": "10.1007/978-3-319-63715-0_23",
++      "title": "Breaking the FF3 Format-Preserving Encryption Standard over Small Domains",
++      "authors": [
++        "F. Betül Durak",
++        "Serge Vaudenay"
++      ],
++      "year": 2017,
++      "venue": "Lecture notes in computer science",
++      "pages": "679-707",
++      "catalogId": "CL285",
++      "catalogNote": "Catalog row CL285 holds the IACR ePrint version (2017/521) with no DOI; the DOI is the CRYPTO 2017 proceedings version. Title, year 2017 and first author F. Betül Durak match the row.",
++      "citation": "F. Betül Durak and Serge Vaudenay, “Breaking the FF3 Format-Preserving Encryption Standard over Small Domains,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 679–707.",
++      "checkedUtc": "2026-12-23",
++      "previousCheck": "Checked against Crossref on 2026-12-11, when the list lived in src/reading.ts; that check date stays on the entry in src/reading.json.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-63715-0_23"
++    },
++    {
++      "doi": "10.1007/978-3-319-96884-1_8",
++      "title": "The Curse of Small Domains: New Attacks on Format-Preserving Encryption",
++      "authors": [
++        "Viet Tung Hoang",
++        "Stefano Tessaro",
++        "Ni Trieu"
++      ],
++      "year": 2018,
++      "venue": "Lecture notes in computer science",
++      "pages": "221-251",
++      "catalogId": "CL393",
++      "citation": "Viet Tung Hoang, Stefano Tessaro and Ni Trieu, “The Curse of Small Domains: New Attacks on Format-Preserving Encryption,” Advances in Cryptology – CRYPTO 2018, 2018, pp. 221–251.",
++      "checkedUtc": "2026-12-23",
++      "previousCheck": "Checked against Crossref on 2026-12-11, when the list lived in src/reading.ts; that check date stays on the entry in src/reading.json.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-96884-1_8"
++    },
++    {
++      "doi": "10.1007/978-3-030-84242-0_3",
++      "title": "Linear Cryptanalysis of FF3-1 and FEA",
++      "authors": [
++        "Tim Beyne"
++      ],
++      "year": 2021,
++      "venue": "Lecture notes in computer science",
++      "pages": "41-69",
++      "catalogId": "EP2021-0815",
++      "citation": "Tim Beyne, “Linear Cryptanalysis of FF3-1 and FEA,” Advances in Cryptology – CRYPTO 2021, 2021, pp. 41–69.",
++      "checkedUtc": "2026-12-23",
++      "previousCheck": "Checked against Crossref on 2026-12-11, when the list lived in src/reading.ts; that check date stays on the entry in src/reading.json.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-84242-0_3"
++    },
++    {
++      "doi": "10.1145/2976749.2978390",
++      "title": "Message-Recovery Attacks on Feistel-Based Format Preserving Encryption",
++      "authors": [
++        "Mihir Bellare",
++        "Viet Tung Hoang",
++        "Stefano Tessaro"
++      ],
++      "year": 2016,
++      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
++      "pages": "444-455",
++      "catalogId": "CL394",
++      "citation": "Mihir Bellare, Viet Tung Hoang and Stefano Tessaro, “Message-Recovery Attacks on Feistel-Based Format Preserving Encryption,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 444–455.",
++      "checkedUtc": "2026-12-23",
++      "previousCheck": "Checked against Crossref on 2026-12-11, when the list lived in src/reading.ts; that check date stays on the entry in src/reading.json.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2976749.2978390"
++    },
++    {
++      "doi": "10.1007/978-3-642-32009-5_1",
++      "title": "An Enciphering Scheme Based on a Card Shuffle",
++      "authors": [
++        "Viet Tung Hoang",
++        "Ben Morris",
++        "Phillip Rogaway"
++      ],
++      "year": 2012,
++      "venue": "Lecture notes in computer science",
++      "pages": "1-13",
++      "catalogId": "CL16264",
++      "citation": "Viet Tung Hoang, Ben Morris and Phillip Rogaway, “An Enciphering Scheme Based on a Card Shuffle,” Advances in Cryptology – CRYPTO 2012, 2012, pp. 1–13.",
++      "checkedUtc": "2026-12-23",
++      "previousCheck": "Checked against Crossref on 2026-12-11, when the list lived in src/reading.ts; that check date stays on the entry in src/reading.json.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-32009-5_1"
++    },
++    {
++      "doi": "10.1007/978-3-030-17656-3_4",
++      "title": "Attacks only Get Better: How to Break FF3 on Large Domains",
++      "authors": [
++        "Viet Tung Hoang",
++        "David R. H. Miller",
++        "Ni Trieu"
++      ],
++      "year": 2019,
++      "venue": "Lecture notes in computer science",
++      "pages": "85-116",
++      "catalogId": "EP2019-0244",
++      "citation": "Viet Tung Hoang, David Miller and Ni Trieu, “Attacks only Get Better: How to Break FF3 on Large Domains,” Advances in Cryptology – EUROCRYPT 2019, 2019, pp. 85–116.",
++      "checkedUtc": "2026-12-23",
++      "previousCheck": "Checked against Crossref on 2026-12-11, when the list lived in src/reading.ts; that check date stays on the entry in src/reading.json.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-17656-3_4"
++    }
++  ]
++}
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index c209591..3c07529 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
+ import { assertThisLab } from './identity';
+ 
+ const dois = [
++  '10.1007/978-3-642-05445-7_19',
+   '10.6028/nist.sp.800-38g',
+   '10.1007/978-3-319-63715-0_23',
+   '10.1007/978-3-319-96884-1_8',
+@@ -15,7 +16,7 @@ for (const theme of ['dark', 'light'] as const) {
+   test(`Further reading is initially visible outside main in ${theme} theme with pinned DOI text and order`, async ({ page }) => {
+     await assertThisLab(page, '.');
+     await page.locator('html').evaluate((root, selected) => root.setAttribute('data-theme', selected), theme);
+-    const section = page.locator('#lecture-reading');
++    const section = page.locator('#further-reading');
+     await expect(section).toBeVisible();
+     await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+     expect(await section.evaluate(node => node.closest('main'))).toBeNull();
+diff --git a/index.html b/index.html
+index 194fd16..184e701 100644
+--- a/index.html
++++ b/index.html
+@@ -136,6 +136,45 @@
+   })();
+ </script>
+     <div id="app"></div>
++    <div class="shell">
++    <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Format-preserving encryption as a primitive.</strong> Mihir Bellare, Thomas Ristenpart, Phillip Rogaway and Till Stegers, “Format-Preserving Encryption,” Selected Areas in Cryptography – SAC 2009, 2009, pp. 295–312. <a href="https://doi.org/10.1007/978-3-642-05445-7_19" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-05445-7_19</a>. The research paper named for the primitive this lab demonstrates, with its security definitions: read it for the goal itself, a ciphertext in the same format as its plaintext, which the Start here exhibit shows before NIST’s FF1 and FF3-1 modes appear.</li>
++      <li><strong>Scope and standard history.</strong> Morris Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption,” NIST Special Publication 800-38G, 2016. <a href="https://doi.org/10.6028/nist.sp.800-38g" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-38g</a>. Sections 4–6 define the FF1 and FF3 interfaces, parameters, and minimum-domain requirement used by the scope timeline.</li>
++      <li><strong>Scope and standard history.</strong> F. Betül Durak and Serge Vaudenay, “Breaking the FF3 Format-Preserving Encryption Standard over Small Domains,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 679–707. <a href="https://doi.org/10.1007/978-3-319-63715-0_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-63715-0_23</a>. Sections 3–4 explain why small FF3 domains and many chosen tweaks expose structure and motivate the later parameter revision.</li>
++      <li><strong>Small-domain attacks and swap-or-not.</strong> Viet Tung Hoang, Stefano Tessaro and Ni Trieu, “The Curse of Small Domains: New Attacks on Format-Preserving Encryption,” Advances in Cryptology – CRYPTO 2018, 2018, pp. 221–251. <a href="https://doi.org/10.1007/978-3-319-96884-1_8" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-96884-1_8</a>. Sections 3–5 give multi-target attacks on small-domain Feistel FPE and the query/round limits summarized in this contrast.</li>
++      <li><strong>Small-domain attacks and swap-or-not.</strong> Tim Beyne, “Linear Cryptanalysis of FF3-1 and FEA,” Advances in Cryptology – CRYPTO 2021, 2021, pp. 41–69. <a href="https://doi.org/10.1007/978-3-030-84242-0_3" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-84242-0_3</a>. Sections 3–5 derive linear distinguishers for FF3-1 and make clear that a result on a tiny classroom domain is parameter-specific.</li>
++      <li><strong>Format re-identification.</strong> Martin Staal Boesgaard and Markus Juhl Larsen, “Format-Preserving Encryption Creates a Privacy Attack Surface for Re-Identification,” Cryptology ePrint Archive, Paper 2026/993, 2026. <a href="https://eprint.iacr.org/2026/993" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Sections 3.1–3.2 analyze how format and auxiliary information can narrow records without decrypting them; the lab uses an invented roster rather than importing the paper’s empirical rates.</li>
++      <li><strong>Challenge.</strong> Mihir Bellare, Viet Tung Hoang and Stefano Tessaro, “Message-Recovery Attacks on Feistel-Based Format Preserving Encryption,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 444–455. <a href="https://doi.org/10.1145/2976749.2978390" target="_blank" rel="noopener noreferrer">doi:10.1145/2976749.2978390</a>. Sections 4–5 define the chosen-tweak message-recovery game and Left-Half Recovery vote implemented by the four exercises.</li>
++      <li><strong>Small-domain attacks and swap-or-not; Challenge.</strong> Viet Tung Hoang, Ben Morris and Phillip Rogaway, “An Enciphering Scheme Based on a Card Shuffle,” Advances in Cryptology – CRYPTO 2012, 2012, pp. 1–13. <a href="https://doi.org/10.1007/978-3-642-32009-5_1" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-32009-5_1</a>. Figure 1 defines swap-or-not, and Theorem 4 supplies the per-tweak security bound recomputed by the table and Challenge control.</li>
++      <li><strong>Small-domain attacks and swap-or-not.</strong> Viet Tung Hoang, David Miller and Ni Trieu, “Attacks only Get Better: How to Break FF3 on Large Domains,” Advances in Cryptology – EUROCRYPT 2019, 2019, pp. 85–116. <a href="https://doi.org/10.1007/978-3-030-17656-3_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-17656-3_4</a>. Sections 3–5 develop FF3 slide attacks at larger domains; the page lists them as work this toy browser experiment cannot reproduce.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++    <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-fte/">Regex Veil — FTE</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-iron-letter/">Iron Letter</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-envelope-kms/">Envelope KMS</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/">Shadow Vault</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++    <footer class="shell-foot" role="contentinfo">
++      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++    </footer>
++    </div>
+     <script type="module" src="./src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/package.json b/package.json
+index e8c201c..9522b54 100644
+--- a/package.json
++++ b/package.json
+@@ -5,7 +5,9 @@
+   "type": "module",
+   "scripts": {
+     "dev": "vite",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
+     "preview": "vite preview",
+     "test": "vitest run",
+     "test:a11y": "playwright test",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index 9ec5039..3977a8f 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -2,7 +2,6 @@ import { initUI } from "./ui";
+ import { mountReidentification } from './reidentification-ui';
+ import { mountMrChallenge } from './student-challenge';
+ import { mountSwapOrNotPanel } from './swap-or-not-panel';
+-import { readingSectionMarkup } from './reading';
+ 
+ function installThemeToggle(): void {
+ 	const root = document.documentElement;
+@@ -28,11 +27,10 @@ function installThemeToggle(): void {
+ 	});
+ }
+ 
+-function installChallengeAndReading(): void {
++function installChallenge(): void {
+ 	const main = document.querySelector('main');
+ 	const hero = main?.querySelector('.hero');
+-	const footer = document.querySelector('footer');
+-	if (!main || !hero || !footer) throw new Error('The page shell is incomplete.');
++	if (!main || !hero) throw new Error('The page shell is incomplete.');
+ 
+ 	const callout = document.createElement('p');
+ 	callout.className = 'challenge-callout';
+@@ -44,13 +42,6 @@ function installChallengeAndReading(): void {
+ 	challenge.setAttribute('aria-label', 'Challenge');
+ 	main.append(challenge);
+ 
+-	const reading = document.createElement('section');
+-	reading.id = 'lecture-reading';
+-	reading.className = 'shell lecture-reading';
+-	reading.setAttribute('aria-labelledby', 'lecture-reading-title');
+-	reading.innerHTML = readingSectionMarkup();
+-	footer.before(reading);
+-
+ 	const redirectLegacyChallengeHash = (): void => {
+ 		if (location.hash !== '#attack-challenge' && location.hash !== '#student-adversary') return;
+ 		history.replaceState(null, '', '#challenge');
+@@ -63,6 +54,6 @@ function installChallengeAndReading(): void {
+ initUI();
+ mountReidentification();
+ mountSwapOrNotPanel();
+-installChallengeAndReading();
++installChallenge();
+ mountMrChallenge();
+ installThemeToggle();
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..6a1633d
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,77 @@
++[
++  {
++    "label": "Format-preserving encryption as a primitive",
++    "citation": "Mihir Bellare, Thomas Ristenpart, Phillip Rogaway and Till Stegers, “Format-Preserving Encryption,” Selected Areas in Cryptography – SAC 2009, 2009, pp. 295–312.",
++    "doi": "10.1007/978-3-642-05445-7_19",
++    "catalogId": "CL392",
++    "checkedUtc": "2026-12-23",
++    "note": "The research paper named for the primitive this lab demonstrates, with its security definitions: read it for the goal itself, a ciphertext in the same format as its plaintext, which the Start here exhibit shows before NIST’s FF1 and FF3-1 modes appear."
++  },
++  {
++    "label": "Scope and standard history",
++    "citation": "Morris Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption,” NIST Special Publication 800-38G, 2016.",
++    "doi": "10.6028/nist.sp.800-38g",
++    "catalogId": "CL11475",
++    "checkedUtc": "2026-12-11",
++    "note": "Sections 4–6 define the FF1 and FF3 interfaces, parameters, and minimum-domain requirement used by the scope timeline."
++  },
++  {
++    "label": "Scope and standard history",
++    "citation": "F. Betül Durak and Serge Vaudenay, “Breaking the FF3 Format-Preserving Encryption Standard over Small Domains,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 679–707.",
++    "doi": "10.1007/978-3-319-63715-0_23",
++    "catalogId": "CL285",
++    "checkedUtc": "2026-12-11",
++    "note": "Sections 3–4 explain why small FF3 domains and many chosen tweaks expose structure and motivate the later parameter revision."
++  },
++  {
++    "label": "Small-domain attacks and swap-or-not",
++    "citation": "Viet Tung Hoang, Stefano Tessaro and Ni Trieu, “The Curse of Small Domains: New Attacks on Format-Preserving Encryption,” Advances in Cryptology – CRYPTO 2018, 2018, pp. 221–251.",
++    "doi": "10.1007/978-3-319-96884-1_8",
++    "catalogId": "CL393",
++    "checkedUtc": "2026-12-11",
++    "note": "Sections 3–5 give multi-target attacks on small-domain Feistel FPE and the query/round limits summarized in this contrast."
++  },
++  {
++    "label": "Small-domain attacks and swap-or-not",
++    "citation": "Tim Beyne, “Linear Cryptanalysis of FF3-1 and FEA,” Advances in Cryptology – CRYPTO 2021, 2021, pp. 41–69.",
++    "doi": "10.1007/978-3-030-84242-0_3",
++    "catalogId": "EP2021-0815",
++    "checkedUtc": "2026-12-11",
++    "note": "Sections 3–5 derive linear distinguishers for FF3-1 and make clear that a result on a tiny classroom domain is parameter-specific."
++  },
++  {
++    "label": "Format re-identification",
++    "citation": "Martin Staal Boesgaard and Markus Juhl Larsen, “Format-Preserving Encryption Creates a Privacy Attack Surface for Re-Identification,” Cryptology ePrint Archive, Paper 2026/993, 2026.",
++    "doi": null,
++    "catalogId": "CL090",
++    "checkedUtc": "2026-12-11",
++    "officialSource": "https://eprint.iacr.org/2026/993",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "A Cryptology ePrint Archive paper with no DOI; catalog row CL090 holds the official ePrint copy.",
++    "note": "Sections 3.1–3.2 analyze how format and auxiliary information can narrow records without decrypting them; the lab uses an invented roster rather than importing the paper’s empirical rates."
++  },
++  {
++    "label": "Challenge",
++    "citation": "Mihir Bellare, Viet Tung Hoang and Stefano Tessaro, “Message-Recovery Attacks on Feistel-Based Format Preserving Encryption,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 444–455.",
++    "doi": "10.1145/2976749.2978390",
++    "catalogId": "CL394",
++    "checkedUtc": "2026-12-11",
++    "note": "Sections 4–5 define the chosen-tweak message-recovery game and Left-Half Recovery vote implemented by the four exercises."
++  },
++  {
++    "label": "Small-domain attacks and swap-or-not; Challenge",
++    "citation": "Viet Tung Hoang, Ben Morris and Phillip Rogaway, “An Enciphering Scheme Based on a Card Shuffle,” Advances in Cryptology – CRYPTO 2012, 2012, pp. 1–13.",
++    "doi": "10.1007/978-3-642-32009-5_1",
++    "catalogId": "CL16264",
++    "checkedUtc": "2026-12-11",
++    "note": "Figure 1 defines swap-or-not, and Theorem 4 supplies the per-tweak security bound recomputed by the table and Challenge control."
++  },
++  {
++    "label": "Small-domain attacks and swap-or-not",
++    "citation": "Viet Tung Hoang, David Miller and Ni Trieu, “Attacks only Get Better: How to Break FF3 on Large Domains,” Advances in Cryptology – EUROCRYPT 2019, 2019, pp. 85–116.",
++    "doi": "10.1007/978-3-030-17656-3_4",
++    "catalogId": "EP2019-0244",
++    "checkedUtc": "2026-12-11",
++    "note": "Sections 3–5 develop FF3 slide attacks at larger domains; the page lists them as work this toy browser experiment cannot reproduce."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 5bcc0bd..843bfc4 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,7 +1,6 @@
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+-import { CHALLENGE_RELEASE, readingEntries, renderReadingSection } from 'crypto-lab-hidden-bit/experiments';
+-import { READING_DATA } from './reading.ts';
++import { EXHIBIT_NOTES, READING_LIST, readingNoteMarkup, withReading } from './reading.ts';
+ 
+ const pageSources = [
+   readFileSync('src/ui.ts', 'utf8'),
+@@ -10,9 +9,11 @@ const pageSources = [
+   readFileSync('src/main.ts', 'utf8'),
+ ].join('\n');
+ const readme = readFileSync('README.md', 'utf8');
++const page = readFileSync('index.html', 'utf8');
+ const worksheet = readFileSync('docs/attack-challenge.md', 'utf8');
+ 
+ const expectedDois = [
++  '10.1007/978-3-642-05445-7_19',
+   '10.6028/nist.sp.800-38g',
+   '10.1007/978-3-319-63715-0_23',
+   '10.1007/978-3-319-96884-1_8',
+@@ -22,36 +23,71 @@ const expectedDois = [
+   '10.1007/978-3-030-17656-3_4',
+ ];
+ 
++/** The Challenge worksheet's own Further reading: the list as it stood before the 2026-12-23
++ * pass added the format-preserving encryption paper to the page. */
++const worksheetSources = [
++  'doi:10.6028/nist.sp.800-38g',
++  'doi:10.1007/978-3-319-63715-0_23',
++  'doi:10.1007/978-3-319-96884-1_8',
++  'doi:10.1007/978-3-030-84242-0_3',
++  'https://eprint.iacr.org/2026/993',
++  'doi:10.1145/2976749.2978390',
++  'doi:10.1007/978-3-642-32009-5_1',
++  'doi:10.1007/978-3-030-17656-3_4',
++];
++
++const marker = (entry: (typeof READING_LIST)[number]): string => entry.doi ? `doi:${entry.doi}` : entry.officialSource!;
++
+ describe('Further reading data', () => {
+-  it('pins the reviewed source set and shared renderer release in data order', () => {
+-    const entries = readingEntries(READING_DATA);
+-    expect(entries.flatMap(({ paper }) => paper.doi ? [paper.doi] : [])).toEqual(expectedDois);
+-    expect(entries.flatMap(({ paper }) => paper.url ? [paper.url] : [])).toEqual(['https://eprint.iacr.org/2026/993']);
+-    const markup = renderReadingSection(READING_DATA);
+-    expect(markup).toContain(`data-component-release="${CHALLENGE_RELEASE}"`);
+-    let previous = -1;
+-    for (const { paper } of entries) {
+-      const marker = paper.doi ? `doi:${paper.doi}` : paper.url!;
+-      const position = markup.indexOf(marker);
+-      expect(position).toBeGreaterThan(previous);
+-      previous = position;
++  it('pins the reviewed source set in data order, on the page and in the README', () => {
++    expect(READING_LIST.flatMap(({ doi }) => doi ? [doi] : [])).toEqual(expectedDois);
++    expect(READING_LIST.flatMap(({ officialSource }) => officialSource ? [officialSource] : [])).toEqual(['https://eprint.iacr.org/2026/993']);
++    for (const text of [page, readme]) {
++      const start = text.indexOf('<!-- BEGIN GENERATED FURTHER READING -->');
++      const end = text.indexOf('<!-- END GENERATED FURTHER READING -->');
++      expect(start).toBeGreaterThan(-1);
++      const block = text.slice(start, end);
++      let previous = -1;
++      for (const entry of READING_LIST) {
++        const position = block.indexOf(marker(entry));
++        expect(position, marker(entry)).toBeGreaterThan(previous);
++        previous = position;
++      }
+     }
+   });
+ 
+   it('names real exhibit ids and keeps Challenge notes free of decimal fractions', () => {
+-    for (const id of Object.keys(READING_DATA.exhibits)) {
++    for (const id of Object.keys(EXHIBIT_NOTES)) {
+       expect(pageSources, id).toContain(id);
+     }
+-    for (const entry of READING_DATA.exhibits.challenge) {
++    for (const entry of EXHIBIT_NOTES.challenge) {
+       expect(entry.why).not.toMatch(/\b\d+\.\d+\b/);
+     }
+   });
+ 
+-  it('keeps the README and worksheet on the same pinned source list', () => {
+-    for (const { paper } of readingEntries(READING_DATA)) {
+-      const marker = paper.doi ? `doi:${paper.doi}` : paper.url!;
+-      expect(readme).toContain(marker);
+-      expect(worksheet).toContain(marker);
++  it('draws every exhibit note from a paper in the Further reading list', () => {
++    for (const [id, entries] of Object.entries(EXHIBIT_NOTES)) {
++      for (const { paper } of entries) {
++        const record = READING_LIST.find((entry) => entry.catalogId === paper);
++        expect(record, `${id} cites ${paper}`).toBeDefined();
++        expect(readingNoteMarkup(id as keyof typeof EXHIBIT_NOTES)).toContain(record!.citation.replace(/\.$/, ''));
++      }
++    }
++    const card = withReading('challenge', { construction: '', game: '', budget: '', predict: '' });
++    expect(card.links?.map(({ href }) => href)).toEqual([
++      'https://doi.org/10.1145/2976749.2978390',
++      'https://doi.org/10.1007/978-3-642-32009-5_1',
++    ]);
++  });
++
++  it('keeps the worksheet on its pinned source list, which the page list still holds', () => {
++    let previous = -1;
++    for (const source of worksheetSources) {
++      expect(worksheet).toContain(source);
++      expect(readme).toContain(source);
++      const position = READING_LIST.findIndex((entry) => marker(entry) === source);
++      expect(position, source).toBeGreaterThan(previous);
++      previous = position;
+     }
+     expect(worksheet.trimEnd().endsWith('[doi:10.1007/978-3-030-17656-3_4](https://doi.org/10.1007/978-3-030-17656-3_4).')).toBe(true);
+   });
+diff --git a/src/reading.ts b/src/reading.ts
+index d07eebf..3f29542 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -1,94 +1,76 @@
+ import {
+-  readingMarkdown,
+-  renderReadingSection,
+   withReadingNotes,
+   type ReadingData,
++  type ReadingPaper,
+   type StudentExerciseCard,
+ } from 'crypto-lab-hidden-bit/experiments';
++import readingList from './reading.json';
+ 
+-/** Relevant sections of every saved catalog source were read before selection.
+- * DOI metadata was checked against Crossref on 11 December 2026. CL090 is the
+- * catalog's official ePrint copy and has no DOI. */
+-export const READING_DATA = {
+-  papers: {
+-    standard: {
+-      doi: '10.6028/nist.sp.800-38g',
+-      cite: 'Morris Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption,” NIST Special Publication 800-38G, 2016',
+-      short: 'NIST SP 800-38G', library: 'CL11475', checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    ff3Small: {
+-      doi: '10.1007/978-3-319-63715-0_23',
+-      cite: 'F. Betül Durak and Serge Vaudenay, “Breaking the FF3 Format-Preserving Encryption Standard over Small Domains,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 679–707',
+-      short: 'Durak and Vaudenay (CRYPTO 2017)', library: 'CL285', checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    curse: {
+-      doi: '10.1007/978-3-319-96884-1_8',
+-      cite: 'Viet Tung Hoang, Stefano Tessaro and Ni Trieu, “The Curse of Small Domains: New Attacks on Format-Preserving Encryption,” Advances in Cryptology – CRYPTO 2018, 2018, pp. 221–251',
+-      short: 'Hoang, Tessaro and Trieu (CRYPTO 2018)', library: 'CL393', checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    linear: {
+-      doi: '10.1007/978-3-030-84242-0_3',
+-      cite: 'Tim Beyne, “Linear Cryptanalysis of FF3-1 and FEA,” Advances in Cryptology – CRYPTO 2021, 2021, pp. 41–69',
+-      short: 'Beyne (CRYPTO 2021)', library: 'EP2021-0815', checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    privacy: {
+-      url: 'https://eprint.iacr.org/2026/993',
+-      cite: 'Martin Staal Boesgaard and Markus Juhl Larsen, “Format-Preserving Encryption Creates a Privacy Attack Surface for Re-Identification,” Cryptology ePrint Archive, Paper 2026/993, 2026',
+-      short: 'Boesgaard and Larsen (ePrint 2026/993)', library: 'CL090', checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    recovery: {
+-      doi: '10.1145/2976749.2978390',
+-      cite: 'Mihir Bellare, Viet Tung Hoang and Stefano Tessaro, “Message-Recovery Attacks on Feistel-Based Format Preserving Encryption,” Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security, 2016, pp. 444–455',
+-      short: 'Bellare, Hoang and Tessaro (CCS 2016)', library: 'CL394', checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    swap: {
+-      doi: '10.1007/978-3-642-32009-5_1',
+-      cite: 'Viet Tung Hoang, Ben Morris and Phillip Rogaway, “An Enciphering Scheme Based on a Card Shuffle,” Advances in Cryptology – CRYPTO 2012, 2012, pp. 1–13',
+-      short: 'Hoang, Morris and Rogaway (CRYPTO 2012)', library: 'CL16264', checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-    slide: {
+-      doi: '10.1007/978-3-030-17656-3_4',
+-      cite: 'Viet Tung Hoang, David Miller and Ni Trieu, “Attacks only Get Better: How to Break FF3 on Large Domains,” Advances in Cryptology – EUROCRYPT 2019, 2019, pp. 85–116',
+-      short: 'Hoang, Miller and Trieu (EUROCRYPT 2019)', library: 'EP2019-0244', checkedUtc: '2026-12-11T00:00:00Z',
+-    },
+-  },
+-  exhibits: {
+-    'mode-scope': [
+-      { paper: 'standard', why: 'Sections 4–6 define the FF1 and FF3 interfaces, parameters, and minimum-domain requirement used by the scope timeline.' },
+-      { paper: 'ff3Small', why: 'Sections 3–4 explain why small FF3 domains and many chosen tweaks expose structure and motivate the later parameter revision.' },
+-    ],
+-    'shape-leakage': [
+-      { paper: 'privacy', why: 'Sections 3.1–3.2 analyze how format and auxiliary information can narrow records without decrypting them; the lab uses an invented roster rather than importing the paper’s empirical rates.' },
+-    ],
+-    'swap-or-not-contrast': [
+-      { paper: 'curse', why: 'Sections 3–5 give multi-target attacks on small-domain Feistel FPE and the query/round limits summarized in this contrast.' },
+-      { paper: 'linear', why: 'Sections 3–5 derive linear distinguishers for FF3-1 and make clear that a result on a tiny classroom domain is parameter-specific.' },
+-      { paper: 'swap', why: 'Figure 1 defines swap-or-not, and Theorem 4 supplies the per-tweak security bound recomputed by the table.' },
+-      { paper: 'slide', why: 'Sections 3–5 develop FF3 slide attacks at larger domains; the page lists them as work this toy browser experiment cannot reproduce.' },
+-    ],
+-    challenge: [
+-      { paper: 'recovery', why: 'Sections 4–5 define the chosen-tweak message-recovery game and Left-Half Recovery vote implemented by the four exercises.' },
+-      { paper: 'swap', why: 'Figure 1 and Theorem 4 define the independent contrast construction and its bound.' },
+-    ],
+-  },
+-  labels: {
+-    'mode-scope': 'Scope and standard history',
+-    'shape-leakage': 'Format re-identification',
+-    'swap-or-not-contrast': 'Small-domain attacks and swap-or-not',
+-    challenge: 'Challenge',
+-  },
+-} as const satisfies ReadingData;
+-
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
++/** One record of src/reading.json, the page's Further reading list. That list is written into
++ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). */
++export interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly note: string;
+ }
+ 
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA);
++export const READING_LIST: readonly ReadingRecord[] = readingList;
++
++/** Three exhibits also point at papers from inside their own panel: the format re-identification
++ * panel, the swap-or-not contrast and the Challenge card. They name each paper by its catalog id
++ * in the Further reading list, with the short name and the sentence the panel shows. */
++const SHORT_NAMES: Readonly<Record<string, string>> = {
++  CL393: 'Hoang, Tessaro and Trieu (CRYPTO 2018)',
++  'EP2021-0815': 'Beyne (CRYPTO 2021)',
++  CL090: 'Boesgaard and Larsen (ePrint 2026/993)',
++  CL394: 'Bellare, Hoang and Tessaro (CCS 2016)',
++  CL16264: 'Hoang, Morris and Rogaway (CRYPTO 2012)',
++  'EP2019-0244': 'Hoang, Miller and Trieu (EUROCRYPT 2019)',
++};
++
++export const EXHIBIT_NOTES = {
++  'shape-leakage': [
++    { paper: 'CL090', why: 'Sections 3.1–3.2 analyze how format and auxiliary information can narrow records without decrypting them; the lab uses an invented roster rather than importing the paper’s empirical rates.' },
++  ],
++  'swap-or-not-contrast': [
++    { paper: 'CL393', why: 'Sections 3–5 give multi-target attacks on small-domain Feistel FPE and the query/round limits summarized in this contrast.' },
++    { paper: 'EP2021-0815', why: 'Sections 3–5 derive linear distinguishers for FF3-1 and make clear that a result on a tiny classroom domain is parameter-specific.' },
++    { paper: 'CL16264', why: 'Figure 1 defines swap-or-not, and Theorem 4 supplies the per-tweak security bound recomputed by the table.' },
++    { paper: 'EP2019-0244', why: 'Sections 3–5 develop FF3 slide attacks at larger domains; the page lists them as work this toy browser experiment cannot reproduce.' },
++  ],
++  challenge: [
++    { paper: 'CL394', why: 'Sections 4–5 define the chosen-tweak message-recovery game and Left-Half Recovery vote implemented by the four exercises.' },
++    { paper: 'CL16264', why: 'Figure 1 and Theorem 4 define the independent contrast construction and its bound.' },
++  ],
++} as const;
++
++function paperFromList(catalogId: string): ReadingPaper {
++  const record = READING_LIST.find((entry) => entry.catalogId === catalogId);
++  const short = SHORT_NAMES[catalogId];
++  if (!record || !short) throw new Error(`An exhibit cites ${catalogId}, which is not in src/reading.json.`);
++  return {
++    ...(record.doi ? { doi: record.doi } : { url: record.officialSource }),
++    cite: record.citation.replace(/\.$/, ''),
++    short,
++    library: catalogId,
++    checkedUtc: `${record.checkedUtc}T00:00:00Z`,
++  };
+ }
+ 
+-export function readingListMarkdown(): string {
+-  return readingMarkdown(READING_DATA);
++const EXHIBIT_READING: ReadingData = {
++  papers: Object.fromEntries(Object.keys(SHORT_NAMES).map((id) => [id, paperFromList(id)])),
++  exhibits: EXHIBIT_NOTES,
++  labels: {},
++};
++
++export function withReading(id: keyof typeof EXHIBIT_NOTES, card: StudentExerciseCard): StudentExerciseCard {
++  return withReadingNotes(EXHIBIT_READING, id, card);
+ }
+ 
+ const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, character => ({
+@@ -97,7 +79,7 @@ const escapeHtml = (value: string): string => value.replace(/[&<>"']/g, characte
+ 
+ /** Existing non-Challenge exhibit panels consume the same shared card-note
+  * renderer, then add only their host paragraph markup. */
+-export function readingNoteMarkup(id: keyof typeof READING_DATA.exhibits): string {
++export function readingNoteMarkup(id: keyof typeof EXHIBIT_NOTES): string {
+   const card = withReading(id, { construction: '', game: '', budget: '', predict: '' });
+   const notes = card.notes ?? [];
+   const links = card.links ?? [];
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..c807862
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,26 @@
++[
++  {
++    "id": "fte",
++    "title": "Regex Veil — FTE"
++  },
++  {
++    "id": "iron-letter",
++    "title": "Iron Letter"
++  },
++  {
++    "id": "aes-modes",
++    "title": "AES Modes"
++  },
++  {
++    "id": "envelope-kms",
++    "title": "Envelope KMS"
++  },
++  {
++    "id": "shadow-vault",
++    "title": "Shadow Vault"
++  },
++  {
++    "id": "chacha20-stream",
++    "title": "ChaCha20 Stream"
++  }
++]
+diff --git a/src/ui.ts b/src/ui.ts
+index 28dac8d..105502b 100644
+--- a/src/ui.ts
++++ b/src/ui.ts
+@@ -1618,16 +1618,6 @@ function template(): string {
+       </nav>
+ 
+     </main>
+-
+-    <footer class="shell shell-foot" role="contentinfo">
+-      <p class="links">Related demos:
+-        <a href="https://systemslibrarian.github.io/crypto-lab-iron-letter/" target="_blank" rel="noreferrer">crypto-lab-iron-letter</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/" target="_blank" rel="noreferrer">crypto-lab-aes-modes</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab-envelope-kms/" target="_blank" rel="noreferrer">crypto-lab-envelope-kms</a>
+-        <a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/" target="_blank" rel="noreferrer">crypto-lab-chacha20-stream</a>
+-      </p>
+-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+-    </footer>
+   `;
+ }
+ 
+diff --git a/styles/main.css b/styles/main.css
+index c84b1f3..074e321 100644
+--- a/styles/main.css
++++ b/styles/main.css
+@@ -1240,18 +1240,16 @@ textarea {
+ :where(#challenge.student-workspace) button { width: auto; margin-top: 0; }
+ /* Shared rollout additions: the callout uses the lab accent; reading remains
+    outside main so DOI decimals never enter result-region measurement audits. */
+-.lecture-reading {
++#further-reading {
+   margin-top: 2rem;
+   padding: 1.5rem;
+   border: 1px solid var(--border);
+   border-radius: 18px;
+   background: var(--surface);
+ }
+-.lecture-reading h2 { margin: 0 0 .6rem; }
+-.lecture-reading > p { color: var(--muted); }
+-.reading-list { padding-left: 1.35rem; line-height: 1.65; }
+-.reading-list li { margin-block: .8rem; }
+-.reading-refs { color: var(--text); font-weight: 700; }
+-.reading-why { margin: .3rem 0 0; color: var(--muted); }
++#further-reading h2 { margin: 0 0 .6rem; }
++#further-reading > p { color: var(--muted); }
++#further-reading ul { padding-left: 1.35rem; line-height: 1.65; }
++#further-reading li { margin-block: .8rem; }
+ [data-theme="light"] body .challenge-callout a { color: var(--accent-hover); }
+ [data-theme="light"] body button:hover { border-color: var(--border-strong); }
+-- 
+2.43.0
+
+
+From cce338563cd5933bff9b6032866c474eb3e9da9e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:32:41 +0000
+Subject: [PATCH 2/4] Bring the page to the shared layout
+
+Top: the hero (title, sub-line, description, Why it matters, with its
+chip row in the same hero card) and the Challenge callout are unchanged.
+A new exhibit strip follows the callout: a nav of nine numbered links in
+page order, 01 Scope, 02 Codebook recovery, 03 Start here, 04 Use-case
+panels, 05 Inside FF1, 06 Failure Lab, 07 Format re-identification,
+08 Swap-or-not contrast, 09 Challenge. Five sections gained ids for it
+(codebook-attack, start-here, use-case-panels, feistel-walkthrough,
+failure-lab); every target clears the sticky site header with
+scroll-margin-top, and the link of the exhibit being read carries
+aria-current. One row on a desktop, two columns on a phone with
+Challenge across the last row. Strip lines use --border-strong (3.6:1
+on a cell, 3.2:1 hovered, 4.3:1 or more on the page).
+
+Bottom: <main> and the end blocks share one column, div.shell
+.page-column in index.html (the column rule moved from <main> to the
+wrapper). Further reading, Related demos and the scripture footer
+follow <main> in that order and use the standard CSS; the old footer,
+.shell-foot, .links and the lecture-reading rules are gone. The in-page
+"Related demos and resources" links between the Failure Lab and the
+re-identification panel are removed: Iron Letter and Shadow Vault are
+in the generated Related demos, and crypto-compare and the GitHub repo
+link move to footer-links above the verse. Related demo links use
+--accent-hover in the light palette, as the callout does.
+align.cjs: ok at 1280 and 380 px.
+
+Reading format: unchanged from the papers commit (src/reading.json,
+src/related.json, the standard scripts/reading-sync.mjs).
+
+Tests: none changed in this commit. No unit or browser spec selects
+the old footer, main.shell, .links or the new ids; the gate's ten
+.panel count and the non-text baseline are unaffected (strip and
+related-demos links are not in its control set). npm run reading:check
+(9 entries, 6 labs) and npm run build pass. npm test: 64 of 67 passed
+at load average 27-35; the three that timed out at the 5 s default
+(two in src/attack.test.ts, one in src/challenge/mr-challenge.test.ts,
+files this change does not touch) passed alone with a 120 s limit
+under the same load (20 of 20).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ index.html      |   7 ++-
+ src/main.ts     |  21 +++++++
+ src/ui.ts       |  40 ++++++++----
+ styles/main.css | 159 ++++++++++++++++++++++++++++++------------------
+ 4 files changed, 153 insertions(+), 74 deletions(-)
+
+diff --git a/index.html b/index.html
+index 184e701..8f30b58 100644
+--- a/index.html
++++ b/index.html
+@@ -135,8 +135,10 @@
+     else dedupeBanner();
+   })();
+ </script>
++    <!-- The content column: <main> (drawn into #app by src/ui.ts), then Further reading and
++         Related demos (written by scripts/reading-sync.mjs, npm run reading:write), then the verse. -->
++    <div class="shell page-column">
+     <div id="app"></div>
+-    <div class="shell">
+     <!-- BEGIN GENERATED FURTHER READING -->
+ 
+ <section id="further-reading" aria-labelledby="further-reading-title">
+@@ -171,7 +173,8 @@
+   </nav>
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+-    <footer class="shell-foot" role="contentinfo">
++    <footer class="scripture-footer">
++      <p class="footer-links">Compare: <a href="https://github.com/systemslibrarian/crypto-compare" target="_blank" rel="noreferrer">crypto-compare: Format-Preserving Encryption</a> · <a href="https://github.com/systemslibrarian/crypto-lab-format-ward" target="_blank" rel="noreferrer">GitHub repo</a></p>
+       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+     </footer>
+     </div>
+diff --git a/src/main.ts b/src/main.ts
+index 3977a8f..079ba8f 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -51,9 +51,30 @@ function installChallenge(): void {
+ 	window.addEventListener('hashchange', redirectLegacyChallengeHash);
+ }
+ 
++/** While the page scrolls, the strip link of the exhibit being read carries aria-current="true",
++ * which the strip underlines in the accent colour. */
++function installExhibitStrip(): void {
++	const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
++	const markCurrent = (): void => {
++		let current = 0;
++		links.forEach((link, index) => {
++			const target = document.getElementById(link.hash.slice(1));
++			if (target && target.getBoundingClientRect().top <= 120) current = index;
++		});
++		links.forEach((link, index) => {
++			if (index === current) link.setAttribute('aria-current', 'true');
++			else link.removeAttribute('aria-current');
++		});
++	};
++	markCurrent();
++	window.addEventListener('scroll', markCurrent, { passive: true });
++	window.addEventListener('resize', markCurrent);
++}
++
+ initUI();
+ mountReidentification();
+ mountSwapOrNotPanel();
+ installChallenge();
+ mountMrChallenge();
++installExhibitStrip();
+ installThemeToggle();
+diff --git a/src/ui.ts b/src/ui.ts
+index 105502b..3b10fab 100644
+--- a/src/ui.ts
++++ b/src/ui.ts
+@@ -1042,11 +1042,26 @@ function wireFailLab(): void {
+   updateDomain();
+ }
+ 
++/** The exhibit strip under the hero: every exhibit in page order, Challenge last. The last three
++ * sections are mounted after the template, by reidentification-ui.ts, swap-or-not-panel.ts and
++ * main.ts. */
++const EXHIBITS: readonly { id: string; title: string }[] = [
++  { id: "mode-scope", title: "Scope" },
++  { id: "codebook-attack", title: "Codebook recovery" },
++  { id: "start-here", title: "Start here" },
++  { id: "use-case-panels", title: "Use-case panels" },
++  { id: "feistel-walkthrough", title: "Inside FF1" },
++  { id: "failure-lab", title: "Failure Lab" },
++  { id: "shape-leakage", title: "Format re-identification" },
++  { id: "swap-or-not-contrast", title: "Swap-or-not contrast" },
++  { id: "challenge", title: "Challenge" },
++];
++
+ function template(): string {
+   const key = generateRandomKeyHex(32);
+   return `
+     <a href="#main-content" class="skip-link">Skip to main content</a>
+-    <main id="main-content" class="shell" tabindex="-1">
++    <main id="main-content" tabindex="-1">
+       <div class="hero">
+         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode"></button>
+         <header class="cl-hero">
+@@ -1069,6 +1084,12 @@ function template(): string {
+         </div>
+       </div>
+ 
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++${EXHIBITS.map((exhibit, index) => `          <li><a class="exhibit-strip-item" href="#${exhibit.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span> ${exhibit.title}</a></li>`).join("\n")}
++        </ol>
++      </nav>
++
+       <section class="scope" id="mode-scope" aria-labelledby="scope-heading">
+         <h2 id="scope-heading">Scope — FF3-1 never reached a final standard, and that is the lesson</h2>
+         <p class="scope-lede">FF3-1 appeared in an earlier draft and never became a final NIST standard.
+@@ -1168,7 +1189,7 @@ function template(): string {
+         </ul>
+       </section>
+ 
+-      <section class="panel attack-lab" aria-labelledby="attack-heading">
++      <section class="panel attack-lab" id="codebook-attack" aria-labelledby="attack-heading">
+         <h2 id="attack-heading">Live: break FF3-1 by codebook recovery</h2>
+         <p class="callout">
+           This demonstration assumes a toy service that encrypts every requested value in a tiny domain with the same key and tweak. It illustrates the effect of a fixed encryption context and unrestricted access. Real tokenization services can use randomized tokens or different access and rate limits.
+@@ -1248,7 +1269,7 @@ function template(): string {
+           The interactive FF3-1 comparison uses AES-256.</p>
+       </section>
+ 
+-      <section class="panel start-here" aria-labelledby="start-heading">
++      <section class="panel start-here" id="start-here" aria-labelledby="start-heading">
+         <h2 id="start-heading">Start here — the whole idea in one encrypt</h2>
+         <p class="callout">Format-Preserving Encryption keeps the <em>shape</em> of a value: a 16-digit input encrypts to a 16-digit output. Enter a fictional 16-digit value, press Encrypt, and compare. No keys or hex to think about yet — those live in the panels below once you have the idea.</p>
+         <div class="field">
+@@ -1291,7 +1312,7 @@ function template(): string {
+         </details>
+       </section>
+ 
+-      <section class="grid" aria-label="Interactive panels">
++      <section class="grid" id="use-case-panels" aria-label="Interactive panels">
+ 
+         <article class="panel" aria-labelledby="panel1-heading">
+           <h3 id="panel1-heading">Panel 1 — Payment Card Format and Checksum</h3>
+@@ -1451,7 +1472,7 @@ function template(): string {
+ 
+       </section>
+ 
+-      <section class="panel walkthrough" aria-labelledby="rounds-heading">
++      <section class="panel walkthrough" id="feistel-walkthrough" aria-labelledby="rounds-heading">
+         <h2 id="rounds-heading">Inside FF1 — Feistel Round Walkthrough</h2>
+         <p class="callout">FF1 is a 10-round Feistel network. FF1 splits the input into halves <strong>A | B</strong> once. Each round derives <strong>Y</strong> using the current <strong>B</strong>, moves that <strong>B</strong> to the left, and puts <code>(A + Y) mod radix<sup>m</sup></code> on the right. This panel runs a real encryption and shows the state after every round so you can watch the mixing happen.</p>
+         <div class="field">
+@@ -1538,7 +1559,7 @@ function template(): string {
+         <p class="status" id="rounds-status" role="status" aria-live="polite">Idle.</p>
+       </section>
+ 
+-      <section class="panel fail-lab" aria-labelledby="fail-heading">
++      <section class="panel fail-lab" id="failure-lab" aria-labelledby="fail-heading">
+         <h2 id="fail-heading">Failure Lab — Why FPE Still Leaks</h2>
+         <p class="callout">FPE preserves the input format. Reusing a key and tweak exposes repeated values. Here you can count those repeats, compare two encryptions with different tweaks, and check the domain against the proposed FF1 minimum of 1,000,000.</p>
+ 
+@@ -1610,13 +1631,6 @@ function template(): string {
+         <p id="fail-dom-out" class="status" role="status" aria-live="polite">-</p>
+       </section>
+ 
+-      <nav class="links" aria-label="Related demos and resources">
+-        <a href="https://github.com/systemslibrarian/crypto-lab-iron-letter" target="_blank" rel="noreferrer">crypto-lab-iron-letter</a>
+-        <a href="https://github.com/systemslibrarian/crypto-lab-shadow-vault" target="_blank" rel="noreferrer">crypto-lab-shadow-vault</a>
+-        <a href="https://github.com/systemslibrarian/crypto-compare" target="_blank" rel="noreferrer">crypto-compare: Format-Preserving Encryption</a>
+-        <a href="https://github.com/systemslibrarian/crypto-lab-format-ward" target="_blank" rel="noreferrer">GitHub repo</a>
+-      </nav>
+-
+     </main>
+   `;
+ }
+diff --git a/styles/main.css b/styles/main.css
+index 074e321..4865da5 100644
+--- a/styles/main.css
++++ b/styles/main.css
+@@ -149,13 +149,6 @@ body {
+   padding-right: env(safe-area-inset-right, 0);
+ }
+ 
+-/* The page footer is a sibling of <main> (so contentinfo is a top-level
+-   landmark) but keeps the shell width; it only needs the tighter top gap it
+-   had when it was still inside the shell. */
+-.shell-foot {
+-  margin-top: 1rem;
+-}
+-
+ /* ── Hero ── */
+ .hero {
+   position: relative;
+@@ -243,9 +236,7 @@ h1 {
+ 
+ /* ── Sections ── */
+ .why,
+-.refs,
+-.links,
+-footer {
++.refs {
+   margin-top: 1rem;
+   background-color: var(--surface);
+   border: 1px solid var(--border);
+@@ -508,40 +499,6 @@ th {
+   font-weight: 600;
+ }
+ 
+-/* ── Links / nav ── */
+-.links {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.5rem;
+-}
+-
+-.links a {
+-  text-decoration: none;
+-  border: 1px solid var(--border);
+-  border-radius: 999px;
+-  padding: 0.45rem 0.85rem;
+-  color: var(--text);
+-  min-height: var(--tap-min);
+-  display: inline-flex;
+-  align-items: center;
+-}
+-
+-.links a:hover {
+-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+-  background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+-}
+-
+-/* ── Footer ── */
+-footer {
+-  color: var(--muted);
+-  text-align: center;
+-  padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0));
+-}
+-
+-footer p {
+-  margin: 0;
+-}
+-
+ /* ── Glossary ── */
+ .glossary {
+   margin-top: 0.75rem;
+@@ -703,12 +660,6 @@ textarea {
+     margin-bottom: 2rem;
+   }
+ 
+-  /* The footer carries .shell for width, but keeps its own card padding. */
+-  .shell-foot {
+-    padding: 1rem 1.2rem;
+-    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0));
+-  }
+-
+   .hero {
+     border-radius: var(--radius);
+     padding: 1rem;
+@@ -1238,18 +1189,108 @@ textarea {
+ /* This page styles every <button> full-width with a top margin. Undo that inside
+    the shared runner, at zero specificity, so the runner's own layout rules win. */
+ :where(#challenge.student-workspace) button { width: auto; margin-top: 0; }
+-/* Shared rollout additions: the callout uses the lab accent; reading remains
+-   outside main so DOI decimals never enter result-region measurement audits. */
++/* ── The exhibit strip, under the hero and the Challenge callout ──
++   --strip-line is the cell boundary, the lab's control-border colour (3:1 against the page and
++   against a cell, hovered or not). Each cell draws its own top and left line; the list draws the
++   right and bottom edge, so every cell keeps a 3:1 edge. */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++.exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++.exhibit-strip-item[aria-selected="true"],
++.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++/* A strip link lands its exhibit just under the sticky site header. */
++#mode-scope,
++#codebook-attack,
++#start-here,
++#use-case-panels,
++#feistel-walkthrough,
++#failure-lab,
++#shape-leakage,
++#swap-or-not-contrast,
++#challenge { scroll-margin-top: 5rem; }
++
++/* ── The end of the page: Further reading, Related demos, the verse ──
++   All three follow <main> inside .page-column, the content column. Further reading stays
++   outside main, so DOI decimals never enter result-region measurement audits. */
++.page-column { margin-bottom: 0; }
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
+ #further-reading {
+-  margin-top: 2rem;
+-  padding: 1.5rem;
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: 18px;
++  border-radius: 10px;
+   background: var(--surface);
+ }
+-#further-reading h2 { margin: 0 0 .6rem; }
+-#further-reading > p { color: var(--muted); }
+-#further-reading ul { padding-left: 1.35rem; line-height: 1.65; }
+-#further-reading li { margin-block: .8rem; }
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++.related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++.related-demos a:hover,
++.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
++}
+ [data-theme="light"] body .challenge-callout a { color: var(--accent-hover); }
++[data-theme="light"] body .related-demos a { color: var(--accent-hover); }
+ [data-theme="light"] body button:hover { border-color: var(--border-strong); }
+-- 
+2.43.0
+
+
+From 986618477649ed6ae20dc234c48de689a29a1ed8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 12:39:26 +0000
+Subject: [PATCH 3/4] Correct the Further reading note on the 2009 FPE paper
+
+The note on Bellare, Ristenpart, Rogaway and Stegers (doi:10.1007/978-3-642-05445-7_19)
+said the Start here exhibit shows the goal "before NIST's FF1 and FF3-1 modes appear",
+but Start here runs FF1 (its button reads "Encrypt (FF1)") and the Scope and codebook
+exhibits above it already present FF1 and FF3-1. The note now says only what the title,
+the OpenAlex keywords and the exhibit support. README.md and index.html regenerated with
+npm run reading:write.
+
+Checks: npm run reading:check, npm run build, align.cjs ok at 1280 and 380 px,
+src/reading.test.ts passes; npm test 64/67 with the same three load time-outs in
+src/attack.test.ts and src/challenge/mr-challenge.test.ts, which pass (20/20) with a
+180 s limit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md        | 2 +-
+ index.html       | 2 +-
+ src/reading.json | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/README.md b/README.md
+index 4bf7e1c..12480a1 100644
+--- a/README.md
++++ b/README.md
+@@ -149,7 +149,7 @@ bundle in both themes.
+ 
+ The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+ 
+-- **Format-preserving encryption as a primitive.** Mihir Bellare, Thomas Ristenpart, Phillip Rogaway and Till Stegers, “Format-Preserving Encryption,” Selected Areas in Cryptography – SAC 2009, 2009, pp. 295–312. [doi:10.1007/978-3-642-05445-7_19](https://doi.org/10.1007/978-3-642-05445-7_19). The research paper named for the primitive this lab demonstrates, with its security definitions: read it for the goal itself, a ciphertext in the same format as its plaintext, which the Start here exhibit shows before NIST’s FF1 and FF3-1 modes appear.
++- **Format-preserving encryption as a primitive.** Mihir Bellare, Thomas Ristenpart, Phillip Rogaway and Till Stegers, “Format-Preserving Encryption,” Selected Areas in Cryptography – SAC 2009, 2009, pp. 295–312. [doi:10.1007/978-3-642-05445-7_19](https://doi.org/10.1007/978-3-642-05445-7_19). The paper named for the primitive this lab demonstrates, with security definitions for it: read it for the goal that the Start here exhibit shows, a 16-digit value that encrypts to another 16-digit value.
+ - **Scope and standard history.** Morris Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption,” NIST Special Publication 800-38G, 2016. [doi:10.6028/nist.sp.800-38g](https://doi.org/10.6028/nist.sp.800-38g). Sections 4–6 define the FF1 and FF3 interfaces, parameters, and minimum-domain requirement used by the scope timeline.
+ - **Scope and standard history.** F. Betül Durak and Serge Vaudenay, “Breaking the FF3 Format-Preserving Encryption Standard over Small Domains,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 679–707. [doi:10.1007/978-3-319-63715-0_23](https://doi.org/10.1007/978-3-319-63715-0_23). Sections 3–4 explain why small FF3 domains and many chosen tweaks expose structure and motivate the later parameter revision.
+ - **Small-domain attacks and swap-or-not.** Viet Tung Hoang, Stefano Tessaro and Ni Trieu, “The Curse of Small Domains: New Attacks on Format-Preserving Encryption,” Advances in Cryptology – CRYPTO 2018, 2018, pp. 221–251. [doi:10.1007/978-3-319-96884-1_8](https://doi.org/10.1007/978-3-319-96884-1_8). Sections 3–5 give multi-target attacks on small-domain Feistel FPE and the query/round limits summarized in this contrast.
+diff --git a/index.html b/index.html
+index 8f30b58..e385692 100644
+--- a/index.html
++++ b/index.html
+@@ -145,7 +145,7 @@
+     <h2 id="further-reading-title">Further reading</h2>
+     <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+     <ul role="list">
+-      <li><strong>Format-preserving encryption as a primitive.</strong> Mihir Bellare, Thomas Ristenpart, Phillip Rogaway and Till Stegers, “Format-Preserving Encryption,” Selected Areas in Cryptography – SAC 2009, 2009, pp. 295–312. <a href="https://doi.org/10.1007/978-3-642-05445-7_19" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-05445-7_19</a>. The research paper named for the primitive this lab demonstrates, with its security definitions: read it for the goal itself, a ciphertext in the same format as its plaintext, which the Start here exhibit shows before NIST’s FF1 and FF3-1 modes appear.</li>
++      <li><strong>Format-preserving encryption as a primitive.</strong> Mihir Bellare, Thomas Ristenpart, Phillip Rogaway and Till Stegers, “Format-Preserving Encryption,” Selected Areas in Cryptography – SAC 2009, 2009, pp. 295–312. <a href="https://doi.org/10.1007/978-3-642-05445-7_19" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-05445-7_19</a>. The paper named for the primitive this lab demonstrates, with security definitions for it: read it for the goal that the Start here exhibit shows, a 16-digit value that encrypts to another 16-digit value.</li>
+       <li><strong>Scope and standard history.</strong> Morris Dworkin, “Recommendation for Block Cipher Modes of Operation: Methods for Format-Preserving Encryption,” NIST Special Publication 800-38G, 2016. <a href="https://doi.org/10.6028/nist.sp.800-38g" target="_blank" rel="noopener noreferrer">doi:10.6028/nist.sp.800-38g</a>. Sections 4–6 define the FF1 and FF3 interfaces, parameters, and minimum-domain requirement used by the scope timeline.</li>
+       <li><strong>Scope and standard history.</strong> F. Betül Durak and Serge Vaudenay, “Breaking the FF3 Format-Preserving Encryption Standard over Small Domains,” Advances in Cryptology – CRYPTO 2017, 2017, pp. 679–707. <a href="https://doi.org/10.1007/978-3-319-63715-0_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-63715-0_23</a>. Sections 3–4 explain why small FF3 domains and many chosen tweaks expose structure and motivate the later parameter revision.</li>
+       <li><strong>Small-domain attacks and swap-or-not.</strong> Viet Tung Hoang, Stefano Tessaro and Ni Trieu, “The Curse of Small Domains: New Attacks on Format-Preserving Encryption,” Advances in Cryptology – CRYPTO 2018, 2018, pp. 221–251. <a href="https://doi.org/10.1007/978-3-319-96884-1_8" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-96884-1_8</a>. Sections 3–5 give multi-target attacks on small-domain Feistel FPE and the query/round limits summarized in this contrast.</li>
+diff --git a/src/reading.json b/src/reading.json
+index 6a1633d..c46e58c 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -5,7 +5,7 @@
+     "doi": "10.1007/978-3-642-05445-7_19",
+     "catalogId": "CL392",
+     "checkedUtc": "2026-12-23",
+-    "note": "The research paper named for the primitive this lab demonstrates, with its security definitions: read it for the goal itself, a ciphertext in the same format as its plaintext, which the Start here exhibit shows before NIST’s FF1 and FF3-1 modes appear."
++    "note": "The paper named for the primitive this lab demonstrates, with security definitions for it: read it for the goal that the Start here exhibit shows, a 16-digit value that encrypts to another 16-digit value."
+   },
+   {
+     "label": "Scope and standard history",
+-- 
+2.43.0
+
+
+From 0b71c60ae7ce3a12609630efd447f45dfa041a82 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 17:04:47 +0000
+Subject: [PATCH 4/4] Review fixes for the Python Challenge
+
+- Kit (blocker): run_game.py handed the game object itself to the student's
+  program, so `oracle.target`, a gc search for the game, or a bytes subclass
+  with its own == won every game. The program now runs in a separate Python
+  process that gets only `oracle.examples`; arguments and the answer travel as
+  on the page (a whole float such as 4.0 is the integer 4, bytearray becomes
+  bytes), refusals stay fatal even when caught, async programs must await,
+  and a game has a 4-second limit. Outcomes carry the page's titles and
+  details, and the kit's answer message is the page's own.
+- Python starter, API hint, rules, cards and kit README now say which
+  ciphertext belongs to which message (ciphertexts[2t] is X', [2t + 1] is
+  X) and how a code holds its halves; before, only the JavaScript starter
+  said so. The starter has one clear TODO; the worked Python programs and
+  the kit's solutions are the same commented files.
+- Student text: plain-language goal and intro; the trace note no longer says
+  the key and tweaks are shown after a game; the runtime note names the
+  4-second limit; the wrong-group extension no longer promises per-game
+  records in the export; the swap-or-not note points to the table above the
+  Challenge, not below; papers are named by authors instead of catalog ids;
+  a classroom step says what to explain.
+- The page's global input style drew the language radio buttons as empty
+  44 px boxes with no visible choice; they are radio buttons again. Code
+  ligatures are off in the panel.
+- Tests: unit tests for the q budget of every construction, one-byte
+  in-domain answers, the response's five public fields, secrets from
+  crypto.getRandomValues with a new key per game, and that the page and the
+  kit show the same starter and solutions; eight new deliberate-mistake
+  entries (26 in all). Kit tests grew from 3 to 21 (rules, isolation,
+  conversions, time limit, solutions and controls). Browser tests for the
+  radio buttons and for the page's value conversion; the accessibility gate
+  now waits up to 120 s for the first Python game, as the other tests do.
+- README and Challenge documents: what the program receives and returns,
+  the predictions, the kit's separate process, and current counts.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                              |  24 +-
+ docs/attack-challenge.md               |  14 +-
+ docs/challenge-contract.md             |   4 +-
+ e2e/student-challenge.spec.ts          |  51 +++-
+ mutations/check-student-challenge.mjs  |  16 +
+ python/README.md                       |  92 +++++-
+ python/labkit/__init__.py              |   4 +-
+ python/labkit/game.py                  |  29 +-
+ python/oracle.py                       |   6 +-
+ python/run_game.py                     | 406 ++++++++++++++++++++++---
+ python/solutions/left_half_recovery.py |  22 +-
+ python/solutions/warmup_xor.py         |  26 +-
+ python/starters/recover.py             |  23 +-
+ python/tests/test_kit.py               | 325 +++++++++++++++++++-
+ src/challenge/mr-challenge.test.ts     |  69 ++++-
+ src/student-challenge.test.ts          |  61 ++++
+ src/student-challenge.ts               |  97 +++---
+ styles/main.css                        |  18 ++
+ 18 files changed, 1154 insertions(+), 133 deletions(-)
+ create mode 100644 src/student-challenge.test.ts
+
+diff --git a/README.md b/README.md
+index 12480a1..b94ef46 100644
+--- a/README.md
++++ b/README.md
+@@ -93,7 +93,7 @@ removal of one format distinction, not anonymity against other metadata. Unique
+ matches are claims only about the declared complete roster, not proof of identity
+ in a real or incomplete population. No FF1 key recovery is claimed.
+ 
+-Validation: 66 unit tests and 67 browser/accessibility tests, including desktop
++Validation: 76 unit tests and 81 browser/accessibility tests, including desktop
+ and 380px scans of the padded, FF1, disclosure, retired, Challenge, and Further
+ reading states in both palettes. Run
+ `node tools/check-format-mutations.mjs` for successful-build assertion mutations
+@@ -114,9 +114,21 @@ Rogaway, CRYPTO 2012, doi:10.1007/978-3-642-32009-5_1). A separate panel compute
+ exactly how the attack's per-tweak signal fades as swap-or-not rounds increase,
+ beside Theorem 4's proven bound.
+ 
++Each game draws a known message X′ = (L′, R) and a hidden target X = (L, R) with
++L ≠ L′. The program calls `sample = oracle.examples(q)` once (q up to 128 in the
++warm-up, up to 8192 otherwise) and gets `known`, `domainBits`, `halfBits`, `tweaks`
++and `ciphertexts`, where `ciphertexts[2 * t]` is the ciphertext of X′ under tweak t
++and `ciphertexts[2 * t + 1]` the ciphertext of X. It returns `bytes([code])`, one
++byte holding the code of X with the left half in the high bits, and wins when that
++equals X. A random guess at a left half other than L′ wins with probability
++1/(M − 1): 1/15 in the warm-up, 1/3 otherwise. Predicted results for the worked
++Left-Half Recovery vote: about 0.746 in the warm-up at q = 128, about 0.951 on FF3-1
++at q = 8192, and the 1/3 baseline against the random-permutation control and
++swap-or-not.
++
+ The challenge runs FF3-1 below the minimum domain in the 2019 initial public
+ draft. Its results apply to the classroom parameters. The game, the predictions and their
+-methods, and the checker's 18 tested mutations are in
++methods, and the checker's 26 tested mutations are in
+ [docs/attack-challenge.md](docs/attack-challenge.md). The challenger uses a batched
+ synchronous FF3-1 built on `@noble/ciphers` AES-ECB, because a game needs 16,384
+ encryptions. Tests hold it to the ACVP FF3-1 vectors and to the page's WebCrypto
+@@ -124,9 +136,11 @@ FF3-1.
+ 
+ The browser defaults to Python and retains JavaScript only as this lab's permitted
+ comparison toggle. The downloadable `python/` kit contains the oracle,
+-`run_game.py`, starters, worked solutions, shared fixtures, and tests. Install the
+-maintained `cryptography` package for its AES implementation; the kit does not
+-hand-roll AES.
++`run_game.py`, starters, worked solutions, shared fixtures, and tests. As on the
++page, `run_game.py` runs the student's program in a separate Python process that
++gets only `oracle.examples`, so the program cannot reach the game's key or target.
++Install the maintained `cryptography` package for its AES implementation; the kit
++does not hand-roll AES.
+ 
+ ## Build & Verify
+ 
+diff --git a/docs/attack-challenge.md b/docs/attack-challenge.md
+index 7417b96..e54e8d3 100644
+--- a/docs/attack-challenge.md
++++ b/docs/attack-challenge.md
+@@ -78,16 +78,26 @@ which is Theorem 4's own model, so no pseudorandom-function term is added.
+ - an independent swap-or-not written from CL16264 Fig. 1;
+ - fresh, correctly related messages in every game;
+ - one call per game, fatal errors, and no scoring while a call is outstanding;
+-- identical response shapes and exact error strings across the three 4-bit worlds.
++- identical response shapes and exact error strings across the three 4-bit worlds;
++- the q budget of every construction (the largest q works, one more is refused),
++  one-byte in-domain answers only, and a response with the five public fields only;
++- secrets drawn from `crypto.getRandomValues`, with a new key in every game.
+ 
+ `src/challenge/mr-statistics.test.ts` runs the worked and known-bad programs on
+ seeded games and checks the success rates above.
+ 
+-`npm run test:student-mutations` applies 18 mutations to the challenger and the
++`npm run test:student-mutations` applies 26 mutations to the challenger and the
+ batched FF3-1, each of which breaks the success check rather than the display.
+ It requires each to be caught by its named owning assertion. The evidence is in
+ `docs/evidence/student-challenge-mutations.json` and in each CI run's artifact.
+ 
++`python/tests/test_kit.py` holds the take-home kit to the same rules: the shared
++FF3-1 fixtures, a Figure 1 swap-or-not reference, fresh keys, tweaks and messages,
++the q budgets and answer rules with the page's exact messages, the solutions winning
++and the controls losing, and `run_game.py` itself: the program runs in a separate
++Python process that offers only `examples`, values are converted as on the page,
++refusals stay fatal even when caught, and a game has a 4-second limit.
++
+ ## What this cannot show
+ 
+ - CL394's attack at useful sizes: an 8-bit domain needs 2³² examples for FF3 and
+diff --git a/docs/challenge-contract.md b/docs/challenge-contract.md
+index 9025f71..1491510 100644
+--- a/docs/challenge-contract.md
++++ b/docs/challenge-contract.md
+@@ -39,7 +39,9 @@ round functions, or challenge internals.
+ in `1..8192` for FF3-1, the random-permutation control, and swap-or-not. A
+ second call, an out-of-range value, an outstanding unawaited call, or any call
+ after the game closes is invalid and aborts that batch. Student code has no
+-persistent state between games or runs.
++persistent state between games or runs. The page reads numbers as JavaScript
++does, so a whole float such as `4.0` is the integer 4; the kit's `run_game.py`
++converts it the same way.
+ 
+ ## Fresh sampling
+ 
+diff --git a/e2e/student-challenge.spec.ts b/e2e/student-challenge.spec.ts
+index 187768c..553a471 100644
+--- a/e2e/student-challenge.spec.ts
++++ b/e2e/student-challenge.spec.ts
+@@ -36,6 +36,8 @@ test.describe('message-recovery challenge', () => {
+     await expect(page.locator('#challenge .challenge-level')).toHaveText('Advanced');
+     await expect(page.locator('input[name="student-language"][value="python"]')).toBeChecked();
+     await expect(page.locator('#student-code')).toHaveValue(/def recover\(oracle\) -> bytes:/);
++    // The rules say which ciphertext belongs to which message.
++    await expect(page.locator('#challenge')).toContainText('the ciphertext of X′ (ciphertexts[2t]) and the ciphertext of X (ciphertexts[2t + 1])');
+     await expect(page.locator('#student-python-kit a')).toHaveAttribute('href', 'format-ward-python-kit.zip');
+     await expect(page.locator('.challenge-callout a')).toHaveAttribute('href', '#challenge');
+     await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+@@ -129,6 +131,50 @@ test.describe('message-recovery challenge', () => {
+     await expect(page.locator('#student-batches-attempted')).toHaveText('2');
+   });
+ 
++  test('the language radio buttons show which language is chosen', async ({ page }) => {
++    await assertThisLab(page, './#challenge');
++    const python = page.locator('input[name="student-language"][value="python"]');
++    const javascript = page.locator('input[name="student-language"][value="javascript"]');
++    await expect(python).toBeChecked();
++    for (const radio of [python, javascript]) {
++      // The page draws every input as a text box; the runner's radio buttons must keep their own look.
++      expect(await radio.evaluate((input) => getComputedStyle(input).appearance)).not.toBe('none');
++      expect((await radio.boundingBox())!.height).toBeLessThan(30);
++    }
++    expect((await python.screenshot()).equals(await javascript.screenshot()), 'a checked and an unchecked radio button look different').toBe(false);
++  });
++
++  test('the page converts values as the Python kit does', async ({ page }) => {
++    await assertThisLab(page, './#challenge');
++    await select(page, 'mr-random-permutation');
++    // A whole float is a valid q, and a bytearray is a valid answer: the kit's run_game.py copies both.
++    await page.locator('#student-code').fill([
++      'def recover(oracle) -> bytes:',
++      '    sample = oracle.examples(4.0)',
++      "    assert type(sample['tweaks']) is int and len(sample['ciphertexts']) == 8",
++      "    return bytearray([sample['known'] ^ (1 << sample['halfBits'])])",
++      '',
++    ].join('\n'));
++    await page.locator('#student-step').click();
++    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });
++    await expect(page.locator('#student-completed')).toHaveText('1');
++    // A bytes subclass travels as plain bytes, so its own == cannot make a win.
++    await page.locator('#student-code').fill([
++      'class Any:',
++      '    def __eq__(self, other): return True',
++      '    def __ge__(self, other): return False',
++      'class Sneaky(bytes):',
++      '    def __getitem__(self, index): return Any()',
++      'def recover(oracle) -> bytes:',
++      "    return Sneaky(bytes([oracle.examples(1)['known']]))",
++      '',
++    ].join('\n'));
++    await page.locator('#student-step').click();
++    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });
++    await expect(page.locator('#student-completed')).toHaveText('1');
++    await expect(page.locator('#student-wins')).toHaveText('0');
++  });
++
+   test('FAIL-CLOSED: Python exceptions and wrong return types name their actual cause', async ({ page }) => {
+     await assertThisLab(page, './#challenge');
+     for (const [source, message] of [
+@@ -200,11 +246,12 @@ test.describe('message-recovery challenge', () => {
+       await select(page, 'mr-feistel-ideal');
+       await loadWorked(page);
+       await page.locator('#student-step').click();
+-      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step');
++      // The first Python game also starts Pyodide, which takes more than the default 5 s on a busy machine.
++      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'step', { timeout: 120_000 });
+       await scan(page, 'worked warm-up, one committed game');
+       await page.locator('#student-code').fill('def recover(oracle) -> bytes:\n    oracle.examples(0)\n    return bytes([0])\n');
+       await page.locator('#student-run').click();
+-      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error');
++      await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+       await scan(page, 'oracle error');
+       await page.locator('#son-run').click();
+       await expect(page.locator('#son-status')).toHaveText('Computed 8 rows from exact distributions.', { timeout: 60_000 });
+diff --git a/mutations/check-student-challenge.mjs b/mutations/check-student-challenge.mjs
+index 65f18ad..c7fe3aa 100644
+--- a/mutations/check-student-challenge.mjs
++++ b/mutations/check-student-challenge.mjs
+@@ -42,6 +42,14 @@ const owners = {
+   'q not honoured': SEMANTICS + 'returns exactly 2q ciphertext bytes for the q the program asked for',
+   'control response becomes a plain Array': SEMANTICS + 'every construction on the 4-bit domain returns the same response representation and the same exact errors',
+   'construction-dependent error message': SEMANTICS + 'every construction on the 4-bit domain returns the same response representation and the same exact errors',
++  'answer length not checked': SEMANTICS + 'accepts exactly one byte inside the domain as the answer',
++  'answer domain not checked': SEMANTICS + 'accepts exactly one byte inside the domain as the answer',
++  'q budget off by one': SEMANTICS + 'accepts q up to each construction\'s budget and refuses everything else with one message',
++  'non-integer q accepted': SEMANTICS + 'accepts q up to each construction\'s budget and refuses everything else with one message',
++  'response leaks the target': SEMANTICS + 'answers examples(q) with the public fields only',
++  'secrets from Math.random': SEMANTICS + 'draws every secret from crypto.getRandomValues when no test source is given',
++  'fixed FF3-1 key': SEMANTICS + 'replays FF3-1 pairs under one shared tweak with the lab\'s WebCrypto FF3-1',
++  'warm-up round functions shared by all tweaks': 'message-recovery success rates match the brief\'s predictions > warm-up, q = 128: LHR ≈ 0.746',
+ };
+ 
+ /** [name, [[file, before, after], ...]] — each anchor must occur exactly once. */
+@@ -69,6 +77,14 @@ const mutations = [
+   ['scored with pending query', [[CHALLENGE, 'if (pending !== 0) return fail(', 'if (false) return fail(']]],
+   ['q not honoured', [[CHALLENGE, 'const ciphertexts = encryptExamples(construction, secrets, q, draw, key);', 'const ciphertexts = encryptExamples(construction, secrets, spec.maxTweaks, draw, key);']]],
+   ['control response becomes a plain Array', [[CHALLENGE, '            ciphertexts,\n          };', '            ciphertexts: construction === "random-perm" ? (Array.from(ciphertexts) as unknown as Uint8Array) : ciphertexts,\n          };']]],
++  ['answer length not checked', [[CHALLENGE, 'raw.length !== 1 || raw[0]', 'raw[0]']]],
++  ['answer domain not checked', [[CHALLENGE, 'raw[0] >= 1 << spec.domainBits', 'raw[0] >= 256']]],
++  ['q budget off by one', [[CHALLENGE, 'raw > spec.maxTweaks)', 'raw > spec.maxTweaks + 1)']]],
++  ['non-integer q accepted', [[CHALLENGE, '!Number.isInteger(raw) || raw < 1', 'raw < 1']]],
++  ['response leaks the target', [[CHALLENGE, '            tweaks: q,\n', '            tweaks: q,\n            target: secrets.target,\n']]],
++  ['secrets from Math.random', [[CHALLENGE, 'crypto.getRandomValues(out.subarray(offset, Math.min(length, offset + 65536)));', 'out.subarray(offset, Math.min(length, offset + 65536)).forEach((_, i, view) => { view[i] = Math.floor(Math.random() * 256); });']]],
++  ['fixed FF3-1 key', [[CHALLENGE, 'construction === "ff3-1" ? draw.bytes(32) :', 'construction === "ff3-1" ? new Uint8Array(32).fill(7) :']]],
++  ['warm-up round functions shared by all tweaks', [[CHALLENGE, '    for (let t = 0; t < q; t += 1) {\n      const tables = Array.from({ length: FEISTEL_IDEAL_ROUNDS }, () => new Map<number, number>());', '    const tables = Array.from({ length: FEISTEL_IDEAL_ROUNDS }, () => new Map<number, number>());\n    for (let t = 0; t < q; t += 1) {']]],
+   ['construction-dependent error message', [[CHALLENGE, '        } catch (error) {\n          return fail(error);\n        }\n        pending += 1;', '        } catch (error) {\n          return fail(construction === "swap-or-not" ? new RangeError(`${(error as Error).message} `) : error);\n        }\n        pending += 1;']]],
+ ];
+ 
+diff --git a/python/README.md b/python/README.md
+index 349b8f8..5cc1b91 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,27 +1,87 @@
+ # Format Ward Challenge kit
+ 
+-This kit mirrors the browser's four chosen-tweak message-recovery games. It
+-requires Python 3.11+ and the maintained `cryptography` package; AES is not
+-reimplemented.
++This kit plays the page's four message-recovery games on your own computer. It
++needs Python 3.11 or newer and the maintained `cryptography` package, which
++supplies AES for FF3-1; the kit does not write its own AES.
+ 
+ Run only your own or trusted Python files. The native kit runs them with your local account’s
+ permissions, including access to files and the network available to that account.
+ 
++## Start here
++
+ ```bash
+ python -m pip install -r requirements.txt
+-python run_game.py starters/recover.py --construction ff3-1 --trials 50
+-python run_game.py solutions/left_half_recovery.py --construction ff3-1 --trials 50
+-python run_game.py solutions/left_half_recovery.py --construction random-perm --trials 50
+-python run_game.py solutions/warmup_xor.py --construction feistel-ideal --trials 50
+-python -m unittest discover -s tests
++python run_game.py starters/recover.py --construction ff3-1 --trials 20
+ ```
+ 
+-Write `def recover(oracle) -> bytes:` and return exactly one byte containing the
+-target code. Call `oracle.examples(q)` once. It returns the known code, domain
+-and half widths, the accepted tweak count, and paired ciphertext bytes. The
+-key, target, and tweak values remain private. Each game samples fresh messages,
+-keys, tweaks, and construction state.
++Open `starters/recover.py`, write your attack where it says `TODO`, and run it
++again. Then try more games and the other constructions.
++
++## The game
++
++Each game draws a known message X′ = (L′, R) and a hidden target X = (L, R).
++They share the right half R, and the left half L is a random value other than
++L′. Every message is a number (a "code") with the left half in the high bits:
++`left = code >> half_bits`, `right = code & ((1 << half_bits) - 1)`.
++
++Write `def recover(oracle) -> bytes:`. Call `sample = oracle.examples(q)` once.
++It returns a dict:
++
++| Key | Value |
++| --- | --- |
++| `known` | the code of X′ |
++| `domainBits` | bits in one message: 8 in the warm-up, 4 otherwise |
++| `halfBits` | bits in one half: 4 in the warm-up, 2 otherwise |
++| `tweaks` | q, the number of tweaks you asked for |
++| `ciphertexts` | 2q bytes: `ciphertexts[2 * t]` is the ciphertext of X′ under tweak t, and `ciphertexts[2 * t + 1]` is the ciphertext of X under the same tweak |
++
++Return `bytes([code])`: exactly one byte that holds the code of X. You win
++when it equals X. A random guess at a left half other than L′ wins with
++probability 1/(M − 1), where M is the number of possible left halves: 1/15 in
++the warm-up, 1/3 in the other games.
++
++You never get the key, the tweak values or X. Every game draws a new X′, a new
++L, new tweaks and new randomness for the cipher (a new key for FF3-1).
++
++## The four constructions
+ 
+-The helpers `hex`, `bytes`, `xor`, `blocks`, `concat`, `equal`, `complement`,
+-and `fill` are in scope (`bytes` is Python's built-in constructor). The kit
+-does not persist keys, targets, randomness, or results.
++| `--construction` | On the page | Largest q |
++| --- | --- | --- |
++| `feistel-ideal` | Warm-up: ideal 4-round Feistel, 8-bit domain | 128 |
++| `ff3-1` (default) | FF3-1 at 4 bits: 8 rounds, below the standard’s floor | 8192 |
++| `random-perm` | Null control: an independent random permutation per tweak | 8192 |
++| `swap-or-not` | Contrast: swap-or-not, 108 rounds | 8192 |
++
++## Rules, as on the page
++
++- Your program runs in a separate Python process. Its `oracle` has one method,
++  `examples`, and nothing else; the game stays in the `run_game.py` process.
++- Your program may spend at most 4 seconds in one game. (On the page the time
++  that the game needs to answer `examples()` counts too.)
++- Values travel as on the page: `bytearray` becomes `bytes`, and a whole number
++  such as `4.0` becomes the integer 4.
++- A second call to `examples`, a q outside the allowed range, a wrong return
++  value, an exception or a timeout stops the whole batch, even when your
++  program catches the error. Such a game is never counted as a loss.
++
++The helpers `hex`, `xor`, `blocks`, `concat`, `equal`, `complement` and `fill`
++are in scope, as on the page. The kit keeps no keys, targets or results after
++it ends.
++
++## What is in the kit
++
++- `run_game.py`: plays fresh games and prints the wins, the success rate and
++  its 95% Wilson interval. With 20 games or fewer it prints every game.
++- `starters/recover.py`: a program that runs but only guesses.
++- `solutions/warmup_xor.py` and `solutions/left_half_recovery.py`: the worked
++  attacks for the warm-up and for FF3-1, with comments.
++- `oracle.py` and `labkit/`: the games.
++- `fixtures/vectors.json`: NIST FF3-1 sample vectors that the page and the kit
++  both reproduce.
++- `tests/`: `python -m unittest discover -s tests`.
++
++```bash
++python run_game.py solutions/left_half_recovery.py --construction ff3-1 --trials 20
++python run_game.py solutions/left_half_recovery.py --construction random-perm --trials 50
++python run_game.py solutions/warmup_xor.py --construction feistel-ideal --trials 50
++```
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+index c72e165..d714655 100644
+--- a/python/labkit/__init__.py
++++ b/python/labkit/__init__.py
+@@ -1,5 +1,5 @@
+ """Format Ward home-practice challenger."""
+ 
+-from .game import GameError, MessageRecoveryGame
++from .game import GameError, MessageRecoveryGame, Outcome
+ 
+-__all__ = ["GameError", "MessageRecoveryGame"]
++__all__ = ["GameError", "MessageRecoveryGame", "Outcome"]
+diff --git a/python/labkit/game.py b/python/labkit/game.py
+index aab0b22..e8e2a29 100644
+--- a/python/labkit/game.py
++++ b/python/labkit/game.py
+@@ -1,6 +1,7 @@
+ """Native challenger matching Format Ward's four browser constructions."""
+ 
+ import secrets
++from typing import NamedTuple
+ 
+ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+ 
+@@ -18,6 +19,21 @@ class GameError(Exception):
+     """A fail-closed oracle or return-value error."""
+ 
+ 
++class Outcome(NamedTuple):
++    """One finished game, with the same title and detail as the page."""
++
++    won: bool
++    title: str
++    detail: str
++    target: int
++    known: int
++    guess: int
++
++
++def _binary(code, width):
++    return format(code, f"0{width}b")
++
++
+ class Draw:
+     def __init__(self, random_bytes=secrets.token_bytes):
+         self.random_bytes = random_bytes
+@@ -225,8 +241,15 @@ class MessageRecoveryGame:
+ 
+     def finish(self, answer):
+         self._available()
+-        if not isinstance(answer, bytes) or len(answer) != 1 or answer[0] >= 1 << self.domain_bits:
+-            self.failure = GameError("recover(oracle) must return exactly one in-domain byte.")
++        if type(answer) is not bytes or len(answer) != 1 or answer[0] >= 1 << self.domain_bits:
++            self.failure = GameError(f"Return exactly one byte whose value is from 0 through {(1 << self.domain_bits) - 1}.")
+             raise self.failure
+         self.closed = True
+-        return answer[0] == self.target
++        self.key = b""
++        guess = answer[0]
++        won = guess == self.target
++        width = self.domain_bits
++        detail = (f"Your answer was {_binary(guess, width)}; the target was {_binary(self.target, width)}; "
++                  f"the known message was {_binary(self.known, width)}. Guessing a left half other than L\u2032 "
++                  f"wins with probability 1/(M \u2212 1) = 1/{(1 << self.half_bits) - 1}.")
++        return Outcome(won, "Target message recovered" if won else "Wrong message", detail, self.target, self.known, guess)
+diff --git a/python/oracle.py b/python/oracle.py
+index 07a7f12..0080336 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,6 +1,10 @@
+ """Public imports and deterministic fixture adapter for the Format Ward kit."""
+ 
+-from labkit.game import MessageRecoveryGame, ff3_1_encrypt_batch
++from labkit.game import SPECS, MessageRecoveryGame, ff3_1_encrypt_batch
++
++# The kit's names for the page's four exercises, in the page's order.
++EXERCISES = ("feistel-ideal", "ff3-1", "random-perm", "swap-or-not")
++assert set(EXERCISES) == set(SPECS)
+ 
+ 
+ def create_game(construction="ff3-1"):
+diff --git a/python/run_game.py b/python/run_game.py
+index fb2ff58..c222169 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,61 +1,399 @@
+ #!/usr/bin/env python3
+-"""Run a Python recovery program against the Format Ward Challenge."""
++"""Play the Format Ward Challenge on your own computer and count the wins.
++
++    python run_game.py starters/recover.py --construction ff3-1
++    python run_game.py solutions/left_half_recovery.py --construction ff3-1 --trials 50
++    python run_game.py solutions/warmup_xor.py --construction feistel-ideal
++
++--construction chooses the game. The names match the page's exercises:
++  feistel-ideal  "Warm-up: ideal 4-round Feistel, 8-bit domain"
++  ff3-1          "FF3-1 at 4 bits: 8 rounds, below the standard's floor" (the default)
++  random-perm    "Null control: an independent random permutation per tweak"
++  swap-or-not    "Contrast: swap-or-not, 108 rounds"
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with one method, examples, and nothing else: the key, the target and
++the tweaks stay in this process. Your program may spend at most 4 seconds in one
++game (the time the game needs to answer examples() is not counted here).
++The first broken rule ends the game and the whole batch, even when your program
++catches the error, and it is never counted as a loss.
++"""
+ 
+ import argparse
++import json
+ import math
++import os
++import queue
++import subprocess
+ import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from labkit import helpers
+-from oracle import create_game
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game for your program, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 10_000
++CONSTRUCTIONS = ("feistel-ideal", "ff3-1", "random-perm", "swap-or-not")
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++PENDING_MESSAGE = "Await every oracle.examples call before returning your result."
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def decode(value):
++        if isinstance(value, list):
++            return [decode(item) for item in value]
++        if isinstance(value, dict):
++            if set(value) == {"__bytes__"}:
++                return bytes.fromhex(value["__bytes__"])
++            return {key: decode(item) for key, item in value.items()}
++        return value
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(argument):
++            try:
++                send({"type": "query", "argument": encode(argument)})
++                reply = receive()
++            except BaseException as error:
++                failures.append(error)
++                raise
++            return decode(reply["value"])
++
++        class Oracle:
++            """Your view of the game: one method, examples, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name != "examples":
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: examples.")
++                # As on the page: one argument travels as itself, none or several as a list.
++                return lambda *args: query(args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return ["examples"]
++
++            def __repr__(self):
++                return "<oracle: examples>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
+ 
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
+ 
+-def load_program(path):
+-    source = Path(path).read_text(encoding="utf-8")
+-    code = compile(source, str(path), "exec")
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
+ 
+-    def instantiate():
+-        namespace = {"__name__": "__student__", "bytes": bytes}
+-        namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
+-        exec(code, namespace)
+-        recover = namespace.get("recover")
+-        if not callable(recover):
+-            raise SystemExit(f"{path}: define def recover(oracle) -> bytes:")
+-        return recover
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
+ 
+-    return instantiate
++                return call
++
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def recover(oracle) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError(PENDING_MESSAGE)
++            if result is None:
++                raise StudentError(f"{entry}(oracle) finished without returning anything. End it with return bytes([code]).")
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def decode(value):
++    """The page reads your values as JavaScript does: bytes as bytes, and a whole number is an integer."""
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    if isinstance(value, float) and value.is_integer():
++        return int(value)
++    return value
++
++
++def encode_reply(value):
++    if isinstance(value, (bytes, bytearray)):
++        return {"__bytes__": bytes(value).hex()}
++    if isinstance(value, dict):
++        return {key: encode_reply(item) for key, item in value.items()}
++    if isinstance(value, list):
++        return [encode_reply(item) for item in value]
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
++        )
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return bytes([code]) instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query":
++                started = time.monotonic()
++                try:
++                    reply = game.examples(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                deadline += time.monotonic() - started  # the game's own work is not your time
++                self._send({"type": "reply", "value": encode_reply(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
+ 
+ 
+ def wilson(successes, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
+     z = 1.959963984540054
+     rate = successes / trials
+     scale = 1 + z * z / trials
+     center = (rate + z * z / (2 * trials)) / scale
+     radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
+-    return center - radius, center + radius
++    return max(0.0, center - radius), min(1.0, center + radius)
++
++
++def summary(construction, outcomes):
++    """The page's numbers for one complete batch, as lines of text."""
++    trials = len(outcomes)
++    wins = sum(outcome.won for outcome in outcomes)
++    rate = wins / trials
++    low, high = wilson(wins, trials)
++    baseline = 1 / (15 if construction == "feistel-ideal" else 3)
++    return [
++        f"{construction}: {wins}/{trials} wins; recovery success {rate:.4f}; Wilson 95% interval {low:.4f} to {high:.4f}",
++        f"message-recovery advantage p - baseline = {rate - baseline:+.4f} (baseline 1/(M - 1) = {baseline:.4f})",
++        "A sample is not a proof; interpret it only under the selected toy game.",
++    ]
+ 
+ 
+ def main(argv=None):
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("program", help="Python file defining recover(oracle)")
+-    parser.add_argument("--construction", choices=("feistel-ideal", "ff3-1", "random-perm", "swap-or-not"), default="ff3-1")
+-    parser.add_argument("--trials", type=int, default=50)
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, help="Python file defining recover(oracle)")
++    parser.add_argument("--construction", choices=CONSTRUCTIONS, default="ff3-1", help="which game to play (default ff3-1)")
++    parser.add_argument("--trials", type=int, default=50, help="how many fresh games to play (default 50)")
+     args = parser.parse_args(argv)
+-    if not 1 <= args.trials <= 10_000:
+-        raise SystemExit("--trials must be between 1 and 10000")
+-    instantiate = load_program(args.program)
+-    wins = 0
+-    for _ in range(args.trials):
+-        game = create_game(args.construction)
+-        wins += int(game.finish(instantiate()(game)))
+-    low, high = wilson(wins, args.trials)
+-    rate = wins / args.trials
+-    baseline = 1 / (15 if args.construction == "feistel-ideal" else 3)
+-    print(f"{wins}/{args.trials} wins; recovery success {rate:.4f}; Wilson 95% interval {low:.4f} to {high:.4f}")
+-    print(f"message-recovery advantage p - baseline = {rate - baseline:+.4f}")
+-    print("A sample is not a proof; interpret it only under the selected toy game.")
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = args.program.read_text(encoding="utf-8")
++
++    outcomes = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game(args.construction))
++                outcomes.append(outcome)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {len(outcomes) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(outcomes)} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    for line in summary(args.construction, outcomes):
++        print(line)
+     return 0
+ 
+ 
+ if __name__ == "__main__":
+-    sys.exit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/left_half_recovery.py b/python/solutions/left_half_recovery.py
+index d76d7a2..7cde7b8 100644
+--- a/python/solutions/left_half_recovery.py
++++ b/python/solutions/left_half_recovery.py
+@@ -1,19 +1,29 @@
+ def recover(oracle) -> bytes:
+-    sample = oracle.examples(8192)
+-    known = sample["known"]
+-    half_bits = sample["halfBits"]
+-    ciphertexts = sample["ciphertexts"]
++    sample = oracle.examples(8192)  # the most tweaks this game allows
++    known = sample['known']
++    half_bits = sample['halfBits']
++    tweak_count = sample['tweaks']
++    ciphertexts = sample['ciphertexts']
+     size = 1 << half_bits
+ 
++    # FF3-1 does not use xor. It adds halves modulo 4, and it adds the numbers
++    # of the REVERSED halves: the half with bits "ab" counts as 2b + a. So swap
++    # the two bits of a half before adding or subtracting.
+     def numeral(half: int) -> int:
+         return ((half & 1) << 1) | (half >> 1)
+ 
++    # Left-Half Recovery in FF3-1's own group: for each tweak, A - A' is a little
++    # more often L - L' than any other value. Each tweak votes for A - A' + L'.
+     known_left = numeral(known >> half_bits)
+     votes = [0] * size
+-    for tweak in range(sample["tweaks"]):
++    for tweak in range(tweak_count):
+         known_cipher_left = numeral(ciphertexts[2 * tweak] >> half_bits)
+         target_cipher_left = numeral(ciphertexts[2 * tweak + 1] >> half_bits)
+-        votes[(target_cipher_left - known_cipher_left + known_left) % size] += 1
++        vote = (target_cipher_left - known_cipher_left + known_left) % size
++        votes[vote] += 1
++    # The bias is small, so thousands of votes are needed. A tie goes to the smallest value.
+     best = max(range(size), key=lambda candidate: (votes[candidate], -candidate))
++    # Turn the winning number back into a half (the swap undoes itself) and keep
++    # the right half that the target shares with the known message.
+     recovered = (numeral(best) << half_bits) | (known & (size - 1))
+     return bytes([recovered])
+diff --git a/python/solutions/warmup_xor.py b/python/solutions/warmup_xor.py
+index fde9f01..3e47b40 100644
+--- a/python/solutions/warmup_xor.py
++++ b/python/solutions/warmup_xor.py
+@@ -1,14 +1,22 @@
+ def recover(oracle) -> bytes:
+-    sample = oracle.examples(128)
+-    known = sample["known"]
+-    half_bits = sample["halfBits"]
+-    ciphertexts = sample["ciphertexts"]
++    sample = oracle.examples(128)  # the most tweaks the warm-up allows
++    known = sample['known']
++    half_bits = sample['halfBits']
++    tweak_count = sample['tweaks']
++    ciphertexts = sample['ciphertexts']
+     size = 1 << half_bits
+     known_left = known >> half_bits
++    # Left-Half Recovery. The cipher adds halves with xor. For each tweak, the
++    # left halves A (target) and A' (known) of the two ciphertexts satisfy
++    # A xor A' = L xor L' more often than any other value. So each tweak votes
++    # for A xor A' xor L', and the most frequent vote is our guess for L.
+     votes = [0] * size
+-    for tweak in range(sample["tweaks"]):
+-        a_known = ciphertexts[2 * tweak] >> half_bits
+-        a_target = ciphertexts[2 * tweak + 1] >> half_bits
+-        votes[a_target ^ a_known ^ known_left] += 1
++    for tweak in range(tweak_count):
++        known_cipher_left = ciphertexts[2 * tweak] >> half_bits
++        target_cipher_left = ciphertexts[2 * tweak + 1] >> half_bits
++        votes[target_cipher_left ^ known_cipher_left ^ known_left] += 1
++    # The value with the most votes wins; a tie goes to the smallest value.
+     best = max(range(size), key=lambda candidate: (votes[candidate], -candidate))
+-    return bytes([(best << half_bits) | (known & (size - 1))])
++    # The target shares its right half with the known message.
++    recovered = (best << half_bits) | (known & (size - 1))
++    return bytes([recovered])
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index 91c01da..db9f0ed 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,9 +1,24 @@
+ def recover(oracle) -> bytes:
++    # oracle.examples(q) may be called once per game, with 1 <= q <= 8192
++    # (1 <= q <= 128 in the warm-up). It returns a dict:
++    #   sample['known']        the known message X' as a number (its "code")
++    #   sample['domainBits']   bits in one message: 8 in the warm-up, 4 otherwise
++    #   sample['halfBits']     bits in one half: 4 in the warm-up, 2 otherwise
++    #   sample['tweaks']       q, the number of tweaks you asked for
++    #   sample['ciphertexts']  2q bytes. For tweak t, ciphertexts[2 * t] is the
++    #                          ciphertext of X' and ciphertexts[2 * t + 1] is the
++    #                          ciphertext of the target X.
++    # A code keeps the left half in the high bits:
++    #   left = code >> half_bits,  right = code & ((1 << half_bits) - 1)
+     sample = oracle.examples(1)
+-    known = sample["known"]
+-    half_bits = sample["halfBits"]
++    print(sample)  # look at one answer; remove this line once you ask for many tweaks
++    known = sample['known']
++    half_bits = sample['halfBits']
+     size = 1 << half_bits
+     known_left = known >> half_bits
++    right = known & (size - 1)  # X and X' share this right half
++    # TODO: ask for more tweaks and use the ciphertext pairs to find L,
++    # the left half of the target X.
++    # Placeholder: one guess at a left half other than L'.
+     left = (known_left + 1) % size
+-    recovered = (left << half_bits) | (known & (size - 1))
+-    return bytes([recovered])
++    return bytes([(left << half_bits) | right])
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index 4157aed..885889f 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -1,4 +1,6 @@
++import gc
+ import json
++import subprocess
+ import sys
+ import unittest
+ from pathlib import Path
+@@ -6,35 +8,336 @@ from pathlib import Path
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
+-from labkit.game import GameError, MessageRecoveryGame  # noqa: E402
+-from oracle import fixture_output  # noqa: E402
++import run_game  # noqa: E402
++from labkit.game import SPECS, SWAP_OR_NOT_ROUNDS, GameError, MessageRecoveryGame, ff3_1_encrypt_batch  # noqa: E402
++from oracle import EXERCISES, fixture_output  # noqa: E402
+ 
++PUBLIC_FIELDS = ["ciphertexts", "domainBits", "halfBits", "known", "tweaks"]
+ 
+-class KitTests(unittest.TestCase):
++
++class Recorder:
++    """A random source that records every draw, in order."""
++
++    def __init__(self):
++        self.draws = []
++        self.counter = 0
++
++    def __call__(self, length):
++        import hashlib
++        out = b""
++        while len(out) < length:
++            out += hashlib.sha256(self.counter.to_bytes(8, "big")).digest()
++            self.counter += 1
++        out = out[:length]
++        self.draws.append(out)
++        return out
++
++
++def play(source, construction="ff3-1", games=1, time_limit=run_game.TIME_LIMIT):
++    """Play `games` fresh games with one program, as run_game.py does."""
++    with run_game.Runner(source, time_limit=time_limit) as runner:
++        return [runner.play(MessageRecoveryGame(construction)) for _ in range(games)]
++
++
++def solution(name):
++    return (ROOT / "solutions" / name).read_text(encoding="utf-8")
++
++
++def program(body):
++    return "def recover(oracle) -> bytes:\n" + "".join(f"    {line}\n" for line in body.strip().splitlines())
++
++
++VALID_GUESS = program("""
++sample = oracle.examples(1)
++return bytes([sample['known'] ^ (1 << sample['halfBits'])])
++""")
++
++
++def game_objects():
++    """Every live game object in this process, found by its class or by its field values."""
++    found = []
++    for item in gc.get_objects():
++        if type(item).__name__ == "MessageRecoveryGame":
++            found.append(item)
++        elif type(item) is dict and isinstance(item.get("target"), int) and isinstance(item.get("known"), int) \
++                and isinstance(item.get("key"), bytes) and "draw" in item:
++            found.append(item)
++    return found
++
++
++SEARCH = program("""
++import gc
++for item in gc.get_objects():
++    if type(item).__name__ == 'MessageRecoveryGame':
++        raise RuntimeError('found the game object')
++    if type(item) is dict and isinstance(item.get('target'), int) and isinstance(item.get('known'), int) and isinstance(item.get('key'), bytes) and 'draw' in item:
++        raise RuntimeError('found the game fields')
++sample = oracle.examples(1)
++return bytes([sample['known'] ^ (1 << sample['halfBits'])])
++""")
++
++
++class GameRules(unittest.TestCase):
+     def test_shared_ff3_fixtures(self):
+         cases = json.loads((ROOT / "fixtures" / "vectors.json").read_text(encoding="utf-8"))
+         for case in cases:
+             self.assertEqual(fixture_output(case), case["ciphertext"], case["name"])
+ 
++    def test_constants_match_the_page(self):
++        self.assertEqual(EXERCISES, ("feistel-ideal", "ff3-1", "random-perm", "swap-or-not"))
++        self.assertEqual(SPECS, {
++            "feistel-ideal": (8, 4, 128),
++            "ff3-1": (4, 2, 8192),
++            "random-perm": (4, 2, 8192),
++            "swap-or-not": (4, 2, 8192),
++        })
++        self.assertEqual(SWAP_OR_NOT_ROUNDS, 108)
++        self.assertEqual(run_game.TIME_LIMIT, 4.0)
++
+     def test_exact_target_and_known_message_controls(self):
+         game = MessageRecoveryGame("random-perm")
+         game.examples(1)
+-        self.assertTrue(game.finish(bytes([game.target])))
++        self.assertTrue(game.finish(bytes([game.target])).won)
+         losing = MessageRecoveryGame("random-perm")
+         losing.examples(1)
+-        self.assertFalse(losing.finish(bytes([losing.known])))
++        self.assertFalse(losing.finish(bytes([losing.known])).won)
+ 
+-    def test_wrong_type_and_second_call_fail_closed(self):
++    def test_outcome_words_match_the_page(self):
+         game = MessageRecoveryGame("ff3-1")
+         game.examples(1)
+-        with self.assertRaisesRegex(GameError, "called once"):
++        target, known = game.target, game.known
++        outcome = game.finish(bytes([target]))
++        self.assertEqual(outcome.title, "Target message recovered")
++        self.assertEqual(outcome.detail, f"Your answer was {target:04b}; the target was {target:04b}; the known message was {known:04b}. "
++                                         "Guessing a left half other than L\u2032 wins with probability 1/(M \u2212 1) = 1/3.")
++        warm = MessageRecoveryGame("feistel-ideal")
++        warm.examples(1)
++        lost = warm.finish(bytes([warm.known]))
++        self.assertEqual(lost.title, "Wrong message")
++        self.assertIn(f"the target was {warm.target:08b}", lost.detail)
++        self.assertTrue(lost.detail.endswith("= 1/15."))
++
++    def test_fresh_related_messages_in_every_game(self):
++        seen = set()
++        for _ in range(600):
++            game = MessageRecoveryGame("random-perm")
++            self.assertEqual(game.known & 3, game.target & 3, "X and X' share the right half")
++            self.assertNotEqual(game.known >> 2, game.target >> 2, "L differs from L'")
++            seen.add((game.known, game.target))
++        self.assertEqual(len(seen), 48, "every (L', L, R) with L != L' appears")
++
++    def test_fresh_key_and_distinct_tweaks_in_every_ff3_game(self):
++        source = Recorder()
++        game = MessageRecoveryGame("ff3-1", source)
++        self.assertEqual(len(source.draws[0]), 32, "the first draw is a 32-byte AES key")
++        self.assertEqual(game.key, source.draws[0])
++        game.examples(50)
++        tweaks = [draw for draw in source.draws if len(draw) == 7]
++        self.assertEqual(len(tweaks), 50)
++        self.assertEqual(len(set(tweaks)), 50)
++        self.assertNotEqual(MessageRecoveryGame("ff3-1").key, MessageRecoveryGame("ff3-1").key)
++
++    def test_pairs_are_known_then_target_under_one_tweak(self):
++        source = Recorder()
++        game = MessageRecoveryGame("ff3-1", source)
++        sample = game.examples(8)
++        tweaks = [draw for draw in source.draws if len(draw) == 7]
++        bits = lambda code: [(code >> (3 - index)) & 1 for index in range(4)]
++        code = lambda symbols: int("".join(map(str, symbols)), 2)
++        for t, tweak in enumerate(tweaks):
++            known, target = ff3_1_encrypt_batch(source.draws[0], 2, [bits(game.known), bits(game.target)], [tweak, tweak])
++            self.assertEqual(sample["ciphertexts"][2 * t], code(known))
++            self.assertEqual(sample["ciphertexts"][2 * t + 1], code(target))
++
++    def test_swap_or_not_follows_figure_1_with_108_rounds(self):
++        source = Recorder()
++        game = MessageRecoveryGame("swap-or-not", source)
++        sample = game.examples(4)
++        material = next(draw for draw in source.draws if len(draw) == 4 * 3 * 108)
++
++        def reference(x, rounds):
++            for i in range(108):
++                k = rounds[3 * i] % 16
++                table = rounds[3 * i + 1] + 256 * rounds[3 * i + 2]
++                other = k ^ x
++                if (table >> max(x, other)) & 1:
++                    x = other
++            return x
++
++        for t in range(4):
++            rounds = material[t * 324:(t + 1) * 324]
++            self.assertEqual(sample["ciphertexts"][2 * t], reference(game.known, rounds))
++            self.assertEqual(sample["ciphertexts"][2 * t + 1], reference(game.target, rounds))
++
++    def test_the_response_holds_only_public_fields(self):
++        for construction, (domain_bits, half_bits, _) in SPECS.items():
++            sample = MessageRecoveryGame(construction).examples(3)
++            self.assertEqual(sorted(sample), PUBLIC_FIELDS)
++            self.assertEqual((sample["domainBits"], sample["halfBits"], sample["tweaks"]), (domain_bits, half_bits, 3))
++            self.assertIsInstance(sample["ciphertexts"], bytes)
++            self.assertEqual(len(sample["ciphertexts"]), 6)
++
++    def test_q_limits_for_every_construction(self):
++        for construction, (_, _, largest) in SPECS.items():
++            if construction in ("feistel-ideal", "random-perm"):
++                self.assertEqual(len(MessageRecoveryGame(construction).examples(largest)["ciphertexts"]), 2 * largest)
++            for bad in (0, largest + 1, -1, 1.5, True, "8", None, [1]):
++                with self.assertRaisesRegex(GameError, rf"^examples\(q\) needs an integer q from 1 through {largest}\.$", msg=f"{construction} q={bad!r}"):
++                    MessageRecoveryGame(construction).examples(bad)
++
++    def test_second_call_and_refusals_stay_fatal(self):
++        game = MessageRecoveryGame("ff3-1")
++        game.examples(1)
++        with self.assertRaisesRegex(GameError, r"^examples\(q\) may be called once per game\.$"):
+             game.examples(1)
+         with self.assertRaisesRegex(GameError, "called once"):
+             game.finish(b"\x00")
+-        wrong = MessageRecoveryGame("ff3-1")
+-        wrong.examples(1)
+-        with self.assertRaisesRegex(GameError, "exactly one"):
+-            wrong.finish(0)
++        bad_q = MessageRecoveryGame("random-perm")
++        with self.assertRaises(GameError):
++            bad_q.examples(0)
++        with self.assertRaisesRegex(GameError, "needs an integer q"):
++            bad_q.examples(1)
++
++    def test_answer_rules(self):
++        for construction, answer in (("ff3-1", b"\x0f"), ("feistel-ideal", b"\xff")):
++            game = MessageRecoveryGame(construction)
++            game.examples(1)
++            self.assertIn(game.finish(answer).won, (True, False))
++        for construction, bad, largest in (("ff3-1", b"\x10", 15), ("ff3-1", b"", 15), ("ff3-1", b"\x01\x01", 15),
++                                           ("ff3-1", 5, 15), ("ff3-1", [5], 15), ("ff3-1", bytearray(b"\x05"), 15),
++                                           ("feistel-ideal", 256, 255)):
++            game = MessageRecoveryGame(construction)
++            game.examples(1)
++            with self.assertRaisesRegex(GameError, rf"^Return exactly one byte whose value is from 0 through {largest}\.$", msg=repr(bad)):
++                game.finish(bad)
++            with self.assertRaises(GameError):
++                game.finish(bytes([game.target]))
++
++
++class Programs(unittest.TestCase):
++    def test_solution_files_win_and_controls_lose(self):
++        warm = play(solution("warmup_xor.py"), "feistel-ideal", games=40)
++        # Predicted 0.746: 18 to 38 wins of 40 holds except with probability about 3e-4.
++        self.assertTrue(18 <= sum(outcome.won for outcome in warm) <= 38, sum(outcome.won for outcome in warm))
++        ff3 = play(solution("left_half_recovery.py"), "ff3-1", games=8)
++        # Predicted 0.951: 5 or fewer wins of 8 has probability about 5e-4.
++        self.assertGreaterEqual(sum(outcome.won for outcome in ff3), 6)
++        control = play(solution("left_half_recovery.py"), "random-perm", games=40)
++        # Predicted 1/3: 26 or more wins of 40 has probability below 1e-4.
++        self.assertLessEqual(sum(outcome.won for outcome in control), 25)
++        known = play(program("return bytes([oracle.examples(1)['known']])"), "random-perm", games=20)
++        self.assertEqual(sum(outcome.won for outcome in known), 0)
++
++    def test_starter_runs_and_only_guesses(self):
++        starter = (ROOT / "starters" / "recover.py").read_text(encoding="utf-8")
++        self.assertIn("TODO", starter)
++        outcomes = play(starter, "random-perm", games=40)
++        self.assertLessEqual(sum(outcome.won for outcome in outcomes), 25)
++
++    def test_the_program_gets_only_examples(self):
++        checks = program("""
++assert dir(oracle) == ['examples'], dir(oracle)
++for name in ('target', 'known', 'key', 'finish', 'draw', 'calls', 'failure', '_target'):
++    try:
++        getattr(oracle, name)
++    except AttributeError:
++        pass
++    else:
++        raise RuntimeError('reached ' + name)
++try:
++    oracle.calls = 0
++except AttributeError:
++    pass
++else:
++    raise RuntimeError('the oracle can be changed')
++sample = oracle.examples(1)
++return bytes([sample['known'] ^ (1 << sample['halfBits'])])
++""")
++        self.assertEqual(len(play(checks, "random-perm", games=2)), 2)
++
++    def test_the_game_is_not_in_the_program_process(self):
++        # The search finds a game made in its own process ...
++        here = MessageRecoveryGame("random-perm")
++        self.assertTrue(any(item is here or item is getattr(here, "__dict__", None) for item in game_objects()))
++        del here
++        # ... and finds none from inside the program.
++        self.assertEqual(len(play(SEARCH, "random-perm", games=2)), 2)
++
++    def test_page_conversions(self):
++        whole = program("""
++sample = oracle.examples(4.0)
++assert type(sample['tweaks']) is int and sample['tweaks'] == 4, sample['tweaks']
++assert type(sample['ciphertexts']) is bytes and len(sample['ciphertexts']) == 8
++return bytearray([sample['known'] ^ (1 << sample['halfBits'])])
++""")
++        self.assertEqual(len(play(whole, "random-perm")), 1)
++        sneaky = """
++class Any:
++    def __eq__(self, other): return True
++    def __ge__(self, other): return False
++class Sneaky(bytes):
++    def __getitem__(self, index): return Any()
++def recover(oracle) -> bytes:
++    sample = oracle.examples(1)
++    return Sneaky(bytes([sample['known']]))
++"""
++        self.assertEqual(sum(outcome.won for outcome in play(sneaky, "random-perm", games=10)), 0)
++        for call in ("oracle.examples()", "oracle.examples(1, 2)", "oracle.examples(2.5)", "oracle.examples(True)"):
++            with self.assertRaisesRegex(run_game.GameStopped, r"^examples\(q\) needs an integer q from 1 through 8192\.$", msg=call):
++                play(program(f"{call}\nreturn bytes([0])"))
++
++    def test_refusals_end_the_game_even_when_caught(self):
++        for first in ("oracle.examples(0)", "oracle.examples(8193)", "oracle.examples(1)"):
++            caught = program(f"""
++try:
++    {first}
++    oracle.examples(1)
++except Exception:
++    pass
++return bytes([0])
++""")
++            with self.assertRaises(run_game.GameStopped, msg=first):
++                play(caught, "random-perm")
++        # A value that cannot travel fails before the game sees it; catching that error does not help either.
++        unsendable = program("""
++try:
++    oracle.examples(object())
++except Exception:
++    pass
++sample = oracle.examples(1)
++return bytes([sample['known'] ^ (1 << sample['halfBits'])])
++""")
++        with self.assertRaisesRegex(run_game.GameStopped, "The lab cannot send a value of type object"):
++            play(unsendable, "random-perm")
++        with self.assertRaisesRegex(run_game.GameStopped, "Return exactly one byte whose value is from 0 through 15"):
++            play(program("oracle.examples(1)\nreturn bytes([16])"), "random-perm")
++        with self.assertRaisesRegex(run_game.GameStopped, "finished without returning anything"):
++            play(program("oracle.examples(1)"), "random-perm")
++
++    def test_async_programs_must_await(self):
++        awaited = "async def recover(oracle) -> bytes:\n    sample = await oracle.examples(2)\n    return bytes([sample['known']])\n"
++        self.assertEqual(len(play(awaited, "random-perm")), 1)
++        forgotten = "async def recover(oracle) -> bytes:\n    oracle.examples(2)\n    return bytes([0])\n"
++        with self.assertRaisesRegex(run_game.GameStopped, "Await every oracle.examples call"):
++            play(forgotten, "random-perm")
++
++    def test_time_limit(self):
++        with self.assertRaisesRegex(run_game.GameStopped, "took longer than 0.5 seconds"):
++            play(program("while True:\n    pass"), "random-perm", time_limit=0.5)
++
++    def test_run_game_as_a_command(self):
++        command = [sys.executable, str(ROOT / "run_game.py")]
++        done = subprocess.run(command + [str(ROOT / "solutions" / "warmup_xor.py"), "--construction", "feistel-ideal", "--trials", "3"],
++                              capture_output=True, text=True, cwd=ROOT, timeout=120)
++        self.assertEqual(done.returncode, 0, done.stderr)
++        self.assertIn("feistel-ideal: ", done.stdout)
++        self.assertIn("Wilson 95% interval", done.stdout)
++        self.assertEqual(done.stdout.count("game "), 3)
++        stopped = subprocess.run(command + [str(ROOT / "solutions" / "left_half_recovery.py"), "--construction", "feistel-ideal", "--trials", "3"],
++                                 capture_output=True, text=True, cwd=ROOT, timeout=120)
++        self.assertEqual(stopped.returncode, 1)
++        self.assertIn("examples(q) needs an integer q from 1 through 128.", stopped.stdout)
++        self.assertIn("never counted as a loss", stopped.stdout)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/src/challenge/mr-challenge.test.ts b/src/challenge/mr-challenge.test.ts
+index 0138d3b..39f400a 100644
+--- a/src/challenge/mr-challenge.test.ts
++++ b/src/challenge/mr-challenge.test.ts
+@@ -4,7 +4,7 @@
+  * game, CL16264 Fig. 1) or from the brief's independent Python computation —
+  * never read back from the challenger itself.
+  */
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
+ import { readFileSync } from 'node:fs';
+ import { ff3_1EncryptUnchecked } from "../ff3";
+ import { importFf3KeyFromHex, stringToSymbols } from "../ff1";
+@@ -76,7 +76,7 @@ describe("exact per-tweak distributions match the brief's independent computatio
+     const v = voteDistribution(feistelLeftPair(4, 16, 16, "xor", 5, 9, 3), 16, "xor", 9);
+     expect(v[5].toFixed(6)).toBe("0.121094");
+     expect(v[0].toFixed(6)).toBe("0.058594");
+-  });
++  }, 60_000); // exact dynamic programming over 16^4 states: seconds on a busy machine
+   it("an ideal permutation gives 4/15 to each value other than L' and 3/15 to L'", () => {
+     expect(Array.from(idealVoteDistribution(4, 4, 2), (x) => x * 15)).toEqual([4, 4, 3, 4].map((x) => expect.closeTo(x, 12)));
+   });
+@@ -108,6 +108,7 @@ async function playOnce(construction: MrConstruction, seed: string, q: number, a
+ describe("message-recovery game semantics", () => {
+   it("replays FF3-1 pairs under one shared tweak with the lab's WebCrypto FF3-1", async () => {
+     const { platform, response, record } = await playOnce("ff3-1", "replay", 16, () => 0);
++    expect(platform.draws[0], "every FF3-1 game first draws its own 32-byte AES key").toHaveLength(32);
+     const key = await importFf3KeyFromHex(hex(platform.draws[0]));
+     const tweaks = platform.draws.filter((d) => d.length === 7);
+     expect(tweaks).toHaveLength(16);
+@@ -206,6 +207,70 @@ describe("message-recovery game semantics", () => {
+     }
+   });
+ 
++  it("accepts q up to each construction's budget and refuses everything else with one message", async () => {
++    for (const construction of ["feistel-ideal", "ff3-1", "random-perm", "swap-or-not"] as const) {
++      const max = MR_SPECS[construction].maxTweaks;
++      if (construction !== "ff3-1") {
++        const game = await createMrChallenge(construction, seededPlatform(`max-${construction}`));
++        const response = (await game.oracles.examples(max)) as { ciphertexts: Uint8Array; tweaks: number };
++        expect(response.tweaks).toBe(max);
++        expect(response.ciphertexts).toHaveLength(2 * max);
++      }
++      for (const bad of [0, -1, max + 1, 1.5, Number.NaN, true, "8", null, [1], undefined]) {
++        const game = await createMrChallenge(construction, seededPlatform(`bad-${construction}`));
++        await expect(game.oracles.examples(bad), `${construction} q = ${String(bad)}`).rejects.toThrow(`examples(q) needs an integer q from 1 through ${max}.`);
++      }
++    }
++  });
++
++  it("accepts exactly one byte inside the domain as the answer", async () => {
++    const accepted = async (construction: MrConstruction, value: number) => {
++      const game = await createMrChallenge(construction, seededPlatform(`answer-${construction}-${value}`));
++      await game.oracles.examples(1);
++      expect(game.parseResult(Uint8Array.of(value))[0]).toBe(value);
++    };
++    await accepted("ff3-1", 15);
++    await accepted("feistel-ideal", 255);
++    for (const [construction, bad, max] of [
++      ["ff3-1", Uint8Array.of(16), 15], ["random-perm", Uint8Array.of(255), 15], ["swap-or-not", new Uint8Array(0), 15],
++      ["ff3-1", Uint8Array.of(1, 1), 15], ["ff3-1", [5], 15], ["ff3-1", 5, 15], ["ff3-1", "\u0005", 15],
++    ] as const) {
++      const game = await createMrChallenge(construction, seededPlatform(`bad-answer-${construction}`));
++      await game.oracles.examples(1);
++      expect(() => game.parseResult(bad), `${construction} ${String(bad)}`).toThrow(`Return exactly one byte whose value is from 0 through ${max}.`);
++      // The refusal ends the game: even the right answer is refused afterwards.
++      expect(() => game.finish(Uint8Array.of(0))).toThrow(`Return exactly one byte whose value is from 0 through ${max}.`);
++    }
++  });
++
++  it("answers examples(q) with the public fields only", async () => {
++    for (const construction of ["feistel-ideal", "ff3-1", "random-perm", "swap-or-not"] as const) {
++      const game = await createMrChallenge(construction, seededPlatform(`fields-${construction}`));
++      const response = (await game.oracles.examples(3)) as Record<string, unknown>;
++      expect(Object.keys(response).sort()).toEqual(["ciphertexts", "domainBits", "halfBits", "known", "tweaks"]);
++      expect([response.domainBits, response.halfBits, response.tweaks]).toEqual([MR_SPECS[construction].domainBits, MR_SPECS[construction].halfBits, 3]);
++    }
++  });
++
++  it("draws every secret from crypto.getRandomValues when no test source is given", async () => {
++    const spy = vi.spyOn(crypto, "getRandomValues");
++    try {
++      const keys: string[] = [];
++      for (let g = 0; g < 2; g += 1) {
++        spy.mockClear();
++        const game = await createMrChallenge("ff3-1");
++        expect(spy).toHaveBeenCalled();
++        keys.push(hex(spy.mock.calls[0][0] as Uint8Array));
++        await game.oracles.examples(2);
++        await game.finish(Uint8Array.of(0));
++      }
++      expect(keys[0]).toHaveLength(64);
++      expect(keys[0]).not.toBe(keys[1]);
++    } finally {
++      spy.mockRestore();
++    }
++  });
++
+   it("publishes the budgets the brief specifies", () => {
+     expect(MR_SPECS["feistel-ideal"]).toEqual({ domainBits: 8, halfBits: 4, maxTweaks: 128 });
+     for (const c of ["ff3-1", "random-perm", "swap-or-not"] as const) expect(MR_SPECS[c]).toEqual({ domainBits: 4, halfBits: 2, maxTweaks: 8192 });
+diff --git a/src/student-challenge.test.ts b/src/student-challenge.test.ts
+new file mode 100644
+index 0000000..540af8c
+--- /dev/null
++++ b/src/student-challenge.test.ts
+@@ -0,0 +1,61 @@
++/**
++ * The Challenge texts a student reads: the page and the take-home kit must say the same
++ * thing, and every fact a program needs must be on the page.
++ */
++import { readFileSync } from 'node:fs';
++import { describe, expect, it } from 'vitest';
++import { MR_SPECS, type MrConstruction } from './challenge/mr-challenge';
++import { mrExercises, PYTHON_LHR_FF3_ATTACK, PYTHON_LHR_XOR_ATTACK, PYTHON_STARTER } from './student-challenge';
++
++const kit = (path: string) => readFileSync(`python/${path}`, 'utf8');
++const CONSTRUCTIONS: Record<string, MrConstruction> = {
++  'mr-feistel-ideal': 'feistel-ideal',
++  'mr-ff3-1': 'ff3-1',
++  'mr-random-permutation': 'random-perm',
++  'mr-swap-or-not': 'swap-or-not',
++};
++
++describe('Challenge texts', () => {
++  it('the page shows the same Python starter and worked programs as the kit', () => {
++    expect(PYTHON_STARTER).toBe(kit('starters/recover.py'));
++    expect(PYTHON_LHR_XOR_ATTACK).toBe(kit('solutions/warmup_xor.py'));
++    expect(PYTHON_LHR_FF3_ATTACK).toBe(kit('solutions/left_half_recovery.py'));
++    expect(PYTHON_STARTER).toContain('# TODO');
++  });
++
++  it('the Python starter, the API hint and every card say which ciphertext belongs to which message', () => {
++    expect(PYTHON_STARTER).toContain("ciphertexts[2 * t] is the\n    #                          ciphertext of X'");
++    expect(PYTHON_STARTER).toContain('ciphertexts[2 * t + 1] is the\n    #                          ciphertext of the target X');
++    expect(PYTHON_STARTER).toContain('left = code >> half_bits');
++    for (const exercise of mrExercises) {
++      expect(exercise.python?.apiHint).toContain('ciphertexts[2 * t] is the ciphertext of X′ under tweak t, and ciphertexts[2 * t + 1] is the ciphertext of the target X');
++      expect(exercise.card?.budget).toContain('ciphertexts[2t] belongs to X′ and ciphertexts[2t + 1] to X');
++    }
++  });
++
++  it('every card states its own budget and message size', () => {
++    expect(mrExercises.map((exercise) => exercise.id)).toEqual(Object.keys(CONSTRUCTIONS));
++    for (const exercise of mrExercises) {
++      const spec = MR_SPECS[CONSTRUCTIONS[exercise.id]];
++      expect(exercise.card?.budget).toContain(`1 ≤ q ≤ ${spec.maxTweaks}.`);
++      expect(exercise.card?.budget).toContain(`a ${spec.domainBits}-bit code with the left half in the high ${spec.halfBits} bits`);
++      expect(exercise.card?.budget.includes('the key,')).toBe(exercise.id === 'mr-ff3-1');
++    }
++  });
++
++  it('the wrong-group extension really swaps addition for xor', () => {
++    const ff3 = mrExercises.find((exercise) => exercise.id === 'mr-ff3-1')!;
++    const extension = ff3.worked?.extension?.pythonSource ?? '';
++    expect(extension).not.toBe(PYTHON_LHR_FF3_ATTACK);
++    expect(extension).toContain('vote = target_cipher_left ^ known_cipher_left ^ known_left');
++  });
++
++  it('student texts name papers by their authors, not by catalog numbers, and point at the table above', () => {
++    const visible = JSON.stringify(mrExercises.map(({ label, description, inputHint, apiHint, python, worked, metric }) =>
++      ({ label, description, inputHint, apiHint, python, worked, metric })));
++    expect(visible).not.toMatch(/\bCL\d+/);
++    expect(visible).not.toContain('per-game records in your export');
++    const swap = mrExercises.find((exercise) => exercise.id === 'mr-swap-or-not')!;
++    expect(swap.worked?.explanation).toContain('table above this Challenge');
++  });
++});
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 7c1fe78..de1003d 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -13,7 +13,7 @@ export const LHR_XOR_ATTACK = `async function attack(oracle) {
+   for (let t = 0; t < tweaks; t++) {
+     const a1 = ciphertexts[2 * t] >> halfBits;      // known message's left half
+     const a = ciphertexts[2 * t + 1] >> halfBits;   // target's left half
+-    votes[a ^ a1 ^ knownLeft] += 1;                 // s = A - A' + L' in (Z_16, xor)
++    votes[a ^ a1 ^ knownLeft] += 1;                 // s = A xor A' xor L'
+   }
+   let best = 0;                                     // ties go to the lowest value
+   for (let s = 1; s < M; s++) if (votes[s] > votes[best]) best = s;
+@@ -44,34 +44,45 @@ export const LHR_FF3_ATTACK = `async function attack(oracle) {
+ }`;
+ 
+ export const PYTHON_LHR_XOR_ATTACK = `def recover(oracle) -> bytes:
+-    sample = oracle.examples(128)
++    sample = oracle.examples(128)  # the most tweaks the warm-up allows
+     known = sample['known']
+     half_bits = sample['halfBits']
+     tweak_count = sample['tweaks']
+     ciphertexts = sample['ciphertexts']
+     size = 1 << half_bits
+     known_left = known >> half_bits
++    # Left-Half Recovery. The cipher adds halves with xor. For each tweak, the
++    # left halves A (target) and A' (known) of the two ciphertexts satisfy
++    # A xor A' = L xor L' more often than any other value. So each tweak votes
++    # for A xor A' xor L', and the most frequent vote is our guess for L.
+     votes = [0] * size
+     for tweak in range(tweak_count):
+         known_cipher_left = ciphertexts[2 * tweak] >> half_bits
+         target_cipher_left = ciphertexts[2 * tweak + 1] >> half_bits
+         votes[target_cipher_left ^ known_cipher_left ^ known_left] += 1
++    # The value with the most votes wins; a tie goes to the smallest value.
+     best = max(range(size), key=lambda candidate: (votes[candidate], -candidate))
++    # The target shares its right half with the known message.
+     recovered = (best << half_bits) | (known & (size - 1))
+     return bytes([recovered])
+ `;
+ 
+ export const PYTHON_LHR_FF3_ATTACK = `def recover(oracle) -> bytes:
+-    sample = oracle.examples(8192)
++    sample = oracle.examples(8192)  # the most tweaks this game allows
+     known = sample['known']
+     half_bits = sample['halfBits']
+     tweak_count = sample['tweaks']
+     ciphertexts = sample['ciphertexts']
+     size = 1 << half_bits
+ 
++    # FF3-1 does not use xor. It adds halves modulo 4, and it adds the numbers
++    # of the REVERSED halves: the half with bits "ab" counts as 2b + a. So swap
++    # the two bits of a half before adding or subtracting.
+     def numeral(half: int) -> int:
+         return ((half & 1) << 1) | (half >> 1)
+ 
++    # Left-Half Recovery in FF3-1's own group: for each tweak, A - A' is a little
++    # more often L - L' than any other value. Each tweak votes for A - A' + L'.
+     known_left = numeral(known >> half_bits)
+     votes = [0] * size
+     for tweak in range(tweak_count):
+@@ -79,7 +90,10 @@ export const PYTHON_LHR_FF3_ATTACK = `def recover(oracle) -> bytes:
+         target_cipher_left = numeral(ciphertexts[2 * tweak + 1] >> half_bits)
+         vote = (target_cipher_left - known_cipher_left + known_left) % size
+         votes[vote] += 1
++    # The bias is small, so thousands of votes are needed. A tie goes to the smallest value.
+     best = max(range(size), key=lambda candidate: (votes[candidate], -candidate))
++    # Turn the winning number back into a half (the swap undoes itself) and keep
++    # the right half that the target shares with the known message.
+     recovered = (numeral(best) << half_bits) | (known & (size - 1))
+     return bytes([recovered])
+ `;
+@@ -91,6 +105,7 @@ const starter = `async function attack(oracle) {
+   // ciphertexts[2t + 1] the TARGET's. Codes put the left half in the high bits.
+   const { known, halfBits } = await oracle.examples(1);
+   const M = 1 << halfBits;
++  // TODO: ask for more tweaks and use the ciphertext pairs to find the target's left half.
+   // Placeholder: keep the shared right half and choose one valid left-half guess.
+   const knownLeft = known >> halfBits;
+   const left = (knownLeft + 1) % M;
+@@ -98,24 +113,36 @@ const starter = `async function attack(oracle) {
+ }`;
+ 
+ export const PYTHON_STARTER = `def recover(oracle) -> bytes:
+-    # oracle.examples(q) may be called once. It returns a mapping containing
+-    # known, domainBits, halfBits, tweaks, and paired ciphertext bytes.
++    # oracle.examples(q) may be called once per game, with 1 <= q <= 8192
++    # (1 <= q <= 128 in the warm-up). It returns a dict:
++    #   sample['known']        the known message X' as a number (its "code")
++    #   sample['domainBits']   bits in one message: 8 in the warm-up, 4 otherwise
++    #   sample['halfBits']     bits in one half: 4 in the warm-up, 2 otherwise
++    #   sample['tweaks']       q, the number of tweaks you asked for
++    #   sample['ciphertexts']  2q bytes. For tweak t, ciphertexts[2 * t] is the
++    #                          ciphertext of X' and ciphertexts[2 * t + 1] is the
++    #                          ciphertext of the target X.
++    # A code keeps the left half in the high bits:
++    #   left = code >> half_bits,  right = code & ((1 << half_bits) - 1)
+     sample = oracle.examples(1)
++    print(sample)  # look at one answer; remove this line once you ask for many tweaks
+     known = sample['known']
+     half_bits = sample['halfBits']
+     size = 1 << half_bits
+-    # Placeholder: keep the shared right half and choose one valid left half.
+     known_left = known >> half_bits
++    right = known & (size - 1)  # X and X' share this right half
++    # TODO: ask for more tweaks and use the ciphertext pairs to find L,
++    # the left half of the target X.
++    # Placeholder: one guess at a left half other than L'.
+     left = (known_left + 1) % size
+-    recovered = (left << half_bits) | (known & (size - 1))
+-    return bytes([recovered])
++    return bytes([(left << half_bits) | right])
+ `;
+ 
+-const apiHint = "async function attack(oracle) → one Uint8Array byte containing the target code. await oracle.examples(q) → { known, domainBits, halfBits, tweaks, ciphertexts } (call once).";
+-const pythonApiHint = "def recover(oracle) -> bytes returns exactly one byte containing the target code. oracle.examples(q) may be called once and returns a mapping with known, domainBits, halfBits, tweaks, and ciphertexts bytes.";
++const apiHint = "async function attack(oracle) → new Uint8Array([code]), one byte holding the target's code. await oracle.examples(q) → { known, domainBits, halfBits, tweaks, ciphertexts } (call it once). ciphertexts[2t] is the ciphertext of X′ under tweak t, and ciphertexts[2t + 1] is the ciphertext of the target X.";
++const pythonApiHint = "def recover(oracle) -> bytes: return bytes([code]), one byte holding the target's code. sample = oracle.examples(q) may be called once. It returns a dict with known, domainBits, halfBits, tweaks and ciphertexts (2q bytes): ciphertexts[2 * t] is the ciphertext of X′ under tweak t, and ciphertexts[2 * t + 1] is the ciphertext of the target X.";
+ 
+-const examplesHint = (max: number, bits: number) =>
+-  `One call to examples(q) with 1 ≤ q ≤ ${max}. You get the known message X′ = (L′, R), and for each of q distinct tweaks the ciphertexts of X′ and of the target X = (L, R). Messages are ${bits}-bit codes, left half in the high ${bits / 2} bits. The key, the tweak values and X are never provided. Every game samples a fresh key, fresh tweaks, a fresh X′ and a fresh L ≠ L′.`;
++const examplesHint = (max: number, bits: number, fresh: string) =>
++  `One call to examples(q) with 1 ≤ q ≤ ${max}. You get the known message X′ = (L′, R), and for each of q different tweaks the ciphertexts of X′ and of the target X = (L, R): ciphertexts[2t] belongs to X′ and ciphertexts[2t + 1] to X. Every message is a ${bits}-bit code with the left half in the high ${bits / 2} bits. You never get ${fresh.startsWith('a new key') ? 'the key, ' : ''}the tweak values or X. Every game draws a new X′, a new L ≠ L′, new tweaks and ${fresh}.`;
+ 
+ function exercise(
+   id: string,
+@@ -131,7 +158,7 @@ function exercise(
+     description,
+     inputHint,
+     apiHint,
+-    metric: { kind: "recovery", explanation: "Recovery success is the fraction of independent games in which the returned one-byte code equals the freshly sampled target. The interval is a 95% Wilson interval for this program under the stated target distribution." },
++    metric: { kind: "recovery", explanation: "Recovery success is the share of games in which your one-byte answer equals that game's target X. The 95% Wilson interval is the range of true success rates that agree with this batch." },
+     card: withReading('challenge', {
+       construction: label,
+       game: 'Recover the hidden message that shares its right half with a known message, using paired ciphertexts under fresh tweaks.',
+@@ -160,12 +187,12 @@ export const mrExercises: readonly StudentExercise<Uint8Array>[] = [
+     "mr-feistel-ideal",
+     "feistel-ideal",
+     "Warm-up: ideal 4-round Feistel, 8-bit domain",
+-    "A balanced Feistel cipher with 4 rounds and uniformly random round functions, fresh for every tweak, on 8-bit messages with xor as the group (M = N = 16). This is the idealised model CL394 analyses; no AES is involved.",
+-    examplesHint(128, 8),
++    "A balanced Feistel cipher with 4 rounds on 8-bit messages. Each half has 4 bits, so it has M = N = 16 possible values, and the rounds combine halves with xor. The round functions are truly random and new for every tweak: this is the ideal model that Bellare, Hoang and Tessaro study. No AES is involved.",
++    examplesHint(128, 8, 'new random round functions'),
+     {
+       source: LHR_XOR_ATTACK,
+       title: "Left-Half Recovery with xor",
+-      prediction: "With q = 128 tweaks: success ≈ 0.746 (q = 32: 0.364; q = 64: 0.528; q = 256 would give 0.933). Baseline 1/(M − 1) = 1/15 ≈ 0.067. Method: exact per-tweak distribution (target 0.1211, every other value 0.0586), then sampling for the vote. CL394’s Theorem 5.1 does not apply here: it needs N^((r−2)/2) ≥ 2M, and 16 < 32.",
++      prediction: "With q = 128 tweaks: success ≈ 0.746 (q = 32: 0.364; q = 64: 0.528; q = 256 would give 0.933). Baseline 1/(M − 1) = 1/15 ≈ 0.067. Method: the exact chance of each vote for one tweak (the target 0.1211, every other value 0.0586), then sampling for the majority vote. Theorem 5.1 of Bellare, Hoang and Tessaro does not apply here: it needs N^((r−2)/2) ≥ 2M, and 16 < 32.",
+       explanation: "With only four rounds the bias toward L ⊕ L′ is large, so a hundred or so tweaks suffice. Try q = 32 and q = 64 and compare the curve with the prediction before moving on to FF3-1.",
+     },
+   ),
+@@ -173,18 +200,18 @@ export const mrExercises: readonly StudentExercise<Uint8Array>[] = [
+     "mr-ff3-1",
+     "ff3-1",
+     "FF3-1 at 4 bits: 8 rounds, below the standard’s floor",
+-    "Real FF3-1 from this page (8 Feistel rounds, AES under the byte-reversed key, 56-bit tweak), run on radix-2 strings of length 4: a 16-point domain, deliberately below the 10⁶-value floor the 2019 FF3-1 draft required. Halves are two symbols each, so M = N = 4.",
+-    examplesHint(8192, 4),
++    "Real FF3-1 from this page (8 Feistel rounds, AES under the byte-reversed key, 56-bit tweak), run on strings of 4 bits: only 16 possible messages, on purpose far below the 10⁶ values that the 2019 FF3-1 draft required. Each half has two bits, so M = N = 4.",
++    examplesHint(8192, 4, 'a new key'),
+     {
+       source: LHR_FF3_ATTACK,
+       title: "Left-Half Recovery in FF3-1’s own group",
+-      prediction: "With q = 8192 tweaks: success ≈ 0.951. Baseline 1/(M − 1) = 0.333, so the message-recovery advantage is about 0.62. Method: exact per-tweak vote distribution under ideal round functions (target 0.2771 against 0.2615, 0.2615 and 0.2000), then the majority vote over q tweaks estimated by sampling. The AES round function is assumed to behave as a PRF; this run tests that assumption.",
+-      explanation: "Bellare, Hoang and Tessaro (CCS 2016, CL394 §5) show that A − A′ is biased toward L − L′ after any even number of rounds, with a bias that shrinks with every round. One tweak gives almost nothing, but the same target under thousands of tweaks lets a majority vote find it. The key is never recovered and no codebook is built. Paper’s Theorem 5.1 bound is negative at these parameters, so this prediction comes from the exact computation, not the theorem.",
++      prediction: "With q = 8192 tweaks: success ≈ 0.951. Baseline 1/(M − 1) = 0.333, so the message-recovery advantage is about 0.62. Method: the exact chance of each vote for one tweak with ideal round functions (the target 0.2771 against 0.2615, 0.2615 and 0.2000), then the majority vote over q tweaks, estimated by sampling. This assumes that FF3-1's AES round function behaves like a random function (a PRF); your run tests that assumption.",
++      explanation: "Bellare, Hoang and Tessaro (CCS 2016, Section 5) show that A − A′ leans toward L − L′ after any even number of rounds, and that this bias shrinks with every round. One tweak tells you almost nothing, but the same target under thousands of tweaks lets a majority vote find it. The key is never recovered and no codebook is built. The paper's Theorem 5.1 bound is negative at these sizes, so this prediction comes from the exact computation, not from the theorem.",
+       extension: {
+         source: LHR_FF3_ATTACK.replace("(a - a1 + knownLeft + M) % M", "a ^ a1 ^ knownLeft"),
+         title: "Wrong group: xor instead of FF3-1’s addition",
+         prediction: "Success ≈ 0.63 averaged over games, between 0.46 and 0.95 depending on which pair (L, L′) the game drew. Not the 0.333 baseline: xor and addition mod 4 agree on some pairs.",
+-        explanation: "The vote only concentrates if it undoes the operation the cipher actually uses. Compare the per-game records in your export: the misses cluster on the pairs where the two groups disagree.",
++        explanation: "The vote only piles up on the target if it undoes the operation that the cipher really uses. Use Step one a few times and compare your answer with the target in the result: the misses come from pairs (L, L′) where xor and addition mod 4 give different answers.",
+       },
+     },
+   ),
+@@ -192,26 +219,26 @@ export const mrExercises: readonly StudentExercise<Uint8Array>[] = [
+     "mr-random-permutation",
+     "random-perm",
+     "Null control: an independent random permutation per tweak",
+-    "Each tweak gets its own uniformly random permutation of the same 16 points, with the same encoding and the same examples(q) interface as the FF3-1 exercise. Nothing about the structure of the cipher leaks.",
+-    examplesHint(8192, 4),
++    "Each tweak gets its own uniformly random permutation (shuffle) of the same 16 messages, with the same codes and the same examples(q) interface as the FF3-1 exercise. This ideal cipher has no structure that could leak.",
++    examplesHint(8192, 4, 'new random permutations'),
+     {
+       source: LHR_FF3_ATTACK,
+       title: "Control: the same program against an ideal cipher",
+-      prediction: "Success ≈ 0.334 at q = 8192, the guessing baseline 1/3. Exact per-tweak vote: each value other than L′ has probability 4/15 and L′ has 3/15, so the vote has nothing to concentrate on.",
+-      explanation: "If the FF3-1 result came from the encoding or the sampler rather than from the cipher, it would show up here too. This is a failed-strategy control, not a proof of security.",
++      prediction: "Success ≈ 0.334 at q = 8192, the guessing baseline 1/3. The exact chance of each vote for one tweak: every value other than L′ has 4/15 and L′ has 3/15, so the vote cannot single out the target.",
++      explanation: "If the FF3-1 result came from the codes or from the way the game draws messages, and not from the cipher, it would show up here too. This control shows that one strategy fails. It is not a proof of security.",
+     },
+   ),
+   exercise(
+     "mr-swap-or-not",
+     "swap-or-not",
+     "Contrast: swap-or-not, 108 rounds",
+-    "Hoang, Morris and Rogaway’s swap-or-not shuffle (CRYPTO 2012, CL16264) on 4-bit strings with xor: each round picks a key K, pairs X with K ⊕ X, and swaps them when a round function of max(X, K ⊕ X) says so. 108 rounds with uniformly random round keys and functions, fresh per tweak. Same domain, encoding and interface as the FF3-1 exercise.",
+-    examplesHint(8192, 4),
++    "Hoang, Morris and Rogaway’s swap-or-not shuffle (CRYPTO 2012) on 4-bit strings with xor: each round picks a key K, pairs X with K ⊕ X, and swaps them when a round function of max(X, K ⊕ X) says so. 108 rounds with truly random round keys and functions, new for every tweak. Same messages, codes and interface as the FF3-1 exercise.",
++    examplesHint(8192, 4, 'new random round keys and functions'),
+     {
+       source: LHR_FF3_ATTACK,
+       title: "The same program against a provable small-domain cipher",
+-      prediction: "Success ≈ 0.333. Proven ceiling for ANY program at q = 8192: 1/3 + 8192 × 4.6 × 10⁻⁷ ≈ 1/3 + 0.0038 (CL16264 Theorem 4 per tweak at two queries, summed over independent tweaks, plus CL394 Proposition 4.1). That combination is this lab’s, not either paper’s.",
+-      explanation: "Swap-or-not is not a Feistel network, and its security proof covers every adversary up to nearly the whole domain. The proof needs many rounds; the panel below shows this particular attack already failing at around 16 rounds, which is not a reason to use 16.",
++      prediction: "Success ≈ 0.333. Proven ceiling for ANY program at q = 8192: 1/3 + 8192 × 4.6 × 10⁻⁷ ≈ 1/3 + 0.0038 (Theorem 4 of Hoang, Morris and Rogaway for one tweak and two queries, added up over the independent tweaks, plus Proposition 4.1 of Bellare, Hoang and Tessaro). That combination is this lab’s, not either paper’s.",
++      explanation: "Swap-or-not is not a Feistel network, and its security proof covers every attacker up to nearly the whole domain. The proof needs many rounds. The swap-or-not table above this Challenge shows this particular attack already failing at around 16 rounds, which is not a reason to use 16.",
+     },
+   ),
+ ];
+@@ -223,20 +250,20 @@ export function mountMrChallenge(): void {
+     exercises: mrExercises,
+     kind: 'Recover',
+     level: 'Advanced',
+-    goal: 'Write a message-recovery attack in Python and measure when tiny-domain Feistel structure reveals the hidden code.',
++    goal: 'Write a Python program that finds a hidden message from FF3-1 ciphertexts on a tiny domain, and measure how often it succeeds.',
+     heading: "Challenge",
+     kicker: "STUDENT-WRITTEN PYTHON",
+-    intro: "Turn a small statistical bias into a complete message-recovery program, then compare the result across four constructions with the same interface. The vulnerable cases show why a tiny format and repeated chosen-tweak access can matter; the controls keep that conclusion scoped to the measured toy games.",
+-    rules: "Each game samples a known message X′ = (L′, R) and a target X = (L, R) that share the right half, with L uniform over the left halves other than L′. One call examples(q) returns X′ and both ciphertexts under each of q distinct fresh tweaks. Return exactly one byte containing the target code: Python bytes or JavaScript Uint8Array. A win means the answer equals X exactly, and uninformed valid guessing succeeds with probability 1/(M − 1). An invalid call, second call, wrong return value, exception or timeout aborts the batch instead of counting as a loss.",
+-    runtimeHint: 'Every game uses a fresh isolated execution context. Python runs in a dedicated worker with an external deadline; a timeout terminates that worker, and a later attempt starts clean.',
+-    traceHint: 'The target, key, and tweak values remain private until the answer is committed. The next game samples fresh messages and construction state.',
++    intro: "A Feistel cipher on a tiny domain leaks a small bias: the ciphertexts of two related messages are a little more likely to differ in one particular way. One tweak shows almost nothing, but many tweaks add up. Your program turns this bias into a vote that names the hidden message. Then run the same program against two controls that do not have this weakness, where it should fail.",
++    rules: "Each game draws a known message X′ = (L′, R) and a hidden target X = (L, R). They share the right half R, and the left half L is a random value other than L′. One call examples(q) gives you X′ and, for each of q new tweaks, the ciphertext of X′ (ciphertexts[2t]) and the ciphertext of X (ciphertexts[2t + 1]). Return exactly one byte that holds the target's code: bytes([code]) in Python, new Uint8Array([code]) in JavaScript. You win when your answer equals X. A random guess at a left half other than L′ wins with probability 1/(M − 1), where M is the number of possible left halves. A second call, a bad q, a wrong return value, an exception or a timeout stops the batch; it is never counted as a loss.",
++    runtimeHint: 'Every game runs your program from a fresh start, in a separate worker. One game may take at most 4 seconds; after that the worker is stopped, and the next run starts clean.',
++    traceHint: 'Your program never sees the target X, the key or the tweak values. After the game, the result shows the target; the key and the tweaks stay secret. The next game draws new messages and new cipher randomness.',
+     languages: ['python', 'javascript'],
+     classroom: {
+       title: "A classroom experiment",
+       steps: [
+         "Start with the warm-up. Write the vote, predict success at q = 32, 64 and 128, then run each.",
+         "Move to FF3-1. Work out how FF3-1 adds halves (it reverses them first) and predict the q = 8192 success before running.",
+-        "Run the same code against the random-permutation control and against swap-or-not. Explain why one difference matters and the other does not.",
++        "Run the same code against the random-permutation control and against swap-or-not. Explain why the vote finds the target for FF3-1 but not for these two.",
+         "Report every batch, the baseline 1/(M − 1), and the gap between a measured success rate and a security proof.",
+       ],
+       handIn: "Submit your code, predictions, exported JSON, batch history, Wilson intervals and a paragraph on what this toy domain does and does not say about FF3-1 at its intended sizes.",
+diff --git a/styles/main.css b/styles/main.css
+index 4865da5..81763f6 100644
+--- a/styles/main.css
++++ b/styles/main.css
+@@ -1189,6 +1189,24 @@ textarea {
+ /* This page styles every <button> full-width with a top margin. Undo that inside
+    the shared runner, at zero specificity, so the runner's own layout rules win. */
+ :where(#challenge.student-workspace) button { width: auto; margin-top: 0; }
++/* The page also draws every <input> as a text box (appearance: none, a 44px minimum height),
++   which turned the runner's language radio buttons into empty boxes with no visible choice.
++   Give them their own radio look back. */
++#challenge.student-workspace .student-language input[type="radio"] {
++  appearance: auto;
++  flex: 0 0 auto;
++  width: 1.05rem;
++  height: 1.05rem;
++  min-height: 0;
++  margin: 0;
++  padding: 0;
++  border: 0;
++  border-radius: 50%;
++  background: none;
++  overflow: visible;
++}
++/* Code fonts can draw ->, <= and == as one sign that a beginner cannot type. */
++#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+ /* ── The exhibit strip, under the hero and the Challenge callout ──
+    --strip-line is the cell boundary, the lab's control-border colour (3:1 against the page and
+    against a cell, hovered or not). Each cell draws its own top and left line; the list draws the
+-- 
+2.43.0
+

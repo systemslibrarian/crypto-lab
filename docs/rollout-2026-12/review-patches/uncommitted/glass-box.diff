@@ -1,0 +1,2615 @@
+diff --git a/README.md b/README.md
+index c9b3cc4..8a392cf 100644
+--- a/README.md
++++ b/README.md
+@@ -26,8 +26,9 @@ every value it puts in memory? Software that has to decrypt on hardware its owne
+ controls — a streaming client, a payment app, a licence check — has to answer it
+ somehow, because it ships the key inside the binary.
+ 
+-The final **Challenge** turns the same mechanism into student-written Python:
+-choose the 256 bounded traces and recover a freshly sampled AES-128 key yourself.
++The final **Challenge** turns the same attack into student-written Python:
++choose up to 256 plaintexts, collect one table bit per key byte for each, and
++recover a fresh AES-128 key yourself.
+ 
+ Chow, Eisen, Johnson and van Oorschot answered it in 2002 (SAC 2002) with the
+ construction everything since is built on: **do not store the key at all**. Rewrite
+@@ -134,8 +135,9 @@ button for you, because causing the failure is the point.
+    that varied before the recovered map is applied is constant after it.
+ 7. **What came after.** Lepoint et al. (SAC 2013) cutting BGE to 2^22, and
+    Rivain–Wang (TCHES 2019) breaking encodings wider than 4 bits.
+-8. **Challenge.** Write `recover(oracle) -> bytes` in Python, collect the
+-   declared production-trace bits, and return the exact fresh AES-128 key.
++8. **Challenge.** Write `recover(oracle) -> bytes` in Python, collect one
++   first-round table bit per key byte for each plaintext you choose, and return
++   the exact fresh AES-128 key.
+ 
+ ---
+ 
+@@ -170,43 +172,61 @@ encodings from the tables without running the program once.
+ 
+ ## Challenge: Write the DCA in Python
+ 
+-The page now ends with a shared **Recover / Advanced** workspace. Its contract is
+-`def recover(oracle) -> bytes`: return exactly sixteen AES-128 key bytes. Every
+-trial samples a fresh key and fresh internal encodings, builds this repository's
+-authoritative Chow-style table network, and selects one eligible first-round
+-table-output trace bit for each byte. An encoding with no strict first-order
+-winner for one of the declared targets is rejected during setup rather than
+-being mislabeled as a successful target.
+-
+-`oracle.info()` is free and callable once. It declares the 256-trace budget, the
+-sixteen retained sample indices, the selected S-box prediction bit for each key
+-byte and the public AES S-box. `oracle.trace(plaintext)` accepts exactly sixteen
+-chosen plaintext bytes, executes the production table evaluator, and returns two
+-packed bytes containing those sixteen retained trace bits. Invalid calls consume
+-their applicable allowance and fail closed.
+-
+-The worked solution sends `00…00` through `ff…ff`, so those 256 calls cover the
+-complete byte domain in all sixteen positions. For each byte and key guess it
+-splits the observed bits by the declared bit of `S(plaintext XOR guess)` and
+-takes the absolute difference of the two means. The checker separately requires:
+-
+-- exact equality with the fresh sixteen-byte key;
+-- the candidate to reproduce two fresh, withheld AES plaintext/ciphertext pairs
+-  from the authoritative table network; and
+-- every declared target to retain its reviewed strict-winner margin.
+-
+-The workspace reports exact successes, traces used and a Wilson success interval
+-over 10 trials by default, up to 20. A blind key has probability `2^-128`. The
+-Python runtime and its roughly 13 MiB of local assets load only after **Run** is
+-pressed; opening the page, reading the solution or downloading the kit does not
+-fetch Pyodide.
+-
+-The downloadable `glass-box-python-kit.zip` contains the starter, worked
+-solution, runner, one pinned `cryptography` dependency, fixture and tests. Its README states the
+-boundary explicitly: the browser Challenge is authoritative and takes bits from
+-the full production table trace; the home oracle mirrors the contract and
+-statistics with fresh eligible first-round channels instead of duplicating the
+-2,032-table TypeScript generator.
++The page ends with a shared **Recover / Advanced** panel. You write
++`def recover(oracle) -> bytes:` and return the 16 key bytes, key byte 0 first.
++
++**The game.** Every game has a new random AES-128 key and new random internal
++encodings for this lab's Chow-style table program (Act 2's construction, with
++no external encodings), drawn with `crypto.getRandomValues`. In the first round,
++key byte i goes into one Type II table, which looks up S(p XOR k) and stores it
++through a random mixing bijection and random 4-bit encodings. For each key
++byte the game picks one output bit of that table, and one bit of the S-box
++output to predict, so that the difference of means can find the key byte. It
++uses the key to choose them (a network where some byte has no such bit is drawn
++again), so the student is told where the leak is; a real attacker would test
++every sample of the trace.
++
++**The oracle.** `oracle.info()` is free and may be called once. It returns the
++budget (256), `prediction_bits` (16 bytes: the S-box bit to predict for each key
++byte), the AES S-box, and the 16 kept sample indices of the 16,256-bit trace.
++`oracle.trace(plaintext)` takes exactly 16 bytes, runs the complete table
++program, and returns 2 bytes: bit i, `(trace[i // 8] >> (i % 8)) & 1`, is the
++chosen table bit for key byte i. At most 256 calls. A list instead of bytes, a
++wrong length, a second `info()`, an argument to `info()` or a 257th trace ends
++the game as an error, never a win; so does a wrong return type or length.
++
++**How a game is won.** The returned bytes must equal the key exactly, and must
++also encrypt two new random plaintexts as the table program does. A guess wins
++with probability 2^-128.
++
++**Predicted results.** The worked solution sends the byte v in all 16 positions
++for v = 0 to 255, so every table sees every input byte once, and returns the
++guess with the largest absolute difference of means for each byte. Because the
++game chose bits on which the right guess scores highest, it wins every game
++(10 of 10). The starter returns 16 zero bytes and wins with probability
++2^-128. The control is the solution without the S-box in the prediction (a bit
++of p XOR g instead of S(p XOR g)): every guess then gets the same score, the
++first guess, 0, stays, and the control wins only if the key is all zeros
++(probability 2^-128). Act 5 shows what does
++stop the attack: encodings applied outside the program, so that the attacker
++does not know the byte that enters the first table.
++
++The Python runtime and its roughly 13 MiB of local assets load only after
++**Run** is pressed; opening the page, reading the solution or downloading the kit
++does not fetch Pyodide.
++
++**The kit.** `glass-box-python-kit.zip` (the `python/` folder) has the starter,
++the worked solution, `run_game.py`, `oracle.py`, a fixture and tests. The kit
++builds the same 16 first-round tables with the same kind of random encodings
++(Python's `secrets`), chooses the bits the same way, and refuses the same inputs
++with the same messages. The page reads the bits from a run of the complete
++2,032-table program; the later rounds do not change them. `run_game.py` runs the
++student's program in a separate Python process that reaches the game only
++through `info()` and `trace()`. The fixture is a fixed, non-secret table set
++whose bit choices and traces were computed by a separate script from the
++definition of the difference of means; the TypeScript tests (with the lab's own
++table functions) and the kit tests both reproduce it. AES in the kit comes from
++the pinned `cryptography` package.
+ 
+ ---
+ 
+@@ -294,7 +314,7 @@ npm test             # unit, Python-kit and Tier-A mutation gates
+ npm run build        # typecheck, then production build
+ npm run test:python  # isolated take-home kit environment
+ npm run test:challenge # production-browser Python Challenge and reading checks
+-npm run test:challenge-mutations # 15 Tier-A acceptance mutants
++npm run test:challenge-mutations # 26 Tier-A acceptance mutants
+ npm run test:a11y    # WCAG 2.1 A/AA gate against the production build
+ npm run test:claims  # rendered claims plus Challenge/reading browser gates
+ npm run check        # all required build, unit, Python and browser gates
+@@ -317,7 +337,7 @@ The research papers and specifications behind this lab: where each construction
+ - **Act 2 — the original construction.** Stanley Chow, Philip Eisen, Harold Johnson and Paul C. van Oorschot, “White-Box Cryptography and an AES Implementation,” Lecture Notes in Computer Science (SAC 2002), 2003, pp. 250–270. [doi:10.1007/3-540-36492-7_17](https://doi.org/10.1007/3-540-36492-7_17). The paper that introduced white-box AES: AES-128 rewritten as a network of lookup tables with the round keys folded in and random encodings on the wires between them, the construction Act 2 compiles and every attack on this page targets.
+ - **Act 2 — Chow-style tables.** James A. Muir, “A Tutorial on White-Box AES,” Mathematics in Industry, 2012, pp. 209–229. [doi:10.1007/978-3-642-30904-5_9](https://doi.org/10.1007/978-3-642-30904-5_9). The tutorial supplies the Chow-style table families, mixing bijections and internal-encoding structure built by this exhibit.
+ - **Act 4 — differential computation analysis.** Joppe W. Bos, Charles Hubain, Wil Michiels and Philippe Teuwen, “Differential Computation Analysis: Hiding Your White-Box Designs is Not Enough,” Lecture Notes in Computer Science, 2016, pp. 215–236. [doi:10.1007/978-3-662-53140-2_11](https://doi.org/10.1007/978-3-662-53140-2_11). The live attack applies the paper’s difference-of-means method to table-output software traces instead of physical power traces.
+-- **Challenge.** Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120. [doi:10.1007/978-3-319-93387-0_6](https://doi.org/10.1007/978-3-319-93387-0_6). The challenge resamples internal encodings and declares one eligible first-round target per byte rather than claiming every encoding exposes every simple target.
++- **Challenge.** Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120. [doi:10.1007/978-3-319-93387-0_6](https://doi.org/10.1007/978-3-319-93387-0_6). It proves that the 4-bit internal encodings of Chow’s construction are too weak to stop DCA. The Challenge draws new encodings for every game and, for each key byte, points you to one table bit on which the attack works.
+ - **Act 6 — BGE step A1.** Olivier Billet, Henri Gilbert and Charaf Ech-Chatbi, “Cryptanalysis of a White Box AES Implementation,” Lecture Notes in Computer Science (SAC 2004), 2004, pp. 227–240. [doi:10.1007/978-3-540-30564-4_16](https://doi.org/10.1007/978-3-540-30564-4_16). The algebraic attack that takes the key of Chow’s white-box AES out of its lookup tables alone, with no traces; Act 6 runs its first step, A1, which strips each round output encoding down to an affine map.
+ - **Act 6 — algebraic table attack.** Tancrède Lepoint, Matthieu Rivain, Yoni De Mulder, Peter Roelse and Bart Preneel, “Two Attacks on a White-Box AES Implementation,” Lecture Notes in Computer Science (SAC 2013), 2014, pp. 265–285. [doi:10.1007/978-3-662-43414-7_14](https://doi.org/10.1007/978-3-662-43414-7_14). The browser implements only the encoding-recovery step and keeps the paper’s full algebraic key-recovery route outside its measured claim.
+ - **Act 7 — attack boundary.** Matthieu Rivain and Junwei Wang, “Analysis and Improvement of Differential Computation Attacks against Internally-Encoded White-Box Implementations,” IACR Transactions on Cryptographic Hardware and Embedded Systems 2019(2), pp. 225–255. [doi:10.13154/tches.v2019.i2.225-255](https://doi.org/10.13154/tches.v2019.i2.225-255). The later analysis prevents the false conclusion that encodings wider than four bits are generally safe from the DCA family.
+@@ -382,26 +402,31 @@ the Appendix B cipher example appear in both editions.
+ 
+ ## Build & Verify
+ 
+-**219 tests in the required unit, Python-kit, rendered-claim, Challenge and
+-accessibility gates, plus 15 killed production-changing Challenge mutants.**
+-
+-- **143 unit tests** (Vitest, `src/**/*.test.ts`), including the authoritative
+-  trace projection, exact recovery, independent checker predicates and exact
+-  seven-source reading data.
+-- **6 Python-kit tests** (`python/tests/test_kit.py`) covering a FIPS AES known
+-  answer, the recorded fixture, five fresh recoveries, schema/budget failures and
+-  a fixed-key negative control.
++**223 tests in the required unit, Python-kit, rendered-claim, Challenge and
++accessibility gates, plus 26 killed production-changing Challenge mutants.**
++
++- **129 unit tests** (Vitest, `src/**/*.test.ts`), including the authoritative
++  trace projection, the independent first-round fixture, exact recovery, the
++  control without the S-box, what `info()` discloses, fresh keys and encodings,
++  refused lists, independent checker predicates and exact seven-source reading
++  data.
++- **21 Python-kit tests** (`python/tests/test_kit.py`) covering the same
++  fixture and a FIPS AES known answer, each win rule, every refusal with the
++  page's words, the solution, the starter and the control, programs that try to
++  reach the game from their separate process, the time limit, and
++  `run_game.py` as a command.
+ - **58 claims tests** (Playwright, `e2e/claims.spec.ts` and `e2e/student-review.claims.spec.ts`) — checking that the page
+   tells the truth, by comparing values the page itself printed and re-deriving its
+   claims from what is on screen.
+ - **3 accessibility tests** (Playwright + `@axe-core/playwright`,
+   `e2e/a11y.spec.ts`) — the WCAG 2.1 A/AA gate, driven through thirty-odd states
+   at 1280, 380 and 280 CSS pixels.
+-- **9 Challenge/reading browser tests** (`e2e/challenge.spec.ts` and
++- **12 Challenge/reading browser tests** (`e2e/challenge.spec.ts` and
+   `e2e/reading.spec.ts`) covering lazy runtime loading, 10/10 fresh recovery,
+-  0/10 fixed control, failure recovery, exact source links and zero axe
+-  violations at 1280, 380 and 280 CSS pixels.
+-- **15/15 Tier-A mutations killed.** Each mutant changes the production bundle,
++  0/10 for a fixed key and 0/10 for the control without the S-box, the card,
++  refused lists, a second `info()` and a 257th trace, failure recovery, exact
++  source links and zero axe violations at 1280, 380 and 280 CSS pixels.
++- **26/26 Tier-A mutations killed.** Each mutant changes the production bundle,
+   is killed by its named contract, recovery, schema or independent-evidence
+   assertion, and the runner verifies exact source and artifact restoration in
+   `mutation-evidence-challenge.json`.
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index b62ae04..d8b20e9 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -10,6 +10,8 @@ const FIXED = `def recover(oracle) -> bytes:
+     oracle.info()
+     return bytes([0x42] * 16)
+ `;
++// The key idea removed: predict a bit of p XOR g instead of a bit of S(p XOR g).
++const CONTROL = SOLUTION.replace('info["sbox"][plaintext ^ guess]', '(plaintext ^ guess)');
+ 
+ async function runBatch(page: Page, source: string, trials: number): Promise<number> {
+   await page.locator('#student-code').fill(source);
+@@ -75,18 +77,64 @@ test.describe('Python Glass Box DCA recovery Challenge', () => {
+     expect(await runBatch(page, SOLUTION, 10)).toBe(10);
+     const firstId = await page.locator('#student-state').getAttribute('data-run-id');
+     await expect(page.locator('#student-stat-explanation')).toContainText('2⁻¹²⁸');
++    const passScan = await new AxeBuilder({ page })
++      .include('#challenge')
++      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
++      .analyze();
++    expect(passScan.violations).toEqual([]);
+ 
+     expect(await runBatch(page, FIXED, 10)).toBe(0);
+     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
++    await expect(page.locator('#student-trial')).toContainText('Key not recovered');
++  });
++
++  test('the solution without the S-box in its prediction loses every game', async ({ page }) => {
++    expect(CONTROL).not.toBe(SOLUTION);
++    await page.goto('./#challenge');
++    // Every guess gets the same score, so the control returns 16 zero bytes: a win needs the
++    // all-zero key, probability 2^-128 per game.
++    expect(await runBatch(page, CONTROL, 10)).toBe(0);
++  });
++
++  test('the card says where the leak is, who chose it, and asks before it tells', async ({ page }) => {
++    await page.goto('./#challenge');
++    const card = page.locator('#student-card');
++    await expect(card).toContainText('The game used the key to choose them');
++    await expect(card).toContainText('info() tells you which S-box bit to predict');
++    await expect(card).toContainText('Before you run:');
++    await expect(page.locator('#challenge')).toContainText('(trace[i // 8] >> (i % 8)) & 1');
++  });
++
++  test('refuses lists, a second info() and a 257th trace with plain words', async ({ page }) => {
++    await page.goto('./#challenge');
++    await runForError(page, 'def recover(oracle) -> bytes:\n    return list(bytes(16))\n');
++    await expect(page.locator('#student-state')).toContainText(
++      'recover(oracle) must return bytes: the 16 key bytes, such as bytes(key). It returned a list.',
++    );
++    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.trace([0] * 16)\n    return bytes(16)\n');
++    await expect(page.locator('#student-state')).toContainText('oracle.trace(plaintext) needs bytes: 16 plaintext bytes');
++    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.info()\n    oracle.info()\n    return bytes(16)\n');
++    await expect(page.locator('#student-state')).toContainText('Call oracle.info() at most once.');
++    await runForError(
++      page,
++      'def recover(oracle) -> bytes:\n    for v in range(257):\n        try:\n            oracle.trace(bytes([v % 256]) * 16)\n        except Exception:\n            pass\n    return bytes(16)\n',
++    );
++    await expect(page.locator('#student-state')).toContainText('this game allows 256 oracle calls, and your program made call number 257');
+   });
+ 
+   test('names student failures and restarts cleanly after them', async ({ page }) => {
+     await page.goto('./#challenge');
+     await runForError(page, 'def recover(oracle) -> bytes:\n    raise RuntimeError("student marker")\n');
+     await expect(page.locator('#student-state')).toContainText('student marker');
++    // The error box is readable: light text on the dark alarm background.
++    const errorScan = await new AxeBuilder({ page })
++      .include('#challenge')
++      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
++      .analyze();
++    expect(errorScan.violations).toEqual([]);
+ 
+     await runForError(page, 'def recover(oracle) -> bytes:\n    return "not bytes"\n');
+-    await expect(page.locator('#student-state')).toContainText('must be a byte array');
++    await expect(page.locator('#student-state')).toContainText('must return bytes');
+ 
+     await runForError(page, 'def recover(oracle) -> bytes:\n    while True:\n        pass\n');
+     await expect(page.locator('#student-state')).toContainText(/time limit|timed out/i);
+diff --git a/index.html b/index.html
+index 9ea766d..06732bb 100644
+--- a/index.html
++++ b/index.html
+@@ -274,7 +274,7 @@
+       <li><strong>Act 2 — the original construction.</strong> Stanley Chow, Philip Eisen, Harold Johnson and Paul C. van Oorschot, “White-Box Cryptography and an AES Implementation,” Lecture Notes in Computer Science (SAC 2002), 2003, pp. 250–270. <a href="https://doi.org/10.1007/3-540-36492-7_17" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-36492-7_17</a>. The paper that introduced white-box AES: AES-128 rewritten as a network of lookup tables with the round keys folded in and random encodings on the wires between them, the construction Act 2 compiles and every attack on this page targets.</li>
+       <li><strong>Act 2 — Chow-style tables.</strong> James A. Muir, “A Tutorial on White-Box AES,” Mathematics in Industry, 2012, pp. 209–229. <a href="https://doi.org/10.1007/978-3-642-30904-5_9" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-30904-5_9</a>. The tutorial supplies the Chow-style table families, mixing bijections and internal-encoding structure built by this exhibit.</li>
+       <li><strong>Act 4 — differential computation analysis.</strong> Joppe W. Bos, Charles Hubain, Wil Michiels and Philippe Teuwen, “Differential Computation Analysis: Hiding Your White-Box Designs is Not Enough,” Lecture Notes in Computer Science, 2016, pp. 215–236. <a href="https://doi.org/10.1007/978-3-662-53140-2_11" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-53140-2_11</a>. The live attack applies the paper’s difference-of-means method to table-output software traces instead of physical power traces.</li>
+-      <li><strong>Challenge.</strong> Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120. <a href="https://doi.org/10.1007/978-3-319-93387-0_6" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-93387-0_6</a>. The challenge resamples internal encodings and declares one eligible first-round target per byte rather than claiming every encoding exposes every simple target.</li>
++      <li><strong>Challenge.</strong> Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120. <a href="https://doi.org/10.1007/978-3-319-93387-0_6" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-93387-0_6</a>. It proves that the 4-bit internal encodings of Chow’s construction are too weak to stop DCA. The Challenge draws new encodings for every game and, for each key byte, points you to one table bit on which the attack works.</li>
+       <li><strong>Act 6 — BGE step A1.</strong> Olivier Billet, Henri Gilbert and Charaf Ech-Chatbi, “Cryptanalysis of a White Box AES Implementation,” Lecture Notes in Computer Science (SAC 2004), 2004, pp. 227–240. <a href="https://doi.org/10.1007/978-3-540-30564-4_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-30564-4_16</a>. The algebraic attack that takes the key of Chow’s white-box AES out of its lookup tables alone, with no traces; Act 6 runs its first step, A1, which strips each round output encoding down to an affine map.</li>
+       <li><strong>Act 6 — algebraic table attack.</strong> Tancrède Lepoint, Matthieu Rivain, Yoni De Mulder, Peter Roelse and Bart Preneel, “Two Attacks on a White-Box AES Implementation,” Lecture Notes in Computer Science (SAC 2013), 2014, pp. 265–285. <a href="https://doi.org/10.1007/978-3-662-43414-7_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-43414-7_14</a>. The browser implements only the encoding-recovery step and keeps the paper’s full algebraic key-recovery route outside its measured claim.</li>
+       <li><strong>Act 7 — attack boundary.</strong> Matthieu Rivain and Junwei Wang, “Analysis and Improvement of Differential Computation Attacks against Internally-Encoded White-Box Implementations,” IACR Transactions on Cryptographic Hardware and Embedded Systems 2019(2), pp. 225–255. <a href="https://doi.org/10.13154/tches.v2019.i2.225-255" target="_blank" rel="noopener noreferrer">doi:10.13154/tches.v2019.i2.225-255</a>. The later analysis prevents the false conclusion that encodings wider than four bits are generally safe from the DCA family.</li>
+diff --git a/python/README.md b/python/README.md
+index 81ea0cc..803dfe2 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,28 +1,91 @@
+ # Glass Box Python kit
+ 
+-Implement `def recover(oracle) -> bytes:` in `starters/recover.py`, then run:
++Practise the Glass Box Challenge on your own computer. You write
++`def recover(oracle) -> bytes:`: a program that finds the AES-128 key of a
++white-box table program from a few hundred traces.
++
++## Start here
++
++You need Python 3.10 or newer. The kit checks answers with AES from the
++`cryptography` package, so install it once:
+ 
+ ```sh
+-python3 run_game.py starters/recover.py --trials 10
++python3 -m pip install -r requirements.txt
++python3 run_game.py starters/recover.py
+ ```
+ 
+-Call `oracle.info()` once. It declares a 256-trace budget, the selected
+-first-round S-box prediction bit for each AES key byte, and the public AES
+-S-box. `oracle.trace(plaintext)` accepts exactly sixteen chosen plaintext bytes
+-and returns two packed bytes containing the sixteen selected leakage bits.
+-Return exactly sixteen AES-128 key bytes.
+-
+-The included solution submits the complete byte sweep `00…00` through
+-`ff…ff`, computes the absolute difference of means for all 256 guesses of each
+-key byte, and returns the unique winner. Every trial samples a fresh key and
+-fresh eligible leakage channels. The runner checks exact recovery and two
+-fresh withheld AES plaintext/ciphertext pairs.
+-
+-The browser Challenge is authoritative: it builds the lab's real Chow-style
+-table network and takes the declared bits from its production execution trace.
+-This home kit mirrors the same oracle schema and statistical recovery with fresh
+-eligible first-round channels; it does not reimplement the browser's 2,032-table
+-generator. Install its one pinned dependency with
+-`python3 -m pip install -r requirements.txt`; AES verification is delegated to
+-`cryptography`, never to a hand-written cipher. This is a teaching attack, not
+-production cryptography.
++`run_game.py` plays 10 fresh games (choose another number with `--trials 20`)
++and prints how many you won, with a 95% Wilson interval, as the page does. The
++worked solution is `solutions/difference_of_means.py`; try it only after your
++own attempt.
++
++## The game
++
++Every game has a new random AES-128 key and new random internal encodings for
++this lab's Chow-style table program, built with no external encodings. In the
++first round, key byte i goes into one Type II table. The table looks up
++S(p XOR k) for the plaintext byte p and stores the result through a random
++mixing bijection and random 4-bit encodings.
++
++For each key byte the game picks one output bit of that byte's first-round
++table, and one bit of the S-box output to predict, so that a difference of
++means can find the key byte. The game used the key to choose them; in a real
++attack you would test every sample of the trace yourself. You never see the
++key, the tables or the encodings.
++
++Your program gets an `oracle` with two methods and nothing else:
++
++- `oracle.info()` is free, and you may call it at most once. It returns a dict:
++  - `trace_budget`: 256, the number of `trace` calls you may make;
++  - `plaintext_bytes`: 16; `trace_bytes`: 2;
++  - `prediction_bits`: 16 bytes. For key byte i, the bit (0 to 7) of the
++    S-box output to predict;
++  - `sbox`: the AES S-box as 256 bytes: `info["sbox"][x]` is S(x);
++  - `sample_indices`: which of the 16,256 bits of a full trace the game keeps
++    (`full_samples_per_trace` and `retained_samples_per_trace` give the two
++    sizes). You do not need these numbers for the attack.
++- `oracle.trace(plaintext)` takes exactly 16 bytes and returns 2 bytes, which
++  hold 16 bits. Bit i belongs to key byte i:
++  `(trace[i // 8] >> (i % 8)) & 1`. You may call it at most 256 times.
++
++Return the 16 key bytes as `bytes`, key byte 0 first.
++
++Before you run, predict: if every plaintext has the same byte in all 16
++positions, how many trace calls do you need so that each key byte's table sees
++all 256 input values? For one key byte, how many of the 256 guesses should get
++the highest score?
++
++## How a game is decided
++
++You win when your 16 bytes are exactly the key. The game also checks that
++they encrypt two new random plaintexts as the white-box program does. A
++program that guesses the key wins with probability 2^-128.
++
++These end the game as an error, and stop the whole batch, as on the page: a
++second `info()` call, an argument to `info()`, a 257th `trace` call, a
++plaintext that is not 16 bytes (a list is refused too), an answer that is not
++16 bytes, an exception in your program, or more than 4 seconds for one game.
++An error is never counted as a win or as a loss. The first broken rule ends the
++game even when your program catches the error.
++
++## What is in the kit
++
++- `starters/recover.py`: the program you start from (it prints what `info()`
++  and one trace return).
++- `solutions/difference_of_means.py`: the worked solution, with comments.
++- `run_game.py`: plays the games. Your program runs in a separate Python
++  process and reaches the game only through `info()` and `trace()`. The
++  helpers that the page puts in scope (`hex`, `xor`, `blocks`, `concat`,
++  `equal`, `complement`, `fill`) are in scope here too.
++- `oracle.py`: the game. It builds the same 16 first-round tables as the page,
++  with the same kind of random encodings, and chooses the bits in the same way.
++  The page reads the bits from a run of its complete program of 2,032 tables;
++  the later rounds do not change them.
++- `labkit/helpers.py`: the helpers above.
++- `fixtures/capture.json`: one fixed, non-secret table set with its expected
++  bit choices and traces, computed with a separate script.
++- `tests/test_kit.py`: the kit's own tests
++  (`python3 -m unittest discover -s tests`).
++
++This is a classroom game on this lab's own toy program, not a tool for real
++software.
+diff --git a/python/fixtures/capture.json b/python/fixtures/capture.json
+index 9c7d730..127cfdd 100644
+--- a/python/fixtures/capture.json
++++ b/python/fixtures/capture.json
+@@ -1,9 +1,55 @@
+ {
+-  "schema": 1,
++  "schema": 2,
++  "source": "Fixed, NON-SECRET first-round Type II table set for the Glass Box Challenge. Key: the FIPS 197 Appendix C.1 AES-128 key. Mixing bijections MB (one 32x32 GF(2) matrix per column, row i = bit i of the output) and nibble encodings (8 permutations of 0..15 per table, nibble 0 lowest) drawn with Python random.Random('glass-box-fixture-1'), which is not a secure generator; a game draws them with crypto randomness.",
++  "computed_with": "Python 3.13.18 with numpy: the difference of means over all 256 plaintext bytes and all 256 key guesses, from its definition (sums of leak bits over the two groups, as integer matrix products); the AES-128 pair is the published FIPS 197 Appendix C.1 example. Neither the lab's TypeScript nor the kit's oracle.py was used.",
+   "key_hex": "000102030405060708090a0b0c0d0e0f",
+-  "prediction_bits": [0, 3, 7, 2, 4, 6, 1, 5, 7, 0, 2, 4, 6, 1, 3, 5],
+-  "flips": [0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1],
+-  "zero_trace_hex": "e95a",
++  "mixing_rows": [
++    [346108978, 138333129, 1434134511, 810140936, 569551710, 3035317775, 1404378470, 1433807272, 3769749718, 2012880437, 2551951227, 2589060144, 2653526707, 2207645326, 2960113907, 1909403676, 44996111, 3169189237, 3177626648, 748026462, 2797390734, 2463133786, 4249815475, 1601894580, 1831212009, 1886157856, 594381186, 682198244, 3985917427, 3989432252, 2392252123, 1256467225],
++    [2230516502, 3628753001, 102072423, 807002436, 1068120076, 3193553489, 3610358709, 1365566258, 1446276158, 2345364377, 1158775298, 3416744357, 477645650, 1679186051, 3067553773, 2252927784, 1472732581, 2326527127, 142797618, 1764422156, 1948436708, 3213155082, 1525850504, 463744399, 3257539842, 278434996, 1950674724, 1248529229, 3081599460, 3647954573, 521586885, 3259569271],
++    [589934561, 893993504, 1952077575, 168755308, 2145440851, 49115110, 1489013245, 2747901334, 2427806530, 542381864, 881078023, 1002859077, 3411140553, 3381959099, 98524963, 3833569476, 2515166235, 910464495, 4275803659, 1847612128, 3790164167, 4128155760, 2074672251, 997231504, 2306303670, 3593553631, 651862292, 4291756345, 911813907, 2428310042, 283137850, 725450581],
++    [4148066995, 3816481277, 1797223147, 4095334021, 3929819968, 491377658, 3530336414, 494279253, 2062129356, 2394243085, 699626765, 1946426638, 3214739506, 950247623, 3938934692, 502978860, 923381806, 3604263694, 2659244634, 3973859614, 1379073425, 1149670419, 1180964479, 3940180880, 2840927901, 2819316906, 3714332315, 3927585163, 2144255682, 86539257, 13815121, 1214100274]
++  ],
++  "nibble_encodings": [
++    [[5, 9, 4, 12, 10, 14, 2, 0, 8, 3, 15, 1, 11, 6, 13, 7], [12, 15, 8, 10, 9, 11, 3, 13, 1, 0, 6, 2, 14, 5, 7, 4], [12, 10, 11, 14, 4, 13, 2, 0, 8, 5, 9, 15, 7, 1, 3, 6], [12, 4, 15, 1, 8, 5, 6, 13, 3, 14, 0, 9, 10, 2, 7, 11], [12, 2, 0, 11, 14, 7, 4, 9, 5, 15, 13, 10, 3, 8, 6, 1], [12, 15, 14, 10, 13, 2, 6, 9, 1, 8, 3, 7, 5, 0, 11, 4], [3, 12, 14, 5, 9, 13, 11, 1, 4, 10, 0, 15, 6, 7, 8, 2], [3, 8, 11, 10, 7, 6, 2, 5, 15, 9, 4, 12, 1, 0, 14, 13]],
++    [[4, 5, 9, 12, 1, 14, 10, 7, 0, 8, 13, 11, 3, 2, 6, 15], [7, 10, 12, 11, 14, 6, 8, 9, 13, 4, 15, 0, 5, 3, 2, 1], [8, 0, 2, 12, 14, 13, 5, 7, 3, 11, 6, 4, 10, 15, 1, 9], [12, 1, 7, 8, 3, 10, 4, 11, 0, 9, 15, 13, 14, 2, 6, 5], [11, 14, 1, 4, 6, 7, 8, 13, 15, 2, 10, 12, 3, 9, 0, 5], [5, 3, 8, 13, 6, 1, 14, 15, 9, 12, 2, 7, 4, 10, 0, 11], [6, 15, 2, 9, 1, 5, 3, 8, 0, 14, 4, 12, 7, 10, 13, 11], [13, 0, 12, 10, 14, 4, 5, 9, 15, 8, 7, 6, 2, 3, 11, 1]],
++    [[4, 0, 6, 8, 13, 2, 12, 11, 7, 10, 3, 1, 14, 15, 5, 9], [13, 14, 15, 0, 3, 4, 5, 7, 8, 12, 10, 9, 11, 6, 2, 1], [5, 9, 8, 2, 0, 13, 10, 15, 1, 11, 12, 7, 6, 14, 4, 3], [7, 15, 10, 13, 14, 11, 8, 0, 5, 9, 1, 6, 3, 2, 12, 4], [0, 2, 8, 3, 5, 9, 10, 1, 14, 11, 12, 13, 7, 15, 6, 4], [3, 15, 14, 1, 7, 13, 4, 2, 6, 9, 0, 11, 5, 8, 10, 12], [0, 14, 12, 13, 1, 2, 6, 11, 10, 9, 7, 5, 15, 3, 8, 4], [2, 15, 1, 9, 14, 0, 6, 4, 3, 11, 12, 13, 10, 5, 7, 8]],
++    [[0, 14, 4, 5, 9, 6, 1, 7, 13, 8, 12, 2, 3, 10, 11, 15], [14, 7, 3, 1, 13, 6, 11, 10, 9, 15, 5, 12, 4, 0, 8, 2], [6, 5, 14, 7, 15, 12, 10, 0, 4, 13, 3, 9, 2, 1, 8, 11], [14, 0, 15, 13, 8, 12, 3, 11, 7, 4, 1, 10, 2, 9, 6, 5], [3, 9, 14, 6, 13, 12, 7, 15, 10, 5, 2, 11, 8, 4, 1, 0], [5, 6, 0, 7, 15, 4, 9, 10, 13, 12, 2, 11, 14, 3, 8, 1], [14, 1, 12, 0, 5, 13, 15, 9, 10, 4, 2, 7, 6, 3, 11, 8], [5, 8, 12, 14, 9, 10, 6, 4, 3, 2, 0, 13, 15, 1, 7, 11]],
++    [[9, 3, 6, 14, 12, 1, 2, 11, 5, 8, 7, 0, 4, 13, 15, 10], [9, 14, 8, 7, 13, 0, 2, 5, 4, 10, 15, 1, 12, 6, 11, 3], [1, 6, 8, 5, 9, 15, 13, 3, 4, 0, 12, 10, 7, 2, 11, 14], [0, 14, 6, 10, 8, 3, 1, 9, 12, 11, 5, 15, 2, 13, 7, 4], [5, 10, 12, 9, 4, 0, 2, 13, 6, 15, 11, 14, 3, 1, 7, 8], [0, 14, 2, 11, 9, 7, 15, 5, 1, 4, 6, 13, 8, 10, 12, 3], [0, 3, 11, 7, 8, 14, 13, 1, 10, 15, 6, 9, 5, 4, 2, 12], [13, 9, 8, 4, 14, 12, 3, 7, 6, 0, 2, 1, 5, 10, 15, 11]],
++    [[0, 13, 9, 11, 15, 2, 1, 12, 4, 3, 14, 7, 5, 8, 10, 6], [9, 11, 0, 13, 7, 4, 6, 5, 12, 10, 3, 15, 1, 14, 2, 8], [11, 0, 1, 8, 13, 7, 5, 14, 4, 9, 6, 2, 12, 10, 3, 15], [3, 5, 0, 9, 13, 8, 7, 1, 15, 6, 12, 2, 14, 10, 4, 11], [15, 3, 14, 7, 2, 12, 9, 10, 4, 0, 1, 8, 11, 6, 5, 13], [0, 13, 2, 1, 5, 7, 3, 12, 14, 15, 8, 6, 9, 4, 10, 11], [8, 12, 10, 4, 0, 9, 3, 6, 14, 5, 2, 15, 13, 7, 1, 11], [10, 6, 9, 1, 3, 14, 15, 12, 5, 13, 4, 8, 7, 2, 0, 11]],
++    [[4, 13, 12, 11, 3, 10, 1, 0, 7, 5, 14, 8, 2, 15, 9, 6], [4, 2, 13, 11, 14, 12, 3, 0, 5, 1, 8, 7, 9, 15, 10, 6], [14, 7, 13, 15, 2, 0, 1, 6, 11, 4, 12, 5, 3, 8, 10, 9], [10, 0, 9, 15, 11, 5, 7, 6, 12, 14, 1, 8, 3, 4, 2, 13], [2, 15, 11, 6, 9, 13, 12, 10, 5, 8, 3, 7, 1, 14, 4, 0], [12, 1, 6, 2, 14, 8, 3, 10, 15, 11, 0, 7, 4, 5, 13, 9], [7, 14, 9, 1, 12, 3, 6, 5, 13, 15, 2, 0, 4, 8, 10, 11], [0, 3, 5, 10, 7, 1, 13, 12, 2, 14, 6, 15, 8, 9, 4, 11]],
++    [[2, 14, 1, 9, 0, 7, 5, 12, 15, 13, 8, 6, 3, 11, 4, 10], [6, 2, 14, 9, 8, 1, 5, 7, 11, 15, 3, 4, 10, 12, 13, 0], [4, 15, 14, 7, 2, 8, 6, 9, 0, 1, 13, 3, 12, 11, 5, 10], [13, 5, 2, 4, 7, 8, 3, 6, 10, 1, 0, 9, 15, 14, 11, 12], [12, 14, 3, 1, 4, 10, 15, 5, 11, 7, 0, 13, 2, 9, 8, 6], [3, 1, 0, 6, 14, 8, 11, 4, 12, 13, 5, 15, 10, 2, 9, 7], [12, 14, 4, 6, 13, 5, 8, 10, 7, 0, 1, 11, 9, 15, 3, 2], [3, 5, 13, 0, 9, 4, 15, 6, 1, 8, 7, 2, 10, 11, 14, 12]],
++    [[13, 11, 5, 8, 10, 1, 6, 3, 2, 0, 14, 4, 12, 7, 15, 9], [0, 2, 9, 15, 3, 11, 12, 7, 8, 10, 4, 1, 14, 6, 13, 5], [15, 3, 11, 1, 12, 13, 6, 14, 5, 8, 0, 9, 2, 4, 7, 10], [1, 0, 12, 5, 10, 4, 2, 15, 7, 14, 11, 8, 13, 6, 3, 9], [2, 6, 14, 5, 4, 12, 1, 0, 11, 9, 8, 7, 10, 15, 3, 13], [8, 4, 3, 10, 15, 9, 14, 13, 1, 7, 11, 5, 12, 2, 0, 6], [8, 3, 1, 0, 14, 4, 6, 9, 12, 5, 2, 7, 10, 15, 11, 13], [1, 7, 3, 9, 4, 6, 15, 8, 10, 13, 11, 12, 0, 14, 5, 2]],
++    [[6, 14, 12, 9, 1, 10, 11, 5, 4, 7, 3, 0, 13, 15, 8, 2], [8, 0, 15, 3, 9, 2, 14, 5, 13, 1, 12, 7, 4, 6, 10, 11], [4, 10, 6, 1, 7, 0, 8, 2, 15, 3, 11, 13, 5, 12, 9, 14], [6, 2, 0, 9, 13, 5, 14, 1, 3, 8, 10, 4, 12, 7, 15, 11], [8, 10, 4, 11, 13, 7, 5, 15, 12, 1, 2, 14, 0, 6, 9, 3], [8, 0, 1, 5, 11, 4, 7, 13, 12, 2, 6, 14, 9, 10, 15, 3], [14, 5, 3, 9, 7, 11, 8, 0, 4, 15, 2, 10, 13, 12, 6, 1], [12, 11, 9, 3, 7, 13, 10, 15, 14, 1, 2, 0, 6, 5, 8, 4]],
++    [[9, 5, 2, 3, 8, 6, 10, 4, 14, 0, 12, 13, 15, 11, 1, 7], [2, 11, 12, 14, 8, 9, 3, 0, 5, 15, 13, 1, 4, 7, 10, 6], [2, 8, 1, 10, 7, 13, 11, 14, 12, 5, 4, 15, 0, 6, 9, 3], [4, 12, 14, 2, 6, 13, 1, 10, 7, 0, 3, 5, 15, 11, 8, 9], [2, 14, 11, 12, 3, 6, 15, 10, 8, 13, 4, 7, 5, 9, 0, 1], [8, 0, 6, 13, 11, 4, 15, 10, 14, 9, 3, 5, 2, 1, 12, 7], [15, 8, 6, 9, 2, 11, 0, 5, 13, 12, 7, 4, 10, 14, 1, 3], [13, 11, 12, 4, 6, 10, 9, 5, 0, 14, 8, 3, 15, 7, 1, 2]],
++    [[12, 13, 3, 11, 5, 8, 1, 2, 6, 14, 7, 0, 4, 15, 9, 10], [15, 3, 9, 7, 10, 14, 6, 13, 12, 5, 8, 2, 1, 0, 11, 4], [4, 12, 11, 14, 5, 6, 15, 3, 13, 8, 10, 7, 2, 9, 1, 0], [2, 3, 8, 6, 12, 7, 11, 13, 15, 0, 10, 4, 14, 1, 5, 9], [7, 4, 8, 10, 1, 13, 5, 14, 0, 2, 3, 9, 6, 12, 11, 15], [10, 14, 9, 11, 2, 1, 12, 7, 5, 8, 3, 4, 13, 6, 0, 15], [4, 0, 10, 15, 14, 12, 13, 8, 2, 5, 1, 6, 7, 9, 3, 11], [0, 13, 4, 8, 10, 3, 14, 6, 1, 5, 2, 9, 11, 7, 15, 12]],
++    [[13, 14, 0, 7, 5, 10, 12, 3, 8, 2, 6, 15, 1, 9, 4, 11], [3, 5, 6, 2, 7, 8, 4, 1, 15, 13, 10, 11, 0, 12, 9, 14], [8, 9, 13, 11, 12, 15, 3, 7, 6, 10, 4, 2, 5, 14, 0, 1], [9, 7, 1, 4, 0, 13, 12, 5, 14, 6, 11, 10, 15, 2, 8, 3], [15, 12, 11, 4, 13, 14, 1, 6, 5, 2, 0, 3, 9, 7, 8, 10], [8, 4, 3, 9, 0, 14, 12, 6, 10, 7, 11, 1, 2, 5, 13, 15], [0, 6, 5, 11, 8, 9, 12, 7, 14, 4, 15, 2, 3, 10, 1, 13], [4, 14, 12, 13, 5, 1, 0, 9, 11, 7, 2, 6, 15, 10, 3, 8]],
++    [[11, 15, 7, 13, 2, 0, 6, 4, 9, 1, 3, 10, 8, 5, 14, 12], [3, 12, 1, 11, 4, 5, 13, 8, 6, 9, 15, 0, 7, 2, 10, 14], [15, 3, 8, 7, 13, 6, 1, 2, 11, 0, 4, 14, 5, 9, 12, 10], [5, 15, 8, 2, 6, 1, 13, 12, 4, 14, 10, 7, 11, 9, 3, 0], [3, 8, 2, 9, 7, 11, 6, 15, 14, 0, 13, 12, 5, 1, 4, 10], [10, 0, 7, 5, 6, 15, 13, 1, 4, 3, 8, 2, 12, 14, 9, 11], [8, 3, 5, 7, 10, 9, 4, 13, 2, 14, 12, 0, 11, 15, 1, 6], [7, 3, 13, 8, 14, 12, 6, 9, 1, 4, 11, 5, 2, 10, 0, 15]],
++    [[0, 15, 8, 4, 14, 2, 6, 11, 10, 3, 7, 13, 12, 9, 1, 5], [9, 13, 6, 5, 0, 15, 3, 10, 14, 4, 12, 11, 1, 2, 8, 7], [4, 14, 9, 1, 5, 10, 7, 2, 12, 0, 3, 8, 6, 13, 15, 11], [0, 12, 7, 10, 15, 3, 1, 14, 5, 6, 8, 2, 4, 13, 9, 11], [0, 11, 5, 13, 6, 2, 1, 4, 15, 14, 7, 8, 12, 10, 3, 9], [15, 6, 11, 8, 5, 1, 13, 14, 7, 10, 2, 3, 4, 12, 0, 9], [0, 1, 11, 5, 13, 14, 4, 15, 12, 6, 3, 7, 9, 8, 10, 2], [3, 11, 15, 14, 12, 10, 0, 5, 13, 8, 4, 1, 2, 7, 9, 6]],
++    [[14, 3, 1, 8, 0, 15, 2, 6, 9, 7, 11, 4, 10, 5, 12, 13], [4, 14, 11, 12, 9, 1, 2, 0, 8, 13, 15, 6, 5, 7, 10, 3], [4, 6, 2, 1, 7, 3, 15, 9, 8, 0, 11, 12, 5, 13, 10, 14], [10, 6, 3, 0, 9, 7, 11, 12, 15, 1, 13, 5, 4, 14, 8, 2], [1, 6, 14, 12, 4, 3, 2, 15, 8, 10, 9, 11, 7, 0, 13, 5], [15, 0, 1, 10, 3, 13, 7, 6, 9, 8, 2, 5, 12, 11, 14, 4], [6, 10, 7, 8, 5, 1, 14, 2, 0, 15, 3, 4, 13, 11, 9, 12], [0, 4, 9, 7, 14, 1, 12, 15, 5, 11, 10, 3, 2, 6, 8, 13]]
++  ],
++  "plan": [
++    {"byte": 0, "sample_index": 11, "output_bit": 11, "prediction_bit": 6, "score_x128": 32, "runner_x128": 20},
++    {"byte": 1, "sample_index": 1404, "output_bit": 28, "prediction_bit": 7, "score_x128": 64, "runner_x128": 22},
++    {"byte": 2, "sample_index": 982, "output_bit": 22, "prediction_bit": 0, "score_x128": 64, "runner_x128": 18},
++    {"byte": 3, "sample_index": 553, "output_bit": 9, "prediction_bit": 1, "score_x128": 64, "runner_x128": 24},
++    {"byte": 4, "sample_index": 455, "output_bit": 7, "prediction_bit": 1, "score_x128": 64, "runner_x128": 20},
++    {"byte": 5, "sample_index": 39, "output_bit": 7, "prediction_bit": 0, "score_x128": 64, "runner_x128": 22},
++    {"byte": 6, "sample_index": 1408, "output_bit": 0, "prediction_bit": 6, "score_x128": 64, "runner_x128": 22},
++    {"byte": 7, "sample_index": 1015, "output_bit": 23, "prediction_bit": 3, "score_x128": 64, "runner_x128": 26},
++    {"byte": 8, "sample_index": 907, "output_bit": 11, "prediction_bit": 0, "score_x128": 64, "runner_x128": 20},
++    {"byte": 9, "sample_index": 481, "output_bit": 1, "prediction_bit": 6, "score_x128": 64, "runner_x128": 22},
++    {"byte": 10, "sample_index": 74, "output_bit": 10, "prediction_bit": 5, "score_x128": 64, "runner_x128": 22},
++    {"byte": 11, "sample_index": 1464, "output_bit": 24, "prediction_bit": 2, "score_x128": 64, "runner_x128": 22},
++    {"byte": 12, "sample_index": 1360, "output_bit": 16, "prediction_bit": 1, "score_x128": 128, "runner_x128": 16},
++    {"byte": 13, "sample_index": 948, "output_bit": 20, "prediction_bit": 2, "score_x128": 32, "runner_x128": 20},
++    {"byte": 14, "sample_index": 525, "output_bit": 13, "prediction_bit": 2, "score_x128": 96, "runner_x128": 22},
++    {"byte": 15, "sample_index": 125, "output_bit": 29, "prediction_bit": 0, "score_x128": 64, "runner_x128": 18}
++  ],
++  "traces": [
++    {"plaintext_hex": "00000000000000000000000000000000", "trace_hex": "34cb"},
++    {"plaintext_hex": "000a141e28323c46505a646e78828c96", "trace_hex": "ae47"},
++    {"plaintext_hex": "ffffffffffffffffffffffffffffffff", "trace_hex": "2df9"}
++  ],
+   "aes_plaintext_hex": "00112233445566778899aabbccddeeff",
+   "aes_ciphertext_hex": "69c4e0d86a7b0430d8cdb78070b4c55a"
+ }
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+new file mode 100644
+index 0000000..2b63801
+--- /dev/null
++++ b/python/labkit/__init__.py
+@@ -0,0 +1 @@
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+new file mode 100644
+index 0000000..553d55c
+--- /dev/null
++++ b/python/labkit/helpers.py
+@@ -0,0 +1,100 @@
++"""Byte helpers for Crypto Lab adversaries written in Python.
++
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
++
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
++
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
++
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
++
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
++
++
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
++
++
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
++
++
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
++
++
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
++
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index f307d51..d2746ab 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,22 +1,41 @@
+-"""Home-practice model of the Glass Box DCA contract.
++"""The Glass Box Challenge game, to practise on your own computer.
+ 
+-The browser remains authoritative: it selects bits from the production
+-Chow-style table trace.  This module mirrors the wire schema, fresh-key rule,
+-chosen-plaintext budget, difference-of-means recovery and AES verification with
+-fresh eligible first-round channels.
++Each game does what the page does for the part of the white-box program that
++the trace looks at:
++
++* a fresh random AES-128 key, and fresh random encodings for the sixteen
++  first-round Type II tables (one random 32 x 32 GF(2) mixing bijection MB per
++  column, and a random 4-bit bijection on each of the 8 output nibbles of each
++  table), drawn with the operating system's crypto randomness (`secrets`);
++* the same choice of one table output bit per key byte: the bit, and the S-box
++  output bit to predict, for which the correct key byte beats every other guess
++  by the widest margin. The choice uses the key; a network where some key byte
++  has no such bit is drawn again, as on the page.
++
++`oracle.trace(plaintext)` returns those sixteen bits for one plaintext. The page
++reads the same bits from a run of its complete 2,032-table program; the rounds
++after the first do not change them. `finish` checks the answer as the page does:
++the exact key, and two fresh AES plaintext/ciphertext pairs.
++
++run_game.py keeps every game in its own Python process. Your program runs in a
++second process and reaches the game only through info() and trace().
+ """
+-from __future__ import annotations
+ 
+-from dataclasses import dataclass
+-from random import SystemRandom
++import secrets
+ 
+ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+ 
++EXERCISES = ("glass-box-dca-key-recovery",)
+ AES_KEY_BYTES = 16
+ TRACE_BUDGET = 256
++INFO_CALLS = 1
+ FULL_TRACE_SAMPLES = 16_256
+ RETAINED_SAMPLES = 16
+ VERIFICATION_PAIRS = 2
++MAX_DRAWS = 64
++# Each column of the first round records 14 words of 32 bits: four Type II
++# outputs, three XOR results, four Type III outputs and three XOR results.
++COLUMN_SAMPLES = 448
+ 
+ SBOX = bytes.fromhex(
+     "637c777bf26b6fc53001672bfed7ab76"
+@@ -36,90 +55,296 @@ SBOX = bytes.fromhex(
+     "e1f8981169d98e949b1e87e9ce5528df"
+     "8ca1890dbfe6426841992d0fb054bb16"
+ )
++# SHIFT_ROWS[m] is the plaintext byte that state position m = row + 4 * column reads.
++SHIFT_ROWS = tuple((m % 4) + 4 * (((m // 4) + (m % 4)) % 4) for m in range(16))
++MIX_COLUMNS = ((2, 3, 1, 1), (1, 2, 3, 1), (1, 1, 2, 3), (3, 1, 1, 2))
++
++# The page's messages, word for word.
++ENDED_MESSAGE = "This game has ended. Start a fresh game."
++INFO_TWICE_MESSAGE = "Call oracle.info() at most once."
++INFO_ARGUMENT_MESSAGE = "Call oracle.info() with no argument."
++OVER_BUDGET_MESSAGE = (
++    "Over budget: this game allows {budget} oracle calls, and your program made call number "
++    "{call} (oracle.trace). The game ends as an error, never a win."
++)
++TRACE_TYPE_MESSAGE = "oracle.trace(plaintext) needs bytes: 16 plaintext bytes, such as bytes([7]) * 16. It got {kind}."
++TRACE_LENGTH_MESSAGE = "Wrong length: oracle.trace(plaintext) must be exactly 16 bytes (1 block), but you sent {length}."
++RESULT_TYPE_MESSAGE = "recover(oracle) must return bytes: the 16 key bytes, such as bytes(key). It returned {kind}."
++RESULT_LENGTH_MESSAGE = "Wrong length: recover(oracle) result must be exactly 16 bytes (1 block), but you sent {length}."
++
++WON_TITLE = "AES-128 key recovered"
++LOST_TITLE = "Key not recovered"
++WON_DETAIL = "Your 16 bytes are the key of this game. They also encrypt two new random plaintexts exactly as the white-box program does. Traces used: {traces} of {budget}."
++WRONG_KEY_DETAIL = "Your 16 bytes are not the key of this game. Check the bytes one by one: byte i of your answer must be key byte i."
++WRONG_PAIRS_DETAIL = "Your 16 bytes did not encrypt the two test plaintexts as the white-box program does."
++NO_TARGET_DETAIL = "This game had no leaking table bit for some key byte, so no answer could win it."
++
++
++class GameError(Exception):
++    """A broken rule. The game ends as an error: it is never a win or a loss."""
++
++
++def _xtime(a):
++    a <<= 1
++    return (a ^ 0x11B) & 0xFF if a & 0x100 else a
++
++
++def _gmul(a, b):
++    product = 0
++    while b:
++        if b & 1:
++            product ^= a
++        a = _xtime(a)
++        b >>= 1
++    return product
+ 
+ 
+-def aes128_encrypt(key: bytes, plaintext: bytes) -> bytes:
+-    if len(key) != AES_KEY_BYTES:
+-        raise ValueError("AES-128 needs exactly 16 key bytes")
+-    if len(plaintext) != 16:
+-        raise ValueError("AES-128 needs exactly 16 plaintext bytes")
+-    encryptor = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+-    return encryptor.update(plaintext) + encryptor.finalize()
++def _mix_word(row, value):
++    """Chow's Ty_row: one S-box output byte spread over a MixColumns column (byte 0 lowest)."""
++    return sum(_gmul(MIX_COLUMNS[out][row], value) << (8 * out) for out in range(4))
+ 
+ 
+-@dataclass(frozen=True)
+-class TrialResult:
+-    won: bool
+-    exact: bool
+-    pair_matches: int
+-    traces_used: int
++def _apply32(rows, value):
++    """Multiply a 32-bit vector by a GF(2) matrix: output bit i is parity(rows[i] & value)."""
++    out = 0
++    for bit, row in enumerate(rows):
++        out |= ((row & value).bit_count() & 1) << bit
++    return out
+ 
+ 
+-class Oracle:
+-    def __init__(self, *, rng: SystemRandom | None = None) -> None:
+-        source = rng or SystemRandom()
+-        self._rng = source
+-        self._key = bytes(source.randrange(256) for _ in range(AES_KEY_BYTES))
+-        self._prediction_bits = bytes(source.randrange(8) for _ in range(AES_KEY_BYTES))
+-        self._flips = bytes(source.randrange(2) for _ in range(AES_KEY_BYTES))
++def _invertible32(rows):
++    rows = list(rows)
++    for column in range(32):
++        mask = 1 << column
++        pivot = next((index for index in range(column, 32) if rows[index] & mask), None)
++        if pivot is None:
++            return False
++        rows[column], rows[pivot] = rows[pivot], rows[column]
++        for index in range(32):
++            if index != column and rows[index] & mask:
++                rows[index] ^= rows[column]
++    return True
++
++
++def random_mixing_bijection():
++    """A uniformly random invertible 32 x 32 matrix over GF(2), by rejection."""
++    while True:
++        rows = [secrets.randbits(32) for _ in range(32)]
++        if _invertible32(rows):
++            return rows
++
++
++def random_nibble_encoding():
++    """A uniformly random bijection on 0..15 (Fisher-Yates)."""
++    table = list(range(16))
++    for index in range(15, 0, -1):
++        other = secrets.randbelow(index + 1)
++        table[index], table[other] = table[other], table[index]
++    return table
++
++
++def build_tables(key, mixing_rows, nibble_encodings):
++    """The sixteen first-round Type II tables, indexed by state position m = row + 4 * column.
++
++    Entry x of table m is enc_m(MB_column . Ty_row(S(x XOR key[SHIFT_ROWS[m]]))), where
++    enc_m applies nibble_encodings[m][n] to nibble n of the 32-bit word.
++    """
++    tables = []
++    for m in range(16):
++        column, row = m // 4, m % 4
++        key_byte = key[SHIFT_ROWS[m]]
++        encoding = nibble_encodings[m]
++        table = []
++        for x in range(256):
++            mixed = _apply32(mixing_rows[column], _mix_word(row, SBOX[x ^ key_byte]))
++            table.append(sum(encoding[n][(mixed >> (4 * n)) & 15] << (4 * n) for n in range(8)))
++        tables.append(table)
++    return tables
++
++
++# PREDICTED[b][g] has bit p set when bit b of S(p XOR g) is 1.
++PREDICTED = tuple(
++    tuple(sum(((SBOX[p ^ guess] >> bit) & 1) << p for p in range(256)) for guess in range(256))
++    for bit in range(8)
++)
++
++
++def select_plan(tables, key):
++    """For each key byte: (sample index, output bit, S-box bit), or None when one byte has no target.
++
++    The score of a guess is 128 x |mean of the leak bit where the predicted bit is 1 -
++    mean where it is 0| over all 256 plaintext bytes. The bit pair with the widest
++    margin between the correct key byte and the best wrong guess wins; the first such
++    pair in the order (output bit, S-box bit) wins a tie, as on the page.
++    """
++    plan = []
++    for byte in range(AES_KEY_BYTES):
++        m = SHIFT_ROWS.index(byte)
++        column, row = m // 4, m % 4
++        table = tables[m]
++        best = None
++        for output_bit in range(32):
++            leak = 0
++            for x in range(256):
++                leak |= ((table[x] >> output_bit) & 1) << x
++            total = leak.bit_count()
++            for prediction_bit in range(8):
++                scores = [abs(2 * (leak & predicted).bit_count() - total) for predicted in PREDICTED[prediction_bit]]
++                correct = scores[key[byte]]
++                scores[key[byte]] = -1
++                margin = correct - max(scores)
++                if best is None or margin > best[0]:
++                    best = (margin, output_bit, prediction_bit)
++        if best[0] < 1:
++            return None
++        plan.append((column * COLUMN_SAMPLES + row * 32 + best[1], best[1], best[2]))
++    return plan
++
++
++def aes128_encrypt(key, plaintext):
++    encryptor = Cipher(algorithms.AES(bytes(key)), modes.ECB()).encryptor()
++    return encryptor.update(bytes(plaintext)) + encryptor.finalize()
++
++
++def _kind(value):
++    """How the page names a value that is not bytes."""
++    if value is None:
++        return "nothing (None)"
++    if isinstance(value, bool):
++        return "True or False"
++    if isinstance(value, (int, float)):
++        return "a number"
++    if isinstance(value, str):
++        return "text"
++    if isinstance(value, list):
++        return "a list" if value else "an empty list or no argument"
++    if isinstance(value, dict):
++        return "a dict"
++    return f"a {type(value).__name__}"
++
++
++class Result:
++    __slots__ = ("won", "title", "detail", "record")
++
++    def __init__(self, won, title, detail, record):
++        self.won, self.title, self.detail, self.record = won, title, detail, record
++
++    def __bool__(self):
++        return self.won
++
++
++class DcaGame:
++    """One game. Its public methods are info, trace and finish; run_game.py offers your program info and trace."""
++
++    def __init__(self, key=None, tables=None, plan=None):
++        self._key = bytes(secrets.token_bytes(AES_KEY_BYTES) if key is None else key)
++        if len(self._key) != AES_KEY_BYTES:
++            raise ValueError("The Challenge key must be exactly 16 bytes.")
++        if tables is None:
++            for _ in range(MAX_DRAWS):
++                mixing_rows = [random_mixing_bijection() for _ in range(4)]
++                nibble_encodings = [[random_nibble_encoding() for _ in range(8)] for _ in range(16)]
++                tables = build_tables(self._key, mixing_rows, nibble_encodings)
++                plan = select_plan(tables, self._key)
++                if plan is not None:
++                    break
++            else:
++                raise RuntimeError("Could not sample a fresh encoding with sixteen declared first-order targets.")
++        elif plan is None:
++            plan = select_plan(tables, self._key)
++            if plan is None:
++                raise ValueError("These tables have no leaking bit for some key byte.")
++        self._tables = tables
++        self._plan = plan
+         self._info_calls = 0
+-        self._trace_calls = 0
+-
+-    @classmethod
+-    def from_fixture(cls, fixture: dict) -> "Oracle":
+-        oracle = cls.__new__(cls)
+-        oracle._rng = SystemRandom()
+-        oracle._key = bytes.fromhex(fixture["key_hex"])
+-        oracle._prediction_bits = bytes(fixture["prediction_bits"])
+-        oracle._flips = bytes(fixture["flips"])
+-        oracle._info_calls = 0
+-        oracle._trace_calls = 0
+-        return oracle
+-
+-    def info(self) -> dict:
++        self._traces_counted = 0
++        self._traces_used = 0
++        self._closed = False
++        self._failure = None
++
++    def _open(self):
++        if self._failure is not None or self._closed:
++            raise GameError(ENDED_MESSAGE)
++
++    def _fail(self, message):
++        self._failure = GameError(message)
++        raise self._failure
++
++    def info(self, argument=None):
++        """Free, once: the budget, the trace format, the chosen bits and the AES S-box."""
++        self._open()
+         self._info_calls += 1
+-        if self._info_calls > 1:
+-            raise RuntimeError("this game allows at most one public info call")
++        if self._info_calls > INFO_CALLS:
++            self._fail(INFO_TWICE_MESSAGE)
++        if argument is not None and argument != []:
++            self._fail(INFO_ARGUMENT_MESSAGE)
+         return {
+             "trace_budget": TRACE_BUDGET,
+             "plaintext_bytes": AES_KEY_BYTES,
+             "trace_bytes": RETAINED_SAMPLES // 8,
+             "full_samples_per_trace": FULL_TRACE_SAMPLES,
+             "retained_samples_per_trace": RETAINED_SAMPLES,
+-            "sample_indices": [byte * 32 + bit for byte, bit in enumerate(self._prediction_bits)],
+-            "prediction_bits": self._prediction_bits,
++            "sample_indices": [sample for sample, _, _ in self._plan],
++            "prediction_bits": bytes(bit for _, _, bit in self._plan),
+             "sbox": SBOX,
+         }
+ 
+-    def trace(self, plaintext: bytes) -> bytes:
+-        self._trace_calls += 1
+-        if self._trace_calls > TRACE_BUDGET:
+-            raise RuntimeError(f"this game allows at most {TRACE_BUDGET} trace calls")
++    def trace(self, plaintext):
++        """Counted: the 16 chosen bits for one 16-byte plaintext, packed into 2 bytes (bit i = key byte i)."""
++        self._open()
++        # As on the page: the call is counted first, then its argument is checked.
++        self._traces_counted += 1
++        if self._traces_counted > TRACE_BUDGET:
++            self._fail(OVER_BUDGET_MESSAGE.format(budget=TRACE_BUDGET, call=self._traces_counted))
+         if not isinstance(plaintext, bytes):
+-            raise TypeError("oracle.trace(plaintext) needs bytes")
++            self._fail(TRACE_TYPE_MESSAGE.format(kind=_kind(plaintext)))
+         if len(plaintext) != AES_KEY_BYTES:
+-            raise ValueError("oracle.trace(plaintext) needs exactly 16 bytes")
++            self._fail(TRACE_LENGTH_MESSAGE.format(length=len(plaintext)))
+         packed = bytearray(RETAINED_SAMPLES // 8)
+-        for index in range(AES_KEY_BYTES):
+-            value = (SBOX[plaintext[index] ^ self._key[index]] >> self._prediction_bits[index]) & 1
+-            value ^= self._flips[index]
+-            packed[index // 8] |= value << (index % 8)
++        for byte, (_, output_bit, _) in enumerate(self._plan):
++            bit = (self._tables[SHIFT_ROWS.index(byte)][plaintext[byte]] >> output_bit) & 1
++            packed[byte // 8] |= bit << (byte % 8)
++        self._traces_used += 1
+         return bytes(packed)
+ 
+-    def judge(self, returned: object) -> TrialResult:
+-        if not isinstance(returned, bytes):
+-            raise TypeError("recover(oracle) must return bytes")
+-        if len(returned) != AES_KEY_BYTES:
+-            raise ValueError("recover(oracle) must return exactly 16 bytes")
+-        exact = returned == self._key
++    def finish(self, answer):
++        """Check the returned key once. A wrong type or length is an error, not a loss."""
++        self._open()
++        if not isinstance(answer, bytes):
++            self._fail(RESULT_TYPE_MESSAGE.format(kind=_kind(answer)))
++        if len(answer) != AES_KEY_BYTES:
++            self._fail(RESULT_LENGTH_MESSAGE.format(length=len(answer)))
++        self._closed = True
++        exact = answer == self._key
+         pair_matches = 0
+         for _ in range(VERIFICATION_PAIRS):
+-            plaintext = bytes(self._rng.randrange(256) for _ in range(AES_KEY_BYTES))
+-            if aes128_encrypt(returned, plaintext) == aes128_encrypt(self._key, plaintext):
++            plaintext = secrets.token_bytes(AES_KEY_BYTES)
++            if aes128_encrypt(answer, plaintext) == aes128_encrypt(self._key, plaintext):
+                 pair_matches += 1
+-        return TrialResult(
+-            won=exact and pair_matches == VERIFICATION_PAIRS,
+-            exact=exact,
+-            pair_matches=pair_matches,
+-            traces_used=self._trace_calls,
+-        )
++        target_valid = self._plan is not None and len(self._plan) == AES_KEY_BYTES
++        won = exact and pair_matches == VERIFICATION_PAIRS and target_valid
++        if won:
++            title, detail = WON_TITLE, WON_DETAIL.format(traces=self._traces_used, budget=TRACE_BUDGET)
++        elif not exact:
++            title, detail = LOST_TITLE, WRONG_KEY_DETAIL
++        elif pair_matches != VERIFICATION_PAIRS:
++            title, detail = LOST_TITLE, WRONG_PAIRS_DETAIL
++        else:
++            title, detail = LOST_TITLE, NO_TARGET_DETAIL
++        record = {
++            "exact_key": exact,
++            "withheld_pairs_matching": pair_matches,
++            "target_margin_valid": target_valid,
++            "traces_used": self._traces_used,
++            "trace_budget": TRACE_BUDGET,
++        }
++        return Result(won, title, detail, record)
++
++
++def create_game(exercise=EXERCISES[0]):
++    if exercise not in EXERCISES:
++        raise ValueError(f"Unknown exercise {exercise!r}. This kit has: {', '.join(EXERCISES)}.")
++    return DcaGame()
++
++
++__all__ = ["EXERCISES", "create_game", "DcaGame", "GameError", "aes128_encrypt", "build_tables", "select_plan"]
+diff --git a/python/run_game.py b/python/run_game.py
+index bd92fb7..4dac82a 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,50 +1,417 @@
+ #!/usr/bin/env python3
+-from __future__ import annotations
++"""Play the Glass Box Challenge on your own computer and count the wins.
++
++    python3 run_game.py starters/recover.py
++    python3 run_game.py solutions/difference_of_means.py --trials 20
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with two methods, info and trace, and nothing else: the key and the
++tables stay in this process. Each game may take at most 4 seconds. The first
++broken rule ends the game and the whole batch, even when your program catches
++the error, and it is never counted as a loss.
++"""
+ 
+ import argparse
+-import importlib.util
++import json
++import math
++import os
++import queue
++import subprocess
++import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from oracle import Oracle
+-
+-
+-def _load_recover(path: Path):
+-    spec = importlib.util.spec_from_file_location("student_solution", path)
+-    if spec is None or spec.loader is None:
+-        raise RuntimeError(f"could not load {path}")
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    recover = getattr(module, "recover", None)
+-    if not callable(recover):
+-        raise TypeError("solution must define callable recover(oracle)")
+-    return recover
+-
+-
+-def main() -> int:
+-    parser = argparse.ArgumentParser(description="Run the Glass Box DCA recovery game")
+-    parser.add_argument(
+-        "solution", nargs="?", type=Path,
+-        default=Path(__file__).parent / "solutions" / "difference_of_means.py",
+-    )
+-    parser.add_argument("--trials", type=int, default=10)
+-    args = parser.parse_args()
+-    if args.trials < 1 or args.trials > 100:
+-        parser.error("--trials must be from 1 through 100")
+-
+-    recover = _load_recover(args.solution.resolve())
+-    wins = 0
+-    for index in range(args.trials):
+-        oracle = Oracle()
+-        result = oracle.judge(recover(oracle))
+-        wins += int(result.won)
+-        print(
+-            f"trial {index + 1}: {'RECOVERED' if result.won else 'REJECTED'} "
+-            f"(exact={result.exact}, withheld_pairs={result.pair_matches}/2, "
+-            f"traces={result.traces_used}/256)"
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 10_000
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")  # as on the page
++METHODS = ("info", "trace")  # every public method of the game except finish
++BYTES_TAG = "__bytes__"
++INVALID_MESSAGE = "The Python runner sent an invalid oracle request."
++ENDED_MESSAGE = "Your program ended its Python process. Return the 16 key bytes instead."
++
++
++class GameStopped(Exception):
++    """A broken rule: the game ends as an error, the batch stops, and nothing is scored."""
++
++
++def decode(value):
++    """A JSON value back into Python values; {"__bytes__": hex} becomes bytes."""
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {BYTES_TAG} and isinstance(value[BYTES_TAG], str):
++            return bytes.fromhex(value[BYTES_TAG])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++def wire(value):
++    """The game's reply as JSON values; bytes travel as {"__bytes__": hex}."""
++    if isinstance(value, (bytes, bytearray)):
++        return {BYTES_TAG: bytes(value).hex()}
++    if isinstance(value, (list, tuple)):
++        return [wire(item) for item in value]
++    if isinstance(value, dict):
++        return {key: wire(item) for key, item in value.items()}
++    return value
++
++
++# --- the separate process that runs your program ---------------------------
++# It never holds a game. Each oracle call is one JSON line to this file's other
++# process, which keeps the game, its key and its budget, and one JSON line back.
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    sys.path.insert(0, str(HERE))
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex, the page's size limits."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, bool):
++            return value
++        if isinstance(value, str):
++            if len(value) > 16_384:
++                raise StudentError("Wire string exceeds the length limit.")
++            return str.__str__(value)
++        if isinstance(value, int):
++            number = int.__int__(value)
++            if abs(number) > safe_int:
++                raise StudentError(f"The number {number} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return number
++        if isinstance(value, float):
++            number = float.__float__(value)
++            if number != number or number in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return number
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            data = bytes(memoryview(value))
++            if len(data) > 16_384:
++                raise StudentError("Wire byte array exceeds the length limit.")
++            return {BYTES_TAG: data.hex()}
++        if isinstance(value, (list, tuple)):
++            items = list(list.__iter__(value)) if isinstance(value, list) else list(tuple.__iter__(value))
++            if len(items) > 4_096:
++                raise StudentError("Wire array exceeds the length limit.")
++            return [encode(item, depth + 1) for item in items]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in dict.items(value):
++                if not isinstance(key, str) or key == BYTES_TAG:
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str.__str__(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            if inspect.iscoroutine(value):
++                value.close()
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    compiled = {}
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def call(name, arguments):
++            # The first broken rule ends the game, even when your program catches the error.
++            if failures:
++                raise failures[0]
++            try:
++                # As on the page: one argument arrives as itself, several (or none) as a list.
++                argument = arguments[0] if len(arguments) == 1 else list(arguments)
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++                if reply.get("type") != "reply":
++                    raise SystemExit(0)
++                return decode(reply["value"])
++            except BaseException as error:
++                failures.append(error)
++                raise
++
++        def call_later(name, arguments):
++            # As on the page, the call counts as started when it is made, and as
++            # finished only when the program awaits it.
++            async def complete():
++                try:
++                    return call(name, arguments)
++                finally:
++                    pending.discard(awaitable)
++
++            awaitable = complete()
++            pending.add(awaitable)
++            return awaitable
++
++        offered = ", ".join(METHODS)
++
++        class Oracle:
++            """Your view of the game: info and trace, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                raise AttributeError(f"The oracle has no method {name!r}. This game offers: {offered}.")
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {offered}>"
++
++        def method(name, asynchronous):
++            def run(self, *arguments):
++                return call_later(name, arguments) if asynchronous else call(name, arguments)
++
++            run.__name__ = name
++            return run
++
++        try:
++            if source not in compiled:
++                compiled[source] = compile(source, filename, "exec")
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compiled[source], namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define def recover(oracle) -> bytes: at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            kind = type("Oracle", (Oracle,), {"__slots__": (), **{name: method(name, asynchronous) for name in METHODS}})
++            oracle = kind()
++            namespace["oracle"] = oracle
++            answer = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.iscoroutine(answer):  # a program that starts with "async def"
++                answer = asyncio.run(answer)
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle call before returning your answer.")
++            if answer is None:
++                raise StudentError(
++                    "recover(oracle) finished without returning anything. End it with return, such as "
++                    "return bytes(key). Check that every path through your code reaches a return."
++                )
++            return {"type": "done", "ok": True, "result": encode(answer)}
++        except SystemExit:
++            return {"type": "done", "ok": False, "message": "Your program called exit(). Return the 16 key bytes instead."}
++        except BaseException as error:  # an exception in your program ends the game
++            if not isinstance(error, StudentError):
++                traceback.print_exception(type(error), error, error.__traceback__)
++            return {"type": "done", "ok": False, "message": describe(error) or type(error).__name__}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# --- this process: it holds every game ---------------------------------------
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT, output=None):
++        """`output` receives what the program prints (default: this terminal's stderr)."""
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=output, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
+         )
+-    print(f"successes: {wins}/{args.trials}")
+-    return 0 if wins == args.trials else 1
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start.").get("type") != "ready":
++            self._stop("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _stop(self, message):
++        self.close()
++        raise GameStopped(message)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self._stop(late)
++        if line is None:
++            self._stop(ENDED_MESSAGE)
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self._stop(INVALID_MESSAGE)
++        if not isinstance(message, dict):
++            self._stop(INVALID_MESSAGE)
++        return message
++
++    def _send(self, message):
++        try:
++            self.process.stdin.write(json.dumps(message) + "\n")
++            self.process.stdin.flush()
++        except (BrokenPipeError, OSError, ValueError):
++            self._stop(ENDED_MESSAGE)
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Result."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Student code exceeded its {self.time_limit * 1000:.0f} ms time limit. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            kind = message.get("type")
++            if kind == "query":
++                name = message.get("method")
++                if name not in METHODS:
++                    self._stop(INVALID_MESSAGE)
++                try:
++                    reply = getattr(game, name)(decode(message.get("argument")))
++                except Exception as error:  # the game is over at its first refusal
++                    self._stop(str(error))
++                self._send({"type": "reply", "value": wire(reply)})
++            elif kind == "done":
++                if not message.get("ok"):
++                    self._stop(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self._stop(str(error))
++            else:
++                self._stop(INVALID_MESSAGE)
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
++    z = 1.959963984540054
++    rate = wins / trials
++    scale = 1 + z * z / trials
++    center = (rate + z * z / (2 * trials)) / scale
++    radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
++    return max(0.0, center - radius), min(1.0, center + radius)
++
++
++def summary(results):
++    """The page's numbers for one complete batch, as lines of text."""
++    trials = len(results)
++    wins = sum(bool(result.won) for result in results)
++    low, high = wilson(wins, trials)
++    return [
++        f"{wins}/{trials} keys recovered, success rate {100 * wins / trials:.2f}%",
++        f"Wilson 95% interval for the success rate: {100 * low:.2f}% to {100 * high:.2f}%",
++        "Every game used a new random AES key and new random table encodings.",
++    ]
++
++
++def main(argv=None):
++    sys.path.insert(0, str(HERE))
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, help="the Python file with def recover(oracle) -> bytes:")
++    parser.add_argument("--trials", type=int, default=10, help="how many fresh games to play (default 10)")
++    args = parser.parse_args(argv)
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = args.program.read_text(encoding="utf-8")
++
++    results = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                result = runner.play(lab.create_game())
++                results.append(result)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if result.won else 'loss'}  {result.title}. {result.detail}")
++    except GameStopped as stop:
++        print(f"game {len(results) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(results)} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    for line in summary(results):
++        print(line)
++    return 0
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/difference_of_means.py b/python/solutions/difference_of_means.py
+index dc75f47..0f7ee97 100644
+--- a/python/solutions/difference_of_means.py
++++ b/python/solutions/difference_of_means.py
+@@ -1,9 +1,13 @@
+ def _selected_bit(trace: bytes, byte_index: int) -> int:
++    # The two trace bytes hold 16 bits; bit i belongs to key byte i.
+     return (trace[byte_index // 8] >> (byte_index % 8)) & 1
+ 
+ 
+ def recover(oracle) -> bytes:
+     info = oracle.info()
++
++    # Plaintext number v has the byte v in all 16 positions. So 256 traces show
++    # every key byte's table with every possible input byte, once each.
+     traces = [
+         oracle.trace(bytes([value]) * info["plaintext_bytes"])
+         for value in range(info["trace_budget"])
+@@ -15,6 +19,11 @@ def recover(oracle) -> bytes:
+         best_guess = 0
+         best_score = -1.0
+         for guess in range(256):
++            # Split the 256 plaintext bytes into two groups by the predicted bit
++            # of S(plaintext XOR guess). For the right guess this split matches
++            # a value the program really computes, so the observed bit has a
++            # different average in the two groups. For a wrong guess the split
++            # is almost random and the two averages are closer.
+             zero_sum = one_sum = zero_count = one_count = 0
+             for plaintext in range(256):
+                 predicted = (info["sbox"][plaintext ^ guess] >> prediction_bit) & 1
+@@ -24,6 +33,7 @@ def recover(oracle) -> bytes:
+                 else:
+                     zero_sum += observed[plaintext]
+                     zero_count += 1
++            # abs(): the encodings can turn the predicted bit upside down.
+             score = abs(one_sum / one_count - zero_sum / zero_count)
+             if score > best_score:
+                 best_guess = guess
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index f505b18..03f009d 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,4 +1,19 @@
+ def recover(oracle) -> bytes:
++    # info() is free, but you may call it only once. It returns a dict:
++    #   info["trace_budget"]     256: how many times you may call oracle.trace
++    #   info["prediction_bits"]  16 bytes: for key byte i, which bit (0 to 7) of
++    #                            the S-box output to predict
++    #   info["sbox"]             the AES S-box as 256 bytes: info["sbox"][x] is S(x)
++    #   info["sample_indices"]   which bits of the full trace the game keeps (you
++    #                            do not need these numbers for the attack)
+     info = oracle.info()
+-    # TODO: collect the chosen-plaintext sweep and score all 256 key-byte guesses.
+-    return bytes(info["plaintext_bytes"])
++    print("S-box bits to predict:", list(info["prediction_bits"]))
++
++    # oracle.trace(plaintext) takes exactly 16 bytes and returns 2 bytes = 16 bits.
++    # Bit i belongs to key byte i: (trace[i // 8] >> (i % 8)) & 1.
++    trace = oracle.trace(bytes(16))
++    print("trace of 16 zero bytes:", trace.hex())
++
++    # TODO: choose up to 256 plaintexts, collect their traces, and find each key
++    # byte from its bits. Return the 16 key bytes in order, as bytes.
++    return bytes(16)
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index dcea094..f7dd932 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -1,86 +1,314 @@
+-from __future__ import annotations
++"""Tests for the Glass Box take-home kit: the game, its rules, and the runner's separate process."""
+ 
+-import importlib.util
++import contextlib
++import io
+ import json
++import subprocess
+ import sys
++import tempfile
+ import unittest
+ from pathlib import Path
++from unittest import mock
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
++import oracle  # noqa: E402
++import run_game  # noqa: E402
+ from oracle import (  # noqa: E402
+-    AES_KEY_BYTES, FULL_TRACE_SAMPLES, RETAINED_SAMPLES, TRACE_BUDGET,
+-    Oracle, aes128_encrypt,
++    AES_KEY_BYTES, FULL_TRACE_SAMPLES, RETAINED_SAMPLES, SBOX, TRACE_BUDGET, VERIFICATION_PAIRS,
++    DcaGame, GameError, aes128_encrypt, build_tables, select_plan,
+ )
+ 
++FIXTURE = json.loads((ROOT / "fixtures" / "capture.json").read_text(encoding="utf-8"))
++SOLUTION = (ROOT / "solutions" / "difference_of_means.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters" / "recover.py").read_text(encoding="utf-8")
++# The key idea removed: predict a bit of p XOR g instead of a bit of S(p XOR g).
++CONTROL = SOLUTION.replace('info["sbox"][plaintext ^ guess]', "(plaintext ^ guess)")
++# A program that works only if the trace bit is exactly an S-box bit, as in a leak with no encodings.
++PERFECT_LEAK_ONLY = '''
++def recover(oracle) -> bytes:
++    info = oracle.info()
++    traces = [oracle.trace(bytes([v]) * 16) for v in range(256)]
++    key = bytearray(16)
++    for i, bit in enumerate(info["prediction_bits"]):
++        seen = [(t[i // 8] >> (i % 8)) & 1 for t in traces]
++        for g in range(256):
++            want = [(info["sbox"][p ^ g] >> bit) & 1 for p in range(256)]
++            if seen == want or seen == [1 - w for w in want]:
++                key[i] = g
++                break
++    return bytes(key)
++'''
+ 
+-def _load_solution():
+-    path = ROOT / "solutions" / "difference_of_means.py"
+-    spec = importlib.util.spec_from_file_location("glass_box_solution", path)
+-    assert spec is not None and spec.loader is not None
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    return module
+ 
++def fixture_game():
++    key = bytes.fromhex(FIXTURE["key_hex"])
++    return DcaGame(key=key, tables=build_tables(key, FIXTURE["mixing_rows"], FIXTURE["nibble_encodings"]))
+ 
+-class GlassBoxKitTests(unittest.TestCase):
+-    @classmethod
+-    def setUpClass(cls) -> None:
+-        cls.fixture = json.loads((ROOT / "fixtures" / "capture.json").read_text())
+-        cls.solution = _load_solution()
+ 
+-    def test_contract_constants(self) -> None:
+-        self.assertEqual((AES_KEY_BYTES, TRACE_BUDGET), (16, 256))
++def play(source, games=1, time_limit=run_game.TIME_LIMIT):
++    """Play fresh games through the separate process; return the results."""
++    with run_game.Runner(source, time_limit=time_limit, output=subprocess.DEVNULL) as runner:
++        return [runner.play(oracle.create_game()) for _ in range(games)]
++
++
++def stopped(source, game=None):
++    """The message with which the runner stops this program's game."""
++    with run_game.Runner(source, output=subprocess.DEVNULL) as runner:
++        with self_raises(run_game.GameStopped) as caught:
++            runner.play(game or fixture_game())
++    return str(caught.exception)
++
++
++@contextlib.contextmanager
++def self_raises(kind):
++    class Box:
++        exception = None
++    box = Box()
++    try:
++        yield box
++    except kind as error:
++        box.exception = error
++    else:
++        raise AssertionError(f"{kind.__name__} was not raised")
++
++
++class ContractTests(unittest.TestCase):
++    def test_contract_constants(self):
++        self.assertEqual((AES_KEY_BYTES, TRACE_BUDGET, VERIFICATION_PAIRS), (16, 256, 2))
+         self.assertEqual((FULL_TRACE_SAMPLES, RETAINED_SAMPLES), (16_256, 16))
++        self.assertEqual(oracle.EXERCISES, ("glass-box-dca-key-recovery",))
++        self.assertEqual(run_game.METHODS, ("info", "trace"))
+ 
+-    def test_aes_known_answer_is_independent_of_recovery(self) -> None:
+-        f = self.fixture
++    def test_fixture_plan_traces_and_aes(self):
++        key = bytes.fromhex(FIXTURE["key_hex"])
++        tables = build_tables(key, FIXTURE["mixing_rows"], FIXTURE["nibble_encodings"])
++        plan = select_plan(tables, key)
++        self.assertEqual(plan, [(p["sample_index"], p["output_bit"], p["prediction_bit"]) for p in FIXTURE["plan"]])
++        game = DcaGame(key=key, tables=tables)
++        info = game.info([])
++        self.assertEqual(info["sample_indices"], [p["sample_index"] for p in FIXTURE["plan"]])
++        self.assertEqual(list(info["prediction_bits"]), [p["prediction_bit"] for p in FIXTURE["plan"]])
++        for case in FIXTURE["traces"]:
++            self.assertEqual(game.trace(bytes.fromhex(case["plaintext_hex"])).hex(), case["trace_hex"])
+         self.assertEqual(
+-            aes128_encrypt(bytes.fromhex(f["key_hex"]), bytes.fromhex(f["aes_plaintext_hex"])).hex(),
+-            f["aes_ciphertext_hex"],
++            aes128_encrypt(key, bytes.fromhex(FIXTURE["aes_plaintext_hex"])).hex(), FIXTURE["aes_ciphertext_hex"]
+         )
+ 
+-    def test_fixture_trace_and_known_solution(self) -> None:
+-        oracle = Oracle.from_fixture(self.fixture)
+-        info = oracle.info()
+-        self.assertEqual(info["trace_budget"], 256)
+-        self.assertEqual(oracle.trace(bytes(16)).hex(), self.fixture["zero_trace_hex"])
++    def test_info_discloses_exactly_the_public_values(self):
++        game = fixture_game()
++        info = game.info([])
++        self.assertEqual(sorted(info), [
++            "full_samples_per_trace", "plaintext_bytes", "prediction_bits", "retained_samples_per_trace",
++            "sample_indices", "sbox", "trace_budget", "trace_bytes",
++        ])
++        self.assertEqual(info["sbox"], SBOX)
++        self.assertEqual((info["trace_budget"], info["plaintext_bytes"], info["trace_bytes"]), (256, 16, 2))
++        self.assertNotIn(bytes.fromhex(FIXTURE["key_hex"]).hex(), json.dumps(run_game.wire(info)))
++
++    def test_fresh_key_and_encodings_per_game(self):
++        first, second = oracle.create_game(), oracle.create_game()
++        self.assertNotEqual(first._key, second._key)
++        self.assertNotEqual(first._tables, second._tables)
++        with mock.patch("secrets.token_bytes", return_value=bytes(16)):
++            fixed = oracle.create_game()
++        self.assertEqual(fixed._key, bytes(16))  # the key really comes from secrets.token_bytes
++        with self.assertRaisesRegex(ValueError, "Unknown exercise"):
++            oracle.create_game("another")
++
+ 
+-        oracle = Oracle.from_fixture(self.fixture)
+-        answer = self.solution.recover(oracle)
+-        self.assertEqual(answer.hex(), self.fixture["key_hex"])
+-        result = oracle.judge(answer)
++class WinRuleTests(unittest.TestCase):
++    def test_exact_key_wins_and_records(self):
++        game = fixture_game()
++        result = game.finish(bytes.fromhex(FIXTURE["key_hex"]))
+         self.assertTrue(result.won)
+-        self.assertEqual((result.pair_matches, result.traces_used), (2, 256))
+-
+-    def test_known_solution_recovers_fresh_games(self) -> None:
+-        for _ in range(5):
+-            oracle = Oracle()
+-            self.assertTrue(oracle.judge(self.solution.recover(oracle)).won)
+-
+-    def test_wrong_types_lengths_and_budgets_fail_closed(self) -> None:
+-        oracle = Oracle.from_fixture(self.fixture)
+-        with self.assertRaisesRegex(TypeError, "must return bytes"):
+-            oracle.judge(list(bytes(16)))
+-        with self.assertRaisesRegex(ValueError, "exactly 16 bytes"):
+-            oracle.judge(bytes(15))
+-        oracle.info()
+-        with self.assertRaisesRegex(RuntimeError, "at most one"):
+-            oracle.info()
++        self.assertEqual(result.title, "AES-128 key recovered")
++        self.assertEqual(result.record, {
++            "exact_key": True, "withheld_pairs_matching": 2, "target_margin_valid": True,
++            "traces_used": 0, "trace_budget": 256,
++        })
++
++    def test_one_wrong_byte_loses(self):
++        key = bytearray.fromhex(FIXTURE["key_hex"])
++        key[7] ^= 1
++        result = fixture_game().finish(bytes(key))
++        self.assertFalse(result.won)
++        self.assertEqual((result.record["exact_key"], result.title), (False, "Key not recovered"))
++        self.assertEqual(result.detail, oracle.WRONG_KEY_DETAIL)
++
++    def test_withheld_pairs_are_required(self):
++        # aes128_encrypt(answer, p) == aes128_encrypt(key, p) for pair 1 (b"a" != b"b") and pair 2 (b"c" == b"c").
++        with mock.patch.object(oracle, "aes128_encrypt", side_effect=[b"a", b"b", b"c", b"c"]):
++            result = fixture_game().finish(bytes.fromhex(FIXTURE["key_hex"]))
++        self.assertFalse(result.won)
++        self.assertEqual(result.record["withheld_pairs_matching"], 1)
++        self.assertEqual(result.detail, oracle.WRONG_PAIRS_DETAIL)
++
++    def test_declared_targets_are_required(self):
++        game = fixture_game()
++        game._plan = game._plan[:15]
++        result = game.finish(bytes.fromhex(FIXTURE["key_hex"]))
++        self.assertFalse(result.won)
++        self.assertEqual(result.detail, oracle.NO_TARGET_DETAIL)
++
+ 
+-        oracle = Oracle.from_fixture(self.fixture)
++class RuleTests(unittest.TestCase):
++    def assertRefused(self, call, message):
++        with self.assertRaises(GameError) as caught:
++            call()
++        self.assertEqual(str(caught.exception), message)
++
++    def test_info_once_and_without_argument(self):
++        game = fixture_game()
++        game.info(None)
++        self.assertRefused(lambda: game.info([]), "Call oracle.info() at most once.")
++        self.assertRefused(lambda: fixture_game().info(0), "Call oracle.info() with no argument.")
++
++    def test_trace_needs_sixteen_bytes(self):
++        lists = "oracle.trace(plaintext) needs bytes: 16 plaintext bytes, such as bytes([7]) * 16. It got a list."
++        self.assertRefused(lambda: fixture_game().trace([0] * 16), lists)
++        self.assertRefused(lambda: fixture_game().trace("00" * 16), lists.replace("a list", "text"))
++        self.assertRefused(lambda: fixture_game().trace([]), lists.replace("a list", "an empty list or no argument"))
++        self.assertRefused(
++            lambda: fixture_game().trace(bytes(15)),
++            "Wrong length: oracle.trace(plaintext) must be exactly 16 bytes (1 block), but you sent 15.",
++        )
++
++    def test_budget_is_256_and_a_broken_rule_is_final(self):
++        game = fixture_game()
+         for _ in range(TRACE_BUDGET):
+-            oracle.trace(bytes(16))
+-        with self.assertRaisesRegex(RuntimeError, "at most 256"):
+-            oracle.trace(bytes(16))
++            game.trace(bytes(16))
++        self.assertRefused(lambda: game.trace(bytes(16)), oracle.OVER_BUDGET_MESSAGE.format(budget=256, call=257))
++        self.assertRefused(lambda: game.trace(bytes(16)), oracle.ENDED_MESSAGE)
++        self.assertRefused(lambda: game.finish(bytes(16)), oracle.ENDED_MESSAGE)
++
++    def test_bad_call_still_counts(self):
++        game = fixture_game()
++        for _ in range(TRACE_BUDGET - 1):
++            game.trace(bytes(16))
++        with self.assertRaises(GameError):
++            game.trace(bytes(15))  # call number 256, refused for its length
++        self.assertEqual(game._traces_counted, 256)
++
++    def test_answer_must_be_sixteen_bytes(self):
++        message = "recover(oracle) must return bytes: the 16 key bytes, such as bytes(key). It returned {}."
++        for answer, kind in (([0] * 16, "a list"), ("00" * 16, "text"), (7, "a number"), (True, "True or False"), ({}, "a dict")):
++            self.assertRefused(lambda: fixture_game().finish(answer), message.format(kind))
++        self.assertRefused(
++            lambda: fixture_game().finish(bytes(17)),
++            "Wrong length: recover(oracle) result must be exactly 16 bytes (1 block), but you sent 17.",
++        )
++
+ 
+-    def test_fixed_control_is_rejected(self) -> None:
+-        oracle = Oracle.from_fixture(self.fixture)
+-        result = oracle.judge(bytes([0x42] * AES_KEY_BYTES))
++class ProgramTests(unittest.TestCase):
++    def test_solution_wins_and_control_and_starter_lose(self):
++        for result in play(SOLUTION, games=2):
++            self.assertTrue(result.won)
++            self.assertEqual(result.record["traces_used"], 256)
++        self.assertNotEqual(CONTROL, SOLUTION)
++        for source in (CONTROL, STARTER, PERFECT_LEAK_ONLY):
++            result = play(source)[0]
++            self.assertFalse(result.won)
++            self.assertFalse(result.record["exact_key"])
++
++    @unittest.skipUnless((ROOT.parent / "src" / "student-challenge.ts").exists(), "only in the lab's repository")
++    def test_page_and_kit_programs_are_the_same_files(self):
++        # The page imports these two files with ?raw, so this is the text students see there.
++        page = (ROOT.parent / "src" / "student-challenge.ts").read_text(encoding="utf-8")
++        self.assertIn("../python/starters/recover.py?raw", page)
++        self.assertIn("../python/solutions/difference_of_means.py?raw", page)
++
++    def test_program_reaches_only_info_and_trace(self):
++        cheats = {
++            "the key": "def recover(oracle):\n    return oracle._key\n",
++            "the game": "def recover(oracle):\n    return oracle.trace.__self__._key\n",
++            "set budget": "def recover(oracle):\n    oracle._traces_counted = 0\n    return bytes(16)\n",
++        }
++        for name, source in cheats.items():
++            with self.subTest(name):
++                message = stopped(source)
++                self.assertTrue("has no method" in message or "read-only" in message, message)
++        # A program can make its own game, or patch secrets, in its own process: neither is this game.
++        own_game = "import oracle as lab\ndef recover(oracle):\n    return lab.create_game()._key\n"
++        patched = "import secrets\nsecrets.token_bytes = lambda n: bytes(n)\ndef recover(oracle):\n    return bytes(16)\n"
++        for source in (own_game, patched):
++            self.assertFalse(play(source)[0].won)
++
++    def test_no_game_object_in_the_program_process(self):
++        source = '''
++import gc
++def recover(oracle):
++    found = 0
++    for item in gc.get_objects():
++        if type(item).__name__ == "DcaGame":
++            found += 1
++        elif isinstance(item, dict) and isinstance(item.get("_key"), bytes) and isinstance(item.get("_tables"), list):
++            found += 1
++    return bytes([found]) * 16
++'''
++        with run_game.Runner(source, output=subprocess.DEVNULL) as runner:
++            game = fixture_game()
++            result = runner.play(game)
+         self.assertFalse(result.won)
+-        self.assertFalse(result.exact)
+-        self.assertLess(result.pair_matches, 2)
++        # The same search finds a game made in its own process, so it can fail.
++        namespace = {}
++        exec(source, namespace)
++        local = fixture_game()
++        self.assertGreaterEqual(namespace["recover"](None)[0], 1)
++        del local
++
++    def test_first_broken_rule_ends_the_game_even_when_caught(self):
++        source = '''
++def recover(oracle):
++    oracle.info()
++    try:
++        oracle.info()
++    except Exception:
++        pass
++    return bytes(16)
++'''
++        self.assertEqual(stopped(source), "Call oracle.info() at most once.")
++        source = '''
++def recover(oracle):
++    for v in range(300):
++        try:
++            oracle.trace(bytes([v % 256]) * 16)
++        except Exception:
++            break
++    return bytes(16)
++'''
++        self.assertIn("Over budget: this game allows 256 oracle calls", stopped(source))
++
++    def test_wrong_answers_and_errors_stop_the_batch(self):
++        self.assertIn("It returned a list.", stopped("def recover(oracle):\n    return list(bytes(16))\n"))
++        self.assertIn("It got a list.", stopped("def recover(oracle):\n    oracle.trace([0] * 16)\n    return bytes(16)\n"))
++        self.assertIn("finished without returning anything", stopped("def recover(oracle):\n    oracle.info()\n"))
++        self.assertIn("RuntimeError: student marker", stopped("def recover(oracle):\n    raise RuntimeError('student marker')\n"))
++        self.assertIn("called exit()", stopped("def recover(oracle):\n    raise SystemExit\n"))
++
++    def test_time_limit(self):
++        with run_game.Runner("def recover(oracle):\n    while True:\n        pass\n", time_limit=0.5, output=subprocess.DEVNULL) as runner:
++            with self.assertRaisesRegex(run_game.GameStopped, "exceeded its 500 ms time limit"):
++                runner.play(fixture_game())
++
++    def test_run_game_as_a_command(self):
++        with tempfile.TemporaryDirectory() as folder:
++            program = Path(folder) / "attack.py"
++            program.write_text(SOLUTION, encoding="utf-8")
++            done = subprocess.run(
++                [sys.executable, str(ROOT / "run_game.py"), str(program), "--trials", "2"],
++                capture_output=True, text=True, timeout=300,
++            )
++            self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
++            self.assertIn("2/2 keys recovered, success rate 100.00%", done.stdout)
++            program.write_text("def recover(oracle):\n    return [0] * 16\n", encoding="utf-8")
++            done = subprocess.run(
++                [sys.executable, str(ROOT / "run_game.py"), str(program), "--trials", "2"],
++                capture_output=True, text=True, timeout=300,
++            )
++            self.assertEqual(done.returncode, 1)
++            self.assertIn("game 1 stopped: recover(oracle) must return bytes", done.stdout)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/scripts/check-challenge-mutations.mjs b/scripts/check-challenge-mutations.mjs
+index 66e2715..bd241df 100644
+--- a/scripts/check-challenge-mutations.mjs
++++ b/scripts/check-challenge-mutations.mjs
+@@ -26,6 +26,13 @@ const contractOwner = 'pins the 256-trace budget, fresh encodings and exact 16-b
+ const evidenceOwner = 'checks exact equality and two withheld AES pairs independently';
+ const recoveryOwner = 'accepts difference-of-means recovery and rejects a fixed control';
+ const schemaOwner = 'enforces the info and trace budgets with strict call schemas';
++const fixtureOwner = 'reproduces the independent first-round fixture with the lab\'s own table functions';
++const disclosureOwner = 'info() discloses exactly the budget, the chosen bits and the S-box, never the key';
++const freshnessOwner = 'draws a fresh key and fresh encodings for every game';
++const tableBitOwner = 'each trace bit is the chosen output bit of that key byte\'s first-round Type II table';
++const typeOwner = 'refuses lists, text and None as plaintext or answer, as the kit does';
++const infoOwner = 'allows one info() call with no argument and names a second call';
++const explanationOwner = 'explains every outcome in the words the kit prints';
+ 
+ const mutations = [
+   ['trace budget reduced', 'export const TRACE_BUDGET = 256;', 'export const TRACE_BUDGET = 255;', contractOwner],
+@@ -94,10 +101,76 @@ const mutations = [
+   ],
+   [
+     'short result accepted',
+-    "readBytes(raw, 'recover(oracle) result', { exact: AES_KEY_BYTES })",
+-    "readBytes(raw, 'recover(oracle) result', { min: 1, max: AES_KEY_BYTES })",
++    "'recover(oracle) result', { exact: AES_KEY_BYTES });",
++    "'recover(oracle) result', { min: 1, max: AES_KEY_BYTES });",
+     contractOwner,
+   ],
++  [
++    'fixed key instead of a fresh one',
++    'const key = options.key?.slice() ?? systemRng().bytes(AES_KEY_BYTES);',
++    'const key = options.key?.slice() ?? new Uint8Array(AES_KEY_BYTES);',
++    freshnessOwner,
++  ],
++  [
++    'encodings from a fixed seed',
++    '      ? systemRng()\n      : seededRng(`${options.encodingSeed}:eligible:${attempt}`);',
++    '      ? seededRng(`fixed:${attempt}`)\n      : seededRng(`${options.encodingSeed}:eligible:${attempt}`);',
++    freshnessOwner,
++  ],
++  [
++    'info discloses the key',
++    '    sbox: SBOX.slice(),',
++    '    sbox: Uint8Array.from([...SBOX, ...key]),',
++    disclosureOwner,
++  ],
++  [
++    'info names the wrong S-box bits',
++    '    prediction_bits: plan.predictionBits.slice(),',
++    '    prediction_bits: plan.predictionBits.map((bit) => (bit + 1) & 7),',
++    disclosureOwner,
++  ],
++  [
++    'second info call allowed',
++    'export const INFO_CALLS = 1;',
++    'export const INFO_CALLS = 2;',
++    infoOwner,
++  ],
++  [
++    'info argument accepted',
++    "if (!noArgument(argument)) throw new TypeError('Call oracle.info() with no argument.');",
++    "if (false && !noArgument(argument)) throw new TypeError('Call oracle.info() with no argument.');",
++    infoOwner,
++  ],
++  [
++    'list accepted as plaintext or answer',
++    '  if (!(value instanceof Uint8Array)) {',
++    '  if (!(value instanceof Uint8Array) && !Array.isArray(value)) {',
++    typeOwner,
++  ],
++  [
++    'trace reads a different table bit than the one chosen',
++    '    samples[byte] = column * 448 + row * 32 + bestOutputBit;',
++    '    samples[byte] = column * 448 + row * 32 + ((bestOutputBit + 1) & 31);',
++    tableBitOwner,
++  ],
++  [
++    'bits chosen for a wrong key byte',
++    '        const correct = scores[key[byte]!]!;',
++    '        const correct = scores[key[byte]! ^ 1]!;',
++    fixtureOwner,
++  ],
++  [
++    'traces used misreported',
++    'exactly as the white-box program does. Traces used: ${tracesUsed} of ${TRACE_BUDGET}.',
++    'exactly as the white-box program does. Traces used: ${Math.max(tracesUsed, TRACE_BUDGET)} of ${TRACE_BUDGET}.',
++    explanationOwner,
++  ],
++  [
++    'wrong-key explanation dropped',
++    "    return 'Your 16 bytes are not the key of this game. Check the bytes one by one: byte i of your answer must be key byte i.';",
++    "    return 'Your 16 bytes did not encrypt the two test plaintexts as the white-box program does.';",
++    explanationOwner,
++  ],
+ ];
+ 
+ function run(command, args) {
+diff --git a/src/challenge/dca-recovery.test.ts b/src/challenge/dca-recovery.test.ts
+index bd1c259..9ef506f 100644
+--- a/src/challenge/dca-recovery.test.ts
++++ b/src/challenge/dca-recovery.test.ts
+@@ -1,23 +1,32 @@
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ 
+-import { aes128Encrypt } from '../aes/aes-ref.js';
++import { aes128Encrypt, SHIFT_ROWS } from '../aes/aes-ref.js';
+ import { SBOX } from '../aes/gf.js';
++import { apply32 } from '../math/gf2.js';
++import { encodeNumber } from '../wb/encoding.js';
++import { typeIIOffset, TYPE_II_LENGTH } from '../wb/layout.js';
+ import { seededRng } from '../wb/rng.js';
++import type { WhiteBoxNetwork } from '../wb/types.js';
++import { tyTable } from '../wb/wb-gen.js';
+ import { collectSelectedTrace, collectTraces, traceBit } from '../wb/wb-run.js';
+ import {
+   AES_KEY_BYTES,
+   buildDcaRecoveryInstance,
+   createGlassBoxRecoveryChallenge,
+   evaluateDcaRecovery,
++  explainDcaRecovery,
+   FULL_TRACE_SAMPLES,
++  INFO_CALLS,
+   MIN_TARGET_MARGIN,
+   recoverDcaRows,
+   RETAINED_SAMPLES,
+   selectedBit,
++  selectLeakagePlan,
+   TRACE_BUDGET,
+   tracePlaintext,
+   VERIFICATION_PAIRS,
++  type DcaInfo,
+   type DcaRecoveryInstance,
+ } from './dca-recovery.js';
+ 
+@@ -26,6 +35,15 @@ const planOwner = 'declares one uniquely separating fresh Type-II target per key
+ const evidenceOwner = 'checks exact equality and two withheld AES pairs independently';
+ const recoveryOwner = 'accepts difference-of-means recovery and rejects a fixed control';
+ const schemaOwner = 'enforces the info and trace budgets with strict call schemas';
++const fixtureOwner = 'reproduces the independent first-round fixture with the lab\'s own table functions';
++const disclosureOwner = 'info() discloses exactly the budget, the chosen bits and the S-box, never the key';
++const freshnessOwner = 'draws a fresh key and fresh encodings for every game';
++const tableBitOwner = 'each trace bit is the chosen output bit of that key byte\'s first-round Type II table';
++const controlOwner = 'the control without the S-box gives every guess the same score and loses';
++const typeOwner = 'refuses lists, text and None as plaintext or answer, as the kit does';
++const infoOwner = 'allows one info() call with no argument and names a second call';
++const explanationOwner = 'explains every outcome in the words the kit prints';
++const HEAVY = 120_000;
+ 
+ function collectSweep(instance: DcaRecoveryInstance): Uint8Array[] {
+   return Array.from({ length: TRACE_BUDGET }, (_, plaintext) => {
+@@ -35,13 +53,44 @@ function collectSweep(instance: DcaRecoveryInstance): Uint8Array[] {
+ 
+ interface SharedFixture {
+   readonly key_hex: string;
+-  readonly prediction_bits: readonly number[];
+-  readonly flips: readonly number[];
+-  readonly zero_trace_hex: string;
++  readonly mixing_rows: readonly (readonly number[])[];
++  readonly nibble_encodings: readonly (readonly (readonly number[])[])[];
++  readonly plan: readonly {
++    readonly byte: number;
++    readonly sample_index: number;
++    readonly output_bit: number;
++    readonly prediction_bit: number;
++    readonly score_x128: number;
++    readonly runner_x128: number;
++  }[];
++  readonly traces: readonly { readonly plaintext_hex: string; readonly trace_hex: string }[];
+   readonly aes_plaintext_hex: string;
+   readonly aes_ciphertext_hex: string;
+ }
+ 
++/** The solution's difference of means with the S-box removed from the prediction. */
++function recoverWithoutSbox(info: DcaInfo, rows: readonly Uint8Array[]): Uint8Array {
++  const recovered = new Uint8Array(AES_KEY_BYTES);
++  for (let byte = 0; byte < AES_KEY_BYTES; byte += 1) {
++    const bit = info.prediction_bits[byte]!;
++    let best = -1;
++    for (let guess = 0; guess < 256; guess += 1) {
++      let ones = 0;
++      let zeros = 0;
++      for (let plaintext = 0; plaintext < 256; plaintext += 1) {
++        if (((plaintext ^ guess) >>> bit) & 1) ones += selectedBit(rows[plaintext]!, byte);
++        else zeros += selectedBit(rows[plaintext]!, byte);
++      }
++      const score = Math.abs(ones / 128 - zeros / 128);
++      if (score > best) {
++        best = score;
++        recovered[byte] = guess;
++      }
++    }
++  }
++  return recovered;
++}
++
+ function fromHex(value: string): Uint8Array {
+   return Uint8Array.from(value.match(/../g) ?? [], (pair) => Number.parseInt(pair, 16));
+ }
+@@ -60,22 +109,158 @@ describe('Glass Box DCA recovery Challenge', () => {
+     expect(MIN_TARGET_MARGIN).toBeGreaterThan(0);
+   });
+ 
+-  it('independently reproduces the shared browser/Python oracle fixture', () => {
++  it(fixtureOwner, () => {
+     const fixture = JSON.parse(
+       readFileSync(new URL('../../python/fixtures/capture.json', import.meta.url), 'utf8'),
+     ) as SharedFixture;
+     const key = fromHex(fixture.key_hex);
+-    const selected = Uint8Array.from({ length: AES_KEY_BYTES }, (_, byte) => {
+-      return ((SBOX[key[byte]!]! >>> fixture.prediction_bits[byte]!) & 1) ^ fixture.flips[byte]!;
+-    });
+-    const packed = new Uint8Array(RETAINED_SAMPLES >>> 3);
+-    for (let byte = 0; byte < selected.length; byte += 1) {
+-      packed[byte >>> 3]! |= selected[byte]! << (byte & 7);
++    // Round 0 of a network with no external encoding, built as wb-gen.ts builds it:
++    // enc(MB_column . Ty_row(S(x ^ k))), from the fixture's mixing bijections and nibble encodings.
++    const typeII = new Uint32Array(TYPE_II_LENGTH);
++    for (let m = 0; m < 16; m += 1) {
++      const column = m >>> 2;
++      const row = m & 3;
++      const rows = Uint32Array.from(fixture.mixing_rows[column]!);
++      const wire = fixture.nibble_encodings[m]!.map((nibble) => Uint8Array.from(nibble));
++      for (let x = 0; x < 256; x += 1) {
++        typeII[typeIIOffset(0, column, row) + x] = encodeNumber(wire, apply32(rows, tyTable(row, SBOX[x ^ key[SHIFT_ROWS[m]!]!]!)));
++      }
++    }
++    const plan = selectLeakagePlan({ typeII } as unknown as WhiteBoxNetwork, key);
++    expect([...plan.samples]).toEqual(fixture.plan.map((entry) => entry.sample_index));
++    expect([...plan.predictionBits]).toEqual(fixture.plan.map((entry) => entry.prediction_bit));
++    expect([...plan.scores].map((score) => score * 128)).toEqual(fixture.plan.map((entry) => entry.score_x128));
++    expect([...plan.runners].map((score) => score * 128)).toEqual(fixture.plan.map((entry) => entry.runner_x128));
++    for (const { plaintext_hex, trace_hex } of fixture.traces) {
++      const plaintext = fromHex(plaintext_hex);
++      const packed = new Uint8Array(2);
++      for (let byte = 0; byte < 16; byte += 1) {
++        const m = SHIFT_ROWS.indexOf(byte);
++        const output = fixture.plan[byte]!.output_bit;
++        packed[byte >>> 3]! |= ((typeII[typeIIOffset(0, m >>> 2, m & 3) + plaintext[byte]!]! >>> output) & 1) << (byte & 7);
++      }
++      expect(toHex(packed)).toBe(trace_hex);
+     }
+-    expect(toHex(packed)).toBe(fixture.zero_trace_hex);
+     expect(toHex(aes128Encrypt(key, fromHex(fixture.aes_plaintext_hex)))).toBe(fixture.aes_ciphertext_hex);
+   });
+ 
++  it(tableBitOwner, async () => {
++    const key = Uint8Array.from({ length: 16 }, (_, index) => index * 17);
++    const instance = await buildDcaRecoveryInstance({ key, encodingSeed: 'table-bit' });
++    const plaintext = Uint8Array.from({ length: 16 }, (_, index) => (index * 29 + 3) & 0xff);
++    const trace = tracePlaintext(instance, plaintext);
++    for (let byte = 0; byte < 16; byte += 1) {
++      const m = SHIFT_ROWS.indexOf(byte);
++      const outputBit = instance.plan.samples[byte]! - (m >>> 2) * 448 - (m & 3) * 32;
++      expect(outputBit).toBeGreaterThanOrEqual(0);
++      expect(outputBit).toBeLessThan(32);
++      const table = typeIIOffset(0, m >>> 2, m & 3);
++      const word = instance.network.typeII[table + plaintext[byte]!]!;
++      expect(selectedBit(trace, byte)).toBe((word >>> outputBit) & 1);
++      // ... and it is the bit the game chose: on it, the right key byte has the declared score.
++      const prediction = instance.plan.predictionBits[byte]!;
++      let ones = 0;
++      let zeros = 0;
++      for (let x = 0; x < 256; x += 1) {
++        const leak = (instance.network.typeII[table + x]! >>> outputBit) & 1;
++        if ((SBOX[x ^ key[byte]!]! >>> prediction) & 1) ones += leak;
++        else zeros += leak;
++      }
++      expect(Math.abs(ones - zeros) / 128).toBe(instance.plan.scores[byte]);
++    }
++  }, HEAVY);
++
++  it(disclosureOwner, async () => {
++    const key = Uint8Array.from({ length: 16 }, (_, index) => 200 - index);
++    const instance = await buildDcaRecoveryInstance({ key, encodingSeed: 'disclosure' });
++    const game = await createGlassBoxRecoveryChallenge({ key, encodingSeed: 'disclosure' });
++    const info = await game.oracles.info([]) as unknown as Record<string, unknown>;
++    expect(Object.keys(info).sort()).toEqual([
++      'full_samples_per_trace', 'plaintext_bytes', 'prediction_bits', 'retained_samples_per_trace',
++      'sample_indices', 'sbox', 'trace_budget', 'trace_bytes',
++    ]);
++    expect(info).toMatchObject({
++      trace_budget: 256,
++      plaintext_bytes: 16,
++      trace_bytes: 2,
++      full_samples_per_trace: 16_256,
++      retained_samples_per_trace: 16,
++    });
++    expect(info.sbox).toEqual(SBOX);
++    expect(info.sample_indices).toEqual([...instance.plan.samples]);
++    expect(info.prediction_bits).toEqual(instance.plan.predictionBits);
++    expect(JSON.stringify(info, (_, value) => (value instanceof Uint8Array ? toHex(value) : value))).not.toContain(toHex(key));
++  }, HEAVY);
++
++  it(freshnessOwner, async () => {
++    const first = await buildDcaRecoveryInstance();
++    const second = await buildDcaRecoveryInstance();
++    expect(toHex(first.key)).not.toBe(toHex(second.key));
++    expect(first.key.every((byte) => byte === 0)).toBe(false);
++    // The same key with fresh encodings gives different tables.
++    const again = await buildDcaRecoveryInstance({ key: first.key });
++    expect(again.network.typeII.slice(0, 4096)).not.toEqual(first.network.typeII.slice(0, 4096));
++  }, HEAVY);
++
++  it(controlOwner, async () => {
++    const key = Uint8Array.from({ length: 16 }, (_, index) => 0x30 + index);
++    const instance = await buildDcaRecoveryInstance({ key, encodingSeed: 'control' });
++    const rows = collectSweep(instance);
++    const control = recoverWithoutSbox(instance.info, rows);
++    // Without S, bit b of p ^ g equals bit b of (p ^ k) flipped by a constant, so every guess
++    // scores the same and the first guess, 0, stays: the control returns the all-zero key.
++    expect(control).toEqual(new Uint8Array(16));
++    expect(evaluateDcaRecovery(control, instance, seededRng('control')).won).toBe(false);
++    expect(recoverDcaRows(instance.info, rows).recovered).toEqual(key);
++  }, HEAVY);
++
++  it(typeOwner, async () => {
++    const game = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'types' });
++    await expect(game.oracles.trace(Array.from({ length: 16 }, () => 0))).rejects.toThrow(
++      'oracle.trace(plaintext) needs bytes: 16 plaintext bytes, such as bytes([7]) * 16. It got a list.',
++    );
++    expect(() => game.parseResult(Array.from({ length: 16 }, () => 0))).toThrow(
++      'recover(oracle) must return bytes: the 16 key bytes, such as bytes(key). It returned a list.',
++    );
++    expect(() => game.parseResult('00'.repeat(16))).toThrow('It returned text.');
++    expect(() => game.parseResult(null)).toThrow('It returned nothing (None).');
++    expect(() => game.parseResult(7)).toThrow('It returned a number.');
++    expect(() => game.parseResult(true)).toThrow('It returned True or False.');
++    expect(() => game.parseResult({ key: new Uint8Array(16) })).toThrow('It returned a dict.');
++    expect(() => game.parseResult(new Uint8Array(17))).toThrow(
++      'Wrong length: recover(oracle) result must be exactly 16 bytes (1 block), but you sent 17.',
++    );
++    expect(game.parseResult(new Uint8Array(16))).toEqual(new Uint8Array(16));
++    const empty = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'types-empty' });
++    await expect(empty.oracles.trace([])).rejects.toThrow('It got an empty list or no argument.');
++  }, HEAVY);
++
++  it(infoOwner, async () => {
++    expect(INFO_CALLS).toBe(1);
++    const game = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'info-once' });
++    await game.oracles.info([]);
++    await expect(game.oracles.info([])).rejects.toThrow('Call oracle.info() at most once.');
++    const noneGame = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'info-none' });
++    await expect(noneGame.oracles.info(null)).resolves.toBeTruthy();
++    const argued = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'info-argument' });
++    await expect(argued.oracles.info(0)).rejects.toThrow('Call oracle.info() with no argument.');
++  }, HEAVY);
++
++  it(explanationOwner, () => {
++    expect(explainDcaRecovery({ exact: true, pairMatches: 2, targetValid: true, won: true }, 200)).toBe(
++      'Your 16 bytes are the key of this game. They also encrypt two new random plaintexts exactly as the white-box program does. Traces used: 200 of 256.',
++    );
++    expect(explainDcaRecovery({ exact: false, pairMatches: 0, targetValid: true, won: false }, 3)).toBe(
++      'Your 16 bytes are not the key of this game. Check the bytes one by one: byte i of your answer must be key byte i.',
++    );
++    expect(explainDcaRecovery({ exact: true, pairMatches: 1, targetValid: true, won: false }, 3)).toBe(
++      'Your 16 bytes did not encrypt the two test plaintexts as the white-box program does.',
++    );
++    expect(explainDcaRecovery({ exact: true, pairMatches: 2, targetValid: false, won: false }, 3)).toBe(
++      'This game had no leaking table bit for some key byte, so no answer could win it.',
++    );
++  });
++
+   it(planOwner, async () => {
+     const instance = await buildDcaRecoveryInstance({
+       key: Uint8Array.from({ length: 16 }, (_, index) => index * 11),
+@@ -89,7 +274,7 @@ describe('Glass Box DCA recovery Challenge', () => {
+       expect(instance.plan.scores[byte]! - instance.plan.runners[byte]!).toBeGreaterThanOrEqual(MIN_TARGET_MARGIN);
+     }
+     expect(instance.info.sbox).toEqual(SBOX);
+-  });
++  }, HEAVY);
+ 
+   it('the bounded trace projection is byte-for-byte the named production trace bits', async () => {
+     const instance = await buildDcaRecoveryInstance({ key: new Uint8Array(16), encodingSeed: 'projection' });
+@@ -101,7 +286,7 @@ describe('Glass Box DCA recovery Challenge', () => {
+       expect(selected[byte]).toBe(traceBit(full, instance.plan.samples[byte]!, 0));
+       expect(selectedBit(packed, byte)).toBe(selected[byte]);
+     }
+-  });
++  }, HEAVY);
+ 
+   it(recoveryOwner, async () => {
+     for (const [index, key] of [
+@@ -117,7 +302,7 @@ describe('Glass Box DCA recovery Challenge', () => {
+       expect(() => recoverDcaRows(instance.info, [...rows, new Uint8Array(2)])).toThrow('exactly 256');
+       expect(evaluateDcaRecovery(new Uint8Array(16).fill(0x42), instance, seededRng(`wrong-${index}`)).won).toBe(false);
+     }
+-  });
++  }, HEAVY);
+ 
+   it(schemaOwner, async () => {
+     const badInfo = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'schema-info' });
+@@ -125,24 +310,24 @@ describe('Glass Box DCA recovery Challenge', () => {
+ 
+     const repeatedInfo = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'schema-repeat' });
+     await repeatedInfo.oracles.info(null);
+-    await expect(repeatedInfo.oracles.info(null)).rejects.toThrow('at most 1');
++    await expect(repeatedInfo.oracles.info(null)).rejects.toThrow('Call oracle.info() at most once.');
+ 
+     const badTrace = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'schema-trace' });
+     await expect(badTrace.oracles.trace(new Uint8Array(15))).rejects.toThrow('exactly 16 bytes');
+-  });
++  }, HEAVY);
+ 
+   it(schemaOwner, async () => {
+     const game = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'budget' });
+     const plaintext = new Uint8Array(16);
+     for (let call = 0; call < TRACE_BUDGET; call += 1) await game.oracles.trace(plaintext);
+     await expect(game.oracles.trace(plaintext)).rejects.toThrow('Over budget');
+-  });
++  }, HEAVY);
+ 
+   it(contractOwner, async () => {
+     const game = await createGlassBoxRecoveryChallenge({ key: new Uint8Array(16), encodingSeed: 'return-shape' });
+     expect(() => game.parseResult(new Uint8Array(15))).toThrow('exactly 16 bytes');
+-    expect(() => game.parseResult('0000000000000000')).toThrow('byte array');
+-  });
++    expect(() => game.parseResult('0000000000000000')).toThrow('must return bytes');
++  }, HEAVY);
+ 
+   it(evidenceOwner, async () => {
+     const key = Uint8Array.from({ length: 16 }, (_, index) => 255 - index);
+@@ -165,7 +350,7 @@ describe('Glass Box DCA recovery Challenge', () => {
+       target_margin_valid: true,
+       traces_used: 256,
+     });
+-  });
++  }, HEAVY);
+ 
+   it(evidenceOwner, async () => {
+     const instance = await buildDcaRecoveryInstance({ key: new Uint8Array(16), encodingSeed: 'evidence' });
+@@ -211,5 +396,5 @@ describe('Glass Box DCA recovery Challenge', () => {
+       seededRng('target-invalid'),
+     );
+     expect(targetInvalid).toMatchObject({ exact: true, pairMatches: 2, targetValid: false, won: false });
+-  });
++  }, HEAVY);
+ });
+diff --git a/src/challenge/dca-recovery.ts b/src/challenge/dca-recovery.ts
+index dcbc662..5b07e14 100644
+--- a/src/challenge/dca-recovery.ts
++++ b/src/challenge/dca-recovery.ts
+@@ -20,6 +20,7 @@ export const AES_KEY_BYTES = 16;
+ export const FULL_TRACE_SAMPLES = 16_256;
+ export const RETAINED_SAMPLES = AES_KEY_BYTES;
+ export const VERIFICATION_PAIRS = 2;
++export const INFO_CALLS = 1;
+ // With one observation of each byte value, every balanced S-box-bit partition
+ // has 128 members.  Distances between two candidate scores are therefore
+ // quantised; half of the smallest non-zero step is a stable strict-win floor.
+@@ -160,6 +161,29 @@ export function selectedBit(trace: Uint8Array, byte: number): number {
+   return (trace[byte >>> 3]! >>> (byte & 7)) & 1;
+ }
+ 
++/** How a value that is not bytes is named to the student, in Python words (the kit uses the same words). */
++export function describeWireKind(value: unknown): string {
++  if (value === null || value === undefined) return 'nothing (None)';
++  if (typeof value === 'boolean') return 'True or False';
++  if (typeof value === 'number') return 'a number';
++  if (typeof value === 'string') return 'text';
++  if (Array.isArray(value)) return value.length === 0 ? 'an empty list or no argument' : 'a list';
++  return 'a dict';
++}
++
++/**
++ * Python bytes arrive as a Uint8Array. A list of numbers is refused, as in the kit:
++ * the contract is bytes, and the shared readBytes alone would accept a list.
++ */
++export function readExactBytes(value: unknown, where: 'trace' | 'result'): Uint8Array {
++  if (!(value instanceof Uint8Array)) {
++    throw new TypeError(where === 'trace'
++      ? `oracle.trace(plaintext) needs bytes: 16 plaintext bytes, such as bytes([7]) * 16. It got ${describeWireKind(value)}.`
++      : `recover(oracle) must return bytes: the 16 key bytes, such as bytes(key). It returned ${describeWireKind(value)}.`);
++  }
++  return readBytes(value, where === 'trace' ? 'oracle.trace(plaintext)' : 'recover(oracle) result', { exact: AES_KEY_BYTES });
++}
++
+ export function tracePlaintext(instance: DcaRecoveryInstance, plaintext: Uint8Array): Uint8Array {
+   if (plaintext.length !== AES_KEY_BYTES) {
+     throw new TypeError('oracle.trace(plaintext) needs exactly 16 plaintext bytes.');
+@@ -272,6 +296,20 @@ export function evaluateDcaRecovery(
+   return { exact, pairMatches, targetValid, won };
+ }
+ 
++/** The sentence the student reads after a game; the kit prints the same words. */
++export function explainDcaRecovery(result: DcaRecoveryEvaluation, tracesUsed: number): string {
++  if (result.won) {
++    return `Your 16 bytes are the key of this game. They also encrypt two new random plaintexts exactly as the white-box program does. Traces used: ${tracesUsed} of ${TRACE_BUDGET}.`;
++  }
++  if (!result.exact) {
++    return 'Your 16 bytes are not the key of this game. Check the bytes one by one: byte i of your answer must be key byte i.';
++  }
++  if (result.pairMatches !== VERIFICATION_PAIRS) {
++    return 'Your 16 bytes did not encrypt the two test plaintexts as the white-box program does.';
++  }
++  return 'This game had no leaking table bit for some key byte, so no answer could win it.';
++}
++
+ export async function createGlassBoxRecoveryChallenge(
+   options: { readonly key?: Uint8Array; readonly encodingSeed?: string; readonly verificationSeed?: string } = {},
+ ): Promise<StudentGame<Uint8Array>> {
+@@ -280,13 +318,15 @@ export async function createGlassBoxRecoveryChallenge(
+   const verifyRng = options.verificationSeed === undefined ? systemRng() : seededRng(options.verificationSeed);
+   return createBudgetedGame<Uint8Array>({
+     budget: TRACE_BUDGET,
+-    publicLimit: 1,
++    // One more than INFO_CALLS, so that a second info() call ends the game with this
++    // lab's own message ("at most once") rather than the shared one.
++    publicLimit: INFO_CALLS + 1,
+     methods: {
+       info: {
+         counted: false,
+         run(argument: unknown): WireValue {
+           infoCalls += 1;
+-          if (infoCalls > 1) throw new Error('Call oracle.info() at most once.');
++          if (infoCalls > INFO_CALLS) throw new Error('Call oracle.info() at most once.');
+           if (!noArgument(argument)) throw new TypeError('Call oracle.info() with no argument.');
+           return instance.info as unknown as WireValue;
+         },
+@@ -294,27 +334,21 @@ export async function createGlassBoxRecoveryChallenge(
+       trace: {
+         counted: true,
+         run(argument: unknown): WireValue {
+-          const plaintext = readBytes(argument, 'oracle.trace(plaintext)', { exact: AES_KEY_BYTES });
++          const plaintext = readExactBytes(argument, 'trace');
+           return tracePlaintext(instance, plaintext);
+         },
+       },
+     },
+     parseResult(raw: unknown): Uint8Array {
+-      return readBytes(raw, 'recover(oracle) result', { exact: AES_KEY_BYTES });
++      return readExactBytes(raw, 'result');
+     },
+     judge(answer: Uint8Array, log: readonly KitLogEntry[]): KitJudgement {
+       const result = evaluateDcaRecovery(answer, instance, verifyRng);
+       const tracesUsed = log.filter((entry) => entry.method === 'trace').length;
+       return {
+         won: result.won,
+-        title: result.won ? 'AES-128 key recovered' : 'Recovery rejected',
+-        detail: result.won
+-          ? `The exact fresh key reproduced both withheld AES pairs after ${tracesUsed} authoritative table-output traces.`
+-          : !result.exact
+-            ? 'Return the exact 16-byte AES key recovered from the declared first-round leakage targets.'
+-            : result.pairMatches !== VERIFICATION_PAIRS
+-              ? 'The candidate did not reproduce both withheld AES plaintext/ciphertext pairs.'
+-              : 'The fresh internal encodings did not retain the declared target margin.',
++        title: result.won ? 'AES-128 key recovered' : 'Key not recovered',
++        detail: explainDcaRecovery(result, tracesUsed),
+         record: {
+           exact_key: result.exact,
+           withheld_pairs_matching: result.pairMatches,
+diff --git a/src/reading.json b/src/reading.json
+index b07b860..8467501 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -29,7 +29,7 @@
+     "doi": "10.1007/978-3-319-93387-0_6",
+     "catalogId": "EP2018-0301",
+     "checkedUtc": "2026-12-14",
+-    "note": "The challenge resamples internal encodings and declares one eligible first-round target per byte rather than claiming every encoding exposes every simple target."
++    "note": "It proves that the 4-bit internal encodings of Chow’s construction are too weak to stop DCA. The Challenge draws new encodings for every game and, for each key byte, points you to one table bit on which the attack works."
+   },
+   {
+     "label": "Act 6 — BGE step A1",
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 31b4220..b0de18e 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -19,41 +19,42 @@ export const PYTHON_DCA_RECOVERY = solution;
+ 
+ const exercise: StudentExercise<Uint8Array> = {
+   id: 'glass-box-dca-key-recovery',
+-  label: 'Recover the AES-128 key from table traces',
++  // Short, so that the exercise menu shows it whole on a 380 px phone.
++  label: 'Recover the AES key',
+   description:
+-    'Choose a complete plaintext-byte sweep, partition the selected leakage with each S-box hypothesis, and recover all sixteen key bytes.',
++    'Choose plaintexts, collect one table bit per key byte for each of them, and find all 16 key bytes with a difference of means.',
+   inputHint:
+-    `Return exactly ${AES_KEY_BYTES} AES-128 key bytes in state order. Hex text, partial keys and lists are rejected.`,
++    `Return the ${AES_KEY_BYTES} key bytes as bytes, key byte 0 first. A list, text or a different length ends the game as an error.`,
+   apiHint:
+-    'def recover(oracle) calls info() once, then trace(plaintext) at most 256 times. Each trace accepts exactly sixteen plaintext bytes and returns two packed bytes containing the declared production-trace samples.',
++    `oracle.info() is free and may be called once. oracle.trace(plaintext) takes exactly ${AES_KEY_BYTES} bytes and returns 2 bytes: bit i, (trace[i // 8] >> (i % 8)) & 1, is the chosen table bit for key byte i. You may call trace at most ${TRACE_BUDGET} times.`,
+   metric: {
+     kind: 'recovery',
+     explanation:
+-      'Recovery success is the fraction of fresh keys and fresh eligible internal encodings for which the exact sixteen-byte key also reproduces two withheld AES pairs. The result reports a Wilson interval; a blind AES-128 key succeeds with probability 2⁻¹²⁸.',
++      'Success rate: the share of games in which your program returned the exact key. Every game has a new random key and new random encodings. A program that guesses the key wins with probability 2⁻¹²⁸.',
+   },
+   card: withReading('challenge', {
+     construction:
+-      'The lab’s real Chow-style generator samples a fresh AES-128 key and fresh internal encodings, then the production evaluator retains one declared first-round table-output bit for each key byte.',
++      'The Chow-style table program that Act 2 builds, with no external encodings, and with a new random AES-128 key and new random internal encodings in every game. In the first round, key byte i goes into one Type II table: the table looks up S(p XOR k) for the plaintext byte p and stores it through a random mixing bijection and random 4-bit encodings.',
+     game:
+-      'Recover the entire AES key from chosen-plaintext table-output traces without receiving the key, tables or internal encodings.',
++      'For each key byte the game picks one output bit of that byte\'s first-round table, and one bit of the S-box output to predict, so that the difference of means can find the key byte. The game used the key to choose them; in a real attack you would test every sample of the trace yourself. info() tells you which S-box bit to predict. You never see the key, the tables or the encodings.',
+     budget:
+-      `One free info call and ${TRACE_BUDGET} counted trace calls. Invalid calls consume their applicable allowance before failing closed.`,
++      `info(): free, at most once. trace(plaintext): at most ${TRACE_BUDGET} calls. A call over the budget, a second info() or a wrong argument ends the game as an error.`,
+     predict:
+-      'A complete 0–255 plaintext sweep and the absolute difference-of-means distinguisher should give one strict winner for every declared eligible target.',
++      `Before you run: if every plaintext has the same byte in all ${AES_KEY_BYTES} positions, how many trace calls do you need so that each key byte\'s table sees all 256 input values? For one key byte, how many of the 256 guesses should get the highest score?`,
+   }),
+   starter: `async function attack(_oracle) { return new Uint8Array(${AES_KEY_BYTES}); }`,
+   python: {
+     starter,
+     apiHint:
+-      'def recover(oracle) -> bytes returns exactly sixteen AES key bytes. info() returns bytes for prediction_bits and sbox; trace() accepts and returns bytes.',
++      `def recover(oracle) -> bytes: return the ${AES_KEY_BYTES} key bytes. oracle.info() (free, at most once) returns a dict; its prediction_bits and sbox are bytes. oracle.trace(plaintext) takes exactly ${AES_KEY_BYTES} bytes and returns 2 bytes: bit i, (trace[i // 8] >> (i % 8)) & 1, is the chosen table bit for key byte i. At most ${TRACE_BUDGET} trace calls.`,
+   },
+   worked: {
+     source: `async function attack(_oracle) { return new Uint8Array(${AES_KEY_BYTES}); }`,
+     pythonSource: solution,
+-    title: 'Sweep the byte domain and split the means',
+-    prediction: 'Exact key recovery on every fresh eligible table-network trial.',
++    title: 'Send every byte value, then compare the means',
++    prediction: 'The right key in every game: the game chose bits for which the right guess has the highest score.',
+     explanation:
+-      'The solution submits the same chosen byte in all sixteen plaintext positions, so 256 calls cover every value for every key byte. For each guess it partitions the observed bit by the declared bit of S(p xor guess), takes the absolute difference of group means and returns the unique winner. The checker separately requires exact bytes and two fresh AES plaintext/ciphertext matches; this is key recovery from a software execution trace, not physical-power DPA.',
++      'Trace number v uses the plaintext with the byte v in all 16 positions, so in 256 traces each key byte\'s table sees every possible input byte once. For each key byte and each guess g, the program splits the 256 plaintext bytes p into two groups by the chosen bit of S(p XOR g) and compares the average table bit of the two groups. Only the right guess predicts a value that the program really computes, so its two averages are furthest apart. The random 4-bit encodings hide each value, but they cannot hide every bit of it. Act 5 shows what does stop this attack: encodings applied outside the program, so that you do not know the byte that enters the first table and cannot compute S(p XOR g). This is an attack on a recorded software trace, not on measurements of power.',
+   },
+   createGame: () => createGlassBoxRecoveryChallenge(),
+ };
+@@ -66,26 +67,27 @@ export function mountGlassBoxChallenge(panel: HTMLElement): StudentWorkspace {
+     level: 'Advanced',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Recover a fresh AES-128 key from bounded traces of the authoritative white-box table implementation.',
++    goal: 'Recover a fresh AES-128 key from at most 256 traces of this lab\'s white-box table program.',
+     intro:
+-      'The guided lab runs DCA for you. Here your own Python program chooses the plaintexts, collects the declared trace bits and implements the distinguisher that turns them into all sixteen key bytes.',
++      'In Act 4 the page ran this attack for you. Here you write it. Your program chooses plaintexts, gets one table bit per key byte for each plaintext, and must find all 16 key bytes. It never sees the key, the tables or the encodings.',
+     rules:
+-      'Every trial samples a fresh AES key and fresh eligible internal encodings. Call info() once, use no more than 256 exact sixteen-byte trace inputs, and return exactly sixteen bytes. The checker requires exact recovery, valid declared target margins and two independent withheld AES matches; malformed calls, wrong return types, exceptions and timeouts fail closed.',
++      'Every game has a new random key and new random encodings. Call info() at most once and trace() at most 256 times, each time with exactly 16 bytes. Return the 16 key bytes as bytes. You win when your bytes are exactly the key; the game also checks that they encrypt two new plaintexts as the white-box program does. A broken rule, an error in your program or the 4-second time limit ends the game as an error, and an error never counts as a win.',
+     runtimeHint:
+-      'Every trial receives a fresh Python namespace and table network. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
++      'Each game runs your program again from the start, against a new game. Python runs in a separate, sandboxed frame and cannot see the game. A game may take at most 4 seconds; then Python is stopped, and the next Run starts it again.',
+     traceHint:
+-      'The transcript contains chosen plaintexts, two-byte bounded table-output traces and public target metadata. It never prints the hidden key or full table network before scoring.',
++      'This list shows every oracle call of the last game: what your program sent and what came back. It never shows the key or the tables.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Use one call to read the selected sample and S-box prediction bit for each byte.',
+-        'Cover the complete plaintext-byte domain in exactly 256 trace calls.',
+-        'Score every key-byte hypothesis with an absolute difference of means.',
+-        'Explain why fresh internal encodings change the selected samples but not the attack method.',
++        'Call info() and print prediction_bits: for key byte i, it says which bit of the S-box output to predict.',
++        'Plan the plaintexts so that every key byte\'s table sees all 256 input values within 256 trace calls.',
++        'For one key byte, score all 256 guesses with a difference of means and print the two best scores.',
++        'Remove the S-box from the prediction (predict the bit of p XOR g instead) and run again. Explain why all 256 guesses now get the same score.',
++        'Explain why new random encodings in every game do not stop the attack.',
+       ],
+       handIn:
+-        'Submit your Python program, completed run identifier and success interval, plus one sentence distinguishing a software table trace from a physical power trace.',
++        'Your Python program, its success rate with the interval for 10 games, and two sentences: why the prediction needs the S-box, and how a recorded software trace differs from a power trace.',
+     },
+     defaultTrials: 10,
+     maxTrials: 20,
+diff --git a/src/styles.css b/src/styles.css
+index 7047026..81ac74d 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -1107,7 +1107,10 @@ body {
+   font-weight: 700;
+ }
+ .challenge-shell {
+-  padding: 1rem 0;
++  /* Side padding too: the shared header (kicker, heading, goal, rules) has none of its own. */
++  padding: 1rem 1.1rem;
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
+ }
+ #challenge.student-workspace {
+   --student-accent: var(--accent);
+@@ -1123,13 +1126,41 @@ body {
+   --student-text-muted: var(--text-muted);
+   --student-ok: var(--ok);
+   --student-ok-bg: color-mix(in srgb, var(--ok) 12%, var(--panel));
+-  --student-ok-ink: var(--ok-ink);
++  /* --ok-ink and --alarm-ink are dark ink for text ON the bright --ok and --alarm fills. The
++     panel puts its ink on the dark tinted backgrounds below, so it needs the light text. */
++  --student-ok-ink: var(--text);
+   --student-warning: var(--warn);
+   --student-warning-bg: color-mix(in srgb, var(--warn) 12%, var(--panel));
+   --student-alarm: var(--alarm);
+   --student-alarm-bg: color-mix(in srgb, var(--alarm) 12%, var(--panel));
+-  --student-alarm-ink: var(--alarm-ink);
++  --student-alarm-ink: var(--text);
+   --student-mono: var(--mono);
++  /* The panel's headings in the page's own font, not the shared Georgia. */
++  --student-display: var(--sans);
++}
++/* Code fonts draw ->, <= and == as one sign that a beginner cannot type. */
++#challenge,
++#challenge :is(#student-code, input, select, pre, code) {
++  font-variant-ligatures: none;
++}
++/* No inline-code chip around the worked program or the game record. */
++#challenge pre code {
++  padding: 0;
++  border: 0;
++  background: none;
++  font-size: inherit;
++}
++#challenge .student-query code {
++  padding: 0;
++  border: 0;
++  background: none;
++  border-radius: 0;
++}
++/* Python keeps its indentation: long lines scroll inside the editor instead of wrapping. */
++#challenge textarea#student-code {
++  white-space: pre;
++  overflow-wrap: normal;
++  overflow-x: auto;
+ }
+ .student-workspace a {
+   display: inline-flex;

@@ -1,0 +1,1823 @@
+diff --git a/README.md b/README.md
+index ac005a0..2c50df0 100644
+--- a/README.md
++++ b/README.md
+@@ -6,7 +6,7 @@ Hash Zoo is an interactive side-by-side comparison of six hash functions: SHA-25
+ 
+ Section D adds an AES-128 Davies–Meyer teaching hash using `@noble/ciphers`, with free-start preimages, fixed points, and an ambiguous-padding collision. It preserves the existing full-round hash comparison and length-extension paths.
+ 
+-The **Challenge** turns Section D's missing-feed-forward weakness into a student-written Python experiment. Each trial publishes a fresh AES-128 message block and target, keeps a fresh non-zero preimage hidden, and permits one inverse-block query. The checker accepts only the exact 16-byte preimage after independently reproducing the target and proving that restoring Davies–Meyer feed-forward changes it. Python runs locally in an isolated browser worker; a downloadable kit supplies the same contract for offline work.
++The **Challenge** turns Section D's missing-feed-forward weakness into a student-written Python experiment. Each game publishes a fresh AES-128 message block m and a target y = AES_m(x) for a fresh hidden non-zero input x, and allows exactly one `info()` call and exactly one `inverse(block)` call (one AES decryption under m). The program wins when it returns exactly x; the checker also encrypts the answer again to check that it reaches y, and checks that with Davies–Meyer's feed-forward XOR put back it does not. Python runs locally in an isolated browser worker; a downloadable kit plays the same games on your own computer, with the student's program in a separate Python process so that it cannot read the hidden input.
+ 
+ Every digest, forged tag, and avalanche count in Sections A–C is computed in-browser from the real `@noble/hashes` primitives — no hardcoded or faked output. The length-extension forgery is proven at runtime by recomputing SHA-256 over the reconstructed message from scratch and asserting equality.
+ 
+@@ -17,7 +17,7 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
+ 3. **Section B — Avalanche Effect.** Flip one input bit (shown highlighted in an input-bit strip) and watch ~50% of the 256 output bits flip. A per-byte heatmap encodes how many bits changed in each output byte (uniform diffusion), and a "flip every bit" sweep plots the distribution of output-diff percentages, showing ~50% is a statistical law, not one lucky result.
+ 4. **Section C — Construction Comparison + length extension.** Merkle-Damgård, sponge, and tree diagrams, plus an interactive length-extension forgery: from a published SHA-256 tag and its length alone (never the secret bytes), append attacker data and produce a valid extended tag — then see it verified against a from-scratch recompute. Contrasts with the sponge's withheld capacity lane.
+ 5. **Section D — A hash from a block cipher.** Wire a real AES block through feed-forward XOR, remove the wire to get a free-start preimage in one decryption, compute a fixed point, and compare zero-fill with length-delimited padding. Inspect every AES block of both message chains; a separate chosen-IV experiment repeats the fixed point. This 128-bit-state teaching hash is not for use.
+-6. **Challenge — recover the missing-wire preimage.** Write `recover(oracle)` in Python, inspect the fresh public block and target, use at most one inverse query, and return the raw 16-byte AES input. Run identifiers, transcripts, success intervals, a fixed-answer baseline, solution disclosure, safe share links, and the offline Python kit make the result reproducible.
++6. **Challenge — recover the missing-wire preimage.** Write `recover(oracle)` in Python, read the fresh public block and target with `info()`, use exactly one `inverse(block)` call, and return the raw 16-byte AES input. The panel shows success intervals, the oracle calls of the last game, the worked solution on request and safe share links; the offline Python kit plays the same games.
+ 7. **Info Panel.** Tabbed construction notes with inline jargon glossaries (IV, chaining value, rate/capacity, sponge, XOF, SIMD) and "Advanced" disclosures gating Davies-Meyer and Keccak-f[1600], plus guidance on choosing a hash function.
+ 8. **Further reading.** The research papers and specifications behind the lab, each labelled with the exhibit it supports: FIPS 180-4 and FIPS 202, the 2026 ToSC sponge analysis, the official C2SP BLAKE3 specification, Wang and Yu's MD5 collision attack, Damgård's iterated-hash design principle, Black, Rogaway and Shrimpton's analysis of block-cipher compression functions, Deniz Toz's KU Leuven dissertation for the Davies–Meyer fixed-point and free-start context, and Kelsey and Schneier's expandable-message second-preimage attack. The list is under Further Reading below.
+ 
+@@ -36,7 +36,7 @@ Every digest, forged tag, and avalanche count in Sections A–C is computed in-b
+ 
+ Start with the "what is a hash?" box and type to watch a live fingerprint. Type or paste any message into the Section A textarea and click "Hash All Six" to see hex output and construction metadata for all six algorithms (timing lives behind the "show indicative timing" toggle). Use the bit-position slider in Section B to flip a single bit — the flipped input bit is highlighted in an input strip beside the avalanche grids (128, 160, or 256 cells) — then run the "flip every bit" sweep to see the ~50% distribution. In Section C, run the length-extension forgery to watch a valid extended SHA-256 tag appear from a published tag alone. Click "Padding info" to inspect the SHA-256 padded block and SHA-3 rate/capacity split.
+ 
+-In the Challenge, run the starter as a fixed-answer control, then use `oracle.info()` and the single `oracle.inverse(block)` call to recover each fresh target. A blind fixed block succeeds with probability about 2^-128; the one-decryption solution should recover every eligible trial.
++In the Challenge, run the starter as a fixed-answer control, then use `oracle.info()` and the single `oracle.inverse(block)` call to recover the hidden input of each fresh target. A guessed block is right with probability about 2^-128, so the starter should win no game; the one-decryption solution should win every game.
+ 
+ ## About the Timings (read before comparing speeds)
+ 
+@@ -91,11 +91,11 @@ The browser needs no server-side Python. To run the downloadable kit's tests and
+ The hash wiring is covered by unit tests (Vitest) so a mislabelled or swapped algorithm cannot ship silently:
+ 
+ ```bash
+-npm run test:unit              # 69 Vitest unit/property/contract tests
+-npm run test:python            # 5 offline Python-kit tests + 3 reference trials
+-npm run test:challenge         # 11 production-browser Challenge tests
+-npm run test:e2e               # 70 full Playwright claim/accessibility tests
+-npm run test:challenge-mutations # 15 named Challenge defects must be killed
++npm run test:unit              # 72 Vitest unit/property/contract tests
++npm run test:python            # 15 offline Python-kit tests + 3 reference trials
++npm run test:challenge         # 12 production-browser Challenge tests
++npm run test:e2e               # 71 full Playwright claim/accessibility tests
++npm run test:challenge-mutations # 25 named Challenge defects must be killed
+ npm test                       # unit + Python + Challenge mutation gates
+ npm run check                  # build + unit + Python + complete browser suite
+ ```
+@@ -155,12 +155,13 @@ The new section is included in the complete accessibility walks, with an
+ additional 320px state walk. No header, theme, footer, existing hash primitive,
+ length-extension code or reduced-round research exhibit is changed.
+ 
+-The Python Challenge adds six focused unit tests, five offline-kit tests, and
+-eleven production-browser tests. The browser coverage includes 10/10 recovery,
+-a 0/10 fixed-block control, strict schemas and budgets, fresh-run lifecycle,
++The Python Challenge adds nine focused unit tests, fifteen offline-kit tests, and
++twelve production-browser tests. The browser coverage includes 10/10 recovery,
++0/10 fixed-block and returned-target controls, a wrong argument and an exceeded
++limit that end the game even when the program catches the error, fresh-run lifecycle,
+ exceptions, wrong result types, an externally terminated infinite loop, runtime
+ load failure, share-fragment safety, and axe/reflow scans at 1280, 380, and 320
+-pixels. `npm run test:challenge-mutations` builds and tests 15 concrete source
++pixels. `npm run test:challenge-mutations` builds and tests 25 concrete source
+ defects, requires the named owner to kill each one, and verifies that both source
+ and production artifact return exactly to the baseline afterward.
+ 
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index dc1df42..867cc00 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -7,6 +7,11 @@ const SOLUTION = readFileSync(
+   'utf8',
+ );
+ const FIXED = 'def recover(oracle) -> bytes:\n    oracle.info()\n    return bytes(16)\n';
++// The control keeps the one inverse call but returns the target instead of its decryption.
++const CONTROL = SOLUTION.replace(
++  'return oracle.inverse(info["target"])',
++  'oracle.inverse(info["target"])\n    return info["target"]',
++);
+ 
+ async function runBatch(page: Page, source: string, trials: number): Promise<number> {
+   await page.locator('#student-code').fill(source);
+@@ -92,6 +97,28 @@ test.describe('Python Hash Zoo free-start preimage Challenge', () => {
+ 
+     expect(await runBatch(page, FIXED, 10)).toBe(0);
+     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
++
++    expect(CONTROL).not.toBe(SOLUTION);
++    expect(await runBatch(page, CONTROL, 10)).toBe(0);
++    await expect(page.locator('#student-trial')).toContainText('Your 16 bytes are not the hidden input x.');
++  });
++
++  test('names a wrong argument and an exceeded limit, even when the program catches the error', async ({ page }) => {
++    await page.goto('./#challenge');
++    const head = 'def recover(oracle) -> bytes:\n    info = oracle.info()\n';
++    await runForError(page, `${head}    try:\n        oracle.inverse(bytes(15))\n    except Exception:\n        pass\n    return oracle.inverse(info["target"])\n`);
++    await expect(page.locator('#student-state')).toContainText(
++      'Wrong length: oracle.inverse(block) must be exactly 16 bytes (1 block), but you sent 15.',
++    );
++    await runForError(page, `${head}    x = oracle.inverse(info["target"])\n    try:\n        oracle.inverse(info["target"])\n    except Exception:\n        pass\n    return x\n`);
++    await expect(page.locator('#student-state')).toContainText(
++      'Over budget: this game allows 1 oracle call, and your program made call number 2 (oracle.inverse).',
++    );
++    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.info("please")\n    return bytes(16)\n');
++    await expect(page.locator('#student-state')).toContainText('Call oracle.info() with no argument.');
++    await runForError(page, `${head}    try:\n        oracle.info()\n    except Exception:\n        pass\n    return oracle.inverse(info["target"])\n`);
++    await expect(page.locator('#student-state')).toContainText('at most 1 calls to its public helper oracles');
++    await expect(page.locator('#student-completed')).toHaveText('0');
+   });
+ 
+   test('preserves a fresh result on no-op events, retires edits and reruns freshly', async ({ page }) => {
+diff --git a/python/README.md b/python/README.md
+index 6e103b2..6572089 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,22 +1,77 @@
+ # Hash Zoo Python kit
+ 
+-Install the one pinned dependency, implement `def recover(oracle) -> bytes:` in
+-`starters/recover.py`, then run the game:
++The same game as the Challenge on the Hash Zoo page, on your own computer.
++
++## Start here
++
++You need Python 3.10 or newer. The game uses one package for AES:
+ 
+ ```sh
+ python3 -m pip install -r requirements.txt
+-python3 run_game.py starters/recover.py --trials 3
++python3 run_game.py starters/recover.py
+ ```
+ 
+-`oracle.info()` returns a fresh public 16-byte message block (the AES-128 key),
+-the 16-byte target, and the one-query budget. `oracle.inverse(block)` accepts
+-one 16-byte AES target and decrypts it under that trial's message block. Return
+-the unique 16-byte input whose encryption equals the published target.
+-
+-Success requires exactly one info call and exactly one inverse call. The
+-included solution uses that call pattern. The runner independently
+-encrypts the returned block, compares it with the hidden preimage, and verifies
+-that Davies–Meyer feed-forward would change the target. Every trial samples a
+-fresh key and fresh non-zero preimage. This is a free-start attack on an
+-intentionally stripped teaching construction, not a preimage attack on AES or
+-on the fixed-IV hash.
++The starter wins no game. Write your attack in `starters/recover.py` (or in a
++copy) and run it again. `python3 run_game.py solutions/inverse_once.py` runs the
++worked solution; open it only when you want to see one answer.
++
++## The exercise
++
++The broken hash step is `h'(m, x) = AES_m(x)`. The 16-byte message block `m`
++is the AES-128 key and the 16-byte chaining value `x` is the AES input. The
++Davies–Meyer step of Section D also XORs `x` into the output,
++`h(m, x) = AES_m(x) XOR x`. Here that feed-forward XOR is missing.
++
++Each game draws a new random message block `m` and a new random non-zero `x`,
++and computes the target `y = AES_m(x)`. Your program gets `m` and `y`, and must
++return `x`. The game never shows `x` to your program.
++
++Write `def recover(oracle) -> bytes:`. The `oracle` has two methods:
++
++- `oracle.info()` returns a dict: `message_block` (`m`, 16 bytes), `target`
++  (`y`, 16 bytes), `block_bytes` (16), `info_budget` (1), `inverse_budget` (1)
++  and `construction` (the text `h'(m, x) = AES_m(x)`).
++- `oracle.inverse(block)` takes one 16-byte block and returns 16 bytes: one
++  AES-128 decryption of the block under this game's key `m`.
++
++Return exactly 16 bytes. Hex text is not the answer type:
++`bytes.fromhex("00" * 16)` is 16 zero bytes, while `"00" * 16` is a string.
++A list of 16 numbers from 0 to 255 also counts as bytes, as on the page.
++
++## How to win
++
++You win a game when all of these hold:
++
++1. Your 16 bytes are exactly the hidden `x`.
++2. AES under `m` maps your bytes to the target `y` (the checker encrypts them again).
++3. With the feed-forward XOR put back, your bytes do not reach `y`
++   (`AES_m(x) XOR x` differs from `y`, because `x` is never all zero).
++4. Your program called `info()` exactly once and `inverse(block)` exactly once.
++
++With no inverse call the game is lost. A second call, a block that is not 16
++bytes, an exception, `exit()` or more than 4 seconds in one game ends the game
++as an error, never as a win, even if your program catches the error. Then the
++whole batch stops, as on the page.
++
++A random guess of `x` is right with probability about 2^-128, so a program
++without the idea should win no game.
++
++## What is in the kit
++
++- `run_game.py` plays fresh games and counts the wins (`--trials 20` for 20
++  games; the default is 10). Your program runs in a separate Python process: it
++  gets the `oracle` and nothing else, as on the page. The helpers `hex`, `xor`,
++  `blocks`, `concat`, `equal`, `complement` and `fill` are in scope, as on the
++  page. Exit status: 0 when every game was won, 1 when a game was lost, 2 when
++  the batch stopped at a broken rule.
++- `oracle.py` is the game and its checker, with the same rules and texts as the page.
++- `starters/recover.py` is where you start. `solutions/inverse_once.py` is a
++  worked solution with comments.
++- `labkit/helpers.py` holds the byte helpers.
++- `fixtures/nist-block.json` is a published AES-128 block (NIST SP 800-38A,
++  F.1.1, block 1) that the page's tests and `tests/test_kit.py` both check.
++- `tests/test_kit.py` tests the kit: `python3 -m unittest discover -s tests`.
++
++This is a free-start attack on a deliberately broken teaching step. It is not a
++preimage attack on AES, on Davies–Meyer, or on the whole hash, which always
++starts from a fixed IV.
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+new file mode 100644
+index 0000000..2b63801
+--- /dev/null
++++ b/python/labkit/__init__.py
+@@ -0,0 +1 @@
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+new file mode 100644
+index 0000000..553d55c
+--- /dev/null
++++ b/python/labkit/helpers.py
+@@ -0,0 +1,100 @@
++"""Byte helpers for Crypto Lab adversaries written in Python.
++
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
++
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
++
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
++
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
++
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
++
++
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
++
++
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
++
++
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
++
++
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
++
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index b47bd75..cab7723 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,4 +1,14 @@
+-"""Home-practice model of the Hash Zoo free-start preimage Challenge."""
++"""The Hash Zoo Challenge game for your own computer, with the same rules as the page.
++
++The broken hash step is h'(m, x) = AES_m(x): the 16-byte message block m is the
++AES-128 key, the 16-byte chaining value x is the AES input, and the
++feed-forward XOR of Davies-Meyer (AES_m(x) XOR x) is missing.
++
++Each game draws a new random m and a new random non-zero x and computes the
++target y = AES_m(x). Your program gets m and y from info(), may call
++inverse(block) once, and must return x. run_game.py runs your program in a
++separate Python process, so this game object is never in your program's reach.
++"""
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass
+@@ -6,35 +16,79 @@ from secrets import token_bytes
+ 
+ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+ 
++EXERCISES = ("hash-zoo-free-start-preimage",)
+ BLOCK_BYTES = 16
+ INFO_BUDGET = 1
+ INVERSE_BUDGET = 1
++CONSTRUCTION = "h'(m, x) = AES_m(x)"
++WIN_TITLE = "Free-start preimage recovered"
++LOSS_TITLE = "Preimage rejected"
++
++
++def _kind(value: object) -> str:
++    """The name JavaScript's typeof gives this value on the page."""
++    if isinstance(value, bool):
++        return "boolean"
++    if isinstance(value, (int, float)):
++        return "number"
++    if isinstance(value, str):
++        return "string"
++    return "object"
++
++
++def read_bytes(value: object, where: str, exact: int = BLOCK_BYTES) -> bytes:
++    """Read a byte value exactly as the page does (bytes, or a list of numbers 0-255)."""
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        out = bytes(value)
++    elif isinstance(value, (list, tuple)):
++        items = []
++        for index, item in enumerate(value):
++            # As on the page: a number with no fraction part, from 0 to 255 (2.0 counts, True does not).
++            if isinstance(item, bool):
++                whole = False
++            elif isinstance(item, int):
++                whole = 0 <= item <= 255
++            elif isinstance(item, float):
++                whole = item.is_integer() and 0 <= item <= 255
++            else:
++                whole = False
++            if not whole:
++                raise ValueError(f"{where}: byte {index} is not a whole number from 0 to 255.")
++            items.append(int(item))
++        out = bytes(items)
++    else:
++        raise TypeError(
++            f"{where} must be a byte array (Uint8Array or array of numbers 0–255), but it is {_kind(value)}."
++        )
++    if len(out) != exact:
++        blocks = f" ({exact // 16} block{'' if exact == 16 else 's'})" if exact % 16 == 0 and exact > 0 else ""
++        raise ValueError(f"Wrong length: {where} must be exactly {exact} bytes{blocks}, but you sent {len(out)}.")
++    return out
+ 
+ 
+-def _block(value: object, where: str) -> bytes:
+-    if not isinstance(value, bytes):
+-        raise TypeError(f"{where} must be bytes")
+-    if len(value) != BLOCK_BYTES:
+-        raise ValueError(f"{where} must be exactly {BLOCK_BYTES} bytes")
++def _key_block(value: bytes, where: str) -> bytes:
++    if not isinstance(value, bytes) or len(value) != BLOCK_BYTES:
++        raise ValueError(f"{where} must be exactly {BLOCK_BYTES} bytes.")
+     return value
+ 
+ 
+ def aes_encrypt_block(key: bytes, value: bytes) -> bytes:
+-    key = _block(key, "message block")
+-    value = _block(value, "AES input")
++    key = _key_block(key, "Message block / AES key")
++    value = _key_block(value, "AES input")
+     encryptor = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+     return encryptor.update(value) + encryptor.finalize()
+ 
+ 
+ def aes_decrypt_block(key: bytes, value: bytes) -> bytes:
+-    key = _block(key, "message block")
+-    value = _block(value, "AES target")
++    key = _key_block(key, "Message block / AES key")
++    value = _key_block(value, "AES target")
+     decryptor = Cipher(algorithms.AES(key), modes.ECB()).decryptor()
+     return decryptor.update(value) + decryptor.finalize()
+ 
+ 
+-def _xor(left: bytes, right: bytes) -> bytes:
+-    return bytes(a ^ b for a, b in zip(left, right, strict=True))
++def davies_meyer(key: bytes, value: bytes) -> bytes:
++    """The fixed step with the feed-forward wire: AES_m(x) XOR x."""
++    return bytes(a ^ b for a, b in zip(aes_encrypt_block(key, value), value, strict=True))
+ 
+ 
+ def _nonzero_block() -> bytes:
+@@ -45,80 +99,150 @@ def _nonzero_block() -> bytes:
+ 
+ 
+ @dataclass(frozen=True)
+-class TrialResult:
+-    won: bool
++class Evaluation:
+     exact: bool
+     target_matches: bool
+     feed_forward_blocks_shortcut: bool
+     info_calls: int
+     inverse_calls: int
++    won: bool
+ 
+ 
+-class Oracle:
+-    def __init__(
+-        self,
+-        *,
+-        message_block: bytes | None = None,
+-        preimage: bytes | None = None,
+-    ) -> None:
+-        self._message_block = _block(
+-            message_block if message_block is not None else token_bytes(BLOCK_BYTES),
+-            "message block",
++def evaluate(answer: bytes, preimage: bytes, message_block: bytes, target: bytes,
++             info_calls: int, inverse_calls: int) -> Evaluation:
++    """Each part of the win rule, checked on its own (as on the page)."""
++    exact = answer == preimage
++    target_matches = aes_encrypt_block(message_block, answer) == target
++    feed_forward_blocks_shortcut = davies_meyer(message_block, answer) != target
++    return Evaluation(
++        exact=exact,
++        target_matches=target_matches,
++        feed_forward_blocks_shortcut=feed_forward_blocks_shortcut,
++        info_calls=info_calls,
++        inverse_calls=inverse_calls,
++        won=(
++            exact
++            and target_matches
++            and feed_forward_blocks_shortcut
++            and info_calls == INFO_BUDGET
++            and inverse_calls == INVERSE_BUDGET
++        ),
++    )
++
++
++def explain(result: Evaluation) -> str:
++    """The result text: why the game was won, or the first rule that the answer broke."""
++    if result.won:
++        return (
++            "Your 16 bytes are the hidden input x: AES under the message block maps them to the target. "
++            "With the feed-forward XOR put back (Davies–Meyer), the same x gives a different output, "
++            "so the shortcut works only without the wire."
+         )
+-        self._preimage = _block(
+-            preimage if preimage is not None else _nonzero_block(),
+-            "preimage",
++    if not result.exact:
++        return (
++            "Your 16 bytes are not the hidden input x. Find the one block x with AES_m(x) = target "
++            "for this game's message block m."
+         )
++    if not result.target_matches:
++        return "AES under the message block does not map your 16 bytes to the target."
++    if not result.feed_forward_blocks_shortcut:
++        return (
++            "With the feed-forward XOR put back, your 16 bytes still reach the target, "
++            "so this game cannot show what the wire changes."
++        )
++    return (
++        f"Call info() exactly {INFO_BUDGET} time and inverse(block) exactly {INVERSE_BUDGET} time. "
++        f"Your program made {result.info_calls} info call{'' if result.info_calls == 1 else 's'} "
++        f"and {result.inverse_calls} inverse call{'' if result.inverse_calls == 1 else 's'}."
++    )
++
++
++@dataclass(frozen=True)
++class Outcome:
++    won: bool
++    title: str
++    detail: str
++    record: dict
++
++
++class FreeStartGame:
++    """One game. Only info and inverse are offered to your program; finish is the checker."""
++
++    def __init__(self, *, message_block: bytes | None = None, preimage: bytes | None = None) -> None:
++        self._message_block = _key_block(
++            message_block if message_block is not None else token_bytes(BLOCK_BYTES), "Message block"
++        )
++        self._preimage = _key_block(preimage if preimage is not None else _nonzero_block(), "Preimage")
+         if not any(self._preimage):
+-            raise ValueError("preimage must be non-zero so feed-forward is a strict mismatch")
++            raise ValueError("Preimage must be non-zero so the feed-forward control is a strict mismatch.")
+         self._target = aes_encrypt_block(self._message_block, self._preimage)
+         self._info_calls = 0
+         self._inverse_calls = 0
++        self._finished = False
+ 
+     @classmethod
+-    def from_fixture(cls, fixture: dict) -> "Oracle":
++    def from_fixture(cls, fixture: dict) -> "FreeStartGame":
+         return cls(
+             message_block=bytes.fromhex(fixture["message_block_hex"]),
+             preimage=bytes.fromhex(fixture["preimage_hex"]),
+         )
+ 
+-    def info(self) -> dict:
++    def _open(self) -> None:
++        if self._finished:
++            raise RuntimeError("This game has ended. Start a fresh game.")
++
++    def info(self, argument: object = None) -> dict:
++        """The public facts of this game. Call it with no argument."""
++        self._open()
+         self._info_calls += 1
+         if self._info_calls > INFO_BUDGET:
+-            raise RuntimeError("call oracle.info() at most once")
++            raise RuntimeError(f"This game allows at most {INFO_BUDGET} calls to its public helper oracles.")
++        if not (argument is None or (isinstance(argument, list) and not argument)):
++            raise TypeError("Call oracle.info() with no argument.")
+         return {
+             "message_block": self._message_block,
+             "target": self._target,
+             "block_bytes": BLOCK_BYTES,
+             "info_budget": INFO_BUDGET,
+             "inverse_budget": INVERSE_BUDGET,
+-            "construction": "h'(m, x) = AES_m(x)",
++            "construction": CONSTRUCTION,
+         }
+ 
+-    def inverse(self, block: bytes) -> bytes:
+-        block = _block(block, "oracle.inverse(block)")
++    def inverse(self, block: object) -> bytes:
++        """One AES-128 decryption of a 16-byte block under this game's message block."""
++        self._open()
+         self._inverse_calls += 1
+         if self._inverse_calls > INVERSE_BUDGET:
+-            raise RuntimeError(f"this game allows at most {INVERSE_BUDGET} inverse query")
+-        return aes_decrypt_block(self._message_block, block)
+-
+-    def judge(self, returned: object) -> TrialResult:
+-        answer = _block(returned, "recover(oracle) result")
+-        exact = answer == self._preimage
+-        encrypted = aes_encrypt_block(self._message_block, answer)
+-        target_matches = encrypted == self._target
+-        feed_forward_blocks_shortcut = _xor(encrypted, answer) != self._target
+-        return TrialResult(
+-            won=(
+-                exact
+-                and target_matches
+-                and feed_forward_blocks_shortcut
+-                and self._info_calls == INFO_BUDGET
+-                and self._inverse_calls == INVERSE_BUDGET
+-            ),
+-            exact=exact,
+-            target_matches=target_matches,
+-            feed_forward_blocks_shortcut=feed_forward_blocks_shortcut,
+-            info_calls=self._info_calls,
+-            inverse_calls=self._inverse_calls,
++            raise RuntimeError(
++                f"Over budget: this game allows {INVERSE_BUDGET} oracle call, and your program made "
++                f"call number {self._inverse_calls} (oracle.inverse). The game ends as an error, never a win."
++            )
++        return aes_decrypt_block(self._message_block, read_bytes(block, "oracle.inverse(block)"))
++
++    def finish(self, answer: object) -> Outcome:
++        """Check the answer once. The game is over afterwards."""
++        self._open()
++        self._finished = True
++        parsed = read_bytes(answer, "recover(oracle) result")
++        result = evaluate(parsed, self._preimage, self._message_block, self._target,
++                          self._info_calls, self._inverse_calls)
++        return Outcome(
++            won=result.won,
++            title=WIN_TITLE if result.won else LOSS_TITLE,
++            detail=explain(result),
++            record={
++                "exact_preimage": result.exact,
++                "target_reproduced": result.target_matches,
++                "feed_forward_blocks_shortcut": result.feed_forward_blocks_shortcut,
++                "info_calls": result.info_calls,
++                "info_budget": INFO_BUDGET,
++                "inverse_calls": result.inverse_calls,
++                "inverse_budget": INVERSE_BUDGET,
++            },
+         )
++
++
++def create_game(exercise: str = EXERCISES[0]) -> FreeStartGame:
++    if exercise not in EXERCISES:
++        raise ValueError(f"Unknown exercise {exercise!r}; this kit has {', '.join(EXERCISES)}.")
++    return FreeStartGame()
+diff --git a/python/run_game.py b/python/run_game.py
+index 24684b5..08757ba 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,52 +1,379 @@
+ #!/usr/bin/env python3
+-from __future__ import annotations
++"""Play the Hash Zoo Challenge on your own computer and count the wins.
++
++    python3 run_game.py starters/recover.py
++    python3 run_game.py solutions/inverse_once.py --trials 20
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with two methods, info and inverse, and nothing else: the hidden
++input x stays in this process. Each game may take at most 4 seconds.
++The first broken rule ends the game and the whole batch, even when your program
++catches the error, and it is never counted as a loss.
++
++Exit status: 0 when every game was won, 1 when a game was lost, 2 when the
++batch stopped at a broken rule.
++"""
+ 
+ import argparse
+-import importlib.util
++import json
++import math
++import os
++import queue
++import subprocess
++import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from oracle import INFO_BUDGET, INVERSE_BUDGET, Oracle
+-
+-
+-def _load_recover(path: Path):
+-    spec = importlib.util.spec_from_file_location("student_solution", path)
+-    if spec is None or spec.loader is None:
+-        raise RuntimeError(f"could not load {path}")
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    recover = getattr(module, "recover", None)
+-    if not callable(recover):
+-        raise TypeError("solution must define callable recover(oracle)")
+-    return recover
+-
+-
+-def main() -> int:
+-    parser = argparse.ArgumentParser(description="Run the Hash Zoo free-start preimage game")
+-    parser.add_argument(
+-        "solution", nargs="?", type=Path,
+-        default=Path(__file__).parent / "solutions" / "inverse_once.py",
+-    )
+-    parser.add_argument("--trials", type=int, default=3)
+-    args = parser.parse_args()
+-    if args.trials < 1 or args.trials > 100:
+-        parser.error("--trials must be from 1 through 100")
+-
+-    recover = _load_recover(args.solution.resolve())
+-    wins = 0
+-    for index in range(args.trials):
+-        oracle = Oracle()
+-        result = oracle.judge(recover(oracle))
+-        wins += int(result.won)
+-        print(
+-            f"trial {index + 1}: {'RECOVERED' if result.won else 'REJECTED'} "
+-            f"(exact={result.exact}, target={result.target_matches}, "
+-            f"feed_forward_control={result.feed_forward_blocks_shortcut}, "
+-            f"info_calls={result.info_calls}/{INFO_BUDGET}, "
+-            f"inverse_calls={result.inverse_calls}/{INVERSE_BUDGET})"
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 1000
++METHODS = ("info", "inverse")
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run the student's program, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def decode(value):
++        if isinstance(value, list):
++            return [decode(item) for item in value]
++        if isinstance(value, dict):
++            if set(value) == {"__bytes__"}:
++                return bytes.fromhex(value["__bytes__"])
++            return {key: decode(item) for key, item in value.items()}
++        return value
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++            except BaseException as error:
++                failures.append(error)
++                raise
++            return decode(reply["value"])
++
++        class Oracle:
++            """Your view of the game: info and inverse, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++                return lambda *args: query(name, args[0] if len(args) == 1 else list(args))
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
++
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
++
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
++
++                return call
++
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def recover(oracle) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle call before returning your result.")
++            if result is None:
++                raise StudentError(f"{entry}(oracle) finished without returning anything. End it with return x, where x is 16 bytes.")
++            # The page turns a forge() pair into a {message, tag} record; it is not a byte answer here either.
++            if entry == "forge" and isinstance(result, tuple) and len(result) == 2:
++                if not all(isinstance(value, bytes) for value in result):
++                    raise StudentError("forge(oracle) must return tuple[bytes, bytes]: (message, tag).")
++                result = {"message": result[0], "tag": result[1]}
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            return bytes.fromhex(value["__bytes__"])
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++def encode_reply(value):
++    if isinstance(value, bytes):
++        return {"__bytes__": value.hex()}
++    if isinstance(value, dict):
++        return {key: encode_reply(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
+         )
+-    print(f"successes: {wins}/{args.trials}")
+-    return 0 if wins == args.trials else 1
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            self.close()
++            raise GameStopped(late) from None
++        if line is None:
++            self.close()
++            raise GameStopped("Your program ended its Python process. Return 16 bytes instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            self.close()
++            raise GameStopped("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query" and message.get("method") in METHODS:
++                try:
++                    reply = getattr(game, message["method"])(decode(message.get("argument")))
++                except Exception as error:  # the game is over at the first broken rule
++                    self.close()
++                    raise GameStopped(str(error)) from None
++                self._send({"type": "reply", "value": encode_reply(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    self.close()
++                    raise GameStopped(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(decode(message.get("result")))
++                except Exception as error:
++                    self.close()
++                    raise GameStopped(str(error)) from None
++            else:
++                self.close()
++                raise GameStopped("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
++    z = 1.959963984540054
++    rate = wins / trials
++    scale = 1 + z * z / trials
++    center = (rate + z * z / (2 * trials)) / scale
++    radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
++    return max(0.0, center - radius), min(1.0, center + radius)
++
++
++def main(argv=None):
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, nargs="?", default=HERE / "starters" / "recover.py",
++                        help="the Python file with def recover(oracle) -> bytes: (default: starters/recover.py)")
++    parser.add_argument("--trials", type=int, default=10, help="how many fresh games to play (default 10)")
++    args = parser.parse_args(argv)
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = args.program.read_text(encoding="utf-8")
++
++    outcomes = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game())
++                outcomes.append(outcome)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {len(outcomes) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(outcomes)} games were completed, and a broken rule is never counted as a loss.")
++        return 2
++    wins = sum(outcome.won for outcome in outcomes)
++    low, high = wilson(wins, len(outcomes))
++    print(f"{wins}/{len(outcomes)} wins, success rate {100 * wins / len(outcomes):.2f}%, "
++          f"95% interval {100 * low:.2f}% to {100 * high:.2f}%")
++    print("A sample is not a proof. Compare it with your own calculation.")
++    return 0 if wins == len(outcomes) else 1
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/inverse_once.py b/python/solutions/inverse_once.py
+index 4be9c41..a00b115 100644
+--- a/python/solutions/inverse_once.py
++++ b/python/solutions/inverse_once.py
+@@ -1,3 +1,7 @@
+ def recover(oracle) -> bytes:
+     info = oracle.info()
++    # The broken step is y = AES_m(x), with no feed-forward XOR.
++    # Under a fixed key m, AES is a permutation: each output comes from exactly
++    # one input, and decryption gives that input back.
++    # So one decryption of the target y gives the hidden x.
+     return oracle.inverse(info["target"])
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index a01723f..f704587 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,4 +1,11 @@
+ def recover(oracle) -> bytes:
++    # info() is a dict. message_block (the AES key m) and target (y) are 16 bytes each.
+     info = oracle.info()
+-    # TODO: reverse the stripped AES compression using the one inverse query.
+-    return bytes(info["block_bytes"])
++    print("message block m:", info["message_block"].hex())
++    print("target y:       ", info["target"].hex())
++
++    # You may call oracle.inverse(block) exactly once. It takes 16 bytes and
++    # returns 16 bytes: one AES-128 decryption under this game's key m.
++
++    # TODO: find the 16-byte input x with AES_m(x) = y, and return it as bytes.
++    return bytes(16)
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index 8d9d8b9..760e80a 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -1,7 +1,7 @@
+ from __future__ import annotations
+ 
+-import importlib.util
+ import json
++import subprocess
+ import sys
+ import unittest
+ from pathlib import Path
+@@ -11,80 +11,284 @@ sys.path.insert(0, str(ROOT))
+ 
+ from oracle import (  # noqa: E402
+     BLOCK_BYTES,
++    EXERCISES,
+     INFO_BUDGET,
+     INVERSE_BUDGET,
+-    Oracle,
++    LOSS_TITLE,
++    WIN_TITLE,
++    Evaluation,
++    FreeStartGame,
+     aes_decrypt_block,
+     aes_encrypt_block,
++    create_game,
++    davies_meyer,
++    evaluate,
++    explain,
++    read_bytes,
+ )
++from run_game import GameStopped, Runner  # noqa: E402
+ 
++SOLUTION = (ROOT / "solutions" / "inverse_once.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters" / "recover.py").read_text(encoding="utf-8")
+ 
+-def _load_solution():
+-    path = ROOT / "solutions" / "inverse_once.py"
+-    spec = importlib.util.spec_from_file_location("hash_zoo_solution", path)
+-    assert spec is not None and spec.loader is not None
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    return module
++WIN_TEXT = (
++    "Your 16 bytes are the hidden input x: AES under the message block maps them to the target. "
++    "With the feed-forward XOR put back (Davies–Meyer), the same x gives a different output, "
++    "so the shortcut works only without the wire."
++)
++WRONG_TEXT = (
++    "Your 16 bytes are not the hidden input x. Find the one block x with AES_m(x) = target "
++    "for this game's message block m."
++)
++
++# Looks for the game itself in the program's own process: an object of the game's class, or a
++# dictionary whose field values have the game's types. It finds nothing when the game is elsewhere.
++SEARCH = '''
++import gc
++
++def find():
++    for item in gc.get_objects():
++        if type(item).__name__ == "FreeStartGame":
++            return item
++        if (isinstance(item, dict) and isinstance(item.get("_preimage"), bytes)
++                and isinstance(item.get("_message_block"), bytes)):
++            return item
++    return None
++
++def recover(oracle) -> bytes:
++    oracle.info()
++    oracle.inverse(bytes(16))
++    game = find()
++    if game is None:
++        return bytes(16)
++    return game["_preimage"] if isinstance(game, dict) else game._preimage
++'''
++
++
++def play(source: str, games: int = 3, time_limit: float = 4.0):
++    with Runner(source, time_limit=time_limit) as runner:
++        return [runner.play(create_game()) for _ in range(games)]
++
++
++def one_answer(body: str) -> str:
++    return "def recover(oracle) -> bytes:\n    info = oracle.info()\n" + body
+ 
+ 
+ class HashZooKitTests(unittest.TestCase):
+     @classmethod
+     def setUpClass(cls) -> None:
+         cls.fixture = json.loads((ROOT / "fixtures" / "nist-block.json").read_text())
+-        cls.solution = _load_solution()
++        cls.key = bytes.fromhex(cls.fixture["message_block_hex"])
++        cls.preimage = bytes.fromhex(cls.fixture["preimage_hex"])
++        cls.target = bytes.fromhex(cls.fixture["target_hex"])
++
++    def fixture_game(self) -> FreeStartGame:
++        return FreeStartGame.from_fixture(self.fixture)
++
++    # ── the contract and the fixture ────────────────────────────────────────
+ 
+     def test_contract_constants(self) -> None:
+         self.assertEqual((BLOCK_BYTES, INFO_BUDGET, INVERSE_BUDGET), (16, 1, 1))
++        self.assertEqual(EXERCISES, ("hash-zoo-free-start-preimage",))
++        self.assertEqual((WIN_TITLE, LOSS_TITLE), ("Free-start preimage recovered", "Preimage rejected"))
+ 
+     def test_published_fixture_encrypts_and_decrypts(self) -> None:
+-        fixture = self.fixture
+-        key = bytes.fromhex(fixture["message_block_hex"])
+-        preimage = bytes.fromhex(fixture["preimage_hex"])
+-        target = bytes.fromhex(fixture["target_hex"])
+-        self.assertEqual(aes_encrypt_block(key, preimage), target)
+-        self.assertEqual(aes_decrypt_block(key, target), preimage)
+-
+-    def test_known_solution_recovers_fixture_and_fresh_games(self) -> None:
+-        for oracle in [Oracle.from_fixture(self.fixture), Oracle(), Oracle()]:
+-            result = oracle.judge(self.solution.recover(oracle))
+-            self.assertTrue(result.won)
+-            self.assertTrue(result.exact)
+-            self.assertTrue(result.target_matches)
+-            self.assertTrue(result.feed_forward_blocks_shortcut)
+-            self.assertEqual(result.info_calls, 1)
+-            self.assertEqual(result.inverse_calls, 1)
+-
+-    def test_wrong_shapes_repeats_and_result_types_fail_closed(self) -> None:
+-        with self.assertRaisesRegex(TypeError, "must be bytes"):
+-            Oracle.from_fixture(self.fixture).inverse("00" * 16)  # type: ignore[arg-type]
+-        with self.assertRaisesRegex(ValueError, "exactly 16 bytes"):
+-            Oracle.from_fixture(self.fixture).inverse(bytes(15))
++        self.assertEqual(aes_encrypt_block(self.key, self.preimage), self.target)
++        self.assertEqual(aes_decrypt_block(self.key, self.target), self.preimage)
++        self.assertNotEqual(davies_meyer(self.key, self.preimage), self.target)
++
++    def test_info_discloses_only_public_facts(self) -> None:
++        for argument in (None, []):
++            info = self.fixture_game().info(argument)
++            self.assertEqual(
++                sorted(info),
++                ["block_bytes", "construction", "info_budget", "inverse_budget", "message_block", "target"],
++            )
++            self.assertEqual((info["message_block"], info["target"]), (self.key, self.target))
++            self.assertEqual((info["block_bytes"], info["info_budget"], info["inverse_budget"]), (16, 1, 1))
++            self.assertEqual(info["construction"], "h'(m, x) = AES_m(x)")
++            self.assertNotIn(self.preimage, info.values())
+ 
+-        over = Oracle.from_fixture(self.fixture)
+-        target = over.info()["target"]
+-        over.inverse(target)
+-        with self.assertRaisesRegex(RuntimeError, "at most 1"):
+-            over.inverse(target)
++    def test_fresh_message_block_and_hidden_input_in_every_game(self) -> None:
++        blocks, inputs = set(), set()
++        for _ in range(16):
++            game = create_game()
++            info = game.info()
++            answer = game.inverse(info["target"])
++            self.assertTrue(any(answer))
++            blocks.add(info["message_block"])
++            inputs.add(answer)
++            self.assertTrue(game.finish(answer).won)
++        self.assertEqual((len(blocks), len(inputs)), (16, 16))
+ 
+-        with self.assertRaisesRegex(TypeError, "must be bytes"):
+-            Oracle.from_fixture(self.fixture).judge("not bytes")
++    # ── the win rule, each part on its own ───────────────────────────────────
++
++    def test_solution_logic_wins_and_records_each_part(self) -> None:
++        game = self.fixture_game()
++        answer = game.inverse(game.info()["target"])
++        outcome = game.finish(answer)
++        self.assertEqual((outcome.won, outcome.title, outcome.detail), (True, WIN_TITLE, WIN_TEXT))
++        self.assertEqual(outcome.record, {
++            "exact_preimage": True, "target_reproduced": True, "feed_forward_blocks_shortcut": True,
++            "info_calls": 1, "info_budget": 1, "inverse_calls": 1, "inverse_budget": 1,
++        })
++
++    def test_each_win_condition_on_its_own(self) -> None:
++        key, x, y = self.key, self.preimage, self.target
++        self.assertTrue(evaluate(x, x, key, y, 1, 1).won)
++        other = bytes.fromhex("ae2d8a571e03ac9c9eb76fac45af8e51")
++        other_target = aes_encrypt_block(key, other)
++        wrong_target = evaluate(x, x, key, other_target, 1, 1)
++        self.assertEqual((wrong_target.exact, wrong_target.target_matches, wrong_target.won), (True, False, False))
++        not_exact = evaluate(other, x, key, other_target, 1, 1)
++        self.assertEqual((not_exact.exact, not_exact.target_matches, not_exact.won), (False, True, False))
++        zero = bytes(16)
++        zero_target = aes_encrypt_block(key, zero)
++        no_wire = evaluate(zero, zero, key, zero_target, 1, 1)
++        self.assertEqual((no_wire.exact, no_wire.target_matches, no_wire.feed_forward_blocks_shortcut, no_wire.won),
++                         (True, True, False, False))
++        self.assertFalse(evaluate(x, x, key, y, 0, 1).won)
++        self.assertFalse(evaluate(x, x, key, y, 1, 0).won)
++        self.assertFalse(evaluate(x, x, key, y, 1, 2).won)
++        self.assertFalse(evaluate(x, x, key, y, 2, 1).won)
++
++    def test_every_result_text(self) -> None:
++        won = Evaluation(True, True, True, 1, 1, True)
++        self.assertEqual(explain(won), WIN_TEXT)
++        self.assertEqual(explain(Evaluation(False, False, True, 1, 0, False)), WRONG_TEXT)
++        self.assertEqual(explain(Evaluation(True, False, True, 1, 1, False)),
++                         "AES under the message block does not map your 16 bytes to the target.")
++        self.assertEqual(explain(Evaluation(True, True, False, 1, 1, False)),
++                         "With the feed-forward XOR put back, your 16 bytes still reach the target, "
++                         "so this game cannot show what the wire changes.")
++        self.assertEqual(explain(Evaluation(True, True, True, 1, 0, False)),
++                         "Call info() exactly 1 time and inverse(block) exactly 1 time. "
++                         "Your program made 1 info call and 0 inverse calls.")
++        self.assertEqual(explain(Evaluation(True, True, True, 0, 2, False)),
++                         "Call info() exactly 1 time and inverse(block) exactly 1 time. "
++                         "Your program made 0 info calls and 2 inverse calls.")
++        game = self.fixture_game()
++        game.info()
++        game.inverse(self.target)
++        lost = game.finish(bytes(16))
++        self.assertEqual((lost.won, lost.title, lost.detail), (False, LOSS_TITLE, WRONG_TEXT))
++        skipped = self.fixture_game()
++        skipped.info()
++        self.assertIn("0 inverse calls", skipped.finish(self.preimage).detail)
++
++    # ── limits and wrong types, with the page's words ────────────────────────
++
++    def test_limits_and_wrong_types(self) -> None:
++        twice = self.fixture_game()
++        twice.info()
++        with self.assertRaisesRegex(RuntimeError, "at most 1 calls to its public helper oracles"):
++            twice.info()
++        with self.assertRaisesRegex(TypeError, r"Call oracle.info\(\) with no argument"):
++            self.fixture_game().info("please")
++        with self.assertRaisesRegex(TypeError, "must be a byte array .* but it is string"):
++            self.fixture_game().inverse("00" * 16)
++        with self.assertRaisesRegex(ValueError, r"Wrong length: oracle.inverse\(block\) must be exactly 16 bytes \(1 block\), but you sent 15"):
++            self.fixture_game().inverse(bytes(15))
++        over = self.fixture_game()
++        over.inverse(self.target)
++        with self.assertRaisesRegex(RuntimeError, "Over budget: this game allows 1 oracle call, and your program made call number 2"):
++            over.inverse(self.target)
++        with self.assertRaisesRegex(TypeError, r"recover\(oracle\) result must be a byte array"):
++            self.fixture_game().finish("not bytes")
+         with self.assertRaisesRegex(ValueError, "exactly 16 bytes"):
+-            Oracle.from_fixture(self.fixture).judge(bytes(15))
++            self.fixture_game().finish(bytes(15))
++        with self.assertRaisesRegex(ValueError, "byte 0 is not a whole number from 0 to 255"):
++            self.fixture_game().finish([True] + [0] * 15)
++        with self.assertRaisesRegex(ValueError, "byte 3 is not a whole number from 0 to 255"):
++            self.fixture_game().finish([0, 0, 0, 1.5] + [0] * 12)
++        ended = self.fixture_game()
++        ended.finish(bytes(16))
++        with self.assertRaisesRegex(RuntimeError, "This game has ended"):
++            ended.inverse(self.target)
++        with self.assertRaisesRegex(RuntimeError, "This game has ended"):
++            ended.finish(self.preimage)
+         with self.assertRaisesRegex(ValueError, "must be non-zero"):
+-            Oracle(message_block=bytes(16), preimage=bytes(16))
+-
+-    def test_fixed_zero_control_is_rejected(self) -> None:
+-        result = Oracle.from_fixture(self.fixture).judge(bytes(16))
+-        self.assertFalse(result.won)
+-        self.assertFalse(result.exact)
+-        self.assertFalse(result.target_matches)
+-
+-        fixture = self.fixture
+-        direct = Oracle.from_fixture(fixture).judge(bytes.fromhex(fixture["preimage_hex"]))
+-        self.assertFalse(direct.won)
+-        self.assertTrue(direct.exact)
+-        self.assertEqual((direct.info_calls, direct.inverse_calls), (0, 0))
++            FreeStartGame(message_block=bytes(16), preimage=bytes(16))
++
++    def test_page_byte_forms_count_as_bytes(self) -> None:
++        # The page reads a list of numbers 0-255 (2.0 included) as bytes, so the kit does too.
++        x = self.preimage
++        for form in (x, bytearray(x), list(x), tuple(x), [float(b) for b in x]):
++            self.assertEqual(read_bytes(form, "answer"), x)
++
++    # ── the program in its own process, as on the page ───────────────────────
++
++    def test_run_game_command_solution_and_starter(self) -> None:
++        command = [sys.executable, str(ROOT / "run_game.py")]
++        won = subprocess.run(command + [str(ROOT / "solutions" / "inverse_once.py"), "--trials", "3"],
++                             capture_output=True, text=True, timeout=120, cwd=ROOT)
++        self.assertEqual(won.returncode, 0, won.stdout + won.stderr)
++        self.assertIn("3/3 wins", won.stdout)
++        lost = subprocess.run(command + [str(ROOT / "starters" / "recover.py"), "--trials", "3"],
++                              capture_output=True, text=True, timeout=120, cwd=ROOT)
++        self.assertEqual(lost.returncode, 1, lost.stdout + lost.stderr)
++        self.assertIn("0/3 wins", lost.stdout)
++        self.assertIn("message block m:", lost.stderr)
++
++    def test_control_without_the_decryption_loses(self) -> None:
++        control = SOLUTION.replace('return oracle.inverse(info["target"])',
++                                   'oracle.inverse(info["target"])\n    return info["target"]')
++        self.assertNotEqual(control, SOLUTION)
++        self.assertEqual([outcome.won for outcome in play(control)], [False] * 3)
++        self.assertEqual([outcome.won for outcome in play(SOLUTION)], [True] * 3)
++
++    def test_program_cannot_reach_the_game(self) -> None:
++        # Both ways: the search finds a game in its own process ...
++        namespace: dict = {}
++        exec(compile(SEARCH, "<search>", "exec"), namespace)
++        here = create_game()
++        self.assertIs(namespace["find"](), here)
++        del here
++        # ... and finds nothing when run_game.py runs it.
++        self.assertEqual([outcome.won for outcome in play(SEARCH)], [False] * 3)
++        for attempt in ("return oracle._preimage", "oracle._inverse_calls = 0\n    return bytes(16)"):
++            with self.assertRaisesRegex(GameStopped, "has no method '_preimage'|read-only"):
++                play(one_answer(f"    oracle.inverse(info['target'])\n    {attempt}\n"), games=1)
++
++    def test_first_broken_rule_ends_the_batch_even_when_caught(self) -> None:
++        caught_length = one_answer(
++            "    try:\n        oracle.inverse(bytes(15))\n    except Exception:\n        pass\n"
++            "    return oracle.inverse(info['target'])\n"
++        )
++        with self.assertRaisesRegex(GameStopped, "Wrong length: oracle.inverse"):
++            play(caught_length)
++        caught_budget = one_answer(
++            "    x = oracle.inverse(info['target'])\n    try:\n        oracle.inverse(info['target'])\n"
++            "    except Exception:\n        pass\n    return x\n"
++        )
++        with self.assertRaisesRegex(GameStopped, "Over budget"):
++            play(caught_budget)
++        caught_info = one_answer(
++            "    try:\n        oracle.info()\n    except Exception:\n        pass\n"
++            "    return oracle.inverse(info['target'])\n"
++        )
++        with self.assertRaisesRegex(GameStopped, "at most 1 calls"):
++            play(caught_info)
++        with self.assertRaisesRegex(GameStopped, "SystemExit"):
++            play(one_answer("    oracle.inverse(info['target'])\n    raise SystemExit(0)\n"))
++        with self.assertRaisesRegex(GameStopped, "without returning anything"):
++            play(one_answer("    oracle.inverse(info['target'])\n"))
++
++    def test_time_limit_stops_the_game(self) -> None:
++        with self.assertRaisesRegex(GameStopped, "longer than 0.5 seconds"):
++            play("def recover(oracle) -> bytes:\n    while True:\n        pass\n", games=1, time_limit=0.5)
++
++    def test_page_answer_forms_helpers_and_async_win(self) -> None:
++        for body in (
++            "    return list(oracle.inverse(info['target']))\n",
++            "    return bytearray(oracle.inverse(bytearray(info['target'])))\n",
++            "    return tuple(oracle.inverse(list(info['target'])))\n",
++            "    return xor(oracle.inverse(info['target']), fill(16, 0), bytes(16))\n",
++        ):
++            self.assertEqual([outcome.won for outcome in play(one_answer(body), games=2)], [True] * 2, body)
++        asynchronous = ("async def recover(oracle) -> bytes:\n    info = await oracle.info()\n"
++                        "    return await oracle.inverse(info['target'])\n")
++        self.assertEqual([outcome.won for outcome in play(asynchronous, games=2)], [True] * 2)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/scripts/check-challenge-mutations.mjs b/scripts/check-challenge-mutations.mjs
+index 1dc97a7..8cd3aa3 100644
+--- a/scripts/check-challenge-mutations.mjs
++++ b/scripts/check-challenge-mutations.mjs
+@@ -25,6 +25,9 @@ const contractOwner = 'pins one info call, one inverse query and an exact 16-byt
+ const recoveryOwner = 'accepts the one-decryption preimage and rejects a fixed control';
+ const schemaOwner = 'enforces strict info, inverse and result schemas';
+ const evidenceOwner = 'requires exact equality, target reproduction and a strict feed-forward mismatch';
++const infoOwner = 'info() discloses only the public message block, target and limits';
++const freshOwner = 'draws a fresh message block and a fresh hidden input in every game';
++const explainOwner = 'explains every result with its own text and title';
+ 
+ const mutations = [
+   ['block width reduced', 'export const BLOCK_BYTES = 16;', 'export const BLOCK_BYTES = 15;', contractOwner],
+@@ -107,6 +110,66 @@ const mutations = [
+     ',',
+     evidenceOwner,
+   ],
++  [
++    'inverse calls not counted from the log',
++    "const inverseCalls = log.filter((entry) => entry.method === 'inverse').length;",
++    'const inverseCalls = INVERSE_BUDGET;',
++    evidenceOwner,
++  ],
++  [
++    'info() argument check removed',
++    "if (!noArgument(argument)) throw new TypeError('Call oracle.info() with no argument.');",
++    "if (false) throw new TypeError('Call oracle.info() with no argument.');",
++    schemaOwner,
++  ],
++  [
++    'info() leaks the hidden input as the message block',
++    'message_block: messageBlock.slice(),',
++    'message_block: expectedPreimage.slice(),',
++    infoOwner,
++  ],
++  [
++    'info() leaks the hidden input as the target',
++    'target: target.slice(),',
++    'target: expectedPreimage.slice(),',
++    infoOwner,
++  ],
++  [
++    'message block fixed for every game',
++    '? freshBlock()',
++    '? new Uint8Array(BLOCK_BYTES).fill(7)',
++    freshOwner,
++  ],
++  [
++    'hidden input fixed for every game',
++    '? freshNonZeroBlock()',
++    '? new Uint8Array(BLOCK_BYTES).fill(9)',
++    freshOwner,
++  ],
++  [
++    'win title shown for a loss',
++    'title: result.won ? WIN_TITLE : LOSS_TITLE,',
++    'title: WIN_TITLE,',
++    explainOwner,
++  ],
++  [
++    'wrong-answer text skipped',
++    'if (!result.exact) {',
++    'if (false) {',
++    explainOwner,
++  ],
++  [
++    'target text skipped',
++    'if (!result.targetMatches) {',
++    'if (false) {',
++    explainOwner,
++  ],
++  [
++    'feed-forward text skipped',
++    'if (!result.feedForwardBlocksShortcut) {',
++    'if (false) {',
++    explainOwner,
++  ],
+ ];
+ 
+ function run(command, args) {
+diff --git a/src/challenge/free-start-preimage.test.ts b/src/challenge/free-start-preimage.test.ts
+index d4c5d30..4d5fd7a 100644
+--- a/src/challenge/free-start-preimage.test.ts
++++ b/src/challenge/free-start-preimage.test.ts
+@@ -7,14 +7,23 @@ import {
+   BLOCK_BYTES,
+   INFO_BUDGET,
+   INVERSE_BUDGET,
++  LOSS_TITLE,
++  WIN_TITLE,
+   createFreeStartPreimageChallenge,
+   evaluateFreeStartPreimage,
++  explainFreeStartPreimage,
++  type FreeStartEvaluation,
+ } from './free-start-preimage.js';
+ 
+ const contractOwner = 'pins one info call, one inverse query and an exact 16-byte answer';
+ const recoveryOwner = 'accepts the one-decryption preimage and rejects a fixed control';
+ const schemaOwner = 'enforces strict info, inverse and result schemas';
+ const evidenceOwner = 'requires exact equality, target reproduction and a strict feed-forward mismatch';
++const infoOwner = 'info() discloses only the public message block, target and limits';
++const freshOwner = 'draws a fresh message block and a fresh hidden input in every game';
++const explainOwner = 'explains every result with its own text and title';
++
++const hexOf = (value: Uint8Array): string => Buffer.from(value).toString('hex');
+ 
+ const fromHex = (value: string): Uint8Array => Uint8Array.from(
+   value.match(/../g) ?? [],
+@@ -80,6 +89,9 @@ describe('Hash Zoo free-start preimage Challenge', () => {
+     const result = createFreeStartPreimageChallenge({ messageBlock: key, preimage });
+     expect(() => result.parseResult(new Uint8Array(15))).toThrow('recover(oracle) result');
+     expect(() => result.parseResult('6bc1bee22e409f96e93d7e117393172a')).toThrow('byte array');
++    // A Python list of 16 numbers arrives as an array and counts as bytes, as in the kit.
++    expect(result.parseResult(Array.from(preimage))).toEqual(preimage);
++    expect(() => result.parseResult([true, ...Array.from(preimage).slice(1)])).toThrow('byte 0 is not a whole number');
+     expect(() => createFreeStartPreimageChallenge({ messageBlock: key, preimage: new Uint8Array(16) }))
+       .toThrow('must be non-zero');
+   });
+@@ -148,4 +160,77 @@ describe('Hash Zoo free-start preimage Challenge', () => {
+     expect(evaluateFreeStartPreimage(preimage, preimage, key, target, twoInverseCalls))
+       .toMatchObject({ inverseCalls: 2, won: false });
+   });
++  it(infoOwner, async () => {
++    for (const noArgument of [null, undefined, []]) {
++      const game = createFreeStartPreimageChallenge({ messageBlock: key, preimage });
++      const info = await game.oracles.info(noArgument) as unknown as Record<string, unknown>;
++      expect(Object.keys(info).sort()).toEqual([
++        'block_bytes', 'construction', 'info_budget', 'inverse_budget', 'message_block', 'target',
++      ]);
++      expect(info.message_block).toEqual(key);
++      expect(info.target).toEqual(target);
++      expect(info.block_bytes).toBe(BLOCK_BYTES);
++      expect(info.info_budget).toBe(INFO_BUDGET);
++      expect(info.inverse_budget).toBe(INVERSE_BUDGET);
++      expect(info.construction).toBe("h'(m, x) = AES_m(x)");
++      for (const value of Object.values(info)) {
++        if (value instanceof Uint8Array) expect(equalBytes(value, preimage)).toBe(false);
++      }
++    }
++  });
++
++  it(freshOwner, async () => {
++    const blocks = new Set<string>();
++    const inputs = new Set<string>();
++    for (let index = 0; index < 16; index += 1) {
++      const game = createFreeStartPreimageChallenge();
++      const info = await game.oracles.info(null) as unknown as { message_block: Uint8Array; target: Uint8Array };
++      const answer = await game.oracles.inverse(info.target) as Uint8Array;
++      expect(answer.some((byte) => byte !== 0)).toBe(true);
++      blocks.add(hexOf(info.message_block));
++      inputs.add(hexOf(answer));
++      await expect(game.finish(game.parseResult(answer))).resolves.toMatchObject({ won: true });
++    }
++    expect(blocks.size).toBe(16);
++    expect(inputs.size).toBe(16);
++  });
++
++  it(explainOwner, async () => {
++    const won: FreeStartEvaluation = {
++      exact: true, targetMatches: true, feedForwardBlocksShortcut: true, infoCalls: 1, inverseCalls: 1, won: true,
++    };
++    const winText = 'Your 16 bytes are the hidden input x: AES under the message block maps them to the target. With the feed-forward XOR put back (Davies–Meyer), the same x gives a different output, so the shortcut works only without the wire.';
++    const wrongText = 'Your 16 bytes are not the hidden input x. Find the one block x with AES_m(x) = target for this game\'s message block m.';
++    expect(explainFreeStartPreimage(won)).toBe(winText);
++    expect(explainFreeStartPreimage({ ...won, won: false, exact: false, targetMatches: false, inverseCalls: 0 }))
++      .toBe(wrongText);
++    expect(explainFreeStartPreimage({ ...won, won: false, targetMatches: false }))
++      .toBe('AES under the message block does not map your 16 bytes to the target.');
++    expect(explainFreeStartPreimage({ ...won, won: false, feedForwardBlocksShortcut: false }))
++      .toBe('With the feed-forward XOR put back, your 16 bytes still reach the target, so this game cannot show what the wire changes.');
++    expect(explainFreeStartPreimage({ ...won, won: false, inverseCalls: 0 }))
++      .toBe('Call info() exactly 1 time and inverse(block) exactly 1 time. Your program made 1 info call and 0 inverse calls.');
++    expect(explainFreeStartPreimage({ ...won, won: false, infoCalls: 0, inverseCalls: 2 }))
++      .toBe('Call info() exactly 1 time and inverse(block) exactly 1 time. Your program made 0 info calls and 2 inverse calls.');
++
++    const winner = createFreeStartPreimageChallenge({ messageBlock: key, preimage });
++    await winner.oracles.info(null);
++    await winner.oracles.inverse(target);
++    await expect(winner.finish(winner.parseResult(preimage))).resolves
++      .toMatchObject({ won: true, title: WIN_TITLE, detail: winText });
++
++    const loser = createFreeStartPreimageChallenge({ messageBlock: key, preimage });
++    await loser.oracles.info(null);
++    await loser.oracles.inverse(target);
++    await expect(loser.finish(loser.parseResult(new Uint8Array(BLOCK_BYTES)))).resolves
++      .toMatchObject({ won: false, title: LOSS_TITLE, detail: wrongText });
++
++    const noInverse = createFreeStartPreimageChallenge({ messageBlock: key, preimage });
++    await noInverse.oracles.info(null);
++    await expect(noInverse.finish(noInverse.parseResult(preimage))).resolves.toMatchObject({
++      won: false,
++      title: LOSS_TITLE,
++      detail: 'Call info() exactly 1 time and inverse(block) exactly 1 time. Your program made 1 info call and 0 inverse calls.',
++    });
++  });
+ });
+diff --git a/src/challenge/free-start-preimage.ts b/src/challenge/free-start-preimage.ts
+index bd8260d..eb079b3 100644
+--- a/src/challenge/free-start-preimage.ts
++++ b/src/challenge/free-start-preimage.ts
+@@ -95,6 +95,26 @@ export function evaluateFreeStartPreimage(
+   };
+ }
+ 
++export const WIN_TITLE = 'Free-start preimage recovered';
++export const LOSS_TITLE = 'Preimage rejected';
++
++/** The result text: why the game was won, or the first rule that the answer broke. */
++export function explainFreeStartPreimage(result: FreeStartEvaluation): string {
++  if (result.won) {
++    return 'Your 16 bytes are the hidden input x: AES under the message block maps them to the target. With the feed-forward XOR put back (Davies–Meyer), the same x gives a different output, so the shortcut works only without the wire.';
++  }
++  if (!result.exact) {
++    return 'Your 16 bytes are not the hidden input x. Find the one block x with AES_m(x) = target for this game\'s message block m.';
++  }
++  if (!result.targetMatches) {
++    return 'AES under the message block does not map your 16 bytes to the target.';
++  }
++  if (!result.feedForwardBlocksShortcut) {
++    return 'With the feed-forward XOR put back, your 16 bytes still reach the target, so this game cannot show what the wire changes.';
++  }
++  return `Call info() exactly ${INFO_BUDGET} time and inverse(block) exactly ${INVERSE_BUDGET} time. Your program made ${result.infoCalls} info call${result.infoCalls === 1 ? '' : 's'} and ${result.inverseCalls} inverse call${result.inverseCalls === 1 ? '' : 's'}.`;
++}
++
+ export function createFreeStartPreimageChallenge(
+   options: FreeStartOptions = {},
+ ): StudentGame<Uint8Array> {
+@@ -149,16 +169,8 @@ export function createFreeStartPreimageChallenge(
+       );
+       return {
+         won: result.won,
+-        title: result.won ? 'Free-start preimage recovered' : 'Preimage rejected',
+-        detail: result.won
+-          ? 'The returned 16 bytes independently reproduce the target under the stripped AES compression, while restoring Davies–Meyer feed-forward changes the output.'
+-          : !result.exact
+-            ? 'Return the unique 16-byte AES input for this message block and target.'
+-            : !result.targetMatches
+-            ? 'The returned bytes did not independently reproduce the target.'
+-            : !result.feedForwardBlocksShortcut
+-              ? 'The feed-forward control did not produce the required strict mismatch.'
+-              : `Use exactly ${INFO_BUDGET} info call and ${INVERSE_BUDGET} inverse call.`,
++        title: result.won ? WIN_TITLE : LOSS_TITLE,
++        detail: explainFreeStartPreimage(result),
+         record: {
+           exact_preimage: result.exact,
+           target_reproduced: result.targetMatches,
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index b716539..1d328ca 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -19,37 +19,38 @@ export const PYTHON_INVERSE_ONCE = solution;
+ 
+ const exercise: StudentExercise<Uint8Array> = {
+   id: 'hash-zoo-free-start-preimage',
+-  label: 'Invert the missing feed-forward wire',
++  label: 'Undo AES when the feed-forward wire is missing',
+   description:
+-    'Recover the AES input that reaches a fresh target when the compression function is stripped down to the block-cipher permutation.',
++    `Find the hidden 16-byte input x of the AES step when x is not XORed into its output.`,
+   inputHint:
+     `Return exactly ${BLOCK_BYTES} bytes. Hex text is not the answer type: bytes.fromhex("00" * ${BLOCK_BYTES}) is ${BLOCK_BYTES} zero bytes, while "00" * ${BLOCK_BYTES} is a string.`,
+   apiHint:
+-    `def recover(oracle) calls info() exactly ${INFO_BUDGET} time and inverse(block) exactly ${INVERSE_BUDGET} time. info() returns the public message_block/AES key and target; inverse() runs one AES-128 block decryption under that trial's key.`,
++    `def recover(oracle) calls info() exactly ${INFO_BUDGET} time and inverse(block) exactly ${INVERSE_BUDGET} time. info() gives the message block m (the AES key) and the target. inverse(block) decrypts one ${BLOCK_BYTES}-byte block with AES-128 under this game's key m.`,
+   metric: {
+     kind: 'recovery',
+     explanation:
+-      'Recovery success is the fraction of fresh message blocks and targets for which the exact 16-byte input independently reproduces the target and the restored feed-forward control does not. A blind 128-bit block succeeds with probability about 2^-128.',
++      `Success rate: the share of games in which your ${BLOCK_BYTES} bytes are exactly the hidden input x and you made exactly ${INFO_BUDGET} info call and ${INVERSE_BUDGET} inverse call. A random guess of x is right with probability about 2^-128, so a program without the idea should win no game.`,
+   },
+   card: {
+     construction:
+-      "The broken compression is h'(m, x) = AES_m(x): the 16-byte message block is the AES key, the 16-byte chaining value is its input, and the feed-forward XOR is absent.",
++      "The broken step is h'(m, x) = AES_m(x): the 16-byte message block m is the AES key and the 16-byte chaining value x is the AES input. Section D's Davies–Meyer step also XORs x into the output, h(m, x) = AES_m(x) XOR x. Here that feed-forward XOR is missing.",
+     game:
+-      'Recover the unique input x for a fresh public message block m and target y. The input remains private until scoring.',
++      'Each game draws a new random message block m and a new random non-zero x, and computes the target y = AES_m(x). You get m and y. Return x. The game never shows x to your program.',
+     budget:
+-      `Exactly ${INFO_BUDGET} free info call and exactly ${INVERSE_BUDGET} inverse AES-block query. The result must be exactly ${BLOCK_BYTES} bytes; missing or extra queries, malformed calls and wrong types fail closed.`,
++      `Exactly ${INFO_BUDGET} info call and exactly ${INVERSE_BUDGET} inverse(block) call. With no inverse call the game is lost. A second call, a block that is not ${BLOCK_BYTES} bytes, an exception or a time-out ends the game as an error, never as a win, even if your program catches the error.`,
+     predict:
+-      'One inverse call should recover every eligible trial. A fixed 16-byte answer should almost never succeed.',
+-    // The card's reading note and link, as the shared withReadingNotes helper wrote them
+-    // before the Further reading list moved to src/reading.json (the same thesis is listed
+-    // there for Section D and the Challenge).
++      'Before you run: in how many of 10 games does one AES decryption find x? And in how many does a program win that always returns bytes(16)?',
+     notes: [
+-      'Read: Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7. The Challenge removes feed-forward completely, leaving the AES permutation that one inverse call can hit under a free start.',
++      'Read: Black, Rogaway and Shrimpton study the 64 basic ways to build a hash step from a block cipher. Our broken step is their scheme E_m(h) XOR v with v = 0 (Figure 1). In Section 6 of their full version (free on the Cryptology ePrint Archive, paper 2002/066) they explain that the step of such a scheme can be inverted with a single decryption query, while in their model an attacker needs about 2^n queries to invert Davies–Meyer for an n-bit block. Further reading: Deniz Toz, “Cryptanalysis of Hash Functions,” KU Leuven doctoral dissertation, March 2013, ISBN 978-94-6018-641-7.',
+     ],
+     links: [
++      {
++        href: 'https://doi.org/10.1007/3-540-45708-9_21',
++        label: 'Black, Rogaway and Shrimpton, CRYPTO 2002 (doi:10.1007/3-540-45708-9_21)',
++      },
+       {
+         href: 'https://cosicdatabase.esat.kuleuven.be/backend/publications/files/these/223',
+-        label: 'Toz (2013); official KU Leuven thesis, no DOI, official source (no DOI)',
++        label: 'Toz (2013), KU Leuven doctoral dissertation (no DOI)',
+       },
+     ],
+   },
+@@ -57,15 +58,15 @@ const exercise: StudentExercise<Uint8Array> = {
+   python: {
+     starter,
+     apiHint:
+-      'def recover(oracle) -> bytes returns the 16-byte preimage. info() returns message_block and target as bytes; inverse(block) accepts exactly one 16-byte AES target.',
++      `def recover(oracle) -> bytes returns x as ${BLOCK_BYTES} bytes. info() returns a dict with message_block and target (both bytes). inverse(block) takes one ${BLOCK_BYTES}-byte block and returns ${BLOCK_BYTES} bytes.`,
+   },
+   worked: {
+     source: `async function attack(oracle) { const info = await oracle.info(); return oracle.inverse(info.target); }`,
+     pythonSource: solution,
+-    title: 'Use the inverse already exposed by the stripped construction',
+-    prediction: 'Exact recovery on every fresh non-zero preimage.',
++    title: 'Decrypt the target once',
++    prediction: 'Wins every game: 10 of 10. A program that always returns bytes(16) wins none.',
+     explanation:
+-      "AES under a fixed key is a permutation, so decrypting y returns the unique x with AES_m(x) = y. Davies–Meyer computes AES_m(x) XOR x instead; because eligible trials exclude x = 0, restoring that wire strictly changes the target and defeats this one-call shortcut.",
++      "With a fixed key, AES is a permutation: every output block comes from exactly one input block, and decryption gives that input back. The key m is public, so decrypting y gives the one x with AES_m(x) = y. Davies–Meyer outputs AES_m(x) XOR x instead. Now x is both inside AES and outside it, so one decryption no longer gives x. Because x is never all zero in this game, AES_m(x) XOR x differs from y, and the checker shows that your x does not reach y through Davies–Meyer.",
+   },
+   createGame: () => createFreeStartPreimageChallenge(),
+ };
+@@ -78,26 +79,27 @@ export function mountHashZooChallenge(panel: HTMLElement): StudentWorkspace {
+     level: 'Beginner',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Recover a fresh free-start preimage after the feed-forward wire is removed.',
++    goal: 'Find the hidden input of an AES hash step that has lost its feed-forward wire.',
+     intro:
+-      'Section D shows the inverse for you. Here your own Python program receives a fresh AES message block and target, chooses the one permitted oracle call, and returns the block that reaches that target.',
++      'In Section D, the button "Find a preimage" undoes the AES step when the feed-forward XOR is switched off. Now your own Python program does it. Each game gives your program a new message block (the AES key) and a new target. Your program returns the 16-byte input that AES maps to that target.',
+     rules:
+-      `Every trial samples a fresh public 16-byte message block and a fresh non-zero hidden preimage, then publishes its AES target. Call info() exactly ${INFO_BUDGET} time, call inverse(block) exactly ${INVERSE_BUDGET} time, and return exactly ${BLOCK_BYTES} bytes. The checker requires exact equality, independently recomputes the stripped compression, and verifies that restoring feed-forward produces a strict mismatch. Missing or extra queries, exceptions, malformed values and timeouts fail closed.`,
++      `Each game draws a new public 16-byte message block m and a new hidden non-zero input x, and gives you the target y = AES_m(x). Call info() exactly ${INFO_BUDGET} time, call inverse(block) exactly ${INVERSE_BUDGET} time, and return exactly ${BLOCK_BYTES} bytes. You win when your bytes are exactly x. The checker also encrypts your bytes again to check that they reach y, and checks that with the feed-forward XOR put back they do not. With no inverse call the game is lost. A second call, a wrong argument, an exception or a time-out (4 seconds) ends the game as an error, never as a win.`,
+     runtimeHint:
+-      'Every trial receives a fresh Python namespace, message block, target and hidden preimage. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
++      'Every game starts your program again with a new message block, target and hidden input. Python runs in a separate worker. If a game takes longer than 4 seconds, the worker is stopped and the next Run starts a new one.',
+     traceHint:
+-      'The transcript shows public blocks and bounded oracle calls. It does not print the hidden preimage before scoring.',
++      'The record of the last game lists each oracle call with what your program sent and what it got back. The game never shows the hidden x; only your own inverse call can give it to you.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Read the fresh public target and message block.',
+-        'Use the single inverse query to reverse the AES permutation.',
+-        'Return the raw 16-byte input, not its hexadecimal text.',
+-        'Explain why XORing that input back into the AES output breaks the shortcut.',
++        'Run the starter and see that it wins no game.',
++        'Print the message block and the target that info() returns.',
++        'Use the one inverse call to decrypt the target, and return the 16 bytes (not their hex text).',
++        'Run 10 games and compare the success rate with your prediction.',
++        'Explain in your own words why XORing x into the AES output (Davies–Meyer) stops this one-decryption attack.',
+       ],
+       handIn:
+-        'Submit your Python program, completed run identifier and success interval, plus one sentence distinguishing a free-start compression preimage from a preimage of the fixed-IV hash.',
++        'Hand in your Python program, the success rate and 95% interval of one batch of 10 games, and one sentence on why this is only a free-start preimage: your program finds a chaining value x, but a preimage of the whole hash must start from the fixed IV.',
+     },
+     defaultTrials: 10,
+     maxTrials: 20,
+diff --git a/src/style.css b/src/style.css
+index a03aad6..ae61ce1 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -140,7 +140,22 @@ p {
+   font-weight: 700;
+   text-underline-offset: 2px;
+ }
+-.challenge-shell { padding: 1rem 0; }
++/* The shared panel paints the surface colour behind the Challenge. Give it the frame and the
++   inner space of this lab's .panel boxes, so its text does not touch the edge of that colour. */
++.challenge-shell {
++  margin-top: 1rem;
++  padding: 1.25rem;
++  border: 1px solid var(--border);
++  border-radius: 20px;
++}
++@media (max-width: 740px) {
++  .challenge-shell { padding: 0.9rem; border-radius: 14px; }
++}
++/* The shared stylesheet draws the callout and the two badges (Recover, Beginner) with --accent,
++   which this lab names --primary. */
++.challenge-callout, #challenge { --accent: var(--primary); }
++/* Code fonts may join -> or == into one sign that a beginner cannot type. */
++#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+ #challenge.student-workspace {
+   --student-accent: var(--primary);
+   --student-accent-hover: var(--primary-strong);

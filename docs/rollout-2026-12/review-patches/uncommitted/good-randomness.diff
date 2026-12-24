@@ -1,0 +1,2794 @@
+diff --git a/README.md b/README.md
+index 4c3c65a..98b80dd 100644
+--- a/README.md
++++ b/README.md
+@@ -115,14 +115,19 @@ Three more things the lab is explicit about in-page:
+     not the defect.
+ 11. **The pinned cases.** Ten known-answer checks run in your browser on arrival — see Build &
+     Verify.
+-12. **Challenge — write the recovery in Python.** A fresh uniformly sampled four-digit PIN is
+-    hashed into a ChaCha20 key and used with a fresh public nonce. Student code may derive all
+-    10,000 distinct candidates in batches of at most 256, then returns exactly four ASCII
+-    decimal bytes. The checker requires the exact PIN and independently reproduces all 32
+-    observed bytes. A fixed-PIN control has a 1-in-10,000 chance baseline.
+-
+-The panel includes a dependency-free `python/` practice kit with the same oracle schema,
+-fixtures, budget, fresh-state rules, starter, worked solution and command-line runner.
++12. **Challenge — write the recovery in Python.** Each game draws a new secret four-digit PIN
++    and a new public 12-byte nonce. As in Source B, SHA-256 of the PIN is the ChaCha20 key.
++    The student's `def recover(oracle) -> bytes:` gets `oracle.info()` once (the nonce, the
++    first 32 output bytes and the limits) and `oracle.derive(pins)`, which returns the 32
++    output bytes for up to 256 PINs per call, at most 100 calls, each PIN once (so at most all
++    10,000). It returns the PIN as four ASCII digit bytes, such as `b"0042"`. A game is won
++    when the returned PIN is the secret one and gives the same 32 bytes. Predicted results:
++    the worked search wins every game; a program that always returns `b"0000"` (the
++    control) wins with probability 1/10,000, and the starter, which tries one PIN, the same.
++
++The panel offers a `python/` kit with no dependencies: the same game (`oracle.py`, with the
++page's rules, limits and messages), a runner that plays it in a separate Python process as the
++page does, the starter, the worked solution, two fixtures and its tests.
+ 
+ ## When to Use It
+ 
+@@ -198,25 +203,28 @@ npm run dev
+ 
+ No environment variables are required. `npm run build` re-derives the pinned vectors with an independent
+ implementation, typechecks, and builds — in that order, so a bad vector cannot reach a bundle;
+-`npm test` runs the 80 TypeScript assertions, the Python kit, and the 14 Challenge-condition
++`npm test` runs the 86 TypeScript assertions, the Python kit, and the 31 Challenge-condition
+ mutations. `npm run test:a11y` and `npm run test:claims` run the browser suites against the
+ production build, including the Python Challenge.
+ 
+ ## Build & Verify
+ 
+-The suite includes **80 TypeScript assertions**, **5 Python-kit assertions plus live runner
++The suite includes **86 TypeScript assertions**, **16 Python-kit tests plus live runner
+ trials**, browser claims and Challenge tests, accessibility checks, **10 pinned vectors
+ re-derived by an independent implementation on every build**, **10 existing exhibit
+-mutations**, and **14 Tier-A Challenge-condition mutations**.
++mutations**, and **31 Tier-A Challenge-condition mutations**.
+ 
+-**The Challenge gate** (`e2e/challenge.spec.ts`, 9 tests) proves fresh exhaustive recoveries and
++**The Challenge gate** (`e2e/challenge.spec.ts`, 10 tests) proves fresh exhaustive recoveries and
+ a fixed-PIN control in the real Pyodide Worker. It also covers the shared release and control
+ order, lazy self-hosted runtime, legacy anchors, result retirement and no-op preservation,
+ fresh run identifiers, duplicate active-run suppression, exceptions, wrong types, external
+ timeout and recovery, runtime-load failure, oversized sharing, non-executing imported fragments,
+-Further reading visibility and the lab-theme axe scan. Browser JavaScript and the dependency-free
+-Python kit independently reproduce `python/fixtures/capture.json`, whose expected ChaCha20 bytes
+-were derived with Node/OpenSSL rather than copied from either implementation.
++this game's quick reference, its call limit, info-once and batch-size refusals, Further reading
++visibility and the lab-theme axe scan. Browser JavaScript and the dependency-free Python kit
++independently reproduce `python/fixtures/capture.json`, whose expected ChaCha20 bytes were
++derived with Node/OpenSSL rather than copied from either implementation, and both play every
++case of `python/fixtures/refusals.json`, so the page and the kit refuse the same inputs with
++the same words.
+ 
+ **Correctness, in three independent layers.**
+ 
+@@ -349,10 +357,12 @@ corrupting one record's marker and re-running: the suite failed naming
+ `M3-look-random-check-hardwired-to-pass` **while every test passed**, which is the right
+ subject for a false record. Restored, the suite is green again.
+ 
+-The Challenge has a separate machine-written `mutation-evidence-challenge.json`. Its 14 mutants
+-cover the PIN space and width, output width, batch limit, decimal schema, duplicate and reused
+-candidates, candidate accounting and budget, answer validation, exact equality, independent
+-all-byte equality, and both conjuncts of the final win decision. Every mutant changed the
++The Challenge has a separate machine-written `mutation-evidence-challenge.json`. Its 31 mutants
++cover the PIN space and width, output width, batch and call limits, decimal schema, duplicate and
++reused candidates, candidate accounting and budget, answer validation, every value `info()`
++discloses and its once-per-game rule, fresh and uniform PINs and fresh nonces, the result
++sentences, the refusal words shared with the kit, exact equality, independent all-byte
++equality, and both conjuncts of the final win decision. Every mutant changed the
+ production artifact, failed its named focused assertion, and restored to the exact baseline hash.
+ 
+ ## Further Reading
+@@ -365,8 +375,8 @@ The research papers and specifications behind this lab: where each construction
+ - **Step 2 — outputs that look alike.** Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864. [doi:10.1137/0213053](https://doi.org/10.1137/0213053). Step 2 — outputs that look alike: The 1984 paper that judges a generator by whether its next bit can be predicted: for its generator, predicting better than a coin toss is as hard as computing discrete logarithms. It stretches a short secret random input into a long sequence; Source B stretches a four-digit PIN instead, which a stranger can count through.
+ - **Step 2 — outputs that look alike.** Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544. [doi:10.46586/tosc.v2017.i1.506-544](https://doi.org/10.46586/tosc.v2017.i1.506-544). Step 2 — outputs that look alike: The survey separates generator security from the assumptions and state on which a generator depends.
+ - **Step 3 — seed recovery.** John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188. [doi:10.1007/3-540-69710-1_12](https://doi.org/10.1007/3-540-69710-1_12). Step 3 — seed recovery: Cryptanalysis aimed at the pseudorandom number generators behind keys and nonces rather than at the ciphers that use them, the route Step 3 takes while ChaCha20 and AES-GCM stay unbroken.
+-- **Step 3 — seed recovery, Challenge.** Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196. [doi:10.46586/tosc.v2020.i3.175-196](https://doi.org/10.46586/tosc.v2020.i3.175-196). Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.
+-- **Step 3 — seed recovery, Challenge, Published-vector self-check.** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.
++- **Step 3 — seed recovery, Challenge.** Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196. [doi:10.46586/tosc.v2020.i3.175-196](https://doi.org/10.46586/tosc.v2020.i3.175-196). Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The paper recovers the seeds of a real generator, PCG, from 512 bytes of its output. In the Challenge you recover a seed too, but one with only 10,000 possible values.
++- **Step 3 — seed recovery, Challenge, Published-vector self-check.** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: The game computes the ChaCha20 stream of this RFC for every PIN you try. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.
+ - **Recap — where this has really happened.** Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27. [doi:10.1145/1644893.1644896](https://doi.org/10.1145/1644893.1644896). Recap — where this has really happened: A flaw in Debian's OpenSSL made affected systems generate predictable random numbers, key pairs among them; the paper scans TLS web servers for the resulting weak keys and finds them still in service, and still being certified, months later.
+ 
+ <!-- END GENERATED FURTHER READING -->
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index 782bc87..514d554 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -82,6 +82,46 @@ test.describe('Python Good Randomness PIN-recovery Challenge', () => {
+ 
+     expect(await runBatch(page, FIXED, 10)).toBeLessThanOrEqual(1);
+     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
++    // A wrong PIN is explained as a wrong PIN, not as a format problem.
++    await expect(page.locator('#student-trial')).toContainText(
++      /Wrong PIN|PIN recovered/,
++    );
++    if ((await page.locator('#student-trial').innerText()).includes('Wrong PIN')) {
++      await expect(page.locator('#student-trial')).toContainText(
++        'The four digits you returned are not the secret PIN of this game. Your program tried 0 PINs.',
++      );
++    }
++  });
++
++  test('tells the student this game\'s own rules and refuses misuse in its own words', async ({ page }) => {
++    await page.goto('./#challenge');
++    const reference = page.locator('#student-python-reference');
++    await expect(reference).toContainText('Write def recover(oracle) -> bytes: at the top level of your program.');
++    await expect(reference).toContainText('oracle.derive([b"0000", b"0001"]) with up to 256 PINs in one list');
++    await expect(reference).not.toContainText('oracle.encrypt');
++    await expect(reference).not.toContainText('return m, t');
++    await expect(page.locator('#challenge')).toContainText('at most 100 times');
++
++    // One PIN per call is the natural first program: it must meet the game's call limit, with advice.
++    const onePerCall = SOLUTION.replace('batch = info["batch_limit"]', 'batch = 1');
++    expect(onePerCall).not.toBe(SOLUTION);
++    await runForError(page, onePerCall);
++    await expect(page.locator('#student-state')).toContainText(
++      'This game allows at most 100 calls to oracle.derive. Put up to 256 PINs in each call.',
++    );
++
++    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.info()\n    oracle.info()\n    return b"0000"\n');
++    await expect(page.locator('#student-state')).toContainText('Call oracle.info() only once in each game.');
++
++    await runForError(page, 'def recover(oracle) -> bytes:\n    oracle.derive([b"%04d" % n for n in range(300)])\n    return b"0000"\n');
++    await expect(page.locator('#student-state')).toContainText(
++      'oracle.derive(pins) needs a list of 1 to 256 PINs, but your list has 300.',
++    );
++
++    // As in the kit, a list of numbers is bytes, and caught refusals still end the game.
++    expect(await runBatch(page, SOLUTION.replace('return pin', 'return list(pin)'), 10)).toBe(10);
++    await runForError(page, 'def recover(oracle) -> bytes:\n    try:\n        oracle.derive([b"0001", b"0001"])\n    except Exception:\n        pass\n    return b"0000"\n');
++    await expect(page.locator('#student-state')).toContainText('got the same PIN twice in one list');
+   });
+ 
+   test('preserves a fresh result on no-op events, retires edits and reruns freshly', async ({ page }) => {
+@@ -111,7 +151,9 @@ test.describe('Python Good Randomness PIN-recovery Challenge', () => {
+     await expect(page.locator('#student-state')).toContainText('student marker');
+ 
+     await runForError(page, 'def recover(oracle) -> bytes:\n    return "not bytes"\n');
+-    await expect(page.locator('#student-state')).toContainText('must be a byte array');
++    await expect(page.locator('#student-state')).toContainText(
++      'recover(oracle) result must be bytes, such as b"0042", but it is text (a str).',
++    );
+ 
+     await runForError(page, 'def recover(oracle) -> bytes:\n    while True:\n        pass\n');
+     await expect(page.locator('#student-state')).toContainText(/time limit|timed out/i);
+diff --git a/index.html b/index.html
+index f0ab712..4a5162d 100644
+--- a/index.html
++++ b/index.html
+@@ -502,8 +502,8 @@
+       <li><strong>Step 2 — outputs that look alike.</strong> Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864. <a href="https://doi.org/10.1137/0213053" target="_blank" rel="noopener noreferrer">doi:10.1137/0213053</a>. Step 2 — outputs that look alike: The 1984 paper that judges a generator by whether its next bit can be predicted: for its generator, predicting better than a coin toss is as hard as computing discrete logarithms. It stretches a short secret random input into a long sequence; Source B stretches a four-digit PIN instead, which a stranger can count through.</li>
+       <li><strong>Step 2 — outputs that look alike.</strong> Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544. <a href="https://doi.org/10.46586/tosc.v2017.i1.506-544" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2017.i1.506-544</a>. Step 2 — outputs that look alike: The survey separates generator security from the assumptions and state on which a generator depends.</li>
+       <li><strong>Step 3 — seed recovery.</strong> John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188. <a href="https://doi.org/10.1007/3-540-69710-1_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-69710-1_12</a>. Step 3 — seed recovery: Cryptanalysis aimed at the pseudorandom number generators behind keys and nonces rather than at the ciphers that use them, the route Step 3 takes while ChaCha20 and AES-GCM stay unbroken.</li>
+-      <li><strong>Step 3 — seed recovery, Challenge.</strong> Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196. <a href="https://doi.org/10.46586/tosc.v2020.i3.175-196" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2020.i3.175-196</a>. Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.</li>
+-      <li><strong>Step 3 — seed recovery, Challenge, Published-vector self-check.</strong> Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.</li>
++      <li><strong>Step 3 — seed recovery, Challenge.</strong> Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196. <a href="https://doi.org/10.46586/tosc.v2020.i3.175-196" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2020.i3.175-196</a>. Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The paper recovers the seeds of a real generator, PCG, from 512 bytes of its output. In the Challenge you recover a seed too, but one with only 10,000 possible values.</li>
++      <li><strong>Step 3 — seed recovery, Challenge, Published-vector self-check.</strong> Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: The game computes the ChaCha20 stream of this RFC for every PIN you try. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.</li>
+       <li><strong>Recap — where this has really happened.</strong> Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27. <a href="https://doi.org/10.1145/1644893.1644896" target="_blank" rel="noopener noreferrer">doi:10.1145/1644893.1644896</a>. Recap — where this has really happened: A flaw in Debian&#39;s OpenSSL made affected systems generate predictable random numbers, key pairs among them; the paper scans TLS web servers for the resulting weak keys and finds them still in service, and still being certified, months later.</li>
+     </ul>
+   </section>
+diff --git a/python/README.md b/python/README.md
+index bd15eef..0764078 100644
+--- a/python/README.md
++++ b/python/README.md
+@@ -1,20 +1,73 @@
+-# Good Randomness Python kit
++# Good Randomness: Python kit
+ 
+-Implement `def recover(oracle) -> bytes:` in `starters/recover.py`, then run:
++The same game as the Challenge on the page, on your own computer. It needs only
++Python 3.10 or newer, with no other packages.
++
++## Start here
++
++Write your program in `starters/recover.py`, then run it:
+ 
+ ```sh
+-python3 run_game.py starters/recover.py --trials 3
++python3 run_game.py starters/recover.py
++python3 run_game.py starters/recover.py --trials 20
++```
++
++Each run plays fresh games (10 unless you say `--trials`) and prints the result
++of each game, the number of wins and a 95% interval for your success rate.
++
++## The game
++
++A generator made a secret key from a four-digit PIN: the key is the SHA-256 of
++the PIN's four ASCII digits, and ChaCha20 (RFC 8439) turns the key into output
++bytes. This is Source B from Step 2 of the page. Here ChaCha20 also gets a
++nonce: 12 public bytes, new in every game.
++
++Each game draws a new secret PIN from 0000 to 9999, every PIN equally likely,
++and a new nonce. Your program is
++
++```python
++def recover(oracle) -> bytes:
+ ```
+ 
+-`oracle.info()` returns a fresh 12-byte public ChaCha20 nonce, the 32 observed
+-output bytes, the 10,000-candidate search-space size and the 256-candidate batch
+-limit. `oracle.derive(pins)` accepts a list of distinct four-byte ASCII decimal
+-PINs and returns one 32-byte result for each. Each candidate costs one query.
+-Return the exact four PIN bytes, preserving leading zeros.
+-
+-The included solution enumerates `0000` through `9999` in bounded batches. The
+-runner checks both exact equality and an independent derivation of all 32 bytes.
+-Every trial samples a fresh uniform PIN and fresh public nonce. The kit has no
+-dependencies and mirrors the browser's SHA-256-to-ChaCha20 construction and
+-game budget. This is a deliberately weak teaching construction, not production
+-key generation.
++and it gets an `oracle` with two methods:
++
++- `oracle.info()` returns a dict: `nonce` (12 bytes), `observed_key` (the first
++  32 output bytes for the secret PIN), `pin_digits` (4), `candidate_count`
++  (10000), `batch_limit` (256) and `call_limit` (100). Call it once in each game.
++- `oracle.derive(pins)` takes a list of 1 to 256 PINs and returns a list with
++  the 32 output bytes of each PIN, under this game's nonce. A PIN is four ASCII
++  digit bytes, such as `b"0042"`. Call it at most 100 times in one game, and
++  send each PIN only once in a game, so at most 10,000 PINs in all.
++
++Return the PIN as four ASCII digit bytes. Keep the leading zeros: the PIN 42 is
++`b"0042"`, which is `bytes([48, 48, 52, 50])`, not the number 42.
++
++## How to win
++
++You win a game if the PIN you return is the secret PIN and it gives the same
++32 output bytes. A program that always returns the same PIN wins with
++probability 1/10,000.
++
++A broken rule, a wrong return type, an error in your program, or more than
++4 seconds of your program's own time in one game stops the run. That game
++counts as an error, never as a win, even when your program catches the error.
++The time this kit spends computing `oracle.derive` answers is not counted: its
++pure-Python ChaCha20 is much slower than the page's.
++
++## What is in the kit
++
++- `starters/recover.py`: the starter. It shows how to call both methods and
++  tries one PIN. It wins only by luck.
++- `solutions/exhaustive_search.py`: a worked solution. Try your own first.
++- `run_game.py`: runs your program in a separate Python process, as the page
++  does. Your program gets only `info` and `derive`; the secret PIN stays in the
++  game's process.
++- `oracle.py`: the game itself, with the same rules, limits and messages as the
++  page.
++- `labkit/helpers.py`: the helpers `hex`, `xor`, `blocks`, `concat`, `equal`,
++  `complement` and `fill`, the same file the page uses.
++- `fixtures/`: `capture.json` (one game with known values, checked with an
++  independent ChaCha20) and `refusals.json` (every refusal, word for word).
++- `tests/`: `python3 -m unittest discover -s tests` checks the kit.
++
++This is a deliberately weak classroom generator. Do not use it to make real keys.
+diff --git a/python/fixtures/refusals.json b/python/fixtures/refusals.json
+new file mode 100644
+index 0000000..fc1d136
+--- /dev/null
++++ b/python/fixtures/refusals.json
+@@ -0,0 +1,423 @@
++{
++  "schema": 1,
++  "about": "Every refusal of the PIN-recovery game, word for word. The page's test (src/challenge/pin-recovery.test.ts) and the kit's test (python/tests/test_kit.py) both play each case on the fixture game of capture.json. Bytes are written as on the wire: {\"__bytes__\": hex}. In \"calls\", every step but the last must succeed, unless it is marked \"refused\"; the last step must be refused with \"message\".",
++  "calls": [
++    {
++      "name": "info twice",
++      "calls": [
++        [
++          "info",
++          []
++        ],
++        [
++          "info",
++          []
++        ]
++      ],
++      "message": "Call oracle.info() only once in each game."
++    },
++    {
++      "name": "info with an argument",
++      "calls": [
++        [
++          "info",
++          "x"
++        ]
++      ],
++      "message": "Call oracle.info() with no argument."
++    },
++    {
++      "name": "info with a number",
++      "calls": [
++        [
++          "info",
++          1
++        ]
++      ],
++      "message": "Call oracle.info() with no argument."
++    },
++    {
++      "name": "derive with bytes, not a list",
++      "calls": [
++        [
++          "derive",
++          {
++            "__bytes__": "30303030"
++          }
++        ]
++      ],
++      "message": "oracle.derive(pins) needs a list of PINs, such as oracle.derive([b\"0000\", b\"0001\"])."
++    },
++    {
++      "name": "derive with text, not a list",
++      "calls": [
++        [
++          "derive",
++          "0000"
++        ]
++      ],
++      "message": "oracle.derive(pins) needs a list of PINs, such as oracle.derive([b\"0000\", b\"0001\"])."
++    },
++    {
++      "name": "derive with an empty list",
++      "calls": [
++        [
++          "derive",
++          []
++        ]
++      ],
++      "message": "oracle.derive(pins) needs a list of 1 to 256 PINs, but your list has 0."
++    },
++    {
++      "name": "a PIN as text",
++      "calls": [
++        [
++          "derive",
++          [
++            "0000"
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is text (a str)."
++    },
++    {
++      "name": "a PIN as None",
++      "calls": [
++        [
++          "derive",
++          [
++            null
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is None."
++    },
++    {
++      "name": "a PIN as True",
++      "calls": [
++        [
++          "derive",
++          [
++            true
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is True or False."
++    },
++    {
++      "name": "a PIN as a number",
++      "calls": [
++        [
++          "derive",
++          [
++            42
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is a number."
++    },
++    {
++      "name": "a PIN as a dict",
++      "calls": [
++        [
++          "derive",
++          [
++            {
++              "pin": 42
++            }
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1 must be bytes, such as b\"0042\", but it is a dict."
++    },
++    {
++      "name": "a PIN of three bytes",
++      "calls": [
++        [
++          "derive",
++          [
++            {
++              "__bytes__": "303030"
++            }
++          ]
++        ]
++      ],
++      "message": "Wrong length: oracle.derive(pins) item 1 must be exactly 4 bytes, but you sent 3."
++    },
++    {
++      "name": "a PIN of five bytes",
++      "calls": [
++        [
++          "derive",
++          [
++            {
++              "__bytes__": "3030303030"
++            }
++          ]
++        ]
++      ],
++      "message": "Wrong length: oracle.derive(pins) item 1 must be exactly 4 bytes, but you sent 5."
++    },
++    {
++      "name": "a PIN with a letter",
++      "calls": [
++        [
++          "derive",
++          [
++            {
++              "__bytes__": "30307830"
++            }
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1 must be four ASCII digits from 0 to 9, such as b\"0042\"."
++    },
++    {
++      "name": "a PIN with a space",
++      "calls": [
++        [
++          "derive",
++          [
++            {
++              "__bytes__": "20313233"
++            }
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1 must be four ASCII digits from 0 to 9, such as b\"0042\"."
++    },
++    {
++      "name": "a byte above 255",
++      "calls": [
++        [
++          "derive",
++          [
++            [
++              48,
++              48,
++              48,
++              256
++            ]
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1: byte 3 is not a whole number from 0 to 255."
++    },
++    {
++      "name": "a byte that is not whole",
++      "calls": [
++        [
++          "derive",
++          [
++            [
++              48,
++              48,
++              48,
++              48.5
++            ]
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1: byte 3 is not a whole number from 0 to 255."
++    },
++    {
++      "name": "a byte that is True",
++      "calls": [
++        [
++          "derive",
++          [
++            [
++              48,
++              48,
++              true,
++              48
++            ]
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) item 1: byte 2 is not a whole number from 0 to 255."
++    },
++    {
++      "name": "the same PIN twice in one list",
++      "calls": [
++        [
++          "derive",
++          [
++            {
++              "__bytes__": "30303031"
++            },
++            {
++              "__bytes__": "30303031"
++            }
++          ]
++        ]
++      ],
++      "message": "oracle.derive(pins) got the same PIN twice in one list. Send each PIN only once."
++    },
++    {
++      "name": "a PIN sent again",
++      "calls": [
++        [
++          "derive",
++          [
++            {
++              "__bytes__": "30303031"
++            }
++          ]
++        ],
++        [
++          "derive",
++          [
++            {
++              "__bytes__": "30303032"
++            },
++            {
++              "__bytes__": "30303031"
++            }
++          ]
++        ]
++      ],
++      "message": "The PIN 0001 was already sent in an earlier call. Send each PIN only once."
++    },
++    {
++      "name": "a PIN sent again as numbers",
++      "calls": [
++        [
++          "derive",
++          [
++            [
++              48,
++              48,
++              48,
++              49
++            ]
++          ]
++        ],
++        [
++          "derive",
++          [
++            {
++              "__bytes__": "30303031"
++            }
++          ]
++        ]
++      ],
++      "message": "The PIN 0001 was already sent in an earlier call. Send each PIN only once."
++    },
++    {
++      "name": "a call after a refusal",
++      "calls": [
++        [
++          "derive",
++          "0000",
++          "refused"
++        ],
++        [
++          "info",
++          []
++        ]
++      ],
++      "message": "This game has ended. Start a fresh game."
++    }
++  ],
++  "answers": [
++    {
++      "name": "the PIN as text",
++      "answer": "0427",
++      "message": "recover(oracle) result must be bytes, such as b\"0042\", but it is text (a str)."
++    },
++    {
++      "name": "the PIN as a number",
++      "answer": 427,
++      "message": "recover(oracle) result must be bytes, such as b\"0042\", but it is a number."
++    },
++    {
++      "name": "True",
++      "answer": true,
++      "message": "recover(oracle) result must be bytes, such as b\"0042\", but it is True or False."
++    },
++    {
++      "name": "a dict",
++      "answer": {
++        "pin": {
++          "__bytes__": "30343237"
++        }
++      },
++      "message": "recover(oracle) result must be bytes, such as b\"0042\", but it is a dict."
++    },
++    {
++      "name": "three bytes",
++      "answer": {
++        "__bytes__": "343237"
++      },
++      "message": "Wrong length: recover(oracle) result must be exactly 4 bytes, but you sent 3."
++    },
++    {
++      "name": "a letter",
++      "answer": {
++        "__bytes__": "30346137"
++      },
++      "message": "recover(oracle) result must be four ASCII digits from 0 to 9, such as b\"0042\"."
++    },
++    {
++      "name": "a minus sign",
++      "answer": {
++        "__bytes__": "2d343237"
++      },
++      "message": "recover(oracle) result must be four ASCII digits from 0 to 9, such as b\"0042\"."
++    },
++    {
++      "name": "a byte above 255",
++      "answer": [
++        48,
++        52,
++        50,
++        300
++      ],
++      "message": "recover(oracle) result: byte 3 is not a whole number from 0 to 255."
++    }
++  ],
++  "accepted_answers": [
++    {
++      "name": "bytes",
++      "answer": {
++        "__bytes__": "30343237"
++      },
++      "won": true
++    },
++    {
++      "name": "a list of numbers",
++      "answer": [
++        48,
++        52,
++        50,
++        55
++      ],
++      "won": true
++    },
++    {
++      "name": "a list of whole floats",
++      "answer": [
++        48.0,
++        52.0,
++        50.0,
++        55.0
++      ],
++      "won": true
++    },
++    {
++      "name": "another PIN",
++      "answer": {
++        "__bytes__": "30343238"
++      },
++      "won": false
++    },
++    {
++      "name": "the PIN without its leading zero, padded at the end",
++      "answer": {
++        "__bytes__": "34323730"
++      },
++      "won": false
++    }
++  ]
++}
+diff --git a/python/labkit/__init__.py b/python/labkit/__init__.py
+new file mode 100644
+index 0000000..2b63801
+--- /dev/null
++++ b/python/labkit/__init__.py
+@@ -0,0 +1 @@
++"""Shared parts of the take-home kit. You do not need to read these to do the exercises."""
+diff --git a/python/labkit/helpers.py b/python/labkit/helpers.py
+new file mode 100644
+index 0000000..553d55c
+--- /dev/null
++++ b/python/labkit/helpers.py
+@@ -0,0 +1,100 @@
++"""Byte helpers for Crypto Lab adversaries written in Python.
++
++The same six helpers are in scope in the browser editor (Pyodide) and here,
++in the take-home kit, so a program that runs in one runs in the other:
++
++    xor(a, b, ...)      byte-wise XOR of equal-length byte strings
++    blocks(data, 16)    split into whole blocks (a list of bytes)
++    concat(a, b, ...)   join byte strings
++    equal(a, b)         compare contents (same as a == b for bytes)
++    complement(data)    flip every bit
++    fill(n, value=0)    n copies of one byte value, e.g. fill(16, 0xff)
++
++Python already has the rest: bytes(16) is sixteen zero bytes,
++bytes.fromhex('00ff') parses hex and data.hex() prints it.
++
++Every error message says what was expected, what arrived, and what to do.
++This file is the one copy: the browser editor loads this exact text.
++"""
++
++__all__ = ["hex", "xor", "blocks", "concat", "equal", "complement", "fill"]
++
++
++def hex(text):
++    """Parse hexadecimal text into bytes; data.hex() performs the reverse."""
++    if not isinstance(text, str):
++        raise TypeError("hex: pass hexadecimal text, for example hex('00ff').")
++    return bytes.fromhex(text)
++
++
++def _describe(value):
++    if value is None:
++        return "None (did you forget to await an oracle call or to return a value?)"
++    if hasattr(value, "__await__"):
++        return "a coroutine (put await in front of the oracle call)"
++    if isinstance(value, (bytes, bytearray)):
++        return f"{len(value)} bytes"
++    if isinstance(value, str):
++        return f"the text {value[:40]!r}"
++    return f"a {type(value).__name__}"
++
++
++def _as_bytes(value, name, helper):
++    if isinstance(value, (bytes, bytearray, memoryview)):
++        return bytes(value)
++    if isinstance(value, (list, tuple)) and all(isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 255 for v in value):
++        return bytes(value)
++    raise TypeError(f"{helper}: {name} must be bytes (or a list of numbers 0-255), but it is {_describe(value)}.")
++
++
++def xor(*parts):
++    """XOR two or more byte strings of the same length."""
++    if len(parts) < 2:
++        raise TypeError("xor: give at least two byte strings, for example xor(a, b).")
++    arrays = [_as_bytes(p, f"argument {i + 1}", "xor") for i, p in enumerate(parts)]
++    size = len(arrays[0])
++    for i, a in enumerate(arrays):
++        if len(a) != size:
++            raise ValueError(
++                f"xor: all inputs must have the same length, but argument 1 has {size} bytes and "
++                f"argument {i + 1} has {len(a)}. Use blocks(...) or slicing like c[0:16] to pick matching pieces."
++            )
++    out = bytearray(size)
++    for a in arrays:
++        for i, byte in enumerate(a):
++            out[i] ^= byte
++    return bytes(out)
++
++
++def blocks(data, size=16):
++    """Split data into whole blocks of `size` bytes."""
++    data = _as_bytes(data, "its first argument", "blocks")
++    if not isinstance(size, int) or isinstance(size, bool) or size < 1:
++        raise ValueError("blocks: the block size must be a positive whole number, such as 16.")
++    if len(data) % size:
++        raise ValueError(f"blocks: {len(data)} bytes do not split into whole {size}-byte blocks ({len(data) % size} bytes are left over).")
++    return [data[i:i + size] for i in range(0, len(data), size)]
++
++
++def concat(*parts):
++    """Join byte strings in order."""
++    return b"".join(_as_bytes(p, f"argument {i + 1}", "concat") for i, p in enumerate(parts))
++
++
++def equal(a, b):
++    """True when two byte strings have the same contents."""
++    return _as_bytes(a, "the first argument", "equal") == _as_bytes(b, "the second argument", "equal")
++
++
++def complement(data):
++    """Flip every bit."""
++    return bytes(byte ^ 0xFF for byte in _as_bytes(data, "its argument", "complement"))
++
++
++def fill(n, value=0):
++    """n bytes, all equal to value: fill(16, 1) is the JavaScript lab's bytes(16, 1)."""
++    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= 4096:
++        raise ValueError(f"fill: the length must be a whole number from 0 to 4096, but it is {n!r}.")
++    if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
++        raise ValueError(f"fill: the byte value must be a whole number from 0 to 255, but it is {value!r}.")
++    return bytes([value]) * n
+diff --git a/python/oracle.py b/python/oracle.py
+index 352b18a..cc75c32 100644
+--- a/python/oracle.py
++++ b/python/oracle.py
+@@ -1,16 +1,40 @@
+-"""Dependency-free home-practice model of the Good Randomness Challenge."""
++"""The Good Randomness Challenge game, for your own computer.
++
++This file is the game: it draws the secret PIN, answers oracle.info() and
++oracle.derive(pins), and decides each game. Your program never sees this file's
++objects: run_game.py runs your program in a separate Python process and passes
++only the values the page would pass.
++
++The rules, limits and words are the page's own. The page's game is
++src/challenge/pin-recovery.ts; python/fixtures/refusals.json holds every
++refusal, and the tests of both check them word for word.
++
++The construction is a deliberately weak classroom generator: the 32-byte ChaCha20
++key is the SHA-256 of a four-digit PIN. Do not use it for anything real.
++"""
++
+ from __future__ import annotations
+ 
+ from dataclasses import dataclass
+ from hashlib import sha256
+ from secrets import randbelow, token_bytes
+ 
++EXERCISES = ("pin-recovery",)
++
+ PIN_BYTES = 4
+ PIN_SPACE = 10_000
+ BATCH_LIMIT = 256
++CALL_LIMIT = 100
+ OUTPUT_BYTES = 32
+ NONCE_BYTES = 12
+ 
++INFO_TWICE = "Call oracle.info() only once in each game."
++INFO_ARGUMENT = "Call oracle.info() with no argument."
++NOT_LIST = 'oracle.derive(pins) needs a list of PINs, such as oracle.derive([b"0000", b"0001"]).'
++CALL_LIMIT_REACHED = f"This game allows at most {CALL_LIMIT} calls to oracle.derive. Put up to {BATCH_LIMIT} PINs in each call."
++SAME_LIST = "oracle.derive(pins) got the same PIN twice in one list. Send each PIN only once."
++GAME_ENDED = "This game has ended. Start a fresh game."
++
+ 
+ def _rotl(value: int, shift: int) -> int:
+     return ((value << shift) | (value >> (32 - shift))) & 0xFFFFFFFF
+@@ -28,6 +52,7 @@ def _quarter(state: list[int], a: int, b: int, c: int, d: int) -> None:
+ 
+ 
+ def chacha20_block(key: bytes, nonce: bytes, counter: int = 0) -> bytes:
++    """One 64-byte ChaCha20 block (RFC 8439, section 2.3)."""
+     if len(key) != 32:
+         raise ValueError("ChaCha20 needs exactly 32 key bytes")
+     if len(nonce) != NONCE_BYTES:
+@@ -56,6 +81,7 @@ def chacha20_block(key: bytes, nonce: bytes, counter: int = 0) -> bytes:
+ 
+ 
+ def derive_pin(pin: bytes, nonce: bytes) -> bytes:
++    """The generator: key = SHA-256(PIN), then the first 32 ChaCha20 bytes under the nonce."""
+     if not isinstance(pin, bytes):
+         raise TypeError("PIN candidate must be bytes")
+     if len(pin) != PIN_BYTES or not all(48 <= value <= 57 for value in pin):
+@@ -63,68 +89,164 @@ def derive_pin(pin: bytes, nonce: bytes) -> bytes:
+     return chacha20_block(sha256(pin).digest(), nonce)[:OUTPUT_BYTES]
+ 
+ 
++class Refused(Exception):
++    """A broken rule. On the page and here, it ends the game as an error, never as a loss or a win."""
++
++
++def _describe(value: object) -> str:
++    """What a value that is not bytes was, in the page's words."""
++    if value is None:
++        return "None"
++    if isinstance(value, str):
++        return "text (a str)"
++    if isinstance(value, bool):
++        return "True or False"
++    if isinstance(value, (int, float)):
++        return "a number"
++    return "a dict"
++
++
++def _pin_text(value: object, where: str) -> str:
++    """The page's check of one PIN: bytes or a list of numbers 0-255, exactly four ASCII digits."""
++    if isinstance(value, bytes):
++        data = value
++    elif isinstance(value, list):
++        out = []
++        for index, item in enumerate(value):
++            whole = isinstance(item, int) or (isinstance(item, float) and item.is_integer())
++            if isinstance(item, bool) or not whole or not 0 <= item <= 255:
++                raise Refused(f"{where}: byte {index} is not a whole number from 0 to 255.")
++            out.append(int(item))
++        data = bytes(out)
++    else:
++        raise Refused(f'{where} must be bytes, such as b"0042", but it is {_describe(value)}.')
++    if len(data) != PIN_BYTES:
++        raise Refused(f"Wrong length: {where} must be exactly {PIN_BYTES} bytes, but you sent {len(data)}.")
++    if not all(48 <= byte <= 57 for byte in data):
++        raise Refused(f'{where} must be four ASCII digits from 0 to 9, such as b"0042".')
++    return data.decode("ascii")
++
++
+ @dataclass(frozen=True)
+-class TrialResult:
++class Outcome:
+     won: bool
++    title: str
++    detail: str
+     exact: bool
+     output_matches: bool
+     candidates_derived: int
+ 
+ 
+-class Oracle:
++def explain(exact: bool, output_matches: bool, candidates_derived: int) -> tuple[str, str]:
++    """The page's title and sentence for a finished game."""
++    tried = f"Your program tried {candidates_derived:,} {'PIN' if candidates_derived == 1 else 'PINs'}."
++    if exact and output_matches:
++        return "PIN recovered", f"You returned the secret PIN, and it gives the same {OUTPUT_BYTES} output bytes. {tried}"
++    if not exact:
++        return "Wrong PIN", f"The four digits you returned are not the secret PIN of this game. {tried}"
++    return "Wrong PIN", f"This PIN does not give the same {OUTPUT_BYTES} output bytes. {tried}"
++
++
++class PinRecoveryGame:
++    """One game. Its public methods are the oracle: info and derive."""
++
+     def __init__(self, *, pin: bytes | None = None, nonce: bytes | None = None) -> None:
+         self._pin = pin if pin is not None else f"{randbelow(PIN_SPACE):04d}".encode("ascii")
+         self._nonce = nonce if nonce is not None else token_bytes(NONCE_BYTES)
+         if len(self._nonce) != NONCE_BYTES:
+             raise ValueError("nonce must be exactly 12 bytes")
+-        # Validate the private PIN through the same strict path used by candidates.
+         self._observed = derive_pin(self._pin, self._nonce)
+         self._info_calls = 0
+-        self._candidates = 0
+-        self._seen: set[bytes] = set()
+-
+-    @classmethod
+-    def from_fixture(cls, fixture: dict) -> "Oracle":
+-        return cls(pin=fixture["pin"].encode("ascii"), nonce=bytes.fromhex(fixture["nonce_hex"]))
+-
+-    def info(self) -> dict:
++        self._derive_calls = 0
++        self._counted = 0
++        self._derived = 0
++        self._seen: set[str] = set()
++        self._over = False
++
++    def _open(self) -> None:
++        if self._over:
++            raise Refused(GAME_ENDED)
++
++    def _refuse(self, message: str) -> Refused:
++        self._over = True
++        return Refused(message)
++
++    def info(self, argument: object = None) -> dict:
++        """The public values. The page sends oracle.info() as an empty list."""
++        self._open()
+         self._info_calls += 1
+         if self._info_calls > 1:
+-            raise RuntimeError("call oracle.info() at most once")
++            raise self._refuse(INFO_TWICE)
++        if not (argument is None or argument == []):
++            raise self._refuse(INFO_ARGUMENT)
+         return {
+             "nonce": self._nonce,
+             "observed_key": self._observed,
+             "pin_digits": PIN_BYTES,
+             "candidate_count": PIN_SPACE,
+             "batch_limit": BATCH_LIMIT,
++            "call_limit": CALL_LIMIT,
+         }
+ 
+-    def derive(self, pins: list[bytes]) -> list[bytes]:
+-        if not isinstance(pins, list):
+-            raise TypeError("oracle.derive(pins) needs a list")
+-        if not 1 <= len(pins) <= BATCH_LIMIT:
+-            raise ValueError(f"oracle.derive(pins) needs 1 through {BATCH_LIMIT} candidates")
+-        self._candidates += len(pins)
+-        if self._candidates > PIN_SPACE:
+-            raise RuntimeError(f"this game allows at most {PIN_SPACE} candidate derivations")
+-        outputs = []
++    def derive(self, argument: object) -> list[bytes]:
++        """32 output bytes for each PIN in the list, in the page's order of checks."""
++        self._open()
++        cost = max(1, len(argument)) if isinstance(argument, list) else 1
++        self._counted += cost
++        if self._counted > PIN_SPACE:
++            raise self._refuse(
++                f"Over budget: this game allows {PIN_SPACE} queries in total, and this call to oracle.derive "
++                f"with {cost} {'input' if cost == 1 else 'inputs'} brings your total to {self._counted}. "
++                "The game ends as an error, never a win."
++            )
++        self._derive_calls += 1
++        if self._derive_calls > CALL_LIMIT:
++            raise self._refuse(CALL_LIMIT_REACHED)
++        if not isinstance(argument, list):
++            raise self._refuse(NOT_LIST)
++        if not 1 <= len(argument) <= BATCH_LIMIT:
++            raise self._refuse(f"oracle.derive(pins) needs a list of 1 to {BATCH_LIMIT} PINs, but your list has {len(argument)}.")
++        try:
++            pins = [_pin_text(value, f"oracle.derive(pins) item {index + 1}") for index, value in enumerate(argument)]
++        except Refused as refusal:
++            raise self._refuse(str(refusal)) from None
++        if len(set(pins)) != len(pins):
++            raise self._refuse(SAME_LIST)
+         for pin in pins:
+             if pin in self._seen:
+-                raise RuntimeError(f"PIN candidate {pin!r} was already submitted")
++                raise self._refuse(f"The PIN {pin} was already sent in an earlier call. Send each PIN only once.")
+             self._seen.add(pin)
+-            outputs.append(derive_pin(pin, self._nonce))
+-        return outputs
+-
+-    def judge(self, returned: object) -> TrialResult:
+-        if not isinstance(returned, bytes):
+-            raise TypeError("recover(oracle) must return bytes")
+-        if len(returned) != PIN_BYTES or not all(48 <= value <= 57 for value in returned):
+-            raise ValueError("recover(oracle) must return exactly four ASCII decimal bytes")
++        self._derived += len(pins)
++        return [derive_pin(pin.encode("ascii"), self._nonce) for pin in pins]
++
++    def finish(self, answer: object) -> Outcome:
++        """Check the returned PIN and end the game."""
++        self._open()
++        try:
++            text = _pin_text(answer, "recover(oracle) result")
++        except Refused as refusal:
++            raise self._refuse(str(refusal)) from None
++        self._over = True
++        returned = text.encode("ascii")
+         exact = returned == self._pin
+         output_matches = derive_pin(returned, self._nonce) == self._observed
+-        return TrialResult(
++        title, detail = explain(exact, output_matches, self._derived)
++        return Outcome(
+             won=exact and output_matches,
++            title=title,
++            detail=detail,
+             exact=exact,
+             output_matches=output_matches,
+-            candidates_derived=self._candidates,
++            candidates_derived=self._derived,
+         )
++
++
++def create_game(exercise: str = EXERCISES[0], **fixed) -> PinRecoveryGame:
++    """A fresh game with a new random PIN and nonce (tests may fix them)."""
++    if exercise not in EXERCISES:
++        raise ValueError(f"unknown exercise {exercise!r}; this kit has {', '.join(EXERCISES)}")
++    return PinRecoveryGame(**fixed)
++
++
++def from_fixture(fixture: dict) -> PinRecoveryGame:
++    return PinRecoveryGame(pin=fixture["pin"].encode("ascii"), nonce=bytes.fromhex(fixture["nonce_hex"]))
+diff --git a/python/run_game.py b/python/run_game.py
+index 27d0bbe..53eddf8 100644
+--- a/python/run_game.py
++++ b/python/run_game.py
+@@ -1,50 +1,457 @@
+ #!/usr/bin/env python3
+-from __future__ import annotations
++"""Play the Good Randomness Challenge on your own computer and count the wins.
++
++    python3 run_game.py starters/recover.py
++    python3 run_game.py solutions/exhaustive_search.py --trials 20
++
++As on the page, your program runs in a separate Python process. It gets an
++`oracle` with two methods, info and derive, and nothing else: the secret PIN
++stays in this process. Each game draws a new PIN and a new nonce.
++
++Each game may take at most 4 seconds of your program's own time. The time this
++kit spends computing oracle.derive answers is not counted, because its
++pure-Python ChaCha20 is much slower than the page's.
++
++The first broken rule ends the game and the whole batch, even when your program
++catches the error, and it is never counted as a loss.
++"""
+ 
+ import argparse
+-import importlib.util
++import json
++import math
++import os
++import queue
++import subprocess
++import sys
++import threading
++import time
+ from pathlib import Path
+ 
+-from oracle import PIN_SPACE, Oracle
+-
+-
+-def _load_recover(path: Path):
+-    spec = importlib.util.spec_from_file_location("student_solution", path)
+-    if spec is None or spec.loader is None:
+-        raise RuntimeError(f"could not load {path}")
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    recover = getattr(module, "recover", None)
+-    if not callable(recover):
+-        raise TypeError("solution must define callable recover(oracle)")
+-    return recover
+-
+-
+-def main() -> int:
+-    parser = argparse.ArgumentParser(description="Run the Good Randomness PIN-recovery game")
+-    parser.add_argument(
+-        "solution", nargs="?", type=Path,
+-        default=Path(__file__).parent / "solutions" / "exhaustive_search.py",
+-    )
+-    parser.add_argument("--trials", type=int, default=3)
+-    args = parser.parse_args()
+-    if args.trials < 1 or args.trials > 100:
+-        parser.error("--trials must be from 1 through 100")
+-
+-    recover = _load_recover(args.solution.resolve())
+-    wins = 0
+-    for index in range(args.trials):
+-        oracle = Oracle()
+-        result = oracle.judge(recover(oracle))
+-        wins += int(result.won)
+-        print(
+-            f"trial {index + 1}: {'RECOVERED' if result.won else 'REJECTED'} "
+-            f"(exact={result.exact}, output_matches={result.output_matches}, "
+-            f"candidates={result.candidates_derived}/{PIN_SPACE})"
++HERE = Path(__file__).resolve().parent
++TIME_LIMIT = 4.0          # seconds of your program's own time per game, as on the page
++START_LIMIT = 60.0        # seconds for the separate Python process to start
++MAX_TRIALS = 10_000
++REQUEST_LIMIT = 1_024     # oracle requests per game that the page's Python runner accepts
++METHODS = ("info", "derive")
++ENTRY_POINTS = ("adversary", "forge", "recover", "predict", "build_input", "attack")
++
++
++# ─── the separate process that runs your program ────────────────────────────
++
++def child_main():
++    """Run student programs, one game at a time, and talk to the game only through JSON lines."""
++    import asyncio
++    import inspect
++    import io
++    import traceback
++
++    from labkit import helpers
++
++    # Protocol lines use copies of the original stdin and stdout. Your print() goes to the
++    # terminal (stderr), and input() reads nothing.
++    link_in = os.fdopen(os.dup(0), "r", encoding="utf-8")
++    link_out = os.fdopen(os.dup(1), "w", encoding="utf-8")
++    os.dup2(2, 1)
++    null = os.open(os.devnull, os.O_RDONLY)
++    os.dup2(null, 0)
++    sys.stdin = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
++    sys.stdout = sys.stderr
++
++    def send(message):
++        link_out.write(json.dumps(message) + "\n")
++        link_out.flush()
++
++    def receive():
++        line = link_in.readline()
++        if not line:
++            raise SystemExit(0)
++        return json.loads(line)
++
++    safe_int = 2**53 - 1
++    filename = "<your program>"
++
++    class StudentError(Exception):
++        """An error whose message is already written for the student."""
++
++    def encode(value, depth=0):
++        """The page's conversion: plain values only, bytes as hex."""
++        if depth > 8:
++            raise StudentError("Your result is nested too deeply (more than 8 levels).")
++        if value is None or isinstance(value, (bool, str)):
++            return value
++        if isinstance(value, int):
++            if abs(value) > safe_int:
++                raise StudentError(f"The number {value} is too large to send; send bytes instead, e.g. value.to_bytes(16, 'big').")
++            return int(value)
++        if isinstance(value, float):
++            if value != value or value in (float("inf"), float("-inf")):
++                raise StudentError("Numbers sent to the lab must be finite.")
++            return float(value)
++        if isinstance(value, (bytes, bytearray, memoryview)):
++            return {"__bytes__": bytes(value).hex()}
++        if isinstance(value, (list, tuple)):
++            return [encode(item, depth + 1) for item in value]
++        if isinstance(value, dict):
++            out = {}
++            for key, item in value.items():
++                if not isinstance(key, str) or key == "__bytes__":
++                    raise StudentError(f"Dictionary keys must be plain strings, such as 'message' and 'tag'; got {key!r}.")
++                out[str(key)] = encode(item, depth + 1)
++            return out
++        if inspect.isawaitable(value):
++            raise StudentError("You passed or returned a coroutine. Oracle calls must be awaited: y = await oracle.f(m).")
++        raise StudentError(f"The lab cannot send a value of type {type(value).__name__}. Use bytes, int, str, list or dict.")
++
++    def decode(value):
++        if isinstance(value, list):
++            return [decode(item) for item in value]
++        if isinstance(value, dict):
++            if set(value) == {"__bytes__"}:
++                return bytes.fromhex(value["__bytes__"])
++            return {key: decode(item) for key, item in value.items()}
++        return value
++
++    def describe(error):
++        if isinstance(error, StudentError):
++            return str(error)[:500]
++        line = None
++        if isinstance(error, SyntaxError) and error.filename == filename:
++            line = error.lineno
++        else:
++            for frame in reversed(traceback.extract_tb(error.__traceback__)):
++                if frame.filename == filename:
++                    line = frame.lineno
++                    break
++        text = f"{type(error).__name__}: {error}"
++        if "coroutine" in str(error):
++            text += " (an oracle call returns a coroutine: write y = await oracle.f(m))"
++        return (f"Line {line}: {text}" if line is not None else text)[:500]
++
++    def play_one(source):
++        failures = []
++        pending = set()
++
++        def query(name, argument):
++            try:
++                send({"type": "query", "method": name, "argument": encode(argument)})
++                reply = receive()
++                if reply.get("type") != "reply":
++                    raise StudentError("The game stopped.")
++                return decode(reply["value"])
++            except BaseException as error:
++                # Catching this error in your program does not save the game.
++                failures.append(error)
++                raise
++
++        class Oracle:
++            """Your view of the game: info and derive, and nothing else."""
++
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                if name not in METHODS:
++                    raise AttributeError(f"The oracle has no method {name!r}. This game offers: {', '.join(METHODS)}.")
++
++                def method(*args):
++                    return query(name, args[0] if len(args) == 1 else list(args))
++
++                method.__name__ = name
++                return method
++
++            def __setattr__(self, name, value):
++                raise AttributeError("The oracle is read-only.")
++
++            def __dir__(self):
++                return list(METHODS)
++
++            def __repr__(self):
++                return f"<oracle: {', '.join(METHODS)}>"
++
++        class AsyncOracle(Oracle):
++            __slots__ = ()
++
++            def __getattr__(self, name):
++                method = Oracle.__getattr__(self, name)
++
++                def call(*args):
++                    async def complete():
++                        try:
++                            return method(*args)
++                        finally:
++                            pending.discard(awaitable)
++
++                    awaitable = complete()
++                    pending.add(awaitable)
++                    return awaitable
++
++                return call
++
++        try:
++            namespace = {"__name__": "__student__"}
++            namespace.update({name: getattr(helpers, name) for name in helpers.__all__})
++            exec(compile(source, filename, "exec"), namespace)
++            entry = next((name for name in ENTRY_POINTS if callable(namespace.get(name))), None)
++            if entry is None:
++                raise StudentError("Define the exercise's entry point, def recover(oracle) -> bytes:, at the top level of your program.")
++            program = namespace[entry]
++            asynchronous = inspect.iscoroutinefunction(program)
++            oracle = AsyncOracle() if asynchronous else Oracle()
++            namespace["oracle"] = oracle
++            result = program() if entry == "build_input" and not inspect.signature(program).parameters else program(oracle)
++            if inspect.isawaitable(result):
++                async def wait(awaitable):
++                    return await awaitable
++                result = asyncio.run(wait(result))
++            if failures:
++                raise failures[0]
++            if pending:
++                raise StudentError("Await every oracle call before returning your result.")
++            if result is None:
++                raise StudentError(
++                    f"{entry}(oracle) finished without returning anything. End it with return, such as "
++                    "return b\"0042\". Check that every path through your code reaches a return."
++                )
++            return {"type": "done", "ok": True, "result": encode(result)}
++        except BaseException as error:  # SystemExit and KeyboardInterrupt end the game too
++            return {"type": "done", "ok": False, "message": describe(error)}
++        finally:
++            for awaitable in tuple(pending):
++                if inspect.getcoroutinestate(awaitable) == inspect.CORO_CREATED:
++                    awaitable.close()
++
++    send({"type": "ready"})
++    while True:
++        message = receive()
++        if message.get("type") != "run":
++            return
++        send(play_one(message["source"]))
++
++
++# ─── this process: it holds every game ──────────────────────────────────────
++
++class GameStopped(Exception):
++    """A game ended as an error. The batch stops, and the game is not counted as a loss."""
++
++
++def check_wire(value):
++    """The page's own limits on one value that crosses between your program and the game."""
++    limits = {"depth": 8, "nodes": 8_192, "bytes": 65_536, "array": 4_096, "record": 128, "text": 16_384, "binary": 16_384}
++    totals = {"nodes": 0, "bytes": 0}
++
++    def charge(amount):
++        totals["bytes"] += amount
++        if totals["bytes"] > limits["bytes"]:
++            raise ValueError("Wire value exceeds the total size limit.")
++
++    def units(text):
++        return len(text.encode("utf-16-le")) // 2
++
++    def walk(item, depth):
++        if depth > limits["depth"]:
++            raise ValueError("Wire value exceeds the nesting limit.")
++        totals["nodes"] += 1
++        if totals["nodes"] > limits["nodes"]:
++            raise ValueError("Wire value exceeds the value-count limit.")
++        if item is None or isinstance(item, bool):
++            charge(1)
++        elif isinstance(item, (int, float)):
++            if isinstance(item, float) and not math.isfinite(item):
++                raise ValueError("Wire numbers must be finite.")
++            charge(8)
++        elif isinstance(item, str):
++            if units(item) > limits["text"]:
++                raise ValueError("Wire string exceeds the length limit.")
++            charge(units(item) * 2)
++        elif isinstance(item, bytes):
++            if len(item) > limits["binary"]:
++                raise ValueError("Wire byte array exceeds the length limit.")
++            charge(len(item))
++        elif isinstance(item, list):
++            if len(item) > limits["array"]:
++                raise ValueError("Wire array exceeds the length limit.")
++            charge(8)
++            for element in item:
++                walk(element, depth + 1)
++        elif isinstance(item, dict):
++            if len(item) > limits["record"]:
++                raise ValueError("Wire record exceeds the property-count limit.")
++            charge(8)
++            for key, element in item.items():
++                if key in ("__proto__", "prototype", "constructor"):
++                    raise ValueError("Wire record contains an unsafe property key.")
++                if units(key) > limits["text"]:
++                    raise ValueError("Wire property name exceeds the length limit.")
++                charge(units(key) * 2)
++                walk(element, depth + 1)
++        else:
++            raise ValueError("Wire values must be plain data; unsupported value type.")
++        return item
++
++    return walk(value, 0)
++
++
++def decode(value):
++    if isinstance(value, list):
++        return [decode(item) for item in value]
++    if isinstance(value, dict):
++        if set(value) == {"__bytes__"} and isinstance(value["__bytes__"], str):
++            text = value["__bytes__"]
++            if len(text) % 2 or any(c not in "0123456789abcdef" for c in text):
++                raise ValueError("The Python runner sent malformed bytes.")
++            return bytes.fromhex(text)
++        return {key: decode(item) for key, item in value.items()}
++    return value
++
++
++def encode(value):
++    if isinstance(value, bytes):
++        return {"__bytes__": value.hex()}
++    if isinstance(value, list):
++        return [encode(item) for item in value]
++    if isinstance(value, dict):
++        return {key: encode(item) for key, item in value.items()}
++    return value
++
++
++class Runner:
++    """One separate Python process for a batch, as the page keeps one Python worker."""
++
++    def __init__(self, source, time_limit=TIME_LIMIT):
++        self.source = source
++        self.time_limit = time_limit
++        self.process = subprocess.Popen(
++            [sys.executable, str(HERE / "run_game.py"), "--child"],
++            stdin=subprocess.PIPE, stdout=subprocess.PIPE, cwd=str(HERE),
++            text=True, encoding="utf-8", bufsize=1,
+         )
+-    print(f"successes: {wins}/{args.trials}")
+-    return 0 if wins == args.trials else 1
++        self.lines = queue.Queue()
++        self.reader = threading.Thread(target=self._read, daemon=True)
++        self.reader.start()
++        if self._next(START_LIMIT, "Python did not start").get("type") != "ready":
++            raise GameStopped("The separate Python process did not start correctly.")
++
++    def _read(self):
++        for line in self.process.stdout:
++            self.lines.put(line)
++        self.lines.put(None)
++
++    def _stop(self, message):
++        self.close()
++        return GameStopped(message)
++
++    def _next(self, seconds, late):
++        try:
++            line = self.lines.get(timeout=max(0.0, seconds))
++        except queue.Empty:
++            raise self._stop(late) from None
++        if line is None:
++            raise self._stop("Your program ended its Python process. Return the PIN instead.")
++        try:
++            message = json.loads(line)
++        except ValueError:
++            raise self._stop("The Python runner sent an invalid oracle request.") from None
++        if not isinstance(message, dict):
++            raise self._stop("The Python runner sent an invalid oracle request.")
++        return message
++
++    def _send(self, message):
++        self.process.stdin.write(json.dumps(message) + "\n")
++        self.process.stdin.flush()
++
++    def play(self, game):
++        """Run the program once against `game` and return the game's Outcome."""
++        deadline = time.monotonic() + self.time_limit
++        late = f"Your program took longer than {self.time_limit:g} seconds in one game. The Python process was stopped."
++        requests = 0
++        self._send({"type": "run", "source": self.source})
++        while True:
++            message = self._next(deadline - time.monotonic(), late)
++            if message.get("type") == "query":
++                requests += 1
++                method = message.get("method")
++                if requests > REQUEST_LIMIT:
++                    raise self._stop("The Python runner sent an invalid oracle request.")
++                if method not in METHODS:
++                    raise self._stop("Your program asked for an oracle method this game does not have.")
++                started = time.monotonic()
++                try:
++                    argument = check_wire(decode(message.get("argument")))
++                    reply = check_wire(getattr(game, method)(argument))
++                except Exception as error:  # the game is over at the first broken rule
++                    raise self._stop(str(error)) from None
++                deadline += time.monotonic() - started  # the kit's own work is not your time
++                self._send({"type": "reply", "value": encode(reply)})
++            elif message.get("type") == "done":
++                if not message.get("ok"):
++                    raise self._stop(str(message.get("message", "Your program failed.")))
++                try:
++                    return game.finish(check_wire(decode(message.get("result"))))
++                except Exception as error:
++                    raise self._stop(str(error)) from None
++            else:
++                raise self._stop("The Python runner sent an invalid oracle request.")
++
++    def close(self):
++        if self.process.poll() is None:
++            self.process.kill()
++        self.process.wait()
++        self.reader.join(timeout=5)
++        for stream in (self.process.stdin, self.process.stdout):
++            try:
++                stream.close()
++            except OSError:
++                pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *exc):
++        self.close()
++
++
++def wilson(wins, trials):
++    """The 95% Wilson interval for the success rate, as on the page."""
++    z = 1.959963984540054
++    rate = wins / trials
++    scale = 1 + z * z / trials
++    center = (rate + z * z / (2 * trials)) / scale
++    radius = z * math.sqrt(rate * (1 - rate) / trials + z * z / (4 * trials * trials)) / scale
++    return max(0.0, center - radius), min(1.0, center + radius)
++
++
++def main(argv=None):
++    import oracle as lab
++
++    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    parser.add_argument("program", type=Path, help="the Python file with def recover(oracle) -> bytes:")
++    parser.add_argument("--trials", type=int, default=10, help="how many fresh games to play (default 10)")
++    args = parser.parse_args(argv)
++    if not 1 <= args.trials <= MAX_TRIALS:
++        parser.error(f"--trials must be from 1 to {MAX_TRIALS}")
++    source = args.program.read_text(encoding="utf-8")
++
++    outcomes = []
++    try:
++        with Runner(source) as runner:
++            for number in range(1, args.trials + 1):
++                outcome = runner.play(lab.create_game())
++                outcomes.append(outcome)
++                if args.trials <= 20:
++                    print(f"game {number}: {'WIN ' if outcome.won else 'loss'}  {outcome.title}. {outcome.detail}")
++    except GameStopped as stop:
++        print(f"game {len(outcomes) + 1} stopped: {stop}")
++        print(f"The batch stops here, as on the page: {len(outcomes)} games were completed, and a broken rule is never counted as a loss.")
++        return 1
++    wins = sum(outcome.won for outcome in outcomes)
++    low, high = wilson(wins, len(outcomes))
++    print(f"{wins}/{len(outcomes)} games won, success rate {100 * wins / len(outcomes):.2f}%, "
++          f"Wilson 95% interval {100 * low:.2f}% to {100 * high:.2f}%")
++    print("A sample is not a proof. Compare it with your own calculation.")
++    return 0
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
++    if sys.argv[1:] == ["--child"]:
++        child_main()
++    else:
++        sys.exit(main())
+diff --git a/python/solutions/exhaustive_search.py b/python/solutions/exhaustive_search.py
+index 80c8a66..0b5ed2c 100644
+--- a/python/solutions/exhaustive_search.py
++++ b/python/solutions/exhaustive_search.py
+@@ -1,15 +1,18 @@
+ def recover(oracle) -> bytes:
+     info = oracle.info()
+-    target = info["observed_key"]
+-    batch_limit = info["batch_limit"]
++    observed = info["observed_key"]
++    batch = info["batch_limit"]      # 256 PINs per call
++    count = info["candidate_count"]  # 10,000 PINs: 0000 to 9999
+ 
+-    for start in range(0, info["candidate_count"], batch_limit):
+-        candidates = [
+-            f"{number:04d}".encode("ascii")
+-            for number in range(start, min(start + batch_limit, info["candidate_count"]))
+-        ]
+-        outputs = oracle.derive(candidates)
+-        for candidate, output in zip(candidates, outputs):
+-            if output == target:
+-                return candidate
+-    raise RuntimeError("no candidate matched the observed output")
++    # The generator's key is SHA-256 of the PIN, so there are only 10,000 possible keys,
++    # however long and random each one looks. Try them all, 256 at a time (40 calls).
++    for start in range(0, count, batch):
++        pins = [f"{number:04d}".encode("ascii")  # :04d keeps the leading zeros: 42 -> "0042"
++                for number in range(start, min(start + batch, count))]
++        outputs = oracle.derive(pins)
++        for pin, output in zip(pins, outputs):
++            # The right PIN gives exactly the 32 bytes we saw. A wrong PIN gives
++            # other bytes, except with a chance far too small to matter.
++            if output == observed:
++                return pin
++    raise RuntimeError("no PIN gave the observed bytes")
+diff --git a/python/starters/recover.py b/python/starters/recover.py
+index ebbc212..4d18cfa 100644
+--- a/python/starters/recover.py
++++ b/python/starters/recover.py
+@@ -1,4 +1,17 @@
+ def recover(oracle) -> bytes:
+-    info = oracle.info()
+-    # TODO: generate four-digit ASCII candidates and compare their outputs.
+-    return b"0000"
++    info = oracle.info()            # call info() only once in each game
++    nonce = info["nonce"]           # 12 public bytes, new in every game
++    observed = info["observed_key"] # the 32 bytes the generator gave out
++    print("nonce:", nonce.hex(), " observed:", observed.hex())
++
++    # A PIN is four ASCII digit bytes. Keep the leading zeros:
++    # the PIN 42 is b"0042", which is bytes([48, 48, 52, 50]).
++    guess = b"0000"
++
++    # derive() takes a LIST of up to 256 PINs and gives back one 32-byte output for each.
++    outputs = oracle.derive([guess])
++    if outputs[0] == observed:
++        return guess
++
++    # TODO: 0000 is almost never the secret PIN. Find the PIN whose output is `observed`.
++    return guess
+diff --git a/python/tests/test_kit.py b/python/tests/test_kit.py
+index 5355844..525bab7 100644
+--- a/python/tests/test_kit.py
++++ b/python/tests/test_kit.py
+@@ -2,82 +2,293 @@ from __future__ import annotations
+ 
+ import importlib.util
+ import json
++import subprocess
+ import sys
++import tempfile
++import time
+ import unittest
+ from hashlib import sha256
+ from pathlib import Path
++from unittest import mock
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
++import oracle as lab  # noqa: E402
++import run_game  # noqa: E402
+ from oracle import (  # noqa: E402
+-    BATCH_LIMIT, OUTPUT_BYTES, PIN_BYTES, PIN_SPACE, Oracle, chacha20_block, derive_pin,
++    BATCH_LIMIT, CALL_LIMIT, OUTPUT_BYTES, PIN_BYTES, PIN_SPACE, Refused, chacha20_block, derive_pin,
+ )
+ 
++CAPTURE = json.loads((ROOT / "fixtures" / "capture.json").read_text(encoding="utf-8"))
++REFUSALS = json.loads((ROOT / "fixtures" / "refusals.json").read_text(encoding="utf-8"))
++SOLUTION = (ROOT / "solutions" / "exhaustive_search.py").read_text(encoding="utf-8")
++STARTER = (ROOT / "starters" / "recover.py").read_text(encoding="utf-8")
+ 
+-def _load_solution():
+-    path = ROOT / "solutions" / "exhaustive_search.py"
+-    spec = importlib.util.spec_from_file_location("good_randomness_solution", path)
+-    assert spec is not None and spec.loader is not None
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    return module
+ 
++def fixture_game():
++    return lab.from_fixture(CAPTURE)
+ 
+-class GoodRandomnessKitTests(unittest.TestCase):
+-    @classmethod
+-    def setUpClass(cls) -> None:
+-        cls.fixture = json.loads((ROOT / "fixtures" / "capture.json").read_text())
+-        cls.solution = _load_solution()
+ 
++def wire(value):
++    """A fixture value as the game receives it: {"__bytes__": hex} becomes bytes."""
++    return run_game.decode(value)
++
++
++def pins(start, count):
++    return [f"{number:04d}".encode("ascii") for number in range(start, start + count)]
++
++
++def play(source, game=None, time_limit=run_game.TIME_LIMIT):
++    with run_game.Runner(source, time_limit=time_limit) as runner:
++        return runner.play(game if game is not None else lab.create_game())
++
++
++def program(body):
++    return "def recover(oracle) -> bytes:\n" + "".join(f"    {line}\n" for line in body.splitlines())
++
++
++class GameTests(unittest.TestCase):
+     def test_contract_constants(self) -> None:
+-        self.assertEqual((PIN_BYTES, PIN_SPACE, BATCH_LIMIT, OUTPUT_BYTES), (4, 10_000, 256, 32))
++        self.assertEqual((PIN_BYTES, PIN_SPACE, BATCH_LIMIT, CALL_LIMIT, OUTPUT_BYTES), (4, 10_000, 256, 100, 32))
++        self.assertEqual(lab.EXERCISES, ("pin-recovery",))
+ 
+     def test_fixture_is_independent_of_search(self) -> None:
+-        fixture = self.fixture
+-        pin = fixture["pin"].encode("ascii")
+-        nonce = bytes.fromhex(fixture["nonce_hex"])
++        pin = CAPTURE["pin"].encode("ascii")
++        nonce = bytes.fromhex(CAPTURE["nonce_hex"])
+         key = sha256(pin).digest()
+-        self.assertEqual(key.hex(), fixture["sha256_key_hex"])
+-        self.assertEqual(chacha20_block(key, nonce)[:32].hex(), fixture["observed_key_hex"])
+-        self.assertEqual(derive_pin(pin, nonce).hex(), fixture["observed_key_hex"])
+-
+-    def test_known_solution_recovers_fixture_and_fresh_games(self) -> None:
+-        for oracle in [Oracle.from_fixture(self.fixture), Oracle(), Oracle()]:
+-            result = oracle.judge(self.solution.recover(oracle))
+-            self.assertTrue(result.won)
+-            self.assertTrue(result.exact)
+-            self.assertTrue(result.output_matches)
+-            self.assertLessEqual(result.candidates_derived, PIN_SPACE)
+-
+-    def test_wrong_types_shapes_repeats_and_budget_fail_closed(self) -> None:
+-        oracle = Oracle.from_fixture(self.fixture)
+-        with self.assertRaisesRegex(TypeError, "list"):
+-            oracle.derive(b"0000")  # type: ignore[arg-type]
+-        with self.assertRaisesRegex(ValueError, "ASCII decimal"):
+-            Oracle.from_fixture(self.fixture).derive([b"00x0"])
+-        repeated = Oracle.from_fixture(self.fixture)
+-        repeated.derive([b"0000"])
+-        with self.assertRaisesRegex(RuntimeError, "already submitted"):
+-            repeated.derive([b"0000"])
+-
+-        over = Oracle.from_fixture(self.fixture)
+-        candidates = [f"{number:04d}".encode() for number in range(PIN_SPACE)]
+-        for start in range(0, PIN_SPACE, BATCH_LIMIT):
+-            over.derive(candidates[start:start + BATCH_LIMIT])
+-        with self.assertRaisesRegex(RuntimeError, "at most 10000"):
++        self.assertEqual(key.hex(), CAPTURE["sha256_key_hex"])
++        self.assertEqual(chacha20_block(key, nonce)[:32].hex(), CAPTURE["observed_key_hex"])
++        self.assertEqual(derive_pin(pin, nonce).hex(), CAPTURE["observed_key_hex"])
++
++    def test_info_discloses_only_the_public_values_once(self) -> None:
++        game = fixture_game()
++        info = game.info([])
++        self.assertEqual(info, {
++            "nonce": bytes.fromhex(CAPTURE["nonce_hex"]),
++            "observed_key": bytes.fromhex(CAPTURE["observed_key_hex"]),
++            "pin_digits": 4,
++            "candidate_count": 10_000,
++            "batch_limit": 256,
++            "call_limit": 100,
++        })
++        with self.assertRaisesRegex(Refused, r"^Call oracle\.info\(\) only once in each game\.$"):
++            game.info([])
++
++    def test_every_refusal_has_the_page_words(self) -> None:
++        self.assertGreater(len(REFUSALS["calls"]), 15)
++        for scenario in REFUSALS["calls"]:
++            with self.subTest(scenario["name"]):
++                game = fixture_game()
++                *earlier, last = scenario["calls"]
++                for method, argument, *refused in earlier:
++                    if refused:
++                        with self.assertRaises(Refused):
++                            getattr(game, method)(wire(argument))
++                    else:
++                        getattr(game, method)(wire(argument))
++                with self.assertRaises(Refused) as caught:
++                    getattr(game, last[0])(wire(last[1]))
++                self.assertEqual(str(caught.exception), scenario["message"])
++        for scenario in REFUSALS["answers"]:
++            with self.subTest(scenario["name"]):
++                with self.assertRaises(Refused) as caught:
++                    fixture_game().finish(wire(scenario["answer"]))
++                self.assertEqual(str(caught.exception), scenario["message"])
++        for scenario in REFUSALS["accepted_answers"]:
++            with self.subTest(scenario["name"]):
++                self.assertEqual(fixture_game().finish(wire(scenario["answer"])).won, scenario["won"])
++
++    def test_batch_limits_and_budget(self) -> None:
++        self.assertEqual(len(fixture_game().derive(pins(0, BATCH_LIMIT))), BATCH_LIMIT)
++        with self.assertRaisesRegex(Refused, "but your list has 257"):
++            fixture_game().derive(pins(0, BATCH_LIMIT + 1))
++
++        limited = fixture_game()
++        for call in range(CALL_LIMIT):
++            limited.derive(pins(call, 1))
++        with self.assertRaises(Refused) as caught:
++            limited.derive(pins(CALL_LIMIT, 1))
++        self.assertEqual(str(caught.exception), "This game allows at most 100 calls to oracle.derive. Put up to 256 PINs in each call.")
++
++        over = fixture_game()
++        everything = pins(0, PIN_SPACE)
++        with mock.patch.object(lab, "derive_pin", return_value=bytes(OUTPUT_BYTES)):  # only the counting matters here
++            for start in range(0, PIN_SPACE, BATCH_LIMIT):
++                over.derive(everything[start:start + BATCH_LIMIT])
++        with self.assertRaises(Refused) as caught:
+             over.derive([b"0000"])
++        self.assertEqual(
++            str(caught.exception),
++            "Over budget: this game allows 10000 queries in total, and this call to oracle.derive with 1 input "
++            "brings your total to 10001. The game ends as an error, never a win.",
++        )
++
++    def test_each_win_condition_and_its_words(self) -> None:
++        won = fixture_game()
++        won.derive(pins(0, 3))
++        outcome = won.finish(b"0427")
++        self.assertEqual((outcome.won, outcome.exact, outcome.output_matches, outcome.candidates_derived), (True, True, True, 3))
++        self.assertEqual((outcome.title, outcome.detail), (
++            "PIN recovered", "You returned the secret PIN, and it gives the same 32 output bytes. Your program tried 3 PINs."))
++
++        wrong = fixture_game().finish(b"0428")
++        self.assertEqual((wrong.won, wrong.exact, wrong.output_matches), (False, False, False))
++        self.assertEqual((wrong.title, wrong.detail), (
++            "Wrong PIN", "The four digits you returned are not the secret PIN of this game. Your program tried 0 PINs."))
++
++        # The exact PIN alone does not win: its output must also match what info() showed.
++        exact_only = fixture_game()
++        exact_only._observed = bytes(OUTPUT_BYTES)
++        outcome = exact_only.finish(b"0427")
++        self.assertEqual((outcome.won, outcome.exact, outcome.output_matches), (False, True, False))
++        self.assertEqual(outcome.detail, "This PIN does not give the same 32 output bytes. Your program tried 0 PINs.")
++
++        # A matching output alone does not win either: the PIN itself must be the secret one.
++        output_only = fixture_game()
++        output_only._observed = derive_pin(b"0428", output_only._nonce)
++        outcome = output_only.finish(b"0428")
++        self.assertEqual((outcome.won, outcome.exact, outcome.output_matches), (False, False, True))
++        self.assertEqual(lab.explain(False, True, 1)[1], "The four digits you returned are not the secret PIN of this game. Your program tried 1 PIN.")
++
++    def test_fresh_pin_and_nonce_in_every_game(self) -> None:
++        games = [lab.create_game() for _ in range(20)]
++        # 20 PINs from 10,000 repeat with probability below 2 percent; 15 distinct would need 5 repeats.
++        self.assertGreaterEqual(len({game._pin for game in games}), 15)
++        self.assertEqual(len({game._nonce for game in games}), 20)
++        self.assertTrue(all(len(game._pin) == 4 and game._pin.isdigit() for game in games))
++
++
++class RunnerTests(unittest.TestCase):
++    def test_solution_wins_and_control_loses(self) -> None:
++        self.assertTrue(play(SOLUTION, fixture_game()).won)
++        self.assertTrue(play(SOLUTION).won)
++        control = play(program('oracle.info()\nreturn b"0000"'), fixture_game())
++        self.assertFalse(control.won)
++        starter = play(STARTER, fixture_game())
++        self.assertFalse(starter.won)
++        self.assertEqual(starter.candidates_derived, 1)
++
++    def test_the_program_gets_only_info_and_derive(self) -> None:
++        for body, message in [
++            ("return oracle._pin", "The oracle has no method '_pin'. This game offers: info, derive."),
++            ("return oracle.finish(b'0000')", "The oracle has no method 'finish'. This game offers: info, derive."),
++            ("oracle.x = 1", "The oracle is read-only."),
++        ]:
++            with self.subTest(body):
++                with self.assertRaises(run_game.GameStopped) as caught:
++                    play(program(body), fixture_game())
++                self.assertIn(message, str(caught.exception))
++
++    def test_the_game_is_not_in_the_program_process(self) -> None:
++        search = program(
++            "import gc\n"
++            "for value in gc.get_objects():\n"
++            "    if type(value).__name__ == 'PinRecoveryGame' or (isinstance(value, dict) and isinstance(value.get('_pin'), bytes) and isinstance(value.get('_observed'), bytes)):\n"
++            "        return b'9999'\n"
++            "return b'0000'"
++        )
++        # The same search finds a game that lives in its own process ...
++        namespace = {"__name__": "__probe__"}
++        exec(compile(search, "<probe>", "exec"), namespace)
++        here = lab.create_game()
++        self.assertEqual(namespace["recover"](None), b"9999")
++        del here
++        # ... and finds none in the separate process of the kit's runner.
++        outcome = play(search, lab.create_game(pin=b"9999"))
++        self.assertFalse(outcome.won)
++
++    def test_page_conversions(self) -> None:
++        accepted = program(
++            'info = oracle.info()\n'
++            'pair = oracle.derive(b"0427", bytearray(b"0001"))\n'
++            'more = oracle.derive((memoryview(b"0002"), [48, 48, 48, 51]))\n'
++            'assert pair[0] == info["observed_key"] and len(more) == 2\n'
++            'return [48, 52, 50, 55]'
++        )
++        outcome = play(accepted, fixture_game())
++        self.assertTrue(outcome.won)
++        self.assertEqual(outcome.candidates_derived, 4)
++        self.assertTrue(play(program('oracle.info(None)\nreturn bytearray(b"0427")'), fixture_game()).won)
++
++    def test_refusals_end_the_game_even_when_caught(self) -> None:
++        caught = program(
++            'info = oracle.info()\n'
++            'try:\n'
++            '    oracle.derive([b"0001", b"0001"])\n'
++            'except Exception:\n'
++            '    pass\n'
++            'return b"0427"'
++        )
++        with self.assertRaises(run_game.GameStopped) as stopped:
++            play(caught, fixture_game())
++        self.assertEqual(str(stopped.exception), "oracle.derive(pins) got the same PIN twice in one list. Send each PIN only once.")
++        # A value that cannot be sent fails in the program's own process, before the game sees it. Catching it does not help either.
++        local = program(
++            'try:\n'
++            '    oracle.derive(object())\n'
++            'except Exception:\n'
++            '    pass\n'
++            'return b"0427"'
++        )
++        with self.assertRaises(run_game.GameStopped) as stopped:
++            play(local, fixture_game())
++        self.assertIn("The lab cannot send a value of type object.", str(stopped.exception))
++
++    def test_wire_limits_as_on_the_page(self) -> None:
++        for body, message in [
++            ('oracle.derive([b"0000"] * 5000)', "Wire array exceeds the length limit."),
++            ('oracle.derive([b"0" * 20000])', "Wire byte array exceeds the length limit."),
++            ('oracle.derive([b"0" * 300] * 256)', "Wire value exceeds the total size limit."),
++            ('oracle.derive([[48, 48, 48, 2**60]])', "The number 1152921504606846976 is too large to send"),
++            ('oracle.derive(object())', "The lab cannot send a value of type object."),
++        ]:
++            with self.subTest(body):
++                with self.assertRaises(run_game.GameStopped) as stopped:
++                    play(program(body + '\nreturn b"0000"'), fixture_game())
++                self.assertIn(message, str(stopped.exception))
++
++    def test_async_programs_must_await(self) -> None:
++        good = 'async def recover(oracle):\n    info = await oracle.info()\n    out = await oracle.derive([b"0427"])\n    return b"0427" if out[0] == info["observed_key"] else b"0000"\n'
++        self.assertTrue(play(good, fixture_game()).won)
++        forgot = 'async def recover(oracle):\n    oracle.info()\n    return b"0427"\n'
++        with self.assertRaises(run_game.GameStopped) as stopped:
++            play(forgot, fixture_game())
++        self.assertIn("Await every oracle call", str(stopped.exception))
++
++    def test_time_limit_counts_only_the_program(self) -> None:
++        with self.assertRaises(run_game.GameStopped) as stopped:
++            play(program("while True:\n    pass"), fixture_game(), time_limit=0.5)
++        self.assertIn("took longer than 0.5 seconds", str(stopped.exception))
++        # The kit's own work on an answer is not the program's time: here one derivation takes 1 second.
++        game = fixture_game()
++        original = lab.derive_pin
++
++        def slow(pin, nonce):
++            time.sleep(1.0)
++            return original(pin, nonce)
++
++        with mock.patch.object(lab, "derive_pin", side_effect=slow):
++            self.assertTrue(play(program('oracle.derive([b"0427"])\nreturn b"0427"'), game, time_limit=0.5).won)
+ 
+-        with self.assertRaisesRegex(TypeError, "must return bytes"):
+-            Oracle.from_fixture(self.fixture).judge("0427")
+-        with self.assertRaisesRegex(ValueError, "four ASCII"):
+-            Oracle.from_fixture(self.fixture).judge(b"427")
++    def test_run_game_as_a_command(self) -> None:
++        def run(path, *extra):
++            return subprocess.run(
++                [sys.executable, str(ROOT / "run_game.py"), str(path), *extra],
++                capture_output=True, text=True, timeout=120, check=False,
++            )
+ 
+-    def test_fixed_control_is_rejected(self) -> None:
+-        result = Oracle.from_fixture(self.fixture).judge(b"0000")
+-        self.assertFalse(result.won)
+-        self.assertFalse(result.exact)
+-        self.assertFalse(result.output_matches)
++        starter = run(ROOT / "starters" / "recover.py", "--trials", "2")
++        self.assertEqual(starter.returncode, 0, starter.stderr)
++        self.assertIn("0/2 games won", starter.stdout)
++        self.assertIn("game 1: loss  Wrong PIN.", starter.stdout)
++        with tempfile.TemporaryDirectory() as folder:
++            cheat = Path(folder) / "cheat.py"
++            cheat.write_text(program("return oracle._pin"), encoding="utf-8")
++            refused = run(cheat, "--trials", "2")
++        self.assertEqual(refused.returncode, 1)
++        self.assertIn("game 1 stopped: Line 2: AttributeError: The oracle has no method '_pin'", refused.stdout)
++        self.assertIn("0 games were completed", refused.stdout)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/scripts/check-challenge-mutations.mjs b/scripts/check-challenge-mutations.mjs
+index 54968f1..3f72fee 100644
+--- a/scripts/check-challenge-mutations.mjs
++++ b/scripts/check-challenge-mutations.mjs
+@@ -25,6 +25,11 @@ const contractOwner = 'pins the 10,000-candidate budget and exact four-byte deci
+ const recoveryOwner = 'accepts exhaustive recovery and rejects a fixed control';
+ const schemaOwner = 'enforces strict batched calls, uniqueness and budget';
+ const evidenceOwner = 'requires exact PIN equality and an independent 32-byte rederivation';
++const infoOwner = 'info() discloses only the public values, once per game';
++const callLimitOwner = 'allows at most 100 derive calls in one game';
++const freshOwner = 'draws a fresh uniform PIN and a fresh nonce for every game';
++const explainOwner = 'explains each result in plain words';
++const refusalsOwner = 'refuses every misuse in the shared fixture with the same words as the kit';
+ 
+ const mutations = [
+   ['candidate space reduced', 'export const PIN_SPACE = 10_000;', 'export const PIN_SPACE = 9_999;', contractOwner],
+@@ -33,20 +38,20 @@ const mutations = [
+   ['observed output shortened', 'export const OUTPUT_BYTES = 32;', 'export const OUTPUT_BYTES = 31;', contractOwner],
+   [
+     'non-decimal four-byte PIN accepted',
+-    "if (!/^\\d{4}$/.test(pin)) {",
+-    "if (!/^\\d{4}$/.test(pin) && pin.length !== PIN_BYTES) {",
++    "if (!/^\\d{4}$/.test(pin)) throw",
++    "if (!/^\\d{4}$/.test(pin) && pin.length !== PIN_BYTES) throw",
+     schemaOwner,
+   ],
+   [
+     'duplicate candidate condition inverted',
+-    'if (new Set(pins).size !== pins.length) {',
+-    'if (new Set(pins).size === pins.length) {',
++    'if (new Set(pins).size !== pins.length) throw',
++    'if (new Set(pins).size === pins.length) throw',
+     recoveryOwner,
+   ],
+   [
+     'candidate reuse accepted across calls',
+-    'if (seen.has(pin)) throw new Error(`PIN candidate ${pin} was already submitted in this game.`);',
+-    'if (false && seen.has(pin)) throw new Error(`PIN candidate ${pin} was already submitted in this game.`);',
++    'if (seen.has(pin)) throw new Error(MESSAGES.sentBefore(pin));',
++    'if (false && seen.has(pin)) throw new Error(MESSAGES.sentBefore(pin));',
+     schemaOwner,
+   ],
+   [
+@@ -63,8 +68,8 @@ const mutations = [
+   ],
+   [
+     'answer decimal validation removed',
+-    "pinText(answer, 'recover(oracle) result');",
+-    "String.fromCharCode(...answer);",
++    "return new TextEncoder().encode(pinText(raw, 'recover(oracle) result'));",
++    "return readBytes(raw, 'recover(oracle) result', { exact: PIN_BYTES });",
+     contractOwner,
+   ],
+   [
+@@ -91,6 +96,43 @@ const mutations = [
+     'won: outputMatches',
+     evidenceOwner,
+   ],
++  ['call limit raised', 'export const CALL_LIMIT = 100;', 'export const CALL_LIMIT = 101;', contractOwner],
++  [
++    'call limit not enforced',
++    'if (deriveCalls > CALL_LIMIT) throw',
++    'if (false && deriveCalls > CALL_LIMIT) throw',
++    callLimitOwner,
++  ],
++  [
++    'batch of 257 accepted',
++    'argument.length > BATCH_LIMIT) {',
++    'argument.length > BATCH_LIMIT + 1) {',
++    schemaOwner,
++  ],
++  ['empty batch accepted', 'if (argument.length < 1 || argument', 'if (argument.length < 0 || argument', refusalsOwner],
++  ['info allowed twice', 'if (infoCalls > 1) throw', 'if (infoCalls > 2) throw', infoOwner],
++  ['shared public limit speaks first', 'publicLimit: 2,', 'publicLimit: 1,', infoOwner],
++  [
++    'info argument accepted',
++    'if (!noArgument(argument)) throw',
++    'if (false && !noArgument(argument)) throw',
++    schemaOwner,
++  ],
++  ['info discloses a wrong nonce', 'nonce: nonce.slice(),\n    observed_key', 'nonce: new Uint8Array(NONCE_BYTES),\n    observed_key', infoOwner],
++  ['info discloses a wrong observation', 'observed_key: observed.slice(),\n    pin_digits', 'observed_key: new Uint8Array(OUTPUT_BYTES),\n    pin_digits', infoOwner],
++  ['info call limit misreported', 'call_limit: CALL_LIMIT,\n  };', 'call_limit: BATCH_LIMIT,\n  };', infoOwner],
++  ['fixed secret PIN', 'options.pin ?? samplePin()', "options.pin ?? '0427'", freshOwner],
++  ['fixed nonce', 'options.nonce?.slice() ?? realBytes(NONCE_BYTES)', 'options.nonce?.slice() ?? new Uint8Array(NONCE_BYTES)', freshOwner],
++  ['biased PIN sampling', 'if (value < 60_000) return', 'if (value < 65_536) return', freshOwner],
++  ['wrong PIN explained as a mismatch', 'if (!result.exact) {', 'if (result.exact) {', explainOwner],
++  ['tried count dropped from a wrong PIN', 'secret PIN of this game. ${tried}`', 'secret PIN of this game.`', explainOwner],
++  [
++    'Python type message replaced by the shared one',
++    'if (!(value instanceof Uint8Array) && !Array.isArray(value)) {',
++    'if (false) {',
++    refusalsOwner,
++  ],
++  ['repeat message names the wrong PIN', 'throw new Error(MESSAGES.sentBefore(pin));', "throw new Error(MESSAGES.sentBefore('0000'));", refusalsOwner],
+ ];
+ 
+ function run(command, args) {
+diff --git a/scripts/test-python.sh b/scripts/test-python.sh
+index 8759ae0..f238eb3 100644
+--- a/scripts/test-python.sh
++++ b/scripts/test-python.sh
+@@ -2,4 +2,7 @@
+ set -eu
+ 
+ python3 -m unittest discover -s python/tests -v
+-python3 python/run_game.py python/solutions/exhaustive_search.py --trials 3
++# The worked solution must win every game of a short batch, run as a student runs it.
++out=$(python3 python/run_game.py python/solutions/exhaustive_search.py --trials 3)
++printf '%s\n' "$out"
++printf '%s\n' "$out" | grep -q '^3/3 games won'
+diff --git a/src/challenge/pin-recovery.test.ts b/src/challenge/pin-recovery.test.ts
+index 3701dbf..510414e 100644
+--- a/src/challenge/pin-recovery.test.ts
++++ b/src/challenge/pin-recovery.test.ts
+@@ -1,35 +1,70 @@
+ import { readFileSync } from 'node:fs';
+-import { describe, expect, it } from 'vitest';
++import { afterEach, describe, expect, it, vi } from 'vitest';
+ 
+ import { keystream } from '../crypto/chacha20.js';
+ import {
+   BATCH_LIMIT,
++  CALL_LIMIT,
++  MESSAGES,
+   OUTPUT_BYTES,
+   PIN_BYTES,
+   PIN_SPACE,
+   createPinRecoveryChallenge,
+   derivePinOutput,
+   evaluatePinRecovery,
++  explainPinRecovery,
+ } from './pin-recovery.js';
+ 
+ const contractOwner = 'pins the 10,000-candidate budget and exact four-byte decimal answer schema';
+ const recoveryOwner = 'accepts exhaustive recovery and rejects a fixed control';
+ const schemaOwner = 'enforces strict batched calls, uniqueness and budget';
+ const evidenceOwner = 'requires exact PIN equality and an independent 32-byte rederivation';
++const infoOwner = 'info() discloses only the public values, once per game';
++const callLimitOwner = 'allows at most 100 derive calls in one game';
++const freshOwner = 'draws a fresh uniform PIN and a fresh nonce for every game';
++const explainOwner = 'explains each result in plain words';
++const refusalsOwner = 'refuses every misuse in the shared fixture with the same words as the kit';
+ 
+ const fromHex = (value: string): Uint8Array => Uint8Array.from(
+   value.match(/../g) ?? [],
+   (pair) => Number.parseInt(pair, 16),
+ );
+ const pinBytes = (pin: string): Uint8Array => new TextEncoder().encode(pin);
++const pinRange = (start: number, count: number): Uint8Array[] => Array.from(
++  { length: count },
++  (_, offset) => pinBytes(String(start + offset).padStart(PIN_BYTES, '0')),
++);
++
++interface Capture { pin: string; nonce_hex: string; sha256_key_hex: string; observed_key_hex: string }
++type Wire = null | boolean | number | string | Wire[] | { [key: string]: Wire };
++interface Refusals {
++  calls: { name: string; calls: [string, Wire, 'refused'?][]; message: string }[];
++  answers: { name: string; answer: Wire; message: string }[];
++  accepted_answers: { name: string; answer: Wire; won: boolean }[];
++}
++const readFixture = <T>(name: string): T => JSON.parse(
++  readFileSync(new URL(`../../python/fixtures/${name}`, import.meta.url), 'utf8'),
++) as T;
++const capture = readFixture<Capture>('capture.json');
++const refusals = readFixture<Refusals>('refusals.json');
++
++/** A fixture value as the page receives it from Python: {"__bytes__": hex} becomes a Uint8Array. */
++function decode(value: Wire): unknown {
++  if (Array.isArray(value)) return value.map(decode);
++  if (value !== null && typeof value === 'object') {
++    const keys = Object.keys(value);
++    if (keys.length === 1 && keys[0] === '__bytes__') return fromHex(value.__bytes__ as string);
++    return Object.fromEntries(keys.map((key) => [key, decode(value[key]!)]));
++  }
++  return value;
++}
++
++const fixtureGame = () => createPinRecoveryChallenge({ pin: capture.pin, nonce: fromHex(capture.nonce_hex) });
+ 
+ async function exhaustiveRecover(game: Awaited<ReturnType<typeof createPinRecoveryChallenge>>): Promise<Uint8Array> {
+   const info = await game.oracles.info(null) as unknown as { observed_key: Uint8Array; batch_limit: number };
+   for (let start = 0; start < PIN_SPACE; start += info.batch_limit) {
+-    const candidates = Array.from(
+-      { length: Math.min(info.batch_limit, PIN_SPACE - start) },
+-      (_, offset) => pinBytes(String(start + offset).padStart(PIN_BYTES, '0')),
+-    );
++    const candidates = pinRange(start, Math.min(info.batch_limit, PIN_SPACE - start));
+     const outputs = await game.oracles.derive(candidates) as readonly Uint8Array[];
+     const found = outputs.findIndex((output) => output.every((byte, index) => byte === info.observed_key[index]));
+     if (found >= 0) return candidates[found]!;
+@@ -37,29 +72,30 @@ async function exhaustiveRecover(game: Awaited<ReturnType<typeof createPinRecove
+   throw new Error('fixture PIN was not in the declared search space');
+ }
+ 
++afterEach(() => { vi.restoreAllMocks(); });
++
+ describe('Good Randomness PIN recovery Challenge', () => {
+   it(contractOwner, () => {
+     expect(PIN_BYTES).toBe(4);
+     expect(PIN_SPACE).toBe(10_000);
+     expect(BATCH_LIMIT).toBe(256);
++    expect(CALL_LIMIT).toBe(100);
+     expect(OUTPUT_BYTES).toBe(32);
++    // The solution's batches of 256 need 40 calls, well inside the call limit.
++    expect(Math.ceil(PIN_SPACE / BATCH_LIMIT)).toBeLessThan(CALL_LIMIT);
+   });
+ 
+   it('independently reproduces the shared browser/Python ChaCha fixture', async () => {
+-    const fixture = JSON.parse(
+-      readFileSync(new URL('../../python/fixtures/capture.json', import.meta.url), 'utf8'),
+-    ) as { pin: string; nonce_hex: string; sha256_key_hex: string; observed_key_hex: string };
+     const key = new Uint8Array(
+-      await crypto.subtle.digest('SHA-256', new TextEncoder().encode(fixture.pin)),
++      await crypto.subtle.digest('SHA-256', new TextEncoder().encode(capture.pin)),
+     );
+-    expect(Buffer.from(key).toString('hex')).toBe(fixture.sha256_key_hex);
+-    expect(Buffer.from(keystream(key, fromHex(fixture.nonce_hex), 32)).toString('hex')).toBe(fixture.observed_key_hex);
+-    expect(Buffer.from(await derivePinOutput(fixture.pin, fromHex(fixture.nonce_hex))).toString('hex')).toBe(fixture.observed_key_hex);
++    expect(Buffer.from(key).toString('hex')).toBe(capture.sha256_key_hex);
++    expect(Buffer.from(keystream(key, fromHex(capture.nonce_hex), 32)).toString('hex')).toBe(capture.observed_key_hex);
++    expect(Buffer.from(await derivePinOutput(capture.pin, fromHex(capture.nonce_hex))).toString('hex')).toBe(capture.observed_key_hex);
+   });
+ 
+   it(recoveryOwner, async () => {
+-    const nonce = fromHex('000102030405060708090a0b');
+-    const game = await createPinRecoveryChallenge({ pin: '0427', nonce });
++    const game = await fixtureGame();
+     const answer = await exhaustiveRecover(game);
+     expect(new TextDecoder().decode(answer)).toBe('0427');
+     await expect(game.finish(game.parseResult(answer))).resolves.toMatchObject({
+@@ -67,11 +103,12 @@ describe('Good Randomness PIN recovery Challenge', () => {
+       record: {
+         exact_pin: true,
+         all_observed_bytes_matching: true,
++        candidates_derived: 512,
+         candidate_budget: 10_000,
+       },
+     });
+ 
+-    const control = await createPinRecoveryChallenge({ pin: '0427', nonce });
++    const control = await fixtureGame();
+     await control.oracles.info(null);
+     await expect(control.finish(control.parseResult(pinBytes('0000')))).resolves.toMatchObject({ won: false });
+   }, 30_000);
+@@ -81,41 +118,45 @@ describe('Good Randomness PIN recovery Challenge', () => {
+     await expect(badInfo.oracles.info('argument')).rejects.toThrow('with no argument');
+ 
+     const malformed = await createPinRecoveryChallenge({ pin: '0000', nonce: new Uint8Array(12) });
+-    await expect(malformed.oracles.derive([pinBytes('12x4')])).rejects.toThrow('ASCII decimal');
++    await expect(malformed.oracles.derive([pinBytes('12x4')])).rejects.toThrow('four ASCII digits');
+ 
+     const duplicate = await createPinRecoveryChallenge({ pin: '0000', nonce: new Uint8Array(12) });
+-    await expect(duplicate.oracles.derive([pinBytes('0001'), pinBytes('0001')])).rejects.toThrow('distinct');
++    await expect(duplicate.oracles.derive([pinBytes('0001'), pinBytes('0001')])).rejects.toThrow('same PIN twice');
+ 
+     const repeated = await createPinRecoveryChallenge({ pin: '0000', nonce: new Uint8Array(12) });
+     await repeated.oracles.derive([pinBytes('0001')]);
+-    await expect(repeated.oracles.derive([pinBytes('0001')])).rejects.toThrow('already submitted');
++    await expect(repeated.oracles.derive([pinBytes('0001')])).rejects.toThrow('already sent');
++
++    const full = await createPinRecoveryChallenge({ pin: '0000', nonce: new Uint8Array(12) });
++    await expect(full.oracles.derive(pinRange(0, BATCH_LIMIT))).resolves.toHaveLength(BATCH_LIMIT);
++    const tooMany = await createPinRecoveryChallenge({ pin: '0000', nonce: new Uint8Array(12) });
++    await expect(tooMany.oracles.derive(pinRange(0, BATCH_LIMIT + 1))).rejects.toThrow(MESSAGES.batchSize(BATCH_LIMIT + 1));
+ 
+     const over = await createPinRecoveryChallenge({ pin: '0000', nonce: new Uint8Array(12) });
+     for (let start = 0; start < PIN_SPACE; start += BATCH_LIMIT) {
+-      const candidates = Array.from(
+-        { length: Math.min(BATCH_LIMIT, PIN_SPACE - start) },
+-        (_, offset) => pinBytes(String(start + offset).padStart(4, '0')),
+-      );
+-      await over.oracles.derive(candidates);
++      await over.oracles.derive(pinRange(start, Math.min(BATCH_LIMIT, PIN_SPACE - start)));
+     }
+-    await expect(over.oracles.derive([pinBytes('0000')])).rejects.toThrow('Over budget');
++    await expect(over.oracles.derive([pinBytes('0000')])).rejects.toThrow(
++      'Over budget: this game allows 10000 queries in total, and this call to oracle.derive with 1 input brings your total to 10001. The game ends as an error, never a win.',
++    );
+   }, 30_000);
+ 
+   it(contractOwner, async () => {
+     const game = await createPinRecoveryChallenge({ pin: '0000', nonce: new Uint8Array(12) });
+     expect(() => game.parseResult(pinBytes('000'))).toThrow('exactly 4 bytes');
+-    expect(() => game.parseResult(pinBytes('00x0'))).toThrow('ASCII decimal');
+-    expect(() => game.parseResult('0000')).toThrow('byte array');
++    expect(() => game.parseResult(pinBytes('00x0'))).toThrow('four ASCII digits');
++    expect(() => game.parseResult('0000')).toThrow('must be bytes, such as b"0042", but it is text (a str).');
++    expect(game.parseResult([48, 48, 52, 50])).toEqual(pinBytes('0042'));
+   });
+ 
+   it(evidenceOwner, async () => {
+-    const nonce = fromHex('000102030405060708090a0b');
+-    const exact = await createPinRecoveryChallenge({ pin: '0427', nonce });
++    const nonce = fromHex(capture.nonce_hex);
++    const exact = await fixtureGame();
+     await expect(exact.finish(exact.parseResult(pinBytes('0427')))).resolves.toMatchObject({
+       won: true,
+       record: { exact_pin: true, all_observed_bytes_matching: true },
+     });
+-    const wrong = await createPinRecoveryChallenge({ pin: '0427', nonce });
++    const wrong = await fixtureGame();
+     await expect(wrong.finish(wrong.parseResult(pinBytes('0428')))).resolves.toMatchObject({
+       won: false,
+       record: { exact_pin: false, all_observed_bytes_matching: false },
+@@ -139,4 +180,96 @@ describe('Good Randomness PIN recovery Challenge', () => {
+     );
+     expect(wrongButMatchingOutput).toMatchObject({ exact: false, outputMatches: true, won: false });
+   });
++
++  it(infoOwner, async () => {
++    const game = await fixtureGame();
++    const info = await game.oracles.info([]) as unknown as Record<string, unknown>;
++    expect(Object.keys(info).sort()).toEqual(
++      ['batch_limit', 'call_limit', 'candidate_count', 'nonce', 'observed_key', 'pin_digits'],
++    );
++    expect(Buffer.from(info.nonce as Uint8Array).toString('hex')).toBe(capture.nonce_hex);
++    expect(Buffer.from(info.observed_key as Uint8Array).toString('hex')).toBe(capture.observed_key_hex);
++    expect(info).toMatchObject({ pin_digits: 4, candidate_count: 10_000, batch_limit: 256, call_limit: 100 });
++    // A second call is refused with the game's own words, not the shared limit's.
++    await expect(game.oracles.info([])).rejects.toThrow(MESSAGES.infoTwice);
++  });
++
++  it(callLimitOwner, async () => {
++    const game = await createPinRecoveryChallenge({ pin: '9999', nonce: new Uint8Array(12) });
++    for (let call = 0; call < CALL_LIMIT; call += 1) await game.oracles.derive(pinRange(call, 1));
++    await expect(game.oracles.derive(pinRange(CALL_LIMIT, 1))).rejects.toThrow(MESSAGES.callLimit);
++    expect(MESSAGES.callLimit).toBe('This game allows at most 100 calls to oracle.derive. Put up to 256 PINs in each call.');
++  });
++
++  it(freshOwner, async () => {
++    // A fixed nonce, so that a different output can only come from a different PIN.
++    const nonce = new Uint8Array(12);
++    const outputs = new Set<string>();
++    const nonces = new Set<string>();
++    for (let index = 0; index < 20; index += 1) {
++      const sameNonce = await createPinRecoveryChallenge({ nonce });
++      outputs.add(Buffer.from((await sameNonce.oracles.info(null) as unknown as { observed_key: Uint8Array }).observed_key).toString('hex'));
++      const fresh = await createPinRecoveryChallenge({ pin: '0427' });
++      nonces.add(Buffer.from((await fresh.oracles.info(null) as unknown as { nonce: Uint8Array }).nonce).toString('hex'));
++    }
++    // 20 PINs from 10,000 repeat with probability below 2 percent; 15 distinct would need 5 repeats.
++    expect(outputs.size).toBeGreaterThanOrEqual(15);
++    expect(nonces.size).toBe(20);
++
++    // The two random bytes 0x60 0xea make 60,000, which must be drawn again (60,000 to 65,535 would
++    // make PINs 0000 to 5535 more likely); 0x2a 0x00 then makes 42, so the PIN is 0042.
++    const draws = [Uint8Array.of(0x60, 0xea), Uint8Array.of(0x2a, 0x00)];
++    vi.spyOn(crypto, 'getRandomValues').mockImplementation(<T extends ArrayBufferView | null>(array: T): T => {
++      (array as unknown as Uint8Array).set(draws.shift()!);
++      return array;
++    });
++    const resampled = await createPinRecoveryChallenge({ nonce });
++    const observed = (await resampled.oracles.info(null) as unknown as { observed_key: Uint8Array }).observed_key;
++    expect(Buffer.from(observed).toString('hex')).toBe(Buffer.from(await derivePinOutput('0042', nonce)).toString('hex'));
++  });
++
++  it(explainOwner, () => {
++    expect(explainPinRecovery({ exact: true, outputMatches: true, candidatesDerived: 7168, won: true })).toEqual({
++      title: 'PIN recovered',
++      detail: 'You returned the secret PIN, and it gives the same 32 output bytes. Your program tried 7,168 PINs.',
++    });
++    expect(explainPinRecovery({ exact: false, outputMatches: false, candidatesDerived: 1, won: false })).toEqual({
++      title: 'Wrong PIN',
++      detail: 'The four digits you returned are not the secret PIN of this game. Your program tried 1 PIN.',
++    });
++    expect(explainPinRecovery({ exact: true, outputMatches: false, candidatesDerived: 0, won: false })).toEqual({
++      title: 'Wrong PIN',
++      detail: 'This PIN does not give the same 32 output bytes. Your program tried 0 PINs.',
++    });
++  });
++
++  it(refusalsOwner, async () => {
++    expect(refusals.calls.length).toBeGreaterThan(15);
++    for (const scenario of refusals.calls) {
++      const game = await fixtureGame();
++      const steps = scenario.calls;
++      for (const [method, argument, refused] of steps.slice(0, -1)) {
++        const call = game.oracles[method]!(decode(argument));
++        if (refused) await expect(call, scenario.name).rejects.toThrow();
++        else await call;
++      }
++      const [method, argument] = steps.at(-1)!;
++      await expect(game.oracles[method]!(decode(argument)), scenario.name).rejects.toThrow(scenario.message);
++    }
++    for (const scenario of refusals.answers) {
++      const game = await fixtureGame();
++      expect(() => game.parseResult(decode(scenario.answer)), scenario.name).toThrow(scenario.message);
++    }
++    for (const scenario of refusals.accepted_answers) {
++      const game = await fixtureGame();
++      const outcome = await game.finish(game.parseResult(decode(scenario.answer)));
++      expect(outcome.won, scenario.name).toBe(scenario.won);
++    }
++  });
++
++  it('ships the shared Python helpers unchanged in the kit', () => {
++    const shared = new URL('../../node_modules/crypto-lab-hidden-bit/python/labkit/helpers.py', import.meta.url);
++    const kit = new URL('../../python/labkit/helpers.py', import.meta.url);
++    expect(readFileSync(kit, 'utf8')).toBe(readFileSync(shared, 'utf8'));
++  });
+ });
+diff --git a/src/challenge/pin-recovery.ts b/src/challenge/pin-recovery.ts
+index 6d45c46..b18c71e 100644
+--- a/src/challenge/pin-recovery.ts
++++ b/src/challenge/pin-recovery.ts
+@@ -9,10 +9,12 @@ import {
+ 
+ import { keystream, NONCE_BYTES } from '../crypto/chacha20.js';
+ import { realBytes } from '../crypto/real.js';
++import { seedToCipherKey } from '../crypto/seeded.js';
+ 
+ export const PIN_BYTES = 4;
+ export const PIN_SPACE = 10_000;
+ export const BATCH_LIMIT = 256;
++export const CALL_LIMIT = 100;
+ export const OUTPUT_BYTES = 32;
+ 
+ export interface PinRecoveryInfo {
+@@ -21,6 +23,7 @@ export interface PinRecoveryInfo {
+   readonly pin_digits: number;
+   readonly candidate_count: number;
+   readonly batch_limit: number;
++  readonly call_limit: number;
+ }
+ 
+ export interface PinRecoveryOptions {
+@@ -28,6 +31,19 @@ export interface PinRecoveryOptions {
+   readonly nonce?: Uint8Array;
+ }
+ 
++/** The words every refusal uses, so that the Python kit can repeat them exactly. */
++export const MESSAGES = {
++  infoTwice: 'Call oracle.info() only once in each game.',
++  infoArgument: 'Call oracle.info() with no argument.',
++  notList: 'oracle.derive(pins) needs a list of PINs, such as oracle.derive([b"0000", b"0001"]).',
++  batchSize: (count: number) => `oracle.derive(pins) needs a list of 1 to ${BATCH_LIMIT} PINs, but your list has ${count}.`,
++  callLimit: `This game allows at most ${CALL_LIMIT} calls to oracle.derive. Put up to ${BATCH_LIMIT} PINs in each call.`,
++  sameList: 'oracle.derive(pins) got the same PIN twice in one list. Send each PIN only once.',
++  sentBefore: (pin: string) => `The PIN ${pin} was already sent in an earlier call. Send each PIN only once.`,
++  notBytes: (where: string, kind: string) => `${where} must be bytes, such as b"0042", but it is ${kind}.`,
++  notDigits: (where: string) => `${where} must be four ASCII digits from 0 to 9, such as b"0042".`,
++} as const;
++
+ const keyCache = new Map<string, Promise<Uint8Array>>();
+ 
+ function noArgument(argument: unknown): boolean {
+@@ -36,41 +52,48 @@ function noArgument(argument: unknown): boolean {
+     || (Array.isArray(argument) && argument.length === 0);
+ }
+ 
++/** What a value that is not bytes was, in Python's words. */
++function describe(value: unknown): string {
++  if (value === null || value === undefined) return 'None';
++  if (typeof value === 'string') return 'text (a str)';
++  if (typeof value === 'boolean') return 'True or False';
++  if (typeof value === 'number') return 'a number';
++  return 'a dict';
++}
++
+ function validatePinText(pin: string, where: string): string {
+-  if (!/^\d{4}$/.test(pin)) {
+-    throw new TypeError(`${where} needs exactly four ASCII decimal bytes, including leading zeros.`);
+-  }
++  if (!/^\d{4}$/.test(pin)) throw new TypeError(MESSAGES.notDigits(where));
+   return pin;
+ }
+ 
+ function pinText(value: unknown, where: string): string {
++  if (!(value instanceof Uint8Array) && !Array.isArray(value)) {
++    throw new TypeError(MESSAGES.notBytes(where, describe(value)));
++  }
+   const bytes = readBytes(value, where, { exact: PIN_BYTES });
+-  const text = String.fromCharCode(...bytes);
+-  return validatePinText(text, where);
++  return validatePinText(String.fromCharCode(...bytes), where);
+ }
+ 
++/** The lab's own seed-to-key step (one SHA-256 of the PIN text), remembered for speed. */
+ function pinKey(pin: string): Promise<Uint8Array> {
+   let pending = keyCache.get(pin);
+   if (pending === undefined) {
+-    pending = crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin))
+-      .then((digest) => new Uint8Array(digest));
++    pending = seedToCipherKey(pin);
+     keyCache.set(pin, pending);
+   }
+   return pending.then((key) => key.slice());
+ }
+ 
+-async function freshPinKey(pin: string): Promise<Uint8Array> {
+-  return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pin)));
+-}
+-
++/** 32 bytes of the lab's ChaCha20 stream, keyed by the PIN, under this game's nonce. */
+ export async function derivePinOutput(pin: string, nonce: Uint8Array): Promise<Uint8Array> {
+   validatePinText(pin, 'PIN');
+   if (nonce.length !== NONCE_BYTES) throw new TypeError(`Nonce must be exactly ${NONCE_BYTES} bytes.`);
+   return keystream(await pinKey(pin), nonce, OUTPUT_BYTES);
+ }
+ 
++/** The same derivation again, without the remembered keys, for the final check. */
+ async function independentlyDerivePinOutput(pin: string, nonce: Uint8Array): Promise<Uint8Array> {
+-  return keystream(await freshPinKey(pin), nonce, OUTPUT_BYTES);
++  return keystream(await seedToCipherKey(pin), nonce, OUTPUT_BYTES);
+ }
+ 
+ function samplePin(): string {
+@@ -83,16 +106,12 @@ function samplePin(): string {
+ }
+ 
+ function parseBatch(argument: unknown): string[] {
+-  if (!Array.isArray(argument)) {
+-    throw new TypeError('oracle.derive(pins) needs a list of one to 256 four-byte PIN candidates.');
+-  }
++  if (!Array.isArray(argument)) throw new TypeError(MESSAGES.notList);
+   if (argument.length < 1 || argument.length > BATCH_LIMIT) {
+-    throw new TypeError(`oracle.derive(pins) needs from 1 through ${BATCH_LIMIT} candidates.`);
+-  }
+-  const pins = argument.map((candidate, index) => pinText(candidate, `oracle.derive(pins) candidate ${index + 1}`));
+-  if (new Set(pins).size !== pins.length) {
+-    throw new Error('oracle.derive(pins) candidates must be distinct.');
++    throw new TypeError(MESSAGES.batchSize(argument.length));
+   }
++  const pins = argument.map((candidate, index) => pinText(candidate, `oracle.derive(pins) item ${index + 1}`));
++  if (new Set(pins).size !== pins.length) throw new Error(MESSAGES.sameList);
+   return pins;
+ }
+ 
+@@ -121,6 +140,18 @@ export async function evaluatePinRecovery(
+   return { exact, outputMatches, candidatesDerived, won: exact && outputMatches };
+ }
+ 
++/** The result's title and sentence, from the first condition that failed. */
++export function explainPinRecovery(result: PinRecoveryEvaluation): { readonly title: string; readonly detail: string } {
++  const tried = `Your program tried ${result.candidatesDerived.toLocaleString('en-US')} ${result.candidatesDerived === 1 ? 'PIN' : 'PINs'}.`;
++  if (result.won) {
++    return { title: 'PIN recovered', detail: `You returned the secret PIN, and it gives the same ${OUTPUT_BYTES} output bytes. ${tried}` };
++  }
++  if (!result.exact) {
++    return { title: 'Wrong PIN', detail: `The four digits you returned are not the secret PIN of this game. ${tried}` };
++  }
++  return { title: 'Wrong PIN', detail: `This PIN does not give the same ${OUTPUT_BYTES} output bytes. ${tried}` };
++}
++
+ export async function createPinRecoveryChallenge(
+   options: PinRecoveryOptions = {},
+ ): Promise<StudentGame<Uint8Array>> {
+@@ -130,34 +161,39 @@ export async function createPinRecoveryChallenge(
+   const observed = await derivePinOutput(secretPin, nonce);
+   const seen = new Set<string>();
+   let infoCalls = 0;
++  let deriveCalls = 0;
+   const info: PinRecoveryInfo = {
+     nonce: nonce.slice(),
+     observed_key: observed.slice(),
+     pin_digits: PIN_BYTES,
+     candidate_count: PIN_SPACE,
+     batch_limit: BATCH_LIMIT,
++    call_limit: CALL_LIMIT,
+   };
+ 
+   return createBudgetedGame<Uint8Array>({
+     budget: PIN_SPACE,
+-    publicLimit: 1,
++    // The game's own rule (info once) speaks first: the shared limit sits one call above it.
++    publicLimit: 2,
+     methods: {
+       info: {
+         counted: false,
+         run(argument: unknown): WireValue {
+           infoCalls += 1;
+-          if (infoCalls > 1) throw new Error('Call oracle.info() at most once.');
+-          if (!noArgument(argument)) throw new TypeError('Call oracle.info() with no argument.');
+-          return info as unknown as WireValue;
++          if (infoCalls > 1) throw new Error(MESSAGES.infoTwice);
++          if (!noArgument(argument)) throw new TypeError(MESSAGES.infoArgument);
++          return { ...info, nonce: info.nonce.slice(), observed_key: info.observed_key.slice() } as unknown as WireValue;
+         },
+       },
+       derive: {
+         counted: true,
+         cost: (argument: unknown) => Array.isArray(argument) ? Math.max(1, argument.length) : 1,
+         async run(argument: unknown): Promise<WireValue> {
++          deriveCalls += 1;
++          if (deriveCalls > CALL_LIMIT) throw new Error(MESSAGES.callLimit);
+           const pins = parseBatch(argument);
+           for (const pin of pins) {
+-            if (seen.has(pin)) throw new Error(`PIN candidate ${pin} was already submitted in this game.`);
++            if (seen.has(pin)) throw new Error(MESSAGES.sentBefore(pin));
+             seen.add(pin);
+           }
+           return Promise.all(pins.map((pin) => derivePinOutput(pin, nonce)));
+@@ -165,20 +201,13 @@ export async function createPinRecoveryChallenge(
+       },
+     },
+     parseResult(raw: unknown): Uint8Array {
+-      const answer = readBytes(raw, 'recover(oracle) result', { exact: PIN_BYTES });
+-      pinText(answer, 'recover(oracle) result');
+-      return answer;
++      return new TextEncoder().encode(pinText(raw, 'recover(oracle) result'));
+     },
+     async judge(answer: Uint8Array, log: readonly KitLogEntry[]): Promise<KitJudgement> {
+       const result = await evaluatePinRecovery(answer, secretPin, nonce, observed, log);
+       return {
+         won: result.won,
+-        title: result.won ? 'Four-digit seed recovered' : 'Recovery rejected',
+-        detail: result.won
+-          ? `The exact PIN independently reproduced all ${OUTPUT_BYTES} observed bytes after ${result.candidatesDerived.toLocaleString('en-US')} candidate derivations.`
+-          : !result.exact
+-            ? 'Return the exact four ASCII decimal bytes, preserving any leading zero.'
+-            : `The returned PIN did not independently reproduce all ${OUTPUT_BYTES} observed bytes.`,
++        ...explainPinRecovery(result),
+         record: {
+           exact_pin: result.exact,
+           all_observed_bytes_matching: result.outputMatches,
+diff --git a/src/reading.json b/src/reading.json
+index 1c38f5b..54d6f3b 100644
+--- a/src/reading.json
++++ b/src/reading.json
+@@ -40,7 +40,7 @@
+     "doi": "10.46586/tosc.v2020.i3.175-196",
+     "catalogId": "CL003",
+     "checkedUtc": "2026-12-23",
+-    "note": "Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength."
++    "note": "Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The paper recovers the seeds of a real generator, PCG, from 512 bytes of its output. In the Challenge you recover a seed too, but one with only 10,000 possible values."
+   },
+   {
+     "label": "Step 3 — seed recovery, Challenge, Published-vector self-check",
+@@ -48,7 +48,7 @@
+     "doi": "10.17487/RFC8439",
+     "catalogId": "CL18605",
+     "checkedUtc": "2026-12-14",
+-    "note": "Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC."
++    "note": "Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: The game computes the ChaCha20 stream of this RFC for every PIN you try. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC."
+   },
+   {
+     "label": "Recap — where this has really happened",
+diff --git a/src/reading.ts b/src/reading.ts
+index 87b2675..b4d762f 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -56,11 +56,11 @@ export const EXHIBIT_NOTES = {
+   challenge: [
+     {
+       paper: '10.46586/tosc.v2020.i3.175-196',
+-      why: 'The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.',
++      why: 'The paper recovers the seeds of a real generator, PCG, from 512 bytes of its output. In the Challenge you recover a seed too, but one with only 10,000 possible values.',
+     },
+     {
+       paper: '10.17487/RFC8439',
+-      why: 'Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC.',
++      why: 'The game computes the ChaCha20 stream of this RFC for every PIN you try.',
+     },
+   ],
+ } as const;
+diff --git a/src/student-challenge.ts b/src/student-challenge.ts
+index 575256b..e86b1e5 100644
+--- a/src/student-challenge.ts
++++ b/src/student-challenge.ts
+@@ -9,6 +9,7 @@ import starter from '../python/starters/recover.py?raw';
+ import solution from '../python/solutions/exhaustive_search.py?raw';
+ import {
+   BATCH_LIMIT,
++  CALL_LIMIT,
+   OUTPUT_BYTES,
+   PIN_SPACE,
+   createPinRecoveryChallenge,
+@@ -18,43 +19,51 @@ import { withReading } from './reading.js';
+ export const PYTHON_STARTER = starter;
+ export const PYTHON_EXHAUSTIVE_SEARCH = solution;
+ 
++const PINS = PIN_SPACE.toLocaleString('en-US');
++
++/** The shared quick reference describes every kind of exercise; these lines say what this one needs. */
++export const QUICK_REFERENCE = {
++  entry: 'Write <code>def recover(oracle) -&gt; bytes:</code> at the top level of your program. It returns the PIN as four ASCII digit bytes, such as <code>b"0042"</code>.',
++  calls: `Call the oracle directly, without <code>await</code>: <code>info = oracle.info()</code> once, then <code>outputs = oracle.derive([b"0000", b"0001"])</code> with up to ${BATCH_LIMIT} PINs in one list.`,
++} as const;
++
+ const exercise: StudentExercise<Uint8Array> = {
+   id: 'good-randomness-pin-recovery',
+-  label: 'Recover a four-digit ChaCha20 seed',
++  label: 'Recover the four-digit PIN',
+   description:
+-    'Enumerate the complete PIN space against a fresh public nonce and recover the seed that generated the observed bytes.',
++    `A generator made a ChaCha20 key from a secret four-digit PIN and gave out ${OUTPUT_BYTES} bytes. Find the PIN.`,
+   inputHint:
+-    'Return exactly four ASCII decimal bytes. Preserve leading zeros: the answer 0042 is bytes([48, 48, 52, 50]), not the integer 42.',
++    'Return the PIN as four ASCII digit bytes. Keep the leading zeros: the PIN 42 is b"0042", which is bytes([48, 48, 52, 50]), not the number 42.',
+   apiHint:
+-    `def recover(oracle) calls info() once and derive(pins) in batches of at most ${BATCH_LIMIT}. Each distinct candidate costs one of the ${PIN_SPACE.toLocaleString('en-US')} allowed derivations.`,
++    `recover(oracle) calls oracle.info() once and oracle.derive(pins) with lists of up to ${BATCH_LIMIT} PINs, and returns the PIN as four ASCII digit bytes.`,
+   metric: {
+     kind: 'recovery',
+     explanation:
+-      'Recovery success is the fraction of fresh uniformly sampled four-digit PINs and fresh public nonces for which the exact four bytes also independently reproduce all 32 observed bytes. A blind PIN succeeds with probability 1/10,000.',
++      `Success rate: the share of games in which your program returned the secret PIN. Each game draws a new PIN from all ${PINS}, so a program that always returns the same PIN wins with probability 1/${PINS}.`,
+   },
+   card: withReading('challenge', {
+     construction:
+-      'The authoritative ChaCha20 implementation derives its 256-bit cipher key by hashing a uniformly sampled four-digit PIN, then emits 32 bytes under a fresh public 96-bit nonce.',
++      `Source B from Step 2: SHA-256 turns a four-digit PIN into a 256-bit ChaCha20 key, and ChaCha20 turns the key into output bytes. Here ChaCha20 also gets a nonce: 12 public bytes, new in every game.`,
+     game:
+-      'Recover the exact four PIN bytes from the nonce and observed output. The PIN, derived key and unused candidate results remain private until scoring.',
++      `Each game draws a new secret PIN from 0000 to 9999. oracle.info() gives you the nonce and the first ${OUTPUT_BYTES} output bytes. oracle.derive(pins) gives you the ${OUTPUT_BYTES} output bytes for PINs that you choose. You win if you return the secret PIN.`,
+     budget:
+-      `One free info call and ${PIN_SPACE.toLocaleString('en-US')} distinct candidate derivations, submitted in batches of at most ${BATCH_LIMIT}. Invalid or repeated candidates fail closed.`,
++      `oracle.info() once. oracle.derive(pins) at most ${CALL_LIMIT} times, with 1 to ${BATCH_LIMIT} PINs in each list and each PIN only once in a game, so at most ${PINS} PINs in all. A broken rule ends the game as an error.`,
+     predict:
+-      'Complete enumeration should recover every PIN; a fixed PIN succeeds on about one trial in ten thousand.',
++      `How many PINs must your program try in the worst case? What success rate do you expect if it tries them all, and what if it always returns b"0000"?`,
+   }),
+   starter: 'async function attack(_oracle) { return new Uint8Array([48, 48, 48, 48]); }',
+   python: {
+     starter,
+     apiHint:
+-      'def recover(oracle) -> bytes returns four ASCII decimal bytes. info() returns nonce and observed_key as bytes; derive() accepts a list of bytes and returns one 32-byte output per candidate.',
++      `def recover(oracle) -> bytes: returns the PIN, such as b"0042". oracle.info() gives the nonce and the ${OUTPUT_BYTES} observed bytes. oracle.derive(pins) takes a list of up to ${BATCH_LIMIT} PINs and gives back ${OUTPUT_BYTES} output bytes for each one.`,
+   },
+   worked: {
+     source: 'async function attack(_oracle) { return new Uint8Array([48, 48, 48, 48]); }',
+     pythonSource: solution,
+-    title: 'Enumerate the small seed space',
+-    prediction: 'Exact recovery for every fresh PIN and nonce.',
++    title: 'Try every PIN',
++    prediction: `It wins every game: the secret PIN is always one of the ${PINS} PINs it tries.`,
+     explanation:
+-      `The solution generates every four-digit candidate including leading zeros, submits at most ${BATCH_LIMIT} at a time, and compares all ${OUTPUT_BYTES} returned bytes with the observation. The checker independently derives the returned PIN again. Hashing expands the PIN but does not create more than ${PIN_SPACE.toLocaleString('en-US')} possible secrets.`,
++      `The program makes all ${PINS} PINs from 0000 to 9999, with the leading zeros, and sends them ${BATCH_LIMIT} at a time (40 calls). The PIN whose ${OUTPUT_BYTES} output bytes are the observed bytes is the secret PIN. SHA-256 makes each key 256 bits long, but there are still only ${PINS} possible keys, one for each PIN. With Source A, the browser's random source, the key is 256 random bits, so there is no short list of starting points to try.`,
+   },
+   createGame: () => createPinRecoveryChallenge(),
+ };
+@@ -67,26 +76,27 @@ export function mountGoodRandomnessChallenge(panel: HTMLElement): StudentWorkspa
+     level: 'Beginner',
+     heading: 'Challenge',
+     kicker: 'STUDENT-WRITTEN PYTHON',
+-    goal: 'Recover the four-digit seed behind a fresh ChaCha20 output.',
++    goal: 'Write a Python program that finds the four-digit PIN a generator started from.',
+     intro:
+-      'The guided exhibit runs the search for you. Here your own Python program receives one generated value and the public nonce, then decides how to test the complete set of possible starting points.',
++      `In Step 3 the page tried all ${PINS} PINs for you. Here you write that search yourself. Your program sees the generator's output and asks the game for the output of PINs that it chooses. It must return the secret PIN.`,
+     rules:
+-      `Every trial samples a fresh PIN and a fresh public nonce. Call info() once, derive no more than ${PIN_SPACE.toLocaleString('en-US')} distinct candidates in batches of at most ${BATCH_LIMIT}, and return exactly four ASCII decimal bytes. The checker requires both the exact PIN and an independent match of all ${OUTPUT_BYTES} observed bytes; malformed calls, repeats, wrong return types, exceptions and timeouts fail closed.`,
++      `Every game uses a new secret PIN and a new nonce. Call oracle.info() once. Call oracle.derive(pins) at most ${CALL_LIMIT} times, with 1 to ${BATCH_LIMIT} PINs in each list, and send each PIN only once. Return the PIN as four ASCII digit bytes. You win if it is the secret PIN and it gives the same ${OUTPUT_BYTES} bytes. A broken rule, a wrong return type, an error in your program or more than 4 seconds in one game stops the run; that game counts as an error, never as a win. The weakness is the small number of PINs, not ChaCha20 or SHA-256.`,
+     runtimeHint:
+-      'Every trial receives a fresh Python namespace, PIN and nonce. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
++      'Every game starts your program again with a new PIN and a new nonce. Your Python runs apart from the game, so it cannot see the secret PIN. If one game takes more than 4 seconds, it is stopped, and the next Run starts fresh.',
+     traceHint:
+-      'The transcript summarizes large batches and public outputs. It never prints the secret PIN or its derived key before scoring.',
++      'The transcript of the last game shows each call in short form: a long list shows only its first and last items, and bytes appear as hex, so the PIN b"0042" appears as 30303432. It never shows the secret PIN or its key.',
+     languages: ['python'],
+     classroom: {
+       title: 'A classroom experiment',
+       steps: [
+-        'Read the fresh public nonce and observed generator output.',
+-        'Generate all four-digit candidates, including those beginning with zero.',
+-        'Submit bounded batches and compare every observed byte.',
+-        'Explain why SHA-256 changes the length but not the number of possible PIN-derived keys.',
++        'Press Step one to run the starter in one game, and read what it prints: the nonce and the 32 observed bytes.',
++        'Write down how many four-digit PINs there are, counting the ones that begin with 0.',
++        'Change the program so that it tries every PIN, up to 256 in each call to oracle.derive.',
++        'Run 10 games. Compare the success rate with your prediction.',
++        'Explain why SHA-256 makes the key longer but does not make it harder to guess.',
+       ],
+       handIn:
+-        'Submit your Python program, completed run identifier and success interval, plus one sentence distinguishing output appearance from seed guessability.',
++        'Hand in your Python program, the exported experiment JSON, and two sentences: why the output looks random, and why the key is still easy to guess.',
+     },
+     defaultTrials: 10,
+     maxTrials: 20,
+@@ -95,5 +105,14 @@ export function mountGoodRandomnessChallenge(panel: HTMLElement): StudentWorkspa
+       label: 'Download the Python kit',
+     },
+     exportFilename: 'good-randomness-pin-recovery.json',
++    onMount: (mounted) => {
++      // The shared quick reference speaks of every kind of exercise; say what this one needs.
++      for (const item of Array.from(mounted.querySelectorAll('#student-python-reference li'))) {
++        const text = item.textContent ?? '';
++        if (text.startsWith("Follow the starter's entry point")) item.innerHTML = QUICK_REFERENCE.entry;
++        else if (text.startsWith('Synchronous functions')) item.innerHTML = QUICK_REFERENCE.calls;
++        else if (text.startsWith('Return shapes')) item.remove();
++      }
++    },
+   });
+ }
+diff --git a/src/style.css b/src/style.css
+index 23dde0a..c6b5fd7 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -107,7 +107,21 @@ body {
+   --student-alarm-bg: color-mix(in srgb, var(--bad) 12%, var(--surface));
+   --student-alarm-ink: var(--text);
+   --student-mono: var(--mono);
++  --student-display: var(--sans);
++  /* The same card as the page's steps, so the panel's text does not touch its edges. */
++  min-width: 0;
++  margin: 0 0 1.5rem;
++  padding: 1.1rem clamp(0.9rem, 2.5vw, 1.4rem);
++  border: 1px solid var(--border);
++  border-radius: var(--radius);
++  background-color: var(--surface);
+ }
++/* Code fonts must not join ->, == or <= into one sign that a beginner cannot type. */
++#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
++#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
++/* Python must not wrap: a wrapped line looks like a line with less indentation. */
++#challenge #student-code, #challenge .student-reference-code:not(#student-output) { white-space: pre; overflow-wrap: normal; overflow-x: auto; }
++#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+ 
+ #app {
+   max-width: 54rem;

@@ -1,0 +1,16 @@
+diff --git a/mutations/check-student-challenge.mjs b/mutations/check-student-challenge.mjs
+index c7fe3aa..4d224da 100644
+--- a/mutations/check-student-challenge.mjs
++++ b/mutations/check-student-challenge.mjs
+@@ -133,8 +133,9 @@ function runTests() {
+ const restoreAll = () => { for (const [file, text] of Object.entries(originals)) writeFileSync(join(temporary, file), text); };
+ 
+ try {
+-  for (const dir of ['src', 'e2e', 'styles', 'public', 'python']) if (existsSync(join(root, dir))) cpSync(join(root, dir), join(temporary, dir), { recursive: true });
+-  for (const file of ['package.json', 'tsconfig.json', 'vite.config.ts', 'index.html']) cpSync(join(root, file), join(temporary, file));
++  // npm run build starts with npm run reading:check, which needs scripts/reading-sync.mjs and compares README.md and index.html.
++  for (const dir of ['src', 'e2e', 'styles', 'public', 'python', 'scripts']) if (existsSync(join(root, dir))) cpSync(join(root, dir), join(temporary, dir), { recursive: true });
++  for (const file of ['package.json', 'tsconfig.json', 'vite.config.ts', 'index.html', 'README.md']) cpSync(join(root, file), join(temporary, file));
+   symlinkSync(join(root, 'node_modules'), join(temporary, 'node_modules'), 'dir');
+   evidence.baselineBundle = requireBuild('Baseline');
+   evidence.baselineBuildPassed = true;

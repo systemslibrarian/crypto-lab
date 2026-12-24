@@ -1,0 +1,1364 @@
+From 0bdd090aac438c96ff807867890cfdbf756354b1 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 13:42:51 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: DOI, title, year and first
+author against the Master Catalog row; OpenAlex has no abstract for any of
+the three, so each note keeps to the title, its keywords and what this page
+already builds and cites from the paper):
+- 10.1007/3-540-36492-7_17: Chow, Eisen, Johnson, van Oorschot, White-Box
+  Cryptography and an AES Implementation (SAC 2002), the original white-box
+  AES construction that Act 2 compiles (catalog CM885).
+- 10.1007/978-3-540-30564-4_16: Billet, Gilbert, Ech-Chatbi, Cryptanalysis
+  of a White Box AES Implementation (SAC 2004), the BGE algebraic attack
+  whose step A1 Act 6 runs (catalog CL29716).
+- 10.1007/978-3-662-43414-7_14: Lepoint, Rivain, De Mulder, Roelse,
+  Preneel, Two Attacks on a White-Box AES Implementation (SAC 2013), the
+  published version cited in Act 7 (catalog CL20823).
+
+Entry replaced: the IACR ePrint 2013/455 entry (no DOI) cited "Another Nail
+in the Coffin of White-Box AES Implementations" with five authors and the
+first author as "Thomas Lepoint"; the ePrint record (catalog CL885 and
+OpenAlex) has two authors, Tancrede Lepoint and Matthieu Rivain. The five
+authors belong to the SAC 2013 paper above, which takes its place with the
+same label and note. The other four entries (Muir 2012, Bos et al. 2016,
+Alpirez Bock et al. 2018, Rivain and Wang 2019) keep their citation, note
+and check date; their DOIs were re-checked against OpenAlex.
+
+Reading format: the list moves from TypeScript (READING_DATA in
+src/reading.ts, drawn at run time into #lecture-reading by the shared
+Hidden Bit renderer) to src/reading.json, written into index.html and
+README.md by the standard scripts/reading-sync.mjs (reading:write,
+reading:check; build runs the check first). index.html now holds the
+generated #further-reading block, the generated Related demos block
+(src/related.json: the five labs of the README's Related Demos section,
+unchanged) and the scripture footer inside #app; src/main.ts mounts the
+page in front of them and places the Challenge right after <main>.
+src/reading.ts keeps only the Challenge card note, which now takes its
+citation, link and sentence from src/reading.json; its text is unchanged.
+tsconfig.json gains resolveJsonModule for that import.
+docs/doi-verification.json is new, one OpenAlex record per DOI.
+
+Tests: src/reading.test.ts and e2e/reading.spec.ts pinned the old five
+sources and the old #lecture-reading section; they now pin the seven DOIs,
+catalog ids and check dates, the generated block in index.html and
+README.md, and #further-reading, keeping every check they made.
+e2e/challenge.spec.ts's axe scan now includes #further-reading in place of
+#lecture-reading. Run: npm run reading:check, tsc --noEmit, vitest on
+src/reading.test.ts (4 passed); the full checks run with the layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  78 +++++++++------------
+ docs/doi-verification.json | 137 +++++++++++++++++++++++++++++++++++++
+ e2e/challenge.spec.ts      |   2 +-
+ e2e/reading.spec.ts        |  12 ++--
+ index.html                 |  39 ++++++++++-
+ package.json               |   4 +-
+ scripts/reading-sync.mjs   |  84 +++++++++++++++++++++++
+ src/main.ts                |  22 ++----
+ src/reading.json           |  58 ++++++++++++++++
+ src/reading.test.ts        |  51 ++++++++------
+ src/reading.ts             | 128 +++++++++++++++-------------------
+ src/related.json           |  22 ++++++
+ tsconfig.json              |   1 +
+ 13 files changed, 475 insertions(+), 163 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 8125f50..c9b3cc4 100644
+--- a/README.md
++++ b/README.md
+@@ -308,36 +308,28 @@ npm run og           # re-render the social preview card from a live run
+ 
+ ## Primary Sources, and What Was Checked Against Them
+ 
+-### Rollout review set — exactly five sources
+-
+-The Challenge, Further reading block and December 2026 accuracy pass use this
+-exact five-source set; no sixth source was added:
+-
+-1. **Act 2 — Chow-style tables.** James A. Muir, “A Tutorial on White-Box AES,”
+-   [doi:10.1007/978-3-642-30904-5_9](https://doi.org/10.1007/978-3-642-30904-5_9)
+-   (`EP2013-0104`).
+-2. **Act 4 — differential computation analysis.** Joppe W. Bos, Charles Hubain, Wil Michiels and Philippe Teuwen,
+-   “Differential Computation Analysis: Hiding Your White-Box Designs is Not
+-   Enough,” [doi:10.1007/978-3-662-53140-2_11](https://doi.org/10.1007/978-3-662-53140-2_11)
+-   (`EP2015-0753`).
+-3. **Challenge — internal encodings.** Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On
+-   the Ineffectiveness of Internal Encodings,”
+-   [doi:10.1007/978-3-319-93387-0_6](https://doi.org/10.1007/978-3-319-93387-0_6)
+-   (`EP2018-0301`).
+-4. **Act 6 — algebraic table attack.** Thomas Lepoint, Matthieu Rivain, Yoni De Mulder, Peter Roelse and Bart
+-   Preneel, “Another Nail in the Coffin of White-Box AES Implementations,”
+-   [official IACR ePrint 2013/455](https://eprint.iacr.org/2013/455), no DOI
+-   (`CL885`).
+-5. **Act 7 — attack boundary.** Matthieu Rivain and Junwei Wang, “Analysis and Improvement of Differential
+-   Computation Attacks against Internally-Encoded White-Box Implementations,”
+-   [doi:10.13154/tches.v2019.i2.225-255](https://doi.org/10.13154/tches.v2019.i2.225-255)
+-   (`CL1752`, verified through DataCite because Crossref has no record).
+-
+-All DOI and stable official-record metadata were rechecked on 14 December 2026.
+-The accuracy review at baseline `f12e1eaa5ee7` recorded five no-change findings,
+-zero fixes and zero blockers: the table-network scope, measured DCA limits,
+-wider-encoding caveat, BGE A1 boundary and remote-encoding boundary were already
+-stated correctly.
++### Further reading
++
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Act 2 — the original construction.** Stanley Chow, Philip Eisen, Harold Johnson and Paul C. van Oorschot, “White-Box Cryptography and an AES Implementation,” Lecture Notes in Computer Science (SAC 2002), 2003, pp. 250–270. [doi:10.1007/3-540-36492-7_17](https://doi.org/10.1007/3-540-36492-7_17). The paper that introduced white-box AES: AES-128 rewritten as a network of lookup tables with the round keys folded in and random encodings on the wires between them, the construction Act 2 compiles and every attack on this page targets.
++- **Act 2 — Chow-style tables.** James A. Muir, “A Tutorial on White-Box AES,” Mathematics in Industry, 2012, pp. 209–229. [doi:10.1007/978-3-642-30904-5_9](https://doi.org/10.1007/978-3-642-30904-5_9). The tutorial supplies the Chow-style table families, mixing bijections and internal-encoding structure built by this exhibit.
++- **Act 4 — differential computation analysis.** Joppe W. Bos, Charles Hubain, Wil Michiels and Philippe Teuwen, “Differential Computation Analysis: Hiding Your White-Box Designs is Not Enough,” Lecture Notes in Computer Science, 2016, pp. 215–236. [doi:10.1007/978-3-662-53140-2_11](https://doi.org/10.1007/978-3-662-53140-2_11). The live attack applies the paper’s difference-of-means method to table-output software traces instead of physical power traces.
++- **Challenge.** Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120. [doi:10.1007/978-3-319-93387-0_6](https://doi.org/10.1007/978-3-319-93387-0_6). The challenge resamples internal encodings and declares one eligible first-round target per byte rather than claiming every encoding exposes every simple target.
++- **Act 6 — BGE step A1.** Olivier Billet, Henri Gilbert and Charaf Ech-Chatbi, “Cryptanalysis of a White Box AES Implementation,” Lecture Notes in Computer Science (SAC 2004), 2004, pp. 227–240. [doi:10.1007/978-3-540-30564-4_16](https://doi.org/10.1007/978-3-540-30564-4_16). The algebraic attack that takes the key of Chow’s white-box AES out of its lookup tables alone, with no traces; Act 6 runs its first step, A1, which strips each round output encoding down to an affine map.
++- **Act 6 — algebraic table attack.** Tancrède Lepoint, Matthieu Rivain, Yoni De Mulder, Peter Roelse and Bart Preneel, “Two Attacks on a White-Box AES Implementation,” Lecture Notes in Computer Science (SAC 2013), 2014, pp. 265–285. [doi:10.1007/978-3-662-43414-7_14](https://doi.org/10.1007/978-3-662-43414-7_14). The browser implements only the encoding-recovery step and keeps the paper’s full algebraic key-recovery route outside its measured claim.
++- **Act 7 — attack boundary.** Matthieu Rivain and Junwei Wang, “Analysis and Improvement of Differential Computation Attacks against Internally-Encoded White-Box Implementations,” IACR Transactions on Cryptographic Hardware and Embedded Systems 2019(2), pp. 225–255. [doi:10.13154/tches.v2019.i2.225-255](https://doi.org/10.13154/tches.v2019.i2.225-255). The later analysis prevents the false conclusion that encodings wider than four bits are generally safe from the DCA family.
++
++<!-- END GENERATED FURTHER READING -->
++
++The list lives in `src/reading.json` and is written here and into the page by
++`npm run reading:write`; `docs/doi-verification.json` holds one bibliographic
++record per DOI. The accuracy review at baseline `f12e1eaa5ee7` recorded five
++no-change findings, zero fixes and zero blockers: the table-network scope,
++measured DCA limits, wider-encoding caveat, BGE A1 boundary and remote-encoding
++boundary were already stated correctly.
+ 
+ Every central historical claim on this page names the section it comes from, and
+ those sections were read rather than repeated. What was verified, and where:
+@@ -376,21 +368,15 @@ the Appendix B cipher example appear in both editions.
+ 
+ ## Related Demos
+ 
+-- [Power Trace](https://systemslibrarian.github.io/crypto-lab-power-trace/) —
+-  first-order DPA on a physical power measurement. Same distinguisher, different
+-  channel: DCA is that attack with a software execution trace in place of a
+-  current probe, which is the observation Bos et al. start from.
+-- [Masked Core](https://systemslibrarian.github.io/crypto-lab-masked-core/) —
+-  second-order CPA against a masking countermeasure. The countermeasure line this
+-  lab's Act 7 names as out of scope.
+-- [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/) —
+-  a side channel that needs no access to the binary at all, for contrast with a
+-  threat model that assumes total access.
+-- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — AES
+-  itself, if the cipher rather than the implementation is the unfamiliar part.
+-- [Model Breach](https://systemslibrarian.github.io/crypto-lab-model-breach/) —
+-  what happens when a security model's assumptions drift from deployment. The
+-  white-box model is the extreme case: the attacker owns everything.
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Power Trace](https://systemslibrarian.github.io/crypto-lab-power-trace/)
++- [Masked Core](https://systemslibrarian.github.io/crypto-lab-masked-core/)
++- [Timing Oracle](https://systemslibrarian.github.io/crypto-lab-timing-oracle/)
++- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
++- [Model Breach](https://systemslibrarian.github.io/crypto-lab-model-breach/)
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ---
+ 
+@@ -401,7 +387,7 @@ accessibility gates, plus 15 killed production-changing Challenge mutants.**
+ 
+ - **143 unit tests** (Vitest, `src/**/*.test.ts`), including the authoritative
+   trace projection, exact recovery, independent checker predicates and exact
+-  five-source reading data.
++  seven-source reading data.
+ - **6 Python-kit tests** (`python/tests/test_kit.py`) covering a FIPS AES known
+   answer, the recorded fixture, five fresh recoveries, schema/budget failures and
+   a fixed-key negative control.
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..9867365
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,137 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title and first author match the Master Catalog row (a row that holds an ePrint version gives the ePrint year). No change to cryptographic code, attack exercises or research claims.",
++  "records": [
++    {
++      "doi": "10.1007/3-540-36492-7_17",
++      "title": "White-Box Cryptography and an AES Implementation",
++      "authors": [
++        "Stanley Chow",
++        "Philip A. Eisen",
++        "Harold Johnson",
++        "Paul C. van Oorschot"
++      ],
++      "year": 2003,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "250-270",
++      "catalogId": "CM885",
++      "catalogNote": "Title and first author Stanley Chow match Master Catalog row CM885; the row and OpenAlex both give 2003, the proceedings year of SAC 2002.",
++      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords include \"white-box cryptography\", \"AES\", \"SubBytes\", \"side-channel attacks\". The note keeps to the title, those keywords and what this page itself builds and cites from the paper.",
++      "citation": "Stanley Chow, Philip Eisen, Harold Johnson and Paul C. van Oorschot, “White-Box Cryptography and an AES Implementation,” Lecture Notes in Computer Science (SAC 2002), 2003, pp. 250–270.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-36492-7_17",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-642-30904-5_9",
++      "title": "A Tutorial on White-Box AES",
++      "authors": [
++        "James A. Muir"
++      ],
++      "year": 2012,
++      "venue": "Mathematics in industry",
++      "publisher": "Springer Nature",
++      "pages": "209-229",
++      "catalogId": "EP2013-0104",
++      "catalogNote": "Title and first author James A. Muir match Master Catalog row EP2013-0104, which gives the ePrint year 2013; OpenAlex gives the book-chapter year 2012.",
++      "citation": "James A. Muir, “A Tutorial on White-Box AES,” Mathematics in Industry, 2012, pp. 209–229.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-30904-5_9",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-662-53140-2_11",
++      "title": "Differential Computation Analysis: Hiding Your White-Box Designs is Not Enough",
++      "authors": [
++        "Joppe W. Bos",
++        "Charles Hubain",
++        "Wil Michiels",
++        "Philippe Teuwen"
++      ],
++      "year": 2016,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "215-236",
++      "catalogId": "EP2015-0753",
++      "catalogNote": "Title and first author Joppe W. Bos match Master Catalog row EP2015-0753, which gives the ePrint year 2015; OpenAlex gives the CHES 2016 year 2016.",
++      "citation": "Joppe W. Bos, Charles Hubain, Wil Michiels and Philippe Teuwen, “Differential Computation Analysis: Hiding Your White-Box Designs is Not Enough,” Lecture Notes in Computer Science, 2016, pp. 215–236.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-53140-2_11",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-319-93387-0_6",
++      "title": "On the Ineffectiveness of Internal Encodings - Revisiting the DCA Attack on White-Box Cryptography",
++      "authors": [
++        "Estuardo Alpírez Bock",
++        "Chris Brzuska",
++        "Wil Michiels",
++        "Alexander Treff"
++      ],
++      "year": 2018,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "103-120",
++      "catalogId": "EP2018-0301",
++      "catalogNote": "Title, year 2018 and first author Estuardo Alpirez Bock match Master Catalog row EP2018-0301.",
++      "citation": "Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-93387-0_6",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-540-30564-4_16",
++      "title": "Cryptanalysis of a White Box AES Implementation",
++      "authors": [
++        "Olivier Billet",
++        "Henri Gilbert",
++        "Charaf Ech-Chatbi"
++      ],
++      "year": 2004,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "227-240",
++      "catalogId": "CL29716",
++      "catalogNote": "Title, year 2004 and first author Olivier Billet match Master Catalog row CL29716.",
++      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords include \"white-box attacks\", \"AES\", \"cryptanalysis\", \"key extraction\". The note keeps to the title, those keywords and what this page itself builds and cites from the paper.",
++      "citation": "Olivier Billet, Henri Gilbert and Charaf Ech-Chatbi, “Cryptanalysis of a White Box AES Implementation,” Lecture Notes in Computer Science (SAC 2004), 2004, pp. 227–240.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-30564-4_16",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/978-3-662-43414-7_14",
++      "title": "Two Attacks on a White-Box AES Implementation",
++      "authors": [
++        "Tancrède Lepoint",
++        "Matthieu Rivain",
++        "Yoni De Mulder",
++        "Peter Roelse",
++        "Bart Preneel"
++      ],
++      "year": 2014,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "265-285",
++      "catalogId": "CL20823",
++      "catalogNote": "Title, year 2014 and first author Tancrède Lepoint match Master Catalog row CL20823. This SAC 2013 paper replaces the earlier entry for IACR ePrint 2013/455, whose record (Master Catalog row CL885 and OpenAlex) lists only Tancrède Lepoint and Matthieu Rivain as authors, under the title \"Another Nail in the Coffin of White-Box AES Implementations\".",
++      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords include \"white-box cryptography\", \"key extraction\", \"collision attack\", \"implementation attacks\". The note keeps to the title, those keywords and what this page itself builds and cites from the paper.",
++      "citation": "Tancrède Lepoint, Matthieu Rivain, Yoni De Mulder, Peter Roelse and Bart Preneel, “Two Attacks on a White-Box AES Implementation,” Lecture Notes in Computer Science (SAC 2013), 2014, pp. 265–285.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-43414-7_14",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.13154/tches.v2019.i2.225-255",
++      "title": "Analysis and Improvement of Differential Computation Attacks against Internally-Encoded White-Box Implementations",
++      "authors": [
++        "Matthieu Rivain",
++        "Junwei Wang"
++      ],
++      "year": 2019,
++      "venue": "IACR Transactions on Cryptographic Hardware and Embedded Systems",
++      "publisher": "International Association for Cryptologic Research",
++      "pages": "225-255",
++      "catalogId": "CL1752",
++      "catalogNote": "Title, year 2019 and first author Matthieu Rivain match Master Catalog row CL1752. OpenAlex resolves this DOI to the same article under its current TCHES DOI, 10.46586/tches.v2019.i2.225-255.",
++      "citation": "Matthieu Rivain and Junwei Wang, “Analysis and Improvement of Differential Computation Attacks against Internally-Encoded White-Box Implementations,” IACR Transactions on Cryptographic Hardware and Embedded Systems 2019(2), pp. 225–255.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.13154/tches.v2019.i2.225-255",
++      "checkedUtc": "2026-12-23"
++    }
++  ]
++}
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index 39bb83f..286c996 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -99,7 +99,7 @@ test.describe('Python Glass Box DCA recovery Challenge', () => {
+       await page.goto('./#challenge');
+       const results = await new AxeBuilder({ page })
+         .include('#challenge')
+-        .include('#lecture-reading')
++        .include('#further-reading')
+         .analyze();
+       expect(results.violations).toEqual([]);
+     });
+diff --git a/e2e/reading.spec.ts b/e2e/reading.spec.ts
+index 70b12aa..7451e99 100644
+--- a/e2e/reading.spec.ts
++++ b/e2e/reading.spec.ts
+@@ -1,20 +1,22 @@
+ import { expect, test } from '@playwright/test';
+ 
+ const EXPECTED = [
++  'https://doi.org/10.1007/3-540-36492-7_17',
+   'https://doi.org/10.1007/978-3-642-30904-5_9',
+   'https://doi.org/10.1007/978-3-662-53140-2_11',
+   'https://doi.org/10.1007/978-3-319-93387-0_6',
+-  'https://eprint.iacr.org/2013/455',
++  'https://doi.org/10.1007/978-3-540-30564-4_16',
++  'https://doi.org/10.1007/978-3-662-43414-7_14',
+   'https://doi.org/10.13154/tches.v2019.i2.225-255',
+ ] as const;
+ 
+-test('Further reading is initially visible outside main with exactly five pinned sources', async ({ page }) => {
++test('Further reading is initially visible outside main with exactly seven pinned sources', async ({ page }) => {
+   await page.goto('.');
+-  const section = page.locator('#lecture-reading');
++  const section = page.locator('#further-reading');
+   await expect(section).toBeVisible();
+-  await expect(page.locator('main #lecture-reading')).toHaveCount(0);
++  await expect(page.locator('main #further-reading')).toHaveCount(0);
+   await expect(section.getByRole('heading', { name: 'Further reading' })).toBeVisible();
+-  await expect(section.locator('li')).toHaveCount(5);
++  await expect(section.locator('li')).toHaveCount(7);
+   expect(await section.locator('li > a').evaluateAll(
+     (links) => links.map((link) => (link as HTMLAnchorElement).href),
+   )).toEqual(EXPECTED);
+diff --git a/index.html b/index.html
+index 8e05403..9ea766d 100644
+--- a/index.html
++++ b/index.html
+@@ -262,7 +262,44 @@
+       })();
+     </script>
+ 
+-    <div id="app"></div>
++    <div id="app">
++      <!-- The hero, the exhibit strip, <main> and the Challenge are drawn by src/main.ts in front of
++           these three, which close the page in the shared order. -->
++      <!-- BEGIN GENERATED FURTHER READING -->
++
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Act 2 — the original construction.</strong> Stanley Chow, Philip Eisen, Harold Johnson and Paul C. van Oorschot, “White-Box Cryptography and an AES Implementation,” Lecture Notes in Computer Science (SAC 2002), 2003, pp. 250–270. <a href="https://doi.org/10.1007/3-540-36492-7_17" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-36492-7_17</a>. The paper that introduced white-box AES: AES-128 rewritten as a network of lookup tables with the round keys folded in and random encodings on the wires between them, the construction Act 2 compiles and every attack on this page targets.</li>
++      <li><strong>Act 2 — Chow-style tables.</strong> James A. Muir, “A Tutorial on White-Box AES,” Mathematics in Industry, 2012, pp. 209–229. <a href="https://doi.org/10.1007/978-3-642-30904-5_9" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-30904-5_9</a>. The tutorial supplies the Chow-style table families, mixing bijections and internal-encoding structure built by this exhibit.</li>
++      <li><strong>Act 4 — differential computation analysis.</strong> Joppe W. Bos, Charles Hubain, Wil Michiels and Philippe Teuwen, “Differential Computation Analysis: Hiding Your White-Box Designs is Not Enough,” Lecture Notes in Computer Science, 2016, pp. 215–236. <a href="https://doi.org/10.1007/978-3-662-53140-2_11" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-53140-2_11</a>. The live attack applies the paper’s difference-of-means method to table-output software traces instead of physical power traces.</li>
++      <li><strong>Challenge.</strong> Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120. <a href="https://doi.org/10.1007/978-3-319-93387-0_6" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-93387-0_6</a>. The challenge resamples internal encodings and declares one eligible first-round target per byte rather than claiming every encoding exposes every simple target.</li>
++      <li><strong>Act 6 — BGE step A1.</strong> Olivier Billet, Henri Gilbert and Charaf Ech-Chatbi, “Cryptanalysis of a White Box AES Implementation,” Lecture Notes in Computer Science (SAC 2004), 2004, pp. 227–240. <a href="https://doi.org/10.1007/978-3-540-30564-4_16" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-30564-4_16</a>. The algebraic attack that takes the key of Chow’s white-box AES out of its lookup tables alone, with no traces; Act 6 runs its first step, A1, which strips each round output encoding down to an affine map.</li>
++      <li><strong>Act 6 — algebraic table attack.</strong> Tancrède Lepoint, Matthieu Rivain, Yoni De Mulder, Peter Roelse and Bart Preneel, “Two Attacks on a White-Box AES Implementation,” Lecture Notes in Computer Science (SAC 2013), 2014, pp. 265–285. <a href="https://doi.org/10.1007/978-3-662-43414-7_14" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-43414-7_14</a>. The browser implements only the encoding-recovery step and keeps the paper’s full algebraic key-recovery route outside its measured claim.</li>
++      <li><strong>Act 7 — attack boundary.</strong> Matthieu Rivain and Junwei Wang, “Analysis and Improvement of Differential Computation Attacks against Internally-Encoded White-Box Implementations,” IACR Transactions on Cryptographic Hardware and Embedded Systems 2019(2), pp. 225–255. <a href="https://doi.org/10.13154/tches.v2019.i2.225-255" target="_blank" rel="noopener noreferrer">doi:10.13154/tches.v2019.i2.225-255</a>. The later analysis prevents the false conclusion that encodings wider than four bits are generally safe from the DCA family.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++      <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-power-trace/">Power Trace</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-masked-core/">Masked Core</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-timing-oracle/">Timing Oracle</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-model-breach/">Model Breach</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
++      <footer class="scripture-footer">
++        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
++      </footer>
++    </div>
+     <script type="module" src="/src/main.ts"></script>
+   </body>
+ </html>
+diff --git a/package.json b/package.json
+index 7582b65..4957e98 100644
+--- a/package.json
++++ b/package.json
+@@ -6,8 +6,10 @@
+   "scripts": {
+     "check": "npm run build && npm test && npm run test:claims && npm run test:a11y",
+     "dev": "vite",
+-    "build": "tsc --noEmit && vite build",
++    "build": "npm run reading:check && tsc --noEmit && vite build",
+     "preview": "vite preview",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
+     "test": "npm run test:unit && npm run test:python && npm run test:challenge-mutations",
+     "test:unit": "vitest run",
+     "test:watch": "vitest",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index 896188d..1e6a761 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -55,7 +55,6 @@ import {
+ } from './ui/dom.js';
+ import { drawCurves, drawFocusHeatmap, drawPeaksPerGuess, drawTraceHeatmap } from './ui/plots.js';
+ import { mountGlassBoxChallenge } from './student-challenge.js';
+-import { readingSectionMarkup } from './reading.js';
+ 
+ // ── the worker client ───────────────────────────────────────────────────────
+ 
+@@ -276,7 +275,9 @@ const challengeCallout = el('aside', { class: 'challenge-callout', 'aria-label':
+   el('a', { href: '#challenge' }, ['🎯 Challenge — write your own attack in Python and measure it →']),
+ ]);
+ 
+-app.append(hero(), challengeCallout, main);
++// In front of the three blocks index.html already holds -- Further reading,
++// Related demos and the scripture footer -- which close the page.
++app.prepend(hero(), challengeCallout, main);
+ // ── Scope: what is real, what is not, and what this does not prove ──────────
+ 
+ /**
+@@ -2465,22 +2466,9 @@ const challengeSection = el('section', {
+   class: 'challenge-shell',
+   'aria-label': 'Challenge',
+ });
+-const readingSection = el('section', {
+-  id: 'lecture-reading',
+-  class: 'reading-shell reading-section',
+-  'aria-labelledby': 'lecture-reading-title',
+-});
+-app.append(
+-  challengeSection,
+-  readingSection,
+-  el('footer', { class: 'scripture-footer' }, [
+-    el('p', {}, [
+-      'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
+-    ]),
+-  ]),
+-);
++// The Challenge is the last exhibit: after <main>, before Further reading.
++main.after(challengeSection);
+ mountGlassBoxChallenge(challengeSection);
+-readingSection.innerHTML = readingSectionMarkup();
+ 
+ function normalizeChallengeHash(): void {
+   if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..b07b860
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,58 @@
++[
++  {
++    "label": "Act 2 — the original construction",
++    "citation": "Stanley Chow, Philip Eisen, Harold Johnson and Paul C. van Oorschot, “White-Box Cryptography and an AES Implementation,” Lecture Notes in Computer Science (SAC 2002), 2003, pp. 250–270.",
++    "doi": "10.1007/3-540-36492-7_17",
++    "catalogId": "CM885",
++    "checkedUtc": "2026-12-23",
++    "note": "The paper that introduced white-box AES: AES-128 rewritten as a network of lookup tables with the round keys folded in and random encodings on the wires between them, the construction Act 2 compiles and every attack on this page targets."
++  },
++  {
++    "label": "Act 2 — Chow-style tables",
++    "citation": "James A. Muir, “A Tutorial on White-Box AES,” Mathematics in Industry, 2012, pp. 209–229.",
++    "doi": "10.1007/978-3-642-30904-5_9",
++    "catalogId": "EP2013-0104",
++    "checkedUtc": "2026-12-14",
++    "note": "The tutorial supplies the Chow-style table families, mixing bijections and internal-encoding structure built by this exhibit."
++  },
++  {
++    "label": "Act 4 — differential computation analysis",
++    "citation": "Joppe W. Bos, Charles Hubain, Wil Michiels and Philippe Teuwen, “Differential Computation Analysis: Hiding Your White-Box Designs is Not Enough,” Lecture Notes in Computer Science, 2016, pp. 215–236.",
++    "doi": "10.1007/978-3-662-53140-2_11",
++    "catalogId": "EP2015-0753",
++    "checkedUtc": "2026-12-14",
++    "note": "The live attack applies the paper’s difference-of-means method to table-output software traces instead of physical power traces."
++  },
++  {
++    "label": "Challenge",
++    "citation": "Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120.",
++    "doi": "10.1007/978-3-319-93387-0_6",
++    "catalogId": "EP2018-0301",
++    "checkedUtc": "2026-12-14",
++    "note": "The challenge resamples internal encodings and declares one eligible first-round target per byte rather than claiming every encoding exposes every simple target."
++  },
++  {
++    "label": "Act 6 — BGE step A1",
++    "citation": "Olivier Billet, Henri Gilbert and Charaf Ech-Chatbi, “Cryptanalysis of a White Box AES Implementation,” Lecture Notes in Computer Science (SAC 2004), 2004, pp. 227–240.",
++    "doi": "10.1007/978-3-540-30564-4_16",
++    "catalogId": "CL29716",
++    "checkedUtc": "2026-12-23",
++    "note": "The algebraic attack that takes the key of Chow’s white-box AES out of its lookup tables alone, with no traces; Act 6 runs its first step, A1, which strips each round output encoding down to an affine map."
++  },
++  {
++    "label": "Act 6 — algebraic table attack",
++    "citation": "Tancrède Lepoint, Matthieu Rivain, Yoni De Mulder, Peter Roelse and Bart Preneel, “Two Attacks on a White-Box AES Implementation,” Lecture Notes in Computer Science (SAC 2013), 2014, pp. 265–285.",
++    "doi": "10.1007/978-3-662-43414-7_14",
++    "catalogId": "CL20823",
++    "checkedUtc": "2026-12-23",
++    "note": "The browser implements only the encoding-recovery step and keeps the paper’s full algebraic key-recovery route outside its measured claim."
++  },
++  {
++    "label": "Act 7 — attack boundary",
++    "citation": "Matthieu Rivain and Junwei Wang, “Analysis and Improvement of Differential Computation Attacks against Internally-Encoded White-Box Implementations,” IACR Transactions on Cryptographic Hardware and Embedded Systems 2019(2), pp. 225–255.",
++    "doi": "10.13154/tches.v2019.i2.225-255",
++    "catalogId": "CL1752",
++    "checkedUtc": "2026-12-14",
++    "note": "The later analysis prevents the false conclusion that encodings wider than four bits are generally safe from the DCA family."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 6793058..5a832da 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,24 +1,27 @@
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ 
+-import { READING_DATA, readingSectionMarkup, withReading } from './reading.js';
++import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading.js';
+ 
+ const EXPECTED = [
++  '10.1007/3-540-36492-7_17',
+   '10.1007/978-3-642-30904-5_9',
+   '10.1007/978-3-662-53140-2_11',
+   '10.1007/978-3-319-93387-0_6',
+-  'https://eprint.iacr.org/2013/455',
++  '10.1007/978-3-540-30564-4_16',
++  '10.1007/978-3-662-43414-7_14',
+   '10.13154/tches.v2019.i2.225-255',
+ ] as const;
+ 
+ describe('Glass Box Further reading data', () => {
+-  it('pins exactly the reviewed five-source set and registry check date', () => {
+-    const entries = Object.values(READING_DATA.papers);
+-    expect(entries.map((paper) => 'doi' in paper ? paper.doi : paper.url)).toEqual(EXPECTED);
+-    expect(entries.map((paper) => paper.library)).toEqual([
+-      'EP2013-0104', 'EP2015-0753', 'EP2018-0301', 'CL885', 'CL1752',
++  it('pins exactly the reviewed seven-source set and each registry check date', () => {
++    expect(READING_LIST.map((paper) => paper.doi ?? paper.officialSource)).toEqual(EXPECTED);
++    expect(READING_LIST.map((paper) => paper.catalogId)).toEqual([
++      'CM885', 'EP2013-0104', 'EP2015-0753', 'EP2018-0301', 'CL29716', 'CL20823', 'CL1752',
++    ]);
++    expect(READING_LIST.map((paper) => paper.checkedUtc)).toEqual([
++      '2026-12-23', '2026-12-14', '2026-12-14', '2026-12-14', '2026-12-23', '2026-12-23', '2026-12-14',
+     ]);
+-    expect(entries.every((paper) => paper.checkedUtc === '2026-12-14')).toBe(true);
+   });
+ 
+   it('maps only to real page exhibits and keeps result notes free of decimal fractions', () => {
+@@ -26,21 +29,29 @@ describe('Glass Box Further reading data', () => {
+       readFileSync(new URL('../index.html', import.meta.url), 'utf8'),
+       readFileSync(new URL('./main.ts', import.meta.url), 'utf8'),
+     ].join('\n');
+-    for (const [id, notes] of Object.entries(READING_DATA.exhibits)) {
+-      expect(sources).toContain(`'${id}'`);
+-      for (const note of notes) expect(note.why).not.toMatch(/\b\d+\.\d+\b/);
++    for (const id of Object.keys(EXHIBIT_NOTES)) expect(sources).toContain(`'${id}'`);
++    for (const paper of READING_LIST) {
++      expect(paper.note).not.toMatch(/\b\d+\.\d+\b/);
++      // Every label names an act the page really has, or the Challenge.
++      const act = /^Act (\d)\b/.exec(paper.label);
++      if (act) expect(sources).toContain(`'Act ${act[1]}'`);
++      else expect(paper.label).toBe('Challenge');
+     }
+   });
+ 
+-  it('renders visible DOI text from the shared renderer in exhibit order', () => {
+-    const markup = readingSectionMarkup();
+-    expect(markup).toContain('Further reading');
+-    let previous = -1;
+-    for (const value of EXPECTED) {
+-      const visible = value.startsWith('http') ? value : `doi:${value}`;
+-      const index = markup.indexOf(visible);
+-      expect(index).toBeGreaterThan(previous);
+-      previous = index;
++  it('writes visible DOI text into the page and the README in reading order', () => {
++    for (const file of ['../index.html', '../README.md']) {
++      const text = readFileSync(new URL(file, import.meta.url), 'utf8');
++      const start = text.indexOf('<!-- BEGIN GENERATED FURTHER READING -->');
++      const block = text.slice(start, text.indexOf('<!-- END GENERATED FURTHER READING -->'));
++      expect(start).toBeGreaterThan(-1);
++      if (file.endsWith('.html')) expect(block).toContain('Further reading');
++      let previous = -1;
++      for (const value of EXPECTED) {
++        const index = block.indexOf(`doi:${value}`);
++        expect(index).toBeGreaterThan(previous);
++        previous = index;
++      }
+     }
+   });
+ 
+diff --git a/src/reading.ts b/src/reading.ts
+index 9568968..9caf072 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -1,82 +1,66 @@
+ import {
+-  renderReadingSection,
+   withReadingNotes,
+   type ReadingData,
++  type ReadingPaper,
+   type StudentExerciseCard,
+ } from 'crypto-lab-hidden-bit/experiments';
++import readingList from './reading.json';
+ 
+-/** The exact five-source review set. DOI and official-record metadata were
+- * rechecked on 14 December 2026; no sixth source is rendered or implied. */
+-export const READING_DATA = {
+-  papers: {
+-    muir: {
+-      doi: '10.1007/978-3-642-30904-5_9',
+-      cite: 'James A. Muir, “A Tutorial on White-Box AES,” Mathematics in Industry, 2012, pp. 209–229',
+-      short: 'Muir (2012)',
+-      library: 'EP2013-0104',
+-      checkedUtc: '2026-12-14',
+-    },
+-    bos: {
+-      doi: '10.1007/978-3-662-53140-2_11',
+-      cite: 'Joppe W. Bos, Charles Hubain, Wil Michiels and Philippe Teuwen, “Differential Computation Analysis: Hiding Your White-Box Designs is Not Enough,” Lecture Notes in Computer Science, 2016, pp. 215–236',
+-      short: 'Bos et al. (2016)',
+-      library: 'EP2015-0753',
+-      checkedUtc: '2026-12-14',
+-    },
+-    internalEncodings: {
+-      doi: '10.1007/978-3-319-93387-0_6',
+-      cite: 'Estuardo Alpirez Bock, Chris Brzuska, Wil Michiels and Alexander Treff, “On the Ineffectiveness of Internal Encodings — Revisiting the DCA Attack on White-Box Cryptography,” Lecture Notes in Computer Science, 2018, pp. 103–120',
+-      short: 'Alpirez Bock et al. (2018)',
+-      library: 'EP2018-0301',
+-      checkedUtc: '2026-12-14',
+-    },
+-    algebraic: {
+-      url: 'https://eprint.iacr.org/2013/455',
+-      cite: 'Thomas Lepoint, Matthieu Rivain, Yoni De Mulder, Peter Roelse and Bart Preneel, “Another Nail in the Coffin of White-Box AES Implementations,” IACR ePrint 2013/455, 2013',
+-      short: 'Lepoint et al. (2013), official ePrint; no DOI',
+-      library: 'CL885',
+-      checkedUtc: '2026-12-14',
+-    },
+-    widerDca: {
+-      doi: '10.13154/tches.v2019.i2.225-255',
+-      cite: 'Matthieu Rivain and Junwei Wang, “Analysis and Improvement of Differential Computation Attacks against Internally-Encoded White-Box Implementations,” IACR Transactions on Cryptographic Hardware and Embedded Systems 2019(2), pp. 225–255',
+-      short: 'Rivain and Wang (2019)',
+-      library: 'CL1752',
+-      checkedUtc: '2026-12-14',
+-    },
+-  },
+-  exhibits: {
+-    'act-build': [
+-      { paper: 'muir', why: 'The tutorial supplies the Chow-style table families, mixing bijections and internal-encoding structure built by this exhibit.' },
+-    ],
+-    'act-dca': [
+-      { paper: 'bos', why: 'The live attack applies the paper’s difference-of-means method to table-output software traces instead of physical power traces.' },
+-    ],
+-    challenge: [
+-      { paper: 'internalEncodings', why: 'The challenge resamples internal encodings and declares one eligible first-round target per byte rather than claiming every encoding exposes every simple target.' },
+-    ],
+-    'act-bge': [
+-      { paper: 'algebraic', why: 'The browser implements only the encoding-recovery step and keeps the paper’s full algebraic key-recovery route outside its measured claim.' },
+-    ],
+-    'act-after': [
+-      { paper: 'widerDca', why: 'The later analysis prevents the false conclusion that encodings wider than four bits are generally safe from the DCA family.' },
+-    ],
+-  },
+-  labels: {
+-    'act-build': 'Act 2 — Chow-style tables',
+-    'act-dca': 'Act 4 — differential computation analysis',
+-    challenge: 'Challenge',
+-    'act-bge': 'Act 6 — algebraic table attack',
+-    'act-after': 'Act 7 — attack boundary',
+-  },
+-} as const satisfies ReadingData;
++/** One record of src/reading.json, the page's Further reading list. That list is written into
++ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). */
++export interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly note: string;
++}
++
++export const READING_LIST: readonly ReadingRecord[] = readingList;
++
++/** The Challenge card also points at one source from inside its own panel: the Further reading
++ * entry with this DOI, under the short name the card's link shows. */
++const CHALLENGE_SOURCE = '10.1007/978-3-319-93387-0_6';
++const SHORT_NAMES: Readonly<Record<string, string>> = {
++  [CHALLENGE_SOURCE]: 'Alpirez Bock et al. (2018)',
++};
++
++const keyOf = (record: ReadingRecord): string => record.doi ?? record.officialSource ?? '';
+ 
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
++function recordFor(key: string): ReadingRecord {
++  const record = READING_LIST.find((entry) => keyOf(entry) === key);
++  if (!record) throw new Error(`An exhibit cites ${key}, which is not in src/reading.json.`);
++  return record;
+ }
+ 
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA, {
+-    exhibitOrder: ['act-build', 'act-dca', 'challenge', 'act-bge', 'act-after'],
+-  });
++function paperFromList(key: string): ReadingPaper {
++  const record = recordFor(key);
++  const short = SHORT_NAMES[key];
++  if (!short) throw new Error(`No short name for ${key}.`);
++  return {
++    ...(record.doi ? { doi: record.doi } : { url: record.officialSource }),
++    cite: record.citation.replace(/\.$/, ''),
++    short,
++    library: record.catalogId ?? key,
++    checkedUtc: record.checkedUtc,
++  };
++}
++
++/** Exhibit id (an element id on the page) to the Further reading entries its panel cites. */
++export const EXHIBIT_NOTES = {
++  challenge: [{ paper: CHALLENGE_SOURCE, why: recordFor(CHALLENGE_SOURCE).note }],
++} as const;
++
++const EXHIBIT_READING: ReadingData = {
++  papers: Object.fromEntries(Object.keys(SHORT_NAMES).map((key) => [key, paperFromList(key)])),
++  exhibits: EXHIBIT_NOTES,
++  labels: {},
++};
++
++export function withReading(id: keyof typeof EXHIBIT_NOTES, card: StudentExerciseCard): StudentExerciseCard {
++  return withReadingNotes(EXHIBIT_READING, id, card);
+ }
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..4727e22
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,22 @@
++[
++  {
++    "id": "power-trace",
++    "title": "Power Trace"
++  },
++  {
++    "id": "masked-core",
++    "title": "Masked Core"
++  },
++  {
++    "id": "timing-oracle",
++    "title": "Timing Oracle"
++  },
++  {
++    "id": "aes-modes",
++    "title": "AES Modes"
++  },
++  {
++    "id": "model-breach",
++    "title": "Model Breach"
++  }
++]
+diff --git a/tsconfig.json b/tsconfig.json
+index 4889f45..1d394bf 100644
+--- a/tsconfig.json
++++ b/tsconfig.json
+@@ -10,6 +10,7 @@
+     "noFallthroughCasesInSwitch": true,
+     "noImplicitReturns": true,
+     "esModuleInterop": true,
++    "resolveJsonModule": true,
+     "skipLibCheck": true,
+     "isolatedModules": true,
+     "verbatimModuleSyntax": true,
+-- 
+2.43.0
+
+
+From c8814b6e757643f09145c6b4ac3fff587501c8c2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:01:41 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: hero, Challenge callout, the guided route (the lab's beginner path,
+which stays above the strip as the model's does, so its first action
+stays in the first screen at 390 x 844: measured 716-764 px), then the
+shared exhibit strip and the acts. The sticky act navigator (#act-nav,
+ten links incl. Start and Scope) becomes the strip: an <ol role="list">
+of the seven acts and the Challenge, 01 to 08, numbers aria-hidden, one
+row on a desktop and two columns on a phone, not sticky. The id, the
+act-nav class and data-act-link stay; the current-act underline is the
+same aria-current tracking. Each target clears the top bar
+(scroll-margin-top, now also on #challenge). The old act-nav CSS is gone.
+
+Bottom: after <main> and the Challenge, inside the #app column: the
+generated Further reading, the generated Related demos and the verse,
+styled with the shared CSS (prefixed with #app so the page-wide #app h2,
+p and a rules do not override it). The old .reading-section rules and
+the old footer rules are removed. Further reading, Related demos and the
+footer measure 64-1216 at 1280 and 16-364 at 380, the column above.
+
+Reading format: src/reading.json through scripts/reading-sync.mjs, as in
+the previous commit; nothing in the footer besides the verse.
+
+Tests changed:
+- e2e/gate.ts: #act-nav link count 10 -> 8, because the shared strip
+  lists the exhibits only (Start and Scope sit directly above it); the
+  focus scan's label names the strip instead of the sticky navigator.
+- e2e/challenge.spec.ts: the last strip link is checked by its
+  accessible name 'Challenge' (toHaveAccessibleName) instead of its text,
+  because the visible text now carries the aria-hidden number "08".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/challenge.spec.ts |   2 +-
+ e2e/gate.ts           |   7 +-
+ src/main.ts           |  61 +++++------
+ src/styles.css        | 234 +++++++++++++++++++++++++++++-------------
+ 4 files changed, 199 insertions(+), 105 deletions(-)
+
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index 286c996..b62ae04 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -53,7 +53,7 @@ test.describe('Python Glass Box DCA recovery Challenge', () => {
+     await expect(page.locator('.challenge-level')).toHaveText('Advanced');
+     await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
+     await expect(page.locator('#challenge')).toHaveAttribute('data-pyodide-version', '314.0.8');
+-    await expect(page.locator('#act-nav a').last()).toHaveText('Challenge');
++    await expect(page.locator('#act-nav a').last()).toHaveAccessibleName('Challenge');
+     await expect(page.locator('#student-code')).toHaveValue(/^def recover\(oracle\) -> bytes:/);
+     await expect(page.locator('#student-python-kit a')).toHaveAttribute('href', 'glass-box-python-kit.zip');
+     await expect(page.locator('#challenge')).toContainText('256');
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index e3b239d..7e521f1 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -362,7 +362,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
+   await expect(page.locator('[data-negative-claim="NEG-1"]')).toHaveCount(1);
+   await expect(page.locator('#scope [data-negative-claim="NEG-1"]')).toHaveCount(1);
+ 
+-  // ── The guided route, and the act navigator ────────────────────────────
++  // ── The guided route, and the exhibit strip ────────────────────────────
+   // The rail tracks what has been DONE, not where the reader has scrolled, so
+   // at arrival exactly one stage is complete: the page builds on load.
+   await expect(page.locator('#guide-rail [data-stage]')).toHaveCount(5);
+@@ -370,7 +370,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
+   await expect(page.locator('#guide-rail [data-stage="build"]')).toHaveAttribute('data-state', 'done');
+   await expect(page.locator('#guide-rail [data-stage="trace"]')).toHaveAttribute('data-state', 'active');
+   await expect(page.locator('#guide-action button')).toHaveCount(1);
+-  await expect(page.locator('#act-nav a')).toHaveCount(10);
++  // Seven acts and the Challenge: the shared strip lists the exhibits only.
++  await expect(page.locator('#act-nav a')).toHaveCount(8);
+ 
+   // ── Every disclosure ships shut ────────────────────────────────────────
+   // Seven at arrival, not ten: act 4's rank table, curve plot and per-byte
+@@ -1001,7 +1002,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
+ 
+   await page.locator('#act-nav a').first().focus();
+   await expect(page.locator('#act-nav a').first()).toBeFocused();
+-  await scanAt('a link in the sticky act navigator focused');
++  await scanAt('a link in the exhibit strip focused');
+ 
+   // -- Back to a plain program, traced and attacked ------------------------
+   await afterRun(page, 'build-status', () => page.locator('#placement-none').check());
+diff --git a/src/main.ts b/src/main.ts
+index 1e6a761..54ec5d2 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -2358,38 +2358,40 @@ function guideSection(): HTMLElement {
+   ]);
+ }
+ 
+-// ── the act navigator ───────────────────────────────────────────────────────
++// ── the exhibit strip ───────────────────────────────────────────────────────
+ 
+ /**
+- * A slim sticky index of the acts.
++ * The shared exhibit strip: a jump menu to every act and the Challenge, each a
++ * two-digit number above the act's short name.
+  *
+- * The page is long -- that is a property of the subject, not a defect -- and a
+- * reader four screens into act 4 has no way back without scrolling past
+- * everything. This gives them one, marks where they are, and costs 34 pixels.
+- *
+- * It sticks BELOW the shared top bar rather than under it, and the offset is
+- * measured from the bar at run time rather than hard-coded, because that bar is
+- * copied from a sibling lab and its height is not this repo's to assume.
++ * The page is long -- that is a property of the subject, not a defect -- and the
++ * strip is the map of it, between the guided route and the acts. The number is
++ * aria-hidden, so each link is named by its act alone ("Challenge").
+  */
+ const ACT_LINKS: readonly { readonly id: string; readonly label: string }[] = [
+-  { id: 'guide', label: 'Start' },
+-  { id: 'scope', label: 'Scope' },
+-  { id: 'act-threat', label: '1 Threat model' },
+-  { id: 'act-build', label: '2 Build' },
+-  { id: 'act-trace', label: '3 Trace' },
+-  { id: 'act-dca', label: '4 Recover' },
+-  { id: 'act-placement', label: '5 Encodings' },
+-  { id: 'act-bge', label: '6 Algebra' },
+-  { id: 'act-after', label: '7 After' },
++  { id: 'act-threat', label: 'Threat model' },
++  { id: 'act-build', label: 'Build' },
++  { id: 'act-trace', label: 'Trace' },
++  { id: 'act-dca', label: 'Recover' },
++  { id: 'act-placement', label: 'Encodings' },
++  { id: 'act-bge', label: 'Algebra' },
++  { id: 'act-after', label: 'After' },
+   { id: 'challenge', label: 'Challenge' },
+ ];
+ 
+ function actNav(): HTMLElement {
+-  const nav = el('nav', { class: 'act-nav', id: 'act-nav', 'aria-label': 'Acts' });
+-  for (const link of ACT_LINKS) {
+-    nav.append(el('a', { href: `#${link.id}`, 'data-act-link': link.id }, [link.label]));
+-  }
+-  return nav;
++  const list = el('ol', { role: 'list' });
++  ACT_LINKS.forEach((link, index) => {
++    list.append(
++      el('li', {}, [
++        el('a', { class: 'exhibit-strip-item', href: `#${link.id}`, 'data-act-link': link.id }, [
++          el('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true' }, [String(index + 1).padStart(2, '0')]),
++          ` ${link.label}`,
++        ]),
++      ]),
++    );
++  });
++  return el('nav', { class: 'act-nav exhibit-strip', id: 'act-nav', 'aria-label': 'Exhibits' }, [list]);
+ }
+ 
+ function trackActiveAct(): void {
+@@ -2439,19 +2441,20 @@ function trackActiveAct(): void {
+ 
+ // ── mounting, last, so every declaration it touches is initialised ─────────
+ 
+-// The act navigator goes between the hero and the acts, and is inserted HERE
+-// rather than at the `app.append` above because its link list is a `const`
+-// declared further down the file: calling `actNav()` up there reads it inside
+-// its temporal dead zone and the whole page fails to render.
+-app.insertBefore(actNav(), main);
+-
+ seedInput.addEventListener('input', () => {
+   state.seed = seedInput.value.trim();
+   retireBuild('the encoding seed changed');
+ });
+ 
++// The exhibit strip goes after the guided route and before the acts, the way
++// the shared top of the page puts a lab's beginner path above its strip: the
++// route's first action then stays in the first screen on a phone. It is built
++// HERE rather than at the `app.prepend` above because its link list is a
++// `const` declared further down the file: calling `actNav()` up there reads it
++// inside its temporal dead zone and the whole page fails to render.
+ main.append(
+   guideSection(),
++  actNav(),
+   scopeSection(),
+   threatSection(),
+   buildSection(),
+diff --git a/src/styles.css b/src/styles.css
+index 8cd835c..7047026 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -196,52 +196,104 @@ body {
+   }
+ }
+ 
+-/* ── the act navigator ───────────────────────────────────────────────────── */
++/* ── the exhibit strip ───────────────────────────────────────────────────── */
+ 
+ /*
+- * Sticky BELOW the shared top bar. `--topbar-h` is measured from that bar at run
+- * time rather than assumed, because the bar is copied from a sibling lab and its
+- * height is not this repo's to hard-code. The fallback keeps the nav usable if
+- * the measurement never runs.
++ * The shared exhibit strip: one row of equal cells on a desktop, a grid of two
++ * columns on a phone, each cell a two-digit number above the act's short name,
++ * the act being read underlined in the accent. It is a jump menu, not a sticky
++ * bar: on a phone its four rows would cover a quarter of the screen. It sits
++ * after the guided route, so the route's first action stays in the first
++ * screen on a phone.
++ *
++ * `--topbar-h` is measured from the shared top bar at run time rather than
++ * assumed, because the bar is copied from a sibling lab and its height is not
++ * this repo's to hard-code. Every strip target clears it when jumped to.
++ *
++ * `--strip-line` is the cell boundary, mapped to `--edge`, the control-edge
++ * token that clears 5.3:1 against every surface. Each cell draws its own top and
++ * left line; the list draws the right and bottom edge, so every cell keeps an
++ * edge. The `#app` prefix outranks the page-wide `#app a` and focus rules.
+  */
+ :root {
+   --topbar-h: 63px;
+ }
+-#app .act-nav {
+-  position: sticky;
+-  top: var(--topbar-h);
+-  z-index: 900;
++#app .act,
++#app .guide,
++#app #challenge {
++  scroll-margin-top: calc(var(--topbar-h) + 0.75rem);
++}
++.exhibit-strip {
++  --strip-line: var(--edge);
++  margin: 1.25rem 0;
++}
++.exhibit-strip > ol {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  margin: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol > li {
+   display: flex;
+-  gap: 0.15rem;
+-  overflow-x: auto;
+-  background-color: var(--bg);
+-  border-bottom: 1px solid var(--border);
+-  margin: 0 calc(-1 * clamp(1rem, 3vw, 2rem));
+-  padding: 0 clamp(1rem, 3vw, 2rem);
+-  scrollbar-width: thin;
+ }
+-#app .act-nav a {
+-  flex: 0 0 auto;
+-  padding: 0.45rem 0.6rem;
+-  font-family: var(--mono);
+-  font-size: 0.74rem;
+-  letter-spacing: 0.04em;
+-  white-space: nowrap;
+-  color: var(--text-muted);
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: 0.65rem 0.7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--panel);
++  color: var(--text);
++  font: inherit;
++  font-size: 0.8rem;
++  line-height: 1.25;
++  text-align: left;
+   text-decoration: none;
+-  border-bottom: 2px solid transparent;
++  cursor: pointer;
+ }
+-#app .act-nav a:hover {
+-  color: var(--text);
++.exhibit-strip-num {
++  display: block;
++  margin-bottom: 0.2rem;
++  color: var(--text-dim);
++  font-size: 0.68rem;
++  letter-spacing: 0.08em;
+ }
+-#app .act-nav a[aria-current='true'] {
+-  color: var(--accent);
++#app .exhibit-strip-item:hover {
++  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
++}
++#app .exhibit-strip .exhibit-strip-item:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: -2px;
++}
++#app .exhibit-strip-item[aria-current='true'] {
+   border-bottom-color: var(--accent);
+ }
+-/* Anchored sections must clear both sticky bars when jumped to. */
+-#app .act,
+-#app .guide {
+-  scroll-margin-top: calc(var(--topbar-h) + 3rem);
++#app .exhibit-strip-item[aria-current='true'] .exhibit-strip-num {
++  color: var(--accent);
++}
++@media (max-width: 760px) {
++  .exhibit-strip > ol {
++    grid-auto-flow: row;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd) {
++    grid-column: 1 / -1;
++  }
+ }
+ 
+ /* ── the guided route ────────────────────────────────────────────────────── */
+@@ -1079,58 +1131,96 @@ body {
+   --student-alarm-ink: var(--alarm-ink);
+   --student-mono: var(--mono);
+ }
+-.reading-section {
+-  margin: 1.5rem 0;
+-  padding: 1.25rem;
++.student-workspace a {
++  display: inline-flex;
++  min-height: 24px;
++  align-items: center;
++  max-width: 100%;
++  overflow-wrap: anywhere;
++  word-break: break-word;
++}
++
++/* ── the end of the page: Further reading, Related demos, the verse ─────── */
++
++/*
++ * The three blocks index.html holds after <main> and the Challenge, in the
++ * column of #app like everything above them. The `#app` prefix outranks the
++ * page-wide `#app h2`, `#app p` and `#app a` rules.
++ */
++#further-reading,
++.related-demos,
++.scripture-footer {
++  box-sizing: border-box;
++}
++#app #further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
+   border: 1px solid var(--border);
+-  border-radius: var(--radius);
++  border-radius: 10px;
+   background: var(--panel);
+ }
+-.reading-section h2 {
+-  margin-top: 0;
++#app #further-reading h2,
++#app .related-demos h2 {
++  margin: 0 0 0.5rem;
++  font-size: 1.3rem;
++  line-height: 1.3;
++}
++#app #further-reading > p {
++  max-width: none;
++  margin: 0 0 0.85rem;
++  color: var(--text-dim);
++  line-height: 1.55;
+ }
+-.reading-list {
++#app #further-reading ul {
+   display: grid;
+-  gap: 1rem;
+-  padding-left: 1.35rem;
+-  min-width: 0;
++  gap: 0.65rem;
++  margin: 0;
++  padding-left: 1.25rem;
+ }
+-.reading-list > li {
+-  min-width: 0;
++#app #further-reading li {
++  line-height: 1.55;
+   overflow-wrap: anywhere;
+ }
+-.reading-refs {
+-  display: block;
+-  color: var(--accent);
+-  font-weight: 700;
++#app .related-demos {
++  margin: 0 0 1.5rem;
+ }
+-.reading-why {
+-  margin: 0.35rem 0 0;
+-  color: var(--text-dim);
++#app .related-demos ul {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.5rem;
++  margin: 0;
++  padding: 0;
++  list-style: none;
+ }
+-.student-workspace a,
+-.reading-section a {
+-  display: inline-flex;
+-  min-height: 24px;
+-  align-items: center;
+-  max-width: 100%;
+-  overflow-wrap: anywhere;
+-  word-break: break-word;
++#app .related-demos a {
++  display: inline-block;
++  padding: 0.4rem 0.75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
+ }
+-
+-/* ── the scripture footer ───────────────────────────────────────────────── */
+-
+-.scripture-footer {
+-  max-width: 76rem;
+-  margin: 3rem auto 0;
+-  padding: 1.2rem clamp(1rem, 3vw, 2rem) 2rem;
+-  border-top: 1px solid var(--border);
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible {
++  border-color: var(--accent);
++  text-decoration: underline;
+ }
+-.scripture-footer p {
++#app .scripture-footer {
+   margin: 0;
+-  color: var(--text-muted);
+-  font-size: 0.88rem;
+-  font-style: italic;
++  padding: 1.25rem 0 2.5rem;
++  border-top: 1px solid var(--border);
++  color: var(--text-dim);
++  text-align: center;
++}
++#app .scripture-footer p {
++  max-width: none;
++  margin: 0.35rem 0;
++  line-height: 1.55;
++}
++@media (max-width: 480px) {
++  #app #further-reading {
++    padding: 1rem 0.9rem 0.85rem;
++  }
+ }
+ 
+ /*
+-- 
+2.43.0
+

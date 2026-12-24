@@ -1,0 +1,1144 @@
+From 8226cc9b1a46660a50cd14fdec737a1632901f6e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:22:28 +0000
+Subject: [PATCH 1/2] Add research and attack papers to Further reading
+
+Papers added (each checked against OpenAlex: DOI, title, year and first
+author against the Master Catalog row, and the abstract where OpenAlex has
+one):
+- 10.1137/0213053: Blum and Micali, How to Generate Cryptographically
+  Strong Sequences of Pseudorandom Bits (SIAM J. Computing 1984), the
+  origin of judging a generator by next-bit unpredictability; Step 2
+  (catalog CL31212).
+- 10.1007/3-540-69710-1_12: Kelsey, Schneier, Wagner and Hall,
+  Cryptanalytic Attacks on Pseudorandom Number Generators (FSE 1998),
+  attacks on the generator rather than the cipher; Step 3 (catalog
+  CL13335; OpenAlex has no abstract, so the note keeps to the title, its
+  keywords and what the page does).
+- 10.1145/1644893.1644896: Yilek, Rescorla, Shacham, Enright and Savage,
+  When Private Keys are Public: Results from the 2008 Debian OpenSSL
+  Vulnerability (IMC 2009), predictable keys on real TLS servers; the
+  recap's "Where this has really happened" (catalog CL21380).
+
+Entry removed: "Analysis and Improvement of the Iterative Random Number
+Generator Based on Rabbit Stream Cipher" (Bo Zhu et al.) under DOI
+10.46586/tosc.v2017.i3.151-168. OpenAlex and catalog row CL001 give that
+DOI to a different paper (Shuangyi Zhu et al., entropy estimators in NIST
+SP 800-90B); the listed title and authors do not exist there, and the real
+paper is about measuring noise sources, which this page leaves to Noise to
+Numbers.
+
+Entry corrected: the PCG seed-recovery paper's second author is Florette
+Martinez (OpenAlex and catalog CL003), not "Clement Martinez". The other
+entries (W3C Web Cryptography Level 2, Ruhault 2017, RFC 8439) keep their
+citation, note and check date.
+
+Reading format: the list moves from TypeScript (READING_DATA in
+src/reading.ts, drawn at run time into #lecture-reading by the shared
+Hidden Bit renderer) to src/reading.json, written into index.html and
+README.md by the standard scripts/reading-sync.mjs (reading:write,
+reading:check; build runs the check first). Each entry keeps the label and
+note text the page showed. index.html holds the generated #further-reading
+block and the generated Related demos block (src/related.json: the five
+labs of the old footer and README, unchanged) after the Challenge; the
+README's Primary Sources and Related Demos sections become the generated
+blocks. src/reading.ts keeps only the Challenge card notes, which now take
+their citations and links from src/reading.json; their text is unchanged.
+docs/doi-verification.json is new, one OpenAlex record per DOI plus the
+removed entry.
+
+Tests: src/reading.test.ts pinned the old five sources and the shared
+renderer's markup; it now pins the seven sources, catalog ids and check
+dates, the generated block in index.html and README.md in reading order,
+and the Challenge notes, keeping every check it made. e2e/challenge.spec.ts
+read #lecture-reading with five items; it now reads #further-reading with
+seven, and its axe scan includes #further-reading. Run: npm run
+reading:check, tsc --noEmit, vitest on src/reading.test.ts (4 passed); the
+full checks run with the layout commit.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ README.md                  |  62 ++++++++---------
+ docs/doi-verification.json | 120 ++++++++++++++++++++++++++++++++
+ e2e/challenge.spec.ts      |  10 +--
+ index.html                 |  35 ++++++++--
+ package.json               |   4 +-
+ scripts/reading-sync.mjs   |  84 ++++++++++++++++++++++
+ src/main.ts                |   5 +-
+ src/reading.json           |  61 ++++++++++++++++
+ src/reading.test.ts        |  66 ++++++++++++------
+ src/reading.ts             | 139 +++++++++++++++++--------------------
+ src/related.json           |  22 ++++++
+ 11 files changed, 464 insertions(+), 144 deletions(-)
+ create mode 100644 docs/doi-verification.json
+ create mode 100644 scripts/reading-sync.mjs
+ create mode 100644 src/reading.json
+ create mode 100644 src/related.json
+
+diff --git a/README.md b/README.md
+index 49d55af..4c3c65a 100644
+--- a/README.md
++++ b/README.md
+@@ -355,29 +355,26 @@ candidates, candidate accounting and budget, answer validation, exact equality,
+ all-byte equality, and both conjuncts of the final win decision. Every mutant changed the
+ production artifact, failed its named focused assertion, and restored to the exact baseline hash.
+ 
+-## Primary Sources
+-
+-- **Step 1 — browser randomness.** Daniel Huigens (editor), “Web Cryptography Level 2,” W3C
+-  First Public Working Draft, 22 April 2025. [Official specification; no DOI](https://www.w3.org/TR/WebCryptoAPI/)
+-  — Defines `getRandomValues`, including its cryptographic-strength and request-size requirements.
+-- **Step 2 — outputs that look alike.** Sylvain Ruhault, “SoK: Security Models for Pseudo-Random
+-  Number Generators,” *IACR Transactions on Symmetric Cryptology* 2017(1), pp. 506–544.
+-  [doi:10.46586/tosc.v2017.i1.506-544](https://doi.org/10.46586/tosc.v2017.i1.506-544) — Separates
+-  generator security from its state and setup assumptions.
+-- **Step 2 — construction assumptions.** Bo Zhu, Hongbo Ma, Xiaolei Chen, Li Lin and Jingwei
+-  Jing, “Analysis and Improvement of the Iterative Random Number Generator Based on Rabbit
+-  Stream Cipher,” *IACR Transactions on Symmetric Cryptology* 2017(3), pp. 151–168.
+-  [doi:10.46586/tosc.v2017.i3.151-168](https://doi.org/10.46586/tosc.v2017.i3.151-168) — Examines
+-  why a stream-cipher-based generator still depends on its complete construction and state.
+-- **Step 3 and Challenge — seed recovery.** Charles Bouillaguet, Clément Martinez and Julia
+-  Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” *IACR
+-  Transactions on Symmetric Cryptology* 2020(3), pp. 175–196.
+-  [doi:10.46586/tosc.v2020.i3.175-196](https://doi.org/10.46586/tosc.v2020.i3.175-196) — Supplies
+-  the direct analogue for treating observed output as evidence over a finite seed space.
+-- **Step 3, Challenge and published-vector self-check.** Y. Nir and A. Langley, “ChaCha20 and
+-  Poly1305 for IETF Protocols,” RFC 8439, 2018.
+-  [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439) — Defines the ChaCha20 construction
+-  and the known-answer vectors used by the lab.
++## Further Reading
++
++<!-- BEGIN GENERATED FURTHER READING -->
++
++The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
++
++- **Step 1 — browser randomness.** Daniel Huigens (editor), “Web Cryptography Level 2,” W3C First Public Working Draft, 22 April 2025. [Official source (no DOI)](https://www.w3.org/TR/WebCryptoAPI/). Step 1 — browser randomness: The specification defines getRandomValues as the browser API used by this exhibit and states its request-size and cryptographic-strength requirements without promising an entropy floor.
++- **Step 2 — outputs that look alike.** Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864. [doi:10.1137/0213053](https://doi.org/10.1137/0213053). Step 2 — outputs that look alike: The 1984 paper that judges a generator by whether its next bit can be predicted: for its generator, predicting better than a coin toss is as hard as computing discrete logarithms. It stretches a short secret random input into a long sequence; Source B stretches a four-digit PIN instead, which a stranger can count through.
++- **Step 2 — outputs that look alike.** Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544. [doi:10.46586/tosc.v2017.i1.506-544](https://doi.org/10.46586/tosc.v2017.i1.506-544). Step 2 — outputs that look alike: The survey separates generator security from the assumptions and state on which a generator depends.
++- **Step 3 — seed recovery.** John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188. [doi:10.1007/3-540-69710-1_12](https://doi.org/10.1007/3-540-69710-1_12). Step 3 — seed recovery: Cryptanalysis aimed at the pseudorandom number generators behind keys and nonces rather than at the ciphers that use them, the route Step 3 takes while ChaCha20 and AES-GCM stay unbroken.
++- **Step 3 — seed recovery, Challenge.** Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196. [doi:10.46586/tosc.v2020.i3.175-196](https://doi.org/10.46586/tosc.v2020.i3.175-196). Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.
++- **Step 3 — seed recovery, Challenge, Published-vector self-check.** Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.
++- **Recap — where this has really happened.** Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27. [doi:10.1145/1644893.1644896](https://doi.org/10.1145/1644893.1644896). Recap — where this has really happened: A flaw in Debian's OpenSSL made affected systems generate predictable random numbers, key pairs among them; the paper scans TLS web servers for the resulting weak keys and finds them still in service, and still being certified, months later.
++
++<!-- END GENERATED FURTHER READING -->
++
++The list lives in `src/reading.json` and is written here and into the page by
++`npm run reading:write`; `npm run reading:check` (run by `npm run build`) fails when
++either copy differs from the data. `docs/doi-verification.json` holds one bibliographic
++record per DOI.
+ 
+ ## Performance
+ 
+@@ -404,16 +401,15 @@ Also owed to the catalog, and not done from here: the card itself, the
+ 
+ ## Related Demos
+ 
+-- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/) — the same
+-  failure on real machines: restore one DRBG state onto two and watch both emit identical secrets.
+-- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) — a
+-  generator sabotaged on purpose, beside two honest ones.
+-- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) — how the approved
+-  generators are actually built, seed through reseed.
+-- [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/) — where the
+-  first unguessable bits come from, and how a physical source is assessed.
+-- [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/) — what the keys
+-  are then used for.
++<!-- BEGIN GENERATED RELATED DEMOS -->
++
++- [Entropy Collapse](https://systemslibrarian.github.io/crypto-lab-entropy-collapse/)
++- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/)
++- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/)
++- [Noise to Numbers](https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/)
++- [Locks and Keys](https://systemslibrarian.github.io/crypto-lab-locks-and-keys/)
++
++<!-- END GENERATED RELATED DEMOS -->
+ 
+ ---
+ 
+diff --git a/docs/doi-verification.json b/docs/doi-verification.json
+new file mode 100644
+index 0000000..58b3fd1
+--- /dev/null
++++ b/docs/doi-verification.json
+@@ -0,0 +1,120 @@
++{
++  "checkedUtc": "2026-12-23",
++  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row. No change to cryptographic code, attack exercises or research claims.",
++  "records": [
++    {
++      "doi": "10.1137/0213053",
++      "title": "How to Generate Cryptographically Strong Sequences of Pseudorandom Bits",
++      "authors": [
++        "Manuel Blum",
++        "Silvio Micali"
++      ],
++      "year": 1984,
++      "venue": "SIAM Journal on Computing",
++      "publisher": "Society for Industrial and Applied Mathematics",
++      "pages": "850-864",
++      "catalogId": "CL31212",
++      "catalogNote": "Title, year 1984 and first author Manuel Blum match Master Catalog row CL31212 (the row spells \"Pseudo-Random\"; OpenAlex spells \"Pseudorandom\").",
++      "citation": "Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1137/0213053",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.46586/tosc.v2017.i1.506-544",
++      "title": "SoK: Security Models for Pseudo-Random Number Generators",
++      "authors": [
++        "Sylvain Ruhault"
++      ],
++      "year": 2017,
++      "venue": "IACR Transactions on Symmetric Cryptology",
++      "publisher": "Ruhr University Bochum",
++      "pages": "506-544",
++      "catalogId": "CL002",
++      "catalogNote": "Title, year 2017 and first author Sylvain Ruhault match Master Catalog row CL002.",
++      "citation": "Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2017.i1.506-544",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1007/3-540-69710-1_12",
++      "title": "Cryptanalytic Attacks on Pseudorandom Number Generators",
++      "authors": [
++        "John M. Kelsey",
++        "Bruce Schneier",
++        "David A. Wagner",
++        "Chris Hall"
++      ],
++      "year": 1998,
++      "venue": "Lecture notes in computer science",
++      "publisher": "Springer Science+Business Media",
++      "pages": "168-188",
++      "catalogId": "CL13335",
++      "catalogNote": "Title, year 1998 and first author John Kelsey match Master Catalog row CL13335.",
++      "abstractNote": "OpenAlex has no abstract for this paper; its OpenAlex keywords include \"pseudorandom number generators\", \"cryptanalysis\", \"cryptographic key generation\", \"initialization vector\", \"nonces\". The note keeps to the title, those keywords and what this page itself does.",
++      "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69710-1_12",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.46586/tosc.v2020.i3.175-196",
++      "title": "Practical seed-recovery for the PCG Pseudo-Random Number Generator",
++      "authors": [
++        "Charles Bouillaguet",
++        "Florette Martinez",
++        "Julia Sauvage"
++      ],
++      "year": 2020,
++      "venue": "IACR Transactions on Symmetric Cryptology",
++      "publisher": "Ruhr University Bochum",
++      "pages": "175-196",
++      "catalogId": "CL003",
++      "catalogNote": "Title, year 2020 and first author Charles Bouillaguet match Master Catalog row CL003. The second author is Florette Martinez, as in OpenAlex and the catalog row; the earlier citation named her \"Clément Martinez\" and is corrected.",
++      "citation": "Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2020.i3.175-196",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.17487/RFC8439",
++      "title": "ChaCha20 and Poly1305 for IETF Protocols",
++      "authors": [
++        "Y. Nir",
++        "A. Langley"
++      ],
++      "year": 2018,
++      "catalogId": "CL18605",
++      "catalogNote": "Title, year 2018 and first author Y. Nir match Master Catalog row CL18605.",
++      "citation": "Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC8439",
++      "checkedUtc": "2026-12-23"
++    },
++    {
++      "doi": "10.1145/1644893.1644896",
++      "title": "When private keys are public: results from the 2008 Debian OpenSSL vulnerability",
++      "authors": [
++        "Scott Yilek",
++        "Eric K. Rescorla",
++        "Hovav Shacham",
++        "Brandon Enright",
++        "Stefan Savage"
++      ],
++      "year": 2009,
++      "venue": "ACM Internet Measurement Conference (IMC)",
++      "publisher": "Association for Computing Machinery",
++      "pages": "15-27",
++      "catalogId": "CL21380",
++      "catalogNote": "Title, year 2009 and first author Scott Yilek match Master Catalog row CL21380.",
++      "citation": "Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1644893.1644896",
++      "checkedUtc": "2026-12-23"
++    }
++  ],
++  "removed": [
++    {
++      "doi": "10.46586/tosc.v2017.i3.151-168",
++      "listedAs": "Bo Zhu, Hongbo Ma, Xiaolei Chen, Li Lin and Jingwei Jing, “Analysis and Improvement of the Iterative Random Number Generator Based on Rabbit Stream Cipher,” IACR Transactions on Symmetric Cryptology 2017(3), pp. 151–168",
++      "reason": "OpenAlex and Master Catalog row CL001 give this DOI to a different paper: Shuangyi Zhu, Yuan Ma, Tianyu Chen, Jingqiang Lin and Jiwu Jing, “Analysis and Improvement of Entropy Estimators in NIST SP 800-90B for Non-IID Entropy Sources.” The listed title and authors do not belong to it, and the real paper is about estimating the entropy of physical noise sources, the measurement layer this page leaves to Noise to Numbers, so the entry was removed rather than re-pointed.",
++      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2017.i3.151-168",
++      "checkedUtc": "2026-12-23"
++    }
++  ]
++}
+diff --git a/e2e/challenge.spec.ts b/e2e/challenge.spec.ts
+index f005b22..782bc87 100644
+--- a/e2e/challenge.spec.ts
++++ b/e2e/challenge.spec.ts
+@@ -44,10 +44,10 @@ test.describe('Python Good Randomness PIN-recovery Challenge', () => {
+       '🎯 Challenge — write your own attack in Python and measure it →',
+     );
+     await expect(page.locator('main #challenge')).toHaveCount(0);
+-    await expect(page.locator('#lecture-reading')).toBeVisible();
+-    await expect(page.locator('main #lecture-reading')).toHaveCount(0);
+-    await expect(page.locator('#lecture-reading h2')).toHaveText('Further reading');
+-    await expect(page.locator('#lecture-reading li')).toHaveCount(5);
++    await expect(page.locator('#further-reading')).toBeVisible();
++    await expect(page.locator('main #further-reading')).toHaveCount(0);
++    await expect(page.locator('#further-reading h2')).toHaveText('Further reading');
++    await expect(page.locator('#further-reading li')).toHaveCount(7);
+     await page.locator('.challenge-callout a').click();
+     await expect(page.locator('#challenge h2').first()).toHaveText('Challenge');
+     await expect(page.locator('.challenge-kind')).toHaveText('Recover');
+@@ -149,7 +149,7 @@ test.describe('Python Good Randomness PIN-recovery Challenge', () => {
+     await page.goto('./#challenge');
+     const results = await new AxeBuilder({ page })
+       .include('#challenge')
+-      .include('#lecture-reading')
++      .include('#further-reading')
+       .analyze();
+     expect(results.violations).toEqual([]);
+   });
+diff --git a/index.html b/index.html
+index aa688a3..73e8054 100644
+--- a/index.html
++++ b/index.html
+@@ -481,12 +481,37 @@
+ 
+       <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+ 
+-      <section
+-        id="lecture-reading"
+-        class="reading-section"
+-        aria-labelledby="lecture-reading-title"
+-      ></section>
++      <!-- BEGIN GENERATED FURTHER READING -->
+ 
++<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
++    <ul role="list">
++      <li><strong>Step 1 — browser randomness.</strong> Daniel Huigens (editor), “Web Cryptography Level 2,” W3C First Public Working Draft, 22 April 2025. <a href="https://www.w3.org/TR/WebCryptoAPI/" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Step 1 — browser randomness: The specification defines getRandomValues as the browser API used by this exhibit and states its request-size and cryptographic-strength requirements without promising an entropy floor.</li>
++      <li><strong>Step 2 — outputs that look alike.</strong> Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864. <a href="https://doi.org/10.1137/0213053" target="_blank" rel="noopener noreferrer">doi:10.1137/0213053</a>. Step 2 — outputs that look alike: The 1984 paper that judges a generator by whether its next bit can be predicted: for its generator, predicting better than a coin toss is as hard as computing discrete logarithms. It stretches a short secret random input into a long sequence; Source B stretches a four-digit PIN instead, which a stranger can count through.</li>
++      <li><strong>Step 2 — outputs that look alike.</strong> Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544. <a href="https://doi.org/10.46586/tosc.v2017.i1.506-544" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2017.i1.506-544</a>. Step 2 — outputs that look alike: The survey separates generator security from the assumptions and state on which a generator depends.</li>
++      <li><strong>Step 3 — seed recovery.</strong> John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188. <a href="https://doi.org/10.1007/3-540-69710-1_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-69710-1_12</a>. Step 3 — seed recovery: Cryptanalysis aimed at the pseudorandom number generators behind keys and nonces rather than at the ciphers that use them, the route Step 3 takes while ChaCha20 and AES-GCM stay unbroken.</li>
++      <li><strong>Step 3 — seed recovery, Challenge.</strong> Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196. <a href="https://doi.org/10.46586/tosc.v2020.i3.175-196" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2020.i3.175-196</a>. Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.</li>
++      <li><strong>Step 3 — seed recovery, Challenge, Published-vector self-check.</strong> Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018. <a href="https://doi.org/10.17487/RFC8439" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8439</a>. Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.</li>
++      <li><strong>Recap — where this has really happened.</strong> Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27. <a href="https://doi.org/10.1145/1644893.1644896" target="_blank" rel="noopener noreferrer">doi:10.1145/1644893.1644896</a>. Recap — where this has really happened: A flaw in Debian&#39;s OpenSSL made affected systems generate predictable random numbers, key pairs among them; the paper scans TLS web servers for the resulting weak keys and finds them still in service, and still being certified, months later.</li>
++    </ul>
++  </section>
++
++<!-- END GENERATED FURTHER READING -->
++      <!-- BEGIN GENERATED RELATED DEMOS -->
++
++<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/">Entropy Collapse</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/">Corrupted Oracle</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/">DRBG Arena</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/">Noise to Numbers</a></li>
++      <li><a href="https://systemslibrarian.github.io/crypto-lab-locks-and-keys/">Locks and Keys</a></li>
++    </ul>
++  </nav>
++
++<!-- END GENERATED RELATED DEMOS -->
+       <footer class="scripture-footer">
+         <p class="footer-next">Where to go next:</p>
+         <ul class="footer-links" role="list">
+diff --git a/package.json b/package.json
+index 2996905..e486635 100644
+--- a/package.json
++++ b/package.json
+@@ -6,8 +6,10 @@
+   "scripts": {
+     "check": "npm run build && npm test && npm run test:claims && npm run test:a11y",
+     "dev": "vite",
+-    "build": "node scripts/check-vectors.mjs && tsc --noEmit && vite build",
++    "build": "npm run reading:check && node scripts/check-vectors.mjs && tsc --noEmit && vite build",
+     "preview": "vite preview",
++    "reading:write": "node scripts/reading-sync.mjs write",
++    "reading:check": "node scripts/reading-sync.mjs check",
+     "test": "npm run test:unit && npm run test:python && npm run test:challenge-mutations",
+     "test:unit": "vitest run",
+     "test:watch": "vitest",
+diff --git a/scripts/reading-sync.mjs b/scripts/reading-sync.mjs
+new file mode 100644
+index 0000000..41287dc
+--- /dev/null
++++ b/scripts/reading-sync.mjs
+@@ -0,0 +1,84 @@
++// The end of every lab page: Further reading, then Related demos, then the lab's scripture footer (audits/_MASTER-TEMPLATE.md).
++// The same file in every crypto-lab repository; never edit it in one lab.
++// Data: src/reading.json (the papers and specifications, in reading order) and src/related.json (the related labs).
++// Views: README.md and index.html, each between the BEGIN/END GENERATED FURTHER READING and BEGIN/END GENERATED RELATED
++// DEMOS markers. `npm run reading:write` rewrites them; `npm run reading:check` fails when they differ from the data. A lab whose page or README is elsewhere names its files in package.json
++// ("readingTargets": [{"file": "README.md", "format": "markdown"}, {"file": "index.html", "format": "html"}]),
++// with paths relative to the folder that holds package.json.
++import { URL } from 'node:url';
++import process from 'node:process';
++import console from 'node:console';
++import { readFileSync, writeFileSync } from 'node:fs';
++
++const root = new URL('../', import.meta.url);
++const records = JSON.parse(readFileSync(new URL('src/reading.json', root), 'utf8'));
++const related = JSON.parse(readFileSync(new URL('src/related.json', root), 'utf8'));
++const pkg = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
++const targets = pkg.readingTargets ?? [{ file: 'README.md', format: 'markdown' }, { file: 'index.html', format: 'html' }];
++
++if (!Array.isArray(records) || records.length === 0) throw new Error('src/reading.json must be a non-empty array');
++const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
++const seen = new Set();
++for (const r of records) {
++  for (const field of ['label', 'citation', 'note']) if (!String(r[field] ?? '').trim()) throw new Error(`Missing ${field}: ${r.doi ?? r.label}`);
++  if (/^\s*\./.test(r.citation)) throw new Error(`Missing author byline: ${r.doi ?? r.label}`);
++  if (r.doi && !/^10\.\d{4,9}\/\S+$/.test(r.doi)) throw new Error(`Not a DOI: ${r.doi}`);
++  const key = (r.doi ?? r.officialSource ?? '').toLowerCase();
++  if (seen.has(key)) throw new Error(`Listed twice: ${key}`);
++  seen.add(key);
++}
++if (!Array.isArray(related) || related.length < 2 || related.length > 6) throw new Error('src/related.json must list 2 to 6 related labs');
++for (const d of related) {
++  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id ?? '') || !String(d.title ?? '').trim()) throw new Error(`A related lab needs an id (as in crypto-lab-<id>) and a title: ${JSON.stringify(d)}`);
++}
++const reference = (r) => {
++  if (r.doi) return { url: `https://doi.org/${r.doi}`, label: `doi:${r.doi}` };
++  if (!r.officialSource?.startsWith('https://') || !r.noDoiReason || !r.linkLabel) throw new Error(`Missing official source metadata: ${r.label}`);
++  return { url: r.officialSource, label: r.linkLabel };
++};
++const intro = 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.';
++const markdown = [intro, '', ...records.map((r) => {
++  const link = reference(r);
++  return `- **${r.label}.** ${r.citation} [${link.label}](${link.url}). ${r.note}`;
++})].join('\n');
++const items = records.map((r) => {
++  const link = reference(r);
++  return `      <li><strong>${escape(r.label)}.</strong> ${escape(r.citation)} <a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${escape(link.label)}</a>. ${escape(r.note)}</li>`;
++}).join('\n');
++const html = `<section id="further-reading" aria-labelledby="further-reading-title">
++    <h2 id="further-reading-title">Further reading</h2>
++    <p>${escape(intro)}</p>
++    <ul role="list">
++${items}
++    </ul>
++  </section>`;
++const labUrl = (d) => `https://systemslibrarian.github.io/crypto-lab-${d.id}/`;
++const relatedMarkdown = related.map((d) => `- [${d.title}](${labUrl(d)})`).join('\n');
++const relatedHtml = `<nav class="related-demos" aria-labelledby="related-demos-title">
++    <h2 id="related-demos-title">Related demos</h2>
++    <ul role="list">
++${related.map((d) => `      <li><a href="${escape(labUrl(d))}">${escape(d.title)}</a></li>`).join('\n')}
++    </ul>
++  </nav>`;
++const blocks = [
++  { name: 'FURTHER READING', markdown, html },
++  { name: 'RELATED DEMOS', markdown: relatedMarkdown, html: relatedHtml },
++];
++for (const { file: name, format } of targets) {
++  const file = new URL(name, root);
++  const before = readFileSync(file, 'utf8');
++  let after = before;
++  let last = -1;
++  for (const block of blocks) {
++    const start = `<!-- BEGIN GENERATED ${block.name} -->`;
++    const end = `<!-- END GENERATED ${block.name} -->`;
++    if (after.split(start).length !== 2 || after.split(end).length !== 2 || after.indexOf(start) >= after.indexOf(end)) throw new Error(`Invalid ${block.name} markers in ${name}`);
++    if (after.indexOf(start) < last) throw new Error(`${name}: Related demos must come after Further reading`);
++    last = after.indexOf(start);
++    const content = format === 'html' ? block.html : block.markdown;
++    after = after.slice(0, after.indexOf(start)) + `${start}\n\n${content}\n\n${end}` + after.slice(after.indexOf(end) + end.length);
++  }
++  if (process.argv[2] === 'write') writeFileSync(file, after);
++  else if (before !== after) throw new Error(`Further reading or Related demos is stale in ${name}; run npm run reading:write`);
++}
++console.log(`Further reading: ${records.length} entries; Related demos: ${related.length} labs; ${targets.map((t) => t.file).join(' and ')} match the data.`);
+diff --git a/src/main.ts b/src/main.ts
+index fb69bd8..80c53fb 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -27,7 +27,6 @@ import { mountPinned } from './ui/pinnedPanel';
+ import { mountQuestions } from './ui/quiz';
+ import { settled } from './ui/settle';
+ import { mountGoodRandomnessChallenge } from './student-challenge.js';
+-import { readingSectionMarkup } from './reading.js';
+ 
+ /**
+  * Report an environment that cannot run this lab, instead of leaving controls to fail
+@@ -74,10 +73,8 @@ function boot(): void {
+   mountQuestions();
+ 
+   const challenge = document.getElementById('challenge');
+-  const reading = document.getElementById('lecture-reading');
+-  if (!challenge || !reading) throw new Error('Challenge and Further reading shells are required.');
++  if (!challenge) throw new Error('The Challenge shell is required.');
+   mountGoodRandomnessChallenge(challenge);
+-  reading.innerHTML = readingSectionMarkup();
+ 
+   const normalizeChallengeHash = (): void => {
+     if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+diff --git a/src/reading.json b/src/reading.json
+new file mode 100644
+index 0000000..1c38f5b
+--- /dev/null
++++ b/src/reading.json
+@@ -0,0 +1,61 @@
++[
++  {
++    "label": "Step 1 — browser randomness",
++    "citation": "Daniel Huigens (editor), “Web Cryptography Level 2,” W3C First Public Working Draft, 22 April 2025.",
++    "doi": null,
++    "officialSource": "https://www.w3.org/TR/WebCryptoAPI/",
++    "linkLabel": "Official source (no DOI)",
++    "noDoiReason": "A W3C specification: W3C technical reports carry no DOI, so the official W3C address is linked.",
++    "catalogId": "CL18994",
++    "checkedUtc": "2026-12-14",
++    "note": "Step 1 — browser randomness: The specification defines getRandomValues as the browser API used by this exhibit and states its request-size and cryptographic-strength requirements without promising an entropy floor."
++  },
++  {
++    "label": "Step 2 — outputs that look alike",
++    "citation": "Manuel Blum and Silvio Micali, “How to Generate Cryptographically Strong Sequences of Pseudorandom Bits,” SIAM Journal on Computing 13(4), 1984, pp. 850–864.",
++    "doi": "10.1137/0213053",
++    "catalogId": "CL31212",
++    "checkedUtc": "2026-12-23",
++    "note": "Step 2 — outputs that look alike: The 1984 paper that judges a generator by whether its next bit can be predicted: for its generator, predicting better than a coin toss is as hard as computing discrete logarithms. It stretches a short secret random input into a long sequence; Source B stretches a four-digit PIN instead, which a stranger can count through."
++  },
++  {
++    "label": "Step 2 — outputs that look alike",
++    "citation": "Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544.",
++    "doi": "10.46586/tosc.v2017.i1.506-544",
++    "catalogId": "CL002",
++    "checkedUtc": "2026-12-14",
++    "note": "Step 2 — outputs that look alike: The survey separates generator security from the assumptions and state on which a generator depends."
++  },
++  {
++    "label": "Step 3 — seed recovery",
++    "citation": "John Kelsey, Bruce Schneier, David Wagner and Chris Hall, “Cryptanalytic Attacks on Pseudorandom Number Generators,” Lecture Notes in Computer Science (FSE 1998), 1998, pp. 168–188.",
++    "doi": "10.1007/3-540-69710-1_12",
++    "catalogId": "CL13335",
++    "checkedUtc": "2026-12-23",
++    "note": "Step 3 — seed recovery: Cryptanalysis aimed at the pseudorandom number generators behind keys and nonces rather than at the ciphers that use them, the route Step 3 takes while ChaCha20 and AES-GCM stay unbroken."
++  },
++  {
++    "label": "Step 3 — seed recovery, Challenge",
++    "citation": "Charles Bouillaguet, Florette Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196.",
++    "doi": "10.46586/tosc.v2020.i3.175-196",
++    "catalogId": "CL003",
++    "checkedUtc": "2026-12-23",
++    "note": "Step 3 — seed recovery: The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space. Challenge: The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength."
++  },
++  {
++    "label": "Step 3 — seed recovery, Challenge, Published-vector self-check",
++    "citation": "Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018.",
++    "doi": "10.17487/RFC8439",
++    "catalogId": "CL18605",
++    "checkedUtc": "2026-12-14",
++    "note": "Step 3 — seed recovery: The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors. Challenge: Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC. Published-vector self-check: The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC."
++  },
++  {
++    "label": "Recap — where this has really happened",
++    "citation": "Scott Yilek, Eric Rescorla, Hovav Shacham, Brandon Enright and Stefan Savage, “When Private Keys are Public: Results from the 2008 Debian OpenSSL Vulnerability,” Proceedings of the ACM Internet Measurement Conference (IMC 2009), 2009, pp. 15–27.",
++    "doi": "10.1145/1644893.1644896",
++    "catalogId": "CL21380",
++    "checkedUtc": "2026-12-23",
++    "note": "Recap — where this has really happened: A flaw in Debian's OpenSSL made affected systems generate predictable random numbers, key pairs among them; the paper scans TLS web servers for the resulting weak keys and finds them still in service, and still being certified, months later."
++  }
++]
+diff --git a/src/reading.test.ts b/src/reading.test.ts
+index 3bacab7..09fffd6 100644
+--- a/src/reading.test.ts
++++ b/src/reading.test.ts
+@@ -1,58 +1,80 @@
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ 
+-import { READING_DATA, readingSectionMarkup, withReading } from './reading.js';
++import { EXHIBIT_NOTES, READING_LIST, withReading } from './reading.js';
+ 
+ const EXPECTED = [
++  'https://www.w3.org/TR/WebCryptoAPI/',
++  '10.1137/0213053',
+   '10.46586/tosc.v2017.i1.506-544',
++  '10.1007/3-540-69710-1_12',
+   '10.46586/tosc.v2020.i3.175-196',
+-  '10.46586/tosc.v2017.i3.151-168',
+   '10.17487/RFC8439',
+-  'https://www.w3.org/TR/WebCryptoAPI/',
++  '10.1145/1644893.1644896',
+ ] as const;
+ 
+ describe('Good Randomness Further reading data', () => {
+-  it('pins exactly the reviewed five-source set and registry check date', () => {
+-    const entries = Object.values(READING_DATA.papers);
+-    expect(entries.map((paper) => 'doi' in paper ? paper.doi : paper.url)).toEqual(EXPECTED);
+-    expect(entries.map((paper) => paper.library)).toEqual([
+-      'CL002', 'CL003', 'CL001', 'CL18605', 'W3C-WEBCRYPTO',
++  it('pins exactly the reviewed seven-source set and each registry check date', () => {
++    expect(READING_LIST.map((paper) => paper.doi ?? paper.officialSource)).toEqual(EXPECTED);
++    expect(READING_LIST.map((paper) => paper.catalogId)).toEqual([
++      'CL18994', 'CL31212', 'CL002', 'CL13335', 'CL003', 'CL18605', 'CL21380',
++    ]);
++    expect(READING_LIST.map((paper) => paper.checkedUtc)).toEqual([
++      '2026-12-14', '2026-12-23', '2026-12-14', '2026-12-23', '2026-12-23', '2026-12-14', '2026-12-23',
+     ]);
+-    expect(entries.every((paper) => paper.checkedUtc === '2026-12-14')).toBe(true);
+   });
+ 
+-  it('maps only to real exhibits and keeps card-note prose free of decimal fractions', () => {
++  it('maps only to real exhibits and keeps note prose free of decimal fractions', () => {
+     const sources = [
+       readFileSync(new URL('../index.html', import.meta.url), 'utf8'),
+       readFileSync(new URL('./student-challenge.ts', import.meta.url), 'utf8'),
+     ].join('\n');
+-    for (const [id, notes] of Object.entries(READING_DATA.exhibits)) {
++    for (const [id, notes] of Object.entries(EXHIBIT_NOTES)) {
+       expect(sources).toContain(id);
+       for (const note of notes) expect(note.why).not.toMatch(/\b\d+\.\d+\b/);
+     }
++    for (const paper of READING_LIST) {
++      expect(paper.note).not.toMatch(/\b\d+\.\d+\b/);
++      // Every label names a step the page really has, the recap, the self-check or the Challenge.
++      for (const part of paper.label.split(', ')) {
++        const step = /^Step (\d)\b/.exec(part);
++        if (step) expect(sources).toContain(`<span class="step-n">Step ${step[1]}</span>`);
++        else expect(['Challenge', 'Published-vector self-check', 'Recap — where this has really happened']).toContain(part);
++      }
++    }
+   });
+ 
+-  it('renders visible DOI text from the shared renderer in first-use order', () => {
+-    const markup = readingSectionMarkup();
+-    expect(markup).toContain('Further reading');
+-    const order = [EXPECTED[4], EXPECTED[0], EXPECTED[2], EXPECTED[1], EXPECTED[3]];
+-    let previous = -1;
+-    for (const value of order) {
+-      const visible = value.startsWith('http') ? 'Official source (no DOI)' : `doi:${value}`;
+-      const index = markup.indexOf(visible);
+-      expect(index).toBeGreaterThan(previous);
+-      previous = index;
++  it('writes visible DOI text into the page and the README in reading order', () => {
++    for (const file of ['../index.html', '../README.md']) {
++      const text = readFileSync(new URL(file, import.meta.url), 'utf8');
++      const start = text.indexOf('<!-- BEGIN GENERATED FURTHER READING -->');
++      const block = text.slice(start, text.indexOf('<!-- END GENERATED FURTHER READING -->'));
++      expect(start).toBeGreaterThan(-1);
++      if (file.endsWith('.html')) expect(block).toContain('Further reading');
++      let previous = -1;
++      for (const value of EXPECTED) {
++        const visible = value.startsWith('http') ? 'Official source (no DOI)' : `doi:${value}`;
++        const index = block.indexOf(visible);
++        expect(index).toBeGreaterThan(previous);
++        previous = index;
++      }
+     }
+   });
+ 
+-  it('derives Challenge notes and links from the same module', () => {
++  it('derives Challenge notes and links from the same data module', () => {
+     const card = withReading('challenge', {
+       construction: 'construction', game: 'game', budget: 'budget', predict: 'predict',
+     });
+     expect(card.notes).toHaveLength(2);
++    expect(card.notes?.[0]).toContain('Practical Seed-Recovery for the PCG Pseudo-Random Number Generator');
+     expect(card.links?.map((link) => link.href)).toEqual([
+       'https://doi.org/10.46586/tosc.v2020.i3.175-196',
+       'https://doi.org/10.17487/RFC8439',
+     ]);
++    // The card's sentences are the "Challenge:" parts of the same entries' notes on the page.
++    for (const { paper, why } of EXHIBIT_NOTES.challenge) {
++      const record = READING_LIST.find((entry) => entry.doi === paper);
++      expect(record?.note).toContain(`Challenge: ${why}`);
++    }
+   });
+ });
+diff --git a/src/reading.ts b/src/reading.ts
+index 1948aff..87b2675 100644
+--- a/src/reading.ts
++++ b/src/reading.ts
+@@ -1,85 +1,76 @@
+ import {
+-  renderReadingSection,
+   withReadingNotes,
+   type ReadingData,
++  type ReadingPaper,
+   type StudentExerciseCard,
+ } from 'crypto-lab-hidden-bit/experiments';
++import readingList from './reading.json';
+ 
+-/** Exactly five primary sources were reviewed under the rollout source cap.
+- * Crossref metadata and the W3C official record were rechecked 14 December 2026. */
+-export const READING_DATA = {
+-  papers: {
+-    ruhault: {
+-      doi: '10.46586/tosc.v2017.i1.506-544',
+-      cite: 'Sylvain Ruhault, “SoK: Security Models for Pseudo-Random Number Generators,” IACR Transactions on Symmetric Cryptology 2017(1), pp. 506–544',
+-      short: 'Ruhault (2017)',
+-      library: 'CL002',
+-      checkedUtc: '2026-12-14',
+-    },
+-    bouillaguet: {
+-      doi: '10.46586/tosc.v2020.i3.175-196',
+-      cite: 'Charles Bouillaguet, Clément Martinez and Julia Sauvage, “Practical Seed-Recovery for the PCG Pseudo-Random Number Generator,” IACR Transactions on Symmetric Cryptology 2020(3), pp. 175–196',
+-      short: 'Bouillaguet, Martinez and Sauvage (2020)',
+-      library: 'CL003',
+-      checkedUtc: '2026-12-14',
+-    },
+-    zhu: {
+-      doi: '10.46586/tosc.v2017.i3.151-168',
+-      cite: 'Bo Zhu, Hongbo Ma, Xiaolei Chen, Li Lin and Jingwei Jing, “Analysis and Improvement of the Iterative Random Number Generator Based on Rabbit Stream Cipher,” IACR Transactions on Symmetric Cryptology 2017(3), pp. 151–168',
+-      short: 'Zhu et al. (2017)',
+-      library: 'CL001',
+-      checkedUtc: '2026-12-14',
+-    },
+-    rfc8439: {
+-      doi: '10.17487/RFC8439',
+-      cite: 'Y. Nir and A. Langley, “ChaCha20 and Poly1305 for IETF Protocols,” RFC 8439, 2018',
+-      short: 'Nir and Langley (2018)',
+-      library: 'CL18605',
+-      checkedUtc: '2026-12-14',
++/** One record of src/reading.json, the page's Further reading list. That list is written into
++ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). */
++export interface ReadingRecord {
++  readonly label: string;
++  readonly citation: string;
++  readonly doi: string | null;
++  readonly catalogId: string | null;
++  readonly checkedUtc: string;
++  readonly officialSource?: string;
++  readonly linkLabel?: string;
++  readonly noDoiReason?: string;
++  readonly note: string;
++}
++
++export const READING_LIST: readonly ReadingRecord[] = readingList;
++
++/** The Challenge card also points at two Further reading entries from inside its own panel,
++ * under the short names its links show. */
++const SHORT_NAMES: Readonly<Record<string, string>> = {
++  '10.46586/tosc.v2020.i3.175-196': 'Bouillaguet, Martinez and Sauvage (2020)',
++  '10.17487/RFC8439': 'Nir and Langley (2018)',
++};
++
++const keyOf = (record: ReadingRecord): string => record.doi ?? record.officialSource ?? '';
++
++function recordFor(key: string): ReadingRecord {
++  const record = READING_LIST.find((entry) => keyOf(entry) === key);
++  if (!record) throw new Error(`An exhibit cites ${key}, which is not in src/reading.json.`);
++  return record;
++}
++
++function paperFromList(key: string): ReadingPaper {
++  const record = recordFor(key);
++  const short = SHORT_NAMES[key];
++  if (!short) throw new Error(`No short name for ${key}.`);
++  return {
++    ...(record.doi ? { doi: record.doi } : { url: record.officialSource }),
++    cite: record.citation.replace(/\.$/, ''),
++    short,
++    library: record.catalogId ?? key,
++    checkedUtc: record.checkedUtc,
++  };
++}
++
++/** Exhibit id (an element id on the page) to the Further reading entries its panel cites. Each
++ * sentence is also the "Challenge:" part of that entry's note in src/reading.json. */
++export const EXHIBIT_NOTES = {
++  challenge: [
++    {
++      paper: '10.46586/tosc.v2020.i3.175-196',
++      why: 'The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.',
+     },
+-    webcrypto: {
+-      url: 'https://www.w3.org/TR/WebCryptoAPI/',
+-      cite: 'Daniel Huigens (editor), “Web Cryptography Level 2,” W3C First Public Working Draft, 22 April 2025',
+-      short: 'W3C Web Cryptography Level 2; official specification, no DOI',
+-      library: 'W3C-WEBCRYPTO',
+-      checkedUtc: '2026-12-14',
++    {
++      paper: '10.17487/RFC8439',
++      why: 'Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC.',
+     },
+-  },
+-  exhibits: {
+-    'panel-1': [
+-      { paper: 'webcrypto', why: 'The specification defines getRandomValues as the browser API used by this exhibit and states its request-size and cryptographic-strength requirements without promising an entropy floor.' },
+-    ],
+-    'panel-2': [
+-      { paper: 'ruhault', why: 'The survey separates generator security from the assumptions and state on which a generator depends.' },
+-      { paper: 'zhu', why: 'The analysis is a concrete reminder that a stream-cipher-based generator still needs its construction and state assumptions examined.' },
+-    ],
+-    'panel-3': [
+-      { paper: 'bouillaguet', why: 'The seed-recovery paper supplies the direct analogue for treating a generator output as evidence over a finite seed space.' },
+-      { paper: 'rfc8439', why: 'The RFC defines the ChaCha20 block and stream construction exercised by the lab and its pinned vectors.' },
+-    ],
+-    challenge: [
+-      { paper: 'bouillaguet', why: 'The Challenge makes the seed space explicit and measures complete recovery instead of mistaking output appearance for seed strength.' },
+-      { paper: 'rfc8439', why: 'Every candidate is evaluated with the same ChaCha20 construction defined by the governing RFC.' },
+-    ],
+-    'pinned-section': [
+-      { paper: 'rfc8439', why: 'The self-check section compares the implementation with published ChaCha20 known-answer vectors from the RFC.' },
+-    ],
+-  },
+-  labels: {
+-    'panel-1': 'Step 1 — browser randomness',
+-    'panel-2': 'Step 2 — outputs that look alike',
+-    'panel-3': 'Step 3 — seed recovery',
+-    challenge: 'Challenge',
+-    'pinned-section': 'Published-vector self-check',
+-  },
+-} as const satisfies ReadingData;
++  ],
++} as const;
+ 
+-export function withReading(id: string, card: StudentExerciseCard): StudentExerciseCard {
+-  return withReadingNotes(READING_DATA, id, card);
+-}
++const EXHIBIT_READING: ReadingData = {
++  papers: Object.fromEntries(Object.keys(SHORT_NAMES).map((key) => [key, paperFromList(key)])),
++  exhibits: EXHIBIT_NOTES,
++  labels: {},
++};
+ 
+-export function readingSectionMarkup(): string {
+-  return renderReadingSection(READING_DATA, {
+-    exhibitOrder: ['panel-1', 'panel-2', 'panel-3', 'challenge', 'pinned-section'],
+-  });
++export function withReading(id: keyof typeof EXHIBIT_NOTES, card: StudentExerciseCard): StudentExerciseCard {
++  return withReadingNotes(EXHIBIT_READING, id, card);
+ }
+diff --git a/src/related.json b/src/related.json
+new file mode 100644
+index 0000000..7168ebb
+--- /dev/null
++++ b/src/related.json
+@@ -0,0 +1,22 @@
++[
++  {
++    "id": "entropy-collapse",
++    "title": "Entropy Collapse"
++  },
++  {
++    "id": "corrupted-oracle",
++    "title": "Corrupted Oracle"
++  },
++  {
++    "id": "drbg-arena",
++    "title": "DRBG Arena"
++  },
++  {
++    "id": "noise-to-numbers",
++    "title": "Noise to Numbers"
++  },
++  {
++    "id": "locks-and-keys",
++    "title": "Locks and Keys"
++  }
++]
+-- 
+2.43.0
+
+
+From 288cfc34b13b03b9b410bd28a852f93b676015c3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 23 Dec 2026 14:29:03 +0000
+Subject: [PATCH 2/2] Bring the page to the shared layout
+
+Top: hero, Challenge callout and the "Start here" intro stay as they were
+(they already match Hidden Bit). A jump strip, nav.exhibit-strip
+"Exhibits", now sits right before <main>: 01 Dice, then a computer, 02 Two
+keys. Tell them apart., 03 Guess the seed, take the key, 04 What this does,
+and does not, tell you, 05 How this demo checks its own results, 06
+Challenge, linking the existing ids (#panel-1, #panel-2, #panel-3, #recap,
+#pinned-section, #challenge). The page's scroll-padding-top already clears
+the sticky bar; each link lands its section 15 px under it. The strip CSS
+is the standard one with --strip-line on --control-border; the item rules
+carry #app so the lab's `#app a` underline does not reach them.
+
+Bottom: the exhibits, the Challenge panel, the generated Further reading,
+the generated Related demos and the scripture footer, all inside #app's
+column. The old footer's "Where to go next" list is gone: its five labs are
+the Related demos block, and its last link (The rest of the Crypto Lab
+suite) moves to <p class="footer-links"> above the verse. The old
+.reading-section/.reading-list rules and the old footer rules give way to
+the standard end-of-page CSS.
+
+Reading format: src/reading.json through scripts/reading-sync.mjs (the
+papers commit before this one).
+
+Tests: e2e/gate.ts changes only two comments that described the page's
+lists (ul.footer-links is gone; the strip and the generated lists carry
+role="list") and its landmarks (three named navs now). No assertion
+changed; nothing in e2e/ or src/**/*.test.ts selected the footer list, the
+old reading section (handled in the papers commit) or a strip.
+Run: npm run reading:check, npm run build, npm test (80 unit tests, 5
+Python tests, 14 of 14 Challenge mutations killed), align.cjs ok at 1280
+and 380.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01HnAyLkHE3PYjpXgxRrdjAK
+---
+ e2e/gate.ts   |  10 ++--
+ index.html    |  35 ++++++-------
+ src/style.css | 133 +++++++++++++++++++++++++++++++++++---------------
+ 3 files changed, 113 insertions(+), 65 deletions(-)
+
+diff --git a/e2e/gate.ts b/e2e/gate.ts
+index 19fecdc..2cb61ba 100644
+--- a/e2e/gate.ts
++++ b/e2e/gate.ts
+@@ -230,8 +230,9 @@ export async function assertSingleBanner(page: Page): Promise<void> {
+  * is exactly the declaration that makes Safari and VoiceOver DROP a list's implicit
+  * role: `ul.dice` (the five faces), `ul.check-rows` (the four checks, twice over in
+  * Step 2), `ul.check-opts` (every question's answers), `ol.case-list` (the pinned
+- * cases) and `ul.footer-links`. All compensate the documented way — an explicit
+- * `role="list"` on the container and `role="listitem"` on every child — so here an
++ * cases), the exhibit strip's `ol`, and the generated Further reading and Related
++ * demos lists. All compensate the documented way — an explicit `role="list"` on the
++ * container, and on the lab's own lists `role="listitem"` on every child — so here an
+  * explicit role on a list is the fix rather than the defect, which is the opposite of
+  * how an explicit ARIA role usually reads.
+  *
+@@ -779,8 +780,9 @@ export async function scan(page: Page, label: string): Promise<void> {
+   // The landmark four are still wanted because they are best-practice rather than
+   // WCAG-tagged, so `withTags` alone does not reach them — and this page has exactly
+   // the shape they catch: a sticky `<header role="banner">` above a `<div id="app">`
+-  // holding an `<aside class="cl-hero-why">`, one `<nav>` (the shared bar's
+-  // actions), one `<main>` of five `<section>`s, and a `<footer>`. The hero aside is
++  // holding an `<aside class="cl-hero-why">`, three named `<nav>`s (the shared bar's
++  // actions, the exhibit strip and Related demos), one `<main>` of five `<section>`s,
++  // and a `<footer>`. The hero aside is
+   // a top-level complementary landmark inside `#app` and not inside the `<main>`,
+   // which is the arrangement `landmark-complementary-is-top-level` exists to judge.
+   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+diff --git a/index.html b/index.html
+index 73e8054..f0ab712 100644
+--- a/index.html
++++ b/index.html
+@@ -261,6 +261,17 @@
+         and it will work.
+       </p>
+ 
++      <nav class="exhibit-strip" aria-label="Exhibits">
++        <ol role="list">
++          <li><a class="exhibit-strip-item" href="#panel-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Dice, then a computer</a></li>
++          <li><a class="exhibit-strip-item" href="#panel-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Two keys. Tell them apart.</a></li>
++          <li><a class="exhibit-strip-item" href="#panel-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Guess the seed, take the key</a></li>
++          <li><a class="exhibit-strip-item" href="#recap"><span class="exhibit-strip-num" aria-hidden="true">04</span> What this does, and does not, tell you</a></li>
++          <li><a class="exhibit-strip-item" href="#pinned-section"><span class="exhibit-strip-num" aria-hidden="true">05</span> How this demo checks its own results</a></li>
++          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
++        </ol>
++      </nav>
++
+       <main>
+         <section id="panel-1" class="step" aria-labelledby="p1-head">
+           <h2 id="p1-head"><span class="step-n">Step 1</span> Dice, then a computer</h2>
+@@ -513,27 +524,9 @@
+ 
+ <!-- END GENERATED RELATED DEMOS -->
+       <footer class="scripture-footer">
+-        <p class="footer-next">Where to go next:</p>
+-        <ul class="footer-links" role="list">
+-          <li role="listitem">
+-            <a href="https://systemslibrarian.github.io/crypto-lab-entropy-collapse/" target="_blank" rel="noopener noreferrer">Has this really happened to real machines?</a>
+-          </li>
+-          <li role="listitem">
+-            <a href="https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/" target="_blank" rel="noopener noreferrer">What if a generator is sabotaged on purpose?</a>
+-          </li>
+-          <li role="listitem">
+-            <a href="https://systemslibrarian.github.io/crypto-lab-drbg-arena/" target="_blank" rel="noopener noreferrer">How are the approved generators actually built?</a>
+-          </li>
+-          <li role="listitem">
+-            <a href="https://systemslibrarian.github.io/crypto-lab-noise-to-numbers/" target="_blank" rel="noopener noreferrer">Where do the first unguessable bits come from?</a>
+-          </li>
+-          <li role="listitem">
+-            <a href="https://systemslibrarian.github.io/crypto-lab-locks-and-keys/" target="_blank" rel="noopener noreferrer">What are these keys then used for?</a>
+-          </li>
+-          <li role="listitem">
+-            <a href="https://crypto-lab.systemslibrarian.dev/" target="_blank" rel="noopener noreferrer">The rest of the Crypto Lab suite</a>
+-          </li>
+-        </ul>
++        <p class="footer-links">
++          <a href="https://crypto-lab.systemslibrarian.dev/" target="_blank" rel="noopener noreferrer">The rest of the Crypto Lab suite</a>
++        </p>
+         <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+       </footer>
+     </div>
+diff --git a/src/style.css b/src/style.css
+index 78df7be..23dde0a 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -70,7 +70,7 @@ body {
+   line-height: 1.6;
+ }
+ 
+-/* ---------- shared Challenge and Further reading ---------- */
++/* ---------- shared Challenge ---------- */
+ .challenge-callout {
+   margin: -0.5rem 0 1.35rem;
+   padding: 0.7rem 0.9rem;
+@@ -108,23 +108,6 @@ body {
+   --student-alarm-ink: var(--text);
+   --student-mono: var(--mono);
+ }
+-.reading-section {
+-  margin: 1.5rem 0;
+-  padding: 1.25rem;
+-  border: 1px solid var(--border);
+-  border-radius: var(--radius);
+-  background: var(--surface);
+-}
+-.reading-section h2 { margin-top: 0; }
+-.reading-list {
+-  display: grid;
+-  gap: 1rem;
+-  padding-left: 1.35rem;
+-  min-width: 0;
+-}
+-.reading-list > li { min-width: 0; overflow-wrap: anywhere; }
+-.reading-refs { display: block; color: var(--accent-text); font-weight: 700; }
+-.reading-why { margin: 0.35rem 0 0; color: var(--text-dim); }
+ 
+ #app {
+   max-width: 54rem;
+@@ -170,6 +153,64 @@ body {
+ .cl-hero-why{box-sizing:border-box;}
+ @media (max-width:640px){.cl-hero-main{min-width:0;flex-basis:auto;}}
+ 
++/* ---------- the exhibit strip ---------- */
++/* --strip-line is the cell boundary: the lab's --control-border, which reaches 3:1
++   against the page background and against a cell, hovered or not. Each cell draws its
++   own top and left line; the list draws the right and bottom edge. The item rules carry
++   #app because `#app a` would otherwise give the strip the prose links' colour and
++   underline. */
++.exhibit-strip { --strip-line: var(--control-border, var(--border-strong, var(--border))); margin: 1.25rem 0; }
++.exhibit-strip > ol,
++.exhibit-strip[role="tablist"] {
++  display: grid;
++  grid-auto-flow: column;
++  grid-auto-columns: minmax(0, 1fr);
++  gap: 0;
++  padding: 0;
++  list-style: none;
++  border-right: 1px solid var(--strip-line);
++  border-bottom: 1px solid var(--strip-line);
++  border-radius: 8px;
++  overflow: hidden;
++}
++.exhibit-strip > ol { margin: 0; }
++.exhibit-strip > ol > li { display: flex; }
++#app .exhibit-strip-item {
++  display: flex;
++  flex: 1 1 auto;
++  flex-direction: column;
++  justify-content: flex-start;
++  align-items: flex-start;
++  min-height: 3.25rem;
++  margin: 0;
++  padding: .65rem .7rem;
++  border: 0;
++  border-bottom: 3px solid transparent;
++  border-radius: 0;
++  box-shadow: inset 1px 1px 0 var(--strip-line);
++  background: var(--surface);
++  color: var(--text);
++  font: inherit;
++  font-size: .8rem;
++  line-height: 1.25;
++  text-align: left;
++  text-decoration: none;
++  cursor: pointer;
++}
++.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
++#app .exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
++#app .exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
++#app .exhibit-strip-item[aria-selected="true"],
++#app .exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
++.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
++@media (max-width: 760px) {
++  .exhibit-strip > ol,
++  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++  /* An odd last cell takes the whole row. */
++  .exhibit-strip > ol > li:last-child:nth-child(odd),
++  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
++}
++
+ /* ---------- the plain-language on-ramp ---------- */
+ .intro {
+   border: 1px solid var(--border);
+@@ -1119,29 +1160,41 @@ textarea {
+   background-color: color-mix(in oklab, var(--accent) 12%, var(--surface-2));
+ }
+ 
+-/* ---------- footer ---------- */
+-.scripture-footer {
+-  margin-top: 2.5rem;
+-  padding-top: 1.2rem;
+-  border-top: 1px solid var(--border);
+-  color: var(--text-dim);
+-  font-size: 0.9rem;
+-}
+-.scripture-footer p {
+-  margin: 0 0 0.6rem;
+-  max-width: 70ch;
+-}
+-.footer-next {
+-  font-weight: 600;
+-  color: var(--text);
++/* ---------- the end of the page: Further reading, Related demos, verse ---------- */
++/* All three sit after <main> inside #app, so they share its column. `#app a` gives
++   every link the lab's underline; the Related demos pills carry #app so they keep
++   the standard look (underlined on hover and focus, not at rest). */
++#further-reading,
++.related-demos,
++.scripture-footer { box-sizing: border-box; }
++#further-reading {
++  margin: 2.5rem 0 1.5rem;
++  padding: 1.25rem 1.25rem 1rem;
++  border: 1px solid var(--border);
++  border-radius: 10px;
++  background: var(--surface);
+ }
+-ul.footer-links {
+-  list-style: none;
+-  margin: 0 0 1rem;
+-  padding: 0;
+-  display: grid;
+-  gap: 0.3rem;
+-  overflow-wrap: anywhere;
++#further-reading h2,
++.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
++#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
++#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
++#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
++.related-demos { margin: 0 0 1.5rem; }
++.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
++#app .related-demos a {
++  display: inline-block;
++  padding: .4rem .75rem;
++  border: 1px solid var(--border);
++  border-radius: 999px;
++  color: var(--accent);
++  text-decoration: none;
++}
++#app .related-demos a:hover,
++#app .related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
++.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
++.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
++@media (max-width: 480px) {
++  #further-reading { padding: 1rem .9rem .85rem; }
+ }
+ 
+ /* Visually hidden, still announced. Used for the table caption. */
+-- 
+2.43.0
+

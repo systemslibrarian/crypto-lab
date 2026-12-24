@@ -1,31 +1,30 @@
-# Hub check for the new Further reading section (refreshed 2026-12-24, not applied yet)
+# Hub check for Next Number, Predicate Gate and Circuit Gate (2026-12-24, not applied yet)
 
-`hub-check.patch` brings `tools/challenge-check.js`, its tests, its manifest and `docs/challenge-check.md` into line with
-the shared page layout. It is a patch and not a commit on main because the change is only complete with a fresh live
-report: `docs/challenge-verification.json` is tied to the exact checker and manifest, and `node tools/teach-build.js check`
-fails in CI when they differ. The report needs a real browser that can open the live labs, which the session that wrote
-this did not have.
+`hub-check.patch` brings the hub's records for three labs in line with what is live: their rows in
+`docs/challenge-coverage.md` and `tools/challenge-manifest.json`, their sections in `docs/accuracy-findings.md`, and an
+entry in `docs/challenge-progress.md`. The check itself does not change. It is a patch and not a commit on main because it
+is only complete with a fresh live report: `docs/challenge-verification.json` is tied to the exact manifest and map, and
+`node tools/teach-build.js check` fails in CI when they differ. The report needs a real browser that can open the live
+labs, which the session that wrote this did not have.
 
-The patch covers all 61 labs that the check opens, each on the shared layout's reading section.
+With the patch the check opens 64 labs: the 61 of the last run (21be421) plus these three.
 
-What was checked without a browser: `tests/challenge-check.test.cjs` (56 tests, all pass) and the page selectors of the
-last 22 labs against their new pages (Covert Channel Studio's hero is now `.cl-hero`). The page files were hashed from a
-clean build of each lab's main branch as it stood at 12:45 UTC on 2026-12-24.
+- **Next Number** (c2cfe4f) has a new Python Challenge on shared release 2026.12.10.1. Its old `#attack-challenge` link
+  must land on `#challenge`.
+- **Predicate Gate** (3ef5764) and **Circuit Gate** (2e4e407) are opened by the check for the first time.
+- **DP Noise** (adaaf23) and **Dead Sea Cipher** (cddbce1) took package updates after the last run and are pinned again.
 
-Three things to know before the run:
+Checked without a browser: `tests/challenge-check.test.cjs` (56 tests, all pass), the check's own validation of the map,
+manifest and findings (no errors), and every pin against its lab's main branch at 17:20 UTC on 2026-12-24. The pinned
+files were hashed from clean builds. Frost Threshold's pins are the live files of the last run, unchanged; do not replace
+them with a local build, which comes out the same size but not byte-identical.
 
-- **Frost Threshold** has its new reading entry but its old page pins (ab1e507). Its live page is faf3d36. A build on a
-  machine without GitHub's prebuilt tools comes out the same size but not byte-identical, so do not pin one. Pin the live
-  files at faf3d36 instead, after checking that their names are the ones in the log of GitHub's own build of that commit
-  (Actions run 51483380729): `index-CQaMZvid.css`, `index-BgZ_0sPO.js`, `runtime-B8mgvwFd.js`,
-  `frost_threshold_wasm-Bokw7gmZ.js` and `frost_threshold_wasm_bg-OvZaX4NS.wasm`. The names carry a fingerprint of the
-  contents. If GitHub has built a newer commit since, use that commit and its log.
-- **Labs keep moving:** package updates merge by themselves overnight. Sixteen pinned labs moved in the night to
-  24 December. Compare every lab's main branch with its pin first, and rebuild and pin the ones that moved.
+Two things to know before the run:
+
+- **Labs keep moving:** package updates merge by themselves. Compare every lab's main branch with its pin first, and
+  rebuild and pin the ones that moved.
 - **Proxy:** where outside traffic goes through an HTTPS proxy, set `CRYPTO_LAB_BROWSER_PROXY` to that proxy's address.
   Without it the check's browser cannot open the live labs.
-
-Shadow Vault's WASM file is settled: the lab's main branch holds the file that the live page serves (9d53278).
 
 To finish, from a full checkout of this repository on main:
 

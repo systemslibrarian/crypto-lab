@@ -49,8 +49,8 @@ The exhibit is one page of numbered sections, not tabs. Work top to bottom.
 3. Go to **3 · Encrypt & decrypt** and leave **Message (short ASCII)** reading `Hi`. Record the three value rows, the two character codes shown under the sentence beginning "How text becomes a number", and the warning line under the heading.
 4. Add one character to the end of **Message (short ASCII)** so the box reads `Hii`. Record what the status line says. Then delete that character so the box reads `Hi` again.
 5. Now open **Show the encryption math (square-and-multiply)**. Record the "squarings + multiplies" line while **Tiny exponent (e = 3)** is the selected button, then press **Real key exponent (e = 17)** and record that line as well. The number printed in that button is the e your own key uses.
-6. Go to **3½ · The round trip, in one picture**. Record the five boxes across the flow — their small top labels read `text`, `encode`, `ciphertext`, `recovered` and `decode` — and then the two equation lines beside the clock. Press **Replay the round trip**; the legend beside the ring names the two hops, so note which of them is drawn first, or note that both appear at once.
-7. Go to **4 · Sign & verify** and leave **Message to sign** as it is. Record the four rows and the verdict line in the "tamper off" column of the sign-and-verify table. Now tick **Tamper with the message after signing** and record the same four rows and the verdict in the "tamper on" column. Untick it again.
+6. Go to **The round trip, in one picture**. Record the five boxes across the flow — their small top labels read `text`, `encode`, `ciphertext`, `recovered` and `decode` — and then the two equation lines beside the clock. Press **Replay the round trip**; the legend beside the ring names the two hops, so note which of them is drawn first, or note that both appear at once.
+7. Go to **Sign & verify** and leave **Message to sign** as it is. Record the four rows and the verdict line in the "tamper off" column of the sign-and-verify table. Now tick **Tamper with the message after signing** and record the same four rows and the verdict in the "tamper on" column. Untick it again.
 8. Go to **5 · What breaks at scale**. Read the line under the "Your key" heading and record the bit length it reports. Press **Factor it!** and record the time in the alarm line, the recovered primes, the reconstructed d, the "Anyone can now decrypt" row, and the strategy-and-iterations sentence. On the other card, record the state of **Factor it (infeasible)** and what that card's last sentence says about where its cost figure comes from.
 9. Go to **6 · Why real RSA adds padding**. Record the two textbook ciphertext rows and the verdict under them. Press **Run the real OAEP comparison** — it builds a 2048-bit key first, so give it a few seconds — and record the first eight characters of each of its two rows, plus its verdict. Finally record the four rows under **A second reason: textbook RSA is malleable** and the verdict beneath them.
 
@@ -92,7 +92,7 @@ The first row below has no value from the page; it is your own estimate from Pre
 | Real key exponent (e = 17) | | |
 | Real key exponent after Roll random primes | | |
 
-| Section 3½ | What I recorded |
+| Round-trip picture | What I recorded |
 |---|---|
 | `text` box | |
 | `encode` box | |
@@ -103,7 +103,7 @@ The first row below has no value from the page; it is your own estimate from Pre
 | The line writing that product as a multiple of φ | |
 | Which hop was drawn first | |
 
-| Section 4 row | Tamper off | Tamper on |
+| Sign & verify row | Tamper off | Tamper on |
 |---|---|---|
 | H(message) signed | | |
 | Signature s | | |
@@ -140,9 +140,9 @@ The first row below has no value from the page; it is your own estimate from Pre
 ## Explain
 
 1. Look at your `d = e⁻¹ mod φ` and `check: e · d mod φ` rows, and at the aside headed **WHAT IS φ?**. In its wording, say what φ(n) counts, why (p − 1)(q − 1) is that count when n = p · q, and why d is inverted modulo φ rather than modulo n. Then say which of your seven rows someone holding only n and e cannot fill in.
-2. Copy your two equation lines from the Section 3½ table and check the arithmetic yourself. Using the paragraph printed beside them, explain why raising to d undoes raising to e. That paragraph closes with a smaller note about gcd(m, n) = 1: say what it states is needed to cover every m below n, and which two named results it says do that work.
+2. Copy your two equation lines from the round-trip picture table and check the arithmetic yourself. Using the paragraph printed beside them, explain why raising to d undoes raising to e. That paragraph closes with a smaller note about gcd(m, n) = 1: say what it states is needed to cover every m below n, and which two named results it says do that work.
 3. Section 5 reconstructed a private exponent without being given one. Using your strategy-and-iterations sentence, say what that attack had to search through, and compare its reconstructed d with the d in your first table. Then, using the two panels in **1 · The big idea: a trapdoor** and the last sentence on the 2048-bit card, say what the page claims is different about a 2048-bit modulus, and what it says it did *not* do to arrive at that figure.
-4. The signature row did not change when you ticked the tamper box, but the verdict did. Using the "Recovered s^e mod n vs fresh H(m)" row, say which of those two values changed and why, and what the verifier had to know in order to compute each of them. Then quote the reason the warning under the Section 4 heading gives for calling these signatures forgeable.
+4. The signature row did not change when you ticked the tamper box, but the verdict did. Using the "Recovered s^e mod n vs fresh H(m)" row, say which of those two values changed and why, and what the verifier had to know in order to compute each of them. Then quote the reason the warning under Sign & verify gives for calling these signatures forgeable.
 5. Name the two properties of textbook RSA that Section 6 demonstrates, and point to the recorded row that is your evidence for each. Compare the textbook ciphertext you recorded in Section 6 with the one you recorded in Section 3: are they the same number, and why? Then say what changed in the OAEP rows, and what the sentence under the malleability rows claims OAEP's padding does to a product of ciphertexts.
 
 ## Fix / Extend
@@ -153,4 +153,4 @@ The first row below has no value from the page; it is your own estimate from Pre
 4. **Extend.** In **2 · Generate a key, step by step**, press **Roll random primes**. The page draws two fresh primes and rebuilds the derivation from them, so write down the **Prime p**, **Prime q** and **Exponent e** it now shows, together with the trace rows for n, φ(n) and d. Those numbers are yours alone: they will not match your neighbour's. Then put the class key back: type 257 into **Prime p** and 263 into **Prime q**, choose 17 in **Exponent e**, and press **Generate**.
 5. **Extend.** Still in Section 2, press **Try a too-small / repeated prime**. Write down what the status line says and where the link inside it points. Then type 9 into **Prime p**, press **Generate**, and write down that message too; note that no derivation is left on screen either time. Put the class key back when you are done — 257 in **Prime p**, 263 in **Prime q**, 17 in **Exponent e**, then **Generate**.
 6. **Extend.** Press **Roll random primes** again. In Section 3, open **Show the encryption math (square-and-multiply)** and press the second of the two exponent buttons — the one that read **Real key exponent (e = 17)** on the class key, and that now carries your new key's exponent instead. Record that line in the last row of the square-and-multiply table and compare it with the other two. Then press **Factor it!** again and compare the time, the iteration count and the bit length the card now reports with your first run.
-7. **Extend.** In Section 2 set **Prime p** to 11 and **Prime q** to 13, take whichever value **Exponent e** offers first, and press **Generate**. Record what Section 3's status line now says, what the `text` and `decode` boxes of the Section 3½ flow show, and — after pressing **Run the real OAEP comparison** again — what each of the two blocks in Section 6 says it encrypted. Say which message each part of the page fell back to, and whether the two halves of the Section 6 comparison are still encrypting the same thing. Put the class key back when you are done.
+7. **Extend.** In Section 2 set **Prime p** to 11 and **Prime q** to 13, take whichever value **Exponent e** offers first, and press **Generate**. Record what Section 3's status line now says, what the `text` and `decode` boxes of the round-trip picture show, and — after pressing **Run the real OAEP comparison** again — what each of the two blocks in Section 6 says it encrypted. Say which message each part of the page fell back to, and whether the two halves of the Section 6 comparison are still encrypting the same thing. Put the class key back when you are done.

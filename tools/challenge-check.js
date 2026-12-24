@@ -40,6 +40,26 @@ const TIER_BASES = ['distinguishing attack', 'forgery / integrity attack', 'key 
 const PARTS = ['title', 'goal', 'intro', 'reference', 'editor', 'execution', 'results', 'solution', 'share', 'kit'];
 const JS_EXCEPTIONS = new Set(['aes-modes', 'nonce-collision', 'format-ward', 'salamander']);
 const WORKSHEET_EXCEPTIONS = new Set(['hidden-bit', 'mac-race']);
+/* Two published formats of the Further reading section. Labs on the older page
+   layout render it with the shared package, which marks its list with the
+   component release and each entry with its Paper ID. Labs on the page standard
+   (docs/rollout-2026-12/PAGE-STANDARD.md, READING.md) generate it from
+   src/reading.json with scripts/reading-sync.mjs, a byte-identical file in every
+   lab, which writes no markers. There the renderer's digest, its fixed intro and
+   every entry's exact label, link text and address take the markers' place. */
+const PAGE_STANDARD = 'page-standard';
+const READING_FORMATS = ['shared-package', PAGE_STANDARD];
+const PAGE_STANDARD_READING = Object.freeze({
+  sectionSelector: '#further-reading',
+  rendererSha256: 'ce958281403541caa2c45bbb18375b236d7f7ce6b52bdfa081ec8d7de04b95f9',
+  intro: 'The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.',
+});
+const SECONDARY_LABEL = 'Secondary explanation';
+const readingFormat = (lab) => lab.reading?.format ?? 'shared-package';
+/** The link a page-standard entry must show for its pinned source. */
+const pinnedLink = (paper) => (paper.doi ? { href: `https://doi.org/${paper.doi}`, text: `doi:${paper.doi}` } : { href: paper.officialUrl, text: paper.linkText });
+/** A source without a DOI says so, or names the very ePrint report it links to. */
+const statesNoDoi = (paper) => /no DOI/i.test(paper.linkText || '') || (/^IACR ePrint \d{4}\/\d+$/.test(paper.linkText || '') && paper.officialUrl === `https://eprint.iacr.org/${paper.linkText.slice('IACR ePrint '.length)}`);
 const SHA = /^[0-9a-f]{40}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
@@ -223,6 +243,12 @@ function validate(input) {
     }
     if (lab.reading?.state === 'completed') {
       need(typeof lab.reading.sectionSelector === 'string' && lab.reading.sectionSelector, 'READING-SELECTOR', 'Record the actual Further reading section.', lab.id);
+      const format = readingFormat(lab); const standard = format === PAGE_STANDARD;
+      need(READING_FORMATS.includes(format), 'READING-FORMAT', 'Use shared-package or page-standard.', lab.id);
+      if (standard) {
+        need(lab.reading.sectionSelector === PAGE_STANDARD_READING.sectionSelector, 'READING-SELECTOR', `The page standard puts Further reading in ${PAGE_STANDARD_READING.sectionSelector}.`, lab.id);
+        need(lab.reading.rendererSha256 === PAGE_STANDARD_READING.rendererSha256, 'READING-RENDERER', 'Record the digest of the lab’s scripts/reading-sync.mjs; it must be the standard file, unchanged.', lab.id);
+      }
       need(Array.isArray(lab.reading.papers) && lab.reading.papers.length > 0, 'READING-PINS', 'Completed reading needs a nonempty ordered paper list.', lab.id);
       const ids = new Set();
       for (const paper of lab.reading.papers || []) {
@@ -230,8 +256,14 @@ function validate(input) {
         need(Boolean(paper.doi) !== Boolean(paper.officialUrl), 'PAPER-DESTINATION', 'Pin either a DOI or a stable official URL for a genuine no-DOI paper.', lab.id);
         if (paper.doi) {
           need(/^10\.\d{4,9}\/\S+$/.test(paper.doi), 'DOI-PIN', 'Invalid pinned DOI.', lab.id);
-          need(/^\d{4}-\d{2}-\d{2}$/.test(paper.crossrefCheckedOn || ''), 'CROSSREF-DATE', 'Record the Crossref check date.', lab.id);
+          // Papers added on the page standard were checked against OpenAlex, and the record says so; every DOI names one registry and its date.
+          if (standard && paper.openAlexCheckedOn !== undefined) need(/^\d{4}-\d{2}-\d{2}$/.test(paper.openAlexCheckedOn || '') && !paper.crossrefCheckedOn, 'REGISTRY-DATE', 'Record one registry and its check date: Crossref or OpenAlex.', lab.id);
+          else need(/^\d{4}-\d{2}-\d{2}$/.test(paper.crossrefCheckedOn || ''), 'CROSSREF-DATE', 'Record the Crossref check date.', lab.id);
         } else need(/^https:\/\//.test(paper.officialUrl || ''), 'OFFICIAL-URL', 'No-DOI papers require a stable HTTPS official source.', lab.id);
+        if (standard) {
+          need(typeof paper.label === 'string' && paper.label.trim() === paper.label && paper.label, 'READING-LABEL', 'Pin each entry’s visible label.', lab.id);
+          if (!paper.doi) need(typeof paper.linkText === 'string' && paper.linkText && (paper.label === SECONDARY_LABEL || statesNoDoi(paper)), 'READING-LINK-TEXT', 'Pin the visible link text; it must say there is no DOI or name the linked ePrint report, unless the entry is labelled a secondary explanation.', lab.id);
+        }
       }
     }
     if (lab.accuracy?.state === 'completed') {
@@ -282,15 +314,20 @@ function summarise(manifest, validation) {
 function insist(condition, code, message) { if (!condition) throw new Error(`${code}: ${message}`); }
 
 function validateReadingObservation(observation, lab) {
-  insist(observation.componentRelease === lab.componentRelease, 'READING-RELEASE', 'The live shared reading renderer differs from the recorded immutable component release.');
+  const standard = readingFormat(lab) === PAGE_STANDARD;
+  if (standard) insist(observation.intro === PAGE_STANDARD_READING.intro, 'READING-RENDERER', 'The live section does not carry the standard renderer’s intro.');
+  else insist(observation.componentRelease === lab.componentRelease, 'READING-RELEASE', 'The live shared reading renderer differs from the recorded immutable component release.');
   insist(observation.outsideMain && !observation.inDisclosure && observation.afterMain && observation.beforeFooter, 'READING-PLACEMENT', 'Reading must be visible outside main, after exhibits and before the footer.');
   insist(observation.heading === 'Further reading', 'READING-HEADING', 'The heading is exactly Further reading.');
-  insist(same(observation.rows.map((row) => row.id), lab.reading.papers.map((paper) => paper.paperId)), 'READING-PAPERS', 'Visible paper IDs/order differ from the pinned list.');
+  if (standard) {
+    insist(same(observation.rows.map((row) => row.label), lab.reading.papers.map((paper) => `${paper.label}.`)), 'READING-PAPERS', 'Visible entry labels/order differ from the pinned list.');
+    insist(observation.rows.every((row, index) => same(row.links, [pinnedLink(lab.reading.papers[index])])), 'READING-ENTRY-LINK', 'Each entry must show exactly its own pinned link, with the pinned text.');
+  } else insist(same(observation.rows.map((row) => row.id), lab.reading.papers.map((paper) => paper.paperId)), 'READING-PAPERS', 'Visible paper IDs/order differ from the pinned list.');
   const expectedDois = lab.reading.papers.filter((paper) => paper.doi).map((paper) => ({ href: `https://doi.org/${paper.doi}`, text: `doi:${paper.doi}` }));
   insist(same(observation.doiLinks, expectedDois), 'READING-DOIS', 'DOI hrefs, visible doi: text and pinned order must match exactly.');
   for (const [index, paper] of lab.reading.papers.entries()) {
     if (paper.doi) insist(observation.rows[index].links.some((link) => link.href === `https://doi.org/${paper.doi}` && link.text === `doi:${paper.doi}`), 'READING-PAPER-DOI', 'Each DOI must belong to its corresponding pinned paper row.');
-    else insist(observation.rows[index].links.some((link) => link.href === paper.officialUrl && /no DOI/i.test(link.text)), 'READING-OFFICIAL', 'A no-DOI paper must show its pinned official source and no-DOI qualification.');
+    else if (!standard) insist(observation.rows[index].links.some((link) => link.href === paper.officialUrl && /no DOI/i.test(link.text)), 'READING-OFFICIAL', 'A no-DOI paper must show its pinned official source and no-DOI qualification.');
   }
 }
 
@@ -300,20 +337,21 @@ async function checkReading(page, lab) {
   await section.waitFor({ state: 'visible', timeout: 20000 });
   insist(await section.count() === 1, 'READING-COUNT', 'Expected exactly one Further reading section.');
   insist(await section.locator('h2').count() === 1 && await section.locator('h2').isVisible(), 'READING-HEADING', 'The Further reading heading must be visible.');
-  const items = section.locator('li[data-paper-id]');
+  const standard = readingFormat(lab) === PAGE_STANDARD;
+  const items = section.locator(standard ? 'li' : 'li[data-paper-id]');
   insist(await items.count() > 0, 'READING-EMPTY', 'The visible reading list needs at least one entry.');
   insist(await items.count() === await section.locator('li').count(), 'READING-UNPINNED-PAPER', 'Every displayed reading entry must carry its pinned Paper ID.');
   for (const item of await items.all()) insist(await item.isVisible(), 'READING-HIDDEN-PAPER', 'Each pinned paper must be visible without opening a disclosure.');
-  const observation = await section.evaluate((node) => ({
+  const observation = await section.evaluate((node, pageStandard) => ({
     outsideMain: !node.closest('main'), inDisclosure: !!node.closest('details'),
     heading: node.querySelector('h2')?.textContent.trim(),
-    componentRelease: node.querySelector('ul.reading-list')?.dataset.componentRelease,
-    rows: [...node.querySelectorAll('li[data-paper-id]')].map((li) => ({ id: li.dataset.paperId,
+    ...(pageStandard ? { intro: node.querySelector('h2 + p')?.textContent.trim() } : { componentRelease: node.querySelector('ul.reading-list')?.dataset.componentRelease }),
+    rows: [...node.querySelectorAll(pageStandard ? 'li' : 'li[data-paper-id]')].map((li) => ({ ...(pageStandard ? { label: li.querySelector('strong')?.textContent.trim() } : { id: li.dataset.paperId }),
       links: [...li.querySelectorAll('a[href]')].map((a) => ({ href: a.href, text: a.innerText.trim() })) })),
     doiLinks: [...node.querySelectorAll('a[href^="https://doi.org/"]')].map((a) => ({ href: a.href, text: a.innerText.trim() })),
     afterMain: !!document.querySelector('main') && !!(node.compareDocumentPosition(document.querySelector('main')) & Node.DOCUMENT_POSITION_PRECEDING),
     beforeFooter: !!document.querySelector('footer') && !!(node.compareDocumentPosition(document.querySelector('footer')) & Node.DOCUMENT_POSITION_FOLLOWING),
-  }));
+  }), standard);
   validateReadingObservation(observation, lab);
   return observation;
 }
@@ -402,7 +440,11 @@ async function checkOwnPanel(page, lab, release, route = 'unspecified route') {
     // Existing exhibit tabs retain their visible ordinal (for example 09).
     // Validate the authored accessible label, not CSS text-transform (some
     // lab themes render the same "Challenge" text in uppercase).
-    insist(/^(?:\d+\s+)?Challenge$/.test((await tab.textContent()).trim()), 'TAB-LABEL', 'The actual tab must be named Challenge, apart from its existing exhibit ordinal.');
+    // The page standard's strip number is aria-hidden, so it is no part of the
+    // tab's name and is left out before the same rule is applied.
+    insist(/^(?:\d+\s+)?Challenge$/.test((await tab.evaluate((node) => {
+      const copy = node.cloneNode(true); copy.querySelectorAll('[aria-hidden="true"]').forEach((part) => part.remove()); return copy.textContent;
+    })).trim()), 'TAB-LABEL', 'The actual tab must be named Challenge, apart from its existing exhibit ordinal.');
     insist(await tab.evaluate((node) => [...node.closest('[role="tablist"]').querySelectorAll('[role="tab"]')].at(-1) === node), 'LAST-TAB', 'Challenge must be the last tab.');
   } else {
     insist(await page.locator(nav.exhibitsSelector).evaluateAll((nodes) => nodes.length > 0 && nodes.at(-1).id === 'challenge'), 'LAST-EXHIBIT', 'Challenge must be the final exhibit section.');
@@ -565,5 +607,5 @@ async function main(argv) {
   return report.failures.length || (final && !report.fleetComplete) ? 1 : 0;
 }
 
-module.exports = { DENOMINATOR, BASELINE_DENOMINATOR, ADDITIONS, KINDS, TIERS, TIER_BASES, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
+module.exports = { PAGE_STANDARD, PAGE_STANDARD_READING, DENOMINATOR, BASELINE_DENOMINATOR, ADDITIONS, KINDS, TIERS, TIER_BASES, STATES, PARTS, ownerOf, cells, blobId, sha256, parseCoverage, accuracyFindings, validate, summarise, validateReadingObservation, checkReading, checkCallout, checkOwnPanel, checkLive, readCurrentInputs, readInputs, browserLaunchOptions, main };
 if (require.main === module) main(process.argv.slice(2)).then((code) => { process.exitCode = code; }).catch((error) => { console.error(error.message); process.exitCode = 1; });

@@ -313,6 +313,64 @@ test('a genuine no-DOI paper requires its official link and visible qualificatio
   valid(input); c.validateReadingObservation(observed(lab), lab);
   const wrong = observed(lab); wrong.rows[0].links[0].text = 'Paper'; assert.throws(() => c.validateReadingObservation(wrong, lab), /READING-OFFICIAL/);
 });
+function standardReading(input, id = 'hidden-bit') {
+  const lab = reading(input, id);
+  Object.assign(lab.reading, { format: c.PAGE_STANDARD, sectionSelector: '#further-reading', rendererSha256: c.PAGE_STANDARD_READING.rendererSha256, papers: [
+    { paperId: 'FIXTURE-PAPER', label: 'Original paper', doi: '10.1137/0217022', officialUrl: null, crossrefCheckedOn: '2026-12-10' },
+    { paperId: 'FIXTURE-ATTACK', label: 'Attack paper', doi: '10.1007/3-540-46035-7_35', officialUrl: null, openAlexCheckedOn: '2026-12-23' },
+    { paperId: 'FIXTURE-WEB', label: 'Specification', doi: null, officialUrl: 'https://www.example.org/spec', linkText: 'Official source (no DOI)' },
+    { paperId: 'FIXTURE-EPRINT', label: 'Preprint', doi: null, officialUrl: 'https://eprint.iacr.org/2020/243', linkText: 'IACR ePrint 2020/243' },
+    { paperId: 'FIXTURE-SECONDARY', label: 'Secondary explanation', doi: null, officialUrl: 'https://www.example.org/article', linkText: 'An article' },
+  ] });
+  return lab;
+}
+function observedStandard(lab) {
+  const link = (paper) => (paper.doi ? { href: `https://doi.org/${paper.doi}`, text: `doi:${paper.doi}` } : { href: paper.officialUrl, text: paper.linkText });
+  return { intro: c.PAGE_STANDARD_READING.intro, outsideMain: true, inDisclosure: false, afterMain: true, beforeFooter: true, heading: 'Further reading',
+    rows: lab.reading.papers.map((paper) => ({ label: `${paper.label}.`, links: [link(paper)] })), doiLinks: lab.reading.papers.filter((paper) => paper.doi).map(link) };
+}
+test('the page-standard renderer pin is the published standard file and its own intro', () => {
+  const file = fs.readFileSync(path.resolve(__dirname, '../docs/rollout-2026-12/reading-sync.mjs'), 'utf8');
+  assert.equal(c.sha256(file), c.PAGE_STANDARD_READING.rendererSha256);
+  assert.ok(file.includes(`const intro = '${c.PAGE_STANDARD_READING.intro}';`));
+});
+test('a page-standard section passes only with every pinned label, link text, address and order', () => {
+  const input = fixture(); const lab = standardReading(input); valid(input);
+  const good = observedStandard(lab); c.validateReadingObservation(good, lab);
+  const fails = (change, expected) => { const wrong = clone(good); change(wrong); assert.throws(() => c.validateReadingObservation(wrong, lab), expected); };
+  fails((o) => { o.intro = undefined; }, /READING-RENDERER/);
+  fails((o) => { o.heading = 'Reading'; }, /READING-HEADING/);
+  for (const change of [{ outsideMain: false }, { inDisclosure: true }, { afterMain: false }, { beforeFooter: false }]) fails((o) => Object.assign(o, change), /READING-PLACEMENT/);
+  fails((o) => { o.rows.reverse(); }, /READING-PAPERS/);
+  fails((o) => { o.rows.pop(); }, /READING-PAPERS/);
+  fails((o) => { o.rows.push({ label: 'Unpinned.', links: [] }); }, /READING-PAPERS/);
+  fails((o) => { o.rows[1].label = 'Another paper.'; }, /READING-PAPERS/);
+  fails((o) => { o.rows[1].links[0].text = 'doi:10.9999/wrong'; }, /READING-ENTRY-LINK/);
+  fails((o) => { o.rows[1].links = []; }, /READING-ENTRY-LINK/);
+  fails((o) => { o.rows[1].links.push({ href: 'https://example.org/', text: 'extra' }); }, /READING-ENTRY-LINK/);
+  fails((o) => { o.rows[2].links[0].text = 'Paper'; }, /READING-ENTRY-LINK/);
+  fails((o) => { o.rows[3].links[0].href = 'https://eprint.iacr.org/2020/244'; }, /READING-ENTRY-LINK/);
+  fails((o) => { o.doiLinks.push({ href: 'https://doi.org/10.9999/extra', text: 'doi:10.9999/extra' }); }, /READING-DOIS/);
+});
+test('a page-standard record needs its format, renderer, section, labels and one named registry date', () => {
+  const change = (edit, expected) => { const input = fixture(); const lab = standardReading(input); edit(lab.reading, lab.reading.papers); code(input, expected); };
+  change((r) => { r.format = 'other'; }, 'READING-FORMAT');
+  change((r) => { r.rendererSha256 = 'f'.repeat(64); }, 'READING-RENDERER');
+  change((r) => { r.sectionSelector = '#lecture-reading'; }, 'READING-SELECTOR');
+  change((r, p) => { p[0].label = ''; }, 'READING-LABEL');
+  change((r, p) => { p[0].crossrefCheckedOn = null; }, 'CROSSREF-DATE');
+  change((r, p) => { p[1].openAlexCheckedOn = 'today'; }, 'REGISTRY-DATE');
+  change((r, p) => { p[1].crossrefCheckedOn = '2026-12-23'; }, 'REGISTRY-DATE');
+  change((r, p) => { p[2].linkText = 'Paper'; }, 'READING-LINK-TEXT');
+  change((r, p) => { p[3].linkText = 'IACR ePrint 2020/244'; }, 'READING-LINK-TEXT');
+  change((r, p) => { p[4].label = 'Explanation'; }, 'READING-LINK-TEXT');
+});
+test('an older shared-package record cannot use the page-standard allowances', () => {
+  const input = fixture(); const lab = reading(input);
+  delete lab.reading.papers[0].crossrefCheckedOn; lab.reading.papers[0].openAlexCheckedOn = '2026-12-23'; code(input, 'CROSSREF-DATE');
+  const marked = observed(lab); marked.componentRelease = undefined; marked.intro = c.PAGE_STANDARD_READING.intro;
+  assert.throws(() => c.validateReadingObservation(marked, lab), /READING-RELEASE/);
+});
 test('accuracy completion cannot use another lab section or an empty table', () => {
   const input = fixture(); state(input, 'hidden-bit', 'accuracy', 'completed'); code(input, 'ACCURACY');
   input.accuracyText = '<!-- accuracy-lab: hidden-bit -->\n## Hidden Bit\n\n## MAC Race\n| Finding | Claim / location | Paper / section | Disposition | Resolution |\n|---|---|---|---|---|\n| F1 | Other claim | Other source | no-change | reason: Other lab |\n'; code(input, 'ACCURACY');

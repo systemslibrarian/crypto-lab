@@ -144,11 +144,11 @@
         "blocker": "Post-pass commit 126bc73 added quantum-AES guidance sourced to the NIST PQC FAQ after this lab had already exceeded the five-primary-source cap. Decision needed: remove that new claim from the rollout audit scope or authorize a source substitution/cap exception; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "e2d0e3832880dd638c1614f89beaf95bf50f62de",
+        "commit": "dc626ebb52f7345fe96f34474c9b54aa4f172429",
         "assets": [
           {
             "path": "aes-modes-python-kit.zip",
-            "sha256": "32470455d8a31e4e525b9762f927a82e0f1df17c127058e4f0a88e65efeadd7a"
+            "sha256": "3a6564ba58b8752c4a4ce07a42b4f54e2e0b22c6dcf481fbc9298aeefce9a4f5"
           },
           {
             "path": "assets/index--RuLmGMr.js",
@@ -289,7 +289,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "baf69311ab1d8c111681aa10841ae7a03818234d",
+        "commit": "60d654239b2a251d5788c06d6db782ee7bc0de4f",
         "assets": [
           {
             "path": "assets/index-C9zDmIqv.js",
@@ -305,7 +305,7 @@
           },
           {
             "path": "blind-relay-python-kit.zip",
-            "sha256": "42531551d238f684891fbb7bc5e8485466ed3f8472a383d5249a30ed3e7f3728"
+            "sha256": "1c51ed0e860c0b0ca7a5c199ce28bd88cfd10835b0e3e198eb18b356aab7be33"
           },
           {
             "path": "index.html",
@@ -604,7 +604,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "ed0a713f403a5989573f2d6916735adc0e79b9ca",
+        "commit": "fc972129fa5e49bca7bc505800f297f02c22f896",
         "assets": [
           {
             "path": "assets/index-CfJ30Rad.js",
@@ -632,7 +632,7 @@
           },
           {
             "path": "covert-channel-studio-python-kit.zip",
-            "sha256": "603437883813575c3719849439ed83206c4be801a0f16498625dea6c752fee87"
+            "sha256": "a6b4d18d4681729f7b6aa8a2634b6435b033a00c661653f2e4e5038e5462c3e4"
           },
           {
             "path": "index.html",
@@ -5219,35 +5219,35 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "96f22252604e5bade9555bb26c0cdac1905b48f0",
+        "commit": "f8c3629c5d05acb62b84bd7ca8afe7bbf8bf8edc",
         "assets": [
           {
-            "path": "assets/index-CE0c0Bkh.js",
-            "sha256": "f1f05d390f55527e747a39f8001e04af31ddce85169baa5282abe4046d141a43"
+            "path": "assets/index-f6aBOzqT.js",
+            "sha256": "84db264f471039f0f2ffd8a9f0902c7f66f4f938e0c742dc39a839fbcc41761a"
           },
           {
-            "path": "assets/index-CE0c0Bkh.js.map",
-            "sha256": "851d95716012fd8d8823339da4a81c88e155cd560b896d53e50e7008465d6b67"
+            "path": "assets/index-f6aBOzqT.js.map",
+            "sha256": "49ecb6591eb62041b9c747b10292cad0a6fbdd15a45a8bb4b72181936789b9d5"
           },
           {
             "path": "assets/index-Dq709yh_.css",
             "sha256": "a32db3e425a259703cf3fdb63371d82a07c10ecd0b3275e42403e3d4842e7670"
           },
           {
-            "path": "assets/runtime-D6tHwTCf.js",
-            "sha256": "7326ad925e3659a8dfab23b71a636eec1c3a4598aec65d282afa5bc80c222365"
+            "path": "assets/runtime-Cl0mj2bK.js",
+            "sha256": "e84f68db052aa602e97082911146647db955c83ce4af0677371d05c1e7bb2d6a"
           },
           {
-            "path": "assets/runtime-D6tHwTCf.js.map",
-            "sha256": "75d9ef692262d7862896b773a363cc1dd1b8b54cb3b717ba0294d0d442d0fe85"
+            "path": "assets/runtime-Cl0mj2bK.js.map",
+            "sha256": "4b6f9a25bb9037d5ace53925bce85845146ec1e88e077fef06e6fea7992ad493"
           },
           {
-            "path": "assets/student-challenge-D_qU4weC.js",
-            "sha256": "375be7d2269cfba2f47a75fadaba52c207ee5567c2f178a7a43de8940f91c05b"
+            "path": "assets/student-challenge-D-9p363D.js",
+            "sha256": "29527613437f722e7da7b628ed42eba0d895871df9435f445781e2cce56e11e8"
           },
           {
-            "path": "assets/student-challenge-D_qU4weC.js.map",
-            "sha256": "976fdcb68e56294ad08383e7de4532c826a6df92a5c917e224dada79ebcf7233"
+            "path": "assets/student-challenge-D-9p363D.js.map",
+            "sha256": "4daffbb577f565e90202182cb081b8f76da6c4dc71c2c8f4db35f8b1562ff301"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -5267,7 +5267,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "b47c1c005696a6dc6e31e6b7a592c26d581d7e7befe8978d3889c22ffe3a1b57"
+            "sha256": "fdfb5034ec4b18dab8aba4529199061ee32d276dd289fb7dc42e59a3b8849a56"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6727,7 +6727,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "52b011db037df7e8d3832ea65369802d116fd0c4",
+        "commit": "f09631ce0b5739b5a2381bc144a9ef5dca70195b",
         "assets": [
           {
             "path": "assets/bombe.worker-BqQNqL_2.js",
@@ -6742,32 +6742,32 @@
             "sha256": "7212185f0839d0327c2afb6bcb0323d9cb09a095a8e244ec943484b740f5ae94"
           },
           {
-            "path": "assets/index-D7aac1ZX.js",
-            "sha256": "472072f388756f9df597c492439ff3dd10cd23b4108f27b063325447fcb06555"
+            "path": "assets/index-In9J2-eG.js",
+            "sha256": "a778a44ebbc02fc6e1570a42f858eb1221cce80e3166b850bc77d72a463ef472"
           },
           {
-            "path": "assets/index-D7aac1ZX.js.map",
-            "sha256": "a2b865693b5d2d7051cbc4b295603a73d09cd91f463c3a3af42c17392e26a308"
+            "path": "assets/index-In9J2-eG.js.map",
+            "sha256": "1f69d1616c54ab1e5113c4cdb4f4f52a801820231f3118555155ed73c860321f"
           },
           {
-            "path": "assets/runtime-DoFO4QUo.js",
-            "sha256": "c0906e5bd2f414f8a9553f9629266d7c48b43ee7869af9489143f66d2fecd11b"
+            "path": "assets/runtime-BhoXXp8a.js",
+            "sha256": "62e94d538cf15af02f3bc6fbb5435c369774a998eb6eb6332976aca0948a8f32"
           },
           {
-            "path": "assets/runtime-DoFO4QUo.js.map",
-            "sha256": "6fa1bf6e9cb58c5151c4492d93732f3f957bde0ad449bfff1b5c0e48f1ede1a1"
+            "path": "assets/runtime-BhoXXp8a.js.map",
+            "sha256": "e1d47ff96b19807c2bdc6bb59bb3fd7075a061b8fa231bf21ec425e123917a4d"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
             "sha256": "d413f97328c491fbc211d66597dd3bd254d9b669b2e886954b2efcb1d5d4dd66"
           },
           {
-            "path": "assets/student-challenge-VCwnBNVU.js",
-            "sha256": "32186cc915b2cc779ce37d9a3b2a791967389006c7a7d0cf1d24f960b9a5556e"
+            "path": "assets/student-challenge-CgdlXLf_.js",
+            "sha256": "d2e3c2c34d36958c7df8a4383bc02202a713207bad10eebca27291fc7d42713c"
           },
           {
-            "path": "assets/student-challenge-VCwnBNVU.js.map",
-            "sha256": "f8960fd87eb0c5325e601ea68bd1841b72cc6ec5e028eabe2e742304edebbc4f"
+            "path": "assets/student-challenge-CgdlXLf_.js.map",
+            "sha256": "40e44414b96488b5aa4285c4d51e4dcb7c9ddff071ff27585758a7162e5ec557"
           },
           {
             "path": "enigma-forge-python-kit.zip",
@@ -6775,7 +6775,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "cee264e098432d362528784765e3e50dd0a53c4570b796c23ecf3fd312138c89"
+            "sha256": "ef9eb07a48bf86101618dd358889c6bee8bdac5b107a2ba58c08a81fd5501e76"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -6900,35 +6900,35 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "7b4c2a32b8d0bdaa5f9d8816dabc10f4ef68cb4c",
+        "commit": "d47d03643adbd0b9ead030dc5b8db99716dc6019",
         "assets": [
           {
             "path": "assets/index-BT1RIj_4.css",
             "sha256": "bddf2953f89d191a1dea87c0b4e0e00484740ac14332e98228b56264f4bcc964"
           },
           {
-            "path": "assets/index-ihw_yyKj.js",
-            "sha256": "3a6e06b9236b9ee7db78ab3cf568d43d76f7a3629f7e1bdd678f76a059d35734"
+            "path": "assets/index-BBnqsjjg.js",
+            "sha256": "ba7acc5e8349483fe9a1190476d46b1111decf0b878f85a0114f6c9b4133315f"
           },
           {
-            "path": "assets/index-ihw_yyKj.js.map",
-            "sha256": "a396bb00f1cceb7c546c9cc97dd650fde6a5eedfb3ef734b476eff0a68849e00"
+            "path": "assets/index-BBnqsjjg.js.map",
+            "sha256": "960239385c56812b6cd98c4788d0cdde49479e5c35a64daa670d7b72e5ace389"
           },
           {
-            "path": "assets/runtime-C70ZRwtB.js",
-            "sha256": "0430ea9156dd254ba16e48b5f8318e6d6a7c2b2639980eb1459d9c5563baba6d"
+            "path": "assets/runtime-DBIvNv87.js",
+            "sha256": "fd68c74884b597b3b79ce7b34208ffbd823ae630f2f62854e691b4c9127ec48d"
           },
           {
-            "path": "assets/runtime-C70ZRwtB.js.map",
-            "sha256": "f3f96bd6b8514cebffd0b2ea2289801015fc9d322b0adc1cd265a5a1f6158a5e"
+            "path": "assets/runtime-DBIvNv87.js.map",
+            "sha256": "2094490307bdf404afcaffd70601af51aaca72edd40007baa08d9ea58ca5e9f8"
           },
           {
-            "path": "assets/student-challenge-BpoTPtmw.js",
-            "sha256": "a59a23bd9151ab920b29a8f2a7c64e7ca3e3130cac441e3ce2fdcd792f3dcc5c"
+            "path": "assets/student-challenge-C61MWMgx.js",
+            "sha256": "507f31156aaaa3ab9e5c0139c480a4f54f48567edd1f06d51dbeae78f181f964"
           },
           {
-            "path": "assets/student-challenge-BpoTPtmw.js.map",
-            "sha256": "e86e2cab6cc6296eab2bef668a83ff2affd64e0a673c28f8ee9da495bc7d2669"
+            "path": "assets/student-challenge-C61MWMgx.js.map",
+            "sha256": "eff51b3419673eafcbc748289b79a5700dc7d63c05c8c7f73817424be56070ca"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -6940,7 +6940,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "a390215a056e407df7dfb021b17c18fa70e169eaffa67f70b3a357b75483b16c"
+            "sha256": "9ceec308115484aa815997c050654d73de902c76c436bdcd2fe10762e4035bff"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -7712,39 +7712,39 @@
         "blocker": "The five-source cap omits the accountable-threshold-BLS and adaptive-corruption primary sources; substitute them within the cap or defer those claim families."
       },
       "verifiedBuild": {
-        "commit": "faf3d3687cfdde9716b532cf5c9689c0eb92ac89",
+        "commit": "d15438adb55f58913ee437417bb369de1e2af73d",
         "assets": [
           {
-            "path": "assets/index-BgZ_0sPO.js",
-            "sha256": "b2da407dd9090e4cb962f7b999fc38039e9053d539671d079d74e7f152bb5536"
+            "path": "assets/index-ByU6LajX.js",
+            "sha256": "3c860517c0280316ec39f9af24ea8f8a8b95d6bf3bd4b7ea9f5aac65e67781a5"
           },
           {
-            "path": "assets/index-BgZ_0sPO.js.map",
-            "sha256": "f050e8a3539cc5867ec38ac25ef7fb6295982b866c2a70971c3f982f9061ff62"
+            "path": "assets/index-ByU6LajX.js.map",
+            "sha256": "568a25d67684279ce17a60d804a784ca8fbb238ecdeaeb6209b9d15c7e7c0ff6"
           },
           {
             "path": "assets/index-CQaMZvid.css",
             "sha256": "2cf00867e84efb65796b54e26bbb64a8f90583dc5fc30f60fc10740c4d25f27c"
           },
           {
-            "path": "assets/runtime-B8mgvwFd.js",
-            "sha256": "5b00dab49da1f18fa4ad42d5e5979012da497b56448c8e389b9cdf4fba1aced3"
+            "path": "assets/runtime-Dbax2DPb.js",
+            "sha256": "c82628b074b59b1d7100238e3af0cc0408c7307b4c5505d8614407ab2757d8a6"
           },
           {
-            "path": "assets/runtime-B8mgvwFd.js.map",
-            "sha256": "c982f6e647d79a43062894829319195e3ff526332c3e34afe0e6de27813b5fa4"
+            "path": "assets/runtime-Dbax2DPb.js.map",
+            "sha256": "b4e39b5d623db26449d4f0b0ecc5b8ab82ef045d7d0639d39293ed70e58fdde2"
           },
           {
-            "path": "assets/frost_threshold_wasm-Bokw7gmZ.js",
-            "sha256": "1b075850563587f45b3ce39bcc7dc0c2f94521dae16dd312a9505803ceec130f"
+            "path": "assets/frost_threshold_wasm-kprSnQaT.js",
+            "sha256": "af29bf5ad2bbd21fe9fc9aaea75082a90886fa42038f3655627c86aa1d264dd5"
           },
           {
-            "path": "assets/frost_threshold_wasm-Bokw7gmZ.js.map",
-            "sha256": "7700d4a7e10e44021888c686481ddd44de2aaa56f43eb669563f7d54ebe94ff9"
+            "path": "assets/frost_threshold_wasm-kprSnQaT.js.map",
+            "sha256": "6197ca8be0b2122ca52cabc06a394ceeaf73494e3e44c401327ee85c3639f96e"
           },
           {
-            "path": "assets/frost_threshold_wasm_bg-OvZaX4NS.wasm",
-            "sha256": "593cc753462b308bcfecc973a9e9d33cb1b7e18ee935fd5eb34f3dfaad2f195a"
+            "path": "assets/frost_threshold_wasm_bg-DFbduzpv.wasm",
+            "sha256": "952af3a0bfb9bca417ae4d1b0228f22602c704e4c5d7725813ef74d7c53428cc"
           },
           {
             "path": "frost-threshold-python-kit.zip",
@@ -7752,7 +7752,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "67b59567f261701a645c4f771f64d7faf5e445672fbc807a3c268070421ec412"
+            "sha256": "f99f76e148f42fd8476f703473c2f6100169944db0c9b2f0af945cae870daf69"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -16655,7 +16655,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "2e4e407b35250ebaaf52baa22cd733f0a350685d",
+        "commit": "67bffb4b15eed24c497297a13e65737cc8722842",
         "assets": [
           {
             "path": "assets/index-Cu7YiPf_.js",

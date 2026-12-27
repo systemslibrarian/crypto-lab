@@ -1076,7 +1076,7 @@
         "blocker": "Post-pass commits ae163c0 and a7e7295 added NIST SP 800-57 and TLS 1.3 security-strength/protocol claims after all five allowed primary sources were already consumed. Decision needed: remove those new claims from the rollout audit scope or substitute sources within the cap; the deployed wording is preserved."
       },
       "verifiedBuild": {
-        "commit": "cb0019cef29dc4015545100fb3491b83bbc1d536",
+        "commit": "b7834f443d26f4985da046a003523fe0227cf947",
         "assets": [
           {
             "path": "assets/index-4SfHUntX.js",
@@ -1116,7 +1116,7 @@
           },
           {
             "path": "rsa-educational-python-kit.zip",
-            "sha256": "f29423474b674cd535160d8d804025aed39a1b54eff342805aa60c2b303cabaf"
+            "sha256": "ae5f4db8ccadfc025bbbf5a0c61d15534e1825c308969c501c26531ac65a7901"
           }
         ]
       },
@@ -1703,15 +1703,15 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "12fcc4f7b9cbc1b83389d4102de939ec41b8298e",
+        "commit": "15034500684ec5be3af4812ae147f119d9054fe1",
         "assets": [
           {
-            "path": "assets/index-DQuCj1kz.js",
-            "sha256": "9ed6c41dbad289653832acce480e8b58162eeb96e1a53975733fa8cc1a8a016d"
+            "path": "assets/index-DMdeedCo.js",
+            "sha256": "0449b95ca9ee73002800af5df8739408f26d37402316ccede2024df02398e8e1"
           },
           {
-            "path": "assets/index-DQuCj1kz.js.map",
-            "sha256": "c01e2d4e4f05cbb0d4ea01df46c12c37b40b326f501b8cf6f55f398804722f44"
+            "path": "assets/index-DMdeedCo.js.map",
+            "sha256": "0d62854844c8dbb2112396794849a24044d10ca437905ac5c95e38b83a65d208"
           },
           {
             "path": "assets/index-IRmVRo5j.css",
@@ -1726,20 +1726,20 @@
             "sha256": "27fe36d08414621a1df8d7aff55699083f6bc22e04bea71651434aecdf494775"
           },
           {
-            "path": "assets/runtime-PQDQ3Ajw.js",
-            "sha256": "be22c8ed1964f9149b0658482af51b7a492cc7d64f1fd3d6aa1909878c2bc1e2"
+            "path": "assets/runtime-DW3tJMoL.js",
+            "sha256": "2e9a4b440765661aeb895644398d9b491acedbe0164c1946b966f48609f28dbc"
           },
           {
-            "path": "assets/runtime-PQDQ3Ajw.js.map",
-            "sha256": "ccc02ab46d1c419d068330edad2766d1c1446b06117ea980b67ab22a561edfaa"
+            "path": "assets/runtime-DW3tJMoL.js.map",
+            "sha256": "3eb0f769b124d56cdbc25486fc22e55109dbc92c9a83962ebad8d3157ed7b9ed"
           },
           {
             "path": "index.html",
-            "sha256": "b9ac779b99b185ee30807eebf576872fbc81a59e7ef1d84d39edb6c4450af22d"
+            "sha256": "f1aab5877882a07913373bf1efabbec978eee5474454be23109c5fe5ff877140"
           },
           {
             "path": "oram-vault-python-kit.zip",
-            "sha256": "5da93c3c8dd8f256180d5ceb32699cfa7557eca5a342393f9308c4871636f41f"
+            "sha256": "4c168a77a442af94ffc6d60bd15d118c77c0fb45d6e734fb69d7b73128b62c08"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -1864,27 +1864,27 @@
         "blocker": "Post-pass commit 12c164a adds a BGW general-MPC claim after all five allowed sources were consumed; substitute BGW within the cap or defer that claim family."
       },
       "verifiedBuild": {
-        "commit": "be3cc31f67a6d89218b5566f951f6d7e48dfa6ec",
+        "commit": "0268b8ec4727592db7b0c41f9d99ce3e0f791723",
         "assets": [
           {
             "path": "assets/index-BO424QwX.css",
             "sha256": "4d9fe8dc83a0e0797fdfbcd49eecc7fb51ba9b7de8b2833de59abfc7253f0fbd"
           },
           {
-            "path": "assets/index-eTOnvKLs.js",
-            "sha256": "fa0ef83b3718c6d6f3184c01c860b27e0455d93d9d610620fe064b642e1eaad9"
+            "path": "assets/index-D7yQClwV.js",
+            "sha256": "77b7b1b0606f14fffd98478542379f0bf577cc66d9f07dfc7b4ea03f6a3c04a1"
           },
           {
-            "path": "assets/index-eTOnvKLs.js.map",
-            "sha256": "b46f6894667aeefad21f6d448f484ca495dd4d6a7f7826311d5c539360d8281e"
+            "path": "assets/index-D7yQClwV.js.map",
+            "sha256": "fea8cca60fe4c255c0e31baba37caf3d35d8355beab27748550043dfa9e47c37"
           },
           {
-            "path": "assets/runtime-Dt4tYsbK.js",
-            "sha256": "7016a694f712e738422286fc456478f398138a117944344800f3cd33285b0ef3"
+            "path": "assets/runtime-D-k6Pw4q.js",
+            "sha256": "18c9655599011e00906051d74effd3c6f766f44ed21cda1a2a1afa6615a47dbb"
           },
           {
-            "path": "assets/runtime-Dt4tYsbK.js.map",
-            "sha256": "a8dd571cdc82ff32969cc75661157ec72aaf6ead7b328e3c838fc2657151f450"
+            "path": "assets/runtime-D-k6Pw4q.js.map",
+            "sha256": "e70eb6024039925d76091c3fca5f1d85afba93d09b166dcec380c9cc577b9ca7"
           },
           {
             "path": "favicon.svg",
@@ -1892,11 +1892,11 @@
           },
           {
             "path": "index.html",
-            "sha256": "470af3a054b77c0dbc8781334e4f53063a21ae1784aa3f81cc9c16fb516f3f2a"
+            "sha256": "17cb5ef9765ea1f7576cdb9f61a5b207e49cbe781b3626f46c9d774c0222d80e"
           },
           {
             "path": "ot-gate-python-kit.zip",
-            "sha256": "db8ee531684c13657081248397db24c1ba6d3f4ed574a880857222d79577ad77"
+            "sha256": "1e5b23fc47396ce8000ef03b59347f72b8f67a3a527558f29610a34572cba047"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -2315,7 +2315,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "61bee80f9241a78c70d496d3525d9370b249cb35",
+        "commit": "4fe311de087afba8b7d0e0a73036aaaebbe700bc",
         "assets": [
           {
             "path": "assets/index-8nzkoCWh.js",
@@ -3917,35 +3917,35 @@
         "blocker": "The five-source cap excludes the primary Grain and GPU papers needed to settle their live README claim families; decide whether to remove those claims from scope or substitute sources within the cap."
       },
       "verifiedBuild": {
-        "commit": "9314dd3d3af67996f9dd0b3c07c9e4bfd761e382",
+        "commit": "e9c31601e05060b46763d899601d666389b24e21",
         "assets": [
           {
             "path": "ascon-python-kit.zip",
             "sha256": "1e1ac180a803074ae61d3374faece2369e51941651e406ba374a22a196c6534e"
           },
           {
-            "path": "assets/index-8li8G9GT.js",
-            "sha256": "35cc78ab2b4faad355e039ea4ed0eeac32e5a84ddbcd4213b2e2afa3d48229aa"
+            "path": "assets/index-C6YL0fO7.js",
+            "sha256": "e7342ad03aab40f2472be096da5f45556105a2a9323230cd5009bb2c0f3163b8"
           },
           {
             "path": "assets/index-CB5xsQRI.css",
             "sha256": "3c855c22c8035f96cef2696293619189e3d00ab464f6c6e501c51daf3bf3a8fb"
           },
           {
-            "path": "assets/runtime-C835D1k1.js",
-            "sha256": "6ff5ce1313dfe87c31771690326c108c8e49c3c156d2a8781c3da639b0732090"
+            "path": "assets/runtime-DsAOdxIN.js",
+            "sha256": "56b04ba2902aca5e0219186837703a64d5eab995f531e19ecf7780284eab5086"
           },
           {
             "path": "assets/student-challenge-CrbdNxsJ.css",
             "sha256": "2a4821fbbc73afe3ce941677ae9f642f1e5b75aa3436acd0b39b8118d6515901"
           },
           {
-            "path": "assets/student-challenge-DjLBVqiW.js",
-            "sha256": "30a6b4f0057ef5c9f73fafc134255579972dfdfb060bad8ad82b3591ea2b9432"
+            "path": "assets/student-challenge-Dwvg6sRY.js",
+            "sha256": "7510b7fe9a4a8bf3c69b0520108ab03346fb8837a7eefd39f3307d6582d47079"
           },
           {
             "path": "index.html",
-            "sha256": "cf2cd7efce680dfe225af7efe56db351ee6562a3d84047eee776587c71470860"
+            "sha256": "c7d88a17c10bf3fa1e03f678245f6f933a2faf3c3c367e088bf6f93a620ff569"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -4096,35 +4096,35 @@
         "blocker": "The five-source cap excludes the governing encoding source needed to settle the live leading-U+FEFF claim family; decide whether to remove that claim from scope or substitute the source within the cap."
       },
       "verifiedBuild": {
-        "commit": "d4ee207400edd996e14ed558378a7088b0d6c8bb",
+        "commit": "50d4c1eff19626b8e1096c8b2766d98ad061be52",
         "assets": [
           {
-            "path": "assets/index-2TakOeTc.js",
-            "sha256": "71e9917967be6fba27ea504a21abd24b6091dba8c9ae41ed964be20067a387a0"
+            "path": "assets/index-CukIFyo0.js",
+            "sha256": "b570932faf41c531090bf849630e76ccc0f429d17c23c3b533329dd3f3759c89"
           },
           {
-            "path": "assets/index-2TakOeTc.js.map",
-            "sha256": "1a19a1377953d42081d6388610a36f7a24b391dd02c5b56f691a3159dc692549"
+            "path": "assets/index-CukIFyo0.js.map",
+            "sha256": "7469ce6884bd55184e25941ab7cd79956db3634f5496e5dbc75c562d40b34246"
           },
           {
             "path": "assets/index-Uw72guG6.css",
             "sha256": "dcd10b4380fb87d7e49b88ad86714810e373caf80d6873603f8ad4fbe1d7f4cf"
           },
           {
-            "path": "assets/runtime-ZFkSwMHp.js",
-            "sha256": "93eaa0fc041f23e077985d1c1076d6ede969f8367263b62597eba1a5dcff0e17"
+            "path": "assets/runtime-DlCZXIXM.js",
+            "sha256": "c8a56d86d45df4ad6df964f2bf81c4219ad01dc0a2f117320ac6222c4e0f25cb"
           },
           {
-            "path": "assets/runtime-ZFkSwMHp.js.map",
-            "sha256": "332fa7ac4070e9d75e4673707e35e557973b00e82a631ce6b9f3ffbd94f3db3c"
+            "path": "assets/runtime-DlCZXIXM.js.map",
+            "sha256": "e379c2bcbfd9105caa4a3e85ae97d2019d99aae84af8cbc3c853ec3f1c205e9f"
           },
           {
-            "path": "assets/student-challenge-CjpVdE1Z.js",
-            "sha256": "77c24c12683bda499bdb4f47ddbfb2ea7afe89045c6861da3ac472fc6f3073c4"
+            "path": "assets/student-challenge-C6eIarxE.js",
+            "sha256": "934dfadcea448c0294e122ed6e10851f4a407389ba65977b2813f45ad53664a6"
           },
           {
-            "path": "assets/student-challenge-CjpVdE1Z.js.map",
-            "sha256": "e6243947f89d5adb0eef1b728d5a37154b0b38c3a6ae076981db68bdeb8d7d45"
+            "path": "assets/student-challenge-C6eIarxE.js.map",
+            "sha256": "20bfa5b76ef2d31d6d045821b0b7a8996ba398bc27a9805df3bd0b23e9488064"
           },
           {
             "path": "assets/student-challenge-CrbdNxsJ.css",
@@ -4136,7 +4136,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "7be022c97745ed89cc51caf4081a01842301ade430254ccde15cbb1cb333f6a0"
+            "sha256": "6f18d2cbb7fab742e14c551e12f9e91d266bc7ec380a4a84837a877667889fa7"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -5935,23 +5935,23 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "9fda8b172cef678064dda9157363979b449bdc25",
+        "commit": "82456ee565d99536593b7c34c6080fb7f15f0778",
         "assets": [
           {
-            "path": "assets/index-BMV73FNK.js",
-            "sha256": "aa3d831c1ccff944c9072a023389420b537d48f84e2b9af1cbaa549fd532fa7e"
+            "path": "assets/index-OrjGr4Tm.js",
+            "sha256": "9bf57d4293cf3c09e4c50487ae5fce7bbfeffa94fed201330c057d09b7220fe7"
           },
           {
             "path": "assets/index-CFFbDWV1.css",
             "sha256": "7ce209bc424fbe54fcc59d73da94355a387e5ac5d30181fe728d5498ab90f7f8"
           },
           {
-            "path": "assets/runtime-B1Ak2Gul.js",
-            "sha256": "d8434fda976cc350ec35a219af8dd3d1de7fc47ef705c500ce1763fa9118e558"
+            "path": "assets/runtime-DffxTz2A.js",
+            "sha256": "35fb340b623fe4b31fd380b2da8f40c421eac3149f73a7753ad7e6aa7e401f00"
           },
           {
-            "path": "assets/student-challenge-DfMl4tuG.js",
-            "sha256": "085966d37f6a2dacd48bfc454dc983ae13e019678805a7e871deb4e286cf493a"
+            "path": "assets/student-challenge-Bqjs_tPh.js",
+            "sha256": "a5bed13a439488fc9f9efe3379c993469c70d39e3ea1d764e2364707a61affaf"
           },
           {
             "path": "assets/student-challenge-NOx6E4nN.css",
@@ -5963,7 +5963,7 @@
           },
           {
             "path": "index.html",
-            "sha256": "cb762fd7d7d0e142445c8c3f6a6d63aaa6a2c75b8f70f971ed11767d3f84a40b"
+            "sha256": "ec5a7876dbfbba15faf237be089c564f0ffe9344a04edf0be19e3561ed7b23d9"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -7399,7 +7399,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "5afa778974abafd69f5bfb3da43fd4e86014a05b",
+        "commit": "3253e42093a41b67b1142ec62cb19ade8e3e6979",
         "assets": [
           {
             "path": "assets/index-B4NuHvS7.js",
@@ -7559,35 +7559,35 @@
         "blocker": "Post-pass source 985fe2f adds February 2025 second-public-draft claims not settled by the selected records. Substitute the governing draft within the five-source cap or exclude that claim family from this audit; no ninth source was opened."
       },
       "verifiedBuild": {
-        "commit": "d9c4949878ed77ee6f49481dd824f9aa0452b08e",
+        "commit": "f3144634d6fb58022779696d34c63e046db7889f",
         "assets": [
           {
-            "path": "assets/index-CuNSYSYM.js",
-            "sha256": "ac34770c6fedf36cfe562a4a836026b22c6604ec2a48f2ad0c57c1874206591b"
+            "path": "assets/index-C1g89uFY.js",
+            "sha256": "37e9a6059815b95bd17af475198a7a6ce5012e6b72867b26ee60acbe40f9c6f7"
           },
           {
-            "path": "assets/index-CuNSYSYM.js.map",
-            "sha256": "fafe7298fda2d141d73d62d0d2b5cad843139e87246758aeafc7ebe2656e9f71"
+            "path": "assets/index-C1g89uFY.js.map",
+            "sha256": "359211477a26be3c6f184add376e95302e4299b33553b0d94d8df189f7141797"
           },
           {
             "path": "assets/index-jqc-JSSy.css",
             "sha256": "1cdee589deee1d8479d4f52f692ca6997e752f128df6021a3b0854a46dc718cf"
           },
           {
-            "path": "assets/runtime-BgUQ5Eyk.js",
-            "sha256": "7ab4659324bbfc94405f0a512de0a644621ad66796a69815511bfc0d15bff561"
+            "path": "assets/runtime-DXbiZy6N.js",
+            "sha256": "b6d45ef69a05030c305ff2083d392f192e399eab2ce42e7eb006a1c7cbca32d4"
           },
           {
-            "path": "assets/runtime-BgUQ5Eyk.js.map",
-            "sha256": "6009e4164b3f801246772abb66d5359e2bf62ba7f0fcbb5a33c73d97bbdeb24a"
+            "path": "assets/runtime-DXbiZy6N.js.map",
+            "sha256": "10db2ddd770ea6d9ec3eeb05d6fbb1f7da86f400142224f0d0a77d1905d2cbd5"
           },
           {
             "path": "format-ward-python-kit.zip",
-            "sha256": "9807bb17fc74bcefc9233b362170eb31025790e2bf40c7d450513ef1ed43572e"
+            "sha256": "44cefd8dc9942b77d0cf2cdd6fc164a4f2b345ceddaabeda7271e13445b7ac64"
           },
           {
             "path": "index.html",
-            "sha256": "bd1dfcd53c68a1be46f6c1bed530de5e541b00e9468a8814174c0e1d5ecef156"
+            "sha256": "13111298bbe80af07bc367a17485ccfa7d27ef5a0e9db7eb911a3bbb64ca7fe5"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -8191,7 +8191,7 @@
         "blocker": "Post-pass commits 73ef715 and 5a0e2db add original-paper dimension and basis-derived error-parameter claims after all five selected sources were consumed. Substitute the original GGH paper within the cap or defer that claim family."
       },
       "verifiedBuild": {
-        "commit": "c324e70adb1a1817bbcd27bdd5b80e167a6adeec",
+        "commit": "a35c841d18f8e3cda0e5ab9f0fd4f1df9c70e9c4",
         "assets": [
           {
             "path": "assets/break2.worker-FgCy44vQ.js",
@@ -8202,32 +8202,32 @@
             "sha256": "ac3e44dc4878810f3ffe5ef8d821edd4649ee9dd3878d3d431198ea65705e55a"
           },
           {
-            "path": "assets/index-BaOTvYmo.js",
-            "sha256": "4fa1fd06603d351adae31ffc210592751d3ebf7b8a8ccf1c84f8267d485c71b5"
+            "path": "assets/index-B7eqf7Eb.js",
+            "sha256": "78ee120a2bfe4773f26df589e10fc73bdd429828b323943c1c6770ea55555c24"
           },
           {
-            "path": "assets/index-BaOTvYmo.js.map",
-            "sha256": "6ca07f1db4a7730dc1781946f8249f75addcfb0313fdfd7ba1e503fb2607d98a"
+            "path": "assets/index-B7eqf7Eb.js.map",
+            "sha256": "fb2b83f1c34d5eed379ebe69e6ed9b87e51ca552ea06e55eefd8dd536d950bf1"
           },
           {
-            "path": "assets/index-D5Zsi8HG.css",
-            "sha256": "9a53bf42126f4eed02906ccadf88781f62153440d194dc43fc442a1727fa9b92"
+            "path": "assets/index-nT5fUYxX.css",
+            "sha256": "f3febec02255caff2f1a5dfa5ccc9fd1788559f66281c0f1836336baa732f86e"
           },
           {
-            "path": "assets/runtime-BygLMxvv.js",
-            "sha256": "3d3eb74d2e1fa4a0b90b80eb57211cc69dcc69aade24a975edc26f1ac695d47f"
+            "path": "assets/runtime-DAOCXkjt.js",
+            "sha256": "c6a5aa38762bcdd8b7f3d58648b508680d1f520ca7f7666f234c051a578e0800"
           },
           {
-            "path": "assets/runtime-BygLMxvv.js.map",
-            "sha256": "18057112b91c17da4663753cec6d1e0264845433a87ec5fce7bd4040502a4f02"
+            "path": "assets/runtime-DAOCXkjt.js.map",
+            "sha256": "46d9406bd1cf44bb1ce432e7a82a646b7c47dc6b097e3927c2bae9c36cc1708d"
           },
           {
             "path": "ggh-trapdoor-python-kit.zip",
-            "sha256": "d1d2060ccd6a86cb4233d4830c3720aafcb81321cc6f8b941fe6a6e56945de80"
+            "sha256": "a9af8b406f5a3a06a0202a0b93883946a3df98d1fea93713e899b51d3612c15c"
           },
           {
             "path": "index.html",
-            "sha256": "270de46c69d797c118f8aaa7611285c73ea27f5419385a6cfab46f33ccd8a7f4"
+            "sha256": "2371bacb29e7c5a6bf7f7262b8ba4147ad440e97f52319dde1e9fa01d7dce096"
           },
           {
             "path": "pyodide/pyodide-lock.json",
@@ -9287,7 +9287,7 @@
         "blocker": null
       },
       "verifiedBuild": {
-        "commit": "f7aef3eb0819f70c0af22e08ccf19e102af1e25d",
+        "commit": "7ba743723b5101705fdd782ee75fcb2d44181ce9",
         "assets": [
           {
             "path": "assets/index-Dnl9GgR8.js",
@@ -9307,7 +9307,7 @@
           },
           {
             "path": "hqc-timing-python-kit.zip",
-            "sha256": "b60eb72f8207bfcf29f881468292cba13ed193d8ea2cd3866edec95916488b30"
+            "sha256": "6ea6fd3e867fb3ca2bd7ec127b6592d44bab926c9e4eae9ddb78883138fc693b"
           },
           {
             "path": "index.html",

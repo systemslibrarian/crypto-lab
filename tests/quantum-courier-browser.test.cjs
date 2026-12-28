@@ -79,7 +79,12 @@ test('all six flights work; exact scoring, persistent bests and clipboard fallba
     await siftFlight(page);await action(page);await siftFlight(page,true);await action(page);
     assert.equal(await inspectFlight(page),2);await action(page);
     assert.equal(await inspectFlight(page),0);assert.match(await page.locator('#reveal').innerText(),/Eve intercepted/);await action(page);
-    await setBudget(page,11);assert.equal(await page.locator('#detection-number').innerText(),'95.8%');assert.equal(await page.locator('#remaining-number').innerText(),'13');
+    const labels=()=>Promise.all(['#sample-label','#remaining-label'].map(id=>page.locator(id).textContent()));
+    assert.deepEqual(await labels(),['public sample','candidate bits left']);
+    await setBudget(page,23);assert.deepEqual(await labels(),['public samples','candidate bit left']);
+    assert.match(await page.locator('#sample-size').getAttribute('aria-valuetext'),/^23 public samples; .* 1 candidate bit left$/);
+    await setBudget(page,1);assert.match(await page.locator('#sample-size').getAttribute('aria-valuetext'),/^1 public sample; .* 23 candidate bits left$/);
+    await setBudget(page,11);assert.deepEqual(await labels(),['public samples','candidate bits left']);assert.equal(await page.locator('#detection-number').innerText(),'95.8%');assert.equal(await page.locator('#remaining-number').innerText(),'13');
     await action(page);await solved(page);await action(page);
     assert.match(await page.locator('#finish-text').innerText(),/6\/6 flights completed.*18\/18/);
     assert.equal(await page.locator('#best-score').textContent(),'18 / 18 flight badges');
@@ -123,6 +128,8 @@ test('daily route has three solvable tasks across every scenario; hint penalty a
     try{
       await page.locator('#daily-mode').click();await ready(page);await page.locator('#hint').click();
       await siftFlight(page);await action(page);assert.match(await page.locator('#hint-text').innerText(),/PUBLIC/);
+      // Task 2 starts with the flight already sent, so the brief must not ask for that.
+      assert.match(await page.locator('#brief').innerText(),/^The flight has arrived/);
       await siftFlight(page,true);await action(page);assert.match(await page.locator('#hint-text').innerText(),/disagreements/);
       await page.evaluate(()=>{const D=Date;globalThis.Date=class extends D{constructor(...args){super(...(args.length?args:['2027-01-01T01:00:00Z']));}};});
       await inspectFlight(page);await action(page);

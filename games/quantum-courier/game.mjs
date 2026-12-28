@@ -16,6 +16,7 @@ function definition() {
   const def = {...CHAPTERS[[1,2,4][dailyStage]]};
   def.title = ['Sift the night mail','Pack the private remainder','Make the flight call'][dailyStage];
   def.tag = `Daily route / Task ${dailyStage + 1} of 3`;
+  if (dailyStage === 1) def.brief = 'The flight has arrived, and three sifted positions have been compared in public. Pack only the matching-basis bits that were not revealed.';
   if (dailyStage === 2) {
     def.brief = 'Flag any public samples with different values, then choose whether to pause this flight or continue processing.';
     def.hint = 'Flag disagreements between the two public values. Any sampled error means pause in this teaching game; otherwise continue processing, with no claim of a finished secure key.';
@@ -70,12 +71,15 @@ function renderBoard() {
   } else $('#pulses').innerHTML = state.replay.pulses.map(p => pulseMarkup(p,def)).join('');
 }
 function renderBudget() {
-  const n = Number($('#sample-size').value);
+  const n = Number($('#sample-size').value), left = 24-n;
+  const samples = `public sample${n === 1 ? '' : 's'}`, candidates = `candidate bit${left === 1 ? '' : 's'} left`;
   $('#sample-number').textContent = n;
+  $('#sample-label').textContent = samples;
   $('#detection-number').textContent = (detectionProbability(n)*100).toFixed(1)+'%';
-  $('#remaining-number').textContent = 24-n;
+  $('#remaining-number').textContent = left;
+  $('#remaining-label').textContent = candidates;
   $('#budget-tiles').innerHTML = Array.from({length:24},(_,i)=>`<i class="${i<n ? 'spent' : ''}"></i>`).join('');
-  $('#sample-size').setAttribute('aria-valuetext', `${n} public samples; ${(detectionProbability(n)*100).toFixed(1)} percent modeled detection; ${24-n} candidate bits left`);
+  $('#sample-size').setAttribute('aria-valuetext', `${n} ${samples}; ${(detectionProbability(n)*100).toFixed(1)} percent modeled detection; ${left} ${candidates}`);
   $('#sample-size').disabled = state.solved;
 }
 function render() {
@@ -103,7 +107,7 @@ function win() {
   render();
   document.querySelectorAll('input[name=decision]').forEach(input => {input.disabled = true;});
   $('#feedback').textContent = 'Flight task complete.';
-  $('#earned').textContent = mode === 'daily' && dailyStage < 2 ? `Task ${dailyStage+1} of 3 complete / ${score()} badges still available` : `${score()} / 3 flight badges earned`;
+  $('#earned').textContent = mode === 'daily' && dailyStage < 2 ? `Task ${dailyStage+1} of 3 complete / ${score()} badge${score() === 1 ? '' : 's'} still available` : `${score()} / 3 flight badges earned`;
   $('#result-title').textContent = def.kind === 'inspect' ? review.errors.length ? 'Good call. Pause the flight.' : 'Good call. Keep asking questions.' : ['Receivers aligned.','The right pulses made the cut.','Private cargo packed.'][['tune','sift','discard'].indexOf(def.kind)] || 'A well-planned flight.';
   $('#lesson').textContent = mode === 'daily' && dailyStage === 2 ? review.errors.length ? 'Your sample contains a disagreement. This teaching route pauses on any sampled error; real systems need a justified error threshold and security analysis.' : 'The sample agrees. That is useful evidence, but it does not prove the absence of interception or produce a finished secure key. More security processing is required.' : def.lesson;
   $('#reveal').textContent = def.kind === 'inspect' ? `Replay debrief: ${state.replay.intercepted ? 'Eve intercepted and resent every pulse' : 'this replay had no interceptor'}. Public sample: ${review.errors.length}/${state.replay.sample.length} errors. ${review.remaining.length} unsampled candidate bits remain. The replays are authored examples, not attack-frequency measurements.` : def.kind === 'tune' ? 'Sender states are visible for calibration only. In later flights, the bases are revealed after Bob has measured.' : '';

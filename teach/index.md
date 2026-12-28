@@ -220,6 +220,13 @@ Make a prediction, run the experiment and explain the result.
 - [Next Number](https://systemslibrarian.github.io/crypto-lab-next-number/#challenge) Advanced
 - [PUF Gate](https://systemslibrarian.github.io/crypto-lab-puf-gate/#challenge) Intermediate
 - [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/#challenge) Advanced
+- [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/#challenge) Advanced
+- [Distance Bounding](https://systemslibrarian.github.io/crypto-lab-distance-bounding/#challenge) Advanced
+- [FHE Arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/#challenge) Advanced
+- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/#challenge) Advanced
+- [MLS Group](https://systemslibrarian.github.io/crypto-lab-mls-group/#challenge) Advanced
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/#challenge) Intermediate
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/#challenge) Intermediate
 
 ### Build
 

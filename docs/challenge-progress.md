@@ -1110,3 +1110,22 @@ Recorded the same way as batches 1 and 2. The live check ran on all 161 claimed-
 **Left as planned:** ZK Proof Lab (`crypto-lab-zk-proof-lab`). Its first run failed validation with ENTRY-CHUNK, "The reviewed live owner must retain an index-<hash>.js entry": the lab's Vite build has several entries named `main-*.js` and no `index-<hash>.js`. The rule was not changed; the lab needs a single `index` entry, or the owner decides otherwise.
 
 Silent Tally's build needs a Rust-to-WebAssembly step that this machine does not have, so its pins are the live files of `2ea18a9`, checked against the file names in GitHub's own build log (run `51673519664`), as for Frost Threshold. No other row changed.
+
+### 2026-12-28 — Challenge records, batch 4 (7 scenario labs)
+
+These scenario (Predict) Challenges were built on 2026-12-27 and 28 and independently reviewed on 2026-12-28 by a separate session that did not build them: on each live page the reviewer's own right program won 10 of 10 games and wrong programs won none (MLS Group 2 of 10), with no wrong rule, wrong score or leaked answer. Phone sizes were checked by each lab's own GitHub tests, not by hand. Records were prepared from GitHub `main`, which equals each reviewed commit, and checked by a second agent with the checker's own page assertions; builds were pinned byte for byte against the live site. Only the Challenge track changes. The live check ran on all 168 claimed-complete labs with 0 required failures.
+
+- **BB84**: Predict, accepted at `e9726b2d10da287783cb5382c42239a7ead56789` (standard deploy run `52286284955`); independent review passed as it was.
+- **Distance Bounding**: Predict, accepted at `76a30f63b4b50229350a1372a3229bb5c6b5c571` (standard deploy run `52204937483`); independent review passed as it was.
+- **FHE Arena**: Predict, accepted at `26e4f849c0b5d0c06fbc9220b217fda4deb01cbf` (standard deploy run `52299680165`); independent review passed after a text fix.
+- **Hybrid Wire**: Predict, accepted at `b3f8ebe6c758302bdb14c906e0fe9aa53cf7f8b8` (standard deploy run `52298213244`); independent review passed after a text fix.
+- **MLS Group**: Predict, accepted at `ac107c69f8c881c0ac692ac1b93c2ed029bbb2a2` (standard deploy run `52298190369`); independent review passed after a text fix.
+- **Noise Pipe**: Predict, accepted at `d0b851d25b0c4b1c23afea9e4ecb8e32466f37e7` (standard deploy run `52298195176`); independent review passed after a text fix.
+- **TLS Handshake**: Predict, accepted at `766f30ca420a0e7626dd177a9fd55b161073269b` (standard deploy run `52298207347`); independent review passed after a text fix.
+
+**Cleared by the same review but not recorded here.**
+- KDF Arena: its Challenge was re-rated Intermediate (`3314ccf`) while this batch was being checked, so it waits for that change to settle.
+- Context Ward: its Demo/Full-lab switch is not activated by Challenge links, and it is built from Hidden Bit `06889b7`, which still reports release `2026.12.10.1` although its shared code differs from that release's `b70969f`; recording it needs a lab change and a release decision.
+- Ablation Wire: its Rust page has no `assets/index-<hash>.js` entry (ENTRY-CHUNK), and its Challenge callout appears after the load event, so the live assertion failed in 2 of 8 runs.
+
+Lattice Gentle (`1b017cb`, Challenge links now switch its Guided/Reference reading mode to Reference) is left to the session recording JWT Forge, ECDSA Forge, ZK Proof Lab, Commit Gate and Curve Lens. Frost Threshold's `main` is `8b57425`, a README-only commit pushed with `[skip ci]` and never deployed; its pin stays at the deployed `d15438a`. No other row changed.

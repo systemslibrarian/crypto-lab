@@ -76,8 +76,8 @@ export function advance(state) {
     next.copied = [...new Set([...state.copied, ...(blocked ? [] : occupants)])];
     const count = next.copied.length;
     if (count >= state.threshold) next.exposed = reconstruct(state.dealt.shares.filter(p => next.copied.includes(p.id)), state.threshold);
-    text = blocked ? `The watch turned the thieves away. They still hold ${count} distinct shares.`
-      : `${occupants.length ? occupants.map(id => KEEPERS[id]).join(', ') + ': shares copied.' : 'The house was empty; nothing was copied.'} Thieves now hold ${count} distinct shares; they need ${state.threshold}.`;
+    text = blocked ? `The watch turned the thieves away. They still hold ${count} distinct share${count === 1 ? '' : 's'}.`
+      : `${occupants.length ? occupants.map(id => KEEPERS[id]).join(', ') + ': shares copied.' : 'The house was empty; nothing was copied.'} Thieves now hold ${count} distinct share${count === 1 ? '' : 's'}; they need ${state.threshold}.`;
     if (next.exposed !== null) text += ` They reconstructed secret ${next.exposed}. Later help cannot undo this.`;
   } else {
     next.flooded = [...new Set([...state.flooded, event.house])];

@@ -290,7 +290,7 @@ $('hint').addEventListener('click', () => {
   const risks = mission.events.map(e => ({ event: e, outcome: eventOutcome(selected, threshold, e) }));
   const maxStolen = Math.max(0, ...risks.filter(r => r.event.kind === 'theft').map(r => r.outcome.affected.length));
   const minAvailable = Math.min(selected.length, ...risks.filter(r => r.event.kind === 'outage').map(r => r.outcome.available.length));
-  feedback(`With your current keepers, an intruder could get up to ${maxStolen} shares, and as few as ${minAvailable} could remain available. You need: ${maxStolen} < threshold ≤ ${minAvailable}.${maxStolen >= minAvailable ? ' No threshold fits yet. Change who holds the shares.' : ''} Guidance is free. Try a different council whenever you like.`);
+  feedback(`With your current keepers, an intruder could get up to ${maxStolen} share${maxStolen === 1 ? '' : 's'}, and as few as ${minAvailable} could remain available. You need: ${maxStolen} < threshold ≤ ${minAvailable}.${maxStolen >= minAvailable ? ' No threshold fits yet. Change who holds the shares.' : ''} Guidance is free. Try a different council whenever you like.`);
   scoreNote();
 });
 $('retry').addEventListener('click', planAgain);
@@ -333,7 +333,7 @@ function renderMath() {
     $('candidate-secrets').append(b);
   }
   const generated = compatiblePoints(points, candidate, 3);
-  $('plot-description').textContent = `Candidate secret ${candidate} at x zero. The plotted polynomial matches ${count} visible shares. ${options.length} secrets remain possible. Dots are finite-field values, not a continuous real-valued curve.`;
+  $('plot-description').textContent = `Candidate secret ${candidate} at x zero. The plotted polynomial matches ${count} visible share${count === 1 ? '' : 's'}. ${options.length} secret${options.length === 1 ? ' remains' : 's remain'} possible. Dots are finite-field values, not a continuous real-valued curve.`;
   $('plot-grid').replaceChildren(); $('plot-dots').replaceChildren();
   const x = value => 36 + value * 20, y = value => 288 - value * 16;
   for (let i = 0; i < PRIME; i++) {

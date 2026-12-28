@@ -62,6 +62,7 @@ test('purpose precedes play; first plan fails, free rewind changes the outcome a
   const {page,errors}=await open();
   try{
     assert.match(await page.locator('.promise').innerText(),/learn.*splitting a secret/s);
+    assert.match(await page.locator('.mission-stamp').textContent(),/1reserve$/);
     assert.equal(await page.locator('[data-threshold="4"]').getAttribute('aria-pressed'),'true');
     await page.locator('#hint').click();assert.equal(await page.locator('#hint-text').isVisible(),true);
     await page.screenshot({path:'test-results/secret-council/vault-plan-1366.png',fullPage:true});
@@ -82,6 +83,7 @@ test('purpose precedes play; first plan fails, free rewind changes the outcome a
     assert.match(await page.locator('#vault-detail').innerText(),new RegExp(`Recovered secret: ${expected}$`));
     assert.match(await page.locator('#result-title').innerText(),/seeds are safe/);
     assert.match(await page.locator('#result-facts').innerText(),/All 17 possible/);
+    assert.match(await page.locator('#lesson').innerText(),/above 2 .* no higher than 3 .*You chose 3\./);
     assert.match(await page.locator('#comparison').innerText(),/Previous attempt: threshold 4.*This attempt: threshold 3/s);
     assert.match(await page.locator('#connection').innerText(),/encryption key/);
     assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('crypto-lab-council-vault-v1')).completed),[true,false,false]);
@@ -114,6 +116,17 @@ test('all missions can be saved with intervention; flood rescue uses real shares
     await help(page,'guard',0);await events(page);await collect(page);
     assert.match(await page.locator('#result-title').innerText(),/thieves learned/);
     assert.match(await page.locator('#result-facts').innerText(),/They actually reconstructed secret/);
+    assert.deepEqual(errors,[]);
+  }finally{await page.close();}
+});
+test('a plan that no threshold could save says so instead of naming an empty range',async()=>{
+  const {page,errors}=await open();
+  try{
+    await page.locator('[data-night="2"]').click();
+    assert.match(await page.locator('.mission-stamp').textContent(),/2reserves$/);
+    await page.locator('#action').click();await events(page);await collect(page);
+    assert.match(await page.locator('#lesson').innerText(),/^No threshold could have saved this plan: 3 stolen, 1 able to arrive\./);
+    assert.match(await page.locator('#result-facts').innerText(),/1 keeper could arrive/);
     assert.deepEqual(errors,[]);
   }finally{await page.close();}
 });

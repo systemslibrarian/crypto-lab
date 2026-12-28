@@ -78,7 +78,7 @@ export const MEMBERS = [
 const theft = (name, affected, description) => ({ kind: 'theft', name, affected, description });
 const outage = (name, affected, description) => ({ kind: 'outage', name, affected, description });
 const any = (kind, count) => ({ kind, count, name: kind === 'theft' ? `${count === 1 ? 'One' : count} stolen share${count === 1 ? '' : 's'}` : `${count === 1 ? 'One' : count} absent keeper${count === 1 ? '' : 's'}`,
-  description: kind === 'theft' ? `An intruder copies any ${count} of the issued shares.` : `Any ${count} share holders become unavailable.` });
+  description: kind === 'theft' ? `An intruder copies any ${count === 1 ? 'one' : count} of the issued shares.` : count === 1 ? 'Any one share holder becomes unavailable.' : `Any ${count} share holders become unavailable.` });
 export const CAMPAIGN = [
   { title: 'The first oath', subtitle: 'One secret. Shared responsibility.', seats: 3, initial: [0, 3, 5], initialThreshold: 3,
     brief: 'The city’s seed vault needs three keepers. One stolen share must reveal nothing; one absent keeper must not lock everyone out.',

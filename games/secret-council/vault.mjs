@@ -89,8 +89,10 @@ function renderResult() {
   if (!result) return;
   $('result-kicker').textContent = result.pass ? 'Both parts of your mission accomplished' : 'A useful experiment · rewind for free';
   $('result-title').textContent = result.pass ? 'The seeds are safe. The city can plant.' : !result.safe ? 'The thieves learned the secret.' : 'Safe from thieves. Locked out at dawn.';
-  $('result-facts').innerHTML = `<article${result.safe ? '' : ' class="bad"'}><h3>${result.safe ? 'Secret kept' : 'Secret exposed'}</h3><p>Thieves collected ${result.copied} distinct shares. They needed ${result.threshold}. ${result.safe ? `All ${result.possibilities} possible secret values still fit their shares.` : `They actually reconstructed secret ${state.exposed}.`}</p></article><article${result.recovered !== null ? '' : ' class="bad"'}><h3>${result.recovered !== null ? 'Vault recovered' : 'Recovery blocked'}</h3><p>${result.available} keepers could arrive. You required ${result.threshold}. ${result.recovered !== null ? `Their shares reconstructed ${result.recovered}, matching the dealer’s original secret ${state.dealt.secret}.` : `You were short by ${result.threshold - result.available} share${result.threshold - result.available === 1 ? '' : 's'}.`}</p></article>`;
-  $('lesson').textContent = `${result.copied} stolen < threshold ≤ ${result.available} available was the range your final situation needed. You chose ${result.threshold}. ${NIGHTS[state.index].lesson}`;
+  $('result-facts').innerHTML = `<article${result.safe ? '' : ' class="bad"'}><h3>${result.safe ? 'Secret kept' : 'Secret exposed'}</h3><p>Thieves collected ${result.copied} distinct share${result.copied === 1 ? '' : 's'}. They needed ${result.threshold}. ${result.safe ? `All ${result.possibilities} possible secret values still fit their shares.` : `They actually reconstructed secret ${state.exposed}.`}</p></article><article${result.recovered !== null ? '' : ' class="bad"'}><h3>${result.recovered !== null ? 'Vault recovered' : 'Recovery blocked'}</h3><p>${result.available} keeper${result.available === 1 ? '' : 's'} could arrive. You required ${result.threshold}. ${result.recovered !== null ? `Their shares reconstructed ${result.recovered}, matching the dealer’s original secret ${state.dealt.secret}.` : `You were short by ${result.threshold - result.available} share${result.threshold - result.available === 1 ? '' : 's'}.`}</p></article>`;
+  // Two is the lowest threshold the game allows, so one reachable keeper is never enough.
+  const fits = Math.max(2, result.copied + 1) <= result.available;
+  $('lesson').textContent = `${fits ? `Your final situation needed a threshold above ${result.copied} (shares stolen) and no higher than ${result.available} (keepers who could arrive). You chose ${result.threshold}.` : `No threshold could have saved this plan: ${result.copied} stolen, ${result.available} able to arrive. Change where keepers wait, or when you send help.`} ${NIGHTS[state.index].lesson}`;
   $('connection').textContent = 'The cryptography connection: these are Shamir shares of one secret, like shares used to back up an encryption key. A share is not a readable slice of that key. The game recombines actual share values to decide recovery.';
   $('next-night').textContent = state.index < NIGHTS.length - 1 ? 'Try the next night →' : 'Replay the first night →';
   const before = previous[state.index];
@@ -102,7 +104,7 @@ function render() {
   const mission = NIGHTS[state.index], playing = ['watch', 'recover'].includes(state.phase);
   $('game').dataset.phase = state.phase;
   $('night-title').textContent = mission.title; $('night-subtitle').textContent = mission.subtitle; $('night-brief').textContent = mission.brief;
-  $('reserve-count').textContent = state.reserves;
+  $('reserve-count').textContent = state.reserves; $('reserve-label').textContent = state.reserves === 1 ? 'reserve' : 'reserves';
   $('phase-label').textContent = ({plan:'MAKE YOUR PLAN',watch:'NIGHT WATCH',recover:'DAWN · GATHER',result:'NIGHT COMPLETE'})[state.phase];
   $('move-cost').textContent = state.phase === 'plan' ? 'Moves are free before dusk' : 'Moving a keeper costs 1 reserve';
   for (const button of $('nights').children) {
@@ -142,7 +144,7 @@ $('city').addEventListener('click', event => {
   const keeper = event.target.closest('[data-keeper]'), destination = event.target.closest('[data-move]');
   if (keeper && state.phase !== 'result') {
     const id = Number(keeper.dataset.keeper);
-    if (state.phase === 'recover') { if (run(s => gather(s, id))) { feedback(`${state.gathered.length} shares gathered; ${state.threshold} needed. The copied status does not stop an honest keeper from using their own share.`); sound(); } }
+    if (state.phase === 'recover') { if (run(s => gather(s, id))) { feedback(`${state.gathered.length} share${state.gathered.length === 1 ? '' : 's'} gathered; ${state.threshold} needed. The copied status does not stop an honest keeper from using their own share.`); sound(); } }
     else { selected = selected === id ? null : id; renderCity(); feedback(selected === null ? 'Keeper deselected.' : `${KEEPERS[id]} selected. Choose a destination under a house.`); }
   } else if (destination && selected !== null) {
     const id = selected, house = Number(destination.dataset.move);
@@ -152,7 +154,7 @@ $('city').addEventListener('click', event => {
 $('dispatch-house').addEventListener('change', render);
 for (const kind of ['guard', 'ferry']) $(kind).addEventListener('click', () => {
   const house = Number($('dispatch-house').value);
-  if (run(s => deploy(s, kind, house))) { selected = null; lastHouse = house; render(); feedback(`${kind === 'guard' ? 'Watch posted' : 'Ferry ready'} at the ${HOUSES[house]}. ${state.reserves} reserves left.`); sound(); }
+  if (run(s => deploy(s, kind, house))) { selected = null; lastHouse = house; render(); feedback(`${kind === 'guard' ? 'Watch posted' : 'Ferry ready'} at the ${HOUSES[house]}. ${state.reserves} reserve${state.reserves === 1 ? '' : 's'} left.`); sound(); }
 });
 $('action').addEventListener('click', () => {
   if (state.phase === 'result') { load(state.index, true); return; }

@@ -91,6 +91,11 @@ test('all six chapters have independently checked winning policies and failing s
   assert.equal(assess(CAMPAIGN[0],[0,0,0],2).valid,false);
   assert.equal(assess(CAMPAIGN[0],[0,1],2).valid,false);
 });
+test('chapter event descriptions agree with a count of one', () => {
+  const descriptions = CAMPAIGN.flatMap(mission => mission.events.map(event => event.description));
+  for (const text of descriptions) assert.doesNotMatch(text, /\b1 share holders\b|\bany 1\b/i);
+  assert(descriptions.includes('Any one share holder becomes unavailable.'));
+});
 test('daily scenario is deterministic, varies, and stays solvable through a full year', () => {
   const seen = new Set();
   for (let day = 0; day < 366; day++) {
